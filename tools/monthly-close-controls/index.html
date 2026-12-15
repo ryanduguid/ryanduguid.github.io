@@ -97,7 +97,7 @@ tool: monthly-close-controls
             <div class="table-scroll" role="region" aria-label="Fictional creditors inputs and generated difference" tabindex="0">
               <table>
                 <caption>Selected values for account 200, Trade Creditors. Amounts are AUD; a credit balance is negative.</caption>
-                <thead><tr><th>File</th><th>Field</th><th>Value</th></tr></thead>
+                <thead><tr><th scope="col">File</th><th scope="col">Field</th><th scope="col">Value</th></tr></thead>
                 <tbody>
                   <tr><th scope="row">current_trial_balance.csv</th><td>YTDCredit</td><td>65000.00</td></tr>
                   <tr><th scope="row">subledger_balances.csv</th><td>SubledgerBalance</td><td>-64750.00</td></tr>
@@ -108,7 +108,7 @@ tool: monthly-close-controls
             <p>The engine compares <code>-65000.00</code> with <code>-64750.00</code> and writes <code>subledger_reconciliation,REVIEW</code>. <a href="/assets/examples/monthly-close/exceptions.csv" download>Download the generated exceptions.csv</a> with all 8 exceptions, or inspect the <a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/1ce98d50f1c81d9f9873d47986a33a42f40f4e96/packages/monthly-close-control-plane/examples">complete fictional input files at the same commit</a>. Reproduced on 3 November 2026.</p>
             <div class="table-scroll" role="region" aria-label="Selected monthly close exceptions" tabindex="0">
               <table aria-label="Selected monthly close exceptions" class="tool-table--wide">
-                <thead><tr><th>Exception</th><th>Result</th><th>Reviewer action</th></tr></thead>
+                <thead><tr><th scope="col">Exception</th><th scope="col">Result</th><th scope="col">Reviewer action</th></tr></thead>
                 <tbody>
                   <tr><th scope="row">Creditors reconciliation</th><td>Trial balance less supplied subledger: <span class="nowrap">−$250</span>.</td><td>Trace the reconciling items and document their cause.</td></tr>
                   <tr><th scope="row">Account mapping</th><td>Operating Expenses, account 6000, has no supplied mapping.</td><td>Confirm the account’s review group.</td></tr>
@@ -122,7 +122,7 @@ tool: monthly-close-controls
             <div class="table-scroll" role="region" aria-label="Selected draft client query" tabindex="0">
               <table>
                 <caption>One generated query, traced to its control, fictional tenant and account.</caption>
-                <thead><tr><th>Field</th><th>Generated value</th></tr></thead>
+                <thead><tr><th scope="col">Field</th><th scope="col">Generated value</th></tr></thead>
                 <tbody>
                   <tr><th scope="row">Query ID</th><td><code>Q-368abd6aff22</code></td></tr>
                   <tr><th scope="row">Source finding</th><td><code>period_variance</code> for Varrock Ventures Pty Ltd, account ID <code>100</code>, code <code>1000</code>, Operating Bank.</td></tr>

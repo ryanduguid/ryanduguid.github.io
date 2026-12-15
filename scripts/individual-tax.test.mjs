@@ -11,6 +11,7 @@ import { CONCESSIONAL_CAP, division293, takeHomePay, SUPER_GUARANTEE } from '../
 import { taxEstimate } from '../assets/tax-estimate.mjs';
 import { withholding } from '../assets/payg-withholding.mjs';
 import { individualResult } from '../assets/individual-tax-results.mjs';
+import { loadIndividualCalculators } from '../assets/calculator-registry.mjs';
 import { division293Tax } from '../assets/division-293.mjs';
 import { lumpSumArrears } from '../assets/lump-sum-arrears.mjs';
 import { SOLE_TRADER_YEARS, soleTraderSetAside } from '../assets/sole-trader.mjs';
@@ -65,6 +66,25 @@ import { salaryPackaging } from '../assets/salary-packaging.mjs';
 import { FUEL_EFFICIENT_THRESHOLD, novatedLease } from '../assets/novated-lease.mjs';
 import { readCalculatorInclude } from './form-fields.mjs';
 const readInclude = (page) => readCalculatorInclude(page, (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
+
+test('calculator controls expose entry instructions and allow the characters they request', () => {
+  const dir = new URL('../_includes/calculators/', import.meta.url);
+  for (const file of readdirSync(dir).filter(name => name.endsWith('.html'))) {
+    const html = readFileSync(new URL(file, dir), 'utf8');
+    const references = new Set([...html.matchAll(/aria-describedby="([^"]+)"/g)].flatMap(m => m[1].split(/\s+/)));
+    for (const [tag] of html.matchAll(/<form\b[^>]*data-calculator=[^>]*>/g)) {
+      assert.match(tag, /autocomplete="off"/, file);
+    }
+    for (const [tag] of html.matchAll(/<input\b[^>]*>/g)) {
+      if (/\bmin="-\d|pattern="[^"]*\}-/.test(tag)) assert.doesNotMatch(tag, /inputmode="(?:decimal|numeric)"/, file);
+    }
+    for (const [note] of html.matchAll(/<[^>]+class="field-note"[^>]*>/g)) {
+      const id = note.match(/\bid="([^"]+)"/)?.[1];
+      assert.ok(id && references.has(id), file + ' has unlinked instructions ' + note);
+    }
+    assert.doesNotMatch(html, /<fieldset\b[^>]*>(?!\s*<legend\b)/, file + ' needs a legend');
+  }
+});
 const engines = { taxEstimate, takeHomePay, studyLoanRepayment, soleTraderSetAside, lumpSumArrears, division293Tax, incomeTests, concessionalCatchUp,
   bonusWithholding, salaryPackaging, novatedLease, superProjection, fhssAmounts: (facts) => fhss(facts).amounts,
   workExpenses, governmentSuperAmounts,
@@ -769,7 +789,7 @@ test('the estimate is the tax withheld less the year’s tax, levies and repayme
   assert.equal(taxEstimate({ ...ESTIMATE, withheld: '20000.01' }).refund, -489.99);
   assert.equal(taxEstimate({ ...ESTIMATE, residency: 'foreign' }).surcharge, 0);
   assert.equal(taxEstimate({ ...ESTIMATE, studyLoan: true }).repaymentIncome, 117000);
-  assert.throws(() => taxEstimate({ ...ESTIMATE, withheld: '1.001' }));
+  assert.throws(() => taxEstimate({ ...ESTIMATE, withheld: '1.001' }), /no more than 2 decimal places/);
   assert.throws(() => taxEstimate({ ...ESTIMATE, studyLoan: 'yes' }), { message: 'Say whether you have a study or training loan.' });
 });
 
@@ -778,10 +798,10 @@ test('the engines refuse inputs they cannot work', () => {
   assert.throws(() => incomeTax('50000', '2026-27', 'temporary'),
     { message: 'Choose Australian resident, foreign resident or working holiday maker.' });
   assert.throws(() => incomeTax('50000', '2026-27', 'part-year'), /Give the months with a part-year residency period/);
-  for (const value of ['', '-1', '50000.50', '1e5', '1000000001']) assert.throws(() => incomeTax(value, '2026-27', 'resident'));
+  for (const value of ['', '-1', '50000.50', '1e5', '1000000001']) assert.throws(() => incomeTax(value, '2026-27', 'resident'), /using digits only|whole number between 0 and 1000000000/);
   assert.throws(() => studyLoanRepayment({ taxable: '1', fringe: '0', losses: '0', super: '0', foreign: '0' }, '2019-20'),
     { message: 'Choose an income year from 2020-21 to 2026-27.' });
-  assert.throws(() => studyLoanRepayment({ taxable: '1', fringe: '0', losses: '0', super: '0' }, '2026-27'));
+  assert.throws(() => studyLoanRepayment({ taxable: '1', fringe: '0', losses: '0', super: '0' }, '2026-27'), /each part of repayment income/);
   assert.throws(() => pay({ salary: '1', includesSuper: 'yes' }), { message: 'Say whether the salary includes super.' });
   assert.throws(() => pay({ year: '2020-21', salary: '1' }), { message: 'Choose an income year from 2021-22 to 2026-27.' });
   assert.throws(() => pay({ salary: '1', period: 'quarter' }), { message: 'Choose a year, month, fortnight or week.' });
@@ -1325,10 +1345,14 @@ test('lump sum in arrears agrees with the australian-accounting engine on every 
       if (r.distant) mine.notional_tax_distant_accrual_years = r.distant.amount;
     }
     assert.deepEqual(Object.fromEntries(Object.entries(mine).map(([key, value]) => [key, value.toFixed(2)])), amounts, source);
-    const wanted = r.rates ? [r.rates.mostRecent, r.rates.secondMostRecent, r.rates.average] : [];
-    const given = ['tax_rate_on_arrears_most_recent_year', 'tax_rate_on_arrears_second_most_recent_year',
-      'average_tax_rate_on_recent_arrears'].filter((key) => key in rates).map((key) => Number(rates[key]));
-    assert.deepEqual(wanted, given, source);
+    // The engine applies the statutory 10% test as an integer comparison, even at zero income.
+    const actualRates = { threshold_rate: 0.10 };
+    if (r.rates) Object.assign(actualRates, {
+      tax_rate_on_arrears_most_recent_year: r.rates.mostRecent,
+      tax_rate_on_arrears_second_most_recent_year: r.rates.secondMostRecent,
+      average_tax_rate_on_recent_arrears: r.rates.average,
+    });
+    assert.deepEqual(actualRates, Object.fromEntries(Object.entries(rates).map(([key, value]) => [key, Number(value)])), source);
   }
 });
 
@@ -1679,6 +1703,12 @@ test('catch-up agrees with the australian-accounting engine on every differentia
 // private-health-insurance-rebate) and the beneficiary, invalid and invalid carer, and zone and
 // overseas forces tax offsets (beneficiary-tax-offset, invalid-carer-tax-offset, zone-tax-offset).
 const incomeTaxHtml = readInclude('income-tax');
+const calculatorForm = (page, name) => {
+  const form = [...page.matchAll(/<form\b[^>]*>[\s\S]*?<\/form>/g)]
+    .find(([html]) => html.slice(0, html.indexOf('>')).includes(`data-calculator="${name}"`));
+  assert.ok(form, `Missing calculator form for ${name}`);
+  return form[0];
+};
 const incomeTaxPage = (fields) => {
   const form = { ...formDefaults(incomeTaxHtml), ...fields };
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
@@ -1690,14 +1720,12 @@ const incomeTaxPage = (fields) => {
 const pageRow = (result, label) => result.rows.find(([name]) => name === label)?.[1];
 
 test('the net medical expenses form opens on the values its tests use and states its differential count', () => {
-  const form = incomeTaxHtml.slice(incomeTaxHtml.indexOf('<form method="dialog" class="calculator-split" data-calculator="net-medical-expenses">'));
-  assert.deepEqual(formDefaults(form.slice(0, form.indexOf('</form>'))), NET_MEDICAL_DEFAULTS);
+  assert.deepEqual(formDefaults(calculatorForm(incomeTaxHtml, 'net-medical-expenses')), NET_MEDICAL_DEFAULTS);
   assert.match(incomeTaxHtml, new RegExp(`net-medical-expenses-tax-offset on ${netMedicalFixture.cases.length.toLocaleString('en-AU')} cases`));
 });
 
 const conversionPage = (fields = {}) => {
-  const start = incomeTaxHtml.indexOf('<form method="dialog" class="calculator-split" data-calculator="foreign-income-conversion">');
-  const form = { ...formDefaults(incomeTaxHtml.slice(start, incomeTaxHtml.indexOf('</form>', start))), ...fields };
+  const form = { ...formDefaults(calculatorForm(incomeTaxHtml, 'foreign-income-conversion')), ...fields };
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   return individualResult('foreign-income-conversion', (name) => {
     assert.ok(Object.hasOwn(form, name), `the foreign income conversion form has no ${name}`);
@@ -1708,10 +1736,7 @@ foreignIncomeFormTests(incomeTaxPage, conversionPage);
 partYearFormTests(incomeTaxPage, incomeTaxHtml);
 
 const minorsPage = (fields = {}) => {
-  const start = incomeTaxHtml.indexOf('<form method="dialog" class="calculator-split" data-calculator="minors-income">');
-  const html = incomeTaxHtml.slice(start, incomeTaxHtml.indexOf('</form>', start));
-  const selects = [...html.matchAll(/<select name="([^"]+)"[\s\S]*?<option value="([^"]+)" selected>/g)].map(([, name, value]) => [name, value]);
-  const form = { ...formDefaults(html), ...Object.fromEntries(selects), ...fields };
+  const form = { ...formDefaults(calculatorForm(incomeTaxHtml, 'minors-income')), ...fields };
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   return individualResult('minors-income', (name) => {
     assert.ok(Object.hasOwn(form, name), `the minors’ income form has no ${name}`);
@@ -1722,10 +1747,7 @@ minorsFormTests(minorsPage);
 
 const soleTraderHtml = readFileSync(new URL('../_includes/calculators/sole-trader.html', import.meta.url), 'utf8');
 const nonCommercialPage = (fields = {}) => {
-  const start = soleTraderHtml.indexOf('<form method="dialog" class="calculator-split" data-calculator="non-commercial-losses">');
-  const html = soleTraderHtml.slice(start, soleTraderHtml.indexOf('</form>', start));
-  const selects = [...html.matchAll(/<select name="([^"]+)"[\s\S]*?<option value="([^"]+)" selected>/g)].map(([, name, value]) => [name, value]);
-  const form = { ...formDefaults(html), ...Object.fromEntries(selects), ...fields };
+  const form = { ...formDefaults(calculatorForm(soleTraderHtml, 'non-commercial-losses')), ...fields };
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   return individualResult('non-commercial-losses', (name) => {
     assert.ok(Object.hasOwn(form, name), `the non-commercial losses form has no ${name}`);
@@ -1733,6 +1755,21 @@ const nonCommercialPage = (fields = {}) => {
   }, aud);
 };
 nonCommercialFormTests(nonCommercialPage);
+
+test('the page registry loads every result on the income tax and sole trader pages', async () => {
+  for (const html of [incomeTaxHtml, soleTraderHtml]) {
+    const kinds = Array.from(html.matchAll(/data-calculator="([^"]+)"/g), match => match[1]);
+    assert.ok(kinds.length > 1);
+    const loaded = await loadIndividualCalculators(kinds);
+    for (const kind of kinds) {
+      const fields = formDefaults(calculatorForm(html, kind));
+      const value = name => fields[name] ?? '';
+      const expected = individualResult(kind, value, String);
+      assert.ok(expected, kind);
+      assert.deepEqual(loaded.individualResult(kind, value, String), expected, kind);
+    }
+  }
+});
 
 test('the sole trader page states the non-commercial losses differential count', () => {
   assert.match(soleTraderHtml, new RegExp(`non-commercial-losses on ${nonCommercialFixture.cases.length.toLocaleString('en-AU')} cases`));

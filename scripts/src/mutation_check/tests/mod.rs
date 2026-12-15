@@ -196,6 +196,24 @@ fn tap_tracker_reads_an_unterminated_last_line_and_nested_failures() {
 }
 
 #[test]
+fn a_stalled_mutation_times_out_instead_of_counting_as_caught() {
+    let temp = tempfile::tempdir().unwrap();
+    write(
+        &temp.path().join(CALC_TEST),
+        "setTimeout(() => {}, 30000);\n",
+    );
+    let error = Node
+        .verdict_with_timeout(
+            temp.path(),
+            CALC_TEST,
+            &fast(false),
+            Duration::from_millis(50),
+        )
+        .unwrap_err();
+    assert!(error.contains("did not finish"), "{error}");
+}
+
+#[test]
 fn verdict_and_check_mutation_handle_caught_survived_invalid_controls_fail_fast_and_fallback() {
     let (_dir, template, worker) = node_fixture();
     let killers = Killers::default();

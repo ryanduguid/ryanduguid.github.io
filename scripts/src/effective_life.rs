@@ -23,6 +23,24 @@ pub use reader::parse;
 pub use render::render;
 
 pub const DATA_REL: &str = "tools/depreciation-rates/effective-life.json";
+
+pub(crate) fn validate_source_url(text: &str) -> Result<()> {
+    if text.contains(['\\', '\n', '\r', '\t'])
+        || !url::Url::parse(text).is_ok_and(|url| {
+            url.scheme() == "https"
+                && matches!(
+                    url.host_str(),
+                    Some("www.legislation.gov.au" | "legislation.gov.au")
+                )
+                && url.username().is_empty()
+                && url.password().is_none()
+                && url.port().is_none()
+        })
+    {
+        return Err("expected an HTTPS source URL on the Federal Register of Legislation".into());
+    }
+    Ok(())
+}
 /// One level of indent in the asset column: the width of the spacer the source puts
 /// before a nested description, in points.
 const INDENT_PT: f64 = 14.175;

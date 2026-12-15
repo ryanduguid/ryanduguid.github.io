@@ -5,7 +5,7 @@
 //! that list them.
 use super::asset::DESCRIPTION_MAX;
 use super::figures::{count, date, diminishing_value, prime_cost, years};
-use super::head::{Meta, close, crumbs, cut, esc, open};
+use super::head::{Meta, TITLE_MAX, close, crumbs, cut, esc, fit, open};
 use super::load::{Entry, Group, Source, Table};
 use super::site::{Site, group_name, index_name, index_url};
 use super::{BASE_URL, Trail, is_cross_reference, json_ld, notes};
@@ -203,6 +203,10 @@ pub fn candidates(group: &Group) -> [Vec<String>; 3] {
             "{name} (ANZSIC {codes}): effective lives and depreciation rates"
         ));
     }
+    let tail = ": effective lives";
+    let short = fit(&name, TITLE_MAX - tail.len());
+    titles.push(format!("{short}{tail}"));
+    titles.retain(|title| title.chars().count() <= TITLE_MAX);
     let rest = ": every row with its effective life, prime cost and diminishing value rates and the date it was last updated.";
     let room = DESCRIPTION_MAX - rest.chars().count();
     let place = notes::table_place(group);

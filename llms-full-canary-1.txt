@@ -22,6 +22,8 @@ Published 11 December 2026. Last reviewed 11 December 2026.
 
 Ryan Duguid’s last signed ATO correspondence transparency canary status is alive as at 11 December 2026, with a 90-day renewal window ending on 11 March 2027 (end of day AEDT).
 
+After the expiry time, the current status is unknown unless a newer signed statement is available.
+
 Last signed status: alive as at 11 December 2026. ASCII art generated with ApollinaireASCII.
 
 Last signed status | Alive
@@ -41,7 +43,7 @@ Scope exclusions apply to routine personal tax administration unrelated to those
 
 Coverage does not extend to communications received by third parties (including GitHub, Cloudflare, AI service providers or employers), matters outside my knowledge, or activities undertaken independently by users of the published tools.
 
-Voluntary transparency notice: this canary is a voluntary, manually maintained personal publishing initiative by Ryan Duguid, independent of his employer and CA ANZ. It is not a real-time monitoring service, a conventional warrant canary, legal advice, tax agent services or a guarantee of confidentiality. An expired, missing, withdrawn or unverifiable statement does not independently establish that any particular event has occurred. Nothing in this policy limits or overrides applicable legal obligations.
+Ryan Duguid maintains this voluntary transparency notice manually. It is not a real-time monitoring service, a conventional warrant canary, legal advice, tax agent services or a guarantee of confidentiality. An expired, missing, withdrawn or unverifiable statement does not independently establish that any particular event has occurred. Nothing in this policy limits or overrides applicable legal obligations.
 
 ## Verify the signature
 

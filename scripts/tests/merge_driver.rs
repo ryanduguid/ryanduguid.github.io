@@ -258,6 +258,25 @@ fn one_unresolvable_hunk_leaves_the_whole_file_to_git() {
 }
 
 #[test]
+fn merge_inputs_named_like_options_are_files() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path();
+    std::fs::write(path.join("base"), "old\n").unwrap();
+    std::fs::write(path.join("--ours"), "old\n").unwrap();
+    std::fs::write(path.join("incoming"), "new\n").unwrap();
+    let status = Command::new(env!("CARGO_BIN_EXE_site-tools"))
+        .current_dir(path)
+        .args(["merge_driver", "base", "--ours", "incoming"])
+        .status()
+        .unwrap();
+    assert!(status.success());
+    assert_eq!(
+        std::fs::read_to_string(path.join("--ours")).unwrap(),
+        "new\n"
+    );
+}
+
+#[test]
 fn command_merges_in_place_or_leaves_the_file_to_git() {
     let dir = tempfile::tempdir().unwrap();
     let write = |name: &str, text: &str| {

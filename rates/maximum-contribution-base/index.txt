@@ -18,7 +18,7 @@ Sources & method
 
 Last checked on 13 November 2026 against the ATO’s super guarantee rates and thresholds page (Tables 23 and 24, last updated 17 April 2026), with the Superannuation Guarantee (Administration) Act 1992 as amended by the Treasury Laws Amendment (Payday Superannuation) Act 2025.
 
-Interactive chart loads from the published table below.
+The interactive chart needs JavaScript. The published table below gives all values.
 
 Quarterly maximum super contribution base from 2021-22 to 2025-26; 2026-27 moved to an annual $270,830 cap.
 

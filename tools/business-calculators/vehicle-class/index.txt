@@ -44,9 +44,9 @@ As at 17 November 2026, a 5-seat passenger car with a load capacity of 865 kg, c
 
 ## Boundary cases
 
-Last verified 2026-11-17 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Vehicle classifier
 
@@ -85,6 +85,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
 - Luxury car tax calculator: https://duguid.com.au/tools/business-calculators/luxury-car-tax/

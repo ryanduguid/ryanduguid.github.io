@@ -19,7 +19,7 @@ describe("calculatorSeries", () => {
       calculator: "cash",
       extra: {
         buffer: 0,
-        dates: [],
+        dates: [{ start: "2026-10-01", end: "2026-10-07" }],
         rows: [{ week: 1, opening: 200, receipts: 0, payments: 0, closing: 200 }],
       },
     });
@@ -59,6 +59,7 @@ describe("calculatorSeries", () => {
         },
       })?.points.map((p) => [p.label, p.closing])
     ).toEqual([
+      ["Opening", 1000],
       ["#1", 510],
       ["Balloon", 0],
     ]);
@@ -104,18 +105,14 @@ describe("calculatorSeries", () => {
     expect(buildCalculatorChartModel({ calculator: "unknown" })).toBeNull();
   });
 
-  it("plots short and unreadable table rows at nil on fallback dates and labels", () => {
-    expect(
-      buildCalculatorChartModel({
-        calculator: "div7a-schedule",
-        result: { table: [[], ["Later", "", "", "", "", "n/a", "", "n/a"]] },
-      })?.points
-    ).toMatchObject([
-      { date: new Date(Date.UTC(2027, 5, 30)), label: "Yr 1", closing: 0, interest: 0 },
-      { date: new Date(Date.UTC(2028, 5, 30)), label: "Later", closing: 0, interest: 0 },
-    ]);
-    expect(
-      buildCalculatorChartModel({ calculator: "tofa-accruals", result: { tables: { intervals: [[]] } } })?.points[0]
-    ).toMatchObject({ date: new Date(Date.UTC(2026, 6, 1)), closing: 0, accrual: 0 });
+  it("rejects malformed event data instead of plotting invented amounts or dates", () => {
+    expect(buildCalculatorChartModel({ calculator: "cash", extra: { rows: [{ week: 1, closing: 5 }] } })).toBeNull();
+    expect(buildCalculatorChartModel({ calculator: "cash", extra: { rows: [null], dates: [], buffer: 0 } })).toBeNull();
+    expect(buildCalculatorChartModel({ calculator: "super-projection", extra: [null] })).toBeNull();
+    expect(buildCalculatorChartModel({ calculator: "super-projection", extra: [{ age: 30, balance: Infinity, present: 0 }] })).toBeNull();
+    expect(buildCalculatorChartModel({ calculator: "div7a-schedule", result: { table: [[]] } })).toBeNull();
+    expect(buildCalculatorChartModel({ calculator: "loan", result: { tables: { schedule: [["1", "", "$50"]] } } })).toBeNull();
+    expect(buildCalculatorChartModel({ calculator: "tofa-accruals", result: { tables: { intervals: [["1", "invalid"]] } } })).toBeNull();
+    expect(buildCalculatorChartModel({ calculator: "payday-cashflow", extra: { paydays: [{ due: "2026-02-30" }] } })).toBeNull();
   });
 });

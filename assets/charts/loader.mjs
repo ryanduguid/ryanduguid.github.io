@@ -100,6 +100,10 @@ export function initBklitLoader(options = {}) {
         return result;
       })
       .catch(() => {
+        for (const target of targets) {
+          const status = target.querySelector?.('[data-chart-ssr]');
+          if (status) status.textContent = 'The chart could not load. The figures remain available on this page.';
+        }
         // A failed import retries on a deliberate gesture, never on every hover.
         doc.removeEventListener('pointerover', onInteract, true);
         return { mounted: 0 };

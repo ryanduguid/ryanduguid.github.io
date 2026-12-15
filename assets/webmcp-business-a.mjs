@@ -412,19 +412,19 @@ export function gstMarginSchemeTool(kit, gstMarginScheme) {
  */
 export function businessCohortATools(kit, calculate) {
   return {
-    'asic-fees': asicFeesTool(kit, calculate.asicFee, calculate.ASIC_FEES),
-    'ato-penalties-interest': atoPenaltiesInterestTool(kit, calculate.atoPenaltiesInterest, calculate.ATO_PENALTY_YEARS),
-    'business-use': businessUseTool(kit, calculate.businessUse),
-    'fixed-fee': fixedFeeTool(kit, calculate.fixedFee),
-    'franking-account': frankingAccountTool(kit, calculate.frankingAccount, calculate.FRANKING_EVENTS),
-    'gic-payment-plan': gicPaymentPlanTool(kit, calculate.gicPaymentPlan),
-    'gst-margin-scheme': gstMarginSchemeTool(kit, calculate.gstMarginScheme),
-    hourly: hourlyTool(kit, calculate.hourlyRate),
-    'luxury-car-tax': luxuryCarTaxTool(kit, calculate.luxuryCarTax, calculate.LCT_YEARS, calculate.LCT_THRESHOLDS),
-    margin: marginTool(kit, calculate.margin),
-    'objection-deadline': objectionDeadlineTool(kit, calculate.objectionDeadline),
-    variance: varianceTool(kit, calculate.variance),
-    'vehicle-class': vehicleClassTool(kit, calculate.vehicleClass),
-    'wine-equalisation-tax': wineEqualisationTaxTool(kit, calculate.wineEqualisationTax, calculate.WET_YEARS),
+    get 'asic-fees'() { return asicFeesTool(kit, calculate.asicFee, calculate.ASIC_FEES); },
+    get 'ato-penalties-interest'() { return atoPenaltiesInterestTool(kit, calculate.atoPenaltiesInterest, calculate.ATO_PENALTY_YEARS); },
+    get 'business-use'() { return businessUseTool(kit, calculate.businessUse); },
+    get 'fixed-fee'() { return fixedFeeTool(kit, calculate.fixedFee); },
+    get 'franking-account'() { return frankingAccountTool(kit, calculate.frankingAccount, calculate.FRANKING_EVENTS); },
+    get 'gic-payment-plan'() { return gicPaymentPlanTool(kit, calculate.gicPaymentPlan); },
+    get 'gst-margin-scheme'() { return gstMarginSchemeTool(kit, calculate.gstMarginScheme); },
+    get hourly() { return hourlyTool(kit, calculate.hourlyRate); },
+    get 'luxury-car-tax'() { return luxuryCarTaxTool(kit, calculate.luxuryCarTax, calculate.LCT_YEARS, calculate.LCT_THRESHOLDS); },
+    get margin() { return marginTool(kit, calculate.margin); },
+    get 'objection-deadline'() { return objectionDeadlineTool(kit, calculate.objectionDeadline); },
+    get variance() { return varianceTool(kit, calculate.variance); },
+    get 'vehicle-class'() { return vehicleClassTool(kit, calculate.vehicleClass); },
+    get 'wine-equalisation-tax'() { return wineEqualisationTaxTool(kit, calculate.wineEqualisationTax, calculate.WET_YEARS); },
   };
 }

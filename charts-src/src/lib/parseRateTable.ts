@@ -32,20 +32,20 @@ const QUARTER_START_MONTH: Readonly<Record<string, number>> = {
 
 export function parseNumericCell(raw: string): number | null {
   const trimmed = raw.trim();
-  if (!trimmed || /^nil$/i.test(trimmed)) {
-    return 0;
-  }
-  const parenNeg = /^\(.*\)$/.test(trimmed);
-  const cleaned = trimmed.replace(/\u2212/g, "-").replace(/[$,%\s,]/g, "").replace(/[()]/g, "");
-  const match = cleaned.match(/-?\d+(?:\.\d+)?/);
-  if (!match) {
-    return null;
-  }
-  const value = Number(match[0]);
-  return Number.isFinite(value) ? (parenNeg ? -value : value) : null;
+  if (/^nil$/i.test(trimmed)) return 0;
+  const negative = trimmed.startsWith("(") && trimmed.endsWith(")");
+  const text = (negative ? trimmed.slice(1, -1) : trimmed).replace(/[−–]/g, "-");
+  const match = /^(-)?\$?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(?:%|c(?:\/km)?)?$/i.exec(text);
+  if (!match || (negative && match[1])) return null;
+  const value = Number((match[2] + (match[3] ?? "")).replaceAll(",", ""));
+  return Number.isFinite(value) ? (negative || match[1] ? -value : value) : null;
 }
 
-export function parsePeriodDate(raw: string, fallbackIndex: number): { date: Date; shortLabel: string } {
+const months = new Map(Object.entries(QUARTER_START_MONTH).flatMap(([name, month]) =>
+  [[name, month], [name.slice(0, 3), month]] as const));
+months.set("sept", 8);
+
+export function parsePeriodDate(raw: string): { date: Date; shortLabel: string } | null {
   const clean = raw.replace(/\s+/g, " ").trim();
 
   // "2026-27"
@@ -61,9 +61,11 @@ export function parsePeriodDate(raw: string, fallbackIndex: number): { date: Dat
   // "1 July 2025 onwards" / "1 July 2024 to 30 June 2025" / "1 July 2002 to 30 June 2013"
   const fullDateMatch = clean.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})(?:\s+to\s+\d{1,2}\s+[A-Za-z]+\s+(\d{4})|\s+(onwards))?/i);
   if (fullDateMatch) {
-    const month = QUARTER_START_MONTH[fullDateMatch[2].toLowerCase()] ?? 6;
+    const month = months.get(fullDateMatch[2]!.toLowerCase());
+    if (month === undefined) return null;
     const year = Number(fullDateMatch[3]);
     const day = Number(fullDateMatch[1]);
+    if (new Date(Date.UTC(year, month, day)).getUTCDate() !== day) return null;
     let shortLabel: string;
     if (fullDateMatch[5]) {
       shortLabel = `${year}+`;
@@ -82,18 +84,16 @@ export function parsePeriodDate(raw: string, fallbackIndex: number): { date: Dat
   // "October to December 2026"
   const quarterMatch = clean.match(/^([A-Za-z]+)\s+to\s+([A-Za-z]+)\s+(\d{4})$/);
   if (quarterMatch) {
-    const startMonth = QUARTER_START_MONTH[quarterMatch[1].toLowerCase()] ?? 0;
+    const startMonth = months.get(quarterMatch[1]!.toLowerCase());
+    if (startMonth === undefined || months.get(quarterMatch[2]!.toLowerCase()) !== startMonth + 2) return null;
     const year = Number(quarterMatch[3]);
     return {
       date: new Date(Date.UTC(year, startMonth, 1)),
-      shortLabel: `${quarterMatch[1].slice(0, 3)} to ${quarterMatch[2].slice(0, 3)} ${year}`,
+      shortLabel: `${quarterMatch[1]!.slice(0, 3)} to ${quarterMatch[2]!.slice(0, 3)} ${year}`,
     };
   }
 
-  return {
-    date: new Date(Date.UTC(2020 + fallbackIndex, 6, 1)),
-    shortLabel: clean,
-  };
+  return null;
 }
 
 function parseUnitNumber(text: string, unit: "%" | "c"): number | null {
@@ -140,13 +140,13 @@ function extractBracketRate(text: string): number | null {
 
 function parseBracketRowBounds(rawRange: string): { lower: number; upper: number | null } | null {
   const matches = [...rawRange.matchAll(/\$?([\d,]+(?:\.\d+)?)/g)].map((m) =>
-    Number(m[1].replace(/,/g, ""))
+    Number(m[1]!.replace(/,/g, ""))
   );
   if (matches.length === 0) {
     return null;
   }
-  const lower = matches[0];
-  const upper = matches.length >= 2 ? matches[1] : null;
+  const lower = matches[0]!;
+  const upper = matches[1] ?? null;
   return { lower, upper };
 }
 
@@ -206,14 +206,16 @@ export function parseRateTable(
   }
 
   const points: RateChartPoint[] = [];
-  rows.forEach((row, index) => {
+  rows.forEach((row) => {
     const periodCell = cellText(row.cells[labelCol]);
     const valueCell = row.cells[valueCol]?.textContent ?? "";
     const value = parseNumericCell(valueCell);
     if (value === null) {
       return;
     }
-    const { date, shortLabel } = parsePeriodDate(periodCell, index);
+    const period = parsePeriodDate(periodCell);
+    if (!period) return;
+    const { date, shortLabel } = period;
     points.push({
       date,
       label: shortLabel,

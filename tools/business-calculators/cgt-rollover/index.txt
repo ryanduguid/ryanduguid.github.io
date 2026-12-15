@@ -68,9 +68,9 @@ On 3 November 2025 in 2025-26, an individual transfers an ordinary asset acquire
 
 ## Boundary cases
 
-Last verified 2026-12-01 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: CGT roll-overs calculator
 
@@ -96,6 +96,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - small business CGT concessions checker: https://duguid.com.au/tools/business-calculators/cgt-concessions/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
 - Capital gains tax calculator: https://duguid.com.au/tools/business-calculators/cgt/
 - Companies and trusts questions: https://duguid.com.au/tools/accounting-questions/company-compliance/

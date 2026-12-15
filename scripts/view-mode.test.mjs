@@ -120,6 +120,7 @@ class FakeElement {
         return this.tag === 'p' && this.parent?.classList.has('site-footer__inner') && !this.classList.has('site-footer__motto');
       }
       if (part === '[data-theme-value]') return Boolean(this.dataset.themeValue);
+      if (part === 'input[value="human"]') return this.tag === 'input' && this.value === 'human';
       if (part.startsWith('#')) return this.id === part.slice(1);
       if (part.startsWith('.')) return this.classList.has(part.slice(1));
       return this.tag === part;
@@ -231,7 +232,9 @@ function makeHarness({ canonical = 'https://duguid.com.au/evidence/', storage = 
   const machineView = new FakeElement('section', doc, { id: 'machine-view' });
   const machineText = new FakeElement('pre', doc, { class: 'machine-view__text' });
   const machineError = new FakeElement('p', doc, { class: 'machine-view__error' });
-  machineView.append(machineText, machineError);
+  const machineStatus = new FakeElement('p', doc, { class: 'machine-view__status' });
+  const returnButton = new FakeElement('button', doc, { class: 'machine-view__return' });
+  machineView.append(returnButton, machineStatus, machineText, machineError);
 
   doc.documentElement.append(skip, header, main, footer, machineView);
 
@@ -334,6 +337,8 @@ function makeHarness({ canonical = 'https://duguid.com.au/evidence/', storage = 
     machineView,
     machineText,
     machineError,
+    machineStatus,
+    returnButton,
     store,
     scrollCalls,
     ioInstances,
@@ -411,6 +416,7 @@ test('initViewMode coordinates persistent header, button theme toggle, mobile na
   assert.equal(h.doc.documentElement.dataset.theme, 'dark');
 
   h.doc.dispatch('DOMContentLoaded');
+  h.flushRaf();
   assert.equal(h.tocLink1.getAttribute('aria-current'), 'location');
   assert.equal(h.tocLink2.getAttribute('aria-current'), null);
   assert.equal(h.ioInstances.length, 1);
@@ -433,27 +439,32 @@ test('initViewMode coordinates persistent header, button theme toggle, mobile na
 
   // Switch Human -> Machine whilst scrolled: header stays unhidden and non-inert!
   h.win.scrollY = 460;
+  h.machineRadio.focus();
   h.viewMode.dispatch('change', { target: h.machineRadio });
+  assert.equal(h.machineText.getAttribute('aria-busy'), 'true');
+  assert.equal(h.machineStatus.textContent, 'Loading page text…');
   await Promise.resolve();
   await Promise.resolve();
   assert.equal(h.header.hidden, false);
   assert.equal(h.header.inert, false);
   assert.equal(h.main.hidden, true);
   assert.equal(h.main.inert, true);
-  assert.equal(h.nav.hidden, true);
-  assert.equal(h.nav.inert, true);
+  assert.equal(h.nav.hidden, false);
+  assert.equal(h.nav.inert, false);
   assert.equal(h.navToggle.getAttribute('aria-expanded'), 'false');
-  assert.equal(h.navToggle.hidden, true);
-  assert.equal(h.navToggle.inert, true);
+  assert.equal(h.navToggle.hidden, false);
+  assert.equal(h.navToggle.inert, false);
   assert.equal(h.themeMode.hidden, false);
   assert.equal(h.viewMode.inert, false);
   assert.equal(h.machineView.getAttribute('role'), 'main');
-  assert.equal(h.machineView.focused, true);
+  assert.equal(h.doc.activeElement, h.machineRadio);
+  assert.equal(h.machineStatus.textContent, 'Page text loaded.');
+  assert.equal(h.machineText.getAttribute('aria-busy'), null);
   assert.equal(h.machineText.textContent, '# Evidence\nLine two\n\nAdvice notice\n\nABN 59 834 031 764');
   assert.deepEqual(h.scrollCalls, [0]);
 
   // Repeated Machine enter skips duplicate fetch; switch back restores Human scrollY.
-  h.viewMode.dispatch('change', { target: h.humanRadio });
+  h.returnButton.dispatch('click');
   assert.equal(h.main.hidden, false);
   assert.equal(h.main.inert, false);
   assert.equal(h.machineView.getAttribute('role'), null);
@@ -498,13 +509,16 @@ test('initViewMode coordinates persistent header, button theme toggle, mobile na
 
   h.sec1.hidden = true;
   h.roCallbacks[1]();
+  h.flushRaf();
   assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
   h.sec2.hidden = true;
   h.roCallbacks[1]();
+  h.flushRaf();
   assert.equal(h.tocLink1.getAttribute('aria-current'), null);
   assert.equal(h.tocLink2.getAttribute('aria-current'), null);
   h.sec1.hidden = false;
   h.roCallbacks[1]();
+  h.flushRaf();
   assert.equal(h.tocLink1.getAttribute('aria-current'), 'location');
 
   h.win.dispatch('resize');
@@ -521,6 +535,7 @@ test('initViewMode handles 404 unindexed fallback, fetch failure retry, storage 
   errHarness.footer.remove();
   errHarness.navToggle.remove();
   errHarness.win.matchMedia = null;
+  errHarness.win.location.pathname = '//evidence/';
   initViewMode(errHarness.win, errHarness.doc);
   errHarness.viewMode.dispatch('change', { target: { value: 'machine' } });
   await Promise.resolve();
@@ -552,6 +567,8 @@ test('initViewMode handles 404 unindexed fallback, fetch failure retry, storage 
     await Promise.resolve();
     await Promise.resolve();
     assert.equal(failHarness.machineError.hidden, false);
+    assert.match(failHarness.machineStatus.textContent, /could not be loaded/);
+    assert.equal(failHarness.machineText.getAttribute('aria-busy'), null);
     assert.equal(failHarness.machineText.hidden, true);
     globalThis.fetch = async () => ({ ok: true, text: async () => 'Recovered text' });
     failHarness.viewMode.dispatch('change', { target: { value: 'machine' } });
@@ -592,9 +609,13 @@ test('initViewMode handles 404 unindexed fallback, fetch failure retry, storage 
     [neutralHarness.main, heading1, wrap1, heading2, wrap2],
   );
   assert.equal(neutralHarness.moInstances[0].observed[0].el, neutralHarness.main);
+  assert.ok(neutralHarness.moInstances[0].observed.every(({ options }) => !options.subtree && !options.childList));
+  neutralHarness.flushRaf();
   assert.equal(neutralHarness.tocLink2.getAttribute('aria-current'), 'location');
   heading2.rect = { top: 380, bottom: 420, height: 40 };
   neutralHarness.roInstances[0].cb();
+  assert.equal(neutralHarness.tocLink2.getAttribute('aria-current'), 'location');
+  neutralHarness.flushRaf();
   assert.equal(neutralHarness.main.getBoundingClientRect().height, 1200);
   assert.equal(neutralHarness.tocLink1.getAttribute('aria-current'), 'location');
   assert.equal(neutralHarness.tocLink2.getAttribute('aria-current'), null);

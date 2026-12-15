@@ -21,7 +21,7 @@ export function number(value, { min = 0, max = 1e9, places = 2, integer = false,
   if (!Number.isFinite(result) || result < min || result > max || (integer && !Number.isInteger(result))) {
     throw new Error(`Enter ${integer ? 'a whole number' : 'an amount'} between ${min} and ${max}.`);
   }
-  return result;
+  return result === 0 ? 0 : result;
 }
 
 /** Digits with an optional minus sign and decimal part, such as '-12.30', split into those parts;
@@ -41,7 +41,8 @@ export function decimalParts(text) {
  * a negative amount, more than 2 decimal places or more than $1e12 is input.amount_invalid.
  * @param {unknown} value */
 export function commandCents(value) {
-  const text = String(value).trim();
+  if (typeof value !== 'string') throw Object.assign(new Error('Enter an amount as a decimal string.'), { code: 'input.decimal_unreadable' });
+  const text = value.trim();
   const parts = decimalParts(text);
   if (!parts && !/^[+-]?(?:inf(?:inity)?|s?nan\d*)$/i.test(text)) {
     throw Object.assign(new Error(`${text} is not a number`), { code: 'input.decimal_unreadable' });
@@ -57,13 +58,21 @@ export function commandCents(value) {
 export const cents = (value, min = 0) => Math.round(number(value, { min, money: true }) * 100);
 // Non-negative ratios in cents round half up. BigInt keeps large products exact.
 /** @param {bigint} numerator @param {bigint} denominator */
-export const ratioCents = (numerator, denominator) => (2n * numerator + denominator) / (2n * denominator);
+export const ratioCents = (numerator, denominator) => {
+  if (typeof numerator !== 'bigint' || typeof denominator !== 'bigint' || numerator < 0n || denominator <= 0n) {
+    throw new RangeError('Use non-negative cents and a positive denominator.');
+  }
+  return (2n * numerator + denominator) / (2n * denominator);
+};
 /** @param {bigint} numerator @param {bigint} denominator */
 export const ratioMoney = (numerator, denominator) => Number(ratioCents(numerator, denominator)) / 100;
 // Percentages round half away from zero to 0.01, as Excel's ROUND does, from the
 // exact cents ratio rather than a float quotient. A zero result is never -0.
 /** @param {number} numerator cents @param {number} denominator cents, positive */
 export const ratioPercent = (numerator, denominator) => {
+  if (!Number.isSafeInteger(numerator) || !Number.isSafeInteger(denominator) || denominator <= 0) {
+    throw new RangeError('Use whole cents and a positive denominator.');
+  }
   const [top, bottom] = [BigInt(Math.abs(numerator)) * 10000n, BigInt(denominator)];
   const hundredths = Number((2n * top + bottom) / (2n * bottom));
   return (numerator < 0 && hundredths ? -hundredths : hundredths) / 100;

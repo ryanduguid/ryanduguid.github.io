@@ -25,9 +25,14 @@ test('/tools/ and /tools/business-calculators/ pass axe with spotlight and categ
     await page.goto(path);
     const results = await new AxeBuilder({ page }).analyze();
     expect(results.violations, path).toEqual([]);
+    if (path !== '/tools/') {
+      const targets = await page.locator('h2[id^="cat-"]').evaluateAll(nodes => nodes.map(node => '#' + node.id));
+      const links = await page.locator('.calc-category-bar a').evaluateAll(nodes => nodes.map(node => node.hash));
+      expect(links).toEqual(targets);
+      await expect(page.locator('.directory-options summary').first()).toHaveText(`Browse ${targets.length} categories`);
+    }
   }
   await page.goto('/tools/business-calculators/');
-  await expect(page.locator('.calc-category-bar a')).toHaveCount(12);
   await page.locator('#calc-search').fill('division 7a');
   await expect(page.locator('#calc-count')).toContainText('Showing');
 });
@@ -96,13 +101,13 @@ test('Back restores this directory search and the matching calculator links toge
   const matches = page.locator('.calculator-list > li:visible');
   const gst = page.locator('.calculator-list a[href="/tools/business-calculators/gst/"]');
   await field.fill('GST');
-  await expect(count).toHaveText('Showing 13 of 108 calculators.');
+  await expect(count).toHaveText('Showing 14 of 108 calculators.');
   await gst.click();
   await expect(page).toHaveURL(/\/business-calculators\/gst\/$/);
   await page.goBack();
   await expect(field).toHaveValue('GST');
-  await expect(count).toHaveText('Showing 13 of 108 calculators.');
-  await expect(matches).toHaveCount(13);
+  await expect(count).toHaveText('Showing 14 of 108 calculators.');
+  await expect(matches).toHaveCount(14);
   const last = matches.last().locator('a').first();
   await last.evaluate(link => link.scrollIntoView({ block: 'center', behavior: 'instant' }));
   const linkTop = () => last.evaluate(link => link.getBoundingClientRect().top);
@@ -125,11 +130,11 @@ test('Back restores this directory search and the matching calculator links toge
   await expect(page.locator('#cat-fbt')).toBeVisible();
   await page.goBack();
   await expect(field).toHaveValue('GST');
-  await expect(matches).toHaveCount(13);
+  await expect(matches).toHaveCount(14);
   await field.fill('no-matching-calculator-here');
   await expect(page.locator('.calc-category-bar')).toBeHidden();
   await field.clear();
-  await expect(page.locator('.calc-category-bar a:visible')).toHaveCount(12);
+  await expect(page.locator('.calc-category-bar a:visible')).toHaveCount(await page.locator('h2[id^="cat-"]').count());
   await expect(matches).toHaveCount(108);
   await gst.click();
   await expect(page).toHaveURL(/\/business-calculators\/gst\/$/);
@@ -194,6 +199,53 @@ test('TO-2: invalid JSON import is atomic and leaves existing calculator state u
   });
   await expect(form.locator('.calc-utility-status')).toContainText('Scenario loaded');
   await expect(form.locator('#gst-amount')).toHaveValue('440');
+  await expect(form.locator('output .result-rows')).toBeVisible();
+  await expect(form.locator('.calc-example-actions .field-note')).toBeHidden();
+});
+
+test('calculator examples can be cleared and restored, and previous figures are marked once', async ({ page }) => {
+  await page.goto('/tools/business-calculators/gst/');
+  const form = page.locator('form[data-calculator="gst"]');
+  await waitForCalculator(form);
+  const amount = form.locator('#gst-amount');
+  const marker = form.locator('.calc-example-actions .field-note');
+  await expect(marker).toBeVisible();
+  await form.getByRole('button', { name: 'Clear all inputs' }).click();
+  await expect(amount).toHaveValue('');
+  await expect(marker).toBeHidden();
+  await form.getByRole('button', { name: 'Reload the example' }).click();
+  await expect(amount).toHaveValue('110');
+  await expect(marker).toBeVisible();
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  const previous = await form.locator('output .result-rows').textContent();
+  await amount.fill('440');
+  await amount.fill('550');
+  await expect(marker).toBeHidden();
+  await expect(form.locator('output.is-stale .result-rows')).toHaveText(previous);
+  await expect(form.locator('output.is-stale > strong')).toHaveCount(1);
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output')).not.toHaveClass(/is-stale/);
+  await expect(form.locator('output .result-rows')).not.toHaveText(previous);
+});
+
+test('structured lines, entity selections and cleared optional amounts survive a link', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/tools/business-calculators/tofa-accruals/');
+  const form = page.locator('form[data-calculator="tofa-accruals"]');
+  await waitForCalculator(form);
+  const lines = '2021-07-01 | -10000.00\n2022-06-30 | 10500.00';
+  await form.locator('[name="benefits"]').fill(lines);
+  await form.locator('[name="entity"]').selectOption('individual');
+  await form.locator('[name="turnover"]').clear();
+  await form.getByRole('button', { name: 'Copy share link', exact: true }).click();
+  await expect(form.locator('.calc-utility-status')).toContainText('Share link copied');
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  const recipient = await context.newPage();
+  await recipient.goto(link);
+  await expect(recipient.locator('[name="benefits"]')).toHaveValue(lines);
+  await expect(recipient.locator('[name="entity"]')).toHaveValue('individual');
+  await expect(recipient.locator('[name="turnover"]')).toHaveValue('');
+  await recipient.close();
 });
 
 test('TO-3: global income-year switcher persists across multi-year calculators, syncs tabs and skips single-year/embed', async ({ page, context }) => {
@@ -346,4 +398,8 @@ test('TO-3: throwing localStorage getter does not interrupt year switching or ca
   await expect(form.locator('input[name="year"][value="2025-26"]')).toBeChecked();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-inputs')).toContainText('2025-26');
+  const nextYear = form.locator('.calc-year-switcher').getByRole('button', { name: '2026-27', exact: true });
+  await nextYear.click();
+  await expect(nextYear).toBeFocused();
+  await expect(form.locator('output .result-inputs')).toContainText('2026-27');
 });

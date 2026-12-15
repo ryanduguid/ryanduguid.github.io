@@ -7,6 +7,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { checkExpiry } from '../assets/canary-expiry.mjs';
 
 const sourceRoot = resolve(import.meta.dirname, '..');
 const root = resolve(process.env.SITE_ROOT || process.cwd());
@@ -27,8 +28,9 @@ function fileExists(filePath) {
 }
 
 function findGpg() {
+  // Git Bash's bare gpg may be the MSYS build. Keep its path for gpgPath.
   const candidates = process.platform === 'win32'
-    ? ['gpg', 'C:\\Program Files\\Git\\usr\\bin\\gpg.exe']
+    ? ['C:\\Program Files\\Git\\usr\\bin\\gpg.exe', 'gpg']
     : ['gpg'];
   for (const bin of candidates) {
     const res = spawnSync(bin, ['--version'], { encoding: 'utf8' });
@@ -88,6 +90,34 @@ function parseCanaryYaml(yamlText) {
 function readCanaryYaml() {
   return parseCanaryYaml(readUtf8(join(sourceRoot, '_data', 'canary.yml')));
 }
+
+test('expiry changes the interpretation at the UTC boundary and fails closed on bad metadata', () => {
+  const notice = { dataset: { expires: '2026-12-01T00:00:00Z' }, textContent: 'Check the date' };
+  const end = Date.parse(notice.dataset.expires);
+  assert.equal(checkExpiry(notice, end - 1), 1);
+  assert.equal(notice.textContent, 'Check the date');
+  assert.equal(checkExpiry(notice, end), 0);
+  assert.match(notice.textContent, /Current status unknown/);
+  notice.dataset.expires = 'invalid';
+  assert.equal(checkExpiry(notice, end - 1), 0);
+});
+
+test('scheduled review of public expiry dates', { skip: process.env.CHECK_PUBLIC_EXPIRY !== '1' }, () => {
+  const meta = readCanaryYaml();
+  const page = readUtf8(join(sourceRoot, 'works-with', 'claude', 'index.html'));
+  const sunset = /serve-until=(\d{4}-\d{2}-\d{2})/.exec(page);
+  assert.ok(sunset, 'Missing connector cut-off');
+  const deadlines = [['Hosted connector', Date.parse(sunset[1] + 'T00:00:00Z')]];
+  const security = readUtf8(join(sourceRoot, '.well-known', 'security.txt'));
+  const expires = /^Expires:\s*(\S+)/m.exec(security);
+  assert.ok(expires, 'Missing security contact expiry');
+  deadlines.push(['Security contact', Date.parse(expires[1])]);
+  if (meta.get('status') === 'alive') deadlines.push(['Signed canary', Date.parse(meta.get('expires'))]);
+  for (const [name, end] of deadlines) {
+    assert.ok(Number.isFinite(end) && end > Date.now(), `${name} needs manual review. Check the published date.`);
+    if (end - Date.now() < 14 * 86400000) console.warn(`::warning::${name} expires within 14 days. Review manually.`);
+  }
+});
 
 function hasFieldLine(body, line) {
   return body.split(/\r?\n/).includes(line);
@@ -196,6 +226,8 @@ function assertRenderedCanaryPage(renderedPage, meta) {
     const stmtIso = meta.get('statement_date');
     const stmtLong = meta.get('statement_date_long');
     assert.ok(renderedPage.includes('canary-status--alive'), 'alive page must display alive status badge');
+    assert.ok(renderedPage.includes(`data-expires="${meta.get('expires')}"`), 'expiry notice must use signed deadline');
+    assert.ok(renderedPage.includes('/assets/canary-expiry.mjs'), 'alive page must check the expiry');
     assert.match(renderedPage, /Last signed status<\/th><td>Alive<\/td>/, 'alive page table must display Alive status');
     assert.ok(renderedPage.includes(meta.get('expires')), 'alive page must display exact Expires UTC timestamp');
     assert.ok(renderedPage.includes(meta.get('expires_long')), 'alive page must display formatted Expires date');
@@ -219,6 +251,7 @@ function assertRenderedCanaryPage(renderedPage, meta) {
     const trigIso = meta.get('triggered_date');
     const trigLong = meta.get('triggered_date_long');
     assert.ok(renderedPage.includes('canary-status--triggered'), 'triggered page must display triggered badge');
+    assert.ok(!renderedPage.includes('/assets/canary-expiry.mjs'), 'withdrawal must not be marked stale');
     assert.ok(renderedPage.includes('Triggered (withdrawn)'), 'triggered page table must display Triggered status');
     assert.ok(
       statementTimePairs.includes(`${trigIso}=${trigLong}`),
@@ -354,6 +387,7 @@ test('OpenPGP cleartext signature verifies with SHA-512 in an isolated keyring a
     if (process.env.CI === 'true') {
       assert.fail('gpg binary must be installed in CI to verify canary.txt');
     }
+    process.emitWarning('Install gpg to verify the canary signature locally');
     t.skip('gpg binary not installed locally');
     return;
   }
@@ -472,7 +506,7 @@ test('alive and triggered state paths render independently and reject contradict
 
     // Contradictory page (alive art + triggered badge, or altered attestation dates in #statement) must fail.
     const wrongBadge = renderedAlive.replace('canary-status--alive', 'canary-status--triggered');
-    assert.throws(() => assertRenderedCanaryPage(wrongBadge, aliveMeta));
+    assert.throws(() => assertRenderedCanaryPage(wrongBadge, aliveMeta), /alive page must display alive status badge/);
     const wrongStatementDates = renderedAlive.replace(
       /<section id="statement">([\s\S]*?)<\/section>/,
       (sec) => sec
@@ -501,6 +535,6 @@ test('alive and triggered state paths render independently and reject contradict
     const contradictory = meta.get('status') === 'alive'
       ? pageText.replaceAll(meta.get('coverage_start_long'), '1 January 1999')
       : pageText.replaceAll(WITHDRAWAL_PHRASE, POSITIVE_ATTESTATION_PHRASE);
-    assert.throws(() => assertRenderedCanaryPage(contradictory, meta));
+    assert.throws(() => assertRenderedCanaryPage(contradictory, meta), /Coverage-Start|coverage start|withdrawal|positive attestation/i);
   }
 });

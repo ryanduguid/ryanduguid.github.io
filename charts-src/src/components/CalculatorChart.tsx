@@ -26,23 +26,19 @@ interface FormWithCachedChart extends HTMLFormElement {
 }
 
 function useCalculatorChartState(figureEl: HTMLElement, calculator: string) {
+  const findForm = () => Array.from(figureEl.ownerDocument.querySelectorAll<FormWithCachedChart>("form[data-calculator]"))
+    .find(form => form.dataset.calculator === calculator);
   const [detail, setDetail] = useState(() => {
-    const form = figureEl.ownerDocument.querySelector<FormWithCachedChart>(
-      `form[data-calculator="${calculator}"]`
-    );
+    const form = findForm();
     return form?.__duguidLastChartDetail ?? null;
   });
   const [stale, setStale] = useState(() => {
-    const form = figureEl.ownerDocument.querySelector<FormWithCachedChart>(
-      `form[data-calculator="${calculator}"]`
-    );
+    const form = findForm();
     return Boolean(form?.__duguidChartDirty);
   });
 
   useEffect(() => {
-    const form = figureEl.ownerDocument.querySelector<FormWithCachedChart>(
-      `form[data-calculator="${calculator}"]`
-    );
+    const form = findForm();
     if (!form) {
       return undefined;
     }
@@ -59,6 +55,10 @@ function useCalculatorChartState(figureEl: HTMLElement, calculator: string) {
         setStale(false);
       }
     };
+    const onInvalid = () => {
+      setDetail(null);
+      setStale(false);
+    };
     const onDirty = () => {
       setStale(true);
     };
@@ -66,10 +66,12 @@ function useCalculatorChartState(figureEl: HTMLElement, calculator: string) {
     form.addEventListener("duguid:calculator-preview", onPreviewOrResult);
     form.addEventListener("duguid:calculator-result", onPreviewOrResult);
     form.addEventListener("duguid:calculator-dirty", onDirty);
+    form.addEventListener("duguid:calculator-invalid", onInvalid);
     return () => {
       form.removeEventListener("duguid:calculator-preview", onPreviewOrResult);
       form.removeEventListener("duguid:calculator-result", onPreviewOrResult);
       form.removeEventListener("duguid:calculator-dirty", onDirty);
+      form.removeEventListener("duguid:calculator-invalid", onInvalid);
     };
   }, [calculator, figureEl]);
 
@@ -89,7 +91,7 @@ function CalculatorChartCanvas({
     model.series.map((s) => ({
       color: s.color,
       label: s.label,
-      value: formatAudPrecise(Number(point[s.key] ?? 0)),
+      value: formatAudPrecise(Number(point[s.key])),
     }));
   const shared = (
     <>
@@ -174,6 +176,16 @@ export function CalculatorChart({
         <div className="bklit-chart-host bklit-chart-host--compact" role="img" aria-label={model.title}>
           <CalculatorChartCanvas model={model} animationDuration={animationDuration} />
         </div>
+        <details>
+          <summary>Chart values</summary>
+          <ol>
+            {model.points.map((point, i) => (
+              <li key={i}>
+                {point.label} {model.series.map(s => `${s.label} ${formatAudPrecise(Number(point[s.key]))}`).join(", ")}
+              </li>
+            ))}
+          </ol>
+        </details>
       </div>
     </MotionConfig>
   );

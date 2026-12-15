@@ -1,8 +1,8 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// business-calculators.mjs re-exports this module, so GIC_QUARTERS is read inside functions only.
-import { GIC_QUARTERS } from './business-calculators.mjs';
+// business-core.mjs re-exports this module, so GIC_QUARTERS is read inside functions only.
+import { GIC_QUARTERS } from './business-core.mjs';
 
 // ATO interest and penalties, each before any remission: the `ato-interest-penalties` command of
 // ryanduguid/australian-accounting ported line for line (its inputs, exact arithmetic, rounding and

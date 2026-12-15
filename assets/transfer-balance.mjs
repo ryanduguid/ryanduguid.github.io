@@ -1,8 +1,8 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// GIC_QUARTERS is read inside functions only: business-calculators.mjs is a large module.
-import { GIC_PUBLISHED_THROUGH as GIC_TABLE_END, GIC_QUARTERS } from './business-calculators.mjs';
+// GIC_QUARTERS is read inside functions only: business-core.mjs is a large module.
+import { GIC_PUBLISHED_THROUGH as GIC_TABLE_END, GIC_QUARTERS } from './business-core.mjs';
 
 // One person's transfer balance account from its credit and debit events to a day, as the
 // `transfer-balance` command of ryanduguid/australian-accounting works it, from the same input, with

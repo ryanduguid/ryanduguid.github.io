@@ -41,7 +41,9 @@ pub fn social_metadata_for_page(rel: &str) -> (Option<String>, Option<String>) {
         "calculators"
     } else if rel.starts_with("tools/individual-tax/") {
         "individual-tax"
-    } else if rel == "tools/depreciation-rates/index.html" {
+    } else if rel == "tools/depreciation-rates/index.html"
+        || crate::effective_life_pages::is_page(rel)
+    {
         "depreciation"
     } else if rel.starts_with("tools/accounting-questions/") {
         "questions"
@@ -54,12 +56,7 @@ pub fn social_metadata_for_page(rel: &str) -> (Option<String>, Option<String>) {
     } else {
         return (None, None);
     };
-    // Published effective life records retain the card in their generated document head.
-    let image = if crate::effective_life_pages::is_page(rel) {
-        crate::effective_life_pages::SOCIAL_CARD.to_owned()
-    } else {
-        format!("{SITE}/assets/{}", social_card(context, "output"))
-    };
+    let image = format!("{SITE}/assets/{}", social_card(context, "output"));
     (Some(image), Some(social_card(context, "alt").to_owned()))
 }
 

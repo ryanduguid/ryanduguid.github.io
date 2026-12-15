@@ -14,11 +14,13 @@ export const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
 const SENSITIVE_NAME_RE = /(?:^|[-_])(tfn|abn|acn|name|client|entity|email|phone|address|supplier|customer|seller|buyer-name|invoice|reference|note|notes|comment|description|source)(?:$|[-_])/i;
 const ISO_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const LONE_SURROGATE_RE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/;
-const NUMBER_TEXT_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)$/;
+const NUMBER_TEXT_RE = /^-?\d+(?:\.\d+)?$/;
 
 /**
  * @typedef {{
  *   name: string,
+ *   required?: boolean,
+ *   label?: string,
  *   kind: 'number' | 'radio' | 'select' | 'checkbox' | 'date' | 'text',
  *   min?: number,
  *   max?: number,
@@ -70,7 +72,7 @@ function hasControlChar(text) {
 
 /** @param {string} text */
 export function hasInvalidText(text) {
-  return typeof text !== 'string' || hasControlChar(text) || LONE_SURROGATE_RE.test(text);
+  return typeof text !== 'string' || hasControlChar(text) || /[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/.test(text) || LONE_SURROGATE_RE.test(text);
 }
 
 /** @param {string} name */
@@ -152,8 +154,6 @@ function parseDecimalParts(raw) {
   if (s.startsWith('-')) {
     sign = -1n;
     s = s.slice(1);
-  } else if (s.startsWith('+')) {
-    s = s.slice(1);
   }
   let exp = 0;
   const eIdx = s.search(/[eE]/);
@@ -175,47 +175,37 @@ function parseDecimalParts(raw) {
 }
 
 /**
- * Checks HTML numeric step alignment relative to the step base (min ?? 0)
- * using exact BigInt decimal arithmetic without floating-point rounding or
- * safe-integer overflow.
+ * Scale bounds and step to the input's exact decimal precision.
  * @param {string} trimmed
- * @param {number} step
- * @param {number | undefined} min
+ * @param {FieldSpec} spec
  */
-function isStepAligned(trimmed, step, min) {
-  const val = parseDecimalParts(trimmed);
-  const base = parseDecimalParts(String(min !== undefined ? min : 0));
-  const st = parseDecimalParts(String(step));
-  if (st.int <= 0n) return false;
-  const scale = Math.max(val.scale, base.scale, st.scale);
-  const v = val.int * (10n ** BigInt(scale - val.scale));
-  const b = base.int * (10n ** BigInt(scale - base.scale));
-  const s = st.int * (10n ** BigInt(scale - st.scale));
-  return (v - b) % s === 0n;
+function scaledNumbers(trimmed, spec) {
+  const parts = [trimmed, spec.min ?? 0, spec.max ?? 0, spec.step ?? 1].map(value => parseDecimalParts(String(value)));
+  const scale = Math.max(...parts.map(part => part.scale));
+  return parts.map(part => part.int * (10n ** BigInt(scale - part.scale)));
 }
 
 /** @param {FieldSpec} spec @param {string} str */
 function validateNumberField(spec, str) {
   const trimmed = str.trim();
   if (trimmed === '') {
-    if (spec.defaultValue === '') return '';
+    if (!spec.required) return '';
     throw new Error(`Missing number for ${spec.name}.`);
   }
   if (spec.maxLength !== undefined && trimmed.length > spec.maxLength) {
     throw new Error(`Value for ${spec.name} is too long.`);
   }
-  if (!NUMBER_TEXT_RE.test(trimmed)) {
+  if (trimmed.length > 200 || !NUMBER_TEXT_RE.test(trimmed)) {
     throw new Error(`Invalid number for ${spec.name}.`);
   }
-  const num = Number(trimmed);
-  if (!Number.isFinite(num)) throw new Error(`Non-finite number for ${spec.name}.`);
-  if (spec.min !== undefined && num < spec.min) {
+  const [num, min, max, step] = scaledNumbers(trimmed, spec);
+  if (spec.min !== undefined && num < min) {
     throw new Error(`Value for ${spec.name} is below the allowed minimum (${spec.min}).`);
   }
-  if (spec.max !== undefined && num > spec.max) {
+  if (spec.max !== undefined && num > max) {
     throw new Error(`Value for ${spec.name} exceeds the allowed maximum (${spec.max}).`);
   }
-  if (spec.step !== undefined && !isStepAligned(trimmed, spec.step, spec.min)) {
+  if (spec.step !== undefined && (step <= 0n || (num - min) % step !== 0n)) {
     throw new Error(`Value for ${spec.name} must align with step ${spec.step}.`);
   }
   return trimmed;
@@ -223,7 +213,7 @@ function validateNumberField(spec, str) {
 
 /** @param {FieldSpec} spec @param {string} str */
 function validateDateField(spec, str) {
-  if (str === '' && spec.defaultValue === '') return '';
+  if (str === '' && !spec.required) return '';
   if (!isValidIsoDate(str)) throw new Error(`Invalid date for ${spec.name}.`);
   if (spec.minDate && str < spec.minDate) {
     throw new Error(`Date for ${spec.name} is before ${spec.minDate}.`);
@@ -242,13 +232,23 @@ function validateDateField(spec, str) {
  * @returns {string | boolean}
  */
 export function validateFieldValue(spec, raw) {
+  try {
+    return checkValue(spec, raw);
+  } catch (error) {
+    if (!(error instanceof Error)) throw error;
+    throw Object.assign(new Error(error.message.replace(spec.name, () => spec.label || spec.name)), { field: spec.name });
+  }
+}
+
+/** @param {FieldSpec} spec @param {unknown} raw */
+function checkValue(spec, raw) {
   if (spec.kind === 'checkbox') {
     if (typeof raw === 'boolean') return raw;
     if (raw === 'true' || raw === '1') return true;
     if (raw === 'false' || raw === '0') return false;
     throw new Error(`Invalid boolean value for ${spec.name}.`);
   }
-  if (typeof raw !== 'string' && typeof raw !== 'number') {
+  if (typeof raw !== 'string') {
     throw new Error(`Invalid value type for ${spec.name}.`);
   }
   const str = String(raw);
@@ -265,6 +265,7 @@ export function validateFieldValue(spec, raw) {
   if (spec.maxLength !== undefined && str.length > spec.maxLength) {
     throw new Error(`Value for ${spec.name} is too long.`);
   }
+  if (spec.required && !str) throw new Error(`Enter a value for ${spec.name}.`);
   if (spec.pattern && str !== '') {
     const validator = ALLOWED_PATTERN_VALIDATORS.get(spec.pattern);
     if (!validator || !validator(str)) {

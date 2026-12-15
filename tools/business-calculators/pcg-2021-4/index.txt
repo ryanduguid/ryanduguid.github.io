@@ -38,9 +38,9 @@ A firm principal who passes both gateways, is entitled to $600,000 of firm incom
 
 ## Boundary cases
 
-Last verified 2026-11-15 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: PCG 2021/4 risk scorer
 
@@ -67,6 +67,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - PCG 2021/4 allocation calculator: https://duguid.com.au/tools/business-calculators/pcg-2021-4-allocation/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
 - PSI rules checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - Companies and trusts questions: https://duguid.com.au/tools/accounting-questions/company-compliance/

@@ -22,7 +22,7 @@ mod site;
 mod unique;
 
 pub use command::{Build, LLMS_REL, SITEMAP_REL, files, run};
-pub use head::{CARD as SOCIAL_CARD, DANGLING_WORDS, SYMBOLS, TITLE_WARN};
+pub use head::{DANGLING_WORDS, SYMBOLS, TITLE_MAX};
 use load::{Data, Group, Table};
 use map::AddressMap;
 pub use notes::guide_terms;
@@ -335,6 +335,52 @@ mod tests {
         assert!(
             super::asset::title_candidates(group, entry, life)
                 .contains(&"X: X, effective life: 5 years (Table B)".to_owned())
+        );
+    }
+
+    #[test]
+    fn repeated_assets_have_short_options_for_each_branch() {
+        let mut data = short_title_fixture();
+        let group = &mut data.groups[0];
+        let life = group.entries[0].life.clone().unwrap();
+        for (path, expected) in [
+            (
+                vec!["Access control systems:", "Code pads"],
+                "Access control: Code pads, effective life: 5 years (Table B)",
+            ),
+            (
+                vec![
+                    "Helicopters:",
+                    "Used predominantly for mustering, agricultural spraying or agricultural dusting",
+                ],
+                "Helicopters: agricultural use, effective life: 5 years (Table B)",
+            ),
+            (
+                vec![
+                    "Hydro-electric:",
+                    "On-site switchyards with gas insulated switchgear",
+                ],
+                "Hydro: gas insulated switchgear, effective life: 5 years",
+            ),
+        ] {
+            group.entries[0].path = path.into_iter().map(str::to_owned).collect();
+            let titles = super::asset::title_candidates(group, &group.entries[0], &life);
+            assert!(titles.iter().any(|title| title == expected), "{titles:?}");
+            assert!(
+                titles
+                    .iter()
+                    .all(|title| title.chars().count() <= super::TITLE_MAX)
+            );
+        }
+        group.table = Table::A;
+        group.entries[0].path = ["Sugar milling assets:", "Vapour condensers:", "Mild steel"]
+            .map(str::to_owned)
+            .to_vec();
+        let titles = super::asset::title_candidates(group, &group.entries[0], &life);
+        assert!(
+            titles
+                .iter()
+                .any(|title| title == "Mild steel condensers (milling), effective life: 5 years")
         );
     }
 

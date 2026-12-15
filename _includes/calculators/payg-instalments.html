@@ -1,6 +1,6 @@
 <section class="business-calculator" id="payg-instalments">
-<form method="dialog" class="calculator-split" data-calculator="payg-instalments">
-<fieldset disabled><legend>PAYG instalment inputs for one quarter</legend><div class="form-grid"><fieldset class="field"><legend>How this instalment is worked out</legend>
+<form method="dialog" class="calculator-split" data-calculator="payg-instalments" autocomplete="off">
+<fieldset disabled aria-describedby="payg-instalments-input-help"><legend>PAYG instalment inputs for one quarter</legend><div class="form-grid"><fieldset class="field"><legend>How this instalment is worked out</legend>
 <label><input type="radio" name="method" value="amount" /> Option 1: pay the instalment amount at T7</label>
 <label><input type="radio" name="method" value="varied-amount" /> Option 1, varied: an amount from your estimated tax for the year</label>
 <label><input type="radio" name="method" value="rate" checked /> Option 2: instalment income times the rate at T2</label>
@@ -20,7 +20,7 @@
 <label class="field" for="payg-earlier-income">Varied rate only: instalment income of the earlier quarters (AUD)<input enterkeyhint="next" id="payg-earlier-income" name="earlier-income" type="number" inputmode="decimal" min="0" max="1000000000" step=".01" value="0" required /></label>
 <label class="field" for="payg-previous-rate">Varied rate only: instalment rate used for the previous quarter (%)<span class="field-note" id="payg-previous-rate-help">The rate at T2 or the varied rate at T3 that worked out last quarter’s instalment in this income year, not a new rate the ATO has since given. Enter 0 for the year’s first instalment.</span><input enterkeyhint="done" id="payg-previous-rate" name="previous-rate" type="number" inputmode="decimal" min="0" max="100" step=".01" value="0" aria-describedby="payg-previous-rate-help" required /></label>
 </div>
-<p class="field-note">Each option reads only its own fields. For a varied amount, earlier credits are those you were entitled to claim for earlier quarters, claimed or not; for a varied rate, those you claimed. A varied rate gives a credit only when it is lower than the rate used for the previous quarter. Instalment income is generally gross business and investment income, excluding GST.</p>
+<p class="field-note" id="payg-instalments-input-help">Each option reads only its own fields. For a varied amount, earlier credits are those you were entitled to claim for earlier quarters, claimed or not; for a varied rate, those you claimed. A varied rate gives a credit only when it is lower than the rate used for the previous quarter. Instalment income is generally gross business and investment income, excluding GST.</p>
 <button type="submit" class="button">Calculate</button></fieldset>
 {% include calculator-example.html inputs="instalment rate (option 2), instalment income $20,100.00 at T1, instalment rate 1.7% at T2" rows="T1 × T2|$341.70;Instalment at T11 and 5A, whole dollars|$341.00" principal="1" %}
 {% capture sources %}

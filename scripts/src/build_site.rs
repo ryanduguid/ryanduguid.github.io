@@ -49,7 +49,12 @@ pub fn build(root: &Path, source: &Path) -> Result<PathBuf, String> {
         .env_remove("GITHUB_TOKEN")
         .current_dir(&source)
         .status()
-        .map_err(|e| format!("{}: {e}", bundle.display()))?;
+        .map_err(|e| {
+            format!(
+                "{}: {e}. Check that Ruby and Bundler are on PATH, then run bundle install in the repository root.",
+                bundle.display()
+            )
+        })?;
     if !status.success() {
         return Err(format!(
             "Command '{} exec {gemfile} jekyll build --source {} --destination {}' returned non-zero exit status {}.",

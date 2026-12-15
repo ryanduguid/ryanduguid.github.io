@@ -1,6 +1,6 @@
 <section class="business-calculator" id="concessional-catch-up">
-<form method="dialog" class="calculator-split" data-calculator="concessional-catch-up">
-<fieldset disabled><legend>Concessional contributions for one income year</legend><div class="form-grid"><fieldset class="field"><legend>Income year</legend>
+<form method="dialog" class="calculator-split" data-calculator="concessional-catch-up" autocomplete="off">
+<fieldset disabled aria-describedby="concessional-catch-up-input-help"><legend>Concessional contributions for one income year</legend><div class="form-grid"><fieldset class="field"><legend>Income year</legend>
 <label><input type="radio" name="year" value="2026-27" /> 2026-27</label>
 <label><input type="radio" name="year" value="2025-26" /> 2025-26</label>
 <label><input type="radio" name="year" value="2024-25" checked /> 2024-25</label></fieldset>
@@ -21,7 +21,7 @@
 <tr><th scope="row">2024-25</th><td><label class="field"><span class="visually-hidden">2024-25 concessional contributions</span><input enterkeyhint="next" name="contributions-2024-25" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" value="" /></label></td><td><label class="field"><span class="visually-hidden">2024-25 total super balance on the 30 June before it</span><input enterkeyhint="next" name="balance-2024-25" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" value="" /></label></td></tr>
 <tr><th scope="row">2025-26</th><td><label class="field"><span class="visually-hidden">2025-26 concessional contributions</span><input enterkeyhint="next" name="contributions-2025-26" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" value="" /></label></td><td><label class="field"><span class="visually-hidden">2025-26 total super balance on the 30 June before it</span><input enterkeyhint="next" name="balance-2025-26" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" value="" /></label></td></tr>
 </tbody></table></div>
-<p class="field-note">Concessional contributions are your employer’s contributions, including salary sacrifice, and personal contributions you claim a deduction for, as your fund reports them on ATO online services.</p>
+<p class="field-note" id="concessional-catch-up-input-help">Concessional contributions are your employer’s contributions, including salary sacrifice, and personal contributions you claim a deduction for, as your fund reports them on ATO online services.</p>
 <fieldset class="field" aria-describedby="downsizer-note"><legend>Was a downsizer contribution made in the year?</legend>
 <label><input type="radio" name="downsizer" value="no" checked /> No</label>
 <label><input type="radio" name="downsizer" value="yes" /> Yes</label></fieldset>

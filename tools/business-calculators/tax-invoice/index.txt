@@ -92,9 +92,9 @@ A tax invoice the supplier issues on 26 November 2026 for pens, boxes of staples
 
 ## Boundary cases
 
-Last verified 2026-11-26 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Tax invoice generator
 
@@ -114,10 +114,18 @@ RCTI without confirming the Determination allows it is refused | Issued by the r
 
 One of the 108 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- GST calculator
+- ABN and ACN check digit checker
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - ABN Lookup: https://abr.business.gov.au/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
+- GST calculator: https://duguid.com.au/tools/business-calculators/gst/
+- ABN and ACN check digit checker: https://duguid.com.au/tools/business-calculators/abn-acn-check/

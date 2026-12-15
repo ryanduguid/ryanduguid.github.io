@@ -35,10 +35,12 @@
   <link rel="apple-touch-icon" href="/assets/favicon-180.png" />
   <link rel="alternate" type="text/plain" href="https://duguid.com.au/tools/depreciation-rates/index.txt" />
   <link rel="alternate" type="application/json" href="https://duguid.com.au/tools/depreciation-rates/effective-life.json" />
+  <link rel="alternate" type="application/atom+xml" href="https://duguid.com.au/feed.xml" title="duguid.com.au changelog" />
   <link rel="preload" href="/assets/fonts/Besley-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/SplineSansMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/PublicSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/tools/depreciation-rates/effective-life.json" as="fetch" crossorigin="anonymous" />
   <link rel="modulepreload" href="/assets/depreciation-rates.mjs" />
   <link rel="modulepreload" href="/assets/depreciation-rates-page.mjs" />
   <link rel="modulepreload" href="/assets/depreciation-calculator-page.mjs" />
@@ -46,8 +48,8 @@
   <link rel="modulepreload" href="/assets/field-errors.mjs" />
   <link rel="stylesheet" href="/assets/tokens.css?v={{ site.asset_version }}" />
   <link rel="stylesheet" href="/assets/site.css?v={{ site.asset_version }}" />
-  <link rel="stylesheet" href="/assets/accounting-pages.css?v=20261126a" />
-  <link rel="stylesheet" href="/assets/depreciation-rates.css?v=20261123a" />
+  <link rel="stylesheet" href="/assets/accounting-pages.css?v={{ site.asset_version }}" />
+  <link rel="stylesheet" href="/assets/depreciation-rates.css?v={{ site.asset_version }}" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -79,7 +81,7 @@
         <p id="finder-status" role="status"></p>
         <div id="finder-results"></div>
         <p>Type an asset to search both tables of the determination at once, or choose your industry to see its rows first. Table A lists assets by industry and Table B lists assets used across industries. Under section 6 of the determination, an asset used in an industry named in Table A takes that industry’s life where a row describes the asset or its function; Table B applies where Table A does not.</p>
-        <p class="field-note">General information, not tax advice. The search and the calculator run in your browser. The figures you enter stay there unless you open a link to the calculation. A search is kept in the page address so that it can be linked. An address holding a search or a calculation reaches this site’s host when it is opened.</p>
+        <p class="field-note">Search terms appear in the page address. Leave client details out. A calculation link holds the figures after the # so the browser keeps them out of the request to the host. Anyone you send the link to can see them.</p>
         </section>
         <nav class="page-jumps" aria-label="On this page">
           <p>On this page: <a href="#find">find an asset</a>, <a href="#browse">browse the tables</a>, <a href="#deduction">work out a year’s deduction</a>, <a href="#worked-example">worked example</a>, <a href="#which-determination">which determination applies</a>, <a href="#rates-from-life">how a life becomes a rate</a>, <a href="#capped-lives">capped lives</a>, <a href="#pools-and-write-offs">pools, write-offs and the car limit</a>, <a href="#capital-works">capital works</a>, <a href="#common-questions">common questions</a>, <a href="#source">source and licence</a>, <a href="#changes">changes and corrections</a> and <a href="#limits">limits</a>.</p>
@@ -97,7 +99,7 @@
         <h2>Work out a year’s deduction</h2>
         <p>Enter a cost, an effective life, the day the asset was first used or installed ready for use and its taxable use to see its decline in value and deduction for each income year.</p>
         <p>Choosing ‘Use this life’ on a row above fills in the life.</p>
-        <form id="deduction-form" class="calculator-split" method="dialog" novalidate>
+        <form id="deduction-form" class="calculator-split" method="dialog" autocomplete="off" novalidate>
           <fieldset disabled><legend>Decline in value inputs</legend>
             <div class="form-grid">
               <label class="field" for="dep-cost">Cost (AUD)<input id="dep-cost" name="cost" type="text" inputmode="decimal" autocomplete="off" maxlength="20" required enterkeyhint="next" /></label>
@@ -252,6 +254,14 @@
     {
       "@type": "WebPage",
       "@id": "https://duguid.com.au/tools/depreciation-rates/#webpage",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://duguid.com.au/tools/depreciation-rates/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      },
       "url": "https://duguid.com.au/tools/depreciation-rates/",
       "name": "Depreciation rates and effective lives",
       "description": "Every effective life in LI 2025/20 (F2025L01097), the Commissioner’s current determination, with both rates and a year’s deduction worked out.",

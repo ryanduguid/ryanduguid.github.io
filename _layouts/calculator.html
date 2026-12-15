@@ -6,37 +6,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#000000" />
   <meta name="color-scheme" content="dark" />
-  <title>{{ page.title }}</title>
-  <meta name="description" content="{{ page.description }}" />
+  <title>{{ page.title | escape_once }}</title>
+  <meta name="description" content="{{ page.description | escape_once }}" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta property="og:title" content="{{ page.title }}" />
-  <meta property="og:description" content="{{ page.description }}" />
+  <meta property="og:title" content="{{ page.title | escape_once }}" />
+  <meta property="og:description" content="{{ page.description | escape_once }}" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Ryan Duguid" />
   <meta property="og:locale" content="en_AU" />
-  <meta property="og:url" content="https://duguid.com.au{{ page.url }}" />
-{% if page.url contains '/tools/individual-tax/' %}{% assign social_card = site.data.social_cards['individual-tax'].output %}{% assign social_alt = site.data.social_cards['individual-tax'].alt %}{% else %}{% assign social_card = site.data.social_cards.calculators.output %}{% assign social_alt = site.data.social_cards.calculators.alt %}{% endif %}  <meta property="og:image" content="https://duguid.com.au/assets/{{ social_card }}" />
+  <meta property="og:url" content="https://duguid.com.au{{ page.url | escape_once }}" />
+{% if page.url contains '/tools/individual-tax/' %}{% assign social_card = site.data.social_cards['individual-tax'].output %}{% assign social_alt = site.data.social_cards['individual-tax'].alt %}{% else %}{% assign social_card = site.data.social_cards.calculators.output %}{% assign social_alt = site.data.social_cards.calculators.alt %}{% endif %}  <meta property="og:image" content="https://duguid.com.au/assets/{{ social_card | escape_once }}" />
   <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="{{ social_alt }}" />
+  <meta property="og:image:alt" content="{{ social_alt | escape_once }}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{{ page.title }}" />
-  <meta name="twitter:description" content="{{ page.description }}" />
-  <meta name="twitter:image" content="https://duguid.com.au/assets/{{ social_card }}" />
-  <meta name="twitter:image:alt" content="{{ social_alt }}" />
-  <link rel="canonical" href="https://duguid.com.au{{ page.url }}" />
+  <meta name="twitter:title" content="{{ page.title | escape_once }}" />
+  <meta name="twitter:description" content="{{ page.description | escape_once }}" />
+  <meta name="twitter:image" content="https://duguid.com.au/assets/{{ social_card | escape_once }}" />
+  <meta name="twitter:image:alt" content="{{ social_alt | escape_once }}" />
+  <link rel="canonical" href="https://duguid.com.au{{ page.url | escape_once }}" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
   <link rel="apple-touch-icon" href="/assets/favicon-180.png" />
-  <link rel="alternate" type="text/plain" href="https://duguid.com.au{{ page.url }}index.txt" />
+  <link rel="alternate" type="text/plain" href="https://duguid.com.au{{ page.url | escape_once }}index.txt" />
   <link rel="preload" href="/assets/fonts/Besley-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/SplineSansMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/PublicSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="modulepreload" href="/assets/business-calculators.mjs" />
+  <link rel="modulepreload" href="/assets/calculator-registry.mjs" />
   <link rel="modulepreload" href="/assets/field-errors.mjs" />
   <link rel="modulepreload" href="/assets/money.mjs" />
 {% if page.calculator contains "fbt-" %}  <link rel="modulepreload" href="/assets/fbt-benefits.mjs" />
@@ -44,10 +44,10 @@
 {% endif %}  <link rel="stylesheet" href="/assets/tokens.css?v={{ site.asset_version }}" />
   <link rel="stylesheet" href="/assets/site.css?v={{ site.asset_version }}" />
 
-  <link rel="stylesheet" href="/assets/accounting-pages.css?v=20261126a" />
+  <link rel="stylesheet" href="/assets/accounting-pages.css?v={{ site.asset_version }}" />
 {% if page.chart %}  <link rel="stylesheet" href="/assets/charts/bklit-charts.css?v={{ site.asset_version }}" />
   <link rel="modulepreload" href="/assets/charts/loader.mjs?v={{ site.asset_version }}" />
-{% endif %}  <script type="module" src="/assets/accounting-pages.mjs"></script>
+{% endif %}  <script type="module" src="/assets/accounting-pages.mjs?v={{ site.asset_version }}"></script>
 {% if page.chart %}  <script type="module" src="/assets/charts/loader.mjs?v={{ site.asset_version }}"></script>
 {% endif %}{% assign embed_url_prefix = page.embed_url | slice: 0, 22 %}{% assign embed_allowed = false %}{% if page.embed_url and embed_url_prefix == "https://duguid.com.au/" %}{% assign embed_allowed = true %}{% endif %}{% if embed_allowed %}  <script type="module" src="/assets/copy-commands.mjs"></script>
 {% endif %}</head>
@@ -58,11 +58,11 @@
   <main id="main" class="site-main accounting-page">
     <article class="article">
       <header class="article-header site-shell">
-        <nav class="article-crumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li><li><a href="{{ hub_url }}">{{ hub_name }}</a></li><li aria-current="page">{{ page.heading }}</li></ol></nav>
-        <h1>{{ page.heading }}</h1>
-        <p class="lead-note">{{ page.lead }}</p>
+        <nav class="article-crumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li><li><a href="{{ hub_url }}">{{ hub_name }}</a></li><li aria-current="page">{{ page.heading | escape_once }}</li></ol></nav>
+        <h1>{{ page.heading | escape_once }}</h1>
+        <p class="lead-note">{{ page.lead | escape_once }}</p>
         {% assign published = page.date_published | default: "2026-09-20" %}{% assign boundary = hub_cases[page.calculator] %}
-        <p class="page-meta">Published {{ published | date: "%-d %B %Y" }}. {% if boundary.checked %}Last checked <time datetime="{{ boundary.checked }}">{{ boundary.checked | date: "%-d %B %Y" }}</time>{% else %}Last reviewed 27 September 2026{% endif %}.{% unless page.date_published %} Boundary cases added 5 November 2026.{% endunless %}</p>
+        <p class="page-meta">Published {{ published | date: "%-d %B %Y" }}. {% if boundary.checked %}Last checked <time datetime="{{ boundary.checked }}">{{ boundary.checked | date: "%-d %B %Y" }}</time>{% else %}Last reviewed 27 September 2026{% endif %}.</p>
       </header>
       <div class="site-shell accounting-content">
         <noscript><p>JavaScript runs the calculator; formulas and sources follow below.</p></noscript>
@@ -73,21 +73,20 @@
         </section>
 {% endif %}        <section aria-labelledby="boundary-cases">
           <h2 id="boundary-cases">Boundary cases</h2>
-          <div class="verified-meta" aria-label="Verification and sources">
-            {% if boundary.checked %}<span class="verified-chip">Last verified <time datetime="{{ boundary.checked }}">{{ boundary.checked }}</time></span>{% endif %}
+          <div class="verified-meta" role="group" aria-label="Verification and sources">
             <a class="verified-chip verified-chip--link link-neutral" href="/evidence/#sources-and-review-dates">Sources &amp; method</a>
           </div>
-          <p>Each row is a test: <code>scripts/{{ hub_test }}.test.mjs</code> runs this calculator on these fictional inputs and fails if the result differs from the one shown.</p>
-          <div class="table-scroll" role="region" aria-label="Boundary cases: {{ page.heading }}" tabindex="0">
+          <p>The <a href="https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/{{ hub_test }}.test.mjs">calculator tests</a> check the results below using fictional inputs, including values at limits and thresholds.</p>
+          <div class="table-scroll" role="region" aria-label="Boundary cases: {{ page.heading | escape_once }}" tabindex="0">
             <table class="facts">
-              <caption>Boundary cases: {{ page.heading }}</caption>
+              <caption>Boundary cases: {{ page.heading | escape_once }}</caption>
               <thead><tr><th scope="col">Case</th><th scope="col">Inputs</th><th scope="col">Result</th></tr></thead>
               <tbody>
-{% for row in boundary.rows %}                <tr><th scope="row">{{ row.case }}</th><td>{{ row.input | replace: "-$", '<span class="nowrap">-$</span>' }}</td><td>{{ row.output | replace: "-$", '<span class="nowrap">-$</span>' }}</td></tr>
+{% for row in boundary.rows %}                <tr><th scope="row">{{ row.case | escape_once }}</th><td>{{ row.input | escape_once | replace: "-$", '<span class="nowrap">-$</span>' }}</td><td>{{ row.output | escape_once | replace: "-$", '<span class="nowrap">-$</span>' }}</td></tr>
 {% endfor %}              </tbody>
             </table>
           </div>
-{% if boundary.peer %}          <p>Official comparison on {{ boundary.peer.checked }}, on one fictional input: for {{ boundary.peer.input }}, the <a href="{{ boundary.peer.url }}">{{ boundary.peer.name }}</a> gave {{ boundary.peer.peer_result }}, and this calculator gave {{ boundary.peer.output }}. {{ boundary.peer.verdict }}. This records that date only and is not a standing match.</p>
+{% if boundary.peer %}          <p>Official comparison on {{ boundary.peer.checked }}, on one fictional input: for {{ boundary.peer.input | escape_once }}, the <a href="{{ boundary.peer.url | escape_once }}">{{ boundary.peer.name | escape_once }}</a> gave {{ boundary.peer.peer_result | escape_once }}, and this calculator gave {{ boundary.peer.output | escape_once }}. {{ boundary.peer.verdict | escape_once }}. This records that date only and is not a standing match.</p>
 {% endif %}        </section>
         <p>One of the <a href="{{ hub_url }}">{{ hub_cases | size }} {{ hub_noun }}</a>. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.{% if page.calculator == "cash" %} Use Save inputs to download a local scenario file, then Load inputs to resume it.{% endif %}</p>
 {% if embed_allowed %}        <section aria-labelledby="embed-calculator">
@@ -104,15 +103,15 @@
 {% endif %}{% if page.faq %}        <section aria-labelledby="common-questions">
           <h2 id="common-questions">Common questions</h2>
           <div class="faq">
-{% for item in page.faq %}            <h3>{{ item.q }}</h3>
+{% for item in page.faq %}            <h3>{{ item.q | escape_once }}</h3>
             <p>{{ item.a }}</p>
 {% endfor %}          </div>
         </section>
-{% endif %}        {% assign related_items = site.data.calculator_related[page.calculator] %}{% if related_items %}<nav class="calculator-related" aria-label="Related rates, questions and calculators"><h2>Related</h2><ul>{% for item in related_items %}<li><a href="{{ item.url }}"{% if item.url contains '://' %} rel="noopener"{% endif %}>{{ item.label }}</a></li>{% endfor %}</ul></nav>{% endif %}
+{% endif %}        {% assign related_items = site.data.calculator_related[page.calculator] %}{% if related_items %}<nav class="calculator-related" aria-label="Related rates, questions and calculators"><h2>Related</h2><ul>{% for item in related_items %}<li><a href="{{ item.url | escape_once }}"{% if item.url contains '://' %} rel="noopener"{% endif %}>{{ item.label | escape_once }}</a></li>{% endfor %}</ul></nav>{% endif %}
         <p class="field-note">{% if page.calculator == "residency-days" %}Planning estimate. Confirm residency and the dates you count separately.{% else %}Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. {% if page.calculator == "payg-instalments" %}No step rounds: amounts show cut to the cent, toward nil, and the instalment and any credit drop their cents, as the activity statement takes them{% elsif page.calculator == "non-resident-withholding" %}The payment and each withholding step drop their cents, and the section 12-300 cap rounds down to the cent{% else %}Amounts round to the nearest cent, with exact half cents rounded up{% endif %}{% if page.calculator == "hourly" %}; the required hourly rate rounds up to the next cent{% endif %}{% if page.calculator == "fixed-fee" %}; the fee rounds up to the step you choose, and instalments round down to the cent with the rest in the first{% endif %}{% if page.calculator == "margin" or page.calculator == "variance" %}; percentages round to two decimal places, with exact halves rounded away from zero{% endif %}{% if page.calculator == "termination-payment" %}; each amount withheld rounds to the nearest dollar, with 50 cents rounded up{% endif %}{% if page.calculator == "company-tax" %}; franking credits round down to the cent, so a credit never exceeds the maximum{% endif %}.{% endif %}</p>
 </div></article></main>
 {% include site-footer.html %}
-<script type="application/ld+json">
+<script type="application/ld+json">{% capture structured_data %}
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -120,11 +119,11 @@
       "@type": "WebPage",
       "@id": "https://duguid.com.au{{ page.url }}#webpage",
       "url": "https://duguid.com.au{{ page.url }}",
-      "name": "{{ page.title }}",
-      "description": "{{ page.description }}",
+      "name": {{ page.title | jsonify }},
+      "description": {{ page.description | jsonify }},
       "inLanguage": "en-AU",
-      "datePublished": "{{ published }}",
-      "dateModified": "{{ page.date_modified | default: "2026-11-13" }}",
+      "datePublished": {{ published | jsonify }},
+      "dateModified": {{ page.date_modified | default: "2026-11-13" | jsonify }},
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"
@@ -151,7 +150,7 @@
       "name": {{ page.heading | jsonify }},
       "description": {{ page.lead | jsonify }},
       "url": "https://duguid.com.au{{ page.url }}",
-      "applicationCategory": "{{ hub_category }}",
+      "applicationCategory": {{ hub_category | jsonify }},
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript.",
       "isAccessibleForFree": true,
@@ -189,13 +188,13 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "{{ hub_name }}",
+          "name": {{ hub_name | jsonify }},
           "item": "https://duguid.com.au{{ hub_url }}"
         },
         {
           "@type": "ListItem",
           "position": 4,
-          "name": "{{ page.heading }}",
+          "name": {{ page.heading | jsonify }},
           "item": "https://duguid.com.au{{ page.url }}"
         }
       ]
@@ -209,4 +208,4 @@
     }{% endif %}
   ]
 }
-</script></body></html>
+{% endcapture %}{{ structured_data | replace: '<', '\u003c' | replace: '>', '\u003e' | replace: '&', '\u0026' }}</script></body></html>

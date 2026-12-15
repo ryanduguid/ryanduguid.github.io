@@ -238,32 +238,21 @@ enum RequestOutcome {
     Done(Result<String, String>),
 }
 
-fn parse_callback_target(
-    head: &str,
-) -> Result<url::Url, (&'static str, &'static str, &'static str)> {
+fn parse_callback_target(head: &str) -> Result<url::Url, (&'static str, &'static str)> {
     let request_line = head.lines().next().unwrap_or("");
     let mut parts = request_line.split_whitespace();
     let (Some(method), Some(target)) = (parts.next(), parts.next()) else {
-        return Err((
-            "400 Bad Request",
-            "Invalid HTTP request.",
-            "OAuth callback request line was malformed",
-        ));
+        return Err(("400 Bad Request", "Invalid HTTP request."));
     };
     if method != "GET" {
-        return Err((
-            "405 Method Not Allowed",
-            "Method not allowed.",
-            "OAuth callback used unsupported HTTP method",
-        ));
+        return Err(("405 Method Not Allowed", "Method not allowed."));
     }
-    url::Url::parse(&format!("http://127.0.0.1{target}")).map_err(|_| {
-        (
-            "400 Bad Request",
-            "Invalid callback target.",
-            "OAuth callback target was invalid",
-        )
-    })
+    let parsed = url::Url::parse(&format!("http://127.0.0.1{target}"))
+        .map_err(|_| ("400 Bad Request", "Invalid callback target."))?;
+    if target.split('?').next() != Some("/") {
+        return Err(("404 Not Found", "Unexpected callback path."));
+    }
+    Ok(parsed)
 }
 
 const CALLBACK_TIMED_OUT: &str = "Timed out waiting for OAuth callback";
@@ -314,26 +303,11 @@ fn handle_callback_connection(
     };
     let parsed = match parse_callback_target(&head) {
         Ok(url) => url,
-        Err((status, body, msg)) => {
+        Err((status, body)) => {
             write_http_response(&mut stream, deadline, status, body)?;
-            return Ok(RequestOutcome::Done(Err(msg.into())));
+            return Ok(RequestOutcome::Ignore);
         }
     };
-    if parsed.path() == "/favicon.ico" {
-        write_http_response(&mut stream, deadline, "404 Not Found", "")?;
-        return Ok(RequestOutcome::Ignore);
-    }
-    if parsed.path() != "/" {
-        write_http_response(
-            &mut stream,
-            deadline,
-            "404 Not Found",
-            "Unexpected callback path.",
-        )?;
-        return Ok(RequestOutcome::Done(Err(
-            "OAuth callback requested an unexpected path".into(),
-        )));
-    }
     time_left(deadline)?;
     let result = guard.validate_and_consume(&parsed);
     let (status, body) = match &result {

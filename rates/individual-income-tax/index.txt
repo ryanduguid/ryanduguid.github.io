@@ -18,7 +18,7 @@ Last verified 2026-11-17 Sources & method
 
 Read on 14 November 2026 from the ATO’s Tax rates: Australian resident page (last updated 13 August 2026), its Medicare levy reduction for low-income earners page (last updated 30 June 2026) and its myTax Medicare levy reduction or exemption instructions for 2020-21 to 2024-25. The 2026-27 Medicare levy thresholds were read from the Medicare Levy Act 1986 on 17 November 2026.
 
-Interactive chart loads from the published table below.
+The interactive chart needs JavaScript. The published table below gives all values.
 
 2026-27 resident marginal income tax rate steps across taxable income brackets.
 

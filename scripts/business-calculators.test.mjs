@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
-import { aud, code } from './form-fields.mjs';
+import { allocationYears, aud, code } from './form-fields.mjs';
 import { isDeepStrictEqual } from 'node:util';
 import * as aaCommand from '../assets/aa-command.mjs';
 import * as calculations from '../assets/business-calculators.mjs';
@@ -273,7 +273,7 @@ test('cash calendar uses complete weeks across leap days and year boundaries', (
   assert.deepEqual(dates[1], { start: '2028-03-06', end: '2028-03-12' });
   assert.deepEqual(calculations.cashWeekDates('2026-12-28')[0], { start: '2026-12-28', end: '2027-01-03' });
   for (const date of ['', '2026-02-29', '2026-13-01', '9999-12-01']) {
-    assert.throws(() => calculations.cashWeekDates(date));
+    assert.throws(() => calculations.cashWeekDates(date), /valid first day|13 weeks must end/);
   }
 });
 
@@ -282,11 +282,16 @@ test('cash file validation rejects an invalid scenario before accepting inputs',
     week: '1', amount: '100', delay: '2', weeks: Array.from({ length: 13 }, () => ({ receipts: '1000', payments: '300' })) };
   const parse = changes => calculations.parseCashScenario(JSON.stringify({ ...data, ...changes }));
   assert.deepEqual(parse({}), data);
+  for (const invalid of [{ weeks: Array(13).fill(null) }, { week: [1] }, { delay: {} }, { extra: 'field' }]) {
+    assert.throws(() => parse(invalid), /cash scenario fields/);
+  }
+  assert.throws(() => parse({ constructor: 'invalid' }), /forbidden key/);
+  assert.throws(() => parse({ opening: 'é'.repeat(33000) }), /64 KB/);
   for (const change of [{ version: 2 }, { currency: 'USD' }, { weeks: [] }, { startDate: '2026-02-29' },
-    { opening: '1e20' }, { amount: '1001' }, { delay: '1.5' }]) assert.throws(() => parse(change));
-  assert.throws(() => calculations.parseCashScenario('null'));
-  assert.throws(() => calculations.parseCashScenario('{'));
-  assert.throws(() => calculations.parseCashScenario(' '.repeat(65537)));
+    { opening: '1e20' }, { amount: '1001' }, { delay: '1.5' }]) assert.throws(() => parse(change), /cash scenario|using digits only|valid first day|whole number between 0 and 13|all 13 weeks|delayed receipt/);
+  assert.throws(() => calculations.parseCashScenario('null'), /version 1 AUD cash scenario/);
+  assert.throws(() => calculations.parseCashScenario('{'), /valid scenario JSON file/);
+  assert.throws(() => calculations.parseCashScenario(' '.repeat(65537)), /Scenario file is empty/);
 });
 
 test('accepted cash amounts are ready for number fields after loading', () => {
@@ -325,7 +330,7 @@ test('GST extracts a component instead of adding another ten per cent', () => {
 
 test('business use apportions the supplied eligible cost and rejects impossible shares', () => {
   assert.equal(businessUse('1200', '25').share, 300);
-  assert.throws(() => businessUse('1200', '101'));
+  assert.throws(() => businessUse('1200', '101'), /amount between 0 and 100/);
 });
 
 test('margin uses revenue as denominator and markup uses cost', () => {
@@ -360,7 +365,7 @@ test('break-even rounds units up and refuses non-positive contributions', () => 
   const refusal = { message: 'Price must exceed variable cost per unit to reach break-even.' };
   assert.throws(() => breakEven('1000', '18', '18'), refusal);
   assert.throws(() => breakEven('1000', '17', '18'), refusal);
-  assert.throws(() => breakEven('1000000000', '1000000000', '999999999.99'));
+  assert.throws(() => breakEven('1000000000', '1000000000', '999999999.99'), /Required sales exceed the supported range/);
 });
 
 // Worked by hand: 18.5 hours x $95 / (1 - 40%) = $2,929.1666..., up to the next $10 is
@@ -407,7 +412,7 @@ test('fixed fee refuses a full margin, an unknown step, an instalment count outs
 
 test('hourly pricing uses billable hours and annual target profit', () => {
   assert.equal(hourlyRate('80000', '20000', '1000').rate, 100);
-  assert.throws(() => hourlyRate('80000', '20000', '0'));
+  assert.throws(() => hourlyRate('80000', '20000', '0'), /amount between 0\.01 and 8784/);
 });
 
 test('a required hourly rate rounds up so the hours cover costs and profit', () => {
@@ -427,7 +432,7 @@ test('variance changes favourability for costs and keeps zero budget undefined',
   assert.equal(variance('120', '100', 'cost').effect, 'Unfavourable');
   assert.equal(variance('20', '0', 'cost').percent, null);
   assert.equal(variance('-80', '-100', 'income').percent, 20);
-  assert.throws(() => variance('1', '1', 'anything'));
+  assert.throws(() => variance('1', '1', 'anything'), /Choose income or cost/);
 });
 
 test('a finance schedule refuses a balloon above the amount financed and an unknown choice', () => {
@@ -437,7 +442,7 @@ test('a finance schedule refuses a balloon above the amount financed and an unkn
   assert.throws(() => finance({ solve: 'balloon' }), { message: 'Choose what to work out.' });
   assert.throws(() => finance({ balloonKind: 'share' }), { message: 'Choose a balloon in dollars or as a percentage.' });
   assert.throws(() => finance({ balloon: '-1' }), /between 0 and/);
-  assert.throws(() => finance({ payments: '1.5' }));
+  assert.throws(() => finance({ payments: '1.5' }), /whole number between 1 and 600/);
   assert.throws(() => finance({ amount: '0' }), /between 0.01 and/);
   assert.throws(() => finance({ start: '2026-02-29' }), { message: 'Enter a start date from 1 January 1900 to 31 December 2099.' });
 });
@@ -474,8 +479,8 @@ test('cash keeps out-of-horizon receipts visible and includes opening deficits',
   assert.equal(result.closing, 350);
   assert.equal(result.deferred, 600);
   assert.equal(result.funding, 150);
-  assert.throws(() => cashForecast('0', rows, '0', { week: 13, amount: '1001', delay: 1 }));
-  assert.throws(() => cashForecast('0', rows.slice(1), '0'));
+  assert.throws(() => cashForecast('0', rows, '0', { week: 13, amount: '1001', delay: 1 }), /delayed receipt cannot exceed/);
+  assert.throws(() => cashForecast('0', rows.slice(1), '0'), /Enter all 13 weeks/);
   assert.equal(cashForecast('0', rows, '0', { week: 13, amount: '0', delay: 13 }).closing, 1000);
   const landing = cashForecast('0', rows, '0', { week: 12, amount: '0', delay: 1 });
   assert.equal(landing.deferred, 0);
@@ -2415,9 +2420,7 @@ test('PCG 2021/4 refuses a failed gateway and figures it cannot score', () => {
 // below is the guideline's own, from its text or the alt text of its effective tax rate formulas.
 const pcgAllocationHtml = readFileSync(new URL('../_includes/calculators/pcg-2021-4-allocation.html', import.meta.url), 'utf8');
 // Each year radio's data, as assets/accounting-pages.mjs passes the checked one.
-const pcgYears = Object.fromEntries([...pcgAllocationHtml.matchAll(
-  /name="year" value="([^"]+)" data-scale="([^"]+)" data-base-rate="([^"]+)" data-company-rate="([^"]+)"/g)]
-  .map(([, year, scale, baseRate, companyRate]) => [year, { scale, baseRate, companyRate }]));
+const pcgYears = allocationYears(pcgAllocationHtml);
 const PCG_WHO = { individual: 'individual', 'base-rate-company': 'base rate company', company: 'company', other: 'other',
   none: 'not used' };
 Object.assign(INPUTS, { pcgAllocation: (a, year) => [`${year} rates`,
@@ -4248,8 +4251,8 @@ test('business days refuse an unusable table, an impossible date and a count the
     ...question }, businessDayHolidays);
   assert.throws(() => days({ start: '2026-02-29' }), { message: 'Enter the start date as a date.' });
   assert.throws(() => days({ end: '18/11/2026' }), { message: 'Enter the end date as a date.' });
-  assert.throws(() => days({ mode: 'add', count: '0' }));
-  assert.throws(() => days({ mode: 'add', count: '1.5' }));
+  assert.throws(() => days({ mode: 'add', count: '0' }), /whole number between 1 and 500/);
+  assert.throws(() => days({ mode: 'add', count: '1.5' }), /whole number between 1 and 500/);
   assert.throws(() => days({ place: 'AU-NSW' }), { message: 'Choose a state or territory.' });
   assert.throws(() => days({ mode: 'sum' }), { message: 'Choose what to work out.' });
   assert.throws(() => days({ start: '2025-12-31' }), { message: /^This page has public holidays from 1 January 2026 to 31 December 2027/ });
@@ -4277,7 +4280,7 @@ test('business days refuse an unusable table, an impossible date and a count the
   // The last covered day counts, and a count back stops at the first covered day.
   assert.equal(days({ start: '2027-12-30', end: '2027-12-31' }).days, 1);
   assert.equal(days({ mode: 'subtract', start: '2026-01-05', count: '1' }).date, '2026-01-02');
-  assert.throws(() => days({ mode: 'subtract', start: '2026-01-02', count: '1' }));
+  assert.throws(() => days({ mode: 'subtract', start: '2026-01-02', count: '1' }), /public holidays from 1 January 2026 to 31 December 2027/);
   // A count and its reverse agree, and the holidays skipped are listed in date order either way.
   const on = days({ mode: 'add', start: '2026-12-21', count: '10' });
   assert.equal(days({ end: on.date, start: '2026-12-21' }).days, 10);
@@ -8339,7 +8342,7 @@ test('the company tax statement refuses what its command refuses and works only 
 // The FBT return and FBT instalment engines against the australian-accounting commands fbt-return and
 // fbt-instalment: every call of their tests and 500 seeded calls, each benefit given as its worksheet's amounts.
 test('FBT return and instalment engines agree with australian-accounting on every recorded case', () => {
-  const [header, ...cases] = readFileSync(new URL('./fbt-return-engine-differential.json', import.meta.url), 'utf8').trim().split('\n')
+  const [header, ...cases] = readFileSync(new URL('./fbt-return-engine-differential.jsonl', import.meta.url), 'utf8').trim().split('\n')
     .map((line) => JSON.parse(line));
   assert.equal(cases.length, header.cases);
   assert.ok(cases.length >= 700);

@@ -42,9 +42,9 @@ At the end of 2006-07, a super interest of $500,000.00 with eligible service fro
 
 ## Boundary cases
 
-Last verified 2026-11-27 Sources & method
+Sources & method
 
-Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Super crystallisation calculator
 
@@ -57,9 +57,17 @@ A CGT exempt component comes off the base and adds to the segment | service from
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- Super lump sum tax calculator
+- Transfer balance calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
+- Super lump sum tax calculator: https://duguid.com.au/tools/business-calculators/super-benefit-tax/
+- Transfer balance calculator: https://duguid.com.au/tools/individual-tax/transfer-balance/

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/business-calculators/cash/
 
 Weekly closing cash from opening cash, receipts and payments, with one delayed receipt and a funding gap against a buffer. Save, load and export as CSV.
 
-Published 20 September 2026. Last checked 13 November 2026. Boundary cases added 5 November 2026.
+Published 20 September 2026. Last checked 13 November 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -49,6 +49,8 @@ Save inputs Load inputs (replaces the current forecast)
 
 ## Cash forecast chart
 
+The interactive chart needs JavaScript. Use the calculator results for the figures.
+
 Weekly closing cash forecast (AUD) against the target buffer.
 
 ## How the 13-week cash forecast works
@@ -69,9 +71,9 @@ A cash flow forecast that opens at ($50), overdrawn, with no cash in or out unti
 
 ## Boundary cases
 
-Last verified 2026-11-13 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: 13-week cash forecast
 
@@ -94,6 +96,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - business.gov.au: cash flow: https://business.gov.au/finance/cash-flow/set-up-a-cash-flow-statement
 - Lumbridge cash flow case: https://duguid.com.au/examples/profit-vs-cash-flow/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
 - Cash flow questions: https://duguid.com.au/tools/accounting-questions/cash-flow/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/

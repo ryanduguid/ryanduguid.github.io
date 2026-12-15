@@ -282,6 +282,7 @@ fn merge_file(current: &str, base: &str, incoming: &str) -> Result<(i32, String)
             "--stdout",
             "--diff3",
             &format!("--marker-size={MARKER_SIZE}"),
+            "--",
         ])
         .args([current, base, incoming])
         .output()

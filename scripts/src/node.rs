@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 //! The Node behaviours the former Node scripts' output depended on.
 //!
 //! check_production, stamp_source_freshness and check_ato_sources were Node scripts.

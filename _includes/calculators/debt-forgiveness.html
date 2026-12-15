@@ -1,6 +1,6 @@
 <section class="business-calculator" id="debt-forgiveness">
-<form method="dialog" class="calculator-split" data-calculator="debt-forgiveness">
-<fieldset disabled><legend>One debtor, one forgiveness income year</legend><div class="form-grid">
+<form method="dialog" class="calculator-split" data-calculator="debt-forgiveness" autocomplete="off">
+<fieldset disabled aria-describedby="debt-forgiveness-input-help-3"><legend>One debtor, one forgiveness income year</legend><div class="form-grid">
 <fieldset class="field"><legend>Forgiven debt 1</legend>
 <label for="debt-forgiveness-debt-label-1">Description<input enterkeyhint="next" id="debt-forgiveness-debt-label-1" name="debt-label-1" type="text" maxlength="80" value="Loan" /></label>
 <label for="debt-forgiveness-commercial-1">A commercial debt: interest on it has been or can be deducted, could have been had it been payable, or could have been but for a provision that prevents the deduction, other than s 8-1(2)(a) to (c) (s 245-10)<select name="commercial-1" id="debt-forgiveness-commercial-1"><option value="no">No</option><option value="yes" selected>Yes</option></select></label>
@@ -16,13 +16,13 @@
 </fieldset>
 </div>
 <h2>Forgiven debt 2 (optional)</h2>
-<p class="field-note">Leave the value blank to skip debt 2.</p>
+<p class="field-note" id="debt-forgiveness-input-help-1">Leave the value blank to skip debt 2.</p>
 <div class="form-grid">
 <fieldset class="field"><legend class="visually-hidden">Forgiven debt 2 (optional)</legend>
 <label for="debt-forgiveness-debt-label-2">Description<input enterkeyhint="next" id="debt-forgiveness-debt-label-2" name="debt-label-2" type="text" maxlength="80" /></label>
 <label for="debt-forgiveness-commercial-2">A commercial debt: interest on it has been or can be deducted, could have been had it been payable, or could have been but for a provision that prevents the deduction, other than s 8-1(2)(a) to (c) (s 245-10)<select name="commercial-2" id="debt-forgiveness-commercial-2"><option value="no">No</option><option value="yes" selected>Yes</option></select></label>
 <label for="debt-forgiveness-excluded-2">Excluded by s 245-40 (a fringe benefit waiver, an amount assessable to you, bankruptcy, a will, natural love and affection, or a tax-related liability or Division 290 civil penalty)<select name="excluded-2" id="debt-forgiveness-excluded-2"><option value="no" selected>No</option><option value="yes">Yes</option></select></label>
-<label for="debt-forgiveness-value-2">Value of the debt when forgiven (ss 245-55 to 245-61, AUD)<input enterkeyhint="next" id="debt-forgiveness-value-2" name="value-2" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" /></label>
+<label for="debt-forgiveness-value-2">Value of the debt when forgiven (ss 245-55 to 245-61, AUD)<input enterkeyhint="next" id="debt-forgiveness-value-2" name="value-2" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" aria-describedby="debt-forgiveness-input-help-1" /></label>
 <label for="debt-forgiveness-offset-2">Amount offset against the debt, such as what the creditor accepted (s 245-65, optional, AUD)<input enterkeyhint="next" id="debt-forgiveness-offset-2" name="offset-2" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" /></label>
 <label for="debt-forgiveness-debtors-2">Entities liable for the debt, you included, other than as partners in a partnership (s 245-77)<input enterkeyhint="next" id="debt-forgiveness-debtors-2" name="debtors-2" type="number" inputmode="numeric" min="1" max="100" step="1" value="1" required /></label>
 <label for="debt-forgiveness-income-2">Included in your assessable income by another provision because of the forgiveness (s 245-85(1)(a), optional, AUD)<input enterkeyhint="next" id="debt-forgiveness-income-2" name="income-2" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" /></label>
@@ -55,16 +55,16 @@
 </fieldset>
 </div>
 <h2>Expenditure incurred before the year (s 245-145)</h2>
-<p class="field-note">Enter up to 2 items of expenditure from the table in s 245-145.</p>
+<p class="field-note" id="debt-forgiveness-input-help-2">Enter up to 2 items of expenditure from the table in s 245-145.</p>
 <div class="form-grid">
 <fieldset class="field"><legend>Expenditure 1</legend>
 <label for="debt-forgiveness-ex-label-1">Description<input enterkeyhint="next" id="debt-forgiveness-ex-label-1" name="ex-label-1" type="text" maxlength="80" value="Plant" /></label>
-<label for="debt-forgiveness-ex-item-1">Item of the table in s 245-145<select name="ex-item-1" id="debt-forgiveness-ex-item-1"><option value="1" selected>1: Division 40 capital allowances</option><option value="2">2: Borrowing expenses (s 25-25)</option><option value="3">3: Scientific research (ITAA 1936 s 73A(2))</option><option value="4">4: R&amp;D (Division 355)</option><option value="5">5: Advance revenue expenditure</option><option value="6">6: Industrial property (ITAA 1936 s 124M(1))</option><option value="7">7: Australian films (ITAA 1936 s 124ZAFA)</option><option value="8">8: Capital works (s 43-10)</option></select></label>
+<label for="debt-forgiveness-ex-item-1">Item of the table in s 245-145<select name="ex-item-1" id="debt-forgiveness-ex-item-1" aria-describedby="debt-forgiveness-input-help-2"><option value="1" selected>1: Division 40 capital allowances</option><option value="2">2: Borrowing expenses (s 25-25)</option><option value="3">3: Scientific research (ITAA 1936 s 73A(2))</option><option value="4">4: R&amp;D (Division 355)</option><option value="5">5: Advance revenue expenditure</option><option value="6">6: Industrial property (ITAA 1936 s 124M(1))</option><option value="7">7: Australian films (ITAA 1936 s 124ZAFA)</option><option value="8">8: Capital works (s 43-10)</option></select></label>
 <label for="debt-forgiveness-ex-amount-1">Amount still deductible (AUD)<input enterkeyhint="next" id="debt-forgiveness-ex-amount-1" name="ex-amount-1" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="3.00" /></label>
 </fieldset>
 <fieldset class="field"><legend>Expenditure 2 (optional)</legend>
 <label for="debt-forgiveness-ex-label-2">Description<input enterkeyhint="next" id="debt-forgiveness-ex-label-2" name="ex-label-2" type="text" maxlength="80" /></label>
-<label for="debt-forgiveness-ex-item-2">Item of the table in s 245-145<select name="ex-item-2" id="debt-forgiveness-ex-item-2"><option value="1" selected>1: Division 40 capital allowances</option><option value="2">2: Borrowing expenses (s 25-25)</option><option value="3">3: Scientific research (ITAA 1936 s 73A(2))</option><option value="4">4: R&amp;D (Division 355)</option><option value="5">5: Advance revenue expenditure</option><option value="6">6: Industrial property (ITAA 1936 s 124M(1))</option><option value="7">7: Australian films (ITAA 1936 s 124ZAFA)</option><option value="8">8: Capital works (s 43-10)</option></select></label>
+<label for="debt-forgiveness-ex-item-2">Item of the table in s 245-145<select name="ex-item-2" id="debt-forgiveness-ex-item-2" aria-describedby="debt-forgiveness-input-help-2"><option value="1" selected>1: Division 40 capital allowances</option><option value="2">2: Borrowing expenses (s 25-25)</option><option value="3">3: Scientific research (ITAA 1936 s 73A(2))</option><option value="4">4: R&amp;D (Division 355)</option><option value="5">5: Advance revenue expenditure</option><option value="6">6: Industrial property (ITAA 1936 s 124M(1))</option><option value="7">7: Australian films (ITAA 1936 s 124ZAFA)</option><option value="8">8: Capital works (s 43-10)</option></select></label>
 <label for="debt-forgiveness-ex-amount-2">Amount still deductible (AUD)<input enterkeyhint="next" id="debt-forgiveness-ex-amount-2" name="ex-amount-2" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" /></label>
 </fieldset>
 </div>
@@ -88,7 +88,7 @@
 <div class="field"><label for="debt-forgiveness-attributable">Working out attributable income of a non-resident trust estate or a CFC (s 245-100)</label><select name="attributable" id="debt-forgiveness-attributable"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
 </div>
 <button type="submit" class="button">Calculate</button></fieldset>
-<p class="field-note">Enter each fact as established. Each list is reduced in the order entered, each amount in full before the next: put the losses, expenditure and assets in the order you choose under ss 245-120, 245-135, 245-150 and 245-180. Those sections also let you choose the amount applied to each, so long as the class is reduced as far as it can be; the class totals are the same either way, but the calculator shows only the in-order allocation: to apply a different split, allocate each class total yourself. A row with no amount is left out.</p>
+<p class="field-note" id="debt-forgiveness-input-help-3">Enter each fact as established. Each list is reduced in the order entered, each amount in full before the next: put the losses, expenditure and assets in the order you choose under ss 245-120, 245-135, 245-150 and 245-180. Those sections also let you choose the amount applied to each, so long as the class is reduced as far as it can be; the class totals are the same either way, but the calculator shows only the in-order allocation: to apply a different split, allocate each class total yourself. A row with no amount is left out.</p>
 {% include calculator-example.html inputs="2025-26; debt Loan $100.00, amount offset $60.00; tax loss 2023-24 tax loss $25.00; net capital loss 2022-23 net capital loss $10.00; expenditure Plant (item 1) $3.00; cost base Shares $50.00" rows="Total net forgiven amount|$40.00;Tax losses reduced|$25.00;Net capital losses reduced|$10.00;Expenditure reduced|$3.00;Cost bases reduced|$2.00;Left over and disregarded|$0.00" principal="0" %}
 <div class="table-scroll" role="region" aria-label="Debts" tabindex="0" hidden><table data-results="debts"><caption>Debts</caption><thead><tr><th scope="col">Debt</th><th scope="col">Division 245 applies</th><th scope="col">Gross forgiven amount (your share)</th><th scope="col">Brought to account</th><th scope="col">Forgone by the creditor</th><th scope="col">Net forgiven amount</th></tr></thead><tbody></tbody></table></div>
 <div class="table-scroll" role="region" aria-label="Reductions" tabindex="0" hidden><table data-results="reductions"><caption>Reductions</caption><thead><tr><th scope="col">Loss, expenditure or asset</th><th scope="col">Amount</th><th scope="col">Reduced by</th><th scope="col">Remaining</th></tr></thead><tbody></tbody></table></div>

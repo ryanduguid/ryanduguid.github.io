@@ -31,13 +31,22 @@
   <div class="container">
     <div class="code">Error 404</div>
     <h1>No page at this address.</h1>
-    <p class="lead">The link may be out of date, or the address may have a typo. Try one of these instead.</p>
+    <p class="lead">The link may be out of date, or the address may have a typo. Search this site or start from a collection.</p>
+    <form class="tool-filter" id="tool-filter" method="dialog" role="search" aria-label="Search the site" hidden>
+      <label class="field" for="tool-search">Search the site<input type="search" id="tool-search" name="q" maxlength="100" autocomplete="off" /></label>
+      <p id="directory-status" class="field-note" role="status"></p>
+      <ul class="directory-results" id="directory-results"></ul>
+    </form>
+    <script type="module" src="/assets/tool-filter.mjs"></script>
     <div class="links">
       <a href="/">Home</a>
       <a href="/tools/">Tools</a>
       <a href="/contact/">Contact</a>
-      <a href="https://github.com/ryanduguid">github.com/ryanduguid</a>
-      <a href="/tools/#related-resources">Related resources</a>
+      <a href="/tools/business-calculators/">Business calculators</a>
+      <a href="/tools/individual-tax/">Individual tax calculators</a>
+      <a href="/rates/">Rates</a>
+      <a href="/tools/accounting-questions/">Questions</a>
+      <a href="/tools/depreciation-rates/">Find an asset</a>
     </div>
   </div>
   </main>

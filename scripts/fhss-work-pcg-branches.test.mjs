@@ -16,7 +16,7 @@ import * as calculate from '../assets/business-calculators.mjs';
 import { calculatorTools, fhssTools } from '../assets/webmcp-tools.mjs';
 import { LAST_SIC_DAY } from '../assets/fhss-contributions.mjs';
 import { checkModeFields } from '../assets/webmcp-business-b-payroll.mjs';
-import { aud, formReader } from './form-fields.mjs';
+import { allocationYears, aud, formReader } from './form-fields.mjs';
 
 const stated = { scopeConfirmed: true, mode: 'stated', determinationDate: '2025-06-20', concessional: '8500',
   nonConcessional: '5000', associatedEarnings: '850', withholdingBasis: 'unable', debtOffset: '0' };
@@ -201,13 +201,12 @@ test('self-education not connected to current employment is not deductible', () 
 
 const pcgForm = readFileSync('_includes/calculators/pcg-2021-4-allocation.html', 'utf8');
 // Each year radio's data, as assets/accounting-pages.mjs passes the checked one.
-const pcgYear = (year) => [...pcgForm.matchAll(/name="year" value="([^"]+)" data-scale="([^"]+)" data-base-rate="([^"]+)" data-company-rate="([^"]+)"/g)]
-  .map(([, name, scale, baseRate, companyRate]) => ({ name, scale, baseRate, companyRate })).find(({ name }) => name === year);
+const pcgYear = { name: '2020-21', ...allocationYears(pcgForm)['2020-21'] };
 const percent = (share) => (share === null ? 'none' : `${(share * 100).toFixed(2)}%`);
 const allocation = (changes) => {
   const none = Object.fromEntries(Array.from({ length: 5 }, (_, i) => [[`kind-${i + 1}`, 'none'], [`firm-${i + 1}`, '0'],
     [`deductions-${i + 1}`, '0'], [`other-${i + 1}`, '0']]).flat());
-  return pcgAllocationResult(formReader(pcgForm, { ...none, ...changes }), pcgYear('2020-21'), aud, percent);
+  return pcgAllocationResult(formReader(pcgForm, { ...none, ...changes }), pcgYear, aud, percent);
 };
 
 test('the PCG allocation scores all 3 factors against a benchmark', () => {

@@ -60,7 +60,8 @@ const evaluateScript = buildPageEvaluateScript(PATTERNS, {
 for (const route of ROUTES) {
   test(`slop-detect stays clean on ${route.path} (${route.theme})`, async ({ page, baseURL }, testInfo) => {
     test.skip(testInfo.project.name.startsWith('mobile'), 'slop-detect evaluates at the desktop scan viewport');
-    await page.goto(route.path, { waitUntil: 'networkidle' });
+    await page.goto(route.path);
+    await expect(page.locator('main:visible')).toBeVisible();
     await page.evaluate(theme => {
       if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
       else document.documentElement.removeAttribute('data-theme');

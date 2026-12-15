@@ -70,7 +70,7 @@ Depreciation effective lives
 
 ### Check a pack or calculate
 
-Each tool runs on a fictional example first and keeps its working visible.
+The 135 calculators include business and individual tax tools, depreciation and the Coal LSL levy. Search all tools.
 
 - 108 business calculators (GST, FBT, CGT, duty, payroll tax)
 - 25 individual tax, pay and super calculators
@@ -144,6 +144,7 @@ Browse reproducible evaluations Set up AI tools
 - Check a BAS pack: https://duguid.com.au/tools/workpaper-review-gate/
 - Open the 45-day example: https://duguid.com.au/examples/profit-vs-cash-flow/
 - Source data: https://duguid.com.au/assets/examples/lumbridge/sensitivity.json
+- Search all tools: https://duguid.com.au/tools/#tool-search
 - 25 individual tax, pay and super calculators: https://duguid.com.au/tools/individual-tax/
 - Use accounting functions in Excel: https://duguid.com.au/tools/ozzit/
 - Review a month-end close: https://duguid.com.au/tools/monthly-close-controls/

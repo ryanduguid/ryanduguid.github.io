@@ -31,9 +31,9 @@ export default defineConfig({
       fileName: () => "bklit-charts.mjs",
       cssFileName: "bklit-charts",
     },
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        inlineDynamicImports: true,
+        codeSplitting: false,
       },
     },
   },

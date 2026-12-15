@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { cents, number, ratioCents } from './money.mjs';
-// business-calculators.mjs re-exports this module, so GIC_QUARTERS is read inside functions only.
-import { GIC_QUARTERS } from './business-calculators.mjs';
+// business-core.mjs re-exports this module, so GIC_QUARTERS is read inside functions only.
+import { GIC_QUARTERS } from './business-core.mjs';
 
 // The super guarantee charge for one employee, read 18 November 2026:
 // - Payday Super, for a payday (QE day) from 1 July 2026: Superannuation Guarantee (Administration)

@@ -189,6 +189,8 @@ export function RateChart({
     return null;
   }
 
+  const endpoint = (point: RateChartPoint) =>
+    `${point.label ?? ""} ${formatRateMetric(point.value ?? 0, unit)}`.trim();
   const canvasProps: RateCanvasProps = {
     style,
     mode,
@@ -204,7 +206,7 @@ export function RateChart({
       <div
         className="bklit-chart-host bklit-chart-host--compact"
         role="img"
-        aria-label={`${seriesLabel}: ${points[0]?.label ?? ""} to ${points[points.length - 1]?.label ?? ""}`}
+        aria-label={`${seriesLabel}. First ${endpoint(points[0]!)}. Last ${endpoint(points[points.length - 1]!)}.`}
       >
         {style === "bar" ? <RateBarCanvas {...canvasProps} /> : <RateTimeSeriesCanvas {...canvasProps} />}
       </div>

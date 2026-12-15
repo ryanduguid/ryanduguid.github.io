@@ -13,6 +13,7 @@ export const dec = (c, e = 0, neg = false) => ({ neg, c, e });
 
 /** A literal such as '6666.66'. @param {string} text @returns {D} */
 export function lit(text) {
+  if (typeof text !== 'string' || !/^-?\d+(?:\.\d+)?$/.test(text)) throw new RangeError('Invalid decimal literal.');
   const [whole, fraction = ''] = text.replace('-', '').split('.');
   return dec(BigInt(whole + fraction), -fraction.length, text.startsWith('-'));
 }
@@ -43,15 +44,24 @@ export const mul = (a, b) => dec(a.c * b.c, a.e + b.e, a.neg !== b.neg);
 /** An exact quotient, at the exponent nearest a.e - b.e that holds it. The engines divide only by 20, 100 and 200, whose
  * only prime factors are 2 and 5, so some k of at most 3 makes the quotient exact. @param {D} a @param {D} b @returns {D} */
 export function div(a, b) {
+  if (!b.c) throw new RangeError('Division by zero.');
   const neg = a.neg !== b.neg;
   if (a.c === 0n) return dec(0n, a.e - b.e, neg);
   let k = 0;
-  while ((a.c * 10n ** BigInt(k)) % b.c !== 0n) k += 1;
-  return dec((a.c * 10n ** BigInt(k)) / b.c, a.e - b.e - k, neg);
+  let numerator = a.c;
+  // A terminating decimal with denominator b.c needs at most its bit length in places.
+  const limit = b.c.toString(2).length;
+  while (numerator % b.c !== 0n) {
+    if (k >= limit) throw new RangeError('The quotient has no finite decimal representation.');
+    numerator *= 10n;
+    k += 1;
+  }
+  return dec(numerator / b.c, a.e - b.e - k, neg);
 }
 
 /** `a` at exponent `e`, rounded half up or down (towards nil). @param {D} a @param {number} e @param {'half_up' | 'down'} mode @returns {D} */
 export function quantize(a, e, mode) {
+  if (mode !== 'half_up' && mode !== 'down') throw new RangeError('Unknown rounding mode.');
   if (a.e >= e) return dec(scaled(a, e), e, a.neg);
   const unit = 10n ** BigInt(e - a.e);
   let q = a.c / unit;

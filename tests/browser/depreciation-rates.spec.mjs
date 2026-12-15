@@ -15,7 +15,7 @@ async function rowCells(scope, description) {
 
 test('a typed asset shows its life, both rates and the date, Table B first', async ({ page }) => {
   await page.goto(PAGE);
-  await expect(page.locator('#finder-status')).toHaveText('9,311 rows to search.');
+  await expect(page.locator('#finder-status')).toHaveText('7,430 effective lives to search.');
   await page.getByLabel('Asset', { exact: true }).fill('laptop');
   await expect(page.locator('#finder-status')).toHaveText('4 rows match ‘laptop’.');
   const results = page.locator('#finder-results');
@@ -114,7 +114,7 @@ test('an input the calculator cannot use is named at its field', async ({ page }
   await page.goto(PAGE);
   const submit = page.getByRole('button', { name: 'Work out the deduction' });
   await submit.click();
-  await expect(page.getByRole('alert')).toHaveText('Enter a value.');
+  await expect(page.getByRole('alert')).toHaveText('Enter an amount.');
   await expect(page.getByLabel('Cost (AUD)')).toBeFocused();
 
   await page.getByLabel('Cost (AUD)').fill('1500');
@@ -138,7 +138,7 @@ test('an input the calculator cannot use is named at its field', async ({ page }
 
 test('the keyboard alone finds an asset and sends its life to the calculator', async ({ page }) => {
   await page.goto(PAGE);
-  await expect(page.locator('#finder-status')).toHaveText('9,311 rows to search.');
+  await expect(page.locator('#finder-status')).toHaveText('7,430 effective lives to search.');
   await page.getByLabel('Asset', { exact: true }).focus();
   await page.keyboard.type('desks');
   await page.keyboard.press('Enter');
@@ -156,7 +156,7 @@ test('the keyboard alone finds an asset and sends its life to the calculator', a
 test('a search sent with Enter is not drawn again once typing pauses', async ({ page }) => {
   await page.clock.install();
   await page.goto(PAGE);
-  await expect(page.locator('#finder-status')).toHaveText('9,311 rows to search.');
+  await expect(page.locator('#finder-status')).toHaveText('7,430 effective lives to search.');
   // The page's timers fire only when the test moves the clock on.
   await page.clock.pauseAt(Date.now() + 60_000);
   await page.getByLabel('Asset', { exact: true }).focus();
@@ -418,7 +418,8 @@ test('a citation and a link copy, and the link restores the calculation', async 
   await expect(page.locator('.schedule-actions [role="status"]')).toHaveText('Link copied.');
   const link = await page.evaluate(() => navigator.clipboard.readText());
   expect(link).toBe(await page.getByRole('link', { name: 'Link to this calculation' }).getAttribute('href'));
-  expect(link).toMatch(/\?cost=1%2C500&life=5&start=2025-07-01&year=2026&method=diminishing-value&use=62\.5#deduction$/);
+  expect(new URL(link).search).toBe('');
+  expect(link).toMatch(/#deduction&cost=1%2C500&life=5&start=2025-07-01&year=2026&method=diminishing-value&use=62\.5$/);
   // The life came from LI 2025/20, which commenced after this start date, so the result says so.
   await expect(page.locator('#deduction-output')).toContainText('LI 2025/20 commenced on 16 September 2025, after this start date');
 
@@ -433,7 +434,7 @@ test('a citation and a link copy, and the link restores the calculation', async 
   // Opened without a row chosen, the life is not credited to the determination.
   await expect(line).toContainText('Effective life 5 years, entered for this working and not taken from a row of the determination.');
   // Once the tables arrive the address still holds the calculation, so it can be reloaded or shared.
-  await expect(page.locator('#finder-status')).toHaveText('9,311 rows to search.');
+  await expect(page.locator('#finder-status')).toHaveText('7,430 effective lives to search.');
   await expect(page).toHaveURL(link);
 });
 
@@ -459,6 +460,8 @@ test('a link the form cannot hold fills nothing and says why', async ({ page }) 
   await expect(page.getByLabel('Cost (AUD)')).toHaveValue('');
   // A link with an input blank names that field, and one it leaves out keeps the form's default.
   await page.goto(`${PAGE}?cost=1500&life=5&start=&year=2026&method=prime-cost#deduction`);
+  await expect(page).toHaveURL(/#deduction&cost=1500&/);
+  expect(new URL(page.url()).search).toBe('');
   await expect(page.getByRole('alert')).toHaveText('Enter a date.');
   await expect(page.getByLabel('First used or installed ready for use')).toHaveAttribute('aria-invalid', 'true');
   await expect(page.getByLabel('Taxable use (%)')).toHaveValue('100');

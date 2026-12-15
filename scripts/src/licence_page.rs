@@ -24,7 +24,14 @@ fn linkify_urls(escaped: &str) -> String {
             let clean = trimmed.trim_start_matches('(');
             let prefix = &trimmed[..trimmed.len() - clean.len()];
             if clean.starts_with("https://") || clean.starts_with("http://") {
-                format!("{prefix}<a href=\"{clean}\">{clean}</a>{suffix}")
+                // Preserve the original licence wording, including its printed URL.
+                let href = match clean {
+                    "http://www.apache.org/licenses/LICENSE-2.0" => {
+                        "https://www.apache.org/licenses/LICENSE-2.0".to_owned()
+                    }
+                    _ => clean.replace('"', "&quot;"),
+                };
+                format!("{prefix}<a href=\"{href}\">{clean}</a>{suffix}")
             } else {
                 token.to_owned()
             }

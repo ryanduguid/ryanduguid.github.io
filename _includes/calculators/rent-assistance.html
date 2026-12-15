@@ -1,6 +1,6 @@
 <section class="business-calculator" id="rent-assistance">
-<form method="dialog" class="calculator-split" data-calculator="rent-assistance">
-<fieldset disabled><legend>The person and their rent</legend><div class="form-grid">
+<form method="dialog" class="calculator-split" data-calculator="rent-assistance" autocomplete="off">
+<fieldset disabled aria-describedby="rent-assistance-input-help"><legend>The person and their rent</legend><div class="form-grid">
 <label class="field" for="rent-assistance-date">Day the rate is for<input enterkeyhint="next" id="rent-assistance-date" name="date" type="date" min="2026-07-01" max="2027-03-19" value="2026-10-01" required /></label>
 <div class="field"><label for="rent-assistance-situation">Family situation</label><select name="situation" id="rent-assistance-situation"><option value="single" selected>Single</option><option value="single_sharer">Single, sharing accommodation (not with disability support pension or carer payment)</option><option value="couple">Couple, only one receives rent assistance</option><option value="couple_both_receive">Couple, both receive rent assistance</option><option value="illness_separated">Member of an illness-separated couple</option><option value="respite_care">Member of a respite care couple</option><option value="temporarily_separated">Member of a temporarily separated couple</option><option value="partner_in_gaol">Partner in prison</option></select></div>
 <label class="field" for="rent-assistance-rent">Fortnightly rent, a couple’s combined (AUD)<input enterkeyhint="done" id="rent-assistance-rent" name="fortnightly-rent" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="400.00" required /></label>
@@ -12,7 +12,7 @@
 <div class="field"><label for="rent-assistance-partner-not-veteran">No partner receives a service pension, income support supplement or veteran payment</label><select name="partner-not-veteran" id="rent-assistance-partner-not-veteran"><option value="yes" selected>Yes</option><option value="no">No</option></select></div>
 </div></fieldset>
 <button type="submit" class="button">Calculate</button></fieldset>
-<p class="field-note">Enter each fact as established. Any ‘No’ stops the calculation with the provision that falls outside scope.</p>
+<p class="field-note" id="rent-assistance-input-help">Enter each fact as established. Any ‘No’ stops the calculation with the provision that falls outside scope.</p>
 {% include calculator-example.html inputs="Single, 1 October 2026; fortnightly rent $400.00" rows="Rent assistance a fortnight|$181.65;Rent threshold a fortnight|$157.80;Rate A (over threshold)|$181.65;Maximum rate a fortnight|$223.80;Provision|s 1070L item 1, s 1070Q item 1;Rates applied|from 20 September 2026 (2026-27)" principal="0" note="Services Australia decides whether rent is paid and how much counts; thresholds and rates change on 20 March and 20 September" %}
 <div class="table-scroll" role="region" aria-label="Rates and limits applied" tabindex="0" hidden><table data-results="working"><caption>Rates and limits applied</caption><thead><tr><th scope="col">Amount</th><th scope="col">Authority</th><th scope="col">Value</th></tr></thead><tbody></tbody></table></div>
 {% capture sources %}

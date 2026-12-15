@@ -1,6 +1,6 @@
 <section class="business-calculator" id="tourist-refund">
-<form method="dialog" class="calculator-split" data-calculator="tourist-refund">
-<fieldset disabled><legend>A traveller’s claim</legend><div class="form-grid">
+<form method="dialog" class="calculator-split" data-calculator="tourist-refund" autocomplete="off">
+<fieldset disabled aria-describedby="tourist-refund-input-help"><legend>A traveller’s claim</legend><div class="form-grid">
 <label class="field" for="tourist-refund-departure">Departure day<input enterkeyhint="next" id="tourist-refund-departure" name="departure" type="date" min="1900-01-01" max="2100-12-31" value="2026-03-20" required /></label>
 <div class="field"><label for="tourist-refund-by">Leaving on</label><select name="by" id="tourist-refund-by"><option value="aircraft" selected>An aircraft</option><option value="ship">A ship</option></select></div>
 <label class="field" for="tourist-refund-minutes">Minutes before the scheduled departure you complete the TRS verification<input enterkeyhint="next" id="tourist-refund-minutes" name="minutes" type="number" inputmode="numeric" min="0" max="10080" step="1" value="45" required /></label>
@@ -54,7 +54,7 @@
 </fieldset>
 </div>
 <button type="submit" class="button">Calculate</button></fieldset>
-<p class="field-note">Enter each fact as established. The amounts are what the scheme refunds before any rounding for cash.</p>
+<p class="field-note" id="tourist-refund-input-help">Enter each fact as established. The amounts are what the scheme refunds before any rounding for cash.</p>
 {% include calculator-example.html inputs="2025-26; leaving by aircraft on 20 March 2026, at the TRS facility 45 minutes before departure; item 1 general bought 10 March 2026, $330.00 with $30.00 GST; item 2 wine bought 10 March 2026, $100.00 with $9.09 GST" rows="Total refund|$53.59;GST refund|$39.09;Wine tax refund|$14.50;Price of the qualifying items|$430.00;Conditions not met|None" principal="0" note="The refund is the unrounded statutory amount displayed to the cent under this worksheet's presentation policy, not a verified ABF settlement amount, and is not rounded for cash: regs 168-5.11 and 25-5.04 round a cash payment to the nearest 5 cents, reg 168-5.14 allows cash only at an airport facility for $200 or less including wine tax, and the ABF states that it does not pay TRS refunds in cash" %}
 <div class="table-scroll" role="region" aria-label="Items" tabindex="0" hidden><table data-results="items"><caption>Items</caption><thead><tr><th scope="col">Item</th><th scope="col">Qualifies</th><th scope="col">Conditions not met</th><th scope="col">Wine tax borne</th></tr></thead><tbody></tbody></table></div>
 <div class="table-scroll" role="region" aria-label="Conditions" tabindex="0" hidden><table data-results="conditions"><caption>Conditions</caption><thead><tr><th scope="col">Condition and authority</th><th scope="col">Met</th></tr></thead><tbody></tbody></table></div>

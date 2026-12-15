@@ -6,32 +6,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#000000" />
   <meta name="color-scheme" content="dark" />
-  <title>{{ page.title }}</title>
-  <meta name="description" content="{{ page.description }}" />
+  <title>{{ page.title | escape_once }}</title>
+  <meta name="description" content="{{ page.description | escape_once }}" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta property="og:title" content="{{ page.title }}" />
-  <meta property="og:description" content="{{ page.description }}" />
+  <meta property="og:title" content="{{ page.title | escape_once }}" />
+  <meta property="og:description" content="{{ page.description | escape_once }}" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Ryan Duguid" />
   <meta property="og:locale" content="en_AU" />
-  <meta property="og:url" content="https://duguid.com.au{{ page.url }}" />
-  <meta property="og:image" content="https://duguid.com.au/assets/{{ site.data.social_cards.questions.output }}" />
+  <meta property="og:url" content="https://duguid.com.au{{ page.url | escape_once }}" />
+  <meta property="og:image" content="https://duguid.com.au/assets/{{ site.data.social_cards.questions.output | escape_once }}" />
   <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="{{ site.data.social_cards.questions.alt }}" />
+  <meta property="og:image:alt" content="{{ site.data.social_cards.questions.alt | escape_once }}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{{ page.title }}" />
-  <meta name="twitter:description" content="{{ page.description }}" />
-  <meta name="twitter:image" content="https://duguid.com.au/assets/{{ site.data.social_cards.questions.output }}" />
-  <meta name="twitter:image:alt" content="{{ site.data.social_cards.questions.alt }}" />
-  <link rel="canonical" href="https://duguid.com.au{{ page.url }}" />
+  <meta name="twitter:title" content="{{ page.title | escape_once }}" />
+  <meta name="twitter:description" content="{{ page.description | escape_once }}" />
+  <meta name="twitter:image" content="https://duguid.com.au/assets/{{ site.data.social_cards.questions.output | escape_once }}" />
+  <meta name="twitter:image:alt" content="{{ site.data.social_cards.questions.alt | escape_once }}" />
+  <link rel="canonical" href="https://duguid.com.au{{ page.url | escape_once }}" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
   <link rel="apple-touch-icon" href="/assets/favicon-180.png" />
-  <link rel="alternate" type="text/plain" href="https://duguid.com.au{{ page.url }}index.txt" />
+  <link rel="alternate" type="text/plain" href="https://duguid.com.au{{ page.url | escape_once }}index.txt" />
   <link rel="preload" href="/assets/fonts/Besley-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/SplineSansMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
@@ -39,8 +39,8 @@
   <link rel="stylesheet" href="/assets/tokens.css?v={{ site.asset_version }}" />
   <link rel="stylesheet" href="/assets/site.css?v={{ site.asset_version }}" />
 
-  <link rel="stylesheet" href="/assets/accounting-pages.css?v=20261126a" />
-  <script type="module" src="/assets/accounting-pages.mjs"></script>
+  <link rel="stylesheet" href="/assets/accounting-pages.css?v={{ site.asset_version }}" />
+  <script type="module" src="/assets/accounting-pages.mjs?v={{ site.asset_version }}"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -51,9 +51,9 @@
   <main id="main" class="site-main accounting-page">
     <article class="article">
       <header class="article-header site-shell">
-        <nav class="article-crumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li><li><a href="/tools/accounting-questions/">Accounting questions</a></li><li aria-current="page">{{ topic.label }}</li></ol></nav>
-        <h1>{{ topic.label }}</h1>
-        <p class="lead-note">{% if page.lead %}{{ page.lead }}{% else %}Practical steps, records and official guidance on {{ topic.label | downcase }}.{% endif %}</p>
+        <nav class="article-crumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li><li><a href="/tools/accounting-questions/">Accounting questions</a></li><li aria-current="page">{{ topic.label | escape_once }}</li></ol></nav>
+        <h1>{{ topic.label | escape_once }}</h1>
+        <p class="lead-note">{% if page.lead %}{{ page.lead | escape_once }}{% else %}Practical steps, records and official guidance on {{ topic.label | downcase }}.{% endif %}</p>
         <p class="page-meta">{% if checked > 0 %}{{ checked }} of {{ questions | size }} answers checked {% if first_check == last_check %}{{ last_check | date: "%e %B %Y" | strip }}{% else %}between {{ first_check | date: "%e %B %Y" | strip }} and {{ last_check | date: "%e %B %Y" | strip }}{% endif %}. Other guidance reviewed {{ topic.reviewed | date: "%e %B %Y" | strip }}.{% else %}Source review: {{ topic.reviewed | date: "%e %B %Y" | strip }}.{% endif %} Page updated {{ page.updated | date: "%e %B %Y" | strip }}.</p>
       </header>
       <div class="site-shell accounting-content">
@@ -76,7 +76,7 @@
         </details>
         <noscript><p>All {{ questions | size }} answers are available below. JavaScript adds search, selection and checklist downloads.</p></noscript>
         {% capture question_sections %}
-        <section class="question-group" id="{{ topic.id }}" data-topic="{{ topic.id }}">
+        <section class="question-group" id="{{ topic.id | escape_once }}" data-topic="{{ topic.id | escape_once }}">
           <h2 class="visually-hidden">Questions</h2>
           {% for question in questions %}
           {% assign source = site.data.accounting_questions.sources[question.source] %}
@@ -109,7 +109,7 @@
     </article>
   </main>
 {% include site-footer.html %}
-<script type="application/ld+json">
+<script type="application/ld+json">{% capture structured_data %}
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -117,8 +117,8 @@
       "@type": "WebPage",
       "@id": "https://duguid.com.au{{ page.url }}#webpage",
       "url": "https://duguid.com.au{{ page.url }}",
-      "name": "{{ page.title }}",
-      "description": "{{ page.description }}",
+      "name": {{ page.title | jsonify }},
+      "description": {{ page.description | jsonify }},
       "inLanguage": "en-AU",
       "datePublished": "2026-09-20",
       "dateModified": "{{ page.updated | date: "%Y-%m-%d" }}",
@@ -164,7 +164,7 @@
         {
           "@type": "ListItem",
           "position": 4,
-          "name": "{{ topic.label }}",
+          "name": {{ topic.label | jsonify }},
           "item": "https://duguid.com.au{{ page.url }}"
         }
       ]
@@ -186,4 +186,4 @@
     }
   ]
 }
-</script></body></html>
+{% endcapture %}{{ structured_data | replace: '<', '\u003c' | replace: '>', '\u003e' | replace: '&', '\u0026' }}</script></body></html>

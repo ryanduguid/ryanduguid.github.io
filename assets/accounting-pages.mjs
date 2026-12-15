@@ -1,6 +1,9 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
+import { loadBusinessCalculators, loadIndividualCalculators } from './calculator-registry.mjs';
+import { registrar } from './webmcp-register.mjs';
+
 import { BODY_NAMES, kg, vehicleRows } from './vehicle-rows.mjs';
 import {
   GLOBAL_INCOME_YEARS,
@@ -77,6 +80,14 @@ function renderResult(output, result) {
 const CHARTED_CALCULATORS = new Set(['cash', 'super-projection', 'div7a-schedule', 'loan', 'tofa-accruals', 'payday-cashflow', 'deferred-revenue']);
 
 const forms = [...document.querySelectorAll('form[data-calculator]')];
+function inputMessage(error) {
+  if (!(error instanceof Error) || error.constructor !== Error) {
+    return 'Check the inputs and try again. If the problem continues, reload this page.';
+  }
+  if (error.message === 'decimal.InvalidOperation') return 'Enter a decimal number such as 1250.50.';
+  return error.message.replace(/between (-?\d+) and (-?\d+)\.$/, (_, low, high) =>
+    `between ${Number(low).toLocaleString('en-AU')} and ${Number(high).toLocaleString('en-AU')}.`);
+}
 function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualResult, engines }, fhssMod, workExpensesMod, transferBalanceMod,
   pensionMinimumMod, governmentSuperMod, residencyDaysMod, lodgmentMod, dbIncomeCapMod, foreignPensionMod, scholarshipMod, crystallisationMod, helpIndexationMod, essDiscountMod]) {
   const { fhssResult } = fhssMod;
@@ -94,19 +105,16 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
   const { essDiscountResult } = essDiscountMod;
   for (const form of forms) {
     const output = form.querySelector('output');
-    if (output.textContent.startsWith('Calculators could not load')) output.textContent = 'Enter the inputs and calculate.';
+    if (!output.textContent || output.textContent.startsWith('Calculators could not load')) output.textContent = 'Enter the inputs and calculate.';
   }
-  // WebMCP: offer this page's calculator to the browser's agent. The draft spec puts
-  // modelContext on document; early Chrome builds used navigator. Other browsers skip the import.
-  const modelContext = document.modelContext ?? navigator.modelContext;
+  const register = registrar(window);
   // A failed import or registration leaves the form itself untouched; the warning keeps the cause.
-  if (modelContext?.registerTool) import('./webmcp-tools.mjs').then(async ({
-    calculatorTools, individualTaxTools, fhssTools, workExpensesTools, governmentSuperTools, pensionMinimumTools,
+  if (register) import('./webmcp-core.mjs').then(async ({
+    individualTaxTools, fhssTools, workExpensesTools, governmentSuperTools, pensionMinimumTools,
     transferBalanceTools, residencyDaysTools, lodgmentRequiredTools, dbIncomeCapTools, foreignPensionTools, scholarshipTools, crystallisationTools, helpIndexationTools, essDiscountTools,
   }) => {
+    const individual = engines ? individualTaxTools(engines) : {};
     const tools = {
-      ...calculatorTools(calculate),
-      ...(engines ? individualTaxTools(engines) : {}),
       ...(fhssMod.fhss ? fhssTools(fhssMod) : {}),
       ...(workExpensesMod.workExpenses ? workExpensesTools(workExpensesMod) : {}),
       ...(transferBalanceMod.transferBalance ? transferBalanceTools(transferBalanceMod) : {}),
@@ -121,10 +129,12 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       ...(helpIndexationMod.helpIndexation ? helpIndexationTools(helpIndexationMod) : {}),
       ...(essDiscountMod.essDiscount ? essDiscountTools(essDiscountMod) : {}),
     };
-    for (const form of forms) {
-      const tool = tools[form.dataset.calculator];
-      if (tool) await modelContext.registerTool(tool);
-    }
+    await Promise.all(forms.map(async form => {
+      const kind = form.dataset.calculator;
+      const tool = Object.hasOwn(individual, kind) ? individual[kind] : Object.hasOwn(tools, kind) ? tools[kind]
+        : await (await import('./webmcp-business.mjs')).businessTool(kind, calculate);
+      if (tool) await register(tool);
+    }));
   }).catch(error => console.warn('WebMCP tool registration failed:', error));
   const embedded = isEmbeddedContext();
   const pageCalculators = new Set(forms.map(f => f.dataset.calculator ?? ''));
@@ -136,6 +146,22 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
     form.setAttribute('novalidate', '');
     form.addEventListener('input', event => {
       if (event.target.matches('input, select, textarea')) fieldErrors.clearFieldError(event.target);
+      if (event.target.type === 'radio') {
+        for (const radio of form.elements) {
+          if (radio.name === event.target.name && radio.hasAttribute('aria-invalid')) fieldErrors.clearFieldError(radio);
+        }
+      }
+    });
+    form.addEventListener('paste', event => {
+      const control = event.target;
+      if (!control.matches('input[type="number"], input[inputmode="decimal"], input[data-money]')) return;
+      const text = event.clipboardData?.getData('text/plain');
+      if (!text || !/[$,]/.test(text)) return;
+      const digits = fieldErrors.pastedNumber(text, fieldErrors.isMoneyField(control));
+      if (digits === null) return;
+      event.preventDefault();
+      control.value = digits;
+      control.dispatchEvent(new Event('input', { bubbles: true }));
     });
     const output = form.querySelector('output');
     // Announce a new result as a whole, in the order the sentence reads.
@@ -182,8 +208,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       weeks: Array.from({ length: 13 }, (_, i) => ({ receipts: value(`receipts-${i + 1}`), payments: value(`payments-${i + 1}`) })) });
     if (cashDownload) {
       const start = form.elements.namedItem('start-date');
-      const today = new Date();
-      start.value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+      start.defaultValue = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Australia/Sydney' }).format(new Date());
       const fileStatus = form.querySelector('#cash-file-status');
       form.querySelector('#save-cash').addEventListener('click', () => {
         if (!fieldErrors.reportFirstInvalid(form)) return;
@@ -191,7 +216,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           const data = calculate.parseCashScenario(JSON.stringify(cashInputs()));
           download(JSON.stringify(data, null, 2), 'cash-forecast-inputs.json', 'application/json');
           fileStatus.textContent = 'Inputs saved. Load this file to continue the forecast later.';
-        } catch (error) { fileStatus.textContent = error.message; }
+        } catch (error) { fileStatus.textContent = inputMessage(error); }
       });
       form.querySelector('#load-cash').addEventListener('change', async event => {
         const file = event.target.files[0];
@@ -210,16 +235,39 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
             form.elements.namedItem(`receipts-${i + 1}`).value = row.receipts;
             form.elements.namedItem(`payments-${i + 1}`).value = row.payments;
           });
+          example.hidden = true;
           invalidate();
           fileStatus.textContent = 'Inputs loaded. Calculate to refresh the results.';
-        } catch (error) { fileStatus.textContent = error.message; }
+        } catch (error) { fileStatus.textContent = inputMessage(error); }
         finally { for (const fieldset of fieldsets) fieldset.disabled = false; event.target.value = ''; }
       });
     }
 
-    function invalidate(event) { // eslint-disable-line no-inner-declarations -- a function declaration scoped to the cash download block, used only by its handlers
+    const example = document.createElement('span');
+    example.className = 'field-note';
+    example.textContent = 'Example inputs';
+    example.hidden = form.dataset.edited === 'true';
+    let focusResult = true;
+    function invalidate(event) { // eslint-disable-line no-inner-declarations -- event handlers share this form's current state
       if (event?.target.type === 'file') return;
-      if (form.dataset.calculated) output.textContent = 'Inputs changed. Calculate again.';
+      if (event) {
+        example.hidden = true;
+        form.querySelector('.calc-share-fallback')?.remove();
+      }
+      if (event && form.dataset.calculated === 'true') {
+        const notice = document.createElement('strong');
+        notice.textContent = 'Previous result. Inputs changed. Calculate again.';
+        output.classList.add('is-stale');
+        output.prepend(notice);
+        delete form.dataset.calculated;
+      } else if (!event && output.classList.contains('is-stale')) {
+        output.classList.remove('is-stale');
+        output.textContent = 'Inputs changed. Calculate again.';
+      }
+      if (form.dataset.calculated) {
+        output.textContent = 'Inputs changed. Calculate again.';
+        delete form.dataset.calculated;
+      }
       // The first edit replaces the fictional example the page opens with.
       else if (output.hasAttribute('data-example')) output.textContent = 'Enter the inputs and calculate.';
       output.removeAttribute('data-example');
@@ -271,6 +319,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
         // Default inputs may occasionally omit optional start states; chart stays cleanly ready for submit.
       }
     }
+    if (example.hidden) invalidate();
     form.addEventListener('input', invalidate);
     form.addEventListener('change', invalidate);
     if (cashDownload) cashDownload.addEventListener('click', () => {
@@ -288,10 +337,24 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
         if (rows) renderTableRows(table, rows);
       }
     };
+    const markProblem = error => {
+      const name = error?.field;
+      if (typeof name !== 'string') return false;
+      const control = form.elements.namedItem(name) || form.elements.namedItem(name.replaceAll('_', '-'));
+      if (!(control instanceof HTMLElement) || control.matches(':disabled')) return false;
+      fieldErrors.showFieldError(control, inputMessage(error), false);
+      const drawer = control.closest('details');
+      if (drawer) drawer.open = true;
+      control.focus();
+      return true;
+    };
     form.addEventListener('submit', event => {
       event.preventDefault();
       invalidate();
-      if (!fieldErrors.reportFirstInvalid(form)) return;
+      if (!fieldErrors.reportFirstInvalid(form)) {
+        emitChart('duguid:calculator-invalid', null);
+        return;
+      }
       try {
         const out = runCalculator(form.dataset.calculator, {
           form, calculate, fbtForms, individualResult, value, money, showTables,
@@ -323,15 +386,64 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           applied.hidden = false;
         }
       } catch (error) {
-        output.textContent = error.message;
+        invalidate();
+        emitChart('duguid:calculator-invalid', null);
+        output.textContent = inputMessage(error);
+        form.dataset.calculated = 'error';
+        if (focusResult && markProblem(error)) return;
       }
+      if (!focusResult) return;
       output.tabIndex = -1;
       output.focus({ preventScroll: true });
       output.scrollIntoView({ behavior: 'instant', block: 'nearest' });
     });
 
+    const schema = extractFormSchema(form);
+    const recalculate = () => {
+      if (!form.checkValidity()) return false;
+      focusResult = false;
+      try { form.requestSubmit(); } finally { focusResult = true; }
+      return form.dataset.calculated === 'true';
+    };
+    const restoreScenario = staged => {
+      applyFormValues(form, schema, staged);
+      for (const control of form.querySelectorAll('[aria-invalid]')) fieldErrors.clearFieldError(control);
+      showFields();
+      markSolved();
+      invalidate();
+      example.hidden = true;
+      return staged.size === schema.fields.size && recalculate();
+    };
+    const sampleActions = document.createElement('div');
+    sampleActions.className = 'calc-utility-actions calc-example-actions';
+    sampleActions.append(example);
+    let syncYearButtons = () => {};
+    for (const clear of [true, false]) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'calc-utility-btn';
+      button.textContent = clear ? 'Clear all inputs' : 'Reload the example';
+      button.addEventListener('click', () => {
+        form.reset();
+        for (const control of form.elements) {
+          if (control.hasAttribute('aria-invalid')) fieldErrors.clearFieldError(control);
+          if (!clear || !schema.fields.has(control.name)) continue;
+          if (control.type === 'checkbox') control.checked = false;
+          else if (control.type !== 'radio' && control.type !== 'select-one') control.value = '';
+        }
+        showFields();
+        markSolved();
+        invalidate();
+        output.textContent = 'Enter the inputs and calculate.';
+        example.hidden = clear;
+        if (schema.yearField) syncYearButtons(value(schema.yearField));
+        for (const status of form.querySelectorAll('.calc-utility-status, #cash-file-status')) status.textContent = '';
+        form.querySelector('.calc-share-fallback')?.remove();
+      });
+      sampleActions.append(button);
+    }
+    form.querySelector('fieldset').append(sampleActions);
     if (!embedded) {
-      const schema = extractFormSchema(form);
       const utilityBar = document.createElement('div');
       utilityBar.className = 'calc-utility-bar';
       const actionsRow = document.createElement('div');
@@ -343,7 +455,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
 
       /** @type {HTMLButtonElement[]} */
       const yearButtons = [];
-      const syncYearButtons = (activeYear) => {
+      syncYearButtons = (activeYear) => {
         for (const btn of yearButtons) {
           btn.setAttribute('aria-pressed', btn.dataset.globalYear === activeYear ? 'true' : 'false');
         }
@@ -363,11 +475,9 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           delete form.dataset.scenarioYearLocked;
           writeStoredIncomeYear(getSafeLocalStorage(), newYear);
         }
-        if (form.dataset.calculated === 'true') {
-          form.requestSubmit();
-        } else {
-          invalidate();
-        }
+        example.hidden = true;
+        if (form.dataset.calculated === 'true' && form.checkValidity()) recalculate();
+        else invalidate();
         statusEl.textContent = fromStorage
           ? `Income year updated to ${newYear} from another tab.`
           : `Income year set to ${newYear}.`;
@@ -380,9 +490,11 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
         yearGroup.setAttribute('aria-label', 'Global income year');
         const yearLabel = document.createElement('span');
         yearLabel.className = 'calc-year-switcher__label';
-        yearLabel.textContent = 'Income year';
+        yearLabel.textContent = 'Income year saved across calculators on this device';
+        const unavailable = GLOBAL_INCOME_YEARS.filter(year => !schema.supportedGlobalYears.includes(year));
+        if (unavailable.length) yearLabel.textContent += `. This calculator does not cover ${unavailable.join(', ')}.`;
         yearGroup.append(yearLabel);
-        for (const yr of GLOBAL_INCOME_YEARS) {
+        for (const yr of schema.supportedGlobalYears) {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'calc-year-switcher__btn';
@@ -393,13 +505,15 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           yearButtons.push(btn);
           yearGroup.append(btn);
         }
-        actionsRow.append(yearGroup);
+        const yearControl = form.querySelector(`[name="${CSS.escape(schema.yearField)}"]`);
+        const group = yearControl.closest(yearControl.type === 'radio' ? 'fieldset' : 'label');
+        (group ?? yearControl).after(yearGroup);
 
         form.addEventListener('change', event => {
           if (event.target?.name !== schema.yearField) return;
           const chosen = String(readFormValues(form, schema).get(schema.yearField) ?? '');
           syncYearButtons(chosen);
-          if (GLOBAL_INCOME_YEARS.includes(chosen)) {
+          if (schema.supportedGlobalYears.includes(chosen)) {
             delete form.dataset.scenarioYearLocked;
             writeStoredIncomeYear(getSafeLocalStorage(), chosen);
           }
@@ -407,7 +521,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
 
         window.addEventListener('storage', event => {
           if (event.key !== INCOME_YEAR_STORAGE_KEY || !event.newValue) return;
-          if (!GLOBAL_INCOME_YEARS.includes(event.newValue)) return;
+          if (!schema.supportedGlobalYears.includes(event.newValue)) return;
           // An explicitly loaded historical scenario must not silently change on cross-tab events.
           if (form.dataset.scenarioYearLocked === 'true') return;
           applyYearChange(event.newValue, { persist: false, fromStorage: true });
@@ -417,7 +531,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       /** @type {HTMLInputElement | null} */
       let shareFallbackInput = null;
       const showShareFallback = (urlText, note) => {
-        if (!shareFallbackInput) {
+        if (!shareFallbackInput?.isConnected) {
           shareFallbackInput = document.createElement('input');
           shareFallbackInput.type = 'text';
           shareFallbackInput.readOnly = true;
@@ -434,6 +548,18 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       };
 
       if (!cashDownload) {
+        const excluded = new Set([...schema.fields.values()].filter(spec => !spec.shareable).map(spec => spec.label || spec.name));
+        const note = excluded.size ? ` Links and files omit ${[...excluded].join(', ')}. Check these inputs before calculating.` : '';
+        if (note) {
+          const warning = document.createElement('p');
+          warning.className = 'field-note';
+          warning.textContent = note.trim();
+          utilityBar.append(warning);
+        }
+        const showProblem = error => {
+          statusEl.textContent = inputMessage(error);
+          markProblem(error);
+        };
         const shareBtn = document.createElement('button');
         shareBtn.type = 'button';
         shareBtn.className = 'calc-utility-btn';
@@ -441,14 +567,11 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
         shareBtn.addEventListener('click', async () => {
           if (!fieldErrors.reportFirstInvalid(form)) return;
           try {
-            const { fragment, omittedCount } = buildShareFragment(schema, readFormValues(form, schema));
+            const { fragment } = buildShareFragment(schema, readFormValues(form, schema));
             const shareUrl = new URL(window.location.href);
             shareUrl.search = '';
             shareUrl.hash = fragment;
             const urlText = shareUrl.toString();
-            const note = omittedCount
-              ? ' Excluded identifier or free-text fields were omitted.'
-              : '';
             if (navigator.clipboard?.writeText) {
               try {
                 await navigator.clipboard.writeText(urlText);
@@ -461,7 +584,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
               showShareFallback(urlText, note);
             }
           } catch (error) {
-            statusEl.textContent = error.message;
+            showProblem(error);
           }
         });
 
@@ -472,13 +595,11 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
         exportBtn.addEventListener('click', () => {
           if (!fieldErrors.reportFirstInvalid(form)) return;
           try {
-            const { json, omittedCount } = buildScenarioJson(schema, readFormValues(form, schema));
+            const { json } = buildScenarioJson(schema, readFormValues(form, schema));
             download(json, `${schema.calculator}-scenario.json`, 'application/json');
-            statusEl.textContent = omittedCount
-              ? 'Scenario exported as JSON. Excluded identifier or free-text fields were omitted.'
-              : 'Scenario exported as JSON.';
+            statusEl.textContent = `Scenario exported as JSON.${note}`;
           } catch (error) {
-            statusEl.textContent = error.message;
+            showProblem(error);
           }
         });
 
@@ -495,17 +616,14 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           try {
             if (file.size > MAX_JSON_BYTES) throw new Error('Choose a scenario file under 64 KB.');
             const staged = parseScenarioJson(schema, await file.text(), readFormValues(form, schema));
-            applyFormValues(form, schema, staged);
-            if (conditionalFields.length) showFields();
-            if (solveFields.length) markSolved();
+            const calculated = restoreScenario(staged);
             if (schema.yearField && staged.has(schema.yearField)) {
               form.dataset.scenarioYearLocked = 'true';
               syncYearButtons(String(staged.get(schema.yearField)));
             }
-            invalidate();
-            statusEl.textContent = 'Scenario loaded. Calculate to refresh the results.';
+            statusEl.textContent = calculated ? 'Scenario loaded and calculated.' : `Scenario loaded. Check the inputs and calculate.${note}`;
           } catch (error) {
-            statusEl.textContent = error.message;
+            statusEl.textContent = inputMessage(error);
           } finally {
             event.target.value = '';
           }
@@ -533,26 +651,23 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           try {
             const staged = parseShareFragment(schema, window.location.hash, readFormValues(form, schema));
             if (staged) {
-              applyFormValues(form, schema, staged);
-              if (conditionalFields.length) showFields();
-              if (solveFields.length) markSolved();
+              const calculated = restoreScenario(staged);
               if (schema.yearField && staged.has(schema.yearField)) {
                 form.dataset.scenarioYearLocked = 'true';
                 yearLoadedFromFragment = true;
                 syncYearButtons(String(staged.get(schema.yearField)));
               }
-              invalidate();
-              statusEl.textContent = 'Shared scenario loaded from link fragment. Calculate to view results.';
+              statusEl.textContent = calculated ? 'Shared scenario loaded and calculated.' : 'Shared scenario loaded. Check the inputs and calculate.';
             }
           } catch (error) {
-            statusEl.textContent = error.message;
+            statusEl.textContent = inputMessage(error);
           }
         }
       }
 
       if (schema.yearField && !yearLoadedFromFragment) {
         const defaultYear = String(schema.fields.get(schema.yearField)?.defaultValue ?? '');
-        const storedYear = readStoredIncomeYear(getSafeLocalStorage());
+        const storedYear = form.dataset.edited === 'true' ? value(schema.yearField) : readStoredIncomeYear(getSafeLocalStorage());
         const resolved = resolveIncomeYear({
           supportedYears: schema.supportedGlobalYears,
           storedYear,
@@ -560,6 +675,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           embedded,
         });
         if (resolved.source === 'storage' && resolved.year !== defaultYear) {
+          if (!statusEl.textContent) statusEl.textContent = `Using the income year saved on this device (${resolved.year}).`;
           applyFormValues(form, schema, new Map([[schema.yearField, resolved.year]]));
           if (conditionalFields.length) showFields();
           invalidate();
@@ -1120,11 +1236,49 @@ function runCalculator(kind, ctx) {
   };
 }
 
+function markEarlyEdit(event) {
+  const form = event.currentTarget;
+  form.dataset.edited = 'true';
+  const output = form.querySelector('output[data-example]');
+  if (output) {
+    output.removeAttribute('data-example');
+    output.replaceChildren(output.querySelector('[data-loading]'));
+  }
+}
+
+function finishLoading() {
+  for (const form of forms) {
+    form.removeEventListener('input', markEarlyEdit);
+    form.querySelector('output [data-loading]')?.remove();
+    for (const control of form.querySelectorAll('button[data-loading], input[data-loading]')) {
+      control.disabled = false;
+      delete control.dataset.loading;
+    }
+  }
+}
+
 function loadCalculators(retryForm) {
   // A failed module import can remain cached, so a manual retry uses fresh URLs.
   const suffix = retryForm ? `?retry=${Date.now()}` : '';
-  Promise.all([import(`./business-calculators.mjs${suffix}`), import(`./field-errors.mjs${suffix}`), forms.some((f) => (f.dataset.calculator ?? '').startsWith('fbt-')) ? import(`./fbt-benefit-forms.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
-    forms.some((f) => ['income-tax', 'take-home-pay', 'study-loan', 'sole-trader', 'lump-sum-arrears', 'division-293', 'income-tests', 'concessional-catch-up', 'bonus-withholding', 'salary-packaging', 'novated-lease', 'super-projection'].includes(f.dataset.calculator ?? '')) ? import(`./individual-tax-results.mjs${suffix}`) : { individualResult: () => undefined }, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
+  for (const form of forms) {
+    const output = form.querySelector('output');
+    const status = document.createElement('span');
+    status.textContent = 'Loading calculator…';
+    status.dataset.loading = '';
+    output.prepend(status);
+    // A share link must finish restoring its values before edits are safe.
+    if (!window.location.hash) {
+      for (const control of form.querySelectorAll('button, input[type="file"], input[type="submit"]')) {
+        if (control.disabled) continue;
+        control.disabled = true;
+        control.dataset.loading = '';
+      }
+      form.addEventListener('input', markEarlyEdit, { once: true });
+      for (const fieldset of form.querySelectorAll('fieldset')) fieldset.disabled = false;
+    }
+  }
+  Promise.all([loadBusinessCalculators(forms.map(form => form.dataset.calculator), suffix), import(`./field-errors.mjs${suffix}`), forms.some((f) => (f.dataset.calculator ?? '').startsWith('fbt-')) ? import(`./fbt-benefit-forms.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
+    loadIndividualCalculators(forms.map(form => form.dataset.calculator), suffix),
     forms.some((f) => f.dataset.calculator === 'fhss') ? import(`./fhss-result.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
     forms.some((f) => f.dataset.calculator === 'work-expenses') ? import(`./work-expenses-result.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
     forms.some((f) => f.dataset.calculator === 'transfer-balance') ? import(`./transfer-balance-result.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
@@ -1137,7 +1291,7 @@ function loadCalculators(retryForm) {
     forms.some((f) => f.dataset.calculator === 'scholarship-exemption') ? import(`./scholarship-exemption.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
     forms.some((f) => f.dataset.calculator === 'super-crystallisation') ? import(`./super-crystallisation.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
     forms.some((f) => f.dataset.calculator === 'help-indexation') ? import(`./help-indexation.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
-    forms.some((f) => f.dataset.calculator === 'ess-discount') ? import(`./ess-discount.mjs${suffix}`) : {}]).then(initialiseCalculators) // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
+    forms.some((f) => f.dataset.calculator === 'ess-discount') ? import(`./ess-discount.mjs${suffix}`) : {}]).finally(finishLoading).then(initialiseCalculators) // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
     .then(() => { if (retryForm) retryForm.querySelector('input, select').focus(); })
     .catch(() => {
       for (const form of forms) {

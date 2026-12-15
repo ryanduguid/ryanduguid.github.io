@@ -82,6 +82,7 @@ const PRIVACY_PAGES = [
   {
     path: '/tools/business-calculators/gst/',
     module: 'accounting-pages',
+    initiallyDisabled: true,
     button: 'Calculate',
     figure: '#gst-amount',
     fill: () => undefined,
@@ -89,6 +90,7 @@ const PRIVACY_PAGES = [
   {
     path: '/tools/depreciation-rates/',
     module: 'depreciation-rates-page',
+    initiallyDisabled: true,
     button: 'Work out the deduction',
     figure: '#dep-cost',
     fill: async (page) => {
@@ -107,22 +109,22 @@ for (const calculator of PRIVACY_PAGES) {
       test.use({ javaScriptEnabled: failure !== 'scripts disabled' });
       test('sends no figure', async ({ page }) => {
         const module = failure === 'dependency failed' ? calculator.dependency : calculator.module;
-        if (failure === 'module held') await page.route(`**/assets/${module}.mjs`, () => {});
+        if (failure === 'module held') await page.route(`**/assets/${module}.mjs*`, () => {});
         else if (failure !== 'scripts disabled') {
-          await page.route(`**/assets/${module}.mjs`, (route) => route.abort());
+          await page.route(`**/assets/${module}.mjs*`, (route) => route.abort());
         }
         // A held module keeps DOMContentLoaded waiting, so the test starts once the page arrives.
         const open = () => page.goto(calculator.path, { waitUntil: 'commit' });
         await open();
         const figure = page.locator(calculator.figure);
         await figure.waitFor();
-        if (await page.locator('form fieldset[disabled]').count()) {
+        if (calculator.initiallyDisabled) {
           // The controls stay disabled until the script is ready. Enable them as a script that
           // stopped halfway would, so the form's method alone must stop the submission.
           await expect(figure).toBeDisabled();
           await page.route(`**${calculator.path}`, async (route) => {
             const response = await route.fetch();
-            const body = (await response.text()).replaceAll('<fieldset disabled>', '<fieldset>');
+            const body = (await response.text()).replaceAll(/<fieldset disabled(?=[ >])/g, '<fieldset');
             await route.fulfill({ response, body });
           });
           await open();
@@ -143,7 +145,7 @@ test.describe('calculator privacy check', () => {
     await page.route('**/tools/business-calculators/gst/', async (route) => {
       const response = await route.fetch();
       const body = (await response.text())
-        .replaceAll('<fieldset disabled>', '<fieldset>')
+        .replaceAll(/<fieldset disabled(?=[ >])/g, '<fieldset')
         .replaceAll('<form method="dialog" ', '<form ');
       await route.fulfill({ response, body });
     });
@@ -422,15 +424,14 @@ test('visible monetary controls resolve common and field-specific help', async (
 
 test('reporting month is required on every branch and refuses pre-July-2023 months', async ({ page }) => {
   const health = observePageHealth(page);
+  await page.clock.setFixedTime(new Date('2026-12-15T00:00:00Z'));
   await page.goto('/tools/coal-lsl-levy/');
 
   // The month sits outside the branch templates, so every branch carries it,
   // and it arrives prefilled with the current month.
   const month = page.getByLabel('Reporting month', { exact: true });
   await expect(month).toBeVisible();
-  const now = new Date();
-  const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-  await expect(month).toHaveValue(currentMonth);
+  await expect(month).toHaveValue('2026-12');
 
   // A cleared month fails visibly on the base-rate branch, not silently.
   await month.fill('');
@@ -591,6 +592,7 @@ test('print media keeps the working and hides interactive records', async ({ pag
 
 test('monthly table explains aggregate rounding and downloads a sourced CSV', async ({ page }) => {
   const health = observePageHealth(page);
+  await page.clock.setFixedTime(new Date('2026-12-15T00:00:00Z'));
   await calculateFormulaB(page);
   await page.getByRole('spinbutton', { name: 'Base rate of pay', exact: true }).fill('6000.20');
   await page.getByLabel('Overtime and penalty rates').fill('0');
@@ -628,10 +630,7 @@ test('monthly table explains aggregate rounding and downloads a sourced CSV', as
   expect(csv).toContain(
     'Eligible wages (exact) is the calculation basis to four decimal places; the displayed two-decimal column is not.\n',
   );
-  // The row carries the prefilled current reporting month, which the test
-  // derives rather than pins, so the expectation survives the calendar.
-  const now = new Date();
-  const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  const currentMonth = '2026-12';
   expect(csv).toContain(`EMP-001,s 3B(1),${currentMonth},6000.20,6000.2000,162.01\n`);
   expect(csv).toContain(`"\'=SUM(""1"",2)",s 3B(1),${currentMonth},6000.20,6000.2000,162.01\n`);
   expect(csv).toContain(`Total,,${currentMonth},12000.40,12000.4000,324.01`);
@@ -752,6 +751,7 @@ test('calculates a Formula B levy without browser errors', async ({ page }) => {
 
 test('calculator orientation and result render as an inspectable ledger', async ({ page }) => {
   const health = observePageHealth(page);
+  await page.clock.setFixedTime(new Date('2026-12-15T00:00:00Z'));
   await calculateFormulaB(page);
 
   const method = page.locator('.calculator-method');
@@ -770,10 +770,8 @@ test('calculator orientation and result render as an inspectable ledger', async 
   await expect(result).toContainText('as at 5 November 2026');
   const rows = result.locator('.result-row');
   await expect(rows).toHaveCount(7);
-  const now = new Date();
-  const monthName = now.toLocaleString('en-AU', { month: 'long' });
   await expect(result.locator('[data-result-kind="reporting-month"]'))
-    .toContainText(`${monthName} ${now.getFullYear()}`);
+    .toContainText('December 2026');
   await expect(result.locator('[data-result-kind="eligible-wages"]'))
     .toContainText(COAL_LSL_PROOF.expected.eligibleWages);
   await expect(result.locator('[data-result-kind="levy"]'))
@@ -949,6 +947,7 @@ test('calculator result and employee table do not overflow at 320 CSS pixels', a
 
 test('Formula B result matches the mobile visual baseline', async ({ page, browserName }, testInfo) => {
   test.skip(projectKind(testInfo) !== 'mobile' || browserName !== 'chromium', 'the committed baseline is a mobile Chromium render');
+  test.skip(process.platform !== 'win32', 'the committed Formula B baseline is a Windows render');
   const health = observePageHealth(page);
   // The form defaults its reporting month to today, and the baseline shows
   // October 2026: 15 October 2026 at 10:00 in Sydney.
@@ -970,9 +969,30 @@ test('Formula B result matches the mobile visual baseline', async ({ page, brows
   health.assertHealthy();
 });
 
-function stubModelContext() {
+test('editing during the GST engine download keeps the new amount', async ({ page }) => {
+  let release;
+  const held = new Promise(resolve => { release = resolve; });
+  await page.route('**/assets/business-core.mjs', async route => {
+    await held;
+    await route.continue();
+  });
+  await page.goto('/tools/business-calculators/gst/', { waitUntil: 'domcontentloaded' });
+  const form = page.locator('form[data-calculator="gst"]');
+  try {
+    await expect(form.locator('output')).toContainText('Loading calculator');
+    await expect(form.locator('[type="submit"]')).toBeDisabled();
+    await form.getByLabel('Amount (AUD)').fill('220');
+  } finally {
+    release();
+  }
+  await waitForCalculator(form);
+  await form.locator('[type="submit"]').click();
+  await expect(form.locator('output')).toContainText('GST: $20.00');
+});
+
+function stubModelContext(host = 'document') {
   window.registeredTools = [];
-  Object.defineProperty(document, 'modelContext', {
+  Object.defineProperty(window[host], 'modelContext', {
     value: { registerTool: async tool => { window.registeredTools.push(tool); } },
   });
 }
@@ -982,9 +1002,10 @@ test('GST page registers a read-only WebMCP tool only where the browser offers m
   page.on('request', request => requests.push(request.url()));
   await page.goto('/tools/business-calculators/gst/');
   await waitForCalculator(page.locator('form[data-calculator="gst"]'));
-  expect(requests.some(url => url.endsWith('/assets/webmcp-tools.mjs'))).toBe(false);
+  expect(requests.some(url => url.endsWith('/assets/webmcp-core.mjs'))).toBe(false);
 
-  await page.addInitScript(stubModelContext);
+  expect(requests.some(url => /assets\/(business-calculators|tofa-accruals)\.mjs/.test(url))).toBe(false);
+  await page.addInitScript(stubModelContext, 'navigator');
   await page.reload();
   await page.waitForFunction(() => window.registeredTools.length === 1);
   const result = await page.evaluate(async () => {
@@ -1061,8 +1082,8 @@ test('Ozzit module pages register a read-only WebMCP lookup only where the brows
   const requests = [];
   page.on('request', request => requests.push(request.url()));
   await page.goto('/tools/ozzit/functions/financial/');
-  await page.waitForLoadState('networkidle');
-  expect(requests.some(url => url.endsWith('/assets/webmcp-tools.mjs'))).toBe(false);
+  await expect(page.locator('#oz-gstextract')).toBeAttached();
+  expect(requests.some(url => url.endsWith('/assets/webmcp-core.mjs'))).toBe(false);
 
   await page.addInitScript(stubModelContext);
   await page.reload();

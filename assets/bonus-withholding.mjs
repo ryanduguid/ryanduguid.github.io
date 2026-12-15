@@ -50,7 +50,7 @@ const limited = (amount, additional) => Math.floor(Math.max(0, Math.min(amount, 
  * year, were this pay the payee's earnings all year, from take-home-pay.mjs.
  * @param {Bonus} b */
 export function bonusWithholding(b) {
-  if (!Object.hasOwn(PAYS, b.period)) throw new Error('Choose weekly, fortnightly or monthly pay.');
+  if (!b || !Object.hasOwn(PAYS, b.period)) throw new Error('Choose weekly, fortnightly or monthly pay.');
   if (!['resident', 'foreign'].includes(b.residency)) {
     throw new Error('Choose an Australian resident claiming the tax-free threshold or a foreign resident.');
   }

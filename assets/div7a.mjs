@@ -72,6 +72,7 @@ export const DIV7A_REFUSED = {
  * @param {string} made an ISO calendar date */
 function yearMade(made) {
   const valid = typeof made === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(made)
+    && Number.isFinite(Date.parse(made))
     && new Date(`${made}T00:00:00Z`).toISOString().startsWith(made);
   if (!valid) throw new Error('Enter the date the loan was made.');
   if (made < '1997-12-04') {

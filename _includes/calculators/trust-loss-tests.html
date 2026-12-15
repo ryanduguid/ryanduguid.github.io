@@ -1,6 +1,6 @@
 <section class="business-calculator" id="trust-loss-tests">
-<form method="dialog" class="calculator-split" data-calculator="trust-loss-tests">
-<fieldset disabled><legend>The Schedule 2F tests for a trust deducting a prior-year tax loss</legend><div class="form-grid">
+<form method="dialog" class="calculator-split" data-calculator="trust-loss-tests" autocomplete="off">
+<fieldset disabled aria-describedby="trust-loss-tests-input-help"><legend>The Schedule 2F tests for a trust deducting a prior-year tax loss</legend><div class="form-grid">
 <div class="field"><label for="trust-loss-tests-year">Income year deducting the loss</label><select name="year" id="trust-loss-tests-year"><option value="2025">2024-25</option><option value="2026" selected>2025-26</option><option value="2027">2026-27</option></select></div>
 <div class="field"><label for="trust-loss-tests-loss-year">Income year of the loss</label><select name="loss-year" id="trust-loss-tests-loss-year"><option value="2019">2018-19</option><option value="2020">2019-20</option><option value="2021">2020-21</option><option value="2022">2021-22</option><option value="2023" selected>2022-23</option><option value="2024">2023-24</option><option value="2025">2024-25</option><option value="2026">2025-26</option></select></div>
 <div class="field"><label for="trust-loss-tests-kind">Kind of trust</label><select name="kind" id="trust-loss-tests-kind"><option value="non_fixed" selected>Non-fixed (such as a discretionary trust)</option><option value="fixed">Fixed</option></select></div>
@@ -21,7 +21,7 @@
 <div class="field"><label for="trust-loss-tests-injection">A scheme injected assessable income to use the loss (section 270-10)</label><select name="injection" id="trust-loss-tests-injection"><option value="unknown">Unknown</option><option value="yes">Yes</option><option value="no" selected>No</option></select></div>
 </div></fieldset>
 <button type="submit" class="button">Check</button></fieldset>
-<p class="field-note">Each fact is yours to establish. Only the facts a test needs are used: a fixed trust’s stake questions, or a non-fixed trust’s pattern, stake and control questions.</p>
+<p class="field-note" id="trust-loss-tests-input-help">Each fact is yours to establish. Only the facts a test needs are used: a fixed trust’s stake questions, or a non-fixed trust’s pattern, stake and control questions.</p>
 {% include calculator-example.html inputs="2025-26; a non-fixed trust deducting a tax loss from 2022-23" rows="Pattern of distributions test (ss 267-30, 269-60, 269-65, 269-70)|Passed;Pattern test not failed in an earlier year (s 267-35)|Passed;50% stake test (ss 267-40, 269-50, 269-55)|Does not apply;Control test (ss 267-45, 269-95)|Passed;Income injection test (ss 270-10, 270-15, 270-25)|Passed;Prior-year loss deductible under Schedule 2F|Yes" principal="5" note="Each test that applies was answered on the facts stated" %}
 {% capture sources %}
 <li>The trust loss tests: Schedule 2F to the <a href="https://www.legislation.gov.au/C1936A00027/latest/text"><em>Income Tax Assessment Act 1936</em></a>, read 27 November 2026: Divisions 266 and 267 (which tests apply to fixed and non-fixed trusts), Division 269 (the 50% stake, pattern of distributions and control tests), Division 270 (income injection) and section 272-100 (excepted trusts).</li>

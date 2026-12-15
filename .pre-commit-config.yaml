@@ -4,6 +4,13 @@
 repos:
   - repo: local
     hooks:
+      - id: credential-files
+        name: keep local credentials out of Git
+        language: fail
+        entry: Move credential files outside the checkout.
+        files: '(?i)(^|/)(\.(env|dev\.vars)(\.[^/]*)?|[^/]*\.(pem|key|p12|pfx)|(client_secret|[^/]*(oauth-client|service-account))[^/]*\.json)$'
+        exclude: '(^|/)\.(env|dev\.vars)\.example$'
+
       - id: rustfmt
         name: format the site tools
         entry: cargo fmt --manifest-path scripts/Cargo.toml --check

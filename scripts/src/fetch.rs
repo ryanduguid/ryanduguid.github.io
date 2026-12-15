@@ -1,7 +1,12 @@
+// SPDX-License-Identifier: Apache-2.0
+
 //! `urllib.request.urlopen(Request(url, headers=...), timeout=...)` for the scripts that
 //! read public URLs: a GET with the script's User-Agent, redirects followed, and an HTTP
 //! error status reported as urllib's HTTPError.
 use std::time::Duration;
+
+/// Bound in-memory reads of public pages, evidence and release assets.
+pub(crate) const MAX_BODY_BYTES: u64 = 32 * 1024 * 1024;
 
 pub fn get(url: &str, user_agent: &str, timeout: Duration) -> Result<Vec<u8>, String> {
     let agent: ureq::Agent = ureq::Agent::config_builder()
@@ -13,9 +18,9 @@ pub fn get(url: &str, user_agent: &str, timeout: Duration) -> Result<Vec<u8>, St
         Ok(mut response) => response
             .body_mut()
             .with_config()
-            .limit(u64::MAX)
+            .limit(MAX_BODY_BYTES)
             .read_to_vec()
-            .map_err(|e| format!("urllib.error.URLError: <urlopen error {e}>")), // LCOV_EXCL_LINE: needs the network: a request that fails in transport
+            .map_err(|e| format!("urllib.error.URLError: <urlopen error {e}>")),
         Err(ureq::Error::StatusCode(code)) => {
             let reason = ureq::http::StatusCode::from_u16(code)
                 .ok()

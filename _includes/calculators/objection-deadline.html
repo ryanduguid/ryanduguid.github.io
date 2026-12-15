@@ -1,6 +1,6 @@
 <section class="business-calculator" id="objection-deadline">
-<form method="dialog" class="calculator-split" data-calculator="objection-deadline">
-<fieldset disabled><legend>Objection deadline inputs</legend><div class="form-grid"><fieldset class="field"><legend>Decision objected to</legend>
+<form method="dialog" class="calculator-split" data-calculator="objection-deadline" autocomplete="off">
+<fieldset disabled aria-describedby="objection-deadline-input-help"><legend>Objection deadline inputs</legend><div class="form-grid"><fieldset class="field"><legend>Decision objected to</legend>
 <label><input type="radio" name="decision" value="assessment" checked /> Income tax assessment</label>
 <label><input type="radio" name="decision" value="amended" /> Amended income tax assessment</label>
 <label><input type="radio" name="decision" value="fbt" /> FBT assessment</label>
@@ -13,7 +13,7 @@
 <label class="field" for="objection-amended">Amended assessments only: day notice of the assessment amended was given or served (the first assessment, or an earlier amended one)<input id="objection-amended" name="amended" type="date" min="1900-01-01" max="9989-12-31" value="2026-11-18" required /></label>
 <label class="field" for="objection-first">Amended assessments only: day notice of the first assessment for the year was given or served<input id="objection-first" name="first" type="date" min="1900-01-01" max="9989-12-31" value="2026-11-18" required /></label>
 </div>
-<p class="field-note">Item 1 covers most individuals, and items 2 and 3 companies and trusts that are small or medium business entities; each excludes, for example, a scheme to obtain a tax benefit. Item 3A covers their requests to amend. Which item applies is not decided here.</p>
+<p class="field-note" id="objection-deadline-input-help">Item 1 covers most individuals, and items 2 and 3 companies and trusts that are small or medium business entities; each excludes, for example, a scheme to obtain a tax benefit. Item 3A covers their requests to amend. Which item applies is not decided here.</p>
 <button type="submit" class="button">Calculate</button></fieldset>
 {% include calculator-example.html inputs="income tax assessment, item 1, 2, 3 or 3A applies (2 years), notice given 18 November 2026" rows="Period ends, subparagraph 14ZW(1)(aa)(i)|Saturday 18 November 2028;Last day to lodge, under subsection 36(2) of the Acts Interpretation Act 1901|Monday 20 November 2028" principal="1" note="If that day is a public holiday where the objection is lodged, or the office is closed all day, it may be lodged on the next day that is not a Saturday, Sunday or holiday. After the last day, an objection needs a written request under subsection 14ZW(2), which the Commissioner decides under section 14ZX" %}
 {% capture sources %}

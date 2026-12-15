@@ -13,6 +13,14 @@ Source-specific and third-party rights apply to their respective material.
 Xero retains its rights in the credential certificate and artwork. See
 https://duguid.com.au/assets/credentials/SOURCES.md.
 
+The Rust site tools implement behaviour from CPython 3.15, including
+html.parser and urllib.parse. The entity, MIME type and Unicode tables
+derive from CPython's html.entities, mimetypes and Unicode 17.0.0 data.
+For the original sources and notices, see
+https://github.com/python/cpython/tree/v3.15.0/Lib
+https://github.com/python/cpython/blob/v3.15.0/LICENSE
+https://www.unicode.org/license.txt
+
 The fonts in assets/fonts remain under the SIL Open Font License, Version 1.1;
 see the OFL files beside them.
 

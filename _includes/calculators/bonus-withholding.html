@@ -1,6 +1,6 @@
 <section class="business-calculator" id="bonus-withholding">
-<form method="dialog" class="calculator-split" data-calculator="bonus-withholding">
-<fieldset disabled><legend>Bonus and back payment withholding inputs for one 2026-27 pay</legend><div class="form-grid"><fieldset><legend>Pay period</legend>
+<form method="dialog" class="calculator-split" data-calculator="bonus-withholding" autocomplete="off">
+<fieldset disabled aria-describedby="bonus-withholding-input-help"><legend>Bonus and back payment withholding inputs for one 2026-27 pay</legend><div class="form-grid"><fieldset><legend>Pay period</legend>
 <label><input type="radio" name="period" value="week" checked /> Weekly</label>
 <label><input type="radio" name="period" value="fortnight" /> Fortnightly</label>
 <label><input type="radio" name="period" value="month" /> Monthly</label>
@@ -33,7 +33,7 @@
 <label class="field" for="bonus-earlier-additional">Earlier B(ii) payments this year (dollars and cents)<input enterkeyhint="next" id="bonus-earlier-additional" name="earlier-additional" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" value="0" required /></label>
 <label class="field" for="bonus-earlier-withheld">Withheld from those earlier payments (dollars and cents)<input enterkeyhint="done" id="bonus-earlier-withheld" name="earlier-withheld" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" value="0" required /></label>
 </div>
-<p class="field-note">For a payment made from 1 July 2026 to 30 June 2027 to an employee who has given a tax file number declaration. Method A needs only the first fields. Split a back payment for this year and earlier years between B(i) and the additional payment. A bonus for work in this pay alone is not a Schedule 5 payment: add it to this pay’s earnings in the <a href="/tools/individual-tax/take-home-pay/">take-home pay calculator</a>.</p>
+<p class="field-note" id="bonus-withholding-input-help">For a payment made from 1 July 2026 to 30 June 2027 to an employee who has given a tax file number declaration. Method A needs only the first fields. Split a back payment for this year and earlier years between B(i) and the additional payment. A bonus for work in this pay alone is not a Schedule 5 payment: add it to this pay’s earnings in the <a href="/tools/individual-tax/take-home-pay/">take-home pay calculator</a>.</p>
 <button type="submit" class="button">Calculate</button></fieldset>
 {% include calculator-example.html inputs="2026-27, weekly pay, Australian resident claiming the tax-free threshold (scale 2), with a study or training loan, earnings $1,400.00 this pay, Method A: additional payment $900.00 spread over 52 pays" rows="Earnings this pay, cents ignored (step 1)|$1,400.00;Withheld from those earnings (step 2)|$277.00;The payment divided by 52, cents ignored (step 3)|$17.00;Withheld from earnings of $1,417 (steps 4 and 5)|$284.00;The difference, times 52 (steps 6 and 7)|$364.00;47% of the payment, the limit (step 8)|$423.00;Withheld from the payment, the lesser (step 9)|$364.00;Total withheld this pay (step 10)|$641.00;Tax and study loan repayment the payment adds to a year of this pay|$423.00" principal="7" note="Each amount withheld includes the Schedule 8 study loan component: $10 of the $277 on this pay’s earnings and $104 of the $364 on the payment. The last row is the payment’s effect on the year’s assessment, were every pay this pay; the withholding schedules do not aim to match it" %}
 {% capture sources %}

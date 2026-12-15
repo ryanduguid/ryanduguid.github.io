@@ -3,7 +3,7 @@
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { fieldErrorMessage } from '../assets/field-errors.mjs';
+import { fieldErrorMessage, pastedNumber } from '../assets/field-errors.mjs';
 
 // A minimal stand-in for an <input>: the message logic reads only type, the
 // inputmode attribute, min, max, step and the validity flags. `attribute` is the type
@@ -69,11 +69,27 @@ test('month limits read as a month and year', () => {
 
 test('money and plain number limits keep their formats', () => {
   const money = control({ inputmode: 'decimal', min: '0', max: '1000000000', rangeUnderflow: true });
+  money.labels = [{ textContent: 'Amount (AUD)' }];
   assert.equal(fieldErrorMessage(money), 'Enter $0.00 or more.');
   const tooMuch = control({ inputmode: 'decimal', min: '0', max: '1000000000', rangeOverflow: true });
+  tooMuch.labels = money.labels;
   assert.equal(fieldErrorMessage(tooMuch), 'Enter $1,000,000,000.00 or less.');
   const weeks = control({ min: '0', max: '12', rangeOverflow: true });
   assert.equal(fieldErrorMessage(weeks), 'Enter 12 or less.');
+  assert.equal(fieldErrorMessage(control({ inputmode: 'decimal', max: '100', rangeOverflow: true })), 'Enter 100 or less.');
+});
+
+test('pasted amounts preserve precision and refuse malformed digit grouping', () => {
+  assert.equal(pastedNumber(' -$1,234.560 ', true), '-1234.560');
+  assert.equal(pastedNumber('85,000', false), '85000');
+  for (const text of ['$10', '1,23', '1e6', '1.2.3']) assert.equal(pastedNumber(text, false), null);
+});
+
+test('pattern and length errors describe the field constraints', () => {
+  assert.equal(fieldErrorMessage({ ...control({ type: 'text', patternMismatch: true }), pattern: '[A-Za-z]{3}' }), 'Enter a 3-letter code.');
+  assert.equal(fieldErrorMessage({ ...control({ patternMismatch: true }), pattern: '[0-9]{4}-[0-9]{2}' }), 'Enter an income year such as 2026-27.');
+  assert.equal(fieldErrorMessage({ ...control({ tooLong: true }), maxLength: 10 }), 'Use at most 10 characters.');
+  assert.equal(fieldErrorMessage({ ...control({ tooShort: true }), minLength: 2 }), 'Use at least 2 characters.');
 });
 
 test('step messages name decimal places or whole numbers', () => {

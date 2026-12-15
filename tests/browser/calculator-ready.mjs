@@ -5,13 +5,10 @@ import { expect } from '@playwright/test';
 
 /**
  * Waits until accounting-pages.mjs has loaded a calculator's modules and enabled its form.
- * Each calculator's controls start in a disabled fieldset, so the first control stays
- * disabled until then. Call it before going offline or setting a file, which skip
- * Playwright's enabled check. Do not wait on the fieldset itself: Playwright reports a
- * fieldset as enabled whatever its disabled attribute, so that check passes at once.
+ * Fields can accept edits during loading. Only Calculate waits for its engine.
  */
 export async function waitForCalculator(form) {
-  await expect(form.locator('input, select').first()).toBeEnabled();
+  await expect(form.locator('[type="submit"]').first()).toBeEnabled();
 }
 
 /**
@@ -22,5 +19,8 @@ export async function waitForCalculator(form) {
  */
 export async function waitForCalculators(page) {
   const form = page.locator('form[data-calculator]').first();
+  if (/^\/tools\/(?:business-calculators|individual-tax)\/[^/]+\//.test(new URL(page.url()).pathname)) {
+    await expect(form).toBeAttached();
+  }
   if (await form.count()) await waitForCalculator(form);
 }

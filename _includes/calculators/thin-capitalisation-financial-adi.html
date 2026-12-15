@@ -1,6 +1,6 @@
 <section class="business-calculator" id="thin-capitalisation-financial-adi">
-<form method="dialog" class="calculator-split" data-calculator="thin-capitalisation-financial-adi">
-<fieldset disabled><legend>The entity and the income year</legend><div class="form-grid">
+<form method="dialog" class="calculator-split" data-calculator="thin-capitalisation-financial-adi" autocomplete="off">
+<fieldset disabled aria-describedby="thin-capitalisation-financial-adi-input-help"><legend>The entity and the income year</legend><div class="form-grid">
 <label class="field" for="thin-capitalisation-financial-adi-associates">Debt deductions with associates (AUD)<input enterkeyhint="next" id="thin-capitalisation-financial-adi-associates" name="associates" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="50000000.00" required /></label>
 <div class="field"><label for="thin-capitalisation-financial-adi-year">Income year</label><select name="year" id="thin-capitalisation-financial-adi-year"><option value="2026-27">2026-27</option><option value="2025-26" selected>2025-26</option><option value="2024-25">2024-25</option><option value="2023-24">2023-24</option></select></div>
 <div class="field"><label for="thin-capitalisation-financial-adi-class">Entity class (Subdivisions 820-B to 820-E)</label><select name="class" id="thin-capitalisation-financial-adi-class"><option value="outward_investing_financial_entity" selected>Outward investing financial entity (non-ADI)</option><option value="inward_investing_financial_entity">Inward investing financial entity (non-ADI)</option><option value="outward_investing_adi">Outward investing ADI</option><option value="inward_investing_adi">Inward investing ADI</option></select></div>
@@ -23,7 +23,7 @@
 <fieldset class="field"><legend>Debt deduction 1</legend>
 <label for="thin-capitalisation-financial-adi-label-1">Description<input enterkeyhint="next" id="thin-capitalisation-financial-adi-label-1" name="label-1" type="text" maxlength="80" value="Bonds" /></label>
 <label for="thin-capitalisation-financial-adi-amount-1">Amount (AUD)<input enterkeyhint="next" id="thin-capitalisation-financial-adi-amount-1" name="amount-1" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="8000000.00" required /></label>
-<fieldset data-show-field="class" data-show-values="outward_investing_financial_entity inward_investing_financial_entity">
+<fieldset data-show-field="class" data-show-values="outward_investing_financial_entity inward_investing_financial_entity"><legend class="visually-hidden">Financial entity deduction 1</legend>
 <fieldset data-show-field="test" data-show-values="third_party_debt" hidden disabled><legend>Third party debt</legend>
 <label for="thin-capitalisation-financial-adi-third-1">From a debt interest meeting the third party debt conditions<select name="third-1" id="thin-capitalisation-financial-adi-third-1"><option value="no" selected>No</option><option value="yes">Yes</option></select></label>
 </fieldset></fieldset>
@@ -31,7 +31,7 @@
 <fieldset class="field"><legend>Debt deduction 2 (optional)</legend>
 <label for="thin-capitalisation-financial-adi-label-2">Description<input enterkeyhint="next" id="thin-capitalisation-financial-adi-label-2" name="label-2" type="text" maxlength="80" value="Loan" /></label>
 <label for="thin-capitalisation-financial-adi-amount-2">Amount (AUD)<input enterkeyhint="next" id="thin-capitalisation-financial-adi-amount-2" name="amount-2" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="800000.00" /></label>
-<fieldset data-show-field="class" data-show-values="outward_investing_financial_entity inward_investing_financial_entity">
+<fieldset data-show-field="class" data-show-values="outward_investing_financial_entity inward_investing_financial_entity"><legend class="visually-hidden">Financial entity deduction 2</legend>
 <fieldset data-show-field="test" data-show-values="third_party_debt" hidden disabled><legend>Third party debt</legend>
 <label for="thin-capitalisation-financial-adi-third-2">From a debt interest meeting the third party debt conditions<select name="third-2" id="thin-capitalisation-financial-adi-third-2"><option value="no" selected>No</option><option value="yes">Yes</option></select></label>
 </fieldset></fieldset>
@@ -39,18 +39,18 @@
 <fieldset class="field"><legend>Debt deduction 3 (optional)</legend>
 <label for="thin-capitalisation-financial-adi-label-3">Description<input enterkeyhint="next" id="thin-capitalisation-financial-adi-label-3" name="label-3" type="text" maxlength="80" /></label>
 <label for="thin-capitalisation-financial-adi-amount-3">Amount (AUD)<input enterkeyhint="next" id="thin-capitalisation-financial-adi-amount-3" name="amount-3" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" /></label>
-<fieldset data-show-field="class" data-show-values="outward_investing_financial_entity inward_investing_financial_entity">
+<fieldset data-show-field="class" data-show-values="outward_investing_financial_entity inward_investing_financial_entity"><legend class="visually-hidden">Financial entity deduction 3</legend>
 <fieldset data-show-field="test" data-show-values="third_party_debt" hidden disabled><legend>Third party debt</legend>
 <label for="thin-capitalisation-financial-adi-third-3">From a debt interest meeting the third party debt conditions<select name="third-3" id="thin-capitalisation-financial-adi-third-3"><option value="no" selected>No</option><option value="yes">Yes</option></select></label>
 </fieldset></fieldset>
 </fieldset>
 </div>
-<fieldset data-show-field="class" data-show-values="outward_investing_financial_entity inward_investing_financial_entity">
+<fieldset data-show-field="class" data-show-values="outward_investing_financial_entity inward_investing_financial_entity"><legend class="visually-hidden">Financial entity debt limit</legend>
 <fieldset data-show-field="test" data-show-values="maximum_allowable_debt"><legend>Maximum allowable debt (Subdivisions 820-B and 820-C)</legend><div class="form-grid">
 <div class="field"><label for="thin-capitalisation-financial-adi-vehicle">Entity is an inward investment vehicle (financial) for all or any part of the year (ss 820-90, 820-185(2) and 820-190)</label><select name="vehicle" id="thin-capitalisation-financial-adi-vehicle"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
 <label class="field" for="thin-capitalisation-financial-adi-fe-debt-capital">Average debt capital (AUD)<input enterkeyhint="next" id="thin-capitalisation-financial-adi-fe-debt-capital" name="fe-debt-capital" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="110000000.00" required /></label>
 <label class="field" for="thin-capitalisation-financial-adi-fe-assoc-debt">Average associate entity debt (AUD)<input enterkeyhint="next" id="thin-capitalisation-financial-adi-fe-assoc-debt" name="fe-assoc-debt" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="5000000.00" required /></label>
-<fieldset data-show-field="class" data-show-values="inward_investing_financial_entity" hidden disabled>
+<fieldset data-show-field="class" data-show-values="inward_investing_financial_entity" hidden disabled><legend class="visually-hidden">Inward investing financial entity</legend>
 <fieldset data-show-field="vehicle" data-show-values="no"><legend>Permanent establishment associate debt (s 820-185(3))</legend><div class="form-grid">
 <label class="field" for="thin-capitalisation-financial-adi-fe-pe-assoc-debt">Average associate entity debt attributable to Australian permanent establishments (AUD)<input enterkeyhint="next" id="thin-capitalisation-financial-adi-fe-pe-assoc-debt" name="fe-pe-assoc-debt" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" required /></label>
 </div></fieldset></fieldset>
@@ -68,23 +68,23 @@
 <label class="field" for="thin-capitalisation-financial-adi-fe-excess">Average associate entity excess amount (AUD)<input enterkeyhint="next" id="thin-capitalisation-financial-adi-fe-excess" name="fe-excess" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="0.00" required /></label>
 <label class="field" for="thin-capitalisation-financial-adi-fe-on-lent">Average on-lent amount (AUD)<input enterkeyhint="next" id="thin-capitalisation-financial-adi-fe-on-lent" name="fe-on-lent" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="35000000.00" required /></label>
 </div>
-<fieldset data-show-field="class" data-show-values="outward_investing_financial_entity">
+<fieldset data-show-field="class" data-show-values="outward_investing_financial_entity"><legend class="visually-hidden">Outward investing financial entity</legend>
 <fieldset data-show-field="vehicle" data-show-values="no"><legend>Worldwide gearing figures (optional, s 820-110)</legend><div class="form-grid">
 <label class="field" for="thin-capitalisation-financial-adi-ww-debt">Average worldwide debt (AUD)<input enterkeyhint="next" id="thin-capitalisation-financial-adi-ww-debt" name="ww-debt" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="120000000.00" /></label>
-<label class="field" for="thin-capitalisation-financial-adi-ww-equity">Average worldwide equity, nil or negative allowed (AUD)<input enterkeyhint="next" id="thin-capitalisation-financial-adi-ww-equity" name="ww-equity" type="number" inputmode="decimal" min="-1000000000000" max="1000000000000" step=".01" value="40000000.00" /></label>
+<label class="field" for="thin-capitalisation-financial-adi-ww-equity">Average worldwide equity, nil or negative allowed (AUD)<input enterkeyhint="next" id="thin-capitalisation-financial-adi-ww-equity" name="ww-equity" type="number" data-money min="-1000000000000" max="1000000000000" step=".01" value="40000000.00" /></label>
 </div></fieldset>
 <fieldset data-show-field="vehicle" data-show-values="yes" hidden disabled><legend>Statement worldwide figures (optional, s 820-111)</legend><div class="form-grid">
 <label class="field" for="thin-capitalisation-financial-adi-ov-stmt-debt">Statement worldwide debt (AUD)<input enterkeyhint="next" id="thin-capitalisation-financial-adi-ov-stmt-debt" name="ov-stmt-debt" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" /></label>
-<label class="field" for="thin-capitalisation-financial-adi-ov-stmt-equity">Statement worldwide equity, negative allowed (AUD)<input enterkeyhint="next" id="thin-capitalisation-financial-adi-ov-stmt-equity" name="ov-stmt-equity" type="number" inputmode="decimal" min="-1000000000000" max="1000000000000" step=".01" /></label>
-<label class="field" for="thin-capitalisation-financial-adi-ov-stmt-assets">Statement worldwide assets, negative allowed (AUD)<input enterkeyhint="next" id="thin-capitalisation-financial-adi-ov-stmt-assets" name="ov-stmt-assets" type="number" inputmode="decimal" min="-1000000000000" max="1000000000000" step=".01" /></label>
+<label class="field" for="thin-capitalisation-financial-adi-ov-stmt-equity">Statement worldwide equity, negative allowed (AUD)<input enterkeyhint="next" id="thin-capitalisation-financial-adi-ov-stmt-equity" name="ov-stmt-equity" type="number" data-money min="-1000000000000" max="1000000000000" step=".01" /></label>
+<label class="field" for="thin-capitalisation-financial-adi-ov-stmt-assets">Statement worldwide assets, negative allowed (AUD)<input enterkeyhint="next" id="thin-capitalisation-financial-adi-ov-stmt-assets" name="ov-stmt-assets" type="number" data-money min="-1000000000000" max="1000000000000" step=".01" /></label>
 <label class="field" for="thin-capitalisation-financial-adi-ov-stmt-aus">Statement average Australian assets (AUD)<input enterkeyhint="next" id="thin-capitalisation-financial-adi-ov-stmt-aus" name="ov-stmt-aus" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" /></label>
 <div class="field"><label for="thin-capitalisation-financial-adi-ov-audited">Audited consolidated financial statements exist (s 820-90(3)(b)); No needs no statement figures</label><select name="ov-audited" id="thin-capitalisation-financial-adi-ov-audited"><option value="yes" selected>Yes</option><option value="no">No</option></select></div>
 </div></fieldset>
 </fieldset>
 <fieldset data-show-field="class" data-show-values="inward_investing_financial_entity" hidden disabled><legend>Statement worldwide figures (optional, ss 820-217 and 820-219)</legend><div class="form-grid">
 <label class="field" for="thin-capitalisation-financial-adi-stmt-debt">Statement worldwide debt (AUD)<input enterkeyhint="next" id="thin-capitalisation-financial-adi-stmt-debt" name="stmt-debt" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" /></label>
-<label class="field" for="thin-capitalisation-financial-adi-stmt-equity">Statement worldwide equity, negative allowed (AUD)<input enterkeyhint="next" id="thin-capitalisation-financial-adi-stmt-equity" name="stmt-equity" type="number" inputmode="decimal" min="-1000000000000" max="1000000000000" step=".01" /></label>
-<label class="field" for="thin-capitalisation-financial-adi-stmt-assets">Statement worldwide assets, negative allowed (AUD)<input enterkeyhint="next" id="thin-capitalisation-financial-adi-stmt-assets" name="stmt-assets" type="number" inputmode="decimal" min="-1000000000000" max="1000000000000" step=".01" /></label>
+<label class="field" for="thin-capitalisation-financial-adi-stmt-equity">Statement worldwide equity, negative allowed (AUD)<input enterkeyhint="next" id="thin-capitalisation-financial-adi-stmt-equity" name="stmt-equity" type="number" data-money min="-1000000000000" max="1000000000000" step=".01" /></label>
+<label class="field" for="thin-capitalisation-financial-adi-stmt-assets">Statement worldwide assets, negative allowed (AUD)<input enterkeyhint="next" id="thin-capitalisation-financial-adi-stmt-assets" name="stmt-assets" type="number" data-money min="-1000000000000" max="1000000000000" step=".01" /></label>
 <label class="field" for="thin-capitalisation-financial-adi-stmt-aus">Statement average Australian assets (AUD)<input enterkeyhint="next" id="thin-capitalisation-financial-adi-stmt-aus" name="stmt-aus" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" /></label>
 <div class="field"><label for="thin-capitalisation-financial-adi-audited">Audited consolidated financial statements exist (s 820-190(2)(b)); No needs no statement figures</label><select name="audited" id="thin-capitalisation-financial-adi-audited"><option value="yes" selected>Yes</option><option value="no">No</option></select></div>
 </div></fieldset>
@@ -111,7 +111,7 @@
 </div></fieldset>
 </fieldset>
 <button type="submit" class="button">Calculate</button></fieldset>
-<p class="field-note">Enter the year’s average values (Subdivision 820-G) and stated facts as established, in AUD. Debt deductions must already reflect Subdivision 820-EAA (s 820-31), which applies to income years starting on or after 1 July 2024.</p>
+<p class="field-note" id="thin-capitalisation-financial-adi-input-help">Enter the year’s average values (Subdivision 820-G) and stated facts as established, in AUD. Debt deductions must already reflect Subdivision 820-EAA (s 820-31), which applies to income years starting on or after 1 July 2024.</p>
 {% include calculator-example.html inputs="2025-26; maximum allowable debt test; an outward investing financial entity (non-ADI); whole income year; not a special purpose entity; not using the 90% assets threshold; debt deductions Bonds $8,000,000.00, Loan $800,000.00; debt deductions with associates $50,000,000.00; not an inward investment vehicle; average debt capital $110,000,000.00; average associate entity debt $5,000,000.00; controlled foreign entity debt $9,000,000.00; borrowed securities amount $0.00; cost-free debt capital $0.00; average assets $160,000,000.00; excluded equity interests $5,000,000.00; associate entity equity $5,000,000.00; controlled foreign entity equity $6,000,000.00; non-debt liabilities $5,000,000.00; zero-capital amount $4,000,000.00; associate entity excess amount $0.00; on-lent amount $35,000,000.00; average worldwide debt $120,000,000.00; average worldwide equity $40,000,000.00" rows="Debt deductions disallowed|$100,000.00;Debt deductions allowed|$8,700,000.00;Debt deductions|$8,800,000.00;Adjusted average debt|$96,000,000.00;Total debt base|$121,000,000.00;Total debt amount|$117,437,500.00;On-lent base|$95,000,000.00;Adjusted on-lent amount|$87,000,000.00;Safe harbour debt amount|$87,000,000.00;Worldwide gearing debt amount|$94,750,000.00;Maximum allowable debt|$94,750,000.00;Excess debt|$1,250,000.00;Average debt|$110,000,000.00;Worldwide gearing ratio|3;Exemption|None" principal="0" %}
 <div class="table-scroll" role="region" aria-label="Debt deductions" tabindex="0" hidden><table data-results="deductions"><caption>Debt deductions</caption><thead><tr><th scope="col">Debt deduction</th><th scope="col">Amount</th><th scope="col">Disallowed</th><th scope="col">Allowed</th></tr></thead><tbody></tbody></table></div>
 {% capture sources %}

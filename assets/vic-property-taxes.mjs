@@ -153,8 +153,8 @@ function windfall(needed) {
     if (extra !== undefined) refuse('input.field_unknown', `parcel ${n}: ${extra} is not a fact it takes beside civ_before and civ_after.`);
     const read = (/** @type {string} */ key) => {
       const raw = /** @type {Record<string, unknown>} */ (item)[key]; // eslint-disable-line security/detect-object-injection -- keys and indexes come from this module's own constant lists or a checked choice
-      // Unlike a top-level field, a parcel's value has no length limit (Decimal::parse_input).
-      const parsed = typeof raw === 'string' ? parseDecimal(raw) : null;
+      // Parcel amounts can have arbitrary leading zeroes. Bound significant input as usual.
+      const parsed = typeof raw === 'string' ? parseDecimal(raw.replace(/^(-?)0+(?=\d)/, '$1')) : null;
       try {
         return dollars(parsed, 'capital improved values');
       } catch {

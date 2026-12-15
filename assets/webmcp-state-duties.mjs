@@ -126,8 +126,8 @@ export function vicPropertyTaxesTool(kit, vicPropertyTaxes) {
  */
 export function stateDutyTools(kit, calculate) {
   return {
-    'motor-vehicle-duty': motorVehicleDutyTool(kit, calculate.motorVehicleDuty),
-    'insurance-duty': insuranceDutyTool(kit, calculate.insuranceDuty, calculate.INSURANCE_CLASSES),
-    'vic-property-taxes': vicPropertyTaxesTool(kit, calculate.vicPropertyTaxes),
+    get 'motor-vehicle-duty'() { return motorVehicleDutyTool(kit, calculate.motorVehicleDuty); },
+    get 'insurance-duty'() { return insuranceDutyTool(kit, calculate.insuranceDuty, calculate.INSURANCE_CLASSES); },
+    get 'vic-property-taxes'() { return vicPropertyTaxesTool(kit, calculate.vicPropertyTaxes); },
   };
 }

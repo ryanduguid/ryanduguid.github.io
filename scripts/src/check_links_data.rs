@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 //! Generated from base check_links.py: the retired names and the URLs checked by hand in Actions.
 
 pub const RETIRED_NAMES: [&str; 11] = [

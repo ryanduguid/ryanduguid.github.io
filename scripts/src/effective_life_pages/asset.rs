@@ -4,7 +4,7 @@
 //! The page for one row with a life.
 use super::figures::{date, diminishing_value, prime_cost, years};
 use super::group::{ending, opening, trail_to_group, trail_to_index};
-use super::head::{cut, esc, fit_end};
+use super::head::{TITLE_MAX, cut, esc, fit, fit_end};
 use super::load::{Entry, Group, Source, Table};
 use super::site::{RowRef, Site, group_name, key};
 use super::{Trail, notes};
@@ -113,8 +113,7 @@ pub(super) fn link_candidates(group: &Group, entry: &Entry) -> Vec<String> {
     options
 }
 
-/// Titles from plainest to most specific, preserving full statutory wording and parent-before-child
-/// hierarchy with no truncation or ellipses.
+/// Keep the life and prefer the nearest heading, especially for rows such as 'Generally'.
 pub fn title_candidates(group: &Group, entry: &Entry, life: &Life) -> Vec<String> {
     let tail = format!(", effective life: {}", years(life));
     let plain = label(group, entry);
@@ -132,6 +131,75 @@ pub fn title_candidates(group: &Group, entry: &Entry, life: &Life) -> Vec<String
     if let Some(codes) = &group.anzsic {
         out.push(format!("{full}{tail} ({place}, ANZSIC {codes})"));
     }
+    let room = TITLE_MAX - tail.chars().count();
+    let core = super::address::core(entry.text());
+    let row = if core.trim().is_empty() {
+        entry.text()
+    } else {
+        core.trim()
+    };
+    let short = fit(row, room);
+    let mut labels = Vec::new();
+    if all.is_empty() || redundant_heading(all.last().unwrap(), row) {
+        labels.push(short.clone());
+    }
+    for parent in context(group, entry) {
+        let parent = super::address::core(&parent);
+        if parent.trim().is_empty() || redundant_heading(&parent, row) {
+            continue;
+        }
+        let parent_room = room.saturating_sub(short.chars().count() + 2).max(room / 2);
+        let prefix = fit(&parent, parent_room);
+        let leaf = fit(row, room - prefix.chars().count() - 2);
+        labels.push(format!("{prefix}: {leaf}"));
+    }
+    if row.split_whitespace().count() > 1 {
+        labels.push(short);
+    }
+    labels.push(fit(&plain, room));
+    if let Some(codes) = &group.anzsic {
+        let qualifier = format!(" (ANZSIC {codes})");
+        if qualifier.chars().count() + 10 < room {
+            let leaf = fit(row, room - qualifier.chars().count());
+            labels.push(format!("{leaf}{qualifier}"));
+        }
+    }
+    // Some rows share a long opening and differ only in their closing qualifier.
+    let closing = fit_end(row, room / 2);
+    let closing = closing.trim_start_matches('…');
+    if !closing.is_empty() && row.chars().count() > room {
+        let start = fit(row, room - closing.chars().count() - 3);
+        labels.push(format!("{start} ({closing})"));
+    }
+    for label in labels {
+        out.push(format!("{label}{tail}"));
+    }
+    // Repeated rows need both the nearest heading and the branch that distinguishes it.
+    if let Some(parent) = all.last() {
+        let table = if group.table == Table::A { "A" } else { "B" };
+        let use_name = match row {
+            "Used predominantly for agricultural spraying or agricultural dusting"
+            | "Used predominantly for mustering, agricultural spraying or agricultural dusting" => {
+                "agricultural use"
+            }
+            _ => row,
+        };
+        let parent = parent.trim_end_matches(" systems");
+        out.push(format!("{parent}: {use_name}{tail} (Table {table})"));
+        if let Some(gear) = row.strip_prefix("On-site switchyards with ") {
+            let plant = parent
+                .trim_end_matches(" engine")
+                .trim_end_matches("-electric");
+            let gear = gear.trim_start_matches("conventional ");
+            out.push(format!("{plant}: {gear}{tail}"));
+        }
+        if let Some(process) = all.first().and_then(|name| name.strip_prefix("Sugar ")) {
+            let process = process.trim_end_matches(" assets");
+            let asset = parent.trim_start_matches("Vapour ").to_lowercase();
+            out.push(format!("{row} {asset} ({process}){tail}"));
+        }
+    }
+    out.retain(|title| title.chars().count() <= TITLE_MAX);
     let mut seen = std::collections::HashSet::new();
     out.retain(|title| seen.insert(title.clone()));
     out
@@ -199,8 +267,7 @@ pub fn description_from_title(title: &str, entry: &Entry) -> Vec<String> {
     }
 }
 
-/// Descriptions that name the row: its H1 label whole where one fits, else the row first
-/// with its context.
+/// Prefer a complete parent and row before any shortened wording.
 pub fn description_candidates(
     source: &Source,
     group: &Group,
@@ -220,30 +287,16 @@ pub fn description_candidates(
     );
     let compact = format!(": life {years}, prime cost {rates}. Updated {updated}.");
     let labels = h1_candidates(group, entry);
-    let row = entry.text().to_owned();
     let row_first = row_first(group, entry);
     // Keep both rates and the row date in every candidate. Prefer a whole label and
     // spend the remaining space on the industry or group before cutting a long label.
     let mut out: Vec<String> = labels
         .iter()
-        .chain(std::iter::once(&row))
         .chain(&row_first)
         .flat_map(|label| [format!("{label}{full}"), format!("{label}{compact}")])
         .filter(|text| text.chars().count() <= DESCRIPTION_MAX)
         .collect();
-    for label in row_first.iter().chain(&labels) {
-        for tail in [&compact, &full] {
-            let room = DESCRIPTION_MAX.saturating_sub(tail.chars().count());
-            out.push(format!("{}{tail}", cut(label, room)));
-        }
-    }
-    let full_label = labels.last().expect("at least one H1 candidate");
-    for tail in [&compact, &full] {
-        let room = DESCRIPTION_MAX.saturating_sub(tail.chars().count());
-        out.push(format!("{}{tail}", fit_end(full_label, room)));
-    }
     out.dedup();
-    out.sort_by_key(|description| description.chars().count() < 120);
     out
 }
 

@@ -1,5 +1,5 @@
 <section class="business-calculator" id="work-expenses">
-<form method="dialog" class="calculator-split" data-calculator="work-expenses">
+<form method="dialog" class="calculator-split" data-calculator="work-expenses" autocomplete="off">
 <fieldset disabled><legend>Work expenses for one income year</legend><div class="form-grid"><fieldset><legend>Method</legend>
 <label><input type="radio" name="method" value="home_office" checked /> Working from home</label>
 <label><input type="radio" name="method" value="car_cents_per_kilometre" /> Car, cents per kilometre</label>
@@ -45,7 +45,7 @@
 <fieldset data-show-field="method" data-show-values="car_log_book" hidden disabled><legend>Log book</legend>
 <label class="field" for="work-expenses-total-kilometres">Total kilometres in the year<input enterkeyhint="next" id="work-expenses-total-kilometres" name="total-kilometres" type="number" inputmode="decimal" min="0" max="1000000000000" step="0.01" value="10000" required /></label>
 <label class="field" for="work-expenses-car-expenses">Car expenses, decline in value included (dollars and cents)<input enterkeyhint="next" id="work-expenses-car-expenses" name="car-expenses" type="number" inputmode="decimal" min="0" max="1000000000000" step="0.01" value="17275.33" required /></label>
-<label class="field" for="work-expenses-log-book-year">Income year the log book was kept (YYYY-YY)<input enterkeyhint="next" id="work-expenses-log-book-year" name="log-book-year" type="text" inputmode="numeric" maxlength="7" pattern="[0-9]{4}-[0-9]{2}" value="2025-26" required /></label>
+<label class="field" for="work-expenses-log-book-year">Income year the log book was kept (YYYY-YY)<input enterkeyhint="next" id="work-expenses-log-book-year" name="log-book-year" type="text" maxlength="7" pattern="[0-9]{4}-[0-9]{2}" value="2025-26" required /></label>
 <label class="field" for="work-expenses-log-book-weeks">Continuous weeks the log book covers<input enterkeyhint="next" id="work-expenses-log-book-weeks" name="log-book-weeks" type="number" inputmode="numeric" min="0" max="53" step="1" value="12" required /></label>
 <fieldset><legend>The log book still represents the car’s business use</legend>
 <label><input type="radio" name="representative" value="yes" checked /> Yes</label>

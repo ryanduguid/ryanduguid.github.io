@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="/assets/tokens.css?v={{ site.asset_version }}" />
   <link rel="stylesheet" href="/assets/site.css?v={{ site.asset_version }}" />
 
-  <link rel="stylesheet" href="/assets/accounting-pages.css?v=20261126a" />
+  <link rel="stylesheet" href="/assets/accounting-pages.css?v={{ site.asset_version }}" />
   <script type="module" src="/assets/hub-routes.mjs"></script>
 </head>
 <body>
@@ -53,15 +53,21 @@
         <nav class="article-crumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li><li aria-current="page">100 Australian accounting questions</li></ol></nav>
         <h1>100 Australian accounting questions</h1>
 
-        <p class="lead-note">Choose a topic to search its 10 answers and download a checklist. Check the year and circumstances before relying on an answer.</p>
+        <p class="lead-note">Search across all topics or choose one to read its answers and download a checklist. Check the year and circumstances before relying on an answer.</p>
         <p class="page-meta">Editorial review: {{ site.data.accounting_questions.reviewed | date: "%e %B %Y" | strip }}. Last reviewed 13 December 2026.</p>
       </header>
+      <form class="site-shell tool-filter" id="question-filter" role="search" method="dialog" aria-label="Search all accounting questions" hidden>
+        <label class="field" for="all-questions">Search all questions<input id="all-questions" type="search" maxlength="100" autocomplete="off" /></label>
+        <p class="field-note">This search stays on this page. Searches within a single topic appear in its address.</p>
+        <p id="directory-status" class="field-note" role="status"></p>
+        <ul class="directory-results" id="directory-results"></ul>
+      </form>
       <div class="article-layout site-shell">
         <nav class="article-toc question-sticky-index" aria-label="Question topics">
           <p>On this page</p>
           <p class="question-sticky-index__group"><a tabindex="0" href="#getting-started" class="link-neutral">01 · Getting started</a></p>
           <ul class="question-sticky-index__list">
-            <li><a tabindex="0" href="#general-tax" class="link-neutral">Tax returns</a></li>
+            <li><a tabindex="0" href="#general-tax" class="link-neutral">Tax returns<span class="visually-hidden"> questions</span></a></li>
             <li><a tabindex="0" href="#deductions" class="link-neutral">Deductions</a></li>
             <li><a tabindex="0" href="#business-setup" class="link-neutral">Starting a business</a></li>
             <li><a tabindex="0" href="#gst-bas" class="link-neutral">GST and BAS</a></li>

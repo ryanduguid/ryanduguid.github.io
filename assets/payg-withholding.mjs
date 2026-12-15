@@ -108,8 +108,8 @@ const forPeriod = (amount, period) => (period === 'week' ? amount : period === '
 export function withholding(earnings, period, scale, studyLoan, year) {
   if (!Object.hasOwn(SCHEDULE_1, year)) throw new Error('Choose an income year from 2021-22 to 2026-27.');
   if (!Object.hasOwn(PAYS, period)) throw new Error('Choose weekly, fortnightly or monthly pay.');
+  if (scale !== 2 && scale !== 3) throw new Error('Choose scale 2 or scale 3.');
   const rows = SCHEDULE_1[year][scale];
-  if (!rows) throw new Error('Choose scale 2 or scale 3.');
   if (!Number.isInteger(earnings) || earnings < 0) throw new Error('Enter the pay in whole cents.');
   const x = weeklyEarnings(earnings, period);
   const tax = forPeriod(weekly(rows, x), period);

@@ -57,6 +57,22 @@
         <p class="short-answer"><a href="#tools-spotlight-title">Browse collections</a> or <a href="/tools/business-calculators/">find a business calculator</a>. Each tool links to its version’s licence.</p>
         <p class="page-meta">Last reviewed 13 December 2026.</p>
       </header>
+      <form class="site-shell tool-filter" id="tool-filter" method="dialog" role="search" aria-label="Search the site" hidden>
+        <label class="field" for="tool-search">Search tools, calculators, questions and rates<input type="search" id="tool-search" name="q" maxlength="100" autocomplete="off" placeholder="Try HECS, Div7A or payroll tax" /></label>
+        <fieldset>
+          <legend>Delivery</legend>
+          <label><input type="radio" name="delivery" value="" checked /> All</label>
+          <label><input type="radio" name="delivery" value="Browser|Calculator" /> Browser</label>
+          <label><input type="radio" name="delivery" value="Excel workbook" /> Excel</label>
+          <label><input type="radio" name="delivery" value="Python" /> Python</label>
+          <label><input type="radio" name="delivery" value="Rust" /> Rust</label>
+          <label><input type="radio" name="delivery" value="MCP|Agent skills" /> AI agents</label>
+        </fieldset>
+        <p class="field-note">Your search stays on this page.</p>
+        <p id="directory-status" role="status" class="field-note"></p>
+        <ul class="directory-results" id="directory-results"></ul>
+        <p id="tool-count" class="field-note" role="status"></p>
+      </form>
       <nav class="site-shell task-routes" aria-labelledby="task-routes-title">
         <h2 id="task-routes-title">Try a worked example</h2>
         <div class="adoption-links">
@@ -68,7 +84,6 @@
         </div>
       </nav>
       <section class="site-shell tools-spotlight" aria-labelledby="tools-spotlight-title">
-        <p class="section-eyebrow">01 · Collections</p>
         <h2 id="tools-spotlight-title">Browse by collection</h2>
         <div class="tools-spotlight__grid">
           <a class="tools-spotlight__card" href="/tools/business-calculators/">
@@ -99,22 +114,6 @@
         </div>
         <p class="tools-spotlight__more">Also in your browser: <a href="/tools/coal-lsl-levy/">Coal LSL levy calculator</a> and <a href="/tools/bas-due-dates/">2026-27 BAS due dates</a>. Software: <a href="/works-with/">Works with Xero and Claude</a>.</p>
       </section>
-      <div class="site-shell tool-contributions">
-        {% include external-contributions.html %}
-      </div>
-      <form class="site-shell tool-filter" id="tool-filter" method="dialog" role="search" aria-label="Filter tools" hidden>
-        <label class="field" for="tool-search">Search tools<input type="search" id="tool-search" name="q" autocomplete="off" /></label>
-        <fieldset>
-          <legend>Delivery</legend>
-          <label><input type="radio" name="delivery" value="" checked /> All</label>
-          <label><input type="radio" name="delivery" value="Browser" /> Browser</label>
-          <label><input type="radio" name="delivery" value="Excel workbook" /> Excel</label>
-          <label><input type="radio" name="delivery" value="Python" /> Python</label>
-          <label><input type="radio" name="delivery" value="Rust" /> Rust</label>
-          <label><input type="radio" name="delivery" value="MCP|Agent skills" /> AI agents</label>
-        </fieldset>
-        <p id="tool-count" class="field-note" role="status"></p>
-      </form>
       <div class="site-shell collection-layout">
         <div class="collection-register">
           <section class="collection-group" id="extract-tools" aria-labelledby="extract-title">
@@ -254,6 +253,9 @@
             </div>
           </section>
         </div>
+      </div>
+      <div class="site-shell tool-contributions">
+        {% include external-contributions.html %}
       </div>
       <section class="more-index site-shell" aria-labelledby="tool-guidance-title">
         <h2 id="tool-guidance-title">Before using a tool</h2>

@@ -91,7 +91,7 @@ test('clearing the only error removes the describedby link entirely and keeps an
   delete globalThis.document;
 });
 
-test('the first invalid control gets the error and the focus; a valid form passes', () => {
+test('all invalid controls get errors, only the first is announced and focused and its drawer opens', () => {
   globalThis.document = new Document();
   const valid = numberField(document, { valid: true }).control;
   const empty = numberField(document).control;
@@ -99,11 +99,22 @@ test('the first invalid control gets the error and the focus; a valid form passe
   const date = Object.assign(document.createElement('input'), { type: 'date', value: '2017-01-01', min: '2018-07-01', max: '',
     willValidate: true, validity: { valid: true }, focus() { this.focused = true; } });
   document.append(date);
-  assert.equal(reportFirstInvalid({ elements: [valid, empty, later] }), false);
+  const drawer = { contains: node => node === empty, open: false };
+  const form = { elements: [valid, empty, later], querySelectorAll: selector => selector === 'details' ? [drawer] : [] };
+  assert.equal(reportFirstInvalid(form), false);
+  assert.equal(drawer.open, true);
   assert.equal(empty.focused, true);
   assert.equal(later.focused, false);
-  assert.equal(later.getAttribute('aria-invalid'), null);
-  assert.equal(reportFirstInvalid({ elements: [valid, date] }), false, 'a date before its min is invalid even if the browser passes it');
+  assert.equal(later.getAttribute('aria-invalid'), 'true');
+  assert.equal(document.getElementById(`${empty.id}-error`).getAttribute('role'), 'alert');
+  assert.equal(document.getElementById(`${later.id}-error`).getAttribute('role'), null);
+  const group = [numberField(document).control, numberField(document).control];
+  for (const control of group) Object.assign(control, { type: 'radio', name: 'frequency' });
+  assert.equal(reportFirstInvalid({ ...form, elements: group }), false);
+  assert.equal(group[0].getAttribute('aria-invalid'), 'true');
+  assert.equal(group[1].getAttribute('aria-invalid'), null);
+  assert.equal(group[0].focused, true);
+  assert.equal(reportFirstInvalid({ ...form, elements: [valid, date] }), false, 'a date before its min is invalid even if the browser passes it');
   assert.equal(document.getElementById(`${date.id}-error`).textContent, 'Enter 1 July 2018 or later.');
   assert.equal(reportFirstInvalid({ elements: [valid, { willValidate: false, validity: { valid: false } }] }), true);
   delete globalThis.document;

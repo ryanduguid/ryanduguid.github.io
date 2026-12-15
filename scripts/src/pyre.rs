@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 //! Python `re` patterns run as `fancy_regex` patterns with Python's semantics.
 //!
 //! The scripts' patterns are written in Python syntax. [`re`] translates one

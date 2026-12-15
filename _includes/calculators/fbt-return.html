@@ -1,6 +1,6 @@
 <section class="business-calculator" id="fbt-return">
-<form method="dialog" class="calculator-split" data-calculator="fbt-return">
-<fieldset disabled><legend>FBT return inputs</legend><div class="form-grid">
+<form method="dialog" class="calculator-split" data-calculator="fbt-return" autocomplete="off">
+<fieldset disabled aria-describedby="fbt-return-note"><legend>FBT return inputs</legend><div class="form-grid">
 <label class="field" for="fbt-return-instalments">Instalments less 6B credits (AUD, optional)<input enterkeyhint="next" id="fbt-return-instalments" name="instalments" type="number" inputmode="decimal" min="0" max="1000000000" step=".01" value="" /></label>
 <div class="field"><label for="fbt-return-year">FBT year ended 31 March</label><select name="year" id="fbt-return-year"><option value="2026" selected>2026</option><option value="2027">2027</option></select></div>
 <div class="field"><label for="fbt-return-kind">Employer</label><select name="kind" id="fbt-return-kind"><option value="taxable" selected>Taxable employer</option><option value="rebatable">Rebatable employer (s 65J), such as a registered charity</option><option value="public_benevolent_institution">Public benevolent institution (s 57A(1)), $30,000 cap</option><option value="health_promotion_charity">Health promotion charity (s 57A(5)), $30,000 cap</option><option value="public_hospital">Public hospital (s 57A(3)(a)), $17,000 cap</option><option value="not_for_profit_hospital">Not-for-profit hospital (s 57A(4)), $17,000 cap</option><option value="public_ambulance_service">Public ambulance service (s 57A(3)(b)), $17,000 cap</option></select></div>
@@ -20,9 +20,9 @@
 <label class="field" for="fbt-return-b1-reportable">Exempt electric car only: its notional taxable value, for reporting (AUD)<input enterkeyhint="next" id="fbt-return-b1-reportable" name="b1-reportable" type="number" inputmode="decimal" min="0" max="1000000000" step=".01" value="" /></label>
 </div>
 <h2>Benefit 2 (optional)</h2>
-<p class="field-note">Leave the employee blank to skip benefit 2.</p>
+<p class="field-note" id="fbt-return-input-help-1">Leave the employee blank to skip benefit 2.</p>
 <div class="form-grid">
-<label class="field" for="fbt-return-b2-employee">Employee<input enterkeyhint="next" id="fbt-return-b2-employee" name="b2-employee" type="text" maxlength="60" autocomplete="off" value="staff" /></label>
+<label class="field" for="fbt-return-b2-employee">Employee<input enterkeyhint="next" id="fbt-return-b2-employee" name="b2-employee" type="text" maxlength="60" autocomplete="off" value="staff" aria-describedby="fbt-return-input-help-1" /></label>
 <div class="field"><label for="fbt-return-b2-label">Item 23 category</label><select name="b2-label" id="fbt-return-b2-label"><option value="23A">23A Car fringe benefits, statutory formula</option><option value="23B">23B Car fringe benefits, operating cost method</option><option value="23C">23C Loan fringe benefits</option><option value="23D">23D Debt waiver fringe benefits</option><option value="23E">23E Expense payment fringe benefits</option><option value="23F">23F Housing fringe benefits</option><option value="23G">23G Living-away-from-home allowance fringe benefits</option><option value="23J">23J Board fringe benefits</option><option value="23K">23K Property fringe benefits</option><option value="23L">23L Income tax exempt body entertainment fringe benefits</option><option value="23M">23M Residual fringe benefits</option><option value="23N">23N Car parking fringe benefits</option><option value="23P" selected>23P Meal entertainment fringe benefits</option></select></div>
 <div class="field"><label for="fbt-return-b2-type">GST type</label><select name="b2-type" id="fbt-return-b2-type"><option value="type_1" selected>Type 1, the provider could claim GST credits</option><option value="type_2">Type 2, any other</option></select></div>
 <div class="field"><label for="fbt-return-b2-excluded">Excluded from reporting (s 5E(3))</label><select name="b2-excluded" id="fbt-return-b2-excluded"><option value="no">No</option><option value="yes" selected>Yes</option></select></div>
@@ -33,9 +33,9 @@
 <label class="field" for="fbt-return-b2-reportable">Exempt electric car only: its notional taxable value, for reporting (AUD)<input enterkeyhint="next" id="fbt-return-b2-reportable" name="b2-reportable" type="number" inputmode="decimal" min="0" max="1000000000" step=".01" value="" /></label>
 </div>
 <h2>Benefit 3 (optional)</h2>
-<p class="field-note">Leave the employee blank to skip benefit 3.</p>
+<p class="field-note" id="fbt-return-input-help-2">Leave the employee blank to skip benefit 3.</p>
 <div class="form-grid">
-<label class="field" for="fbt-return-b3-employee">Employee<input enterkeyhint="next" id="fbt-return-b3-employee" name="b3-employee" type="text" maxlength="60" autocomplete="off" value="B" /></label>
+<label class="field" for="fbt-return-b3-employee">Employee<input enterkeyhint="next" id="fbt-return-b3-employee" name="b3-employee" type="text" maxlength="60" autocomplete="off" value="B" aria-describedby="fbt-return-input-help-2" /></label>
 <div class="field"><label for="fbt-return-b3-label">Item 23 category</label><select name="b3-label" id="fbt-return-b3-label"><option value="23A">23A Car fringe benefits, statutory formula</option><option value="23B">23B Car fringe benefits, operating cost method</option><option value="23C">23C Loan fringe benefits</option><option value="23D">23D Debt waiver fringe benefits</option><option value="23E" selected>23E Expense payment fringe benefits</option><option value="23F">23F Housing fringe benefits</option><option value="23G">23G Living-away-from-home allowance fringe benefits</option><option value="23J">23J Board fringe benefits</option><option value="23K">23K Property fringe benefits</option><option value="23L">23L Income tax exempt body entertainment fringe benefits</option><option value="23M">23M Residual fringe benefits</option><option value="23N">23N Car parking fringe benefits</option><option value="23P">23P Meal entertainment fringe benefits</option></select></div>
 <div class="field"><label for="fbt-return-b3-type">GST type</label><select name="b3-type" id="fbt-return-b3-type"><option value="type_1">Type 1, the provider could claim GST credits</option><option value="type_2" selected>Type 2, any other</option></select></div>
 <div class="field"><label for="fbt-return-b3-excluded">Excluded from reporting (s 5E(3))</label><select name="b3-excluded" id="fbt-return-b3-excluded"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
@@ -46,9 +46,9 @@
 <label class="field" for="fbt-return-b3-reportable">Exempt electric car only: its notional taxable value, for reporting (AUD)<input enterkeyhint="next" id="fbt-return-b3-reportable" name="b3-reportable" type="number" inputmode="decimal" min="0" max="1000000000" step=".01" value="" /></label>
 </div>
 <h2>Benefit 4 (optional)</h2>
-<p class="field-note">Leave the employee blank to skip benefit 4.</p>
+<p class="field-note" id="fbt-return-input-help-3">Leave the employee blank to skip benefit 4.</p>
 <div class="form-grid">
-<label class="field" for="fbt-return-b4-employee">Employee<input enterkeyhint="next" id="fbt-return-b4-employee" name="b4-employee" type="text" maxlength="60" autocomplete="off" value="C" /></label>
+<label class="field" for="fbt-return-b4-employee">Employee<input enterkeyhint="next" id="fbt-return-b4-employee" name="b4-employee" type="text" maxlength="60" autocomplete="off" value="C" aria-describedby="fbt-return-input-help-3" /></label>
 <div class="field"><label for="fbt-return-b4-label">Item 23 category</label><select name="b4-label" id="fbt-return-b4-label"><option value="23A">23A Car fringe benefits, statutory formula</option><option value="23B">23B Car fringe benefits, operating cost method</option><option value="23C">23C Loan fringe benefits</option><option value="23D">23D Debt waiver fringe benefits</option><option value="23E" selected>23E Expense payment fringe benefits</option><option value="23F">23F Housing fringe benefits</option><option value="23G">23G Living-away-from-home allowance fringe benefits</option><option value="23J">23J Board fringe benefits</option><option value="23K">23K Property fringe benefits</option><option value="23L">23L Income tax exempt body entertainment fringe benefits</option><option value="23M">23M Residual fringe benefits</option><option value="23N">23N Car parking fringe benefits</option><option value="23P">23P Meal entertainment fringe benefits</option></select></div>
 <div class="field"><label for="fbt-return-b4-type">GST type</label><select name="b4-type" id="fbt-return-b4-type"><option value="type_1">Type 1, the provider could claim GST credits</option><option value="type_2" selected>Type 2, any other</option></select></div>
 <div class="field"><label for="fbt-return-b4-excluded">Excluded from reporting (s 5E(3))</label><select name="b4-excluded" id="fbt-return-b4-excluded"><option value="no">No</option><option value="yes" selected>Yes</option></select></div>
@@ -59,9 +59,9 @@
 <label class="field" for="fbt-return-b4-reportable">Exempt electric car only: its notional taxable value, for reporting (AUD)<input enterkeyhint="next" id="fbt-return-b4-reportable" name="b4-reportable" type="number" inputmode="decimal" min="0" max="1000000000" step=".01" value="" /></label>
 </div>
 <h2>Benefit 5 (optional)</h2>
-<p class="field-note">Leave the employee blank to skip benefit 5.</p>
+<p class="field-note" id="fbt-return-input-help-4">Leave the employee blank to skip benefit 5.</p>
 <div class="form-grid">
-<label class="field" for="fbt-return-b5-employee">Employee<input enterkeyhint="next" id="fbt-return-b5-employee" name="b5-employee" type="text" maxlength="60" autocomplete="off" value="" /></label>
+<label class="field" for="fbt-return-b5-employee">Employee<input enterkeyhint="next" id="fbt-return-b5-employee" name="b5-employee" type="text" maxlength="60" autocomplete="off" value="" aria-describedby="fbt-return-input-help-4" /></label>
 <div class="field"><label for="fbt-return-b5-label">Item 23 category</label><select name="b5-label" id="fbt-return-b5-label"><option value="23A" selected>23A Car fringe benefits, statutory formula</option><option value="23B">23B Car fringe benefits, operating cost method</option><option value="23C">23C Loan fringe benefits</option><option value="23D">23D Debt waiver fringe benefits</option><option value="23E">23E Expense payment fringe benefits</option><option value="23F">23F Housing fringe benefits</option><option value="23G">23G Living-away-from-home allowance fringe benefits</option><option value="23J">23J Board fringe benefits</option><option value="23K">23K Property fringe benefits</option><option value="23L">23L Income tax exempt body entertainment fringe benefits</option><option value="23M">23M Residual fringe benefits</option><option value="23N">23N Car parking fringe benefits</option><option value="23P">23P Meal entertainment fringe benefits</option></select></div>
 <div class="field"><label for="fbt-return-b5-type">GST type</label><select name="b5-type" id="fbt-return-b5-type"><option value="type_1" selected>Type 1, the provider could claim GST credits</option><option value="type_2">Type 2, any other</option></select></div>
 <div class="field"><label for="fbt-return-b5-excluded">Excluded from reporting (s 5E(3))</label><select name="b5-excluded" id="fbt-return-b5-excluded"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
@@ -72,9 +72,9 @@
 <label class="field" for="fbt-return-b5-reportable">Exempt electric car only: its notional taxable value, for reporting (AUD)<input enterkeyhint="next" id="fbt-return-b5-reportable" name="b5-reportable" type="number" inputmode="decimal" min="0" max="1000000000" step=".01" value="" /></label>
 </div>
 <h2>Benefit 6 (optional)</h2>
-<p class="field-note">Leave the employee blank to skip benefit 6.</p>
+<p class="field-note" id="fbt-return-input-help-5">Leave the employee blank to skip benefit 6.</p>
 <div class="form-grid">
-<label class="field" for="fbt-return-b6-employee">Employee<input enterkeyhint="next" id="fbt-return-b6-employee" name="b6-employee" type="text" maxlength="60" autocomplete="off" value="" /></label>
+<label class="field" for="fbt-return-b6-employee">Employee<input enterkeyhint="next" id="fbt-return-b6-employee" name="b6-employee" type="text" maxlength="60" autocomplete="off" value="" aria-describedby="fbt-return-input-help-5" /></label>
 <div class="field"><label for="fbt-return-b6-label">Item 23 category</label><select name="b6-label" id="fbt-return-b6-label"><option value="23A" selected>23A Car fringe benefits, statutory formula</option><option value="23B">23B Car fringe benefits, operating cost method</option><option value="23C">23C Loan fringe benefits</option><option value="23D">23D Debt waiver fringe benefits</option><option value="23E">23E Expense payment fringe benefits</option><option value="23F">23F Housing fringe benefits</option><option value="23G">23G Living-away-from-home allowance fringe benefits</option><option value="23J">23J Board fringe benefits</option><option value="23K">23K Property fringe benefits</option><option value="23L">23L Income tax exempt body entertainment fringe benefits</option><option value="23M">23M Residual fringe benefits</option><option value="23N">23N Car parking fringe benefits</option><option value="23P">23P Meal entertainment fringe benefits</option></select></div>
 <div class="field"><label for="fbt-return-b6-type">GST type</label><select name="b6-type" id="fbt-return-b6-type"><option value="type_1" selected>Type 1, the provider could claim GST credits</option><option value="type_2">Type 2, any other</option></select></div>
 <div class="field"><label for="fbt-return-b6-excluded">Excluded from reporting (s 5E(3))</label><select name="b6-excluded" id="fbt-return-b6-excluded"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
@@ -99,7 +99,7 @@
 <section class="business-calculator" id="fbt-instalment">
 <h2>FBT instalment for a quarter</h2>
 <p>An employer that pays FBT by instalments reports one on each activity statement: the ATO’s amount at F1, or a varied amount worked out from its estimate of the year’s FBT at F2 to F4.</p>
-<form method="dialog" class="calculator-split" data-calculator="fbt-instalment">
+<form method="dialog" class="calculator-split" data-calculator="fbt-instalment" autocomplete="off">
 <fieldset disabled><legend>One quarter’s FBT instalment</legend><div class="form-grid">
 <div class="field"><label for="fbt-instalment-year">FBT year ended 31 March</label><select name="instalment-year" id="fbt-instalment-year"><option value="2026">2026</option><option value="2027" selected>2027</option></select></div>
 <div class="field"><label for="fbt-instalment-quarter">Quarter</label><select name="quarter" id="fbt-instalment-quarter"><option value="1">Quarter ending 30 June</option><option value="2">Quarter ending 30 September</option><option value="3" selected>Quarter ending 31 December</option><option value="4">Quarter ending 31 March</option></select></div>

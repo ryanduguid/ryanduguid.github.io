@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 //! argparse for the scripts whose parsers take only `store_true` flags: abbreviations,
 //! `--` handling, an optional mutually exclusive group and argparse's error order
 //! (conflicts and explicit values as they are met, help as it is met, then a required

@@ -21,8 +21,18 @@ export function describedByTokens(control) {
   return new Set((control.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean));
 }
 
-// Date and month fields carry ISO limits; money fields carry inputmode="decimal";
-// other numbers (percentages, months, hours) read as plain figures.
+// A decimal keypad also appears on percentages, months and hours.
+export function isMoneyField(control) {
+  return control.getAttribute('data-money') !== null || /\bAUD\b|\$/.test(control.labels?.[0]?.textContent ?? '');
+}
+
+export function pastedNumber(text, money) {
+  const value = text.trim();
+  if (value.length > 200 || (!money && value.includes('$'))) return null;
+  if (!/^-?\$?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?$/.test(value)) return null;
+  return value.replace(/[$,]/g, '');
+}
+
 // A browser without date or month inputs reports type 'text' for them, so the
 // attribute decides, and the ISO value is then range-checked below.
 const CALENDAR_VALUES = { date: /^\d{4}-\d{2}-\d{2}$/, month: /^\d{4}-\d{2}$/ };
@@ -43,10 +53,10 @@ function formatBound(control, bound) {
     });
   }
   const value = Number(bound);
-  if (control.getAttribute('inputmode') === 'decimal') {
+  if (isMoneyField(control)) {
     return value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   }
-  return value.toLocaleString('en-AU');
+  return value.toLocaleString('en-AU', { maximumFractionDigits: 15 });
 }
 
 // Dates and months read "or later" and "or earlier"; amounts read "or more" and "or less".
@@ -59,7 +69,7 @@ function rangeMessage(control, bound, direction) {
 
 // A browser without date or month inputs enforces neither min nor max, so an ISO
 // value is compared with the attributes here as well. Returns 'min', 'max' or null.
-export function dateOutOfRange(control) {
+function dateOutOfRange(control) {
   const calendar = calendarType(control);
   if (!calendar || !CALENDAR_VALUES[calendar].test(control.value)) return null;
   if (control.min && control.value < control.min) return 'min';
@@ -74,10 +84,18 @@ export function fieldErrorMessage(control) {
   if (validity.valueMissing) {
     const calendar = calendarType(control);
     if (calendar) return `Enter a ${calendar}.`;
-    if (control.type === 'number') return 'Enter an amount.';
+    if (control.type === 'number' || control.inputMode === 'decimal' || isMoneyField(control)) return 'Enter an amount.';
+    if (control.type === 'radio') return 'Choose an option.';
     return control.type.startsWith('select') ? 'Choose an option.' : 'Enter a value.';
   }
   if (validity.badInput) return 'Enter a number using digits only.';
+  if (validity.patternMismatch) {
+    if (control.pattern === '[0-9]{4}-[0-9]{2}') return 'Enter an income year such as 2026-27.';
+    if (control.pattern === '[A-Za-z]{3}') return 'Enter a 3-letter code.';
+    return control.title || 'Use the format shown beside this field.';
+  }
+  if (validity.tooLong) return `Use at most ${control.maxLength} characters.`;
+  if (validity.tooShort) return `Use at least ${control.minLength} characters.`;
   const dateRange = dateOutOfRange(control);
   if (validity.rangeUnderflow || dateRange === 'min') return rangeMessage(control, control.min, 'min');
   if (validity.rangeOverflow || dateRange === 'max') return rangeMessage(control, control.max, 'max');
@@ -103,14 +121,14 @@ export function clearFieldError(control) {
   else control.removeAttribute('aria-describedby');
 }
 
-export function showFieldError(control) {
+export function showFieldError(control, text = fieldErrorMessage(control), announce = true) {
   clearFieldError(control);
   const id = `${ensureControlId(control)}-error`;
   const message = document.createElement('p');
   message.id = id;
   message.className = 'field-error';
-  message.setAttribute('role', 'alert');
-  message.textContent = fieldErrorMessage(control);
+  if (announce) message.setAttribute('role', 'alert');
+  message.textContent = text;
   const anchor = control.closest('label') || control;
   anchor.insertAdjacentElement('afterend', message);
   control.setAttribute('aria-invalid', 'true');
@@ -119,14 +137,21 @@ export function showFieldError(control) {
   control.setAttribute('aria-describedby', [...tokens].join(' '));
 }
 
-// Shows the first invalid control's error and focuses it. Returns true when
-// every control is valid.
+// Mark every invalid field but announce and focus only the first.
 export function reportFirstInvalid(form) {
-  const invalid = [...form.elements].find(
-    (control) => control.willValidate && (!control.validity.valid || dateOutOfRange(control) !== null)
-  );
-  if (!invalid) return true;
-  showFieldError(invalid);
-  invalid.focus();
+  let first;
+  const radioGroups = new Set();
+  for (const control of form.elements) {
+    if (!control.willValidate || (control.validity.valid && dateOutOfRange(control) === null)) continue;
+    if (control.type === 'radio') {
+      if (radioGroups.has(control.name)) continue;
+      radioGroups.add(control.name);
+    }
+    showFieldError(control, fieldErrorMessage(control), !first);
+    first ??= control;
+  }
+  if (!first) return true;
+  for (const drawer of form.querySelectorAll('details')) if (drawer.contains(first)) drawer.open = true;
+  first.focus();
   return false;
 }

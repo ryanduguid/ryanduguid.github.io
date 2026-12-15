@@ -116,16 +116,14 @@ pub fn check_file_metadata(
         ));
     } else {
         let rendered = py::char_len(&unescape(py::strip(&titles[0])));
-        if crate::effective_life_pages::is_page(&rel) {
-            if rendered > crate::effective_life_pages::TITLE_WARN {
-                warnings.push(format!(
-                    "{rel}: title is {rendered} characters, over the {} advisory length",
-                    crate::effective_life_pages::TITLE_WARN
-                ));
-            }
-        } else if rendered > TITLE_MAX {
+        let limit = if crate::effective_life_pages::is_page(&rel) {
+            crate::effective_life_pages::TITLE_MAX
+        } else {
+            TITLE_MAX
+        };
+        if rendered > limit {
             failures.push(format!(
-                "{rel}: title is {rendered} characters, over the {TITLE_MAX} limit"
+                "{rel}: title is {rendered} characters, over the {limit} limit"
             ));
         }
     }
@@ -1222,7 +1220,13 @@ pub fn check_item_lists(value: &Json, rel: &str, failures: &mut Vec<String>) {
 }
 
 pub fn sitemap_urls(root: &Path) -> Result<Vec<String>, String> {
-    Ok(re(r"<loc>(.*?)</loc>", 0).findall(&crate::read(&root.join("sitemap.xml"))?))
+    // These paths become both input and output filenames for text mirrors.
+    let urls = re(r"<loc>(.*?)</loc>", S).findall(&crate::read(&root.join("sitemap.xml"))?);
+    let route = regex::Regex::new(r"\Ahttps://duguid\.com\.au/(?:[a-z0-9_-]+/)*\z").unwrap();
+    if let Some(url) = urls.iter().find(|url| !route.is_match(url)) {
+        return Err(format!("Invalid sitemap page URL: {url:?}"));
+    }
+    Ok(urls)
 }
 
 /// lastmod values immediately associated with one sitemap URL.

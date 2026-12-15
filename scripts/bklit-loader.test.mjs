@@ -435,6 +435,8 @@ test('initBklitLoader shares one in-flight mount across concurrent interactions 
 
 test('initBklitLoader stops listening for hovers after a failed import, but a deliberate gesture still retries', async () => {
   const env = createFakeEnv({ withObserver: false, withIdle: false, withTimer: false });
+  const status = {};
+  env.doc.setTargets([{ querySelector: () => status }]);
   let importCalls = 0;
   const stop = initBklitLoader({
     document: env.doc,
@@ -446,6 +448,7 @@ test('initBklitLoader stops listening for hovers after a failed import, but a de
   });
   await new Promise((r) => setTimeout(r, 0));
   assert.equal(importCalls, 1);
+  assert.match(status.textContent, /chart could not load/);
   assert.equal(env.listeners.has('pointerover'), false, 'a hover must not retry the import');
   env.listeners.get('submit')({ target: { closest: () => ({}) } });
   await new Promise((r) => setTimeout(r, 0));

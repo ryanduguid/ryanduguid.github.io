@@ -113,7 +113,21 @@
 
 .page-reformed-agent .ra-diagram-wrap {
   padding: var(--space-4);
+}
+
+.page-reformed-agent .ra-diagram-wrap,
+.page-reformed-agent .ra-chart-scroll {
   overflow-x: auto;
+}
+
+@media screen {
+  .page-reformed-agent .ra-diagram {
+    min-width: 40rem;
+  }
+
+  .page-reformed-agent .ra-bar-svg {
+    min-width: 44rem;
+  }
 }
 
 .page-reformed-agent .ra-diagram {

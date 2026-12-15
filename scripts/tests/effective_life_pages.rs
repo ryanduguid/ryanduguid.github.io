@@ -234,6 +234,24 @@ fn every_page_has_its_own_short_title_description_and_heading() {
     for (rel, html) in pages(built()) {
         let raw_title = between(html, "<title>", "</title>");
         let title = site_tools::html::unescape(raw_title);
+        assert!(
+            title.chars().count() <= site_tools::effective_life_pages::TITLE_MAX,
+            "{rel}: {title}"
+        );
+        let (image, alt) = site_tools::site_contracts::social_metadata_for_page(rel);
+        let card = site_tools::site_contracts::social_card("depreciation", "output");
+        assert_eq!(
+            image.as_deref(),
+            Some(format!("https://duguid.com.au/assets/{card}").as_str())
+        );
+        assert_eq!(html.matches(card).count(), 2, "{rel}");
+        assert_eq!(
+            html.matches(&site_tools::html::escape(&alt.unwrap(), true))
+                .count(),
+            2,
+            "{rel}"
+        );
+        assert!(html.contains("/assets/accounting-pages.css?v={{ site.asset_version }}"));
         for forbidden in ["\u{2026}", "&hellip;", "&#8230;", "\u{2014}"] {
             assert!(
                 !raw_title.contains(forbidden) && !title.contains(forbidden),
@@ -251,10 +269,16 @@ fn every_page_has_its_own_short_title_description_and_heading() {
         ));
         let length = description.chars().count();
         assert!(
-            (50..=165).contains(&length),
+            (50..=160).contains(&length),
             "{rel}: {length} {description}"
         );
         assert_eq!(html.matches("<h1>").count(), 1, "{rel}");
+        if let Some((prefix, _)) = description.split_once('…') {
+            assert!(
+                prefix.trim().chars().count() >= 20 && prefix.split_whitespace().count() > 1,
+                "{rel}: {description}"
+            );
+        }
         let heading = between(html, "<h1>", "</h1>").to_owned();
         let unescaped_heading = site_tools::html::unescape(&heading);
         for forbidden in ["\u{2026}", "&hellip;", "&#8230;", "\u{2014}"] {
@@ -530,6 +554,54 @@ fn fixture(a_rows: Vec<Value>, b_rows: Vec<Value>) -> String {
         "table_b": [{"heading": "A", "rows": b_rows}]
     })
     .to_string()
+}
+
+#[test]
+fn generated_pages_treat_decoded_source_as_data() {
+    let data = fixture(grain(), letter_a());
+    for marker in [r"\u007b{ name }}", "{% raw %}"] {
+        let bad = data.replace("Grain growing", marker);
+        assert!(matches!(load(&bad), Err(e) if e.contains("Liquid delimiter")));
+    }
+    for url in [
+        "https://example.org/",
+        "http://legislation.gov.au/",
+        "https://user@legislation.gov.au/",
+    ] {
+        let bad = data.replace("https://www.legislation.gov.au/", url);
+        assert!(matches!(load(&bad), Err(e) if e.contains("Register of Legislation")));
+    }
+    let graph = json!({"name": "</script> & other text"});
+    let encoded = site_tools::html::script_json(&graph.to_string());
+    assert!(!encoded.contains(['<', '>', '&']));
+    assert_eq!(serde_json::from_str::<Value>(&encoded).unwrap(), graph);
+}
+
+#[cfg(unix)]
+#[test]
+fn non_directory_parent_fails_before_generation() {
+    let work = tempfile::tempdir().unwrap();
+    std::fs::write(work.path().join("tools"), "file").unwrap();
+    let error =
+        site_tools::effective_life_pages::run(work.path(), &["--write".into()]).unwrap_err();
+    assert!(error.contains("depreciation-rates"));
+}
+
+#[cfg(unix)]
+#[test]
+fn refusing_a_link_never_prunes_the_linked_directory() {
+    let work = tempfile::tempdir().unwrap();
+    let root = work.path();
+    let dir = root.join("tools/depreciation-rates/asset");
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(root.join(DATA_REL), fixture(grain(), letter_a())).unwrap();
+    let outside = tempfile::tempdir().unwrap();
+    let kept = outside.path().join("keep.html");
+    std::fs::write(&kept, "keep").unwrap();
+    std::os::unix::fs::symlink(outside.path(), dir.join("linked")).unwrap();
+    let error = site_tools::effective_life_pages::run(root, &["--write".into()]).unwrap_err();
+    assert!(error.contains("refusing to follow link"));
+    assert_eq!(std::fs::read_to_string(kept).unwrap(), "keep");
 }
 
 fn grain() -> Vec<Value> {
@@ -1282,6 +1354,11 @@ fn a_row_page_trail_must_name_its_group_as_the_group_page_does() {
 fn titles_and_descriptions_keep_the_row_or_mark_the_cut() {
     for (rel, title_has, description_has) in [
         (
+            "asset/motor-vehicles-and-trailers/hire-cars-generally",
+            "Hire cars: Generally",
+            "Hire cars: Generally",
+        ),
+        (
             "industry/iron-smelting-and-steel-manufacturing/accumulators-and-loopers",
             "Accumulators and loopers, effective life:",
             "Accumulators and loopers:",
@@ -1339,7 +1416,7 @@ fn every_title_and_h1_is_complete_and_group_descriptions_stay_bounded() {
                     Some(at) => &group.entries[at],
                     None => group.top.as_ref().unwrap(),
                 };
-                if !title.contains(entry.text()) || !title.contains(", effective life: ") {
+                if !title.contains(", effective life: ") {
                     wrong.push(format!("{}: {title}", page.url));
                 }
                 if !h1.contains(entry.text()) {
@@ -1347,7 +1424,7 @@ fn every_title_and_h1_is_complete_and_group_descriptions_stay_bounded() {
                 }
             }
             Kind::Group => {
-                if !title.contains(&name) || !title.contains("effective lives") {
+                if !title.contains("effective lives") || !h1.contains(&name) {
                     wrong.push(format!("{}: {title}", page.url));
                 }
                 let description = site_tools::html::unescape(between(
@@ -1366,6 +1443,7 @@ fn every_title_and_h1_is_complete_and_group_descriptions_stay_bounded() {
                     Some(name.clone()),
                 ];
                 if !place.ends_with('\u{2026}')
+                    && place != title
                     && !ends
                         .iter()
                         .flatten()

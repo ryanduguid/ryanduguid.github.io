@@ -1,6 +1,6 @@
 <section class="business-calculator" id="scholarship-exemption">
-<form method="dialog" class="calculator-split" data-calculator="scholarship-exemption">
-<fieldset disabled><legend>One scholarship or educational payment</legend>
+<form method="dialog" class="calculator-split" data-calculator="scholarship-exemption" autocomplete="off">
+<fieldset disabled aria-describedby="scholarship-exemption-input-help"><legend>One scholarship or educational payment</legend>
 <fieldset class="field"><legend>Are you a full-time student at a school, college or university?</legend>
 <label><input type="radio" name="full-time" value="yes" checked /> Yes</label>
 <label><input type="radio" name="full-time" value="no" /> No</label>
@@ -14,7 +14,7 @@
 <div class="field"><label for="scholarship-exemption-friendly-society">From a friendly society scholarship plan?</label><select name="friendly-society" id="scholarship-exemption-friendly-society"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
 <div class="field"><label for="scholarship-exemption-commonwealth">A Commonwealth payment?</label><select name="commonwealth" id="scholarship-exemption-commonwealth"><option value="none" selected>None of these</option><option value="education_or_training_payment">Austudy, ABSTUDY, Youth Allowance or another education or training payment</option><option value="secondary_or_isolated_children">Assistance for secondary education or isolated children</option><option value="education_entry_payment">Education entry payment</option></select></div>
 </div>
-<p class="field-note">A condition counts if you must, or must if asked, become or stay the payer’s employee, or enter into or keep a contract wholly or principally for your labour, such as a cadetship bonded to work.</p>
+<p class="field-note" id="scholarship-exemption-input-help">A condition counts if you must, or must if asked, become or stay the payer’s employee, or enter into or keep a contract wholly or principally for your labour, such as a cadetship bonded to work.</p>
 <button type="submit" class="button">Check</button>
 </fieldset>
 {% include calculator-example.html inputs="2025-26; scholarship" rows="Paid to a full-time student at a school, college or university (s 51-10 item 2.1A)|Met;Not paid on condition that the student becomes or stays the payer’s employee (s 51-35(c))|Met;Not paid on condition of a contract wholly or principally for the student’s labour (s 51-35(d))|Met;Provided principally for educational purposes (s 51-35(e))|Met;Exempt under item 2.1A|Yes" principal="4" note="Exempt income: tell the provider it is exempt and leave it out of your tax return" %}

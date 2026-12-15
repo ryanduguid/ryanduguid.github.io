@@ -82,9 +82,9 @@ As at 26 November 2026, a company with $104,000 of aggregated turnover and $4,00
 
 ## Boundary cases
 
-Last verified 2026-11-26 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Company tax and franking calculator
 
@@ -116,6 +116,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - company tax and franking worksheets: https://duguid.com.au/tools/company-tax-franking/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
 - Franking account calculator: https://duguid.com.au/tools/business-calculators/franking-account/
 - Salary against dividends calculator: https://duguid.com.au/tools/business-calculators/salary-dividend/

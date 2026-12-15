@@ -223,10 +223,6 @@ pub fn authenticate_with(
     let (code_verifier, code_challenge) = pkce_pair()?;
     let state = random_urlsafe_token(32)?;
     let auth_url = build_auth_url(&secrets, &redirect_uri, &state, &code_challenge)?;
-    let _ = crate::print_text(
-        &format!("Open this URL in your browser to authorise Search Console:\n{auth_url}\n"),
-        true,
-    );
     browser.open(&auth_url)?;
     let code = wait_for_oauth_callback(&listener, &state, timeout)?;
     exchange_and_store_grant(

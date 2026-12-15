@@ -1,11 +1,11 @@
 <section class="business-calculator" id="hire-purchase">
-<form method="dialog" class="calculator-split" data-calculator="hire-purchase">
-<fieldset disabled><legend>Hire purchase and chattel mortgage inputs</legend><div class="form-grid"><fieldset class="field"><legend>Agreement</legend>
+<form method="dialog" class="calculator-split" data-calculator="hire-purchase" autocomplete="off">
+<fieldset disabled aria-describedby="hire-purchase-input-help"><legend>Hire purchase and chattel mortgage inputs</legend><div class="form-grid"><fieldset class="field"><legend>Agreement</legend>
 <label><input type="radio" name="agreement" value="hire-purchase" checked /> Hire purchase</label>
 <label><input type="radio" name="agreement" value="chattel-mortgage" /> Chattel mortgage</label></fieldset>
 {% include finance-fields.html %}
 </div>
-<p class="field-note">Enter the amount financed: the price less any deposit or trade-in paid at the start. The field you choose to work out is not used. To find a hire purchase agreement’s implicit rate, work out the interest rate from its payments.</p>
+<p class="field-note" id="hire-purchase-input-help">Enter the amount financed: the price less any deposit or trade-in paid at the start. The field you choose to work out is not used. To find a hire purchase agreement’s implicit rate, work out the interest rate from its payments.</p>
 <button type="submit" class="button">Calculate</button></fieldset>
 {% include calculator-example.html inputs="hire purchase, amount financed $60,000.00, 7.5% annual nominal rate, 60 monthly payments in arrears, balloon $18,000.00, starting 1 July 2026; working out the payment" rows="Monthly payment|$954.09;Last payment, 1 July 2031|$954.35;Number of payments|60;Amount financed|$60,000.00;Annual nominal rate|7.5%;Balloon, due 1 July 2031|$18,000.00;Total paid, with the balloon|$75,245.66;Total interest|$15,245.66" principal="0" note="The last payment is $954.35, not $954.09: it is what the balance needs after each period’s interest is rounded to the cent" %}
 <div class="table-scroll" role="region" aria-label="Interest by income year" tabindex="0" hidden><table data-results="years"><caption>Interest (finance charge) by income year, 1 July to 30 June (AUD)</caption><thead><tr><th scope="col">Income year</th><th scope="col">Interest</th></tr></thead><tbody></tbody></table></div>

@@ -1,6 +1,6 @@
 <section class="business-calculator" id="fbt-debt-waiver">
-<form method="dialog" class="calculator-split" data-calculator="fbt-debt-waiver">
-<fieldset disabled><legend>Inputs for one debt waiver fringe benefit</legend><div class="form-grid">
+<form method="dialog" class="calculator-split" data-calculator="fbt-debt-waiver" autocomplete="off">
+<fieldset disabled aria-describedby="fbt-debt-waiver-input-help"><legend>Inputs for one debt waiver fringe benefit</legend><div class="form-grid">
 <label class="field" for="fbt-debt-waiver-year">FBT year (1 April to 31 March)<select id="fbt-debt-waiver-year" name="fbt-period" required>
 <option value="2026-27" selected>2026-27 (ending 31 March 2027)</option>
 <option value="2025-26">2025-26 (ending 31 March 2026)</option>
@@ -18,7 +18,7 @@
 <label><input type="radio" name="commercial-bad-debt" value="no" checked /> Employment-related waiver (in respect of employment)</label>
 <label><input type="radio" name="commercial-bad-debt" value="yes" /> Genuine commercial bad debt written off solely for commercial reasons</label></fieldset>
 </div>
-<p class="field-note">Under section 15 of the Fringe Benefits Tax Assessment Act 1986, the taxable value of a debt waiver fringe benefit is the full amount waived: neither recipient’s contributions nor the otherwise deductible rule reduces it. Debt waiver fringe benefits always use the Type 2 gross-up rate (1.8868). This calculator assumes a non-exempt employment-related waiver and does not assess the section 58P minor benefits exemption (under $300; TD 2008/11 paragraph 14).</p>
+<p class="field-note" id="fbt-debt-waiver-input-help">Under section 15 of the Fringe Benefits Tax Assessment Act 1986, the taxable value of a debt waiver fringe benefit is the full amount waived: neither recipient’s contributions nor the otherwise deductible rule reduces it. Debt waiver fringe benefits always use the Type 2 gross-up rate (1.8868). This calculator assumes a non-exempt employment-related waiver and does not assess the section 58P minor benefits exemption (under $300; TD 2008/11 paragraph 14).</p>
 <button type="submit" class="button">Calculate</button></fieldset>
 {% include calculator-example.html inputs="FBT year 2026-27, amount waived $5,000.00, employment-related waiver" rows="Taxable value|$5,000.00;Grossed-up taxable value (Type 2)|$9,433.96;FBT at 47%|$4,433.96" principal="2" note="Under section 15, the taxable value is the full amount waived: neither recipient’s contributions nor the otherwise deductible rule reduces a debt waiver fringe benefit. Assumes a non-exempt employment-related waiver and does not assess the section 58P minor benefits exemption (under $300; TD 2008/11 paragraph 14). If the total taxable value of the employee’s non-excluded fringe benefits for the FBT year is more than $2,000, report the benefit at the Type 2 gross-up rate (1.8868)" %}
 {% capture sources %}

@@ -76,9 +76,9 @@ A retirement phase income stream of $1,600,000.00 started on 2 August 2017, a co
 
 ## Boundary cases
 
-Last verified 2026-11-22 Sources & method
+Sources & method
 
-Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Transfer balance calculator
 
@@ -96,9 +96,17 @@ Releasing a $50,000 excess for 2020-21, determined 30 November 2021 | 2020-21 re
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- Defined benefit income cap calculator
+- Pension minimum calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
+- Defined benefit income cap calculator: https://duguid.com.au/tools/individual-tax/defined-benefit-income-cap/
+- Pension minimum calculator: https://duguid.com.au/tools/individual-tax/pension-minimum/

@@ -5,8 +5,6 @@
 use crate::html::escape;
 
 pub const ORIGIN: &str = "https://duguid.com.au";
-pub const CARD: &str = "https://duguid.com.au/assets/social-card-tools-20261104b.png";
-const CARD_ALT: &str = "OLED register card: Accounting checks that show their working.";
 const CSP: &str = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; \
     font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'";
 const FONTS: [&str; 4] = [
@@ -16,8 +14,8 @@ const FONTS: [&str; 4] = [
     "PublicSans-SemiBold",
 ];
 
-/// Advisory title length for depreciation pages (informational warning, not a truncation ceiling).
-pub const TITLE_WARN: usize = 120;
+/// Maximum rendered length of a generated title. Full row wording stays in the H1.
+pub const TITLE_MAX: usize = 65;
 
 /// Words a cut text may not end on: a title ending 'Iron smelting and' reads as broken,
 /// and one ending 'Furniture, not' says the opposite of the row.
@@ -141,15 +139,17 @@ pub struct Meta<'a> {
 
 fn social(meta: &Meta) -> String {
     let (title, description) = (esc(meta.title), esc(meta.description));
+    let card = crate::site_contracts::social_card("depreciation", "output");
+    let alt = esc(crate::site_contracts::social_card("depreciation", "alt"));
     format!(
         "  <meta property=\"og:title\" content=\"{title}\" />\n  <meta property=\"og:description\" content=\"{description}\" />\n  \
          <meta property=\"og:type\" content=\"article\" />\n  <meta property=\"og:site_name\" content=\"Ryan Duguid\" />\n  \
          <meta property=\"og:locale\" content=\"en_AU\" />\n  <meta property=\"og:url\" content=\"{ORIGIN}{path}\" />\n  \
-         <meta property=\"og:image\" content=\"{CARD}\" />\n  <meta property=\"og:image:type\" content=\"image/png\" />\n  \
-         <meta property=\"og:image:alt\" content=\"{CARD_ALT}\" />\n  <meta property=\"og:image:width\" content=\"1200\" />\n  \
+         <meta property=\"og:image\" content=\"{ORIGIN}/assets/{card}\" />\n  <meta property=\"og:image:type\" content=\"image/png\" />\n  \
+         <meta property=\"og:image:alt\" content=\"{alt}\" />\n  <meta property=\"og:image:width\" content=\"1200\" />\n  \
          <meta property=\"og:image:height\" content=\"630\" />\n  <meta name=\"twitter:card\" content=\"summary_large_image\" />\n  \
          <meta name=\"twitter:title\" content=\"{title}\" />\n  <meta name=\"twitter:description\" content=\"{description}\" />\n  \
-         <meta name=\"twitter:image\" content=\"{CARD}\" />\n  <meta name=\"twitter:image:alt\" content=\"{CARD_ALT}\" />\n",
+         <meta name=\"twitter:image\" content=\"{ORIGIN}/assets/{card}\" />\n  <meta name=\"twitter:image:alt\" content=\"{alt}\" />\n",
         path = meta.path,
     )
 }
@@ -174,7 +174,7 @@ fn links(meta: &Meta) -> String {
     out.push_str(
         "  <link rel=\"stylesheet\" href=\"/assets/tokens.css?v={{ site.asset_version }}\" />\n  \
          <link rel=\"stylesheet\" href=\"/assets/site.css?v={{ site.asset_version }}\" />\n  \
-         <link rel=\"stylesheet\" href=\"/assets/accounting-pages.css?v=20261126a\" />\n",
+         <link rel=\"stylesheet\" href=\"/assets/accounting-pages.css?v={{ site.asset_version }}\" />\n",
     );
     out
 }

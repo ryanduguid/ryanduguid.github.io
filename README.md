@@ -58,8 +58,9 @@ What this site adds: its formulas, primary source links and tests are public her
 
 ## Local preview
 
-The pages share a Jekyll header and footer. Install Ruby 3.3, Bundler and Python 3.15 (pinned in `.python-version`),
-then install the locked build dependencies once:
+The pages share a Jekyll header and footer. Install Ruby 3.3 and Bundler
+2.7.2. Python is only needed for the optional pre-commit hooks.
+Install the locked build dependencies once:
 
 ```bash
 bundle install
@@ -140,7 +141,7 @@ command with its exit code, so one run reports every stale file.
 Use Node 24 LTS for the browser tests. Install the dependencies and Chromium once:
 
 ```bash
-npm ci
+npm ci --ignore-scripts
 npx playwright install chromium
 ```
 
@@ -150,16 +151,16 @@ Run the adoption path, collection hubs, navigation, overflow, accessibility and 
 npm run test:browser
 ```
 
-Playwright starts the site with `cargo run --release` and waits 60 seconds for it, which a first release build can outlast. Set `SITE_TOOLS` to the path of an installed `site-tools` binary to skip that build, as CI does.
+Playwright starts the site with `cargo run --release` and waits 6 minutes for it. A first release build can take longer. Set `SITE_TOOLS` to the path of an installed `site-tools` binary to skip that build, as CI does.
 
-Run the same journeys in mobile WebKit, the closest local stand-in for iOS Safari, after a layout or form change. Every spec runs in one iPhone-sized project, so the desktop-only checks skip as they do in mobile Chromium, and the 2 screenshot comparisons skip because their committed baselines are Chromium renders. CI does not run this pass:
+Weekly CI checks navigation and calculator privacy in mobile WebKit and desktop Firefox. After a layout or form change, run the full WebKit suite in the iPhone-sized project. Desktop checks and Chromium screenshot comparisons skip.
 
 ```bash
 npx playwright install webkit
 npm run test:browser:webkit
 ```
 
-Firefox has no scroll timelines, so its table regions show a different scroll cue. Check it after a table or layout change; the pass runs every spec in one desktop project, whose width sweep covers phone widths. CI does not run it either:
+After a table or layout change, run the full Firefox suite. Its desktop project also checks phone widths.
 
 ```bash
 npx playwright install firefox
@@ -259,19 +260,23 @@ shipping a header that looks present and is not.
 
 ## Published files
 
-GitHub Pages builds the repository with Jekyll. Canonical pages
+GitHub Actions publishes the validated Jekyll build to GitHub Pages.
+The [deployment workflow](.github/workflows/checks.yml) can publish only
+from a push to `main` with `PAGES_VALIDATED_DEPLOYMENT` set to `true`.
+See [deployment checks and rollback](docs/validated-pages.md). Canonical pages
 include `_includes/site-header.html` and `_includes/site-footer.html`,
 directly or through a layout in `_layouts/`; the header sets the current page
 or section from each page's URL. The sitemaps list the indexable pages, and
 `scripts/tests/contracts.rs` checks their coverage against the rendered site. Local builds and CI
-pin Jekyll 3.10.0 in `Gemfile.lock` to match GitHub Pages.
+pin Jekyll 3.10.0 in `Gemfile.lock` for consistent rendering.
 `_config.yml` decides what reaches the published origin. It keeps the
 repository's own tooling off duguid.com.au (`docs/`, `scripts/`, `tests/`, the
 npm manifests, the Playwright and Lighthouse configuration, `DESIGN.md` and this
 README) and includes `.well-known/` so that `security.txt` is served despite
 Jekyll's default exclusion of dot-directories.
 The published files include the Search Console verification file, `LICENSE`,
-`LICENSE-DATA-AND-ARTWORK`, `NOTICE` and the font licence.
+`LICENSE-DATA-AND-ARTWORK`, `NOTICE` and the font licence. You can also
+read the [data and artwork licence](https://duguid.com.au/licence/) online.
 `.well-known/security.txt` supplies the public security contact.
 
 ## Social-card provenance
@@ -279,11 +284,13 @@ The published files include the Search Console verification file, `LICENSE`,
 The cash-flow chart on the homepage and the worked example is an inline SVG
 drawn from the supplied fictional workbook's daily balances.
 
-The 9 contexts cover the site, tools, evaluations, rates, evidence, calculators, individual tax, depreciation and questions. They are rendered from one editable source and one context file. The Playwright renderer is development-only; the public site serves static PNGs with no social-card runtime dependency. The cards contain pixel art and text, with no portrait: the laptop emblem of the README banner, drawn from its hand-drawn 64 by 56 grid at the banner's pixel shape, then the context label, a gold rule and the heading after a `>` prompt, closed by a block cursor, inside a double dark gold frame whose tabs carry the page address and Ryan Duguid. Frame, tabs, emblem, prompt and cursor follow the social previews of Ryan's GitHub repositories.
+The 10 contexts cover the site, tools, evaluations, rates, evidence, calculators, individual tax, depreciation, questions and Reformed Agent. They are rendered from one editable source and one context file. The Playwright renderer is development-only; the public site serves static PNGs with no social-card runtime dependency. The cards contain pixel art and text, with no portrait: the laptop emblem of the README banner, drawn from its hand-drawn 64 by 56 grid at the banner's pixel shape, then the context label, a gold rule and the heading after a `>` prompt, closed by a block cursor, inside a double dark gold frame whose tabs carry the page address and Ryan Duguid. Frame, tabs, emblem, prompt and cursor follow the social previews of Ryan's GitHub repositories.
 
 The current cards use dated filenames so preview crawlers receive a fresh image
 URL after a redesign. Earlier cards (the undated PNGs and the `-20260922`, `-20260924`, `-20261004`, `-20261013`, `-20261016`, `-20261104`, `-20261104b`, `-20261123` and `-20261128` sets)
-remain available for existing links. All 9 cards use `-20261204`, the set that moved card text from ivory to platinum. The effective life tables keep their archived tool card.
+remain available for existing links. The first 9 cards use `-20261204`.
+The Reformed Agent card uses `-20261207`. Effective life pages use the
+depreciation card.
 Rebuild the cards
 with `node scripts/render-social-cards.mjs`, inspect all 10 outputs and update
 the hashes below. When changing published artwork, advance the dated filename
@@ -291,7 +298,9 @@ in `_data/social_cards.json`, which the layouts, pages, contracts and renderer
 read, and in the table below. Messaging apps
 may retain a cached preview until they fetch the page again.
 
-Every card below shares one provenance record. Sources: `assets/social-card-template.svg`, `_data/social_cards.json`; licence: [Ryan Duguid Public Attribution Licence 1.0](LICENSE-DATA-AND-ARTWORK); renderer: Playwright 1.65.1, Chromium 159.0.8154.6 on Windows, device scale 1; a Linux render has identical pixels but different PNG bytes. Refresh when the template, context copy, embedded fonts or pinned browser changes.
+Every card below shares one provenance record. Sources: `assets/social-card-template.svg`, `_data/social_cards.json`; licence: [Ryan Duguid Public Attribution Licence 1.0](LICENSE-DATA-AND-ARTWORK); original renderer: Playwright 1.65.1, Chromium 159.0.8154.6 on Windows, device scale 1; a Linux render has identical pixels but different PNG bytes. Refresh when the template, context copy, embedded fonts or pinned browser changes.
+Use the Playwright version locked in `package-lock.json` for new renders.
+Keep the original renderer record until the published images change.
 
 | Asset | SHA-256 |
 | --- | --- |

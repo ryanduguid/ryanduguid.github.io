@@ -4,11 +4,9 @@ Effective-dated records of mutable statutory rates, with the primary source
 behind each figure and the date it was checked. Machine-readable, versioned
 and hashed so a consumer can verify the bytes it read.
 
-This is the first cut of the proposal in
-[docs/rates-register.md](../../docs/rates-register.md). It holds one series so
-far: the Coal LSL payroll levy percentage. The other tables in that inventory
-are unmigrated, and saying so here is more useful than a register that implies
-a portfolio-wide migration that has not happened.
+The register covers the Coal LSL payroll levy percentage. The other tables in
+the [proposed register](https://github.com/ryanduguid/ryanduguid.github.io/blob/main/docs/rates-register.md)
+have yet to move here.
 
 ## What is here
 

@@ -244,6 +244,9 @@ export function medicareLevySurcharge(s) {
   if (!Number.isInteger(s.children) || s.children < 0 || s.children > 20) {
     throw new Error('Enter the dependent children as a whole number from 0 to 20.');
   }
+  if (![s.taxable, s.fringe, s.super, s.losses, s.spouse ?? 0].every(n => Number.isSafeInteger(n) && n >= 0)) {
+    throw new Error('Enter surcharge income amounts as non-negative whole dollars.');
+  }
   const income = s.taxable + s.fringe + s.super + s.losses;
   const family = s.spouse !== null || s.children > 0;
   const tested = income + (s.spouse ?? 0);

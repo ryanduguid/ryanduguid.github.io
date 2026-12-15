@@ -1,6 +1,6 @@
 <section class="business-calculator" id="lease">
-<form method="dialog" class="calculator-split" data-calculator="lease">
-<fieldset disabled><legend>AASB 16 lease inputs</legend><div class="form-grid">
+<form method="dialog" class="calculator-split" data-calculator="lease" autocomplete="off">
+<fieldset disabled aria-describedby="lease-input-help"><legend>AASB 16 lease inputs</legend><div class="form-grid">
 <label class="field" for="lease-payment">Regular lease payment, excluding GST you can claim (AUD)<input enterkeyhint="next" id="lease-payment" name="payment" type="number" inputmode="decimal" min="0.01" max="1000000000" step=".01" value="1000" required /></label>
 <label class="field" for="lease-payments">Number of payments in the lease term<input enterkeyhint="next" id="lease-payments" name="payments" type="number" min="1" max="2600" step="1" value="60" required /></label>
 <fieldset class="field"><legend>Payments fall</legend>
@@ -43,7 +43,7 @@
 <label><input type="radio" name="car" value="no" checked /> No</label>
 <label><input type="radio" name="car" value="yes" /> Yes</label></fieldset>
 </div>
-<p class="field-note">Enter amounts excluding GST you can claim. Hire purchase uses the lease’s dates, with the residual as its balloon; buying pays at commencement. Effective lives: the <a href="/tools/depreciation-rates/">depreciation rates page</a>.</p>
+<p class="field-note" id="lease-input-help">Enter amounts excluding GST you can claim. Hire purchase uses the lease’s dates, with the residual as its balloon; buying pays at commencement. Effective lives: the <a href="/tools/depreciation-rates/">depreciation rates page</a>.</p>
 <button type="submit" class="button">Calculate</button></fieldset>
 {% include calculator-example.html inputs="60 monthly payments of $1,000.00 in arrears, 7.5% a year discount rate, initial direct costs $500.00, commencing 1 July 2026" rows="Lease liability at commencement|$49,905.31;Right-of-use asset at commencement|$50,405.31;Total interest over the lease|$10,094.69;Lease term ends|1 July 2031;Right-of-use asset depreciated straight line to|1 July 2031;Net cost after GST and tax, lease|$45,000.00;Net cost after GST and tax, hire purchase|$47,306.02;Net cost after GST and tax, buying outright|$39,720.66" principal="0" note="Hire purchase at 7.5% a year pays $1,102.09 a period; GST charged and claimed in full" %}
 <div class="table-scroll" role="region" aria-label="Lease by income year" tabindex="0" hidden><table data-results="years"><caption>Interest, payments, depreciation and balances by income year, 1 July to 30 June (AUD)</caption><thead><tr><th scope="col">Income year</th><th scope="col">Interest</th><th scope="col">Lease payments</th><th scope="col">Lease liability at 30 June</th><th scope="col">Depreciation</th><th scope="col">Right-of-use asset at 30 June</th></tr></thead><tbody></tbody></table></div>

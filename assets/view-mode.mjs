@@ -75,21 +75,17 @@ export function initTocDisclosure(toc, win, doc) {
   toc.append(details);
 }
 
-function observeScrollSpyLayout(doc, win, entries, sync, scheduleSync) {
+function observeScrollSpyLayout(doc, win, entries, scheduleSync) {
   const layoutTarget = doc.querySelector('#main');
+  const nodes = new Set([layoutTarget, ...entries.flatMap((entry) => [entry.target, entry.target.parentElement])].filter(Boolean));
   if (typeof win.ResizeObserver === 'function') {
-    const resizeObserver = new win.ResizeObserver(sync);
-    for (const node of new Set([layoutTarget, ...entries.flatMap((entry) => [entry.target, entry.target.parentElement])])) {
-      if (node) resizeObserver.observe(node);
-    }
+    const resizeObserver = new win.ResizeObserver(scheduleSync);
+    for (const node of nodes) resizeObserver.observe(node);
   }
   if (typeof win.MutationObserver === 'function' && layoutTarget) {
-    new win.MutationObserver(scheduleSync).observe(layoutTarget, {
-      subtree: true,
-      childList: true,
-      attributes: true,
-      attributeFilter: ['open', 'hidden', 'style', 'class'],
-    });
+    // Observe visibility changes on headings and their containers, not every calculator edit.
+    const observer = new win.MutationObserver(scheduleSync);
+    for (const node of nodes) observer.observe(node, { attributeFilter: ['open', 'hidden', 'style', 'class'] });
   }
 }
 
@@ -155,12 +151,12 @@ export function initTocScrollSpy(toc, win, doc, header) {
   };
 
   observeTargets();
-  sync();
+  scheduleSync();
   win.addEventListener('scroll', scheduleSync, { passive: true });
   win.addEventListener('hashchange', scheduleSync);
   win.addEventListener('resize', refresh, { passive: true });
-  toc.addEventListener('toggle', sync, true);
-  observeScrollSpyLayout(doc, win, entries, sync, scheduleSync);
+  toc.addEventListener('toggle', scheduleSync, true);
+  observeScrollSpyLayout(doc, win, entries, scheduleSync);
 
   return { refresh, sync };
 }
@@ -176,7 +172,8 @@ function applyThemeTokens(root, themeMeta, schemeMeta, next) {
 function createMachineTextLoader({ win, doc, main, view, canonical }) {
   const text = view.querySelector('.machine-view__text');
   const error = view.querySelector('.machine-view__error');
-  const source = canonical || new URL(win.location.pathname, 'https://duguid.com.au').href;
+  const status = view.querySelector('.machine-view__status');
+  const source = canonical || `https://duguid.com.au/${win.location.pathname.replace(/^\/+/, '')}`;
   const footerNotes = [...doc.querySelectorAll('.site-footer__inner > p:not(.site-footer__motto)')]
     .map((paragraph) => paragraph.textContent.trim())
     .join('\n\n');
@@ -187,7 +184,9 @@ function createMachineTextLoader({ win, doc, main, view, canonical }) {
     loaded = true;
     error.hidden = true;
     text.hidden = false;
-    text.textContent = 'Loading page text...';
+    status.className = 'machine-view__status';
+    status.textContent = 'Loading page text…';
+    text.setAttribute('aria-busy', 'true');
     try {
       let section;
       if (canonical) {
@@ -200,10 +199,15 @@ function createMachineTextLoader({ win, doc, main, view, canonical }) {
       // The unindexed 404 page has no entry in llms-full.txt.
       const content = section || `# ${doc.title}\n\nSource: ${source}\n\n${main.textContent.trim()}`;
       text.textContent = footerNotes ? `${content.trim()}\n\n${footerNotes}` : content.trim();
+      status.className = 'machine-view__status visually-hidden';
+      status.textContent = 'Page text loaded.';
     } catch {
       loaded = false;
       text.hidden = true;
       error.hidden = false;
+      status.textContent = 'Page text could not be loaded. Select Human then Machine to try again.';
+    } finally {
+      text.removeAttribute('aria-busy');
     }
   };
 }
@@ -288,12 +292,14 @@ function createModeSetter({ win, state, toggle, view, inactiveRegions, loadText,
     }
   };
 
-  toggle.addEventListener('change', (event) => {
-    setMode(event.target.value, { userSwitch: true });
-    // Only a user switch moves focus; the load and storage paths must not steal it.
-    if (state.mode === 'machine') view.focus();
-    else event.target.focus({ preventScroll: true });
+  const selectMode = (mode) => {
+    setMode(mode, { userSwitch: true });
     try { win.localStorage.setItem(VIEW_MODE_KEY, state.mode); } catch { /* Keep the current view usable. */ }
+  };
+  toggle.addEventListener('change', (event) => selectMode(event.target.value));
+  view.querySelector('.machine-view__return').addEventListener('click', () => {
+    selectMode('human');
+    toggle.querySelector('input[value="human"]').focus({ preventScroll: true });
   });
   return setMode;
 }
@@ -304,10 +310,9 @@ function setupPageView(win, doc, state) {
   const view = doc.querySelector('#machine-view');
   if (!header || !toggle || !view) return;
 
-  const nav = doc.querySelector('.site-nav');
   const navToggle = doc.querySelector('.site-nav-toggle');
   const main = doc.querySelector('#main');
-  const inactiveRegions = [main, doc.querySelector('.site-footer'), doc.querySelector('.skip-link'), nav, navToggle].filter(Boolean);
+  const inactiveRegions = [main, doc.querySelector('.site-footer'), doc.querySelector('.skip-link')].filter(Boolean);
   const loadText = createMachineTextLoader({ win, doc, main, view, canonical: doc.querySelector('link[rel="canonical"]')?.href });
   const { hasResizeObserver, measureHeader } = setupHeaderAndTocs(win, doc, header, state.root);
   if (!hasResizeObserver && navToggle && typeof win.MutationObserver === 'function') {

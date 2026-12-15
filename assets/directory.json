@@ -1,0 +1,29 @@
+---
+---
+[
+{% assign calculators = site.pages | where: 'layout', 'calculator' | sort: 'url' %}
+{% for item in calculators %}  [{{ item.url | remove: 'index.html' | jsonify }}, {{ item.heading | jsonify }}, "Calculator", {{ item.lead | jsonify }}],
+{% endfor %}
+{% assign rates = site.pages | where: 'layout', 'rate' | sort: 'url' %}
+{% for item in rates %}  [{{ item.url | remove: 'index.html' | jsonify }}, {{ item.heading | jsonify }}, "Rate table", {{ item.title | jsonify }}],
+{% endfor %}
+{% for item in site.data.tools %}  ["/tools/{{ item[0] }}/", {{ item[1].name | jsonify }}, {{ item[1].delivery | jsonify }}, {{ item[1].alternateName | join: ' ' | jsonify }}],
+{% endfor %}
+{% for item in site.data.accounting_questions.questions %}  ["/tools/accounting-questions/{{ item.topic }}/#q{{ item.id }}", {{ item.question | jsonify }}, "Question", {{ item.keywords | jsonify }}],
+{% endfor %}
+{% capture index %}{% include ozzit-function-index.html %}{% endcapture %}
+{% assign functions = index | split: '<li id="' %}
+{% for item in functions offset:1 %}{% assign row = item | split: '</li>' | first %}{% assign href = row | split: 'href="' | last | split: '"' | first %}{% assign name = row | split: '<code>' | last | split: '<span' | first %}
+  [{{ href | jsonify }}, {{ name | jsonify }}, "Excel workbook", "Ozzit Excel function"],
+{% endfor %}
+  ["/tools/depreciation-rates/", "Depreciation rates and effective lives", "Calculator", "asset finder prime cost diminishing value laptop vehicle"],
+  ["/tools/bas-due-dates/", "BAS due dates", "Calendar", "business activity statement"],
+  ["/tools/business-calculators/", "Business calculators", "Directory"],
+  ["/tools/individual-tax/", "Individual tax calculators", "Directory"],
+  ["/tools/accounting-questions/", "Accounting questions", "Directory"],
+  ["/rates/", "Rates and thresholds", "Directory"],
+  ["/examples/profit-vs-cash-flow/", "Profit versus cash flow", "Example"],
+  ["/about/", "About Ryan Duguid", "Page"],
+  ["/evidence/", "Evidence and sources", "Page"],
+  ["/contact/", "Contact Ryan Duguid", "Page"]
+]

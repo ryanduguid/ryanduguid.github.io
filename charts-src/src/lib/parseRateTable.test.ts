@@ -10,7 +10,7 @@ function makeTable(rowsHtml: string): HTMLTableElement {
 describe("parseRateTable", () => {
   it("parses numeric cells including Nil, negatives, AUD, percent, and non-numeric", () => {
     expect(parseNumericCell("Nil")).toBe(0);
-    expect(parseNumericCell("")).toBe(0);
+    expect(parseNumericCell("")).toBeNull();
     expect(parseNumericCell("$69,883")).toBe(69883);
     expect(parseNumericCell("($1,250)")).toBe(-1250);
     expect(parseNumericCell("−$2,000.00")).toBe(-2000);
@@ -24,18 +24,23 @@ describe("parseRateTable", () => {
     expect(parseRateTable(table, { mode: "brackets", unit: "percent", valueColumn: 2 })).toEqual([]);
     expect(
       parseRateTable(table, { mode: "time-series", unit: "percent", labelColumn: 2, valueColumn: 2 }).map((p) => [p.label, p.value])
-    ).toEqual([["", 0]]);
+    ).toEqual([]);
   });
 
   it("parses FY, single date, multi-year range, onwards, quarter, and fallback periods", () => {
-    expect(parsePeriodDate("2026-27", 0).shortLabel).toBe("2026-27");
-    expect(parsePeriodDate("1 July 2025 onwards", 0).shortLabel).toBe("2025+");
-    expect(parsePeriodDate("1 July 2014 to 30 June 2021", 0).shortLabel).toBe("2014-21");
-    expect(parsePeriodDate("1 July 2023", 0).shortLabel).toBe("2023-24");
-    expect(parsePeriodDate("October to December 2026", 0).shortLabel).toBe("Oct to Dec 2026");
-    expect(parsePeriodDate("Unknown", 2).shortLabel).toBe("Unknown");
-    expect(parsePeriodDate("1 Foo 2026", 0).date.getUTCMonth()).toBe(6);
-    expect(parsePeriodDate("Foo to Bar 2026", 0).shortLabel).toBe("Foo to Bar 2026");
+    expect(parsePeriodDate("2026-27")?.shortLabel).toBe("2026-27");
+    expect(parsePeriodDate("1 July 2025 onwards")?.shortLabel).toBe("2025+");
+    expect(parsePeriodDate("1 July 2014 to 30 June 2021")?.shortLabel).toBe("2014-21");
+    expect(parsePeriodDate("1 July 2023")?.shortLabel).toBe("2023-24");
+    expect(parsePeriodDate("October to December 2026")?.shortLabel).toBe("Oct to Dec 2026");
+    expect(parsePeriodDate("Unknown")).toBeNull();
+    expect(parsePeriodDate("1 Foo 2026")).toBeNull();
+    expect(parsePeriodDate("Foo to Bar 2026")).toBeNull();
+    expect(parsePeriodDate("Oct to Dec 2026")?.date.getUTCMonth()).toBe(9);
+    expect(parsePeriodDate("1 Sep 2026")?.date.getUTCMonth()).toBe(8);
+    expect(parsePeriodDate("31 Feb 2026")).toBeNull();
+    for (const cell of ["1 to 2", "$100 2", "12,34", "2026: 15%", "(-1)"]) expect(parseNumericCell(cell)).toBeNull();
+    expect(parseNumericCell("–$1.25")).toBe(-1.25);
   });
 
   it("extracts sorted chronological time-series and skips malformed tables/rows", () => {
@@ -45,6 +50,7 @@ describe("parseRateTable", () => {
     const table = makeTable(`
       <tr><th>2026-27</th><td>8.77%</td></tr>
       <tr><th>Bad</th><td>N/A</td></tr>
+      <tr><th>Unknown</th><td>12</td></tr>
       <tr><th>2024-25</th><td>8.77%</td></tr>
       <tr><th>2025-26</th><td>8.37%</td></tr>
     `);
@@ -77,6 +83,6 @@ describe("parseRateTable", () => {
     `);
     const points = parseRateTable(table, { mode: "time-series", unit: "aud" });
     expect(points.map((p) => [p.label, p.value])).toEqual([["2019-20", 57581], ["2020-21", 59136], ["2026-27", 69883]]);
-    expect(points[2].label).toBe("2026-27");
+    expect(points[2]?.label).toBe("2026-27");
   });
 });

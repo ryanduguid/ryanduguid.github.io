@@ -90,9 +90,9 @@ In 2026-27, a member born on 1 May 1964, and so past the age section 301-95 name
 
 ## Boundary cases
 
-Last verified 2026-11-23 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Super lump sum tax calculator
 
@@ -123,6 +123,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - australian-accounting: https://github.com/ryanduguid/australian-accounting
 - redundancy and ETP withholding calculator: https://duguid.com.au/tools/business-calculators/termination-payment/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
 - Super projection calculator: https://duguid.com.au/tools/individual-tax/super-projection/
 - Division 296 tax calculator: https://duguid.com.au/tools/business-calculators/division-296/
@@ -171,9 +172,9 @@ For the year ending 30 June 2027, a $48,000 genuine redundancy payment after 5 y
 
 ## Boundary cases
 
-Last verified 2026-11-15 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Redundancy and ETP withholding
 
@@ -200,6 +201,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - Schedule 11: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-11-tax-table-for-employment-termination-payments
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
 - Unused leave on termination: https://duguid.com.au/tools/business-calculators/unused-leave/
 - Bonus withholding calculator: https://duguid.com.au/tools/individual-tax/bonus-withholding/
@@ -263,9 +265,9 @@ In New South Wales, a passenger vehicle with a dutiable value of $50,000 and dut
 
 ## Boundary cases
 
-Last verified 2026-11-24 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Motor vehicle duty calculator
 
@@ -276,12 +278,20 @@ Western Australia, $40,000: the sliding rate of 5% | WA; passenger vehicle; duti
 
 One of the 108 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- Luxury car tax calculator
+- Vehicle classifier
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
+- Luxury car tax calculator: https://duguid.com.au/tools/business-calculators/luxury-car-tax/
+- Vehicle classifier: https://duguid.com.au/tools/business-calculators/vehicle-class/
 
 ---
 
@@ -331,9 +341,9 @@ In Victoria, a general insurance premium of $1,000 on a contract effected on 1 S
 
 ## Boundary cases
 
-Last verified 2026-11-24 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Insurance duty calculator
 
@@ -344,12 +354,20 @@ New South Wales Type C taken out before 2018: 2.5% | NSW Type C; premium $2,000.
 
 One of the 108 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- GST calculator
+- Workers compensation premium calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
+- GST calculator: https://duguid.com.au/tools/business-calculators/gst/
+- Workers compensation premium calculator: https://duguid.com.au/tools/business-calculators/workers-compensation/
 
 ---
 
@@ -405,9 +423,9 @@ For the 2026 tax year, vacant residential land tax on a vacant home with a capit
 
 ## Boundary cases
 
-Last verified 2026-11-24 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Victorian property taxes calculator
 
@@ -418,12 +436,20 @@ Windfall gains tax on a $400,000 uplift: 62.5% over $100,000 | 2026 windfall gai
 
 One of the 108 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- Land tax calculator
+- Transfer duty calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
+- Land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
+- Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 
 ---
 
@@ -489,9 +515,9 @@ As at 16 November 2026, New South Wales land tax at the general rates on a $1,10
 
 ## Boundary cases
 
-Last verified 2026-11-16 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Land tax calculator
 
@@ -549,6 +575,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Australian Capital Territory land tax exemptions: https://www.revenue.act.gov.au/rates-and-property-charges/land-tax/land-tax-exemptions
 - when the foreign ownership surcharge applies: https://www.revenue.act.gov.au/rates-and-property-charges/land-tax/foreign-ownership-surcharge-for-land-tax
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
 - Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - Rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/
@@ -638,9 +665,9 @@ As at 16 November 2026, general transfer duty on a $1,350,000 residential purcha
 
 ## Boundary cases
 
-Last verified 2026-11-16 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Transfer duty calculator
 
@@ -706,6 +733,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - First Home Owner Grant: https://www.revenue.act.gov.au/home-buyer-assistance/first-home-owner-grant
 - foreign purchaser surcharge calculator: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -773,9 +801,9 @@ An adult first home buyer who is an Australian citizen or permanent resident sig
 
 ## Boundary cases
 
-Last verified 2026-11-30 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: First home owner grant calculator
 
@@ -850,6 +878,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - australian-accounting: https://github.com/ryanduguid/australian-accounting
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
 - Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - First home super saver calculator: https://duguid.com.au/tools/individual-tax/fhss/

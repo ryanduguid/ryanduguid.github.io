@@ -143,14 +143,14 @@ test('page edges and gaps that the visual evaluation found touching', async ({ p
   await page.goto('/tools/');
   const toolsGaps = await page.evaluate(() => {
     const routes = document.querySelector('.task-routes').getBoundingClientRect();
-    const note = document.querySelector('.task-routes + .site-shell p').getBoundingClientRect();
+    const note = document.querySelector('.tools-spotlight').getBoundingClientRect();
     const heading = document.querySelector('.tool-contributions h2').getBoundingClientRect();
     const list = document.querySelector('.tool-contributions ul').getBoundingClientRect();
     const contributions = document.querySelector('.tool-contributions').getBoundingClientRect();
-    const nextSection = document.querySelector('.tool-filter:not([hidden]), .collection-register').getBoundingClientRect();
+    const nextSection = document.querySelector('.tool-contributions + .more-index h2').getBoundingClientRect();
     return {
       afterRoutes: note.top - routes.bottom,
-      beforeHeading: heading.top - note.bottom,
+      beforeHeading: heading.top - document.querySelector('.collection-layout').getBoundingClientRect().bottom,
       beforeList: list.top - heading.bottom,
       afterList: nextSection.top - contributions.bottom,
     };

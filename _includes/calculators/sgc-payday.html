@@ -1,6 +1,6 @@
 <section class="business-calculator" id="sgc-payday">
-<form method="dialog" class="calculator-split" data-calculator="sgc-payday">
-<fieldset disabled><legend>Super guarantee charge inputs for one employee</legend><div class="form-grid"><fieldset class="field"><legend>Law</legend>
+<form method="dialog" class="calculator-split" data-calculator="sgc-payday" autocomplete="off">
+<fieldset disabled aria-describedby="sgc-payday-input-help"><legend>Super guarantee charge inputs for one employee</legend><div class="form-grid"><fieldset class="field"><legend>Law</legend>
 <label><input type="radio" name="regime" value="payday" checked /> Payday Super, 2026-27</label>
 <label><input type="radio" name="regime" value="quarter" /> Quarterly, 2022-23 to 2025-26</label></fieldset>
 <fieldset class="field"><legend>Is any of the pay Norfolk Island salary or wages?</legend>
@@ -46,7 +46,7 @@
 <label class="field" for="sgc-payday-contributions">Contributions within 28 days (AUD)<input enterkeyhint="done" id="sgc-payday-contributions" name="contributions" type="number" inputmode="decimal" min="0" max="1000000000" step=".01" value="0" required /></label>
 <label class="field" for="sgc-payday-statement">SGC statement lodged<input id="sgc-payday-statement" name="statement" type="date" min="2022-10-29" max="2031-06-30" value="2025-11-20" required /></label>
 </div>
-<p class="field-note">Business days are from the <a href="/tools/payday-super/business-days/">Payday Super calendar</a>; GIC rates from the <a href="/rates/general-interest-charge/">GIC table</a>.</p>
+<p class="field-note" id="sgc-payday-input-help">Business days are from the <a href="/tools/payday-super/business-days/">Payday Super calendar</a>; GIC rates from the <a href="/rates/general-interest-charge/">GIC table</a>.</p>
 <button type="submit" class="button">Calculate</button></fieldset>
 {% include calculator-example.html inputs="payday 30 July 2026, the usual 7 business days, qualifying earnings $1,000.00, on time $0.00, late $120.00, assessment 1 December 2026, no disqualifying ATO assessment or estimate, no approved voluntary disclosure" rows="Fund must receive it by (7 business days after payday)|Tuesday 11 August 2026;SG amount, 12%|$120.00;Late contributions received|Tuesday 25 August 2026, 14 days late;Business days from payday to receipt|17;Base shortfall|$120.00;Late contributions applied|$120.00;Final shortfall|$0.00;Notional earnings, 14 days to 25 August 2026|$0.53;Administrative uplift, 40%|$0.21;SG charge for the payday, before any choice loading|$0.74" principal="9" %}
 {% capture sources %}

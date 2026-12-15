@@ -1,6 +1,6 @@
 <section class="business-calculator" id="fbt-expense-payment">
-<form method="dialog" class="calculator-split" data-calculator="fbt-expense-payment">
-<fieldset disabled><legend>Inputs for one expense payment fringe benefit, FBT year ending 31 March 2027</legend><div class="form-grid"><fieldset class="field"><legend>Kind of expense payment</legend>
+<form method="dialog" class="calculator-split" data-calculator="fbt-expense-payment" autocomplete="off">
+<fieldset disabled aria-describedby="fbt-expense-payment-input-help"><legend>Inputs for one expense payment fringe benefit, FBT year ending 31 March 2027</legend><div class="form-grid"><fieldset class="field"><legend>Kind of expense payment</legend>
 <label><input type="radio" name="method" value="external" checked /> External: the payment or reimbursement, with the otherwise deductible rule</label>
 <label><input type="radio" name="method" value="in-house-salary-packaging" /> In-house goods under salary packaging: the notional value</label>
 <label><input type="radio" name="method" value="in-house-trade-price" /> In-house goods the seller makes and sells to the trade: the lowest arm’s length price</label>
@@ -20,7 +20,7 @@
 <label class="field" for="fbt-expense-notional">In-house notional value: what the employee would pay at arm’s length (AUD)<input enterkeyhint="next" id="fbt-expense-notional" name="notional" type="number" inputmode="decimal" min="0" max="1000000000" step=".01" value="0" required /></label>
 <label class="field" for="fbt-expense-available">In-house rules other than salary packaging: the employee’s $1,000 in-house reduction left this year (AUD)<input enterkeyhint="done" id="fbt-expense-available" name="available" type="number" inputmode="decimal" min="0" max="1000" step=".01" value="0" required /></label>
 </div>
-<p class="field-note">Where your payment ignored the business share, the employee’s deduction for their part is (expenditure − payment net of their contribution) × the share; where it covered that share, expenditure × the share − that net payment, never below nil.</p>
+<p class="field-note" id="fbt-expense-payment-input-help">Where your payment ignored the business share, the employee’s deduction for their part is (expenditure − payment net of their contribution) × the share; where it covered that share, expenditure × the share − that net payment, never below nil.</p>
 <button type="submit" class="button">Calculate</button></fieldset>
 {% include calculator-example.html inputs="external, expenditure $500.00, paid or reimbursed $250.00, employee contribution $0.00, 80% income use, deduction for the recipient’s portion $200.00" rows="Payment or reimbursement|$250.00;Employee contribution applied|$0.00;Excess contribution|$0.00;Value after the contribution|$250.00;Gross deduction|$400.00;Deduction for the recipient’s portion applied|$200.00;Notional deduction|$200.00;Otherwise deductible reduction|$200.00;Taxable value|$50.00" principal="8" note="The otherwise deductible reduction needs the evidence paragraph 24(1)(c) asks for, usually documentary evidence of the expenditure, and for most payments the employee’s declaration before the declaration date (paragraph 24(1)(e))" %}
 {% capture sources %}
