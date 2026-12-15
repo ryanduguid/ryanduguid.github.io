@@ -69,20 +69,22 @@
             <div class="adopt-panel">
               <pre class="copyable" tabindex="0" role="region" aria-label="Linux and macOS install command"><code>curl -fsSL \
   https://github.com/yungSNAT/reformed-agent/releases/download/v0.24.0/install.sh \
-  -o install.sh
+  -o install.sh &amp;&amp;
 bash install.sh v0.24.0</code></pre>
             </div>
             <input class="adopt-input visually-hidden" type="radio" name="ra-install-tab" id="ra-tab-win" />
             <label class="adopt-tab" for="ra-tab-win">Windows</label>
             <div class="adopt-panel">
-              <pre class="copyable" tabindex="0" role="region" aria-label="Windows PowerShell install command"><code>Invoke-WebRequest https://github.com/yungSNAT/reformed-agent/releases/download/v0.24.0/install.ps1 -OutFile install.ps1 -ErrorAction Stop
-.\install.ps1 -Version v0.24.0</code></pre>
+              <pre class="copyable" tabindex="0" role="region" aria-label="Windows PowerShell install command"><code>&amp; {
+  Invoke-WebRequest https://github.com/yungSNAT/reformed-agent/releases/download/v0.24.0/install.ps1 -OutFile install.ps1 -ErrorAction Stop
+  .\install.ps1 -Version v0.24.0
+}</code></pre>
             </div>
             <input class="adopt-input visually-hidden" type="radio" name="ra-install-tab" id="ra-tab-brew" />
             <label class="adopt-tab" for="ra-tab-brew">Homebrew</label>
             <div class="adopt-panel">
-              <pre class="copyable" tabindex="0" role="region" aria-label="Homebrew install command"><code>test -d "$(brew --repository local/reformed)/Formula" || brew tap-new --no-git local/reformed
-curl -fsSL https://github.com/yungSNAT/reformed-agent/releases/download/v0.24.0/reformed-agent.rb -o "$(brew --repository local/reformed)/Formula/reformed-agent.rb"
+              <pre class="copyable" tabindex="0" role="region" aria-label="Homebrew install command"><code>(test -d "$(brew --repository local/reformed)/Formula" || brew tap-new --no-git local/reformed) &amp;&amp;
+curl -fsSL https://github.com/yungSNAT/reformed-agent/releases/download/v0.24.0/reformed-agent.rb -o "$(brew --repository local/reformed)/Formula/reformed-agent.rb" &amp;&amp;
 brew install local/reformed/reformed-agent</code></pre>
             </div>
             <input class="adopt-input visually-hidden" type="radio" name="ra-install-tab" id="ra-tab-cargo" />
@@ -608,16 +610,18 @@ let reply = agent.ask("What time is it?").await?;</code></pre>
 
             <h3>Linux and macOS key-free check</h3>
             <p>The Unix installer checks the v0.24.0 archive against <code>SHA256SUMS</code> and installs <code>reformed</code>. Use <code>--skip-setup</code> to defer account setup.</p>
-            <pre class="copyable" tabindex="0" role="region" aria-label="Linux and macOS pinned v0.24.0 smoke check"><code>curl -fsSL https://github.com/yungSNAT/reformed-agent/releases/download/v0.24.0/install.sh -o install.sh
-bash install.sh v0.24.0 --skip-setup
+            <pre class="copyable" tabindex="0" role="region" aria-label="Linux and macOS pinned v0.24.0 smoke check"><code>curl -fsSL https://github.com/yungSNAT/reformed-agent/releases/download/v0.24.0/install.sh -o install.sh &amp;&amp;
+bash install.sh v0.24.0 --skip-setup &amp;&amp;
 reformed --version</code></pre>
 
             <h3>Windows key-free check</h3>
             <p>Install the Windows CLI into a separate folder and check the version without changing your search path.</p>
-            <pre class="copyable" tabindex="0" role="region" aria-label="Windows PowerShell pinned v0.24.0 smoke check"><code>$base = 'https://github.com/yungSNAT/reformed-agent/releases/download/v0.24.0'
-Invoke-WebRequest "$base/install.ps1" -OutFile install.ps1 -ErrorAction Stop
-.\install.ps1 -Version v0.24.0 -InstallDir .\reformed-agent-v0.24.0 -NoModifyPath -SkipSetup
-.\reformed-agent-v0.24.0\reformed.exe --version</code></pre>
+            <pre class="copyable" tabindex="0" role="region" aria-label="Windows PowerShell pinned v0.24.0 smoke check"><code>&amp; {
+  $base = 'https://github.com/yungSNAT/reformed-agent/releases/download/v0.24.0'
+  Invoke-WebRequest "$base/install.ps1" -OutFile install.ps1 -ErrorAction Stop
+  .\install.ps1 -Version v0.24.0 -InstallDir .\reformed-agent-v0.24.0 -NoModifyPath -SkipSetup
+  if ($?) { .\reformed-agent-v0.24.0\reformed.exe --version }
+}</code></pre>
             <p>The same release includes <code>.deb</code> and <code>.rpm</code> packages for x86-64 and ARM64 Linux.</p>
           </section>
 
