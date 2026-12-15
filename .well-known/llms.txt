@@ -4,7 +4,7 @@
 
 Canonical machine index: https://duguid.com.au/llms.txt
 
-Last reviewed 24 November 2026. Page and source-review dates are recorded on the linked pages; this index date does not renew an engine's legal review.
+Last reviewed 15 December 2026. Page and source-review dates are recorded on the linked pages; this index date does not renew an engine's legal review.
 
 Licence: Ryan Duguid’s code for this website uses Apache-2.0 (https://github.com/ryanduguid/ryanduguid.github.io/blob/main/LICENSE). His original page prose uses CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Data compilations and artwork retain their existing terms (https://duguid.com.au/licence/, plain text at https://duguid.com.au/LICENSE-DATA-AND-ARTWORK). Each tool page identifies the licence for its release or source revision. Earlier releases and third-party material keep their own terms.
 
