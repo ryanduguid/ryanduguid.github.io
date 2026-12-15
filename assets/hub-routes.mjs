@@ -1,13 +1,16 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
+import { directoryResults, matches, searchable, words } from './directory-search.mjs';
+
 // The questions and calculators indexes once held every answer and form under
 // a fragment id. Each old id is still on the index entry that links to the new
 // page, so a bookmark lands on a link without JavaScript; with it, follow that
 // link straight away so the answer or form opens as it used to.
 // An empty hash is a string, not null, so it must not reach the optional chain.
 const entry = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
-const link = entry?.querySelector('a[href]');
+const link = entry?.matches('.calculator-list > li, .question-index > li')
+  ? entry.querySelector(':scope > a[href]') : null;
 if (link) {
   window.location.replace(link.href);
 } else {
@@ -39,6 +42,20 @@ if (link) {
 }
 
 const calcForm = document.getElementById('calc-filter');
+const siteMatches = directoryResults(document.getElementById('directory-results'), document.getElementById('directory-status'));
+const questions = document.getElementById('question-filter');
+if (questions) {
+  const input = questions.querySelector('input');
+  let waiting;
+  const search = () => {
+    clearTimeout(waiting);
+    waiting = setTimeout(() => siteMatches(words(input.value), ['Question']), 180);
+  };
+  questions.addEventListener('submit', event => event.preventDefault());
+  input.addEventListener('input', search);
+  questions.hidden = false;
+  if (input.value) search();
+}
 const calcInput = calcForm?.querySelector('#calc-search');
 const calcCount = calcForm?.querySelector('#calc-count');
 if (calcForm && calcInput && calcCount) {
@@ -48,11 +65,10 @@ if (calcForm && calcInput && calcCount) {
   const summary = categories?.querySelector('summary');
   const allCategories = summary?.textContent;
   const items = lists.flatMap(list => [...list.querySelectorAll(':scope > li')]);
-  const normalise = text => text.toLocaleLowerCase('en-AU').replace(/[^a-z0-9]+/g, ' ');
   const haystack = new Map(items.map(item => {
     const list = item.closest('.calculator-list');
     const heading = list?.previousElementSibling?.tagName === 'H2' ? list.previousElementSibling.textContent : '';
-    return [item, normalise(`${heading} ${item.textContent} ${item.dataset.keywords || ''}`)];
+    return [item, searchable(item.id, `${heading} ${item.textContent}`)];
   }));
   const describe = shown => shown === items.length
     ? `Showing all ${shown} calculators.`
@@ -61,8 +77,8 @@ if (calcForm && calcInput && calcCount) {
       : `No calculators match. Clear the search to show all ${items.length}.`;
   let timer;
   const filter = () => {
-    const words = normalise(calcInput.value).split(' ').filter(Boolean);
-    for (const item of items) item.hidden = !words.every(word => haystack.get(item).includes(word));
+    const query = words(calcInput.value);
+    for (const item of items) item.hidden = !matches(haystack.get(item), query);
     for (const list of lists) {
       const empty = !list.querySelector(':scope > li:not([hidden])');
       list.hidden = empty;
@@ -75,7 +91,10 @@ if (calcForm && calcInput && calcCount) {
       summary.textContent = shown === items.length ? allCategories : 'Browse matching categories';
     }
     clearTimeout(timer);
-    timer = setTimeout(() => { calcCount.textContent = describe(shown); }, 180);
+    timer = setTimeout(() => {
+      calcCount.textContent = describe(shown);
+      void siteMatches(shown ? [] : query, [], location.pathname);
+    }, 180);
   };
   // Keep the directory search and position on this history entry. No calculator inputs
   // or search terms go into a URL, a cookie or shared browser storage.

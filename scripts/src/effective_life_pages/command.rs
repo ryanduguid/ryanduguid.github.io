@@ -61,7 +61,8 @@ fn sitemap(records: &[Record]) -> String {
     for record in records {
         out.push_str(&format!(
             "  <url>\n    <loc>{ORIGIN}{}</loc>\n    <lastmod>{}</lastmod>\n  </url>\n",
-            record.url, record.modified
+            crate::html::escape(&record.url, false),
+            record.modified
         ));
     }
     out.push_str("</urlset>\n");
@@ -118,6 +119,10 @@ fn llms(site: &Site, records: &[Record]) -> String {
             Kind::Group => super::site::group_name(site.group(page.group)),
             Kind::Asset(_) => continue,
         };
+        let name = name
+            .replace('\\', "\\\\")
+            .replace('[', "\\[")
+            .replace(']', "\\]");
         out.push_str(&format!("- [{name}]({ORIGIN}{})\n", record.url));
     }
     out
@@ -248,6 +253,23 @@ pub fn files(data_text: &str, map_text: Option<&str>, today: Option<&str>) -> Re
     Ok(build)
 }
 
+/// Do not follow symlinks or Windows junctions during generation or stale-file removal.
+fn reject_link(path: &Path) -> Result<()> {
+    let meta = match std::fs::symlink_metadata(path) {
+        Ok(meta) => meta,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(()),
+        Err(e) => return Err(format!("{}: {e}", path.display())),
+    };
+    #[cfg(windows)]
+    let linked = std::os::windows::fs::MetadataExt::file_attributes(&meta) & 0x400 != 0;
+    #[cfg(not(windows))]
+    let linked = meta.is_symlink();
+    if linked {
+        return Err(format!("refusing to follow link: {}", path.display()));
+    }
+    Ok(())
+}
+
 /// The files under the family's folders now, and the files beside them, by path below
 /// the site root.
 fn committed(root: &Path) -> Result<Vec<String>> {
@@ -256,6 +278,7 @@ fn committed(root: &Path) -> Result<Vec<String>> {
             std::fs::read_dir(directory).map_err(|e| format!("{}: {e}", directory.display()))?;
         for entry in entries {
             let path = entry.map_err(|e| e.to_string())?.path();
+            reject_link(&path)?;
             if path.is_dir() {
                 walk(root, &path, out)?;
             } else {
@@ -268,6 +291,7 @@ fn committed(root: &Path) -> Result<Vec<String>> {
     let mut out = Vec::new();
     for folder in FOLDERS {
         let directory = root.join(BASE).join(folder);
+        reject_link(&directory)?;
         if directory.is_dir() {
             walk(root, &directory, &mut out)?;
         }
@@ -413,6 +437,17 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
     };
     let write_mode = flags.contains(&"--write");
     let root = crate::py::resolve(root);
+    for rel in [
+        "tools",
+        BASE,
+        "_includes",
+        SITEMAP_REL,
+        LLMS_REL,
+        MAP_REL,
+        INCLUDE_REL,
+    ] {
+        reject_link(&root.join(rel))?;
+    }
     let map_path = root.join(MAP_REL);
     let map = if map_path.is_file() {
         Some(crate::read(&map_path)?)

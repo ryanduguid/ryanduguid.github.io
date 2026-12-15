@@ -36,14 +36,15 @@ function medicalYear(year) {
  * after the first for a person with a spouse or a dependent child. Half a cent rounds up.
  * @param {MedicalInput} input */
 export function netMedicalOffset(input) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) refuse('input.not_object', 'input must be a JSON object');
   const unknown = Object.keys(input).find((key) => !FIELDS.includes(key));
-  if (unknown) refuse('input.field_unknown', `Unknown input ${unknown}.`);
+  if (unknown !== undefined) refuse('input.field_unknown', `Unknown input ${unknown}.`);
   const [lower, higher] = medicalYear(input.year);
   const net = toCents(input.net_medical_expenses);
   const own = toCents(input.adjusted_taxable_income);
   const spouse = input.spouse_adjusted_taxable_income === undefined ? null : toCents(input.spouse_adjusted_taxable_income);
-  const children = input.dependent_children ?? 0;
-  if (!Number.isInteger(children) || children < 0) refuse('input.dependants_invalid', 'dependent_children must be a non-negative integer.');
+  const { dependent_children: children = 0 } = input;
+  if (!Number.isSafeInteger(children) || children < 0) refuse('input.dependants_invalid', 'dependent_children must be a non-negative integer.');
   const family = spouse !== null || children > 0;
   const threshold = family ? 180000 + 1500 * Math.max(0, children - 1) : 90000;
   const tested = own + (spouse ?? 0);

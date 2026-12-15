@@ -116,6 +116,7 @@ fn write_data(target: &Path, source_file: &str, details: [Option<&str>; 4]) -> R
             return usage_error(&format!("argument {message}"));
         }
     };
+    super::validate_source_url(url)?;
     let source = Source {
         register_id: register_id.to_owned(),
         registered,

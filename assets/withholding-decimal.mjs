@@ -23,13 +23,21 @@ export const pick = (table, key) => /** @type {T} */ (new Map(Object.entries(tab
 const gcd = (a, b) => (b === 0n ? (a < 0n ? -a : a) : gcd(b, a % b));
 /** @param {bigint} p @param {bigint} [q] @returns {Q} */
 export function q(p, q = 1n) {
+  if (q === 0n) throw new RangeError('Division by zero.');
   const sign = q < 0n ? -1n : 1n;
   const g = gcd(p, q);
   return { p: (sign * p) / g, q: (sign * q) / g };
 }
+/** @param {string} text */
+function decimalParts(text) {
+  const parts = text.replace(/^-/, '').split('.', 3);
+  return parts.length <= 2 && parts.every(part => /^\d+$/.test(part)) ? parts : null;
+}
 /** A decimal literal such as '0.1500' or '-0.6702'. @param {string} text @returns {Q} */
 export function dec(text) {
-  const [whole, fraction = ''] = text.replace('-', '').split('.');
+  const parts = typeof text === 'string' && text.length <= 8192 ? decimalParts(text) : null;
+  if (!parts) refuse('input.decimal_unreadable', 'Enter a decimal number.');
+  const [whole, fraction = ''] = parts;
   const value = q(BigInt(whole + fraction), 10n ** BigInt(fraction.length));
   return text.startsWith('-') ? q(-value.p, value.q) : value;
 }
@@ -37,8 +45,8 @@ export function dec(text) {
 export const int = (n) => q(BigInt(n));
 /** The crate's 40-digit working context: a result rounded to 40 significant digits, a half to even, as
  * Python's decimal module does (17 ÷ 6 × 3 is 8.4999…, not 8.5). @param {Q} a @returns {Q} */
-function context(a) {
-  if (a.p === 0n) return a;
+export function context(a, reduce = true) {
+  if (a.p === 0n) return { p: 0n, q: 1n };
   const n = a.p < 0n ? -a.p : a.p;
   let e = String(n).length - String(a.q).length;
   if (e >= 0 ? n < a.q * 10n ** BigInt(e) : n * 10n ** BigInt(-e) < a.q) e -= 1;
@@ -47,8 +55,9 @@ function context(a) {
   let r = num / den;
   const rest = 2n * (num - r * den);
   if (rest > den || (rest === den && r % 2n === 1n)) r += 1n;
-  const v = shift >= 0 ? q(r, 10n ** BigInt(shift)) : q(r * 10n ** BigInt(-shift));
-  return a.p < 0n ? q(-v.p, v.q) : v;
+  const p = (a.p < 0n ? -r : r) * (shift < 0 ? 10n ** BigInt(-shift) : 1n);
+  const denominator = shift >= 0 ? 10n ** BigInt(shift) : 1n;
+  return reduce ? q(p, denominator) : { p, q: denominator };
 }
 /** @param {Q} a @param {Q} b */
 export const add = (a, b) => context(q(a.p * b.q + b.p * a.q, a.q * b.q));
@@ -108,8 +117,8 @@ export function arg(value, decimal, key) {
   if (!decimal) return { kind: 'text', value };
   if (value.length > 8192) refuse('input.decimal_too_long', `${key}: decimal input exceeds 8192 bytes`);
   const text = value.trim();
-  const parts = text.split('.');
-  if (parts.length <= 2 && /^-?\d+$/.test(parts[0]) && (parts.length === 1 || /^\d+$/.test(parts[1]))) {
+  const parts = decimalParts(text);
+  if (parts) {
     return { kind: 'dec', value: dec(text), places: parts.length === 2 ? parts[1].length : 0 };
   }
   if (/^[+-]?(inf|infinity|s?nan\d*)$/i.test(text)) return { kind: 'nan' };

@@ -46,9 +46,9 @@ On a normal termination, $22,020 of unused long service leave accrued from 1 Jan
 
 ## Boundary cases
 
-Last verified 2026-12-04 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Unused leave on termination
 
@@ -89,6 +89,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - redundancy and ETP withholding calculator: https://duguid.com.au/tools/business-calculators/termination-payment/
 - Schedule 7: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-7-tax-table-for-unused-leave-payments-on-termination-of-employment
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
 - Long service leave calculator: https://duguid.com.au/tools/business-calculators/long-service-leave/
 - PAYG withholding coefficients: https://duguid.com.au/rates/payg-withholding/

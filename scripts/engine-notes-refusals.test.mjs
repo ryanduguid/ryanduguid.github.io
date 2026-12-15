@@ -275,6 +275,7 @@ test('the foreign income tax offset refuses unknown, missing and malformed input
   const { steps } = foreignTaxOffset(worked);
   assert.deepEqual([steps.tax_free_threshold, steps.basic_income_tax], [14648, 2456.32]);
   const code = (input) => refusal(() => foreignTaxOffset(input));
+  for (const bad of [null, '1', []]) assert.equal(code(bad), 'input.not_object: input must be a JSON object');
   assert.equal(code({ ...worked, offset: '1' }), 'input.field_unknown: offset is not an input of foreign-income-tax-offset');
   const { year: _year, ...noYear } = worked;
   assert.equal(code(noYear), 'input.missing_field: year is required');

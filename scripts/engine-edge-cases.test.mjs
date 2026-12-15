@@ -26,7 +26,7 @@ import { businessDays, businessDaysResult, parseHolidays } from '../assets/busin
 import { casualOvertime, casualOvertimeResult } from '../assets/casual-overtime.mjs';
 import { RULES, fbtBenefitResult, fbtEvResult } from '../assets/fbt-benefit-forms.mjs';
 import { PROPERTY_RULES, RESIDUAL_RULES } from '../assets/fbt-benefits.mjs';
-import { aud, formReader } from './form-fields.mjs';
+import { allocationYears, aud, formReader } from './form-fields.mjs';
 
 test('an income variance of zero is on budget', () => {
   assert.deepEqual(calculations.variance('100', '100', 'income'), { difference: 0, percent: 0, effect: 'On budget' });
@@ -521,7 +521,7 @@ test('salary against dividends: the note counts Division 293 tax, and the inputs
 test('the PCG allocation without factor 3 scores factors 1 and 2 only', async () => {
   const { pcgAllocationResult } = await import('../assets/pcg-2021-4.mjs');
   const form = readFileSync(new URL('../_includes/calculators/pcg-2021-4-allocation.html', import.meta.url), 'utf8');
-  const [, scale, baseRate, companyRate] = /name="year" value="2020-21" data-scale="([^"]+)" data-base-rate="([^"]+)" data-company-rate="([^"]+)"/.exec(form);
+  const { scale, baseRate, companyRate } = allocationYears(form)['2020-21'];
   const none = Object.fromEntries(Array.from({ length: 5 }, (_, i) => [[`kind-${i + 1}`, 'none'], [`firm-${i + 1}`, '0'],
     [`deductions-${i + 1}`, '0'], [`other-${i + 1}`, '0']]).flat());
   const value = formReader(form, { ...none, factor3: 'no', gateway1: 'yes', gateway2: 'yes', 'firm-0': '330000', 'kind-1': 'individual', 'firm-1': '270000' });
@@ -571,4 +571,70 @@ test('the contractor and employee tool takes its defaults when only the required
     ['9600.00', '0.00', '0.00', '63612.00']);
   assert.deepEqual([r.contractor.fee, r.contractor.gst, r.contractor.unclaimableGst, r.contractor.superGuarantee, r.contractor.cost],
     ['109440.00', '10944.00', '0.00', '13132.80', '122572.80']);
+});
+
+test('calculator engines reject malformed flags, income, counts and inherited keys', async () => {
+  const { gstMarginScheme, foreignSurcharge, nonResidentWithholding, businessDays } = await import('../assets/business-calculators.mjs');
+  const { withholding } = await import('../assets/payg-withholding.mjs');
+  const { medicareLevySurcharge } = await import('../assets/income-tax.mjs');
+  const { privateHealthRebate } = await import('../assets/private-health-rebate.mjs');
+  const { carFirstUseDate } = await import('../assets/fbt-ev-exemption.mjs');
+  for (const field of ['agreed', 'taxable', 'associate']) {
+    assert.throws(() => gstMarginScheme({ taxable: true, agreed: true, associate: false, [field]: 'false' }), /true or false/);
+  }
+  for (const children of [null, 1.5, -1, 'abc', {}, Number.MAX_VALUE]) {
+    assert.throws(() => privateHealthRebate({ year: '2025-26', income_for_surcharge_purposes: '800000',
+      dependent_children: children }), /whole number of dependent children/);
+  }
+  for (const taxable of [NaN, Infinity, undefined, 1e308]) {
+    assert.throws(() => medicareLevySurcharge({ year: '2026-27', uncoveredDays: 100, children: 0, taxable,
+      fringe: 0, super: 0, losses: 0, spouse: null }), /whole dollars/);
+  }
+  const payment = { year: '2025-26', scope_confirmed: true, payment: '100', payment_type: 'interest' };
+  for (const key of ['constructor', '__proto__', 'toString']) {
+    assert.throws(() => foreignSurcharge({}, { place: key }), /state or territory/);
+    assert.throws(() => withholding(50000, 'week', key, false, '2026-27'), /scale 2 or scale 3/);
+    assert.throws(() => nonResidentWithholding({ ...payment, payment_type: key }), { code: 'non_resident_withholding.payment_type_invalid' });
+  }
+  for (const value of [[], ['5'], {}]) {
+    assert.throws(() => nonResidentWithholding({ ...payment, payment: value }), { code: 'input.amount_invalid' });
+  }
+  assert.throws(() => businessDays({ mode: 'count', place: 'any' }, [{ date: '2026-03-09' }]), /holiday table/);
+  assert.throws(() => carFirstUseDate('2026-03-09', -Infinity), /year the FBT period ends/);
+});
+
+test('out-of-range months and days receive the calculator date messages', async () => {
+  const { div7aSchedule, paydayCashflow } = await import('../assets/business-calculators.mjs');
+  for (const date of ['2026-13-01', '0000-00-00', '2026-01-32']) {
+    assert.throws(() => casualOvertime({ payday: date }), /Enter a payday/);
+    assert.throws(() => div7aSchedule({ made: date, lodgment: false, refinanced: false, interposed: false }), /date the loan was made/);
+    assert.throws(() => paydayCashflow({ quarter: '1', cycle: 'weekly', firstPayday: date, earnings: '10' }), /first payday/);
+  }
+});
+
+test('invalid file rows, dates and absent arguments receive ordinary input errors', async () => {
+  const { asicFee, cashForecast, indexationFactor } = await import('../assets/business-calculators.mjs');
+  const { bonusWithholding } = await import('../assets/bonus-withholding.mjs');
+  const { division293Tax } = await import('../assets/division-293.mjs');
+  assert.throws(() => cashForecast('100', Array(13).fill(null), '0'), /13 weeks/);
+  assert.throws(() => indexationFactor(NaN), /date of expenditure/);
+  assert.throws(() => parseHolidays('{'), /holiday table/);
+  assert.throws(() => invoice({ supplier_business_number: 0 }), /supplier’s ABN/);
+  assert.throws(() => invoice({ recipient_business_number: 0 }), /recipient’s ABN/);
+  for (const missing of [null, undefined]) {
+    assert.throws(() => asicFee(missing), /Choose a fee/);
+    assert.throws(() => bonusWithholding(missing), /Choose weekly/);
+    assert.throws(() => division293Tax(missing), /Choose an income year/);
+  }
+});
+
+test('medical and foreign income offsets require decimal strings', async () => {
+  const { netMedicalOffset } = await import('../assets/net-medical-expenses.mjs');
+  const { foreignTaxOffset } = await import('../assets/foreign-income-tax-offset.mjs');
+  for (const value of [10000, 0.1, ['5'], {}]) {
+    assert.throws(() => netMedicalOffset({ year: '2018-19', net_medical_expenses: value, adjusted_taxable_income: '90000' }),
+      { code: 'input.decimal_unreadable' });
+    assert.throws(() => foreignTaxOffset({ year: '2025-26', foreign_tax_paid: value, nane_foreign_tax: '0', limit_method: 'default' }),
+      { code: 'input.decimal_unreadable' });
+  }
 });

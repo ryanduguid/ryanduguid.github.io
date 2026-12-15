@@ -71,9 +71,10 @@
   a request for that asset returned HTTP 404 on 18 September 2026. The new
   `/tools/ozzit/` page documents v3.4.1, and the release record carries the
   unreleased version with that observation.
-- Ozzit's 133 functions and 5 help tables remain correct: the released v3.4.1
+- Ozzit v3.4.1 had 133 functions and 5 help tables. That release's
   workbook carries 138 `oz.` defined names, and the repository's own AGENTS.md and
-  release record state the 133 and 5 split.
+  release record state the 133 and 5 split. For current figures, see the
+  [Ozzit page](https://duguid.com.au/tools/ozzit/).
 - The profile's upstream contribution counts were one project and one pull request
   low. The profile's own date-bounded search returned 50 merged pull requests across
   16 projects as at 14 September 2026, 33 of them in OpenAccountants. Both counts and

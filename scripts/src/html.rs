@@ -6,6 +6,13 @@ mod entities {
     include!("html_entities.rs");
 }
 
+/// Keep JSON values intact without introducing HTML syntax into a script element.
+pub fn script_json(json: &str) -> String {
+    json.replace('&', "\\u0026")
+        .replace('<', "\\u003c")
+        .replace('>', "\\u003e")
+}
+
 pub fn escape(text: &str, quote: bool) -> String {
     let text = text
         .replace('&', "&amp;")

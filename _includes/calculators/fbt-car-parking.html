@@ -1,6 +1,6 @@
 <section class="business-calculator" id="fbt-car-parking">
-<form method="dialog" class="calculator-split" data-calculator="fbt-car-parking" data-threshold="11.48" data-year-days="365" data-year-ended="2027">
-<fieldset disabled><legend>Inputs for one work car park, FBT year ending 31 March 2027</legend><div class="form-grid"><fieldset class="field"><legend>Valuation method</legend>
+<form method="dialog" class="calculator-split" data-calculator="fbt-car-parking" data-threshold="11.48" data-year-days="365" data-year-ended="2027" autocomplete="off">
+<fieldset disabled aria-describedby="fbt-car-parking-input-help"><legend>Inputs for one work car park, FBT year ending 31 March 2027</legend><div class="form-grid"><fieldset class="field"><legend>Valuation method</legend>
 <label><input type="radio" name="method" value="station" checked /> Commercial parking station method</label>
 <label><input type="radio" name="method" value="market" /> Market value method, elected, with a valuer’s report</label>
 <label><input type="radio" name="method" value="average" /> Average cost method, elected</label>
@@ -23,7 +23,7 @@
 <label class="field" for="fbt-parking-spaces-end">Spaces only: eligible spaces at the end of the parking period<input enterkeyhint="next" id="fbt-parking-spaces-end" name="spaces-end" type="number" min="0" max="1000000" step="1" value="0" required /></label>
 <label class="field" for="fbt-parking-contribution">Every method but the register: total employee contributions (AUD)<input enterkeyhint="done" id="fbt-parking-contribution" name="contribution" type="number" inputmode="decimal" min="0" max="1000000000" step=".01" value="0" required /></label>
 </div>
-<p class="field-note">Each method reads only its own fields and the first business day fee. A weekly or monthly fee counts as the fee ÷ the business days in the period.</p>
+<p class="field-note" id="fbt-car-parking-input-help">Each method reads only its own fields and the first business day fee. A weekly or monthly fee counts as the fee ÷ the business days in the period.</p>
 <button type="submit" class="button">Calculate</button></fieldset>
 {% include calculator-example.html inputs="commercial parking station method, first business day fee $12.36, 22 benefits at $12.36, employee contributions $0.00" rows="Gross taxable value|$271.92;Employee contributions applied|$0.00;Excess contributions|$0.00;Taxable value|$271.92" principal="3" %}
 {% capture sources %}

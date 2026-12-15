@@ -40,6 +40,7 @@ function day(text, name) {
 /** First held and used, including availability for use, on or before the end of the FBT year.
  * @param {unknown} value @param {number} ended */
 export function carFirstUseDate(value, ended) {
+  if (!Number.isInteger(ended)) throw new Error('Enter the year the FBT period ends.');
   const firstUsed = day(value, 'the car was first held and used');
   if (firstUsed > `${ended}-03-31`) {
     throw new Error(`The car was first held and used after 31 March ${ended}, so it gave no car benefit in the FBT year.`);

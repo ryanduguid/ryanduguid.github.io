@@ -63,7 +63,7 @@
             <a class="button" href="#install">Install v0.24.0</a>
             <a href="https://github.com/yungSNAT/reformed-agent">Inspect source on GitHub</a>
           </div>
-          <div class="ra-install" role="region" aria-label="Install commands by platform">
+          <div class="ra-install" role="radiogroup" aria-label="Install commands by platform">
             <input class="adopt-input visually-hidden" type="radio" name="ra-install-tab" id="ra-tab-unix" checked />
             <label class="adopt-tab" for="ra-tab-unix">Linux / macOS</label>
             <div class="adopt-panel">
@@ -100,7 +100,7 @@ brew install local/reformed/reformed-agent</code></pre>
             <p class="ra-proof-plate__title">Turn architecture</p>
             <span class="ra-proof-plate__tag">Single Rust binary</span>
           </div>
-          <div class="ra-diagram-wrap">
+          <div class="ra-diagram-wrap" tabindex="0" role="group" aria-labelledby="ra-arch-title">
             <svg class="ra-diagram" viewBox="0 0 560 336" width="560" height="336" role="img" aria-labelledby="ra-arch-title ra-arch-desc">
               <title id="ra-arch-title">Reformed Agent single-binary turn architecture</title>
               <desc id="ra-arch-desc">Diagram showing CLI, TUI and 17 chat platforms entering the Gateway and SQLite session store, running through the Agent loop with external providers and MCP, passing the red-outlined Tool Guard and Policy Gate before executing in Local, Docker, SSH or Singularity backends.</desc>
@@ -188,6 +188,7 @@ brew install local/reformed/reformed-agent</code></pre>
             <figure class="ra-chart-card">
               <p class="ra-chart-card__title">Linux x86-64 installed payload (same-scope bytes, 4 December 2026)</p>
               <p class="ra-chart-card__meta">Lower is smaller. Scratch install homes are excluded here and tabled separately below.</p>
+              <div class="ra-chart-scroll" tabindex="0" role="group" aria-labelledby="ra-payload-title">
               <svg class="ra-bar-svg" viewBox="0 0 640 168" width="640" height="168" role="img" aria-labelledby="ra-payload-title ra-payload-desc">
                 <title id="ra-payload-title">Installed payload size comparison on Linux x86-64</title>
                 <desc id="ra-payload-desc">Horizontal bar chart comparing installed payload bytes on 4 December 2026: Reformed Agent v0.22.0 at 43.5 MB, Hermes Ultra v0.22.0 at 53.1 MB, OpenClaw v2026.12.1 npm prefix at 577.1 MB and Hermes Agent v0.23.6 install directory at 956.1 MB.</desc>
@@ -212,6 +213,7 @@ brew install local/reformed/reformed-agent</code></pre>
                 <rect class="ra-bar-svg__fill--other" x="196" y="130" width="330" height="22" rx="2" />
                 <text class="ra-bar-svg__value" x="534" y="145">956.1 MB</text>
               </svg>
+              </div>
             </figure>
 
             <div class="table-scroll" tabindex="0" role="region" aria-label="Linux x86-64 installed payload and scratch home sizes">
@@ -255,6 +257,7 @@ brew install local/reformed/reformed-agent</code></pre>
             <figure class="ra-chart-card">
               <p class="ra-chart-card__title">Release archive download and warm gateway ready time (4 December 2026)</p>
               <p class="ra-chart-card__meta">4-core, 16 GiB Ubuntu 24.04.5 codespace (AMD EPYC 9V74). Warm medians of 10 runs after 1 warm-up.</p>
+              <div class="ra-chart-scroll" tabindex="0" role="group" aria-labelledby="ra-gw-title">
               <svg class="ra-bar-svg" viewBox="0 0 640 218" width="640" height="218" role="img" aria-labelledby="ra-gw-title ra-gw-desc">
                 <title id="ra-gw-title">Download size and warm gateway start-up comparison</title>
                 <desc id="ra-gw-desc">Two-group horizontal bar chart comparing Reformed Agent v0.22.0 against mercury-hermes-rust-rewrite v0.2.0-main.477: release tar.gz download 19.1 MB versus 110.2 MB, and warm gateway start to HTTP 200 health 61.7 ms versus 186.3 ms.</desc>
@@ -284,6 +287,7 @@ brew install local/reformed/reformed-agent</code></pre>
                 <rect class="ra-bar-svg__fill--other" x="196" y="179" width="330" height="22" rx="2" />
                 <text class="ra-bar-svg__value" x="534" y="194">186.3 ms</text>
               </svg>
+              </div>
             </figure>
 
             <div class="table-scroll" tabindex="0" role="region" aria-label="Gateway and archive comparison against mercury-hermes-rust-rewrite">

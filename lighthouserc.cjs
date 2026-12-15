@@ -17,6 +17,18 @@ const urls = [
   'http://127.0.0.1:4173/tools/individual-tax/super-projection/',
 ];
 
+// The weekly run adds two pages per shard without lengthening PR checks.
+if (process.env.GITHUB_EVENT_NAME === 'schedule') {
+  urls.push(
+    'http://127.0.0.1:4173/tools/depreciation-rates/',
+    'http://127.0.0.1:4173/tools/ozzit/functions/financial/',
+    'http://127.0.0.1:4173/tools/business-calculators/div7a/',
+    'http://127.0.0.1:4173/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/',
+    'http://127.0.0.1:4173/tools/business-calculators/gst/',
+    'http://127.0.0.1:4173/about/',
+  );
+}
+
 // CI runs the pages in parallel jobs. LHCI_SHARD selects one shard as
 // "index/total", like Playwright's --shard; unset, every page runs.
 const shardMatch = /^([1-9]\d*)\/([1-9]\d*)$/.exec(process.env.LHCI_SHARD ?? '1/1');
@@ -59,6 +71,10 @@ module.exports = {
         'cumulative-layout-shift': ['error', { maxNumericValue: 0.01 }],
         'largest-contentful-paint': ['error', { maxNumericValue: 2_500 }],
         'total-blocking-time': ['error', { maxNumericValue: 200 }],
+        // Collect warnings until all page types have a measured CI baseline.
+        'resource-summary:script:count': ['warn', { maxNumericValue: 30 }],
+        'resource-summary:script:size': ['warn', { maxNumericValue: 250_000 }],
+        'total-byte-weight': ['warn', { maxNumericValue: 600_000 }],
       },
     },
     upload: {

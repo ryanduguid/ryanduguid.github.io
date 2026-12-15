@@ -313,6 +313,19 @@ fn stylesheet_version() {
         replace_file(site, rel, &tokens_link, &new_tokens);
         replace_file(site, rel, &site_link, &new_site);
     }
+    expect_failure(
+        "stale accounting stylesheet",
+        &delivery(site),
+        "expected one versioned accounting stylesheet",
+    );
+    for rel in &STYLESHEET_PAGES[2..] {
+        replace_file(
+            site,
+            rel,
+            &site_link.replace("site.css", "accounting-pages.css"),
+            &new_site.replace("site.css", "accounting-pages.css"),
+        );
+    }
     assert_clean("new configured CSS version", &delivery(site));
 }
 

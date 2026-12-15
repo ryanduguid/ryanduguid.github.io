@@ -137,7 +137,7 @@ impl Opener for Network {
         let body = response
             .body_mut()
             .with_config()
-            .limit(u64::MAX)
+            .limit(crate::fetch::MAX_BODY_BYTES)
             .read_to_vec()
             .map_err(net_error)?;
         Ok(Opened {
@@ -887,6 +887,13 @@ impl<'a> Checker<'a> {
                     .and_then(|url| pyurl::urlsplit(&url))
                     .map_err(|e| format!("ValueError: {e}"))? // LCOV_EXCL_LINE: cannot run in a passing suite: a dot-relative reference on a fixed origin has no netloc to reject
                     .path;
+                if pyurl::unquote(&path, false)
+                    .expect("replace never fails")
+                    .contains([':', '\\'])
+                {
+                    failures.push(format!("{rel}: {href} -> invalid local path"));
+                    continue;
+                }
                 let target = self.self_origin_target(&path);
                 let shown = self.rel_to_root(&target);
                 if !target.is_file() {
@@ -1249,6 +1256,18 @@ fn self_check(root: &Path, say: &mut dyn FnMut(&str)) -> Result<(), String> {
     Ok(())
 }
 
+fn log_line(message: &str) -> String {
+    let mut line = String::new();
+    for ch in message.chars() {
+        if ch.is_control() {
+            line.extend(ch.escape_default());
+        } else {
+            line.push(ch);
+        }
+    }
+    line
+}
+
 /// A workflow command message, with the characters Actions decodes escaped.
 pub fn annotation(message: &str) -> String {
     message
@@ -1275,7 +1294,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
     };
     let root = py::resolve(root);
     let mut say = |line: &str| {
-        let _ = crate::print_text(&format!("{line}\n"), false);
+        let _ = crate::print_text(&format!("{}\n", log_line(line)), false);
     };
     self_check(&root, &mut say)?;
     let mut opener = Network;
@@ -1320,9 +1339,10 @@ fn list_warnings(
     }
     text.push_str(&format!("\n{} {heading}:\n", items.len()));
     for item in items {
+        let item = log_line(item);
         text.push_str(&format!("  {label} {item}\n"));
         if actions {
-            text.push_str(&format!("::warning title={title}::{}\n", annotation(item)));
+            text.push_str(&format!("::warning title={title}::{}\n", annotation(&item)));
         }
     }
 }
@@ -1361,7 +1381,7 @@ pub fn summary(
     }
     text.push_str(&format!("\n{} failure(s):\n", failures.len()));
     for failure in failures {
-        text.push_str(&format!("  FAIL {failure}\n"));
+        text.push_str(&format!("  FAIL {}\n", log_line(failure)));
     }
     (text, 1)
 }

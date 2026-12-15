@@ -394,14 +394,14 @@ export function pcgAllocationTool(kit, pcgAllocation) {
  */
 export function businessCohortCTools(kit, calculate) {
   return {
-    cgt: cgtTool(kit, calculate.capitalGain),
-    'cgt-concessions': cgtConcessionsTool(kit, calculate.cgtConcessions),
-    'pcg-2021-4': pcgRiskTool(kit, calculate.pcgRisk),
-    'pcg-2021-4-allocation': pcgAllocationTool(kit, calculate.pcgAllocation),
-    'psi-determination': psiDeterminationTool(kit, calculate.psiDetermination),
-    'rental-property': rentalPropertyTool(kit, calculate),
-    'super-benefit-tax': superBenefitTaxTool(kit, calculate),
-    'unused-leave': unusedLeaveTool(kit, calculate.unusedLeave),
-    'workers-compensation': workersCompensationTool(kit, calculate),
+    get cgt() { return cgtTool(kit, calculate.capitalGain); },
+    get 'cgt-concessions'() { return cgtConcessionsTool(kit, calculate.cgtConcessions); },
+    get 'pcg-2021-4'() { return pcgRiskTool(kit, calculate.pcgRisk); },
+    get 'pcg-2021-4-allocation'() { return pcgAllocationTool(kit, calculate.pcgAllocation); },
+    get 'psi-determination'() { return psiDeterminationTool(kit, calculate.psiDetermination); },
+    get 'rental-property'() { return rentalPropertyTool(kit, calculate); },
+    get 'super-benefit-tax'() { return superBenefitTaxTool(kit, calculate); },
+    get 'unused-leave'() { return unusedLeaveTool(kit, calculate.unusedLeave); },
+    get 'workers-compensation'() { return workersCompensationTool(kit, calculate); },
   };
 }

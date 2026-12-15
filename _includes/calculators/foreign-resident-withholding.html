@@ -1,6 +1,6 @@
 <section class="business-calculator" id="foreign-resident-withholding">
-<form method="dialog" class="calculator-split" data-calculator="foreign-resident-withholding">
-<fieldset disabled><legend>Foreign resident capital gains withholding on one purchase</legend><div class="form-grid">
+<form method="dialog" class="calculator-split" data-calculator="foreign-resident-withholding" autocomplete="off">
+<fieldset disabled aria-describedby="foreign-resident-withholding-input-help"><legend>Foreign resident capital gains withholding on one purchase</legend><div class="form-grid">
 <label class="field" for="foreign-resident-withholding-date">Contract date<input enterkeyhint="next" id="foreign-resident-withholding-date" name="date" type="date" min="2017-07-01" max="2027-06-30" value="2026-03-15" required /></label>
 <div class="field"><label for="foreign-resident-withholding-asset">Asset acquired</label><select name="asset" id="foreign-resident-withholding-asset"><option value="taxable_australian_real_property" selected>Taxable Australian real property</option><option value="company_title_interest">A company title interest</option></select></div>
 <label class="field" for="foreign-resident-withholding-market-value">Market value (AUD)<input enterkeyhint="next" id="foreign-resident-withholding-market-value" name="market-value" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="1200000" required /></label>
@@ -29,7 +29,7 @@
 <label class="field" for="foreign-resident-withholding-vendor-3-maximum">Notice’s maximum sale price (AUD)<input enterkeyhint="done" id="foreign-resident-withholding-vendor-3-maximum" name="vendor-3-maximum" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="1250000" /></label>
 </div></fieldset>
 <button type="submit" class="button">Calculate</button></fieldset>
-<p class="field-note">The income year follows from the contract date. The varied rate and maximum price are used only for a vendor whose document is a notice of variation.</p>
+<p class="field-note" id="foreign-resident-withholding-input-help">The income year follows from the contract date. The varied rate and maximum price are used only for a vendor whose document is a notice of variation.</p>
 {% include calculator-example.html inputs="Contract 2026-03-15; taxable Australian real property, market value $1,200,000.00, purchase price $1,200,000.00; vendor 1: interest 50, no clearance certificate or variation; vendor 2: interest 50, a notice of variation at 5% up to $1,250,000.00" rows="Withholding base (first element of the cost base less any option fee)|$1,200,000.00;Rate for a contract on 2026-03-15|15%;Vendor 1: no document: full rate|$90,000.00;Vendor 2: notice of variation: varied rate|$30,000.00;Amount to pay the ATO at settlement|$120,000.00" principal="4" note="Each amount is rounded half up to the cent; with no document, the single amount’s cents are shared by the largest remainders" %}
 {% capture sources %}
 <li>The withholding: sections 14-200, 14-210, 14-215, 14-220 and 14-235 in Schedule 1 to the <a href="https://www.legislation.gov.au/C1953A00001/latest/text"><em>Taxation Administration Act 1953</em></a>, read 27 November 2026; the 12.5% rate and $750,000 threshold from 1 July 2017 under <a href="https://www.legislation.gov.au/C2017A00057/asmade/text">Act No. 57 of 2017</a>, and 15% with no threshold for contracts from 1 January 2025 under <a href="https://www.legislation.gov.au/C2024A00135/asmade/text">Act No. 135 of 2024</a>.</li>

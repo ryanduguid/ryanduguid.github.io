@@ -1,14 +1,14 @@
-# Furniture, freestanding, for customer use: In dining areas, effective life: 8 years
+# Furniture: In dining areas, effective life: 8 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/cafes-restaurants-takeaway-food-services/in-dining-areas/
 
-> In dining areas: effective life 8 years, prime cost 12.50%, diminishing value 25.00% if first held from 10 May 2006. Updated 1 July 2005 (Table A, 2025).
+> In dining areas, ANZSIC 45110 to 45302: life 8 years, prime cost 12.50%, diminishing value 25.00% if first held from 10 May 2006. Updated 1 July 2005.
 
 # Furniture, freestanding, for customer use: In dining areas
 
 ‘Furniture, freestanding, for customer use: In dining areas’, for an asset used in Cafes, restaurants, takeaway food services, pubs, taverns, bars and clubs (hospitality), has an effective life of 8 years (F2025L01097), last reviewed and determined on 1 July 2005.
 
-Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 

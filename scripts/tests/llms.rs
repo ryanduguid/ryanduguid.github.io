@@ -11,6 +11,26 @@ use std::process::Command;
 
 const SITE: &str = "https://duguid.com.au/";
 
+#[test]
+fn sitemap_locations_must_be_local_directory_routes() {
+    let dir = tempfile::tempdir().unwrap();
+    let read = |url: &str| {
+        std::fs::write(dir.path().join("sitemap.xml"), format!("<loc>{url}</loc>")).unwrap();
+        site_tools::seo_core::sitemap_urls(dir.path())
+    };
+    assert_eq!(read(SITE).unwrap(), [SITE]);
+    for url in [
+        "https://duguid.com.au.example.org/tools/",
+        "https://duguid.com.au/../outside/",
+        "https://duguid.com.au/%2e%2e/",
+        "https://duguid.com.au//outside/",
+        "https://duguid.com.au/tools/\n",
+        r"https://duguid.com.au/C:\outside/",
+    ] {
+        assert!(read(url).is_err(), "{url:?}");
+    }
+}
+
 /// Keep content-bearing navigation, link boundaries and preformatted lines.
 #[test]
 fn llms_full_extraction() {

@@ -54,9 +54,9 @@ In the Northern Territory, an employer estimating $400,000 of wages at the insur
 
 ## Boundary cases
 
-Last verified 2026-11-30 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Workers compensation premium calculator
 
@@ -100,6 +100,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
 - Staff cost calculator: https://duguid.com.au/tools/business-calculators/staff/
 - Payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
@@ -174,9 +175,9 @@ For 2025-26, an Australian resident public company whose franking account opens 
 
 ## Boundary cases
 
-Last verified 2026-11-19 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Franking account calculator
 
@@ -217,6 +218,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
 - ATO’s instructions: https://www.ato.gov.au/forms-and-instructions/franking-account-tax-return-2026-instructions/instructions-to-complete-the-franking-account-tax-return-2026
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
 - Salary against dividends calculator: https://duguid.com.au/tools/business-calculators/salary-dividend/
 - Company tax and franking worksheets: https://duguid.com.au/tools/company-tax-franking/
@@ -307,9 +309,9 @@ As at 26 November 2026, a company with $104,000 of aggregated turnover and $4,00
 
 ## Boundary cases
 
-Last verified 2026-11-26 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Company tax and franking calculator
 
@@ -341,6 +343,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - company tax and franking worksheets: https://duguid.com.au/tools/company-tax-franking/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
 - Franking account calculator: https://duguid.com.au/tools/business-calculators/franking-account/
 - Salary against dividends calculator: https://duguid.com.au/tools/business-calculators/salary-dividend/
@@ -404,9 +407,9 @@ For 2021-22, an R&D entity that is not a base rate entity, with $60,000,000 of a
 
 ## Boundary cases
 
-Last verified 2026-11-22 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: R&D tax offset calculator
 
@@ -425,12 +428,20 @@ The ATO’s feedstock example: a clawback leaving $13,000 is refused | 2024-25; 
 
 One of the 108 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- Company tax and franking calculator
+- Book-to-tax calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
+- Company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
+- Book-to-tax calculator: https://duguid.com.au/tools/business-calculators/book-to-tax/
 
 ---
 
@@ -438,7 +449,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 Source: https://duguid.com.au/tools/business-calculators/thin-capitalisation/
 
-> Subdivision 820-AA for a general class investor: the $2 million and assets exemptions, tax EBITDA, the earnings limit, the amount denied and the special deduction.
+> Check a general class investor’s $2 million and assets exemptions, tax EBITDA, earnings limit, amount denied and special deduction under Subdivision 820-AA.
 
 # Thin capitalisation calculator
 
@@ -502,9 +513,9 @@ In 2025-26, a general class investor that is not a special purpose entity, does 
 
 ## Boundary cases
 
-Last verified 2026-11-30 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Thin capitalisation calculator
 
@@ -521,10 +532,17 @@ A GR group EBITDA of nil or less is refused | 2025-26; group ratio test; a gener
 
 One of the 108 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- Financial and ADI thin capitalisation
+- Book-to-tax calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Subdivisions 820-B to 820-E for financial entities and authorised deposit-taking institutions: https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
+- Book-to-tax calculator: https://duguid.com.au/tools/business-calculators/book-to-tax/

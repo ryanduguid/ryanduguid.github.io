@@ -27,8 +27,11 @@
   </footer>
   <section id="machine-view" class="machine-view" aria-label="Machine view" tabindex="0" data-nosnippet hidden>
     <div class="machine-view__inner">
-      <p class="machine-view__title">duguid.com.au{{ page.url | remove: 'index.html' }}</p>
+      <p class="machine-view__title">duguid.com.au{{ page.url | remove: 'index.html' | escape }}</p>
+      <p>Machine view shows the plain text of each page. This browser remembers your choice.</p>
+      <button class="machine-view__return" type="button">Back to Human view</button>
+      <p class="machine-view__status" role="status"></p>
+      <a class="machine-view__error" href="/llms-full.txt" hidden>Open full text</a>
       <pre class="machine-view__text"></pre>
-      <p class="machine-view__error" role="status" hidden>Page text could not be loaded. <a href="/llms-full.txt">Open full text</a> or select Human to return.</p>
     </div>
   </section>

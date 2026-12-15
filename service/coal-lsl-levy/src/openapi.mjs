@@ -189,6 +189,10 @@ const COMPONENT_SCHEMAS = {
         type: 'object',
         required: ['value_percent', 'as_fraction'],
         properties: {
+          uri: { type: 'string' },
+          effective_from: { type: 'string', format: 'date' },
+          source_checked: { type: 'string', format: 'date' },
+          review: { type: 'string' },
           value_percent: decimalAt(SCALE.rate, 'The prescribed percentage the engine applies.'),
           as_fraction: { type: 'string', description: 'The same rate as an exact fraction, for example "27/1000".' },
         },
@@ -272,7 +276,8 @@ function apiInfo(config) {
     summary: 'Coal Mining Industry (Long Service Leave) payroll levy on eligible wages under s 3B, as a deterministic HTTP calculator.',
     description: [
       'Same arithmetic as https://duguid.com.au/tools/coal-lsl-levy/ (assets/levy.mjs). Money in and out is decimal strings.',
-      'Refusals are a feature: 422 names a malformed or missing field, 400 carries a refusal_class, 404 names the calculator or period URNs this service accepts.',
+      'A 422 names a malformed or missing field. A calculation refusal returns 400 with a refusal_class. Unknown calculator and period URNs return 404 before calculation, so unsupported_period is reserved for the engine.',
+      'GET resources also support HEAD. Use POST for calculations. GET or HEAD on an invocation path returns 405 with Allow: POST, OPTIONS. OPTIONS requires an allowed Origin.',
       `Refusal classes: ${Object.entries(REFUSAL_CLASSES).map(([key, text]) => `${key} (${text})`).join(' ')}`,
       `Rounding: half up to the cent at the final step only, from the exact integer value, named in each manifest as rounding_policy "${ROUNDING_POLICY}". Output scales are fixed and published as patterns: money ${SCALE.money} decimal places, rates and factors ${SCALE.rate}, eligible wages and Formula B ${SCALE.quarterCents} (exact quarter cents) and levy_before_rounding ${SCALE.levyBeforeRounding} (exact). Not advice; review aid only.`,
       'No external conformance approval or practitioner attestation is claimed.',
@@ -298,9 +303,9 @@ function calculateOperation(config, months) {
       400: { description: 'Well-formed but outside what this calculator answers', content: { 'application/json': { schema: { $ref: '#/components/schemas/Refusal' } } } },
       404: { description: 'Unknown calculator or period URN', content: { 'application/json': { schema: { $ref: '#/components/schemas/NotFound' } } } },
       413: { description: 'Body larger than the configured limit' },
-      415: { description: 'Content-Type is not application/json' },
+      415: { description: 'Expected UTF-8 application/json' },
       422: { description: 'Malformed or incomplete request', content: { 'application/json': { schema: { $ref: '#/components/schemas/ValidationError' } } } },
-      429: { description: 'Throttled; Retry-After is set in seconds' },
+      429: { description: 'Throttled', headers: { 'Retry-After': { schema: { type: 'integer', minimum: 1 }, description: 'Seconds to wait' } } },
       500: { description: 'Service fault. The body contains a request identifier and no internal error details.' },
     },
   };
@@ -353,11 +358,24 @@ function apiPaths(config, months) {
 }
 
 export function buildOpenApi(config, register) {
+  const paths = apiPaths(config, register.supportedMonths());
+  const invocation = paths[`/v1/calculators/${config.calculatorUrn}/{period_uri}`];
+  for (const alias of config.calculatorUrnAliases) {
+    paths[`/v1/calculators/${alias}/{period_uri}`] = invocation;
+  }
+  for (const item of Object.values(paths)) {
+    const responses = (item.get ?? item.post).responses;
+    responses[429] = invocation.post.responses[429];
+    responses[500] = invocation.post.responses[500];
+    for (const response of Object.values(responses)) {
+      response.headers = { ...response.headers, 'X-Request-Id': { schema: { type: 'string', format: 'uuid' } } };
+    }
+  }
   return {
     openapi: '3.1.0',
     info: apiInfo(config),
     servers: [{ url: config.publicBaseUrl ?? 'http://127.0.0.1:8787' }],
-    paths: apiPaths(config, register.supportedMonths()),
+    paths,
     components: { schemas: structuredClone(COMPONENT_SCHEMAS) },
   };
 }

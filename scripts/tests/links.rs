@@ -1585,9 +1585,11 @@ fn tools_site() -> tempfile::TempDir {
 #[test]
 fn relative_links_resolve_against_their_page_on_disk() {
     let dir = tools_site();
-    let cases: [(&str, Option<&str>); 10] = [
+    let cases = [
         ("missing.html", Some("no file")),
         ("#missing", Some("no element")),
+        ("/page.txt%3Astream", Some("invalid local path")),
+        ("/page.txt%5Cother", Some("invalid local path")),
         ("../missing.html", Some("no file")),
         ("sibling.html#missing", Some("no element")),
         ("sibling.html#ok", None),
@@ -2498,6 +2500,11 @@ fn own_repositories_are_named_once_in_first_use_order() {
 #[test]
 fn summary_reports_refusals_and_warnings_with_annotations_on_ci() {
     use site_tools::check_links::summary;
+    let bad = strings(&["test\r\n::warning::extra\u{1b}"]);
+    let (safe, _) = summary(&[], &bad, true, &bad, false);
+    assert!(!safe.contains('\r') && !safe.contains('\u{1b}'));
+    assert!(!safe.contains("\n::warning::extra"));
+    assert!(safe.contains(r"test\r\n::warning::extra"));
     let refusals = strings(&["a.html: https://www.ato.gov.au/x -> HTTP 403"]);
     let warnings = strings(&["b.html: https://example.com/ timed out"]);
     let (text, code) = summary(&refusals, &warnings, true, &[], false);

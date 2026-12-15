@@ -108,7 +108,8 @@ export function privateHealthRebate(input) {
   const own = lineCents(input.income_for_surcharge_purposes, 'Income for surcharge purposes');
   const spouse = input.spouse_income_for_surcharge_purposes === undefined ? null
     : lineCents(input.spouse_income_for_surcharge_purposes, 'The spouse’s income for surcharge purposes');
-  const children = input.dependent_children ?? 0;
+  const { dependent_children: children = 0 } = input;
+  if (!Number.isSafeInteger(children) || children < 0) invalid('Enter a non-negative whole number of dependent children.');
   const families = spouse !== null || input.maintained_dependent_person === true;
   if (children > 0 && !families) {
     refuse('input.field_unknown', 'Dependent children raise only the family thresholds (PHI Act s 22-40(4)): for the '

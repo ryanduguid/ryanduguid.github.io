@@ -2,7 +2,7 @@
 
 Source: https://duguid.com.au/tools/business-calculators/casual-overtime/
 
-> Gross pay from the base hourly rate, casual loading, penalty and overtime rates you enter, and the 12% super guarantee on ordinary time earnings, overtime left out.
+> Estimate gross pay from your base rate, casual loading, penalties and overtime. The 12% super guarantee applies to ordinary time earnings, excluding overtime.
 
 # Casual and overtime pay calculator
 
@@ -62,9 +62,9 @@ A casual on $30.00 an hour with a 25% loading works 30 ordinary hours, 5 more or
 
 ## Boundary cases
 
-Last verified 2026-11-26 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Casual and overtime pay calculator
 
@@ -83,6 +83,11 @@ A payday before 1 July 2025 is refused | payday 30 June 2025; base rate $30.00 a
 
 One of the 108 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- Staff cost calculator
+- Take-home pay calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
@@ -91,4 +96,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Pay and Conditions Tool: https://calculate.fairwork.gov.au/
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
+- Staff cost calculator: https://duguid.com.au/tools/business-calculators/staff/
+- Take-home pay calculator: https://duguid.com.au/tools/individual-tax/take-home-pay/

@@ -120,10 +120,10 @@ fn an_faq_answer_that_is_not_an_object_has_no_text() {
 }
 
 #[test]
-fn depreciation_title_over_advisory_length_warns_without_failing() {
+fn depreciation_title_over_the_limit_fails() {
     let tmp = tempfile::tempdir().unwrap();
     let root = tmp.path();
-    let long_title = "A".repeat(site_tools::effective_life_pages::TITLE_WARN + 5);
+    let long_title = "A".repeat(site_tools::effective_life_pages::TITLE_MAX + 5);
     let html = format!(
         r#"<!DOCTYPE html><html lang="en-AU"><head><title>{long_title}</title><meta name="description" content="A description of at least fifty characters for a depreciation page." /></head><body><h1>H</h1></body></html>"#
     );
@@ -146,11 +146,11 @@ fn depreciation_title_over_advisory_length_warns_without_failing() {
     )
     .unwrap();
     assert!(
-        !failures.iter().any(|f| f.contains("title is")),
-        "long depreciation title should not fail: {failures:?}"
+        failures.iter().any(|f| f.contains("title is")),
+        "long depreciation title should fail: {failures:?}"
     );
     assert!(
-        warnings.iter().any(|w| w.contains("advisory length")),
-        "expected advisory warning: {warnings:?}"
+        !warnings.iter().any(|w| w.contains("advisory length")),
+        "unexpected advisory warning: {warnings:?}"
     );
 }

@@ -226,6 +226,22 @@ fn cli_reports_missing_and_unknown_subcommands() {
         assert_eq!(output.status.code(), Some(code));
         let stderr = String::from_utf8(output.stderr).unwrap();
         assert!(stderr.to_ascii_lowercase().contains(diagnostic), "{stderr}");
+        if args.is_empty() {
+            let commands = stderr
+                .lines()
+                .find_map(|line| line.strip_prefix("commands: "))
+                .unwrap();
+            let readme = include_str!("../README.md");
+            for command in commands.split(", ") {
+                let row = format!("| `{command}");
+                assert!(
+                    readme.lines().any(|line| line
+                        .strip_prefix(&row)
+                        .is_some_and(|tail| tail.starts_with([' ', '`']))),
+                    "missing README entry for {command}"
+                );
+            }
+        }
     }
 }
 

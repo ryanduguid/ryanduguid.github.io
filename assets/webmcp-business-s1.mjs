@@ -93,7 +93,7 @@ export function leaveProvisionsTool(kit, leaveProvisions, years) {
  */
 export function businessS1Tools(kit, calculate) {
   return {
-    'instant-asset-write-off': instantAssetWriteOffTool(kit, calculate.instantAssetWriteOff, calculate.IAWO_YEARS),
-    'leave-provisions': leaveProvisionsTool(kit, calculate.leaveProvisions, calculate.LEAVE_YEARS),
+    get 'instant-asset-write-off'() { return instantAssetWriteOffTool(kit, calculate.instantAssetWriteOff, calculate.IAWO_YEARS); },
+    get 'leave-provisions'() { return leaveProvisionsTool(kit, calculate.leaveProvisions, calculate.LEAVE_YEARS); },
   };
 }

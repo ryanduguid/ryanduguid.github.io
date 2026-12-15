@@ -101,7 +101,7 @@ I write and maintain this site in my own time and on my own equipment.
 - Xero Certified Specialist, Level 3: https://duguid.com.au/evidence/#xero-certification
 - linkedin.com/in/ryan-duguid: https://www.linkedin.com/in/ryan-duguid
 - Contact page: https://duguid.com.au/contact/
-- 135 Australian tax and business calculators: https://duguid.com.au/tools/business-calculators/
+- 135 Australian tax and business calculators: https://duguid.com.au/tools/#tools-spotlight-title
 - 7,430 ATO depreciation effective lives: https://duguid.com.au/tools/depreciation-rates/
 - Ozzit: https://duguid.com.au/tools/ozzit/
 - v3.13.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.13.0

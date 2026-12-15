@@ -1,9 +1,9 @@
 <section class="business-calculator" id="trust-streaming">
-<form method="dialog" class="calculator-split" data-calculator="trust-streaming">
+<form method="dialog" class="calculator-split" data-calculator="trust-streaming" autocomplete="off">
 <fieldset disabled><legend>The trust’s income for the year</legend>
 <fieldset><legend>Other income</legend><div class="form-grid">
-<label class="field" for="trust-streaming-other-income">Other trust income (a loss below nil) (AUD)<input enterkeyhint="next" id="trust-streaming-other-income" aria-describedby="trust-streaming-note" name="other-income" type="number" inputmode="decimal" min="-1000000000" max="1000000000" step=".01" value="80000" required /></label>
-<label class="field" for="trust-streaming-other-net">Other net income: no capital gain, franked distributions or credits (a loss below nil) (AUD)<input enterkeyhint="next" id="trust-streaming-other-net" aria-describedby="trust-streaming-note" name="other-net" type="number" inputmode="decimal" min="-1000000000" max="1000000000" step=".01" value="80000" required /></label>
+<label class="field" for="trust-streaming-other-income">Other trust income (a loss below nil) (AUD)<input enterkeyhint="next" id="trust-streaming-other-income" aria-describedby="trust-streaming-note" name="other-income" type="number" data-money min="-1000000000" max="1000000000" step=".01" value="80000" required /></label>
+<label class="field" for="trust-streaming-other-net">Other net income: no capital gain, franked distributions or credits (a loss below nil) (AUD)<input enterkeyhint="next" id="trust-streaming-other-net" aria-describedby="trust-streaming-note" name="other-net" type="number" data-money min="-1000000000" max="1000000000" step=".01" value="80000" required /></label>
 </div></fieldset>
 <fieldset><legend>Franked distributions</legend><div class="form-grid">
 <label class="field" for="trust-streaming-franked">Franked distributions (AUD)<input enterkeyhint="next" id="trust-streaming-franked" name="franked" type="number" inputmode="decimal" min="0" max="1000000000" step=".01" value="70000" required /></label>

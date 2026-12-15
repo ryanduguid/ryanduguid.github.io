@@ -26,6 +26,23 @@ fn copy_file(src: &Path, dst: &Path) {
 }
 
 #[test]
+fn fetch_rejects_an_oversized_response_instead_of_returning_a_prefix() {
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let addr = listener.local_addr().unwrap();
+    let handle = std::thread::spawn(move || {
+        let (mut stream, _) = listener.accept().unwrap();
+        let _ = stream.read(&mut [0; 1024]).unwrap();
+        let len = 32 * 1024 * 1024 + 1;
+        write!(stream, "HTTP/1.1 200 OK\r\nContent-Length: {len}\r\n\r\n").unwrap();
+        let _ = std::io::copy(&mut std::io::repeat(0).take(len), &mut stream);
+    });
+    let error =
+        fetch::get(&format!("http://{addr}/"), "test", Duration::from_secs(15)).unwrap_err();
+    handle.join().unwrap();
+    assert!(error.contains("limit: 33554432"), "{error}");
+}
+
+#[test]
 fn fetch_get_and_status_cover_success_redirect_http_errors_and_transport_failure() {
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
     let addr = listener.local_addr().unwrap();
@@ -76,6 +93,31 @@ fn fetch_get_and_status_cover_success_redirect_http_errors_and_transport_failure
     assert!(err_get.contains("URLError"), "{err_get}");
     let err_st = fetch::status(&format!("http://{dead_addr}/"), ua, timeout).unwrap_err();
     assert!(err_st.contains("urlopen error"), "{err_st}");
+}
+
+#[test]
+fn help_does_not_start_a_writer_or_interpret_an_option_as_a_checkout() {
+    let dir = tempfile::tempdir().unwrap();
+    for command in [
+        "pin_rates_dataset",
+        "extract_xero_badge",
+        "favicon_render",
+        "minify_site",
+        "build_site",
+        "render_about_portrait",
+    ] {
+        for flag in ["-h", "--help"] {
+            let output = Command::new(env!("CARGO_BIN_EXE_site-tools"))
+                .args([command, flag])
+                .env("SITE_ROOT", dir.path())
+                .output()
+                .unwrap();
+            assert!(output.status.success());
+            assert!(String::from_utf8(output.stdout).unwrap().contains(command));
+        }
+    }
+    assert_eq!(pin_rates::run(dir.path(), &s(&["--bad-flag"])).unwrap(), 2);
+    assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 0);
 }
 
 #[test]
@@ -251,7 +293,7 @@ fn effective_life_command_covers_usage_errors_write_and_check_roundtrip() {
                 "--registered",
                 "2025-06-20",
                 "--source-url",
-                "https://example.com",
+                "https://www.legislation.gov.au/F2025L00700/latest/text",
                 "--read",
                 "2026-01-01",
             ]),

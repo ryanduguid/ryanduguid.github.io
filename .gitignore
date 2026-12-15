@@ -1,3 +1,18 @@
+# Local credentials
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.pem
+*.key
+*.p12
+*.pfx
+client_secret*.json
+*oauth-client*.json
+*service-account*.json
+
 __pycache__/
 *.py[cod]
 node_modules/
@@ -11,3 +26,7 @@ _site/
 .bundle/
 vendor/
 charts-src/coverage/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

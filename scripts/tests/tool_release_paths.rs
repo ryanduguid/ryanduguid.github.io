@@ -370,6 +370,23 @@ fn pending_edits_and_the_checked_stamp_patch_are_protected() {
     }
     let release = job(&text, "publish-tool-releases");
     let stamp = job(&text, "publish");
+    assert!(stamp.contains(&"needs: [stamp, check-stamps]"));
+    let replay = job(&text, "check-stamps");
+    assert!(!replay.iter().any(|line| line.contains("secrets.")));
+    in_order(
+        &replay,
+        &[
+            "PATCH_SHA256: ${{ needs.stamp.outputs.patch }}",
+            r#"[[ "$PATCH_SHA256" =~ ^[0-9a-f]{64}$ ]]"#,
+            r#"echo "$PATCH_SHA256  $patch" | sha256sum --check --strict"#,
+            r#"git apply --include=tools/index.html "$patch""#,
+            "abort 'Expected only stamp advances' unless before != after && expected == after",
+            r#""$tools" stamp_source_freshness"#,
+            r#""$tools" build_llms_full --write"#,
+            r#"git diff --binary > "$RUNNER_TEMP/replayed.patch""#,
+            r#"cmp "$patch" "$RUNNER_TEMP/replayed.patch""#,
+        ],
+    );
     for lines in [&release, &stamp] {
         let pushes: Vec<_> = lines
             .iter()
@@ -413,6 +430,7 @@ fn pending_edits_and_the_checked_stamp_patch_are_protected() {
     in_order(
         &stamp,
         &[
+            "PATCH_SHA256: ${{ needs.stamp.outputs.patch }}",
             r#"echo "$PATCH_SHA256  $RUNNER_TEMP/stamps/stamps.patch" | sha256sum --check --strict"#,
             r#"git apply --index "$RUNNER_TEMP/stamps/stamps.patch""#,
             r#"metadata=$(git diff --cached --summary --no-renames)"#,

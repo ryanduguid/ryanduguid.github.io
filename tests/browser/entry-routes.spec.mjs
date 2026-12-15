@@ -21,11 +21,11 @@ test('the fabricated workbook sample remains available', async ({ request }) => 
 // The five starting routes, as Tools and llms.txt state them. The homepage
 // hero already opens the cash case, so its task list starts at the second route.
 const startingRoutes = [
-  ["Understand why profit and cash differ", "/examples/profit-vs-cash-flow/"],
-  ["Use accounting functions in Excel", "/tools/ozzit/"],
-  ["Review a month-end close", "/tools/monthly-close-controls/"],
-  ["Calculate a Coal LSL levy", "/tools/coal-lsl-levy/"],
-  ["Check a BAS pack before manager review", "/tools/workpaper-review-gate/"],
+  ["Understand why profit and cash differ", "/examples/profit-vs-cash-flow/", 'a.button[download][href$="/lumbridge.xlsx"]'],
+  ["Use accounting functions in Excel", "/tools/ozzit/", 'a.button[href$="/ozzit.xlsx"]'],
+  ["Review a month-end close", "/tools/monthly-close-controls/", 'a[download][href$="/monthly-close/exceptions.csv"]'],
+  ["Calculate a Coal LSL levy", "/tools/coal-lsl-levy/", '#calc-form'],
+  ["Check a BAS pack before manager review", "/tools/workpaper-review-gate/", '#worked-example a[download][href$="/review-gate/findings.csv"]'],
 ];
 
 test('starting routes lead to the promised activity on both pages', async ({ page }) => {
@@ -41,8 +41,10 @@ test('starting routes lead to the promised activity on both pages', async ({ pag
         .toHaveAttribute('href', href);
     }
   }
-  for (const [, href] of startingRoutes) {
-    await page.goto(href);
+  for (const [, href, activity] of startingRoutes) {
+    const response = await page.goto(href);
+    expect(response.status(), href).toBe(200);
     await expect(page).toHaveURL(href);
+    await expect(page.locator(activity)).toBeVisible();
   }
 });

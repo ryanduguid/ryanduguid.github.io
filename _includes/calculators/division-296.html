@@ -1,7 +1,7 @@
 <section class="business-calculator" id="division-296">
-<form method="dialog" class="calculator-split" data-calculator="division-296" data-large-threshold="3000000" data-very-large-threshold="10000000" data-rate="15" data-very-large-rate="10">
-<fieldset disabled><legend>Division 296 inputs for one person and the 2026-27 income year</legend><div class="form-grid"><label class="field" for="division-296-balance">Total superannuation balance at the end of 30 June 2027, leaving out any LRBA amount (AUD)<input enterkeyhint="next" id="division-296-balance" name="balance" type="number" inputmode="decimal" min="0" max="1000000000" step=".01" value="4000000" required /></label>
-<label class="field" for="division-296-earnings">Total superannuation earnings for 2026-27, which can be negative (AUD)<input enterkeyhint="done" id="division-296-earnings" name="earnings" type="number" inputmode="decimal" min="-1000000000" max="1000000000" step=".01" value="100000" required /></label>
+<form method="dialog" class="calculator-split" data-calculator="division-296" data-large-threshold="3000000" data-very-large-threshold="10000000" data-rate="15" data-very-large-rate="10" autocomplete="off">
+<fieldset disabled aria-describedby="division-296-input-help"><legend>Division 296 inputs for one person and the 2026-27 income year</legend><div class="form-grid"><label class="field" for="division-296-balance">Total superannuation balance at the end of 30 June 2027, leaving out any LRBA amount (AUD)<input enterkeyhint="next" id="division-296-balance" name="balance" type="number" inputmode="decimal" min="0" max="1000000000" step=".01" value="4000000" required /></label>
+<label class="field" for="division-296-earnings">Total superannuation earnings for 2026-27, which can be negative (AUD)<input enterkeyhint="done" id="division-296-earnings" name="earnings" type="number" data-money min="-1000000000" max="1000000000" step=".01" value="100000" required /></label>
 <fieldset class="field"><legend>Was the person a child recipient of a superannuation income stream at any time in 2026-27?</legend>
 <label><input type="radio" name="child" value="no" checked /> No</label>
 <label><input type="radio" name="child" value="yes" /> Yes</label></fieldset>
@@ -12,7 +12,7 @@
 <label><input type="radio" name="died" value="no" checked /> No</label>
 <label><input type="radio" name="died" value="yes" /> Yes</label></fieldset>
 </div>
-<p class="field-note">Your super funds report the balance and the earnings attributed to each interest to the ATO, which assesses the tax. Enter the figures you have established; this page does not work either out.</p>
+<p class="field-note" id="division-296-input-help">Your super funds report the balance and the earnings attributed to each interest to the ATO, which assesses the tax. Enter the figures you have established; this page does not work either out.</p>
 <button type="submit" class="button">Calculate</button></fieldset>
 {% include calculator-example.html inputs="total superannuation balance $4,000,000.00 at 30 June 2027, total superannuation earnings $100,000.00 for 2026-27, no exception applies" rows="Share of the balance above $3,000,000.00|25.00%;Share of the balance above $10,000,000.00|0.00%;Taxable superannuation earnings|$25,000.00;Very large superannuation balance earnings component|$0.00;Tax at 15% on taxable superannuation earnings|$3,750.00;Tax at 10% on the very large component|$0.00;Division 296 tax|$3,750.00" principal="6" note="Liable under section 296-15: the balance at 30 June 2027 is above the large superannuation balance threshold and total superannuation earnings are above nil" %}
 {% capture sources %}

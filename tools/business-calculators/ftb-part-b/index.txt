@@ -60,9 +60,9 @@ For a single individual in 2026-27 whose youngest FTB child is 4, with an adjust
 
 ## Boundary cases
 
-Last verified 2026-12-02 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Family Tax Benefit Part B calculator
 
@@ -78,9 +78,17 @@ Aged 16 without senior secondary school confirmation: refused | 2026-27; younges
 
 One of the 108 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- Rent assistance calculator
+- Income tests calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
+- Rent assistance calculator: https://duguid.com.au/tools/business-calculators/rent-assistance/
+- Income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/

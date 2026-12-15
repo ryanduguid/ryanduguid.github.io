@@ -245,18 +245,18 @@ export function terminationPaymentTool(kit, terminationPayment) {
  */
 export function businessCohortDTools(kit, calculate) {
   return {
-    'business-days': businessDaysTool(kit, calculate.businessDays, calculate.businessDaysResult),
-    'division-296': division296Tool(kit, calculate.division296),
-    'fbt-car': fbtCarTool(kit, calculate),
-    'fbt-car-parking': fbtCarParkingTool(kit, calculate.fbtCarParking),
-    'fbt-debt-waiver': fbtDebtWaiverTool(kit, calculate.fbtDebtWaiver),
-    'fbt-expense-payment': fbtExpensePaymentTool(kit, calculate.fbtExpensePayment),
-    'fbt-loan': fbtLoanTool(kit, calculate.fbtLoan),
-    'fbt-meal-entertainment': fbtMealEntertainmentTool(kit, calculate.fbtMealEntertainment),
-    'fbt-property': fbtPropertyTool(kit, calculate.fbtProperty),
-    'fbt-residual': fbtResidualTool(kit, calculate.fbtResidual),
-    'land-tax': landTaxTool(kit, calculate.landTaxYear),
-    'termination-payment': terminationPaymentTool(kit, calculate.terminationPayment),
-    'transfer-duty': transferDutyTool(kit, calculate),
+    get 'business-days'() { return businessDaysTool(kit, calculate.businessDays, calculate.businessDaysResult); },
+    get 'division-296'() { return division296Tool(kit, calculate.division296); },
+    get 'fbt-car'() { return fbtCarTool(kit, calculate); },
+    get 'fbt-car-parking'() { return fbtCarParkingTool(kit, calculate.fbtCarParking); },
+    get 'fbt-debt-waiver'() { return fbtDebtWaiverTool(kit, calculate.fbtDebtWaiver); },
+    get 'fbt-expense-payment'() { return fbtExpensePaymentTool(kit, calculate.fbtExpensePayment); },
+    get 'fbt-loan'() { return fbtLoanTool(kit, calculate.fbtLoan); },
+    get 'fbt-meal-entertainment'() { return fbtMealEntertainmentTool(kit, calculate.fbtMealEntertainment); },
+    get 'fbt-property'() { return fbtPropertyTool(kit, calculate.fbtProperty); },
+    get 'fbt-residual'() { return fbtResidualTool(kit, calculate.fbtResidual); },
+    get 'land-tax'() { return landTaxTool(kit, calculate.landTaxYear); },
+    get 'termination-payment'() { return terminationPaymentTool(kit, calculate.terminationPayment); },
+    get 'transfer-duty'() { return transferDutyTool(kit, calculate); },
   };
 }

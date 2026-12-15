@@ -40,9 +40,9 @@ For 2026-27, a company with $200,000.00 of profit, a base rate entity this year 
 
 ## Boundary cases
 
-Last verified 2026-11-19 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Salary against dividends calculator
 
@@ -76,6 +76,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - PSI rules checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - payroll tax: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
 - Individual income tax rates: https://duguid.com.au/rates/individual-income-tax/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/

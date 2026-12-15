@@ -1,4 +1,4 @@
-# Optometry and optical dispensing: effective lives and depreciation rates
+# Optometry and optical dispensing: effective lives
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-optical-dispensing/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-op
 
 38 effective lives in Table A of the Commissioner’s 2025 effective life determination for Optometry and optical dispensing.
 
-Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 

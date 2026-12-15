@@ -88,35 +88,39 @@ function outsideBrackets(text) {
  * A row with no life is a heading when a deeper row follows it, and otherwise a
  * cross-reference such as 'see Table B'.
  * @param {SourceTables} tables
- * @returns {Entry[]}
+ * @returns {Generator<Entry>}
  */
-export function flatten(tables) {
-  /** @type {Entry[]} */
-  const entries = [];
+export function* tableEntries(tables) {
+  let id = 0;
   /** @param {'A' | 'B'} table @param {string} division @param {SourceSection} section */
-  const add = (table, division, section) => {
+  function* sectionEntries(table, division, section) {
     /** @type {string[]} */
     const path = [];
-    section.rows.forEach(([asset, depth, life, months, flags, updated], index) => {
+    const name = section.heading ?? '';
+    const around = terms(`${name} ${division}`);
+    for (const [index, [asset, depth, life, months, flags, updated]] of section.rows.entries()) {
       path.length = depth;
       const below = index + 1 < section.rows.length ? section.rows[index + 1][1] : 0;
-      const name = section.heading ?? '';
-      entries.push({
-        id: entries.length, table, division, section: name,
+      yield {
+        id: id++, table, division, section: name,
         note: section.note, path: [...path], asset, depth, life, months,
         capped: flags.includes('#'), updated,
         heading: life === null && below > depth,
-        own: terms(asset), above: terms(path.join(' ')), around: terms(`${name} ${division}`),
+        own: terms(asset), above: terms(path.join(' ')), around,
         size: words(outsideBrackets(asset)).length,
-      });
+      };
       path[depth] = asset.replace(/:$/, '');
-    });
-  };
-  for (const division of tables.table_a) {
-    for (const section of division.sections) add('A', division.heading, section);
+    }
   }
-  for (const section of tables.table_b) add('B', '', section);
-  return entries;
+  for (const division of tables.table_a) {
+    for (const section of division.sections) yield* sectionEntries('A', division.heading, section);
+  }
+  for (const section of tables.table_b) yield* sectionEntries('B', '', section);
+}
+
+/** @param {SourceTables} tables */
+export function flatten(tables) {
+  return Array.from(tableEntries(tables));
 }
 
 /**

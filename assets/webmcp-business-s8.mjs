@@ -159,8 +159,8 @@ export function trustLossTool(kit, run) {
  * @param {Pick<BusinessCalculators, 'foreignResidentWithholding' | 'FRCGW_YEARS' | 'partnershipNetIncome' | 'trustLossTests'>} calculate */
 export function businessS8Tools(kit, calculate) {
   return {
-    'foreign-resident-withholding': frcgwTool(kit, calculate.foreignResidentWithholding),
-    'partnership-net-income': partnershipTool(kit, calculate.partnershipNetIncome),
-    'trust-loss-tests': trustLossTool(kit, calculate.trustLossTests),
+    get 'foreign-resident-withholding'() { return frcgwTool(kit, calculate.foreignResidentWithholding); },
+    get 'partnership-net-income'() { return partnershipTool(kit, calculate.partnershipNetIncome); },
+    get 'trust-loss-tests'() { return trustLossTool(kit, calculate.trustLossTests); },
   };
 }

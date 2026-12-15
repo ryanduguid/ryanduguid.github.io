@@ -24,9 +24,9 @@ describe("asciiBundle", () => {
       },
     };
     await generate.call({}, {}, bundle);
-    expect(bundle.css.source).toBe("/* keep */");
-    expect(bundle.other.code).toBe("const x = 1;");
-    const emitted = String(bundle.chunk.code);
+    expect(bundle.css?.source).toBe("/* keep */");
+    expect(bundle.other?.code).toBe("const x = 1;");
+    const emitted = String(bundle.chunk?.code);
     expect(emitted.startsWith(BUNDLE_HEADER)).toBe(true);
     expect(emitted).toMatch(/^[\x00-\x7f]*$/);
   });

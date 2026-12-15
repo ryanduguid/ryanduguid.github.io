@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 //! `csv.DictReader` over a file opened with `encoding="utf-8-sig", newline=""`, as
 //! CPython 3.15's _csv reader parses the excel dialect (comma, double quote, doubled
 //! quotes, no escape character, not strict).

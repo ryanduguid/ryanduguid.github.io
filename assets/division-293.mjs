@@ -58,7 +58,7 @@ const income = (d) => {
  * Act prescribes rounding.
  * @param {Division293} d */
 export function division293Tax(d) {
-  if (!DIVISION_293_YEARS.includes(d.year)) throw new Error('Choose an income year from 2021-22 to 2026-27.');
+  if (!d || !DIVISION_293_YEARS.includes(d.year)) throw new Error('Choose an income year from 2021-22 to 2026-27.');
   if (d.interests !== 'accumulation') {
     throw new Error('A defined benefit interest, a constitutionally protected fund or a judges’ pension scheme changes the '
       + 'contributions Division 293 counts (Subdivisions 293-D to 293-F), which this calculator does not work out.');

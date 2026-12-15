@@ -8,7 +8,7 @@
 // malformed or incomplete and must not be retried unchanged. Scope
 // refusals (the 400 class) live in calculate.mjs.
 
-import { parseMoney } from './money.mjs';
+import { MoneyError, parseMoney } from './money.mjs';
 
 export const BRANCHES = Object.freeze(['base_rate', 'annual_salary', 'casual']);
 // The engine's own frequency vocabulary, unchanged.
@@ -41,8 +41,9 @@ function requireObject(value, field) {
 function rejectUnknownKeys(object, allowed, field) {
   for (const key of Object.keys(object)) {
     if (!allowed.includes(key)) {
-      throw new ValidationError(`${field}.${key}`, 'unknown_field',
-        `${field}.${key} is not a field of this request. Allowed: ${allowed.join(', ')}.`);
+      const name = key.length <= 64 ? `${field}.${key}` : field;
+      throw new ValidationError(name, 'unknown_field',
+        `Unknown key is not a field of this request. Allowed: ${allowed.join(', ')}.`);
     }
   }
 }
@@ -55,7 +56,7 @@ function requireMoney(object, key, field) {
   try {
     return parseMoney(object[key], `${field}.${key}`);
   } catch (issue) {
-    // parseMoney refuses only with a MoneyError.
+    if (!(issue instanceof MoneyError)) throw issue;
     throw new ValidationError(issue.field, issue.code, issue.message);
   }
 }
@@ -173,7 +174,7 @@ export function validateRequest(body) {
     throw new ValidationError('reporting_month', 'missing_required_field', 'reporting_month is required.');
   }
   const reportingMonth = parseReportingMonth(body.reporting_month);
-  const branch = requireEnum(body, 'branch', 'body', BRANCHES).replace('body.', '');
+  const branch = requireEnum(body, 'branch', 'body', BRANCHES);
 
   if (!('employee' in body)) {
     throw new ValidationError('employee', 'missing_required_field', 'employee is required.');

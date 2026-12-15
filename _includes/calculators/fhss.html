@@ -1,5 +1,5 @@
 <section class="business-calculator" id="fhss">
-<form method="dialog" class="calculator-split" data-calculator="fhss">
+<form method="dialog" class="calculator-split" data-calculator="fhss" autocomplete="off">
   <fieldset disabled>
     <legend>First home super saver release</legend>
     <fieldset class="field"><legend>Calculation basis</legend>
@@ -34,19 +34,19 @@
         </label>
       </div>
     </fieldset>
-    <fieldset data-show-field="mode" data-show-values="estimate" hidden disabled>
+    <fieldset data-show-field="mode" data-show-values="estimate" hidden disabled aria-describedby="fhss-input-help">
       <legend>Contribution ledger estimate</legend>
-      <p class="field-note">Use the fund’s contribution dates and your personal deductions by income year. The verified shortfall interest charge rates cover determinations through 31 March 2027.</p>
+      <p class="field-note" id="fhss-input-help">Use the fund’s contribution dates and your personal deductions by income year. The verified shortfall interest charge rates cover determinations through 31 March 2027.</p>
       <label class="field" for="fhss-determination-requested">Date you requested or plan to request the determination
         <input id="fhss-determination-requested" name="determination-requested" type="date" min="2018-07-01" max="2027-03-31" required />
       </label>
       <label class="field" for="fhss-contributions">Voluntary contributions
         <span class="field-note" id="fhss-contributions-help">One per line, in the order date, dollars and kind. Use <code>personal</code> or <code>employer_voluntary</code> (salary sacrifice). Example <code>2024-08-15,1500.00,employer_voluntary</code>.</span>
-        <textarea id="fhss-contributions" name="contributions" rows="5" maxlength="600000" spellcheck="false" aria-describedby="fhss-contributions-help" required></textarea>
+        <textarea data-share id="fhss-contributions" name="contributions" rows="5" maxlength="600000" spellcheck="false" aria-describedby="fhss-contributions-help" required></textarea>
       </label>
       <label class="field" for="fhss-deductions">Personal deductions claimed or to be claimed (optional)
         <span class="field-note" id="fhss-deductions-help">One per line with the income year and total dollars claimed for that year. Example <code>2024-25,500.00</code>. Leave blank if none were or will be claimed.</span>
-        <textarea id="fhss-deductions" name="deductions" rows="2" maxlength="600" spellcheck="false" aria-describedby="fhss-deductions-help"></textarea>
+        <textarea data-share id="fhss-deductions" name="deductions" rows="2" maxlength="600" spellcheck="false" aria-describedby="fhss-deductions-help"></textarea>
       </label>
     </fieldset>
     <div class="form-grid">

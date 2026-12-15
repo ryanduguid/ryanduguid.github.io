@@ -28,6 +28,11 @@ describe("formatters", () => {
     expect(formatAudCompact(1500)).toBe("$1.5k");
     expect(formatAudCompact(500)).toBe("$500");
     expect(formatAudCompact(-40_000)).toBe("($40k)");
+    expect(formatAccountingAud(-0.1)).toBe("$0");
+    expect(formatAudCompact(999.5)).toBe("$1k");
+    expect(formatAudCompact(999_999)).toBe("$1M");
+    expect(formatAudCompact(1e9)).toBe("$1B");
+    expect(formatAudCompact(1e12)).toBe("$1T");
     expect(formatAudCompact(0)).toBe("$0");
   });
 

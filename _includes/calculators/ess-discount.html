@@ -1,5 +1,5 @@
 <section class="business-calculator" id="ess-discount">
-<form method="dialog" class="calculator-split" data-calculator="ess-discount">
+<form method="dialog" class="calculator-split" data-calculator="ess-discount" autocomplete="off">
 <fieldset disabled><legend>One employee share scheme interest</legend>
 <div class="form-grid">
 <label class="field" for="ess-discount-acquired">Day acquired<input id="ess-discount-acquired" name="acquired" type="date" min="2015-07-01" max="2027-06-30" value="2025-09-01" required /></label>
@@ -40,7 +40,7 @@
 <label class="field" for="ess-discount-employer-resident">Employer is an Australian resident<select name="employer-resident" id="ess-discount-employer-resident"><option value="yes" selected>Yes</option><option value="no">No</option></select></label>
 </div>
 </fieldset>
-<fieldset><legend>Deferred taxing point (Subdivision 83A-C)</legend>
+<fieldset aria-describedby="ess-discount-input-help"><legend>Deferred taxing point (Subdivision 83A-C)</legend>
 <div class="form-grid">
 <label class="field" for="ess-discount-restrictions-lifted">Day the restrictions and forfeiture risk ended<input id="ess-discount-restrictions-lifted" name="restrictions-lifted" type="date" min="2015-07-01" max="2042-12-31" value="" /></label>
 <label class="field" for="ess-discount-exercised">Rights: day exercised<input id="ess-discount-exercised" name="exercised" type="date" min="2015-07-01" max="2042-12-31" value="" /></label>
@@ -51,7 +51,7 @@
 <label class="field" for="ess-discount-tp-date">Deferred taxing point<input id="ess-discount-tp-date" name="tp-date" type="date" min="2015-07-01" max="2042-12-31" value="" /></label>
 <label class="field" for="ess-discount-tp-value">Market value at that point<input id="ess-discount-tp-value" name="tp-value" type="number" inputmode="decimal" min="0" step="0.01" value="" /></label>
 </div>
-<p class="field-note">For a deferred interest, leave blank any day that has not happened, including the day employment ended if you are still employed. The calculator asks for the value at the taxing point when it falls in the year.</p>
+<p class="field-note" id="ess-discount-input-help">For a deferred interest, leave blank any day that has not happened, including the day employment ended if you are still employed. The calculator asks for the value at the taxing point when it falls in the year.</p>
 </fieldset>
 <fieldset><legend>Income test for the $1,000 reduction (s 83A-35)</legend>
 <div class="form-grid">

@@ -27,7 +27,7 @@ const dayOf = (iso) => Date.parse(`${iso}T00:00:00Z`) / DAY;
 /** @param {number} day */
 const isoOf = (day) => new Date(day * DAY).toISOString().slice(0, 10);
 /** @param {unknown} value */
-const isDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && isoOf(dayOf(value)) === value;
+const isDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(dayOf(value)) && isoOf(dayOf(value)) === value;
 
 /** Each quarter of 2026-27: its first and last day and the quarterly rule's due date. */
 export const CASHFLOW_QUARTERS = {

@@ -45,7 +45,7 @@ test('the Worker entry keys its limiter on the Cloudflare client address and ref
     const listing = await fetch(`${base}/v1/calculators`, { headers: { 'cf-connecting-ip': '192.0.2.1' } });
     assert.equal(listing.status, 200);
     const [entry] = await listing.json();
-    assert.match(entry.limits.rate_limit_scope, /per client IP, per Cloudflare location/);
+    assert.match(entry.limits.rate_limit_scope, /IPv6 \/64, per Cloudflare location/);
     const refused = await fetch(`${base}/healthz`, { headers: { 'cf-connecting-ip': '192.0.2.9' } });
     assert.equal(refused.status, 429);
     assert.equal(refused.headers.get('retry-after'), '60');
@@ -56,6 +56,10 @@ test('the Worker entry keys its limiter on the Cloudflare client address and ref
     });
     await (await fetch(`${base}/healthz`)).text();
     assert.deepEqual(keys, ['192.0.2.1', '192.0.2.9', '127.0.0.1', 'unknown']);
+    for (const ip of ['2001:db8::1', '2001:db8::9']) {
+      await (await fetch(base + '/healthz', { headers: { 'cf-connecting-ip': ip } })).text();
+    }
+    assert.deepEqual(keys.slice(-2), ['2001:db8:0:0::/64', '2001:db8:0:0::/64']);
   } finally {
     server.closeAllConnections();
     await new Promise((resolve) => server.close(resolve));
@@ -94,7 +98,7 @@ function launch(env, ready) {
       try { await run(stderr); } catch (error) { reject(error); } finally { child.kill('SIGTERM'); }
     });
     child.on('error', reject);
-    child.on('exit', (code) => resolve({ code, stderr }));
+    child.on('exit', (code, signal) => resolve({ code, signal, stderr }));
   });
 }
 
@@ -106,23 +110,39 @@ test('the launcher refuses a configuration that is not a positive integer', asyn
   }
 });
 
+test('the launcher refuses invalid proxy depths before listening', async () => {
+  for (const depth of ['-1', '1.5', 'NaN', 'Infinity']) {
+    const { code, stderr } = await launch({ COAL_LSL_TRUSTED_PROXY_DEPTH: depth });
+    assert.equal(code, 2);
+    assert.match(stderr, /COAL_LSL_TRUSTED_PROXY_DEPTH/);
+  }
+});
+
+function assertStopped({ code, signal, stderr }) {
+  // Windows terminates the process directly instead of running the signal handler.
+  if (process.platform === 'win32') assert.equal(signal, 'SIGTERM', stderr);
+  else assert.equal(code, 0, stderr);
+}
+
 test('the launcher serves on the configured port, names its origins and revision, and stops on SIGTERM', async () => {
   const port = await freePort();
   const env = { COAL_LSL_PORT: String(port), COAL_LSL_ALLOWED_ORIGINS: 'https://duguid.com.au, ,https://example.org',
     COAL_LSL_CODE_REVISION: 'abc123def456' };
-  const { code, stderr } = await launch(env, async () => {
+  const result = await launch(env, async () => {
     assert.equal(await revisionAt(port), 'abc123def456');
   });
-  assert.equal(code, 0, stderr);
+  assertStopped(result);
+  const { stderr } = result;
   assert.match(stderr, new RegExp(`listening on http://127\\.0\\.0\\.1:${port} \\(\\d+ supported months, `));
   assert.match(stderr, /origins allowed: https:\/\/duguid\.com\.au https:\/\/example\.org\)/);
 });
 
 test('the launcher starts without Git, reporting no origins and no revision', async () => {
   const port = await freePort();
-  const { code, stderr } = await launch({ COAL_LSL_PORT: String(port), COAL_LSL_CODE_REVISION: '', PATH: '' }, async () => {
+  const result = await launch({ COAL_LSL_PORT: String(port), COAL_LSL_CODE_REVISION: '', PATH: '' }, async () => {
     assert.equal(await revisionAt(port), null);
   });
-  assert.equal(code, 0, stderr);
+  assertStopped(result);
+  const { stderr } = result;
   assert.match(stderr, /origins allowed: none\)/);
 });

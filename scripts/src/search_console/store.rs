@@ -4,7 +4,7 @@
 //! Credential storage for Search Console OAuth tokens.
 //!
 //! Matches Python `keyring`'s `WinVaultKeyring` record layout on Windows
-//! (`CRED_TYPE_GENERIC`, `CRED_PERSIST_ENTERPRISE`, target `service` with
+//! (`CRED_TYPE_GENERIC`, `CRED_PERSIST_LOCAL_MACHINE`, target `service` with
 //! `{account}@{service}` collision fallback, UTF-16LE `CredentialBlob`) and
 //! fails closed on unsupported platforms unless an in-memory test store is injected.
 
@@ -164,6 +164,10 @@ impl<A: WinCredApi> CredentialStore for WinVaultStore<A> {
 
     fn set(&self, service: &str, account: &str, secret: &str) -> Result<(), String> {
         let blob = encode_utf16_le(secret);
+        // WinCred limits CREDENTIALW.CredentialBlobSize to 5 * 512 bytes.
+        if blob.len() > 5 * 512 {
+            return Err("Credential exceeds the Windows Credential Manager limit".into());
+        }
         // Like keyring, keep whatever the primary target held under its compound name.
         if let Some((existing_user, existing_blob)) = self.api.read_target(service)? {
             let compound = format!("{existing_user}@{service}");
@@ -194,8 +198,8 @@ mod win_cred {
     use std::ptr;
     use windows_sys::Win32::Foundation::{ERROR_NOT_FOUND, FILETIME, GetLastError};
     use windows_sys::Win32::Security::Credentials::{
-        CRED_PERSIST_ENTERPRISE, CRED_TYPE_GENERIC, CREDENTIALW, CredDeleteW, CredFree, CredReadW,
-        CredWriteW,
+        CRED_PERSIST_LOCAL_MACHINE, CRED_TYPE_GENERIC, CREDENTIALW, CredDeleteW, CredFree,
+        CredReadW, CredWriteW,
     };
 
     pub(crate) struct SystemWinCred;
@@ -288,7 +292,7 @@ mod win_cred {
                 } else {
                     blob_buf.as_mut_ptr()
                 },
-                Persist: CRED_PERSIST_ENTERPRISE,
+                Persist: CRED_PERSIST_LOCAL_MACHINE,
                 AttributeCount: 0,
                 Attributes: ptr::null_mut(),
                 TargetAlias: ptr::null_mut(),
@@ -370,6 +374,21 @@ mod tests {
             }
             Ok(self.records.borrow_mut().remove(target).is_some())
         }
+    }
+
+    #[test]
+    fn oversize_utf16_is_rejected_before_writing_a_backup() {
+        let store = WinVaultStore::new(FakeWinCred::default());
+        let limit = "a".repeat(1280);
+        store.set("service", "user", &limit).unwrap();
+        assert!(
+            store
+                .set("service", "user", &(limit.clone() + "a"))
+                .unwrap_err()
+                .contains("limit")
+        );
+        assert_eq!(store.api.records.borrow().len(), 1);
+        assert_eq!(store.get("service", "user").unwrap(), Some(limit));
     }
 
     #[test]

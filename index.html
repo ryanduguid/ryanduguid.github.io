@@ -101,7 +101,8 @@
       <nav class="home-tool-preview__list" aria-label="Starting routes">
         <div class="home-tool-preview__entry">
           <h3 id="route-check">Check a pack or calculate</h3>
-          <p>Each tool runs on a fictional example first and keeps its working visible.</p>
+          {% assign individual_count = site.data.individual_tax_cases | size %}{% assign tool_count = site.data.tool_calculator_cases | size %}{% assign total = site.data.calculator_cases | size | plus: individual_count | plus: tool_count %}
+          <p>The {{ total }} calculators include business and individual tax tools, depreciation and the Coal LSL levy. <a href="/tools/#tool-search">Search all tools</a>.</p>
           <ul aria-labelledby="route-check">
             <li><a href="/tools/business-calculators/">{{ site.data.calculator_cases | size }} business calculators (GST, FBT, CGT, duty, payroll tax)</a></li>
             <li><a href="/tools/individual-tax/">{{ site.data.individual_tax_cases | size }} individual tax, pay and super calculators</a></li>
@@ -193,15 +194,7 @@
         "inLanguage": "en-AU",
         "publisher": { "@id": "https://duguid.com.au/about/#person" },
         "author": { "@id": "https://duguid.com.au/about/#person" },
-        "copyrightHolder": { "@id": "https://duguid.com.au/about/#person" },
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://duguid.com.au/tools/depreciation-rates/?q={search_term_string}"
-          },
-          "query-input": "required name=search_term_string"
-        }
+        "copyrightHolder": { "@id": "https://duguid.com.au/about/#person" }
       },
       {
         "@type": "WebPage",

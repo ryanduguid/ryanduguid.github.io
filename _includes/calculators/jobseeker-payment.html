@@ -1,6 +1,6 @@
 <section class="business-calculator" id="jobseeker-payment">
-<form method="dialog" class="calculator-split" data-calculator="jobseeker-payment">
-<fieldset disabled><legend>The person, their income and their partner</legend><div class="form-grid">
+<form method="dialog" class="calculator-split" data-calculator="jobseeker-payment" autocomplete="off">
+<fieldset disabled aria-describedby="jobseeker-payment-input-help"><legend>The person, their income and their partner</legend><div class="form-grid">
 <label class="field" for="jobseeker-payment-date">Day the rate is for<input enterkeyhint="next" id="jobseeker-payment-date" name="date" type="date" min="2026-07-01" max="2027-03-19" value="2026-10-01" required /></label>
 <div class="field"><label for="jobseeker-payment-situation">Family situation</label><select name="situation" id="jobseeker-payment-situation"><option value="single" selected>Single, no dependent children</option><option value="single_with_child">Single, with dependent children</option><option value="single_principal_carer">Single principal carer (not exempt)</option><option value="single_55_after_9_months">Single, 55 or over after 9 months on payment</option><option value="single_partial_capacity">Single, partial capacity to work under 15 hours a week</option><option value="partnered">Partnered</option></select></div>
 <div class="field"><label for="jobseeker-payment-pharmaceutical-allowance">Pharmaceutical allowance</label><select name="pharmaceutical-allowance" id="jobseeker-payment-pharmaceutical-allowance"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
@@ -17,7 +17,7 @@
 <div class="field"><label for="jobseeker-payment-energy-fortnightly">Under pension age, in Australia, and energy supplement paid fortnightly</label><select name="energy-fortnightly" id="jobseeker-payment-energy-fortnightly"><option value="yes" selected>Yes</option><option value="no">No</option></select></div>
 </div></fieldset>
 <button type="submit" class="button">Calculate</button></fieldset>
-<p class="field-note">Enter each fact as established. Selecting ‘No’ for any scope fact stops the calculation with the excluded statutory area. A partnered situation needs a partner status.</p>
+<p class="field-note" id="jobseeker-payment-input-help">Enter each fact as established. Selecting ‘No’ for any scope fact stops the calculation with the excluded statutory area. A partnered situation needs a partner status.</p>
 {% include calculator-example.html inputs="Single, no dependent children, 1 October 2026; own ordinary income $400.00 a fortnight" rows="JobSeeker payment a fortnight|$694.30;Maximum rate a fortnight|$833.70;Ordinary income reduction|$139.40;Rates applied|indexed 20 September 2026, for 2026-27" principal="0" note="Services Australia works the rate from its own records; the calculator works only the stated figures" %}
 <div class="table-scroll" role="region" aria-label="Rates and limits applied" tabindex="0" hidden><table data-results="working"><caption>Rates and limits applied</caption><thead><tr><th scope="col">Amount</th><th scope="col">Authority</th><th scope="col">Value</th></tr></thead><tbody></tbody></table></div>
 {% capture sources %}

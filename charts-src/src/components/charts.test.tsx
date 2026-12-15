@@ -184,7 +184,7 @@ describe("Bklit chart components", () => {
 
     vi.mocked(parseRateTable).mockReturnValueOnce([{ date: at(2025), value: 88 }, { date: at(2026), value: 91 }] as RateChartPoint[]);
     const { container: unlabelled } = render(<RateChart figureEl={fig} animationDuration={0} />);
-    expect(unlabelled.querySelector("[role='img']")?.getAttribute("aria-label")).toBe("Rate:  to ");
+    expect(unlabelled.querySelector("[role='img']")?.getAttribute("aria-label")).toBe("Rate. First 88c/km. Last 91c/km.");
   });
 
   it("renders CalculatorChart for empty, pre-cached, area/line, preview, dirty, and result events", async () => {
@@ -269,7 +269,7 @@ describe("Bklit chart components", () => {
     });
   });
 
-  it("draws a step chart, ignores an event without a detail and shows a missing figure as nil", async () => {
+  it("draws a step chart, ignores an event without a detail and clears malformed or invalid results", async () => {
     const { container: blank } = render(
       <CalculatorChart figureEl={document.createElement("figure")} animationDuration={0} />
     );
@@ -298,10 +298,13 @@ describe("Bklit chart components", () => {
         detail: { calculator: "super-projection", extra: [{ age: 31, balance: 50000 }, { age: 32, balance: 60000 }] },
       })
     );
-    await triggerChartHover(container);
-    await waitFor(() => {
-      expect(container.textContent).toContain("Today’s dollars$0Age");
-    });
+    expect(container.querySelector("[role=img]")).toBeNull();
+    fireEvent(form, new CustomEvent("duguid:calculator-result", {
+      detail: { calculator: "super-projection", extra: [{ age: 31, balance: 50000, present: 48000 }] },
+    }));
+    expect(container.querySelector("details")?.textContent).toContain("Age 31");
+    fireEvent(form, new CustomEvent("duguid:calculator-invalid"));
+    expect(container.querySelector("[role=img]")).toBeNull();
   });
 
   it("mounts all registered chart targets via mountBklitCharts and skips unknown kinds", async () => {
@@ -411,7 +414,7 @@ describe("Bklit chart components", () => {
       Math.max(...leaves(root).map((text) => unit.exec(text)).filter((m) => m).map((m) => Number(m![1]) * scale));
 
     const area = draw({ rateStyle: "area", rateUnit: "aud", rateTableIndex: "0" });
-    expect(area.querySelector("[role=img]")?.getAttribute("aria-label")).toBe("Rate: 2019-20 to 2026-27");
+    expect(area.querySelector("[role=img]")?.getAttribute("aria-label")).toBe("Rate. First 2019-20 $57,581. Last 2026-27 $69,883.");
     expect(area.textContent).not.toContain("In force today");
     expect(area.textContent).toMatch(/2019-20.*2020-21.*2026-27/);
     expect(topTick(area, /^\$(\d+)k$/, 1000)).toBeGreaterThanOrEqual(69883);
@@ -422,7 +425,7 @@ describe("Bklit chart components", () => {
     expect(steps.textContent).not.toContain("256,501");
 
     const quarters = draw({ rateStyle: "area", rateTableIndex: "2" });
-    expect(quarters.querySelector("[role=img]")?.getAttribute("aria-label")).toBe("Rate: Jul to Sep 2026 to Oct to Dec 2026");
+    expect(quarters.querySelector("[role=img]")?.getAttribute("aria-label")).toBe("Rate. First Jul to Sep 2026 11.43%. Last Oct to Dec 2026 11.51%.");
     expect(topTick(quarters, /^(\d+)%$/, 1)).toBeLessThan(20);
   });
 });

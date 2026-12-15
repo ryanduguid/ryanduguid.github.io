@@ -1,14 +1,14 @@
-# Retail bread, biscuit, cake and pastry baking assets: Provers/prover retarders, effective life: 6 years
+# Retail bread: Provers/prover retarders, effective life: 6 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/bakery-product-manufacturing-non-factory/provers-prover-retarders/
 
-> Provers/prover retarders: life 6 years, prime cost 16.67%, diminishing value 33.33% if first held from 10 May 2006. Updated 1 January 2002.
+> Provers/prover retarders, ANZSIC 11740: life 6 years, prime cost 16.67%, diminishing value 33.33% if first held from 10 May 2006. Updated 1 January 2002.
 
 # Retail bread, biscuit, cake and pastry baking assets: Provers/prover retarders
 
 ‘Retail bread, biscuit, cake and pastry baking assets: Provers/prover retarders’, for an asset used in Bakery product manufacturing (non-factory based), has an effective life of 6 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 January 2002.
 
-Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 

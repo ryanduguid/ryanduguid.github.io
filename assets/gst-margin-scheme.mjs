@@ -103,6 +103,9 @@ function checkValuationDay(input) {
  * Without the margin scheme the GST is 1/11 of the GST-inclusive price, or 10% of E.
  * @param {MarginSchemeInput} input */
 export function gstMarginScheme(input) {
+  if ([input.taxable, input.agreed, input.associate].some(flag => typeof flag !== 'boolean')) {
+    throw new Error('Taxable sale, written agreement and associate must each be true or false.');
+  }
   if (!input.taxable) {
     throw new Error('The margin scheme works out the GST on a taxable sale (subsection 75-5(1)); a sale that is not '
       + 'taxable, such as one of established residential premises or one that is GST-free, has no GST to work out.');

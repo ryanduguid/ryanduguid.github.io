@@ -1,5 +1,6 @@
-<h2 id="{{ page.calculator }}-chart">{{ include.title }}</h2>
-<figure class="bklit-chart-root calculator-chart" data-bklit-chart="calculator" data-calculator="{{ page.calculator }}">
+<h2 id="{{ page.calculator | escape }}-chart">{{ include.title | escape }}</h2>
+<figure class="bklit-chart-root calculator-chart" data-bklit-chart="calculator" data-calculator="{{ page.calculator | escape }}">
   <div class="bklit-chart-mount" data-bklit-mount></div>
-  <figcaption>{{ include.caption }}</figcaption>
+  <p data-chart-ssr>The interactive chart needs JavaScript. Use the calculator results for the figures.</p>
+  <figcaption>{{ include.caption | escape }}</figcaption>
 </figure>

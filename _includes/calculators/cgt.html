@@ -1,6 +1,6 @@
 <section class="business-calculator" id="cgt">
-<form method="dialog" class="calculator-split" data-calculator="cgt">
-<fieldset disabled><legend>One CGT event: a sale contract from 1 July 2020 to 30 June 2027</legend><div class="form-grid"><fieldset class="field"><legend>Who made the gain or loss</legend>
+<form method="dialog" class="calculator-split" data-calculator="cgt" autocomplete="off">
+<fieldset disabled aria-describedby="cgt-input-help-2"><legend>One CGT event: a sale contract from 1 July 2020 to 30 June 2027</legend><div class="form-grid"><fieldset class="field"><legend>Who made the gain or loss</legend>
 <label><input type="radio" name="entity" value="individual" checked /> An individual</label>
 <label><input type="radio" name="entity" value="trust" /> A trust</label>
 <label><input type="radio" name="entity" value="super" /> A complying super fund</label>
@@ -31,7 +31,7 @@
 <label class="field" for="cgt-income">Individual: other taxable income this year (whole AUD)<input enterkeyhint="next" id="cgt-income" name="income" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="90000" required /></label>
 </div>
 <h2>A home: the main residence and 6-year rules</h2>
-<fieldset class="field"><legend>A home: the main residence exemption (individuals only)</legend><div class="form-grid">
+<fieldset class="field" aria-describedby="cgt-input-help-1"><legend>A home: the main residence exemption (individuals only)</legend><div class="form-grid">
 <label class="field" for="cgt-purchased">Settlement of the purchase<input id="cgt-purchased" name="purchased" type="date" min="1985-01-01" max="2027-12-31" value="" /></label>
 <label class="field" for="cgt-sold">Settlement of the sale<input id="cgt-sold" name="sold" type="date" min="2020-07-01" max="2027-12-31" value="" /></label>
 <label class="field" for="cgt-moved-in">Day you moved in<input id="cgt-moved-in" name="moved-in" type="date" min="1985-01-01" max="2027-12-31" value="" /></label>
@@ -48,14 +48,14 @@
 <tr><th scope="row">Away 3</th><td><label class="field"><span class="visually-hidden">First day of absence 3</span><input name="away-3-from" type="date" min="1985-01-01" max="2027-12-31" value="" /></label></td><td><label class="field"><span class="visually-hidden">Last day of absence 3</span><input name="away-3-to" type="date" min="1985-01-01" max="2027-12-31" value="" /></label></td><td><label class="check-field"><input type="checkbox" name="away-3-rented" /><span class="visually-hidden">Absence 3: rented or available for rent</span></label></td><td><label class="check-field"><input type="checkbox" name="away-3-choose" /><span class="visually-hidden">Absence 3: treated as the main residence</span></label></td></tr>
 <tr><th scope="row">Away 4</th><td><label class="field"><span class="visually-hidden">First day of absence 4</span><input name="away-4-from" type="date" min="1985-01-01" max="2027-12-31" value="" /></label></td><td><label class="field"><span class="visually-hidden">Last day of absence 4</span><input name="away-4-to" type="date" min="1985-01-01" max="2027-12-31" value="" /></label></td><td><label class="check-field"><input type="checkbox" name="away-4-rented" /><span class="visually-hidden">Absence 4: rented or available for rent</span></label></td><td><label class="check-field"><input type="checkbox" name="away-4-choose" /><span class="visually-hidden">Absence 4: treated as the main residence</span></label></td></tr>
 </tbody></table></div>
-<p class="field-note">Rows that follow on day after day are one absence, and the 6 years for a rented home run across them.</p>
+<p class="field-note" id="cgt-input-help-1">Rows that follow on day after day are one absence, and the 6 years for a rented home run across them.</p>
 <div class="form-grid">
 <label class="field" for="cgt-part-percent">Floor area used to produce income, such as a rented room or a surgery (%)<input enterkeyhint="next" id="cgt-part-percent" name="part-percent" type="number" inputmode="decimal" min="0" max="100" step=".01" value="0" required /></label>
 <label class="field" for="cgt-part-from">First day of that use<input id="cgt-part-from" name="part-from" type="date" min="1985-01-01" max="2027-12-31" value="" /></label>
 <label class="field" for="cgt-part-to">Last day of that use<input id="cgt-part-to" name="part-to" type="date" min="1985-01-01" max="2027-12-31" value="" /></label>
 <label class="field" for="cgt-market">Market value when first used to produce income (AUD)<input enterkeyhint="done" id="cgt-market" name="market" type="number" inputmode="decimal" min="0" max="1000000000" step=".01" value="0" required /></label>
 </div></fieldset>
-<p class="field-note">‘How to enter a sale in the CGT calculator’ says where each cost goes.</p>
+<p class="field-note" id="cgt-input-help-2">‘How to enter a sale in the CGT calculator’ says where each cost goes.</p>
 <button type="submit" class="button">Calculate</button></fieldset>
 {% include calculator-example.html inputs="An individual, an Australian resident; an investment or business asset bought under a contract of 1 July 1997 and sold under a contract of 1 February 2026 for $496,000.00; purchase price $144,000.00, buying costs $20,000.00 on 1 July 1997, improvement or title cost $30,000.00 on 1 October 2025, selling costs $12,500.00, costs of owning $0.00, capital works deductions $255.00; capital losses this year $0.00, from earlier years $0.00; other taxable income $90,000" rows="Method|Discount method: held at least 12 months, so the discount applies (sections 115-25 and 115-100);Capital proceeds|$496,000.00;Cost base|$206,245.00;Indexed cost base|$211,493.00;Total current year capital gains (label H)|$289,755.00;CGT discount of 50%|$144,877.50;Net capital gain|$144,877.50;Net capital gain (label A), whole dollars|$144,877;By the indexation method instead|Net capital gain $284,507.00;Extra income tax and Medicare levy for 2025-26, estimate|$56,942.19" principal="6" note="The CGT event happened in 2025-26, the income year of the sale contract (subsection 104-10(3)); the estimate adds label A to the other taxable income at the resident rates, with the low income tax offset and the Medicare levy, and leaves out other offsets, the Medicare levy surcharge and study loan repayments" %}
 {% capture sources %}

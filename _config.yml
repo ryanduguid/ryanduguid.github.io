@@ -11,7 +11,7 @@ require_front_matter: true
 readme_index:
   enabled: false
 theme: null
-asset_version: "69a9fdacf495"
+asset_version: "d700166c5744"
 include:
   - .well-known
 exclude:
@@ -46,3 +46,4 @@ exclude:
   - tests
   - assets/social-card-template.svg
   - assets/fonts/SOURCES.md
+  - assets/credentials/SOURCES.md

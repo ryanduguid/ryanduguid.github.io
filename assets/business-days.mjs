@@ -42,7 +42,9 @@ export const UNRESOLVED_ATO_2026_HOLIDAYS = [
 /** The holidays as the form carries them: the table's rows as JSON, of which the provisional ones,
  * not yet confirmed, are left out. @param {string} text @returns {Holiday[]} */
 export function parseHolidays(text) {
-  const rows = JSON.parse(text);
+  /** @type {(Holiday & {provisional: boolean})[]} */
+  let rows;
+  try { rows = JSON.parse(text); } catch { throw new Error('The public holiday table is not usable.'); }
   const usable = Array.isArray(rows) && rows.every((row) => /^\d{4}-\d{2}-\d{2}$/.test(row?.date) && typeof row.name === 'string'
     && Array.isArray(row.jurisdictions) && typeof row.provisional === 'boolean');
   if (!usable) throw new Error('The public holiday table is not usable.');
@@ -72,6 +74,8 @@ export function businessDays(question, holidays) {
   const { mode, place } = question;
   if (!['count', 'add', 'subtract'].includes(mode)) throw new Error('Choose what to work out.');
   if (place !== 'any' && !Object.hasOwn(BUSINESS_DAY_PLACES, place)) throw new Error('Choose a state or territory.');
+  if (!Array.isArray(holidays) || holidays.some(row => typeof row?.name !== 'string' || !row.name.trim()
+      || !Array.isArray(row.jurisdictions))) throw new Error('The public holiday table is not usable.');
   const rows = place === 'any' ? holidays : [...holidays, ...STATE_ONLY_HOLIDAYS].filter((row) => row.jurisdictions.includes(place));
   const names = new Map();
   for (const row of rows) names.set(row.date, names.has(row.date) ? names.get(row.date) : row.name);

@@ -215,20 +215,35 @@ fn source(document: &Value) -> Result<Source> {
             "{DATA_REL}: source title '{title}' does not end with its year"
         ));
     }
+    let url = text(source, "url")?;
+    crate::effective_life::validate_source_url(&url)?;
     Ok(Source {
         title,
         register_id: text(source, "register_id")?,
         registered: text(source, "registered")?,
-        url: text(source, "url")?,
+        url,
         read: text(source, "read")?,
         attribution: text(source, "attribution")?,
         licence_url: text(source, "licence_url")?,
     })
 }
 
+// Check decoded text, including escapes in source JSON, before rendering Jekyll input.
+fn check_liquid(value: &Value) -> Result<()> {
+    match value {
+        Value::String(s) if s.contains("{{") || s.contains("{%") => {
+            Err(format!("{DATA_REL}: Liquid delimiter in {s:?}"))
+        }
+        Value::Array(rows) => rows.iter().try_for_each(check_liquid),
+        Value::Object(fields) => fields.values().try_for_each(check_liquid),
+        _ => Ok(()),
+    }
+}
+
 /// The groups of the data file's text, Table A then Table B, in the instrument's order.
 pub fn load(raw: &str) -> Result<Data> {
     let document: Value = serde_json::from_str(raw).map_err(|e| format!("{DATA_REL}: {e}"))?;
+    check_liquid(&document)?;
     let mut groups = table_a(&document)?;
     groups.extend(table_b(&document)?);
     Ok(Data {

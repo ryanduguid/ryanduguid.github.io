@@ -6,7 +6,8 @@ before changing a page.
 
 ## Local checks
 
-Use Ruby 3.3 with Bundler, Rust through rustup, Python 3.14 or newer and Node 24 LTS.
+Use Ruby 3.3 with the Bundler version in `Gemfile.lock`, Rust through rustup
+and Node 24 LTS. Python is only needed for the optional pre-commit hooks.
 Run `bundle install` once for the locked Jekyll build and
 `cargo install --locked --path scripts` for `site-tools` (again after pulling
 changes). A `site-tools` built from other `scripts/` sources than the checkout
@@ -63,7 +64,7 @@ qualifies the linked file's availability, not the HTML viewer. Other GitHub
 routes, owners, query-bearing URLs, HTTP 4xx and transport errors keep their
 existing handling.
 
-The browser and Lighthouse jobs need `npm ci` and Chromium; the README
+The browser and Lighthouse jobs need `npm ci --ignore-scripts` and Chromium. The README
 describes them. CI splits the browser tests across two Windows jobs with
 Playwright's `--shard`, and the first also runs the type check, proof capture and
 dependency audit. Lighthouse runs as three jobs: `LHCI_SHARD=2/3 npm run test:lighthouse`
@@ -74,7 +75,7 @@ visual change, open the Windows browser job for that commit and download its
 `browser-evidence-*` artefact. Compare the actual desktop and mobile images
 with the committed baselines before replacing either file.
 
-Run `npm run typecheck` after `npm ci` to check the calculator and WebMCP
+Run `npm run typecheck` after `npm ci --ignore-scripts` to check the calculator and WebMCP
 contracts. TypeScript checks the existing JavaScript without emitting files.
 The compiler cases in `tests/types/calculators.ts` must reject invalid input
 and result types; the Node tests still check validation and rounding.
@@ -86,15 +87,14 @@ cents ratio. A percentage that rounds to zero shows as 0.00%, never −0.00%. Ke
 both rules in `assets/business-calculators.mjs` and the note on the calculator
 pages in step.
 
-Stylesheet links carry a `v` query value because Cloudflare caches CSS for four
-hours. The quoted `asset_version` in `_config.yml` is the first 12 hex digits
-of a SHA-256 over `assets/tokens.css`, `assets/site.css` and the chart loader,
-stylesheet and bundle in `assets/charts/`, in that order. When any of them
-changes, the design checks fail and print the new value to set, so the new
-HTML requests fresh CSS. Page and layout sources use that setting, and the
-design checks also validate the rendered URLs and stylesheet order. When
-changing `assets/accounting-pages.css`, update its value in the layouts and
-pages that link it and in `scripts/src/check_design.rs`.
+Use `?v={{ site.asset_version }}` on versioned assets. The quoted value in
+`_config.yml` is the first 12 hex digits of the SHA-256 over the files in
+`VERSIONED_ASSETS` in `scripts/src/check_design.rs`, in listed order. This
+covers the stylesheets, chart assets, theme, view mode and calculator entry
+point. The design checks print the new value when any file changes and
+check the rendered stylesheet URLs and order. Production serves the combined
+stylesheet at `screen.css?v=<digest>` so older HTML still finds a stylesheet
+after a deployment.
 
 The browser job also runs `npm audit --audit-level=high`, including development
 dependencies, and fails on high or critical advisories. Lighthouse reports are
@@ -247,6 +247,20 @@ still read from the source tree. When a protected page moves or is deleted,
 change or remove its baseline key. Then run `site-tools check_site --offline`
 against the rendered site.
 
+## Payday Super calendar
+
+The calendar in `_data/payday_super_business_days.json` records the initial
+source check in `official_sources.checked`. Its original Python generator
+is outside this repository. The published [daily CSV](tools/payday-super/business-days/payday-super-business-days-v2.csv)
+records a later source review and separate checks for unresolved dates.
+Keep those review dates distinct from the last date the calendar covers.
+
+When updating the calendar, check each jurisdiction’s sources and record
+the dates actually reviewed. Update both files and the public calendar.
+Use the ISO date and jurisdiction to match days, as holiday punctuation
+can vary. Run `cargo test --manifest-path scripts/Cargo.toml --test fact_check payday_business_days_csv_matches_the_calendar_copy`
+to compare every date, status, reason, holiday, jurisdiction and CSV check date.
+
 ## Effective life tables
 
 `tools/depreciation-rates/effective-life.json` holds Schedule 2 of the
@@ -386,50 +400,19 @@ enforces that: it fails on any `.scss` or `.sass` source, and on any stylesheet
 carrying front matter, because Jekyll 3 hands those to the converter. Keep
 writing plain CSS and the unsupported code stays off the build path.
 
-Removing the gem is not a dependency bump. Jekyll 3.10.0 is pinned to match
-what GitHub Pages actually runs, and jekyll-sass-converter is Jekyll's own
-dependency, so the gem cannot be dropped while the site uses the Pages legacy
-build. Migrating means changing how the site is deployed: build with a current
-Jekyll in Actions and publish the artefact, which replaces the Pages legacy
-build with a workflow, changes the deployment surface and needs the Pages
-source setting changed from a branch to GitHub Actions. That is a hosting
-decision, so it is recorded here rather than made in a pull request. Whoever
-takes it should keep the rendered output byte-identical where possible and run
-the full offline check, the browser suite and Lighthouse against the result
-before switching the Pages source.
+Jekyll 3.10.0 pulls in the converter. Actions builds the validated Pages
+artefact, so we can test Jekyll upgrades independently of the Pages builder.
+Compare the rendered output and run the full offline check, browser suite
+and Lighthouse before changing the pin. Keep committing the feed and text
+mirrors for the source checks and merge drivers.
 
-The same decision would let Actions build `feed.xml`, `llms-full.txt` and the
-`index.txt` pages at deploy time instead of committing them. That ends their merge
-conflicts, but it takes them out of the repository and changes what
-`build_feed --check` and `build_llms_full --check` verify. The `changelog-rows`
-and `generated` merge drivers (Pull requests, below) resolve those conflicts
-without it.
-
-The npm override pins `@puppeteer/browsers` to 3.2.2 because Lighthouse CI's
-dependency chain otherwise installs vulnerable `extract-zip` 2.0.1
-([GHSA-7pqw-9j4j-h8q3](https://github.com/advisories/GHSA-7pqw-9j4j-h8q3)).
-Keep the browser and Lighthouse checks when changing this override. Remove it
-when Lighthouse CI's dependency chain uses a version without `extract-zip`.
-
-The `qs` override pins Lighthouse CI's query parser to 6.16.0, which fixes
-[query-parser denial-of-service issues](https://github.com/advisories/GHSA-4mjr-xmp4-gh2g).
-Remove it when Express allows a fixed release without the override.
-
-The `basic-ftp` override pins Lighthouse CI's FTP client to 6.2.6, which fixes a
-[directory-listing denial-of-service issue](https://github.com/advisories/GHSA-c475-qrg2-pj4r)
-in every release up to 6.2.0. `get-uri` 6.0.5 asks for `^5.0.2`, but it calls only
-`Client`, `access`, `lastMod`, `downloadTo`, `list` and `close`, which 6.2.6 keeps.
-Remove it when `get-uri` accepts a fixed release.
-
-The `js-yaml` override gives Lighthouse CI's `js-yaml` 3.15.2 `argparse` 2.0.1,
-which drops `sprintf-js` 1.0.3 and its
-[unbounded-precision denial-of-service issue](https://github.com/advisories/GHSA-hp3w-g68c-fv3c),
-which has no fixed release. Only the `js-yaml` command-line tool uses `argparse`,
-and nothing here runs it; `@lhci/utils` uses the library to read configuration.
-Remove it when Lighthouse CI moves to `js-yaml` 4.
-
-Run the browser, capture and Lighthouse checks when changing the `qs`, `basic-ftp` or
-`js-yaml` override.
+The root npm overrides keep Lighthouse CI on a Chrome launcher compatible
+with Lighthouse and replace the old FTP client requested by `get-uri`.
+Both the root and service override `test-exclude` to avoid older `glob` and
+`minimatch` versions with advisories. The service also pins `ws` under
+`miniflare`. Remove each override when the parent accepts a fixed version.
+Run `npm audit` in the affected package and rerun the browser, capture and
+Lighthouse checks after changing the root overrides.
 
 GitHub runners cannot fetch [SBR](https://www.sbr.gov.au/) or
 [SuperStream standards](https://softwaredevelopers.ato.gov.au/SuperStreamStandard).
@@ -610,6 +593,27 @@ Contributed software uses Apache-2.0. Original page prose uses CC BY 4.0. Data c
 Suggested resources should support Australian accounting work, have clear
 documentation and current maintenance where applicable, and be open source
 software, official public resources or free developer interfaces.
+
+## Adding a calculator
+
+1. Record the primary sources, their dates and the supported period. Add
+   fictional boundary cases and a worked example in `_data/calculator_cases.json`
+   or `_data/individual_tax_cases.json`. Keep real client information out.
+2. Add the engine in `assets/`, register it in `assets/calculator-registry.mjs`
+   and connect the form, result and errors in `assets/accounting-pages.mjs`.
+   Match the existing family’s WebMCP descriptor and registration.
+3. Add the form to `_includes/calculators/`, its page under `tools/`, the
+   directory entry and relevant links in `_data/calculator_related.yml`.
+   Check labels, field notes, keyboard access, print and which inputs can be shared.
+4. Cover the calculation, its refusal cases and the WebMCP result in the Node
+   tests. Record the upstream revision for differential fixtures. Add meaningful
+   mutations in `scripts/src/mutation_check/table.json` and browser coverage.
+5. Update the sitemap, changelog, machine index and any affected totals.
+   Run `site-tools build_calculator_examples --write` and the page generation
+   steps in [Local checks](#local-checks). Run `site-tools check_site --offline`
+   and the browser tests.
+
+### Worked example
 
 Each calculator states one worked example in a section before its boundary cases
 and at the end of its `llms.txt` entry. The section sits below the calculator so the

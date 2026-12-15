@@ -1,9 +1,20 @@
 * text=auto eol=lf
+*.png binary
+*.webp binary
+*.woff2 binary
+*.pdf binary
+*.xlsx binary
 
 # Written by the build scripts, so GitHub folds them in pull request diffs.
 # Keep committing them. sitemap.xml is edited by hand, and the agent-skills
 # index stays unfolded because its install commands need review.
 llms-full.txt linguist-generated
+llms-full-*.txt linguist-generated
+scripts/*-engine-differential.json linguist-generated
+scripts/*-engine-differential.jsonl linguist-generated
+tools/depreciation-rates/effective-life-pages.json linguist-generated
+tools/depreciation-rates/sitemap.xml linguist-generated
+_includes/effective-life-groups.html linguist-generated
 _data/calculator_examples.json linguist-generated
 index.txt linguist-generated
 .well-known/llms.txt linguist-generated

@@ -1,6 +1,6 @@
 <section class="business-calculator" id="gst-adjustments">
-<form method="dialog" class="calculator-split" data-calculator="gst-adjustments">
-<fieldset disabled><legend>One GST adjustment or test for a tax period</legend><div class="form-grid">
+<form method="dialog" class="calculator-split" data-calculator="gst-adjustments" autocomplete="off">
+<fieldset disabled aria-describedby="gst-adjustments-input-help"><legend>One GST adjustment or test for a tax period</legend><div class="form-grid">
 <fieldset class="field"><legend>Work out</legend>
 <label><input type="radio" name="worksheet" value="creditable-purpose" checked /> A change in creditable purpose (Division 129)</label>
 <label><input type="radio" name="worksheet" value="annual-apportionment" /> Annual apportionment (Division 131)</label>
@@ -94,7 +94,7 @@
 </div></fieldset>
 </div></fieldset>
 <button type="submit" class="button">Calculate</button></fieldset>
-<p class="field-note">Enter each fact as established. Percentages may have decimals; an optional percentage left blank is 100%.</p>
+<p class="field-note" id="gst-adjustments-input-help">Enter each fact as established. Percentages may have decimals; an optional percentage left blank is 100%.</p>
 {% include calculator-example.html inputs="2021-22 creditable purpose change; GST exclusive value $3,000.00, not business finance, full input tax credit $300.00, intended or former 90%, actual 60%, basis ‘Logbook of business use’, attributed to the period ending 31 March 2021, 3 month tax periods" rows="Adjustment period|1 of 2;Increasing adjustment|$90.00;Decreasing adjustment|$0.00" principal="1" note="The first adjustment period is the tax period ending 30 June 2022" %}
 <div class="table-scroll" role="region" aria-label="Conditions" tabindex="0" hidden><table data-results="conditions"><caption>Conditions</caption><thead><tr><th scope="col">Condition and authority</th><th scope="col">Met</th></tr></thead><tbody></tbody></table></div>
 {% capture sources %}

@@ -70,9 +70,9 @@ For 2026-27, a wine producer with no associated producer reports $11,890 of wine
 
 ## Boundary cases
 
-Last verified 2026-11-22 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Wine equalisation tax calculator
 
@@ -107,6 +107,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
 - GST calculator: https://duguid.com.au/tools/business-calculators/gst/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/

@@ -42,7 +42,7 @@
       "3b381a2b998f7f554d97439fe3d21f7892562289f4d10589b0fd7fed085559b6"
     ],
     "index.html": [
-      "e8abc6ab5c6f705dd10ace6aacf8305c78f35c68d1b83f727a8ec110032145ca"
+      "9de05ea87a632d043ea7a21081d47f14f5fed90bf4812d73036047fb7692ac73"
     ],
     "licence/index.html": [
       "a9ed4143a3bae1350fa384ce68cb3494c112d8bf8d4675fd3a584128b3a760fb"
@@ -171,13 +171,13 @@
       "56510120a729deb4b12481837de1549e62e80265268f20b1cab46356da881b6e"
     ],
     "tools/business-calculators/business-use/index.html": [
-      "f49d0c7dc5722a6932eaae0fc74b4c72bfb129f7e481f1ff0afd147af5882e4b"
+      "3d76d62f1644de5fa73de27d2990d1925a3a5129136f37030791e2d0104b3be8"
     ],
     "tools/business-calculators/cash/index.html": [
-      "145b62f36ee65174ecb0bdb176378f9ffd90996d7e43dc6c9eeedd8d652e6e21"
+      "f44e9052cbddcff349f62c01fdee664e75f83593cb7e9396eedad18f53215813"
     ],
     "tools/business-calculators/casual-overtime/index.html": [
-      "ad0f92316c4b34c2606a2c543a6c09f464d5b6e5e4acb7cd1856cea925715f27"
+      "c7da277a5b0ffde1ed1176684187e44ca59b7a88468ed4445bfbec4c696ba7a1"
     ],
     "tools/business-calculators/cgt-concessions/index.html": [
       "ec639067667e6f56119264fb033dc4c9e15683696d89f7adc715d1778f250773"
@@ -195,13 +195,13 @@
       "2cab4678481cae302ac9d1ecfcd37722abdf3040eac6ca499839af61761445dc"
     ],
     "tools/business-calculators/contractor-employee/index.html": [
-      "55eec4ab020f31c11bafd8eba5648d010d22fcaaff306437c644cc1fe3e89fa7"
+      "03295948006080bfc198ae5192ce9ba7581b354ef33ecdbd587874add524a315"
     ],
     "tools/business-calculators/crypto-cgt/index.html": [
       "54aecd6ae5149fd175c67932e41d4b20ffc247c802d1c0dd167a48ad3d39e1e3"
     ],
     "tools/business-calculators/debt-forgiveness/index.html": [
-      "ad85192863dad42a6aca434c04077e856604dd7642d6655517ae76fd9f1bcfe8"
+      "0d63a507b59b662a663b63b8df049046bb77241e228b78676c8f7f9f59aa0611"
     ],
     "tools/business-calculators/deferred-revenue/index.html": [
       "22fcc505a9abdd6ae6f41295ecea124dd2b281549ff9e379c8d12bbbe113c1aa"
@@ -225,7 +225,7 @@
       "c1a7cc0bd4a886527b84103a94ec4d850dc2eb12f7af758297934d5d8a0c6453"
     ],
     "tools/business-calculators/esic/index.html": [
-      "26174756cbc484092a62ece7d2e3ac1fee4a9c0a3096f40be7588cebaa4a86dc"
+      "17e95970d585b5047bd29615072da1b7c24d5dbfdf92ca54aac156e6319a8089"
     ],
     "tools/business-calculators/fbt-car-parking/index.html": [
       "4d0c2ea02f477db67b64837efa1187a793fed96b49f925403982bb0de0c3b0d3"
@@ -252,7 +252,7 @@
       "6fc330108f9cb0924add1b0db5c7d6bee7e762d179d6ff57beeabe1b2540df2f"
     ],
     "tools/business-calculators/fbt-return/index.html": [
-      "25dd8c6c78e591ac15e1ee7456d338472f4e1943d65b10a79bf06a55404beceb"
+      "167d483bde0b6bb0651edf0b0c9f6257f0bb24559ee0ef6dfe0f49bb0632b29d"
     ],
     "tools/business-calculators/first-home-owner-grant/index.html": [
       "bb78a5b0a5176769eba8b3dab4163b74b257a068964a1038fc1d3a7622cb1499"
@@ -261,7 +261,7 @@
       "b58b8e866b88bdf3791c8485dd5a9679bf982f24ce705ff357c6478cebf1ad9a"
     ],
     "tools/business-calculators/foreign-resident-withholding/index.html": [
-      "5ea06c0de7495a9f390c9b0220471d5bee9c8ee8da1213ba2f08005cfe3baf9c"
+      "80042b466a3ace3990cd9470eb22d5295c381fdb85de4016e1dc63507ae03bb6"
     ],
     "tools/business-calculators/foreign-surcharge/index.html": [
       "564794868beb757f3c644199fcc5751a2ee6e1ca113d68d7029423edac6b45b8"
@@ -282,7 +282,7 @@
       "b2e447b651b47e0d70992137ebbc8d4be3b6ab3cbc514878c01ed53a126db4fa"
     ],
     "tools/business-calculators/gst-corrections/index.html": [
-      "f033b81e877fabc39a3df69a9c258946a6ce5ecdfdf7d278ba6ab339da19176e"
+      "765c8c713e12025f88f6a67d170a0f6f87d660b6873773672a9271b127f29530"
     ],
     "tools/business-calculators/gst-food-retailer/index.html": [
       "94e3364cc9be2d82e58e0619fb5a696a8bf24bb64bd90d7eeaa98196b8134880"
@@ -291,7 +291,7 @@
       "ec555031c5a0e1514ebd29f37e8e3448f7627e7db8e11ab56ef27b65819b7694"
     ],
     "tools/business-calculators/gst/index.html": [
-      "e58667f58c54736b4d5ca05454740962f92cd91470625349e9bb4e555ad649a3"
+      "54c1ab1dd06e1d6e5b39a18123783dd42cdb212e19992c7a7b277753a779671d"
     ],
     "tools/business-calculators/help-to-buy/index.html": [
       "4d25eabed17ce5986aa5cff9bfa501b3ecfd3ac16d7b35827074dd915d6a3dd1"
@@ -303,13 +303,13 @@
       "57dc652b897f5ea1f734208caeb81433cbb990bdacc6b2f62b3e519870c752da"
     ],
     "tools/business-calculators/hourly/index.html": [
-      "1ee789e07f991caadaf17f3e165e8bc60550a06242fe627a485241855184f7b5"
+      "543bca980b105c00c146a40ebec30f6cd148b3cb644333861b62500642be19c6"
     ],
     "tools/business-calculators/impairment-test/index.html": [
       "7f32d4a71744fc32c44f60d3ba6398fa8d7fbb7563f5ef29a68f7617932beac8"
     ],
     "tools/business-calculators/index.html": [
-      "0ee8e79519724ea0b9690c0f88b7d9b000ac165f17ed5d553288d4c78e8fb86e"
+      "c30213c82dcb39b0d092b17b5eb7a5a328257847dea7e29c474d38ecc788297e"
     ],
     "tools/business-calculators/instant-asset-write-off/index.html": [
       "6971df28b7445bbd839771159f0183fc5e366f38b8cb99da111046e975215889"
@@ -351,16 +351,16 @@
       "dcab5352be0982423e6e11cacecd9470e3a531468a34a6db716c40ff237e308a"
     ],
     "tools/business-calculators/partnership-net-income/index.html": [
-      "299e26353f8d4c9cac7f2f82c42fe8d1c606356984c2231dc20427355fdec3b4"
+      "43045bf884290c5b4ae117703e5d7cf2fde8abca6b73b7f2f8698e349a2f2122"
     ],
     "tools/business-calculators/payday-cashflow/index.html": [
-      "8c1abe456d5d873968f8947c198c568622b981494e0619411457404c3084c6e2"
+      "e66c1142119a5065f6cf05dc4d218fac66f24c8036471c69c8782816275ae839"
     ],
     "tools/business-calculators/payg-instalments/index.html": [
       "53bdce1e630ba7b97a352724618a68773c9fa941b0c4afb52464ce86f2b42e14"
     ],
     "tools/business-calculators/payroll-tax-group/index.html": [
-      "49c9e58ca40e38b32f8e353fd652de5a35cbd8aeeb77e5a2d316039005f2f52c"
+      "516f1f20ca607f9e5dd1b441f3f13f70b31daa1abcc59644b0f2fdca3a573728"
     ],
     "tools/business-calculators/payroll-tax-monthly/index.html": [
       "6d7056bead6ed341d4709e2c260c7a9b06bd5d3a4a7e2851159af0a46c831330"
@@ -378,7 +378,7 @@
       "f503a022ee50369a51222b2fc10a5c226ff49301dce425434399f33129a90471"
     ],
     "tools/business-calculators/portable-lsl-levy/index.html": [
-      "79b0edb47d865aae7bb3a7d423ce073cb288a638def599d57481af940f2eb194"
+      "5b6898009275576f7779663fc4dff30a961f7a061b2e7f4601c4394b0fb5500a"
     ],
     "tools/business-calculators/prepayments/index.html": [
       "94457940444f71abb694475fc25f153b488d5b837069e18b082cc9b89e1d6999"
@@ -414,7 +414,7 @@
       "f6758a9160b5572269b96b9851d939a6edb74f3b423b39d8e8e26f2a7e4df131"
     ],
     "tools/business-calculators/staff/index.html": [
-      "f6d27328541f0ed80446e56fbe3d59031e3686b15759b93994561c842531fb1e"
+      "1cae18e855b5b11ab3d16844b31e32047a26afb96902160ec63c4ce1bf18c770"
     ],
     "tools/business-calculators/super-benefit-tax/index.html": [
       "b1b60fb0d0e8f178c430612915cb7f3f37a9f22c8e06d87be27a7bf6a8f1d8e2"
@@ -429,7 +429,7 @@
       "52ec888a1ed23528e260f2130f15a69fb7d94f63afa189681604158eb2a7679a"
     ],
     "tools/business-calculators/thin-capitalisation/index.html": [
-      "5707cd39363de253ee842b0d7d78815bb08b9007fb802f91274b8b299e078184"
+      "5e1869e3bb190d9d64a38cbfe58c42537396fe180f0d4fe7c6fd60a9ce3d5740"
     ],
     "tools/business-calculators/tofa-accruals/index.html": [
       "dc09cca642a491a7ffe984e0fb5e44942b3d4f72944d036f9a458566e42f246c"
@@ -447,13 +447,13 @@
       "69bde47a8c41db778d0261534575510d0bf1d84a83a5e88fb2ef5a6ce83d5892"
     ],
     "tools/business-calculators/trust-streaming/index.html": [
-      "3a39a5a633c8bc503cbc2aec53241fef23637a0f1075ae47563adf653f95a43a"
+      "44d57fd801bb7ef741a5ae42a6686a154829d4d5e163454d3d0659a259db7df3"
     ],
     "tools/business-calculators/unused-leave/index.html": [
       "87994cf7f86d0347e801a97fe17b021722d0bdae0375e58fde64bc91111cff6c"
     ],
     "tools/business-calculators/variance/index.html": [
-      "df911df18381de1d192b28ce232844db416a1d7fa74273f77f13e933a2e48a3c"
+      "7e2c18cf47cee328071c007c47871f89dee5cb4b7a7e6e1cf269e51e98b23675"
     ],
     "tools/business-calculators/vehicle-class/index.html": [
       "889fa6882b45bffd088431ed6a62b42a47e982be98e5316508aa7162903f0751"
@@ -474,7 +474,7 @@
       "7f0c019d09119b340082bbbb3ab3fb0b2729b7d3255c1aa5dd6e969c29c0112d"
     ],
     "tools/depreciation-rates/index.html": [
-      "6243c385ad9eda917c866d713207f682f29f4ef0ee926a35b5c43698f76fa061"
+      "2fe4a7b2f23123d68f2a040c9aa913989c5c866ceff24629dda8885fc3c2331f"
     ],
     "tools/index.html": [
       "ddd03c7956a43ed24cc621cb079360d30b561054b3cb351804b412a977ac9482"
@@ -620,7 +620,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "14131099e913b5a9d7fd93f9714630d4cfc5ebe60074259d4a77a10e84a72d14"
+    "sitemap.xml": "5bd05c60742d1714d1a20386ab2e5d7a82e792487ed36c6226e1dc39cc57727a"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
@@ -685,9 +685,9 @@
     ]
   },
   "protected_main_text": {
-    "rates/cents-per-kilometre/index.html": "b8a0079e3daed08717e53f5fff7d22cb9a9adae642751001ad2415ad1b906601",
-    "rates/div7a-benchmark-rate/index.html": "ca12d0466684a1d4d47808a5d15959b304fd9b523f00a22079ad7dd1cdfb9686",
-    "rates/super-guarantee/index.html": "d0dc51473a251a9fc8b4fe11605fd72a451eaa1e34c81dc4cf543a5de88dda31"
+    "rates/cents-per-kilometre/index.html": "d3f218f7bd7fa4d190f9c429209d9fce1828f4197069d6b0616d8a0abe58805e",
+    "rates/div7a-benchmark-rate/index.html": "349b1197a516da7c28e8aec1b43817d2eb7166e6606891e8b03750f4c5b6ccb1",
+    "rates/super-guarantee/index.html": "62906ac078c232726529b62e2fb7ebf66bd672fd06eb7be1d91680135b7944b5"
   },
   "protected_text": {
     "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7876,

@@ -42,6 +42,25 @@ fn an_http_0_9_request_gets_a_bare_error_page_or_nothing() {
 }
 
 #[test]
+fn the_preview_refuses_non_local_hosts_and_stream_names() {
+    let (_site, port) = site();
+    for (path, host, status) in [
+        ("/page.txt", "localhost", 200),
+        ("/page.txt", "127.0.0.1:4173", 200),
+        ("/page.txt", "localhost.invalid", 400),
+        ("/page.txt", "localhost:bad", 400),
+        ("/page.txt%3Astream", "localhost", 400),
+        ("/page.txt%5Cstream", "localhost", 400),
+    ] {
+        let reply = exchange(
+            port,
+            &format!("GET {path} HTTP/1.0\r\nHost: {host}\r\n\r\n"),
+        );
+        assert!(reply.starts_with(&format!("HTTP/1.1 {status} ")), "{reply}");
+    }
+}
+
+#[test]
 fn a_blank_request_line_closes_the_connection_without_a_reply() {
     let (_site, port) = site();
     assert_eq!(exchange(port, "\r\n"), "");

@@ -60,9 +60,9 @@ A traveller leaving a scheme airport by air on 20 March 2026, not as crew, bough
 
 ## Boundary cases
 
-Last verified 2026-11-29 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Tourist refund calculator
 
@@ -78,9 +78,17 @@ Verified 59 minutes before a ship sails: too late | 2025-26; leaving by ship on 
 
 One of the 108 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- GST calculator
+- Wine equalisation tax calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
+- GST calculator: https://duguid.com.au/tools/business-calculators/gst/
+- Wine equalisation tax calculator: https://duguid.com.au/tools/business-calculators/wine-equalisation-tax/

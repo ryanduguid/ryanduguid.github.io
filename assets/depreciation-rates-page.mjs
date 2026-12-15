@@ -7,7 +7,7 @@
 // textContent, so the instrument's text is never parsed as markup.
 
 import { byId, el, setSource, useLife } from './depreciation-calculator-page.mjs';
-import { below, flatten, lifeFromMonths, rates, search } from './depreciation-rates.mjs';
+import { below, lifeFromMonths, rates, search, tableEntries } from './depreciation-rates.mjs';
 import { longDate, place, sentence, years } from './depreciation-working.mjs';
 
 /** @typedef {import('./depreciation-rates.mjs').Entry} Entry */
@@ -26,7 +26,8 @@ const results = byId('finder-results', HTMLElement);
 const browse = byId('browse-tables', HTMLElement);
 
 /** @type {Entry[]} */
-let entries = [];
+const entries = [];
+let lifeCount = 0;
 /** False until the tables arrive: a search of no rows must not read as 'No row matches'. */
 let loaded = false;
 
@@ -145,7 +146,7 @@ function drawResults() {
   const division = chosenDivision();
   results.replaceChildren();
   if (!query) {
-    statusLine.textContent = entries.length ? `${entries.length.toLocaleString('en-AU')} rows to search.` : '';
+    statusLine.textContent = entries.length ? `${lifeCount.toLocaleString('en-AU')} effective lives to search.` : '';
     return;
   }
   const pool = division ? entries.filter((entry) => entry.table === 'B' || entry.division === division) : entries;
@@ -230,8 +231,10 @@ function recordSearch() {
   const params = new URLSearchParams();
   if (queryInput.value.trim()) params.set('q', queryInput.value.trim());
   if (industrySelect.value) params.set('industry', industrySelect.value);
-  const query = params.toString();
-  history.replaceState(null, '', `${location.pathname}${query ? `?${query}` : ''}${location.hash}`);
+  const address = new URL(location.href);
+  address.search = params.toString();
+  if (address.hash.startsWith('#deduction&')) address.hash = '';
+  history.replaceState(null, '', address);
 }
 
 finder.addEventListener('submit', (event) => {
@@ -259,7 +262,12 @@ try {
   const response = await fetch(DATA_URL);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const data = await response.json();
-  entries = flatten(data);
+  for (const entry of tableEntries(data)) {
+    entries.push(entry);
+    if (entry.life !== null) lifeCount += 1;
+    // Leave time for input and paint whilst indexing both tables on slower phones.
+    if (entries.length % 400 === 0) await new Promise((resolve) => setTimeout(resolve, 0));
+  }
   loaded = true;
   setSource(data.source);
   for (const division of data.table_a) {

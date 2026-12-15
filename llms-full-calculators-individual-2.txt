@@ -53,9 +53,9 @@ A person has $50,420 of taxable income and no first home super saver amount, $4,
 
 ## Boundary cases
 
-Last verified 2026-11-19 Sources & method
+Sources & method
 
-Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Income tests calculator
 
@@ -87,6 +87,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - When you must repay your loan: https://www.ato.gov.au/individuals-and-families/study-and-training-support-loans/when-must-you-repay-your-loan
 - income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Division 293 tax calculator: https://duguid.com.au/tools/individual-tax/division-293/
 - Study and training loan calculator: https://duguid.com.au/tools/individual-tax/study-loan/
@@ -116,6 +117,8 @@ Your super fund’s statement gives your balance, fees and premiums. Every figur
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Age 30, retiring at 67, super balance $50,000.00, salary $80,000.00, employer contributions 12% of salary, salary sacrifice $0.00 and after-tax contributions $0.00 a year, return 6.1% after investment fees and tax, administration fees $59.00 and 0.11% of the balance, insurance premiums $599.00 a year, wages growing 3.7% a year. Years projected, from age 30 to 67 37 Employer contributions in 2026-27 $9,600.00 Concessional contributions in 2026-27, within the $32,500 cap $9,600.00 Contributions paid in, less the 15% contributions tax $625,327.13 Investment earnings, after investment fees and tax $1,458,202.27 Administration fees and insurance premiums, less the fund’s tax deduction $65,209.71 Balance at 67 in future dollars $2,068,319.69 Balance at 67 at its present value, discounted at 3.7% a year to today’s dollars $539,266.80 A model on the assumptions shown, not a prediction. It is not intended to be relied on for a decision about a financial product: consider getting advice from an Australian financial services licensee before making any financial decision.
 
 ## Projected balance chart
+
+The interactive chart needs JavaScript. Use the calculator results for the figures.
 
 Projected superannuation balance by age in future dollars and today’s dollars.
 
@@ -154,9 +157,9 @@ A 30-year-old has $50,000.00 in super and earns $80,000.00 with employer contrib
 
 ## Boundary cases
 
-Last verified 2026-11-19 Sources & method
+Sources & method
 
-Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Super projection calculator
 
@@ -188,6 +191,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 - Concessional catch-up calculator: https://duguid.com.au/tools/individual-tax/concessional-catch-up/
@@ -263,9 +267,9 @@ For 2023-24, a resident has $35,000 of assessable income, no reportable fringe b
 
 ## Boundary cases
 
-Last verified 2026-11-22 Sources & method
+Sources & method
 
-Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Super co-contribution, LISTO and spouse offset calculator
 
@@ -299,6 +303,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Concessional catch-up calculator: https://duguid.com.au/tools/individual-tax/concessional-catch-up/
 - Super projection calculator: https://duguid.com.au/tools/individual-tax/super-projection/
@@ -383,9 +388,9 @@ A retirement phase income stream of $1,600,000.00 started on 2 August 2017, a co
 
 ## Boundary cases
 
-Last verified 2026-11-22 Sources & method
+Sources & method
 
-Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Transfer balance calculator
 
@@ -403,12 +408,20 @@ Releasing a $50,000 excess for 2020-21, determined 30 November 2021 | 2020-21 re
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- Defined benefit income cap calculator
+- Pension minimum calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
+- Defined benefit income cap calculator: https://duguid.com.au/tools/individual-tax/defined-benefit-income-cap/
+- Pension minimum calculator: https://duguid.com.au/tools/individual-tax/pension-minimum/
 
 ---
 
@@ -456,9 +469,9 @@ For 2026-27, a super income stream whose account balance at the start of the yea
 
 ## Boundary cases
 
-Last verified 2026-11-24 Sources & method
+Sources & method
 
-Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Pension minimum calculator
 
@@ -474,12 +487,20 @@ At 95 or more, 14% | 2026-27, balance $500,000.00, age 95, 365 days | Before rou
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- Transfer balance calculator
+- Super projection calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
+- Transfer balance calculator: https://duguid.com.au/tools/individual-tax/transfer-balance/
+- Super projection calculator: https://duguid.com.au/tools/individual-tax/super-projection/
 
 ---
 
@@ -537,9 +558,9 @@ An Australian resident for the whole of 2025-26 with $15,000 of taxable income w
 
 ## Boundary cases
 
-Last verified 2026-11-26 Sources & method
+Sources & method
 
-Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Do I need to lodge a tax return?
 
@@ -555,13 +576,21 @@ Under 18 with $416.01 of income not from work: required by paragraph 6(2)(i) | 2
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- Income tax calculator
+- Income tests calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - 183-day residency day count: https://duguid.com.au/tools/individual-tax/residency-days/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
+- Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
+- Income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/
 
 ---
 
@@ -615,9 +644,9 @@ In 2025-26, someone in Australia from 1 July 2025 to 30 September 2025 and from 
 
 ## Boundary cases
 
-Last verified 2026-11-26 Sources & method
+Sources & method
 
-Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: 183-day residency day count
 
@@ -632,13 +661,21 @@ A stay from 1 January 2024 to 31 July 2024 counted in 2024-25: only 1 to 31 July
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- Do I need to lodge a tax return?
+- Income tax calculator
+
 Planning estimate. Confirm residency and the dates you count separately.
 
 ## Links
 
 - TR 2023/1: https://www.ato.gov.au/law/view/document?docid=TXR/TR20231/NAT/ATO/00001
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
+- Do I need to lodge a tax return?: https://duguid.com.au/tools/individual-tax/lodgment-required/
+- Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 
 ---
 
@@ -688,9 +725,9 @@ In 2025-26, $140,000 of defined benefit income from tax-free and taxed elements 
 
 ## Boundary cases
 
-Last verified 2026-11-27 Sources & method
+Sources & method
 
-Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Defined benefit income cap calculator
 
@@ -704,12 +741,20 @@ Other defined benefit income above the cap reduces it to nil | 2025-26, tax free
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- Transfer balance calculator
+- Income tax calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
+- Transfer balance calculator: https://duguid.com.au/tools/individual-tax/transfer-balance/
+- Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 
 ---
 
@@ -769,9 +814,9 @@ In 2025-26, a foreign pension of $20,000.00 for the whole year has a deductible 
 
 ## Boundary cases
 
-Last verified 2026-11-27 Sources & method
+Sources & method
 
-Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Foreign pension deductible amount
 
@@ -787,12 +832,20 @@ Dutch SVB pension with no deductible amount worked out: 25% | 2025-26, dutch svb
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- 183-day residency day count
+- Income tax calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
+- 183-day residency day count: https://duguid.com.au/tools/individual-tax/residency-days/
+- Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 
 ---
 
@@ -846,9 +899,9 @@ In 2025-26, a scholarship paid to a full-time student, with no condition that th
 
 ## Boundary cases
 
-Last verified 2026-11-27 Sources & method
+Sources & method
 
-Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Scholarship exemption check
 
@@ -861,12 +914,20 @@ Not provided principally for education: not exempt (s 51-35(e)) | 2025-26, bursa
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- Do I need to lodge a tax return?
+- Income tax calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
+- Do I need to lodge a tax return?: https://duguid.com.au/tools/individual-tax/lodgment-required/
+- Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 
 ---
 
@@ -914,9 +975,9 @@ At the end of 2006-07, a super interest of $500,000.00 with eligible service fro
 
 ## Boundary cases
 
-Last verified 2026-11-27 Sources & method
+Sources & method
 
-Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Super crystallisation calculator
 
@@ -929,82 +990,17 @@ A CGT exempt component comes off the base and adds to the segment | service from
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+## Related
 
-## Links
-
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
-
----
-
-# HELP debt indexation calculator, 1 June 2020 to 2026
-
-Source: https://duguid.com.au/tools/individual-tax/help-indexation/
-
-> Work out your HELP debt after indexation on 1 June from 2020 to 2026, with the 20% cut of 2025, and see what paying before 1 June saves.
-
-# HELP indexation calculator
-
-Your HELP debt after indexation on 1 June, 2020 to 2026.
-
-Published 27 November 2026. Last checked 27 November 2026.
-
-JavaScript runs the calculator; formulas and sources follow below.
-
-Your HELP debt for one indexation day
-
-Indexed on 1 June 2026 2025 2024 2023 2022 2021 2020
-
-Accumulated HELP debt on the 1 June a year earlier
-
-Take the balance from your ATO account as it stood on the earlier 1 June, or enter 0 for none. For 1 June 2025, enter it before the 20% reduction: the calculator applies it.
-
-Debts and repayments
-
-Debt incurred from 1 January to 30 June a year before Day it was incurred (the census date) Debt incurred from 1 July to 31 December Day it was incurred Voluntary repayment from the earlier 1 June to 31 May Day it was made Compulsory repayments assessed in that period A voluntary repayment you are thinking of making
-
-Leave a row blank to skip it. A debt’s day is the census date of its unit. With a repayment you are thinking of making, the result compares paying it before 1 June with paying it on or after.
-
-Calculate
-
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; debt on 1 June 2025 $30,000.00. Accumulated HELP debt on 1 June 2025 $30,000.00 Plus debts incurred 1 January to 30 June 2025 $0.00 Less voluntary and compulsory repayments $0.00 Amount indexed $30,000.00 Indexation at 2.8% $840.00 Plus debts incurred 1 July to 31 December 2025 $0.00 Accumulated HELP debt on 1 June 2026 $30,840.00 Cents are dropped from the debt on 1 June 2026.
-
-## How the HELP indexation calculator works
-
-Each 1 June your HELP debt is indexed. The calculator follows the method statement in s 140-5 of the Higher Education Support Act 2003. It takes your accumulated HELP debt from the 1 June a year earlier, adds debts incurred from 1 January to 30 June before that day (each course’s total cut to whole dollars), and subtracts voluntary repayments made from that earlier 1 June to 31 May and compulsory repayments assessed in the same period. It multiplies the result by the indexation factor for the year, then adds debts incurred from 1 July to 31 December, which are not indexed until the next year. Cents are dropped.
-
-From 2023 the factor is the lower of the CPI and WPI factors, which reset the 2023 and 2024 rates to 3.2% and 4%. For 1 June 2025, s 140-26 cuts the amount by 20% before indexation, and s 137-19A cuts a debt incurred from 1 January to 1 June 2025 by 20% too. A voluntary repayment made before 1 June is taken off before indexation; one made on or after 1 June comes off the already indexed debt.
-
-## What the HELP indexation calculator does not cover
-
-The calculator does not take a location-preferred HELP debtor’s reduced factor or debt, or VET Student Loan, SFSS or other loans indexed under other Acts. The form takes one debt in each half-year and one repayment; the WebMCP tool takes up to 100 of each, grouped by course, with amended assessments. It does not estimate your balance or work out a compulsory repayment: take both from your ATO account. It does not apply the 20% reduction to any year but 2025. Confirm your balance with the ATO or a registered tax agent.
-
-## Worked example
-
-A HELP debt of $30,000 at the previous indexation, with no new debts, voluntary repayments or compulsory repayments since, is indexed by $840 in 2025-26, to an accumulated debt of $30,840. The calculator above opens on this case.
-
-## Boundary cases
-
-Last verified 2026-11-27 Sources & method
-
-Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
-
-Boundary cases: HELP indexation calculator
-
-Case | Inputs | Result
-$30,000 on 1 June 2025 indexed by 2.8% on 1 June 2026 (the form’s example) | 2025-26, debt $30,000.00 | Indexation $840.00, debt on 1 June $30,840.00
-1 June 2025: 20% off the $30,000 before 3.2% indexation, and 20% off a debt of August 2024 (HESA s 140-26) | 2024-25, debt $30,000.00, current debt $1,000.00 on 2024-08-31 | Indexation $768.00, debt on 1 June $25,568.00
-A debt incurred on 1 June 2025 is 20% less (s 137-19A); one of 2 June 2025 is not | 2025-26, debt $0.00, earlier debt $1,000.00 on 2025-06-01, earlier debt $1,000.00 on 2025-06-02 | Indexation $50.40, debt on 1 June $1,850.00
-$2,000 repaid before 1 June 2026 avoids $56 of indexation on a $10,000 debt | 2025-26, debt $10,000.00, proposed $2,000.00 | Indexation $280.00, debt on 1 June $10,280.00; paid before 1 June $8,224.00, after $8,280.00
-A repayment made on 31 May 2026 comes off before indexation; cents are dropped (s 140-30) | 2025-26, debt $5,000.99, repaid $1,000.00 on 2026-05-31 | Indexation $112.03, debt on 1 June $4,113.00
-2023 used the lower of CPI and WPI: 3.2%, not the 7.1% first published | 2022-23, debt $20,000.00 | Indexation $640.00, debt on 1 June $20,640.00
-
-One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+- Super lump sum tax calculator
+- Transfer balance calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
+- Super lump sum tax calculator: https://duguid.com.au/tools/business-calculators/super-benefit-tax/
+- Transfer balance calculator: https://duguid.com.au/tools/individual-tax/transfer-balance/

@@ -392,7 +392,7 @@ pub fn render(root: &Path) -> Result<String> {
         let module = field(row, "module")?.unwrap_or("None");
         let source = format!("https://github.com/ryanduguid/Ozzit/blob/{tag}/src/{module}.txt");
         parts.push(format!(
-            "  <p><a href=\"#fn-{anchor}\">Link to this example</a> · <a href=\"{}\">Released formula source<span class=\"visually-hidden\">, {}</span></a></p>",
+            "  <p><a href=\"#fn-{anchor}\">Link to this example<span class=\"visually-hidden\">, {1}</span></a> · <a href=\"{0}\">Released formula source<span class=\"visually-hidden\">, {1}</span></a></p>",
             escape(&source, true),
             escape(&title, true)
         ));

@@ -276,6 +276,25 @@ fn an_excluded_directory_inside_the_checkout_is_skipped() {
 }
 
 #[test]
+fn build_copies_are_skipped_but_published_target_directories_are_checked_once() {
+    let dir = tempfile::tempdir().unwrap();
+    let body = "npm install some-dependency\n";
+    assert!(
+        findings_in(
+            dir.path(),
+            body,
+            "scripts/target/tmp/site-checked/old/llms.txt"
+        )
+        .is_empty()
+    );
+    one(
+        &findings_in(dir.path(), body, "tools/target/index.txt"),
+        "some-dependency",
+    );
+    one(&findings_named(body, "llms.txt"), "some-dependency");
+}
+
+#[test]
 fn hidden_text_is_refused() {
     one(
         &findings(&format!(

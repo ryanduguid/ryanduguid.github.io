@@ -1,6 +1,6 @@
 <section class="business-calculator" id="ftb-part-b">
-<form method="dialog" class="calculator-split" data-calculator="ftb-part-b">
-<fieldset disabled><legend>Family details</legend><div class="form-grid">
+<form method="dialog" class="calculator-split" data-calculator="ftb-part-b" autocomplete="off">
+<fieldset disabled aria-describedby="ftb-part-b-input-help"><legend>Family details</legend><div class="form-grid">
 <label class="field" for="ftb-part-b-age">Youngest FTB child’s age on the last day of the income year (years)<input enterkeyhint="next" id="ftb-part-b-age" aria-describedby="ftb-part-b-age-note" name="age" type="number" inputmode="numeric" min="0" max="18" step="1" value="4" required /></label>
 <div class="field"><label for="ftb-part-b-year">Income year</label><select name="year" id="ftb-part-b-year"><option value="2026-27" selected>2026-27</option><option value="2025-26">2025-26</option></select></div>
 <div class="field"><label for="ftb-part-b-relationship">Single or a couple</label><select name="relationship" id="ftb-part-b-relationship"><option value="single" selected>Single</option><option value="couple">Couple</option></select></div>
@@ -20,7 +20,7 @@
 <div class="field"><label for="ftb-part-b-senior-secondary">If youngest child is 16 to 18: senior secondary school child (age 18 only if the child turned 18 between 1 January and 30 June and is in full-time secondary study, s 22B(1)(a)(i))</label><select name="senior-secondary" id="ftb-part-b-senior-secondary"><option value="yes" selected>Yes</option><option value="no">No</option></select></div>
 </div></fieldset>
 <button type="submit" class="button">Calculate</button></fieldset>
-<p class="field-note">Annual figures in AUD. Partner income applies when relationship is couple.</p>
+<p class="field-note" id="ftb-part-b-input-help">Annual figures in AUD. Partner income applies when relationship is couple.</p>
 {% include calculator-example.html inputs="2026-27; youngest FTB child age 4; single, adjusted taxable income $80,000.00; no income support, not grandparent" rows="Annual FTB Part B rate|$5,701.30;Maximum rate (with supplement)|$5,701.30;Standard rate|$5,223.15;FTB Part B supplement|$478.15;Energy supplement|$0.00" principal="0" note="Services Australia reconciles family tax benefit after the year on lodged incomes; the FTB Part B supplement is paid only after reconciliation" %}
 <div class="table-scroll" role="region" aria-label="FTB Part B rates and thresholds" tabindex="0" hidden><table data-results="working"><caption>FTB Part B rates and thresholds</caption><thead><tr><th scope="col">Component</th><th scope="col">Amount</th><th scope="col">Provision</th></tr></thead><tbody></tbody></table></div>
 {% capture sources %}

@@ -1,6 +1,8 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
+import { registrar } from './webmcp-register.mjs';
+
 // The depreciation rates page's calculator: reads the form, draws the result and the yearly
 // schedule, and offers the schedule as a link, a citation, a CSV and a printout. The
 // arithmetic is in depreciation-rates.mjs and the text in depreciation-working.mjs, which
@@ -169,7 +171,7 @@ function actions({ runs, use, cost, life }) {
     cost: inputs.cost.value, life: inputs.life.value, start: inputs.start.value, year: String(yearEnd),
     method: methodSelect.value, use: inputs.use.value,
   });
-  const link = `${location.origin}${location.pathname}?${query}#deduction`;
+  const link = `${location.origin}${location.pathname}#deduction&${query}`;
   const line = citation({ entry: chosenRow(), source, life, cost, start: inputs.start.value, use, runs, link });
   const status = el('p', { class: 'field-note', role: 'status' });
   const csv = el('button', { type: 'button', class: 'button button--secondary' }, 'Download the schedule as CSV');
@@ -179,7 +181,7 @@ function actions({ runs, use, cost, life }) {
   return el('div', { class: 'schedule-actions' },
     el('p', { class: 'citation-line', id: 'deduction-citation' }, line),
     el('p', {}, el('a', { href: link }, 'Link to this calculation'),
-      '. The link holds the inputs you entered, and this site’s host receives them when the link is opened.'),
+      '. Anyone with this link can read the inputs. Share it only if you are comfortable sharing those figures.'),
     el('div', { class: 'action-row' },
       copyButton('Copy the citation', line, status, {
         done: 'Citation copied.', failed: 'Copying is not available here. Select the citation above and copy it.',
@@ -286,7 +288,22 @@ form.querySelector('fieldset')?.removeAttribute('disabled');
 // link without a cost or a start date, such as one carrying a life alone, fills what it holds
 // and waits for the rest.
 try {
-  const linked = readCalculation(new URLSearchParams(location.search));
+  const address = new URL(location.href);
+  const prefix = '#deduction&';
+  const fragment = address.hash.startsWith(prefix);
+  const params = new URLSearchParams(fragment ? address.hash.slice(prefix.length) : address.search);
+  // Old saved links sent the figures in the first request. Keep them out of reloads and copies.
+  if (address.searchParams.has('cost') || address.searchParams.has('start')) {
+    const legacy = new URLSearchParams();
+    for (const name of [...Object.keys(inputs), 'method']) {
+      const value = address.searchParams.get(name);
+      if (value !== null) legacy.set(name, value);
+      address.searchParams.delete(name);
+    }
+    if (!fragment) address.hash = prefix + legacy;
+    history.replaceState(null, '', address);
+  }
+  const linked = readCalculation(params);
   if (linked) {
     for (const [name, input] of Object.entries(inputs)) {
       const value = linked[/** @type {keyof typeof inputs} */ (name)];
@@ -295,17 +312,17 @@ try {
     if (linked.method) methodSelect.value = linked.method;
     if ('cost' in linked && 'start' in linked) drawSchedule();
     else output.textContent = 'The link filled in the inputs it holds. Enter the rest and work out the deduction.';
+    if (address.hash.startsWith(prefix)) form.scrollIntoView();
   }
 } catch (error) {
   output.textContent = `${error instanceof Error ? error.message : 'The link could not be read.'} Enter the inputs and work out the deduction.`;
 }
 
 // WebMCP: offer this calculator to the browser's agent, as the business calculators do.
-// The draft spec puts modelContext on document; early Chrome builds used navigator.
 // Other browsers skip the import, and a failure leaves the page untouched.
-const modelContext = document.modelContext ?? navigator.modelContext;
-if (modelContext?.registerTool) {
-  import('./webmcp-tools.mjs').then(async ({ depreciationTools }) => {
-    await modelContext.registerTool(depreciationTools({ parseCents, parseLife, parseUse, rates, schedule }).declineInValue);
+const register = registrar(window);
+if (register) {
+  import('./webmcp-core.mjs').then(async ({ depreciationTools }) => {
+    await register(depreciationTools({ parseCents, parseLife, parseUse, rates, schedule }).declineInValue);
   }).catch((error) => console.warn('WebMCP tool registration failed:', error));
 }

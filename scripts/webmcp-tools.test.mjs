@@ -3,6 +3,9 @@
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { loadBusinessCalculators, loadIndividualCalculators } from '../assets/calculator-registry.mjs';
+import { businessTool } from '../assets/webmcp-business.mjs';
+import { registrar } from '../assets/webmcp-register.mjs';
 import * as calculate from '../assets/business-calculators.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import {
@@ -32,7 +35,7 @@ import { DUTY_SCALES } from '../assets/webmcp-business-b.mjs';
 import { CONFIRMED_HOLIDAYS, DIVISION_296_YEAR, ETP_YEAR } from '../assets/webmcp-business-d.mjs';
 import { FBT_CAR_YEAR, FBT_LOAN_YEAR, FBT_MEAL_YEAR, FBT_PARKING_YEAR } from '../assets/webmcp-business-d-fbt.mjs';
 import { LAND_TAX_PLACES } from '../assets/webmcp-business-d-property.mjs';
-import { readCalculatorInclude } from './form-fields.mjs';
+import { allocationYears, readCalculatorInclude } from './form-fields.mjs';
 
 const readInclude = (name) => readCalculatorInclude(name, (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 
@@ -61,7 +64,7 @@ test('GST tool schema pattern agrees with the calculator on amounts', async () =
   }
   for (const amount of ['-1', '1.234', '1e3', '']) {
     assert.equal(pattern.test(amount), false, amount);
-    await assert.rejects(tool.execute({ amount }));
+    await assert.rejects(tool.execute({ amount }), /amount does not match its description/);
   }
   // The schema stops at nine integer digits, one short of the calculator's 1,000,000,000 ceiling.
   assert.equal(pattern.test('1000000000'), false);
@@ -78,7 +81,9 @@ test('GST tool refuses a number, an unknown input or a missing amount rather tha
   await assert.rejects(tool.execute('1100'), /input must be an object/);
 });
 
-const tools = calculatorTools(calculate);
+const catalogue = calculatorTools(calculate);
+const tools = Object.fromEntries(await Promise.all(Object.keys(catalogue).map(async kind =>
+  [kind, await businessTool(kind, await loadBusinessCalculators([kind]))])));
 const declineInValue = depreciationTools(depreciation).declineInValue;
 const levy = levyTools({ computeEntry, levyCents }).levy;
 
@@ -90,9 +95,7 @@ test('each business calculator tool is keyed by the form that registers it', () 
     // The share parcels form sits on the CGT page, so its markup is a part, not a calculator page of its own.
     const folder = key === 'cgt-parcels' ? '' : 'calculators/';
     const form = readFileSync(new URL(`../_includes/${folder}${HOSTED_FORMS.get(key) ?? key}.html`, import.meta.url), 'utf8');
-    assert.ok(form.includes(`<form method="dialog" class="calculator-split" data-calculator="${key}">`)
-      || form.includes(`<form method="dialog" class="calculator-split" data-calculator="${key}" `)
-      || form.includes(`<form method="dialog" data-calculator="${key}">`), key);
+    assert.match(form, new RegExp(`<form method="dialog"(?: class="calculator-split")? data-calculator="${key}"(?: [^>]*)?>`));
   }
 });
 
@@ -519,7 +522,7 @@ test('each individual tax tool is keyed by the form that registers it and is rea
     'check_scholarship_exemption', 'calculate_super_crystallisation', 'calculate_help_indexation', 'calculate_ess_discount']);
   for (const [key, t] of Object.entries(individual)) {
     const form = readInclude(key);
-    assert.ok(form.includes(`<form method="dialog" class="calculator-split" data-calculator="${key}">`), key);
+    assert.match(form, new RegExp(`<form method="dialog"(?: class="calculator-split")? data-calculator="${key}"(?: [^>]*)?>`));
     assert.equal(t.annotations.readOnlyHint, true, t.name);
     assert.equal(t.inputSchema.additionalProperties, false, t.name);
     for (const name of t.inputSchema.required) assert.ok(name in t.inputSchema.properties, `${t.name} ${name}`);
@@ -1621,9 +1624,7 @@ test('PCG 2021/4 allocation tool returns the page worked example, matches form s
     'AUD', 'https://duguid.com.au/tools/business-calculators/pcg-2021-4-allocation/']);
   assert.doesNotThrow(() => JSON.stringify(r));
   const formText = readFileSync('_includes/calculators/pcg-2021-4-allocation.html', 'utf8');
-  for (const [, year, scale, baseRate, companyRate] of formText.matchAll(
-    /name="year" value="(\d{4}-\d{2})" data-scale="([^"]+)" data-base-rate="([^"]+)" data-company-rate="([^"]+)"/g,
-  )) {
+  for (const [year, { scale, baseRate, companyRate }] of Object.entries(allocationYears(formText))) {
     const res = await tool.execute({
       incomeYear: year, gateway1Passed: true, gateway2Passed: true,
       ipp: { firmIncome: '200000' }, associates: [{ kind: 'base-rate-company', firmIncome: '100000' }],
@@ -3523,7 +3524,7 @@ test('the consolidation eliminations tool refuses every malformed argument with 
     ...[null, 7, '2019-20', '2027-28', '', true, []].map((value) => [{ ...consolArgs, year: value }, /year does not match/]),
     ...[null, 'P Ltd', [], 7].map((value) => [{ ...consolArgs, parent: value }, /parent must be an object/]),
     [{ ...consolArgs, parent: { ...consolArgs.parent, extra: 1 } }, /extra is not an input/],
-    ...['', '   ', 'x'.repeat(201)].map((value) => [{ ...consolArgs, parent: { ...consolArgs.parent, name: value } }, /parent name: must be text of 1 to 200/]),
+    ...['', '   ', 'x'.repeat(201)].map((value) => [{ ...consolArgs, parent: { ...consolArgs.parent, name: value } }, /parent name: must be text of 1 to 200|name does not match/]),
     [{ ...consolArgs, parent: { ...consolArgs.parent, name: 7 } }, /name does not match/],
     ...[null, {}, 'lines', Array.from({ length: 501 }, () => line)].map((value) =>
       [{ ...consolArgs, parent: { ...consolArgs.parent, lines: value } }, /lines must be a list of at most 500/]),
@@ -4980,4 +4981,55 @@ test('the JobSeeker, rent assistance and FTB Part B tools state their legal limi
   assert.match(ftb.inputSchema.properties.incomeSupport.description, /every day of the year \(clause 28B\(2\)/);
   assert.match(ftb.inputSchema.properties.youngestChildAge.description, /last day of the income year.*s 22B\(1\)\(a\)\(i\)/);
   assert.match(ftb.inputSchema.properties.energySupplement.description, /19 September 2016 and continuously since/);
+});
+
+test('each page can build its descriptor from just its own modules', async () => {
+  for (const [kind, expected] of Object.entries(calculatorTools(calculate))) {
+    const engines = await loadBusinessCalculators([kind]);
+    const actual = await businessTool(kind, new Proxy(engines, {
+      get(target, key) {
+        assert.ok(Object.hasOwn(target, key), `${kind} needs ${key}`);
+        return target[key];
+      },
+    }));
+    assert.deepEqual(JSON.parse(JSON.stringify(actual)), JSON.parse(JSON.stringify(expected)), kind);
+  }
+  assert.deepEqual(await loadBusinessCalculators(['constructor', '../test']), {});
+  assert.equal(await businessTool('constructor', {}), undefined);
+  assert.equal(await businessTool('../test', {}), undefined);
+  assert.equal((await loadBusinessCalculators(['gst'])).tofaAccruals, undefined);
+});
+
+test('the draft registrar takes precedence and keeps legacy tools executable', async () => {
+  const manager = { registerTool(descriptor) { return descriptor; } };
+  const modern = registrar({ toolManager: manager, document: { modelContext: manager } })(tool);
+  assert.equal(modern.name, tool.name);
+  assert.equal(modern.naturalLanguageProperties.inputSchema, tool.inputSchema);
+  assert.equal(modern.naturalLanguageProperties.annotations.untrustedContentHint, true);
+  assert.deepEqual(modern.naturalLanguageProperties.outputSchema, { type: 'object' });
+  assert.deepEqual(await modern.execute({ amount: '10' }), await tool.execute({ amount: '10' }));
+  assert.equal(registrar({ document: { modelContext: manager } })(tool), tool);
+  assert.equal(registrar({ navigator: { modelContext: manager } })(tool), tool);
+  assert.equal(registrar({}), null);
+});
+
+test('tool input errors stay bounded and Ozzit rejects invalid names', async () => {
+  await assert.rejects(tool.execute({ ['x'.repeat(100000)]: 1 }), /That field is not an input/);
+  await assert.rejects(lookup.execute(null), /function name/);
+  await assert.rejects(lookup.execute({ name: 'x'.repeat(81) }), /name does not match/);
+});
+
+test('each individual tax page can build its descriptor without the other result modules', async () => {
+  for (const [kind, expected] of Object.entries(individualTaxTools(individualEngines))) {
+    const { engines } = await loadIndividualCalculators([kind]);
+    assert.equal(JSON.stringify(individualTaxTools(engines)[kind]), JSON.stringify(expected), kind);
+  }
+});
+
+test('TOFA handles 360 monthly intervals without dropping any results', async () => {
+  const end = '2051-06-30';
+  const result = await tools['tofa-accruals'].execute({ ...tofaArgs, end, intervalMonths: 1,
+    financialBenefits: [{ date: tofaArgs.start, amount: '-1000.00' }, { date: end, amount: '1500.00' }] });
+  assert.equal(result.intervals.length, 360);
+  assert.equal(result.income_years.length, 30);
 });

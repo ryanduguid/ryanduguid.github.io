@@ -35,6 +35,23 @@ fn main() -> ExitCode {
     };
     let rest = &args[1..];
     let command = command.replace('-', "_");
+    if matches!(rest, [flag] if matches!(flag.as_str(), "-h" | "--help")) {
+        let usage = match command.as_str() {
+            "pin_rates_dataset" => Some(site_tools::pin_rates::USAGE),
+            "extract_xero_badge" => Some("Usage: site-tools extract_xero_badge [source.pdf]\n"),
+            "favicon_render" => Some("Usage: site-tools favicon_render\n"),
+            "render_about_portrait" => {
+                Some("Usage: site-tools render_about_portrait <cutout.png>\n")
+            }
+            "minify_site" => Some("Usage: site-tools minify_site [directory]\n"),
+            "build_site" => Some("Usage: site-tools build_site\n"),
+            _ => None,
+        };
+        if let Some(usage) = usage {
+            let _ = site_tools::print_text(usage, false);
+            return ExitCode::SUCCESS;
+        }
+    }
     // An installed binary older than the checkout would write with outdated rules.
     // The publication gate needs no checkout. The merge driver is left alone because a
     // refusal would only make Git fall back to its own text merge (CONTRIBUTING.md).

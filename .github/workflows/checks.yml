@@ -20,7 +20,7 @@ concurrency:
 # the compiler that RUST_TOOLCHAIN installs.
 env:
   CARGO_TERM_COLOR: never
-  RUST_TOOLCHAIN: "1.100"
+  RUST_TOOLCHAIN: "1.100.1"
   # Stable Rust has no coverage(off), so both Rust coverage steps drop from their
   # LCOV report each source line marked "// LCOV_EXCL_LINE: <reason>": lines that
   # cannot run in a passing suite, need the network or need a full stderr. Run it
@@ -125,6 +125,16 @@ jobs:
         run: |
           cargo audit --deny warnings
           cargo audit --deny warnings --no-fetch --file fuzz/Cargo.lock
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        with:
+          ruby-version: "3.3"
+      - name: Audit the locked site gems
+        run: |
+          gemfile="$RUNNER_TEMP/bundler-audit-0.9.3.gem"
+          curl --proto '=https' -fsS --retry 3 -o "$gemfile" https://rubygems.org/gems/bundler-audit-0.9.3.gem
+          echo "81c8766c71e47d0d28a0f98c7eed028539f21a6ea3cd8f685eb6f42333c9b4e9  $gemfile" | sha256sum --check
+          gem install --no-document "$gemfile"
+          bundle-audit check --update
       - name: Rust format
         working-directory: scripts
         run: |
@@ -328,17 +338,24 @@ jobs:
       - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: "3.3"
-          bundler-cache: true
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.15"
-          allow-prereleases: true
+          bundler-cache: ${{ github.event_name != 'push' }}
+      - name: Install locked gems without restoring a build cache
+        if: github.event_name == 'push'
+        run: bundle install
+        env:
+          BUNDLE_FROZEN: "true"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
+      - name: Review security contact, signed canary and hosted connector expiry dates
+        if: github.event_name == 'schedule'
+        env:
+          CHECK_PUBLIC_EXPIRY: "1"
+        run: node --test --test-name-pattern="scheduled review of public expiry dates" scripts/canary.test.mjs
       - name: Install the pinned Rust toolchain
         run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        if: github.event_name != 'push'
         with:
           workspaces: scripts -> target
           shared-key: linux-debug
@@ -353,6 +370,11 @@ jobs:
           npm --prefix charts-src run typecheck
           npm --prefix charts-src run build
           git diff --exit-code assets/charts
+          untracked=$(git ls-files --others -- assets/charts)
+          if [ -n "$untracked" ]; then
+            printf 'Untracked chart output:\n%s\n' "$untracked" >&2
+            exit 1
+          fi
       - name: Site checks
         env:
           CI_EVENT: ${{ github.event_name }}
@@ -408,10 +430,6 @@ jobs:
         with:
           ruby-version: "3.3"
           bundler-cache: true
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.15"
-          allow-prereleases: true
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
@@ -453,7 +471,7 @@ jobs:
         run: |
           node_modules/.bin/c8 --reporter=lcovonly --reports-dir=coverage-js --include='assets/**/*.mjs' --include='scripts/build-rates-changelog.mjs' --include='scripts/rates-changelog-template.mjs' --exclude='assets/charts/bklit-charts.mjs' \
           node --test --test-reporter=dot \
-          scripts/levy.test.mjs scripts/business-calculators.test.mjs \
+          scripts/calculator-state.test.mjs scripts/levy.test.mjs scripts/business-calculators.test.mjs \
           scripts/first-home-grant.test.mjs scripts/individual-tax.test.mjs \
           scripts/field-errors.test.mjs scripts/webmcp-tools.test.mjs \
           scripts/rate-tables.test.mjs scripts/depreciation-rates.test.mjs \
@@ -496,6 +514,8 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    env:
+      CODECOV_CLI_VERSION: v11.3.2
     permissions:
       contents: read
       id-token: write # Authenticate the Codecov upload with OIDC; no stored token.
@@ -513,6 +533,7 @@ jobs:
       - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           use_oidc: true
+          version: ${{ env.CODECOV_CLI_VERSION }}
           files: coverage-rust.lcov
           flags: rust
           disable_search: true
@@ -520,6 +541,7 @@ jobs:
       - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           use_oidc: true
+          version: ${{ env.CODECOV_CLI_VERSION }}
           files: coverage-js.lcov
           flags: javascript
           disable_search: true
@@ -527,6 +549,7 @@ jobs:
       - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           use_oidc: true
+          version: ${{ env.CODECOV_CLI_VERSION }}
           files: coverage-charts.lcov
           flags: charts
           disable_search: true
@@ -534,6 +557,7 @@ jobs:
       - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           use_oidc: true
+          version: ${{ env.CODECOV_CLI_VERSION }}
           files: coverage-service.lcov
           flags: coal-lsl-service
           disable_search: true
@@ -547,6 +571,7 @@ jobs:
       - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           use_oidc: true
+          version: ${{ env.CODECOV_CLI_VERSION }}
           files: coverage-rust-windows.lcov
           flags: windows
           disable_search: true
@@ -657,6 +682,44 @@ jobs:
       - name: Audit charts dependencies
         if: ${{ !cancelled() && matrix.shard == 1 }}
         run: npm --prefix charts-src audit --audit-level=high
+
+  # Scheduled smoke tests reuse the same minified site as the Chromium gate.
+  cross-browser:
+    if: github.event_name == 'schedule'
+    needs: tools
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [webkit, firefox]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: site-tools-Linux
+          path: ${{ runner.temp }}/site-tools
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: served-site
+          path: ${{ runner.temp }}/served-site-archive
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - run: npm ci --ignore-scripts
+      - name: Exercise navigation, touch and calculator privacy
+        env:
+          BROWSER: ${{ matrix.browser }}
+          SITE_TOOLS: ${{ runner.temp }}/site-tools/site-tools
+          SITE_SERVE_DIR: ${{ runner.temp }}/served-site
+        run: |
+          chmod +x "$SITE_TOOLS"
+          mkdir "$SITE_SERVE_DIR"
+          tar -xf "$RUNNER_TEMP/served-site-archive/served-site.tar" -C "$SITE_SERVE_DIR"
+          ./node_modules/.bin/playwright install --with-deps "$BROWSER"
+          npm run "test:browser:$BROWSER" -- mobile-discovery.spec.mjs calculator.spec.mjs --grep 'task shortcuts|calculator privacy'
 
   lighthouse:
     needs: tools
@@ -825,7 +888,7 @@ jobs:
             "https://github.com/ryanduguid/release-policy/releases/download/v${POLICY_VERSION}/release-policy-${POLICY_VERSION}-x86_64-unknown-linux-musl.tar.gz"
           printf '%s  %s\n' "$POLICY_SHA256" "$archive" | sha256sum --check
           tar -xzf "$archive" -C "$RUNNER_TEMP" release-policy
-          "$RUNNER_TEMP/release-policy" check-gates .github/workflows/checks.yml checks-gates --exempt deploy --exempt fuzzing --exempt publication --exempt codecov
+          "$RUNNER_TEMP/release-policy" check-gates .github/workflows/checks.yml checks-gates --exempt deploy --exempt fuzzing --exempt publication --exempt codecov --exempt cross-browser
 
   publication:
     # Its own job so that only main pushes, never pull request code, get the
@@ -888,7 +951,19 @@ jobs:
           tar --extract --file "$RUNNER_TEMP/pages-artifact/artifact.tar" --directory "$RUNNER_TEMP/validated-site"
           python3 -c 'import json,os,pathlib; assert json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"validated-site/.well-known/deployment.json").read_text())["sha"] == os.environ["GITHUB_SHA"]'
           chmod +x "$RUNNER_TEMP/site-tools/site-tools"
-          "$RUNNER_TEMP/site-tools/site-tools" check_production --source-root "$RUNNER_TEMP/validated-site" --source-only
+          "$RUNNER_TEMP/site-tools/site-tools" check_production --source-root "$RUNNER_TEMP/validated-site" --source-only --check-embed
+      - name: Snapshot public sitemaps for IndexNow
+        id: indexnow
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'echo "::warning::IndexNow skipped because the previous sitemaps were unavailable"' ERR
+          for path in sitemap.xml tools/depreciation-rates/sitemap.xml; do
+            curl --fail --silent --show-error --max-time 10 --max-filesize 8388608 \
+              --create-dirs -o "$RUNNER_TEMP/previous/$path" \
+              "https://duguid.com.au/$path?before=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          done
       - name: Revalidate main and external results after environment admission
         env:
           GH_TOKEN: ${{ github.token }}
@@ -911,42 +986,61 @@ jobs:
             "${site%/}/.well-known/deployment.json?revision=$GITHUB_SHA" \
             -o "$RUNNER_TEMP/deployment.json"
           python3 -c 'import json,os,pathlib; assert json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"deployment.json").read_text())["sha"] == os.environ["GITHUB_SHA"]'
-          "$RUNNER_TEMP/site-tools/site-tools" check_production --source-root "$RUNNER_TEMP/validated-site"
-      - name: Notify IndexNow of recently updated URLs
+          "$RUNNER_TEMP/site-tools/site-tools" check_production --source-root "$RUNNER_TEMP/validated-site" --check-embed
+      - name: Notify IndexNow of changed URLs
+        if: steps.indexnow.outcome == 'success'
         continue-on-error: true
         shell: bash
         run: |
           set -euo pipefail
-          python3 - <<'PY' > "$RUNNER_TEMP/indexnow.json"
-          import datetime, json, os, pathlib, xml.etree.ElementTree as ET
+          trap 'echo "::warning::Could not prepare the IndexNow submission"' ERR
+          python3 - <<'PY'
+          import json, os, pathlib, xml.etree.ElementTree as ET
 
-          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "validated-site"
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          root = temp / "validated-site"
           key = (root / "d8fee9bfe727ec519b462f3401e7a0ae.txt").read_text(encoding="utf-8").strip()
-          cutoff = (datetime.date.today() - datetime.timedelta(days=7)).isoformat()
           ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-          by_url = {}
-          for rel in ("sitemap.xml", "tools/depreciation-rates/sitemap.xml"):
-              path = root / rel
-              if not path.is_file():
-                  continue
-              tree = ET.parse(path)
-              for node in tree.findall("sm:url", ns):
-                  loc = node.findtext("sm:loc", default="", namespaces=ns).strip()
-                  lastmod = node.findtext("sm:lastmod", default="", namespaces=ns).strip()
-                  if loc.startswith("https://duguid.com.au/") and lastmod >= cutoff:
-                      if lastmod > by_url.get(loc, ""):
-                          by_url[loc] = lastmod
-          urls = [loc for loc, _ in sorted(by_url.items(), key=lambda item: (item[1], item[0]), reverse=True)][:10000]
+
+          def dates(directory):
+              by_url = {}
+              for rel in ("sitemap.xml", "tools/depreciation-rates/sitemap.xml"):
+                  tree = ET.parse(directory / rel)
+                  nodes = tree.findall("sm:url", ns)
+                  if not nodes:
+                      raise ValueError(f"Empty or invalid sitemap: {rel}")
+                  for node in nodes:
+                      loc = node.findtext("sm:loc", default="", namespaces=ns).strip()
+                      lastmod = node.findtext("sm:lastmod", default="", namespaces=ns).strip()
+                      if loc.startswith("https://duguid.com.au/"):
+                          by_url[loc] = max(lastmod, by_url.get(loc, ""))
+              return by_url
+
+          previous = dates(temp / "previous")
+          current = dates(root)
+          urls = sorted(loc for loc in previous.keys() | current.keys()
+                        if previous.get(loc) != current.get(loc))
           if not urls:
-              urls = ["https://duguid.com.au/"]
-          print(json.dumps({
-              "host": "duguid.com.au",
-              "key": key,
-              "keyLocation": f"https://duguid.com.au/{key}.txt",
-              "urlList": urls,
-          }))
+              print("IndexNow: 0 URLs submitted")
+          for start in range(0, len(urls), 10000):
+              payload = {
+                  "host": "duguid.com.au",
+                  "key": key,
+                  "keyLocation": f"https://duguid.com.au/{key}.txt",
+                  "urlList": urls[start:start + 10000],
+              }
+              (temp / f"indexnow-{start}.json").write_text(json.dumps(payload), encoding="utf-8")
           PY
-          curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --max-time 30 \
-            -H "Content-Type: application/json; charset=utf-8" \
-            -X POST "https://api.indexnow.org/indexnow" \
-            --data @"$RUNNER_TEMP/indexnow.json"
+          shopt -s nullglob
+          for batch in "$RUNNER_TEMP"/indexnow-*.json; do
+            if status=$(curl --silent --show-error --max-time 30 --output /dev/null --write-out '%{http_code}' \
+              -H "Content-Type: application/json; charset=utf-8" \
+              --data-binary "@$batch" https://api.indexnow.org/indexnow); then
+              case "$status" in
+                200|202) echo "IndexNow returned HTTP $status" ;;
+                *) echo "::warning::IndexNow returned HTTP $status" ;;
+              esac
+            else
+              echo "::warning::IndexNow request failed (HTTP $status)"
+            fi
+          done

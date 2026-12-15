@@ -45,7 +45,7 @@ concurrency:
 env:
   BRANCH: automation/source-freshness
   RELEASE_BRANCH: automation/tool-releases
-  RUST_TOOLCHAIN: "1.100"
+  RUST_TOOLCHAIN: "1.100.1"
 
 jobs:
   # Keep the live checks running during editorial review, but do not regenerate
@@ -95,9 +95,7 @@ jobs:
           persist-credentials: false
       - name: Install the pinned Rust toolchain
         run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-        with:
-          workspaces: scripts -> target
+      # The stamp verifier and issue writer trust this binary. Build it cold.
       - name: Build site-tools
         run: cargo build --locked --bin site-tools
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -181,7 +179,7 @@ jobs:
               exit 0
             fi
           fi
-          number=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number,title \
+          number=$(gh issue list --state open --author 'github-actions[bot]' --search "\"$TITLE\" in:title" --json number,title \
             --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')
           if [ "$PAGES" = 0 ] && [ "$RECORD" = 0 ]; then
             if [ -n "$number" ]; then
@@ -241,7 +239,7 @@ jobs:
         with:
           persist-credentials: false
       # build_llms_full renders the site with Jekyll before it extracts the mirrors.
-      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: "3.3"
           bundler-cache: true
@@ -293,7 +291,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: "3.3"
           bundler-cache: true
@@ -426,7 +424,7 @@ jobs:
       - name: Check the site as delivered
         run: |
           chmod +x "$RUNNER_TEMP/site-tools/site-tools"
-          "$RUNNER_TEMP/site-tools/site-tools" check_production
+          "$RUNNER_TEMP/site-tools/site-tools" check_production --check-embed
 
   stamp:
     needs: pending
@@ -444,23 +442,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: "3.3"
           bundler-cache: true
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.15"
-          allow-prereleases: true
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
-          cache: npm
-      - name: Install locked-script runner
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: "0.13.5"
-          enable-cache: true
       - name: Install the pinned Rust toolchain
         working-directory: scripts
         run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
@@ -543,8 +531,63 @@ jobs:
           sha=$(jq -r '.head.sha' <<< "$pr")
           gh api --method PUT "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/update-branch" -f expected_head_sha="$sha"
 
+  # Replay only the proposed dates. Fetching live commits twice can race a
+  # release. Rebuild every mirror from the trusted checkout and require the
+  # entire patch to match before the App can write.
+  check-stamps:
+    needs: [release-tools, stamp]
+    if: needs.stamp.outputs.changed == 'true'
+    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        with:
+          ruby-version: "3.3"
+      - run: bundle install
+        env:
+          BUNDLE_FROZEN: "true"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: site-tools-release-check
+          path: ${{ runner.temp }}/site-tools
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: source-freshness-stamps
+          path: ${{ runner.temp }}/stamps
+      - name: Rebuild and compare the complete stamp patch
+        shell: bash
+        env:
+          PATCH_SHA256: ${{ needs.stamp.outputs.patch }}
+        run: |
+          patch="$RUNNER_TEMP/stamps/stamps.patch"
+          [[ "$PATCH_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          echo "$PATCH_SHA256  $patch" | sha256sum --check --strict
+          git apply --include=tools/index.html "$patch"
+          test -f tools/index.html && ! test -L tools/index.html || exit 1
+          git show HEAD:tools/index.html > "$RUNNER_TEMP/original.html"
+          ruby -rdate - "$RUNNER_TEMP/original.html" tools/index.html <<'RUBY'
+          stamp = %r{<span class="collection-entry__stamp">Last commit <time datetime="(\d{4}-\d{2}-\d{2})">\d{1,2} [A-Za-z]+ \d{4}</time></span>}
+          before, after = ARGV.map { |file| File.binread(file) }
+          dates = after.scan(stamp).flatten.map { |iso| Date.iso8601(iso) }
+          expected = before.gsub(stamp) do
+            date = dates.shift
+            abort 'Missing or earlier stamp' unless date && date >= Date.iso8601($1)
+            date.strftime('<span class="collection-entry__stamp">Last commit <time datetime="%F">%-d %B %Y</time></span>')
+          end
+          abort 'Expected only stamp advances' unless before != after && expected == after
+          RUBY
+          tools="$RUNNER_TEMP/site-tools/site-tools"
+          chmod +x "$tools"
+          "$tools" stamp_source_freshness
+          "$tools" build_llms_full --write
+          git diff --binary > "$RUNNER_TEMP/replayed.patch"
+          cmp "$patch" "$RUNNER_TEMP/replayed.patch"
+
   publish:
-    needs: stamp
+    needs: [stamp, check-stamps]
     if: needs.stamp.outputs.changed == 'true'
     timeout-minutes: 10
     runs-on: ubuntu-24.04

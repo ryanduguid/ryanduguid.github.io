@@ -5,8 +5,7 @@
 // bytes once at start-up and hashed; the hash of the exact served bytes is
 // what a response manifest cites. A reporting month is supported only when
 // a verified rate row and a supported method record both cover it and the
-// month is not after the rate row's source-check month. A row that has
-// been checked once does not vouch for months after the check.
+// rate row was verified on or after the last day of that reporting month.
 
 import { createHash } from 'node:crypto';
 import { LEVY_RATE_NUMERATOR, LEVY_RATE_DENOMINATOR } from '../../../assets/levy.mjs';
@@ -16,6 +15,13 @@ const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
 function monthOf(isoDate) {
   return isoDate.slice(0, 7);
+}
+
+function checkDate(value) {
+  if (typeof value !== 'string' || !/^[1-9]\d{3}-\d{2}-\d{2}$/.test(value)
+    || !Number.isFinite(Date.parse(value)) || new Date(value).toISOString().slice(0, 10) !== value) {
+    throw new Error('Invalid register date, expected YYYY-MM-DD');
+  }
 }
 
 // Code-unit order, the same as the default sort. On fixed-width YYYY-MM text
@@ -90,6 +96,11 @@ export function createRegister({ rateBytes, methodBytes, engineBytes }) {
   const rateRows = verifiedRows.filter((row) => rowMatchesEngine(row.value));
   const unimplementedRows = verifiedRows.filter((row) => !rowMatchesEngine(row.value));
   const methodRows = methods.records.filter((row) => row.service_supported === true);
+  for (const row of [...verifiedRows, ...methodRows]) {
+    checkDate(row.period_start);
+    if (row.period_end !== null) checkDate(row.period_end);
+  }
+  for (const row of verifiedRows) checkDate(row.verified_at);
 
   // A month is served only where the check covers the whole of it. A row read
   // on 5 November 2026 does not vouch for wages paid on 30 November, so
@@ -125,6 +136,7 @@ export function createRegister({ rateBytes, methodBytes, engineBytes }) {
     const months = [];
     for (let month = starts[0]; month <= ends[ends.length - 1]; month = nextMonth(month)) {
       if (isSupported(month)) months.push(month);
+      if (month === ends.at(-1)) break; // Do not advance past December 9999.
     }
     return months;
   }

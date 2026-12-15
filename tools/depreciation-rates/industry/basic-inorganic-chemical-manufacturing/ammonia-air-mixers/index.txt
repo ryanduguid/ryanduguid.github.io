@@ -1,14 +1,14 @@
-# Nitric acid manufacturing assets: Ammonia/air mixers, effective life: 20 years
+# Nitric acid: Ammonia/air mixers, effective life: 20 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/ammonia-air-mixers/
 
-> Ammonia/air mixers: effective life 20 years, prime cost 5.00%, diminishing value 10.00% if first held from 10 May 2006. Updated 1 July 2013 (Table A, 2025).
+> Ammonia/air mixers, ANZSIC 18130: life 20 years, prime cost 5.00%, diminishing value 10.00% if first held from 10 May 2006. Updated 1 July 2013.
 
 # Nitric acid manufacturing assets: Ammonia/air mixers
 
 ‘Nitric acid manufacturing assets: Ammonia/air mixers’, for an asset used in Basic inorganic chemical manufacturing, has an effective life of 20 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2013.
 
-Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 

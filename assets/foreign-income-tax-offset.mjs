@@ -120,8 +120,9 @@ const toDollars = (units) => Number(ratioCents(units, 1200n)) / 100;
  * exact working; `steps` holds the limit's working where the method gives one.
  * @param {Record<string, unknown>} input */
 export function foreignTaxOffset(input) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) refuse('input.not_object', 'input must be a JSON object');
   const unknown = Object.keys(input).find((key) => !REQUIRED.includes(key) && !OPTIONAL.includes(key));
-  if (unknown) refuse('input.field_unknown', `${unknown} is not an input of foreign-income-tax-offset`);
+  if (unknown !== undefined) refuse('input.field_unknown', `${unknown} is not an input of foreign-income-tax-offset`);
   const given = new Map(Object.entries(input));
   const missing = REQUIRED.find((key) => given.get(key) === undefined);
   if (missing) refuse('input.missing_field', `${missing} is required`);

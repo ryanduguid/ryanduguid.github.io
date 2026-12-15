@@ -44,9 +44,9 @@ In 2025-26, a self-managed super fund opens with $400,000 in Member A (an accoun
 
 ## Boundary cases
 
-Last verified 2026-12-01 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: SMSF member allocation calculator
 
@@ -58,9 +58,17 @@ TRIS member aged 64 on 1 July reaches 65 mid-year: refused | 2025-26; 1 account 
 
 One of the 108 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- SMSF tax calculator
+- Pension minimum calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
+- SMSF tax calculator: https://duguid.com.au/tools/business-calculators/smsf-tax/
+- Pension minimum calculator: https://duguid.com.au/tools/individual-tax/pension-minimum/

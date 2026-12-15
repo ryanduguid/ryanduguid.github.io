@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 //! scripts/check_production.mjs: check the public site as delivered, which the
 //! repository's own checks cannot see. They run against _site or the local preview,
 //! while Cloudflare sits in front of GitHub Pages and rewrites what visitors receive.
@@ -296,7 +298,7 @@ impl Delivered {
             .response
             .body_mut()
             .with_config()
-            .limit(u64::MAX)
+            .limit(crate::fetch::MAX_BODY_BYTES)
             .read_to_vec()
             .map_err(|e| node::fetch_failure(&e).0.to_owned())?; // LCOV_EXCL_LINE: needs the network: a live response body that fails mid-read
         let text = String::from_utf8_lossy(&bytes);

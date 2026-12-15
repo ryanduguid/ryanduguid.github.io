@@ -2,7 +2,7 @@
 
 Source: https://duguid.com.au/tools/business-calculators/debt-forgiveness/
 
-> Division 245 for one debtor: each debt’s gross and net forgiven amount, then the total applied to tax losses, capital losses, expenditure and cost bases, in order.
+> Calculate gross and net amounts forgiven under Division 245 and apply the total to tax losses, capital losses, expenditure and cost bases in order.
 
 # Commercial debt forgiveness calculator
 
@@ -76,9 +76,9 @@ A creditor accepts $60 in full settlement of a $100 commercial debt that section
 
 ## Boundary cases
 
-Last verified 2026-11-30 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Commercial debt forgiveness calculator
 
@@ -96,9 +96,17 @@ An amount forgone above the provisional net forgiven amount is refused | 2025-26
 
 One of the 108 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- Book-to-tax calculator
+- Deferred tax calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
+- Book-to-tax calculator: https://duguid.com.au/tools/business-calculators/book-to-tax/
+- Deferred tax calculator: https://duguid.com.au/tools/business-calculators/deferred-tax/

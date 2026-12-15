@@ -19,16 +19,22 @@ export interface CalculatorChartModel {
 const ORIGIN_MS = Date.UTC(2026, 6, 1);
 const DAY_MS = 86_400_000;
 
-function parseDateIso(iso: string, fallbackDays: number): Date {
-  const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if (m) {
-    return new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
-  }
-  return new Date(ORIGIN_MS + fallbackDays * DAY_MS);
+function validIso(iso: unknown): iso is string {
+  return typeof iso === "string" && /^\d{4}-\d{2}-\d{2}$/.test(iso)
+    && Number.isFinite(Date.parse(iso)) && new Date(iso).toISOString().startsWith(iso);
+}
+
+function validRows<T>(rows: T[] | undefined): rows is T[] {
+  return Array.isArray(rows) && rows.length > 0 && rows.length <= 5000 && !rows.includes(undefined as T);
+}
+
+function validTable(rows: string[][] | undefined): rows is string[][] {
+  return validRows(rows) && rows.every(row => Array.isArray(row) && !!row[0]
+    && row.every(cell => typeof cell === "string"));
 }
 
 function moneyCell(text: string | undefined): number {
-  return parseNumericCell(text ?? "0") ?? 0;
+  return parseNumericCell(text ?? "") ?? Number.NaN;
 }
 
 export interface CashExtraDetail {
@@ -64,7 +70,8 @@ export interface CalculatorEventDetail {
 
 function buildCashModel(extra: unknown): CalculatorChartModel | null {
   const data = extra as CashExtraDetail | undefined;
-  if (!data?.rows?.length) {
+  if (!validRows(data?.rows) || !Array.isArray(data.dates) || !Number.isFinite(data.buffer)
+      || !data.rows.every((row, i) => Number.isInteger(row?.week) && Number.isFinite(row.closing) && validIso(data.dates[i]?.end))) {
     return null;
   }
   return {
@@ -74,7 +81,7 @@ function buildCashModel(extra: unknown): CalculatorChartModel | null {
     referenceLine: data.buffer > 0 ? { value: data.buffer } : undefined,
     series: [{ key: "closing", label: "Closing cash", color: "var(--chart-line-primary)" }],
     points: data.rows.map((row, idx) => ({
-      date: parseDateIso(data.dates[idx]?.end ?? "", idx * 7),
+      date: new Date(data.dates[idx]!.end),
       label: `Wk ${row.week}`,
       closing: row.closing,
     })),
@@ -83,7 +90,7 @@ function buildCashModel(extra: unknown): CalculatorChartModel | null {
 
 function buildSuperProjectionModel(extra: unknown): CalculatorChartModel | null {
   const schedule = extra as SuperProjectionExtraRow[] | undefined;
-  if (!schedule?.length) {
+  if (!validRows(schedule) || !schedule.every(row => Number.isInteger(row?.age))) {
     return null;
   }
   return {
@@ -105,7 +112,7 @@ function buildSuperProjectionModel(extra: unknown): CalculatorChartModel | null 
 
 function buildDiv7aModel(result: CalculatorEventDetail["result"]): CalculatorChartModel | null {
   const table = result?.table;
-  if (!table?.length) {
+  if (!validTable(table) || !table.every(row => /^\d{4}-\d{2}$/.test(row[0]!))) {
     return null;
   }
   return {
@@ -116,11 +123,11 @@ function buildDiv7aModel(result: CalculatorEventDetail["result"]): CalculatorCha
       { key: "closing", label: "Closing balance", color: "var(--chart-line-primary)" },
       { key: "interest", label: "Yearly interest", color: "var(--chart-line-secondary)" },
     ],
-    points: table.map((cells, idx) => {
-      const yearStart = Number(cells[0]?.slice(0, 4)) || 2026 + idx;
+    points: table.map((cells) => {
+      const yearStart = Number(cells[0]!.slice(0, 4));
       return {
         date: new Date(Date.UTC(yearStart + 1, 5, 30)),
-        label: cells[0] ?? `Yr ${idx + 1}`,
+        label: cells[0]!,
         closing: moneyCell(cells[7]),
         interest: moneyCell(cells[5]),
       };
@@ -130,7 +137,7 @@ function buildDiv7aModel(result: CalculatorEventDetail["result"]): CalculatorCha
 
 function buildLoanModel(result: CalculatorEventDetail["result"]): CalculatorChartModel | null {
   const schedule = result?.tables?.schedule;
-  if (!schedule?.length) {
+  if (!validTable(schedule)) {
     return null;
   }
   return {
@@ -138,17 +145,18 @@ function buildLoanModel(result: CalculatorEventDetail["result"]): CalculatorChar
     chartType: "area",
     curve: "monotone",
     series: [{ key: "closing", label: "Closing balance", color: "var(--chart-line-primary)" }],
-    points: schedule.map((cells, idx) => ({
+    points: [{ date: new Date(ORIGIN_MS - 30 * DAY_MS), label: "Opening", closing: moneyCell(schedule[0]![2]) },
+      ...schedule.map((cells, idx) => ({
       date: new Date(ORIGIN_MS + idx * 30 * DAY_MS),
       label: cells[0] === "Balloon" ? "Balloon" : `#${cells[0]}`,
       closing: moneyCell(cells[6]),
-    })),
+    }))],
   };
 }
 
 function buildTofaModel(result: CalculatorEventDetail["result"]): CalculatorChartModel | null {
   const intervals = result?.tables?.intervals;
-  if (!intervals?.length) {
+  if (!validTable(intervals) || !intervals.every(row => validIso(row[1]?.split(" to ")[0]))) {
     return null;
   }
   return {
@@ -159,8 +167,8 @@ function buildTofaModel(result: CalculatorEventDetail["result"]): CalculatorChar
       { key: "closing", label: "Closing tax value", color: "var(--chart-line-primary)" },
       { key: "accrual", label: "Interval accrual", color: "var(--chart-line-secondary)" },
     ],
-    points: intervals.map((cells, idx) => ({
-      date: parseDateIso(cells[1]?.split(" to ")[0] ?? "", idx * 30),
+    points: intervals.map((cells) => ({
+      date: new Date(cells[1]!.split(" to ")[0]!),
       label: `Int ${cells[0]}`,
       closing: moneyCell(cells[5]),
       accrual: moneyCell(cells[3]),
@@ -170,7 +178,7 @@ function buildTofaModel(result: CalculatorEventDetail["result"]): CalculatorChar
 
 function buildPaydayModel(extra: unknown): CalculatorChartModel | null {
   const data = extra as PaydayExtraDetail | undefined;
-  if (!data?.paydays?.length) {
+  if (!validRows(data?.paydays) || !data.paydays.every(row => validIso(row?.due))) {
     return null;
   }
   return {
@@ -181,8 +189,8 @@ function buildPaydayModel(extra: unknown): CalculatorChartModel | null {
       { key: "ahead", label: "Cumulative earlier SG", color: "var(--chart-line-secondary)" },
       { key: "sg", label: "Payday SG", color: "var(--chart-line-primary)" },
     ],
-    points: data.paydays.map((row, idx) => {
-      const date = parseDateIso(row.due, idx * 14);
+    points: data.paydays.map((row) => {
+      const date = new Date(row.due);
       return {
         date,
         label: formatDayShort(date),
@@ -195,7 +203,7 @@ function buildPaydayModel(extra: unknown): CalculatorChartModel | null {
 
 function buildDeferredRevenueModel(result: CalculatorEventDetail["result"]): CalculatorChartModel | null {
   const periods = result?.tables?.periods;
-  if (!periods?.length) {
+  if (!validTable(periods)) {
     return null;
   }
   return {
@@ -215,7 +223,7 @@ function buildDeferredRevenueModel(result: CalculatorEventDetail["result"]): Cal
   };
 }
 
-export function buildCalculatorChartModel(
+function buildModel(
   detail: CalculatorEventDetail
 ): CalculatorChartModel | null {
   switch (detail.calculator) {
@@ -236,4 +244,10 @@ export function buildCalculatorChartModel(
     default:
       return null;
   }
+}
+
+export function buildCalculatorChartModel(detail: CalculatorEventDetail): CalculatorChartModel | null {
+  const model = buildModel(detail);
+  return model && model.points.every(point => model.series.every(s => Number.isFinite(point[s.key])))
+    ? model : null;
 }

@@ -87,7 +87,7 @@ fn py_str(value: Option<&Json>) -> Result<String> {
 }
 
 fn matches(pattern: &str, value: &str) -> bool {
-    re(pattern, 0).match_at(value, 0).is_some()
+    crate::pyre::fullmatch(pattern, 0, value)
 }
 
 fn check(root: &Path) -> Result<Vec<String>> {
@@ -421,6 +421,16 @@ mod tests {
     use super::*;
 
     const SHA: &str = "0123456789abcdef0123456789abcdef01234567";
+
+    #[test]
+    fn manifest_values_cannot_end_in_a_newline() {
+        assert!(!matches(NAME_PATTERN, "gst\n"));
+        assert!(!matches(COMMIT_PATTERN, &format!("{SHA}\n")));
+        assert!(!matches(
+            DIGEST_PATTERN,
+            &format!("sha256:{}\n", "a".repeat(64))
+        ));
+    }
 
     /// A fresh, empty directory under the system temp folder for one test.
     fn scratch(name: &str) -> PathBuf {

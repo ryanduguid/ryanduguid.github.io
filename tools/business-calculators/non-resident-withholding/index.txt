@@ -46,9 +46,9 @@ A dividend of $10,000 paid to a foreign resident in 2025-26, $5,000 of it franke
 
 ## Boundary cases
 
-Last verified 2026-11-27 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Non-resident withholding calculator
 
@@ -60,9 +60,17 @@ Section 12-300 caps interest at a 5% treaty rate less $40 already withheld | 202
 
 One of the 108 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- 183-day residency day count
+- Foreign resident CGT withholding calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. The payment and each withholding step drop their cents, and the section 12-300 cap rounds down to the cent.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 108 business calculators: https://duguid.com.au/tools/business-calculators/
+- 183-day residency day count: https://duguid.com.au/tools/individual-tax/residency-days/
+- Foreign resident CGT withholding calculator: https://duguid.com.au/tools/business-calculators/foreign-resident-withholding/

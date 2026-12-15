@@ -24,16 +24,20 @@ directory holding `_config.yml` or `scripts/`, or `SITE_ROOT` when set.
 | --- | --- |
 | `build_agent_skills_manifest --write \| --check` | `.well-known/agent-skills/index.json` from the pinned skills release |
 | `build_calculator_examples --write \| --check` | each calculator's worked example in `_data/calculator_examples.json` and its `llms.txt` entry |
+| `build_effective_life (--write \| --check) --source FILE` | effective lives from the determination. Supply `--register-id`, `--registered`, `--source-url` and `--read` when writing |
+| `build_effective_life_pages (--write \| --check \| --indexnow)` | depreciation pages, text mirrors, address map, sitemap and discovery files |
 | `build_feed [--write \| --check]` | `feed.xml` from the changelog tables |
+| `build_licence_page (--write \| --check)` | site and software licences on `licence/index.html` |
 | `build_llms_full [--write \| --check]` | `llms-full.txt`, each page's `index.txt` and `.well-known/llms.txt` |
 | `build_ozzit_reference [--write] [--check]` | the Ozzit page's worked examples and function index |
+| `build_rates_json (--write \| --check)` | `rates/rates.json` from the rate CSVs and announced measures |
 | `build_site` | `_site/` with the locked Jekyll |
 | `check_agent_files [--verify-live]` | install commands in the machine-readable files |
 | `check_ato_sources [--list] [--baseline DIR] [--out DIR] [--issue FILE] [directory ...]` | the weekly sweep of cited ATO and watched pages (CONTRIBUTING.md) |
 | `check_design [--update-baseline \| --update-from-build <_site\|.>]` | the design contract and shipped assets |
 | `check_links [--offline]` | links and content in every page |
 | `check_passages` | each page's leads, section sizes and openers (CONTRIBUTING.md) |
-| `check_production [--base URL] [--source-root DIR] [--source-only]` | the public site as Cloudflare delivers it |
+| `check_production [--base URL] [--source-root DIR] [--source-only] [--check-embed]` | the public site and optional calculator embed as Cloudflare delivers them |
 | `check_publication --repository R --commit C [--wait-seconds N]` | the deployment gate |
 | `check_rates_register` | the rates register, and each rate CSV row's source and check date |
 | `check_seo` | metadata, structured data (against the pinned schema.org vocabulary in `schemaorg/`), sitemap and site contracts |
@@ -41,25 +45,49 @@ directory holding `_config.yml` or `scripts/`, or `SITE_ROOT` when set.
 | `extract_xero_badge [certificate.pdf]` | the Xero badge from its certificate |
 | `favicon_render` | the favicon rasters from `assets/favicon.svg` |
 | `merge_driver <base> <current> <incoming>` | the `changelog-rows` Git merge driver (CONTRIBUTING.md) |
+| `minify_site [directory]` | minify the built site in place (defaults to `_site`) |
+| `mutation_check` | run the calculator mutation suite |
 | `pin_rates_dataset <checkout>` | `rates_dataset_extract.json` |
 | `release_record [--verify-live]` | release claims against `release_record.json` |
 | `render_about_portrait <cutout.png>` | the About page's ASCII portrait from a transparent-background headshot |
+| `search_console [subcommand] [arguments]` | Search Console tools. Without arguments it starts the read-only MCP server over standard input and output |
 | `serve_site` | the preview server on `127.0.0.1:4173` |
 | `stamp_source_freshness [--write \| --check-releases \| --write-tool-releases \| --sync-releases \| --build \| --verify-tool-releases BASE [PATH ...]]` | the tool cards' last-commit stamps, release references, offline release sync, tool release snapshot (with the licence name of an unchanged licence file) and the content check of its refresh |
 | `visibility_benchmark` | assistant-visibility captures |
 
 ## Tests
 
-`cargo test --locked` runs the suites in `tests/`, which cover every behaviour
-the Python tests covered. Suites that read the rendered site use the checked
-tree that `check_site` assembles, passed in `SITE_CHECKED`; without it they
-build the site with Bundler when it is installed, and otherwise report that
-they skipped. `check_site` runs each suite in the order the Python checks ran.
+Install Ruby and Bundler, then run `bundle install` in the repository root
+before `cargo test --locked` in `scripts/`. The `build_site`, `build_llms_full`
+and `release_record` commands also need the locked gems. If `bundle` cannot
+be found, check that its executable is on your PATH and run `bundle check`.
+
+Suites that read rendered pages use the checked tree from `SITE_CHECKED`
+when supplied. Otherwise they build it with Bundler. Some checks skip when
+that tree is unavailable. Required content checks fail, and the Liquid
+example tests need Ruby and the gems even with a prepared tree.
+
 `fuzz/` holds the cargo-fuzz target for the feed builder; its README has the
 commands. Its `Cargo.lock` also locks this crate's dependencies, and CI reads it
 with `--locked`, so a dependency change in `Cargo.toml` updates `fuzz/Cargo.lock`
 in the same commit: `cargo tree --manifest-path fuzz/Cargo.toml` adds the missing
 entries without building.
+
+## Calculator reference fixtures
+
+Files named `*-engine-differential.json` or `.jsonl` record what a particular
+upstream release returned. Read the fixture header or its test for the
+upstream revision, command, options and any fields omitted from comparison.
+For example, the lump sum arrears fixture records the release, commit,
+platform and command. Its tests compare each accepted case's amounts and
+rates separately and check that rejected cases still fail.
+
+To refresh a fixture, run its recorded command against the original fictional
+inputs at the verified upstream revision. Retain the source attribution,
+refusals, units and decimal precision. Review changed cases against the new
+release before updating expected values. Do not use the browser calculator
+to generate its own reference answers. Run the matching Node suite, then
+`site-tools check_site --offline`. There is no single generator for all engines.
 
 ## Differences from the Python scripts
 

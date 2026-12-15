@@ -8,6 +8,7 @@ use std::io::{BufRead, BufReader};
 use std::path::Path;
 use std::process::{Command, Stdio};
 use std::sync::LazyLock;
+use std::time::{Duration, Instant};
 
 /// JavaScript's `.` as a character class: anything but a line terminator.
 const ANY: &str = r"[^\n\r\x{2028}\x{2029}]";
@@ -26,6 +27,18 @@ pub struct Node;
 
 impl Runner for Node {
     fn verdict(&self, cwd: &Path, test: &str, options: &Options) -> Result<Verdict, String> {
+        self.verdict_with_timeout(cwd, test, options, Duration::from_secs(120))
+    }
+}
+
+impl Node {
+    pub(super) fn verdict_with_timeout(
+        &self,
+        cwd: &Path,
+        test: &str,
+        options: &Options,
+        timeout: Duration,
+    ) -> Result<Verdict, String> {
         let mut command = Command::new("node");
         command.args(["--test", "--test-isolation=none", "--test-reporter=tap"]);
         if let Some(pattern) = options.name_pattern {
@@ -43,24 +56,37 @@ impl Runner for Node {
         }
         let mut child = command.spawn().map_err(|e| format!("node: {e}"))?;
         let mut stdout = BufReader::new(child.stdout.take().expect("stdout is piped"));
+        // Read separately so a silent, stuck test cannot block the deadline.
+        let started = Instant::now();
+        let (tx, rx) = std::sync::mpsc::channel();
         let mut tracker = TapTracker::new(options.collect_passed);
-        let mut stopped = false;
-        let mut line = Vec::new();
-        loop {
-            let read = stdout.read_until(b'\n', &mut line);
-            if read.map_err(|e| e.to_string())? == 0 {
-                break;
-            }
-            if tracker.feed(&String::from_utf8_lossy(&line)) && options.fail_fast {
-                stopped = true;
-                // The rest of the suite cannot change the verdict.
-                let _ = child.kill();
-                break;
-            }
-            line.clear();
+        let fast = options.fail_fast;
+        std::thread::spawn(move || {
+            let mut line = Vec::new();
+            let result = loop {
+                let read = stdout.read_until(b'\n', &mut line);
+                if !matches!(read, Ok(1..)) {
+                    break read.map(|_| false);
+                }
+                if tracker.feed(&String::from_utf8_lossy(&line)) && fast {
+                    break Ok(true);
+                }
+                line.clear();
+            };
+            let _ = tx.send((tracker, result));
+        });
+        let failure = format!("node: {test} did not finish within {timeout:?}");
+        let Ok((tracker, result)) = rx.recv_timeout(timeout) else {
+            let _ = child.kill();
+            let _ = child.wait();
+            return Err(failure);
+        };
+        if !matches!(result, Ok(false)) {
+            let _ = child.kill();
         }
-        drop(stdout);
-        let exit = child.wait().map_err(|e| e.to_string())?;
+        let exit = crate::node::wait(&mut child, Some(timeout.saturating_sub(started.elapsed())))
+            .ok_or(failure)?;
+        let stopped = result.map_err(|e| e.to_string())?;
         let (caught, killer, passed) = tracker.flush();
         let status = match (stopped, exit.code()) {
             (true, _) => Status::Caught,

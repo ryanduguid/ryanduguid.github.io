@@ -1,6 +1,6 @@
 <section class="business-calculator" id="sole-trader">
-<form method="dialog" class="calculator-split" data-calculator="sole-trader">
-<fieldset disabled><legend>Sole trader inputs for one full income year</legend><div class="form-grid"><fieldset><legend>Income year</legend>
+<form method="dialog" class="calculator-split" data-calculator="sole-trader" autocomplete="off">
+<fieldset disabled aria-describedby="sole-trader-input-help"><legend>Sole trader inputs for one full income year</legend><div class="form-grid"><fieldset><legend>Income year</legend>
 <label><input type="radio" name="year" value="2026-27" checked /> 2026-27</label>
 <label><input type="radio" name="year" value="2025-26" /> 2025-26</label>
 <label><input type="radio" name="year" value="2024-25" /> 2024-25</label>
@@ -32,7 +32,7 @@
 <label class="field" for="sole-trader-credits">GST credits for the year, if registered (dollars and cents)<input enterkeyhint="next" id="sole-trader-credits" name="credits" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" value="0" required /></label>
 <label class="field" for="sole-trader-invoice">One invoice, GST included if registered (dollars and cents)<input enterkeyhint="done" id="sole-trader-invoice" name="invoice" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" value="1000" required /></label>
 </div>
-<p class="field-note">For a resident aged 18 or over, single, all year; every sale is a taxable supply.</p>
+<p class="field-note" id="sole-trader-input-help">For a resident aged 18 or over, single, all year; every sale is a taxable supply.</p>
 <button type="submit" class="button">Calculate</button></fieldset>
 {% include calculator-example.html inputs="2026-27, business income $22,000.00 and expenses $2,000.00 excluding GST, wages $60,000.00, other deductions $0.00, qualifies for the small business income tax offset, no study or training loan, with private hospital cover, not registered for GST, invoice $1,000.00" rows="Business profit|$20,000.00;Standard deduction on the wages|$1,000.00;Taxable income|$79,000;Tax on taxable income|$14,220.00;Low income tax offset|$0.00;Small business income tax offset|$576.00;Medicare levy|$1,580.00;Total tax, levies and repayment|$15,224.00;Less the same on the wages alone|$9,285.00;Tax to set aside for the business|$5,939.00;Total to set aside for the year|$5,939.00;Each quarter|$1,484.75;Each month|$494.92;Each week|$114.21;Share of each invoice to set aside|27.00%;From an invoice of $1,000.00, set aside|$269.95" principal="10" note="As a PAYG instalment rate, 27.00% of business income excluding GST covers this year’s tax on it. A return like this meets 2 of the 3 PAYG instalment entry tests; the ATO works out the third, notional tax, and decides entry. This assumes the wages’ withholding covers the tax, levy and any study loan repayment on the wages alone" %}
 <div class="sources-applied" hidden>
@@ -69,7 +69,7 @@
 <section class="business-calculator" id="non-commercial-losses">
 <h2>Non-commercial losses: is a business loss deferred?</h2>
 <p>For a loss from a business activity: whether the non-commercial loss rules defer it to a later year instead of letting you deduct it from other income this year (Division 35), for 2020-21 to 2026-27.</p>
-<form method="dialog" class="calculator-split" data-calculator="non-commercial-losses">
+<form method="dialog" class="calculator-split" data-calculator="non-commercial-losses" autocomplete="off">
 <fieldset disabled><legend>Non-commercial losses inputs</legend><div class="form-grid"><fieldset><legend>Income year</legend>
 <label><input type="radio" name="ncl-year" value="2026-27" /> 2026-27</label>
 <label><input type="radio" name="ncl-year" value="2025-26" checked /> 2025-26</label>
@@ -94,7 +94,7 @@
 <label class="field" for="ncl-profit-years">Profit years among the 4 before this one<select name="ncl-profit-years" id="ncl-profit-years" aria-describedby="ncl-tests-help"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
 <label class="field" for="ncl-real-property">Real property used in it (dollars and cents)<input enterkeyhint="next" id="ncl-real-property" name="ncl-real-property" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" value="0" required aria-describedby="ncl-tests-help" /></label>
 <label class="field" for="ncl-other-assets">Other assets used in it (dollars and cents)<input enterkeyhint="next" id="ncl-other-assets" name="ncl-other-assets" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" value="0" required aria-describedby="ncl-tests-help" /></label>
-<label class="field" for="ncl-taxable">Your taxable income, or a loss as a negative amount (dollars and cents)<input enterkeyhint="next" id="ncl-taxable" name="ncl-taxable" type="number" inputmode="decimal" min="-1000000000" max="1000000000" step="0.01" value="50000" required aria-describedby="ncl-income-help" /></label>
+<label class="field" for="ncl-taxable">Your taxable income, or a loss as a negative amount (dollars and cents)<input enterkeyhint="next" id="ncl-taxable" name="ncl-taxable" type="number" data-money min="-1000000000" max="1000000000" step="0.01" value="50000" required aria-describedby="ncl-income-help" /></label>
 <label class="field" for="ncl-losses">Business activity losses deducted in that taxable income (dollars and cents)<input enterkeyhint="next" id="ncl-losses" name="ncl-losses" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" value="1000" required aria-describedby="ncl-income-help" /></label>
 <label class="field" for="ncl-fhss">First home super saver amount in it (dollars and cents)<input enterkeyhint="next" id="ncl-fhss" name="ncl-fhss" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" value="0" required aria-describedby="ncl-income-help" /></label>
 <label class="field" for="ncl-fringe">Reportable fringe benefits (dollars and cents)<input enterkeyhint="next" id="ncl-fringe" name="ncl-fringe" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" value="0" required /></label>

@@ -125,6 +125,7 @@ fn building_without_bundle_on_the_path_names_bundle() {
     assert_eq!(output.status.code(), Some(1));
     let stderr = String::from_utf8_lossy(&output.stderr);
     assert!(stderr.starts_with("bundle: "), "{stderr}");
+    assert!(stderr.contains("run bundle install"), "{stderr}");
 }
 
 #[test]
