@@ -269,6 +269,8 @@ fn site() -> tempfile::TempDir {
         TOOL_DATA,
         BASELINE,
         PATH,
+        "changelog/index.html",
+        "feed.xml",
         "tools/index.html",
         "sitemap.xml",
         "index.html",
@@ -326,10 +328,68 @@ fn failures(root: &Path, base: &Path, changed: &[String]) -> Vec<String> {
 }
 
 #[test]
+fn a_tag_is_recorded_once_and_published_ids_survive() {
+    let (base, root) = refreshed();
+    let changelog = "changelog/index.html";
+    let feed = "feed.xml";
+    let read = |dir: &Path, rel| std::fs::read_to_string(dir.join(rel)).unwrap();
+    let html = read(root.path(), changelog);
+    assert_eq!(html.matches("/releases/tag/v9.9.9").count(), 1);
+    let atom = read(root.path(), feed);
+    assert_eq!(atom.matches("/releases/tag/v9.9.9").count(), 1);
+    site_tools::feed::check_published_ids(&read(base.path(), feed), &atom).unwrap();
+    let data = object(&root.path().join(PATH));
+    let tools = object(&root.path().join(TOOL_DATA));
+    apply_tool_releases(root.path(), &tools, &data).unwrap();
+    assert_eq!(html, read(root.path(), changelog));
+    assert_eq!(atom, read(root.path(), feed));
+    let changed = html.replace("31 December 2026", "30 December 2026");
+    std::fs::write(root.path().join(changelog), changed).unwrap();
+    let err = apply_tool_releases(root.path(), &tools, &data).unwrap_err();
+    assert!(err.contains("review the existing date"), "{err}");
+    assert_eq!(atom, read(root.path(), feed));
+}
+
+#[test]
+fn new_rows_use_release_dates_and_escape_the_display_name() {
+    let root = site();
+    let mut tools = object(&root.path().join(TOOL_DATA));
+    let mut data = object(&root.path().join(PATH));
+    tools["ozzit"]["name"] = Value::from("A & B <Excel>");
+    for (slug, date, tag) in [
+        ("ozzit", "2026-01-01", "v9.8.0"),
+        (
+            "monthly-close-controls",
+            "2026-12-31",
+            "monthly-close-control-plane/v9.9.0",
+        ),
+    ] {
+        data[slug]["date"] = Value::from(date);
+        data[slug]["tag"] = Value::from(tag);
+        data[slug]["url"] = Value::from(format!(
+            "https://github.com/{}/releases/tag/{tag}",
+            tools[slug]["repository"].as_str().unwrap()
+        ));
+    }
+    apply_tool_releases(root.path(), &tools, &data).unwrap();
+    let html = std::fs::read_to_string(root.path().join("changelog/index.html")).unwrap();
+    let fresh = html
+        .find("/releases/tag/monthly-close-control-plane/v9.9.0")
+        .unwrap();
+    let old = html.find("A &amp; B &lt;Excel&gt;").unwrap();
+    assert!(fresh < old);
+    assert!(html[fresh..old].contains("12 December 2026"));
+    assert!(html[old..].contains("/releases/tag/v9.8.0"));
+    site_tools::feed::check_release_rows(&html, &serde_json::to_string(&data).unwrap()).unwrap();
+}
+
+#[test]
 fn the_generators_own_refresh_passes() {
     let (base, root) = refreshed();
     let paths = changed(&[
         PATH,
+        "changelog/index.html",
+        "feed.xml",
         "index.html",
         "llms.txt",
         "sitemap.xml",
@@ -360,6 +420,8 @@ fn the_generators_own_refresh_passes() {
 #[test]
 fn foreign_bytes_in_a_stamped_page_are_refused() {
     for rel in [
+        "changelog/index.html",
+        "feed.xml",
         "index.html",
         "tools/index.html",
         "tools/ozzit/index.html",

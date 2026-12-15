@@ -21,22 +21,25 @@ const MODES: &str =
 const REFUSES: &str = "if [ -n \"$unexpected$not_rewritten$mode_changed\" ]; then";
 /// What check-tool-releases runs, in order: the digest, the base worktree, the patch and
 /// the content check of each changed file against what wrote it.
-const CHECKED: [&str; 6] = [
+const CHECKED: [&str; 7] = [
     "echo \"$PATCH_SHA256  $patch\" | sha256sum --check --strict",
     "git worktree add --detach \"$RUNNER_TEMP/base\" HEAD",
     "git apply --index \"$patch\"",
     "mapfile -t changed < <(git diff --cached --name-only --no-renames)",
     "\"$tools\" stamp_source_freshness --verify-tool-releases \"$RUNNER_TEMP/base\" \"${changed[@]}\"",
+    "\"$tools\" build_feed --check",
     "\"$tools\" build_llms_full --check",
 ];
 /// The publish job's test that it holds the patch check-tool-releases checked.
 const DIGEST: &str = "echo \"$PATCH_SHA256  $RUNNER_TEMP/tool-releases/tool-releases.patch\" | sha256sum --check --strict";
-const PATHSPECS: [&str; 11] = [
+const PATHSPECS: [&str; 13] = [
     ":(exclude)_data/tool_releases.json",
     ":(exclude)_data/tools.json",
     ":(exclude)scripts/design_baseline.json",
     ":(exclude)index.html",
     ":(exclude)sitemap.xml",
+    ":(exclude)changelog/index.html",
+    ":(exclude)feed.xml",
     ":(exclude)llms.txt",
     ":(exclude).well-known/llms.txt",
     ":(exclude)tools/index.html",
@@ -120,13 +123,15 @@ fn refused(specs: &[String], base: &[&str], changes: &[&str]) -> Vec<String> {
     out
 }
 
-const GENERATED: [&str; 15] = [
+const GENERATED: [&str; 17] = [
     "_data/tool_releases.json",
     "_data/tools.json",
     "scripts/design_baseline.json",
     "index.html",
     "index.txt",
     "sitemap.xml",
+    "changelog/index.html",
+    "feed.xml",
     "llms.txt",
     ".well-known/llms.txt",
     "llms-full.txt",
@@ -274,14 +279,14 @@ fn allow_list_admits_only_rewrites_of_generated_files() {
     base.extend([
         "README.md",
         "_data/social_cards.json",
-        "changelog/index.html",
+        "changelog/editorial-notes.html",
         "scripts/src/main.rs",
         "scripts/release_record.json",
     ]);
     for file in [
         "README.md",
         "_data/social_cards.json",
-        "changelog/index.html",
+        "changelog/editorial-notes.html",
         "scripts/src/main.rs",
         "scripts/release_record.json",
     ] {
@@ -342,6 +347,71 @@ fn tracked_files_the_globs_match_are_declared_generated() {
     assert!(!tracked.is_empty());
     let undeclared = site_tools::review_generated::undeclared(&root, tracked.lines()).unwrap();
     assert!(undeclared.is_empty(), "{undeclared:#?}");
+}
+
+#[test]
+fn pending_edits_and_the_checked_stamp_patch_are_protected() {
+    let text = std::fs::read_to_string(repository().join(Path::new(WORKFLOW))).unwrap();
+    assert!(job(&text, "pending").contains(&"pull-requests: read"));
+    for (name, output) in [("tool-releases", "releases"), ("stamp", "stamps")] {
+        assert!(job(&text, name).iter().any(|line| {
+            line.starts_with("if:")
+                && line.contains(&format!("needs.pending.outputs.{output} == ''"))
+        }));
+    }
+    let release = job(&text, "publish-tool-releases");
+    let stamp = job(&text, "publish");
+    for lines in [&release, &stamp] {
+        let pushes: Vec<_> = lines
+            .iter()
+            .filter(|l| l.starts_with("git push "))
+            .copied()
+            .collect();
+        assert_eq!(
+            pushes,
+            [
+                r#"git push --force-with-lease="refs/heads/$branch:" origin "HEAD:refs/heads/$branch""#
+            ]
+        );
+    }
+    assert!(release.contains(&r#"branch="$RELEASE_BRANCH-$(git rev-parse HEAD)""#));
+    let pending = job(&text, "pending");
+    assert!(pending.iter().any(|l| l.contains("gh api --paginate")));
+    for branch in ["BRANCH", "RELEASE_BRANCH"] {
+        let pattern = format!("^{dollar}{branch}(-[0-9a-f]{{40}})?$", dollar = '$');
+        assert!(pending.iter().any(|l| l.contains(&pattern)));
+    }
+    let recover = job(&text, "update-stamp-pr");
+    assert!(
+        recover
+            .iter()
+            .any(|l| l.contains(r#".user.login == "ryanduguid-source-freshness[bot]""#))
+    );
+    in_order(
+        &recover,
+        &[
+            r#"if [ "$(jq -r '.head.ref' <<< "$pr")" != "$BRANCH-$sha" ]; then exit 0; fi"#,
+            r#"gh pr merge "$PR_NUMBER" --auto --squash --match-head-commit "$sha""#,
+            r#"gh api --method PUT "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/update-branch" -f expected_head_sha="$sha""#,
+        ],
+    );
+    assert!(
+        release
+            .iter()
+            .any(|l| l.starts_with("gh pr create --draft "))
+    );
+    assert!(!release.iter().any(|l| l.starts_with("gh pr merge ")));
+    in_order(
+        &stamp,
+        &[
+            r#"echo "$PATCH_SHA256  $RUNNER_TEMP/stamps/stamps.patch" | sha256sum --check --strict"#,
+            r#"git apply --index "$RUNNER_TEMP/stamps/stamps.patch""#,
+            r#"metadata=$(git diff --cached --summary --no-renames)"#,
+            r#"if [ -n "$unexpected$metadata" ]; then"#,
+            r#"branch="$BRANCH-$sha""#,
+            r#"gh pr merge "$branch" --auto --squash --match-head-commit "$sha""#,
+        ],
+    );
 }
 
 /// A carried licence name makes both the job that writes the refresh and the job that
