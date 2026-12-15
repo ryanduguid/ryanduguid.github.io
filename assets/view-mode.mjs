@@ -253,7 +253,7 @@ function createThemeSetter(win, state, themeToggle) {
   return setTheme;
 }
 
-function createModeSetter({ win, state, toggle, view, inactiveRegions, loadText, navToggle, displayToggle, measureHeader, hasResizeObserver }) {
+function createModeSetter({ win, state, toggle, view, inactiveRegions, loadText, navToggle, measureHeader, hasResizeObserver }) {
   let savedHumanScroll = null;
   const setMode = (next, options = {}) => {
     const prevMode = state.mode;
@@ -270,7 +270,6 @@ function createModeSetter({ win, state, toggle, view, inactiveRegions, loadText,
     }
     if (state.mode === 'machine') {
       navToggle?.setAttribute('aria-expanded', 'false');
-      displayToggle?.setAttribute('aria-expanded', 'false');
       view.setAttribute('role', 'main');
       // loadText reports its own failures in the error element.
       void loadText();
@@ -293,10 +292,7 @@ function createModeSetter({ win, state, toggle, view, inactiveRegions, loadText,
     setMode(event.target.value, { userSwitch: true });
     // Only a user switch moves focus; the load and storage paths must not steal it.
     if (state.mode === 'machine') view.focus();
-    else {
-      const trigger = win.matchMedia?.('(max-width: 56rem)').matches ? navToggle : displayToggle;
-      trigger?.focus({ preventScroll: true });
-    }
+    else event.target.focus({ preventScroll: true });
     try { win.localStorage.setItem(VIEW_MODE_KEY, state.mode); } catch { /* Keep the current view usable. */ }
   });
   return setMode;
@@ -310,9 +306,8 @@ function setupPageView(win, doc, state) {
 
   const nav = doc.querySelector('.site-nav');
   const navToggle = doc.querySelector('.site-nav-toggle');
-  const displayToggle = doc.querySelector('.site-display-toggle');
   const main = doc.querySelector('#main');
-  const inactiveRegions = [main, doc.querySelector('.site-footer'), doc.querySelector('.skip-link'), nav, navToggle, displayToggle].filter(Boolean);
+  const inactiveRegions = [main, doc.querySelector('.site-footer'), doc.querySelector('.skip-link'), nav, navToggle].filter(Boolean);
   const loadText = createMachineTextLoader({ win, doc, main, view, canonical: doc.querySelector('link[rel="canonical"]')?.href });
   const { hasResizeObserver, measureHeader } = setupHeaderAndTocs(win, doc, header, state.root);
   if (!hasResizeObserver && navToggle && typeof win.MutationObserver === 'function') {
@@ -320,7 +315,7 @@ function setupPageView(win, doc, state) {
   }
 
   const setTheme = createThemeSetter(win, state, doc.querySelector('.theme-mode'));
-  const setMode = createModeSetter({ win, state, toggle, view, inactiveRegions, loadText, navToggle, displayToggle, measureHeader, hasResizeObserver });
+  const setMode = createModeSetter({ win, state, toggle, view, inactiveRegions, loadText, navToggle, measureHeader, hasResizeObserver });
   win.addEventListener('storage', (event) => {
     if (event.key === VIEW_MODE_KEY || event.key === null) setMode(event.newValue);
     if (event.key === THEME_KEY || event.key === null) setTheme(event.newValue);

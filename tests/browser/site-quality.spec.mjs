@@ -282,7 +282,7 @@ test('known missing-route response is explicitly allowed', async ({ page }) => {
   expect(() => health.assertHealthy()).not.toThrow();
 });
 
-test('home leads with the cash case and a BAS pack action, then 3 reader routes and the release register', async ({ page }, testInfo) => {
+test('home offers the tools, rates and cash case, then 3 reader routes and the release register', async ({ page }, testInfo) => {
   const health = observePageHealth(page);
   await page.goto('/');
   await waitForVisualFonts(page);
@@ -299,12 +299,9 @@ test('home leads with the cash case and a BAS pack action, then 3 reader routes 
   ]);
   await expect(actions.getByRole('link').first()).toHaveAttribute('href', '/tools/');
   await expect(actions.getByRole('link').nth(1)).toHaveAttribute('href', '/rates/');
-  // WebKit's Tab skips links by default, so the manual WebKit pass skips this step.
-  if (page.context().browser().browserType().name() !== 'webkit') {
-    await actions.getByRole('link').nth(0).focus();
-    await page.keyboard.press('Tab');
-    await expect(actions.getByRole('link').nth(1)).toBeFocused();
-  }
+  await actions.getByRole('link').first().focus();
+  await page.keyboard.press('Tab');
+  await expect(actions.getByRole('link').nth(1)).toBeFocused();
   const shortcuts = page.getByRole('navigation', { name: 'Common tasks' }).getByRole('link');
   expect(await shortcuts.evaluateAll(links => links.map(link => link.pathname))).toEqual([
     '/tools/business-calculators/', '/tools/business-calculators/gst/',
@@ -377,16 +374,26 @@ test('home proposition and actions fit the initial desktop viewport', async ({ p
       const headingStyle = getComputedStyle(heading);
       const headingBounds = heading.getBoundingClientRect();
       const actionBounds = actions.getBoundingClientRect();
+      const summary = document.querySelector('.home-hero__summary').getBoundingClientRect();
+      const chart = document.querySelector('.case-preview').getBoundingClientRect();
+      const caseTitle = document.querySelector('#cash-case-title').getBoundingClientRect();
       return {
         fontSize: parseFloat(headingStyle.fontSize),
         lineCount: Math.round(headingBounds.height / parseFloat(headingStyle.lineHeight)),
+        headingRight: headingBounds.right,
+        chartLeft: chart.left,
+        chartOffset: chart.top - summary.top,
+        caseRight: caseTitle.right,
         actionsBottom: actionBounds.bottom,
         viewportHeight: innerHeight,
       };
     });
 
-    expect(geometry.fontSize, `${viewport.width}px long headline`).toBeLessThanOrEqual(60);
-    expect(geometry.lineCount, `${viewport.width}px heading lines`).toBeLessThanOrEqual(2);
+    expect(geometry.fontSize, `${viewport.width}px long headline`).toBe(60);
+    expect(geometry.lineCount, `${viewport.width}px heading lines`).toBe(1);
+    expect(geometry.headingRight).toBeGreaterThan(geometry.chartLeft);
+    expect(geometry.chartOffset).toBeCloseTo(0, 0);
+    expect(geometry.caseRight).toBeLessThan(geometry.chartLeft);
     expect(geometry.actionsBottom, `${viewport.width}px action position`)
       .toBeLessThanOrEqual(geometry.viewportHeight);
   }
@@ -525,7 +532,9 @@ test('compact mobile header opens readable navigation', async ({ page }, testInf
   const height = await page.locator('.site-header').evaluate((header) => (
     Math.round(header.getBoundingClientRect().height)
   ));
-  expect(height).toBeLessThanOrEqual(56);
+  expect(height).toBeLessThanOrEqual(108);
+  await expect(page.getByRole('group', { name: 'Colour theme' })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('radiogroup', { name: 'View mode' })).toBeInViewport({ ratio: 1 });
   for (const width of [320, 360, 390, 480, 481, 640]) {
     await page.setViewportSize({ width, height: 844 });
     const toggle = page.getByRole('button', { name: 'Menu', exact: true });
