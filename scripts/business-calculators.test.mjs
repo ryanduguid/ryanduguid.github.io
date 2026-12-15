@@ -3332,6 +3332,8 @@ test('LAFHA checks components, person-days and both reporting rules in the form'
   assert.throws(() => run({ method: 'unknown' }), /valuation rule/);
   assert.throws(() => run({ childDays: '0.5' }));
   assert.throws(() => run({ adultDays: '-1' }));
+  assert.equal(run({ adultDays: '0', foodComponent: '0', foodExpenses: '0' }).exemptAccommodation, 80);
+  assert.equal(run({ adultDays: '0', childDays: '1' }).exemptFood, 17);
   assert.throws(() => run({ allowance: '99.99' }), /components together/);
   assert.throws(() => run({ foodExpenses: '0.001' }));
   for (const year of [{ ended: '2025', fbtRate: '47' }, { ended: '2027', fbtRate: '48' }]) {
@@ -3348,6 +3350,8 @@ test('LAFHA checks components, person-days and both reporting rules in the form'
   assert.equal(opening.rows[opening.principal][1], '$1,489.81');
   assert.match(opening.inputs, /adult days 280/);
   assert.match(opening.note, /declaration/);
+  fields['adult-days'] = '0';
+  assert.throws(form, /eligible adult or child days/);
   fields.method = 'other';
   fields.allowance = '2000.01';
   const full = form();

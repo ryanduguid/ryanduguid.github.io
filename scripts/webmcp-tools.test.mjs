@@ -2258,6 +2258,7 @@ test('LAFHA tool limits fields to the selected rule and returns Type 2 FBT and s
   await assert.rejects(tool.execute({ ...period, method: 'other' }), /does not apply/);
   await assert.rejects(tool.execute({ method: 'maintains-home', allowance: '100' }), /is required/);
   await assert.rejects(tool.execute({ ...period, allowance: '1' }), /cannot exceed/);
+  await assert.rejects(tool.execute({ ...period, adultDays: 0 }), /eligible adult or child days/);
 });
 
 test('FBT housing tool covers all 5 methods, HTML factor parity, RFBA boundary, s 58ZC and refusals', async () => {

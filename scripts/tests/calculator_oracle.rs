@@ -4961,7 +4961,7 @@ fn fbt_lafha_case(rng: &mut Seeded) -> (Value, Value) {
         let food = rng.cents(1_500_000);
         let spent = rng.cents(1_500_000);
         let normal = rng.cents(200_000);
-        let adults = rng.below(731);
+        let adults = 1 + rng.below(730);
         let children = rng.below(731);
         allowance += rent + food;
         inputs = json!({"method": method, "accommodationComponent": dollars(rent),

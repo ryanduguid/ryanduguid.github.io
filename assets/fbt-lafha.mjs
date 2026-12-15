@@ -61,11 +61,14 @@ function reductions(input, allowance) {
   // $42 and $21 per week are exactly $6 and $3 per eligible person-day.
   const statutory = days(input.adultDays) * 600n + days(input.childDays) * 300n;
   const applicable = excess(statutory, cents(input.normalFoodAmount ?? '0'));
+  const food = cap(excess(meals, applicable), cents(input.foodExpenses));
+  if (food > 0n && statutory === 0n) {
+    throw new Error('Enter eligible adult or child days to claim a food reduction.');
+  }
   return {
     provision: input.method === 'maintains-home' ? 's 31' : 's 31A',
     accommodation: cap(rent, cents(input.accommodationExpenses)),
-    statutory, applicable,
-    food: cap(excess(meals, applicable), cents(input.foodExpenses)),
+    statutory, applicable, food,
   };
 }
 
