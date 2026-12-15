@@ -1,9 +1,9 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// WebMCP tool descriptors for FBT debt waiver, FBT expense payment and FBT property. Imported by assets/webmcp-business-d.mjs.
+// WebMCP tool descriptors for FBT debt waiver, FBT expense payment, FBT property and FBT residual. Imported by assets/webmcp-business-d.mjs.
 
-import { FBT_DEBT_WAIVER_YEARS } from './fbt-benefits.mjs';
+import { FBT_DEBT_WAIVER_YEARS, FBT_RESIDUAL_YEAR, RESIDUAL_METHODS } from './fbt-benefits.mjs';
 import { checkModeFields } from './webmcp-business-c-workforce.mjs';
 
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
@@ -216,6 +216,96 @@ export function fbtDebtWaiverTool(kit, fbtDebtWaiver) {
         fbt: dollars(r.fbt),
         currency: 'AUD',
         source: `${CALCULATORS}fbt-debt-waiver/`,
+      };
+    },
+  });
+}
+
+const RESIDUAL_S62_ELIGIBLE = new Set(['in-house-public-price', 'in-house-notional']);
+
+/** Validates conditional period and section 62 fields on the FBT residual WebMCP input.
+ * @param {Record<string, unknown>} input */
+function checkResidualToolInput(input) {
+  const method = /** @type {string} */ (input.method);
+  const periodType = /** @type {string} */ (input.periodType ?? 'non-period');
+  if (periodType === 'non-period' && (input.periodStart !== undefined || input.periodEnd !== undefined)) {
+    throw new Error('periodStart and periodEnd apply only when periodType is "period".');
+  }
+  if (periodType === 'period' && (input.periodStart === undefined || input.periodEnd === undefined)) {
+    throw new Error('periodStart and periodEnd are required when periodType is "period".');
+  }
+  if (input.inHouseReductionAvailable !== undefined && !RESIDUAL_S62_ELIGIBLE.has(method)) {
+    if (method === 'in-house-salary-packaging') {
+      throw new Error('inHouseReductionAvailable is not available for a salary-packaged in-house residual benefit (subsection 62(2)).');
+    }
+    throw new Error('inHouseReductionAvailable applies only to eligible in-house residual fringe benefits, not external benefits (section 62).');
+  }
+}
+
+/** @param {ToolKit} kit @param {BusinessCalculators['fbtResidual']} fbtResidual */
+export function fbtResidualTool(kit, fbtResidual) {
+  const { text, choice, flag, record, tool, dollars, CALCULATORS } = kit;
+  return tool({
+    name: 'calculate_fbt_residual',
+    title: 'FBT residual fringe benefits calculator',
+    description: 'Taxable value, grossed-up taxable value and FBT in AUD for one residual fringe benefit for the FBT '
+      + 'year ending 31 March 2027 under Division 12 (sections 45 to 52) of the Fringe Benefits Tax Assessment Act 1986 '
+      + '(Compilation No. 97, C2026C00332, 1 July 2026): in-house non-period (s 48) and period (s 49) rules distinguishing '
+      + '75% lowest public price, 75% fallback notional value and 100% salary-packaged notional value, and external '
+      + 'non-period (s 50) and period (s 51) rules. Uses 47% FBT rate and exact statutory Type 1 (2.0802, s 5B(1B), where '
+      + 'the employer or provider is entitled to GST credits for providing the benefit, not merely GST on an invoice) or '
+      + 'Type 2 (1.8868, s 5B(1C)) gross-up. Explicitly refuses airline transport and specialist concessions '
+      + '("specialist-airline-transport", ss 48(ab) and 49(ab)) and period spans crossing 31 March (s 46). Flags external '
+      + 'benefits strictly under $300 for s 58P minor benefits review without exempting automatically, marks in-house benefits as '
+      + 'ineligible for s 58P (s 58P(1)(a)), applies an optional remaining annual s 62 balance up to $1,000 for eligible '
+      + 'non-salary-packaged in-house benefits only (default "0"; refused for external and salary-packaged benefits under '
+      + 's 62(2)), and excludes the s 52 otherwise deductible rule and ss 47 and 47A exemptions.',
+    inputSchema: record({
+      method: choice(RESIDUAL_METHODS, 'Residual valuation rule under ss 48-51, or "specialist-airline-transport" (explicitly refused).'),
+      periodType: choice(['non-period', 'period'], '"non-period" (ss 48, 50) or "period" (ss 46, 49, 51); "non-period" when omitted.'),
+      valuationAmount: text('cost', 'Base valuation amount for the chosen rule (lowest public price, arm\'s length cost/expenditure or notional value, including GST) in AUD (more than 0, up to 1,000,000,000).'),
+      employeeContribution: text('cost', 'Employee contribution paid for the residual benefit in AUD; "0" when omitted.'),
+      inHouseReductionAvailable: text('cost', 'Eligible in-house rules outside salary packaging only: independently established unused balance of the employee\'s $1,000 s 62 annual aggregate reduction in AUD (0 to 1000); "0" when omitted. Refused for external or salary-packaged benefits.'),
+      gstCreditEntitled: flag('True if the employer or provider is entitled to GST credits in respect of providing the benefit (Type 1 gross-up, 2.0802; not merely whether an invoice includes GST); false for Type 2 gross-up (1.8868).'),
+      periodStart: text('date', 'Period benefits only: start date in YYYY-MM-DD (must fall wholly within 2026-04-01 to 2027-03-31; spans crossing 31 March are refused under s 46).'),
+      periodEnd: text('date', 'Period benefits only: end date in YYYY-MM-DD (must fall wholly within 2026-04-01 to 2027-03-31; spans crossing 31 March are refused under s 46).'),
+    }, ['method', 'valuationAmount', 'gstCreditEntitled']),
+    run(input) {
+      if (input.method !== 'specialist-airline-transport') checkResidualToolInput(input);
+      const {
+        method, periodType = 'non-period', valuationAmount, employeeContribution = '0',
+        inHouseReductionAvailable = '0', gstCreditEntitled, periodStart, periodEnd,
+      } = input;
+      const r = fbtResidual({
+        method, periodType, amount: valuationAmount, contribution: employeeContribution,
+        available: inHouseReductionAvailable, type: gstCreditEntitled ? '1' : '2',
+        ...(periodType === 'period' ? { periodStart, periodEnd } : {}),
+      }, FBT_RESIDUAL_YEAR);
+      return {
+        fbtYearEnding: `${FBT_RESIDUAL_YEAR.ended}-03-31`,
+        method,
+        periodType,
+        provision: r.provision,
+        inHouse: r.inHouse,
+        ...(r.periodDays === undefined ? {} : { periodDays: r.periodDays }),
+        grossValue: dollars(r.gross),
+        contributionApplied: dollars(r.contributionApplied),
+        excessContribution: dollars(r.excess),
+        valueAfterContribution: dollars(r.valueAfterContribution),
+        section62Eligible: r.section62Eligible,
+        section62Status: r.section62Status,
+        inHouseReduction: dollars(r.inHouseReduction),
+        taxableValue: dollars(r.taxableValue),
+        minorBenefitStatus: r.minorBenefitStatus,
+        minorBenefitAutoExempt: false,
+        otherwiseDeductibleApplied: false,
+        grossUpType: gstCreditEntitled ? 1 : 2,
+        grossUpRate: gstCreditEntitled ? FBT_RESIDUAL_YEAR.type1GrossUp : FBT_RESIDUAL_YEAR.type2GrossUp,
+        fbtRatePercent: FBT_RESIDUAL_YEAR.fbtRate,
+        grossedUpTaxableValue: dollars(r.grossedUp),
+        fbt: dollars(r.fbt),
+        currency: 'AUD',
+        source: `${CALCULATORS}fbt-residual/`,
       };
     },
   });

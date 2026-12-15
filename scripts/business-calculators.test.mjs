@@ -736,6 +736,9 @@ Object.assign(INPUTS, {
     + `notional value ${dollars(e.notional)}, in-house reduction left ${dollars(e.available)}`,
   fbtDebtWaiver: (d) => `${d.fbtYear}, waived ${dollars(d.waived)}, `
     + `${d.commercialBadDebt ? 'genuine commercial bad debt' : 'employment-related waiver'}`,
+  fbtResidual: (b, y) => `${b.method}, ${b.periodType === 'period' ? `period ${b.periodStart} to ${b.periodEnd}` : 'non-period'}, `
+    + `amount ${dollars(b.amount)}, contribution ${dollars(b.contribution)}, s 62 left ${dollars(b.available)}, Type ${b.type}; `
+    + `FBT year ending 31 March ${y.ended}`,
 });
 const BENEFIT_LABELS = { gross: 'value before contributions', recipientsPortion: 'recipient’s portion',
   contributionApplied: 'contribution applied', excess: 'excess contribution', valueAfterContribution: 'value after the contribution',
@@ -752,6 +755,25 @@ Object.assign(ENGINE_LABELS, {
   fbtExpensePayment: BENEFIT_LABELS,
   fbtDebtWaiver: { fringeBenefit: (v) => (v ? 'debt waiver fringe benefit' : 'no debt waiver fringe benefit'),
     grossedUp: 'grossed-up taxable value', fbt: 'FBT' },
+  fbtResidual: {
+    provision: (v) => `provision ${v}`,
+    inHouse: (v) => (v ? 'in-house' : 'external'),
+    ...BENEFIT_LABELS,
+    section62Status: (v) => ({
+      eligible: 'section 62 eligible',
+      'excluded-salary-packaging': 'section 62 excluded (salary-packaged)',
+      'not-applicable-external': 'section 62 not applicable (external)',
+    }[v]),
+    minorBenefitStatus: (v) => ({
+      'excluded-in-house': 'section 58P excluded (in-house)',
+      'nil-taxable-value': 'section 58P not needed (nil taxable value)',
+      'review-required': 'section 58P review required (under $300)',
+      'above-threshold': 'section 58P not available ($300 or more)',
+    }[v]),
+    grossedUp: 'grossed-up taxable value',
+    fbt: 'FBT',
+    periodDays: (v) => `${v} days`,
+  },
 });
 // The electric cars exemption cases: the car's facts and the verdict with the threshold it applied.
 Object.assign(INPUTS, {
@@ -1550,6 +1572,13 @@ Object.assign(FORM_CALLS, {
   fbtExpensePayment: (f) => [{ method: f.method, expenditure: f.expenditure, paid: f.paid, contribution: f.contribution,
     incomeUse: f['income-use'], portionDeduction: f['portion-deduction'], price: f.price, notional: f.notional, available: f.available }],
   fbtDebtWaiver: (f) => [{ waived: f.waived, fbtYear: f['fbt-period'], commercialBadDebt: f['commercial-bad-debt'] === 'yes' }],
+  fbtResidual: (f) => {
+    const { fbtRate, yearEnded } = fbtBenefitYear('fbt-residual');
+    return [{ method: f.method, periodType: f['period-type'], amount: f.amount, contribution: f.contribution,
+      available: f.available, type: f.type,
+      ...(f['period-type'] === 'period' ? { periodStart: f['period-start'], periodEnd: f['period-end'] } : {}) },
+    { fbtRate, ended: yearEnded }];
+  },
 });
 Object.assign(FORM_CALLS, { asicFee: (f) => [calculations.asicFeeFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { atoPenaltiesInterest: (f) => [calculations.atoPenaltiesFormInput((name) => f[name] ?? '')] });
@@ -3045,6 +3074,122 @@ test('FBT debt waiver engine and form handle employment waivers, commercial bad 
   }
   assert.throws(() => calculations.fbtDebtWaiver({ waived: '10.005', fbtYear: '2026-27', commercialBadDebt: false }),
     { message: 'Enter a number with no more than 2 decimal places.' });
+});
+
+// FBTAA 1986 Division 12 (ss 45-52), s 58P and s 62: covers all 11 regression cases,
+// all 6 valuation branches across non-period and period, s 58P < $300 boundary and in-house exclusion,
+// s 62 salary-packaging exclusion, period crossing 31 March refusal, specialist refusal and Type 1/2 gross-up.
+test('FBT residual rates match the rate table row for the FBT year ending 31 March 2027', () => {
+  const html = readFileSync(new URL('../_includes/calculators/fbt-residual.html', import.meta.url), 'utf8');
+  const options = [...html.matchAll(/<input type="radio" name="type" value="(\d)" data-gross-up="([^"]+)"/g)];
+  assert.deepEqual(options.map(([, type, rate]) => [type, rate]), [['1', fbtRow[2]], ['2', fbtRow[3]]]);
+  assert.ok(html.includes(`data-fbt-rate="${fbtRow[1]}" data-year-ended="2027"`));
+});
+
+test('FBT residual engine and form cover all 11 regression cases, period rules and refusals', () => {
+  const year = { fbtRate: '47', ended: '2027' };
+  const run = (fields) => {
+    const defaults = { method: 'in-house-public-price', 'period-type': 'non-period', 'period-start': '2026-04-01',
+      'period-end': '2027-03-31', amount: '1000', contribution: '100', available: '0', type: '1', ...fields };
+    const value = (name) => defaults[name] ?? '';
+    return fbtBenefitResult({ dataset: { calculator: 'fbt-residual', fbtRate: '47', yearEnded: '2027' } }, calculations,
+      { aud: (n) => `$${n.toFixed(2)}`, value, money: (name) => `$${value(name)}` });
+  };
+  // Case 1: Eligible in-house public price $1,000, contribution $100 -> taxable value $650 (s 48(a), Type 1).
+  const c1 = run({});
+  assert.equal(c1.inputs, 'in-house identical public offering, 75% of lowest public price, non-period, valuation amount $1000, '
+    + 'employee contribution $100, in-house reduction left $0, Type 1 gross-up');
+  assert.equal(c1.rows[0][1], 's 48(a)');
+  assert.equal(c1.rows[1][1], '$750.00');
+  assert.equal(c1.rows[6][1], '$650.00');
+  assert.equal(c1.rows[8][1], '$1352.14');
+  assert.equal(c1.rows[9][1], '$635.51');
+  assert.equal(c1.principal, 9);
+  assert.match(c1.note, /paragraph 58P\(1\)\(a\)/);
+  assert.match(c1.note, /section 52 otherwise deductible rule/);
+
+  // Case 2 & Case 8: Salary-packaged in-house notional value $1,000, contribution $100 -> $900 (100%, no 75%, no s 62 even with available=1000).
+  const c2 = run({ method: 'in-house-salary-packaging', available: '1000' });
+  assert.equal(c2.rows[0][1], 's 48(aa)');
+  assert.equal(c2.rows[1][1], '$1000.00');
+  assert.equal(c2.rows[5][1], 'Not available (salary-packaged, s 62(2))');
+  assert.equal(c2.rows[6][1], '$900.00');
+  assert.match(c2.note, /subsection 62\(2\)/);
+
+  // Case 3: External arm's-length cost $1,000, contribution $100 -> $900 (s 50(a)).
+  const c3 = run({ method: 'external-cost-price' });
+  assert.equal(c3.rows[0][1], 's 50(a)');
+  assert.equal(c3.rows[5][1], '$900.00');
+
+  // Case 4: Contributions exceed valuation -> $0 taxable value (zero floor, nil-taxable-value s 58P).
+  const c4 = run({ method: 'external-expenditure', amount: '500', contribution: '600', type: '2' });
+  assert.equal(c4.rows[5][1], '$0.00');
+  assert.equal(c4.rows[6][1], 'Not needed (nil taxable value)');
+  assert.equal(c4.rows[8][1], '$0.00');
+
+  // Case 5: External benefit of $299.99 -> NOT automatically exempt (flags s 58P review notice, computes taxable value).
+  const c5 = run({ method: 'external-cost-price', amount: '299.99', contribution: '0', type: '2' });
+  assert.equal(c5.rows[5][1], '$299.99');
+  assert.equal(c5.rows[6][1], 'Review required (under $300; not automatically exempt)');
+  assert.equal(c5.rows[7][1], '$566.02');
+  assert.equal(c5.rows[8][1], '$266.03');
+  assert.match(c5.note, /TR 2007\/12/);
+
+  // Case 6: External benefit of exactly $300.00 -> fails s 58P monetary threshold.
+  const c6 = run({ method: 'external-cost-price', amount: '300', contribution: '0', type: '2' });
+  assert.equal(c6.rows[5][1], '$300.00');
+  assert.equal(c6.rows[6][1], 'Not available ($300 or more, s 58P(1)(e))');
+  assert.match(c6.note, /section 58P\(1\)\(e\)/);
+
+  // Case 7: In-house benefit under $300 -> explicitly no s 58P exemption.
+  const c7 = run({ method: 'in-house-public-price', amount: '200', contribution: '0' });
+  assert.equal(c7.rows[6][1], '$150.00');
+  assert.equal(c7.rows[7][1], 'Not available (in-house residual benefit, s 58P(1)(a))');
+
+  // Valid in-year period benefits: multi-day (92 days) and single-day (1 day, month <= 3).
+  const pMulti = run({ method: 'in-house-notional', 'period-type': 'period', 'period-start': '2026-07-01',
+    'period-end': '2026-09-30', amount: '1000', contribution: '0', available: '400', type: '2' });
+  assert.equal(pMulti.rows[0][1], 's 49(b)');
+  assert.equal(pMulti.rows[1][1], '92 days');
+  assert.equal(pMulti.rows[6][1], '$400.00');
+  assert.equal(pMulti.rows[7][1], '$350.00');
+  const pOneDay = run({ method: 'external-notional', 'period-type': 'period', 'period-start': '2027-02-15',
+    'period-end': '2027-02-15', amount: '1000', contribution: '0', type: '1' });
+  assert.equal(pOneDay.rows[0][1], 's 51(c)');
+  assert.equal(pOneDay.rows[1][1], '1 day');
+  assert.equal(pOneDay.rows[8][1], '$2080.22');
+  assert.equal(pOneDay.rows[9][1], '$977.70');
+
+  // Case 11: Type 1 (2.0802) vs Type 2 (1.8868) exact gross-up & FBT payable.
+  const t1 = calculations.fbtResidual({ method: 'external-notional', periodType: 'non-period', amount: '1000', contribution: '0', available: '0', type: '1' }, year);
+  const t2 = calculations.fbtResidual({ method: 'external-notional', periodType: 'non-period', amount: '1000', contribution: '0', available: '0', type: '2' }, year);
+  assert.deepEqual([t1.grossedUp, t1.fbt, t2.grossedUp, t2.fbt], [2080.22, 977.7, 1886.79, 886.79]);
+
+  // Case 9: Period crossing 31 March -> explicit refusal (both 31 March 2027 and 31 March 2026).
+  assert.throws(() => run({ method: 'external-expenditure', 'period-type': 'period', 'period-start': '2027-01-01', 'period-end': '2027-06-30' }),
+    /This period crosses 31 March \(section 46\)/);
+  assert.throws(() => run({ method: 'external-expenditure', 'period-type': 'period', 'period-start': '2026-03-31', 'period-end': '2026-04-01' }),
+    /This period crosses 31 March \(section 46\)/);
+  // Wholly outside FBT year, reversed dates, invalid calendar dates (month 13, 30 Feb, non-string).
+  assert.throws(() => run({ 'period-type': 'period', 'period-start': '2025-07-01', 'period-end': '2025-09-30' }),
+    /must fall wholly within the FBT year 1 April 2026 to 31 March 2027/);
+  assert.throws(() => run({ 'period-type': 'period', 'period-start': '2026-09-30', 'period-end': '2026-07-01' }),
+    { message: 'The period start date must be on or before the period end date.' });
+  for (const badDate of ['2026-13-01', '2026-02-30', 'not-a-date', 20260701]) {
+    assert.throws(() => calculations.fbtResidual({ method: 'external-cost-price', periodType: 'period',
+      periodStart: badDate, periodEnd: '2026-07-31', amount: '100', contribution: '0', available: '0', type: '1' }, year),
+    { message: 'Enter the period start date as a calendar date.' });
+  }
+
+  // Case 10: Unsupported specialist valuation (airline transport) -> explicit refusal.
+  assert.throws(() => run({ method: 'specialist-airline-transport' }),
+    /airline transport \(paragraphs 48\(ab\) and 49\(ab\)\)/);
+  // Unknown method, invalid periodType, non-positive amount, available > 1000, invalid gross-up type.
+  assert.throws(() => run({ method: 'unknown-rule' }), { message: 'Choose a valuation rule.' });
+  assert.throws(() => run({ 'period-type': 'annual' }), { message: 'Choose whether the benefit is a non-period or period residual benefit.' });
+  assert.throws(() => run({ amount: '0' }), { message: 'Enter an amount between 0.01 and 1000000000.' });
+  assert.throws(() => run({ available: '1000.01' }), { message: 'Enter an amount between 0 and 1000.' });
+  assert.throws(() => run({ type: '3' }), { message: 'Choose a gross-up type.' });
 });
 
 // s 19(1)(ba): RD above GD leaves no notional deduction, so the value is not increased. Worked by hand at

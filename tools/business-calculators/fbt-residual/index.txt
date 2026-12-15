@@ -1,0 +1,80 @@
+# FBT residual fringe benefits calculator: ss 45-52
+
+Source: https://duguid.com.au/tools/business-calculators/fbt-residual/
+
+> Taxable value, Type 1 or Type 2 gross-up and 47% FBT on a residual fringe benefit (ss 45-52), with s 58P under $300 review and s 62 $1,000 cap.
+
+# FBT residual fringe benefits calculator
+
+Taxable value, grossed-up value and FBT on an in-house or external residual fringe benefit under Division 12 (sections 45 to 52).
+
+Published 15 December 2026. Last checked 15 December 2026.
+
+JavaScript runs the calculator; formulas and sources follow below.
+
+Inputs for one residual fringe benefit, 2026-27 FBT year
+
+Valuation rule (ss 48 to 51) In-house, identical benefit provided to the public: 75% of public price (s 48(a)/49(a)) In-house, non-identical or fallback: 75% of notional value (s 48(b)/49(b)) In-house under salary packaging: 100% of notional value, no s 62 (s 48(aa)/49(aa)) External, purchased at arm’s length: cost price (s 50(a)/51(a)) External, third-party provider: employer’s expenditure (s 50(b)/51(b)) External, other: notional value (s 50(c)/51(c)) Airline transport or other specialist valuation concession (refused) Benefit timing (s 46) Non-period residual benefit (ss 48, 50) Period residual benefit wholly within 2026-27 (ss 46, 49, 51) Period benefits only: start date Period benefits only: end date Valuation amount, with GST (AUD) Employee contribution (AUD) Eligible in-house rules outside salary packaging only: confirmed unused s 62 balance (AUD) Entitled to GST credits for providing the benefit? Yes: Type 1 gross-up, 2.0802 No: Type 2 gross-up, 1.8868
+
+Leave s 62 at $0 unless confirmed across all eligible in-house benefits. External benefits under $300 flag s 58P review; in-house benefits never qualify. Sections 47, 47A and 52 are excluded.
+
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: in-house identical public offering, 75% of lowest public price, non-period, valuation amount $1,000.00, employee contribution $100.00, in-house reduction left $0.00, Type 1 gross-up. Statutory valuation rule s 48(a) Value before contribution $750.00 Employee contribution applied $100.00 Excess contribution $0.00 Value after contribution $650.00 In-house reduction, section 62 $0.00 Taxable value $650.00 Section 58P minor benefit Not available (in-house residual benefit, s 58P(1)(a)) Grossed-up taxable value (Type 1) $1,352.14 FBT at 47% $635.51 In-house residual fringe benefits do not qualify for the section 58P minor benefits exemption regardless of value (paragraph 58P(1)(a)). The $1,000 in-house reduction in section 62 is for all of the employee’s in-house fringe benefits in the year together. Does not apply the section 52 otherwise deductible rule or assess sections 47 and 47A exemptions, which require separate eligibility review. Type 1 gross-up requires employer or provider GST credit entitlement for providing the benefit, not merely GST on an invoice.
+
+## How the FBT residual fringe benefits calculator works
+
+The FBT residual fringe benefits calculator values one residual fringe benefit for the FBT year 1 April 2026 to 31 March 2027 under Division 12 (sections 45 to 52) of the Fringe Benefits Tax Assessment Act 1986. A residual benefit is any employment-related benefit outside Divisions 2 to 11, such as private use of a non-car vehicle, free or discounted employer services or employer-paid memberships.
+
+In-house residual benefits (sections 48 and 49) have no blanket 75% rule. A salary-packaged in-house residual benefit is valued at 100% of notional value (paragraphs 48(aa) and 49(aa)) and cannot use section 62. Outside salary packaging, an identical public offering takes 75% of the lowest arm’s length public price (paragraphs 48(a) and 49(a)), and any other non-identical benefit takes 75% of notional value (paragraphs 48(b) and 49(b)). External residual benefits (sections 50 and 51) take 100% of arm’s length cost price, employer expenditure or notional value. Employee contributions reduce the value, floored at $0.00.
+
+For period benefits (section 46), enter dates wholly within 2026-27 and that period’s or billing period’s valuation amount. Spans crossing 31 March are refused rather than naively annualised, as section 46 treats each FBT year (or billing period under subsection 46(2)) separately. For eligible in-house benefits outside salary packaging, section 62 provides up to $1,000 in aggregate per employee across all eligible in-house benefits in the FBT year, so the field defaults to $0.00.
+
+Section 58P minor benefits are never exempted automatically: in-house residual benefits are excluded regardless of value (paragraph 58P(1)(a)); external benefits of $300.00 or more fail paragraph 58P(1)(e); and external benefits of $299.99 or less remain valued whilst flagging a TR 2007/12 review under paragraph 58P(1)(f). Gross-up uses exact Type 1 (2.0802, requiring GST credit entitlement for providing the benefit, not merely GST on an invoice) or Type 2 (1.8868) at 47% FBT. On the opening example ($1,000.00 public price, $100.00 contribution, $0.00 s 62, Type 1), taxable value is $650.00, grossed-up value is $1,352.14 and FBT is $635.51. Combine benefits in the FBT return calculator.
+
+## What the FBT residual fringe benefits calculator does not cover
+
+The calculator explicitly refuses airline transport residual benefits (paragraphs 48(ab) and 49(ab)), other specialist residual valuation concessions and period spans crossing 31 March (section 46). It excludes the section 52 otherwise deductible rule and does not assess section 47 or section 47A exemptions (such as business-premises facilities, qualifying non-car work vehicles under subsection 47(6) or no-private-use declarations) or paragraph 58P(1)(f) minor benefit factors. It values one benefit for a taxable employer without not-for-profit rebates (section 65J) or capping thresholds (section 57A). Confirm the figures with the ATO’s guide or a registered tax agent.
+
+## Worked example
+
+An in-house non-period residual benefit identical to a public offering priced at $1,000.00, with a $100.00 contribution and $0.00 of section 62 reduction, has a $750.00 gross value and $650.00 taxable value. With Type 1 GST credit entitlement, its grossed-up value is $1,352.14 and FBT is $635.51. The calculator above opens on this case.
+
+## Boundary cases
+
+Last verified 2026-12-15 Sources & method
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: FBT residual fringe benefits calculator
+
+Case | Inputs | Result
+Eligible in-house public price $1,000 less $100 contribution (s 48(a), Type 1) | in-house-public-price, non-period, amount $1,000.00, contribution $100.00, s 62 left $0.00, Type 1; FBT year ending 31 March 2027 | Provision s 48(a), in-house, value before contributions $750.00, contribution applied $100.00, excess contribution $0.00, value after the contribution $650.00, section 62 eligible, in-house reduction $0.00, taxable value $650.00, section 58P excluded (in-house), grossed-up taxable value $1,352.14, FBT $635.51
+Salary-packaged in-house notional value $1,000 less $100 contribution takes 100% (s 48(aa), no 75% discount) | in-house-salary-packaging, non-period, amount $1,000.00, contribution $100.00, s 62 left $0.00, Type 1; FBT year ending 31 March 2027 | Provision s 48(aa), in-house, value before contributions $1,000.00, contribution applied $100.00, excess contribution $0.00, value after the contribution $900.00, section 62 excluded (salary-packaged), in-house reduction $0.00, taxable value $900.00, section 58P excluded (in-house), grossed-up taxable value $1,872.19, FBT $879.93
+External arm’s length cost $1,000 less $100 contribution (s 50(a), Type 1) | external-cost-price, non-period, amount $1,000.00, contribution $100.00, s 62 left $0.00, Type 1; FBT year ending 31 March 2027 | Provision s 50(a), external, value before contributions $1,000.00, contribution applied $100.00, excess contribution $0.00, value after the contribution $900.00, section 62 not applicable (external), in-house reduction $0.00, taxable value $900.00, section 58P not available ($300 or more), grossed-up taxable value $1,872.19, FBT $879.93
+Contributions exceeding valuation floor taxable value at nil | external-expenditure, non-period, amount $500.00, contribution $600.00, s 62 left $0.00, Type 2; FBT year ending 31 March 2027 | Provision s 50(b), external, value before contributions $500.00, contribution applied $500.00, excess contribution $100.00, value after the contribution $0.00, section 62 not applicable (external), in-house reduction $0.00, taxable value $0.00, section 58P not needed (nil taxable value), grossed-up taxable value $0.00, FBT $0.00
+External benefit of $299.99 flags section 58P review without exempting automatically | external-cost-price, non-period, amount $299.99, contribution $0.00, s 62 left $0.00, Type 2; FBT year ending 31 March 2027 | Provision s 50(a), external, value before contributions $299.99, contribution applied $0.00, excess contribution $0.00, value after the contribution $299.99, section 62 not applicable (external), in-house reduction $0.00, taxable value $299.99, section 58P review required (under $300), grossed-up taxable value $566.02, FBT $266.03
+External benefit of exactly $300.00 fails the section 58P threshold of less than $300 | external-cost-price, non-period, amount $300.00, contribution $0.00, s 62 left $0.00, Type 2; FBT year ending 31 March 2027 | Provision s 50(a), external, value before contributions $300.00, contribution applied $0.00, excess contribution $0.00, value after the contribution $300.00, section 62 not applicable (external), in-house reduction $0.00, taxable value $300.00, section 58P not available ($300 or more), grossed-up taxable value $566.04, FBT $266.04
+In-house residual benefit under $300 is excluded from section 58P (s 58P(1)(a)) | in-house-public-price, non-period, amount $200.00, contribution $0.00, s 62 left $0.00, Type 1; FBT year ending 31 March 2027 | Provision s 48(a), in-house, value before contributions $150.00, contribution applied $0.00, excess contribution $0.00, value after the contribution $150.00, section 62 eligible, in-house reduction $0.00, taxable value $150.00, section 58P excluded (in-house), grossed-up taxable value $312.03, FBT $146.66
+Salary-packaged in-house benefit excludes section 62 even when a balance is entered (s 62(2)) | in-house-salary-packaging, non-period, amount $1,000.00, contribution $100.00, s 62 left $1,000.00, Type 1; FBT year ending 31 March 2027 | Provision s 48(aa), in-house, value before contributions $1,000.00, contribution applied $100.00, excess contribution $0.00, value after the contribution $900.00, section 62 excluded (salary-packaged), in-house reduction $0.00, taxable value $900.00, section 58P excluded (in-house), grossed-up taxable value $1,872.19, FBT $879.93
+In-house period residual benefit wholly within 2026-27 applies confirmed section 62 balance (s 49(b), Type 2) | in-house-notional, period 2026-07-01 to 2026-09-30, amount $1,000.00, contribution $0.00, s 62 left $400.00, Type 2; FBT year ending 31 March 2027 | Provision s 49(b), in-house, value before contributions $750.00, contribution applied $0.00, excess contribution $0.00, value after the contribution $750.00, section 62 eligible, in-house reduction $400.00, taxable value $350.00, section 58P excluded (in-house), grossed-up taxable value $660.38, FBT $310.38, 92 days
+Type 1 gross-up (2.0802) on $1,000 external residual benefit | external-notional, non-period, amount $1,000.00, contribution $0.00, s 62 left $0.00, Type 1; FBT year ending 31 March 2027 | Provision s 50(c), external, value before contributions $1,000.00, contribution applied $0.00, excess contribution $0.00, value after the contribution $1,000.00, section 62 not applicable (external), in-house reduction $0.00, taxable value $1,000.00, section 58P not available ($300 or more), grossed-up taxable value $2,080.22, FBT $977.70
+Type 2 gross-up (1.8868) on $1,000 external residual benefit | external-notional, non-period, amount $1,000.00, contribution $0.00, s 62 left $0.00, Type 2; FBT year ending 31 March 2027 | Provision s 50(c), external, value before contributions $1,000.00, contribution applied $0.00, excess contribution $0.00, value after the contribution $1,000.00, section 62 not applicable (external), in-house reduction $0.00, taxable value $1,000.00, section 58P not available ($300 or more), grossed-up taxable value $1,886.79, FBT $886.79
+Period benefit crossing 31 March is explicitly refused (section 46) | external-expenditure, period 2027-01-01 to 2027-06-30, amount $1,000.00, contribution $0.00, s 62 left $0.00, Type 1; FBT year ending 31 March 2027 | Refused: this period crosses 31 March (section 46): a period residual benefit extending across two FBT years is treated as a separate benefit for each FBT year, with billing-period allocation under subsection 46(2) where applicable. Enter the portion wholly within 1 April 2026 to 31 March 2027 rather than annualising
+Airline transport or specialist residual valuation is explicitly refused (ss 48(ab), 49(ab)) | specialist-airline-transport, non-period, amount $1,000.00, contribution $0.00, s 62 left $0.00, Type 1; FBT year ending 31 March 2027 | Refused: this calculator does not value airline transport (paragraphs 48(ab) and 49(ab)) or other specialist residual valuation concessions: value the benefit separately under its specific provision
+
+One of the 108 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Related
+
+- FBT rate and gross-up rates
+- FBT return calculator
+- FBT property calculator
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- FBT return calculator: https://duguid.com.au/tools/business-calculators/fbt-return/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- 108 business calculators: https://duguid.com.au/tools/business-calculators/
+- FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
+- FBT property calculator: https://duguid.com.au/tools/business-calculators/fbt-property/

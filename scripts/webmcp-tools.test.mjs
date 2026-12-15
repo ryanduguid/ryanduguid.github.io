@@ -114,7 +114,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_pcg_2021_4_allocation', 'check_psi_rules', 'calculate_rental_property',
     'calculate_super_benefit_tax', 'calculate_unused_leave_withholding', 'calculate_workers_compensation_premium',
     'calculate_business_days', 'calculate_division_296_tax', 'calculate_fbt_car', 'calculate_fbt_car_parking',
-    'calculate_fbt_debt_waiver', 'calculate_fbt_expense_payment', 'calculate_fbt_loan', 'calculate_fbt_meal_entertainment', 'calculate_fbt_property',
+    'calculate_fbt_debt_waiver', 'calculate_fbt_expense_payment', 'calculate_fbt_loan', 'calculate_fbt_meal_entertainment', 'calculate_fbt_property', 'calculate_fbt_residual',
     'calculate_land_tax', 'calculate_termination_payment', 'calculate_transfer_duty',
     'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_age_pension', 'calculate_jobseeker_payment', 'calculate_help_to_buy', 'calculate_home_guarantee', 'calculate_gst_corrections', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_gst_food_retailer_sam', 'calculate_tourist_refund',
     'calculate_deferred_revenue', 'calculate_impairment_test', 'calculate_tofa_accruals',
@@ -1866,7 +1866,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered.filter((key) => !HOSTED_FORMS.has(key) && key !== 'cgt-parcels'), slugs);
-  assert.equal(registered.length + 2, 136);
+  assert.equal(registered.length + 2, 137);
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
@@ -2151,6 +2151,92 @@ test('FBT debt waiver tool covers Type 2 gross-up, 2025-26, commercial bad debt 
   await assert.rejects(tool.execute({ amountWaived: '5000', fbtYear: '2016-17' }), /fbtYear/);
   await assert.rejects(tool.execute({ amountWaived: '5000', gstCreditEntitled: true }), /gstCreditEntitled is not an input of this tool/);
   await assert.rejects(tool.execute({ amountWaived: '5000', extra: 1 }), /extra is not an input of this tool/);
+});
+
+test('FBT residual tool covers all 11 regression cases, form attributes and refusals', async () => {
+  const tool = tools['fbt-residual'];
+  const formText = readFileSync('_includes/calculators/fbt-residual.html', 'utf8');
+  const formMatch = formText.match(/data-fbt-rate="([^"]+)" data-year-ended="([^"]+)"/);
+  const t1 = formText.match(/name="type" value="1" data-gross-up="([^"]+)"/);
+  const t2 = formText.match(/name="type" value="2" data-gross-up="([^"]+)"/);
+  assert.ok(formMatch && t1 && t2);
+  assert.deepEqual(calculate.FBT_RESIDUAL_YEAR, {
+    fbtRate: formMatch[1], ended: formMatch[2], type1GrossUp: t1[1], type2GrossUp: t2[1],
+  });
+  // Case 1: Eligible in-house public price $1,000, contribution $100 -> $650 taxable, Type 1.
+  const c1 = await tool.execute({
+    method: 'in-house-public-price', valuationAmount: '1000', employeeContribution: '100', gstCreditEntitled: true,
+  });
+  assert.deepEqual([c1.provision, c1.grossValue, c1.taxableValue, c1.inHouseReduction, c1.minorBenefitStatus,
+    c1.minorBenefitAutoExempt, c1.otherwiseDeductibleApplied, c1.grossUpType, c1.grossUpRate, c1.grossedUpTaxableValue,
+    c1.fbt, c1.currency, c1.source],
+  ['s 48(a)', '750.00', '650.00', '0.00', 'excluded-in-house', false, false, 1, '2.0802', '1352.14', '635.51', 'AUD',
+    'https://duguid.com.au/tools/business-calculators/fbt-residual/']);
+  assert.doesNotThrow(() => JSON.stringify(c1));
+  // Case 2 & Case 8: Salary-packaged in-house notional value $1,000, contribution $100 -> $900 (100%, no s 62).
+  const c2 = await tool.execute({
+    method: 'in-house-salary-packaging', valuationAmount: '1000', employeeContribution: '100', gstCreditEntitled: true,
+  });
+  assert.deepEqual([c2.provision, c2.grossValue, c2.taxableValue, c2.section62Eligible, c2.section62Status, c2.inHouseReduction],
+    ['s 48(aa)', '1000.00', '900.00', false, 'excluded-salary-packaging', '0.00']);
+  await assert.rejects(tool.execute({
+    method: 'in-house-salary-packaging', valuationAmount: '1000', inHouseReductionAvailable: '500', gstCreditEntitled: true,
+  }), /subsection 62\(2\)/);
+  // Case 3: External arm's-length cost $1,000, contribution $100 -> $900.
+  const c3 = await tool.execute({
+    method: 'external-cost-price', valuationAmount: '1000', employeeContribution: '100', gstCreditEntitled: true,
+  });
+  assert.deepEqual([c3.provision, c3.taxableValue, c3.section62Status], ['s 50(a)', '900.00', 'not-applicable-external']);
+  await assert.rejects(tool.execute({
+    method: 'external-cost-price', valuationAmount: '1000', inHouseReductionAvailable: '100', gstCreditEntitled: true,
+  }), /not external benefits/);
+  // Case 4: Contributions exceed valuation -> $0 taxable value.
+  const c4 = await tool.execute({
+    method: 'external-expenditure', valuationAmount: '500', employeeContribution: '600', gstCreditEntitled: false,
+  });
+  assert.deepEqual([c4.taxableValue, c4.excessContribution, c4.minorBenefitStatus, c4.fbt], ['0.00', '100.00', 'nil-taxable-value', '0.00']);
+  // Case 5: External $299.99 -> review-required, NOT auto-exempt.
+  const c5 = await tool.execute({ method: 'external-cost-price', valuationAmount: '299.99', gstCreditEntitled: false });
+  assert.deepEqual([c5.taxableValue, c5.minorBenefitStatus, c5.minorBenefitAutoExempt, c5.grossedUpTaxableValue, c5.fbt],
+    ['299.99', 'review-required', false, '566.02', '266.03']);
+  // Case 6: External $300.00 -> above-threshold.
+  const c6 = await tool.execute({ method: 'external-cost-price', valuationAmount: '300', gstCreditEntitled: false });
+  assert.deepEqual([c6.taxableValue, c6.minorBenefitStatus], ['300.00', 'above-threshold']);
+  // Case 7: In-house under $300 -> excluded-in-house.
+  const c7 = await tool.execute({ method: 'in-house-public-price', valuationAmount: '200', gstCreditEntitled: true });
+  assert.deepEqual([c7.taxableValue, c7.minorBenefitStatus], ['150.00', 'excluded-in-house']);
+  // Valid in-year period + s 62 balance.
+  const p = await tool.execute({
+    method: 'in-house-notional', periodType: 'period', periodStart: '2026-07-01', periodEnd: '2026-09-30',
+    valuationAmount: '1000', inHouseReductionAvailable: '400', gstCreditEntitled: false,
+  });
+  assert.deepEqual([p.provision, p.periodDays, p.inHouseReduction, p.taxableValue, p.grossedUpTaxableValue, p.fbt],
+    ['s 49(b)', 92, '400.00', '350.00', '660.38', '310.38']);
+  // Case 11: Type 1 vs Type 2 exact gross-up & FBT.
+  const gt1 = await tool.execute({ method: 'external-notional', valuationAmount: '1000', gstCreditEntitled: true });
+  const gt2 = await tool.execute({ method: 'external-notional', valuationAmount: '1000', gstCreditEntitled: false });
+  assert.deepEqual([gt1.grossUpType, gt1.grossUpRate, gt1.grossedUpTaxableValue, gt1.fbt,
+    gt2.grossUpType, gt2.grossUpRate, gt2.grossedUpTaxableValue, gt2.fbt],
+  [1, '2.0802', '2080.22', '977.70', 2, '1.8868', '1886.79', '886.79']);
+  // Case 9: Period crossing 31 March -> explicit refusal.
+  await assert.rejects(tool.execute({
+    method: 'external-expenditure', periodType: 'period', periodStart: '2027-01-01', periodEnd: '2027-06-30',
+    valuationAmount: '1000', gstCreditEntitled: true,
+  }), /crosses 31 March \(section 46\)/);
+  // Case 10: Specialist airline transport -> explicit refusal.
+  await assert.rejects(tool.execute({
+    method: 'specialist-airline-transport', valuationAmount: '1000', gstCreditEntitled: true,
+  }), /airline transport \(paragraphs 48\(ab\) and 49\(ab\)\)/);
+  // Period field mismatches & unknown extra input.
+  await assert.rejects(tool.execute({
+    method: 'external-cost-price', periodType: 'non-period', periodStart: '2026-07-01', valuationAmount: '1000', gstCreditEntitled: true,
+  }), /apply only when periodType is "period"/);
+  await assert.rejects(tool.execute({
+    method: 'external-cost-price', periodType: 'period', periodStart: '2026-07-01', valuationAmount: '1000', gstCreditEntitled: true,
+  }), /periodStart and periodEnd are required/);
+  await assert.rejects(tool.execute({
+    method: 'external-cost-price', valuationAmount: '1000', gstCreditEntitled: true, extra: 1,
+  }), /extra is not an input of this tool/);
 });
 
 test('FBT expense payment tool covers external and in-house examples and refuses mismatched or unknown inputs', async () => {

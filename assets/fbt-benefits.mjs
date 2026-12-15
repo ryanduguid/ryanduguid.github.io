@@ -1,9 +1,10 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// Taxable values of 6 fringe benefits under the Fringe Benefits Tax Assessment Act 1986
-// (Compilation No. 97, 1 July 2026): a debt waiver (Division 3, ss 14-15), a loan (Division 4),
-// meal entertainment (Division 9A) and car parking (Division 10A), ported from the fbt-loan,
+// Taxable values of 7 fringe benefits under the Fringe Benefits Tax Assessment Act 1986
+// (Compilation No. 97, C2026C00332, 1 July 2026): a debt waiver (Division 3, ss 14-15), a loan
+// (Division 4), meal entertainment (Division 9A), car parking (Division 10A) and residual
+// (Division 12, ss 45-52), with loan, meal entertainment and car parking ported from the fbt-loan,
 // fbt-meal-entertainment and fbt-car-parking worksheets of ryanduguid/australian-accounting's
 // australian-tax-calculators at 376607610d73c4e13a3dbc8ea316bc4490fbb19a; an expense payment
 // (Division 5) and property (Division 11), ported from its fbt-expense-payment and
@@ -375,4 +376,136 @@ export function fbtDebtWaiver(d) {
   const { grossedUp, fbt } = fbtGrossUp(waived, '2', '47');
   if (d.commercialBadDebt) return { fringeBenefit: false, taxableValue: 0, grossedUp: 0, fbt: 0 };
   return { fringeBenefit: true, taxableValue: dollars(waived), grossedUp, fbt };
+}
+
+/**
+ * @typedef {'in-house-public-price' | 'in-house-notional' | 'in-house-salary-packaging'
+ *   | 'external-cost-price' | 'external-expenditure' | 'external-notional'
+ *   | 'specialist-airline-transport'} ResidualMethod
+ * @typedef {'non-period' | 'period'} ResidualPeriodType
+ * @typedef {'eligible' | 'excluded-salary-packaging' | 'not-applicable-external'} Section62Status
+ * @typedef {'excluded-in-house' | 'nil-taxable-value' | 'review-required' | 'above-threshold'} MinorBenefitStatus
+ * @typedef {{method: ResidualMethod, periodType: ResidualPeriodType, amount: string, contribution: string,
+ *   available: string, type: '1' | '2', periodStart?: string, periodEnd?: string}} FbtResidual
+ * @typedef {{fbtRate: string, ended: string}} FbtResidualYear
+ * @typedef {{provision: string, inHouse: boolean, gross: number, contributionApplied: number, excess: number,
+ *   valueAfterContribution: number, section62Eligible: boolean, section62Status: Section62Status,
+ *   inHouseReduction: number, taxableValue: number, minorBenefitStatus: MinorBenefitStatus,
+ *   grossedUp: number, fbt: number, periodDays?: number}} FbtResidualValue
+ */
+
+/** Published 2026-27 FBT year parameters for the residual fringe benefits calculator. */
+export const FBT_RESIDUAL_YEAR = { fbtRate: '47', ended: '2027', type1GrossUp: '2.0802', type2GrossUp: '1.8868' };
+
+/** Valuation rule options accepted by fbtResidual, including the explicitly refused specialist branch. */
+export const RESIDUAL_METHODS = [
+  'in-house-public-price',
+  'in-house-notional',
+  'in-house-salary-packaging',
+  'external-cost-price',
+  'external-expenditure',
+  'external-notional',
+  'specialist-airline-transport',
+];
+
+/** Division 12 (ss 48-51) valuation rules: in-house (ss 48, 49) and external (ss 50, 51).
+ * @type {Map<string, {inHouse: boolean, salaryPackaged: boolean, nonPeriod: string, period: string, value: (cents: bigint) => bigint}>} */
+const RESIDUAL_VALUATION_RULES = new Map([
+  ['in-house-public-price', { inHouse: true, salaryPackaged: false, nonPeriod: 's 48(a)', period: 's 49(a)', value: quarters }],
+  ['in-house-notional', { inHouse: true, salaryPackaged: false, nonPeriod: 's 48(b)', period: 's 49(b)', value: quarters }],
+  ['in-house-salary-packaging', { inHouse: true, salaryPackaged: true, nonPeriod: 's 48(aa)', period: 's 49(aa)', value: (c) => c }],
+  ['external-cost-price', { inHouse: false, salaryPackaged: false, nonPeriod: 's 50(a)', period: 's 51(a)', value: (c) => c }],
+  ['external-expenditure', { inHouse: false, salaryPackaged: false, nonPeriod: 's 50(b)', period: 's 51(b)', value: (c) => c }],
+  ['external-notional', { inHouse: false, salaryPackaged: false, nonPeriod: 's 50(c)', period: 's 51(c)', value: (c) => c }],
+]);
+
+/** Parses an ISO YYYY-MM-DD calendar date and identifies the FBT year (ending 31 March) it belongs to.
+ * @param {unknown} text @param {string} label */
+function isoDate(text, label) {
+  const date = new Date(`${text}T00:00:00Z`);
+  if (typeof text !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(text) || !Number.isFinite(date.getTime())
+    || date.toISOString().slice(0, 10) !== text) throw new Error(`Enter the ${label} as a calendar date.`);
+  const yr = Number(text.slice(0, 4));
+  const mo = Number(text.slice(5, 7));
+  return { iso: text, ms: date.getTime(), fbtEnded: mo >= 4 ? yr + 1 : yr };
+}
+
+/** Validates a period residual benefit's dates under s 46: refuses spans crossing 31 March or outside the FBT year.
+ * @param {unknown} startText @param {unknown} endText @param {number} ended */
+function residualPeriodDays(startText, endText, ended) {
+  const start = isoDate(startText, 'period start date');
+  const end = isoDate(endText, 'period end date');
+  if (start.iso > end.iso) throw new Error('The period start date must be on or before the period end date.');
+  if (start.fbtEnded !== end.fbtEnded) {
+    throw new Error(`This period crosses 31 March (section 46): a period residual benefit extending across two FBT years `
+      + `is treated as a separate benefit for each FBT year, with billing-period allocation under subsection 46(2) `
+      + `where applicable. Enter the portion wholly within 1 April ${ended - 1} to 31 March ${ended} rather than annualising.`);
+  }
+  if (start.fbtEnded !== ended) {
+    throw new Error(`The benefit period must fall wholly within the FBT year 1 April ${ended - 1} to 31 March ${ended} (section 46).`);
+  }
+  return Math.round((end.ms - start.ms) / 86400000) + 1;
+}
+
+/** Section 58P minor benefits status: strictly < $300 for external benefits only (never exempt automatically);
+ * in-house residual benefits are excluded under paragraph 58P(1)(a).
+ * @param {boolean} inHouse @param {bigint} taxableCents @returns {MinorBenefitStatus} */
+function residualMinorStatus(inHouse, taxableCents) {
+  if (inHouse) return 'excluded-in-house';
+  if (taxableCents === 0n) return 'nil-taxable-value';
+  return taxableCents < 30000n ? 'review-required' : 'above-threshold';
+}
+
+/** A residual fringe benefit's taxable value, grossed-up value and FBT under Division 12 (ss 45-52)
+ * of the Fringe Benefits Tax Assessment Act 1986 (Compilation No. 97, C2026C00332, 1 July 2026).
+ * Covers in-house non-period (s 48) and period (s 49) rules, distinguishing 75% public price,
+ * 75% fallback notional value and 100% salary-packaged notional value, and external non-period (s 50)
+ * and period (s 51) rules. Explicitly refuses airline transport and specialist concessions (ss 48(ab), 49(ab))
+ * and period spans crossing 31 March (s 46). Flags external benefits strictly under $300 for s 58P review
+ * without exempting automatically, excludes in-house benefits from s 58P (s 58P(1)(a)), applies an independently
+ * confirmed remaining s 62 balance up to $1,000 for eligible in-house benefits outside salary packaging only
+ * (s 62(2)), and leaves the s 52 otherwise deductible rule and ss 47/47A exemptions outside scope.
+ * @param {FbtResidual} b @param {FbtResidualYear} year @returns {FbtResidualValue} */
+export function fbtResidual(b, year) {
+  if (b.method === 'specialist-airline-transport') {
+    throw new Error('This calculator does not value airline transport (paragraphs 48(ab) and 49(ab)) or other '
+      + 'specialist residual valuation concessions: value the benefit separately under its specific provision.');
+  }
+  const rule = RESIDUAL_VALUATION_RULES.get(b.method);
+  if (!rule) throw new Error('Choose a valuation rule.');
+  if (!['non-period', 'period'].includes(b.periodType)) {
+    throw new Error('Choose whether the benefit is a non-period or period residual benefit.');
+  }
+  const ended = number(year.ended, { min: 2000, max: 2100, integer: true });
+  const periodDays = b.periodType === 'period' ? residualPeriodDays(b.periodStart, b.periodEnd, ended) : undefined;
+  const baseCents = BigInt(Math.round(number(b.amount, { min: 0.01, max: 1e9, money: true }) * 100));
+  const contributionCents = money(b.contribution);
+  const availableCents = money(b.available, 1000);
+  const grossCents = rule.value(baseCents);
+  const appliedCents = least(contributionCents, grossCents);
+  const afterCents = grossCents - appliedCents;
+  const section62Eligible = rule.inHouse && !rule.salaryPackaged;
+  /** @type {Section62Status} */
+  let section62Status = 'not-applicable-external';
+  if (section62Eligible) section62Status = 'eligible';
+  else if (rule.inHouse) section62Status = 'excluded-salary-packaging';
+  const inHouseCents = section62Eligible ? least(availableCents, afterCents) : 0n;
+  const taxableCents = afterCents - inHouseCents;
+  const { grossedUp, fbt } = fbtGrossUp(taxableCents, b.type, year.fbtRate);
+  return {
+    provision: b.periodType === 'period' ? rule.period : rule.nonPeriod,
+    inHouse: rule.inHouse,
+    gross: dollars(grossCents),
+    contributionApplied: dollars(appliedCents),
+    excess: dollars(contributionCents - appliedCents),
+    valueAfterContribution: dollars(afterCents),
+    section62Eligible,
+    section62Status,
+    inHouseReduction: dollars(inHouseCents),
+    taxableValue: dollars(taxableCents),
+    minorBenefitStatus: residualMinorStatus(rule.inHouse, taxableCents),
+    grossedUp,
+    fbt,
+    ...(periodDays === undefined ? {} : { periodDays }),
+  };
 }
