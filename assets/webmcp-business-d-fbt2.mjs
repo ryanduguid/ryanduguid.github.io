@@ -1,9 +1,10 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// WebMCP tool descriptors for FBT debt waiver, FBT expense payment, FBT property and FBT residual. Imported by assets/webmcp-business-d.mjs.
+// WebMCP tool descriptors for FBT debt waiver, FBT expense payment, FBT housing, FBT property and FBT residual. Imported by assets/webmcp-business-d.mjs.
 
 import { FBT_DEBT_WAIVER_YEARS, FBT_RESIDUAL_YEAR, RESIDUAL_METHODS } from './fbt-benefits.mjs';
+import { FBT_HOUSING_METHODS, FBT_HOUSING_STATES, FBT_HOUSING_YEAR } from './fbt-housing.mjs';
 import { checkModeFields } from './webmcp-business-c-workforce.mjs';
 
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
@@ -310,6 +311,98 @@ export function fbtResidualTool(kit, fbtResidual) {
         currency: 'AUD',
         source: `${CALCULATORS}fbt-residual/`,
       };
+    },
+  });
+}
+
+const HOUSING_COMMON = new Set(['method']);
+const HOUSING_ALLOWED = new Map([
+  ['base-year', new Set(['marketValue', 'tenancyDays', 'employeeContribution', 'gstCreditEntitled'])],
+  ['indexed', new Set(['priorStatutoryAnnualValue', 'state', 'baseYearEnded', 'tenancyDays', 'employeeContribution', 'gstCreditEntitled'])],
+  ['accommodation-business', new Set(['marketValue', 'inHouse', 'employeeContribution', 'gstCreditEntitled'])],
+  ['outside-australia', new Set(['marketValue', 'employeeContribution', 'gstCreditEntitled'])],
+  ['remote-area-exempt', new Set()],
+]);
+const HOUSING_REQUIRED = new Map([
+  ['base-year', ['marketValue', 'tenancyDays']],
+  ['indexed', ['priorStatutoryAnnualValue', 'state', 'baseYearEnded', 'tenancyDays']],
+  ['accommodation-business', ['marketValue', 'inHouse']],
+  ['outside-australia', ['marketValue']],
+  ['remote-area-exempt', []],
+]);
+
+/** Formats the fbtHousing engine result for the calculate_fbt_housing WebMCP tool.
+ * @param {import('./fbt-housing.mjs').FbtHousingValue} r @param {string} method
+ * @param {string | undefined} state @param {boolean} gstCreditEntitled
+ * @param {(value: number) => string} dollars @param {string} source */
+function formatHousingResult(r, method, state, gstCreditEntitled, dollars, source) {
+  return {
+    fbtYearEnding: `${FBT_HOUSING_YEAR.ended}-03-31`,
+    method,
+    provision: r.provision,
+    exempt: r.exempt,
+    ...(r.indexationFactor === undefined ? {} : { state, indexationFactor: r.indexationFactor }),
+    ...(r.inHouseFactor === undefined ? {} : { inHouseFactor: r.inHouseFactor }),
+    ...(r.statutoryAnnualValue === undefined ? {} : { statutoryAnnualValue: dollars(r.statutoryAnnualValue) }),
+    grossValue: dollars(r.gross),
+    contributionApplied: dollars(r.contributionApplied),
+    excessContribution: dollars(r.excess),
+    taxableValue: dollars(r.taxableValue),
+    grossUpType: r.exempt ? null : (gstCreditEntitled ? 1 : 2),
+    grossUpRate: r.exempt ? null : (gstCreditEntitled ? FBT_HOUSING_YEAR.type1GrossUp : FBT_HOUSING_YEAR.type2GrossUp),
+    fbtRatePercent: FBT_HOUSING_YEAR.fbtRate,
+    grossedUpTaxableValue: dollars(r.grossedUp),
+    fbt: dollars(r.fbt),
+    rfbaThreshold: '2000.00',
+    rfbaStatus: r.rfbaStatus,
+    rfbaStandalone: dollars(r.rfba),
+    currency: 'AUD',
+    source,
+  };
+}
+
+/** @param {ToolKit} kit @param {BusinessCalculators['fbtHousing']} fbtHousing */
+export function fbtHousingTool(kit, fbtHousing) {
+  const { text, choice, flag, whole, record, tool, dollars, CALCULATORS } = kit;
+  return tool({
+    name: 'calculate_fbt_housing',
+    title: 'FBT housing fringe benefits calculator',
+    description: 'Taxable value, grossed-up taxable value, FBT and standalone reportable fringe benefits amount in AUD '
+      + 'for one housing fringe benefit for the FBT year ending 31 March 2027 (365 days) under Division 6 (sections 25 '
+      + 'to 28) and section 58ZC of the Fringe Benefits Tax Assessment Act 1986 (Compilation No. 97, C2026C00332, 1 July '
+      + '2026): non-remote Australian base year (s 26(1)(c), s 26(2)(a)), indexed year using ATO Table 11 state and '
+      + 'territory factors (NSW 1.040, VIC 1.044, QLD 1.051, SA 1.051, WA 1.073, TAS 0.999, NT 1.029, ACT 1.007; '
+      + 's 26(2)(b) and s 28, enforcing the 9-year base-year cycle under s 26(3)(c)), accommodation business (s 26(1)(b), '
+      + '75% in-house or 100% otherwise), outside Australia (s 26(1)(a)) and confirmed remote area housing exemption '
+      + '(s 58ZC, nil FBT and excluded from RFBA). Uses 47% FBT rate, exact Type 2 (1.8868, default for input-taxed '
+      + 'residential premises) or Type 1 (2.0802, where GST credits are claimable for providing the benefit) gross-up, '
+      + 'and the $2,000 s 135P RFBA threshold (Type 2 rate, whole dollars with cents dropped). Refuses mismatched method '
+      + 'fields, 0 tenancy days under base-year, invalid state codes and indexed base years older than 9 years.',
+    inputSchema: record({
+      method: choice(FBT_HOUSING_METHODS, 'Housing valuation rule under Division 6 s 26 or confirmed s 58ZC remote area exemption.'),
+      marketValue: text('cost', 'base-year, accommodation-business and outside-australia: market rental value of the housing right for the tenancy period in AUD (s 27).'),
+      inHouse: flag('accommodation-business only: true if, were it not a housing benefit, it would be an in-house residual benefit (75%, s 26(1)(b)(iv)); false for 100% (s 26(1)(b)(v)).'),
+      tenancyDays: whole(0, 365, 'base-year (1 to 365) and indexed (0 to 365): whole days in 2026-27 the housing right subsisted.'),
+      priorStatutoryAnnualValue: text('cost', 'indexed only: prior FBT year statutory annual value in AUD (s 26(2)(b)).'),
+      state: choice(FBT_HOUSING_STATES, 'indexed only: state or territory of the unit (Jervis Bay Territory is NSW; Christmas Island and Cocos (Keeling) Islands are NT, s 28(5)).'),
+      baseYearEnded: whole(2000, 2100, 'indexed only: FBT year ending 31 March last treated as a base year (2018 to 2026 for 2026-27; s 26(3)(c)).'),
+      employeeContribution: text('cost', 'Taxable methods only: recipient\'s rent / employee contribution in AUD; "0" when omitted.'),
+      gstCreditEntitled: flag('Taxable methods only: true if the employer or provider is entitled to GST credits for providing the benefit (Type 1, 2.0802); false for Type 2 (1.8868, default).'),
+    }, ['method']),
+    run(input) {
+      checkModeFields(input, input.method, HOUSING_ALLOWED, HOUSING_REQUIRED, HOUSING_COMMON);
+      const {
+        method, marketValue = '0', inHouse, tenancyDays, priorStatutoryAnnualValue = '0',
+        state, baseYearEnded, employeeContribution = '0', gstCreditEntitled = false,
+      } = input;
+      const r = fbtHousing({
+        method, marketValue, inHouse,
+        tenancyDays: tenancyDays === undefined ? undefined : String(tenancyDays),
+        priorStatutoryAnnualValue, state,
+        baseYearEnded: baseYearEnded === undefined ? undefined : String(baseYearEnded),
+        contribution: employeeContribution, type: gstCreditEntitled ? '1' : '2',
+      }, FBT_HOUSING_YEAR);
+      return formatHousingResult(r, method, state, gstCreditEntitled, dollars, `${CALCULATORS}fbt-housing/`);
     },
   });
 }

@@ -24,8 +24,8 @@ cohort([
 ], calculate => import('./webmcp-business-c.mjs').then(({ businessCohortCTools }) => businessCohortCTools(TOOL_KIT, calculate)));
 cohort([
   'business-days', 'division-296', 'fbt-car', 'fbt-car-parking', 'fbt-debt-waiver', 'fbt-expense-payment',
-  'fbt-loan', 'fbt-meal-entertainment', 'fbt-property', 'fbt-residual', 'land-tax', 'termination-payment',
-  'transfer-duty',
+  'fbt-housing', 'fbt-loan', 'fbt-meal-entertainment', 'fbt-property', 'fbt-residual', 'land-tax',
+  'termination-payment', 'transfer-duty',
 ], calculate => import('./webmcp-business-d.mjs').then(({ businessCohortDTools }) => businessCohortDTools(TOOL_KIT, calculate)));
 cohort([
   'rd-tax-offset', 'gst-adjustments', 'age-pension', 'jobseeker-payment', 'help-to-buy', 'home-guarantee',

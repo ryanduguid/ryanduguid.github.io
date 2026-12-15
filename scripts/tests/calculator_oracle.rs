@@ -4037,11 +4037,11 @@ fn the_vehicle_engine_agrees_with_the_oracle_on_every_seeded_case() {
 
 /// Runs the FBT benefit engines, as `HARNESS` runs the others.
 const FBT_BENEFIT_HARNESS: &str = r"
-import { fbtLoan, fbtMealEntertainment, fbtCarParking, fbtProperty, fbtExpensePayment } from './assets/business-calculators.mjs';
+import { fbtLoan, fbtMealEntertainment, fbtCarParking, fbtProperty, fbtExpensePayment, fbtHousing } from './assets/business-calculators.mjs';
 let input = '';
 for await (const chunk of process.stdin) input += chunk;
 const engines = { loan: fbtLoan, meal: fbtMealEntertainment, parking: fbtCarParking, property: fbtProperty,
-  expense: fbtExpensePayment };
+  expense: fbtExpensePayment, housing: fbtHousing };
 const run = ({ kind, inputs, year }) => {
   try {
     return Object.fromEntries(Object.entries(engines[kind](inputs, year))
@@ -4700,6 +4700,242 @@ fn the_fbt_property_and_expense_payment_engines_agree_with_the_oracle_on_every_s
                 fbt_expense_case(&mut rng)
             }
         })
+        .unzip();
+    let actual = run_node(FBT_BENEFIT_HARNESS, &cases);
+    assert_eq!(actual.len(), cases.len());
+    for ((case, want), got) in cases.iter().zip(&expected).zip(&actual) {
+        assert_eq!(got, want, "{case}");
+    }
+}
+
+const FBT_HOUSING_CASES: usize = 200;
+const HOUSING_INDEXATION_2026: [(&str, u128, &str); 8] = [
+    ("NSW", 1076, "1.076"),
+    ("VIC", 1066, "1.066"),
+    ("QLD", 1076, "1.076"),
+    ("SA", 1060, "1.060"),
+    ("WA", 1100, "1.100"),
+    ("TAS", 988, "0.988"),
+    ("NT", 1031, "1.031"),
+    ("ACT", 1010, "1.010"),
+];
+const HOUSING_INDEXATION_2027: [(&str, u128, &str); 8] = [
+    ("NSW", 1040, "1.040"),
+    ("VIC", 1044, "1.044"),
+    ("QLD", 1051, "1.051"),
+    ("SA", 1051, "1.051"),
+    ("WA", 1073, "1.073"),
+    ("TAS", 999, "0.999"),
+    ("NT", 1029, "1.029"),
+    ("ACT", 1007, "1.007"),
+];
+
+fn fbt_housing_gross_up(taxable: u64, gst_type: &str) -> (u64, u64) {
+    let (num, den) = if gst_type == "1" {
+        (57_000_u128, 27_401_u128)
+    } else {
+        (100_u128, 53_u128)
+    };
+    let grossed = exact_half_up(u128::from(taxable) * num, den) as u64;
+    let fbt = exact_half_up(u128::from(taxable) * num * 47, den * 100) as u64;
+    (grossed, fbt)
+}
+
+fn fbt_housing_taxable_value(
+    provision: &str,
+    gross: u64,
+    contribution: u64,
+    gst_type: &str,
+    extra: &[(&str, Value)],
+) -> Value {
+    let applied = gross.min(contribution);
+    let taxable = gross - applied;
+    let (grossed_up, fbt) = fbt_housing_gross_up(taxable, gst_type);
+    let (rfba_status, rfba) = if taxable == 0 {
+        ("nil-taxable-value", 0)
+    } else if taxable <= 200_000 {
+        ("at-or-below-threshold", 0)
+    } else {
+        ("reportable", taxable / 53)
+    };
+    let mut map = serde_json::Map::new();
+    map.insert("provision".to_owned(), provision.into());
+    map.insert("exempt".to_owned(), false.into());
+    for (k, v) in extra {
+        map.insert((*k).to_owned(), v.clone());
+    }
+    map.insert("gross".to_owned(), shown(gross).into());
+    map.insert("contributionApplied".to_owned(), shown(applied).into());
+    map.insert("excess".to_owned(), shown(contribution - applied).into());
+    map.insert("taxableValue".to_owned(), shown(taxable).into());
+    map.insert("grossedUp".to_owned(), shown(grossed_up).into());
+    map.insert("fbt".to_owned(), shown(fbt).into());
+    map.insert("rfbaStatus".to_owned(), rfba_status.into());
+    map.insert("rfba".to_owned(), rfba.to_string().into());
+    Value::Object(map)
+}
+
+fn fbt_housing_case(rng: &mut Seeded) -> (Value, Value) {
+    let ended = rng.pick(&[2026_u64, 2027]);
+    let gst_type = rng.pick(&["1", "2"]);
+    let year = json!({"fbtRate": "47", "ended": ended.to_string(), "days": "365"});
+    let method = rng.pick(&[
+        "base-year",
+        "indexed",
+        "accommodation-business",
+        "outside-australia",
+        "remote-area-exempt",
+    ]);
+    if method == "remote-area-exempt" {
+        return (
+            json!({"kind": "housing", "inputs": {"method": method, "contribution": "0", "type": gst_type}, "year": year}),
+            json!({"provision": "s 58ZC", "exempt": true, "gross": "0", "contributionApplied": "0",
+                   "excess": "0", "taxableValue": "0", "grossedUp": "0", "fbt": "0",
+                   "rfbaStatus": "exempt-not-reportable", "rfba": "0"}),
+        );
+    }
+    let any_mv = rng.cents(5_000_000);
+    let mv = rng.pick(&[0, 200_000, 200_001, 4_160_000, any_mv]);
+    let any_rent = rng.cents(mv + 100_000);
+    let rent = rng.pick(&[0, mv, any_rent]);
+    match method {
+        "outside-australia" => (
+            json!({"kind": "housing", "inputs": {"method": method, "marketValue": dollars(mv),
+                   "contribution": dollars(rent), "type": gst_type}, "year": year}),
+            fbt_housing_taxable_value("s 26(1)(a)", mv, rent, gst_type, &[]),
+        ),
+        "accommodation-business" => {
+            let in_house = rng.below(2) == 0;
+            let gross = if in_house {
+                exact_half_up(u128::from(mv) * 3, 4) as u64
+            } else {
+                mv
+            };
+            let (prov, factor) = if in_house {
+                ("s 26(1)(b)(iv)", "0.75")
+            } else {
+                ("s 26(1)(b)(v)", "1")
+            };
+            (
+                json!({"kind": "housing", "inputs": {"method": method, "marketValue": dollars(mv),
+                       "inHouse": in_house, "contribution": dollars(rent), "type": gst_type}, "year": year}),
+                fbt_housing_taxable_value(
+                    prov,
+                    gross,
+                    rent,
+                    gst_type,
+                    &[("inHouseFactor", factor.into())],
+                ),
+            )
+        }
+        "base-year" => {
+            let any_days = 1 + rng.below(365);
+            let tenancy = rng.pick(&[0, 1, 91, 274, 365, any_days]);
+            let inputs = json!({"method": method, "marketValue": dollars(mv), "tenancyDays": tenancy.to_string(),
+                                "contribution": dollars(rent), "type": gst_type});
+            let expected = if tenancy == 0 {
+                json!({"refused": "Tenancy days must be a whole number from 1 to 365 under the base year rule."})
+            } else {
+                let annual = exact_half_up(u128::from(mv) * 365, u128::from(tenancy)) as u64;
+                let gross = exact_half_up(u128::from(annual) * u128::from(tenancy), 365) as u64;
+                fbt_housing_taxable_value(
+                    "s 26(1)(c), s 26(2)(a)",
+                    gross,
+                    rent,
+                    gst_type,
+                    &[("statutoryAnnualValue", shown(annual).into())],
+                )
+            };
+            (
+                json!({"kind": "housing", "inputs": inputs, "year": year}),
+                expected,
+            )
+        }
+        _ => {
+            let table = if ended == 2026 {
+                &HOUSING_INDEXATION_2026
+            } else {
+                &HOUSING_INDEXATION_2027
+            };
+            let (state, factor, factor_str) = rng.pick(table);
+            let base = rng.pick(&[ended - 10, ended - 9, ended - 1, ended]);
+            let any_days = rng.below(366);
+            let tenancy = rng.pick(&[0, 91, 243, 365, any_days]);
+            let inputs = json!({"method": "indexed", "priorStatutoryAnnualValue": dollars(mv), "state": state,
+                                "baseYearEnded": base.to_string(), "tenancyDays": tenancy.to_string(),
+                                "contribution": dollars(rent), "type": gst_type});
+            let expected = if !(ended - 9..ended).contains(&base) {
+                json!({"refused": format!(
+                    "The last base year must be an FBT year ending 31 March {} to {}: after 9 years without a base year, \
+                     this year is a base year (paragraph 26(3)(c)), so use the base year rule.",
+                    ended - 9,
+                    ended - 1
+                )})
+            } else {
+                let annual = exact_half_up(u128::from(mv) * factor, 1_000) as u64;
+                let gross = exact_half_up(u128::from(annual) * u128::from(tenancy), 365) as u64;
+                fbt_housing_taxable_value(
+                    "s 26(1)(c), s 26(2)(b), s 28",
+                    gross,
+                    rent,
+                    gst_type,
+                    &[
+                        ("statutoryAnnualValue", shown(annual).into()),
+                        ("indexationFactor", factor_str.into()),
+                    ],
+                )
+            };
+            (
+                json!({"kind": "housing", "inputs": inputs, "year": year}),
+                expected,
+            )
+        }
+    }
+}
+
+#[test]
+fn the_fbt_housing_oracle_works_the_guides_examples_by_hand() {
+    // Item 23F example 11: $41,600 - $5,200 = $36,400, Type 2 -> $68,679.25 grossed up, $32,279.25 FBT, $68,679 RFBA.
+    let ex11 = fbt_housing_taxable_value(
+        "s 26(1)(c), s 26(2)(a)",
+        4_160_000,
+        520_000,
+        "2",
+        &[("statutoryAnnualValue", "41600".into())],
+    );
+    assert_eq!(
+        [
+            &ex11["taxableValue"],
+            &ex11["grossedUp"],
+            &ex11["fbt"],
+            &ex11["rfba"]
+        ],
+        ["36400", "68679.25", "32279.25", "68679"]
+    );
+    // ATO Table 4 RFBA boundary: $2,000.00 is not reportable; $2,000.01 gives $3,773.
+    let at = fbt_housing_taxable_value("s 26(1)(a)", 200_000, 0, "2", &[]);
+    let over = fbt_housing_taxable_value("s 26(1)(a)", 200_001, 0, "1", &[]);
+    assert_eq!(
+        [&at["rfbaStatus"], &at["rfba"]],
+        ["at-or-below-threshold", "0"]
+    );
+    assert_eq!([&over["rfbaStatus"], &over["rfba"]], ["reportable", "3773"]);
+    // Zero taxable value gives nil-taxable-value RFBA status.
+    let nil = fbt_housing_taxable_value("s 26(1)(a)", 3_000_000, 3_100_000, "2", &[]);
+    assert_eq!(
+        [&nil["taxableValue"], &nil["rfbaStatus"]],
+        ["0", "nil-taxable-value"]
+    );
+}
+
+#[test]
+fn the_fbt_housing_engine_agrees_with_the_oracle_on_every_seeded_case() {
+    if !common::rendered() {
+        return;
+    }
+    let mut rng = Seeded(0x2026_1215_FB70_0006);
+    let (cases, expected): (Vec<Value>, Vec<Value>) = (0..FBT_HOUSING_CASES)
+        .map(|_| fbt_housing_case(&mut rng))
         .unzip();
     let actual = run_node(FBT_BENEFIT_HARNESS, &cases);
     assert_eq!(actual.len(), cases.len());

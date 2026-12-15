@@ -117,7 +117,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_pcg_2021_4_allocation', 'check_psi_rules', 'calculate_rental_property',
     'calculate_super_benefit_tax', 'calculate_unused_leave_withholding', 'calculate_workers_compensation_premium',
     'calculate_business_days', 'calculate_division_296_tax', 'calculate_fbt_car', 'calculate_fbt_car_parking',
-    'calculate_fbt_debt_waiver', 'calculate_fbt_expense_payment', 'calculate_fbt_loan', 'calculate_fbt_meal_entertainment', 'calculate_fbt_property', 'calculate_fbt_residual',
+    'calculate_fbt_debt_waiver', 'calculate_fbt_expense_payment', 'calculate_fbt_housing', 'calculate_fbt_loan', 'calculate_fbt_meal_entertainment', 'calculate_fbt_property', 'calculate_fbt_residual',
     'calculate_land_tax', 'calculate_termination_payment', 'calculate_transfer_duty',
     'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_age_pension', 'calculate_jobseeker_payment', 'calculate_help_to_buy', 'calculate_home_guarantee', 'calculate_gst_corrections', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_gst_food_retailer_sam', 'calculate_tourist_refund',
     'calculate_deferred_revenue', 'calculate_impairment_test', 'calculate_tofa_accruals',
@@ -1867,7 +1867,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered.filter((key) => !HOSTED_FORMS.has(key) && key !== 'cgt-parcels'), slugs);
-  assert.equal(registered.length + 2, 137);
+  assert.equal(registered.length + 2, 138);
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
@@ -2238,6 +2238,59 @@ test('FBT residual tool covers all 11 regression cases, form attributes and refu
   await assert.rejects(tool.execute({
     method: 'external-cost-price', valuationAmount: '1000', gstCreditEntitled: true, extra: 1,
   }), /extra is not an input of this tool/);
+});
+
+test('FBT housing tool covers all 5 methods, HTML factor parity, RFBA boundary, s 58ZC and refusals', async () => {
+  const tool = tools['fbt-housing'];
+  const formText = readFileSync('_includes/calculators/fbt-housing.html', 'utf8');
+  const formMatch = formText.match(/data-fbt-rate="([^"]+)" data-year-ended="([^"]+)" data-year-days="([^"]+)"/);
+  const t1 = formText.match(/name="type" value="1" data-gross-up="([^"]+)"/);
+  const t2 = formText.match(/name="type" value="2" data-gross-up="([^"]+)"/);
+  const htmlFactors = Object.fromEntries([...formText.matchAll(/<option value="([A-Z]+)" data-factor="([^"]+)"/g)].map(([, s, f]) => [s, f]));
+  assert.ok(formMatch && t1 && t2);
+  assert.deepEqual(calculate.FBT_HOUSING_YEAR, {
+    fbtRate: formMatch[1], ended: formMatch[2], days: formMatch[3],
+    type1GrossUp: t1[1], type2GrossUp: t2[1], rfbaThreshold: '2000', indexation: htmlFactors,
+  });
+  // Base year opening example (item 23F example 11, Type 2 default).
+  const base = await tool.execute({ method: 'base-year', marketValue: '41600', tenancyDays: 365, employeeContribution: '5200' });
+  assert.deepEqual([base.provision, base.exempt, base.statutoryAnnualValue, base.taxableValue, base.grossUpType,
+    base.grossUpRate, base.grossedUpTaxableValue, base.fbt, base.rfbaStatus, base.rfbaStandalone, base.currency, base.source],
+  ['s 26(1)(c), s 26(2)(a)', false, '41600.00', '36400.00', 2, '1.8868', '68679.25', '32279.25',
+    'reportable', '68679.00', 'AUD', 'https://duguid.com.au/tools/business-calculators/fbt-housing/']);
+  // Indexed NSW 2026-27 (ATO guide 10.5).
+  const idx = await tool.execute({
+    method: 'indexed', priorStatutoryAnnualValue: '15745.62', state: 'NSW', baseYearEnded: 2025, tenancyDays: 91,
+  });
+  assert.deepEqual([idx.state, idx.indexationFactor, idx.statutoryAnnualValue, idx.taxableValue, idx.rfbaStandalone],
+    ['NSW', '1.040', '16375.44', '4082.64', '7703.00']);
+  // Accommodation business in-house (75%, Type 1) vs RFBA (Type 2 whole dollars).
+  const hotel = await tool.execute({
+    method: 'accommodation-business', marketValue: '10000.01', inHouse: true, gstCreditEntitled: true,
+  });
+  assert.deepEqual([hotel.provision, hotel.inHouseFactor, hotel.taxableValue, hotel.grossUpType, hotel.grossedUpTaxableValue, hotel.fbt, hotel.rfbaStandalone],
+    ['s 26(1)(b)(iv)', '0.75', '7500.01', 1, '15601.64', '7332.77', '14150.00']);
+  // Outside Australia excess contribution floors at nil.
+  const out = await tool.execute({ method: 'outside-australia', marketValue: '30000', employeeContribution: '31000' });
+  assert.deepEqual([out.provision, out.excessContribution, out.taxableValue, out.rfbaStatus],
+    ['s 26(1)(a)', '1000.00', '0.00', 'nil-taxable-value']);
+  // Remote area housing exemption (s 58ZC).
+  const remote = await tool.execute({ method: 'remote-area-exempt' });
+  assert.deepEqual([remote.provision, remote.exempt, remote.taxableValue, remote.grossUpType, remote.grossUpRate, remote.fbt, remote.rfbaStatus, remote.rfbaStandalone],
+    ['s 58ZC', true, '0.00', null, null, '0.00', 'exempt-not-reportable', '0.00']);
+  // RFBA boundary ($2,000.00 vs $2,000.01).
+  const b2000 = await tool.execute({ method: 'base-year', marketValue: '2000', tenancyDays: 365 });
+  const b200001 = await tool.execute({ method: 'base-year', marketValue: '2000.01', tenancyDays: 365 });
+  assert.deepEqual([b2000.rfbaStatus, b2000.rfbaStandalone, b200001.rfbaStatus, b200001.rfbaStandalone],
+    ['at-or-below-threshold', '0.00', 'reportable', '3773.00']);
+  // Refusals: 0 days base-year, 10-year base year, mismatched fields, unknown extra field.
+  await assert.rejects(tool.execute({ method: 'base-year', marketValue: '41600', tenancyDays: 0 }), /from 1 to 365 under the base year rule/);
+  await assert.rejects(tool.execute({
+    method: 'indexed', priorStatutoryAnnualValue: '15745.62', state: 'NSW', baseYearEnded: 2017, tenancyDays: 91,
+  }), /paragraph 26\(3\)\(c\)/);
+  await assert.rejects(tool.execute({ method: 'remote-area-exempt', marketValue: '1000' }), /marketValue does not apply when using "remote-area-exempt"/);
+  await assert.rejects(tool.execute({ method: 'base-year', marketValue: '41600', tenancyDays: 365, state: 'NSW' }), /state does not apply when using "base-year"/);
+  await assert.rejects(tool.execute({ method: 'outside-australia', marketValue: '30000', extra: 1 }), /extra is not an input of this tool/);
 });
 
 test('FBT expense payment tool covers external and in-house examples and refuses mismatched or unknown inputs', async () => {

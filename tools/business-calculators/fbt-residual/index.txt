@@ -61,7 +61,7 @@ Type 2 gross-up (1.8868) on $1,000 external residual benefit | external-notional
 Period benefit crossing 31 March is explicitly refused (section 46) | external-expenditure, period 2027-01-01 to 2027-06-30, amount $1,000.00, contribution $0.00, s 62 left $0.00, Type 1; FBT year ending 31 March 2027 | Refused: this period crosses 31 March (section 46): a continuous period residual benefit extending across 2 FBT years is treated as a separate benefit for each FBT year, so enter the portion wholly within 1 April 2026 to 31 March 2027 rather than annualising. For a regular billing-period benefit (subsection 46(2) and paragraph 149(1)(b)), do not split the bill across 31 March: value the whole bill as a non-period residual benefit in the FBT year payment becomes due and payable
 Airline transport or specialist residual valuation is explicitly refused (ss 48(ab), 49(ab)) | specialist-airline-transport, non-period, amount $1,000.00, contribution $0.00, s 62 left $0.00, Type 1; FBT year ending 31 March 2027 | Refused: this calculator does not value airline transport (paragraphs 48(ab) and 49(ab)) or other specialist residual valuation concessions: value the benefit separately under its specific provision
 
-One of the 108 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -76,6 +76,6 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - FBT return calculator: https://duguid.com.au/tools/business-calculators/fbt-return/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 108 business calculators: https://duguid.com.au/tools/business-calculators/
+- 109 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - FBT property calculator: https://duguid.com.au/tools/business-calculators/fbt-property/
