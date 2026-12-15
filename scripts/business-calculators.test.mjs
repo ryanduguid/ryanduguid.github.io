@@ -3877,7 +3877,9 @@ test('payroll tax thresholds, tapers and rate bands meet at their edges', () => 
   for (const [place, threshold, deduction = threshold] of [['AU-NSW', '1200000'], ['AU-VIC', '1000000'], ['AU-QLD', '1300000'],
     ['AU-WA', '1000000'], ['AU-SA', '1500000', '600000'], ['AU-TAS', '1250000'], ['AU-ACT', '1750000'], ['AU-NT', '2500000']]) {
     assert.deepEqual([tax(threshold, place).deduction, tax(threshold, place).total], [Number(deduction), 0], place);
-    assert.equal(tax('0', place, '0').total, 0, place);
+    let zero;
+    assert.doesNotThrow(() => { zero = tax('0', place, '0'); }, place);
+    assert.equal(zero.total, 0, place);
   }
   // Each deduction reaches nil: Victoria at $5m, Queensland at $10.4m, WA at $7.5m, NT at $7.5m.
   for (const [place, wages] of [['AU-VIC', '5000000'], ['AU-QLD', '10400000'], ['AU-WA', '7500000'], ['AU-NT', '7500000']]) {

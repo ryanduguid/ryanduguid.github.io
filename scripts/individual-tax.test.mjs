@@ -922,7 +922,8 @@ test('super projection grows salary, contributions, fees and premiums with wages
 });
 
 test('super projection lets fees take no more than the account holds', () => {
-  const r = project({ balance: '1000', salary: '0', employer: '0' });
+  let r;
+  assert.doesNotThrow(() => { r = project({ balance: '1000', salary: '0', employer: '0' }); });
   assert.equal(r.balance, 0);
   assert.equal(Math.round((1000 + r.earnings) * 100), Math.round(r.fees * 100));
 });
@@ -1379,7 +1380,8 @@ test('the small business income tax offset is 16% of the profit’s share of the
   const deducted = sole({ year: '2023-24', income: '40000', expenses: '5000', wages: '0', deductions: '3000' });
   assert.deepEqual([deducted.taxable, deducted.tax, deducted.smallBusinessOffset], [32000, 2622, 419.52]);
   // The low and middle income tax offsets come first and leave nothing for this one (s 63-10, item 20).
-  const low = sole({ year: '2021-22', income: '25000', expenses: '0', wages: '0' });
+  let low;
+  assert.doesNotThrow(() => { low = sole({ year: '2021-22', income: '25000', expenses: '0', wages: '0' }); });
   assert.deepEqual([low.tax, low.offset, low.lmito, low.smallBusinessOffset, low.medicare], [1292, 700, 592, 0, 163.5]);
   // Not qualifying, and personal services income outside a personal services business, gets none.
   assert.equal(sole({ offset: false }).smallBusinessOffset, 0);
