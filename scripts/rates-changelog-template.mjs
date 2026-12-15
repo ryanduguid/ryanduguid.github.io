@@ -71,7 +71,11 @@ function renderHeadHtml() {
 </head>`;
 }
 
-function renderJsonLdHtml() {
+/** @typedef {{ published: string, reviewed: string }} EditorialDates */
+/** @typedef {{ editorial: EditorialDates, latestChecked: string, tableCount: number }} PageMetadata */
+
+/** @param {EditorialDates} editorial */
+function renderJsonLdHtml(editorial) {
   return `  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -83,8 +87,8 @@ function renderJsonLdHtml() {
         "name": "Australian tax and duty rates changelog",
         "description": "Chronological before-and-after record of enacted Australian tax, super, GIC, car limit and threshold changes generated from the verified rate tables.",
         "inLanguage": "en-AU",
-        "datePublished": "2026-12-07",
-        "dateModified": "2026-12-15",
+        "datePublished": ${JSON.stringify(editorial.published)},
+        "dateModified": ${JSON.stringify(editorial.reviewed)},
         "license": "https://duguid.com.au/privacy/#licences",
         "isPartOf": { "@id": "https://duguid.com.au/#website" },
         "author": { "@id": "https://duguid.com.au/about/#person" },
@@ -125,8 +129,8 @@ function renderDutyRowsHtml(duty) {
     .join('\n');
 }
 
-/** @param {number} count @param {string} latestChecked */
-function renderHeaderSectionHtml(count, latestChecked) {
+/** @param {number} count @param {PageMetadata} metadata */
+function renderHeaderSectionHtml(count, { editorial, latestChecked, tableCount }) {
   return `${renderHeadHtml()}
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -142,8 +146,8 @@ function renderHeaderSectionHtml(count, latestChecked) {
           </ol>
         </nav>
         <h1>Australian tax and duty rates changelog</h1>
-        <p class="short-answer">Chronological before-and-after record of ${count} enacted rate and threshold changes derived directly from <a href="/rates/rates.json">rates.json</a> (12 CSVs: 11 enacted rate tables and 1 announced-measures table). Announced proposals not yet law stay separate on <a href="/rates/announced-not-yet-law/">announced tax measures</a>.</p>
-        <p class="page-meta">Published <time datetime="2026-12-07">7 December 2026</time>. Last reviewed <time datetime="2026-12-15">15 December 2026</time>. Latest rate-table source check <time datetime="${escapeText(latestChecked)}">${escapeText(formatDate(latestChecked))}</time>.</p>
+        <p class="short-answer">Chronological before-and-after record of ${count} enacted rate and threshold changes derived directly from <a href="/rates/rates.json">rates.json</a> (${tableCount + 1} CSVs: ${tableCount} enacted rate tables and 1 announced-measures table). Announced proposals not yet law stay separate on <a href="/rates/announced-not-yet-law/">announced tax measures</a>.</p>
+        <p class="page-meta">Published <time datetime="${escapeText(editorial.published)}">${escapeText(formatDate(editorial.published))}</time>. Last reviewed <time datetime="${escapeText(editorial.reviewed)}">${escapeText(formatDate(editorial.reviewed))}</time>. Latest rate-table source check <time datetime="${escapeText(latestChecked)}">${escapeText(formatDate(latestChecked))}</time>.</p>
       </header>
       <div class="article-layout site-shell">
         <nav class="article-toc" aria-label="On this page">
@@ -227,7 +231,8 @@ ${renderYearPinnedRowsHtml(yearPinned)}
           </section>`;
 }
 
-function renderClosingSectionHtml() {
+/** @param {EditorialDates} editorial */
+function renderClosingSectionHtml(editorial) {
   return `          <section aria-labelledby="related">
             <h2 id="related">Related</h2>
             <ul class="related">
@@ -243,22 +248,22 @@ function renderClosingSectionHtml() {
     </article>
   </main>
 {% include site-footer.html %}
-${renderJsonLdHtml()}
+${renderJsonLdHtml(editorial)}
 </body>
 </html>
 `;
 }
 
-/** @param {any[]} changes @param {Record<string, any>} single @param {string} latestChecked @param {any[]} yearPinned */
-export function renderDocumentHtml(changes, single, latestChecked, yearPinned) {
+/** @param {any[]} changes @param {Record<string, any>} single @param {any[]} yearPinned @param {PageMetadata} metadata */
+export function renderDocumentHtml(changes, single, yearPinned, metadata) {
   return [
-    renderHeaderSectionHtml(changes.length, latestChecked),
+    renderHeaderSectionHtml(changes.length, metadata),
     renderChangesSectionHtml(changes),
     '',
     renderSingleSectionHtml(single),
     '',
     renderYearPinnedSectionHtml(yearPinned),
     '',
-    renderClosingSectionHtml(),
+    renderClosingSectionHtml(metadata.editorial),
   ].join('\n');
 }

@@ -120,7 +120,7 @@
       "name": {{ page.title | jsonify }},
       "description": {{ page.description | jsonify }},
       "inLanguage": "en-AU",
-      "datePublished": "2026-09-20",
+      "datePublished": {{ page.date_published | jsonify }},
       "dateModified": "{{ page.updated | date: "%Y-%m-%d" }}",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {

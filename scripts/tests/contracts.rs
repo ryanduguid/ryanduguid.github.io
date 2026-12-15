@@ -2489,6 +2489,46 @@ fn page_date(rel: &str, pattern: &str) -> Date {
 }
 
 #[test]
+fn calculator_and_question_dates_come_from_the_page() {
+    if !rendered() {
+        return;
+    }
+    let source = repository();
+    for (section, modified) in [
+        ("business-calculators", "date_modified"),
+        ("individual-tax", "date_modified"),
+        ("accounting-questions", "updated"),
+    ] {
+        for dir in std::fs::read_dir(source.join("tools").join(section)).unwrap() {
+            let path = dir.unwrap().path().join("index.html");
+            if !path.is_file() {
+                continue;
+            }
+            let rel = path.strip_prefix(&source).unwrap();
+            let text = std::fs::read_to_string(&path).unwrap();
+            let html = std::fs::read_to_string(root().join(rel)).unwrap();
+            for (field, key) in [
+                ("date_published", "datePublished"),
+                (modified, "dateModified"),
+            ] {
+                let date = text
+                    .lines()
+                    .skip(1)
+                    .take_while(|line| *line != "---")
+                    .find_map(|line| line.strip_prefix(&format!("{field}: ")))
+                    .and_then(|value| site_tools::iso_day(value.trim_matches('"')))
+                    .unwrap_or_else(|| panic!("{} needs {field}", rel.display()));
+                assert!(
+                    html.contains(&format!(r#""{key}": "{date}""#)),
+                    "{}: {key}",
+                    rel.display()
+                );
+            }
+        }
+    }
+}
+
+#[test]
 fn calculator_dates_are_not_older_than_what_they_depend_on() {
     if !rendered() {
         return;
@@ -2497,7 +2537,7 @@ fn calculator_dates_are_not_older_than_what_they_depend_on() {
         "calculator dates",
         &contracts::check_calculator_dates(root()).unwrap(),
     );
-    const CHECKED: &str = r#"class="page-meta">[^<]*Last checked <time datetime="([^"]+)">"#;
+    const CHECKED: &str = r#"class="page-meta">(?:[^<]*|Published <time datetime="[^"]+">[^<]+</time>\. )Last checked <time datetime="([^"]+)">"#;
     const MODIFIED: &str = r#""dateModified": "([^"]+)""#;
     let gst = "tools/business-calculators/gst/index.html";
     let margin = "tools/business-calculators/margin/index.html";

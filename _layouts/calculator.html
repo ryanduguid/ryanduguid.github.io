@@ -61,8 +61,8 @@
         <nav class="article-crumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li><li><a href="{{ hub_url }}">{{ hub_name }}</a></li><li aria-current="page">{{ page.heading | escape_once }}</li></ol></nav>
         <h1>{{ page.heading | escape_once }}</h1>
         <p class="lead-note">{{ page.lead | escape_once }}</p>
-        {% assign published = page.date_published | default: "2026-09-20" %}{% assign boundary = hub_cases[page.calculator] %}
-        <p class="page-meta">Published {{ published | date: "%-d %B %Y" }}. {% if boundary.checked %}Last checked <time datetime="{{ boundary.checked }}">{{ boundary.checked | date: "%-d %B %Y" }}</time>{% else %}Last reviewed 27 September 2026{% endif %}.</p>
+        {% assign boundary = hub_cases[page.calculator] %}
+        <p class="page-meta">Published <time datetime="{{ page.date_published }}">{{ page.date_published | date: "%-d %B %Y" }}</time>.{% if boundary.checked %} Last checked <time datetime="{{ boundary.checked }}">{{ boundary.checked | date: "%-d %B %Y" }}</time>.{% elsif page.date_reviewed %} Last reviewed <time datetime="{{ page.date_reviewed }}">{{ page.date_reviewed | date: "%-d %B %Y" }}</time>.{% endif %}</p>
       </header>
       <div class="site-shell accounting-content">
         <noscript><p>JavaScript runs the calculator; formulas and sources follow below.</p></noscript>
@@ -122,8 +122,8 @@
       "name": {{ page.title | jsonify }},
       "description": {{ page.description | jsonify }},
       "inLanguage": "en-AU",
-      "datePublished": {{ published | jsonify }},
-      "dateModified": {{ page.date_modified | default: "2026-11-13" | jsonify }},
+      "datePublished": {{ page.date_published | jsonify }},
+      "dateModified": {{ page.date_modified | jsonify }},
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"

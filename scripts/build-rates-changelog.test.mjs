@@ -104,6 +104,19 @@ test('extractSingleSchedules covers FBT, PAYG and all 8 transfer duty jurisdicti
   assert.match(renderRatesChangelogHtml(custom), /datetime="2026-11-17"/);
 });
 
+test('later source checks leave editorial dates intact and the CSV count includes announced measures', () => {
+  const html = renderRatesChangelogHtml({
+    checks: [{ checked_at: '2027-01-03' }],
+    tables: [...ratesData.tables, { table: 'extra-rate', rows: [] }],
+  });
+  assert.ok(html.includes('Published <time datetime="2026-12-07">7 December 2026</time>'));
+  assert.ok(html.includes('Last reviewed <time datetime="2026-12-15">15 December 2026</time>'));
+  assert.ok(html.includes('Latest rate-table source check <time datetime="2027-01-03">3 January 2027</time>'));
+  assert.ok(html.includes('"datePublished": "2026-12-07"'));
+  assert.ok(html.includes('"dateModified": "2026-12-15"'));
+  assert.ok(html.includes('13 CSVs: 12 enacted rate tables and 1 announced-measures table'));
+});
+
 test('extractChanges ignores unknown individual-income-tax components', () => {
   const clone = structuredClone(ratesData);
   clone.tables.find((t) => t.table === 'individual-income-tax').rows.push({

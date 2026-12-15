@@ -171,10 +171,10 @@
       "56510120a729deb4b12481837de1549e62e80265268f20b1cab46356da881b6e"
     ],
     "tools/business-calculators/business-use/index.html": [
-      "f49d0c7dc5722a6932eaae0fc74b4c72bfb129f7e481f1ff0afd147af5882e4b"
+      "3d76d62f1644de5fa73de27d2990d1925a3a5129136f37030791e2d0104b3be8"
     ],
     "tools/business-calculators/cash/index.html": [
-      "145b62f36ee65174ecb0bdb176378f9ffd90996d7e43dc6c9eeedd8d652e6e21"
+      "f44e9052cbddcff349f62c01fdee664e75f83593cb7e9396eedad18f53215813"
     ],
     "tools/business-calculators/casual-overtime/index.html": [
       "c7da277a5b0ffde1ed1176684187e44ca59b7a88468ed4445bfbec4c696ba7a1"
@@ -291,7 +291,7 @@
       "ec555031c5a0e1514ebd29f37e8e3448f7627e7db8e11ab56ef27b65819b7694"
     ],
     "tools/business-calculators/gst/index.html": [
-      "e58667f58c54736b4d5ca05454740962f92cd91470625349e9bb4e555ad649a3"
+      "54c1ab1dd06e1d6e5b39a18123783dd42cdb212e19992c7a7b277753a779671d"
     ],
     "tools/business-calculators/help-to-buy/index.html": [
       "4d25eabed17ce5986aa5cff9bfa501b3ecfd3ac16d7b35827074dd915d6a3dd1"
@@ -303,13 +303,13 @@
       "57dc652b897f5ea1f734208caeb81433cbb990bdacc6b2f62b3e519870c752da"
     ],
     "tools/business-calculators/hourly/index.html": [
-      "1ee789e07f991caadaf17f3e165e8bc60550a06242fe627a485241855184f7b5"
+      "543bca980b105c00c146a40ebec30f6cd148b3cb644333861b62500642be19c6"
     ],
     "tools/business-calculators/impairment-test/index.html": [
       "7f32d4a71744fc32c44f60d3ba6398fa8d7fbb7563f5ef29a68f7617932beac8"
     ],
     "tools/business-calculators/index.html": [
-      "0ee8e79519724ea0b9690c0f88b7d9b000ac165f17ed5d553288d4c78e8fb86e"
+      "c30213c82dcb39b0d092b17b5eb7a5a328257847dea7e29c474d38ecc788297e"
     ],
     "tools/business-calculators/instant-asset-write-off/index.html": [
       "6971df28b7445bbd839771159f0183fc5e366f38b8cb99da111046e975215889"
@@ -414,7 +414,7 @@
       "f6758a9160b5572269b96b9851d939a6edb74f3b423b39d8e8e26f2a7e4df131"
     ],
     "tools/business-calculators/staff/index.html": [
-      "f6d27328541f0ed80446e56fbe3d59031e3686b15759b93994561c842531fb1e"
+      "1cae18e855b5b11ab3d16844b31e32047a26afb96902160ec63c4ce1bf18c770"
     ],
     "tools/business-calculators/super-benefit-tax/index.html": [
       "b1b60fb0d0e8f178c430612915cb7f3f37a9f22c8e06d87be27a7bf6a8f1d8e2"
@@ -453,7 +453,7 @@
       "87994cf7f86d0347e801a97fe17b021722d0bdae0375e58fde64bc91111cff6c"
     ],
     "tools/business-calculators/variance/index.html": [
-      "df911df18381de1d192b28ce232844db416a1d7fa74273f77f13e933a2e48a3c"
+      "7e2c18cf47cee328071c007c47871f89dee5cb4b7a7e6e1cf269e51e98b23675"
     ],
     "tools/business-calculators/vehicle-class/index.html": [
       "889fa6882b45bffd088431ed6a62b42a47e982be98e5316508aa7162903f0751"
@@ -620,7 +620,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "14131099e913b5a9d7fd93f9714630d4cfc5ebe60074259d4a77a10e84a72d14"
+    "sitemap.xml": "5bd05c60742d1714d1a20386ab2e5d7a82e792487ed36c6226e1dc39cc57727a"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

@@ -20,6 +20,7 @@ const RATES_JSON = resolve(ROOT, 'rates/rates.json');
 const OUTPUT_PATH = resolve(ROOT, 'rates/changelog/index.html');
 const DEFAULT_PATHS = { ratesJson: RATES_JSON, outputPath: OUTPUT_PATH, root: ROOT };
 const DEFAULT_IO = { mkdirSync, readdirSync, readFileSync, writeFileSync };
+const EDITORIAL_DATES = { published: '2026-12-07', reviewed: '2026-12-15' };
 const GIC_CUTOFF = '2019-07-01';
 const INCOME_YEAR_RE = /^\d{4}-\d{2}$/;
 const YEAR_PINNED_CSV_RE = /^[a-z0-9-]+-\d{4}-\d{2}\.csv$/;
@@ -395,7 +396,9 @@ export function renderRatesChangelogHtml(ratesData) {
     (max, item) => (item.checked_at > max ? item.checked_at : max),
     '',
   );
-  return renderDocumentHtml(changes, single, latestChecked, yearPinned);
+  return renderDocumentHtml(changes, single, yearPinned, {
+    editorial: EDITORIAL_DATES, latestChecked, tableCount: ratesData.tables.length,
+  });
 }
 
 /** @param {any[]} yearCsvs @param {string} root @param {typeof DEFAULT_IO} io */
