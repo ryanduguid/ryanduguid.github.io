@@ -131,9 +131,9 @@ Browse reproducible evaluations Set up AI tools
 
 ### Latest tool releases
 
+- Subcontractor ledger skills for construction and mining v0.13.0 14 December 2026
 - Workpaper Review Gate v1.3.1 12 December 2026
 - Ozzit v3.13.0 12 December 2026
-- Monthly Close Controls v1.6.1 12 December 2026
 
 ### Four-step adoption ladder
 

@@ -131,9 +131,9 @@ Browse reproducible evaluations Set up AI tools
 
 ### Latest tool releases
 
+- Subcontractor ledger skills for construction and mining v0.13.0 14 December 2026
 - Workpaper Review Gate v1.3.1 12 December 2026
 - Ozzit v3.13.0 12 December 2026
-- Monthly Close Controls v1.6.1 12 December 2026
 
 ### Four-step adoption ladder
 
@@ -940,7 +940,7 @@ For quick checks in Claude’s web app, the hosted connector v0.2.0 offers 8 sta
 
 ### Preparation through accounting skills
 
-The released Australian Accounting Skills v0.12.0 gives Claude Code workflows for preparing and checking workpapers. The subcontract ledger guide covers progress claims, retentions and WIP preparation.
+The released Australian Accounting Skills v0.13.0 gives Claude Code workflows for preparing and checking workpapers. The subcontract ledger guide covers progress claims, retentions and WIP preparation.
 
 Skills are instructions used by the agent. They do not disable the agent’s other tools or enforce its permissions. Review the agent’s file, command and external-service access separately.
 
@@ -1003,7 +1003,7 @@ For Xero report access, use the separate Xero exporter guide. Return to Works wi
 - v0.15.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.0
 - hosted connector v0.2.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.2.0
 - v0.15.0 client integration guide: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.15.0/apps/aus-accounting-mcp/README.md#client-integration
-- Australian Accounting Skills v0.12.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.12.0
+- Australian Accounting Skills v0.13.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.13.0
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
 - installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - v0.15.0 bundle: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle/v0.15.0
@@ -4922,7 +4922,7 @@ Source: https://duguid.com.au/tools/coal-lsl-levy/
 
 The coal mining long service leave (Coal LSL) levy is 2.7% of monthly eligible wages. Section 3B has separate base rate, annual salary and casual branches. The base rate branch uses the greater of Formula A and Formula B.
 
-Source assets/levy.mjs at revision d448f6e in the ryanduguid.github.io repository. Licence at this revision: Apache License 2.0. Published 24 August 2026. Last reviewed 23 November 2026.
+Source assets/levy.mjs at revision 71a0424 in the ryanduguid.github.io repository. Licence at this revision: Apache License 2.0. Published 24 August 2026. Last reviewed 23 November 2026.
 
 The current website code uses the Apache License 2.0.
 
@@ -5077,9 +5077,9 @@ Eligible wages vary each month. Do not set a fixed or automatic levy payment fro
 
 ## Links
 
-- d448f6e: https://github.com/ryanduguid/ryanduguid.github.io/commit/d448f6eaabb9a10cead58fe5065c32d84e3f27f0
+- 71a0424: https://github.com/ryanduguid/ryanduguid.github.io/commit/71a04246b5bfff41fd9b5be799e8309cd69d4535
 - ryanduguid.github.io: https://github.com/ryanduguid/ryanduguid.github.io/tree/main/assets
-- Apache License 2.0: https://github.com/ryanduguid/ryanduguid.github.io/blob/d448f6eaabb9a10cead58fe5065c32d84e3f27f0/LICENSE
+- Apache License 2.0: https://github.com/ryanduguid/ryanduguid.github.io/blob/71a04246b5bfff41fd9b5be799e8309cd69d4535/LICENSE
 - Apache License 2.0: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/LICENSE
 - Lodgeit’s listing: https://lodgeit.org/coal-lsl.html
 - service/coal-lsl-levy: https://github.com/ryanduguid/ryanduguid.github.io/tree/main/service/coal-lsl-levy
@@ -5954,7 +5954,7 @@ Source: https://duguid.com.au/tools/subcontractor-ledgers/
 
 The subcontractor ledger skills for Claude Code cover progress claims, retention schedules, work in progress and overbilling and underbilling under AASB 15, fuel tax credits, the Coal LSL levy, payroll tax on contractors, and plant and equipment costing.
 
-Current release australian-accounting-skills v0.12.0, 11 December 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 10 December 2026.
+Current release australian-accounting-skills v0.13.0, 14 December 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 10 December 2026.
 
 Delivery
 
@@ -6040,9 +6040,9 @@ Not as working figures. Each skill encodes the workflow, the tie-outs and the ex
 
 ## Links
 
-- v0.12.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.12.0
+- v0.13.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.13.0
 - australian-accounting-skills: https://github.com/ryanduguid/australian-accounting-skills/tree/main
-- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.12.0/LICENSE
+- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.13.0/LICENSE
 - Get the skill pack: https://duguid.com.au/tools/subcontractor-ledgers/#get-it
 - Repeat the evaluation: https://duguid.com.au/tools/subcontractor-ledgers/#reproduce
 - TheWIPTally: https://duguid.com.au/tools/wip-schedule/
