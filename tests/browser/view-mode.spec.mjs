@@ -47,6 +47,11 @@ test('page content renders while the view script loads and then restores Machine
   await expect(page.getByRole('main', { name: 'Machine view' })).toContainText('Browser calculations');
 });
 
+// A blocked module can keep document.fonts.ready pending after the faces load.
+async function waitForPendingFonts(page) {
+  await page.waitForFunction(() => [...document.fonts].every(face => face.status !== 'loading'));
+}
+
 for (const mode of ['idle', 'keyboard']) {
   test(`the mobile question index keeps its height while the view script loads (${mode})`, async ({ page }) => {
     await page.setViewportSize({ width: 412, height: 823 });
@@ -62,7 +67,7 @@ for (const mode of ['idle', 'keyboard']) {
     let initial;
     try {
       await expect(index).toBeVisible();
-      await page.evaluate(() => document.fonts.ready);
+      await waitForPendingFonts(page);
       await expect(index.locator('details')).toHaveCount(0);
       initial = await articleTop();
       if (mode === 'keyboard') {
@@ -88,13 +93,19 @@ for (const mode of ['idle', 'keyboard']) {
   });
 }
 
-test('question topics stay reachable if the view script fails', async ({ page }) => {
+test('question topics stay reachable if the view script fails', async ({ page, browserName, isMobile }) => {
   await page.setViewportSize({ width: 320, height: 844 });
   await page.route('**/assets/view-mode.mjs?*', route => route.abort());
   await page.goto('/tools/accounting-questions/');
   const topics = page.getByRole('navigation', { name: 'Question topics' });
-  await topics.hover();
-  await page.mouse.wheel(0, 800);
+  if (browserName === 'webkit' && isMobile) {
+    // Mobile WebKit has no mouse wheel.
+    await expect(topics).toHaveCSS('overflow-y', 'auto');
+    await topics.evaluate(el => el.scrollTo(0, el.scrollHeight));
+  } else {
+    await topics.hover();
+    await page.mouse.wheel(0, 800);
+  }
   await expect(topics.getByRole('link').last()).toBeInViewport();
   const link = topics.getByRole('link', { name: 'Tax returns' });
   await link.focus();
@@ -520,7 +531,7 @@ test('a stored Light Mode choice paints before the view script runs and the swit
     await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(229, 228, 226)');
     await expect(page.locator('.theme-mode')).toBeHidden();
     await expect(page.locator('.view-mode')).toBeHidden();
-    await page.evaluate(() => document.fonts.ready);
+    await waitForPendingFonts(page);
     if (mobile) {
       await page.locator('.site-identity').focus();
       await page.keyboard.press('Tab');
@@ -832,7 +843,7 @@ test('mobile primary navigation remains operable and unclipped when view-mode.mj
     let before;
     try {
       await expect(page.locator('#main')).toBeVisible();
-      await page.evaluate(() => document.fonts.ready);
+      await waitForPendingFonts(page);
       before = await headerLayout(page);
     } finally {
       abort();
@@ -935,6 +946,7 @@ test('IntersectionObserver scroll-spy tracks active sections deterministically w
   const firstHref = links[0];
   const secondHref = links[1];
   await page.evaluate((id) => {
+    document.documentElement.style.overflowAnchor = 'none';
     const second = document.getElementById(id.slice(1));
     const y = second.getBoundingClientRect().top + window.scrollY - 85;
     window.scrollTo({ top: y, behavior: 'instant' });
@@ -948,7 +960,6 @@ test('IntersectionObserver scroll-spy tracks active sections deterministically w
   await page.evaluate((id) => {
     window.__s3ReflowScrolls = 0;
     window.addEventListener('scroll', () => { window.__s3ReflowScrolls += 1; }, { passive: true });
-    document.documentElement.style.overflowAnchor = 'none';
     const first = document.getElementById(id.slice(1));
     const spacer = document.createElement('p');
     spacer.style.marginBlock = '120px 240px';
@@ -969,6 +980,7 @@ test('IntersectionObserver scroll-spy tracks active sections deterministically w
   const evSecond = evidenceLinks[1];
   const evThird = evidenceLinks[2];
   await page.evaluate((thirdId) => {
+    document.documentElement.style.overflowAnchor = 'none';
     const thirdSection = document.getElementById(thirdId.slice(1)).closest('section');
     const pad = document.createElement('div');
     pad.id = 's3-neutral-pad';
@@ -988,7 +1000,6 @@ test('IntersectionObserver scroll-spy tracks active sections deterministically w
   await page.evaluate((firstId) => {
     window.__s3NeutralScrolls = 0;
     window.addEventListener('scroll', () => { window.__s3NeutralScrolls += 1; }, { passive: true });
-    document.documentElement.style.overflowAnchor = 'none';
     const firstSection = document.getElementById(firstId.slice(1)).closest('section');
     const growth = document.createElement('div');
     growth.style.height = '300px';

@@ -299,12 +299,9 @@ test('home offers the tools, rates and cash case, then 3 reader routes and the r
   ]);
   await expect(actions.getByRole('link').first()).toHaveAttribute('href', '/tools/');
   await expect(actions.getByRole('link').nth(1)).toHaveAttribute('href', '/rates/');
-  // WebKit's Tab skips links by default, so the manual WebKit pass skips this step.
-  if (page.context().browser().browserType().name() !== 'webkit') {
-    await actions.getByRole('link').nth(0).focus();
-    await page.keyboard.press('Tab');
-    await expect(actions.getByRole('link').nth(1)).toBeFocused();
-  }
+  await actions.getByRole('link').first().focus();
+  await page.keyboard.press('Tab');
+  await expect(actions.getByRole('link').nth(1)).toBeFocused();
   const shortcuts = page.getByRole('navigation', { name: 'Common tasks' }).getByRole('link');
   expect(await shortcuts.evaluateAll(links => links.map(link => link.pathname))).toEqual([
     '/tools/business-calculators/', '/tools/business-calculators/gst/',

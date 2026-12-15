@@ -1986,7 +1986,6 @@ body:not(.page-home) .site-footer__motto {
 }
 
 .home-hero__actions a,
-.home-shortcuts a,
 .case-key a {
   display: inline-flex;
   align-items: center;
@@ -2002,10 +2001,12 @@ body:not(.page-home) .site-footer__motto {
 }
 
 .home-shortcuts a {
+  display: grid;
+  grid-auto-flow: column;
+  align-items: center;
   width: fit-content;
-  flex-wrap: wrap;
+  min-height: 2.75rem;
   gap: var(--space-2);
-  font-weight: 400;
 }
 
 .home-shortcuts small {
