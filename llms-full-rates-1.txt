@@ -184,11 +184,11 @@ Primary source Download CSV
 
 8 TBD
 
-The ATO summary lists 8 selected measures as TBD, one as Various and 6 with a bill. The page separates those source statuses and each bill’s stage from enacted measures, application dates and transition rules.
+The ATO summary lists 8 selected measures as TBD, one as Various and 4 with a bill. The page separates those source statuses and each bill’s stage from enacted measures, application dates and transition rules.
 
 Source checked
 
-13 November 2026 for legislated measures and 20 November 2026 for pending measures
+20 November 2026 for pending measures and 15 December 2026 for legislated measures
 
 Scope
 
@@ -770,25 +770,25 @@ Study and training loan repayment thresholds | study-loan-repayment-2026-27.csv,
 
 Source: https://duguid.com.au/rates/announced-not-yet-law/
 
-> ATO statuses, bill stages and enacted-law dates for 27 selected tax and super measures: 8 TBD. Selected Senate stages checked 20 November 2026.
+> ATO statuses, bill stages and enacted-law dates for 27 selected tax and super measures: 8 TBD. December 2026 enactments checked 15 December 2026.
 
 8 TBD
 
 # Announced tax measures and enacted law
 
-Of the 27 selected Budget and MYEFO measures below, the ATO summary shows 8 TBD and one as Various, and names a bill for 6. It names enacted legislation for the other 12: 3 with later application dates and 9 with earlier dates.
+Of the 27 selected Budget and MYEFO measures below, the ATO summary shows 8 TBD and one as Various, and names a bill for 4. It names enacted legislation for the other 14: 5 with later application dates and 9 with earlier dates.
 
 TBD and Various are source-reported categories, not a finding that no draft, bill or instrument exists. Check application and transition rules before using a measure.
 
-Published 20 September 2026. Last reviewed 23 November 2026. Source checked 13 November 2026 for legislated measures. Source checked 20 November 2026 for pending measures. Reform provisions reviewed 22 September 2026.
+Published 20 September 2026. Last reviewed 15 December 2026. Source checked 20 November 2026 for pending measures. Source checked 15 December 2026 for legislated measures. Reform provisions reviewed 15 December 2026.
 
-Last verified 2026-11-20 Sources & method
+Last verified 2026-12-15 Sources & method
 
-Read from the ATO’s latest news on tax and superannuation law and policy (QC43473): the pending measures on 20 November 2026 and the legislated measures on 13 November 2026, both after the ATO’s 9 November 2026 update. The status column repeats the ATO summary. TBD alone does not establish whether a consultation draft, bill or instrument exists. Various identifies a package whose components may be at different stages.
+Read from the ATO’s latest news on tax and superannuation law and policy (QC43473) on 20 November 2026: Budget 2026-27 legislated rows were rechecked on 15 December 2026 after the ATO’s 11 December 2026 update, and all 14 legislated rows were rechecked against the Federal Register of Legislation on 15 December 2026 (MYEFO 2025-26 rows keep their 20 November 2026 ATO summary text because that list rotated off QC43473). Pending rows remain as checked on 20 November 2026. The status column repeats the ATO summary. TBD alone does not establish whether a consultation draft, bill or instrument exists. Various identifies a package whose components may be at different stages.
 
 ## Not yet legislated in the ATO summary
 
-An announcement does not amend the law. Do not automatically apply a proposal in a current-law calculation. Clearly labelled planning scenarios may model proposed changes. The ATO’s guidance on announced measures explains options and consequences for taxpayers who follow existing law or anticipate a change. The Treasury consultation index (archived 6 October 2026) is a historical reference. Check the measure’s current consultation material, parliamentary record and Federal Register entry before assigning a legal status; the archived index does not establish current law. Eight selected rows show TBD and 6 name a bill; the MYEFO philanthropy package shows Various and needs component-level checking.
+An announcement does not amend the law. Do not automatically apply a proposal in a current-law calculation. Clearly labelled planning scenarios may model proposed changes. The ATO’s guidance on announced measures explains options and consequences for taxpayers who follow existing law or anticipate a change. The Treasury consultation index (archived 6 October 2026) is a historical reference. Check the measure’s current consultation material, parliamentary record and Federal Register entry before assigning a legal status; the archived index does not establish current law. Eight selected rows show TBD and 4 name a bill; the MYEFO philanthropy package shows Various and needs component-level checking.
 
 Measures with TBD, Various or a bill in the ATO summary
 
@@ -797,11 +797,9 @@ Electric car discount: changes to the FBT treatment of electric cars | Budget 20
 Global minimum tax (Pillar Two): side-by-side package | Budget 2026-27 | 1 January 2026 | TBD | No bill identified in the material checked
 Foreign resident CGT regime: transitional arrangements | Budget 2026-27 | First quarter after Royal Assent | TBD | Act No. 86 of 2026, Royal Assent 15 September 2026
 Foreign investment: extending the ban on foreign purchases of established dwellings | Budget 2026-27 | 1 April 2027 | TBD | No bill identified in the material checked
-Modernising private health | Budget 2026-27 | 1 April 2027 | Private Health Insurance Amendment (Modernising the Private Health Insurance Rebate) Bill 2026 [No. 2] | Second reading moved in the House 15 October 2026
 Supporting philanthropy: deductible gift recipients | Budget 2026-27 | Various | TBD | No bill identified in the material checked
 Better targeting the R&D Tax Incentive | Budget 2026-27 | 1 July 2028 | Treasury Laws Amendment (Tax Reform No. 4) Bill 2026 | Second reading moved in the Senate 16 November 2026
 Expanding venture capital incentives | Budget 2026-27 | 1 July 2027 | Treasury Laws Amendment (Tax Reform No. 4) Bill 2026 | Second reading moved in the Senate 16 November 2026
-Minimum tax on discretionary trusts | Budget 2026-27 | Various (minimum tax 1 July 2028; restructure roll-over 1 July 2027) | Treasury Laws Amendment (Tax Reform No. 3) Bill 2026 and Income Tax Rates Amendment (Minimum Tax on Discretionary Trusts) Bill 2026 | Second reading moved in the Senate 16 November 2026. The Senate Economics Legislation Committee reported 13 November 2026.
 Loss refundability for small start-up companies (beyond the carry-back) | Budget 2026-27 | 1 July 2028 | TBD | No bill identified in the material checked
 Dynamic PAYG instalments | Budget 2026-27 | 1 July 2027 | Treasury Laws Amendment (Tax Reform No. 4) Bill 2026 | Second reading moved in the Senate 16 November 2026
 Law reform to tackle fraud against the tax system | Budget 2026-27 | Royal Assent | TBD | Treasury consultation on the design of the law opened 14 October 2026 (closes 27 November 2026)
@@ -817,12 +815,14 @@ Left out on purpose: the Budget and MYEFO rows that fund administration rather t
 
 ## Legislated: later application
 
-The ATO summary names Acts for these 3 measures and lists 1 July 2027 as their start. The stage column in this table and the next was read on 13 November 2026 from the Federal Register of Legislation; the CSV’s stage_source_url column links the first Act or instrument named, and the stage cites each by its Act number or Register ID. Commencement, income year application and transaction cut-offs are different. Earlier acquisitions can affect later treatment, as the reform provisions below show.
+The ATO summary names Acts for these 5 measures with application dates from 1 April 2027 onwards. The stage column in this table and the next was checked on 15 December 2026 against the Federal Register of Legislation; the CSV’s stage_source_url column links the first Act or instrument named, and the stage cites each by its Act number or Register ID. Commencement, income year application and transaction cut-offs are different. Earlier acquisitions can affect later treatment, as the reform provisions below show.
 
 ATO-reported legislation with later application
 
 Measure | Announced in | ATO start date | Legislation and assent or registration | Stage
-Negative gearing and CGT discount reform | Budget 2026-27 | 1 July 2027 | Treasury Laws Amendment (Tax Reform No. 1) Act 2026 and Income Tax Rates Amendment (Tax Reform No. 1) Act 2026, Royal Assent 26 June 2026 | Act No. 49 of 2026 and Act No. 50 of 2026, Royal Assent 26 June 2026
+Negative gearing and CGT discount reform | Budget 2026-27 | 1 July 2027 | Treasury Laws Amendment (Tax Reform No. 1) Act 2026, Income Tax Rates Amendment (Tax Reform No. 1) Act 2026, Treasury Laws Amendment (Tax Reform No. 3) Act 2026 and Income Tax Rates Amendment (Minimum Tax on Discretionary Trusts) Act 2026; Royal Assent 26 June 2026 (Tax Reform No. 1) and 2 December 2026 (Tax Reform No. 3) | Act No. 49 of 2026 and Act No. 50 of 2026, Royal Assent 26 June 2026; Act No. 112 of 2026 and Act No. 113 of 2026, Royal Assent 2 December 2026
+Minimum tax on discretionary trusts | Budget 2026-27 | Various (minimum tax 1 July 2028; restructure roll-over 1 July 2027) | Treasury Laws Amendment (Tax Reform No. 3) Act 2026 and Income Tax Rates Amendment (Minimum Tax on Discretionary Trusts) Act 2026, Royal Assent 2 December 2026 | Act No. 112 of 2026 and Act No. 113 of 2026, Royal Assent 2 December 2026
+Modernising private health | Budget 2026-27 | 1 April 2027 | Private Health Insurance Amendment (Modernising the Private Health Insurance Rebate) Act 2026, Royal Assent 2 December 2026 | Act No. 116 of 2026, Royal Assent 2 December 2026
 Working Australians Tax Offset | Budget 2026-27 | 1 July 2027 | Treasury Laws Amendment (Tax Reform No. 1) Act 2026 and Income Tax Rates Amendment (Tax Reform No. 1) Act 2026, Royal Assent 26 June 2026 | Act No. 49 of 2026 and Act No. 50 of 2026, Royal Assent 26 June 2026
 Boosting the Low Income Superannuation Tax Offset | MYEFO 2025-26 | 1 July 2027 | Treasury Laws Amendment (Building a Stronger and Fairer Super System) Act 2026 and Superannuation (Building a Stronger and Fairer Super System) Imposition Act 2026, Royal Assent 13 March 2026 | Act No. 8 of 2026 and Act No. 9 of 2026, Royal Assent 13 March 2026
 
@@ -830,15 +830,15 @@ Boosting the Low Income Superannuation Tax Offset | MYEFO 2025-26 | 1 July 2027 
 
 Schedule 2 item 5 of the Treasury Laws Amendment (Tax Reform No. 1) Act 2026 applies the amendments from the 2027-28 income year. Schedule 2 commenced on 27 June 2026, the day after Royal Assent. The inserted section 26-155(2)(a) excludes amounts relating to an ownership interest in a residential dwelling last acquired before 7:30 pm ACT legal time on 12 May 2026. For this exception, section 26-155(3) uses the contract date for a dwelling acquired under contract, rather than settlement.
 
-Other exceptions cover new residential dwellings and prescribed activities, widely held unit trusts, complying superannuation entities and amounts relating to fringe benefits: sections 26-155(2), (4), (5) and 26-160. New-dwelling and prescribed-activity conditions depend on legislative instruments; this page does not determine whether a particular property qualifies. A 2026-27 purchase can therefore affect later deductions even though the deduction restriction applies from 2027-28.
+Other exceptions include new residential dwellings, retirement villages, residential care homes, specialist disability accommodation, affordable housing, public housing, active build to rent developments, widely held unit trusts, complying superannuation entities and amounts relating to fringe benefits: sections 26-155(2), (3A), (4) and (5), and Subdivision 960-V (sections 960-580 and 960-590) of the Income Tax Assessment Act 1997 as amended by Schedule 5 of the Treasury Laws Amendment (Tax Reform No. 3) Act 2026 (Royal Assent 2 December 2026, commencing 1 January 2027, repealing section 26-160 and applying from 2027-28, with modifying section 960-590 in the Income Tax (Transitional Provisions) Act 1997). A 2026-27 purchase can therefore affect later deductions even though the deduction restriction applies from 2027-28.
 
 ### CGT: separate application rules
 
-The negative gearing acquisition cut-off is not a general CGT grandfathering rule. Schedule 1 has separate rules: items 82 to 84 address income year and CGT-event application, and item 60 inserts transitional section 119-1 for the minimum tax on gains from CGT events on or after 1 July 2027. Check the asset, event and applicable transition provisions separately before calculating a gain.
+The negative gearing acquisition cut-off is not a general CGT grandfathering rule. Schedule 1 of the Treasury Laws Amendment (Tax Reform No. 1) Act 2026 has separate rules: items 82 to 84 address income year and CGT-event application, and item 60 inserts transitional section 119-1 for the minimum tax on gains from CGT events on or after 1 July 2027. Check the asset, event and applicable transition provisions separately before calculating a gain.
 
-### Negative gearing and CGT: a bill before Parliament
+### December 2026 enactments: Tax Reform No. 3 and private health
 
-A bill before Parliament, the Treasury Laws Amendment (Tax Reform No. 3) Bill 2026, would amend the negative gearing provisions in relation to new residential dwellings and dwellings that support affordable housing. Parliament’s summary of the bill says it would also clarify and adjust the operation of the capital gains tax adjustment provisions, including their application to trusts and managed investment vehicles. The ATO summary, last updated 9 November 2026, lists it and the Income Tax Rates Amendment (Minimum Tax on Discretionary Trusts) Bill 2026, both introduced on 14 October 2026, against the negative gearing and CGT discount reform. The House agreed to the Bill’s third reading on 29 October 2026. The Senate Economics Legislation Committee reported on 13 November 2026, and the Senate second reading was moved on 16 November 2026. The Bill was still before the Senate on 22 November 2026. Check the Bill’s progress and text before relying on the proposed changes.
+On 2 December 2026, the Treasury Laws Amendment (Tax Reform No. 3) Act 2026 (Act No. 112 of 2026), the Income Tax Rates Amendment (Minimum Tax on Discretionary Trusts) Act 2026 (Act No. 113 of 2026) and the Private Health Insurance Amendment (Modernising the Private Health Insurance Rebate) Act 2026 (Act No. 116 of 2026) received Royal Assent. Schedules 1 to 3 of Act No. 112 and Act No. 113 commence on 1 January 2027: the trust restructure roll-over (Subdivision 126-Z of the Income Tax (Transitional Provisions) Act 1997) applies from 1 July 2027 to 30 June 2030, and the discretionary trust minimum tax (Division 6F and section 101AA of the Income Tax Assessment Act 1936; section 12AB of the Income Tax Rates Act 1986) applies from income years starting on or after 1 July 2028. Schedules 4 and 6 of Act No. 112 also commence on 1 January 2027: Schedule 4 amends CGT and AMIT provisions from income years including 1 July 2027 (with item 102(2) applying section 276-345(6) to discovery years from 2027-28), and Schedule 6 inserts Subdivision 291-B (section 291-25) into the Income Tax (Transitional Provisions) Act 1997 for 2026-27 Payday Super July 2026 transitional concessional cap relief (excluding salary sacrificed contributions and capped at the excess over the basic cap). Schedule 1 of Act No. 116 commences on 1 April 2027 and applies to premiums paid on or after 1 April 2027 for days on or after that date.
 
 ## Legislated: earlier application
 
@@ -867,7 +867,7 @@ Yes. Schedule 4 Part 1 item 17 of the Treasury Laws Amendment (Tax Reform No. 1)
 
 ### Is the negative gearing and CGT discount reform law?
 
-Yes. The negative gearing amendments apply from 2027-28, but an earlier acquisition can affect later treatment. Section 26-155 has a pre-7:30 pm ACT legal time, 12 May 2026 ownership interest exception and a contract date rule. CGT has separate application and transition provisions; do not apply that acquisition cut-off to every CGT asset. The separate Treasury Laws Amendment (Tax Reform No. 3) Bill 2026 proposes further changes and is before the Senate.
+Yes. The negative gearing amendments apply from 2027-28, but an earlier acquisition can affect later treatment. Section 26-155 has a pre-7:30 pm ACT legal time, 12 May 2026 ownership interest exception and a contract date rule. Schedule 5 of the Treasury Laws Amendment (Tax Reform No. 3) Act 2026 (Royal Assent 2 December 2026, commencing 1 January 2027, applying 2027-28+) further amends the new-dwelling and affordable-housing exceptions, and Schedule 4 amends CGT and AMIT provisions from income years including 1 July 2027. CGT has separate application and transition provisions; do not apply that acquisition cut-off to every CGT asset.
 
 ### What does TBD mean on the ATO’s list?
 
@@ -904,13 +904,15 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Foreign investment: extending the ban on foreign purchases of established dwellings: https://www.ato.gov.au/about-ato/new-legislation/in-detail/international/banning-foreign-purchases-of-established-dwellings
 - Better targeting the R&D Tax Incentive: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/tax-reform-better-targeting-the-research-and-development-tax-incentive
 - Expanding venture capital incentives: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/tax-reform-expanding-venture-capital-incentives
-- Minimum tax on discretionary trusts: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/tax-reform-introducing-a-minimum-tax-on-discretionary-trusts
 - Loss refundability for small start-up companies (beyond the carry-back): https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/tax-reform-loss-refundability-reforms-for-businesses-and-start-ups
 - Dynamic PAYG instalments: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/dynamic-pay-as-you-go-instalments-making-tax-simpler-for-businesses
 - Federal Register: https://www.legislation.gov.au/C2026A00086/latest/text
 - Negative gearing and CGT discount reform: https://www.ato.gov.au/about-ato/new-legislation/in-detail/individuals/tax-reform-boosting-home-ownership-reforming-negative-gearing-and-capital-gains-tax
+- Minimum tax on discretionary trusts: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/tax-reform-introducing-a-minimum-tax-on-discretionary-trusts
 - Treasury Laws Amendment (Tax Reform No. 1) Act 2026: https://www.legislation.gov.au/C2026A00049/latest/text
-- Check the Bill’s progress and text before relying on the proposed changes: https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7554
+- Treasury Laws Amendment (Tax Reform No. 3) Act 2026: https://www.legislation.gov.au/C2026A00112/latest/text
+- Income Tax Rates Amendment (Minimum Tax on Discretionary Trusts) Act 2026: https://www.legislation.gov.au/C2026A00113/latest/text
+- Private Health Insurance Amendment (Modernising the Private Health Insurance Rebate) Act 2026: https://www.legislation.gov.au/C2026A00116/latest/text
 - Tax loss carry-back: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/tax-reform-tax-loss-carry-back
 - Download the three tables as CSV: https://duguid.com.au/rates/announced-not-yet-law/announced-measures.csv
 - rates register’s: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/rates/register/README.md

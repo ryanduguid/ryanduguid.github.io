@@ -428,7 +428,7 @@ fn measure_csv_matches_visible_tables() {
         .iter()
         .map(|t| measure_rows(t).len())
         .collect();
-    assert_eq!(sizes, vec![15, 3, 9]);
+    assert_eq!(sizes, vec![13, 5, 9]);
 
     // A source status is not the absence of legislation.
     for absent in [
@@ -2289,7 +2289,9 @@ fn rate_pages_keep_answers_sources_and_csv_in_extracted_markdown() {
                 "https://www.legislation.gov.au/C2026A00086/latest/text",
                 "https://www.ato.gov.au/about-ato/new-legislation/in-detail/individuals/tax-reform-boosting-home-ownership-reforming-negative-gearing-and-capital-gains-tax",
                 "https://www.legislation.gov.au/C2026A00049/latest/text",
-                "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7554",
+                "https://www.legislation.gov.au/C2026A00112/latest/text",
+                "https://www.legislation.gov.au/C2026A00113/latest/text",
+                "https://www.legislation.gov.au/C2026A00116/latest/text",
                 "https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/tax-reform-tax-loss-carry-back",
             ],
         ),
