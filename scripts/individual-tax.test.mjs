@@ -59,6 +59,7 @@ import { foreignIncomeFixture, foreignIncomeFormTests } from './foreign-income.t
 import { partYearFormTests } from './part-year-resident.test.mjs';
 import { minorsFixture, minorsFormTests } from './minors-income.test.mjs';
 import { nonCommercialFixture, nonCommercialFormTests } from './non-commercial-losses.test.mjs';
+import { netMedicalOffset } from '../assets/net-medical-expenses.mjs';
 import { NET_MEDICAL_DEFAULTS, netMedicalFixture } from './net-medical-expenses.test.mjs';
 
 import { bonusWithholding } from '../assets/bonus-withholding.mjs';
@@ -1755,6 +1756,16 @@ const nonCommercialPage = (fields = {}) => {
   }, aud);
 };
 nonCommercialFormTests(nonCommercialPage);
+
+test('the net medical offset rejects non-object inputs before checking fields', () => {
+  for (const input of [null, '2018-19', []]) assert.throws(() => netMedicalOffset(input), { code: 'input.not_object' });
+});
+
+test('a business-only page loads no individual tax engines or results', async () => {
+  const page = await loadIndividualCalculators(['gst']);
+  assert.equal(page.engines, undefined);
+  assert.equal(page.individualResult('gst'), undefined);
+});
 
 test('the page registry loads every result on the income tax and sole trader pages', async () => {
   for (const html of [incomeTaxHtml, soleTraderHtml]) {

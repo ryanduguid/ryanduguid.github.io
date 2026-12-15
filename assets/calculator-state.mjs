@@ -136,7 +136,8 @@ function findPrimaryYearField(fields) {
   for (const [name, spec] of fields) {
     if ((spec.kind === 'radio' || spec.kind === 'select')
       && (name === 'year' || (name.endsWith('-year') && !name.includes('prior') && !name.includes('other')))) {
-      const opts = spec.options ?? [];
+      // Both extraction paths supply options, even for an empty select.
+      const opts = /** @type {string[]} */ (spec.options);
       const supportedGlobalYears = GLOBAL_INCOME_YEARS.filter(year => opts.includes(year));
       if (supportedGlobalYears.length) {
         const match = { yearField: name, supportedGlobalYears };
@@ -202,7 +203,7 @@ export function extractFormSchema(form) {
       name,
       kind: 'radio',
       options,
-      defaultValue: defaultRadio ? defaultRadio.value : '',
+      defaultValue: defaultRadio.value,
       shareable: !radios.some(r => r.hasAttribute('data-no-share')),
     });
   }
@@ -383,9 +384,7 @@ export function parseScenarioJson(schema, text, existingValues) {
 
   /** @type {Map<string, string | boolean>} */
   const staged = new Map();
-  for (const fieldName of Object.getOwnPropertyNames(parsed.inputs)) {
-    if (FORBIDDEN_KEYS.has(fieldName)) throw new Error('Scenario contains a forbidden field.');
-  }
+  // assertSafeJsonTree has already checked every decoded key, including inputs.
   for (const [fieldName, rawValue] of Object.entries(parsed.inputs)) {
     const spec = schema.fields.get(fieldName);
     if (!spec || !spec.shareable) {

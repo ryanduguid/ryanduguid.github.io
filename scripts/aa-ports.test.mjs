@@ -43,8 +43,12 @@ test('shared amount and date helpers reject wrong types with their normal refusa
   for (const bad of [1, ['1'], null, {}]) {
     assert.throws(() => commandCents(bad), { code: 'input.decimal_unreadable' });
     assert.equal(parseDecimal(bad), null);
+    assert.equal(exact.isPlainDecimal(bad), false);
     assert.equal(port.parseDec(bad), null);
     assert.throws(() => port.money(bad), { code: 'input.amount_invalid' });
+  }
+  for (const bad of [null, '1', []]) {
+    assert.throws(() => port.readCall(bad, 'test', [], []), { code: 'input.not_object' });
   }
   assert.throws(() => port.readCall({ '': 0 }, 'test', [], []), { code: 'input.field_unknown' });
   assert.throws(() => command.money({ finite: true, exponent: 0 }), { code: 'input.amount_invalid' });

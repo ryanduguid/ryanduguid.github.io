@@ -163,7 +163,7 @@ function parseDecimalParts(raw) {
   const dot = s.indexOf('.');
   const intPart = dot === -1 ? s : s.slice(0, dot);
   const fracPart = dot === -1 ? '' : s.slice(dot + 1);
-  const digits = `${intPart}${fracPart}` || '0';
+  const digits = `${intPart}${fracPart}`;
   let scale = fracPart.length - exp;
   let intVal = BigInt(digits) * sign;
   if (scale < 0) {

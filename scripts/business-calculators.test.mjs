@@ -289,6 +289,7 @@ test('cash file validation rejects an invalid scenario before accepting inputs',
   assert.throws(() => parse({ opening: 'é'.repeat(33000) }), /64 KB/);
   for (const change of [{ version: 2 }, { currency: 'USD' }, { weeks: [] }, { startDate: '2026-02-29' },
     { opening: '1e20' }, { amount: '1001' }, { delay: '1.5' }]) assert.throws(() => parse(change), /cash scenario|using digits only|valid first day|whole number between 0 and 13|all 13 weeks|delayed receipt/);
+  assert.throws(() => calculations.parseCashScenario(data), /valid scenario JSON file/);
   assert.throws(() => calculations.parseCashScenario('null'), /version 1 AUD cash scenario/);
   assert.throws(() => calculations.parseCashScenario('{'), /valid scenario JSON file/);
   assert.throws(() => calculations.parseCashScenario(' '.repeat(65537)), /Scenario file is empty/);

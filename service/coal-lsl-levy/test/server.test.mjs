@@ -238,7 +238,12 @@ test('unknown calculator URN, wrong method and bad media type are named', async 
   assert.equal(bad.status, 422);
   assert.equal((await bad.json()).code, 'invalid_json');
   assert.equal((await fetch(`${base}/nope`)).status, 404);
-  assert.equal((await fetch(`${base}/healthz`, { method: 'DELETE' })).status, 405);
+  const readOnly = await fetch(`${base}/healthz`, { method: 'DELETE' });
+  assert.equal(readOnly.status, 405);
+  assert.equal(readOnly.headers.get('allow'), 'GET, HEAD, OPTIONS');
+  const invocation = await fetch(`${base}/v1/calculators/${CALC}/${PERIOD}`, { method: 'PUT' });
+  assert.equal(invocation.status, 405);
+  assert.equal(invocation.headers.get('allow'), 'POST, OPTIONS');
 });
 
 test('bodies above the limit are refused before parsing, with and without Content-Length', async () => {
@@ -275,6 +280,7 @@ test('temporary and compressed IPv6 addresses share only their /64 bucket', () =
   assert.equal(key('::ffff:192.0.2.1'), '192.0.2.1');
   assert.equal(key('::ffff:c000:201'), '192.0.2.1');
   assert.equal(key('::1'), '0:0:0:0::/64');
+  assert.equal(key('2001:db8::'), key('2001:db8::1'));
   assert.equal(key('not:an:address'), 'unknown');
   assert.equal(key('1:::1'), 'unknown');
 });

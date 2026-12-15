@@ -90,6 +90,9 @@ test('pasted amounts preserve precision and refuse malformed digit grouping', ()
 test('pattern and length errors describe the field constraints', () => {
   assert.equal(fieldErrorMessage({ ...control({ type: 'text', patternMismatch: true }), pattern: '[A-Za-z]{3}' }), 'Enter a 3-letter code.');
   assert.equal(fieldErrorMessage({ ...control({ patternMismatch: true }), pattern: '[0-9]{4}-[0-9]{2}' }), 'Enter an income year such as 2026-27.');
+  const reference = { ...control({ type: 'text', patternMismatch: true }), pattern: '[0-9]{6}' };
+  assert.equal(fieldErrorMessage({ ...reference, title: 'Enter a 6-digit reference.' }), 'Enter a 6-digit reference.');
+  assert.equal(fieldErrorMessage(reference), 'Use the format shown beside this field.');
   assert.equal(fieldErrorMessage({ ...control({ tooLong: true }), maxLength: 10 }), 'Use at most 10 characters.');
   assert.equal(fieldErrorMessage({ ...control({ tooShort: true }), minLength: 2 }), 'Use at least 2 characters.');
 });

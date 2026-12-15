@@ -345,6 +345,10 @@ mod tests {
         let life = group.entries[0].life.clone().unwrap();
         for (path, expected) in [
             (
+                vec!["Pumps:", "(Portable)"],
+                "Pumps: (Portable) (Table B), effective life: 5 years",
+            ),
+            (
                 vec!["Access control systems:", "Code pads"],
                 "Access control: Code pads, effective life: 5 years (Table B)",
             ),

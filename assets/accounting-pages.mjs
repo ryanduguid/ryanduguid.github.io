@@ -343,7 +343,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       output.focus({ preventScroll: true });
       output.scrollIntoView({ behavior: 'instant', block: 'nearest' });
     };
-    const markProblem = (error, fallback) => {
+    const markProblem = (error, fallback) => { // eslint-disable-line xss/no-mixed-html -- sets field text and focus only, never returns HTML
       const name = error?.field;
       const control = typeof name === 'string' && (form.elements.namedItem(name) || form.elements.namedItem(name.replaceAll('_', '-')));
       if (control instanceof HTMLElement && !control.matches(':disabled')) {

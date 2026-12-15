@@ -128,10 +128,8 @@ fn invisible(c: char) -> bool {
             | 0xe0000..=0xe007f)
 }
 
-/// `Path.glob` for `**/*<suffix>` below `base`: every directory level, hidden ones
-/// included, symlinked directories not followed, names matched as pathlib does
-/// (case-insensitively on Windows).
-fn glob_recursive(base: &Path, suffix: &str) -> Vec<PathBuf> {
+/// Scan published directories, including hidden ones, without following directory links.
+fn glob_recursive(base: &Path, suffix: &str, build: &Path) -> Vec<PathBuf> {
     let mut found = Vec::new();
     let mut pending = vec![base.to_path_buf()];
     while let Some(dir) = pending.pop() {
@@ -140,10 +138,16 @@ fn glob_recursive(base: &Path, suffix: &str) -> Vec<PathBuf> {
         };
         for entry in entries.flatten() {
             let path = entry.path();
-            if entry.file_type().is_ok_and(|t| t.is_dir()) {
-                pending.push(path.clone());
+            let name = entry.file_name();
+            let name = name.to_string_lossy();
+            // Skip excluded subtrees before walking them. Cargo's test cache can
+            // contain a full copy of the site for each previous build.
+            if path == build || UNPUBLISHED.contains(&name.as_ref()) {
+                continue;
             }
-            if crate::glob_suffix(&entry.file_name().to_string_lossy(), suffix) {
+            if entry.file_type().is_ok_and(|t| t.is_dir()) {
+                pending.push(path);
+            } else if crate::glob_suffix(&name, suffix) {
                 found.push(path);
             }
         }
@@ -153,33 +157,22 @@ fn glob_recursive(base: &Path, suffix: &str) -> Vec<PathBuf> {
 
 /// The machine-readable files an agent is pointed at, resolved, unique and sorted.
 pub fn scanned_files(root: &Path) -> Vec<PathBuf> {
+    let build = root.join("scripts/target");
     let mut files: Vec<PathBuf> = SCANNED.iter().map(|name| root.join(name)).collect();
     for (base, suffix) in [
         (root.to_path_buf(), ".txt"),
         (root.to_path_buf(), ".md"),
         (root.join(".well-known"), ".json"),
     ] {
-        files.extend(glob_recursive(&base, suffix).into_iter().filter(|path| {
-            // Relative to root: the directory holding the checkout is not ours to read.
-            !path
-                .strip_prefix(root)
-                .map(|rel| {
-                    rel.components()
-                        .any(|c| UNPUBLISHED.contains(&c.as_os_str().to_string_lossy().as_ref()))
-                })
-                .unwrap_or(false)
-        }));
+        files.extend(glob_recursive(&base, suffix, &build));
     }
-    let mut unique: Vec<PathBuf> = Vec::new();
-    for path in files {
-        if path.is_file() {
-            let resolved = py::resolve(&path);
-            if !unique.contains(&resolved) {
-                unique.push(resolved);
-            }
-        }
-    }
+    let mut unique: Vec<_> = files
+        .iter()
+        .filter(|path| path.is_file())
+        .map(|path| py::resolve(path))
+        .collect();
     crate::sort_paths(&mut unique);
+    unique.dedup();
     unique
 }
 

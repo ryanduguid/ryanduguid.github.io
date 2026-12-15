@@ -12,6 +12,7 @@ import { codeRevision } from '../deploy/revision.mjs';
 import { loadRegister } from '../src/load-register.mjs';
 import { createRegister } from '../src/register.mjs';
 import { validateRequest } from '../src/schema.mjs';
+import { calculate } from '../src/calculate.mjs';
 import { centsToString, exactDecimal } from '../src/money.mjs';
 
 const PERIOD = 'urn:sbrm:period:coal-lsl-levy:2026-06';
@@ -35,6 +36,19 @@ test('each missing request section is named in the validation error', () => {
       return true;
     }, field);
   }
+});
+
+test('unexpected input access and arithmetic faults propagate without a validation label', (t) => {
+  const broken = request();
+  const fault = new Error('input unavailable');
+  Object.defineProperty(broken.pay, 'annual_salary_paid', { get() { throw fault; } });
+  assert.throws(() => validateRequest(broken), (error) => error === fault);
+
+  const body = validateRequest(request());
+  const rates = loadRegister();
+  const arithmetic = new Error('integer conversion failed');
+  t.mock.method(globalThis, 'BigInt', () => { throw arithmetic; }, { times: 1 });
+  assert.throws(() => calculate(body, rates, {}), (error) => error === arithmetic);
 });
 
 test('the money helpers refuse negative cents and non-BigInt fractions', () => {
@@ -123,6 +137,20 @@ test('a casual loading of unknown quantifiability is refused when it decides the
     const body = await response.json();
     assert.equal(body.refusal_class, 'insufficient_facts');
     assert.match(body.reason, /^pay\.loading_quantifiable is "unknown"/);
+  } finally { await close(); }
+});
+
+test('an internal decoder failure is a server fault even with valid JSON', async (t) => {
+  const { call, close } = await serve();
+  const decode = TextDecoder.prototype.decode;
+  t.mock.method(TextDecoder.prototype, 'decode', function (...args) {
+    if (this.fatal) throw new Error('decoder unavailable');
+    return decode.apply(this, args);
+  });
+  try {
+    const response = await call(CALCULATE, post(request()));
+    assert.equal(response.status, 500);
+    assert.equal((await response.json()).error, 'internal_error');
   } finally { await close(); }
 });
 
