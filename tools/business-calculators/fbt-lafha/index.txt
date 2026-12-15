@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/business-calculators/fbt-lafha/
 
 # FBT living-away-from-home allowance calculator
 
-Calculate taxable value, Type 2 gross-up, FBT and the standalone reportable amount for one living-away-from-home allowance (LAFHA) period.
+Calculate FBT and the standalone reportable amount for one LAFHA period.
 
 Published 16 December 2026. Last checked 16 December 2026.
 
