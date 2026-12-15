@@ -9,6 +9,38 @@ import { projectKind } from './project-kind.mjs';
 
 const sample = '<span data-import-marker>sample</span>';
 
+test('disabled health statement rows stay out of links and exports', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {
+    value: { writeText: async text => { window.copiedScenario = text; } },
+  }));
+  await page.goto('/tools/individual-tax/income-tax/');
+  const form = page.locator('#income-tax form');
+  await waitForCalculator(form);
+  await form.locator('details.calc-refinements > summary').click();
+  await form.locator('input[name=phi][value=yes]').check();
+  const rows = form.locator('#income-tax-phi-lines');
+  await rows.fill('fictional-private-marker');
+  await form.getByRole('button', { name: 'Copy share link' }).click();
+  await expect(form.locator('.calc-utility-status')).toContainText('required format');
+  expect(await page.evaluate(() => window.copiedScenario)).toBeUndefined();
+  await form.locator('input[name=phi][value=no]').check();
+  await expect(rows).toBeDisabled();
+  await form.getByRole('button', { name: 'Copy share link' }).click();
+  const link = await page.evaluate(() => window.copiedScenario);
+  expect(link).toContain('f.phi=no');
+  expect(link).not.toContain('phi-lines');
+  expect(link).not.toContain('fictional-private-marker');
+  const download = page.waitForEvent('download');
+  await form.getByRole('button', { name: 'Export JSON' }).click();
+  const stream = await (await download).createReadStream();
+  const chunks = [];
+  for await (const chunk of stream) chunks.push(chunk);
+  const file = Buffer.concat(chunks).toString();
+  expect(JSON.parse(file).inputs.phi).toBe('no');
+  expect(file).not.toContain('phi-lines');
+  expect(file).not.toContain('fictional-private-marker');
+});
+
 test('saved question searches display markup as literal text', async ({ page }) => {
   const health = observePageHealth(page);
   await page.goto('/tools/accounting-questions/?q=' + encodeURIComponent(sample));

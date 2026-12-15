@@ -228,6 +228,25 @@ test('calculator examples can be cleared and restored, and previous figures are 
   await expect(form.locator('output .result-rows')).not.toHaveText(previous);
 });
 
+test('clearing shared inputs prevents their restoration without discarding other anchors', async ({ page }) => {
+  const path = '/tools/business-calculators/gst/?from=directory';
+  await page.goto(path + '#v=1&calc=gst&f.amount=789&f.inclusive=1');
+  const form = page.locator('form[data-calculator="gst"]');
+  const amount = form.locator('#gst-amount');
+  const clear = form.getByRole('button', { name: 'Clear all inputs' });
+  await waitForCalculator(form);
+  await expect(amount).toHaveValue('789');
+  await clear.click();
+  await expect(amount).toHaveValue('');
+  await expect(page).toHaveURL(path);
+  await page.reload();
+  await waitForCalculator(form);
+  await expect(amount).toHaveValue('110');
+  await page.goto(path + '#gst');
+  await clear.click();
+  await expect(page).toHaveURL(path + '#gst');
+});
+
 test('structured lines, entity selections and cleared optional amounts survive a link', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/tools/business-calculators/tofa-accruals/');

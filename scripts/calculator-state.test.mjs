@@ -84,6 +84,36 @@ test('scenario state includes choices and structured lines and excludes personal
   assert.equal(elements[2].value, area.value);
   assert.equal(exempt.checked, true);
   assert.equal(drawer.open, true);
+  elements[2].value = 'private marker';
+  elements[2].closest = selector => selector.includes(':disabled') ? {} : null;
+  assert.equal(readFormValues(form, schema).has('benefits'), false);
+});
+
+test('structured rows reject private text before sharing, export or import', () => {
+  for (const [name, valid, malformed] of [
+    ['benefits', '2026-01-01 | +100.00\n2026-01-02 | -90', '2026-02-29 | -90'],
+    ['contributions', '2024-08-15, 1500.00, employer_voluntary\r\n2024-10-10,100,personal', '2024-08-15,1500,private'],
+    ['deductions', '2024-25, 500.00', '2024-27,500'],
+    ['dated-pay', '2026-01-02 750.25 500', '2026-02-30 750 500'],
+    ['phi-lines', '30 1000 0\n\n41 100.50 5', '33 1000 0'],
+    ['zone-dependants', 'Child 500\nstudent 1000 366', 'child 10 367'],
+  ]) {
+    const spec = { name, kind: 'rows', defaultValue: '', shareable: true };
+    const schema = { calculator: 'example', fields: new Map([[name, spec]]) };
+    const inputs = new Map([[name, valid]]);
+    assert.deepEqual(parseScenarioJson(schema, buildScenarioJson(schema, inputs).json), inputs);
+    assert.deepEqual(parseShareFragment(schema, buildShareFragment(schema, inputs).fragment), inputs);
+    for (const invalid of [malformed, 'private note', valid + '\nprivate note', valid + ',extra', valid + ' private']) {
+      inputs.set(name, invalid);
+      assert.throws(() => buildShareFragment(schema, inputs), /required format/);
+      assert.throws(() => buildScenarioJson(schema, inputs), /required format/);
+      const file = { schemaVersion: SCENARIO_SCHEMA_VERSION, calculator: 'example', inputs: { [name]: invalid } };
+      assert.throws(() => parseScenarioJson(schema, JSON.stringify(file)), /required format/);
+      assert.throws(() => parseShareFragment(schema, '#v=1&calc=example&f.' + name + '=' + encodeURIComponent(invalid)), /required format/);
+    }
+  }
+  assert.throws(() => validateFieldValue({ kind: 'rows', name: 'unknown' }, '2024-01-01 100 200'), /required format/);
+  assert.throws(() => validateFieldValue({ kind: 'rows', name: 'benefits', required: true }, '  '), /Enter a value/);
 });
 
 test('embedded routes and inaccessible window properties isolate preferences', () => {

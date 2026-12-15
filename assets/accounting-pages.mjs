@@ -424,6 +424,11 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       button.className = 'calc-utility-btn';
       button.textContent = clear ? 'Clear all inputs' : 'Reload the example';
       button.addEventListener('click', () => {
+        const fragment = new URLSearchParams(location.hash.slice(1));
+        if (!embedded && fragment.has('v') && fragment.get('calc') === schema.calculator) {
+          history.replaceState(history.state, '', location.pathname + location.search);
+        }
+        delete form.dataset.scenarioYearLocked;
         form.reset();
         for (const control of form.elements) {
           if (control.hasAttribute('aria-invalid')) fieldErrors.clearFieldError(control);

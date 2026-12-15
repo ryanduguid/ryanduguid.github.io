@@ -21,7 +21,7 @@ const NUMBER_TEXT_RE = /^-?\d+(?:\.\d+)?$/;
  *   name: string,
  *   required?: boolean,
  *   label?: string,
- *   kind: 'number' | 'radio' | 'select' | 'checkbox' | 'date' | 'text',
+ *   kind: 'number' | 'radio' | 'select' | 'checkbox' | 'date' | 'text' | 'rows',
  *   min?: number,
  *   max?: number,
  *   step?: number,
@@ -240,6 +240,29 @@ export function validateFieldValue(spec, raw) {
   }
 }
 
+// Sharing is available before Calculate. Accept only the documented columns,
+// even when a textarea is marked data-share. The engine checks tax eligibility.
+/** @param {string} name @param {string} row */
+function validRow(name, row) {
+  const money = /^\d+(?:\.\d{1,2})?$/;
+  if (name === 'benefits') {
+    const [date, amount, extra] = row.split('|').map(cell => cell.trim());
+    return extra === undefined && isValidIsoDate(date) && /^[+-]?\d+(?:\.\d{1,2})?$/.test(amount);
+  }
+  if (name === 'contributions' || name === 'deductions') {
+    const [date, amount, kind, extra] = row.split(',').map(cell => cell.trim());
+    if (!money.test(amount) || extra !== undefined) return false;
+    if (name === 'contributions') return isValidIsoDate(date) && (kind === 'personal' || kind === 'employer_voluntary');
+    return kind === undefined && /^\d{4}-\d{2}$/.test(date) && (Number(date.slice(0, 4)) + 1) % 100 === Number(date.slice(-2));
+  }
+  const [first, second, third, extra] = row.split(/\s+/);
+  if (extra !== undefined || !money.test(second)) return false;
+  if (name === 'dated-pay') return isValidIsoDate(first) && money.test(third);
+  if (name === 'phi-lines') return /^(30|31|35|36|40|41)$/.test(first) && money.test(third);
+  return name === 'zone-dependants' && /^(child|student)$/i.test(first)
+    && (third === undefined || (/^\d{1,3}$/.test(third) && Number(third) <= 366));
+}
+
 /** @param {FieldSpec} spec @param {unknown} raw */
 function checkValue(spec, raw) {
   if (spec.kind === 'checkbox') {
@@ -266,6 +289,14 @@ function checkValue(spec, raw) {
     throw new Error(`Value for ${spec.name} is too long.`);
   }
   if (spec.required && !str) throw new Error(`Enter a value for ${spec.name}.`);
+  if (spec.kind === 'rows') {
+    if (spec.required && !str.trim()) throw new Error(`Enter a value for ${spec.name}.`);
+    for (const line of str.split(/\r?\n/)) {
+      if (line.trim() && !validRow(spec.name, line.trim())) {
+        throw new Error(`Value for ${spec.name} does not match the required format.`);
+      }
+    }
+  }
   if (spec.pattern && str !== '') {
     const validator = ALLOWED_PATTERN_VALIDATORS.get(spec.pattern);
     if (!validator || !validator(str)) {

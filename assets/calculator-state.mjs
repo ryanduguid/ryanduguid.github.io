@@ -175,7 +175,7 @@ export function extractFormSchema(form) {
       }
     } else if (el instanceof HTMLTextAreaElement) {
       fields.set(name, {
-        name, kind: 'text', defaultValue: el.defaultValue,
+        name, kind: 'rows', defaultValue: el.defaultValue,
         maxLength: el.maxLength > 0 ? el.maxLength : MAX_JSON_BYTES,
         shareable: el.hasAttribute('data-share') && !el.hasAttribute('data-no-share') && !isSensitiveFieldName(name),
       });
@@ -504,6 +504,7 @@ export function readFormValues(form, schema) {
       if (box instanceof HTMLInputElement) values.set(name, box.checked);
     } else {
       const el = form.elements.namedItem(name);
+      if (el instanceof HTMLTextAreaElement && el.closest(':disabled, [hidden]')) continue;
       if (el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement) values.set(name, el.value);
     }
   }
