@@ -328,7 +328,7 @@ pub(crate) fn refresh_releases(
     releases: &serde_json::Map<String, serde_json::Value>,
 ) -> Result<(), String> {
     let path = root.join("changelog/index.html");
-    let source = crate::read(&path)?;
+    let mut source = crate::read(&path)?;
     let section = release_section(&source).ok_or("changelog: missing Tool releases section")?;
     let existing = rows(section.as_str())?;
     let mut missing = missing_releases(&existing, releases)?;
@@ -341,7 +341,7 @@ pub(crate) fn refresh_releases(
         .ok_or("changelog: missing Tool releases table body")?;
     // Insert from the bottom so the offsets of earlier rows stay valid.
     missing.sort_by_key(|r| r.date);
-    let mut updated = source.clone();
+    let start = section.start();
     for r in missing {
         if existing.iter().any(|row| row.entry.link == r.url) {
             return Err(format!("changelog: review the existing date for {}", r.url));
@@ -356,23 +356,20 @@ pub(crate) fn refresh_releases(
             .iter()
             .find(|row| row.entry.date <= r.date)
             .map_or(end, |row| row.attributes_at - "<tr".len());
-        let row = format!(
+        let row = anchored(&format!(
             r#"<tr role="row"><th scope="row" role="rowheader">{}</th><td role="cell">{}</td><td role="cell"><a href="{}">{}</a></td></tr>"#,
             r.date.strftime("%-d %B %Y"),
             html::escape(name, false),
             html::escape(r.url, true),
             html::escape(r.tag, false)
-        );
-        updated.insert_str(
-            section.start() + at,
-            &format!("{}\n                ", anchored(&row)?),
-        );
+        ))?;
+        source.insert_str(start + at, &format!("{row}\n                "));
     }
     let feed = root.join("feed.xml");
-    let built = build(&updated)?;
+    let built = build(&source)?;
     check_published_ids(&crate::read(&feed)?, &built)?;
     std::fs::write(feed, built).map_err(|e| e.to_string())?;
-    std::fs::write(path, updated).map_err(|e| e.to_string())
+    std::fs::write(path, source).map_err(|e| e.to_string())
 }
 
 pub fn xml_char(c: char) -> bool {
