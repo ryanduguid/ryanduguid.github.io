@@ -125,6 +125,13 @@ fbt-car-parking:
     url: /tools/business-calculators/fbt-car/
   - label: FBT expense payment calculator
     url: /tools/business-calculators/fbt-expense-payment/
+fbt-debt-waiver:
+  - label: FBT rate and gross-up rates
+    url: /rates/fbt-rate/
+  - label: FBT return calculator
+    url: /tools/business-calculators/fbt-return/
+  - label: Commercial debt forgiveness calculator
+    url: /tools/business-calculators/debt-forgiveness/
 fbt-expense-payment:
   - label: FBT rate and gross-up rates
     url: /rates/fbt-rate/

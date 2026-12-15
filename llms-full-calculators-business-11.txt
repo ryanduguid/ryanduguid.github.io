@@ -66,7 +66,7 @@ Under the tax-free threshold all dividends keep the most, as the credit is refun
 A company at 30% in 2021-22, with the low and middle income tax offset | 2021-22, profit $41,000.00, 30% company, salary $20,000.00, other income $0.00 | Super guarantee $2,000.00, company tax $5,700.00, dividend $13,300.00, franking credit $5,700.00, owner’s refund $2,418.00, super tax $300.00, cash kept $35,718.00, super kept $1,700.00, kept in all $37,418.00, all salary keeps $37,467.19, all dividends keep $37,348.00, best salary $35,000.00, best keeps $37,470.50
 A salary whose super guarantee the profit cannot pay is refused | 2026-27, profit $100,000.00, 25% company, salary $95,000.00, other income $0.00 | Refused: enter a salary of no more than $89,285.71: the profit also pays its super guarantee
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -84,7 +84,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - PSI rules checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - payroll tax: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 - Individual income tax rates: https://duguid.com.au/rates/individual-income-tax/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 
@@ -147,7 +147,7 @@ Salary at the 2026-27 super guarantee base, with Division 293 tax | 2026-27, pro
 A salary whose super guarantee the profit cannot pay is refused | 2026-27, profit $100,000.00, taken out $95,000.00, salary $95,000.00, 25% company, with the offset | Refused: enter a salary of no more than $89,285.71: the profit also pays its super guarantee
 Taking out more than the salary and the profit after company tax is refused | 2025-26, profit $80,000.00, taken out $80,000.00, salary $0.00, 30% company, with the offset | Refused: enter an amount taken out of no more than $56,000.00: the salary and the profit left after company tax
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -163,7 +163,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - PSI rules checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - Division 7A calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 - Sole trader tax set-aside calculator: https://duguid.com.au/tools/individual-tax/sole-trader/
 - Salary against dividends calculator: https://duguid.com.au/tools/business-calculators/salary-dividend/
 
@@ -271,14 +271,14 @@ Expenditure preserving goodwill: s 40-880(6) lifts the s 40-880(5)(d) exclusion 
 The fifth year: $20,000 incurred in 2021-22 leaves nothing after 2025-26 | 2025-26; item 1: $20,000.00 incurred in 2021-22 for your business, 50% taxable purpose | Deduction $2,000.00, deductible expenditure $10,000.00, left for later years $0.00
 Part of a depreciating asset’s cost is refused: Division 40 deducts it (s 40-880(5)(a)) | 2025-26; item 1: $1,000.00 incurred in 2025-26 for your business, 100% taxable purpose, excluded by section 40-880(5)(a) | Refused: item 1: s 40-880(5)(a) excludes expenditure that forms part of the cost of a depreciating asset; it is deducted as the asset's decline in value under Division 40 (s 40-25, with its cost under Subdivision 40-C), which this worksheet does not work out
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -345,14 +345,14 @@ A fund with a 25% actuary’s proportion and franking credits: $16,559 due | 202
 Non-arm’s length income taxed at 45%, a newly registered fund paying the levy twice | 2025-26; assessable contributions $60,000.00, net non-arm’s length income $10,000.00, other income $120,000.00, deductions $8,000.00, refundable offsets $3,000.00, PAYG instalments $2,000.00; actuary’s proportion 0.25; newly registered | Taxable income $152,000.00, tax payable $22,800.00, amount due or refundable $21,318.00
 A fund wholly in pension phase with franking credits: a refund | 2025-26; other income $120,000.00, refundable offsets $3,000.00; actuary’s proportion 1 | Taxable income $0.00, tax payable $0.00, amount due or refundable -$2,741.00
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -414,14 +414,14 @@ Pension $1,000 short of its 5% minimum without a stated exception loses ECPI exe
 Stated minimum pension payment exception preserves retirement-phase exemption on shortfall | 2025-26; 2 accounts (Member A (account-based pension, $400,000.00), Member B (accumulation, $200,000.00)); 2 transactions; net earnings $30,000.00, income tax $4,500.00 | net earnings $30,000.00, income tax $4,500.00, contributions tax $3,000.00, earnings tax $1,500.00, opening balances $600,000.00, closing balances $626,500.00
 TRIS member aged 64 on 1 July reaches 65 mid-year: refused | 2025-26; 1 account (Member C (TRIS, $300,000.00)); 1 transaction; net earnings $15,000.00, income tax $2,250.00 | Refused: account 1: a member aged 64 on 1 July reaches 65 during the year (ITAA 1997 s 307-80(3)); work the exempt and taxed parts of the year outside this worksheet
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -492,14 +492,14 @@ Cost and the lowest value: a $6,000 decrease, the choice not open | 2025-26; a s
 A small business within $5,000 chooses not to account for the change | 2025-26; a small business entity; opening value $36,000.00; 2 items on hand; choosing not to account for the change | Closing value $36,000.00, assessable increase $0.00, deduction $0.00
 An obsolescence value below all 3: an increase | 2025-26; a small business entity; opening value $20,000.00; 2 items on hand | Closing value $27,000.00, assessable increase $7,000.00, deduction $0.00
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -566,14 +566,14 @@ A larger business’s 12 months of services from 1 March: apportioned by days | 
 A small business entity: the 12-month rule allows it all now | 2025-26; a small business entity; $24,000.00 business expenditure incurred 2026-03-01 for services from 2026-03-01 to 2027-02-28 | Deduction in the expenditure year $24,000.00, deduction in later years $0.00
 An individual’s non-business prepayment for 2 years: apportioned | 2025-26; an individual; $3,000.00 non-business expenditure incurred 2026-03-01 for services from 2026-03-01 to 2028-02-29 | Deduction in the expenditure year $500.68, deduction in later years $2,499.32
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -642,14 +642,14 @@ Draught beer and spirits with the remission: $7,918.67 payable | 2026-27; 5000 l
 Packaged beer over 3% and up to 3.5% in 375 ml cans, 2025-26 | 2025-26; 20000 litres of beer at 3.5% on 2025-11-01 in 0.375 litre containers | Excise duty $29,403.20, net duty $29,403.20
 The cap almost used: $1 of remission left | 2026-27; 400 litres of spirits at 40% on 2026-10-15, remission claimed; remission already used this year $399,999.00 | Excise duty $17,624.00, net duty $17,623.00
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -737,14 +737,14 @@ Nothing billed: the contract asset equals the revenue | 2025-26; $1,000.00 from 
 Billed above the price: refused | 2025-26; $12,000.00 from 1 July 2025 to 30 June 2026, daily; period ends 30 September 2025, 31 December 2025, 31 March 2026; billed $12,000.01 on 1 July 2025; received $12,000.00 on 1 July 2025 | Refused: billed above contract_amount needs a refund liability (AASB 15 para 55), which this worksheet does not measure
 Variable consideration: refused | 2025-26; $12,000.00 from 1 July 2025 to 30 June 2026, daily; period ends 30 September 2025, 31 December 2025, 31 March 2026; billed $12,000.00 on 1 July 2025; received $12,000.00 on 1 July 2025 | Refused: variable consideration is estimated and constrained under AASB 15 paras 50 to 59, which this worksheet does not apply
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -820,11 +820,11 @@ A rate above 100%: refused | 2025-26; cash flows $100.00 at 100.0001%; fair valu
 A revalued asset: refused | 2025-26; cash flows $100.00 at 10%; fair value less costs of disposal $700.00; Goodwill (goodwill) $200.00; Plant $600.00 floor $550.00; Building $400.00 | Refused: a revalued asset's impairment loss is a revaluation decrease under its own Standard (AASB 136 para 60), which this worksheet does not apply
 Goodwill with a non-controlling interest: refused | 2025-26; cash flows $100.00 at 10%; fair value less costs of disposal $700.00; Goodwill (goodwill) $200.00; Plant $600.00 floor $550.00; Building $400.00 | Refused: a unit with goodwill and a non-controlling interest is tested under AASB 136 Appendix C (goodwill grossed up where the non-controlling interest is measured at its proportionate share, and the loss allocated between the parent and that interest), which this worksheet does not apply
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/

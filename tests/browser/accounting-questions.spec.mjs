@@ -722,6 +722,24 @@ test('FBT property values goods bought for the business and takes the in-house r
   await expect(form.locator('output')).toContainText('The deduction for the employee’s contribution cannot be more than the contribution.');
 });
 
+test('FBT debt waiver works Type 2 gross-up across years and genuine commercial bad debt offline', async ({ page, context }) => {
+  const form = await openOffline(page, context, 'fbt-debt-waiver');
+  await form.getByLabel('FBT year (1 April to 31 March)').selectOption('2025-26');
+  await form.getByLabel('Amount of debt payment or repayment waived (AUD)').fill('1000');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  expect(await form.locator('output').evaluate((element) => element.textContent)).toBe(
+    'Inputs: FBT year 2025-26, amount waived $1,000.00, employment-related waiver. '
+    + 'Taxable value: $1,000.00. Grossed-up taxable value (Type 2): $1,886.79. FBT at 47%: $886.79. '
+    + 'Under section 15, the taxable value is the full amount waived: neither recipient’s contributions nor the '
+    + 'otherwise deductible rule reduces a debt waiver fringe benefit. Assumes a non-exempt employment-related waiver '
+    + 'and does not assess the section 58P minor benefits exemption (under $300; TD 2008/11 paragraph 14). If the total '
+    + 'taxable value of the employee’s non-excluded fringe benefits for the FBT year is more than $2,000, report the '
+    + 'benefit at the Type 2 gross-up rate (1.8868).');
+  await form.getByLabel('Genuine commercial bad debt written off solely for commercial reasons').check();
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output')).toContainText('No debt waiver fringe benefit arises');
+});
+
 test('FBT expense payment refuses the otherwise deductible rule in-house, then works the guide’s petroleum offline', async ({ page, context }) => {
   const form = await openOffline(page, context, 'fbt-expense-payment');
   await form.getByLabel('In-house goods the seller bought for its business').check();
@@ -1996,7 +2014,7 @@ test('first home owner grant page works its example, a northern WA home and a re
 // Each calculator opens on a fictional example, its first boundary case, already worked.
 const CALCULATORS = ['gst', 'business-use', 'margin', 'break-even', 'hourly', 'fixed-fee', 'variance', 'loan', 'hire-purchase', 'div7a',
   'fbt-car', 'vehicle-class', 'pcg-2021-4', 'pcg-2021-4-allocation', 'gic-payment-plan', 'staff', 'cash', 'objection-deadline', 'payg-instalments',
-  'termination-payment', 'age-pension', 'jobseeker-payment', 'ftb-part-b', 'transfer-duty', 'first-home-owner-grant', 'help-to-buy', 'home-guarantee', 'land-tax', 'fbt-car-parking', 'fbt-loan', 'fbt-meal-entertainment', 'fbt-property', 'fbt-expense-payment',
+  'termination-payment', 'age-pension', 'jobseeker-payment', 'ftb-part-b', 'transfer-duty', 'first-home-owner-grant', 'help-to-buy', 'home-guarantee', 'land-tax', 'fbt-car-parking', 'fbt-debt-waiver', 'fbt-loan', 'fbt-meal-entertainment', 'fbt-property', 'fbt-expense-payment',
   'div7a-schedule', 'division-296', 'payroll-tax', 'payroll-tax-group', 'payroll-tax-monthly', 'payroll-tax-reconcile', 'psi-determination', 'cgt-concessions',
   'franking-account', 'company-tax', 'salary-dividend', 'foreign-surcharge', 'business-days', 'sgc-payday', 'cgt', 'long-service-leave', 'unused-leave', 'borrowing-expenses',
   'workers-compensation', 'fuel-tax-credits', 'luxury-car-tax', 'super-benefit-tax', 'lease', 'gst-margin-scheme', 'wine-equalisation-tax', 'tourist-refund', 'consolidation-eliminations', 'thin-capitalisation', 'debt-forgiveness', 'book-to-tax', 'asic-fees', 'depreciation-pools', 'ato-penalties-interest', 'rental-property', 'rd-tax-offset', 'casual-overtime', 'contractor-employee',

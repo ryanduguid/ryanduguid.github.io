@@ -8,9 +8,9 @@ Source: https://duguid.com.au/tools/business-calculators/
 
 See the formula, assumptions and source. Calculator inputs stay in your browser.
 
-Search 106 calculators
+Search 107 calculators
 
-Showing all 106 calculators.
+Showing all 107 calculators.
 
 Browse 12 categories
 
@@ -18,7 +18,7 @@ Pricing & loans FBT Div 7A & GIC Company tax Trusts & investors CGT & assets Pay
 
 Checks and publication dates
 
-Published 11 September 2026. Last checked 12 December 2026, the newest of the calculators’ source checks.
+Published 11 September 2026. Last checked 15 December 2026, the newest of the calculators’ source checks.
 
 ## Pricing, planning and loans
 
@@ -42,6 +42,7 @@ Published 11 September 2026. Last checked 12 December 2026, the newest of the ca
 
 - FBT car calculator Taxable value and FBT on one car for the FBT year ending 31 March 2027, by the statutory formula or operating cost method.
 - FBT car parking calculator Whether car parking fringe benefits arise against the $11.48 threshold, and their taxable value by any of the 5 methods, for the FBT year ending 31 March 2027.
+- FBT debt waiver calculator Taxable value, Type 2 gross-up and 47% FBT on a waived employee debt under sections 14 and 15, with the genuine commercial bad debt exclusion.
 - FBT expense payment calculator Taxable value of an expense payment fringe benefit, external with the otherwise deductible rule or in-house by the in-house rules, for the FBT year ending 31 March 2027.
 - FBT loan calculator Taxable value of a loan fringe benefit at the 8.27% statutory interest rate, with the otherwise deductible rule, for the FBT year ending 31 March 2027.
 - Meal entertainment calculator Taxable value of meal entertainment fringe benefits by the 50/50 split or 12-week register method, for the FBT year ending 31 March 2027.
@@ -197,6 +198,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/
 - FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
 - FBT car parking calculator: https://duguid.com.au/tools/business-calculators/fbt-car-parking/
+- FBT debt waiver calculator: https://duguid.com.au/tools/business-calculators/fbt-debt-waiver/
 - FBT expense payment calculator: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
 - FBT loan calculator: https://duguid.com.au/tools/business-calculators/fbt-loan/
 - Meal entertainment calculator: https://duguid.com.au/tools/business-calculators/fbt-meal-entertainment/

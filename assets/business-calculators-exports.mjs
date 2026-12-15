@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // The calculators business-calculators.mjs re-exports from their own modules.
-export { fbtCarParking, fbtExpensePayment, fbtLoan, fbtMealEntertainment, fbtProperty } from './fbt-benefits.mjs';
+export { FBT_DEBT_WAIVER_YEARS, fbtCarParking, fbtDebtWaiver, fbtExpensePayment, fbtGrossUp, fbtLoan, fbtMealEntertainment, fbtProperty } from './fbt-benefits.mjs';
 export { fbtEvExemption } from './fbt-ev-exemption.mjs';
 export { landTaxYear } from './land-tax.mjs';
 export { motorVehicleDuty, motorVehicleDutyResult, motorVehicleDutyFormInput, motorVehicleDutyInputsText, MOTOR_VEHICLE_DUTY_YEARS } from './motor-vehicle-duty.mjs';

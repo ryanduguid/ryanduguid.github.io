@@ -1,0 +1,74 @@
+# FBT debt waiver calculator: taxable value and FBT
+
+Source: https://duguid.com.au/tools/business-calculators/fbt-debt-waiver/
+
+> Taxable value, Type 2 gross-up and 47% FBT on a debt waiver fringe benefit under sections 14 and 15, with the genuine commercial bad debt exclusion.
+
+# FBT debt waiver calculator
+
+Taxable value, grossed-up value and FBT on a waived employee debt under sections 14 and 15.
+
+Published 15 December 2026. Last checked 15 December 2026.
+
+JavaScript runs the calculator; formulas and sources follow below.
+
+Inputs for one debt waiver fringe benefit
+
+FBT year (1 April to 31 March) 2026-27 (ending 31 March 2027) 2025-26 (ending 31 March 2026) 2024-25 (ending 31 March 2025) 2023-24 (ending 31 March 2024) 2022-23 (ending 31 March 2023) 2021-22 (ending 31 March 2022) 2020-21 (ending 31 March 2021) 2019-20 (ending 31 March 2020) 2018-19 (ending 31 March 2019) 2017-18 (ending 31 March 2018)
+
+Amount of debt payment or repayment waived (AUD) Reason for waiving or writing off the debt Employment-related waiver (in respect of employment) Genuine commercial bad debt written off solely for commercial reasons
+
+Under section 15 of the Fringe Benefits Tax Assessment Act 1986, the taxable value of a debt waiver fringe benefit is the full amount waived: neither recipient’s contributions nor the otherwise deductible rule reduces it. Debt waiver fringe benefits always use the Type 2 gross-up rate (1.8868). This calculator assumes a non-exempt employment-related waiver and does not assess the section 58P minor benefits exemption (under $300; TD 2008/11 paragraph 14).
+
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year 2026-27, amount waived $5,000.00, employment-related waiver. Taxable value $5,000.00 Grossed-up taxable value (Type 2) $9,433.96 FBT at 47% $4,433.96 Under section 15, the taxable value is the full amount waived: neither recipient’s contributions nor the otherwise deductible rule reduces a debt waiver fringe benefit. Assumes a non-exempt employment-related waiver and does not assess the section 58P minor benefits exemption (under $300; TD 2008/11 paragraph 14). If the total taxable value of the employee’s non-excluded fringe benefits for the FBT year is more than $2,000, report the benefit at the Type 2 gross-up rate (1.8868).
+
+## How the FBT debt waiver calculator works
+
+The FBT debt waiver calculator values one debt waiver fringe benefit under Division 3 (sections 14 and 15) of the Fringe Benefits Tax Assessment Act 1986 for any FBT year from 2017-18 to 2026-27. When an employer waives an employee’s obligation to pay or repay a debt in respect of employment, section 15 sets the taxable value as the full amount of the payment or repayment waived. Unlike loan, expense payment or property fringe benefits, a debt waiver fringe benefit has no recipient’s contribution reduction and no otherwise deductible rule.
+
+Because GST does not affect the taxable value of debt waiver fringe benefits (section 149A; ATO FBT guide, chapter 8, section 8.2), the calculator always grosses up the taxable value using the statutory Type 2 formula (1 ÷ 0.53, published as 1.8868) and calculates FBT at 47%. On the opening example of a $5,000.00 employment-related waiver in 2026-27, the taxable value is $5,000.00, the Type 2 grossed-up taxable value is $9,433.96 and FBT at 47% is $4,433.96.
+
+If you select a genuine commercial bad debt written off solely for commercial reasons, the calculator returns nil taxable value and nil FBT because the write-off is not provided in respect of employment.
+
+For an employment-related debt waiver fringe benefit, enter the taxable value at item 23D of the FBT return calculator to combine it with other benefits, check reportable fringe benefits amounts or apply not-for-profit rebates and caps.
+
+## What the FBT debt waiver calculator does not cover
+
+The calculator assumes a non-exempt employment-related debt waiver when that option is selected. It does not assess whether the section 58P minor benefits exemption applies to a qualifying infrequent and irregular debt waiver with a notional taxable value of less than $300 (as recognised in TD 2008/11 paragraph 14), nor does it decide as a matter of fact whether a write-off is a genuine commercial bad debt or whether a waiver was provided in respect of employment. It does not cover income tax bad debt deductions (section 25-35 of the Income Tax Assessment Act 1997), commercial debt forgiveness under Division 245, Division 7A deemed dividends when a private company forgives a shareholder’s or associate’s debt (section 109F of the Income Tax Assessment Act 1936) or GST bad debt adjustments (Division 21 of the GST Act). It values one benefit for a taxable employer and does not apply not-for-profit rebates (section 65J) or capping thresholds (section 57A). Confirm the figures with the ATO’s guide or a registered tax agent.
+
+## Worked example
+
+An employer that waives $5,000.00 owed by an employee in 2026-27 in respect of employment has a $5,000.00 taxable value, a $9,433.96 grossed-up taxable value and $4,433.96 of FBT. The calculator above opens on this case.
+
+## Boundary cases
+
+Last verified 2026-12-15 Sources & method
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: FBT debt waiver calculator
+
+Case | Inputs | Result
+Employment-related waiver of $5,000 in 2026-27 under Type 2 gross-up | 2026-27, waived $5,000.00, employment-related waiver | Debt waiver fringe benefit, taxable value $5,000.00, grossed-up taxable value $9,433.96, FBT $4,433.96
+Employment-related waiver in 2025-26 uses the same 47% rate and Type 2 gross-up | 2025-26, waived $1,000.00, employment-related waiver | Debt waiver fringe benefit, taxable value $1,000.00, grossed-up taxable value $1,886.79, FBT $886.79
+Genuine commercial bad debt written off solely for commercial reasons is not a fringe benefit | 2026-27, waived $5,000.00, genuine commercial bad debt | No debt waiver fringe benefit, taxable value $0.00, grossed-up taxable value $0.00, FBT $0.00
+A nil waived amount is refused | 2026-27, waived $0.00, employment-related waiver | Refused: enter an amount between 0.01 and 1000000000
+An unsupported FBT year is refused | 2016-17, waived $5,000.00, employment-related waiver | Refused: choose a supported FBT year from 2017-18 to 2026-27
+
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Related
+
+- FBT rate and gross-up rates
+- FBT return calculator
+- Commercial debt forgiveness calculator
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- FBT return calculator: https://duguid.com.au/tools/business-calculators/fbt-return/
+- commercial debt forgiveness under Division 245: https://duguid.com.au/tools/business-calculators/debt-forgiveness/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
+- FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/

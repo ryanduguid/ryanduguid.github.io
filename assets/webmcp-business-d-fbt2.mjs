@@ -1,8 +1,9 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// WebMCP tool descriptors for FBT expense payment and FBT property. Imported by assets/webmcp-business-d.mjs.
+// WebMCP tool descriptors for FBT debt waiver, FBT expense payment and FBT property. Imported by assets/webmcp-business-d.mjs.
 
+import { FBT_DEBT_WAIVER_YEARS } from './fbt-benefits.mjs';
 import { checkModeFields } from './webmcp-business-c-workforce.mjs';
 
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
@@ -177,6 +178,45 @@ export function fbtExpensePaymentTool(kit, fbtExpensePayment) {
         available: inHouseReductionAvailable,
       });
       return formatBenefitValue(r, method, dollars, `${CALCULATORS}fbt-expense-payment/`);
+    },
+  });
+}
+
+/** @param {ToolKit} kit @param {BusinessCalculators['fbtDebtWaiver']} fbtDebtWaiver */
+export function fbtDebtWaiverTool(kit, fbtDebtWaiver) {
+  const { text, choice, flag, record, tool, dollars, CALCULATORS } = kit;
+  return tool({
+    name: 'calculate_fbt_debt_waiver',
+    title: 'FBT debt waiver calculator',
+    description: 'Taxable value, Type 2 grossed-up taxable value and FBT in AUD for one debt waiver fringe benefit under '
+      + 'Division 3 (sections 14 and 15) of the Fringe Benefits Tax Assessment Act 1986 for FBT years 2017-18 to 2026-27 '
+      + '(47% FBT rate; Type 2 gross-up worked at exact 1 ÷ 0.53, published as 1.8868, because under section 149A and '
+      + 'ATO FBT guide chapter 8 section 8.2 GST does not affect debt waiver fringe benefits). Under section 15, the '
+      + 'taxable value is the full amount of the payment or repayment waived, with no recipient\'s contribution reduction '
+      + 'and no otherwise deductible rule. Assumes a non-exempt employment-related debt waiver and does not assess the '
+      + 'section 58P minor benefits exemption (qualifying infrequent and irregular benefits under $300, as recognised in '
+      + 'TD 2008/11 paragraph 14). A genuine commercial bad debt written off solely for commercial reasons is not '
+      + 'a debt waiver fringe benefit (returns nil taxable value and FBT). Refuses non-positive, invalid or unsupported '
+      + 'FBT year inputs.',
+    inputSchema: record({
+      amountWaived: text('cost', 'Amount of the debt payment or repayment waived by the employer, in AUD (more than 0, up to 1,000,000,000).'),
+      fbtYear: choice(FBT_DEBT_WAIVER_YEARS, 'FBT year (1 April to 31 March), from "2017-18" to "2026-27"; "2026-27" when omitted.'),
+      commercialBadDebt: flag('True if the debt was written off solely as a genuine commercial bad debt (not in respect of employment), giving nil FBT. False when omitted.'),
+    }, ['amountWaived']),
+    run({ amountWaived, fbtYear = '2026-27', commercialBadDebt = false }) {
+      const r = fbtDebtWaiver({ waived: amountWaived, fbtYear, commercialBadDebt });
+      return {
+        fbtYear,
+        fringeBenefit: r.fringeBenefit,
+        grossUpType: 2,
+        grossUpRate: '1.8868',
+        fbtRatePercent: '47',
+        taxableValue: dollars(r.taxableValue),
+        grossedUpTaxableValue: dollars(r.grossedUp),
+        fbt: dollars(r.fbt),
+        currency: 'AUD',
+        source: `${CALCULATORS}fbt-debt-waiver/`,
+      };
     },
   });
 }

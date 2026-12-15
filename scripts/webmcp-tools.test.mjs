@@ -114,7 +114,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_pcg_2021_4_allocation', 'check_psi_rules', 'calculate_rental_property',
     'calculate_super_benefit_tax', 'calculate_unused_leave_withholding', 'calculate_workers_compensation_premium',
     'calculate_business_days', 'calculate_division_296_tax', 'calculate_fbt_car', 'calculate_fbt_car_parking',
-    'calculate_fbt_expense_payment', 'calculate_fbt_loan', 'calculate_fbt_meal_entertainment', 'calculate_fbt_property',
+    'calculate_fbt_debt_waiver', 'calculate_fbt_expense_payment', 'calculate_fbt_loan', 'calculate_fbt_meal_entertainment', 'calculate_fbt_property',
     'calculate_land_tax', 'calculate_termination_payment', 'calculate_transfer_duty',
     'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_age_pension', 'calculate_jobseeker_payment', 'calculate_help_to_buy', 'calculate_home_guarantee', 'calculate_gst_corrections', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_gst_food_retailer_sam', 'calculate_tourist_refund',
     'calculate_deferred_revenue', 'calculate_impairment_test', 'calculate_tofa_accruals',
@@ -1866,7 +1866,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered.filter((key) => !HOSTED_FORMS.has(key) && key !== 'cgt-parcels'), slugs);
-  assert.equal(registered.length + 2, 135);
+  assert.equal(registered.length + 2, 136);
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
@@ -2132,6 +2132,25 @@ test('FBT car parking tool covers methods, matches form attributes and refuses m
   await assert.rejects(tool.execute({
     method: 'station', firstBusinessDayFee: '12.36', benefits: 22, feePerBenefit: '12.36', extra: 1,
   }), /extra is not an input of this tool/);
+});
+
+test('FBT debt waiver tool covers Type 2 gross-up, 2025-26, commercial bad debt and refusals', async () => {
+  const tool = tools['fbt-debt-waiver'];
+  const def = await tool.execute({ amountWaived: '5000' });
+  assert.deepEqual([def.fbtYear, def.fringeBenefit, def.grossUpType, def.grossUpRate, def.fbtRatePercent,
+    def.taxableValue, def.grossedUpTaxableValue, def.fbt, def.currency, def.source],
+  ['2026-27', true, 2, '1.8868', '47', '5000.00', '9433.96', '4433.96', 'AUD',
+    'https://duguid.com.au/tools/business-calculators/fbt-debt-waiver/']);
+  assert.doesNotThrow(() => JSON.stringify(def));
+  const prev = await tool.execute({ amountWaived: '1000', fbtYear: '2025-26' });
+  assert.deepEqual([prev.fbtYear, prev.grossUpType, prev.grossUpRate, prev.taxableValue, prev.grossedUpTaxableValue, prev.fbt],
+    ['2025-26', 2, '1.8868', '1000.00', '1886.79', '886.79']);
+  const bad = await tool.execute({ amountWaived: '5000', commercialBadDebt: true });
+  assert.deepEqual([bad.fringeBenefit, bad.taxableValue, bad.grossedUpTaxableValue, bad.fbt], [false, '0.00', '0.00', '0.00']);
+  await assert.rejects(tool.execute({ amountWaived: '0' }), /between 0\.01 and 1000000000/);
+  await assert.rejects(tool.execute({ amountWaived: '5000', fbtYear: '2016-17' }), /fbtYear/);
+  await assert.rejects(tool.execute({ amountWaived: '5000', gstCreditEntitled: true }), /gstCreditEntitled is not an input of this tool/);
+  await assert.rejects(tool.execute({ amountWaived: '5000', extra: 1 }), /extra is not an input of this tool/);
 });
 
 test('FBT expense payment tool covers external and in-house examples and refuses mismatched or unknown inputs', async () => {
