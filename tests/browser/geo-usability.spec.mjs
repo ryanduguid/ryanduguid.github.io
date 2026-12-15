@@ -394,7 +394,6 @@ test('cash-flow entry points reach the workbook and About reaches review evidenc
   }
 
   // Toggle theme and verify zero runtime CSP violations across all interactions.
-  await page.locator('.site-nav-toggle:visible, .site-display-toggle:visible').click();
   await page.getByRole('button', { name: 'Light', exact: true }).click();
   await page.getByRole('button', { name: 'Dark', exact: true }).click();
   cspViolations.push(...(await page.evaluate(() => window.__cspViolations || [])));
