@@ -613,8 +613,8 @@ fn design_contracts_text_mutations() {
         (
             "third hero action returns",
             "index.html",
-            "<a class=\"button\" href=\"/tools/\">Browse all tools</a>",
-            "<a class=\"button\" href=\"/tools/\">Browse all tools</a><a href=\"/evaluate/\">Evaluations</a>",
+            "Browse all tools</a>",
+            "Browse all tools</a><a href=\"/evaluate/\">Evaluations</a>",
             "index.html: expected exactly 2 actions in home-hero__actions",
         ),
         (

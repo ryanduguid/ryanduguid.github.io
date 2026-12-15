@@ -7,12 +7,6 @@ import { waitForCalculators } from './calculator-ready.mjs';
 import { observePageHealth } from './health.mjs';
 import { projectKind } from './project-kind.mjs';
 
-async function showDisplay(page) {
-  const trigger = page.locator('.site-nav-toggle:visible, .site-display-toggle:visible');
-  if (await trigger.getAttribute('aria-expanded') !== 'true') await trigger.click();
-  await expect(page.getByRole('group', { name: 'Colour theme' })).toBeVisible();
-}
-
 test('the published stylesheet and Markdown editions load from the served site', async ({ page, request }) => {
   await page.goto('/');
   const bundle = await page.locator('link[rel="stylesheet"][href^="/assets/screen-"]').getAttribute('href');
@@ -53,6 +47,11 @@ test('page content renders while the view script loads and then restores Machine
   await expect(page.getByRole('main', { name: 'Machine view' })).toContainText('Browser calculations');
 });
 
+// A blocked module can keep document.fonts.ready pending after the faces load.
+async function waitForPendingFonts(page) {
+  await page.waitForFunction(() => [...document.fonts].every(face => face.status !== 'loading'));
+}
+
 for (const mode of ['idle', 'keyboard']) {
   test(`the mobile question index keeps its height while the view script loads (${mode})`, async ({ page }) => {
     await page.setViewportSize({ width: 412, height: 823 });
@@ -68,7 +67,7 @@ for (const mode of ['idle', 'keyboard']) {
     let initial;
     try {
       await expect(index).toBeVisible();
-      await page.evaluate(() => document.fonts.ready);
+      await waitForPendingFonts(page);
       await expect(index.locator('details')).toHaveCount(0);
       initial = await articleTop();
       if (mode === 'keyboard') {
@@ -94,13 +93,19 @@ for (const mode of ['idle', 'keyboard']) {
   });
 }
 
-test('question topics stay reachable if the view script fails', async ({ page }) => {
+test('question topics stay reachable if the view script fails', async ({ page, browserName, isMobile }) => {
   await page.setViewportSize({ width: 320, height: 844 });
   await page.route('**/assets/view-mode.mjs?*', route => route.abort());
   await page.goto('/tools/accounting-questions/');
   const topics = page.getByRole('navigation', { name: 'Question topics' });
-  await topics.hover();
-  await page.mouse.wheel(0, 800);
+  if (browserName === 'webkit' && isMobile) {
+    // Mobile WebKit has no mouse wheel.
+    await expect(topics).toHaveCSS('overflow-y', 'auto');
+    await topics.evaluate(el => el.scrollTo(0, el.scrollHeight));
+  } else {
+    await topics.hover();
+    await page.mouse.wheel(0, 800);
+  }
   await expect(topics.getByRole('link').last()).toBeInViewport();
   const link = topics.getByRole('link', { name: 'Tax returns' });
   await link.focus();
@@ -112,21 +117,50 @@ test('mobile view switch stays inside the header and clear of its links', async 
   for (const width of [288, 320, 390]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto('/privacy/');
-    await showDisplay(page);
     const toggle = await page.getByRole('radiogroup', { name: 'View mode' }).boundingBox();
     const header = await page.locator('.site-header').boundingBox();
     const identity = await page.locator('.site-identity').boundingBox();
     expect(toggle.y).toBeGreaterThanOrEqual(header.y);
-    expect(identity.y + identity.height).toBeLessThanOrEqual(toggle.y);
+    expect(identity.x + identity.width).toBeLessThanOrEqual(toggle.x);
     expect(toggle.x + toggle.width).toBeLessThanOrEqual(width);
+    const menu = page.getByRole('button', { name: 'Menu', exact: true });
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await menu.click();
     const firstLink = await page.getByRole('navigation', { name: 'Primary' }).getByRole('link').first().boundingBox();
-    expect(firstLink.y + firstLink.height).toBeLessThanOrEqual(toggle.y);
+    expect(firstLink.y).toBeGreaterThanOrEqual(toggle.y + toggle.height);
+    expect(await page.getByRole('radiogroup', { name: 'View mode' }).boundingBox()).toEqual(toggle);
+  }
+});
+
+test('Tab reaches both switches and all five links without doubling back through the menu', async ({ page }) => {
+  await page.goto('/');
+  const rowOrder = await page.evaluate(() => CSS.supports('reading-flow: grid-rows'));
+  const human = page.getByRole('radio', { name: 'Human', exact: true });
+  const theme = page.getByRole('group', { name: 'Colour theme' }).getByRole('button');
+  const menu = page.locator('.site-nav-toggle');
+  const links = page.locator('.site-nav a');
+  for (const width of [390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    await expect(menu).toBeVisible({ visible: width <= 640 });
+    const viewFirst = rowOrder && width <= 896;
+    await page.locator('.site-identity').focus();
+    const controls = [theme.first(), theme.last()];
+    if (viewFirst) controls.unshift(human);
+    if (width <= 640) controls.push(menu);
+    controls.push(...await links.all());
+    if (!viewFirst) controls.push(human);
+    for (const control of controls) {
+      await page.keyboard.press('Tab');
+      await expect(control).toBeFocused();
+      if (control === menu) await page.keyboard.press('Enter');
+    }
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.home-hero__actions a').first()).toBeFocused();
   }
 });
 
 test('the Machine option says what it shows, beyond its tooltip', async ({ page }) => {
   await page.goto('/');
-  await showDisplay(page);
   await expect(page.getByRole('radio', { name: 'Machine', exact: true }))
     .toHaveAccessibleDescription('Shows the agent-readable text of this page.');
 });
@@ -134,7 +168,6 @@ test('the Machine option says what it shows, beyond its tooltip', async ({ page 
 test('view mode defaults to Human and preserves the page when switching back', async ({ page }) => {
   const health = observePageHealth(page);
   await page.goto('/');
-  await showDisplay(page);
   const human = page.getByRole('radio', { name: 'Human', exact: true });
   const machine = page.getByRole('radio', { name: 'Machine', exact: true });
   await expect(human).toBeChecked();
@@ -167,6 +200,7 @@ test('view mode defaults to Human and preserves the page when switching back', a
   await expect(page.locator('#machine-view')).toHaveCount(1);
   await expect(page.locator('#machine-view')).toBeHidden();
   await expect(page.locator('#machine-view')).not.toHaveAttribute('role', 'main');
+  await expect(human).toBeFocused();
   await expect(page.locator('#main')).toBeVisible();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(originalScroll);
   health.assertHealthy();
@@ -193,10 +227,12 @@ test('view controls remain usable without ResizeObserver', async ({ page }) => {
 });
 
 test('enlarged header text keeps navigation clear of the view switch', async ({ page }) => {
-  for (const width of [320, 390, 640, 960, 1280]) {
+  test.setTimeout(60_000);
+  for (const width of [320, 390, 640, 641, 896, 897, 960, 1280]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto('/about/');
-    await showDisplay(page);
+    const menu = page.getByRole('button', { name: 'Menu', exact: true });
+    if (width <= 640) await menu.click();
     await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
     await page.evaluate(() => document.fonts.ready);
     const toggle = await page.getByRole('radiogroup', { name: 'View mode' }).boundingBox();
@@ -217,9 +253,7 @@ test('enlarged header text keeps navigation clear of the view switch', async ({ 
     await page.getByRole('radio', { name: 'Machine', exact: true }).check();
     await expect(page.getByRole('main', { name: 'Machine view' })).toBeVisible();
     await page.getByRole('radio', { name: 'Human', exact: true }).check();
-    if (width <= 896) {
-      await page.getByRole('button', { name: 'Menu', exact: true }).click();
-    }
+    if (width <= 640) await menu.click();
     await expect(nav).toBeVisible();
     await page.getByRole('link', { name: 'See my accounting work samples' }).click();
     await expect.poll(() => page.evaluate(() => {
@@ -235,7 +269,6 @@ test('enlarged header text keeps navigation clear of the view switch', async ({ 
 
 test('saved Machine mode follows the current page and synchronises other tabs', async ({ page, context }) => {
   await page.goto('/');
-  await showDisplay(page);
   await page.getByRole('radio', { name: 'Machine', exact: true }).check();
   await page.reload();
   await expect(page.getByRole('radio', { name: 'Machine', exact: true })).toBeChecked();
@@ -257,7 +290,6 @@ test('view mode works with keyboard, narrow screens and forced colours', async (
   await page.setViewportSize({ width: 320, height: 700 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/tools/accounting-questions/');
-  await showDisplay(page);
   const human = page.getByRole('radio', { name: 'Human', exact: true });
   const machine = page.getByRole('radio', { name: 'Machine', exact: true });
   await human.focus();
@@ -284,7 +316,6 @@ test('storage denial does not prevent switching views', async ({ page }) => {
   });
   const health = observePageHealth(page);
   await page.goto('/tools/coal-lsl-levy/');
-  await showDisplay(page);
   await page.getByRole('radio', { name: 'Machine', exact: true }).check();
   await expect(page.getByRole('main', { name: 'Machine view' })).toContainText('Source: https://duguid.com.au/tools/coal-lsl-levy/');
   await page.getByRole('radio', { name: 'Human', exact: true }).check();
@@ -295,14 +326,12 @@ test('storage denial does not prevent switching views', async ({ page }) => {
 test('text download failures offer a working way back and can be retried', async ({ page }) => {
   await page.route('**/index.txt', route => route.fulfill({ status: 503, body: 'Unavailable' }));
   await page.goto('/');
-  await showDisplay(page);
   await page.getByRole('radio', { name: 'Machine', exact: true }).check();
   await expect(page.getByText('Page text could not be loaded.')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Open full text' })).toHaveAttribute('href', '/llms-full.txt');
   await page.getByRole('radio', { name: 'Human', exact: true }).check();
   await expect(page.locator('#main')).toBeVisible();
   await page.unroute('**/index.txt');
-  await showDisplay(page);
   await page.getByRole('radio', { name: 'Machine', exact: true }).check();
   await expect(page.getByRole('main', { name: 'Machine view' })).toContainText('Source: https://duguid.com.au/');
 });
@@ -334,7 +363,6 @@ test('Human content stays usable when JavaScript is disabled', async ({ browser,
 test('saved Machine mode renders the unindexed not-found page without a text download', async ({ page }) => {
   const health = observePageHealth(page);
   await page.goto('/');
-  await showDisplay(page);
   await page.getByRole('radio', { name: 'Machine', exact: true }).check();
   await expect(page.getByRole('main', { name: 'Machine view' })).toContainText('Source: https://duguid.com.au/');
   let textRequests = 0;
@@ -366,7 +394,6 @@ test('machine-view status text stays out of ordinary extraction but loads at run
     await pending;
     await route.continue();
   });
-  await showDisplay(page);
   await page.getByRole('radio', { name: 'Machine', exact: true }).check();
   const view = page.getByRole('main', { name: 'Machine view' });
   await expect(view).toContainText('Loading page text');
@@ -376,7 +403,6 @@ test('machine-view status text stays out of ordinary extraction but loads at run
 
 test('the view switch stays in the header and leaves footer links unobscured', async ({ page }) => {
   await page.goto('/');
-  await showDisplay(page);
   await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
   const index = await page.getByRole('link', { name: 'Machine-readable index', exact: true }).boundingBox();
   const toggle = await page.getByRole('radiogroup', { name: 'View mode' }).boundingBox();
@@ -388,7 +414,6 @@ test('colour theme defaults to pure black regardless of OS preference and switch
   const health = observePageHealth(page);
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
-  await showDisplay(page);
   const light = page.getByRole('button', { name: 'Light', exact: true });
   const dark = page.getByRole('button', { name: 'Dark', exact: true });
   await expect(dark).toHaveAttribute('aria-pressed', 'true');
@@ -465,17 +490,14 @@ test('colour theme defaults to pure black regardless of OS preference and switch
   });
 
   await page.reload();
-  await showDisplay(page);
   await expect(light).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(229, 228, 226)');
   await page.goto('/about/');
-  await showDisplay(page);
   await expect(light).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.about-portrait')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
 
   const other = await context.newPage();
   await other.goto('/tools/');
-  await showDisplay(other);
   await expect(other.getByRole('button', { name: 'Light', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await other.getByRole('button', { name: 'Dark', exact: true }).click();
   await expect(dark).toHaveAttribute('aria-pressed', 'true');
@@ -509,7 +531,7 @@ test('a stored Light Mode choice paints before the view script runs and the swit
     await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(229, 228, 226)');
     await expect(page.locator('.theme-mode')).toBeHidden();
     await expect(page.locator('.view-mode')).toBeHidden();
-    await page.evaluate(() => document.fonts.ready);
+    await waitForPendingFonts(page);
     if (mobile) {
       await page.locator('.site-identity').focus();
       await page.keyboard.press('Tab');
@@ -528,7 +550,6 @@ test('a stored Light Mode choice paints before the view script runs and the swit
     release();
   }
   expect(await headerLayout(page)).toEqual(before);
-  await showDisplay(page);
   await expect(page.getByRole('button', { name: 'Light', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.view-mode')).toBeVisible();
   if (mobile) {
@@ -565,17 +586,19 @@ test('another tab can change and clear preferences without reopening Menu or tak
   await other.close();
 });
 
-test('Display follows navigation, matches View mode height, and fits all widths', async ({ page }) => {
+test('theme and view switches flank the navigation and stay in reach at all widths', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  await showDisplay(page);
   const themeBox = await page.getByRole('group', { name: 'Colour theme' }).boundingBox();
   const viewBox = await page.getByRole('radiogroup', { name: 'View mode' }).boundingBox();
   const toolsBox = await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Tools', exact: true }).boundingBox();
   const headerBox = await page.locator('.site-header').boundingBox();
-  const display = await page.getByRole('button', { name: 'Display' }).boundingBox();
-  expect(display.x).toBeGreaterThan(toolsBox.x + toolsBox.width);
-  expect(themeBox.y).toBeGreaterThanOrEqual(toolsBox.y + toolsBox.height);
+  await expect(page.getByRole('button', { name: 'Display', exact: true })).toHaveCount(0);
+  await expect(page.locator('.theme-mode button')).toHaveText(['Dark', 'Light']);
+  await expect(page.locator('.view-mode label')).toHaveText(['Human', 'Machine']);
+  expect(themeBox.x + themeBox.width).toBeLessThan(toolsBox.x);
+  expect(viewBox.x).toBeGreaterThan(toolsBox.x + toolsBox.width);
+  expect(themeBox.y).toBeCloseTo(viewBox.y, 0);
   expect(themeBox.height).toBeCloseTo(viewBox.height, 0);
   expect(headerBox.height).toBeLessThanOrEqual(73);
 
@@ -589,11 +612,13 @@ test('Display follows navigation, matches View mode height, and fits all widths'
   await expect(page.locator('.theme-mode__option:focus-visible')).toHaveCSS('outline-width', '3px');
   await page.emulateMedia({ forcedColors: 'none' });
 
-  for (const width of [288, 320, 360, 390, 480, 481, 640, 768, 896, 960, 1280, 1440]) {
+  for (const width of [288, 320, 360, 390, 480, 481, 640, 641, 768, 896, 897, 960, 1280, 1440]) {
     await page.setViewportSize({ width, height: 844 });
-    await expect(page.getByRole('button', { name: width <= 896 ? 'Menu' : 'Display', exact: true })).toBeVisible();
-    await showDisplay(page);
-    if (width >= 960) {
+    await expect(page.locator('.site-nav-toggle')).toBeVisible({ visible: width <= 640 });
+    await expect(page.locator('.site-nav')).toBeVisible({ visible: width > 640 });
+    await expect(page.locator('.theme-mode')).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('.view-mode')).toBeInViewport({ ratio: 1 });
+    if (width > 896) {
       expect(await page.locator('.site-header').evaluate(el => el.getBoundingClientRect().height), `${width}px header height`).toBeLessThanOrEqual(73);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -607,7 +632,7 @@ test('Display follows navigation, matches View mode height, and fits all widths'
       const viewRect = document.querySelector('.view-mode').getBoundingClientRect();
       const links = [...document.querySelectorAll('.site-header a, .site-nav-toggle')].filter((el) => el.getClientRects().length).map(el => el.getBoundingClientRect());
       const hits = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
-      return hits(themeRect, viewRect) || links.some(link => hits(themeRect, link));
+      return hits(themeRect, viewRect) || links.some(link => hits(themeRect, link) || hits(viewRect, link));
     });
     expect(overlap, `${width}px overlap`).toBe(false);
   }
@@ -616,7 +641,6 @@ test('Display follows navigation, matches View mode height, and fits all widths'
 test('Light Mode works with keyboard, storage denial, JS disabled, print, and passes axe across key routes', async ({ page, browser, baseURL }, testInfo) => {
   test.setTimeout(60_000);
   await page.goto('/');
-  await showDisplay(page);
   const light = page.getByRole('button', { name: 'Light', exact: true });
   await light.focus();
   await page.keyboard.press('Enter');
@@ -642,7 +666,6 @@ test('Light Mode works with keyboard, storage denial, JS disabled, print, and pa
   await page.goto('/evaluate/manager-review-gate/');
   await expect(page.locator('.is-pass > th').first()).toHaveCSS('color', 'rgb(229, 228, 226)');
 
-  await showDisplay(page);
   await page.getByRole('radio', { name: 'Machine', exact: true }).check();
   await expect(page.getByRole('main', { name: 'Machine view' })).toHaveCSS('background-color', 'rgb(229, 228, 226)');
   await page.getByRole('radio', { name: 'Human', exact: true }).check();
@@ -657,7 +680,6 @@ test('Light Mode works with keyboard, storage denial, JS disabled, print, and pa
     Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('Blocked', 'SecurityError'); } });
   });
   await page.goto('/');
-  await showDisplay(page);
   await page.getByRole('button', { name: 'Light', exact: true }).click();
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(229, 228, 226)');
 
@@ -666,7 +688,7 @@ test('Light Mode works with keyboard, storage denial, JS disabled, print, and pa
   await noJsPage.goto('/');
   await noJsPage.setViewportSize({ width: 320, height: 700 });
   await expect(noJsPage.locator('.site-nav-toggle')).toBeHidden();
-  await expect(noJsPage.locator('.site-display-toggle')).toBeHidden();
+  await expect(noJsPage.locator('.theme-mode')).toBeHidden();
   await expect(noJsPage.getByRole('navigation', { name: 'Primary' })).toBeVisible();
   await expect(noJsPage.getByRole('group', { name: 'Colour theme' })).toBeHidden();
   await expect(noJsPage.locator('body')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
@@ -677,7 +699,6 @@ test('theme toggle causes zero scroll displacement on click, Enter and Space whe
   test.skip(projectKind(testInfo) !== 'desktop', 'sticky header stays on screen during scroll');
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/evidence/');
-  await showDisplay(page);
   await page.evaluate(() => window.scrollTo({ top: 640, behavior: 'instant' }));
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(640);
 
@@ -703,37 +724,31 @@ test('theme toggle causes zero scroll displacement on click, Enter and Space whe
   expect(await settleScroll()).toBe(640);
 });
 
-test('focus follows the visible trigger when zoom switches the header layout', async ({ page }) => {
+test('both switches retain focus when zoom changes the header layout', async ({ page }) => {
   await page.setViewportSize({ width: 980, height: 850 });
   await page.goto('/tools/');
-  for (const width of [768, 980]) {
-    await showDisplay(page);
-    await page.getByRole('button', { name: 'Light', exact: true }).focus();
-    await page.setViewportSize({ width, height: 850 });
-    const next = page.locator(width < 900 ? '.site-nav-toggle' : '.site-display-toggle');
-    await expect(next).toBeFocused();
-    await expect(next).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.locator('.display-options')).toBeHidden();
+  for (const control of [page.getByRole('button', { name: 'Light' }), page.getByRole('radio', { name: 'Human' })]) {
+    await control.focus();
+    for (const width of [768, 390, 980]) {
+      await page.setViewportSize({ width, height: 850 });
+      await expect(control).toBeFocused();
+    }
   }
 });
 
 test('changing layout moves focus only when the header hides the active control', async ({ page }) => {
   await page.setViewportSize({ width: 980, height: 850 });
   await page.goto('/tools/');
-  const display = page.locator('.site-display-toggle');
   const menu = page.locator('.site-nav-toggle');
   const about = page.locator('.site-nav a[href="/about/"]');
-  await display.focus();
-  for (const [width, trigger] of [[768, menu], [980, display]]) {
-    await page.keyboard.press('Enter');
-    await expect(page.locator('.display-options')).toBeVisible();
-    await page.setViewportSize({ width, height: 850 });
-    await expect(trigger).toBeFocused();
-    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
-  }
   await about.focus();
-  await page.setViewportSize({ width: 768, height: 850 });
+  await page.setViewportSize({ width: 390, height: 850 });
   await expect(menu).toBeFocused();
+  await page.setViewportSize({ width: 768, height: 850 });
+  await expect(page.locator('.site-nav a').first()).toBeFocused();
+  await page.setViewportSize({ width: 390, height: 850 });
+  await expect(menu).toBeFocused();
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await page.keyboard.press('Enter');
   await expect(about).toBeVisible();
   await about.focus();
@@ -753,7 +768,7 @@ test('compact mobile navigation expands, closes with Escape, and back-to-top ret
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(nav).toBeHidden();
     const collapsedHeight = await header.evaluate((el) => el.getBoundingClientRect().height);
-    expect(collapsedHeight, `${width}px collapsed mobile header`).toBeLessThanOrEqual(56);
+    expect(collapsedHeight, `${width}px collapsed mobile header`).toBeLessThanOrEqual(108);
 
     await toggle.focus();
     await page.keyboard.press('Enter');
@@ -828,7 +843,7 @@ test('mobile primary navigation remains operable and unclipped when view-mode.mj
     let before;
     try {
       await expect(page.locator('#main')).toBeVisible();
-      await page.evaluate(() => document.fonts.ready);
+      await waitForPendingFonts(page);
       before = await headerLayout(page);
     } finally {
       abort();
@@ -931,6 +946,7 @@ test('IntersectionObserver scroll-spy tracks active sections deterministically w
   const firstHref = links[0];
   const secondHref = links[1];
   await page.evaluate((id) => {
+    document.documentElement.style.overflowAnchor = 'none';
     const second = document.getElementById(id.slice(1));
     const y = second.getBoundingClientRect().top + window.scrollY - 85;
     window.scrollTo({ top: y, behavior: 'instant' });
@@ -944,7 +960,6 @@ test('IntersectionObserver scroll-spy tracks active sections deterministically w
   await page.evaluate((id) => {
     window.__s3ReflowScrolls = 0;
     window.addEventListener('scroll', () => { window.__s3ReflowScrolls += 1; }, { passive: true });
-    document.documentElement.style.overflowAnchor = 'none';
     const first = document.getElementById(id.slice(1));
     const spacer = document.createElement('p');
     spacer.style.marginBlock = '120px 240px';
@@ -965,6 +980,7 @@ test('IntersectionObserver scroll-spy tracks active sections deterministically w
   const evSecond = evidenceLinks[1];
   const evThird = evidenceLinks[2];
   await page.evaluate((thirdId) => {
+    document.documentElement.style.overflowAnchor = 'none';
     const thirdSection = document.getElementById(thirdId.slice(1)).closest('section');
     const pad = document.createElement('div');
     pad.id = 's3-neutral-pad';
@@ -984,7 +1000,6 @@ test('IntersectionObserver scroll-spy tracks active sections deterministically w
   await page.evaluate((firstId) => {
     window.__s3NeutralScrolls = 0;
     window.addEventListener('scroll', () => { window.__s3NeutralScrolls += 1; }, { passive: true });
-    document.documentElement.style.overflowAnchor = 'none';
     const firstSection = document.getElementById(firstId.slice(1)).closest('section');
     const growth = document.createElement('div');
     growth.style.height = '300px';

@@ -314,7 +314,7 @@ The token scale uses fluid clamps rather than one-off page values.
 | Lead | 19 to 23px | One-sentence explanation |
 | Heading small | 24 to 32px | Article subsections |
 | Heading | 36 to 56px | Section statement |
-| Display | 36 to 88px | Global display token; the homepage masthead caps it at 80px, then at 32px for viewports up to 640px |
+| Display | 36 to 88px | The homepage masthead caps the display token at 60px and uses 32 to 40px up to 640px |
 
 Display tracking is modestly negative. Body and mono tracking stay neutral. Labels never combine `text-transform: uppercase` with positive letter spacing; `site-tools check_design` fails any rule that does, except the footer motto. No all-caps eyebrow appears above every section.
 
@@ -346,18 +346,20 @@ Motion communicates feedback and location only.
 
 ### Header
 
+Show both switches directly in the header. Dark and Human are the defaults.
 On wide screens the sticky header fits on one line at the default text size.
-Ryan Duguid appears at left, followed by Tools, Questions, Rates, Evidence,
-About and Display. Display groups the colour theme and Human or Machine view.
-Up to 56rem, Menu opens both the navigation and the display controls. At those
-widths the header scrolls with the page. Keep each control at least 44px tall.
+Ryan Duguid appears at left, followed by Dark and Light, the 5 primary links
+and Human and Machine. Keep each control at least 44px tall.
 
-Escape returns focus to the trigger. Leaving the header or crossing the layout
-breakpoint closes the open panel. Machine view keeps the controls in reach.
-Returning to Human view restores the reading position and focuses the trigger.
-With JavaScript off, all navigation links remain available. The 5 primary
-links use an explicit zero tab index so WebKit keeps them in document order
-between Menu and the display controls when tabbing.
+Up to 56rem the header scrolls with the page. Human and Machine sit beside
+the name. Dark and Light share the next row with the navigation. Up to 40rem
+Menu opens just the 5 links. Escape closes them and returns focus to Menu.
+On resize, move focus only if the focused control disappears. With JavaScript
+off, all links remain available. An explicit zero tab index keeps the primary
+links in the keyboard sequence in WebKit.
+
+Machine view keeps both switches visible. Returning to Human restores the
+reading position and leaves focus on the Human radio button.
 
 ### Footer
 
@@ -421,8 +423,10 @@ and where calculator inputs stay. Browse all tools and View rates lead to the
 2 directories. The next 4 links open business calculators, GST, depreciation
 and the BAS pack. Keep the byline and review date together.
 
-'When profit hides a cash shortfall' sits above its cash chart, beside the
-introduction on wide screens and below it on small screens. The inline SVG
+On wide screens the title spans both columns. The cash chart starts level
+with the introduction. 'When profit hides a cash shortfall' sits below the
+byline to the left of the chart. On smaller screens the chart follows this
+explanation at full width. The inline SVG
 compares 5 reconciled receipt delays from 0 to 60 days. Its text alternative,
 balances and paths follow the selected delay, including after Back. The
 workbook opens at 45 days. Label that link with its starting delay. Chart

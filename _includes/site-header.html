@@ -3,7 +3,11 @@
   <header class="site-header">
     <div class="site-shell site-header__inner">
       <a class="site-identity" href="/" aria-label="Ryan Duguid home"{% if page.url == "/" %} aria-current="page"{% endif %}>Ryan Duguid</a>
-      <button type="button" class="site-nav-toggle" aria-expanded="false" aria-controls="primary-nav display-options">Menu</button>
+      <div class="theme-mode" role="group" aria-label="Colour theme">
+        <button type="button" class="theme-mode__option" data-theme-value="dark" aria-pressed="true">Dark</button>
+        <button type="button" class="theme-mode__option" data-theme-value="light" aria-pressed="false">Light</button>
+      </div>
+      <button type="button" class="site-nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
       <nav id="primary-nav" class="site-nav" aria-label="Primary">
         <a tabindex="0" href="/tools/"{% if page.url == "/tools/" %} aria-current="page"{% elsif page.url contains "/tools/accounting-questions/" %}{% elsif page.url contains "/tools/" %} aria-current="location"{% elsif page.url contains "/works-with/" %} aria-current="location"{% elsif page.url contains "/evaluate/" %} aria-current="location"{% endif %}>Tools</a>
         <a tabindex="0" href="/tools/accounting-questions/"{% if page.url == "/tools/accounting-questions/" %} aria-current="page"{% elsif page.url contains "/tools/accounting-questions/" %} aria-current="location"{% endif %}>Questions</a>
@@ -11,23 +15,16 @@
         <a tabindex="0" href="/evidence/"{% if page.url == "/evidence/" %} aria-current="page"{% elsif page.url contains "/evidence/" %} aria-current="location"{% endif %}>Evidence</a>
         <a tabindex="0" href="/about/"{% if page.url == "/about/" %} aria-current="page"{% elsif page.url contains "/about/" %} aria-current="location"{% endif %}>About</a>
       </nav>
-      <button type="button" class="site-display-toggle" aria-expanded="false" aria-controls="display-options">Display</button>
-      <div class="display-options" id="display-options">
-        <div class="theme-mode" role="group" aria-label="Colour theme">
-          <button type="button" class="theme-mode__option" data-theme-value="light" aria-pressed="false">Light</button>
-          <button type="button" class="theme-mode__option" data-theme-value="dark" aria-pressed="true">Dark</button>
-        </div>
-        <div class="view-mode" role="radiogroup" aria-label="View mode">
-          <label class="view-mode__option">
-            <input type="radio" name="view-mode" value="human" checked />
-            Human
-          </label>
-          <label class="view-mode__option" title="Agent-readable view">
-            <input type="radio" name="view-mode" value="machine" aria-controls="machine-view" aria-describedby="view-mode-machine-hint" />
-            Machine
-          </label>
-          <span id="view-mode-machine-hint" class="visually-hidden">Shows the agent-readable text of this page.</span>
-        </div>
+      <div class="view-mode" role="radiogroup" aria-label="View mode">
+        <label class="view-mode__option">
+          <input type="radio" name="view-mode" value="human" checked />
+          Human
+        </label>
+        <label class="view-mode__option" title="Agent-readable view">
+          <input type="radio" name="view-mode" value="machine" aria-controls="machine-view" aria-describedby="view-mode-machine-hint" />
+          Machine
+        </label>
+        <span id="view-mode-machine-hint" class="visually-hidden">Shows the agent-readable text of this page.</span>
       </div>
     </div>
   </header>
