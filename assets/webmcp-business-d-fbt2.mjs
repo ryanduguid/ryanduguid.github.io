@@ -382,7 +382,7 @@ export function fbtHousingTool(kit, fbtHousing) {
       method: choice(FBT_HOUSING_METHODS, 'Housing valuation rule under Division 6 s 26 or confirmed s 58ZC remote area exemption.'),
       marketValue: text('cost', 'base-year, accommodation-business and outside-australia: market rental value of the housing right for the tenancy period in AUD (s 27).'),
       inHouse: flag('accommodation-business only: true if, were it not a housing benefit, it would be an in-house residual benefit (75%, s 26(1)(b)(iv)); false for 100% (s 26(1)(b)(v)).'),
-      tenancyDays: whole(0, 366, 'base-year (1 to 365) and indexed (0 to 365): whole days in 2026-27 the housing right subsisted.'),
+      tenancyDays: whole(0, 365, 'base-year (1 to 365) and indexed (0 to 365): whole days in 2026-27 the housing right subsisted.'),
       priorStatutoryAnnualValue: text('cost', 'indexed only: prior FBT year statutory annual value in AUD (s 26(2)(b)).'),
       state: choice(FBT_HOUSING_STATES, 'indexed only: state or territory of the unit (Jervis Bay Territory is NSW; Christmas Island and Cocos (Keeling) Islands are NT, s 28(5)).'),
       baseYearEnded: whole(2000, 2100, 'indexed only: FBT year ending 31 March last treated as a base year (2018 to 2026 for 2026-27; s 26(3)(c)).'),

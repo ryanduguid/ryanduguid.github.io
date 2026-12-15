@@ -462,9 +462,9 @@ test('primary navigation order and current states match the collection hierarchy
     const primary = page.getByRole('navigation', { name: 'Primary' });
     const links = primary.getByRole('link');
     await expect(links).toHaveText(primaryNavigation.map(([, label]) => label));
-    expect(await links.evaluateAll((elements) =>
-      elements.map((element) => element.getAttribute('href'))
-    )).toEqual(primaryNavigation.map(([href]) => href));
+    for (const [index, [href]] of primaryNavigation.entries()) {
+      await expect(links.nth(index)).toHaveAttribute('href', href);
+    }
     const current = primary.locator('[aria-current]');
     await expect(current).toHaveCount(1);
     await expect(current).toHaveText(currentLabel);

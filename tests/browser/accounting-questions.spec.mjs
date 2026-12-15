@@ -822,31 +822,31 @@ test('FBT housing works base year, indexed, accommodation business, outside Aust
   await expect(out).toContainText('FBT at 47%: $32,279.25.');
   await expect(out).toContainText('Reportable fringe benefits amount (standalone, s 135P): $68,679.00.');
   // Indexed year NSW 1.040 (ATO guide 10.5: $15,745.62 for 91 days -> $4,082.64).
-  await form.getByLabel('Australia (non-remote), indexed year').check();
-  await form.getByLabel('Base year (1 to 365) or indexed year (0 to 365)').fill('91');
+  await form.getByLabel('Indexed year (non-remote Australia)').check();
+  await form.getByLabel('Tenancy days in 2026-27').fill('91');
   await form.getByLabel('Recipient’s rent / employee contribution (AUD)').fill('0');
   await submit();
   await expect(out).toContainText('State indexation factor (s 28): 1.040.');
   await expect(out).toContainText('Statutory annual value: $16,375.44.');
   await expect(out).toContainText('Taxable value: $4,082.64.');
   // Accommodation business in-house 75% with Type 1 gross-up vs Type 2 RFBA.
-  await form.getByLabel('Australia (non-remote), accommodation business').check();
-  await form.getByLabel('Base year, accommodation business or outside Australia').fill('10000.01');
-  await form.getByLabel('Yes (for example, qualifying commercial residential premises)').check();
+  await form.getByLabel('Accommodation business (hotel, motel, hostel').check();
+  await form.getByLabel('Market rent (AUD; base year').fill('10000.01');
+  await form.getByLabel('Yes (commercial residential premises): Type 1, 2.0802').check();
   await submit();
   await expect(out).toContainText('Statutory valuation rule: s 26(1)(b)(iv).');
   await expect(out).toContainText('Taxable value: $7,500.01.');
   await expect(out).toContainText('Grossed-up taxable value (Type 1): $15,601.64.');
   await expect(out).toContainText('Reportable fringe benefits amount (standalone, s 135P): $14,150.00.');
   // Remote area housing exemption (s 58ZC).
-  await form.getByLabel('Remote area of Australia: all section 58ZC conditions confirmed').check();
+  await form.getByLabel('Remote area: all s 58ZC conditions met (exempt)').check();
   await submit();
   await expect(out).toContainText('Statutory valuation rule: s 58ZC.');
   await expect(out).toContainText('Taxable value: $0.00.');
   await expect(out).toContainText('Exempt: not reportable (s 58ZC).');
   // Base year with 0 tenancy days refused.
-  await form.getByLabel('Australia (non-remote), base year').check();
-  await form.getByLabel('Base year (1 to 365) or indexed year (0 to 365)').fill('0');
+  await form.getByLabel('Base year (non-remote Australia)').check();
+  await form.getByLabel('Tenancy days in 2026-27').fill('0');
   await submit();
   await expect(out).toContainText('Tenancy days must be a whole number from 1 to 365 under the base year rule.');
 });

@@ -2,44 +2,46 @@
 
 Source: https://duguid.com.au/reformed-agent/
 
-> Reformed Agent v0.22.0 is a standalone Rust binary port of Hermes Agent with no Python or Node.js runtime, 17 chat platforms, MCP and verified benchmarks.
+> Install Reformed Agent v0.24.0 on Linux, macOS or Windows. The Rust CLI runs without Python or Node.js and supports 17 chat platforms and MCP.
 
 # Reformed Agent: a Rust port of Hermes Agent
 
 Reformed Agent is an open source autonomous AI agent runtime in Rust that installs as one binary without Python or Node.js. Reformed Agent forks Hermes Agent Ultra, targets functional parity with NousResearch Hermes Agent and runs in the terminal or across 17 chat platforms.
 
-Published 7 December 2026. Last reviewed 7 December 2026. Current release v0.22.0 (24 November 2026).
+Published 7 December 2026. Release and installation instructions checked 15 December 2026. Current release v0.24.0. The benchmarks below cover v0.22.0.
 
-Install v0.22.0 Inspect source on GitHub
+Install v0.24.0 Inspect source on GitHub
 
 Linux / macOS
 
 ```
 curl -fsSL \
-  https://github.com/yungSNAT/reformed-agent/releases/latest/download/install.sh \
-  -o install.sh
-bash install.sh
+  https://github.com/yungSNAT/reformed-agent/releases/download/v0.24.0/install.sh \
+  -o install.sh &&
+bash install.sh v0.24.0
 ```
 
 Windows
 
 ```
-irm https://raw.githubusercontent.com/yungSNAT/reformed-agent/main/scripts/install.ps1 -OutFile install.ps1
-.\install.ps1
+& {
+  Invoke-WebRequest https://github.com/yungSNAT/reformed-agent/releases/download/v0.24.0/install.ps1 -OutFile install.ps1 -ErrorAction Stop
+  .\install.ps1 -Version v0.24.0
+}
 ```
 
 Homebrew
 
 ```
-test -d "$(brew --repository local/reformed)/Formula" || brew tap-new --no-git local/reformed
-curl -fsSL https://github.com/yungSNAT/reformed-agent/releases/latest/download/hermes-agent-ultra.rb -o "$(brew --repository local/reformed)/Formula/hermes-agent-ultra.rb"
-brew install local/reformed/hermes-agent-ultra
+(test -d "$(brew --repository local/reformed)/Formula" || brew tap-new --no-git local/reformed) &&
+curl -fsSL https://github.com/yungSNAT/reformed-agent/releases/download/v0.24.0/reformed-agent.rb -o "$(brew --repository local/reformed)/Formula/reformed-agent.rb" &&
+brew install local/reformed/reformed-agent
 ```
 
 Cargo
 
 ```
-cargo install --git https://github.com/yungSNAT/reformed-agent hermes-cli --locked --bin hermes-agent-ultra --bin hermes-ultra
+cargo install --git https://github.com/yungSNAT/reformed-agent --tag v0.24.0 hermes-cli --locked --bin reformed
 ```
 
 Both installers check SHA256SUMS, verify cosign signatures when on PATH and leave any existing hermes binary untouched.
@@ -170,29 +172,29 @@ Run and tool | Cold --version | Warm --version | Cold peak RSS
 Reformed Agent imports existing Hermes Agent, Claude Code, Codex and OpenClaw configurations with a dry-run preview by default. Every migration command lists planned items and writes nothing until --apply is passed.
 
 ```
-hermes-ultra migrate                            # plan only: lists each item
-hermes-ultra migrate --apply                    # migrate ~/.hermes into a new home
-hermes-ultra import-agent claude-code --apply   # import ~/.claude memories, MCP and skills
-hermes-ultra import-agent codex --apply         # import ~/.codex memories, MCP and skills
-hermes-ultra claw migrate                       # preview OpenClaw migration
+reformed migrate                            # plan only: lists each item
+reformed migrate --apply                    # migrate ~/.hermes into a new home
+reformed import-agent claude-code --apply   # import ~/.claude memories, MCP and skills
+reformed import-agent codex --apply         # import ~/.codex memories, MCP and skills
+reformed claw migrate                       # preview OpenClaw migration
 ```
 
 - What moves from Hermes Agent: config.yaml, .env, SQLite sessions from state.db, memories/, skills/, SOUL.md, plugins/, cron/jobs.json and scripts/.
 - Non-destructive safety: existing items in the destination home are never overwritten, symbolic links are neither followed nor copied, and a new home is removed if a run fails.
 - Credential isolation: auth.json is never copied from Hermes Agent, and Claude Code or Codex credentials and secret-named environment entries are skipped and reported.
-- Paused cron schedules: imported cron jobs start paused because Reformed Agent evaluates schedules in UTC; resume each after checking its timing with hermes-ultra cron resume <id>.
+- Paused cron schedules: imported cron jobs start paused because Reformed Agent evaluates schedules in UTC; resume each after checking its timing with reformed cron resume <id>.
 
 ## Start in the folder you work in
 
 Reformed Agent runs interactively in a single-instance Ratatui terminal UI, executes bounded one-shot queries with hard turn and spend caps, serves a foreground gateway or embeds inside another Rust program.
 
 ```
-hermes-ultra setup                                              # interactive provider and model wizard
-hermes-ultra                                                    # start the Ratatui terminal session
-hermes-ultra chat --query "summarise this repository"           # one-shot prompt
-hermes-ultra -z "fix the failing test" --max-turns 20 --max-cost 0.50
-hermes-ultra gateway run                                        # foreground gateway, cron and webhooks
-hermes-ultra doctor --deep --snapshot --bundle                  # full diagnostics bundle
+reformed setup                                              # interactive provider and model wizard
+reformed                                                    # start the Ratatui terminal session
+reformed chat --query "summarise this repository"           # one-shot prompt
+reformed -z "fix the failing test" --max-turns 20 --max-cost 0.50
+reformed gateway run                                        # foreground gateway, cron and webhooks
+reformed doctor --deep --snapshot --bundle                  # full diagnostics bundle
 ```
 
 One-shot queries accept --max-turns <N> and --max-cost <USD> for that run alone. At 80% of the cost cap, Reformed Agent switches to the first configured fallback model; crossing the cap keeps the reply and exits with code 3.
@@ -255,7 +257,7 @@ Tool execution runs in off, audit, simulate or enforce mode with strict, balance
 
 ### Always-on gateway, OIDC and UTC cron
 
-hermes-ultra up composes gateway service install and start. The HTTP dashboard supports native OIDC alongside bearer keys, whilst chat sessions pause risky commands until /approve.
+reformed up composes gateway service install and start. The HTTP dashboard supports native OIDC alongside bearer keys, whilst chat sessions pause risky commands until /approve.
 
 ## Providers, chat platforms and sandboxes
 
@@ -344,54 +346,53 @@ Deep problem-solving diff 10 / 10 superior, 0 regressions PASS
 
 Release parity gate 32 / 452 tracked rows rechecked, 18 deferred diffs FAIL
 
-Known limits in v0.22.0:
+Platform support and limits
 
-- No desktop or mobile app yet: Reformed Agent v0.22.0 ships CLI and gateway binaries only. On Linux and macOS, hermes-ultra gateway run serves Hermes Desktop's local socket protocol (gateway.sock) without tools or profile management.
+- Desktop downloads. The v0.24.0 release includes an AppImage for Linux x86-64, a DMG for Apple silicon and an MSI for Windows x86-64. The commands above install the CLI.
 - Windows coverage: hosted CI cross-builds for Windows; local Windows test runs cover hermes-config, hermes-cron, hermes-environments and hermes-tools. Local shell commands and cron scripts on Windows need a POSIX sh on PATH.
 - External helper tools: Reformed Agent needs no Python or Node.js runtime itself, but tools that invoke another program (such as FFmpeg for video or npx for some MCP servers) still require that program.
 - No RL batch training runners: the rl_* training tools and batch trajectory runners were removed because they reported simulated runs without calling a model.
 
 ## Verify downloads and try without an API key
 
-Every Reformed Agent v0.22.0 release archive ships with SHA256SUMS, a cosign signature bundle and a GitHub build provenance attestation. Running --version needs no API key, account or profile and prints Reformed Agent 0.22.0.
+The v0.24.0 downloads include SHA256SUMS and signature bundles. Use reformed --version to check the installed version without an API key.
 
 Confirm a downloaded archive's GitHub Actions build provenance before extracting:
 
 ```
-gh attestation verify hermes-linux-x86_64.tar.gz --repo yungSNAT/reformed-agent
+gh attestation verify reformed-agent-linux-x86_64.tar.gz --repo yungSNAT/reformed-agent
 ```
 
 Set HERMES_REQUIRE_SIGNATURE=true before running the installer to refuse any download whose cosign signature cannot be verified.
 
 ### Linux and macOS key-free check
 
-The Unix installer verifies the pinned v0.22.0 archive against SHA256SUMS, installs hermes-agent-ultra and links hermes-ultra beside it without modifying any existing hermes command.
+The Unix installer checks the v0.24.0 archive against SHA256SUMS and installs reformed. Use --skip-setup to defer account setup.
 
 ```
-curl -fsSL https://github.com/yungSNAT/reformed-agent/releases/download/v0.22.0/install.sh -o install.sh
-bash install.sh v0.22.0 --skip-setup
-hermes-ultra --version
+curl -fsSL https://github.com/yungSNAT/reformed-agent/releases/download/v0.24.0/install.sh -o install.sh &&
+bash install.sh v0.24.0 --skip-setup &&
+reformed --version
 ```
 
 ### Windows key-free check
 
-The published Windows archive hermes-windows-x86_64.zip holds one executable named hermes.exe. Verify its SHA-256 hash against SHA256SUMS and check its version offline:
+Install the Windows CLI into a separate folder and check the version without changing your search path.
 
 ```
-$base = 'https://github.com/yungSNAT/reformed-agent/releases/download/v0.22.0'
-curl.exe -fsSL -O "$base/hermes-windows-x86_64.zip" -O "$base/SHA256SUMS"
-$hash = (Get-FileHash hermes-windows-x86_64.zip).Hash
-if ($LASTEXITCODE -eq 0 -and (Select-String SHA256SUMS -Pattern "^$hash  hermes-windows-x86_64\.zip$" -Quiet)) {
-  Expand-Archive hermes-windows-x86_64.zip -DestinationPath reformed-agent-v0.22.0
-  .\reformed-agent-v0.22.0\hermes.exe --version
-} else { throw 'Download or SHA256 check failed' }
+& {
+  $base = 'https://github.com/yungSNAT/reformed-agent/releases/download/v0.24.0'
+  Invoke-WebRequest "$base/install.ps1" -OutFile install.ps1 -ErrorAction Stop
+  .\install.ps1 -Version v0.24.0 -InstallDir .\reformed-agent-v0.24.0 -NoModifyPath -SkipSetup
+  if ($?) { .\reformed-agent-v0.24.0\reformed.exe --version }
+}
 ```
 
-Debian, Ubuntu, Fedora and Rocky Linux .deb and .rpm packages are built from the first release after v0.22.0 and are not included in v0.22.0. See release artefact smoke proof for the 7 CI smoke jobs that checked v0.22.0.
+The same release includes .deb and .rpm packages for x86-64 and ARM64 Linux.
 
 ## Common questions
 
-Answers below summarise the published v0.22.0 runtime, migration and licence boundaries recorded in the repository.
+These answers cover the v0.24.0 commands and the project’s upstream history.
 
 ### Does Reformed Agent require Python or Node.js?
 
@@ -401,13 +402,13 @@ No. Reformed Agent installs as a standalone Rust executable with no Python or No
 
 Reformed Agent forks Hermes Agent Ultra at v0.22.0 (commit c002f8c4) and targets functional parity with NousResearch Hermes Agent (pinned at commit a6d60eda). Upstream history and divergences are tracked in UPSTREAM_ATTRIBUTION.md and the parity dashboard.
 
-### Which command names does Reformed Agent v0.22.0 install?
+### Which command starts Reformed Agent v0.24.0?
 
-Release v0.22.0 keeps Ultra's binary names, hermes-agent-ultra and hermes-ultra, and its default home directory ~/.hermes-agent-ultra, leaving any upstream hermes command untouched. The Windows v0.22.0 ZIP archive contains a single hermes.exe executable.
+Run reformed on Linux or macOS, or reformed.exe on Windows. New profiles default to ~/.reformed-agent. Check the upgrade notes before switching an existing profile.
 
 ### Can I migrate an existing Hermes Agent, Claude Code, Codex or OpenClaw setup?
 
-Yes. Run hermes-ultra migrate for Hermes Agent, hermes-ultra import-agent claude-code or codex for Claude Code and Codex, or hermes-ultra claw migrate for OpenClaw. Every importer previews changes by default, writes nothing without --apply and never copies auth.json or agent credentials.
+Yes. Run reformed migrate for Hermes Agent, reformed import-agent claude-code or codex for Claude Code and Codex, or reformed claw migrate for OpenClaw. Every importer previews changes by default, writes nothing without --apply and never copies auth.json or agent credentials.
 
 ### How do I verify a Reformed Agent download before running it?
 
@@ -431,20 +432,20 @@ Documentation | Quickstart, MCP guide, local backends and how a turn runs.
 
 ## Links
 
-- v0.22.0: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.22.0
-- Install v0.22.0: https://duguid.com.au/reformed-agent/#install
+- v0.24.0: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.24.0
+- Install v0.24.0: https://duguid.com.au/reformed-agent/#install
 - Inspect source on GitHub: https://github.com/yungSNAT/reformed-agent
 - installed footprint benchmark: https://github.com/yungSNAT/reformed-agent/blob/main/docs/installed-footprint-benchmark.md
 - Parity Audit: https://github.com/yungSNAT/reformed-agent/actions/workflows/parity-audit.yml
 - PARITY_DASHBOARD.md: https://github.com/yungSNAT/reformed-agent/blob/main/docs/parity/PARITY_DASHBOARD.md
-- release artefact smoke proof: https://github.com/yungSNAT/reformed-agent/blob/main/docs/demo.md#release-artefact-smoke
+- upgrade notes: https://github.com/yungSNAT/reformed-agent/blob/v0.24.0/README.md#upgrading-an-existing-install
 - Ryan Duguid: https://duguid.com.au/about/
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
 - sheawinkler/hermes-agent-ultra: https://github.com/sheawinkler/hermes-agent-ultra
 - NousResearch/hermes-agent: https://github.com/NousResearch/hermes-agent
-- MIT License (fork contributions only): https://github.com/yungSNAT/reformed-agent/blob/v0.22.0/LICENSE
-- NOTICE: https://github.com/yungSNAT/reformed-agent/blob/v0.22.0/NOTICE
-- UPSTREAM_ATTRIBUTION.md: https://github.com/yungSNAT/reformed-agent/blob/v0.22.0/UPSTREAM_ATTRIBUTION.md
+- MIT License (fork contributions only): https://github.com/yungSNAT/reformed-agent/blob/v0.24.0/LICENSE
+- NOTICE: https://github.com/yungSNAT/reformed-agent/blob/v0.24.0/NOTICE
+- UPSTREAM_ATTRIBUTION.md: https://github.com/yungSNAT/reformed-agent/blob/v0.24.0/UPSTREAM_ATTRIBUTION.md
 - Quickstart: https://github.com/yungSNAT/reformed-agent/blob/main/README_QUICKSTART.md
 - MCP guide: https://github.com/yungSNAT/reformed-agent/blob/main/docs/mcp.md
 - local backends: https://github.com/yungSNAT/reformed-agent/blob/main/docs/local-backends.md

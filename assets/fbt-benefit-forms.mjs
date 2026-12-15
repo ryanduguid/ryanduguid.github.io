@@ -339,8 +339,8 @@ function housingIndexation(form) {
 }
 
 function housingInputsSummary(method, value, money, type) {
-  const rent = `recipient’s rent ${money('contribution')}`;
   if (method === 'remote-area-exempt') return 'remote area of Australia, all section 58ZC conditions confirmed';
+  const rent = `recipient’s rent ${money('contribution')}`;
   if (method === 'outside-australia') return `outside Australia, market rent ${money('market-value')}, ${rent}, Type ${type} gross-up`;
   if (method === 'accommodation-business') {
     const share = value('in-house') === 'yes' ? 'in-house (75%)' : 'non-in-house (100%)';

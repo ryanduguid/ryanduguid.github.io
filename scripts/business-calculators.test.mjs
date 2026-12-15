@@ -3314,6 +3314,15 @@ test('FBT housing engine and form cover all 5 methods, ATO examples, RFBA bounda
   assert.deepEqual([g273.statutoryAnnualValue, g273.taxableValue], [18250, 11700]);
   const g1 = calculations.fbtHousing({ method: 'base-year', marketValue: '100', tenancyDays: '1', contribution: '0', type: '2' }, year);
   assert.deepEqual([g1.statutoryAnnualValue, g1.gross], [36500, 100]);
+  // 366-day leap FBT year (e.g. year ending 31 March 2028): annualises across 366 days and accepts 366 tenancy days.
+  const yLeap = { fbtRate: '47', ended: '2028', days: '366', indexation: { NSW: '1.040' } };
+  const leapHalf = calculations.fbtHousing({ method: 'base-year', marketValue: '18300', tenancyDays: '183', contribution: '0', type: '2' }, yLeap);
+  assert.deepEqual([leapHalf.statutoryAnnualValue, leapHalf.gross, leapHalf.taxableValue], [36600, 18300, 18300]);
+  const leapFull = calculations.fbtHousing({ method: 'indexed', priorStatutoryAnnualValue: '10000', state: 'NSW',
+    baseYearEnded: '2027', tenancyDays: '366', contribution: '0', type: '2' }, yLeap);
+  assert.deepEqual([leapFull.statutoryAnnualValue, leapFull.gross], [10400, 10400]);
+  assert.throws(() => calculations.fbtHousing({ method: 'base-year', marketValue: '18300', tenancyDays: '367', contribution: '0', type: '2' }, yLeap),
+    /from 1 to 366 under the base year rule/);
 
   // ATO guide 10.5 indexed 2026 -> 2027 chain & all 8 states/territories for both 2026 and 2027.
   const idxForm = run({ method: 'indexed', 'prior-annual': '15745.62', state: 'NSW', 'base-year-ended': '2025', 'tenancy-days': '91', contribution: '0' });

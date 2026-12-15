@@ -92,9 +92,10 @@ function housingBaseYear(h, daysNum, days) {
  * @param {Record<string, string> | undefined} indexation */
 function housingIndexed(h, ended, daysNum, days, indexation) {
   const prior = money(h.priorStatutoryAnnualValue);
-  const table = indexation ?? FBT_HOUSING_INDEXATION[ended];
+  const table = indexation ?? Object.entries(FBT_HOUSING_INDEXATION).find(([y]) => Number(y) === ended)?.[1];
   if (!table) throw new Error(`No housing indexation table is loaded for the FBT year ending 31 March ${ended}.`);
-  if (typeof h.state !== 'string' || !Object.hasOwn(table, h.state)) {
+  const factorEntry = typeof h.state === 'string' ? Object.entries(table).find(([s]) => s === h.state) : undefined;
+  if (!factorEntry) {
     throw new Error('Choose NSW, VIC, QLD, SA, WA, TAS, NT or ACT for the unit of accommodation: the Jervis Bay '
       + 'Territory is part of NSW, and Christmas Island and the Cocos (Keeling) Islands are part of NT (subsection 28(5)).');
   }
@@ -105,7 +106,7 @@ function housingIndexed(h, ended, daysNum, days, indexation) {
       + 'years without a base year, this year is a base year (paragraph 26(3)(c)), so use the base year rule.');
   }
   const tenancy = tenancyDays(h.tenancyDays, daysNum, 0, 'indexed');
-  const factorStr = table[h.state]; // eslint-disable-line security/detect-object-injection -- checked with Object.hasOwn above
+  const factorStr = factorEntry[1];
   const factor = BigInt(Math.round(number(factorStr, { min: 0.001, max: 10, places: 3 }) * 1000));
   const annual = ratioCents(prior * factor, 1000n);
   return {

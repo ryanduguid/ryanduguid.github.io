@@ -34,7 +34,7 @@ Input-taxed residential premises carry no GST credit entitlement, so Type 2 gros
 
 ## What the FBT housing fringe benefits calculator does not cover
 
-The calculator does not decide whether accommodation is an employee’s usual place of residence (section 25), whether a location is remote (section 58ZC or subsection 140(1A)), whether GST credits apply, or whether material alterations reached 10% (subsection 26(5)). Accommodation for an employee living away from home or travelling for work is not a housing fringe benefit.
+The calculator does not decide whether accommodation is an employee’s usual place of residence (section 25), whether a location is remote (section 58ZC or subsection 140(1A)), whether GST credits apply or whether material alterations reached 10% (subsection 26(5)). Accommodation for an employee living away from home or travelling for work is not a housing fringe benefit.
 
 Temporary accommodation relocation reductions (section 61C), remote area housing assistance reductions (section 60), weighted-average multi-tenancy base years (sub-subparagraph 26(2)(b)(i)(B)), PCG 2016/14 retirement village discounts and Bankruptcy Regulations 2021 modifications are excluded. Each run values one benefit for a taxable employer without not-for-profit rebates (section 65J) or capping thresholds (section 57A). Confirm the figures with the ATO’s guide or a registered tax agent.
 
