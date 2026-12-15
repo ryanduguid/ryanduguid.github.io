@@ -58,7 +58,7 @@ Tax, pay and study loans Super contributions and retirement Pensions, scholarshi
 - Scholarship exemption check Whether a scholarship, bursary or educational allowance paid to a full-time student is exempt income, 2017-18 to 2026-27.
 - Super crystallisation calculator The crystallised segment and pre-July 83 component of a super interest at 30 June 2007.
 
-For a business, see the 106 business calculators, depreciation rates and individual income tax rate tables.
+For a business, see the 108 business calculators, depreciation rates and individual income tax rate tables.
 
 Estimates in AUD for one person’s full income year: income tax and study loans from 2020-21 to 2026-27, take-home pay, a sole trader’s set-aside and Division 293 tax from 2021-22, salary packaging from 2022-23, novated leases from 2023-24, the withholding from a 2026-27 pay with a bonus or back payment, super projected from 2026-27, a transfer balance account from 2017-18, the excess concessional contributions charge for 2013-14 to 2020-21, the account-based pension minimum for 2024-25 to 2027-28, the days in Australia for the 183-day residency test from 2020-21 to 2026-27, and whether you must lodge a return for 2020-21 to 2025-26. Each page says what it does not compute. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -92,7 +92,7 @@ Estimates in AUD for one person’s full income year: income tax and study loans
 - Foreign pension deductible amount: https://duguid.com.au/tools/individual-tax/foreign-pension-upp/
 - Scholarship exemption check: https://duguid.com.au/tools/individual-tax/scholarship-exemption/
 - Super crystallisation calculator: https://duguid.com.au/tools/individual-tax/super-crystallisation/
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 108 business calculators: https://duguid.com.au/tools/business-calculators/
 - depreciation rates: https://duguid.com.au/tools/depreciation-rates/
 - individual income tax rate tables: https://duguid.com.au/rates/individual-income-tax/
 
@@ -148,7 +148,7 @@ A downsizer contribution, from selling a home you held for 10 years or more, cou
 
 ## What the concessional catch-up calculator does not cover
 
-The calculator works the cap only. It does not decide what counts as a concessional contribution, in which year a contribution counts, or whether a deduction notice is valid, and it does not work out the tax on excess contributions or Division 293 tax. It does not cover a defined benefit interest, or non-concessional contributions and their bring-forward. It tests one downsizer contribution on the ages, days and amounts you give; it does not check the other conditions of section 292-102 you confirm, and whether a fund accepts the part the test does not cover is the fund’s decision. It covers 2024-25, 2025-26 and 2026-27.
+The calculator works the cap only. It does not decide what counts as a concessional contribution, in which year a contribution counts, or whether a deduction notice is valid, and it does not work out the tax on excess contributions or Division 293 tax. It does not cover a defined benefit interest, or non-concessional contributions and their bring-forward. It tests one downsizer contribution on the ages, days and amounts you give; it does not check the other conditions of section 292-102 you confirm, and whether a fund accepts the part the test does not cover is the fund’s decision. For 2026-27, it does not model the transitional Payday Super concessional cap disregard under section 291-25 of the Income Tax (Transitional Provisions) Act 1997 (Schedule 6 to the Treasury Laws Amendment (Tax Reform No. 3) Act 2026, Royal Assent 2 December 2026, commencing 1 January 2027), which disregards qualifying non-sacrificed June-quarter 2026 SG and 1 to 28 July 2026 industrial instrument contributions against the basic cap before carry-forward; omitting it can overstate excess contributions and carried-forward cap consumption. It covers 2024-25, 2025-26 and 2026-27.
 
 Your carry-forward amounts are on ATO online services (Super, then Information, then Carry forward concessional contributions), which use the contributions your funds have reported. Confirm the figures there or with a registered tax agent before you contribute.
 

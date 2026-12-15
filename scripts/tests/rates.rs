@@ -773,28 +773,28 @@ fn committed_rates_json_equals_the_rate_csvs() {
             .values()
             .filter(|s| **s == "legislated")
             .count(),
-        13
+        15
     );
     assert_eq!(
         status_by_measure
             .values()
             .filter(|s| **s == "announced")
             .count(),
-        14
+        12
     );
     // Act No. 86 of 2026 (C2026A00086) is enacted law despite the ATO summary showing TBD.
     assert_eq!(
         status_by_measure.get("Foreign resident CGT regime: transitional arrangements"),
         Some(&"legislated")
     );
-    // Passed both Houses on 25-26 Nov 2026, awaiting Royal Assent as at 2 Dec 2026.
+    // Received Royal Assent on 2 Dec 2026 (Acts No. 112, 113 and 116 of 2026).
     assert_eq!(
         status_by_measure.get("Minimum tax on discretionary trusts"),
-        Some(&"announced")
+        Some(&"legislated")
     );
     assert_eq!(
         status_by_measure.get("Modernising private health"),
-        Some(&"announced")
+        Some(&"legislated")
     );
     assert_eq!(
         status_by_measure

@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// The FBT car parking, loan, meal entertainment, property and expense payment forms: each reads its fields, runs its
+// The FBT car parking, debt waiver, loan, meal entertainment, property, expense payment and residual forms: each reads its fields, runs its
 // engine from assets/fbt-benefits.mjs and returns the rows assets/accounting-pages.mjs renders.
 // The year's rate, threshold and days come from the form's data attributes, which the Node
 // tests bind to the ATO's FBT rates and thresholds page as the include cites it.
@@ -237,12 +237,108 @@ export function fbtEvResult(form, calculate, { aud, value, money }) {
       ['Electric cars exemption, section 8A', e.exempt ? 'applies' : 'does not apply']] };
 }
 
+function debtWaiver(_form, calculate, { aud, value, money }) {
+  const fbtYear = value('fbt-period');
+  const commercialBadDebt = value('commercial-bad-debt') === 'yes';
+  const r = calculate.fbtDebtWaiver({ waived: value('waived'), fbtYear, commercialBadDebt });
+  const inputs = `FBT year ${fbtYear}, amount waived ${money('waived')}, `
+    + `${commercialBadDebt ? 'genuine commercial bad debt' : 'employment-related waiver'}`;
+  if (!r.fringeBenefit) {
+    return { inputs, rows: [['Taxable value', aud(0)]], principal: 0,
+      note: 'No debt waiver fringe benefit arises: a genuine bad debt written off solely for commercial reasons is not '
+        + 'provided in respect of employment (section 14; ATO FBT guide, chapter 8). Check income tax bad debt and '
+        + 'commercial debt forgiveness rules instead' };
+  }
+  return { inputs, principal: 2,
+    rows: [['Taxable value', aud(r.taxableValue)], ['Grossed-up taxable value (Type 2)', aud(r.grossedUp)], ['FBT at 47%', aud(r.fbt)]],
+    note: 'Under section 15, the taxable value is the full amount waived: neither recipient’s contributions nor the '
+      + 'otherwise deductible rule reduces a debt waiver fringe benefit. Assumes a non-exempt employment-related waiver '
+      + 'and does not assess the section 58P minor benefits exemption (under $300; TD 2008/11 paragraph 14). If the total '
+      + 'taxable value of the employee’s non-excluded fringe benefits for the FBT year is more than $2,000, report the '
+      + 'benefit at the Type 2 gross-up rate (1.8868)' };
+}
+
+const RESIDUAL_LABELS = new Map([
+  ['in-house-public-price', 'in-house identical public offering, 75% of lowest public price'],
+  ['in-house-notional', 'in-house non-identical or fallback, 75% of notional value'],
+  ['in-house-salary-packaging', 'in-house under salary packaging, 100% of notional value'],
+  ['external-cost-price', 'external purchased at arm’s length, cost price'],
+  ['external-expenditure', 'external third-party provider (not employer or associate), arm’s length expenditure'],
+  ['external-notional', 'external other (non-arm’s length or associate), notional value'],
+]);
+
+const MINOR_BENEFIT_LABELS = new Map([
+  ['excluded-in-house', 'Not available (in-house residual benefit, s 58P(1)(c))'],
+  ['review-required', 'Review required (under $300; not automatically exempt)'],
+  ['above-threshold', 'Not available ($300 or more, s 58P(1)(e))'],
+  ['nil-taxable-value', 'Not needed (nil taxable value)'],
+]);
+
+function residualNote(r) {
+  const parts = [];
+  if (r.minorBenefitStatus === 'review-required') {
+    parts.push('Taxable value is below $300, but the section 58P minor benefits exemption is not automatic: assess '
+      + 'infrequency, regularity, associated benefits and surrounding circumstances under paragraph 58P(1)(f) and TR 2007/12');
+  } else if (r.minorBenefitStatus === 'excluded-in-house') {
+    parts.push('In-house residual fringe benefits do not qualify for the section 58P minor benefits exemption regardless '
+      + 'of value (paragraph 58P(1)(c))');
+  } else if (r.minorBenefitStatus === 'above-threshold') {
+    parts.push('A benefit with a notional taxable value of $300 or more fails the section 58P(1)(e) minor benefits threshold');
+  }
+  if (r.section62Status === 'eligible') parts.push(IN_HOUSE_NOTE);
+  else if (r.section62Status === 'excluded-salary-packaging') {
+    parts.push('Salary-packaged in-house residual benefits are valued at 100% of notional value and are excluded from the '
+      + '$1,000 section 62 reduction (subsection 62(2))');
+  }
+  parts.push('Does not apply the section 52 otherwise deductible rule or assess sections 47 and 47A exemptions, which '
+    + 'require separate eligibility review. Type 1 gross-up requires employer or provider GST credit entitlement for '
+    + 'providing the benefit, not merely GST on an invoice');
+  return parts.join('. ');
+}
+
+function residual(form, calculate, { aud, value, money }) {
+  const year = { fbtRate: form.dataset.fbtRate, ended: form.dataset.yearEnded };
+  const method = value('method');
+  const periodType = value('period-type');
+  const type = value('type');
+  const periodStart = value('period-start');
+  const periodEnd = value('period-end');
+  const r = calculate.fbtResidual({
+    method, periodType, amount: value('amount'), contribution: value('contribution'),
+    available: value('available'), type,
+    ...(periodType === 'period' ? { periodStart, periodEnd } : {}),
+  }, year);
+  const period = periodType === 'period' ? `period ${longDate(periodStart)} to ${longDate(periodEnd)}` : 'non-period';
+  const s62Input = r.section62Eligible ? `, in-house reduction left ${money('available')}` : '';
+  const inputs = `${RESIDUAL_LABELS.get(method)}, ${period}, valuation amount ${money('amount')}, `
+    + `employee contribution ${money('contribution')}${s62Input}, Type ${type} gross-up`;
+  const s62Row = r.section62Status === 'eligible'
+    ? [['In-house reduction, section 62', aud(r.inHouseReduction)]]
+    : (r.section62Status === 'excluded-salary-packaging'
+      ? [['In-house reduction, section 62', 'Not available (salary-packaged, s 62(2))']] : []);
+  const rows = [
+    ['Statutory valuation rule', r.provision],
+    ...(r.periodDays === undefined ? [] : [['Period length (within FBT year)', `${r.periodDays} ${r.periodDays === 1 ? 'day' : 'days'}`]]),
+    ['Value before contribution', aud(r.gross)],
+    ['Employee contribution applied', aud(r.contributionApplied)],
+    ['Excess contribution', aud(r.excess)],
+    ['Value after contribution', aud(r.valueAfterContribution)],
+    ...s62Row,
+    ['Taxable value', aud(r.taxableValue)],
+    ['Section 58P minor benefit', MINOR_BENEFIT_LABELS.get(r.minorBenefitStatus)],
+    [`Grossed-up taxable value (Type ${type})`, aud(r.grossedUp)],
+    [`FBT at ${year.fbtRate}%`, aud(r.fbt)],
+  ];
+  return { inputs, rows, principal: rows.length - 1, note: residualNote(r) };
+}
+
 /** The result of the FBT benefit form `form`, for renderResult in accounting-pages.mjs.
  * @param {HTMLFormElement} form @param {Record<string, Function>} calculate the engines
  * @param {{aud: Function, value: Function, money: Function}} format the page's helpers */
 export function fbtBenefitResult(form, calculate, format) {
-  const result = new Map([['fbt-car-parking', parking], ['fbt-loan', loan], ['fbt-meal-entertainment', meal],
-    ['fbt-property', property], ['fbt-expense-payment', expensePayment]])
+  const result = new Map([['fbt-car-parking', parking], ['fbt-debt-waiver', debtWaiver], ['fbt-loan', loan],
+    ['fbt-meal-entertainment', meal], ['fbt-property', property], ['fbt-expense-payment', expensePayment],
+    ['fbt-residual', residual]])
     .get(form.dataset.calculator);
   if (!result) throw new Error('Unknown calculator.');
   return result(form, calculate, format);

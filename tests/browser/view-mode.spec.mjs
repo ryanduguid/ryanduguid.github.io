@@ -591,6 +591,7 @@ test('Display follows navigation, matches View mode height, and fits all widths'
 
   for (const width of [288, 320, 360, 390, 480, 481, 640, 768, 896, 960, 1280, 1440]) {
     await page.setViewportSize({ width, height: 844 });
+    await expect(page.getByRole('button', { name: width <= 896 ? 'Menu' : 'Display', exact: true })).toBeVisible();
     await showDisplay(page);
     if (width >= 960) {
       expect(await page.locator('.site-header').evaluate(el => el.getBoundingClientRect().height), `${width}px header height`).toBeLessThanOrEqual(73);
