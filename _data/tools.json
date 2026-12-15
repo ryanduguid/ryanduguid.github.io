@@ -64,7 +64,8 @@
       "be0f1542a47049ea0c833879eec1c48c2950bc5e": "Apache License 2.0",
       "516b76a95e1e078a3c3429ebde3f1b9527989daa": "Apache License 2.0",
       "46543b9f4fc764d35a5d0316ad56e3963bc24ead": "Apache License 2.0",
-      "d448f6eaabb9a10cead58fe5065c32d84e3f27f0": "Apache License 2.0"
+      "d448f6eaabb9a10cead58fe5065c32d84e3f27f0": "Apache License 2.0",
+      "71a04246b5bfff41fd9b5be799e8309cd69d4535": "Apache License 2.0"
     }
   },
   "company-tax-franking": {
@@ -180,7 +181,8 @@
       "0.9.0": "Apache License 2.0",
       "0.10.0": "Apache License 2.0",
       "0.11.0": "Apache License 2.0",
-      "0.12.0": "Apache License 2.0"
+      "0.12.0": "Apache License 2.0",
+      "0.13.0": "Apache License 2.0"
     }
   },
   "trust-distributions": {

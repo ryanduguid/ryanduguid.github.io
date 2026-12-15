@@ -771,11 +771,52 @@ for (const width of [320, 390]) {
   });
 }
 
+test('home shows the latest 3 tagged releases without clipping names or dates', async ({ page }) => {
+  const tools = JSON.parse(readFileSync('_data/tools.json', 'utf8'));
+  const releases = JSON.parse(readFileSync('_data/tool_releases.json', 'utf8'));
+  const latest = Object.entries(releases)
+    .filter(([, release]) => release.tag)
+    .sort(([a, x], [b, y]) => y.date.localeCompare(x.date) || b.localeCompare(a))
+    .slice(0, 3);
+  await gotoForVisualSnapshot(page, '/');
+  const rows = page.locator('.latest-releases li');
+  await expect(rows).toHaveCount(3);
+  for (const [i, [slug, release]] of latest.entries()) {
+    const row = rows.nth(i);
+    const link = row.getByRole('link');
+    const time = row.locator('time');
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', `/tools/${slug}/`);
+    await expect(link).toHaveText(`${tools[slug].name} v${release.version}`);
+    await expect(time).toBeVisible();
+    await expect(time).toHaveAttribute('datetime', release.date);
+    await expect(time).toHaveText(release.dateLabel);
+    expect(await row.evaluate((item) => {
+      const link = item.querySelector('a');
+      const time = item.querySelector('time');
+      const fits = [item, link, time].every((element) =>
+        element.scrollWidth <= element.clientWidth && element.scrollHeight <= element.clientHeight);
+      const name = link.getBoundingClientRect();
+      const date = time.getBoundingClientRect();
+      return fits && (name.right <= date.left || name.bottom <= date.top);
+    }), slug).toBe(true);
+  }
+});
+
 test('home matches its viewport visual baseline', async ({ page, browserName }, testInfo) => {
   test.skip(browserName !== 'chromium', 'the committed baselines are Chromium renders');
   test.skip(process.platform !== 'win32', 'the committed home baselines are Windows renders');
   const health = observePageHealth(page);
   await gotoForVisualSnapshot(page, '/');
+  // Keep the original screenshot data stable as tags rotate. The test above
+  // exercises the real release text and geometry on every browser.
+  await page.locator('.latest-releases li').evaluateAll((rows) => {
+    const labels = ['Workpaper Review Gate v1.3.1', 'Ozzit v3.13.0', 'Monthly Close Controls v1.6.1'];
+    rows.forEach((row, index) => {
+      row.querySelector('a').textContent = labels[index];
+      row.querySelector('time').textContent = '12 December 2026';
+    });
+  });
   await page.evaluate(() => scrollTo(0, 0));
 
   const viewport = projectKind(testInfo) === 'mobile'
