@@ -9,8 +9,9 @@ import { projectKind } from './project-kind.mjs';
 
 test('the published stylesheet and Markdown editions load from the served site', async ({ page, request }) => {
   await page.goto('/');
-  const bundle = await page.locator('link[rel="stylesheet"][href^="/assets/screen-"]').getAttribute('href');
-  expect(bundle).toMatch(/^\/assets\/screen-[a-f0-9]{16}\.css$/);
+  const bundle = await page.locator('link[rel="stylesheet"][href^="/assets/screen.css?"]').getAttribute('href');
+  expect(bundle).toMatch(/^\/assets\/screen\.css\?v=[a-f0-9]{16}$/);
+  expect((await request.get('/assets/screen.css?v=old')).headers()['content-type']).toContain('text/css');
   expect((await request.get(bundle)).headers()['content-type']).toContain('text/css');
   for (const [route, content] of [
     ['/', /\\?\$35,957\.55[\s\S]*\(?\\?\$25,160\)?[\s\S]*\[Source data\]\(https:\/\/duguid\.com\.au\/assets\/examples\/lumbridge\/sensitivity\.json\)/],
@@ -56,7 +57,7 @@ for (const mode of ['idle', 'keyboard']) {
   test(`the mobile question index keeps its height while the view script loads (${mode})`, async ({ page }) => {
     await page.setViewportSize({ width: 412, height: 823 });
     const { promise: pending, resolve: release } = Promise.withResolvers();
-    await page.route('**/assets/view-mode.mjs?*', async route => {
+    await page.route(/\/assets\/(?:view-mode|hub-routes)\.mjs(?:\?.*)?$/, async route => {
       await pending;
       await route.continue();
     });
@@ -81,6 +82,7 @@ for (const mode of ['idle', 'keyboard']) {
       release();
     }
     await page.waitForLoadState('load');
+    await expect(page.locator('#question-filter')).toBeVisible();
     expect(await articleTop()).toBe(initial);
     if (mode === 'keyboard') {
       await expect(tax).toBeFocused();
@@ -191,7 +193,11 @@ test('view mode defaults to Human and preserves the page when switching back', a
   // The motto is a sign-off, not a footer note, so the page text leaves it out.
   await expect(view).not.toContainText(/fide fiducia/i);
   await expect(page.locator('#main')).toBeHidden();
-  await expect(page.getByRole('navigation', { name: 'Primary' })).toBeHidden();
+  await expect(view).toContainText('This browser remembers your choice.');
+  const menu = page.getByRole('button', { name: 'Menu', exact: true });
+  if (await menu.isVisible()) await menu.click();
+  await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Tools' })).toBeVisible();
+  if (await menu.isVisible()) await menu.click();
   await expect(page.locator('.site-header')).toBeVisible();
   expect(await page.locator('.site-header').evaluate((el) => el.inert)).toBe(false);
   await expect(page.getByRole('group', { name: 'Colour theme' })).toBeVisible();
@@ -276,7 +282,8 @@ test('saved Machine mode follows the current page and synchronises other tabs', 
   await page.goto('/about/');
   await expect(page.getByRole('main', { name: 'Machine view' })).toContainText('Source: https://duguid.com.au/about/');
   await page.goto('/privacy/');
-  await expect(page.getByRole('main', { name: 'Machine view' })).toContainText('display preference');
+  await expect(page.getByRole('main', { name: 'Machine view' })).toContainText('Human or Machine view and Dark or Light theme');
+  await expect(page.getByRole('main', { name: 'Machine view' })).toContainText('duguid:income-year');
   await expect(page.getByRole('main', { name: 'Machine view' })).toContainText('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement');
   const other = await context.newPage();
   await other.goto('/tools/');
@@ -295,10 +302,23 @@ test('view mode works with keyboard, narrow screens and forced colours', async (
   await human.focus();
   await page.keyboard.press('ArrowRight');
   await expect(machine).toBeChecked();
+  await expect(machine).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
+  await expect(human).toBeChecked();
+  await expect(human).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(machine).toBeFocused();
   const view = page.getByRole('main', { name: 'Machine view' });
   await expect(view).toContainText('Source: https://duguid.com.au/tools/accounting-questions/');
   expect(await view.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
-  await view.focus();
+  if (await page.evaluate(() => CSS.supports('reading-flow: grid-rows'))) {
+    for (const control of ['Dark', 'Light', 'Menu']) {
+      await page.keyboard.press('Tab');
+      await expect(page.getByRole('button', { name: control, exact: true })).toBeFocused();
+    }
+  }
+  await page.keyboard.press('Tab');
+  await expect(view).toBeFocused();
   await page.keyboard.press('PageDown');
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   const scan = await new AxeBuilder({ page }).analyze();
@@ -327,9 +347,10 @@ test('text download failures offer a working way back and can be retried', async
   await page.route('**/index.txt', route => route.fulfill({ status: 503, body: 'Unavailable' }));
   await page.goto('/');
   await page.getByRole('radio', { name: 'Machine', exact: true }).check();
-  await expect(page.getByText('Page text could not be loaded.')).toBeVisible();
+  await expect(page.getByRole('status')).toContainText('Page text could not be loaded.');
   await expect(page.getByRole('link', { name: 'Open full text' })).toHaveAttribute('href', '/llms-full.txt');
-  await page.getByRole('radio', { name: 'Human', exact: true }).check();
+  await page.getByRole('button', { name: 'Back to Human view' }).click();
+  await expect(page.getByRole('radio', { name: 'Human', exact: true })).toBeFocused();
   await expect(page.locator('#main')).toBeVisible();
   await page.unroute('**/index.txt');
   await page.getByRole('radio', { name: 'Machine', exact: true }).check();
@@ -381,6 +402,7 @@ test('saved Machine mode renders the unindexed not-found page without a text dow
 test('machine-view status text stays out of ordinary extraction but loads at runtime', async ({ page, request }) => {
   const delivered = await (await request.get('/')).text();
   expect(delivered).not.toContain('Loading page text');
+  expect(delivered).not.toContain('Page text could not be loaded');
   expect(delivered).toMatch(/<section[^>]*id="machine-view"[^>]*data-nosnippet/);
 
   await page.goto('/');
@@ -396,8 +418,10 @@ test('machine-view status text stays out of ordinary extraction but loads at run
   });
   await page.getByRole('radio', { name: 'Machine', exact: true }).check();
   const view = page.getByRole('main', { name: 'Machine view' });
-  await expect(view).toContainText('Loading page text');
+  await expect(view.getByRole('status')).toContainText('Loading page text');
+  await expect(view.locator('.machine-view__text')).toHaveAttribute('aria-busy', 'true');
   release();
+  await expect(view.getByRole('status')).toHaveText('Page text loaded.');
   await expect(view).toContainText('Source: https://duguid.com.au/');
 });
 
@@ -575,7 +599,8 @@ test('another tab can change and clear preferences without reopening Menu or tak
   });
   await expect(page.locator('[data-theme-value="light"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#machine-view')).toBeVisible();
-  await expect(menu).toBeHidden();
+  await expect(menu).toBeVisible();
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await expect(identity).toBeFocused();
   await other.evaluate(() => localStorage.clear());
   await expect(page.locator('[data-theme-value="dark"]')).toHaveAttribute('aria-pressed', 'true');

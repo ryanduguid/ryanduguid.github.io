@@ -12,6 +12,7 @@ import { codeRevision } from '../deploy/revision.mjs';
 import { loadRegister } from '../src/load-register.mjs';
 import { createRegister } from '../src/register.mjs';
 import { validateRequest } from '../src/schema.mjs';
+import { calculate } from '../src/calculate.mjs';
 import { centsToString, exactDecimal } from '../src/money.mjs';
 
 const PERIOD = 'urn:sbrm:period:coal-lsl-levy:2026-06';
@@ -35,6 +36,19 @@ test('each missing request section is named in the validation error', () => {
       return true;
     }, field);
   }
+});
+
+test('unexpected input access and arithmetic faults propagate without a validation label', (t) => {
+  const broken = request();
+  const fault = new Error('input unavailable');
+  Object.defineProperty(broken.pay, 'annual_salary_paid', { get() { throw fault; } });
+  assert.throws(() => validateRequest(broken), (error) => error === fault);
+
+  const body = validateRequest(request());
+  const rates = loadRegister();
+  const arithmetic = new Error('integer conversion failed');
+  t.mock.method(globalThis, 'BigInt', () => { throw arithmetic; }, { times: 1 });
+  assert.throws(() => calculate(body, rates, {}), (error) => error === arithmetic);
 });
 
 test('the money helpers refuse negative cents and non-BigInt fractions', () => {
@@ -64,6 +78,15 @@ test('a rate row starting or ending mid-month covers only the whole months insid
   assert.deepEqual(rows.supportedMonths(), ['2024-04', '2024-05']);
   const whole = register([rateRow({ period_start: '2024-03-01', period_end: '2024-06-30' })]);
   assert.deepEqual(whole.supportedMonths(), ['2024-03', '2024-04', '2024-05', '2024-06']);
+});
+
+test('invalid dates stop register construction before months are enumerated', () => {
+  const row = rateRow({ period_start: '2024-01-01', period_end: null });
+  for (const [key, value] of [['verified_at', '2026-2-28'], ['verified_at', '2026-02-29'],
+    ['period_start', null], ['period_end', '2026-99-01']]) {
+    assert.throws(() => register([{ ...row, [key]: value }]), /Invalid register date/);
+  }
+  assert.throws(() => register([row], { methods: { records: [{ ...methodRow, period_start: '' }] } }), /Invalid register date/);
 });
 
 test('a register of the wrong shape is refused at start', () => {
@@ -117,6 +140,20 @@ test('a casual loading of unknown quantifiability is refused when it decides the
   } finally { await close(); }
 });
 
+test('an internal decoder failure is a server fault even with valid JSON', async (t) => {
+  const { call, close } = await serve();
+  const decode = TextDecoder.prototype.decode;
+  t.mock.method(TextDecoder.prototype, 'decode', function (...args) {
+    if (this.fatal) throw new Error('decoder unavailable');
+    return decode.apply(this, args);
+  });
+  try {
+    const response = await call(CALCULATE, post(request()));
+    assert.equal(response.status, 500);
+    assert.equal((await response.json()).error, 'internal_error');
+  } finally { await close(); }
+});
+
 test('a fault in the register answers 500 with the request id, not a refusal', async () => {
   const healthy = loadRegister();
   const broken = { ...healthy, rateFor() { throw new Error('register fault'); } };
@@ -145,10 +182,10 @@ test('an upload the client abandons part-way is logged as a 500, not calculated'
   } finally { await close(); }
 });
 
-test('a target URL cannot parse is logged as unparsed and answered 500', async () => {
+test('an invalid target spends throttle budget and returns 400', async () => {
   let logged;
   const line = new Promise((resolve) => { logged = resolve; });
-  const { app, close } = await serve({ log: (text) => logged(JSON.parse(text)) });
+  const { app, call, close } = await serve({ rateLimitPerMinute: 1, now: () => 0, log: (text) => logged(JSON.parse(text)) });
   try {
     const received = await new Promise((resolve) => {
       let text = '';
@@ -156,9 +193,29 @@ test('a target URL cannot parse is logged as unparsed and answered 500', async (
       socket.on('data', (chunk) => { text += chunk; if (text.includes('\r\n\r\n')) { socket.destroy(); resolve(text); } });
       socket.write('GET // HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n');
     });
-    assert.match(received, /^HTTP\/1\.1 500 /);
+    assert.match(received, /^HTTP\/1\.1 400 /);
     const record = await line;
-    assert.deepEqual([record.path, record.status], ['(unparsed)', 500]);
+    assert.deepEqual([record.path, record.status], ['(unparsed)', 400]);
+    assert.equal((await call('/healthz')).status, 429);
+  } finally { await close(); }
+});
+
+test('JSON accepts a UTF-8 BOM and rejects ambiguous keys, malformed bytes and other encodings', async () => {
+  const { call, close } = await serve();
+  try {
+    const init = post(request());
+    const send = (body, type = 'application/json') => call(CALCULATE, { ...init, body, headers: { 'content-type': type } });
+    assert.equal((await send('\uFEFF' + init.body, 'application/json; charset="UTF-8"')).status, 200);
+    assert.equal((await send(init.body, 'application/json; charset=utf-16')).status, 415);
+    assert.equal((await send(Buffer.from([34, 255, 34]))).status, 422);
+    for (const text of ['{"pay":1,"pay":2}', '{"items":[{"x":1,"\\u0078":2}]}']) {
+      const res = await send(text);
+      assert.equal(res.status, 422);
+      assert.equal((await res.json()).code, 'duplicate_key');
+    }
+    const long = await send(JSON.stringify({ ['x'.repeat(5000)]: 1 }));
+    assert.equal(long.status, 422);
+    assert.ok((await long.text()).length < 500);
   } finally { await close(); }
 });
 
@@ -202,6 +259,9 @@ test('the client key falls back to "unknown" without a socket address', () => {
 });
 
 test('request targets resolve to the routed path, keeping a segment that cannot be decoded', () => {
+  assert.equal(resolvePath('//example.org/healthz'), null);
+  assert.equal(resolvePath('/\\example.org/healthz'), null);
+  assert.equal(resolvePath('http://example.org/healthz'), null);
   assert.deepEqual(resolvePath(undefined), { pathname: '/', segments: [''] });
   assert.deepEqual(resolvePath('/v1/a%20b/%E0%A4%A'), { pathname: '/v1/a b/%E0%A4%A', segments: ['v1', 'a b', '%E0%A4%A'] });
 });

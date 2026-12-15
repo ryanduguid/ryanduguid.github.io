@@ -76,9 +76,9 @@ In 2025-26, an outward investing financial entity that is not an inward investme
 
 ## Boundary cases
 
-Last verified 2026-12-02 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Financial and ADI thin capitalisation
 
@@ -95,10 +95,17 @@ Part-year entity: refused | 2025-26; maximum allowable debt test; an outward inv
 
 One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- Thin capitalisation calculator
+- Book-to-tax calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - thin capitalisation calculator: https://duguid.com.au/tools/business-calculators/thin-capitalisation/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- Book-to-tax calculator: https://duguid.com.au/tools/business-calculators/book-to-tax/

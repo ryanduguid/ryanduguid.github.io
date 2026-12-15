@@ -142,7 +142,7 @@ pub fn get_with(
         Ok(mut response) => response
             .body_mut()
             .with_config()
-            .limit(u64::MAX)
+            .limit(crate::fetch::MAX_BODY_BYTES)
             .read_to_vec()
             .map_err(|e| LiveError::Error("URLError".into(), format!("<urlopen error {e}>"))), // LCOV_EXCL_LINE: needs the network: a request that fails in transport
         Err(ureq::Error::StatusCode(code)) => Err(LiveError::Http(code)),

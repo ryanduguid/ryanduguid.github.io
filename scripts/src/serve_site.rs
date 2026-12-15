@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 //! scripts/serve_site.py: serve the built site over loopback with stable JavaScript MIME
 //! types and GitHub Pages' text compression.
 //!
@@ -960,6 +962,14 @@ impl<W: Write> Handler<W> {
         if !self.parse_request(&raw, reader)? {
             return Ok(());
         }
+        if self
+            .headers
+            .iter()
+            .any(|(name, value)| name.eq_ignore_ascii_case("host") && !local_host(value))
+            || unquote_path(before(before(&self.path, '#'), '?')).contains([':', '\\'])
+        {
+            return self.send_error(400, Some("Invalid preview host or path"), None);
+        }
         let command = self.command.clone().unwrap_or_default();
         if command != "GET" && command != "HEAD" {
             return self.send_error(
@@ -1028,7 +1038,19 @@ fn split_max(text: &str, maxsplit: usize) -> Vec<&str> {
     parts
 }
 
+fn local_host(value: &str) -> bool {
+    let host = match value.split_once(':') {
+        Some((name, port)) if port.parse::<u16>().is_ok() => name,
+        Some(_) => return false,
+        None => value,
+    };
+    host == "127.0.0.1" || host.eq_ignore_ascii_case("localhost")
+}
+
 fn handle(stream: TcpStream, directory: Arc<PathBuf>) {
+    let timeout = Some(std::time::Duration::from_secs(10));
+    let _ = stream.set_read_timeout(timeout);
+    let _ = stream.set_write_timeout(timeout);
     let client = stream
         .peer_addr()
         .map(|a| a.ip().to_string())

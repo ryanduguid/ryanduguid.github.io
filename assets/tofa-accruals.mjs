@@ -10,7 +10,7 @@
 // command read ITAA 1997 compilation 268 (1 October 2026) on 26 November 2026.
 
 import { dateArg, field, flag, formatDay, money, monthsEnd, parseDecimal, parseDate, readFields, refuse, scope } from './aa-command.mjs';
-import { add, cmp, dec, div, halfUp, int, mul, pyDecimal, sub } from './withholding-decimal.mjs';
+import { add, cmp, context, dec, div, halfUp, int, mul, pyDecimal, sub } from './withholding-decimal.mjs';
 
 /** @typedef {import('./withholding-decimal.mjs').Q} Q */
 
@@ -113,7 +113,12 @@ function benefits(given, t) {
 }
 
 /** The net benefits times (1 + rate) to the power of the intervals left: nil at the rate of return. @param {Q[]} net @param {Q} x */
-const horner = (net, x) => net.reduce((acc, c) => add(mul(acc, x), c), ZERO);
+const horner = (net, x) => net.reduce((acc, c) => {
+  // Only the sign matters. Keep the same two 40-digit roundings without reducing
+  // thousands of temporary fractions to lowest terms at every bisection.
+  const product = context({ p: acc.p * x.p, q: acc.q * x.q }, false);
+  return c.p === 0n ? product : context({ p: product.p * c.q + c.p * product.q, q: product.q * c.q }, false);
+}, ZERO);
 
 /** The rate of return per interval: one change of sign among the net benefits gives exactly one, found by bisection on 1 + rate.
  * @param {Q[]} net */
@@ -130,6 +135,7 @@ function rateOfReturn(net) {
   }
   for (let i = 0; i < BISECTIONS; i += 1) {
     const mid = div(add(lo, hi), int(2));
+    if (cmp(mid, lo) === 0 || cmp(mid, hi) === 0) break;
     if (sign(horner(net, mid)) === lead) hi = mid;
     else lo = mid;
   }

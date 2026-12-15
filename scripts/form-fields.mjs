@@ -3,6 +3,20 @@
 
 // Test helper: the fields a calculator form opens with, as the browser reads them.
 
+/** Year radio data sent to the allocation engine, independent of attribute order. */
+export function allocationYears(form) {
+  const years = {};
+  for (const [tag] of form.matchAll(/<input\b[^>]*>/g)) {
+    const attrs = Object.fromEntries([...tag.matchAll(/\s([\w-]+)="([^"]*)"/g)].map(([, key, value]) => [key, value]));
+    if (attrs.name !== 'year') continue;
+    const { value, 'data-scale': scale, 'data-base-rate': baseRate, 'data-company-rate': companyRate } = attrs;
+    if (!value || !scale || !baseRate || !companyRate) throw new Error(`Incomplete PCG year input: ${tag}`);
+    years[value] = { scale, baseRate, companyRate };
+  }
+  if (!Object.keys(years).length) throw new Error('No PCG year inputs found');
+  return years;
+}
+
 /** Each input's value (a radio only when checked), each textarea's text and each select's selected
  * or first option, from the text of an `_includes/calculators/` form. @param {string} form */
 export const openingFields = (form) => {

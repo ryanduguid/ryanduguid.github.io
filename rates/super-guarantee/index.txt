@@ -16,7 +16,7 @@ Sources & method
 
 Read on 30 August 2026 from the ATO’s super guarantee rate table, the Treasury Laws Amendment (Payday Superannuation) Act 2025 and the Superannuation Guarantee (Administration) Act 1992. The general SG rate table was rechecked against the ATO on 14 September 2026. All CSV rows were rechecked on 13 November 2026.
 
-Interactive chart loads from the published table below.
+The interactive chart needs JavaScript. The published table below gives all values.
 
 General super guarantee rate by period, plotted from the published table.
 

@@ -50,9 +50,9 @@ For 2025-26, a complying self-managed super fund has $60,000 of assessable contr
 
 ## Boundary cases
 
-Last verified 2026-11-22 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: SMSF tax calculator
 
@@ -63,9 +63,17 @@ A fund wholly in pension phase with franking credits: a refund | 2025-26; other 
 
 One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- SMSF member allocation calculator
+- Division 296 tax calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- SMSF member allocation calculator: https://duguid.com.au/tools/business-calculators/smsf-member-allocation/
+- Division 296 tax calculator: https://duguid.com.au/tools/business-calculators/division-296/

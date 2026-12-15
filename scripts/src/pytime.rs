@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 //! The `datetime` parsing the checks use: two `strptime` formats and `fromisoformat`.
 //!
 //! `strptime` builds a regex from its format and accepts the first match only when it

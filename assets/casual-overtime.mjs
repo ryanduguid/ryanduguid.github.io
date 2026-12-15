@@ -59,6 +59,7 @@ const dollars = (c) => Number(c) / 100;
 export function casualOvertime(x) {
   const [first, last] = CASUAL_OVERTIME_PAYDAYS;
   const payday = typeof x.payday === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.payday)
+    && Number.isFinite(Date.parse(x.payday))
     && new Date(`${x.payday}T00:00:00Z`).toISOString().startsWith(x.payday) ? x.payday : '';
   if (!payday || payday < first || payday > last) {
     throw new Error('Enter a payday from 1 July 2025 to 30 June 2027, the paydays this calculator holds the 12% super guarantee '

@@ -23,7 +23,12 @@ function codeRevision() {
 const port = Number(env('COAL_LSL_PORT', '8787'));
 const rateLimit = Number(env('COAL_LSL_RATE_LIMIT_PER_MINUTE', '60'));
 const maxBody = Number(env('COAL_LSL_MAX_BODY_BYTES', String(16 * 1024)));
-if (![port, rateLimit, maxBody].every((n) => Number.isInteger(n) && n > 0)) {
+const trustedProxyDepth = Number(env('COAL_LSL_TRUSTED_PROXY_DEPTH', '0'));
+if (!Number.isSafeInteger(trustedProxyDepth) || trustedProxyDepth < 0) {
+  console.error('COAL_LSL_TRUSTED_PROXY_DEPTH must be a non-negative integer');
+  process.exit(2);
+}
+if (port > 65535 || ![port, rateLimit, maxBody].every((n) => Number.isSafeInteger(n) && n > 0)) {
   console.error('COAL_LSL_PORT, COAL_LSL_RATE_LIMIT_PER_MINUTE and COAL_LSL_MAX_BODY_BYTES must be positive integers');
   process.exit(2);
 }
@@ -38,7 +43,7 @@ const app = await listen({
   // How many proxies you control sit in front of this service. The caller's
   // address is that many places from the right of X-Forwarded-For; everything
   // to the left of it is whatever the caller chose to send.
-  trustedProxyDepth: Number(env('COAL_LSL_TRUSTED_PROXY_DEPTH', '0')),
+  trustedProxyDepth,
   calculatorUrn: env('COAL_LSL_CALCULATOR_URN', 'urn:sbrm:calculator:coal-lsl:levy'),
   publicBaseUrl: env('COAL_LSL_PUBLIC_BASE_URL', null),
   codeRevision: codeRevision(),

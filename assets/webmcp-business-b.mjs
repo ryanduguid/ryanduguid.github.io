@@ -410,17 +410,17 @@ export function firstHomeOwnerGrantTool(kit, calculate) {
  */
 export function businessCohortBTools(kit, calculate) {
   return {
-    cash: cashForecastTool(kit, calculate.cashForecast, calculate.cashWeekDates),
-    'depreciation-pools': depreciationPoolsTool(kit, calculate),
-    'div7a-schedule': div7aScheduleTool(kit, calculate.div7aSchedule),
-    'first-home-owner-grant': firstHomeOwnerGrantTool(kit, calculate),
-    'payg-instalments': paygInstalmentsTool(kit, calculate.paygInstalment),
-    'payroll-tax': payrollTaxTool(kit, calculate.payrollTax),
-    'payroll-tax-group': payrollTaxGroupTool(kit, calculate),
-    'payroll-tax-monthly': payrollTaxMonthlyTool(kit, calculate),
-    'payroll-tax-reconcile': payrollTaxReconcileTool(kit, calculate),
-    'salary-dividend': salaryDividendTool(kit, calculate.salaryDividend),
-    'sgc-payday': sgcPaydayTool(kit, calculate),
-    staff: staffCostTool(kit, calculate.staffCost),
+    get cash() { return cashForecastTool(kit, calculate.cashForecast, calculate.cashWeekDates); },
+    get 'depreciation-pools'() { return depreciationPoolsTool(kit, calculate); },
+    get 'div7a-schedule'() { return div7aScheduleTool(kit, calculate.div7aSchedule); },
+    get 'first-home-owner-grant'() { return firstHomeOwnerGrantTool(kit, calculate); },
+    get 'payg-instalments'() { return paygInstalmentsTool(kit, calculate.paygInstalment); },
+    get 'payroll-tax'() { return payrollTaxTool(kit, calculate.payrollTax); },
+    get 'payroll-tax-group'() { return payrollTaxGroupTool(kit, calculate); },
+    get 'payroll-tax-monthly'() { return payrollTaxMonthlyTool(kit, calculate); },
+    get 'payroll-tax-reconcile'() { return payrollTaxReconcileTool(kit, calculate); },
+    get 'salary-dividend'() { return salaryDividendTool(kit, calculate.salaryDividend); },
+    get 'sgc-payday'() { return sgcPaydayTool(kit, calculate); },
+    get staff() { return staffCostTool(kit, calculate.staffCost); },
   };
 }

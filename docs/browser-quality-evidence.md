@@ -1,5 +1,8 @@
 # Browser quality evidence
 
+> Historical record. File names and commands refer to the reviewed revision.
+> For current checks, see [Contributing](../CONTRIBUTING.md).
+
 Hands-on review completed on 28 August 2026. The refined visual baselines and
 automated gates were inspected and rerun on 31 August 2026. This record
 supplements the repeatable Playwright and Lighthouse checks. It is evidence of

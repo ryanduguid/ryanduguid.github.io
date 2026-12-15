@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 //! JSON read and written as the original builder's `json` module did.
 //!
 //! Documents are read with Python's C scanner semantics, so a refusal names

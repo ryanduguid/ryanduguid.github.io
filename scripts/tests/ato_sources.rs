@@ -1420,6 +1420,19 @@ fn follow_redirects_calls_a_chain_of_301_and_308_permanent_and_keeps_the_last_fr
 
 #[test]
 fn follow_redirects_calls_a_302_hop_or_no_redirect_at_all_not_permanent() {
+    for destination in [
+        "https://example.org/",
+        "http://www.ato.gov.au/",
+        "https://www.ato.gov.au:1234/",
+    ] {
+        let mut calls = 0;
+        let result = follow_redirects(PAGE, &mut |_| {
+            calls += 1;
+            Ok((301, Some(destination.to_owned())))
+        });
+        assert!(result.unwrap_err().contains("approved HTTPS"));
+        assert_eq!(calls, 1);
+    }
     let table = HashMap::from([
         (PAGE, (301, "/a")),
         ("https://www.ato.gov.au/a", (302, "/b")),

@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="/assets/tokens.css?v={{ site.asset_version }}" />
   <link rel="stylesheet" href="/assets/site.css?v={{ site.asset_version }}" />
 
-  <link rel="stylesheet" href="/assets/accounting-pages.css?v=20261126a" />
+  <link rel="stylesheet" href="/assets/accounting-pages.css?v={{ site.asset_version }}" />
   <script type="module" src="/assets/hub-routes.mjs"></script>
 </head>
 <body>
@@ -60,14 +60,18 @@
           <label class="field" for="calc-search">Search {{ site.data.calculator_cases | size }} calculators<input type="search" id="calc-search" name="q" autocomplete="off" disabled placeholder="Try GST, FBT or payroll tax" /></label>
           <p id="calc-count" class="field-note" role="status">Showing all {{ site.data.calculator_cases | size }} calculators.</p>
         </form>
+        <p id="directory-status" role="status" class="field-note"></p>
+        <ul class="directory-results" id="directory-results"></ul>
         <div class="directory-options">
           <details>
-            <summary>Browse 12 categories</summary>
+            <summary>Browse 14 categories</summary>
             <nav class="calc-category-bar" aria-label="Calculator categories">
+              <a href="#cat-gst-bas">GST &amp; BAS</a>
               <a href="#cat-pricing-loans">Pricing &amp; loans</a>
               <a href="#cat-fbt">FBT</a>
               <a href="#cat-div7a-gic">Div 7A &amp; GIC</a>
               <a href="#cat-company-tax">Company tax</a>
+              <a href="#cat-company-accounts">Accounts &amp; structures</a>
               <a href="#cat-trusts-investors">Trusts &amp; investors</a>
               <a href="#cat-cgt">CGT &amp; assets</a>
               <a href="#cat-payroll">Payroll &amp; leave</a>
@@ -83,11 +87,17 @@
             <p class="page-meta">Published 11 September 2026. Last checked <time datetime="{{ checked }}">{{ checked | date: "%-d %B %Y" }}</time>, the newest of the calculators’ source checks.</p>
           </details>
         </div>
-        <h2 id="cat-pricing-loans">Pricing, planning and loans</h2>
+        <h2 id="cat-gst-bas">GST and BAS</h2>
         <ul class="calculator-list">
           <li id="gst"><a class="collection-entry__title" href="/tools/business-calculators/gst/">GST calculator</a> Work out GST, the GST-exclusive amount and the GST-inclusive amount for a wholly taxable supply at 10%, rounded once to cents.</li>
           <li id="gst-margin-scheme"><a class="collection-entry__title" href="/tools/business-calculators/gst-margin-scheme/">GST margin scheme calculator</a> Whether the margin scheme can apply to a sale of land, a stratum unit or a long-term lease, the margin and its GST, and the GST it saves.</li>
           <li id="gst-adjustments"><a class="collection-entry__title" href="/tools/business-calculators/gst-adjustments/">GST adjustments calculator</a> The 6 GST adjustments and tests.</li>
+          <li id="gst-corrections"><a class="collection-entry__title" href="/tools/business-calculators/gst-corrections/">GST corrections calculator</a> Whether an earlier GST error can be corrected in a later return, and whether an input tax credit can still be claimed.</li>
+          <li id="gst-food-retailer"><a class="collection-entry__title" href="/tools/business-calculators/gst-food-retailer/">Food retailer simplified accounting methods calculator</a> GST-free sales and purchases for a small food retailer.</li>
+          <li id="fuel-tax-credits"><a class="collection-entry__title" href="/tools/business-calculators/fuel-tax-credits/">Fuel tax credit calculator</a> A business’s fuel tax credits at the ATO’s rate for each day since 1 July 2022, by fuel and use, with label 7D and the small claimant methods.</li>
+        </ul>
+        <h2 id="cat-pricing-loans">Pricing, planning and loans</h2>
+        <ul class="calculator-list">
           <li id="business-use"><a class="collection-entry__title" href="/tools/business-calculators/business-use/">Business use share calculator</a> Apportion an eligible cost by a supported business use percentage. It does not decide deductibility, depreciation or record sufficiency.</li>
           <li id="margin"><a class="collection-entry__title" href="/tools/business-calculators/margin/">Margin and markup calculator</a> Gross profit, margin and markup from sales and direct cost, on a consistent GST basis and matching period.</li>
           <li id="break-even"><a class="collection-entry__title" href="/tools/business-calculators/break-even/">Break-even sales calculator</a> Whole units and sales required to cover fixed costs from price and variable cost per unit.</li>
@@ -121,13 +131,11 @@
           <li id="pcg-2021-4"><a class="collection-entry__title" href="/tools/business-calculators/pcg-2021-4/">Score a profit allocation’s risk zone</a> PCG 2021/4 risk scorer: the ATO’s zone after both gateways.</li>
           <li id="pcg-2021-4-allocation"><a class="collection-entry__title" href="/tools/business-calculators/pcg-2021-4-allocation/">Work out each recipient’s tax on a firm’s profit</a> PCG 2021/4 allocation: also the effective tax rate and the ATO’s risk zone.</li>
           <li id="gic-payment-plan"><a class="collection-entry__title" href="/tools/business-calculators/gic-payment-plan/">GIC payment plan calculator</a> What a tax debt costs by equal instalments, against paying it now, with GIC compounding daily.</li>
-          <li id="ato-penalties-interest"><a class="collection-entry__title" href="/tools/business-calculators/ato-penalties-interest/">ATO penalties and interest calculator</a> GIC and SIC by day and quarter, the failure to lodge penalty, statement penalties with increases and reductions, and the interest the ATO pays, all before remission.</li>
           <li id="div7a-schedule"><a class="collection-entry__title" href="/tools/business-calculators/div7a-schedule/">Model a Division 7A loan’s full schedule</a> Division 7A loan schedule calculator: a complying loan over 7 or 25 years, with minimum repayments, interest, extra repayments and any shortfall taken to be a dividend.</li>
-          <li id="division-296"><a class="collection-entry__title" href="/tools/business-calculators/division-296/">Division 296 tax calculator</a> One person’s Division 296 tax on superannuation earnings for 2026-27, above $3 million and above $10 million.</li>
-          <li id="psi-determination"><a class="collection-entry__title" href="/tools/business-calculators/psi-determination/">PSI rules checker</a> Whether the personal services income rules apply, step by step through Divisions 84 to 87.</li>
         </ul>
         <h2 id="cat-company-tax">Company tax</h2>
         <ul class="calculator-list">
+          <li id="psi-determination"><a class="collection-entry__title" href="/tools/business-calculators/psi-determination/">PSI rules checker</a> Whether the personal services income rules apply, step by step through Divisions 84 to 87.</li>
           <li id="franking-account"><a class="collection-entry__title" href="/tools/business-calculators/franking-account/">Franking account calculator</a> A company’s franking account for 2025-26 or 2026-27: franking deficit tax and its offset, the benchmark rule and the franking return’s labels and due date.</li>
           <li id="company-tax"><a class="collection-entry__title" href="/tools/business-calculators/company-tax/">Company tax and franking calculator</a> A company’s 25% or 30% rate from the base rate entity test, its rate for franking dividends, the maximum franking credit and a shareholder’s tax or refund.</li>
           <li id="blackhole-expenditure"><a class="collection-entry__title" href="/tools/business-calculators/blackhole-expenditure/">Blackhole expenditure calculator</a> Business capital expenditure under section 40-880 for 2020-21 to 2027-28: a fifth a year over 5 income years, start-up costs deducted at once, and the exclusions.</li>
@@ -135,6 +143,9 @@
           <li id="deferred-tax"><a class="collection-entry__title" href="/tools/business-calculators/deferred-tax/">Deferred tax calculator</a> A company’s AASB 112 tax effect worksheet: deferred tax liability and asset, the movement, current tax and the reconciliation.</li>
           <li id="thin-capitalisation"><a class="collection-entry__title" href="/tools/business-calculators/thin-capitalisation/">Thin capitalisation calculator</a> How much of a general class investor’s debt deductions the fixed ratio, group ratio or third party debt test disallows, and each deduction’s share.</li>
           <li id="thin-capitalisation-financial-adi"><a class="collection-entry__title" href="/tools/business-calculators/thin-capitalisation-financial-adi/">Thin capitalisation calculator for financial entities and ADIs</a> How much of a financial entity’s or ADI’s debt deductions Subdivisions 820-B to 820-E disallow.</li>
+        </ul>
+        <h2 id="cat-company-accounts">Company accounts and business structures</h2>
+        <ul class="calculator-list">
           <li id="consolidation-eliminations"><a class="collection-entry__title" href="/tools/business-calculators/consolidation-eliminations/">Consolidation eliminations calculator</a> Accounting consolidation under AASB 10, not tax consolidation: a parent’s and a subsidiary’s trial balances (up to 20 subsidiaries through its WebMCP tool) consolidated with goodwill, the non-controlling interest, intra-group eliminations and unrealised profit, journal by journal.</li>
           <li id="trading-stock"><a class="collection-entry__title" href="/tools/business-calculators/trading-stock/">Trading stock calculator</a> The change in value of trading stock for 2020-21 to 2026-27: each item at its elected value, the assessable increase or deduction, and the small business choice not to account for a change of $5,000 or less.</li>
           <li id="prepayments"><a class="collection-entry__title" href="/tools/business-calculators/prepayments/">Prepaid expenses calculator</a> When one prepaid amount incurred in 2020-21 to 2026-27 is deductible: in full under the 12-month rule or as excluded expenditure, or apportioned by days over the eligible service period.</li>
@@ -180,6 +191,7 @@
         </ul>
         <h2 id="cat-retirement">Retirement income</h2>
         <ul class="calculator-list">
+          <li id="division-296"><a class="collection-entry__title" href="/tools/business-calculators/division-296/">Division 296 tax calculator</a> One person’s Division 296 tax on superannuation earnings for 2026-27, above $3 million and above $10 million.</li>
           <li id="age-pension"><a class="collection-entry__title" href="/tools/business-calculators/age-pension/">Age pension calculator</a> One fortnight’s age pension for a single person or each member of a couple from 20 September 2025 to 19 March 2027, with the income and assets tests, deeming and each rate’s source.</li>
           <li id="jobseeker-payment"><a class="collection-entry__title" href="/tools/business-calculators/jobseeker-payment/">JobSeeker payment calculator</a> One fortnight’s JobSeeker payment from 1 July 2026 to 19 March 2027 under Benefit Rate Calculator B, with personal and partner income tests and each rate’s source.</li>
           <li id="rent-assistance"><a class="collection-entry__title" href="/tools/business-calculators/rent-assistance/">Rent assistance calculator</a> One fortnight’s rent assistance for a person without dependent children on a day from 1 July 2026 to 19 March 2027: 75 cents per dollar above the rent threshold up to the maximum rate, with each provision and rate source.</li>
@@ -216,11 +228,9 @@
         </ul>
         <h2 id="cat-indirect-ato">Indirect taxes, ATO deadlines and ASIC</h2>
         <ul class="calculator-list">
-          <li id="gst-corrections"><a class="collection-entry__title" href="/tools/business-calculators/gst-corrections/">GST corrections calculator</a> Whether an earlier GST error can be corrected in a later return, and whether an input tax credit can still be claimed.</li>
+          <li id="ato-penalties-interest"><a class="collection-entry__title" href="/tools/business-calculators/ato-penalties-interest/">ATO penalties and interest calculator</a> GIC and SIC by day and quarter, the failure to lodge penalty, statement penalties with increases and reductions, and the interest the ATO pays, all before remission.</li>
           <li id="payg-instalments"><a class="collection-entry__title" href="/tools/business-calculators/payg-instalments/">PAYG instalments calculator</a> The quarterly PAYG instalment from the notified amount, a varied amount, instalment income times the rate, or a varied rate with its credit.</li>
           <li id="objection-deadline"><a class="collection-entry__title" href="/tools/business-calculators/objection-deadline/">Objection deadline checker</a> The last day to object to an income tax or FBT assessment, an amended assessment or another ATO decision, with the weekend rule.</li>
-          <li id="gst-food-retailer"><a class="collection-entry__title" href="/tools/business-calculators/gst-food-retailer/">Food retailer simplified accounting methods calculator</a> GST-free sales and purchases for a small food retailer.</li>
-          <li id="fuel-tax-credits"><a class="collection-entry__title" href="/tools/business-calculators/fuel-tax-credits/">Fuel tax credit calculator</a> A business’s fuel tax credits at the ATO’s rate for each day since 1 July 2022, by fuel and use, with label 7D and the small claimant methods.</li>
           <li id="luxury-car-tax"><a class="collection-entry__title" href="/tools/business-calculators/luxury-car-tax/">Luxury car tax calculator</a> Luxury car tax, its adjustments and refunds for 2019-20 to 2026-27.</li>
           <li id="wine-equalisation-tax"><a class="collection-entry__title" href="/tools/business-calculators/wine-equalisation-tax/">Wine equalisation tax calculator</a> WET on a tax period’s wholesale sales, retail sales, own use and sales under quote, the producer rebate within the year’s $350,000 or $400,000 cap, and labels 1C and 1D.</li>
           <li id="tourist-refund"><a class="collection-entry__title" href="/tools/business-calculators/tourist-refund/">Tourist refund calculator</a> Whether a traveller’s goods qualify for a refund of GST and wine tax under the tourist refund scheme, and the refund.</li>
@@ -244,7 +254,7 @@
       "description": "Calculate GST, margins, loans, Division 7A, FBT, payroll tax, land tax, transfer duty, PAYG instalments, fixed fees and 13-week cash flow in your browser.",
       "inLanguage": "en-AU",
       "datePublished": "2026-09-11",
-      "dateModified": "2026-12-15",
+      "dateModified": "2026-12-16",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"

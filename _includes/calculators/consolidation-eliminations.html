@@ -1,6 +1,6 @@
 <section class="business-calculator" id="consolidation-eliminations">
-<form method="dialog" class="calculator-split" data-calculator="consolidation-eliminations">
-<fieldset disabled><legend>The group’s trial balances</legend><div class="form-grid">
+<form method="dialog" class="calculator-split" data-calculator="consolidation-eliminations" autocomplete="off">
+<fieldset disabled aria-describedby="consolidation-eliminations-input-help"><legend>The group’s trial balances</legend><div class="form-grid">
 <label class="field" for="consolidation-eliminations-parent-name">Parent<input enterkeyhint="next" id="consolidation-eliminations-parent-name" name="parent-name" type="text" maxlength="200" value="P Ltd" required /></label>
 <div class="field"><label for="consolidation-eliminations-year">Financial year</label><select name="year" id="consolidation-eliminations-year"><option value="2026-27">2026-27</option><option value="2025-26" selected>2025-26</option><option value="2024-25">2024-25</option><option value="2023-24">2023-24</option><option value="2022-23">2022-23</option><option value="2021-22">2021-22</option><option value="2020-21">2020-21</option></select></div>
 <label class="field" for="consolidation-eliminations-sub-name">Subsidiary<input enterkeyhint="next" id="consolidation-eliminations-sub-name" name="sub-name" type="text" maxlength="200" value="S Ltd" required /></label>
@@ -45,7 +45,7 @@ Retained earnings | 20000.00</textarea></label>
 <div class="field"><label for="consolidation-eliminations-dividends">Dividends were paid within the group</label><select name="dividends" id="consolidation-eliminations-dividends"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
 </div>
 <button type="submit" class="button">Calculate</button></fieldset>
-<p class="field-note">Enter each trial balance and each elimination as established. The worksheet combines like lines and posts the elimination journals; it does not test control.</p>
+<p class="field-note" id="consolidation-eliminations-input-help">Enter each trial balance and each elimination as established. The worksheet combines like lines and posts the elimination journals; it does not test control.</p>
 {% include calculator-example.html inputs="2025-26; P Ltd holds 80% of S Ltd, bought for $80,000.00 with $20,000.00 of non-controlling interest; 1 intra-group balance, 1 intra-group transaction, 1 unrealised profit at a tax rate of 0.3" rows="Consolidated profit|$40,500.00;Profit attributable to owners of the parent|$35,600.00;Profit attributable to non-controlling interests|$4,900.00;Goodwill|$20,000.00;Non-controlling interests|$26,900.00;Equity attributable to owners of the parent|$193,600.00;Total assets|$220,500.00;Total liabilities|$0.00" principal="0" %}
 <div class="table-scroll" role="region" aria-label="Elimination journals" tabindex="0" hidden><table data-results="journals"><caption>Elimination journals</caption><thead><tr><th scope="col">Journal</th><th scope="col">Account</th><th scope="col">Debit</th><th scope="col">Credit</th></tr></thead><tbody></tbody></table></div>
 <div class="table-scroll" role="region" aria-label="Consolidated lines" tabindex="0" hidden><table data-results="lines"><caption>Consolidated lines</caption><thead><tr><th scope="col">Account</th><th scope="col">Class</th><th scope="col">Combined</th><th scope="col">Eliminations</th><th scope="col">Consolidated</th></tr></thead><tbody></tbody></table></div>

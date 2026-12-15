@@ -2,7 +2,7 @@
 
 Source: https://duguid.com.au/tools/business-calculators/portable-lsl-levy/
 
-> State and territory portable long service leave levies for construction, community services, contract cleaning and security, with each board’s rate and rounding.
+> Compare portable long service leave levies for construction, community services, contract cleaning and security across Australia, with board rates and rounding.
 
 # Portable long service leave levy calculator
 
@@ -46,9 +46,9 @@ In Victoria, an employer in the community services scheme paying $500,000 of ord
 
 ## Boundary cases
 
-Last verified 2026-11-24 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Portable long service leave levy calculator
 
@@ -60,10 +60,18 @@ NSW construction with a partial exemption: refused, as exemptions are outside th
 
 One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- Long service leave calculator
+- Leave provisions calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Coal LSL levy calculator: https://duguid.com.au/tools/coal-lsl-levy/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- Long service leave calculator: https://duguid.com.au/tools/business-calculators/long-service-leave/
+- Leave provisions calculator: https://duguid.com.au/tools/business-calculators/leave-provisions/

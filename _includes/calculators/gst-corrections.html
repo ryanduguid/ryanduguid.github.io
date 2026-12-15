@@ -1,6 +1,6 @@
 <section class="business-calculator" id="gst-corrections">
-<form method="dialog" class="calculator-split" data-calculator="gst-corrections">
-<fieldset disabled><legend>One GST error, or one input tax credit, for a later GST return</legend><div class="form-grid">
+<form method="dialog" class="calculator-split" data-calculator="gst-corrections" autocomplete="off">
+<fieldset disabled aria-describedby="gst-corrections-input-help"><legend>One GST error, or one input tax credit, for a later GST return</legend><div class="form-grid">
 <fieldset class="field"><legend>Work out</legend>
 <label><input type="radio" name="worksheet" value="error-correction" checked /> Whether an earlier error can be corrected in a later return</label>
 <label><input type="radio" name="worksheet" value="credit-time-limit" /> Whether an input tax credit can still be claimed</label>
@@ -20,7 +20,7 @@
 <div class="field"><label for="gst-corrections-ec-105-65">An amount the Commissioner need not refund (section 105-65)</label><select name="ec-105-65" id="gst-corrections-ec-105-65"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
 <fieldset data-show-field="ec-kind" data-show-values="debit"><legend>A debit error’s limits</legend><div class="form-grid">
 <label class="field" for="gst-corrections-ec-turnover">Current GST turnover (AUD)<input enterkeyhint="next" id="gst-corrections-ec-turnover" name="ec-turnover" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="1500000" required /></label>
-<label class="field" for="gst-corrections-ec-net">Net sum of the debit errors being corrected (AUD)<input enterkeyhint="next" id="gst-corrections-ec-net" name="ec-net" type="number" inputmode="decimal" min="-1000000000000" max="1000000000000" step=".01" value="4000.00" required /></label>
+<label class="field" for="gst-corrections-ec-net">Net sum of the debit errors being corrected (AUD)<input enterkeyhint="next" id="gst-corrections-ec-net" name="ec-net" type="number" data-money min="-1000000000000" max="1000000000000" step=".01" value="4000.00" required /></label>
 <div class="field"><label for="gst-corrections-ec-reckless">The result of recklessness or intentional disregard of a GST law</label><select name="ec-reckless" id="gst-corrections-ec-reckless"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
 </div></fieldset>
 </div></fieldset>
@@ -38,7 +38,7 @@
 <div class="field"><label for="gst-corrections-ctl-exception">A section 93-10(4) or (5) exception applies</label><select name="ctl-exception" id="gst-corrections-ctl-exception"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
 </div></fieldset>
 <button type="submit" class="button">Calculate</button></fieldset>
-<p class="field-note">Enter each fact as established. The calculator works no amount of GST: it tests the conditions and dates.</p>
+<p class="field-note" id="gst-corrections-input-help">Enter each fact as established. The calculator works no amount of GST: it tests the conditions and dates.</p>
 {% include calculator-example.html inputs="2025-26 debit error; earlier period from 1 October 2024, return due 28 February 2025, corrected in a return lodged 28 December 2025, current GST turnover $1,500,000.00, net debit errors $4,000.00; within the period of review, no compliance activity notified, not corrected before, not reckless or intentional, not a credit ceased under Division 93, not an amount kept under section 105-65" rows="Debit error time limit|31 August 2026;Correct in the later GST return|Yes;Debit error value limit (less than)|$12,500.00;Conditions not met|None" principal="1" note="F2023L01284 s 8 provides only that an earlier-period error cannot be corrected by requesting an amendment of an assessment for a later tax period; this worksheet does not amend or revise an earlier assessment or activity statement" %}
 <div class="table-scroll" role="region" aria-label="Conditions" tabindex="0" hidden><table data-results="conditions"><caption>Conditions</caption><thead><tr><th scope="col">Condition and authority</th><th scope="col">Met</th></tr></thead><tbody></tbody></table></div>
 {% capture sources %}

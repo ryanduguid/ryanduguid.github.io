@@ -801,6 +801,12 @@ test('the income tax embed route computes the same tax, stays unindexed, omits s
   const footer = page.locator('footer.site-footer');
   await expect(footer).toContainText('Ryan Duguid is not a registered tax or BAS agent.');
   const canonicalLink = footer.locator('a[href="https://duguid.com.au/tools/individual-tax/income-tax/"]');
+  const sources = page.locator('#income-tax a[href^="https://"]:not([href^="https://duguid.com.au/"])');
+  expect(await sources.count()).toBeGreaterThan(0);
+  await expect(sources.and(page.locator(':not([target="_blank"][rel~="noopener"][rel~="noreferrer"])'))).toHaveCount(0);
+  const related = page.locator('#income-tax a[href^="https://duguid.com.au/"]');
+  await expect(related).toHaveCount(3);
+  await expect(related.and(page.locator(':not([target="_top"][rel~="noopener"])'))).toHaveCount(0);
   await expect(canonicalLink).toHaveAttribute('target', '_top');
   await expect(canonicalLink).toHaveAttribute('rel', /\bnoopener\b/);
 

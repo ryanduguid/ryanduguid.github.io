@@ -40,9 +40,9 @@ The number 51 824 753 556, checked as an ABN, passes its published check digit t
 
 ## Boundary cases
 
-Last verified 2026-11-27 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: ABN and ACN check digit checker
 
@@ -59,10 +59,18 @@ Eight digits are not an ACN | ACN (9 digits) ‘00408561’ | MALFORMED, not for
 
 One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- ASIC fees calculator
+- Tax invoice generator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - ABN Lookup: https://abr.business.gov.au
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- ASIC fees calculator: https://duguid.com.au/tools/business-calculators/asic-fees/
+- Tax invoice generator: https://duguid.com.au/tools/business-calculators/tax-invoice/

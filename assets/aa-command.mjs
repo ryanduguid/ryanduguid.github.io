@@ -21,6 +21,7 @@ export function refuse(code, message) {
 /** A decimal string as the commands parse one, or null when it is not one (input.decimal_unreadable).
  * @param {string} value @returns {Dec | null} */
 export function parseDecimal(value) {
+  if (typeof value !== 'string' || value.length > 8192) return null;
   const text = stripSpace(value);
   if (/^[+-]?(inf|infinity|s?nan\d*)$/i.test(text)) return { finite: false };
   const parts = /^(-?)(\d+)(?:\.(\d+))?$/.exec(text); // eslint-disable-line security/detect-unsafe-regex -- anchored, with no repetition over overlapping characters: linear
@@ -79,7 +80,9 @@ export function scope(fields, years) {
 }
 
 /** A decimal's exact value in cents when it has at most 2 places, else null. @param {Dec} dec */
-const decCents = (dec) => (dec.finite && dec.exponent >= -2 ? dec.coefficient * 10n ** BigInt(2 + dec.exponent) : null);
+const decCents = (dec) => (dec.finite && typeof dec.coefficient === 'bigint' && dec.coefficient >= 0n
+  && typeof dec.negative === 'boolean' && Number.isInteger(dec.exponent) && dec.exponent >= -2 && dec.exponent <= 12
+  ? dec.coefficient * 10n ** BigInt(2 + dec.exponent) : null);
 
 /** An amount the commands take: a finite decimal from 0 to $1,000,000,000,000 with at most 2 places, in cents.
  * @param {Dec | null} dec @param {string} [message] @returns {bigint} */
@@ -123,9 +126,16 @@ export function dateArg(value, name) {
 
 const longDate = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 /** A YYYY-MM-DD date in words, such as 1 July 2026. @param {string} iso */
-export const longDay = (iso) => longDate.format(new Date(`${iso}T00:00:00Z`));
+export const longDay = (iso) => {
+  const date = new Date(`${iso}T00:00:00Z`);
+  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== iso) refuse('input.date_invalid', 'Enter a valid date.');
+  return longDate.format(date);
+};
 /** A day number as YYYY-MM-DD. @param {number} day */
-export const formatDay = (day) => new Date(day * 86400000).toISOString().slice(0, 10);
+export const formatDay = (day) => {
+  if (!Number.isInteger(day) || Math.abs(day) > 100000000) refuse('input.date_invalid', 'Enter a valid day.');
+  return new Date(day * 86400000).toISOString().slice(0, 10);
+};
 
 /** @param {number} day @returns {[number, number, number]} */
 export const civil = (day) => {
@@ -135,9 +145,13 @@ export const civil = (day) => {
 
 /** The same day of the month `months` later, or the month's last day when it is shorter. @param {number} day @param {number} months */
 export function addMonths(day, months) {
+  if (!Number.isInteger(day) || Math.abs(day) > 100000000 || !Number.isInteger(months)) {
+    refuse('input.date_invalid', 'Enter a valid day and a whole number of months.');
+  }
   const [y, m, d] = civil(day);
   const index = y * 12 + (m - 1) + months;
   const [ny, nm] = [Math.floor(index / 12), (index % 12) + 1];
+  if (ny < 100 || ny > 9999) refuse('input.date_invalid', 'The resulting year is out of range.');
   return Date.UTC(ny, nm - 1, Math.min(d, monthDays(ny, nm))) / 86400000;
 }
 
@@ -154,6 +168,9 @@ export const yearStart = (first) => Date.UTC(first, 6, 1) / 86400000;
 /** `n` units of 10^-`places` dollars as cents text, rounded half away from zero; a negative amount keeps its
  * sign when it rounds to nil, as Python's Decimal does ('-0.00'). @param {bigint} n @param {number} [places] */
 export function shownCents(n, places = 2) {
+  if (typeof n !== 'bigint' || !Number.isInteger(places) || places < 2 || places > 8192) {
+    refuse('input.amount_invalid', 'Enter a whole number of units with at least 2 decimal places.');
+  }
   const scale = 10n ** BigInt(places - 2);
   const abs = n < 0n ? -n : n;
   const cents = (2n * abs + scale) / (2n * scale);

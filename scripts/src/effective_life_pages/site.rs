@@ -105,7 +105,17 @@ impl<'a> Site<'a> {
             if let Kind::Asset(at) = page.kind {
                 let entry = self_entry(data, (page.group, at));
                 options.extend(asset::description_from_title(title, entry));
+                let short = title.replace(", effective life: ", ": life ");
+                options.extend(asset::description_from_title(&short, entry));
+            } else if matches!(page.kind, Kind::Group) {
+                options.push(format!("{title}: every row with its prime cost and diminishing value rates and last update date."));
             }
+            options.retain(|text| {
+                text.chars().count() <= asset::DESCRIPTION_MAX
+                    && text.split_once('…').is_none_or(|(prefix, _)| {
+                        prefix.trim().chars().count() >= 20 && prefix.split_whitespace().count() > 1
+                    })
+            });
         }
         let descriptions = unique::settle("description", &descriptions)?;
         let heads = plan

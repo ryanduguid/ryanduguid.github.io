@@ -34,7 +34,7 @@ Published 14 November 2026. Last reviewed 13 December 2026. Sources checked 13 N
 
 Type an asset to search both tables of the determination at once, or choose your industry to see its rows first. Table A lists assets by industry and Table B lists assets used across industries. Under section 6 of the determination, an asset used in an industry named in Table A takes that industry’s life where a row describes the asset or its function; Table B applies where Table A does not.
 
-General information, not tax advice. The search and the calculator run in your browser. The figures you enter stay there unless you open a link to the calculation. A search is kept in the page address so that it can be linked. An address holding a search or a calculation reaches this site’s host when it is opened.
+Search terms appear in the page address. Leave client details out. A calculation link holds the figures after the # so the browser keeps them out of the request to the host. Anyone you send the link to can see them.
 
 On this page: find an asset, browse the tables, work out a year’s deduction, worked example, which determination applies, how a life becomes a rate, capped lives, pools, write-offs and the car limit, capital works, common questions, source and licence, changes and corrections and limits.
 

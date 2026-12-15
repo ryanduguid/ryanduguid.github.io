@@ -43,6 +43,16 @@ import { workExpenses } from '../assets/work-expenses.mjs';
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const CASES = { ...JSON.parse(read('_data/calculator_cases.json')), ...JSON.parse(read('_data/individual_tax_cases.json')) };
 const EXAMPLES = JSON.parse(read('_data/calculator_examples.json'));
+
+test('published calculator totals match the 3 case registers', () => {
+  const total = ['calculator_cases', 'individual_tax_cases', 'tool_calculator_cases']
+    .reduce((count, name) => count + Object.keys(JSON.parse(read(`_data/${name}.json`))).length, 0);
+  for (const file of ['index.html', 'about/index.html', 'llms.txt']) {
+    const claims = [...read(file).matchAll(/(\d+) (?:free Australian |Australian |browser )(?:tax and business )?calculators/g)];
+    assert.ok(claims.length, file);
+    for (const [, count] of claims) assert.equal(Number(count), total, file);
+  }
+});
 // The individual suites run projections of these engines; the full results carry their rates.
 const ENGINES = { concessionalCatchUp, division293Tax, essDiscountAmounts: essDiscount, governmentSuperAmounts,
   lodgmentRequiredCases: lodgmentRequired, pensionMinimumAmounts: pensionMinimum, salaryPackaging, soleTraderSetAside,

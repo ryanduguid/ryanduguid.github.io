@@ -6,6 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as calculate from '../assets/business-calculators.mjs';
 import { calculatorTools, governmentSuperTools, individualTaxTools } from '../assets/webmcp-tools.mjs';
+import { TOOL_KIT } from '../assets/webmcp-core.mjs';
 import { engines as individualEngines } from '../assets/individual-tax-results.mjs';
 import { governmentSuperAmounts, governmentSuperYears } from '../assets/government-super-result.mjs';
 import { readFileSync } from 'node:fs';
@@ -404,4 +405,22 @@ test('the FBT car parking tool gives the average cost per benefit', async () => 
   const r = await tools['fbt-car-parking'].execute({ method: 'average', firstBusinessDayFee: '12.36', benefits: 22, firstDayFee: '12.00', lastDayFee: '13.00' });
   assert.equal(r.averageCostPerBenefit, '12.50');
   assert.equal('annualisedRegisterValue' in r, false);
+});
+
+test('WebMCP rejects unknown constraints, oversized calls and oversized results', async () => {
+  const schema = { type: 'array', minItems: 1, maxItems: 5000,
+    items: { type: 'string', minLength: 1, maxLength: 1 } };
+  const sample = TOOL_KIT.tool({
+    name: 'test_limits', title: 'Test', description: 'Limits', inputSchema: schema,
+    run: () => ({ text: 'a'.repeat(256 * 1024) }),
+  });
+  await assert.rejects(sample.execute([]), /at least 1/);
+  await assert.rejects(sample.execute(['']), /does not match/);
+  await assert.rejects(sample.execute(['ab']), /does not match/);
+  await assert.rejects(sample.execute(['😀']), /result exceeds 256 KiB/);
+  await assert.rejects(sample.execute(Array(5000).fill('a')), /Input is too large/);
+  schema.items.pattern = 'unknown';
+  await assert.rejects(sample.execute(['a']), /Unsupported input pattern/);
+  schema.items.type = 'date';
+  await assert.rejects(sample.execute(['a']), /Unsupported input type/);
 });

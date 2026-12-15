@@ -69,9 +69,9 @@ An adult first home buyer who is an Australian citizen or permanent resident sig
 
 ## Boundary cases
 
-Last verified 2026-11-30 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: First home owner grant calculator
 
@@ -146,6 +146,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - australian-accounting: https://github.com/ryanduguid/australian-accounting
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
 - Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - First home super saver calculator: https://duguid.com.au/tools/individual-tax/fhss/
@@ -221,9 +222,9 @@ A single applicant buying an existing home in a Victorian capital city or region
 
 ## Boundary cases
 
-Last verified 2026-11-30 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Help to Buy calculator
 
@@ -243,12 +244,20 @@ An application on 30 June 2027, the last day of 2026-27, at the 2026-27 caps and
 
 One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- Home Guarantee Scheme calculator
+- First home owner grant calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- Home Guarantee Scheme calculator: https://duguid.com.au/tools/business-calculators/home-guarantee/
+- First home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 
 ---
 
@@ -314,9 +323,9 @@ On 3 August 2026 in 2026-27, a First Home Guarantee loan of $1,425,000 in a New 
 
 ## Boundary cases
 
-Last verified 2026-12-02 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Home Guarantee Scheme calculator
 
@@ -345,6 +354,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
 - First home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - Help to Buy calculator: https://duguid.com.au/tools/business-calculators/help-to-buy/
@@ -400,9 +410,9 @@ As at 20 November 2026, a New South Wales employer outside a group, paying $1,50
 
 ## Boundary cases
 
-Last verified 2026-11-20 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Payroll tax calculator
 
@@ -439,6 +449,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 - monthly or other periodic returns: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
 - Staff cost calculator: https://duguid.com.au/tools/business-calculators/staff/
 - Workers compensation premium calculator: https://duguid.com.au/tools/business-calculators/workers-compensation/
@@ -450,7 +461,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 Source: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 
-> Find the payroll tax group an employer belongs to in any state or territory for 2026-27, and the single threshold deduction the designated group employer claims.
+> Find an employer’s payroll tax group in any state or territory for 2026-27 and the single threshold deduction the designated group employer claims.
 
 # Payroll tax grouping calculator
 
@@ -532,9 +543,9 @@ Company A, with $2,000,000 of taxable wages in New South Wales and $0 in other s
 
 ## Boundary cases
 
-Last verified 2026-11-30 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Payroll tax grouping calculator
 
@@ -554,13 +565,20 @@ The ACT: a designated group employer with less than its deduction is refused | t
 
 One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- Payroll tax calculator
+- Annual payroll tax reconciliation calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- Annual payroll tax reconciliation calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/
 
 ---
 
@@ -616,9 +634,9 @@ As at 2 December 2026, a New South Wales employer outside a group paying wages a
 
 ## Boundary cases
 
-Last verified 2026-12-02 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Monthly payroll tax calculator
 
@@ -645,6 +663,11 @@ Employer that is a member of a group is refused | New South Wales, August 2026, 
 
 One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- Payroll tax calculator
+- Annual payroll tax reconciliation calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
@@ -652,7 +675,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- Annual payroll tax reconciliation calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/
 
 ---
 
@@ -714,9 +739,9 @@ In 2026-27, a non-regional Victorian employer (ungrouped, employing all year) wi
 
 ## Boundary cases
 
-Last verified 2026-12-02 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Annual payroll tax reconciliation calculator
 
@@ -743,5 +768,6 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - annual payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
 - Payroll and super questions: https://duguid.com.au/tools/accounting-questions/payroll-super/

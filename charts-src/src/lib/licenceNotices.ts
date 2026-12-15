@@ -16,7 +16,7 @@ export function bundledPackages(moduleIds: Iterable<string>): string[] {
   for (const id of moduleIds) {
     const matches = [...id.replace(/\\/g, "/").matchAll(/\/node_modules\/((?:@[^/]+\/)?[^/]+)(?=\/)/g)];
     const last = matches.at(-1);
-    if (last) {
+    if (last?.[1]) {
       names.add(last[1]);
     }
   }

@@ -46,9 +46,9 @@ An employer that reimburses $250 of an employee's $500 expense, 80% of it for wo
 
 ## Boundary cases
 
-Last verified 2026-11-19 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: FBT expense payment calculator
 
@@ -77,6 +77,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - ATO’s guide for employers: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00010
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - FBT property calculator: https://duguid.com.au/tools/business-calculators/fbt-property/
@@ -130,9 +131,9 @@ A non-remote Australian housing fringe benefit in its base year with $41,600.00 
 
 ## Boundary cases
 
-Last verified 2026-12-15 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: FBT housing fringe benefits calculator
 
@@ -165,6 +166,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - FBT return calculator: https://duguid.com.au/tools/business-calculators/fbt-return/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - FBT residual fringe benefits calculator: https://duguid.com.au/tools/business-calculators/fbt-residual/
@@ -211,9 +213,9 @@ A loan whose daily balances over 365 days total $18,250,000, at the 8.27% statut
 
 ## Boundary cases
 
-Last verified 2026-11-17 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: FBT loan calculator
 
@@ -239,6 +241,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - ATO’s guide for employers: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00009
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - Division 7A loan calculator: https://duguid.com.au/tools/business-calculators/div7a/
@@ -288,9 +291,9 @@ Under the split method, $4,000 of meal entertainment expenses has a $2,000 taxab
 
 ## Boundary cases
 
-Last verified 2026-11-17 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Meal entertainment calculator
 
@@ -317,6 +320,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - ATO’s guide for employers: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00015
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - Salary packaging calculator: https://duguid.com.au/tools/individual-tax/salary-packaging/
@@ -328,7 +332,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 Source: https://duguid.com.au/tools/business-calculators/fbt-return/
 
-> Lay out an FBT return for the year ending 31 March 2026 or 2027: gross-up, item 23, reportable fringe benefits, rebatable and capped employers, and FBT instalments.
+> Prepare an FBT return for 31 March 2026 or 2027. Check gross-up, item 23, reportable benefits, rebatable and capped employers and FBT instalments.
 
 # FBT return calculator
 
@@ -494,9 +498,9 @@ In the 2026 FBT year, benefits with taxable values of $10,000.00 and $1,000.00 t
 
 ## Boundary cases
 
-Last verified 2026-11-27 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: FBT return calculator
 
@@ -509,12 +513,20 @@ Instalments above the year’s FBT: a credit at item 22 | FBT year ended 31 Marc
 
 One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- FBT car calculator
+- Meal entertainment calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
+- Meal entertainment calculator: https://duguid.com.au/tools/business-calculators/fbt-meal-entertainment/
 
 ---
 
@@ -558,9 +570,9 @@ A desk identical to those the employer makes and sells to the public, not the tr
 
 ## Boundary cases
 
-Last verified 2026-11-19 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: FBT property calculator
 
@@ -592,6 +604,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - ATO’s guide for employers: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00018
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - FBT expense payment calculator: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
@@ -641,9 +654,9 @@ An in-house non-period residual benefit identical to a public offering priced at
 
 ## Boundary cases
 
-Last verified 2026-12-15 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: FBT residual fringe benefits calculator
 
@@ -676,6 +689,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - FBT return calculator: https://duguid.com.au/tools/business-calculators/fbt-return/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - FBT property calculator: https://duguid.com.au/tools/business-calculators/fbt-property/

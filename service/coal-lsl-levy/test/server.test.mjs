@@ -62,6 +62,20 @@ test('discovery lists the calculator, its periods, limits and refusal classes', 
   assert.equal(entry.limits.max_body_bytes, 16384);
 });
 
+test('discovery and evidence support revalidation without caching private calculations', async () => {
+  for (const path of ['/openapi.json', '/v1/modules', '/v1/calculators', `/v1/rates/${PERIOD}`, `/v1/rates/${PERIOD}/levy-rate`]) {
+    const response = await fetch(base + path);
+    const tag = response.headers.get('etag');
+    assert.equal(tag, `"${createHash('sha256').update(Buffer.from(await response.arrayBuffer())).digest('hex')}"`);
+    const unchanged = await fetch(base + path, { headers: { 'If-None-Match': tag } });
+    assert.equal(unchanged.status, 304);
+    assert.equal(await unchanged.text(), '');
+  }
+  const error = await post(`/v1/calculators/${CALC}/${PERIOD}`, {});
+  assert.equal(error.headers.get('cache-control'), 'no-store');
+  assert.equal(error.headers.get('etag'), null);
+});
+
 test('liveness answers on both documented paths', async () => {
   for (const path of ['/healthz', '/livez']) {
     const response = await fetch(`${base}${path}`);
@@ -99,6 +113,11 @@ test('openapi.json is served and every request property it declares is one the v
   const doc = await response.json();
   assert.equal(doc.openapi, '3.1.0');
   assert.ok(doc.paths[`/v1/calculators/${CALC}/{period_uri}`]);
+  for (const alias of app.config.calculatorUrnAliases) {
+    const { responses } = doc.paths[`/v1/calculators/${alias}/{period_uri}`].post;
+    assert.equal(responses[429].headers['Retry-After'].schema.minimum, 1);
+    assert.equal(responses[500].headers['X-Request-Id'].schema.format, 'uuid');
+  }
   // Parity: build a request from the schema's declared properties per branch
   // and confirm the validator accepts it, then confirm an extra property is refused.
   const money = '1.00';
@@ -219,7 +238,12 @@ test('unknown calculator URN, wrong method and bad media type are named', async 
   assert.equal(bad.status, 422);
   assert.equal((await bad.json()).code, 'invalid_json');
   assert.equal((await fetch(`${base}/nope`)).status, 404);
-  assert.equal((await fetch(`${base}/healthz`, { method: 'DELETE' })).status, 405);
+  const readOnly = await fetch(`${base}/healthz`, { method: 'DELETE' });
+  assert.equal(readOnly.status, 405);
+  assert.equal(readOnly.headers.get('allow'), 'GET, HEAD, OPTIONS');
+  const invocation = await fetch(`${base}/v1/calculators/${CALC}/${PERIOD}`, { method: 'PUT' });
+  assert.equal(invocation.status, 405);
+  assert.equal(invocation.headers.get('allow'), 'POST, OPTIONS');
 });
 
 test('bodies above the limit are refused before parsing, with and without Content-Length', async () => {
@@ -247,6 +271,29 @@ test('CORS headers appear only for an allowed origin, and CORS is not authentica
   assert.equal(preflight.status, 204);
   const noOrigin = await fetch(`${base}/v1/calculators`, { method: 'OPTIONS' });
   assert.equal(noOrigin.status, 404);
+});
+
+test('temporary and compressed IPv6 addresses share only their /64 bucket', () => {
+  const key = (remoteAddress) => clientKey({ headers: {}, socket: { remoteAddress } });
+  assert.equal(key('2001:db8::1'), key('2001:0db8:0:0:1:2:3:4'));
+  assert.notEqual(key('2001:db8::1'), key('2001:db8:0:1::1'));
+  assert.equal(key('::ffff:192.0.2.1'), '192.0.2.1');
+  assert.equal(key('::ffff:c000:201'), '192.0.2.1');
+  assert.equal(key('::1'), '0:0:0:0::/64');
+  assert.equal(key('2001:db8::'), key('2001:db8::1'));
+  assert.equal(key('not:an:address'), 'unknown');
+  assert.equal(key('1:::1'), 'unknown');
+});
+
+test('a full throttle refuses new clients until rollover without evicting existing budgets', () => {
+  let now = 0;
+  const throttle = createThrottle(2, () => now, 1);
+  assert.ok(throttle.take('a').allowed);
+  assert.deepEqual(throttle.take('b'), { allowed: false, retryAfterSeconds: 60 });
+  assert.ok(throttle.take('a').allowed);
+  assert.equal(throttle.take('a').allowed, false);
+  now = 60000;
+  assert.ok(throttle.take('b').allowed);
 });
 
 test('throttling returns 429 with Retry-After and is keyed per client', () => {
@@ -403,9 +450,10 @@ test('a log sink that throws costs the log line, not the answer or the service',
 
 test('a failure over a started response closes that connection and leaves the service up', async () => {
   const seen = [];
-  // Passes the Content-Length read, then makes response.end throw after writeHead.
-  const register = { ...loadRegister(), rateBytes: { length: 1 } };
-  const faulty = createApp({ port: 0, log: (line) => seen.push(line), register });
+  const faulty = createApp({ port: 0, log: (line) => seen.push(line) });
+  faulty.server.prependOnceListener('request', (_, response) => {
+    response.end = () => { throw new Error('failed after writeHead'); };
+  });
   await new Promise((resolve) => faulty.server.listen(0, '127.0.0.1', resolve));
   try {
     const { port } = faulty.server.address();

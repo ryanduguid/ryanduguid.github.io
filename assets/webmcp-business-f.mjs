@@ -217,18 +217,18 @@ export function alcoholExciseTool(kit, alcoholExcise, years) {
  */
 export function businessCohortFTools(kit, calculate) {
   return {
-    'smsf-tax': smsfTaxTool(kit, calculate.smsfTax, calculate.SMSF_YEARS),
-    'trading-stock': tradingStockTool(kit, calculate.tradingStock, calculate.TRADING_STOCK_YEARS),
-    prepayments: prepaymentsTool(kit, calculate.prepayments, calculate.PREPAYMENT_YEARS),
-    'alcohol-excise': alcoholExciseTool(kit, calculate.alcoholExcise, calculate.ALCOHOL_YEARS),
-    'thin-capitalisation': thinCapitalisationTool(kit, calculate),
-    'thin-capitalisation-financial-adi': thinCapitalisationFinancialAdiTool(kit, calculate),
-    'rent-assistance': rentAssistanceTool(kit, calculate),
-    'ftb-part-b': ftbPartBTool(kit, calculate),
-    'consolidation-eliminations': consolidationEliminationsTool(kit, calculate),
-    'debt-forgiveness': debtForgivenessTool(kit, calculate),
-    'cgt-rollover': cgtRolloverTool(kit, calculate),
-    'book-to-tax': bookToTaxTool(kit, calculate),
-    'smsf-member-allocation': smsfMemberAllocationTool(kit, calculate),
+    get 'smsf-tax'() { return smsfTaxTool(kit, calculate.smsfTax, calculate.SMSF_YEARS); },
+    get 'trading-stock'() { return tradingStockTool(kit, calculate.tradingStock, calculate.TRADING_STOCK_YEARS); },
+    get prepayments() { return prepaymentsTool(kit, calculate.prepayments, calculate.PREPAYMENT_YEARS); },
+    get 'alcohol-excise'() { return alcoholExciseTool(kit, calculate.alcoholExcise, calculate.ALCOHOL_YEARS); },
+    get 'thin-capitalisation'() { return thinCapitalisationTool(kit, calculate); },
+    get 'thin-capitalisation-financial-adi'() { return thinCapitalisationFinancialAdiTool(kit, calculate); },
+    get 'rent-assistance'() { return rentAssistanceTool(kit, calculate); },
+    get 'ftb-part-b'() { return ftbPartBTool(kit, calculate); },
+    get 'consolidation-eliminations'() { return consolidationEliminationsTool(kit, calculate); },
+    get 'debt-forgiveness'() { return debtForgivenessTool(kit, calculate); },
+    get 'cgt-rollover'() { return cgtRolloverTool(kit, calculate); },
+    get 'book-to-tax'() { return bookToTaxTool(kit, calculate); },
+    get 'smsf-member-allocation'() { return smsfMemberAllocationTool(kit, calculate); },
   };
 }

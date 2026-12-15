@@ -42,9 +42,9 @@ As at 13 November 2026, a $1,000.00 Division 7A loan at the 8.77% benchmark rate
 
 ## Boundary cases
 
-Last verified 2026-11-13 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Division 7A loan calculator
 
@@ -79,6 +79,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Loans by private companies: https://www.ato.gov.au/businesses-and-organisations/corporate-tax-measures-and-assurance/private-company-benefits-division-7a-dividends/in-detail/division-7a-loans
 - ATO Division 7A calculator and decision tool: https://www.ato.gov.au/calculators-and-tools/division-7a-calculator-and-decision-tool
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
 - Division 7A loan schedule calculator: https://duguid.com.au/tools/business-calculators/div7a-schedule/
 - Companies and trusts questions: https://duguid.com.au/tools/accounting-questions/company-compliance/

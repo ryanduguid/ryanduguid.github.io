@@ -58,9 +58,9 @@ A $120.00 super guarantee contribution for the 30 July 2026 payday, due 11 Augus
 
 ## Boundary cases
 
-Last verified 2026-11-19 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: SGC and Payday Super calculator
 
@@ -107,6 +107,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - GIC table: https://duguid.com.au/rates/general-interest-charge/
 - Tax and Superannuation Laws Amendment (Norfolk Island Reforms) Act 2015: https://www.legislation.gov.au/C2015A00053/latest/text
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 - Maximum super contribution base: https://duguid.com.au/rates/maximum-contribution-base/
@@ -117,7 +118,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 Source: https://duguid.com.au/tools/business-calculators/payday-cashflow/
 
-> Each payday’s super guarantee due date under Payday Super from 1 July 2026 against the old quarterly date, with the days earlier and the peak extra working capital.
+> Compare Payday Super due dates from 1 July 2026 with quarterly dates. See how many days earlier super is due and the peak extra working capital required.
 
 # Payday Super cashflow calculator
 
@@ -142,6 +143,8 @@ Due dates follow the Payday Super calendar and the SGC and Payday Super calculat
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: July to September 2026, paid fortnightly from 2 July 2026, one employee’s ordinary time earnings $10,000.00 each payday. Payday 2 July 2026: $1,200.00, fund must receive it by Monday 13 July 2026, 107 days before the quarterly date Payday 16 July 2026: $1,200.00, fund must receive it by Monday 27 July 2026, 93 days before the quarterly date Payday 30 July 2026: $1,200.00, fund must receive it by Tuesday 11 August 2026, 78 days before the quarterly date Payday 13 August 2026: $1,200.00, fund must receive it by Monday 24 August 2026, 65 days before the quarterly date Payday 27 August 2026: $1,200.00, fund must receive it by Monday 7 September 2026, 51 days before the quarterly date Payday 10 September 2026: $1,200.00, fund must receive it by Monday 21 September 2026, 37 days before the quarterly date Payday 24 September 2026: $1,200.00, fund must receive it by Wednesday 7 October 2026 (earliest possible), 21 days before the quarterly date Quarterly rule: $8,400.00 for the quarter, fund to receive it by Wednesday 28 October 2026 Average days earlier, weighted by amount 64.6 Peak held 7 October 2026 (earliest possible) to 27 October 2026, at most 21 days Peak extra working capital $8,400.00 Earliest possible date for the 24 September 2026 payday: 28 September 2026 has unresolved status.
 
 ## Cumulative super guarantee chart
+
+The interactive chart needs JavaScript. Use the calculator results for the figures.
 
 Cumulative super guarantee paid earlier than the quarterly date (AUD).
 
@@ -168,9 +171,9 @@ An employer paying $10,000 of ordinary time earnings fortnightly from 2 July 202
 
 ## Boundary cases
 
-Last verified 2026-11-26 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Payday Super cashflow calculator
 
@@ -185,6 +188,11 @@ Earnings whose 12% rounds to nil are refused | July to September 2026, paid fort
 
 One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- SGC and Payday Super calculator
+- 13-week cash forecast
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
@@ -192,7 +200,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Payday Super calendar: https://duguid.com.au/tools/payday-super/business-days/
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- 13-week cash forecast: https://duguid.com.au/tools/business-calculators/cash/
 
 ---
 
@@ -241,9 +251,9 @@ A New South Wales employee on $1,500 a week, employed from 1 February 2014 to 31
 
 ## Boundary cases
 
-Last verified 2026-11-24 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Long service leave calculator
 
@@ -303,6 +313,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - termination payment calculator: https://duguid.com.au/tools/business-calculators/termination-payment/
 - black coal mining industry: https://duguid.com.au/tools/coal-lsl-levy/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
 - Unused leave on termination: https://duguid.com.au/tools/business-calculators/unused-leave/
 - Payroll and super questions: https://duguid.com.au/tools/accounting-questions/payroll-super/
@@ -395,9 +406,9 @@ For 2025-26, 152 hours of annual leave at $45.50 an hour, all expected to be tak
 
 ## Boundary cases
 
-Last verified 2026-11-26 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Leave provisions calculator
 
@@ -415,13 +426,21 @@ A defined benefit plan is refused | 2025-26; Annual leave: annual leave, 152 hou
 
 One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- Long service leave calculator
+- Unused leave on termination
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - australian-accounting: https://github.com/ryanduguid/australian-accounting
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- Long service leave calculator: https://duguid.com.au/tools/business-calculators/long-service-leave/
+- Unused leave on termination: https://duguid.com.au/tools/business-calculators/unused-leave/
 
 ---
 
@@ -497,9 +516,9 @@ For 2026-27, a wine producer with no associated producer reports $11,890 of wine
 
 ## Boundary cases
 
-Last verified 2026-11-22 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Wine equalisation tax calculator
 
@@ -534,6 +553,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
 - GST calculator: https://duguid.com.au/tools/business-calculators/gst/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
@@ -605,9 +625,9 @@ In 2026-27, 10000 litres of diesel acquired on 15 September 2026 for a heavy veh
 
 ## Boundary cases
 
-Last verified 2026-11-19 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Fuel tax credit calculator
 
@@ -640,6 +660,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Australian Institute of Petroleum’s weekly average retail (pump) prices: https://aip.com.au/pricing/pump-prices-retail/
 - fuel tax credit tools: https://www.ato.gov.au/calculators-and-tools/fuel-tax-credit-tools
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 - Subcontractor ledger skills: https://duguid.com.au/tools/subcontractor-ledgers/

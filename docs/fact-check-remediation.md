@@ -1,5 +1,8 @@
 # Website fact-check remediation
 
+> Historical record. Paths refer to the website and accounting development
+> revisions below. See [Contributing](../CONTRIBUTING.md) for current checks.
+
 Reviewed 22 September 2026 (Australia/Sydney). Website baseline: `20975376daee112d721bbde0fcc56c6075a33d3d`. Accounting development reference: `19a5824af78cf281ccfc6b8f07f7e21b860ae1a7`.
 
 This report records verification at the initial local handoff, before publication of the pull request. The supported corrections were implemented in an isolated website worktree. The original website checkout and the accounting source checkout were not edited. The handover supplied findings to investigate; its proposed wording and dates were not treated as verified facts.
@@ -66,7 +69,9 @@ Installed exact published packages in isolated uv environments. Synthetic payday
 
 ### Cash workbook
 
-File: `assets/examples/lumbridge/lumbridge.xlsx`. SHA-256: `b150de6281fccb6dcb1d221c034b047eb610ad4064972c5d9ac9fca8916b8463`.
+File verified in the original review: `assets/examples/lumbridge/lumbridge.xlsx`. SHA-256: `b150de6281fccb6dcb1d221c034b047eb610ad4064972c5d9ac9fca8916b8463`.
+
+The distributed workbook now has SHA-256 `e68682c349d2a28d4664da57639a86149056dd9cc12f7278afe2b794cef47a4f`. Only the local save path and last editor metadata were removed. The worksheets, formulas, cached results and other package entries match the verified file byte for byte.
 
 Opened read-only in a separate hidden Excel 16.0 instance, with macros disabled and external-link updates disabled. Workbook connections: zero; external Excel links: none reported. Automatic calculation was enabled. `CalculateFullRebuild()` ran after setting `Assumptions!B2` to 0 and 45. The workbook was closed without saving, and its hash stayed unchanged.
 

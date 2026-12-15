@@ -46,9 +46,9 @@ A $60,000.00 car, not an exempt electric car, with its base value not yet reduce
 
 ## Boundary cases
 
-Last verified 2026-11-19 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: FBT car calculator
 
@@ -87,6 +87,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - announced, not yet law: https://duguid.com.au/rates/announced-not-yet-law/
 - ATO’s FBT rates and thresholds: https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - Vehicle classifier: https://duguid.com.au/tools/business-calculators/vehicle-class/

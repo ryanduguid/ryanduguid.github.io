@@ -509,11 +509,11 @@ fn pytime_pyurl_merge_driver_badge_favicon_and_effective_life_helpers_cover_edge
     for bad_data in [
         "{}",
         r#"{"source":{"title":"No Year"}}"#,
-        r#"{"source":{"title":"Test 2026","register_id":"r","registered":"2026-01-01","url":"https://a","read":"2026-01-01","attribution":"a","licence_url":"https://b"}}"#,
-        r#"{"source":{"title":"Test 2026","register_id":"r","registered":"2026-01-01","url":"https://a","read":"2026-01-01","attribution":"a","licence_url":"https://b"},"table_a":[{"heading":"H","sections":[{"rows":[["x",1,null,null,"",null]]}]}],"table_b":[]}"#,
-        r#"{"source":{"title":"Test 2026","register_id":"r","registered":"2026-01-01","url":"https://a","read":"2026-01-01","attribution":"a","licence_url":"https://b"},"table_a":[{"heading":"H","sections":[{"rows":[["x",0,"5",null,"",null]]}]}],"table_b":[]}"#,
-        r#"{"source":{"title":"Test 2026","register_id":"r","registered":"2026-01-01","url":"https://a","read":"2026-01-01","attribution":"a","licence_url":"https://b"},"table_a":[{"heading":"H","sections":[{"rows":[["x",0,null,null,"",123]]}]}],"table_b":[]}"#,
-        r#"{"source":{"title":"Test 2026","register_id":"r","registered":"2026-01-01","url":"https://a","read":"2026-01-01","attribution":"a","licence_url":"https://b"},"table_a":[],"table_b":[{"heading":"A","rows":[["x",1,null,null,"",null]]}]}"#,
+        r#"{"source":{"title":"Test 2026","register_id":"r","registered":"2026-01-01","url":"https://www.legislation.gov.au/test","read":"2026-01-01","attribution":"a","licence_url":"https://b"}}"#,
+        r#"{"source":{"title":"Test 2026","register_id":"r","registered":"2026-01-01","url":"https://www.legislation.gov.au/test","read":"2026-01-01","attribution":"a","licence_url":"https://b"},"table_a":[{"heading":"H","sections":[{"rows":[["x",1,null,null,"",null]]}]}],"table_b":[]}"#,
+        r#"{"source":{"title":"Test 2026","register_id":"r","registered":"2026-01-01","url":"https://www.legislation.gov.au/test","read":"2026-01-01","attribution":"a","licence_url":"https://b"},"table_a":[{"heading":"H","sections":[{"rows":[["x",0,"5",null,"",null]]}]}],"table_b":[]}"#,
+        r#"{"source":{"title":"Test 2026","register_id":"r","registered":"2026-01-01","url":"https://www.legislation.gov.au/test","read":"2026-01-01","attribution":"a","licence_url":"https://b"},"table_a":[{"heading":"H","sections":[{"rows":[["x",0,null,null,"",123]]}]}],"table_b":[]}"#,
+        r#"{"source":{"title":"Test 2026","register_id":"r","registered":"2026-01-01","url":"https://www.legislation.gov.au/test","read":"2026-01-01","attribution":"a","licence_url":"https://b"},"table_a":[],"table_b":[{"heading":"A","rows":[["x",1,null,null,"",null]]}]}"#,
     ] {
         assert!(el_load::load(bad_data).is_err(), "{bad_data}");
     }
@@ -530,7 +530,7 @@ fn pytime_pyurl_merge_driver_badge_favicon_and_effective_life_helpers_cover_edge
     }
     // Table B leaf with rows under it -> plan error
     let leaf_with_rows = el_load::load(
-        r#"{"source":{"title":"Test 2026","register_id":"r","registered":"2026-01-01","url":"https://a","read":"2026-01-01","attribution":"a","licence_url":"https://b"},"table_a":[],"table_b":[{"heading":"A","rows":[["Top",0,"5",60,"",null],["Child",1,"3",36,"",null]]}]}"#,
+        r#"{"source":{"title":"Test 2026","register_id":"r","registered":"2026-01-01","url":"https://www.legislation.gov.au/test","read":"2026-01-01","attribution":"a","licence_url":"https://b"},"table_a":[],"table_b":[{"heading":"A","rows":[["Top",0,"5",60,"",null],["Child",1,"3",36,"",null]]}]}"#,
     )
     .unwrap();
     assert!(effective_life_pages::plan(&leaf_with_rows).is_err());

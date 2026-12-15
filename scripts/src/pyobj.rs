@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 //! Python operations on decoded JSON values, as the scripts apply them to files they
 //! read: type names in messages, hashability, `len`, iteration, subscripts, and dicts and
 //! sets that compare with Python's `==` (so `1 == 1.0 == True`).

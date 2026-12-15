@@ -44,9 +44,9 @@ A non-remote Australian housing fringe benefit in its base year with $41,600.00 
 
 ## Boundary cases
 
-Last verified 2026-12-15 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: FBT housing fringe benefits calculator
 
@@ -79,6 +79,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - FBT return calculator: https://duguid.com.au/tools/business-calculators/fbt-return/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - FBT residual fringe benefits calculator: https://duguid.com.au/tools/business-calculators/fbt-residual/

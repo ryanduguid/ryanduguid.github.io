@@ -549,3 +549,283 @@ government-super:
     url: /tools/individual-tax/income-tests/
   - label: Super projection calculator
     url: /tools/individual-tax/super-projection/
+abn-acn-check:
+  - label: ASIC fees calculator
+    url: /tools/business-calculators/asic-fees/
+  - label: Tax invoice generator
+    url: /tools/business-calculators/tax-invoice/
+age-pension:
+  - label: Rent assistance calculator
+    url: /tools/business-calculators/rent-assistance/
+  - label: Income tests calculator
+    url: /tools/individual-tax/income-tests/
+alcohol-excise:
+  - label: Wine equalisation tax calculator
+    url: /tools/business-calculators/wine-equalisation-tax/
+  - label: GST calculator
+    url: /tools/business-calculators/gst/
+blackhole-expenditure:
+  - label: Borrowing expenses calculator
+    url: /tools/business-calculators/borrowing-expenses/
+  - label: Depreciation pools and capital works calculator
+    url: /tools/business-calculators/depreciation-pools/
+book-to-tax:
+  - label: Deferred tax calculator
+    url: /tools/business-calculators/deferred-tax/
+  - label: Company tax and franking calculator
+    url: /tools/business-calculators/company-tax/
+casual-overtime:
+  - label: Staff cost calculator
+    url: /tools/business-calculators/staff/
+  - label: Take-home pay calculator
+    url: /tools/individual-tax/take-home-pay/
+consolidation-eliminations:
+  - label: Deferred tax calculator
+    url: /tools/business-calculators/deferred-tax/
+  - label: Impairment test calculator
+    url: /tools/business-calculators/impairment-test/
+contractor-employee:
+  - label: Staff cost calculator
+    url: /tools/business-calculators/staff/
+  - label: PSI rules checker
+    url: /tools/business-calculators/psi-determination/
+debt-forgiveness:
+  - label: Book-to-tax calculator
+    url: /tools/business-calculators/book-to-tax/
+  - label: Deferred tax calculator
+    url: /tools/business-calculators/deferred-tax/
+deferred-revenue:
+  - label: Prepaid expenses calculator
+    url: /tools/business-calculators/prepayments/
+  - label: Deferred tax calculator
+    url: /tools/business-calculators/deferred-tax/
+deferred-tax:
+  - label: Book-to-tax calculator
+    url: /tools/business-calculators/book-to-tax/
+  - label: Company tax and franking calculator
+    url: /tools/business-calculators/company-tax/
+endorsement-review:
+  - label: ABN and ACN check digit checker
+    url: /tools/business-calculators/abn-acn-check/
+  - label: ASIC fees calculator
+    url: /tools/business-calculators/asic-fees/
+esic:
+  - label: Capital gains tax calculator
+    url: /tools/business-calculators/cgt/
+  - label: Income tax calculator
+    url: /tools/individual-tax/income-tax/
+fbt-return:
+  - label: FBT car calculator
+    url: /tools/business-calculators/fbt-car/
+  - label: Meal entertainment calculator
+    url: /tools/business-calculators/fbt-meal-entertainment/
+foreign-resident-withholding:
+  - label: Capital gains tax calculator
+    url: /tools/business-calculators/cgt/
+  - label: Foreign buyer surcharge calculator
+    url: /tools/business-calculators/foreign-surcharge/
+ftb-part-b:
+  - label: Rent assistance calculator
+    url: /tools/business-calculators/rent-assistance/
+  - label: Income tests calculator
+    url: /tools/individual-tax/income-tests/
+gst-adjustments:
+  - label: GST corrections calculator
+    url: /tools/business-calculators/gst-corrections/
+  - label: GST calculator
+    url: /tools/business-calculators/gst/
+gst-corrections:
+  - label: GST adjustments calculator
+    url: /tools/business-calculators/gst-adjustments/
+  - label: GST calculator
+    url: /tools/business-calculators/gst/
+gst-food-retailer:
+  - label: GST calculator
+    url: /tools/business-calculators/gst/
+  - label: GST adjustments calculator
+    url: /tools/business-calculators/gst-adjustments/
+help-to-buy:
+  - label: Home Guarantee Scheme calculator
+    url: /tools/business-calculators/home-guarantee/
+  - label: First home owner grant calculator
+    url: /tools/business-calculators/first-home-owner-grant/
+impairment-test:
+  - label: Deferred tax calculator
+    url: /tools/business-calculators/deferred-tax/
+  - label: Depreciation pools and capital works calculator
+    url: /tools/business-calculators/depreciation-pools/
+instant-asset-write-off:
+  - label: Depreciation pools and capital works calculator
+    url: /tools/business-calculators/depreciation-pools/
+  - label: Business use share calculator
+    url: /tools/business-calculators/business-use/
+insurance-duty:
+  - label: GST calculator
+    url: /tools/business-calculators/gst/
+  - label: Workers compensation premium calculator
+    url: /tools/business-calculators/workers-compensation/
+leave-provisions:
+  - label: Long service leave calculator
+    url: /tools/business-calculators/long-service-leave/
+  - label: Unused leave on termination
+    url: /tools/business-calculators/unused-leave/
+motor-vehicle-duty:
+  - label: Luxury car tax calculator
+    url: /tools/business-calculators/luxury-car-tax/
+  - label: Vehicle classifier
+    url: /tools/business-calculators/vehicle-class/
+non-resident-withholding:
+  - label: 183-day residency day count
+    url: /tools/individual-tax/residency-days/
+  - label: Foreign resident CGT withholding calculator
+    url: /tools/business-calculators/foreign-resident-withholding/
+partnership-net-income:
+  - label: Book-to-tax calculator
+    url: /tools/business-calculators/book-to-tax/
+  - label: Income tax calculator
+    url: /tools/individual-tax/income-tax/
+payday-cashflow:
+  - label: SGC and Payday Super calculator
+    url: /tools/business-calculators/sgc-payday/
+  - label: 13-week cash forecast
+    url: /tools/business-calculators/cash/
+payroll-tax-group:
+  - label: Payroll tax calculator
+    url: /tools/business-calculators/payroll-tax/
+  - label: Annual payroll tax reconciliation calculator
+    url: /tools/business-calculators/payroll-tax-reconcile/
+payroll-tax-monthly:
+  - label: Payroll tax calculator
+    url: /tools/business-calculators/payroll-tax/
+  - label: Annual payroll tax reconciliation calculator
+    url: /tools/business-calculators/payroll-tax-reconcile/
+portable-lsl-levy:
+  - label: Long service leave calculator
+    url: /tools/business-calculators/long-service-leave/
+  - label: Leave provisions calculator
+    url: /tools/business-calculators/leave-provisions/
+prepayments:
+  - label: Borrowing expenses calculator
+    url: /tools/business-calculators/borrowing-expenses/
+  - label: Book-to-tax calculator
+    url: /tools/business-calculators/book-to-tax/
+rd-tax-offset:
+  - label: Company tax and franking calculator
+    url: /tools/business-calculators/company-tax/
+  - label: Book-to-tax calculator
+    url: /tools/business-calculators/book-to-tax/
+rent-assistance:
+  - label: Age pension calculator
+    url: /tools/business-calculators/age-pension/
+  - label: JobSeeker payment calculator
+    url: /tools/business-calculators/jobseeker-payment/
+residential-vacancy-fee:
+  - label: Foreign buyer surcharge calculator
+    url: /tools/business-calculators/foreign-surcharge/
+  - label: Victorian property taxes calculator
+    url: /tools/business-calculators/vic-property-taxes/
+smsf-member-allocation:
+  - label: SMSF tax calculator
+    url: /tools/business-calculators/smsf-tax/
+  - label: Pension minimum calculator
+    url: /tools/individual-tax/pension-minimum/
+smsf-tax:
+  - label: SMSF member allocation calculator
+    url: /tools/business-calculators/smsf-member-allocation/
+  - label: Division 296 tax calculator
+    url: /tools/business-calculators/division-296/
+tax-invoice:
+  - label: GST calculator
+    url: /tools/business-calculators/gst/
+  - label: ABN and ACN check digit checker
+    url: /tools/business-calculators/abn-acn-check/
+thin-capitalisation:
+  - label: Financial and ADI thin capitalisation
+    url: /tools/business-calculators/thin-capitalisation-financial-adi/
+  - label: Book-to-tax calculator
+    url: /tools/business-calculators/book-to-tax/
+thin-capitalisation-financial-adi:
+  - label: Thin capitalisation calculator
+    url: /tools/business-calculators/thin-capitalisation/
+  - label: Book-to-tax calculator
+    url: /tools/business-calculators/book-to-tax/
+tofa-accruals:
+  - label: Loan repayment schedule calculator
+    url: /tools/business-calculators/loan/
+  - label: Book-to-tax calculator
+    url: /tools/business-calculators/book-to-tax/
+tourist-refund:
+  - label: GST calculator
+    url: /tools/business-calculators/gst/
+  - label: Wine equalisation tax calculator
+    url: /tools/business-calculators/wine-equalisation-tax/
+trading-stock:
+  - label: Book-to-tax calculator
+    url: /tools/business-calculators/book-to-tax/
+  - label: Margin and markup calculator
+    url: /tools/business-calculators/margin/
+trust-loss-tests:
+  - label: Trust streaming calculator
+    url: /tools/business-calculators/trust-streaming/
+  - label: Book-to-tax calculator
+    url: /tools/business-calculators/book-to-tax/
+trust-streaming:
+  - label: Trust loss tests checker
+    url: /tools/business-calculators/trust-loss-tests/
+  - label: Capital gains tax calculator
+    url: /tools/business-calculators/cgt/
+vic-property-taxes:
+  - label: Land tax calculator
+    url: /tools/business-calculators/land-tax/
+  - label: Transfer duty calculator
+    url: /tools/business-calculators/transfer-duty/
+defined-benefit-income-cap:
+  - label: Transfer balance calculator
+    url: /tools/individual-tax/transfer-balance/
+  - label: Income tax calculator
+    url: /tools/individual-tax/income-tax/
+ess-discount:
+  - label: Income tax calculator
+    url: /tools/individual-tax/income-tax/
+  - label: Capital gains tax calculator
+    url: /tools/business-calculators/cgt/
+foreign-pension-upp:
+  - label: 183-day residency day count
+    url: /tools/individual-tax/residency-days/
+  - label: Income tax calculator
+    url: /tools/individual-tax/income-tax/
+help-indexation:
+  - label: Study and training loan calculator
+    url: /tools/individual-tax/study-loan/
+  - label: Take-home pay calculator
+    url: /tools/individual-tax/take-home-pay/
+lodgment-required:
+  - label: Income tax calculator
+    url: /tools/individual-tax/income-tax/
+  - label: Income tests calculator
+    url: /tools/individual-tax/income-tests/
+pension-minimum:
+  - label: Transfer balance calculator
+    url: /tools/individual-tax/transfer-balance/
+  - label: Super projection calculator
+    url: /tools/individual-tax/super-projection/
+residency-days:
+  - label: Do I need to lodge a tax return?
+    url: /tools/individual-tax/lodgment-required/
+  - label: Income tax calculator
+    url: /tools/individual-tax/income-tax/
+scholarship-exemption:
+  - label: Do I need to lodge a tax return?
+    url: /tools/individual-tax/lodgment-required/
+  - label: Income tax calculator
+    url: /tools/individual-tax/income-tax/
+super-crystallisation:
+  - label: Super lump sum tax calculator
+    url: /tools/business-calculators/super-benefit-tax/
+  - label: Transfer balance calculator
+    url: /tools/individual-tax/transfer-balance/
+transfer-balance:
+  - label: Defined benefit income cap calculator
+    url: /tools/individual-tax/defined-benefit-income-cap/
+  - label: Pension minimum calculator
+    url: /tools/individual-tax/pension-minimum/

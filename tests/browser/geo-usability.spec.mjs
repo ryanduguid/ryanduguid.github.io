@@ -105,8 +105,7 @@ test('cash-flow entry points reach the workbook and About reaches review evidenc
   };
 
   const zipPath = 'assets/examples/lumbridge/lumbridge-sample-pack.zip';
-  const readZipText = (targetName) => {
-    const buf = readFileSync(zipPath);
+  const readEntry = (targetName, buf = readFileSync(zipPath)) => {
     let eocd = buf.length - 22;
     while (eocd >= 0 && buf.readUInt32LE(eocd) !== 0x06054b50) eocd -= 1;
     if (eocd < 0) throw new Error(`Missing ZIP EOCD in ${zipPath}`);
@@ -126,12 +125,19 @@ test('cash-flow entry points reach the workbook and About reaches review evidenc
         const lExtraLen = buf.readUInt16LE(localOff + 28);
         const start = localOff + 30 + lNameLen + lExtraLen;
         const data = buf.subarray(start, start + compSize);
-        return (method === 0 ? data : inflateRawSync(data)).toString('utf8');
+        return method === 0 ? data : inflateRawSync(data);
       }
       off += 46 + nameLen + extraLen + commentLen;
     }
     throw new Error(`Missing ZIP entry ${targetName}`);
   };
+
+  const readZipText = name => readEntry(name).toString('utf8');
+  const workbook = readFileSync('assets/examples/lumbridge/lumbridge.xlsx');
+  expect(readEntry('lumbridge-services/lumbridge.xlsx').equals(workbook)).toBe(true);
+  expect(readEntry('xl/workbook.xml', workbook).toString('utf8')).not.toMatch(/absPath|:\\Users\\/i);
+  expect(readEntry('docProps/core.xml', workbook).toString('utf8')).not.toContain('lastModifiedBy');
+  expect(readZipText('lumbridge-services/README.txt')).toBe(readFileSync('assets/examples/lumbridge/README.txt', 'utf8').replaceAll('\r', ''));
 
   const dailyRows = readZipText('lumbridge-services/daily-cash.csv').trim().split(/\r?\n/).slice(1)
     .map((line) => line.split(','));

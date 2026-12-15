@@ -6,8 +6,8 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFile } from 'node:fs/promises';
 import { waitForCalculator } from './calculator-ready.mjs';
 
-// money and land-tax are business-calculators' helpers: a retry must fetch them afresh too.
-for (const module of ['business-calculators', 'field-errors', 'money', 'land-tax']) {
+// Retry the GST engine and its dependencies separately.
+for (const module of ['business-core', 'field-errors', 'money']) {
   test(`calculator load failure explains recovery and retry loads the module (${module})`, async ({ page }) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -36,7 +36,21 @@ for (const module of ['business-calculators', 'field-errors', 'money', 'land-tax
   });
 }
 
-test('a calculator page works without the question pages’ script', async ({ page }) => {
+test('land tax retries its own engine after a failed import', async ({ page }) => {
+  const engine = '**/assets/land-tax.mjs*';
+  await page.route(engine, route => route.abort());
+  await page.goto('/tools/business-calculators/land-tax/');
+  const form = page.locator('form[data-calculator="land-tax"]');
+  await expect(form.locator('output')).toContainText('Calculators could not load.');
+  await page.unroute(engine);
+  await form.getByRole('button', { name: 'Retry loading calculators' }).click();
+  await form.getByLabel('Australian Capital Territory', { exact: true }).check();
+  await form.getByLabel('Total taxable land value (whole dollars)').fill('600000');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output')).toContainText('Land tax for the year: $7,418.00.');
+});
+
+test('a calculator page works without unrelated engines or the question pages’ script', async ({ page }) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   const requested = [];
@@ -48,7 +62,7 @@ test('a calculator page works without the question pages’ script', async ({ pa
   await form.locator('input[name=amount]').fill('110');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(page.locator('#gst output')).toContainText('GST: $10.00');
-  expect(requested.filter(url => url.includes('accounting-questions.mjs'))).toEqual([]);
+  expect(requested.filter(url => /\/(accounting-questions|land-tax|business-calculators)\.mjs/.test(url))).toEqual([]);
   expect(errors).toEqual([]);
 });
 
@@ -106,13 +120,13 @@ test('question search finds abbreviations and words in the guidance', async ({ p
   }
   await page.getByLabel('Search questions').fill('STP');
   await expect(page.locator('details.question:visible')).toHaveCount(1);
-  expect(requests.some(url => url.endsWith('/assets/business-calculators.mjs'))).toBe(false);
+  expect(requests.some(url => url.endsWith('/assets/business-core.mjs'))).toBe(false);
 });
 
 test('a cached older script still leaves Clear filters usable', async ({ page }) => {
   // Cloudflare can serve the previous module with new HTML; that module only
   // enabled the controls, so the markup must not disable the button itself.
-  await page.route('**/assets/accounting-pages.mjs', (route) => route.fulfill({
+  await page.route('**/assets/accounting-pages.mjs*', (route) => route.fulfill({
     contentType: 'text/javascript',
     body: "document.querySelector('.question-controls fieldset').disabled = false;",
   }));
@@ -412,7 +426,7 @@ test('printed business calculator working keeps the boundary and a blank sign-of
 
 // The modules load after the page's load event; a slow load must still hold the wait below.
 test('a calculator whose modules arrive late works offline once its form is ready', async ({ page, context }) => {
-  await page.route('**/assets/business-calculators.mjs', async (route) => {
+  await page.route('**/assets/business-core.mjs', async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 1000));
     await route.continue();
   });

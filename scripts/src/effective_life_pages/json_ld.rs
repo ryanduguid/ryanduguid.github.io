@@ -53,5 +53,7 @@ pub fn page(
             }
         ]
     });
-    serde_json::to_string_pretty(&graph).expect("JSON values always serialise")
+    crate::html::script_json(
+        &serde_json::to_string_pretty(&graph).expect("JSON values always serialise"),
+    )
 }

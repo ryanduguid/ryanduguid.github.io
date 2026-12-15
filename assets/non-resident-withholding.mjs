@@ -98,7 +98,7 @@ export function decText(a) {
 /** The command's `_money`: a decimal string, finite, from 0 to 1e12, at most 2 decimal places. @param {unknown} value */
 function money(value) {
   const v = /** @type {Dec | null} */ (value);
-  if (!v || typeof v !== 'object' || v.finite === false || v.c < 0n || cmp(v, { c: 1n, e: 12 }) > 0 || v.e < -2) {
+  if (!v || typeof v !== 'object' || typeof v.c !== 'bigint' || !Number.isInteger(v.e) || v.finite === false || v.c < 0n || cmp(v, { c: 1n, e: 12 }) > 0 || v.e < -2) {
     refuse('input.amount_invalid', 'Amounts must be finite non-negative Decimals, at most 2dp and 1e12.');
   }
   return v;
@@ -107,11 +107,11 @@ function money(value) {
 /** Each input as the command reads it: unknown keys first (in byte order), then each input in order, a decimal string parsed. @param {Record<string, unknown>} call */
 function readInputs(call) {
   const unknown = Object.keys(call).sort((a, b) => Number(a > b) - Number(a < b)).find((key) => !BASE.includes(key) && !OPTIONAL.includes(key));
-  if (unknown) refuse('input.field_unknown', `${unknown} is not an input of non-resident-withholding`);
+  if (unknown !== undefined) refuse('input.field_unknown', `${unknown} is not an input of non-resident-withholding`);
   /** @type {Record<string, unknown>} */
   const read = {};
   for (const key of [...BASE, ...OPTIONAL]) {
-    if (!(key in call)) {
+    if (!Object.hasOwn(call, key)) {
       if (BASE.includes(key)) refuse('input.missing_field', `${key} is required`);
       continue;
     }
@@ -137,12 +137,12 @@ function checkCall(v) {
   if (OTHER_TYPES.includes(type)) {
     refuse('non_resident_withholding.payment_type_out_of_scope', 'This page covers dividend, interest and royalty payments under Subdivision 12-F only.');
   }
-  const wanted = WANTED[/** @type {keyof typeof WANTED} */ (type)]; // eslint-disable-line security/detect-object-injection -- type is one of the 3 payment types checked before this line
-  if (!wanted) {
+  if (!Object.hasOwn(WANTED, type)) {
     const hint = type === 'capital_gains' ? ' Use foreign-resident-withholding for foreign resident capital gains withholding (TAA Sch 1 s 14-200).' : '';
     refuse('non_resident_withholding.payment_type_invalid',
       `payment_type must be dividend, interest, royalty, mit_fund_payment, gaming_junket, entertainment_or_sports or construction.${hint}`);
   }
+  const wanted = WANTED[/** @type {keyof typeof WANTED} */ (type)]; // eslint-disable-line security/detect-object-injection -- type is one of the 3 payment types checked before this line
   const payment = money(v.payment);
   OPTIONAL.forEach((key, i) => {
     if (wanted.includes(i) && !(key in v)) refuse('input.missing_field', `${key} is required for this payment_type.`);

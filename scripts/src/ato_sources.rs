@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 //! scripts/check_ato_sources.mjs: check every ATO page the portfolio cites, the pages
 //! outside the ATO in [`WATCHED`], and every source behind a fact-bearing accounting
 //! answer, at most [`MAX_URLS`] a run and in turns beyond that ([`select_sources`]).
@@ -989,10 +991,20 @@ pub fn follow_redirects(url: &str, get: &mut Get<'_>) -> Result<(String, bool), 
             return Ok((target, permanent && hops > 0));
         };
         permanent &= status == 301 || status == 308;
-        target = Url::parse(&target)
+        let next = Url::parse(&target)
             .and_then(|base| base.join(&location))
-            .map_err(|_| "Invalid URL".to_owned())?
-            .into();
+            .map_err(|_| "Invalid URL".to_owned())?;
+        if next.scheme() != "https"
+            || !next.username().is_empty()
+            || next.password().is_some()
+            || next.port().is_some()
+            || !next
+                .host_str()
+                .is_some_and(|h| FACT_SOURCE_HOSTS.contains(&h))
+        {
+            return Err("redirect left the approved HTTPS source hosts".into());
+        }
+        target = next.into();
     }
     Err("more than 10 redirects".into())
 }
@@ -1075,6 +1087,9 @@ fn read_batch_index(out: &Path, outcome: &str) -> Result<HashMap<String, Page>, 
             "nodriver batch wrote no index ({outcome}); see its output above"
         ));
     }
+    if out.is_symlink() || index.is_symlink() {
+        return Err("refusing a linked batch index".into());
+    }
     let Value::Array(entries) = parse(&node::read(&index)?)? else {
         return Err("index.json is not a list".into());
     };
@@ -1088,6 +1103,12 @@ fn read_batch_index(out: &Path, outcome: &str) -> Result<HashMap<String, Page>, 
                 .get("file")
                 .and_then(Value::as_str)
                 .ok_or("The \"path\" argument must be of type string")?;
+            if matches!(file, "" | "." | "..")
+                || file.contains(['/', '\\', ':'])
+                || out.join(file).is_symlink()
+            {
+                return Err("expected a local batch file name".into());
+            }
             Page {
                 status: entry.get("status").and_then(Value::as_f64),
                 final_url: entry
@@ -1131,7 +1152,7 @@ fn fetch_pdf(url: &str) -> Result<Page, String> {
     let body = response
         .body_mut()
         .with_config()
-        .limit(u64::MAX)
+        .limit(crate::fetch::MAX_BODY_BYTES)
         .read_to_vec()
         .map_err(|e| failure_text(&e))?; // LCOV_EXCL_LINE: needs the network: a PDF body that fails mid-read
     Ok(Page {
@@ -1322,7 +1343,24 @@ static UNIX_PATH: LazyLock<fancy_regex::Regex> = LazyLock::new(|| {
 fn public_text(text: &str) -> String {
     let text = FILE_URL.replace_all(text, "(local path)");
     let text = WINDOWS_PATH.replace_all(&text, "(local path)");
-    UNIX_PATH.replace_all(&text, "(local path)").into_owned()
+    UNIX_PATH
+        .replace_all(&text, "(local path)")
+        .replace(['\r', '\n'], " ")
+        .replace('`', "&#96;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('[', "&#91;")
+        .replace(']', "&#93;")
+        .replace('@', "&#64;")
+}
+
+fn issue_url(url: &str) -> String {
+    url.replace('`', "%60")
+        .replace('<', "%3C")
+        .replace('>', "%3E")
+        .replace('\n', "%0A")
+        .replace('\r', "%0D")
+        .replace(' ', "%20")
 }
 
 const MOVES_HELP: &str = "Replace each cited URL with its target in every file listed, including `scripts/src/check_links_data.rs` (keep CI_MANUAL_URLS sorted and its length current) and `scripts/src/site_contracts/data.rs`.";
@@ -1341,8 +1379,8 @@ fn move_line(entry: &Move) -> String {
     };
     format!(
         "- `{}` → `{}`{note}. Cited in: {}",
-        entry.url,
-        entry.target,
+        issue_url(&entry.url),
+        issue_url(&entry.target),
         cited(&entry.files)
     )
 }
@@ -1361,7 +1399,7 @@ fn review_lines(entry: &Entry, fold: bool, diffs: bool) -> Vec<String> {
         entry.failure.clone()
     };
     let mut lines = vec![
-        format!("### {}", entry.url),
+        format!("### {}", issue_url(&entry.url)),
         String::new(),
         format!("{} Cited in: {}", sentence(&failure), cited(&entry.files)),
         String::new(),
@@ -1500,7 +1538,7 @@ pub fn render_issue(findings: &Findings, diffs: bool) -> String {
     let listed = |entry: &Entry| {
         let mut out = vec![format!(
             "- {}: {}. Cited in: {}",
-            entry.url,
+            issue_url(&entry.url),
             public_text(&entry.failure),
             cited(&entry.files)
         )];
@@ -1518,11 +1556,14 @@ pub fn render_issue(findings: &Findings, diffs: bool) -> String {
     }
     if !recheck.is_empty() {
         section(&mut lines, "Answers and rate rows to recheck");
-        lines.extend(
-            recheck
-                .iter()
-                .map(|e| format!("- {}: {}. Cited in: {}", e.url, e.failure, cited(&e.files))),
-        );
+        lines.extend(recheck.iter().map(|e| {
+            format!(
+                "- {}: {}. Cited in: {}",
+                issue_url(&e.url),
+                public_text(&e.failure),
+                cited(&e.files)
+            )
+        }));
         lines.push(String::new());
     }
     if !unread.is_empty() {
@@ -1541,7 +1582,7 @@ pub fn render_issue(findings: &Findings, diffs: bool) -> String {
         lines.extend(findings.quiet.iter().map(|q| {
             format!(
                 "- {}: {}. Cited in: {}",
-                q.url,
+                issue_url(&q.url),
                 q.change.reason,
                 cited(&q.files)
             )
@@ -1960,6 +2001,47 @@ pub fn run(args: &[String]) -> Result<u8, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn public_redirects_and_rechecks_stay_on_one_line() {
+        assert_eq!(issue_url("url\x60 <a>\r\n"), "url%60%20%3Ca%3E%0D%0A");
+        assert_eq!(
+            public_text("Text\n@name [one] <tag>\x60"),
+            "Text &#64;name &#91;one&#93; &lt;tag&gt;&#96;"
+        );
+    }
+
+    #[test]
+    fn batch_file_names_cannot_escape_the_output_directory() {
+        let dir = tempfile::tempdir().unwrap();
+        let index = dir.path().join("index.json");
+        for name in [
+            "",
+            ".",
+            "..",
+            "../file",
+            r"C:\file",
+            "file:stream",
+            r"dir\file",
+        ] {
+            let rows = serde_json::json!([{"url": "test", "file": name}]);
+            std::fs::write(&index, rows.to_string()).unwrap();
+            assert!(
+                matches!(read_batch_index(dir.path(), ""), Err(e) if e.contains("local batch file"))
+            );
+        }
+        #[cfg(unix)]
+        {
+            let path = dir.path().join("linked");
+            std::os::unix::fs::symlink(&index, &path).unwrap();
+            assert!(matches!(read_batch_index(&path, ""), Err(e) if e.contains("no index")));
+            let linked_dir = dir.path().join("linked-dir");
+            std::os::unix::fs::symlink(dir.path(), &linked_dir).unwrap();
+            assert!(
+                matches!(read_batch_index(&linked_dir, ""), Err(e) if e.contains("linked batch index"))
+            );
+        }
+    }
 
     #[test]
     fn baseline_timestamp_skips_missing_files_and_reports_unwritable_paths() {

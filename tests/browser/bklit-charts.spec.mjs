@@ -179,6 +179,13 @@ test('time-series calculators preview defaults, mark stale on edit, and refresh 
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(fig.locator('.bklit-chart-stale')).toBeHidden();
   await expect(form.locator('output')).toContainText('95,000');
+  await fig.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(fig.locator('details li').first()).toContainText('Age');
+  await form.locator('[name="salary"]').fill('-1');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(fig.locator('[role="img"]')).toHaveCount(0);
+  await expect(fig.locator('[role="status"]')).toBeVisible();
   await checkClean();
 });
 
@@ -211,7 +218,7 @@ test('rate charts plot the figures their own table prints, on an axis that fits 
 
     // The row marked in force today is plotted last, at its own period.
     const current = table.rows.find((row) => row.current);
-    if (current && /^\d{4}-\d{2}$/.test(current.label)) expect(label, route).toMatch(new RegExp(`to ${current.label}$`));
+    if (current && /^\d{4}-\d{2}$/.test(current.label)) expect(label, route).toMatch(new RegExp(`Last ${current.label} `));
 
     if (await figure.getAttribute('data-rate-mode') === 'brackets') {
       // An x label is a threshold the table prints, never a figure worked out for the chart.
@@ -366,7 +373,7 @@ test('resilience: reduced motion, forced colors, 320px width and print keep the 
   await context.close();
 });
 
-test('with JavaScript off a rate page keeps its table and one sentence, and a calculator keeps an empty figure', async ({ browser }) => {
+test('with JavaScript off a rate page keeps its table and one sentence, and a calculator explains how to get its chart', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto('/rates/general-interest-charge/');
@@ -379,5 +386,6 @@ test('with JavaScript off a rate page keeps its table and one sentence, and a ca
   const calcFig = page.locator('[data-bklit-chart="calculator"]');
   await expect(calcFig.locator('svg')).toHaveCount(0);
   await expect(calcFig.locator('figcaption')).toBeVisible();
+  await expect(calcFig.locator('[data-chart-ssr]')).toBeVisible();
   await context.close();
 });

@@ -10,7 +10,7 @@ Source: https://duguid.com.au/rates/general-interest-charge/
 
 11.93% a year for January to March 2027 (0.03268493% a day). For October to December 2026 the rate is 11.51% a year (0.03153425% a day).
 
-The rate changes each quarter. Section 8AAD of the Taxation Administration Act 1953 sets it at the Reserve Bank’s monthly average yield of 90-day Bank Accepted Bills for a month before the quarter, plus 7 percentage points, and the rate for a day is that annual rate divided by the days in the calendar year.
+The rate changes each quarter. Section 8AAD of the <em>Taxation Administration Act 1953</em> sets it at the Reserve Bank’s monthly average yield of 90-day Bank Accepted Bills for a month before the quarter, plus 7 percentage points, and the rate for a day is that annual rate divided by the days in the calendar year.
 
 Published 15 November 2026. Last reviewed 12 December 2026. Source checked 12 December 2026.
 
@@ -18,7 +18,7 @@ Sources & method
 
 Read on 12 December 2026 from the ATO’s General interest charge (GIC) rates page (last updated 7 December 2026), which lists every quarter from July 1999. The method is in sections 8AAC and 8AAD of the Taxation Administration Act 1953 (Compilation No. 227, 1 October 2026).
 
-Interactive chart loads from the published table below.
+The interactive chart needs JavaScript. The published table below gives all values.
 
 Quarterly ATO general interest charge annual rate since July 1999, plotted from the table below.
 

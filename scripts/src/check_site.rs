@@ -66,6 +66,7 @@ pub const CHECKS: &[Check] = &[
     Check::Tests(&["feed", "merge_driver"]),
     Check::Tool(&["build_agent_skills_manifest", "--check"]),
     Check::Tool(&["check_links"]),
+    Check::External(&["node", "--test", "scripts/calculator-state.test.mjs"]),
     Check::External(&["node", "--test", "scripts/levy.test.mjs"]),
     Check::External(&["node", "--test", "scripts/business-calculators.test.mjs"]),
     Check::External(&["node", "--test", "scripts/first-home-grant.test.mjs"]),

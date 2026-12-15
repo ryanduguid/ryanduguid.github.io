@@ -103,7 +103,9 @@ const latestMove = (day) => weekendWednesday(day) ?? day;
 /** One ASIC fee for 2026-27, and for a late fee the tier its dates fall in. A boundary on a weekend may
  * move to the next business day, which this page does not decide: each case that move could change is
  * refused. @param {AsicFeeInput} input @returns {AsicFeeResult} */
-export function asicFee({ fee, due, received }) {
+export function asicFee(input) {
+  if (!input) throw new Error('Choose a fee.');
+  const { fee, due, received } = input;
   const entry = Object.hasOwn(ASIC_FEES, fee) ? ASIC_FEES[fee] : null;
   if (!entry) throw new Error('Choose a fee.');
   if (entry.amount !== null) return { fee, code: entry.code, amount: entry.amount, tier: null, firstMonthEnds: null };

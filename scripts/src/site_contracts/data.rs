@@ -692,12 +692,12 @@ pub const TASK_ROUTE_ENTRIES: [(&str, &str); 5] = [
     ),
 ];
 /// The homepage router, one row per reader: its heading and the destinations
-/// it lists, in order. The first row lists the calculator hubs, TASK_ROUTE_ENTRIES
-/// after the cash case. The full register opens from the hero.
+/// it lists, in order. The first row opens search before the calculator hubs.
 pub const HOMEPAGE_ROUTES: [(&str, &[&str]); 3] = [
     (
         "Check a pack or calculate",
         &[
+            "/tools/#tool-search",
             "/tools/business-calculators/",
             "/tools/individual-tax/",
             "/tools/depreciation-rates/",

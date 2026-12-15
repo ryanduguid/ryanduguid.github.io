@@ -1,10 +1,10 @@
 <section class="business-calculator" id="fuel-tax-credits">
-<form method="dialog" class="calculator-split" data-calculator="fuel-tax-credits">
-<fieldset disabled><legend>Fuel tax credit inputs for one income year</legend><div class="form-grid"><label class="field" for="fuel-tax-credits-return-date">Activity statement date (optional)<input id="fuel-tax-credits-return-date" name="return-date" type="date" min="2022-07-01" max="2099-12-31" /></label><div class="field"><label for="fuel-tax-credits-year">Income year the fuel was acquired in</label><select name="year" id="fuel-tax-credits-year"><option value="2026-27" selected>2026-27</option><option value="2025-26">2025-26</option><option value="2024-25">2024-25</option><option value="2023-24">2023-24</option><option value="2022-23">2022-23</option></select></div>
+<form method="dialog" class="calculator-split" data-calculator="fuel-tax-credits" autocomplete="off">
+<fieldset disabled aria-describedby="fuel-tax-credits-input-help-2"><legend>Fuel tax credit inputs for one income year</legend><div class="form-grid"><label class="field" for="fuel-tax-credits-return-date">Activity statement date (optional)<input id="fuel-tax-credits-return-date" name="return-date" type="date" min="2022-07-01" max="2099-12-31" aria-describedby="fuel-tax-credits-input-help-1" /></label><div class="field"><label for="fuel-tax-credits-year">Income year the fuel was acquired in</label><select name="year" id="fuel-tax-credits-year"><option value="2026-27" selected>2026-27</option><option value="2025-26">2025-26</option><option value="2024-25">2024-25</option><option value="2023-24">2023-24</option><option value="2022-23">2022-23</option></select></div>
 </div>
-<p class="field-note">With an activity statement date, the page flags any line acquired more than 4 years before it (subsection 47-5(2)).</p>
+<p class="field-note" id="fuel-tax-credits-input-help-1">With an activity statement date, the page flags any line acquired more than 4 years before it (subsection 47-5(2)).</p>
 <h2>Fuel lines</h2>
-<p class="field-note">Each line is one fuel acquired on one day for one use. Enter its litres or, for a small claimant, its cost and the average pump price.</p>
+<p class="field-note" id="fuel-tax-credits-input-help-2">Each line is one fuel acquired on one day for one use. Enter its litres or, for a small claimant, its cost and the average pump price.</p>
 <div class="form-grid">
 <fieldset class="field"><legend>Line 1</legend>
 <label for="fuel-tax-credits-fuel-1">Fuel<select name="fuel-1" id="fuel-tax-credits-fuel-1"><option value="diesel" selected>Diesel</option><option value="petrol">Petrol</option><option value="b5">B5</option><option value="b20">B20</option><option value="e10">E10</option><option value="e85">E85</option><option value="lpg">LPG</option><option value="lng_cng">LNG or CNG (kilograms)</option><option value="b100">B100</option></select></label>

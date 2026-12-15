@@ -32,10 +32,10 @@ Python model. A new export can have different package metadata or cache bytes.
 
 CHECKED WORKBOOK
 
-SHA-256: b150de6281fccb6dcb1d221c034b047eb610ad4064972c5d9ac9fca8916b8463
+SHA-256: e68682c349d2a28d4664da57639a86149056dd9cc12f7278afe2b794cef47a4f
 
-The distributed workbook reuses the exact native-verified file from the original
-example. Its model and all 6 inputs match the captured source commit after
+The worksheets and formulas match the original verified workbook.
+Local path and editor metadata were removed. The model and all 6 inputs match the captured source commit after
 normalising line endings. A fresh formula check on 11 September 2026 passed all
 21 monthly lines. The full offline repository suite also passed.
 

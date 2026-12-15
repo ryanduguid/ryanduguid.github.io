@@ -2,7 +2,7 @@
 
 Source: https://duguid.com.au/tools/business-calculators/fbt-return/
 
-> Lay out an FBT return for the year ending 31 March 2026 or 2027: gross-up, item 23, reportable fringe benefits, rebatable and capped employers, and FBT instalments.
+> Prepare an FBT return for 31 March 2026 or 2027. Check gross-up, item 23, reportable benefits, rebatable and capped employers and FBT instalments.
 
 # FBT return calculator
 
@@ -168,9 +168,9 @@ In the 2026 FBT year, benefits with taxable values of $10,000.00 and $1,000.00 t
 
 ## Boundary cases
 
-Last verified 2026-11-27 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: FBT return calculator
 
@@ -183,9 +183,17 @@ Instalments above the year’s FBT: a credit at item 22 | FBT year ended 31 Marc
 
 One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- FBT car calculator
+- Meal entertainment calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
+- Meal entertainment calculator: https://duguid.com.au/tools/business-calculators/fbt-meal-entertainment/

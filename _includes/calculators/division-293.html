@@ -1,6 +1,6 @@
 <section class="business-calculator" id="division-293">
-<form method="dialog" class="calculator-split" data-calculator="division-293">
-<fieldset disabled><legend>Division 293 tax inputs for one income year</legend><div class="form-grid"><fieldset><legend>Income year</legend>
+<form method="dialog" class="calculator-split" data-calculator="division-293" autocomplete="off">
+<fieldset disabled aria-describedby="division-293-input-help"><legend>Division 293 tax inputs for one income year</legend><div class="form-grid"><fieldset><legend>Income year</legend>
 <label><input type="radio" name="year" value="2026-27" checked /> 2026-27</label>
 <label><input type="radio" name="year" value="2025-26" /> 2025-26</label>
 <label><input type="radio" name="year" value="2024-25" /> 2024-25</label>
@@ -25,7 +25,7 @@
 <label><input type="radio" name="balance-under" value="yes" /> Under $500,000, so unused cap carries forward</label>
 </fieldset>
 </div>
-<p class="field-note">Enter 0 for any part you do not have. Your tax return gives the income parts and your super fund’s statements the contributions; your ATO online account shows unused cap and your total super balance. Leave out contributions made under the super guarantee amnesty.</p>
+<p class="field-note" id="division-293-input-help">Enter 0 for any part you do not have. Your tax return gives the income parts and your super fund’s statements the contributions; your ATO online account shows unused cap and your total super balance. Leave out contributions made under the super guarantee amnesty.</p>
 <button type="submit" class="button">Calculate</button></fieldset>
 {% include calculator-example.html inputs="2026-27, accumulation interests only, taxable income $240,000.00, reportable fringe benefits $0.00, total net investment loss $0.00, family trust distribution tax income $0.00, assessable FHSS released amount $0.00, zero-rate super lump sum $0.00, concessional contributions $15,000.00, unused cap carried forward $0.00" rows="Division 293 income: income for surcharge purposes less reportable super contributions|$240,000.00;Concessional contributions|$15,000.00;Concessional contributions cap for 2026-27|$32,500.00;Excess concessional contributions|$0.00;Low tax contributions: the contributions less the excess|$15,000.00;Division 293 income plus low tax contributions|$255,000.00;Amount over the $250,000 threshold|$5,000.00;Taxable contributions: the lesser of the low tax contributions and that amount|$5,000.00;Division 293 tax at 15%|$750.00" principal="8" note="The ATO assesses it on a separate notice, payable 21 days after it is given (section 293-65)" %}
 {% capture sources %}

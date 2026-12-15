@@ -6,7 +6,7 @@
 // never touches the file system, the clock (beyond logging) or the network.
 
 import { createServer } from 'node:http';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { MAX_WAGES_CENTS } from '../../../assets/levy.mjs';
 import { calculate, REFUSAL_CLASSES, Refusal } from './calculate.mjs';
 import { centsToString } from './money.mjs';
@@ -32,14 +32,23 @@ export const DEFAULTS = Object.freeze({
   trustedProxyDepth: 0,
   codeRevision: null,
   publicBaseUrl: null,
-  rateLimitScope: 'per client IP, per process, fixed minute window',
+  rateLimitScope: 'per IPv4 address or IPv6 /64, per process, fixed minute window',
   log: (line) => process.stderr.write(`${line}\n`),
 });
 
 const JSON_TYPE = 'application/json; charset=utf-8';
 
-function send(response, status, body, headers = {}) {
-  const bytes = Buffer.from(typeof body === 'string' ? body : `${JSON.stringify(body)}\n`, 'utf8');
+function send(response, status, body, headers = {}, request) {
+  const bytes = Buffer.isBuffer(body) ? body : Buffer.from(typeof body === 'string' ? body : `${JSON.stringify(body)}\n`, 'utf8');
+  if (request) {
+    const tag = `"${createHash('sha256').update(bytes).digest('hex')}"`;
+    headers = { ...headers, ETag: tag, Vary: 'Origin', 'Cache-Control': 'private, no-cache' };
+    if (request.headers['if-none-match'] === tag) {
+      response.writeHead(304, headers);
+      response.end();
+      return 304;
+    }
+  }
   response.writeHead(status, {
     'Content-Type': JSON_TYPE,
     'Content-Length': bytes.length,
@@ -63,7 +72,7 @@ function send(response, status, body, headers = {}) {
 // one window was open it freed nothing and rescanned everything on every
 // insert past its size threshold: a caller producing many distinct keys made
 // each of its own later requests O(n).
-export function createThrottle(limitPerMinute, now = Date.now) {
+export function createThrottle(limitPerMinute, now = Date.now, maxClients = 65536) {
   let windows = new Map();
   let openWindow = null;
   return {
@@ -74,21 +83,37 @@ export function createThrottle(limitPerMinute, now = Date.now) {
         windows = new Map();
         openWindow = windowStart;
       }
-      const entry = windows.get(key);
-      if (!entry) {
-        windows.set(key, { count: 1 });
-        return { allowed: true };
-      }
-      entry.count += 1;
-      if (entry.count > limitPerMinute) {
+      const count = windows.get(key) ?? 0;
+      if (count >= limitPerMinute || (count === 0 && windows.size >= maxClients)) {
         return { allowed: false, retryAfterSeconds: Math.max(1, Math.ceil((windowStart + 60000 - current) / 1000)) };
       }
+      windows.set(key, count + 1);
       return { allowed: true };
     },
     get size() {
       return windows.size;
     },
   };
+}
+
+// Canonicalise equivalent IPv6 spellings and count temporary addresses in the
+// same /64 together. Keep distinct IPv4 clients on dual-stack Node sockets.
+export function throttleKey(address) {
+  if (!address.includes(':')) return address;
+  if (!/^[a-f\d:.]+$/i.test(address)) return 'unknown';
+  let host;
+  try { host = new URL('https://[' + address + ']').hostname.slice(1, -1); }
+  catch { return 'unknown'; }
+  if (/^::ffff:[\da-f]+:[\da-f]+$/.test(host)) {
+    return host.split(':').slice(-2).flatMap((word) => {
+      const value = Number.parseInt(word, 16);
+      return [value >> 8, value & 255];
+    }).join('.');
+  }
+  const [start, end] = host.split('::');
+  const left = start ? start.split(':') : [];
+  const right = end ? end.split(':') : [];
+  return [...left, ...Array(8 - left.length - right.length).fill('0'), ...right].slice(0, 4).join(':') + '::/64';
 }
 
 // X-Forwarded-For grows left to right: a client may send its own, and each
@@ -103,13 +128,13 @@ export function clientKey(request, { trustProxy = false, trustedProxyDepth = 0 }
     if (typeof forwarded === 'string' && forwarded.trim()) {
       const chain = forwarded.split(',').map((part) => part.trim()).filter(Boolean);
       const index = chain.length - 1 - trustedProxyDepth;
-      if (index >= 0) return chain[index];
+      if (index >= 0) return throttleKey(chain[index]);
       // The chain is shorter than the configured depth, so the entry that
       // should be there is missing. Fall through to the socket address rather
       // than trust the leftmost value.
     }
   }
-  return request.socket.remoteAddress ?? 'unknown';
+  return throttleKey(request.socket.remoteAddress ?? 'unknown');
 }
 
 // Stop reading once the ceiling is passed, but leave the socket alone: the
@@ -137,11 +162,29 @@ function readBody(request, maxBytes) {
   });
 }
 
+// JSON.parse has already verified the grammar. Inspect key tokens before
+// accepting its last-value-wins result, including escaped spellings of keys.
+function duplicateKeys(text) {
+  const objects = [];
+  for (const [token, key] of text.matchAll(/[{}]|"(?:[^"\\]|\\.)*"\s*(:)?/g)) {
+    if (token === '{') objects.push(new Set());
+    else if (token === '}') objects.pop();
+    else if (key) {
+      const name = JSON.parse(token.slice(0, -1));
+      const seen = objects.at(-1);
+      if (seen.has(name)) return true;
+      seen.add(name);
+    }
+  }
+  return false;
+}
+
 // Resolve a request target to the path the routing uses: dot segments
 // resolved by `URL`, then each segment percent-decoded. Both the router and
 // the log read this, so the record cannot describe a different route from the
 // one that ran.
 export function resolvePath(requestUrl) {
+  if (requestUrl !== undefined && !/^\/(?![\\/])/.test(requestUrl)) return null;
   const url = new URL(requestUrl ?? '/', 'http://localhost');
   const segments = url.pathname.split('/').slice(1).map((segment) => {
     try { return decodeURIComponent(segment); } catch { return segment; }
@@ -243,7 +286,7 @@ export function createApp(options = {}) {
     let status;
     try {
       const target = resolvePath(request.url);
-      logPath = target.pathname;
+      if (target) logPath = target.pathname;
       status = await route(request, response, cors, requestId, target);
     } catch {
       // Neither echo nor log the error: its text can carry caller input. The
@@ -259,31 +302,27 @@ export function createApp(options = {}) {
     if (path === '/healthz' || path === '/livez') {
       return send(response, 200, { status: 'ok', service: 'coal-lsl-levy', version: config.version }, headers);
     }
-    if (path === '/openapi.json') return send(response, 200, openapiText, headers);
-    if (path === '/v1/modules') return send(response, 200, modules, headers);
+    if (path === '/openapi.json') return send(response, 200, openapiText, headers, request);
+    if (path === '/v1/modules') return send(response, 200, modules, headers, request);
     if (path === '/v1/calculators') {
       const module = new URL(request.url, 'http://localhost').searchParams.get('module');
-      return send(response, 200, module === null || module === config.moduleUrn ? listingText : [], headers);
+      return send(response, 200, module === null || module === config.moduleUrn ? listingText : [], headers, request);
     }
     if (segments[0] === 'v1' && segments[1] === 'rates' && segments.length === 3) {
       if (!periodUrns.has(segments[2])) {
         return send(response, 404, { error: 'not_found', message: 'Unsupported period URN.', accepted: { periods: [...periodUrns] } }, headers);
       }
-      return send(response, 200, rateListing(config, register, segments[2]), headers);
+      return send(response, 200, rateListing(config, register, segments[2]), headers, request);
     }
     if (segments[0] === 'v1' && segments[1] === 'rates' && segments.length === 4) {
       if (!periodUrns.has(segments[2])) {
         return send(response, 404, { error: 'not_found', message: 'Unsupported period URN.', accepted: { periods: [...periodUrns] } }, headers);
       }
       if (segments[3] === 'levy-rate') {
-        response.writeHead(200, { ...headers, 'Content-Type': JSON_TYPE, 'Content-Length': register.rateBytes.length, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
-        response.end(register.rateBytes);
-        return 200;
+        return send(response, 200, register.rateBytes, headers, request);
       }
       if (segments[3] === 'eligible-wages-method') {
-        response.writeHead(200, { ...headers, 'Content-Type': JSON_TYPE, 'Content-Length': register.methodBytes.length, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
-        response.end(register.methodBytes);
-        return 200;
+        return send(response, 200, register.methodBytes, headers, request);
       }
       return send(response, 404, { error: 'not_found', message: 'Unknown rate id.', accepted: { rate_ids: ['levy-rate', 'eligible-wages-method'] } }, headers);
     }
@@ -308,9 +347,11 @@ export function createApp(options = {}) {
         accepted: { period_urn_pattern: `${config.periodUrnPrefix}YYYY-MM`, first: [...periodUrns][0], last: [...periodUrns][periodUrns.size - 1] },
       }, headers);
     }
-    const contentType = String(request.headers['content-type'] ?? '').split(';')[0].trim().toLowerCase();
-    if (contentType !== 'application/json') {
-      return send(response, 415, { error: 'unsupported_media_type', message: 'Send Content-Type: application/json.' }, headers);
+    const [contentType, ...parameters] = String(request.headers['content-type'] ?? '').toLowerCase().split(';');
+    const wrongEncoding = parameters.some((part) => /^\s*charset\b/.test(part)
+      && !/^\s*charset\s*=\s*(?:"utf-8"|utf-8)\s*$/.test(part));
+    if (contentType.trim() !== 'application/json' || wrongEncoding) {
+      return send(response, 415, { error: 'unsupported_media_type', message: 'Send UTF-8 application/json.' }, headers);
     }
     // The rest of the upload stays unread, so the connection cannot carry
     // another request: close it once the 413 is out.
@@ -324,11 +365,17 @@ export function createApp(options = {}) {
       if (issue.code === 'body_too_large') return bodyTooLarge();
       throw issue;
     }
+    let text;
     let body;
     try {
-      body = JSON.parse(bytes.toString('utf8'));
-    } catch {
+      text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+      body = JSON.parse(text);
+    } catch (issue) {
+      if (!(issue instanceof SyntaxError || issue instanceof TypeError)) throw issue;
       return send(response, 422, { error: 'validation_error', field: 'body', code: 'invalid_json', message: 'The body is not valid JSON.' }, headers);
+    }
+    if (duplicateKeys(text)) {
+      return send(response, 422, { error: 'validation_error', field: 'body', code: 'duplicate_key', message: 'Use each JSON key only once per object.' }, headers);
     }
     return answerCalculation(response, body, periodUrn, headers);
   }
@@ -364,6 +411,7 @@ export function createApp(options = {}) {
         { ...headers, 'Retry-After': String(throttled.retryAfterSeconds) });
     }
 
+    if (!target) return send(response, 400, { error: 'invalid_request_target' }, headers);
     if (request.method === 'OPTIONS') {
       response.writeHead(Object.keys(cors).length ? 204 : 404, headers);
       response.end();
@@ -372,7 +420,9 @@ export function createApp(options = {}) {
 
     if (request.method === 'GET' || request.method === 'HEAD') return routeRead(request, response, headers, target);
     if (request.method === 'POST') return routeCalculation(request, response, headers, target);
-    return send(response, 405, { error: 'method_not_allowed' }, { ...headers, Allow: 'GET, POST, OPTIONS' });
+    const invocation = target.segments.length === 4 && target.pathname.startsWith('/v1/calculators/');
+    const allow = invocation ? 'POST, OPTIONS' : 'GET, HEAD, OPTIONS';
+    return send(response, 405, { error: 'method_not_allowed' }, { ...headers, Allow: allow });
   }
 
   // handle answers every route fault itself, so this sees only a failure past

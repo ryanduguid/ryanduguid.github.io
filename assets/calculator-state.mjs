@@ -50,12 +50,12 @@ const GLOBAL_YEAR_SET = new Set(GLOBAL_INCOME_YEARS);
  * @param {string} calculator
  * @param {Map<string, string | boolean>} staged
  */
-export function validateCrossFieldConstraints(calculator, staged) {
+function validateCrossFieldConstraints(calculator, staged) {
   if (calculator === 'super-projection') {
     const age = Number(staged.get('age'));
     const retire = Number(staged.get('retire'));
     if (Number.isFinite(age) && Number.isFinite(retire) && retire <= age) {
-      throw new Error('Retirement age must be greater than current age.');
+      throw Object.assign(new Error('Retirement age must be greater than current age.'), { field: 'retire' });
     }
   }
   if (calculator === 'business-days') {
@@ -87,7 +87,7 @@ function buildEffectiveValues(schema, staged, existing) {
 
 /** @param {HTMLInputElement} el @param {string} name @returns {FieldSpec} */
 function extractInputSpec(el, name) {
-  const shareable = !el.hasAttribute('data-no-share') && !isSensitiveFieldName(name);
+  const shareable = !el.hasAttribute('data-no-share');
   if (el.type === 'checkbox') {
     return { name, kind: 'checkbox', defaultValue: el.defaultChecked, shareable };
   }
@@ -115,9 +115,9 @@ function extractInputSpec(el, name) {
       shareable,
     };
   }
-  const structured = el.inputMode === 'numeric' || el.inputMode === 'decimal'
-    || ALLOWED_PATTERN_VALIDATORS.has(el.pattern);
-  const kind = el.inputMode === 'numeric' || el.inputMode === 'decimal'
+  const numeric = el.inputMode === 'numeric' || el.inputMode === 'decimal' || el.hasAttribute('data-decimal');
+  const structured = numeric || ALLOWED_PATTERN_VALIDATORS.has(el.pattern);
+  const kind = numeric
     ? (el.pattern === '[0-9]{4}-[0-9]{2}' ? 'text' : 'number')
     : 'text';
   return {
@@ -126,22 +126,39 @@ function extractInputSpec(el, name) {
     pattern: el.pattern || undefined,
     maxLength: el.maxLength > 0 ? el.maxLength : 200,
     defaultValue: el.defaultValue,
-    shareable: structured && shareable,
+    shareable: structured && shareable && !isSensitiveFieldName(name),
   };
 }
 
 /** @param {Map<string, FieldSpec>} fields */
 function findPrimaryYearField(fields) {
+  let candidate = null;
   for (const [name, spec] of fields) {
     if ((spec.kind === 'radio' || spec.kind === 'select')
       && (name === 'year' || (name.endsWith('-year') && !name.includes('prior') && !name.includes('other')))) {
-      const opts = spec.options ?? [];
-      if (GLOBAL_INCOME_YEARS.every((y) => opts.includes(y))) {
-        return { yearField: name, supportedGlobalYears: [...GLOBAL_INCOME_YEARS] };
+      // Both extraction paths supply options, even for an empty select.
+      const opts = /** @type {string[]} */ (spec.options);
+      const supportedGlobalYears = GLOBAL_INCOME_YEARS.filter(year => opts.includes(year));
+      if (supportedGlobalYears.length) {
+        const match = { yearField: name, supportedGlobalYears };
+        // A year for an optional calculation must not displace the main income year.
+        if (name === 'year') return match;
+        if (!candidate || supportedGlobalYears.length > candidate.supportedGlobalYears.length) candidate = match;
       }
     }
   }
-  return { yearField: null, supportedGlobalYears: [] };
+  return candidate ?? { yearField: null, supportedGlobalYears: [] };
+}
+
+/** @param {HTMLSelectElement} el @param {string} name @returns {FieldSpec} */
+function extractSelectSpec(el, name) {
+  const options = [...el.options];
+  const defaultOpt = options.find(opt => opt.defaultSelected) ?? options[0];
+  return {
+    name, kind: 'select', options: options.map(opt => opt.value),
+    defaultValue: defaultOpt ? defaultOpt.value : '',
+    shareable: !el.hasAttribute('data-no-share'),
+  };
 }
 
 /**
@@ -168,16 +185,14 @@ export function extractFormSchema(form) {
       } else {
         fields.set(name, extractInputSpec(el, name));
       }
-    } else if (el instanceof HTMLSelectElement) {
-      const options = [...el.options].map((opt) => opt.value);
-      const defaultOpt = [...el.options].find((opt) => opt.defaultSelected) ?? el.options[0];
+    } else if (el instanceof HTMLTextAreaElement) {
       fields.set(name, {
-        name,
-        kind: 'select',
-        options,
-        defaultValue: defaultOpt ? defaultOpt.value : '',
-        shareable: !isSensitiveFieldName(name),
+        name, kind: 'rows', defaultValue: el.defaultValue,
+        maxLength: el.maxLength > 0 ? el.maxLength : MAX_JSON_BYTES,
+        shareable: el.hasAttribute('data-share') && !el.hasAttribute('data-no-share') && !isSensitiveFieldName(name),
       });
+    } else if (el instanceof HTMLSelectElement) {
+      fields.set(name, extractSelectSpec(el, name));
     }
   }
 
@@ -188,11 +203,20 @@ export function extractFormSchema(form) {
       name,
       kind: 'radio',
       options,
-      defaultValue: defaultRadio ? defaultRadio.value : '',
-      shareable: !isSensitiveFieldName(name),
+      defaultValue: defaultRadio.value,
+      shareable: !radios.some(r => r.hasAttribute('data-no-share')),
     });
   }
 
+  for (const [name, spec] of fields) {
+    const control = form.elements.namedItem(name);
+    if (control instanceof HTMLInputElement || control instanceof HTMLSelectElement || control instanceof HTMLTextAreaElement) {
+      spec.label = control.labels?.[0]?.firstChild?.textContent?.trim() || name;
+      // The form checks conditional requirements when their branch is active.
+      spec.required = control.required && !control.closest('[data-show-field], [data-solve]');
+    }
+    if (spec.kind === 'date' && /(?:^|[-_])(?:born|dob|birth|birthdate)(?:$|[-_])/i.test(name)) spec.shareable = false;
+  }
   return { calculator, fields, ...findPrimaryYearField(fields) };
 }
 
@@ -255,7 +279,7 @@ export function parseShareFragment(schema, hash, existingValues) {
   const params = new URLSearchParams(raw);
   for (const [key] of params.entries()) {
     if (FORBIDDEN_KEYS.has(key)) throw new Error('Share link contains a forbidden key.');
-    if (seen.has(key)) throw new Error(`Share link contains a duplicate parameter (${key}).`);
+    if (seen.has(key)) throw new Error('Share link contains a duplicate parameter.');
     seen.add(key);
   }
 
@@ -272,12 +296,12 @@ export function parseShareFragment(schema, hash, existingValues) {
   const staged = new Map();
   for (const [key, val] of params.entries()) {
     if (key === 'v' || key === 'calc') continue;
-    if (!key.startsWith('f.')) throw new Error(`Unknown share link parameter (${key}).`);
+    if (!key.startsWith('f.')) throw new Error('Unknown share link parameter.');
     const fieldName = key.slice(2);
     if (FORBIDDEN_KEYS.has(fieldName)) throw new Error('Share link contains a forbidden field.');
     const spec = schema.fields.get(fieldName);
     if (!spec || !spec.shareable) {
-      throw new Error(`Unsupported or excluded field in share link (${fieldName}).`);
+      throw new Error('Unsupported or excluded field in share link.');
     }
     staged.set(fieldName, validateFieldValue(spec, val));
   }
@@ -310,14 +334,13 @@ export function buildScenarioJson(schema, values) {
   }
 
   validateCrossFieldConstraints(schema.calculator, buildEffectiveValues(schema, validatedMap));
-  return {
-    json: JSON.stringify({
-      schemaVersion: SCENARIO_SCHEMA_VERSION,
-      calculator: schema.calculator,
-      inputs: Object.fromEntries(entries),
-    }, null, 2),
-    omittedCount,
-  };
+  const json = JSON.stringify({
+    schemaVersion: SCENARIO_SCHEMA_VERSION,
+    calculator: schema.calculator,
+    inputs: Object.fromEntries(entries),
+  }, null, 2);
+  assertRawJsonSafe(json);
+  return { json, omittedCount };
 }
 
 /**
@@ -345,7 +368,7 @@ export function parseScenarioJson(schema, text, existingValues) {
   const topKeys = Object.getOwnPropertyNames(parsed);
   for (const k of topKeys) {
     if (k !== 'schemaVersion' && k !== 'calculator' && k !== 'inputs') {
-      throw new Error(`Unexpected top-level key in scenario (${k}).`);
+      throw new Error('Unexpected top-level key in scenario.');
     }
   }
 
@@ -361,13 +384,11 @@ export function parseScenarioJson(schema, text, existingValues) {
 
   /** @type {Map<string, string | boolean>} */
   const staged = new Map();
-  for (const fieldName of Object.getOwnPropertyNames(parsed.inputs)) {
-    if (FORBIDDEN_KEYS.has(fieldName)) throw new Error('Scenario contains a forbidden field.');
-  }
+  // assertSafeJsonTree has already checked every decoded key, including inputs.
   for (const [fieldName, rawValue] of Object.entries(parsed.inputs)) {
     const spec = schema.fields.get(fieldName);
     if (!spec || !spec.shareable) {
-      throw new Error(`Unsupported or excluded field in scenario (${fieldName}).`);
+      throw new Error('Unsupported or excluded field in scenario.');
     }
     staged.set(fieldName, validateFieldValue(spec, rawValue));
   }
@@ -485,7 +506,8 @@ export function readFormValues(form, schema) {
       if (box instanceof HTMLInputElement) values.set(name, box.checked);
     } else {
       const el = form.elements.namedItem(name);
-      if (el instanceof HTMLInputElement || el instanceof HTMLSelectElement) values.set(name, el.value);
+      if (el instanceof HTMLTextAreaElement && el.closest(':disabled, [hidden]')) continue;
+      if (el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement) values.set(name, el.value);
     }
   }
   return values;
@@ -518,7 +540,7 @@ export function applyFormValues(form, schema, staged) {
       }
     } else {
       const el = form.elements.namedItem(name);
-      if (el instanceof HTMLInputElement || el instanceof HTMLSelectElement) {
+      if (el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement) {
         el.value = String(val);
         targetEl = el;
       }

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 //! scripts/stamp-source-freshness.mjs: stamp every tool card with the last commit date
 //! of the source it links to, so the register shows real maintenance instead of a
 //! hand-typed date. The dates are baked into the HTML, which keeps the site's
@@ -768,7 +770,7 @@ pub fn stamp_tool_metadata(
         }
         stamped.push_str(&format!(
             "<script type=\"application/ld+json\">\n{}\n</script>",
-            node::stringify(&schema)
+            crate::html::script_json(&node::stringify(&schema))
         ));
     }
     stamped.push_str(&html[last..]);

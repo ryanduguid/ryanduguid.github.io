@@ -1,6 +1,6 @@
 <section class="business-calculator" id="fbt-housing">
-<form method="dialog" class="calculator-split" data-calculator="fbt-housing" data-fbt-rate="47" data-year-ended="2027" data-year-days="365">
-<fieldset disabled><legend>Inputs for one housing fringe benefit, 2026-27 FBT year</legend><div class="form-grid"><fieldset class="field"><legend>Valuation rule (Division 6, s 26 and s 58ZC)</legend>
+<form method="dialog" class="calculator-split" data-calculator="fbt-housing" data-fbt-rate="47" data-year-ended="2027" data-year-days="365" autocomplete="off">
+<fieldset disabled aria-describedby="fbt-housing-input-help"><legend>Inputs for one housing fringe benefit, 2026-27 FBT year</legend><div class="form-grid"><fieldset class="field"><legend>Valuation rule (Division 6, s 26 and s 58ZC)</legend>
 <label><input type="radio" name="method" value="base-year" checked /> Base year (non-remote Australia): market rent (s 26(1)(c), s 26(2)(a))</label>
 <label><input type="radio" name="method" value="indexed" /> Indexed year (non-remote Australia): prior annual value × factor (s 26(2)(b), s 28)</label>
 <label><input type="radio" name="method" value="accommodation-business" /> Accommodation business (hotel, motel, hostel, caravan, mobile home; s 26(1)(b))</label>
@@ -28,7 +28,7 @@
 <label><input type="radio" name="type" value="2" data-gross-up="1.8868" checked /> No (residential premises): Type 2, 1.8868</label>
 <label><input type="radio" name="type" value="1" data-gross-up="2.0802" /> Yes (commercial residential premises): Type 1, 2.0802</label></fieldset>
 </div>
-<p class="field-note">Each rule reads its own fields. Applies to a usual residence; excludes LAFHA, work travel and ss 60 and 61C.</p>
+<p class="field-note" id="fbt-housing-input-help">Each rule reads its own fields. Applies to a usual residence; excludes LAFHA, work travel and ss 60 and 61C.</p>
 <button type="submit" class="button">Calculate</button></fieldset>
 {% include calculator-example.html inputs="Australia (non-remote) base year, market rent $41,600.00 over 365 days, recipient’s rent $5,200.00, Type 2 gross-up" rows="Statutory valuation rule|s 26(1)(c), s 26(2)(a);Statutory annual value|$41,600.00;Gross taxable value|$41,600.00;Recipient’s rent applied|$5,200.00;Excess rent|$0.00;Taxable value|$36,400.00;Grossed-up taxable value (Type 2)|$68,679.25;FBT at 47%|$32,279.25;Reportable fringe benefits amount (standalone, s 135P)|$68,679.00" principal="7" note="Standalone reportable fringe benefits amount uses Type 2 (1.8868) in whole dollars, cents dropped (s 135P(2)), regardless of employer FBT type; combine with other non-excluded benefits. Residential accommodation is ordinarily an input-taxed supply with no GST credits, so Type 2 (1.8868) applies unless credits are claimable. Excludes ss 60 and 61C reductions, s 65J rebates and s 57A caps" %}
 {% capture sources %}

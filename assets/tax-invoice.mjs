@@ -39,7 +39,7 @@ const RULE_WORDS = { invoice: 'total invoice rule', supply: 'taxable supply rule
  * @returns {{ result: 'MALFORMED' | 'CHECK_DIGIT_VALID' | 'CHECK_DIGIT_INVALID', formatted: string | null }}
  */
 export function abnCheck(value) {
-  if (!/^[0-9 ]*$/.test(value)) return { result: 'MALFORMED', formatted: null };
+  if (typeof value !== 'string' || !/^[0-9 ]*$/.test(value)) return { result: 'MALFORMED', formatted: null };
   const digits = [...value.replaceAll(' ', '')].map(Number);
   if (digits.length !== 11) return { result: 'MALFORMED', formatted: null };
   const formatted = [digits.slice(0, 2), digits.slice(2, 5), digits.slice(5, 8), digits.slice(8)].map((part) => part.join('')).join(' ');
@@ -105,6 +105,9 @@ function checkParties(x, supplier, recipient, hasTaxable, totalPrice) {
   if (!supplier.name) problems.push('the supplier’s name');
   if (supplierAbn.result === 'MALFORMED') problems.push('the supplier’s ABN as 11 digits');
   else if (supplierAbn.result === 'CHECK_DIGIT_INVALID') problems.push(`a supplier ABN that passes the check digit test (${supplierAbn.formatted} fails it)`);
+  if (x.recipient_business_number != null && typeof x.recipient_business_number !== 'string') {
+    throw new Error('Enter the recipient’s ABN as 11 digits, or leave it blank.');
+  }
   const recipientAbnText = (x.recipient_business_number ?? '').trim();
   const recipientAbn = recipientAbnText ? abnCheck(recipientAbnText) : null;
   if (recipientAbn?.result === 'MALFORMED') problems.push('the recipient’s ABN as 11 digits, or leave it blank');

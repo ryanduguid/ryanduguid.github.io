@@ -50,9 +50,9 @@ A cash-generating unit expected to earn $100 next year, discounted at a pre-tax 
 
 ## Boundary cases
 
-Last verified 2026-11-30 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Impairment test calculator
 
@@ -72,9 +72,17 @@ Goodwill with a non-controlling interest: refused | 2025-26; cash flows $100.00 
 
 One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- Deferred tax calculator
+- Depreciation pools and capital works calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- Deferred tax calculator: https://duguid.com.au/tools/business-calculators/deferred-tax/
+- Depreciation pools and capital works calculator: https://duguid.com.au/tools/business-calculators/depreciation-pools/

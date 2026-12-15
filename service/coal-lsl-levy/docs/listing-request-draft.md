@@ -5,10 +5,10 @@ that he sent a listing request; the sent text was not kept, so the bracketed
 fields below do not show what it said. LodgeiT's listing is at
 <https://lodgeit.org/coal-lsl.html>.
 
-To: andrew@lodgeit.net.au
+To: [recipient email]
 Subject: Coal LSL levy API for the LodgeiT constellation
 
-Andrew,
+[Recipient name],
 
 Thanks for the invitation. I have prepared the Coal LSL levy calculator for the
 surface described on your publishing page.

@@ -240,8 +240,8 @@ export function buyerDutyRows({ place, value, general, individual }, checked, au
  * absentee owner surcharge on a fixed trust falls on the land held for absentee beneficiaries.
  * @param {ForeignBuyer} buyer @param {ForeignPurchase} purchase */
 export function foreignSurcharge(buyer, purchase) {
+  if (typeof purchase.place !== 'string' || !Object.hasOwn(FOREIGN_SURCHARGES, purchase.place)) throw new Error('Choose a state or territory.');
   const law = FOREIGN_SURCHARGES[purchase.place];
-  if (!law) throw new Error('Choose a state or territory.');
   if (!['residential', 'primary', 'other'].includes(purchase.use)) throw new Error('Choose what the property is used for.');
   checkBuyer(buyer);
   const whole = { min: 1, max: 1e9, integer: true, money: true };

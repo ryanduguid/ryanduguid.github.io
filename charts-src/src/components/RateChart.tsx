@@ -185,10 +185,14 @@ export function RateChart({
   }, [figureEl, labelColumn, mode, tableIndex, unit, valueColumn]);
 
   const labels = useMemo(() => points.map((pt) => pt.label), [points]);
-  if (points.length === 0) {
+  const first = points[0];
+  const last = points.at(-1);
+  if (!first || !last) {
     return null;
   }
 
+  const endpoint = (point: RateChartPoint) =>
+    `${point.label ?? ""} ${formatRateMetric(point.value ?? 0, unit)}`.trim();
   const canvasProps: RateCanvasProps = {
     style,
     mode,
@@ -204,7 +208,7 @@ export function RateChart({
       <div
         className="bklit-chart-host bklit-chart-host--compact"
         role="img"
-        aria-label={`${seriesLabel}: ${points[0]?.label ?? ""} to ${points[points.length - 1]?.label ?? ""}`}
+        aria-label={`${seriesLabel}. First ${endpoint(first)}. Last ${endpoint(last)}.`}
       >
         {style === "bar" ? <RateBarCanvas {...canvasProps} /> : <RateTimeSeriesCanvas {...canvasProps} />}
       </div>

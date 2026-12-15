@@ -2791,12 +2791,16 @@ fn calculator_pages_show_every_boundary_case_the_node_tests_run() {
     }
     let cases: serde_json::Value =
         serde_json::from_str(include_str!("../../_data/calculator_cases.json")).unwrap();
+    // Liquid writes the apostrophe as a decimal reference in the rendered table.
+    let escaped = |value: &serde_json::Value| {
+        site_tools::html::escape(value.as_str().unwrap(), true).replace("&#x27;", "&#39;")
+    };
     for (page, calculator) in cases.as_object().unwrap() {
         let html = read(&format!("tools/business-calculators/{page}/index.html"));
         let rows = calculator["rows"].as_array().unwrap();
         assert!(rows.len() >= 2, "{page}");
         if let Some(peer) = calculator["peer"].as_object() {
-            let cell = |name: &str| peer[name].as_str().unwrap();
+            let cell = |name: &str| escaped(&peer[name]);
             assert!(
                 html.contains(&format!(
                     r#"for {}, the <a href="{}">{}</a> gave {}, and this calculator gave {}. {}."#,
@@ -2812,15 +2816,11 @@ fn calculator_pages_show_every_boundary_case_the_node_tests_run() {
         }
         for row in rows {
             // The layout keeps a minus with its dollar sign on one line.
-            let cell = |name: &str| {
-                row[name]
-                    .as_str()
-                    .unwrap()
-                    .replace("-$", r#"<span class="nowrap">-$</span>"#)
-            };
+            let cell =
+                |name: &str| escaped(&row[name]).replace("-$", r#"<span class="nowrap">-$</span>"#);
             let shown = format!(
                 r#"<tr><th scope="row">{}</th><td>{}</td><td>{}</td></tr>"#,
-                cell("case"),
+                escaped(&row["case"]),
                 cell("input"),
                 cell("output")
             );

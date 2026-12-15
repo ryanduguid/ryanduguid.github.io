@@ -11,6 +11,23 @@ const HEADER_CSS: &str =
     "/* Copyright 2026 Ryan Duguid */\n/* SPDX-License-Identifier: Apache-2.0 */\n";
 
 #[test]
+fn the_published_chart_files_match_the_verified_vite_output() {
+    let temp = tempfile::tempdir().unwrap();
+    let dir = temp.path().join("assets/charts");
+    fs::create_dir_all(&dir).unwrap();
+    for name in ["bklit-charts.mjs", "bklit-charts.css"] {
+        fs::write(dir.join(name), "/* verified bytes */\n").unwrap();
+    }
+    assert_eq!(minify_tree(temp.path()).unwrap(), (0, 0, 0));
+    for name in ["bklit-charts.mjs", "bklit-charts.css"] {
+        assert_eq!(
+            fs::read_to_string(dir.join(name)).unwrap(),
+            "/* verified bytes */\n"
+        );
+    }
+}
+
+#[test]
 fn header_stops_at_the_first_line_that_is_not_a_whole_comment() {
     let source = format!("{HEADER_JS}\n// A description, not attribution.\nexport const a = 1;\n");
     assert_eq!(header(&source), HEADER_JS);
@@ -400,18 +417,18 @@ fn layouts_share_the_base_stylesheet_and_keep_their_cascade() {
         fs::write(root.join(file), format!("<head>{core}{tail}</head>")).unwrap();
     }
     minify_tree(root).unwrap();
-    let bundle = fs::read_dir(&assets)
-        .unwrap()
-        .map(|e| e.unwrap().file_name())
-        .find(|name| name.to_string_lossy().starts_with("screen-"))
-        .unwrap();
+    let bundle = fs::read_to_string(assets.join("screen.css")).unwrap();
     assert_eq!(
-        fs::read_to_string(assets.join(&bundle)).unwrap(),
+        bundle,
         ":root{--ink:black}body{color:var(--ink)}.amount{min-width:2em}"
     );
+    assert_eq!(
+        fs::read_to_string(assets.join("screen-6e9a29995f019804.css")).unwrap(),
+        bundle
+    );
     let link = format!(
-        "<link rel=\"stylesheet\" href=\"/assets/{}\" />",
-        bundle.to_string_lossy()
+        "<link rel=\"stylesheet\" href=\"/assets/screen.css?v={}\" />",
+        &site_tools::sha256(&bundle)[..16]
     );
     for (file, tail) in [
         ("index.html", String::new()),
@@ -470,12 +487,9 @@ fn view_mode_modulepreload_hoists_before_font_preloads_when_loaded() {
 
     minify_tree(root).unwrap();
 
-    let bundle = fs::read_dir(&assets)
-        .unwrap()
-        .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
-        .find(|name| name.starts_with("screen-"))
-        .unwrap();
-    let bundled_link = format!(r#"<link rel="stylesheet" href="/assets/{bundle}" />"#);
+    let bundle = fs::read_to_string(assets.join("screen.css")).unwrap();
+    let digest = &site_tools::sha256(bundle)[..16];
+    let bundled_link = format!(r#"<link rel="stylesheet" href="/assets/screen.css?v={digest}" />"#);
 
     assert_eq!(
         fs::read_to_string(root.join("with-fonts.html")).unwrap(),

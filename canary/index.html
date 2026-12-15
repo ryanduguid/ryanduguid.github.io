@@ -71,6 +71,8 @@
             <h2>Last signed status</h2>
 {% if site.data.canary.status == "alive" %}
             <p>Ryan Duguid’s last signed ATO correspondence transparency canary status is <strong class="canary-status canary-status--alive">alive</strong> as at <time datetime="{{ site.data.canary.statement_date }}">{{ site.data.canary.statement_date_long }}</time>, with a 90-day renewal window ending on <time datetime="{{ site.data.canary.expires }}">{{ site.data.canary.expires_long }}</time>.</p>
+            <p id="canary-validity" data-expires="{{ site.data.canary.expires }}" role="status">After the expiry time, the current status is unknown unless a newer signed statement is available.</p>
+            <script type="module" src="/assets/canary-expiry.mjs"></script>
             <figure class="canary-art" data-nosnippet>
               <div class="canary-art__frame" role="img" aria-label="ASCII illustration of a perched canary, indicating the last signed ATO correspondence canary status is alive">
                 <pre aria-hidden="true">{% capture canary_art %}{% include canary-alive.txt %}{% endcapture %}{{ canary_art | escape }}</pre>
@@ -115,7 +117,7 @@
 {% else %}
             <p>Ryan Duguid has withdrawn the previous positive attestation on <time datetime="{{ site.data.canary.triggered_date }}">{{ site.data.canary.triggered_date_long }}</time>. No inference should be drawn as to the reason, nature or circumstances of its withdrawal.</p>
 {% endif %}
-            <p class="boundary route-note">Voluntary transparency notice: this canary is a voluntary, manually maintained personal publishing initiative by Ryan Duguid, independent of his employer and CA ANZ. It is not a real-time monitoring service, a conventional warrant canary, legal advice, tax agent services or a guarantee of confidentiality. An expired, missing, withdrawn or unverifiable statement does not independently establish that any particular event has occurred. Nothing in this policy limits or overrides applicable legal obligations.</p>
+            <p class="boundary route-note">Ryan Duguid maintains this voluntary transparency notice manually. It is not a real-time monitoring service, a conventional warrant canary, legal advice, tax agent services or a guarantee of confidentiality. An expired, missing, withdrawn or unverifiable statement does not independently establish that any particular event has occurred. Nothing in this policy limits or overrides applicable legal obligations.</p>
           </section>
 
           <section id="verify">

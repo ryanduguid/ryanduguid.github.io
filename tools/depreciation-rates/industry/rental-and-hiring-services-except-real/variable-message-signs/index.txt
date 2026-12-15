@@ -1,14 +1,14 @@
-# Traffic management signs: Variable message signs, effective life: 10 years
+# Traffic management: Variable message, effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/variable-message-signs/
 
-> Variable message signs: life 10 years, prime cost 10.00%, diminishing value 20.00% if first held from 10 May 2006. Updated 1 January 2006.
+> Variable message signs, effective life: 10 years. Prime cost 10.00%, diminishing value 20.00% if first held from 10 May 2006. Updated 1 January 2006.
 
 # Traffic management signs: Variable message signs
 
 ‘Traffic management signs: Variable message signs’, for an asset used in Rental and hiring services (except real estate), has an effective life of 10 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 January 2006.
 
-Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 

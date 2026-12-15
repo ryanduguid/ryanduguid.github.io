@@ -1,0 +1,47 @@
+// Copyright 2026 Ryan Duguid
+// SPDX-License-Identifier: Apache-2.0
+
+import { CAP, CATCH_UP_YEARS, concessionalCatchUp } from './concessional-catch-up.mjs';
+import { downsizer, downsizerFormArgs, downsizerFormPart, readDownsizerForm } from './downsizer.mjs';
+
+/** The earlier years the catch-up form asks about, from 2018-19 to the year before the latest it works. */
+const CATCH_UP_EARLIER = Object.keys(CAP).filter((year) => year < '2026-27').sort((a, b) => a.localeCompare(b));
+
+/** @param {(name: string) => string} value @param {(amount: number) => string} aud @returns {import('./individual-format.mjs').Result} */
+export function result(value, aud) {
+  const earlier = [];
+  for (const year of CATCH_UP_EARLIER) {
+    const [contributions, balance] = [value(`contributions-${year}`).trim(), value(`balance-${year}`).trim()];
+    if (contributions === '' && balance !== '') throw new Error(`Enter ${year}’s concessional contributions, or clear its balance.`);
+    if (contributions !== '') earlier.push({ year, contributions, ...(balance === '' ? {} : { balance }) });
+  }
+  const proposed = value('proposed').trim();
+  const year = value('year');
+  const given = downsizerFormArgs(value);
+  // The command reads the downsizer inputs before it checks the catch-up, and works the downsizer after it.
+  const r = concessionalCatchUp({ year, balance: value('balance'), concessional: value('concessional'),
+    ...(proposed === '' ? {} : { proposed }), definedBenefit: value('defined-benefit') === 'yes', earlier },
+  () => given && readDownsizerForm(given, year));
+  const rows = [['General concessional cap', aud(r.cap)], ['Unused cap from the previous 5 years', aud(r.unusedCarried)],
+    ['Concessional cap available', aud(r.available)], ['Carried-forward cap applied', aud(r.carryForwardApplied)],
+    ['Cap left after this year’s contributions', aud(r.remaining)], ['Excess concessional contributions', aud(r.excess)]];
+  if (r.withProposal !== null) {
+    rows.push(['Contributions with the proposed one', aud(r.withProposal)],
+      ['Excess with the proposed contribution', aud(/** @type {number} */ (r.excessWithProposal))]);
+  }
+  for (const row of r.years) rows.push([`${row.year} unused cap left, lapses after ${row.expiresAtEndOf}`, aud(row.remaining)]);
+  const downsized = downsizerFormPart(given, year, aud);
+  rows.push(...downsized.rows);
+  const notes = Object.entries(r.earlierApplied).map(([to, from]) => `${to}’s excess used `
+    + Object.entries(from).map(([source, amount]) => `${aud(amount)} of ${source}’s unused cap`).join(' and '));
+  notes.push(r.carriesForward ? 'Unused cap applies earliest year first, and only to contributions above the general cap'
+    : 'With a total super balance of $500,000 or more on 30 June before the year, no unused cap increases this year’s; '
+      + 'the unused amounts still lapse after 5 years');
+  notes.push(...downsized.notes);
+  return { inputs: `${year}, total super balance ${aud(Number(value('balance')))}, concessional contributions `
+    + `${aud(Number(value('concessional')))}${proposed === '' ? '' : `, proposed ${aud(Number(proposed))}`}, earlier years `
+    + earlier.map((e) => `${e.year} ${aud(Number(e.contributions))}`).join(', ') + downsized.inputs, principal: 2, rows,
+  note: notes.join('. ') };
+}
+
+export const engines = { concessionalCatchUp, catchUpYears: CATCH_UP_YEARS, downsizer };

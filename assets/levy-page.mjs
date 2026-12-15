@@ -1,6 +1,8 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
+import { registrar } from './webmcp-register.mjs';
+
 // Page wiring for the Coal LSL levy calculator: branch switching, bonus
 // rows, result rendering, the per-employee table and CSV export. The levy
 // arithmetic stays in levy.mjs, levy-form.mjs and levy-explanation.mjs.
@@ -38,7 +40,7 @@ function render(result, into, allMonetaryAmountsBlank = false) {
   const cents = result.eligibleWagesCents;
   const exact = (cents * LEVY_RATE_NUMERATOR) / LEVY_RATE_DENOMINATOR;
   const rounded = levyCents(cents);
-  into.innerHTML = '';
+  into.replaceChildren();
   const branchLabel = result.branch.startsWith('s ')
     ? 'section ' + result.branch.slice(2)
     : result.branch;
@@ -114,8 +116,7 @@ const resultActions = document.getElementById('result-actions');
 // refuses anything earlier than July 2023.
 const monthInput = calcForm.elements.reportingMonth;
 if (monthInput && !monthInput.value) {
-  const now = new Date();
-  monthInput.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  monthInput.value = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Australia/Sydney' }).format(new Date()).slice(0, 7);
 }
 
 function validateForm() {
@@ -143,7 +144,7 @@ calcForm.addEventListener('input', (event) => {
 calcForm.addEventListener('change', markResultStale);
 
 function showBranch(branch) {
-  branchFields.innerHTML = '';
+  branchFields.replaceChildren();
   branchFields.append(document.getElementById(`fields-${branch}`).content.cloneNode(true));
 }
 calcForm.querySelectorAll('input[name="branch"]').forEach((r) =>
@@ -158,7 +159,7 @@ document.getElementById('load-example').addEventListener('click', () => {
   if (monthInput) monthInput.value = '2026-09';
   calcForm.elements.branch.value = 'baseRate';
   showBranch('baseRate');
-  bonusRows.innerHTML = '';
+  bonusRows.replaceChildren();
   document.getElementById('baseRate').value = '6000';
   document.getElementById('overtime').value = '3000';
   document.getElementById('allowances').value = '500';
@@ -277,20 +278,22 @@ function rowCount() {
   return `${employees.length} ${employees.length === 1 ? 'row' : 'rows'}`;
 }
 
-function escapeHtml(s) {
-  return s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-}
-
 function renderEmployees() {
-  employeeRows.innerHTML = '';
+  employeeRows.replaceChildren();
   let totalWages = 0;
   employees.forEach((emp, i) => {
     totalWages += emp.eligibleWagesCents;
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${escapeHtml(emp.label)}</td><td>${emp.branch}</td>` +
-      `<td>${emp.reportingMonth}</td>` +
-      `<td>${money(emp.eligibleWagesCents)}</td><td>${money(emp.levyCents)}</td>` +
-      `<td><button type="button" class="link-button" data-remove="${i}" aria-label="Remove ${escapeHtml(emp.label)}">Remove</button></td>`;
+    for (const value of [emp.label, emp.branch, emp.reportingMonth, money(emp.eligibleWagesCents), money(emp.levyCents)]) {
+      tr.insertCell().textContent = value;
+    }
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'link-button';
+    remove.dataset.remove = String(i);
+    remove.setAttribute('aria-label', `Remove ${emp.label}`);
+    remove.textContent = 'Remove';
+    tr.insertCell().append(remove);
     employeeRows.append(tr);
   });
   document.getElementById('employee-total-wages').textContent = money(totalWages);
@@ -408,11 +411,10 @@ document.getElementById('export-csv').addEventListener('click', () => {
 });
 
 // WebMCP: offer this calculator to the browser's agent, as the business calculators do.
-// The draft spec puts modelContext on document; early Chrome builds used navigator.
 // Other browsers skip the import, and a failure leaves the page untouched.
-const modelContext = document.modelContext ?? navigator.modelContext;
-if (modelContext?.registerTool) {
-  import('/assets/webmcp-tools.mjs').then(async ({ levyTools }) => {
-    await modelContext.registerTool(levyTools({ computeEntry, levyCents }).levy);
+const register = registrar(window);
+if (register) {
+  import('/assets/webmcp-core.mjs').then(async ({ levyTools }) => {
+    await register(levyTools({ computeEntry, levyCents }).levy);
   }).catch((error) => console.warn('WebMCP tool registration failed:', error));
 }

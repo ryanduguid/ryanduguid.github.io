@@ -2,7 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 
 import {
   GLOBAL_INCOME_YEARS,
@@ -12,15 +14,242 @@ import {
   SCENARIO_SCHEMA_VERSION,
   buildScenarioJson,
   buildShareFragment,
+  extractFormSchema,
+  readFormValues,
+  applyFormValues,
   getSafeLocalStorage,
+  isEmbeddedContext,
   isSensitiveFieldName,
   isValidIsoDate,
   parseScenarioJson,
   parseShareFragment,
   readStoredIncomeYear,
   resolveIncomeYear,
+  validateFieldValue,
   writeStoredIncomeYear,
 } from '../assets/calculator-state.mjs';
+
+function formControls(t) {
+  class Input {
+    constructor(name, type, value, attrs = []) {
+      Object.assign(this, { name, type, value, defaultValue: value, attrs, min: '', max: '', step: '', maxLength: -1 });
+    }
+    getAttribute(key) { return key === 'name' ? this.name : null; }
+    hasAttribute(key) { return this.attrs.includes(key); }
+    closest() { return null; }
+  }
+  class Area {}
+  class Select {}
+  for (const [name, type] of Object.entries({ HTMLInputElement: Input, HTMLSelectElement: Select, HTMLTextAreaElement: Area, CSS: { escape: v => v } })) {
+    const old = Object.getOwnPropertyDescriptor(globalThis, name);
+    Object.defineProperty(globalThis, name, { configurable: true, value: type });
+    t.after(() => old ? Object.defineProperty(globalThis, name, old) : Reflect.deleteProperty(globalThis, name));
+  }
+  const field = (prototype, input) => Object.assign(Object.create(prototype), input, {
+    getAttribute: input.getAttribute, hasAttribute: input.hasAttribute, closest: input.closest,
+  });
+  return { Input, Area, Select, field };
+}
+
+test('form metadata preserves numeric limits, labels and the most complete year selector', t => {
+  const { Input, Area, Select, field } = formControls(t);
+  const select = (name, values) => Object.assign(field(Select.prototype, new Input(name, 'select-one', '')), {
+    options: values.map(value => ({ value })),
+  });
+  const elements = [
+    ...['file', 'button', 'submit', 'reset', 'number'].map(type => new Input(type, type, '')),
+    new Input('', 'text', ''), new Input('constructor', 'text', ''),
+    Object.assign(new Input('amount', 'number', '5'), {
+      min: '1', max: '20', step: '0.25', required: true, labels: [{ firstChild: { textContent: ' Amount ' } }],
+    }),
+    Object.assign(new Input('rate', 'number', ''), { step: 'any', required: true, closest: () => ({}) }),
+    Object.assign(new Input('period', 'text', ''), { inputMode: 'numeric', pattern: '[0-9]{4}-[0-9]{2}', maxLength: 7 }),
+    new Input('total', 'text', '', ['data-decimal', 'data-no-share']),
+    Object.assign(field(Area.prototype, new Input('lines', 'textarea', '')), { maxLength: 40 }),
+    select('sale-year', [GLOBAL_INCOME_YEARS[0]]), select('income-year', GLOBAL_INCOME_YEARS), select('empty', []),
+  ];
+  elements.namedItem = name => elements.find(el => el.name === name);
+  const form = { dataset: {}, elements };
+  const { calculator, fields, yearField } = extractFormSchema(form);
+  assert.equal(calculator, '');
+  assert.equal(yearField, 'income-year');
+  assert.deepEqual([...fields.keys()], ['number', 'amount', 'rate', 'period', 'total', 'lines', 'sale-year', 'income-year', 'empty']);
+  assert.deepEqual(fields.get('amount'), {
+    name: 'amount', kind: 'number', min: 1, max: 20, step: 0.25, defaultValue: '5', shareable: true, label: 'Amount', required: true,
+  });
+  assert.equal(fields.get('rate').required, false);
+  assert.equal(fields.get('rate').step, undefined);
+  assert.equal(fields.get('period').kind, 'text');
+  assert.equal(fields.get('period').maxLength, 7);
+  assert.equal(fields.get('period').shareable, true);
+  assert.equal(fields.get('total').kind, 'number');
+  assert.equal(fields.get('total').shareable, false);
+  assert.equal(fields.get('lines').maxLength, 40);
+  assert.equal(fields.get('empty').defaultValue, '');
+  applyFormValues(form, { fields }, new Map([['file', 'ignored']]));
+  assert.equal(elements[0].value, '');
+});
+
+test('scenario state includes choices and structured lines and excludes personal fields', t => {
+  const { Input, Area, Select, field } = formControls(t);
+  const radio = new Input('entity', 'radio', 'company');
+  const drawer = { open: false };
+  const exempt = Object.assign(new Input('exempt', 'checkbox', 'on'), {
+    checked: true, defaultChecked: false, closest: selector => selector === 'details' ? drawer : null,
+  });
+  const area = new Input('benefits', 'textarea', '2026-01-01 | 100\n2026-01-02 | -90', ['data-share']);
+  const choice = field(Select.prototype, new Input('tfn-quoted', 'select-one', 'yes'));
+  choice.options = [{ value: 'no' }, { value: 'yes' }];
+  const elements = [radio, choice, field(Area.prototype, area), exempt, field(Area.prototype, new Input('accounts', 'textarea', 'private')),
+    new Input('born', 'date', '1980-05-01'), new Input('invoice-amount', 'number', '35'), new Input('source', 'text', 'private')];
+  elements.namedItem = key => elements.find(el => el.name === key);
+  const form = { dataset: { calculator: 'example' }, elements, querySelector: () => radio };
+  const year = field(Select.prototype, new Input('year', 'select-one', GLOBAL_INCOME_YEARS[0]));
+  year.options = [{ value: '2004-05' }, { value: GLOBAL_INCOME_YEARS[0] }];
+  const secondary = field(Select.prototype, new Input('sale-year', 'select-one', GLOBAL_INCOME_YEARS[1]));
+  secondary.options = GLOBAL_INCOME_YEARS.map(value => ({ value }));
+  const partial = [secondary, year];
+  partial.namedItem = key => partial.find(el => el.name === key);
+  const limited = extractFormSchema({ ...form, elements: partial });
+  assert.equal(limited.yearField, 'year');
+  assert.deepEqual(limited.supportedGlobalYears, [GLOBAL_INCOME_YEARS[0]]);
+  year.options = [{ value: '2004-05' }];
+  assert.equal(extractFormSchema({ ...form, elements: partial }).yearField, 'sale-year');
+  const schema = extractFormSchema(form);
+  const values = readFormValues(form, schema);
+  const { json } = buildScenarioJson(schema, values);
+  const { fragment } = buildShareFragment(schema, values);
+  const restored = parseScenarioJson(schema, json);
+  assert.deepEqual(restored, parseShareFragment(schema, fragment));
+  assert.deepEqual(Object.fromEntries(restored), { entity: 'company', 'tfn-quoted': 'yes', benefits: area.value, exempt: true, 'invoice-amount': '35' });
+  elements[2].value = '';
+  exempt.checked = false;
+  applyFormValues(form, schema, restored);
+  assert.equal(elements[2].value, area.value);
+  assert.equal(exempt.checked, true);
+  assert.equal(drawer.open, true);
+  elements[2].value = 'private marker';
+  elements[2].closest = selector => selector.includes(':disabled') ? {} : null;
+  assert.equal(readFormValues(form, schema).has('benefits'), false);
+});
+
+test('structured rows reject private text before sharing, export or import', () => {
+  for (const [name, valid, malformed] of [
+    ['benefits', '2026-01-01 | +100.00\n2026-01-02 | -90', '2026-02-29 | -90'],
+    ['contributions', '2024-08-15, 1500.00, employer_voluntary\r\n2024-10-10,100,personal', '2024-08-15,1500,private'],
+    ['deductions', '2024-25, 500.00', '2024-27,500'],
+    ['dated-pay', '2026-01-02 750.25 500', '2026-02-30 750 500'],
+    ['phi-lines', '30 1000 0\n\n41 100.50 5', '33 1000 0'],
+    ['zone-dependants', 'Child 500\nstudent 1000 366', 'child 10 367'],
+  ]) {
+    const spec = { name, kind: 'rows', defaultValue: '', shareable: true };
+    const schema = { calculator: 'example', fields: new Map([[name, spec]]) };
+    const inputs = new Map([[name, valid]]);
+    assert.deepEqual(parseScenarioJson(schema, buildScenarioJson(schema, inputs).json), inputs);
+    assert.deepEqual(parseShareFragment(schema, buildShareFragment(schema, inputs).fragment), inputs);
+    for (const invalid of [malformed, 'private note', valid + '\nprivate note', valid + ',extra', valid + ' private']) {
+      inputs.set(name, invalid);
+      assert.throws(() => buildShareFragment(schema, inputs), /required format/);
+      assert.throws(() => buildScenarioJson(schema, inputs), /required format/);
+      const file = { schemaVersion: SCENARIO_SCHEMA_VERSION, calculator: 'example', inputs: { [name]: invalid } };
+      assert.throws(() => parseScenarioJson(schema, JSON.stringify(file)), /required format/);
+      assert.throws(() => parseShareFragment(schema, '#v=1&calc=example&f.' + name + '=' + encodeURIComponent(invalid)), /required format/);
+    }
+  }
+  assert.throws(() => validateFieldValue({ kind: 'rows', name: 'unknown' }, '2024-01-01 100 200'), /required format/);
+  for (const [name, value] of [
+    ['benefits', '2026-01-02|10|'], ['benefits', '2026-01-02|--2'], ['benefits', '2026-01-02|1.234'],
+    ['contributions', '2026-01-02,12,personal,'], ['deductions', '2024-25,'], ['deductions', '2024-25,1,'],
+    ['dated-pay', '2026-01-02 300'], ['phi-lines', '30 1000'], ['zone-dependants', 'student 1000 200 extra'],
+  ]) assert.throws(() => validateFieldValue({ kind: 'rows', name }, value), /required format/);
+  assert.throws(() => validateFieldValue({ kind: 'rows', name: 'benefits', required: true }, '  '), /Enter a value/);
+});
+
+test('embedded routes and inaccessible window properties isolate preferences', () => {
+  const page = { location: { pathname: '/tools/income-tax/' } };
+  page.self = page.top = page;
+  assert.equal(isEmbeddedContext(page), false);
+  assert.equal(isEmbeddedContext({}), false);
+  for (const route of ['embed', 'embed/']) {
+    assert.equal(isEmbeddedContext({ ...page, location: { pathname: '/tools/income-tax/' + route } }), true);
+  }
+  assert.equal(isEmbeddedContext({ ...page, top: {} }), true);
+  assert.equal(isEmbeddedContext({ ...page, get top() { throw new Error('denied'); } }), true);
+  assert.equal(isEmbeddedContext({ ...page, get location() { throw new Error('denied'); } }), true);
+});
+
+test('decoded file values and keys are validated before any field is applied', () => {
+  const read = text => parseScenarioJson(makeGstSchema(), text);
+  assert.throws(() => read('  '), /file is empty/);
+  assert.throws(() => read('{"inputs":[{"amount":1e999}]}'), /non-finite number/);
+  assert.throws(() => read('{'), /not valid JSON/);
+  assert.throws(() => read('[]'), /must contain a JSON object/);
+  assert.throws(() => read('{"schemaVersion":1,"calculator":"gst","inputs":[]}'), /inputs must be an object/);
+  assert.throws(() => read('{"inputs":{"amount":"\\u0000"}}'), /invalid characters/);
+  assert.throws(() => read('{"inputs":{"amount":1e999}}'), /non-finite number/);
+  assert.throws(() => read('{"inputs":{"\\u005f_proto__":"bad"}}'), /forbidden key/);
+  assert.throws(() => read('{"inputs":{"\\u0000":"bad"}}'), /invalid key/);
+  assert.throws(() => parseShareFragment(makeGstSchema(), '#v=1&calc=gst&f.inclusive=maybe'), /Invalid boolean/);
+  assert.throws(() => parseShareFragment(makeGstSchema(), '#v=1&calc=gst&f.amount=1\u0000'), /invalid characters/);
+});
+
+test('long structured input fits a file when its encoded link exceeds the limit', () => {
+  const schema = makeGstSchema();
+  schema.fields.set('lines', { name: 'lines', kind: 'text', shareable: true, defaultValue: '' });
+  const values = new Map([['lines', '2026-01-01 | 5\n'.repeat(240)]]);
+  assert.throws(() => buildShareFragment(schema, values), /Use Export JSON/);
+  assert.deepEqual(parseScenarioJson(schema, buildScenarioJson(schema, values).json), values);
+});
+
+test('structured text rejects unsupported formats, missing values and excess length', () => {
+  const spec = { name: 'units', kind: 'text', pattern: '\\d+(\\.\\d+)?', required: true, maxLength: 8 };
+  for (const value of ['1', '0.50']) assert.equal(validateFieldValue(spec, value), value);
+  for (const value of ['.1', '1.', '1.2.3', '3a', '-3']) {
+    assert.throws(() => validateFieldValue(spec, value), /required format/);
+  }
+  assert.throws(() => validateFieldValue({ ...spec, pattern: '.*' }, '3'), /required format/);
+  assert.throws(() => validateFieldValue(spec, ''), /Enter a value/);
+  assert.throws(() => validateFieldValue(spec, '123456789'), /too long/);
+});
+
+test('field validation preserves a non-Error failure from a field accessor', () => {
+  const signal = AbortSignal.abort('unavailable');
+  const spec = { get kind() { signal.throwIfAborted(); return 'number'; } };
+  assert.throws(() => validateFieldValue(spec, '10'), error => error === signal.reason);
+});
+
+test('date limits and exponential form bounds are compared exactly', () => {
+  const date = { name: 'purchase', kind: 'date', minDate: '2025-07-01', maxDate: '2026-06-30' };
+  assert.throws(() => validateFieldValue(date, '2025-06-30'), /before 2025-07-01/);
+  assert.throws(() => validateFieldValue(date, '2026-07-01'), /after 2026-06-30/);
+  const spec = { name: 'units', kind: 'number', min: 0, max: 1e21, step: 1e-7 };
+  const limit = '1000000000000000000000';
+  assert.equal(validateFieldValue(spec, limit), limit);
+  assert.throws(() => validateFieldValue(spec, limit + '.0000001'), /maximum/);
+  assert.throws(() => validateFieldValue(spec, '0.00000001'), /step/);
+});
+
+test('optional blanks round-trip and required fields report their visible label', () => {
+  const schema = makeGstSchema();
+  schema.fields.set('day', { name: 'day', kind: 'date', defaultValue: '2026-01-01', shareable: true });
+  const values = new Map([['amount', ''], ['day', '']]);
+  assert.deepEqual(parseScenarioJson(schema, buildScenarioJson(schema, values).json), values);
+  assert.deepEqual(parseShareFragment(schema, buildShareFragment(schema, values).fragment), values);
+  Object.assign(schema.fields.get('amount'), { required: true, label: 'Amount (AUD)' });
+  assert.throws(() => buildScenarioJson(schema, values), { field: 'amount', message: 'Missing number for Amount (AUD).' });
+});
+
+test('malformed numbers fail before conversion and file keys never appear in errors', () => {
+  const schema = makeGstSchema();
+  for (const value of ['1'.repeat(60000) + 'x', '+1', '1.', '.5', 9007199254740992]) {
+    assert.throws(() => parseScenarioJson(schema, JSON.stringify({ schemaVersion: 1, calculator: 'gst', inputs: { amount: value } })), /Invalid/);
+  }
+  assert.throws(() => parseShareFragment(schema, '#v=1&calc=gst&f.%E2%80%AEspoof=1'), error => !error.message.includes('spoof'));
+  assert.throws(() => parseScenarioJson(schema, '{"spoof":1}'), error => !error.message.includes('spoof'));
+  assert.throws(() => parseShareFragment(schema, '#v=1&calc=gst&f.amount=1000000000.00000000001'), /maximum/);
+  schema.fields.set('lines', { name: 'lines', kind: 'text', shareable: true, defaultValue: '' });
+  assert.throws(() => buildScenarioJson(schema, new Map([['lines', 'é'.repeat(33000)]])), /64 KB/);
+});
 
 /** @returns {import('../assets/calculator-state.mjs').FormSchema} */
 function makeIncomeTaxSchema() {
@@ -181,14 +410,22 @@ test('parseShareFragment rejects duplicate parameters, oversized hashes, bad ver
   assert.throws(() => parseShareFragment(schema, '#v=1&calc=income-tax&f.year=1999-00'), /Unsupported option/);
   assert.throws(() => parseShareFragment(schema, `#v=1&calc=income-tax&f.income=${'9'.repeat(MAX_FRAGMENT_CHARS)}`), /too long/);
   assert.throws(() => parseShareFragment(schema, '#v=1&calc=income-tax&__proto__=1'), /forbidden key/);
+  assert.throws(() => parseShareFragment(schema, '#v=1&calc=income-tax&extra=1'), /Unknown share link parameter/);
+  assert.throws(() => parseShareFragment(schema, '#v=1&calc=income-tax&f.constructor=1'), /forbidden field/);
+  assert.throws(() => parseShareFragment(schema, '#v=1&calc=income-tax&f.income=1%00'), /Invalid characters/);
 });
 
 test('cross-field constraints, step alignment, maxLength and ISO calendar date validation', () => {
   assert.equal(isValidIsoDate('2026-02-28'), true);
   assert.equal(isValidIsoDate('2026-02-29'), false);
   assert.equal(isValidIsoDate('2024-02-29'), true);
+  for (const bad of ['2026-1-01', '2026-00-01', '2026-13-01', '2026-01-00', '2026-01-32']) {
+    assert.equal(isValidIsoDate(bad), false);
+  }
 
   const superSchema = makeSuperProjectionSchema();
+  assert.throws(() => parseShareFragment(superSchema, '#v=1&calc=super-projection&f.retire=60',
+    new Map([['age', '62']])), /Retirement age must be greater/);
   assert.throws(
     () => parseScenarioJson(superSchema, JSON.stringify({ schemaVersion: SCENARIO_SCHEMA_VERSION, calculator: 'super-projection', inputs: { age: '65', retire: '60' } })),
     /Retirement age must be greater than current age/,
@@ -267,6 +504,22 @@ test('cross-field constraints, step alignment, maxLength and ISO calendar date v
   );
 });
 
+test('year review reports coverage for the next 60 days without changing supported periods', () => {
+  const review = fileURLToPath(new URL('./income-year-review.mjs', import.meta.url));
+  const report = day => JSON.parse(execFileSync(process.execPath, [review, day], { encoding: 'utf8', timeout: 15000 }));
+  const boundary = report('2027-05-02');
+  assert.equal(boundary.horizon, '2027-07-01');
+  assert.equal(boundary.year, '2027-28');
+  assert.equal(boundary.sharedYearAvailable, GLOBAL_INCOME_YEARS.includes(boundary.year));
+  const rollover = report('2027-07-01');
+  assert.equal(rollover.year, boundary.year);
+  assert.deepEqual(rollover.reviewYearLists, boundary.reviewYearLists);
+  assert.ok(rollover.reviewYearLists.some(item => item.name === 'CHARGE_YEARS'));
+  assert.ok(rollover.reviewYearChoices.length > 0);
+  assert.ok(rollover.reviewDateLimits.some(item => item.until < rollover.asOf));
+  assert.ok(rollover.reviewDateLimits.every(item => item.until < rollover.horizon));
+});
+
 test('TO-3 income-year resolution enforces deterministic precedence and embedded isolation', () => {
   // 1. Explicit scenario year wins over localStorage and default
   assert.deepEqual(
@@ -299,6 +552,8 @@ test('TO-3 storage helpers survive blocked storage and reject corrupted values',
     setItem() { throw new Error('QuotaExceededError'); },
   };
   assert.equal(readStoredIncomeYear(blocked), null);
+  assert.equal(getSafeLocalStorage({}), null);
+  assert.equal(readStoredIncomeYear(null), null);
   assert.equal(writeStoredIncomeYear(blocked, '2025-26'), false);
 
   const mem = new Map();

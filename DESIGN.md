@@ -51,7 +51,7 @@ where something needs action. Its rules:
   Mono keeps values, commands and the short labels of fact lists and stamps.
 - The Human and Machine view switch is square, with the control radius, a thin
   strong rule on the canvas, soft-ink labels and the selected option on the
-  stamp wash in full ink. Its labels stay at a fixed 12px, so enlarged text
+  stamp wash in full ink with an underline. Its labels stay at a fixed 12px, so enlarged text
   does not push it over the navigation. It has no shadow, blur or pill shape,
   and the Machine option tells screen readers what it shows.
 - A link's red underline becomes a crimson fill with platinum text on hover.
@@ -298,7 +298,7 @@ Font rules:
 - one display family and one body superfamily, not mixed novelty emphasis
 - headings stay at regular or semi-bold weight
 - rates and numerical table columns use tabular numbers
-- body measure is at most 68 characters
+- body measure is at most 56ch
 - body text is at least 16 CSS pixels
 - font files use `font-display: optional` to prevent a late typeface swap
 
@@ -358,7 +358,7 @@ On resize, move focus only if the focused control disappears. With JavaScript
 off, all links remain available. An explicit zero tab index keeps the primary
 links in the keyboard sequence in WebKit.
 
-Machine view keeps both switches visible. Returning to Human restores the
+Machine view keeps both switches and the primary navigation available. Returning to Human restores the
 reading position and leaves focus on the Human radio button.
 
 ### Footer
@@ -458,7 +458,7 @@ The full `/tools/` register groups the 12 controls by the work they stop or chec
 - Control incomplete work before manager review.
 - Inspect sources, evidence and AI boundaries.
 
-`/evaluate/` groups the 3 reproducible evaluation packs and `/rates/` groups the 12 maintained reference tables, each led by its current value. These registers are not second homepage essays. Each entry names the observable control, delivery form, source and human boundary.
+`/evaluate/` groups the 3 reproducible evaluation packs and `/rates/` groups 11 enacted rate tables and the announced measures table. These registers are not second homepage essays. Each entry names the observable control, delivery form, source and human boundary.
 
 ## Inner-page system
 
@@ -714,7 +714,7 @@ LSL calculator. Performance stays at or above 0.95; accessibility, best
 practices and SEO stay at 1; CLS stays at or below 0.01; LCP stays at or below
 2,500 ms; and total blocking time stays at or below 200 ms.
 
-The pull request must name the 3 selected gold-standard references, the supplementary Pliny influence, IBM Plex licence, copy changes and the deliberate refusals: no sales funnel, no intake form, no mascot, no purple or Pliny-style gradient, no generic CTA and no altered rates or advice boundaries.
+Changes to typefaces must document the fonts and their licences. Keep the free tools, advice boundaries and rate data intact.
 
 ## Synthetic forecasting presentation, 11 September 2026
 
@@ -768,7 +768,7 @@ include this page. Existing routes, rates, crawler rules and advice boundaries
 remain unchanged. Copy controls show pending feedback and prevent repeat clicks
 until the clipboard request finishes. Loading a saved cash forecast also shows
 status text while the browser reads the file. The footer disclaimer appears on
-all 30 styled pages; its wording is unchanged.
+all styled pages.
 
 ## Technical audit actions, 14 September 2026
 

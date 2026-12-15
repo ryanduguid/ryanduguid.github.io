@@ -213,8 +213,8 @@ function requireCalculable({ reportingMonth, eligibleEmployee }, register) {
 function roundedLevyCents(eligibleWagesCents) {
   try {
     return levyCents(eligibleWagesCents);
-  } catch {
-    // levyCents throws only its RangeErrors for a total out of range.
+  } catch (issue) {
+    if (!(issue instanceof RangeError)) throw issue;
     throw new ValidationError('pay', 'amount_out_of_range',
       'The combined amounts exceed the total this calculator handles exactly. Reduce the amounts.');
   }

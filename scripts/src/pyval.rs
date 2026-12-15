@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 //! Python values the checks quote with `repr`: tuples, lists and dicts of strings,
 //! integers, booleans, `None` and decoded JSON.
 use crate::py;

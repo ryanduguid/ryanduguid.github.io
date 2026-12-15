@@ -23,7 +23,7 @@ const MONTH_SHORT = [
 ] as const;
 
 export function formatAccountingAud(value: number): string {
-  const rounded = Math.round(value);
+  const rounded = Math.round(value) || 0;
   if (rounded < 0) {
     return `($${wholeAudFormatter.format(Math.abs(rounded))})`;
   }
@@ -41,16 +41,14 @@ export function formatAudPrecise(value: number): string {
 
 export function formatAudCompact(value: number): string {
   const abs = Math.abs(value);
-  const sign = value < 0;
-  let core: string;
-  if (abs >= 1_000_000) {
-    core = `$${Number((abs / 1_000_000).toFixed(1))}M`;
-  } else if (abs >= 1_000) {
-    core = `$${Number((abs / 1_000).toFixed(1))}k`;
-  } else {
-    core = `$${wholeAudFormatter.format(Math.round(abs))}`;
+  const units = [[1e12, "T"], [1e9, "B"], [1e6, "M"], [1e3, "k"]] as const;
+  for (const [scale, suffix] of units) {
+    if (abs >= scale - (scale === 1e3 ? 0.5 : scale / 20000)) {
+      const amount = `$${Number((abs / scale).toFixed(1))}${suffix}`;
+      return value < 0 ? `(${amount})` : amount;
+    }
   }
-  return sign ? `(${core})` : core;
+  return formatAccountingAud(value);
 }
 
 export function formatPercent(value: number, decimals?: number): string {

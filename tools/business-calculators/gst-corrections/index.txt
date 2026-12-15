@@ -2,7 +2,7 @@
 
 Source: https://duguid.com.au/tools/business-calculators/gst-corrections/
 
-> Test whether a GST error from an earlier period can be corrected in a later return, its time and value limits, and whether an input tax credit is still claimable.
+> Check whether you can correct a GST error in a later return, the time and value limits and whether you can still claim an input tax credit.
 
 # GST corrections calculator
 
@@ -62,9 +62,9 @@ A $4,000 net debit error from the tax period starting 1 October 2024, whose retu
 
 ## Boundary cases
 
-Last verified 2026-11-29 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: GST corrections calculator
 
@@ -83,9 +83,17 @@ Assessed the day after the 4 years: the credit has lapsed | 2025-26 credit time 
 
 One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- GST adjustments calculator
+- GST calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- GST adjustments calculator: https://duguid.com.au/tools/business-calculators/gst-adjustments/
+- GST calculator: https://duguid.com.au/tools/business-calculators/gst/

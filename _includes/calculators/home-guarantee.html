@@ -1,6 +1,6 @@
 <section class="business-calculator" id="home-guarantee">
-<form method="dialog" class="calculator-split" data-calculator="home-guarantee">
-<fieldset disabled><legend>The property, loan and borrowers</legend><div class="form-grid">
+<form method="dialog" class="calculator-split" data-calculator="home-guarantee" autocomplete="off">
+<fieldset disabled aria-describedby="home-guarantee-input-help"><legend>The property, loan and borrowers</legend><div class="form-grid">
 <label class="field" for="home-guarantee-date">Day Housing Australia approved the guarantee (s 44(2))<input enterkeyhint="next" id="home-guarantee-date" name="date" type="date" min="2025-10-01" max="2027-06-30" value="2026-08-03" required /></label>
 <div class="field"><label for="home-guarantee-year">Financial year</label><select name="year" id="home-guarantee-year"><option value="2026-27" selected>2026-27</option><option value="2025-26">2025-26</option></select></div>
 <div class="field"><label for="home-guarantee-stream">Guarantee stream</label><select name="stream" id="home-guarantee-stream"><option value="first_home" selected>First Home Guarantee (s 29I)</option><option value="family_home">Family Home Guarantee (s 29IB)</option></select></div>
@@ -25,7 +25,7 @@
 <div class="field"><label for="home-guarantee-fact-term-30-years">The loan term is no more than 30 years after any construction (s 29C(2)(k), (3)(b))</label><select name="fact-term-30-years" id="home-guarantee-fact-term-30-years" required><option value="" selected>Choose an answer</option><option value="yes">Yes</option><option value="no">No</option></select></div>
 </div></fieldset>
 <button type="submit" class="button">Calculate</button></fieldset>
-<p class="field-note">Enter each fact as established.</p>
+<p class="field-note" id="home-guarantee-input-help">Enter each fact as established.</p>
 {% include calculator-example.html inputs="2026-27 First Home Guarantee; New South Wales: capital city and regional centre, property value $1,500,000.00, loan $1,425,000.00, 2 borrowers, issued 3 August 2026" rows="Loan-to-value ratio|95.00%;Eligible on these figures|Yes;Deposit|$75,000.00;Price cap for the area|$1,500,000.00;Conditions not met|None" principal="0" note="Housing Australia and the lender decide each guarantee; the price cap tests the property value, and Housing Australia also tests the purchase price" %}
 <div class="table-scroll" role="region" aria-label="Conditions" tabindex="0" hidden><table data-results="conditions"><caption>Conditions</caption><thead><tr><th scope="col">Condition and authority</th><th scope="col">Met</th></tr></thead><tbody></tbody></table></div>
 {% capture sources %}

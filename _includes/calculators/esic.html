@@ -1,6 +1,6 @@
 <section class="business-calculator" id="esic">
-<form method="dialog" class="calculator-split" data-calculator="esic">
-<fieldset disabled><legend>One investor’s new shares in one company</legend><div class="form-grid">
+<form method="dialog" class="calculator-split" data-calculator="esic" autocomplete="off">
+<fieldset disabled aria-describedby="esic-input-help"><legend>One investor’s new shares in one company</legend><div class="form-grid">
 <label class="field" for="esic-paid">Money paid for the shares (AUD)<input enterkeyhint="next" id="esic-paid" name="paid" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="100000" required /></label>
 <div class="field"><label for="esic-year">Income year the shares were issued</label><select name="year" id="esic-year"><option value="2026-27">2026-27</option><option value="2025-26" selected>2025-26</option><option value="2024-25">2024-25</option><option value="2023-24">2023-24</option><option value="2022-23">2022-23</option><option value="2021-22">2021-22</option><option value="2020-21">2020-21</option><option value="2019-20">2019-20</option><option value="2018-19">2018-19</option><option value="2017-18">2017-18</option><option value="2016-17">2016-17</option></select></div>
 <div class="field"><label for="esic-investor">Investor</label><select name="investor" id="esic-investor"><option value="individual" selected>Individual</option><option value="company">Company, not widely held</option><option value="widely_held_company">Widely held company or its 100% subsidiary</option><option value="esvclp">ESVCLP</option></select></div>
@@ -27,7 +27,7 @@
 <label class="field" for="esic-carried">Those offsets carried forward to this year (AUD)<input enterkeyhint="done" id="esic-carried" name="carried" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="0" /></label>
 </div>
 <button type="submit" class="button">Calculate</button></fieldset>
-<p class="field-note">The other ESICs’ fields apply only where this offer needed a disclosure document (section 360-20). Item 7 does not count with item 6.</p>
+<p class="field-note" id="esic-input-help">The other ESICs’ fields apply only where this offer needed a disclosure document (section 360-20). Item 7 does not count with item 6.</p>
 {% include calculator-example.html inputs="2025-26; individual investing $100,000.00; company incorporated 2024-25, expenses $300,000.00, income $20,000.00; items 1, 6" rows="Early stage innovation company|Yes;Innovation points|125;Amount for the issue of the shares|$100,000.00;20% of that amount|$20,000.00;Room under the $200,000 cap|$200,000.00;Tax offset|$20,000.00;Modified CGT treatment|Applies to these shares" principal="5" note="The offset is 20% of the amount for the issue, capped so the year’s offsets with affiliates and carried forward amounts do not exceed $200,000" %}
 {% capture sources %}
 <li>The offset and the company tests: Subdivision 360-A (sections 360-15 to 360-45) of the <a href="https://www.legislation.gov.au/C2004A05138/latest/text"><em>Income Tax Assessment Act 1997</em></a>, with the changes of Act No. 8 of 2020 for income years from 2018-19 and Act No. 92 of 2020 from 2021-22, as the ATO legal database gives them with their history notes, read 24 November 2026 for the command.</li>

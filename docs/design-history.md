@@ -1,5 +1,8 @@
 # duguid.com.au design history
 
+> File names refer to the revisions described below. Use the current
+> [design guide](../DESIGN.md) when editing the site.
+
 This is the dated refinement record that DESIGN.md carried until 4 November
 2026, moved here unchanged. It explains how each rule arose. Where an entry
 and DESIGN.md disagree, DESIGN.md is current.

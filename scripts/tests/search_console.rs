@@ -2295,14 +2295,23 @@ fn oauth_callback_rejects_denial_state_mismatch_replay_and_timeout() {
 }
 
 #[test]
-fn oauth_callback_ignores_favicon_before_valid_code() {
+fn oauth_callback_ignores_unrelated_requests_before_valid_code() {
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
     let addr = listener.local_addr().unwrap();
     let sender = std::thread::spawn(move || {
-        let mut s1 = TcpStream::connect(addr).unwrap();
-        s1.write_all(b"GET /favicon.ico HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n")
-            .unwrap();
-        let _ = s1.read(&mut [0u8; 256]);
+        for (request, status) in [
+            ("GET /favicon.ico HTTP/1.1", "404"),
+            ("GET /other?code=unused&state=good-state HTTP/1.1", "404"),
+            ("POST /?code=unused&state=good-state HTTP/1.1", "405"),
+            ("GARBAGE", "400"),
+            ("GET :999999/ HTTP/1.1", "400"),
+        ] {
+            let mut stream = TcpStream::connect(addr).unwrap();
+            write!(stream, "{request}\r\n\r\n").unwrap();
+            let mut reply = String::new();
+            let _ = stream.read_to_string(&mut reply);
+            assert!(reply.starts_with(&format!("HTTP/1.1 {status}")), "{reply}");
+        }
         let mut s2 = TcpStream::connect(addr).unwrap();
         s2.write_all(
             b"GET /?code=auth-code-123&state=good-state HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n",
@@ -2636,14 +2645,7 @@ fn callback_listener_and_guard_reject_malformed_http_and_request_floods() {
         .is_ok()
     );
 
-    for req in [
-        b"".as_slice(),
-        b"GARBAGE\r\n\r\n",
-        b"POST / HTTP/1.1\r\n\r\n",
-        b"GET :999999/ HTTP/1.1\r\n\r\n",
-        b"GET /other?code=a&state=s HTTP/1.1\r\n\r\n",
-        b"GET /?state=wrong HTTP/1.1\r\n\r\n",
-    ] {
+    for req in [b"".as_slice(), b"GET /?state=wrong HTTP/1.1\r\n\r\n"] {
         let listener = TcpListener::bind("127.0.0.1:0").unwrap();
         let addr = listener.local_addr().unwrap();
         let raw = req.to_vec();
@@ -2729,6 +2731,38 @@ fn mcp_test_store() -> MemoryCredentialStore {
         .set(KEYRING_SERVICE, KEYRING_ACCOUNT, &cred.to_string())
         .unwrap();
     store
+}
+
+#[test]
+fn mcp_rejects_null_ids_and_oversized_frames_and_labels_untrusted_data() {
+    let store = MemoryCredentialStore::new();
+    let http = AuthFakeHttp::with(vec![]);
+    let bad = handle_line(
+        r#"{"jsonrpc":"2.0","id":null,"method":"ping"}"#,
+        &store,
+        &http,
+    )
+    .unwrap();
+    assert_eq!(bad["error"]["code"], -32600);
+    let mut out = Vec::new();
+    let mut input = Cursor::new(vec![b'a'; (1 << 20) + 1]);
+    assert!(
+        serve_with(&mut input, &mut out, &store, &http)
+            .unwrap_err()
+            .contains("1 MiB")
+    );
+    assert!(out.is_empty());
+    let result = format_tool_result(Ok(Json::Object(vec![(
+        "query".into(),
+        Json::Str("external text".into()),
+    )])));
+    assert!(
+        result["content"][0]["text"]
+            .as_str()
+            .unwrap()
+            .starts_with("Untrusted Search Console data")
+    );
+    assert_eq!(result["structuredContent"]["query"], "external text");
 }
 
 #[test]

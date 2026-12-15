@@ -26,7 +26,7 @@ const RECORDS: [&str; 9] = [
     "resident-tax-rates-2026-27",
     "super-guarantee-rate-2026-27",
 ];
-const USAGE: &str =
+pub const USAGE: &str =
     "Usage: site-tools pin_rates_dataset <path to an australian-accounting checkout>\n";
 
 enum Git {
@@ -58,6 +58,10 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
         crate::print_text(USAGE, true).map_err(|e| e.to_string())?;
         return Ok(2);
     };
+    if checkout.starts_with('-') {
+        crate::print_text(USAGE, true).map_err(|e| e.to_string())?;
+        return Ok(2);
+    }
     let shown = PyPath::new(checkout).display();
     let commit = match git(&shown, &["rev-parse", "HEAD"])? {
         Git::Output(out) => crate::py::decode_utf8(&out)

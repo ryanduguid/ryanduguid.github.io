@@ -20,7 +20,8 @@ const EXPONENT = /^[+-]?\d+$/;
 
 /** True for digits only, or digits, a point and digits: the plain decimals the commands accept. @param {unknown} text */
 export function isPlainDecimal(text) {
-  const parts = String(text).split('.');
+  if (typeof text !== 'string') return false;
+  const parts = text.split('.');
   return parts.length <= 2 && parts.every((p) => DIGITS.test(p));
 }
 
@@ -32,7 +33,7 @@ function finiteParts(t) {
   const cut = body.search(/[eE]/);
   const mantissa = cut < 0 ? body : body.slice(0, cut);
   const expText = cut < 0 ? '0' : body.slice(cut + 1);
-  if (!EXPONENT.test(expText)) return null;
+  if (!EXPONENT.test(expText) || Math.abs(Number(expText)) > 8192) return null;
   const dot = mantissa.indexOf('.');
   const whole = dot < 0 ? mantissa : mantissa.slice(0, dot);
   const frac = dot < 0 ? '' : mantissa.slice(dot + 1);
@@ -43,6 +44,7 @@ function finiteParts(t) {
 
 /** Python's Decimal(text) for a string, or null where it raises InvalidOperation. @param {string} text @returns {Dec | null} */
 export function parse(text) {
+  if (typeof text !== 'string' || text.length > 8192) return null;
   const t = text.trim();
   const m = finiteParts(t);
   if (m) {
@@ -66,6 +68,7 @@ export const adjusted = (x) => x.exp + digits(x.coef) - 1;
 /** Rounds `coef` by dropping `drop` digits, half even, half up or down. @param {bigint} coef @param {number} drop
  * @param {'half_even' | 'half_up' | 'down'} mode */
 function shed(coef, drop, mode) {
+  if (!['half_even', 'half_up', 'down'].includes(mode)) throw new RangeError('Unknown rounding mode.');
   if (drop <= 0) return coef * pow10(-drop);
   const unit = pow10(drop);
   const q = coef / unit;
@@ -101,7 +104,7 @@ export function add(a, b, prec = 28) {
 }
 
 /** @param {Dec} x */
-export const negate = (x) => ({ ...x, neg: !x.neg });
+const negate = (x) => ({ ...x, neg: !x.neg });
 /** @param {Dec} a @param {Dec} b @param {number} [prec] */
 export const sub = (a, b, prec = 28) => add(a, negate(b), prec);
 

@@ -46,6 +46,8 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 ## Revenue and liability chart
 
+The interactive chart needs JavaScript. Use the calculator results for the figures.
+
 Cumulative revenue recognised against remaining contract liability (AUD).
 
 ## How the deferred revenue calculator works
@@ -62,9 +64,9 @@ A $12,000.00 contract performed from 1 July 2025 to 30 June 2026 in 2025-26, its
 
 ## Boundary cases
 
-Last verified 2026-11-30 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Deferred revenue calculator
 
@@ -84,9 +86,17 @@ Variable consideration: refused | 2025-26; $12,000.00 from 1 July 2025 to 30 Jun
 
 One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Related
+
+- Prepaid expenses calculator
+- Deferred tax calculator
+
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- Prepaid expenses calculator: https://duguid.com.au/tools/business-calculators/prepayments/
+- Deferred tax calculator: https://duguid.com.au/tools/business-calculators/deferred-tax/

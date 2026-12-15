@@ -1883,12 +1883,13 @@ fn header_checked_date(html: &str, rel: &str, failures: &mut Vec<String>) -> Opt
     // counts every following function as part of this one.
     static CHECKED: LazyLock<regex::Regex> = LazyLock::new(|| {
         regex::Regex::new(
-            "class=\"page-meta\">[^<]*Last checked <time datetime=\"([^\"]*)\">([^<]*)</time>",
+            "class=\"page-meta\">(?:[^<]*|Published <time datetime=\"[^\"]+\">[^<]+</time>\\. )Last checked <time datetime=\"([^\"]*)\">([^<]*)</time>",
         )
         .unwrap()
     });
-    static REVIEWED: LazyLock<regex::Regex> =
-        LazyLock::new(|| regex::Regex::new(r#"class="page-meta">[^<]*Last reviewed \d"#).unwrap());
+    static REVIEWED: LazyLock<regex::Regex> = LazyLock::new(|| {
+        regex::Regex::new(r#"class="page-meta">(?:[^<]*|Published <time datetime="[^"]+">[^<]+</time>\. )Last reviewed (?:<time datetime="[^"]+">)?\d"#).unwrap()
+    });
     let checked: Vec<(String, String)> = CHECKED
         .captures_iter(html)
         .map(|c| (c[1].to_owned(), c[2].to_owned()))

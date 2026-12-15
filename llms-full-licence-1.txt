@@ -116,5 +116,5 @@ This condition applies to the Functional Source License grant only. It does not 
 ## Links
 
 - LICENSE-DATA-AND-ARTWORK: https://duguid.com.au/LICENSE-DATA-AND-ARTWORK
-- http://www.apache.org/licenses/LICENSE-2.0: http://www.apache.org/licenses/LICENSE-2.0
+- http://www.apache.org/licenses/LICENSE-2.0: https://www.apache.org/licenses/LICENSE-2.0
 - https://github.com/ryanduguid/ryanduguid.github.io: https://github.com/ryanduguid/ryanduguid.github.io

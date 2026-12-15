@@ -33,8 +33,6 @@ pub const LAMBDA_MARKUP: &str = "<span class=\"function-symbol\">\u{3bb}</span>"
 /// pages' signs in it.
 const SYMBOL_OPEN: &str = "<span class=\"function-symbol\">";
 const RAW_COLOUR_PATTERN: &str = r"#[0-9a-f]{3,8}\b";
-pub const ACCOUNTING_LINK: &str =
-    "<link rel=\"stylesheet\" href=\"/assets/accounting-pages.css?v=20261126a\" />";
 pub const GOOGLE_FAVICON_LINKS: [&str; 2] = [
     "<link rel=\"icon\" type=\"image/png\" sizes=\"48x48\" href=\"/assets/favicon-48.png\" />",
     "<link rel=\"icon\" type=\"image/png\" sizes=\"96x96\" href=\"/assets/favicon-96.png\" />",
@@ -1414,15 +1412,19 @@ pub fn check_homepage_refinement(root: &Path) -> Result<Vec<String>, String> {
     Ok(failures)
 }
 
-/// The assets whose URLs carry `asset_version`, in digest order: the 3 site
-/// stylesheets, then the chart loader, stylesheet and bundle.
-pub const VERSIONED_ASSETS: [&str; 6] = [
+/// Assets whose URLs carry `asset_version`, in digest order.
+pub const VERSIONED_ASSETS: [&str; 11] = [
     "assets/tokens.css",
     "assets/site.css",
     "assets/reformed-agent.css",
     "assets/charts/loader.mjs",
     "assets/charts/bklit-charts.css",
     "assets/charts/bklit-charts.mjs",
+    "assets/accounting-pages.css",
+    "assets/depreciation-rates.css",
+    "assets/theme-boot.mjs",
+    "assets/view-mode.mjs",
+    "assets/accounting-pages.mjs",
 ];
 
 /// The first 12 hex digits of a SHA-256 over the versioned assets, so an
@@ -1517,6 +1519,7 @@ pub fn check_document_delivery(root: &Path, baseline: &Json) -> Result<Vec<Strin
         Ok(links) => links,
         Err(message) => return Ok(vec![message]),
     };
+    let accounting_link = site_link.replace("site.css", "accounting-pages.css");
     let mut failures = Vec::new();
     let mut indexable: Vec<String> = Vec::new();
     for key in baseline_keys(baseline, "json_ld")? {
@@ -1579,10 +1582,10 @@ pub fn check_document_delivery(root: &Path, baseline: &Json) -> Result<Vec<Strin
             ));
         }
         if raw.contains("/assets/accounting-pages.css")
-            && (count(&raw, ACCOUNTING_LINK) != 1 || count(&head, ACCOUNTING_LINK) != 1)
+            && (count(&raw, &accounting_link) != 1 || count(&head, &accounting_link) != 1)
         {
             failures.push(format!(
-                "{rel}: expected one versioned accounting stylesheet: {ACCOUNTING_LINK}"
+                "{rel}: expected one versioned accounting stylesheet: {accounting_link}"
             ));
         }
         if rel != crate::site_contracts::EMBED_REL

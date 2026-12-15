@@ -1,6 +1,6 @@
 <section class="business-calculator" id="age-pension">
-<form method="dialog" class="calculator-split" data-calculator="age-pension">
-<fieldset disabled><legend>The person, their income and their assets</legend><div class="form-grid">
+<form method="dialog" class="calculator-split" data-calculator="age-pension" autocomplete="off">
+<fieldset disabled aria-describedby="age-pension-input-help"><legend>The person, their income and their assets</legend><div class="form-grid">
 <label class="field" for="age-pension-date">Day the rate is for<input enterkeyhint="next" id="age-pension-date" name="date" type="date" min="2025-09-20" max="2027-03-19" value="2026-10-01" required /></label>
 <div class="field"><label for="age-pension-relationship">Single or a couple</label><select name="relationship" id="age-pension-relationship"><option value="single" selected>Single</option><option value="couple">A couple who both receive age pension</option></select></div>
 <div class="field"><label for="age-pension-homeowner">Homeowner</label><select name="homeowner" id="age-pension-homeowner"><option value="yes" selected>Yes</option><option value="no">No</option></select></div>
@@ -26,7 +26,7 @@
 <div class="field"><label for="age-pension-quarterly-energy-supplement">Is paid the energy supplement quarterly</label><select name="quarterly-energy-supplement" id="age-pension-quarterly-energy-supplement"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
 </div></fieldset>
 <button type="submit" class="button">Calculate</button></fieldset>
-<p class="field-note">Enter each fact as established. A ‘Yes’ the calculator does not work, such as an advance deduction, stops it with the provision that changes the rate.</p>
+<p class="field-note" id="age-pension-input-help">Enter each fact as established. A ‘Yes’ the calculator does not work, such as an advance deduction, stops it with the provision that changes the rate.</p>
 {% include calculator-example.html inputs="Single, homeowner, 1 October 2026; ordinary income $300.00 a fortnight, financial assets $100,000.00, assets $400,000.00" rows="Age pension a fortnight|$1,036.70;Maximum rate a fortnight|$1,237.70;Deemed income a fortnight|$92.85;Income test reduction|$83.42;Assets test reduction|$201.00;Rates applied|indexed 20 September 2026, limits and thresholds for 2026-27" principal="0" note="Services Australia works the rate from its own records; the calculator works only the stated figures" %}
 <div class="table-scroll" role="region" aria-label="Rates and limits applied" tabindex="0" hidden><table data-results="working"><caption>Rates and limits applied</caption><thead><tr><th scope="col">Amount</th><th scope="col">Authority</th><th scope="col">Value</th></tr></thead><tbody></tbody></table></div>
 {% capture sources %}

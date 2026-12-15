@@ -42,7 +42,7 @@ fn render_examples(items: &[serde_json::Value]) -> Vec<String> {
         .stdout(std::process::Stdio::piped())
         .stderr(std::process::Stdio::piped())
         .spawn()
-        .expect("bundle exec ruby");
+        .expect("bundle exec ruby: install Ruby and Bundler and run bundle install in the repository root");
     child
         .stdin
         .take()

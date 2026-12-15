@@ -4,8 +4,8 @@
 # rules (a tax file number, ABN, bank detail or Medicare number beside its
 # label) to the default betterleaks credential rules. That file is a copy of
 # rules.toml in ryanduguid/release-policy's secrets-scan action, which the
-# workflow runs; the action fails when the copy differs. This file holds only
-# this repository's allowlists.
+# workflow runs. The action fails when the copy differs. This file adds
+# local checks for labelled TFNs and the repository's allowlists.
 #
 # Run a local scan from the repository root, where the path below resolves:
 # betterleaks git . --config .gitleaks.toml
@@ -15,9 +15,23 @@ title = "ryanduguid.github.io"
 [extend]
 path = ".github/secrets-rules.toml"
 
+[[rules]]
+id = "au-tfn-field"
+description = "Tax file number in a camelCase field or after a parenthetical note"
+regex = '''(?i)\b(?:(?:[a-z]+tfn(?:number)?|tfnnumber|[a-z]+taxfilenumber)\b["' \t]*|tfn[ \t]*\([^\r\n)]{1,80}\)[ \t]*)[:=][ \t"']*(\d{3}[ -]?\d{3}[ -]?\d{2,3})\b'''
+tags = ["client-data", "australia"]
+
+[[rules]]
+id = "au-tfn-table"
+description = "Tax file number column with a possible identifier in the first data row"
+# Match the first or second column in a simple CSV, TSV or Markdown table.
+# Each alternative keeps the value under its label, skipping a Markdown divider.
+regex = '''(?im)^ *\|? *(?:["']?(?:tfn|tax[ _-]?file[ _-]?number)["']? *(?:[,|\t][^\r\n]*)?\r?\n(?:[|: \t-]*-[|: \t-]*\r?\n)? *\|?|[^,|\t\r\n]+[,|\t] *["']?(?:tfn|tax[ _-]?file[ _-]?number)["']? *(?:[,|\t][^\r\n]*)?\r?\n(?:[|: \t-]*-[|: \t-]*\r?\n)? *\|?[^,|\t\r\n]+[,|\t]) *["']?(\d{3}[ -]?\d{3}[ -]?\d{2,3})\b'''
+tags = ["client-data", "australia"]
+
 [[allowlists]]
 description = "The site's own published ABN"
-targetRules = ["au-tax-file-number", "au-business-number", "au-bank-account", "au-medicare-number"]
+targetRules = ["au-business-number"]
 regexes = [
   # The ABN this site publishes in its footer.
   '''^59[ -]?834[ -]?031[ -]?764$''',

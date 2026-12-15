@@ -7,6 +7,8 @@ use site_tools::licence_page::{OUTPUT_REL, SOURCE_REL, render_page, run};
 fn render_page_parses_headings_lists_and_links() {
     let sample = "# Title & <One>\r\n\r\nIntro paragraph.\r\n\r\n---\r\n\r\n# Section One\r\n\r\n## Sub\r\n\r\n### Leaf\r\n\r\n. leading dot\r\n#not-a-heading e.g. line.\r\n\r\n1. First item\r\n   continued here.\r\n2. See (https://example.com/a).\r\n\r\nParagraph with http://example.org/b.\r\n\r\n---\r\n\r\n## Condition\r\n\r\n1. Closing list item.\r\n";
     let html = render_page(sample).expect("render");
+    let quoted = render_page(&sample.replace("example.com/a", "example.com/a\"b&c")).unwrap();
+    assert!(quoted.contains(r#"href="https://example.com/a&quot;b&amp;c""#));
     assert!(html.contains("<h1>Title &amp; &lt;One&gt;</h1>"));
     assert!(html.contains("<p>Intro paragraph.</p>"));
     assert!(html.contains("<h2>Section One</h2>"));
@@ -80,6 +82,9 @@ fn committed_licence_page_preserves_every_clause_number_and_text_line() {
     let rendered = include_str!("../../licence/index.html");
     let expected = render_page(&source).expect("render committed source");
     assert_eq!(rendered, expected);
+    assert!(rendered.contains(
+        r#"href="https://www.apache.org/licenses/LICENSE-2.0">http://www.apache.org/licenses/LICENSE-2.0</a>"#
+    ));
 
     // Check every ordered list item keeps its exact source clause number and text in <ol>.
     let mut lists: Vec<(usize, Vec<String>)> = Vec::new();

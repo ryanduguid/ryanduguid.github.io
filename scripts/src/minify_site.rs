@@ -329,8 +329,8 @@ impl Stylesheet<'_> {
     }
 }
 
-/// Minify every .js, .mjs and .css file under `directory`; returns the file count and
-/// the bytes before and after.
+/// Minify scripts and styles except the verified Vite outputs. Return the
+/// number of processed files and their bytes before and after.
 pub fn minify_tree(directory: &Path) -> Result<(usize, u64, u64), String> {
     let mut totals = (0, 0, 0);
     let mut pending = vec![directory.to_path_buf()];
@@ -365,6 +365,11 @@ pub fn minify_tree(directory: &Path) -> Result<(usize, u64, u64), String> {
             // A link could point outside the tree, so the file it names is not rewritten.
             if !kind.is_file() {
                 return Err(format!("{}: not a regular file", path.display()));
+            }
+            if path.ends_with("assets/charts/bklit-charts.mjs")
+                || path.ends_with("assets/charts/bklit-charts.css")
+            {
+                continue;
             }
             let source = crate::read(&path)?;
             let minified = match extension {
@@ -460,10 +465,12 @@ fn screen_bundle(assets: &Path, accounting: Option<&Path>) -> Result<String, Str
     let site = crate::read(&assets.join("site.css"))?;
     let scoped = accounting.map(crate::read).transpose()?.unwrap_or_default();
     let bundle = css(&format!("{tokens}\n{site}\n{scoped}"))?;
-    let name = format!("screen-{}.css", &crate::sha256(&bundle)[..16]);
-    write_generated(&assets.join(&name), &bundle)?;
+    let version = &crate::sha256(&bundle)[..16];
+    write_generated(&assets.join("screen.css"), &bundle)?;
+    // Cached HTML from the last deployment with a hashed filename still links here.
+    write_generated(&assets.join("screen-6e9a29995f019804.css"), &bundle)?;
     Ok(format!(
-        r#"<link rel="stylesheet" href="/assets/{name}" />"#
+        r#"<link rel="stylesheet" href="/assets/screen.css?v={version}" />"#
     ))
 }
 

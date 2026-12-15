@@ -1,6 +1,6 @@
 <section class="business-calculator" id="ato-penalties-interest">
-<form method="dialog" class="calculator-split" data-calculator="ato-penalties-interest">
-<fieldset disabled><legend>ATO interest or penalty</legend><div class="form-grid">
+<form method="dialog" class="calculator-split" data-calculator="ato-penalties-interest" autocomplete="off">
+<fieldset disabled aria-describedby="ato-penalties-interest-input-help"><legend>ATO interest or penalty</legend><div class="form-grid">
 <label class="field" for="ato-penalties-interest-question">What to work out<select name="question" id="ato-penalties-interest-question"><option value="gic" selected>General interest charge (GIC) on an unpaid amount</option><option value="sic">Shortfall interest charge (SIC) on an amended assessment</option><option value="failure_to_lodge">Failure to lodge on time penalty</option><option value="statement_penalty">False or misleading statement penalty</option><option value="early_payment_interest">Interest the ATO pays on an early payment</option><option value="overpayment_interest">Interest the ATO pays on an overpayment</option><option value="remission">Remission of a charge or penalty (not worked)</option><option value="scheme_penalty">A scheme penalty (not worked)</option></select></label>
 </div>
 <fieldset data-show-field="question" data-show-values="gic"><legend class="visually-hidden">General interest charge</legend><div class="form-grid">
@@ -70,7 +70,7 @@
 <label class="field" for="ato-penalties-interest-op-decision">Overpaid because of an objection decision, a review or an amendment reducing the tax<select name="op-decision" id="ato-penalties-interest-op-decision"><option value="yes" selected>Yes</option><option value="no">No</option></select></label>
 </div></fieldset>
 <button type="submit" class="button">Calculate</button>
-<p class="field-note">Each amount is before remission. Dates run to 30 June 2028; the published GIC and SIC rates end on 31 March 2027.</p></fieldset>
+<p class="field-note" id="ato-penalties-interest-input-help">Each amount is before remission. Dates run to 30 June 2028; the published GIC and SIC rates end on 31 March 2027.</p></fieldset>
 {% include calculator-example.html inputs="GIC on $10,000.00 due 21 November 2025, to 30 June 2026" rows="GIC to 30 June 2026|$676.86;Paid in the period|$0.00;Owing at the end of that day, with GIC|$10,676.86;Days of GIC|222 days" principal="0" note="Before remission: the Commissioner may remit GIC (TAA 1953 s 8AAG), SIC (TAA Sch 1 s 280-160) and administrative penalties (s 298-20), which this calculator does not estimate" %}
 <div class="table-scroll" role="region" aria-label="Working" tabindex="0" hidden><table data-results="working"><caption>Working</caption><thead><tr><th scope="col">Days, period or part</th><th scope="col">Detail</th><th scope="col">Figure</th></tr></thead><tbody></tbody></table></div>
 {% capture sources %}

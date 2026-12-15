@@ -1,6 +1,6 @@
 <section class="business-calculator" id="gst-food-retailer">
-<form method="dialog" class="calculator-split" data-calculator="gst-food-retailer">
-<fieldset disabled><legend class="visually-hidden">The tax period and method</legend><div class="form-grid">
+<form method="dialog" class="calculator-split" data-calculator="gst-food-retailer" autocomplete="off">
+<fieldset disabled aria-describedby="gst-food-retailer-input-help"><legend class="visually-hidden">The tax period and method</legend><div class="form-grid">
 <label class="field" for="gst-food-retailer-start">Tax period starts<input enterkeyhint="next" id="gst-food-retailer-start" name="start" type="date" min="1900-01-01" max="2100-12-31" value="2025-07-01" required /></label>
 <label class="field" for="gst-food-retailer-end">Tax period ends<input enterkeyhint="next" id="gst-food-retailer-end" name="end" type="date" min="1900-01-01" max="2100-12-31" value="2025-09-30" required /></label>
 <div class="field"><label for="gst-food-retailer-method">Simplified accounting method</label><select name="method" id="gst-food-retailer-method"><option value="business_norms" selected>Business norms</option><option value="stock_purchases_every_period">Stock purchases, every tax period</option><option value="stock_purchases_two_samples">Stock purchases, 2 samples a year</option><option value="stock_purchases_five_percent">Stock purchases, 5% GST-free</option><option value="snapshot_every_period">Snapshot, every tax period</option><option value="snapshot_two_samples">Snapshot, 2 samples a year</option><option value="snapshot_five_percent">Snapshot, 5% GST-free</option><option value="supermarket_sales_percentage">Sales percentage (supermarkets and convenience stores)</option><option value="restaurant_purchases_snapshot">Purchases snapshot (restaurants, cafes and caterers)</option></select></div>
@@ -98,7 +98,7 @@
 </fieldset>
 </div>
 <button type="submit" class="button">Calculate</button></fieldset>
-<p class="field-note">Enter each fact as established. Only the facts and figures the chosen method uses are sent to it.</p>
+<p class="field-note" id="gst-food-retailer-input-help">Enter each fact as established. Only the facts and figures the chosen method uses are sent to it.</p>
 {% include calculator-example.html inputs="2025-26; business norms, 1 July 2025 to 30 September 2025; trading stock purchases $95,000.00; total sales $120,000.00; hot bread shop; eligibility: same premises taxable and GST-free food yes, SAM turnover $600,000.00, adequate point of sale equipment no, retailer type definition met yes" rows="GST-free sales|$60,000.00;Other sales|$60,000.00;GST-free purchases|$71,250.00;Other purchases|$23,750.00" principal="0" note="Each figure is rounded to the cent; a method applies from the start of the tax period specified in the notice choosing it, made in the approved form (GST Act s 123-10)" %}
 <div class="table-scroll" role="region" aria-label="Steps" tabindex="0" hidden><table data-results="steps"><caption>Steps</caption><thead><tr><th scope="col">Step and authority</th><th scope="col">Amount</th></tr></thead><tbody></tbody></table></div>
 <div class="table-scroll" role="region" aria-label="Rates and samples" tabindex="0" hidden><table data-results="rates"><caption>Rates and samples</caption><thead><tr><th scope="col">Rate or sample figure</th><th scope="col">Value</th></tr></thead><tbody></tbody></table></div>

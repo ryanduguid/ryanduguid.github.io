@@ -13,6 +13,53 @@ import { dec, div, lit, text } from '../assets/aa-decimal.mjs';
 import * as exact from '../assets/exact-decimal.mjs';
 import { decText, parseDec } from '../assets/non-resident-withholding.mjs';
 import { calculatorTools } from '../assets/webmcp-tools.mjs';
+import * as port from '../assets/aa-port.mjs';
+import * as command from '../assets/aa-command.mjs';
+import * as duty from '../assets/aa-decimal.mjs';
+import * as withholding from '../assets/withholding-decimal.mjs';
+import { number, commandCents, ratioCents, ratioPercent } from '../assets/money.mjs';
+
+test('decimal helpers reject unsafe exponents, unknown rounding modes and non-terminating division', () => {
+  for (const bad of ['1e999999999', '1e-999999999', '9'.repeat(8193), null, 2, ['2']]) assert.equal(exact.parse(bad), null);
+  assert.equal(exact.parse('1e-6').exp, -6);
+  assert.throws(() => exact.quantize(exact.d('1.5'), 0, 'half-up'), /rounding/);
+  assert.throws(() => port.quantize(port.int(2), 0, 'half_up'), /rounding/);
+  assert.throws(() => duty.quantize(lit('1'), 0), /rounding/);
+  assert.throws(() => div(lit('1'), lit('3')), /finite/);
+  assert.throws(() => div(lit('0'), lit('0')), /zero/);
+  assert.throws(() => withholding.q(1n, 0n), /zero/);
+  assert.equal(text(div(lit('3'), lit('24'))), '0.125');
+  for (const bad of ['1.2.3', '1-2', '', '.1', '1.', '--1', '+1', null, 10, '9'.repeat(8192) + 'x']) {
+    assert.throws(() => lit(bad));
+    assert.throws(() => withholding.dec(bad), { code: 'input.decimal_unreadable' });
+  }
+});
+
+test('shared amount and date helpers reject wrong types with their normal refusals', () => {
+  assert.equal(number('-0.00'), 0);
+  assert.throws(() => ratioCents(-1n, 2n), RangeError);
+  assert.throws(() => ratioCents(2n, 0n), RangeError);
+  assert.throws(() => ratioPercent(2, -1), RangeError);
+  for (const bad of [1, ['1'], null, {}]) {
+    assert.throws(() => commandCents(bad), { code: 'input.decimal_unreadable' });
+    assert.equal(parseDecimal(bad), null);
+    assert.equal(exact.isPlainDecimal(bad), false);
+    assert.equal(port.parseDec(bad), null);
+    assert.throws(() => port.money(bad), { code: 'input.amount_invalid' });
+  }
+  for (const bad of [null, '1', []]) {
+    assert.throws(() => port.readCall(bad, 'test', [], []), { code: 'input.not_object' });
+  }
+  assert.throws(() => port.readCall({ '': 0 }, 'test', [], []), { code: 'input.field_unknown' });
+  assert.throws(() => command.money({ finite: true, exponent: 0 }), { code: 'input.amount_invalid' });
+  assert.throws(() => command.longDay('2026-02-30'), { code: 'input.date_invalid' });
+  assert.throws(() => command.formatDay(Infinity), { code: 'input.date_invalid' });
+  assert.throws(() => port.formatDay(NaN), { code: 'input.date_invalid' });
+  for (const months of [1.5, NaN, Infinity, 1e308]) {
+    assert.throws(() => port.addMonths(0, months), { code: 'input.date_invalid' });
+  }
+  assert.throws(() => command.shownCents(5n, 1), { code: 'input.amount_invalid' });
+});
 
 const require = createRequire(import.meta.url);
 const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });

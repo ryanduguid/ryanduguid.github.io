@@ -174,11 +174,11 @@ const SKIPPED: [&str; 8] = [
     ".jekyll-cache",
 ];
 
-/// Whether the rendered site is available; tests that need it report and return otherwise.
+/// Optional checks return early when rendering fails. Required checks still fail.
 pub fn rendered() -> bool {
     if SITE.is_none() {
         eprintln!(
-            "skipped: no rendered site (set SITE_CHECKED or install Bundler with the site's gems)"
+            "no rendered site: set SITE_CHECKED or run bundle install in the repository root"
         );
     }
     SITE.is_some()
@@ -207,7 +207,11 @@ fn copy_tree_skipping(source: &Path, destination: &Path, skip: &dyn Fn(&Path) ->
 }
 
 pub fn root() -> &'static Path {
-    SITE.as_ref().expect("guarded by rendered()").as_path()
+    SITE.as_ref()
+        .expect(
+            "rendered site required: set SITE_CHECKED or run bundle install in the repository root",
+        )
+        .as_path()
 }
 
 const DESIGN_BASELINE: &str = "scripts/design_baseline.json";

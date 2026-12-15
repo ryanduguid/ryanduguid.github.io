@@ -22,6 +22,8 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 
 ## Projected balance chart
 
+The interactive chart needs JavaScript. Use the calculator results for the figures.
+
 Projected superannuation balance by age in future dollars and today’s dollars.
 
 ## How the super projection calculator works
@@ -59,9 +61,9 @@ A 30-year-old has $50,000.00 in super and earns $80,000.00 with employer contrib
 
 ## Boundary cases
 
-Last verified 2026-11-19 Sources & method
+Sources & method
 
-Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: Super projection calculator
 
@@ -93,6 +95,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 - Concessional catch-up calculator: https://duguid.com.au/tools/individual-tax/concessional-catch-up/

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 //! The Python behaviours the original builder's output depended on.
 //!
 //! The builder was a Python program, and its findings quote Python's own

@@ -67,7 +67,7 @@ tool: coal-lsl-levy
     </header>
 
     <div class="calculator-workspace site-shell">
-        <form id="calc-form" class="calculator-form" method="dialog">
+        <form id="calc-form" class="calculator-form" method="dialog" autocomplete="off">
       <div class="field calculator-example">
         <button type="button" id="load-example" class="button--secondary" aria-describedby="example-help">Load the fictional example</button>
         <p id="example-help" class="field-note">Replaces the current inputs with fictional figures. No client data.</p>
@@ -92,7 +92,7 @@ tool: coal-lsl-levy
 
       <div class="field">
         <label for="sacrificed">Salary sacrificed amount</label>
-        <input type="number" step="0.01" min="0" inputmode="decimal" id="sacrificed" name="sacrificed" aria-describedby="money-blank-help sacrificed-help" />
+        <input type="number" data-money step="0.01" min="0" inputmode="decimal" id="sacrificed" name="sacrificed" aria-describedby="money-blank-help sacrificed-help" />
         <p id="sacrificed-help" class="field-note">
           Applies to base rate of pay, ordinary rate of pay and annual salary.
           It does not apply to casual loading, bonuses, overtime or allowances.
@@ -315,17 +315,17 @@ tool: coal-lsl-levy
     <template id="fields-baseRate">
       <div class="field">
         <label for="baseRate">Base rate of pay</label>
-        <input type="number" step="0.01" min="0" inputmode="decimal" id="baseRate" name="baseRate" aria-describedby="money-blank-help baseRate-help" />
+        <input type="number" data-money step="0.01" min="0" inputmode="decimal" id="baseRate" name="baseRate" aria-describedby="money-blank-help baseRate-help" />
         <p id="baseRate-help" class="field-note">Enter the base rate pay for this reporting month.</p>
       </div>
       <div class="field">
         <label for="overtime">Overtime and penalty rates</label>
-        <input type="number" step="0.01" min="0" inputmode="decimal" id="overtime" name="overtime" aria-describedby="money-blank-help overtime-help" />
+        <input type="number" data-money step="0.01" min="0" inputmode="decimal" id="overtime" name="overtime" aria-describedby="money-blank-help overtime-help" />
         <p id="overtime-help" class="field-note">Enter overtime and penalty rates paid this reporting month.</p>
       </div>
       <div class="field">
         <label for="allowances">Allowances, excluding expense reimbursements</label>
-        <input type="number" step="0.01" min="0" inputmode="decimal" id="allowances" name="allowances" aria-describedby="money-blank-help allowances-help" />
+        <input type="number" data-money step="0.01" min="0" inputmode="decimal" id="allowances" name="allowances" aria-describedby="money-blank-help allowances-help" />
         <p id="allowances-help" class="field-note">
           Expense reimbursements are excluded under section 3B(1)(b)(iii).
           Including them here is a common error.
@@ -336,7 +336,7 @@ tool: coal-lsl-levy
     <template id="fields-annual">
       <div class="field">
         <label for="annualSalary">Annual salary paid this month</label>
-        <input type="number" step="0.01" min="0" inputmode="decimal" id="annualSalary" name="annualSalary" aria-describedby="money-blank-help annualSalary-help" />
+        <input type="number" data-money step="0.01" min="0" inputmode="decimal" id="annualSalary" name="annualSalary" aria-describedby="money-blank-help annualSalary-help" />
         <p id="annualSalary-help" class="field-note">Enter the annual salary amount paid for this reporting month.</p>
       </div>
     </template>
@@ -350,7 +350,7 @@ tool: coal-lsl-levy
       </div>
       <div class="field">
         <label for="casualBasePay">Base rate pay</label>
-        <input type="number" step="0.01" min="0" inputmode="decimal" id="casualBasePay" name="casualBasePay" aria-describedby="money-blank-help casualBasePay-help" />
+        <input type="number" data-money step="0.01" min="0" inputmode="decimal" id="casualBasePay" name="casualBasePay" aria-describedby="money-blank-help casualBasePay-help" />
         <p id="casualBasePay-help" class="field-note">
           Used with the casual loading below, when the instrument specifies a
           loading that can be quantified separately.
@@ -358,12 +358,12 @@ tool: coal-lsl-levy
       </div>
       <div class="field">
         <label for="casualLoading">Casual loading</label>
-        <input type="number" step="0.01" min="0" inputmode="decimal" id="casualLoading" name="casualLoading" aria-describedby="money-blank-help casualLoading-help" />
+        <input type="number" data-money step="0.01" min="0" inputmode="decimal" id="casualLoading" name="casualLoading" aria-describedby="money-blank-help casualLoading-help" />
         <p id="casualLoading-help" class="field-note">Enter a casual loading only when it can be quantified separately.</p>
       </div>
       <div class="field">
         <label for="ordinaryPay">All-in ordinary rate pay</label>
-        <input type="number" step="0.01" min="0" inputmode="decimal" id="ordinaryPay" name="ordinaryPay" aria-describedby="money-blank-help ordinaryPay-help" />
+        <input type="number" data-money step="0.01" min="0" inputmode="decimal" id="ordinaryPay" name="ordinaryPay" aria-describedby="money-blank-help ordinaryPay-help" />
         <p id="ordinaryPay-help" class="field-note">
           Used instead of base rate pay and loading, when the loading is
           already inside the ordinary rate or cannot be quantified separately.
@@ -373,7 +373,7 @@ tool: coal-lsl-levy
 
     <template id="bonus-row-template">
       <div class="bonus-row">
-        <label class="bonus-field"><span>Bonus amount</span><input type="number" step="0.01" min="0" inputmode="decimal" class="bonus-amount" aria-describedby="money-blank-help" data-help-template="bonus-amount" /></label>
+        <label class="bonus-field"><span>Bonus amount</span><input type="number" data-money step="0.01" min="0" inputmode="decimal" class="bonus-amount" aria-describedby="money-blank-help" data-help-template="bonus-amount" /></label>
         <label class="bonus-field"><span>Bonus frequency</span><select class="bonus-frequency">
           <option value="weekly">Weekly</option>
           <option value="fortnightly">Fortnightly</option>

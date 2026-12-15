@@ -1,12 +1,12 @@
 <section class="business-calculator" id="borrowing-expenses">
-<form method="dialog" class="calculator-split" data-calculator="borrowing-expenses">
-<fieldset disabled><legend>Borrowing expenses inputs</legend><div class="form-grid"><fieldset class="field"><legend>What to work out</legend><label><input type="radio" name="accounting" value="no" checked /> The tax deduction only</label><label><input type="radio" name="accounting" value="yes" /> The tax and the AASB 9 accounting column</label></fieldset><div class="field"><label for="borrowing-expenses-year">Income year asked about</label><select name="year" id="borrowing-expenses-year"><option value="2027-28">2027-28</option><option value="2026-27">2026-27</option><option value="2025-26">2025-26</option><option value="2024-25" selected>2024-25</option><option value="2023-24">2023-24</option><option value="2022-23">2022-23</option><option value="2021-22">2021-22</option><option value="2020-21">2020-21</option><option value="2019-20">2019-20</option><option value="2018-19">2018-19</option><option value="2017-18">2017-18</option></select></div>
+<form method="dialog" class="calculator-split" data-calculator="borrowing-expenses" autocomplete="off">
+<fieldset disabled aria-describedby="borrowing-expenses-input-help-1"><legend>Borrowing expenses inputs</legend><div class="form-grid"><fieldset class="field"><legend>What to work out</legend><label><input type="radio" name="accounting" value="no" checked /> The tax deduction only</label><label><input type="radio" name="accounting" value="yes" /> The tax and the AASB 9 accounting column</label></fieldset><div class="field"><label for="borrowing-expenses-year">Income year asked about</label><select name="year" id="borrowing-expenses-year"><option value="2027-28">2027-28</option><option value="2026-27">2026-27</option><option value="2025-26">2025-26</option><option value="2024-25" selected>2024-25</option><option value="2023-24">2023-24</option><option value="2022-23">2022-23</option><option value="2021-22">2021-22</option><option value="2020-21">2020-21</option><option value="2019-20">2019-20</option><option value="2018-19">2018-19</option><option value="2017-18">2017-18</option></select></div>
 <fieldset class="field"><legend>Is any loan’s money used for a holiday home or other leisure facility?</legend><label><input type="radio" name="leisure" value="no" checked /> No, or s 26-50(3) applies all year</label><label><input type="radio" name="leisure" value="yes" /> Yes</label></fieldset>
 <label class="field" for="borrowing-expenses-other-amount">Other borrowing expenses on loans not listed, income share (AUD, optional)<input enterkeyhint="next" id="borrowing-expenses-other-amount" name="other-amount" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" /></label>
 <label class="field" for="borrowing-expenses-other-year">Income year they were incurred<select name="other-year" id="borrowing-expenses-other-year"><option value="2027-28">2027-28</option><option value="2026-27">2026-27</option><option value="2025-26">2025-26</option><option value="2024-25" selected>2024-25</option><option value="2023-24">2023-24</option><option value="2022-23">2022-23</option><option value="2021-22">2021-22</option><option value="2020-21">2020-21</option><option value="2019-20">2019-20</option><option value="2018-19">2018-19</option><option value="2017-18">2017-18</option></select></label>
 </div>
 <h2>Loan 1</h2>
-<p class="field-note">Each loan’s borrowing expenses are spread over its own period of the loan, the shortest of the contract, the time to repayment and 5 years.</p>
+<p class="field-note" id="borrowing-expenses-input-help-1">Each loan’s borrowing expenses are spread over its own period of the loan, the shortest of the contract, the time to repayment and 5 years.</p>
 <div class="form-grid">
 <label for="borrowing-expenses-expenses-1">Borrowing expenses (AUD)<input enterkeyhint="next" id="borrowing-expenses-expenses-1" name="expenses-1" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="1600.00" /></label>
 <label for="borrowing-expenses-start-1">Day the money was first borrowed<input id="borrowing-expenses-start-1" name="start-1" type="date" min="2017-07-01" max="2100-12-31" value="2020-07-03" /></label>
@@ -21,9 +21,9 @@
 <label for="borrowing-expenses-qualifying-1">Accounting: funds a qualifying asset (AASB 123)?<select name="qualifying-1" id="borrowing-expenses-qualifying-1"><option value="no">No</option><option value="yes">Yes</option></select></label>
 </div>
 <h2>Loan 2 (optional)</h2>
-<p class="field-note">Leave the borrowing expenses blank to skip loan 2.</p>
+<p class="field-note" id="borrowing-expenses-input-help-2">Leave the borrowing expenses blank to skip loan 2.</p>
 <div class="form-grid">
-<label for="borrowing-expenses-expenses-2">Borrowing expenses (AUD)<input enterkeyhint="next" id="borrowing-expenses-expenses-2" name="expenses-2" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="1670.00" /></label>
+<label for="borrowing-expenses-expenses-2">Borrowing expenses (AUD)<input enterkeyhint="next" id="borrowing-expenses-expenses-2" name="expenses-2" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="1670.00" aria-describedby="borrowing-expenses-input-help-2" /></label>
 <label for="borrowing-expenses-start-2">Day the money was first borrowed<input id="borrowing-expenses-start-2" name="start-2" type="date" min="2017-07-01" max="2100-12-31" value="2020-07-17" /></label>
 <label for="borrowing-expenses-term-end-2">Last day of the loan contract (optional)<input id="borrowing-expenses-term-end-2" name="term-end-2" type="date" min="2017-07-01" max="2100-12-31" value="2040-07-16" /></label>
 <label for="borrowing-expenses-repaid-2">Day repaid or refinanced (optional)<input id="borrowing-expenses-repaid-2" name="repaid-2" type="date" min="2017-07-01" max="2100-12-31" /></label>
@@ -40,9 +40,9 @@
 <label for="borrowing-expenses-lender-fees-received-2">Accounting: fees received from the same lender or paid by it on your behalf (AUD, optional)<input enterkeyhint="next" id="borrowing-expenses-lender-fees-received-2" name="lender-fees-received-2" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" /></label>
 </div>
 <h2>Loan 3 (optional)</h2>
-<p class="field-note">Leave the borrowing expenses blank to skip loan 3.</p>
+<p class="field-note" id="borrowing-expenses-input-help-3">Leave the borrowing expenses blank to skip loan 3.</p>
 <div class="form-grid">
-<label for="borrowing-expenses-expenses-3">Borrowing expenses (AUD)<input enterkeyhint="next" id="borrowing-expenses-expenses-3" name="expenses-3" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" /></label>
+<label for="borrowing-expenses-expenses-3">Borrowing expenses (AUD)<input enterkeyhint="next" id="borrowing-expenses-expenses-3" name="expenses-3" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" aria-describedby="borrowing-expenses-input-help-3" /></label>
 <label for="borrowing-expenses-start-3">Day the money was first borrowed<input id="borrowing-expenses-start-3" name="start-3" type="date" min="2017-07-01" max="2100-12-31" /></label>
 <label for="borrowing-expenses-term-end-3">Last day of the loan contract (optional)<input id="borrowing-expenses-term-end-3" name="term-end-3" type="date" min="2017-07-01" max="2100-12-31" /></label>
 <label for="borrowing-expenses-repaid-3">Day repaid or refinanced (optional)<input id="borrowing-expenses-repaid-3" name="repaid-3" type="date" min="2017-07-01" max="2100-12-31" /></label>

@@ -51,7 +51,7 @@ const yearsLater = (iso, years) => {
 };
 /** A calendar date as YYYY-MM-DD from 1 January 1985. @param {string} value @param {string} label */
 function dateOf(value, label) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || isoOf(dayOf(value)) !== value || value < '1985-01-01') {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || isoOf(dayOf(value)) !== value || value < '1985-01-01') {
     throw new Error(`Enter the ${label} as a date.`);
   }
   return value;
@@ -65,6 +65,7 @@ export const longDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString
  * thousandths; 1.000 from 1 July 1999, as the index numbers stop at September 1999 (s 960-275(1)).
  * @param {string} iso */
 export function indexationFactor(iso) {
+  dateOf(iso, 'date of expenditure');
   if (iso >= '1999-07-01') return 1000n;
   const index = CPI[Number(iso.slice(0, 4))]?.[Math.floor((Number(iso.slice(5, 7)) - 1) / 3)];
   if (!index) throw new Error('The CPI index numbers start at the September 1985 quarter: enter a later date of expenditure.');

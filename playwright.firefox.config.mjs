@@ -9,7 +9,7 @@ import base from './playwright.config.mjs';
 // no phone emulation, so this is one desktop project; the width sweep in
 // site-quality.spec.mjs still checks every page at 320 and 390px. It reuses the
 // main configuration, and the screenshot comparisons skip because their
-// committed baselines are Chromium renders. CI does not run it:
+// committed baselines are Chromium renders. Weekly CI runs a subset. Run
 // `npm run test:browser:firefox` after a table or layout change.
 export default defineConfig({
   ...base,

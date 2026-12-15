@@ -1,6 +1,6 @@
 # Publish the validated Pages artifact
 
-The proposed publisher uses the Jekyll tree checked by the main `checks` job.
+The Pages workflow publishes the Jekyll tree checked by the main `checks` job.
 It waits for `checks-gates` and `publication`, then rechecks main and the external results after
 admission to `github-pages`. Deployment is serialised, and only the deploy job
 holds Pages and identity-token write permissions. PR, scheduled and manual runs

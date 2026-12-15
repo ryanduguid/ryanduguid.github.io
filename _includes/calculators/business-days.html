@@ -1,5 +1,5 @@
 <section class="business-calculator" id="business-days">
-<form method="dialog" class="calculator-split" data-calculator="business-days" data-holidays="{{ site.data.payday_super_business_days.non_business_days | jsonify | escape }}">
+<form method="dialog" class="calculator-split" data-calculator="business-days" data-holidays="{{ site.data.payday_super_business_days.non_business_days | jsonify | escape }}" autocomplete="off">
 <fieldset disabled><legend>Business days inputs, 2026 and 2027</legend><div class="form-grid"><fieldset class="field"><legend>Work out</legend>
 <label><input type="radio" name="mode" value="count" checked /> Business days between 2 dates</label>
 <label><input type="radio" name="mode" value="add" /> The date a number of business days after the start</label>
@@ -14,11 +14,11 @@
 <label><input type="radio" name="place" value="VIC" /> Victoria</label>
 <label><input type="radio" name="place" value="WA" /> Western Australia</label>
 <label><input type="radio" name="place" value="any" /> Any state or territory: skip full-day holidays throughout any of them (not ATO due-date concessions)</label></fieldset>
-<label class="field" for="business-days-start">Start date<input id="business-days-start" name="start" type="date" min="2026-01-01" max="2027-12-31" value="2026-12-21" required /></label>
-<label class="field" for="business-days-end">End date, to count between 2 dates<input id="business-days-end" name="end" type="date" min="2026-01-01" max="2027-12-31" value="2027-01-04" required /></label>
+<label class="field" for="business-days-start">Start date<input id="business-days-start" name="start" type="date" min="2026-01-01" max="2027-12-31" value="2026-12-21" required aria-describedby="business-days-input-help" /></label>
+<label class="field" for="business-days-end">End date, to count between 2 dates<input id="business-days-end" name="end" type="date" min="2026-01-01" max="2027-12-31" value="2027-01-04" required aria-describedby="business-days-input-help" /></label>
 <label class="field" for="business-days-count">Number of business days, to find a date<input id="business-days-count" name="count" type="number" inputmode="numeric" min="1" max="500" step="1" value="10" required /></label>
 </div>
-<p class="field-note">The count starts the day after the start date and includes the end date. Dates run from 1 January 2026 to 31 December 2027.</p>
+<p class="field-note" id="business-days-input-help">The count starts the day after the start date and includes the end date. Dates run from 1 January 2026 to 31 December 2027.</p>
 <button type="submit" class="button">Calculate</button></fieldset>
 {% include calculator-example.html inputs="New South Wales, start 21 December 2026, end 4 January 2027" rows="Business days after the start, to and including the end|7;Weekday public holidays skipped|25 December 2026 (Christmas Day), 28 December 2026 (Boxing Day / Boxing Day (observed) / Proclamation Day (observed)), 1 January 2027 (New Year's Day)" principal="0" note="Part-day and regional holidays count as business days; where a local day replaces Melbourne Cup Day or the WA King’s Birthday, the state date is still skipped. For ATO tax lodgment and payment due dates, check the ATO’s national list on the BAS due dates page, which counts whole-of-state holidays across Australia plus the 4 ATO-listed 2026 dates" %}
 {% capture sources %}

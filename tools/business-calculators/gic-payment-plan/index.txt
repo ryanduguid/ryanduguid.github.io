@@ -36,9 +36,9 @@ A $1,000.00 tax debt due on 1 October 2026 and paid by 3 equal monthly instalmen
 
 ## Boundary cases
 
-Last verified 2026-12-12 Sources & method
+Sources & method
 
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
 Boundary cases: GIC payment plan calculator
 
@@ -69,6 +69,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - quarterly GIC rate table: https://duguid.com.au/rates/general-interest-charge/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 109 business calculators: https://duguid.com.au/tools/business-calculators/
 - ATO penalties and interest calculator: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
 - 13-week cash forecast: https://duguid.com.au/tools/business-calculators/cash/
