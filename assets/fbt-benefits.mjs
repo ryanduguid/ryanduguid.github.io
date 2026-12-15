@@ -441,10 +441,11 @@ function residualPeriodDays(startText, endText, ended) {
   const end = isoDate(endText, 'period end date');
   if (start.iso > end.iso) throw new Error('The period start date must be on or before the period end date.');
   if (start.fbtEnded !== end.fbtEnded) {
-    throw new Error(`This period crosses 31 March (section 46): a period residual benefit extending across 2 FBT years `
-      + `is treated as a separate benefit for each FBT year, with each billing period treated as a separate benefit `
-      + `provided when payment is due and payable under subsection 46(2) where applicable. Enter the portion wholly `
-      + `within 1 April ${ended - 1} to 31 March ${ended} rather than annualising.`);
+    throw new Error(`This period crosses 31 March (section 46): a continuous period residual benefit extending across 2 FBT `
+      + `years is treated as a separate benefit for each FBT year, so enter the portion wholly within 1 April ${ended - 1} `
+      + `to 31 March ${ended} rather than annualising. For a regular billing-period benefit (subsection 46(2) and `
+      + `paragraph 149(1)(b)), do not split the bill across 31 March: value the whole bill as a non-period residual benefit `
+      + `in the FBT year payment becomes due and payable.`);
   }
   if (start.fbtEnded !== ended) {
     throw new Error(`The benefit period must fall wholly within the FBT year 1 April ${ended - 1} to 31 March ${ended} (section 46).`);

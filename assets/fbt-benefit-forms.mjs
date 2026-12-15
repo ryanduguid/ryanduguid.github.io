@@ -263,8 +263,8 @@ const RESIDUAL_LABELS = new Map([
   ['in-house-notional', 'in-house non-identical or fallback, 75% of notional value'],
   ['in-house-salary-packaging', 'in-house under salary packaging, 100% of notional value'],
   ['external-cost-price', 'external purchased at arm’s length, cost price'],
-  ['external-expenditure', 'external third-party provider, employer’s expenditure'],
-  ['external-notional', 'external other, notional value'],
+  ['external-expenditure', 'external third-party provider (not employer or associate), arm’s length expenditure'],
+  ['external-notional', 'external other (non-arm’s length or associate), notional value'],
 ]);
 
 const MINOR_BENEFIT_LABELS = new Map([

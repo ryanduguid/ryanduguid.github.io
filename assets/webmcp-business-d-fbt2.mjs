@@ -252,17 +252,20 @@ export function fbtResidualTool(kit, fbtResidual) {
       + 'year ending 31 March 2027 under Division 12 (sections 45 to 52) of the Fringe Benefits Tax Assessment Act 1986 '
       + '(Compilation No. 97, C2026C00332, 1 July 2026): in-house non-period (s 48) and period (s 49) rules distinguishing '
       + '75% lowest public price, 75% fallback notional value and 100% salary-packaged notional value, and external '
-      + 'non-period (s 50) and period (s 51) rules. Uses 47% FBT rate and exact statutory Type 1 (s 5B(1B), published as '
-      + '2.0802, where the employer or provider is entitled to GST credits for providing the benefit, not merely GST on an '
-      + 'invoice) or Type 2 (s 5B(1C), published as 1.8868) gross-up. Explicitly refuses airline transport and specialist '
-      + 'concessions ("specialist-airline-transport", ss 48(ab) and 49(ab)) and period spans crossing 31 March (s 46). Flags '
-      + 'external benefits strictly under $300 for s 58P minor benefits review without exempting automatically, marks '
-      + 'in-house benefits as ineligible for s 58P (s 58P(1)(c)), applies an optional remaining annual s 62 balance up to '
-      + 'non-salary-packaged in-house benefits only (default "0"; refused for external and salary-packaged benefits under '
-      + 's 62(2)), and excludes the s 52 otherwise deductible rule and ss 47 and 47A exemptions.',
+      + 'non-period (s 50) and period (s 51) rules (with ss 50(b) and 51(b) limited to arm\'s length expenditure to a '
+      + 'provider other than the employer or an associate; non-arm\'s length or associate cases use external-notional). Uses '
+      + '47% FBT rate and exact statutory Type 1 (s 5B(1B), published as 2.0802, where the employer or provider is entitled '
+      + 'to GST credits for providing the benefit, not merely GST on an invoice) or Type 2 (s 5B(1C), published as 1.8868) '
+      + 'gross-up. Explicitly refuses airline transport and specialist concessions ("specialist-airline-transport", ss 48(ab) '
+      + 'and 49(ab)) and continuous period spans crossing 31 March (s 46); regular billing-period benefits (s 46(2) and '
+      + 's 149(1)(b)) are valued as non-period in the FBT year payment becomes due and payable without splitting across 31 '
+      + 'March. Flags external benefits strictly under $300 for s 58P minor benefits review without exempting automatically, '
+      + 'marks in-house benefits as ineligible for s 58P (s 58P(1)(c)), applies an optional remaining annual s 62 balance '
+      + 'up to $1,000 for eligible in-house benefits outside salary packaging only (default "0"; refused for external and '
+      + 'salary-packaged benefits under s 62(2)), and excludes the s 52 otherwise deductible rule and ss 47 and 47A exemptions.',
     inputSchema: record({
-      method: choice(RESIDUAL_METHODS, 'Residual valuation rule under ss 48-51, or "specialist-airline-transport" (explicitly refused).'),
-      periodType: choice(['non-period', 'period'], '"non-period" (ss 48, 50) or "period" (ss 46, 49, 51); "non-period" when omitted.'),
+      method: choice(RESIDUAL_METHODS, 'Residual valuation rule under ss 48-51 (external-expenditure requires arm\'s length expenditure to a provider other than the employer or an associate; use external-notional for non-arm\'s length or associate cases), or "specialist-airline-transport" (explicitly refused).'),
+      periodType: choice(['non-period', 'period'], '"non-period" (ss 48, 50; also use for s 46(2) and s 149(1)(b) regular billing-period benefits in the FBT year payment becomes due and payable without splitting across 31 March) or "period" (ss 46, 49, 51, continuous period wholly within 2026-27); "non-period" when omitted.'),
       valuationAmount: text('cost', 'Base valuation amount for the chosen rule (lowest public price, arm\'s length cost/expenditure or notional value, including GST) in AUD (more than 0, up to 1,000,000,000).'),
       employeeContribution: text('cost', 'Employee contribution paid for the residual benefit in AUD; "0" when omitted.'),
       inHouseReductionAvailable: text('cost', 'Eligible in-house rules outside salary packaging only: independently established unused balance of the employee\'s $1,000 s 62 annual aggregate reduction in AUD (0 to 1000); "0" when omitted. Refused for external or salary-packaged benefits.'),

@@ -3184,11 +3184,24 @@ test('FBT residual engine and form cover all 11 regression cases, period rules a
   const t2 = calculations.fbtResidual({ method: 'external-notional', periodType: 'non-period', amount: '1000', contribution: '0', available: '0', type: '2' }, year);
   assert.deepEqual([t1.grossedUp, t1.fbt, t2.grossedUp, t2.fbt], [2080.22, 977.7, 1886.79, 886.79]);
 
-  // Case 9: Period crossing 31 March -> explicit refusal (both 31 March 2027 and 31 March 2026).
+  // Case 9: Period crossing 31 March -> explicit refusal (both 31 March 2027 and 31 March 2026),
+  // directing s 46(2) / s 149(1)(b) regular billing-period bills to non-period valuation in the FBT year due.
   assert.throws(() => run({ method: 'external-expenditure', 'period-type': 'period', 'period-start': '2027-01-01', 'period-end': '2027-06-30' }),
-    /This period crosses 31 March \(section 46\)/);
-  assert.throws(() => run({ method: 'external-expenditure', 'period-type': 'period', 'period-start': '2026-03-31', 'period-end': '2026-04-01' }),
-    /This period crosses 31 March \(section 46\)/);
+    /This period crosses 31 March \(section 46\).*subsection 46\(2\) and paragraph 149\(1\)\(b\).*non-period residual benefit/);
+  assert.throws(() => run({ method: 'external-expenditure', 'period-type': 'period', 'period-start': '2026-03-01', 'period-end': '2026-04-30' }),
+    /do not split the bill across 31 March: value the whole bill as a non-period residual benefit in the FBT year payment becomes due and payable/);
+  // March to April 2026 regular billing-period bill due in May 2026 is valued wholly in 2026-27 as non-period (no splitting).
+  const billingPeriodBill = run({ method: 'external-expenditure', 'period-type': 'non-period', amount: '600', contribution: '0', type: '1' });
+  assert.equal(billingPeriodBill.rows[0][1], 's 50(b)');
+  assert.equal(billingPeriodBill.rows[5][1], '$600.00');
+  assert.match(billingPeriodBill.inputs, /external third-party provider \(not employer or associate\), arm’s length expenditure/);
+  const residualHtml = readFileSync(new URL('../_includes/calculators/fbt-residual.html', import.meta.url), 'utf8');
+  assert.match(residualHtml, /March to April 2026 bill due in May 2026 belongs wholly to 2026-27/);
+  assert.match(residualHtml, /arm’s length expenditure to a third-party provider other than the employer or an associate/);
+  assert.match(residualHtml, /notional value for non-arm’s length or associate cases/);
+  // Non-arm's length external expenditure ($100 paid against $1,000 notional value, $0 contribution) uses external-notional -> $1,000.
+  const nonArmsLength = calculations.fbtResidual({ method: 'external-notional', periodType: 'non-period', amount: '1000', contribution: '0', available: '0', type: '1' }, year);
+  assert.deepEqual([nonArmsLength.provision, nonArmsLength.gross, nonArmsLength.taxableValue], ['s 50(c)', 1000, 1000]);
   // Wholly outside FBT year, reversed dates, invalid calendar dates (month 13, 30 Feb, non-string).
   assert.throws(() => run({ 'period-type': 'period', 'period-start': '2025-07-01', 'period-end': '2025-09-30' }),
     /must fall wholly within the FBT year 1 April 2026 to 31 March 2027/);
@@ -3203,8 +3216,10 @@ test('FBT residual engine and form cover all 11 regression cases, period rules a
   // Case 10: Unsupported specialist valuation (airline transport) -> explicit refusal.
   assert.throws(() => run({ method: 'specialist-airline-transport' }),
     /airline transport \(paragraphs 48\(ab\) and 49\(ab\)\)/);
-  // Unknown method, invalid periodType, non-positive amount, available > 1000, invalid gross-up type.
-  assert.throws(() => run({ method: 'unknown-rule' }), { message: 'Choose a valuation rule.' });
+  // Unknown and prototype-property methods, invalid periodType, non-positive amount, available > 1000, invalid gross-up type.
+  for (const badMethod of ['unknown-rule', 'constructor', '__proto__', 'toString']) {
+    assert.throws(() => run({ method: badMethod }), { message: 'Choose a valuation rule.' });
+  }
   assert.throws(() => run({ 'period-type': 'annual' }), { message: 'Choose whether the benefit is a non-period or period residual benefit.' });
   assert.throws(() => run({ amount: '0' }), { message: 'Enter an amount between 0.01 and 1000000000.' });
   assert.throws(() => run({ available: '1000.01' }), { message: 'Enter an amount between 0 and 1000.' });
