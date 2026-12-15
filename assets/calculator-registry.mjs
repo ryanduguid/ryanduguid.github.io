@@ -37,6 +37,7 @@ const engines = new Map([
   ['fbt-car-parking', ['fbt-benefits']],
   ['fbt-debt-waiver', ['fbt-benefits']],
   ['fbt-expense-payment', ['fbt-benefits']],
+  ['fbt-housing', ['fbt-housing']],
   ['fbt-instalment', ['fbt-instalment', 'fbt-return-page']],
   ['fbt-loan', ['fbt-benefits']],
   ['fbt-meal-entertainment', ['fbt-benefits']],

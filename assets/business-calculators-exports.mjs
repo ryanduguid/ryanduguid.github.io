@@ -3,6 +3,7 @@
 
 // The calculators business-calculators.mjs re-exports from their own modules.
 export { FBT_DEBT_WAIVER_YEARS, FBT_RESIDUAL_YEAR, RESIDUAL_METHODS, fbtCarParking, fbtDebtWaiver, fbtExpensePayment, fbtGrossUp, fbtLoan, fbtMealEntertainment, fbtProperty, fbtResidual } from './fbt-benefits.mjs';
+export { FBT_HOUSING_INDEXATION, FBT_HOUSING_METHODS, FBT_HOUSING_STATES, FBT_HOUSING_YEAR, fbtHousing } from './fbt-housing.mjs';
 export { fbtEvExemption } from './fbt-ev-exemption.mjs';
 export { landTaxYear } from './land-tax.mjs';
 export { motorVehicleDuty, motorVehicleDutyResult, motorVehicleDutyFormInput, motorVehicleDutyInputsText, MOTOR_VEHICLE_DUTY_YEARS } from './motor-vehicle-duty.mjs';

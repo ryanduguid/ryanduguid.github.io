@@ -55,7 +55,7 @@ Genuine commercial bad debt written off solely for commercial reasons is not a f
 A nil waived amount is refused | 2026-27, waived $0.00, employment-related waiver | Refused: enter an amount between 0.01 and 1000000000
 An unsupported FBT year is refused | 2016-17, waived $5,000.00, employment-related waiver | Refused: choose a supported FBT year from 2017-18 to 2026-27
 
-One of the 108 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -71,5 +71,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - commercial debt forgiveness under Division 245: https://duguid.com.au/tools/business-calculators/debt-forgiveness/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 108 business calculators: https://duguid.com.au/tools/business-calculators/
+- 109 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/

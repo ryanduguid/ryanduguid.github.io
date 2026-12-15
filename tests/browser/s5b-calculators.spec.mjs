@@ -12,7 +12,7 @@ test('/tools/ renders the 5-collection spotlight without JS and passes axe', asy
   await page.goto('/tools/');
   const cards = page.locator('.tools-spotlight__card');
   await expect(cards).toHaveCount(5);
-  await expect(cards.nth(0)).toContainText('108 business planning calculators');
+  await expect(cards.nth(0)).toContainText('109 business planning calculators');
   await expect(cards.nth(1)).toContainText('25 calculators');
   await expect(cards.nth(2)).toContainText('7,430 assets');
   await expect(cards.nth(3)).toContainText('100 prompts');
@@ -46,7 +46,7 @@ test('without JavaScript every calculator and the FBT category remain reachable'
   await page.locator('.calc-category-bar a[href="#cat-fbt"]').click();
   await expect(page).toHaveURL(/#cat-fbt$/);
   await expect(page.locator('#cat-fbt')).toBeInViewport();
-  await expect(page.locator('.calculator-list > li:visible')).toHaveCount(108);
+  await expect(page.locator('.calculator-list > li:visible')).toHaveCount(109);
 
   await page.goto('/tools/individual-tax/');
   await expect(page.locator('#calc-filter')).toBeHidden();
@@ -55,7 +55,7 @@ test('without JavaScript every calculator and the FBT category remain reachable'
 });
 
 for (const hub of [
-  { path: '/tools/business-calculators/', count: 108, heading: '#cat-pricing-loans', query: 'division 7a' },
+  { path: '/tools/business-calculators/', count: 109, heading: '#cat-pricing-loans', query: 'division 7a' },
   { path: '/tools/individual-tax/', count: 25, heading: '#cat-tax-pay', query: 'take-home' },
 ]) {
   test(`${hub.path} keeps its layout steady while hub-routes.mjs loads`, async ({ page }) => {
@@ -101,12 +101,12 @@ test('Back restores this directory search and the matching calculator links toge
   const matches = page.locator('.calculator-list > li:visible');
   const gst = page.locator('.calculator-list a[href="/tools/business-calculators/gst/"]');
   await field.fill('GST');
-  await expect(count).toHaveText('Showing 14 of 108 calculators.');
+  await expect(count).toHaveText('Showing 14 of 109 calculators.');
   await gst.click();
   await expect(page).toHaveURL(/\/business-calculators\/gst\/$/);
   await page.goBack();
   await expect(field).toHaveValue('GST');
-  await expect(count).toHaveText('Showing 14 of 108 calculators.');
+  await expect(count).toHaveText('Showing 14 of 109 calculators.');
   await expect(matches).toHaveCount(14);
   const last = matches.last().locator('a').first();
   await last.evaluate(link => link.scrollIntoView({ block: 'center', behavior: 'instant' }));
@@ -135,13 +135,13 @@ test('Back restores this directory search and the matching calculator links toge
   await expect(page.locator('.calc-category-bar')).toBeHidden();
   await field.clear();
   await expect(page.locator('.calc-category-bar a:visible')).toHaveCount(await page.locator('h2[id^="cat-"]').count());
-  await expect(matches).toHaveCount(108);
+  await expect(matches).toHaveCount(109);
   await gst.click();
   await expect(page).toHaveURL(/\/business-calculators\/gst\/$/);
   await page.goBack();
   await expect(field).toHaveValue('');
-  await expect(count).toHaveText('Showing all 108 calculators.');
-  await expect(matches).toHaveCount(108);
+  await expect(count).toHaveText('Showing all 109 calculators.');
+  await expect(matches).toHaveCount(109);
 });
 
 test('TO-2: fragment share link stays strictly in hash, round-trips state and auto-opens details', async ({ page, context }) => {
