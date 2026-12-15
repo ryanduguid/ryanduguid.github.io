@@ -731,8 +731,10 @@ test('FBT debt waiver works Type 2 gross-up across years and genuine commercial 
     'Inputs: FBT year 2025-26, amount waived $1,000.00, employment-related waiver. '
     + 'Taxable value: $1,000.00. Grossed-up taxable value (Type 2): $1,886.79. FBT at 47%: $886.79. '
     + 'Under section 15, the taxable value is the full amount waived: neither recipient’s contributions nor the '
-    + 'otherwise deductible rule reduces a debt waiver fringe benefit. If the total taxable value of the employee’s '
-    + 'non-excluded fringe benefits for the FBT year is more than $2,000, report the benefit at the Type 2 gross-up rate (1.8868).');
+    + 'otherwise deductible rule reduces a debt waiver fringe benefit. Assumes a non-exempt employment-related waiver '
+    + 'and does not assess the section 58P minor benefits exemption (under $300; TD 2008/11 paragraph 14). If the total '
+    + 'taxable value of the employee’s non-excluded fringe benefits for the FBT year is more than $2,000, report the '
+    + 'benefit at the Type 2 gross-up rate (1.8868).');
   await form.getByLabel('Genuine commercial bad debt written off solely for commercial reasons').check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output')).toContainText('No debt waiver fringe benefit arises');

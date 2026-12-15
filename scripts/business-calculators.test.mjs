@@ -3018,12 +3018,16 @@ test('FBT debt waiver engine and form handle employment waivers, commercial bad 
   assert.deepEqual(badDebt.rows, [['Taxable value', '$0.00']]);
   assert.equal(badDebt.principal, 0);
   assert.match(badDebt.note, /No debt waiver fringe benefit arises: a genuine bad debt written off solely for commercial reasons.*chapter 8/);
-  // Boundary FBT year (2017-18) and direct fbtGrossUp default fbtRate ('47') for Type 1, Type 2 and invalid type.
+  // Boundary FBT year (2017-18) and direct fbtGrossUp for Type 1, Type 2, invalid type and missing fbtRate.
   assert.deepEqual(calculations.fbtDebtWaiver({ waived: '1000', fbtYear: '2017-18', commercialBadDebt: false }),
     { fringeBenefit: true, taxableValue: 1000, grossedUp: 1886.79, fbt: 886.79 });
-  assert.deepEqual(calculations.fbtGrossUp(100000n, '2'), { grossedUp: 1886.79, fbt: 886.79 });
-  assert.deepEqual(calculations.fbtGrossUp(500000n, '1'), { grossedUp: 10401.08, fbt: 4888.51 });
-  assert.throws(() => calculations.fbtGrossUp(100000n, '3'), { message: 'Choose a gross-up type.' });
+  assert.deepEqual(calculations.fbtGrossUp(100000n, '2', '47'), { grossedUp: 1886.79, fbt: 886.79 });
+  assert.deepEqual(calculations.fbtGrossUp(500000n, '1', '47'), { grossedUp: 10401.08, fbt: 4888.51 });
+  assert.throws(() => calculations.fbtGrossUp(100000n, '3', '47'), { message: 'Choose a gross-up type.' });
+  assert.throws(() => calculations.fbtGrossUp(100000n, '2', undefined), { message: 'Enter a number using digits only.' });
+  // Regression: fbtCar fails closed when year.fbtRate is omitted or undefined.
+  assert.throws(() => calculations.fbtCar(fbtInputs({}), { days: '365', type: '1' }),
+    { message: 'Enter a number using digits only.' });
   // Refusals: unsupported FBT year, non-boolean commercialBadDebt, zero/negative/non-finite/over-max waived.
   assert.throws(() => calculations.fbtDebtWaiver({ waived: '5000', fbtYear: '2016-17', commercialBadDebt: false }),
     { message: 'Choose a supported FBT year from 2017-18 to 2026-27.' });

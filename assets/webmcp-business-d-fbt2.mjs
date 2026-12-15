@@ -193,7 +193,9 @@ export function fbtDebtWaiverTool(kit, fbtDebtWaiver) {
       + '(47% FBT rate; Type 2 gross-up worked at exact 1 ÷ 0.53, published as 1.8868, because under section 149A and '
       + 'ATO FBT guide chapter 8 section 8.2 GST does not affect debt waiver fringe benefits). Under section 15, the '
       + 'taxable value is the full amount of the payment or repayment waived, with no recipient\'s contribution reduction '
-      + 'and no otherwise deductible rule. A genuine commercial bad debt written off solely for commercial reasons is not '
+      + 'and no otherwise deductible rule. Assumes a non-exempt employment-related debt waiver and does not assess the '
+      + 'section 58P minor benefits exemption (qualifying infrequent and irregular benefits under $300, as recognised in '
+      + 'TD 2008/11 paragraph 14). A genuine commercial bad debt written off solely for commercial reasons is not '
       + 'a debt waiver fringe benefit (returns nil taxable value and FBT). Refuses non-positive, invalid or unsupported '
       + 'FBT year inputs.',
     inputSchema: record({

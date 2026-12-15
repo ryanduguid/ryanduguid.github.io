@@ -344,8 +344,8 @@ export const FBT_DEBT_WAIVER_YEARS = ['2017-18', '2018-19', '2019-20', '2020-21'
 
 /** Grossed-up taxable value and FBT in dollars from a taxable value in integer cents, using
  * the statutory Type 1 (s 5B(1B)) or Type 2 (s 5B(1C)) exact ratio at `fbtRate`%.
- * @param {bigint} taxableCents @param {string} type @param {string} [fbtRate] */
-export function fbtGrossUp(taxableCents, type, fbtRate = '47') {
+ * @param {bigint} taxableCents @param {string} type @param {string} fbtRate */
+export function fbtGrossUp(taxableCents, type, fbtRate) {
   if (!['1', '2'].includes(type)) throw new Error('Choose a gross-up type.');
   // The FBT rate in basis points, b. Type 1, (rate + 10%) / ((1 - rate) x 1.1 x rate), is
   // 100,000 (b + 1,000) / (11 b (10,000 - b)); Type 2, 1 / (1 - rate), is 10,000 / (10,000 - b).

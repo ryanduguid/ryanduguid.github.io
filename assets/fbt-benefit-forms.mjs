@@ -252,8 +252,10 @@ function debtWaiver(_form, calculate, { aud, value, money }) {
   return { inputs, principal: 2,
     rows: [['Taxable value', aud(r.taxableValue)], ['Grossed-up taxable value (Type 2)', aud(r.grossedUp)], ['FBT at 47%', aud(r.fbt)]],
     note: 'Under section 15, the taxable value is the full amount waived: neither recipient’s contributions nor the '
-      + 'otherwise deductible rule reduces a debt waiver fringe benefit. If the total taxable value of the employee’s '
-      + 'non-excluded fringe benefits for the FBT year is more than $2,000, report the benefit at the Type 2 gross-up rate (1.8868)' };
+      + 'otherwise deductible rule reduces a debt waiver fringe benefit. Assumes a non-exempt employment-related waiver '
+      + 'and does not assess the section 58P minor benefits exemption (under $300; TD 2008/11 paragraph 14). If the total '
+      + 'taxable value of the employee’s non-excluded fringe benefits for the FBT year is more than $2,000, report the '
+      + 'benefit at the Type 2 gross-up rate (1.8868)' };
 }
 
 /** The result of the FBT benefit form `form`, for renderResult in accounting-pages.mjs.
