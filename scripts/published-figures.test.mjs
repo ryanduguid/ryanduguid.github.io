@@ -200,6 +200,10 @@ const FIGURES = {
   },
   'fbt-car-parking': { 11.48: [/# threshold/, edge('fbt-car-parking', 1, 'fee', 'below', { holds: (r) => r.benefit })] },
   'fbt-property': { 1000: [/# (in-house )?reduction/, edge('fbt-property', 1, 'available', 'below')] },
+  'fbt-residual': {
+    300: [/under # review/, edge('fbt-residual', 5, 'amount', 'above', { holds: (r) => r.minorBenefitStatus === 'review-required' })],
+    1000: [/# cap/, edge('fbt-residual', 0, 'available', 'below')],
+  },
   'foreign-resident-withholding': {
     750000: [/12\.5% (from|with the) #/, edge('foreign-resident-withholding', 0, 'market_value', 'above',
       { holds: positive('amountPayable'), patch: { acquisition_date: '2024-06-01', year: '2023-24' } })],
