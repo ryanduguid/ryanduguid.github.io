@@ -1143,7 +1143,9 @@ fn a_commit_late_in_a_utc_day_is_stamped_with_its_sydney_date() {
 }
 
 /// The repository files a tool release refresh reads and writes.
-const REFRESHED: [&str; 7] = [
+const REFRESHED: [&str; 9] = [
+    "changelog/index.html",
+    "feed.xml",
     "_data/tools.json",
     "_data/tool_releases.json",
     "scripts/design_baseline.json",
@@ -1611,12 +1613,16 @@ fn a_calculator_revision_lookup_failure_stops_the_refresh() {
 /// A site with no tools whose release refresh reaches every write.
 fn empty_release_site() -> tempfile::TempDir {
     let root = tempfile::tempdir().unwrap();
-    for dir in ["_data", "tools"] {
+    for dir in ["_data", "tools", "changelog"] {
         std::fs::create_dir(root.path().join(dir)).unwrap();
     }
     for (rel, text) in [
         ("_data/tools.json", "{}\n"),
         ("_data/tool_releases.json", "{}\n"),
+        (
+            "changelog/index.html",
+            r#"<section aria-labelledby="tool-releases"></section>"#,
+        ),
         ("tools/index.html", "<p>Tools</p>\n"),
         ("sitemap.xml", "<urlset></urlset>\n"),
         (

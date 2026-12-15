@@ -31,7 +31,7 @@ on:
   workflow_dispatch:
     inputs:
       releases_only:
-        description: Check release references without refreshing dates or checking the live site
+        description: Check release references and the tracking issue only
         type: boolean
         default: false
 
@@ -44,8 +44,41 @@ concurrency:
 
 env:
   BRANCH: automation/source-freshness
+  RELEASE_BRANCH: automation/tool-releases
+  RUST_TOOLCHAIN: "1.100"
 
 jobs:
+  # Keep the live checks running during editorial review, but do not regenerate
+  # a patch, build the site or mint a publication token for an open refresh.
+  pending:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || !inputs.releases_only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      releases: ${{ steps.prs.outputs.releases }}
+      stamps: ${{ steps.prs.outputs.stamps }}
+    steps:
+      - name: Find pending refreshes in this repository
+        id: prs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100" \
+            --jq '.[] | select(.head.repo.full_name == .base.repo.full_name) | [.number, .head.ref] | @tsv')
+          while read -r number branch; do
+            if [[ "$branch" =~ ^$RELEASE_BRANCH(-[0-9a-f]{40})?$ ]]; then
+              echo "releases=$number" >> "$GITHUB_OUTPUT"
+            elif [[ "$branch" =~ ^$BRANCH(-[0-9a-f]{40})?$ ]]; then
+              echo "stamps=$number" >> "$GITHUB_OUTPUT"
+            else
+              continue
+            fi
+            echo "::notice::Keeping the work on pull request #$number."
+          done <<< "$open"
+
   # Builds site-tools for the release and production checks with read-only access,
   # so the job that writes the tracking issue compiles nothing.
   release-tools:
@@ -61,7 +94,10 @@ jobs:
         with:
           persist-credentials: false
       - name: Install the pinned Rust toolchain
-        run: rustup toolchain install 1.99 --profile minimal
+        run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: scripts -> target
       - name: Build site-tools
         run: cargo build --locked --bin site-tools
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -186,13 +222,13 @@ jobs:
   # version only when the licence file the page links is byte for byte the one
   # at the version it leaves (the same Git blob), and that page's JSON-LD is then
   # pinned in the design baseline; a changed or unread file, or a version nobody
-  # named, is left for a person. Capability prose, the changelog row a tagged
-  # release needs and any other licence name stay editorial, so that pull
-  # request is never set to auto-merge: its checks show what is left to write.
+  # named, is left for a person. The refresh adds dated links and feed entries.
+  # Review capability prose, install commands and any changed licence in the
+  # draft before merging it.
   # Like the stamp job, this job runs the tools read-only and hands a patch on.
   tool-releases:
-    needs: [release-tools, releases]
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.release-tools.result == 'success' }}
+    needs: [release-tools, releases, pending]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.release-tools.result == 'success' && needs.pending.result == 'success' && needs.pending.outputs.releases == '' }}
     timeout-minutes: 10
     runs-on: ubuntu-24.04
     permissions:
@@ -298,6 +334,7 @@ jobs:
           chmod +x "$tools"
           mapfile -t changed < <(git diff --cached --name-only --no-renames)
           "$tools" stamp_source_freshness --verify-tool-releases "$RUNNER_TEMP/base" "${changed[@]}"
+          "$tools" build_feed --check
           "$tools" build_llms_full --check
 
   publish-tool-releases:
@@ -307,8 +344,6 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
-    env:
-      RELEASE_BRANCH: automation/tool-releases
     steps:
       - name: Mint the pull request token
         id: app-token
@@ -333,18 +368,12 @@ jobs:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          # An open refresh pull request may hold a reviewer's prose and
-          # changelog edits, so it is never overwritten; it is noted instead.
-          if gh pr view "$RELEASE_BRANCH" --json state --jq .state 2>/dev/null | grep -q OPEN; then
-            echo "::notice::The open refresh pull request is left as it is; the first run after it merges or closes opens a fresh one."
-            exit 0
-          fi
           # Only the patch check-tool-releases checked, byte for byte.
           echo "$PATCH_SHA256  $RUNNER_TEMP/tool-releases/tool-releases.patch" | sha256sum --check --strict
           git apply --index "$RUNNER_TEMP/tool-releases/tool-releases.patch"
           # The release refresh writes only the snapshot, each tool page, the
-          # tools index, the home page, the sitemap and llms.txt, and with a
-          # carried licence name the tool data and the design baseline;
+          # tools index, home page, changelog, feed, sitemap and llms.txt. With a
+          # carried licence name it updates the tool data and design baseline.
           # build_llms_full writes the text mirrors and copies llms.txt into
           # .well-known. The refresh only rewrites files main already has, so
           # any other change (a new, deleted or retyped file) or a changed file
@@ -353,6 +382,7 @@ jobs:
           unexpected=$(git diff --cached --name-only --no-renames -- . \
             ':(exclude)_data/tool_releases.json' ':(exclude)_data/tools.json' \
             ':(exclude)scripts/design_baseline.json' ':(exclude)index.html' ':(exclude)sitemap.xml' \
+            ':(exclude)changelog/index.html' ':(exclude)feed.xml' \
             ':(exclude)llms.txt' ':(exclude).well-known/llms.txt' ':(exclude)tools/index.html' \
             ':(exclude,glob)tools/*/index.html' ':(exclude,glob)**/index.txt' ':(exclude,glob)llms-full*.txt')
           not_rewritten=$(git diff --cached --name-only --no-renames --diff-filter=m)
@@ -364,15 +394,16 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -C "$RELEASE_BRANCH"
           git commit -m "Refresh the tool release snapshot"
           gh auth setup-git
-          git push --force origin "$RELEASE_BRANCH"
-          gh pr create \
+          # A closed PR or an interrupted create can leave a branch behind.
+          branch="$RELEASE_BRANCH-$(git rev-parse HEAD)"
+          git push --force-with-lease="refs/heads/$branch:" origin "HEAD:refs/heads/$branch"
+          gh pr create --draft \
             --base main \
-            --head "$RELEASE_BRANCH" \
+            --head "$branch" \
             --title "Refresh the tool release snapshot" \
-            --body "$RUN_URL rewrote _data/tool_releases.json and the pages it feeds from the published stable release tags. Before merging: add the Tool releases row each new tag needs in changelog/index.html, review the capability prose and review dates of each changed page, name in _data/tools.json any licence the refresh left unnamed (it carries a name forward only from an unchanged licence file), then run site-tools stamp_source_freshness --sync-releases. This pull request is not set to auto-merge."
+            --body "$RUN_URL refreshed the snapshot, dated tag links, feed and machine indexes. Review each changed page against the release, including installation pins, capabilities, licences and review dates. Check the changelog and any licence the refresh could not carry forward, then run site-tools stamp_source_freshness --sync-releases. This draft requires review and does not auto-merge."
 
   # The public site is delivered through Cloudflare, which can rewrite the
   # HTML and add headers the repository never sees. This job fetches the live
@@ -398,15 +429,17 @@ jobs:
           "$RUNNER_TEMP/site-tools/site-tools" check_production
 
   stamp:
+    needs: pending
     # Only main: a manual run from another branch would otherwise carry that
     # branch's commits into the stamp pull request opened against main.
-    if: github.ref == 'refs/heads/main' && github.event.schedule != '0 6 * * 0,2-6' && (github.event_name != 'workflow_dispatch' || !inputs.releases_only)
+    if: needs.pending.outputs.stamps == '' && github.ref == 'refs/heads/main' && github.event.schedule != '0 6 * * 0,2-6' && (github.event_name != 'workflow_dispatch' || !inputs.releases_only)
     timeout-minutes: 30
     runs-on: ubuntu-24.04
     permissions:
       contents: read
     outputs:
       changed: ${{ steps.changed.outputs.changed }}
+      patch: ${{ steps.record.outputs.patch }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -430,7 +463,7 @@ jobs:
           enable-cache: true
       - name: Install the pinned Rust toolchain
         working-directory: scripts
-        run: rustup toolchain install 1.99 --profile minimal
+        run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: scripts -> target
@@ -443,9 +476,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Rebuild the full-text index from the stamped page
-        run: scripts/target/debug/site-tools build_llms_full --write
-
       - name: Stop early when no date moved
         id: changed
         shell: bash
@@ -456,14 +486,21 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Rebuild the full-text index from the stamped page
+        if: steps.changed.outputs.changed == 'true'
+        run: scripts/target/debug/site-tools build_llms_full --write
+
       - name: Site checks
         if: steps.changed.outputs.changed == 'true'
         run: scripts/target/debug/site-tools check_site --offline
 
       - name: Record the change
+        id: record
         if: steps.changed.outputs.changed == 'true'
         shell: bash
-        run: git diff --binary > "$RUNNER_TEMP/stamps.patch"
+        run: |
+          git diff --binary > "$RUNNER_TEMP/stamps.patch"
+          echo "patch=$(sha256sum "$RUNNER_TEMP/stamps.patch" | cut -d " " -f 1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.changed.outputs.changed == 'true'
         with:
@@ -473,11 +510,11 @@ jobs:
           overwrite: true
           retention-days: 1
 
-  # Branch protection merges only a branch that is up to date with main, and GitHub
-  # never updates one by itself, so every run brings an open stamp pull request up
-  # to date and auto-merge then lands it once the checks pass again.
+  # Only update a date refresh that is still queued to merge. A maintainer
+  # may have paused it by disabling auto-merge or converting it to a draft.
   update-stamp-pr:
-    if: github.ref == 'refs/heads/main'
+    needs: pending
+    if: needs.pending.outputs.stamps != ''
     timeout-minutes: 5
     runs-on: ubuntu-24.04
     permissions: {}
@@ -490,16 +527,21 @@ jobs:
           private-key: ${{ secrets.SOURCE_FRESHNESS_APP_PRIVATE_KEY }}
           permission-contents: write
           permission-pull-requests: write
-      - name: Update the stamp pull request when main has moved
+      - name: Keep a queued date refresh up to date
+        shell: bash
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ needs.pending.outputs.stamps }}
         run: |
-          status=$(gh pr list --head "$BRANCH" --state open --json mergeStateStatus \
-            --jq '.[0].mergeStateStatus // empty')
-          if [ "$status" = BEHIND ]; then
-            gh pr update-branch "$BRANCH"
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER")
+          if ! jq -e '.state == "open" and .draft == false and .auto_merge != null and
+            .base.ref == "main" and .mergeable_state == "behind" and
+            .user.login == "ryanduguid-source-freshness[bot]" and .head.repo.full_name == .base.repo.full_name' <<< "$pr" >/dev/null; then
+            exit 0
           fi
+          sha=$(jq -r '.head.sha' <<< "$pr")
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/update-branch" -f expected_head_sha="$sha"
 
   publish:
     needs: stamp
@@ -532,32 +574,32 @@ jobs:
       - name: Open or update the pull request
         shell: bash
         env:
+          PATCH_SHA256: ${{ needs.stamp.outputs.patch }}
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
+          echo "$PATCH_SHA256  $RUNNER_TEMP/stamps/stamps.patch" | sha256sum --check --strict
           git apply --index "$RUNNER_TEMP/stamps/stamps.patch"
           # Auto-merge lands this change unreviewed, so it may touch only the
           # stamped page and its text mirrors.
           unexpected=$(git diff --cached --name-only --no-renames -- . \
             ':(exclude)tools/index.html' ':(exclude)tools/index.txt' ':(exclude,glob)llms-full*.txt')
-          if [ -n "$unexpected" ]; then
-            printf '%s\n' "$unexpected" >&2
+          metadata=$(git diff --cached --summary --no-renames)
+          if [ -n "$unexpected$metadata" ]; then
+            printf '%s\n' "$unexpected" "$metadata" >&2
             echo "::error::The stamp patch changes files outside the stamp contract"
             exit 1
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -C "$BRANCH"
           git commit -m "Refresh source freshness stamps"
           gh auth setup-git
-          git push --force origin "$BRANCH"
-          if ! gh pr view "$BRANCH" --json state --jq .state 2>/dev/null | grep -q OPEN; then
-            gh pr create \
-              --base main \
-              --head "$BRANCH" \
-              --title "Refresh source freshness stamps" \
-              --body "The last commit date of one or more tool sources has moved. Dates come from the GitHub API at build time and are baked into tools/index.html, so the published site makes no runtime request. The offline site checks passed on this branch before it was pushed; the checks workflow runs on this pull request, which squash-merges once the required checks pass."
-          fi
-          # Required checks, including Codacy and SonarCloud, still gate the merge.
-          if [ "$(gh pr view "$BRANCH" --json autoMergeRequest --jq '.autoMergeRequest != null')" != true ]; then
-            gh pr merge "$BRANCH" --auto --squash
-          fi
+          sha=$(git rev-parse HEAD)
+          branch="$BRANCH-$sha"
+          git push --force-with-lease="refs/heads/$branch:" origin "HEAD:refs/heads/$branch"
+          gh pr create \
+            --base main \
+            --head "$branch" \
+            --title "Refresh source freshness stamps" \
+            --body "The last commit date of one or more tool sources has moved. Dates come from the GitHub API at build time and are baked into tools/index.html, so the published site makes no runtime request. The offline site checks passed on this branch before it was pushed; the checks workflow runs on this pull request, which squash-merges once the required checks pass."
+          # Only this date-only commit may be queued for automatic merge.
+          gh pr merge "$branch" --auto --squash --match-head-commit "$sha"
