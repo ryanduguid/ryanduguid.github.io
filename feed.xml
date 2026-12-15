@@ -15,6 +15,13 @@
     <summary>Updated the AI tools installation guide, subcontract ledger guide, evidence register, agent skills manifest and machine indexes for Australian Accounting Skills v0.13.0 (125 workflows, 271 validation cards, Apache License 2.0, Claude Code plugin pinning Aus Accounting MCP 0.15.0 and calculators 2.1.1, including the failure to lodge penalty and Northern Territory payroll tax corrections).</summary>
   </entry>
   <entry>
+    <title>Reformed Agent v0.24.0</title>
+    <link href="https://github.com/yungSNAT/reformed-agent/releases/tag/v0.24.0" />
+    <id>https://duguid.com.au/changelog/#entry-9b7a63b29ea95ca9</id>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary>Reformed Agent: release v0.24.0.</summary>
+  </entry>
+  <entry>
     <title>Subcontract ledger skills v0.13.0</title>
     <link href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.13.0" />
     <id>https://duguid.com.au/changelog/#entry-7f6d139f274323f2</id>

@@ -49,7 +49,7 @@ const person = { '@id': `${site}/about/#person` };
 const date = /^\d{4}-\d{2}-\d{2}$/;
 const softwareLicenceFile = /^https:\/\/github\.com\/ryanduguid\/[^/]+\/blob\/.+\/LICENSE$/;
 const reformedAgentRepo = 'https://github.com/yungSNAT/reformed-agent';
-const reformedAgentLicence = 'https://github.com/yungSNAT/reformed-agent/blob/v0.22.0/LICENSE';
+const reformedAgentLicence = 'https://github.com/yungSNAT/reformed-agent/blob/v0.24.0/LICENSE';
 const siteSoftwareLicence = 'https://github.com/ryanduguid/ryanduguid.github.io/blob/main/LICENSE';
 const pageRights = `${site}/privacy/#licences`;
 const dataLicence = `${site}/LICENSE-DATA-AND-ARTWORK`;
@@ -121,6 +121,9 @@ for (const route of routes) {
     for (const node of nodes.filter(n => typesOf(n).some(t => softwareTypes.includes(t)))) {
       if (route === '/reformed-agent/' && node.codeRepository === reformedAgentRepo) {
         expect(node.license, `${node.name} licence`).toBe(reformedAgentLicence);
+        expect(node.softwareVersion).toBe('0.24.0');
+        expect(node.downloadUrl).toBe(`${reformedAgentRepo}/releases/tag/v${node.softwareVersion}`);
+        expect(node.releaseNotes).toBe(node.downloadUrl);
       } else {
         expect(node.codeRepository, `${node.name} codeRepository`).toMatch(/^https:\/\/github\.com\/ryanduguid\//);
         if (typesOf(node).includes('WebApplication')) {
