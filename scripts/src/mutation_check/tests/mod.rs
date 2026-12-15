@@ -496,6 +496,11 @@ fn the_embedded_table_carries_every_entry() {
     );
     let names: HashSet<&str> = table.mutations.iter().map(|m| m.name.as_str()).collect();
     assert_eq!(names.len(), table.mutations.len());
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    for path in table.shared.iter().chain(&table.test_files) {
+        assert!(root.join(path).exists(), "missing mutation fixture: {path}");
+    }
+    let sources = read_sources(&root, &table).unwrap();
     for m in table.controls.iter().chain(&table.mutations) {
         assert!(
             m.file.starts_with("assets/") && m.file.ends_with(".mjs"),
@@ -508,6 +513,12 @@ fn the_embedded_table_carries_every_entry() {
             m.name
         );
         assert!(!m.find.is_empty(), "{}", m.name);
+        assert_eq!(
+            sources[m.file.as_str()].matches(&m.find).count(),
+            1,
+            "stale mutation: {}",
+            m.name
+        );
     }
 }
 
