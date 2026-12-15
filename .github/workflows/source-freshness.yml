@@ -510,9 +510,8 @@ jobs:
           overwrite: true
           retention-days: 1
 
-  # Branch protection merges only a branch that is up to date with main, and GitHub
-  # never updates one by itself, so every run brings an open stamp pull request up
-  # to date and auto-merge then lands it once the checks pass again.
+  # Only update a date refresh that is still queued to merge. A maintainer
+  # may have paused it by disabling auto-merge or converting it to a draft.
   update-stamp-pr:
     needs: pending
     if: needs.pending.outputs.stamps != ''
@@ -528,7 +527,7 @@ jobs:
           private-key: ${{ secrets.SOURCE_FRESHNESS_APP_PRIVATE_KEY }}
           permission-contents: write
           permission-pull-requests: write
-      - name: Recover a checked stamp and keep it up to date
+      - name: Keep a queued date refresh up to date
         shell: bash
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
@@ -536,20 +535,13 @@ jobs:
           PR_NUMBER: ${{ needs.pending.outputs.stamps }}
         run: |
           pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER")
-          if ! jq -e '.state == "open" and .draft == false and .base.ref == "main" and
+          if ! jq -e '.state == "open" and .draft == false and .auto_merge != null and
+            .base.ref == "main" and .mergeable_state == "behind" and
             .user.login == "ryanduguid-source-freshness[bot]" and .head.repo.full_name == .base.repo.full_name' <<< "$pr" >/dev/null; then
             exit 0
           fi
           sha=$(jq -r '.head.sha' <<< "$pr")
-          # If enabling auto-merge was interrupted, only the original checked
-          # stamp is eligible. An edited or draft branch stays with its owner.
-          if jq -e '.auto_merge == null' <<< "$pr" >/dev/null; then
-            if [ "$(jq -r '.head.ref' <<< "$pr")" != "$BRANCH-$sha" ]; then exit 0; fi
-            gh pr merge "$PR_NUMBER" --auto --squash --match-head-commit "$sha"
-          fi
-          if jq -e '.mergeable_state == "behind"' <<< "$pr" >/dev/null; then
-            gh api --method PUT "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/update-branch" -f expected_head_sha="$sha"
-          fi
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/update-branch" -f expected_head_sha="$sha"
 
   publish:
     needs: stamp

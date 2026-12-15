@@ -389,17 +389,18 @@ fn pending_edits_and_the_checked_stamp_patch_are_protected() {
         let pattern = format!("^{dollar}{branch}(-[0-9a-f]{{40}})?$", dollar = '$');
         assert!(pending.iter().any(|l| l.contains(&pattern)));
     }
-    let recover = job(&text, "update-stamp-pr");
+    let update = job(&text, "update-stamp-pr");
     assert!(
-        recover
+        update
             .iter()
             .any(|l| l.contains(r#".user.login == "ryanduguid-source-freshness[bot]""#))
     );
+    assert!(!update.iter().any(|l| l.starts_with("gh pr merge ")));
     in_order(
-        &recover,
+        &update,
         &[
-            r#"if [ "$(jq -r '.head.ref' <<< "$pr")" != "$BRANCH-$sha" ]; then exit 0; fi"#,
-            r#"gh pr merge "$PR_NUMBER" --auto --squash --match-head-commit "$sha""#,
+            r#"if ! jq -e '.state == "open" and .draft == false and .auto_merge != null and"#,
+            r#".base.ref == "main" and .mergeable_state == "behind" and"#,
             r#"gh api --method PUT "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/update-branch" -f expected_head_sha="$sha""#,
         ],
     );

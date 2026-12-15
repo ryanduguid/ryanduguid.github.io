@@ -152,10 +152,10 @@ private key the secret `SOURCE_FRESHNESS_APP_PRIVATE_KEY`; the job requests a
 token limited to those 2 permissions. The job then enables squash auto-merge, so
 the pull request lands once the required checks pass and the branch is up to date
 with `main`; it refuses a patch that changes anything but `tools/index.html`,
-`tools/index.txt` and the `llms-full` mirrors. GitHub never updates the branch by
-itself, so every run of the workflow on `main` brings an open stamp pull request up
-to date with the same App token. A required check that fails leaves the pull
-request open for a fix.
+`tools/index.txt` and the `llms-full` mirrors. Subsequent scheduled runs update
+the branch only whilst auto-merge is enabled. A draft or a paused pull request
+stays with its reviewer. If initial setup stopped before enabling auto-merge,
+review the existing pull request and enable squash auto-merge there.
 
 The same workflow runs `site-tools check_production`, which fetches the
 live pages and holds them to the delivery promises in the README: the five
