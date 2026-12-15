@@ -1,4 +1,4 @@
-# Central production: Shutdown, effective life: 15 years
+# Shutdown and fire/gas systems, effective life: 15 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/shutdown-and-fire-gas-systems/
 

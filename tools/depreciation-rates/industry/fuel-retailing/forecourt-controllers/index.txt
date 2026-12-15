@@ -1,4 +1,4 @@
-# Point of sale assets: Forecourt, effective life: 6 years
+# Forecourt controllers, effective life: 6 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/fuel-retailing/forecourt-controllers/
 

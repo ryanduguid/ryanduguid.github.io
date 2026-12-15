@@ -1,4 +1,4 @@
-# AGRICULTURE, FORESTRY: Bores, effective life: 30 years
+# Water assets: Bores (Table A), effective life: 30 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/bores/
 

@@ -1,8 +1,8 @@
-# Newspaper mailroom: Inserters, effective life: 10 years
+# Inserters and inserting systems, effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/printing-support-services/inserters-and-inserting-systems/
 
-> Newspaper mailroom: Inserters, effective life: 10 years. Prime cost 10.00%, diminishing value 20.00% if first held from 10 May 2006. Updated 1 January 2007.
+> Inserters and inserting systems, effective life: 10 years. Prime cost 10.00%, diminishing value 20.00% if first held from 10 May 2006. Updated 1 January 2007.
 
 # Newspaper mailroom assets: Inserters and inserting systems (incorporating feeders and feeder chains)
 

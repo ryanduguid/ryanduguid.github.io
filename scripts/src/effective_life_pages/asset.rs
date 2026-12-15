@@ -151,7 +151,17 @@ pub fn title_candidates(group: &Group, entry: &Entry, life: &Life) -> Vec<String
         let parent_room = room.saturating_sub(short.chars().count() + 2).max(room / 2);
         let prefix = fit(&parent, parent_room);
         let leaf = fit(row, room - prefix.chars().count() - 2);
+        // A whole row is clearer than a qualified fragment such as "Other".
+        if leaf != row && !leaf.contains(' ') && short == row {
+            labels.push(short.clone());
+        }
         labels.push(format!("{prefix}: {leaf}"));
+        // The same heading can occur in both tables. Keep it for short rows
+        // such as "Generally" before trying a more distant heading.
+        if !row.contains(' ') {
+            let table = if group.table == Table::A { "A" } else { "B" };
+            labels.push(format!("{}: {row} (Table {table})", parent.trim()));
+        }
     }
     if row.split_whitespace().count() > 1 {
         labels.push(short);

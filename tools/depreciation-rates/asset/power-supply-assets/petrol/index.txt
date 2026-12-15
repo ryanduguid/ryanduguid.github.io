@@ -1,4 +1,4 @@
-# Table B: Petrol, effective life: 5 years
+# Generators, portable: Petrol (Table B), effective life: 5 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/asset/power-supply-assets/petrol/
 

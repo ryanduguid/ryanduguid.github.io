@@ -113,8 +113,9 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
     individualTaxTools, fhssTools, workExpensesTools, governmentSuperTools, pensionMinimumTools,
     transferBalanceTools, residencyDaysTools, lodgmentRequiredTools, dbIncomeCapTools, foreignPensionTools, scholarshipTools, crystallisationTools, helpIndexationTools, essDiscountTools,
   }) => {
+    // Only the current page's engine is loaded. Keep the other tool getters lazy.
     const individual = engines ? individualTaxTools(engines) : {};
-    const tools = {
+    const tools = new Map(Object.entries({
       ...(fhssMod.fhss ? fhssTools(fhssMod) : {}),
       ...(workExpensesMod.workExpenses ? workExpensesTools(workExpensesMod) : {}),
       ...(transferBalanceMod.transferBalance ? transferBalanceTools(transferBalanceMod) : {}),
@@ -128,11 +129,11 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       ...(crystallisationMod.superCrystallisation ? crystallisationTools(crystallisationMod) : {}),
       ...(helpIndexationMod.helpIndexation ? helpIndexationTools(helpIndexationMod) : {}),
       ...(essDiscountMod.essDiscount ? essDiscountTools(essDiscountMod) : {}),
-    };
+    }));
     await Promise.all(forms.map(async form => {
       const kind = form.dataset.calculator;
-      const tool = Object.hasOwn(individual, kind) ? individual[kind] : Object.hasOwn(tools, kind) ? tools[kind]
-        : await (await import('./webmcp-business.mjs')).businessTool(kind, calculate);
+      const tool = Object.hasOwn(individual, kind) ? Reflect.get(individual, kind)
+        : tools.get(kind) ?? await (await import('./webmcp-business.mjs')).businessTool(kind, calculate);
       if (tool) await register(tool);
     }));
   }).catch(error => console.warn('WebMCP tool registration failed:', error));
@@ -337,16 +338,22 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
         if (rows) renderTableRows(table, rows);
       }
     };
-    const markProblem = error => {
+    const focusOutput = () => {
+      output.tabIndex = -1;
+      output.focus({ preventScroll: true });
+      output.scrollIntoView({ behavior: 'instant', block: 'nearest' });
+    };
+    const markProblem = (error, fallback) => {
       const name = error?.field;
-      if (typeof name !== 'string') return false;
-      const control = form.elements.namedItem(name) || form.elements.namedItem(name.replaceAll('_', '-'));
-      if (!(control instanceof HTMLElement) || control.matches(':disabled')) return false;
+      const control = typeof name === 'string' && (form.elements.namedItem(name) || form.elements.namedItem(name.replaceAll('_', '-')));
+      if (!(control instanceof HTMLElement) || control.matches(':disabled')) {
+        fallback?.();
+        return;
+      }
       fieldErrors.showFieldError(control, inputMessage(error), false);
       const drawer = control.closest('details');
       if (drawer) drawer.open = true;
       control.focus();
-      return true;
     };
     form.addEventListener('submit', event => {
       event.preventDefault();
@@ -390,12 +397,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
         emitChart('duguid:calculator-invalid', null);
         output.textContent = inputMessage(error);
         form.dataset.calculated = 'error';
-        if (focusResult && markProblem(error)) return;
+        if (focusResult) markProblem(error, focusOutput);
+        return;
       }
-      if (!focusResult) return;
-      output.tabIndex = -1;
-      output.focus({ preventScroll: true });
-      output.scrollIntoView({ behavior: 'instant', block: 'nearest' });
+      if (focusResult) focusOutput();
     });
 
     const schema = extractFormSchema(form);
@@ -417,7 +422,13 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
     const sampleActions = document.createElement('div');
     sampleActions.className = 'calc-utility-actions calc-example-actions';
     sampleActions.append(example);
-    let syncYearButtons = () => {};
+    /** @type {HTMLButtonElement[]} */
+    const yearButtons = [];
+    const syncYearButtons = activeYear => {
+      for (const btn of yearButtons) {
+        btn.setAttribute('aria-pressed', btn.dataset.globalYear === activeYear ? 'true' : 'false');
+      }
+    };
     for (const clear of [true, false]) {
       const button = document.createElement('button');
       button.type = 'button';
@@ -457,14 +468,6 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       statusEl.className = 'field-note calc-utility-status';
       statusEl.setAttribute('role', 'status');
       statusEl.setAttribute('aria-live', 'polite');
-
-      /** @type {HTMLButtonElement[]} */
-      const yearButtons = [];
-      syncYearButtons = (activeYear) => {
-        for (const btn of yearButtons) {
-          btn.setAttribute('aria-pressed', btn.dataset.globalYear === activeYear ? 'true' : 'false');
-        }
-      };
 
       const applyYearChange = (newYear, { persist, fromStorage }) => {
         if (!schema.yearField) return;

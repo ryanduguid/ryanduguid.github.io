@@ -149,6 +149,17 @@ function findPrimaryYearField(fields) {
   return candidate ?? { yearField: null, supportedGlobalYears: [] };
 }
 
+/** @param {HTMLSelectElement} el @param {string} name @returns {FieldSpec} */
+function extractSelectSpec(el, name) {
+  const options = [...el.options];
+  const defaultOpt = options.find(opt => opt.defaultSelected) ?? options[0];
+  return {
+    name, kind: 'select', options: options.map(opt => opt.value),
+    defaultValue: defaultOpt ? defaultOpt.value : '',
+    shareable: !el.hasAttribute('data-no-share'),
+  };
+}
+
 /**
  * Builds a strict FormSchema directly from a calculator's HTMLFormElement.
  * @param {HTMLFormElement} form
@@ -180,15 +191,7 @@ export function extractFormSchema(form) {
         shareable: el.hasAttribute('data-share') && !el.hasAttribute('data-no-share') && !isSensitiveFieldName(name),
       });
     } else if (el instanceof HTMLSelectElement) {
-      const options = [...el.options].map((opt) => opt.value);
-      const defaultOpt = [...el.options].find((opt) => opt.defaultSelected) ?? el.options[0];
-      fields.set(name, {
-        name,
-        kind: 'select',
-        options,
-        defaultValue: defaultOpt ? defaultOpt.value : '',
-        shareable: !el.hasAttribute('data-no-share'),
-      });
+      fields.set(name, extractSelectSpec(el, name));
     }
   }
 

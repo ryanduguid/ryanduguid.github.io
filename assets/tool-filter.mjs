@@ -44,7 +44,7 @@ if (form) {
     clearTimeout(countTimer);
     countTimer = setTimeout(() => {
       if (count) count.textContent = describe(shown);
-      results(query, kinds);
+      void results(query, kinds);
     }, 180);
   };
 

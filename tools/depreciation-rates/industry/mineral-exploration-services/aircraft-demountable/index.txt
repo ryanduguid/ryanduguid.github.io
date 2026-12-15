@@ -1,4 +1,4 @@
-# Airborne geophysical: Aircraft, effective life: 8 years
+# Aircraft demountable, effective life: 8 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/mineral-exploration-services/aircraft-demountable/
 

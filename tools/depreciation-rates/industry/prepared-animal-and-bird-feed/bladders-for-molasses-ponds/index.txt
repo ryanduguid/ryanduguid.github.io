@@ -1,4 +1,4 @@
-# Liquid feed assets: Bladders, effective life: 10 years
+# Bladders for molasses ponds, effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/bladders-for-molasses-ponds/
 

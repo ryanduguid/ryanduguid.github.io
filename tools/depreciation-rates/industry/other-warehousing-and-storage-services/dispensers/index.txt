@@ -1,4 +1,4 @@
-# Warehouse and distribution: Dispensers, effective life: 15 years
+# Pallet assets: Dispensers (Table A), effective life: 15 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/other-warehousing-and-storage-services/dispensers/
 

@@ -1,4 +1,4 @@
-# Rental and hiring services: Diesel, effective life: 10 years
+# Welders: Diesel (Table A), effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/welders-diesel/
 

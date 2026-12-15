@@ -1,8 +1,8 @@
-# Endoscopic surgery: Endoscopic, effective life: 5 years
+# Endoscopic ultrasound systems, effective life: 5 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/hospitals/endoscopic-ultrasound-systems/
 
-> Endoscopic surgery: Endoscopic, effective life: 5 years. Prime cost 20.00%, diminishing value 40.00% if first held from 10 May 2006. Updated 1 January 2003.
+> Endoscopic ultrasound systems, effective life: 5 years. Prime cost 20.00%, diminishing value 40.00% if first held from 10 May 2006. Updated 1 January 2003.
 
 # Endoscopic surgery assets (excluding disposable accessories): Endoscopic ultrasound systems (incorporating scanner, transducers/probes, integrated computer and integrated software)
 

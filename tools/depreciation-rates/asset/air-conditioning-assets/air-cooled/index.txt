@@ -1,4 +1,4 @@
-# Air-conditioning assets: Air-cooled, effective life: 15 years
+# Volumetrics: Air-cooled (Table B), effective life: 15 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/air-cooled/
 

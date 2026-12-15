@@ -1,4 +1,4 @@
-# Battery assets for warehouse: Other, effective life: 10 years
+# Battery chargers: Other (Table A), effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/other-warehousing-and-storage-services/other/
 

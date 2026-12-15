@@ -1,4 +1,4 @@
-# Rendering plant: Pre-breakers, effective life: 10 years
+# Pre-breakers/pre-hoggers, effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/pre-breakers-pre-hoggers/
 

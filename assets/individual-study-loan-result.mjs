@@ -10,7 +10,7 @@ export function result(value, aud) {
   const parts = { taxable: value('taxable'), fringe: value('fringe'), losses: value('losses'), super: value('super'),
     foreign: value('foreign') };
   const r = studyLoanRepayment(parts, year);
-  const { minimum, top } = STUDY_LOAN_YEARS[year];
+  const { [year]: { minimum, top } } = STUDY_LOAN_YEARS;
   const note = /** @type {Record<string, string>} */ ({
     nil: `Repayment income does not exceed the minimum repayment income of ${whole(minimum)}`,
     marginal: `15% of repayment income over ${whole(minimum)} up to ${whole(top ?? 0)}, and 17% of any part above it`,

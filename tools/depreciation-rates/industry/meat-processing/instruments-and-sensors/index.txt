@@ -1,4 +1,4 @@
-# Support assets: Instruments and sensors, effective life: 10 years
+# Instruments and sensors, effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/instruments-and-sensors/
 

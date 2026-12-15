@@ -1,8 +1,8 @@
-# Satellite antennas: Electronic, effective life: 8 years
+# Electronic components, external, effective life: 8 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/telecommunications-services/electronic-components-external/
 
-> Satellite antennas: Electronic, effective life: 8 years. Prime cost 12.50%, diminishing value 25.00% if first held from 10 May 2006. Updated 1 January 2005.
+> Electronic components, external, effective life: 8 years. Prime cost 12.50%, diminishing value 25.00% if first held from 10 May 2006. Updated 1 January 2005.
 
 # Satellite antennas: Electronic components, external (including low noise amplifiers)
 

@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-const aliases = {
+const aliases = new Map(Object.entries({
   'study-loan': 'HECS HELP debt',
   'study-loan-repayment': 'HECS HELP debt',
   'help-indexation': 'HECS debt',
@@ -13,12 +13,12 @@ const aliases = {
   'ftb-part-b': 'FTB family tax benefit',
   'ess-discount': 'employee shares ESS',
   'income-tax': 'medicare levy',
-};
+}));
 
 export const words = text => text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
 
 export function searchable(key, text) {
-  return words(`${key} ${aliases[key] || ''} ${text}`);
+  return words(`${key} ${aliases.get(key) ?? ''} ${text}`);
 }
 
 export const matches = (terms, query) => query.every(word =>
@@ -43,7 +43,7 @@ async function loadDirectory() {
 // Only the public index is requested. The query stays in this page.
 export function directoryResults(list, status) {
   // Cached pages from before the directory was added still have their local filters.
-  if (!list || !status) return () => {};
+  if (!list || !status) return () => undefined;
   let revision = 0;
   return async (query, types = [], exclude = '') => {
     const current = ++revision;

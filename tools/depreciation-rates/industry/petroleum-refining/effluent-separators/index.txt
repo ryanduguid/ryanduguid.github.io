@@ -1,4 +1,4 @@
-# Oil refinery assets: Effluent, effective life: 40 years
+# Effluent separators, effective life: 40 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/petroleum-refining/effluent-separators/
 

@@ -1,8 +1,8 @@
-# Sorting and sizing: Electronic/laser, effective life: 10 years
+# Electronic/laser sorters, effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/electronic-laser-sorters/
 
-> Sorting and sizing: Electronic/laser, effective life: 10 years. Prime cost 10.00%, diminishing value 20.00% if first held from 10 May 2006. Updated 1 July 2009.
+> Electronic/laser sorters, effective life: 10 years. Prime cost 10.00%, diminishing value 20.00% if first held from 10 May 2006. Updated 1 July 2009.
 
 # Sorting and sizing assets: Electronic/laser sorters (including colour sorters)
 

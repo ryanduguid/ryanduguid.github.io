@@ -102,7 +102,7 @@ export function throttleKey(address) {
   if (!address.includes(':')) return address;
   if (!/^[a-f\d:.]+$/i.test(address)) return 'unknown';
   let host;
-  try { host = new URL('http://[' + address + ']').hostname.slice(1, -1); }
+  try { host = new URL('https://[' + address + ']').hostname.slice(1, -1); }
   catch { return 'unknown'; }
   if (/^::ffff:[\da-f]+:[\da-f]+$/.test(host)) {
     return host.split(':').slice(-2).flatMap((word) => {

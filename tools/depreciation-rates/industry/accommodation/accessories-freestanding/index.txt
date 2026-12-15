@@ -1,8 +1,8 @@
-# Bathroom assets: Accessories, effective life: 1 year
+# Accessories, freestanding, effective life: 1 year
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/accommodation/accessories-freestanding/
 
-> Bathroom assets: Accessories, effective life: 1 year. Prime cost 100.00%, diminishing value 200.00% if first held from 10 May 2006. Updated 1 July 2005.
+> Accessories, freestanding, effective life: 1 year. Prime cost 100.00%, diminishing value 200.00% if first held from 10 May 2006. Updated 1 July 2005.
 
 # Bathroom assets: Accessories, freestanding (including sanitary assets, shower caddies, soap holders and toilet brushes)
 

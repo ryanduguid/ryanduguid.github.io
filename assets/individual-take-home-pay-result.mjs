@@ -16,28 +16,11 @@ function datedPayments(text) {
   });
 }
 
-/** @param {(name: string) => string} value @param {(amount: number) => string} aud @returns {import('./individual-format.mjs').Result} */
-export function result(value, aud) {
-  const included = value('super') === 'included';
-  const loan = value('study-loan') === 'yes';
-  const covered = value('cover') === 'yes';
-  const period = value('period');
-  const year = value('year');
-  const datedPay = datedPayments(value('dated-pay'));
-  const payslipWithheld = value('payslip-withheld').trim() || undefined;
-  const r = takeHomePay({ year, residency: value('residency'), salary: value('salary'), period,
-    includesSuper: included, sacrifice: value('sacrifice'), studyLoan: loan, hospitalCover: covered, datedPay, payslipWithheld });
-  const superLabel = datedPay ? 'Employer super guarantee from dated earnings' : 'Estimated employer super guarantee';
-  const rows = [['Salary for the year', aud(r.salary)], ['Salary sacrificed to super', aud(r.sacrifice)],
-    [superLabel, aud(r.superGuarantee)], ['Standard deduction for work-related expenses', aud(r.deduction)],
-    ['Income tax less offsets', aud((cents(r.tax) - cents(r.offset) - cents(r.lmito)) / 100)], ['Medicare levy', aud(r.medicare)],
-    ['Medicare levy surcharge', aud(r.surcharge)], ['Study and training loan repayment', aud(r.studyLoan)],
-    ['Take-home pay for the year', aud(r.net)], ['Each month, a twelfth', aud(r.monthly)],
-    ['Each fortnight, a 26th', aud(r.fortnightly)], ['Each week, a 52nd', aud(r.weekly)]];
-  const notes = [];
-  if (datedPay) {
-    notes.push(`Super uses the supplied earnings ${year < '2026-27' ? 'by quarter' : 'by payday'}; tax and PAYG estimates use the salary and sacrifice inputs`);
-  }
+/** @param {ReturnType<typeof takeHomePay>} r
+ * @param {import('./take-home-pay.mjs').Pay} pay @param {(amount: number) => string} aud
+ * @param {string[][]} rows @param {string[]} notes */
+function withholdingDetails(r, pay, aud, rows, notes) {
+  const { period, year, studyLoan: loan } = pay;
   if (r.withheld) {
     rows.push([`PAYG withheld each ${period}${loan ? ', with the study loan component' : ''}`, aud(r.withheld.total)],
       [`Pay after withholding each ${period}`, aud(r.withheld.afterWithholding)],
@@ -48,7 +31,7 @@ export function result(value, aud) {
         aud(Math.abs(gap))]);
       if (gap) {
         const extraPay = period !== 'month' ? 'optional extra withholding for a 53-week or 27-fortnight year, ' : '';
-        const basis = value('residency') === 'resident'
+        const basis = pay.residency === 'resident'
           ? 'a withholding declaration claiming offsets, a Medicare levy variation, no tax-free threshold, no TFN quoted (47%), '
           : 'no TFN quoted (45%), ';
         notes.push(`A payslip can differ from the schedules for ${basis}${extraPay}other payments in the pay or an extra amount the payee asked for`);
@@ -63,10 +46,36 @@ export function result(value, aud) {
     }
   } else {
     notes.push('The year’s tax on this salary spread evenly, not the amounts an employer withholds each pay');
-    if (payslipWithheld !== undefined) {
+    if (pay.payslipWithheld !== undefined) {
       notes.push('The payslip check needs a weekly, fortnightly or monthly salary and is not worked for a working holiday maker');
     }
   }
+}
+
+/** @param {(name: string) => string} value @param {(amount: number) => string} aud @returns {import('./individual-format.mjs').Result} */
+export function result(value, aud) {
+  const included = value('super') === 'included';
+  const loan = value('study-loan') === 'yes';
+  const covered = value('cover') === 'yes';
+  const period = value('period');
+  const year = value('year');
+  const datedPay = datedPayments(value('dated-pay'));
+  const payslipWithheld = value('payslip-withheld').trim() || undefined;
+  const pay = { year, residency: value('residency'), salary: value('salary'), period,
+    includesSuper: included, sacrifice: value('sacrifice'), studyLoan: loan, hospitalCover: covered, datedPay, payslipWithheld };
+  const r = takeHomePay(pay);
+  const superLabel = datedPay ? 'Employer super guarantee from dated earnings' : 'Estimated employer super guarantee';
+  const rows = [['Salary for the year', aud(r.salary)], ['Salary sacrificed to super', aud(r.sacrifice)],
+    [superLabel, aud(r.superGuarantee)], ['Standard deduction for work-related expenses', aud(r.deduction)],
+    ['Income tax less offsets', aud((cents(r.tax) - cents(r.offset) - cents(r.lmito)) / 100)], ['Medicare levy', aud(r.medicare)],
+    ['Medicare levy surcharge', aud(r.surcharge)], ['Study and training loan repayment', aud(r.studyLoan)],
+    ['Take-home pay for the year', aud(r.net)], ['Each month, a twelfth', aud(r.monthly)],
+    ['Each fortnight, a 26th', aud(r.fortnightly)], ['Each week, a 52nd', aud(r.weekly)]];
+  const notes = /** @type {string[]} */ ([]);
+  if (datedPay) {
+    notes.push(`Super uses the supplied earnings ${year < '2026-27' ? 'by quarter' : 'by payday'}; tax and PAYG estimates use the salary and sacrifice inputs`);
+  }
+  withholdingDetails(r, pay, aud, rows, notes);
   if (r.overCap) {
     notes.push(`Concessional contributions of ${aud(r.concessional)} exceed the year’s cap by ${aud(r.overCap)}: the figures `
       + 'assume unused cap amounts carried forward cover it; if not, Division 291 adds the excess to assessable income, '
@@ -78,8 +87,9 @@ export function result(value, aud) {
   const other = scheduleResult(value, aud);
   rows.push(...(other?.rows ?? []));
   if (other) notes.push(other.note);
-  return { inputs: `${value('year')}, ${RESIDENCY[value('residency')]}, salary ${aud(Number(value('salary')))} ${PERIOD[period]} `
-    + `${included ? 'including' : 'plus'} super, ${aud(Number(value('sacrifice')))} ${PERIOD[period]} sacrificed to super, `
+  const { [period]: interval } = PERIOD;
+  return { inputs: `${year}, ${RESIDENCY[value('residency')]}, salary ${aud(Number(value('salary')))} ${interval} `
+    + `${included ? 'including' : 'plus'} super, ${aud(Number(value('sacrifice')))} ${interval} sacrificed to super, `
     + `${loan ? 'with a' : 'no'} study or training loan, ${covered ? 'with' : 'no'} private hospital cover`
     + `${payslipWithheld !== undefined ? `, payslip tax withheld ${aud(Number(payslipWithheld.replace(/[$,]/g, '')) || 0)}` : ''}${other?.inputs ?? ''}`, principal: 8,
   rows, note: notes.join('. ') };

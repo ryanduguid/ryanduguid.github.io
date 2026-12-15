@@ -1,4 +1,4 @@
-# Table B: Taxis, effective life: 4 years
+# Cars: Taxis (Table B), effective life: 4 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/asset/motor-vehicles-and-trailers/taxis/
 

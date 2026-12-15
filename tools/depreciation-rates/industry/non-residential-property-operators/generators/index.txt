@@ -1,8 +1,8 @@
-# Commercial office building: Generators, effective life: 25 years
+# Generator assets: Generators (Table A), effective life: 25 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/non-residential-property-operators/generators/
 
-> Commercial office building: Generators, effective life: 25 years. Prime cost 4.00%, diminishing value 8.00% if first held from 10 May 2006. Updated 1 July 2005.
+> Generator assets: Generators (Table A), effective life: 25 years. Prime cost 4.00%, diminishing value 8.00% if first held from 10 May 2006. Updated 1 July 2005.
 
 # Generator assets: Generators (incorporating attached engine management and generator monitoring instruments) (Non-residential property operators)
 

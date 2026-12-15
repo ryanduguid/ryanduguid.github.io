@@ -3,7 +3,6 @@
 
 import { BONUS_YEAR, bonusWithholding } from './bonus-withholding.mjs';
 import { PAYS } from './payg-withholding.mjs';
-import { cents } from './individual-format.mjs';
 
 const PAY_NAME = /** @type {Record<string, string>} */ ({ week: 'weekly', fortnight: 'fortnightly', month: 'monthly' });
 const PAYEE = /** @type {Record<string, string>} */ ({ resident: 'Australian resident claiming the tax-free threshold (scale 2)',
@@ -19,7 +18,9 @@ export function result(value, aud) {
     yearToDate: value('year-to-date'), paysToDate: value('pays-to-date'), earlierAdditional: value('earlier-additional'),
     earlierWithheld: value('earlier-withheld') });
   const money = (/** @type {string} */ name) => aud(Number(value(name)));
-  const head = `${BONUS_YEAR}, ${PAY_NAME[period]} pay, ${PAYEE[value('residency')]}, ${loan ? 'with a' : 'no'} study or training loan, `
+  const { [period]: payName } = PAY_NAME;
+  const { [period]: pays } = PAYS;
+  const head = `${BONUS_YEAR}, ${payName} pay, ${PAYEE[value('residency')]}, ${loan ? 'with a' : 'no'} study or training loan, `
     + `earnings ${money('earnings')} this pay`;
   /** The study loan component of each amount withheld, with a loan.
    * @param {[{studyLoan: number, total: number}, string][]} parts */
@@ -43,9 +44,9 @@ export function result(value, aud) {
     const bii = r.methodBii;
     rows.push(['Average total earnings to date, cents ignored (B(ii) step 1)', aud(bii.step1)],
       ['Withheld from that average (B(ii) step 2)', aud(bii.step2.total)],
-      [`This year’s B(ii) payments divided by ${PAYS[period]}, cents ignored (B(ii) step 3)`, aud(bii.step3)],
+      [`This year’s B(ii) payments divided by ${pays}, cents ignored (B(ii) step 3)`, aud(bii.step3)],
       [`Withheld from earnings of ${aud(bii.step4).replace('.00', '')} (B(ii) steps 4 and 5)`, aud(bii.step5.total)],
-      [`The difference times ${PAYS[period]}, less earlier B(ii) withholding (B(ii) steps 6 to 8)`, aud(bii.step8)],
+      [`The difference times ${pays}, less earlier B(ii) withholding (B(ii) steps 6 to 8)`, aud(bii.step8)],
       ['47% of the payment, the limit (B(ii) step 9)', aud(bii.limit)],
       ['Withheld from the payment, the lesser (B(ii) step 10)', aud(bii.onAdditional)]);
     described.push(`B(ii): additional payment ${money('additional')}, normal earnings to date ${money('year-to-date')} over `

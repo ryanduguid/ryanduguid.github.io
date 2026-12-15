@@ -13,8 +13,9 @@ export const dec = (c, e = 0, neg = false) => ({ neg, c, e });
 
 /** A literal such as '6666.66'. @param {string} text @returns {D} */
 export function lit(text) {
-  if (typeof text !== 'string' || !/^-?\d+(?:\.\d+)?$/.test(text)) throw new RangeError('Invalid decimal literal.');
-  const [whole, fraction = ''] = text.replace('-', '').split('.');
+  const parts = typeof text === 'string' ? text.replace(/^-/, '').split('.', 3) : [];
+  if (!parts.length || parts.length > 2 || !parts.every(part => /^\d+$/.test(part))) throw new RangeError('Invalid decimal literal.');
+  const [whole, fraction = ''] = parts;
   return dec(BigInt(whole + fraction), -fraction.length, text.startsWith('-'));
 }
 

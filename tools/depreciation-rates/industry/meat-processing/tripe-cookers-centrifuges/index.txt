@@ -1,4 +1,4 @@
-# Offal processing: Tripe, effective life: 10 years
+# Tripe cookers/centrifuges, effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/tripe-cookers-centrifuges/
 

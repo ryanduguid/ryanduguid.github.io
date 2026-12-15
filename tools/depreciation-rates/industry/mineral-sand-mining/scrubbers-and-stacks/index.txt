@@ -1,4 +1,4 @@
-# Waste gas handling: Scrubbers, effective life: 20 years
+# Scrubbers and stacks, effective life: 20 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/scrubbers-and-stacks/
 

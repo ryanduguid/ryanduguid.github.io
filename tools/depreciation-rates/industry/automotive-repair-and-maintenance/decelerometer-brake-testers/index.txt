@@ -1,8 +1,8 @@
-# Automotive and heavy: Decelerometer, effective life: 7 years
+# Decelerometer brake testers, effective life: 7 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/decelerometer-brake-testers/
 
-> Automotive and heavy: Decelerometer, effective life: 7 years. Prime cost 14.29%, diminishing value 28.57% if first held from 10 May 2006. Updated 1 July 2011.
+> Decelerometer brake testers, effective life: 7 years. Prime cost 14.29%, diminishing value 28.57% if first held from 10 May 2006. Updated 1 July 2011.
 
 # Automotive and heavy vehicle repair and maintenance assets: Decelerometer brake testers
 

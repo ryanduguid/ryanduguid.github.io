@@ -1,4 +1,4 @@
-# Oil refinery assets: Laboratory, effective life: 20 years
+# Laboratory equipment, effective life: 20 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/petroleum-refining/laboratory-equipment/
 

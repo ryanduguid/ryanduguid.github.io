@@ -1,4 +1,4 @@
-# Packaging assets: Multihead, effective life: 15 years
+# Multihead and singlehead weighers, effective life: 15 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/multihead-and-singlehead-weighers/
 

@@ -1,4 +1,4 @@
-# Emissions control: Electrostatic, effective life: 15 years
+# Electrostatic precipitators, effective life: 15 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/electrostatic-precipitators/
 

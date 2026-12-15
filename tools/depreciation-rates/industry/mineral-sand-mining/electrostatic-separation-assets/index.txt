@@ -1,8 +1,8 @@
-# Electrostatic separation assets, effective life: 20 years
+# Mineral sand mining: Electrostatic, effective life: 20 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/electrostatic-separation-assets/
 
-> Electrostatic separation assets, effective life: 20 years. Prime cost 5.00%, diminishing value 10.00% if first held from 10 May 2006. Updated 1 January 2003.
+> Mineral sand mining: Electrostatic, effective life: 20 years. Prime cost 5.00%, diminishing value 10.00% if first held from 10 May 2006. Updated 1 January 2003.
 
 # Electrostatic separation assets (including curve plates, electrostatic roll separators, high tension roll separators and screen plates)
 

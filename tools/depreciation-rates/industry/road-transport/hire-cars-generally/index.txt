@@ -1,8 +1,8 @@
-# Road transport: Generally, effective life: 6 years
+# Hire cars: Generally (Table A), effective life: 6 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/road-transport/hire-cars-generally/
 
-> Road transport: Generally, effective life: 6 years. Prime cost 16.67%, diminishing value 33.33% if first held from 10 May 2006. Updated 1 July 2016.
+> Hire cars: Generally (Table A), effective life: 6 years. Prime cost 16.67%, diminishing value 33.33% if first held from 10 May 2006. Updated 1 July 2016.
 
 # Hire cars: Generally (including cars used to provide premium service ride-sourcing, ride-hailing or ride-sharing services e.g. UberBLACK) (Road transport)
 

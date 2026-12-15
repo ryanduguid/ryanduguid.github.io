@@ -1,4 +1,4 @@
-# Germination assets: Loaders/unloaders, effective life: 15 years
+# Loaders/unloaders/turners, effective life: 15 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/germination-assets-loaders-unloaders-turners/
 

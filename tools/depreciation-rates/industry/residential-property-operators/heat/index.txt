@@ -1,4 +1,4 @@
-# Fire control assets: Heat, effective life: 6 years
+# Alarms: Heat (Table A), effective life: 6 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/heat/
 

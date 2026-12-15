@@ -1,8 +1,8 @@
-# Waste processing: Chippers, effective life: 10 years
+# Chippers, shakers/screens and hoggers, effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/log-sawmilling-and-timber-dressing/chippers-shakers-screens-and-hoggers/
 
-> Waste processing: Chippers, effective life: 10 years. Prime cost 10.00%, diminishing value 20.00% if first held from 10 May 2006. Updated 1 January 2001.
+> Chippers, shakers/screens …, effective life: 10 years. Prime cost 10.00%, diminishing value 20.00% if first held from 10 May 2006. Updated 1 January 2001.
 
 # Waste processing equipment: Chippers, shakers/screens and hoggers
 

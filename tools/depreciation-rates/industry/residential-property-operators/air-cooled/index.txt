@@ -1,4 +1,4 @@
-# Air conditioning assets: Air-cooled, effective life: 15 years
+# Volumetrics: Air-cooled (Table A), effective life: 15 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/air-cooled/
 

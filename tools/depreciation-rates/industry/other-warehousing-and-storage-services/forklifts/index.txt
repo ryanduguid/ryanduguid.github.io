@@ -1,4 +1,4 @@
-# Battery assets for warehouse: Forklifts, effective life: 11 years
+# Battery chargers: Forklifts (Table A), effective life: 11 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/other-warehousing-and-storage-services/forklifts/
 

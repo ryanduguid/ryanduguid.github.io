@@ -1,8 +1,8 @@
-# Surgical instruments: Powered, effective life: 7 years
+# Powered instruments, effective life: 7 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/hospitals/powered-instruments/
 
-> Surgical instruments: Powered, effective life: 7 years. Prime cost 14.29%, diminishing value 28.57% if first held from 10 May 2006. Updated 1 January 2003.
+> Powered instruments, effective life: 7 years. Prime cost 14.29%, diminishing value 28.57% if first held from 10 May 2006. Updated 1 January 2003.
 
 # Surgical instruments: Powered instruments (including drills, saws, shavers, non-disposable instrument accessories and power sources)
 

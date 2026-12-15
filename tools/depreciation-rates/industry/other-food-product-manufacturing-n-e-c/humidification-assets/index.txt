@@ -1,8 +1,8 @@
-# Air handling system: Humidification, effective life: 10 years
+# Humidification assets, effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/humidification-assets/
 
-> Air handling system: Humidification, effective life: 10 years. Prime cost 10.00%, diminishing value 20.00% if first held from 10 May 2006. Updated 1 July 2012.
+> Humidification assets, effective life: 10 years. Prime cost 10.00%, diminishing value 20.00% if first held from 10 May 2006. Updated 1 July 2012.
 
 # Air handling system assets used in potato storage structures: Humidification assets (humidifiers etc)
 

@@ -14,7 +14,6 @@ export const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
 const SENSITIVE_NAME_RE = /(?:^|[-_])(tfn|abn|acn|name|client|entity|email|phone|address|supplier|customer|seller|buyer-name|invoice|reference|note|notes|comment|description|source)(?:$|[-_])/i;
 const ISO_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const LONE_SURROGATE_RE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/;
-const NUMBER_TEXT_RE = /^-?\d+(?:\.\d+)?$/;
 
 /**
  * @typedef {{
@@ -195,7 +194,7 @@ function validateNumberField(spec, str) {
   if (spec.maxLength !== undefined && trimmed.length > spec.maxLength) {
     throw new Error(`Value for ${spec.name} is too long.`);
   }
-  if (trimmed.length > 200 || !NUMBER_TEXT_RE.test(trimmed)) {
+  if (trimmed.length > 200 || !isUnsignedDecimal(trimmed.replace(/^-/, ''))) {
     throw new Error(`Invalid number for ${spec.name}.`);
   }
   const [num, min, max, step] = scaledNumbers(trimmed, spec);
@@ -240,27 +239,34 @@ export function validateFieldValue(spec, raw) {
   }
 }
 
+/** @param {string} text */
+function isRowAmount(text) {
+  return isUnsignedDecimal(text) && (!text.includes('.') || text.length - text.indexOf('.') <= 3);
+}
+
 // Sharing is available before Calculate. Accept only the documented columns,
 // even when a textarea is marked data-share. The engine checks tax eligibility.
 /** @param {string} name @param {string} row */
 function validRow(name, row) {
-  const money = /^\d+(?:\.\d{1,2})?$/;
   if (name === 'benefits') {
-    const [date, amount, extra] = row.split('|').map(cell => cell.trim());
-    return extra === undefined && isValidIsoDate(date) && /^[+-]?\d+(?:\.\d{1,2})?$/.test(amount);
+    const cells = row.split('|', 3);
+    return cells.length === 2 && isValidIsoDate(cells[0].trim()) && isRowAmount(cells[1].trim().replace(/^[+-]/, ''));
   }
   if (name === 'contributions' || name === 'deductions') {
-    const [date, amount, kind, extra] = row.split(',').map(cell => cell.trim());
-    if (!money.test(amount) || extra !== undefined) return false;
+    const cells = row.split(',', 4).map(cell => cell.trim());
+    if (cells.length !== (name === 'contributions' ? 3 : 2)) return false;
+    const [date, amount, kind] = cells;
+    if (!isRowAmount(amount)) return false;
     if (name === 'contributions') return isValidIsoDate(date) && (kind === 'personal' || kind === 'employer_voluntary');
-    return kind === undefined && /^\d{4}-\d{2}$/.test(date) && (Number(date.slice(0, 4)) + 1) % 100 === Number(date.slice(-2));
+    return /^\d{4}-\d{2}$/.test(date) && (Number(date.slice(0, 4)) + 1) % 100 === Number(date.slice(-2));
   }
-  const [first, second, third, extra] = row.split(/\s+/);
-  if (extra !== undefined || !money.test(second)) return false;
-  if (name === 'dated-pay') return isValidIsoDate(first) && money.test(third);
-  if (name === 'phi-lines') return /^(30|31|35|36|40|41)$/.test(first) && money.test(third);
+  const cells = row.split(/\s+/, 4);
+  const [first, second, third] = cells;
+  if (cells.length < 2 || cells.length > 3 || !isRowAmount(second)) return false;
+  if (name === 'dated-pay') return cells.length === 3 && isValidIsoDate(first) && isRowAmount(third);
+  if (name === 'phi-lines') return cells.length === 3 && /^(30|31|35|36|40|41)$/.test(first) && isRowAmount(third);
   return name === 'zone-dependants' && /^(child|student)$/i.test(first)
-    && (third === undefined || (/^\d{1,3}$/.test(third) && Number(third) <= 366));
+    && (cells.length === 2 || (/^\d{1,3}$/.test(third) && Number(third) <= 366));
 }
 
 /** @param {FieldSpec} spec @param {unknown} raw */

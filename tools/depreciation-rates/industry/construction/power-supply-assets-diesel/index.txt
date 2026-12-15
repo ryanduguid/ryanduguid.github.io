@@ -1,4 +1,4 @@
-# CONSTRUCTION: Diesel, effective life: 10 years
+# Generators, portable: Diesel (Table A), effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/construction/power-supply-assets-diesel/
 

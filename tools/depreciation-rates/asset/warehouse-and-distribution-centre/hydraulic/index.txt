@@ -1,4 +1,4 @@
-# Table B: Hydraulic, effective life: 20 years
+# Waste compactors: Hydraulic (Table B), effective life: 20 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/asset/warehouse-and-distribution-centre/hydraulic/
 

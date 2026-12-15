@@ -113,6 +113,11 @@ test('structured rows reject private text before sharing, export or import', () 
     }
   }
   assert.throws(() => validateFieldValue({ kind: 'rows', name: 'unknown' }, '2024-01-01 100 200'), /required format/);
+  for (const [name, value] of [
+    ['benefits', '2026-01-02|10|'], ['benefits', '2026-01-02|--2'], ['benefits', '2026-01-02|1.234'],
+    ['contributions', '2026-01-02,12,personal,'], ['deductions', '2024-25,'], ['deductions', '2024-25,1,'],
+    ['dated-pay', '2026-01-02 300'], ['phi-lines', '30 1000'], ['zone-dependants', 'student 1000 200 extra'],
+  ]) assert.throws(() => validateFieldValue({ kind: 'rows', name }, value), /required format/);
   assert.throws(() => validateFieldValue({ kind: 'rows', name: 'benefits', required: true }, '  '), /Enter a value/);
 });
 

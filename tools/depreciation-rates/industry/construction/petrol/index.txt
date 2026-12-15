@@ -1,4 +1,4 @@
-# CONSTRUCTION: Petrol, effective life: 5 years
+# Generators, portable: Petrol (Table A), effective life: 5 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/construction/petrol/
 

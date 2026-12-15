@@ -1,4 +1,4 @@
-# Glass furnace: Regenerators, effective life: 12 years
+# Regenerators and recuperators, effective life: 12 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/regenerators-and-recuperators/
 

@@ -29,7 +29,7 @@ test('decimal helpers reject unsafe exponents, unknown rounding modes and non-te
   assert.throws(() => div(lit('0'), lit('0')), /zero/);
   assert.throws(() => withholding.q(1n, 0n), /zero/);
   assert.equal(text(div(lit('3'), lit('24'))), '0.125');
-  for (const bad of ['1.2.3', '1-2', '']) {
+  for (const bad of ['1.2.3', '1-2', '', '.1', '1.', '--1', '+1', null, 10, '9'.repeat(8192) + 'x']) {
     assert.throws(() => lit(bad));
     assert.throws(() => withholding.dec(bad), { code: 'input.decimal_unreadable' });
   }

@@ -1,4 +1,4 @@
-# Transfer stations: Forklifts, effective life: 5 years
+# Forklifts used in waste handling, effective life: 5 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/waste-treatment-and-disposal-services/forklifts-used-in-waste-handling/
 

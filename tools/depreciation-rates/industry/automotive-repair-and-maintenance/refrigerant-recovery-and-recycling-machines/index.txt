@@ -1,8 +1,8 @@
-# Refrigerant recovery and recycling, effective life: 5 years
+# Automotive and heavy: Refrigerant, effective life: 5 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/refrigerant-recovery-and-recycling-machines/
 
-> Refrigerant recovery and recycling, effective life: 5 years. Prime cost 20.00%, diminishing value 40.00% if first held from 10 May 2006. Updated 1 July 2011.
+> Automotive and heavy: Refrigerant, effective life: 5 years. Prime cost 20.00%, diminishing value 40.00% if first held from 10 May 2006. Updated 1 July 2011.
 
 # Air conditioning assets: Refrigerant recovery and recycling machines
 

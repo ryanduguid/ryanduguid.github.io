@@ -1,8 +1,8 @@
-# Electricity: Reciprocating engines, gas, effective life: 20 years
+# Power generators: Reciprocating, effective life: 20 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/reciprocating-engines-gas-spark-ignition/
 
-> Reciprocating engines, gas spark …, effective life: 20 years. Prime cost 5.00%, diminishing value 10.00% if first held from 10 May 2006. Updated 1 January 2002.
+> Power generators: Reciprocating, effective life: 20 years. Prime cost 5.00%, diminishing value 10.00% if first held from 10 May 2006. Updated 1 January 2002.
 
 # Co-generation: Reciprocating engines, gas spark ignition
 

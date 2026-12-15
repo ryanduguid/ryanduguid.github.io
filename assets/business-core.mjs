@@ -205,7 +205,8 @@ export function firstHomeDuty(value, scale, place, home) {
   if (!Object.hasOwn(FIRST_HOME, place)) throw new Error('Choose a state or territory.');
   if (home !== 'established' && home !== 'new') throw new Error('Choose an established or a new home.');
   const general = transferDuty(value, scale).duty;
-  const scheme = FIRST_HOME[place][home];
+  const { [place]: schemes } = FIRST_HOME;
+  const scheme = home === 'new' ? schemes.new : schemes.established;
   if (!scheme) return { duty: general, general, concession: false };
   const whole = BigInt(number(value, { min: 1, max: 1e9, integer: true, money: true }));
   // transferDuty's figures are whole cents, so this recovers them exactly.
@@ -298,8 +299,8 @@ export function parseCashScenario(text) {
   try { data = JSON.parse(text); } catch { throw new Error('Choose a valid scenario JSON file.'); }
   assertSafeJsonTree(data);
   if (!data || data.version !== 1 || data.currency !== 'AUD') throw new Error('Choose a version 1 AUD cash scenario.');
-  const fields = ['startDate', 'opening', 'buffer', 'week', 'amount', 'delay'];
-  if (Object.keys(data).length !== fields.length + 3 || fields.some(key => typeof data[key] !== 'string')
+  const fields = [data.startDate, data.opening, data.buffer, data.week, data.amount, data.delay];
+  if (Object.keys(data).length !== fields.length + 3 || fields.some(field => typeof field !== 'string')
     || !Array.isArray(data.weeks) || data.weeks.some((/** @type {CashWeek} */ row) =>
       !row || typeof row.receipts !== 'string' || typeof row.payments !== 'string' || Object.keys(row).length !== 2)) {
     throw new Error('Check the cash scenario fields and weekly receipts and payments.');
@@ -327,8 +328,9 @@ export function cashForecast(opening, weeks, buffer, scenario = NO_DEFERRAL) {
   const week = number(String(scenario.week), { min: 1, max: 13, integer: true }) - 1;
   const delay = number(String(scenario.delay), { max: 13, integer: true });
   const delayed = cents(scenario.amount);
-  if (delayed > rows[week].receipts) throw new Error('The delayed receipt cannot exceed that week\'s receipts.');
-  rows[week].receipts -= delayed;
+  const { [week]: scheduled } = rows;
+  if (delayed > scheduled.receipts) throw new Error('The delayed receipt cannot exceed that week\'s receipts.');
+  scheduled.receipts -= delayed;
   const deferred = week + delay >= rows.length ? delayed : 0;
   if (week + delay < rows.length) rows[week + delay].receipts += delayed;
   let minimum = balance;
@@ -626,13 +628,14 @@ export function gicPaymentPlan(plan) {
   // instalment day. Each day's factor is (10,000 x days in the year + rate) / (10,000 x days in the year).
   let [grown, paid, scale, assumedDays, quarter] = [debt, 0n, 1n, 0, 0];
   for (let day = start, next = 0; ; day += 1) {
-    if (day === days[next]) {
+    if (day === days.at(next)) {
       paid += scale;
       next += 1;
     }
     if (day === last) break;
     while (quarter + 1 < GIC_FROM.length && GIC_FROM[quarter + 1].from <= day) quarter += 1;
-    const rate = day < GIC_TABLE_END ? GIC_FROM[quarter].rate : assumed;
+    const { [quarter]: current } = GIC_FROM;
+    const rate = day < GIC_TABLE_END ? current.rate : assumed;
     if (day >= GIC_TABLE_END) assumedDays += 1;
     const base = 10000n * BigInt(yearDays(new Date(day * DAY).getUTCFullYear()));
     [grown, paid, scale] = [grown * (base + BigInt(rate)), paid * (base + BigInt(rate)), scale * base];

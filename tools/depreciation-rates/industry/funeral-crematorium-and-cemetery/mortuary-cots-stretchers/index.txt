@@ -1,4 +1,4 @@
-# General assets: Mortuary, effective life: 15 years
+# Mortuary cots/stretchers, effective life: 15 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/funeral-crematorium-and-cemetery/mortuary-cots-stretchers/
 

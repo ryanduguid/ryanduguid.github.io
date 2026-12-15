@@ -28,12 +28,16 @@ export function q(p, q = 1n) {
   const g = gcd(p, q);
   return { p: (sign * p) / g, q: (sign * q) / g };
 }
+/** @param {string} text */
+function decimalParts(text) {
+  const parts = text.replace(/^-/, '').split('.', 3);
+  return parts.length <= 2 && parts.every(part => /^\d+$/.test(part)) ? parts : null;
+}
 /** A decimal literal such as '0.1500' or '-0.6702'. @param {string} text @returns {Q} */
 export function dec(text) {
-  if (typeof text !== 'string' || text.length > 8192 || !/^-?\d+(?:\.\d+)?$/.test(text)) {
-    refuse('input.decimal_unreadable', 'Enter a decimal number.');
-  }
-  const [whole, fraction = ''] = text.replace('-', '').split('.');
+  const parts = typeof text === 'string' && text.length <= 8192 ? decimalParts(text) : null;
+  if (!parts) refuse('input.decimal_unreadable', 'Enter a decimal number.');
+  const [whole, fraction = ''] = parts;
   const value = q(BigInt(whole + fraction), 10n ** BigInt(fraction.length));
   return text.startsWith('-') ? q(-value.p, value.q) : value;
 }
@@ -113,8 +117,8 @@ export function arg(value, decimal, key) {
   if (!decimal) return { kind: 'text', value };
   if (value.length > 8192) refuse('input.decimal_too_long', `${key}: decimal input exceeds 8192 bytes`);
   const text = value.trim();
-  const parts = text.split('.');
-  if (parts.length <= 2 && /^-?\d+$/.test(parts[0]) && (parts.length === 1 || /^\d+$/.test(parts[1]))) {
+  const parts = decimalParts(text);
+  if (parts) {
     return { kind: 'dec', value: dec(text), places: parts.length === 2 ? parts[1].length : 0 };
   }
   if (/^[+-]?(inf|infinity|s?nan\d*)$/i.test(text)) return { kind: 'nan' };

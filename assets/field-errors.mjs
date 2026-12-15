@@ -29,7 +29,10 @@ export function isMoneyField(control) {
 export function pastedNumber(text, money) {
   const value = text.trim();
   if (value.length > 200 || (!money && value.includes('$'))) return null;
-  if (!/^-?\$?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?$/.test(value)) return null;
+  const parts = value.replace(/^-?\$?/, '').split('.', 3);
+  if (parts.length > 2 || (parts.length === 2 && !/^\d+$/.test(parts[1]))) return null;
+  const [first, ...groups] = parts[0].split(',');
+  if (!/^\d+$/.test(first) || (groups.length && first.length > 3) || groups.some(group => !/^\d{3}$/.test(group))) return null;
   return value.replace(/[$,]/g, '');
 }
 

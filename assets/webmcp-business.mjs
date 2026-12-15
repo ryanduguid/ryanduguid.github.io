@@ -1,135 +1,88 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { TOOL_KIT, coreTools } from './webmcp-core.mjs';
+import { TOOL_KIT } from './webmcp-core.mjs';
 
-// Build just the selected descriptor. Cohort getters defer the other engines' schemas.
-export async function businessTool(kind, calculate) {
+const loaders = new Map();
+function cohort(names, load) {
+  for (const name of names) loaders.set(name, load);
+}
+
+cohort([
+  'asic-fees', 'ato-penalties-interest', 'business-use', 'fixed-fee', 'franking-account',
+  'gic-payment-plan', 'gst-margin-scheme', 'hourly', 'luxury-car-tax', 'margin', 'objection-deadline',
+  'variance', 'vehicle-class', 'wine-equalisation-tax',
+], calculate => import('./webmcp-business-a.mjs').then(({ businessCohortATools }) => businessCohortATools(TOOL_KIT, calculate)));
+cohort([
+  'cash', 'depreciation-pools', 'div7a-schedule', 'first-home-owner-grant', 'payg-instalments',
+  'payroll-tax', 'payroll-tax-group', 'payroll-tax-monthly', 'payroll-tax-reconcile', 'salary-dividend',
+  'sgc-payday', 'staff',
+], calculate => import('./webmcp-business-b.mjs').then(({ businessCohortBTools }) => businessCohortBTools(TOOL_KIT, calculate)));
+cohort([
+  'cgt', 'cgt-concessions', 'pcg-2021-4', 'pcg-2021-4-allocation', 'psi-determination', 'rental-property',
+  'super-benefit-tax', 'unused-leave', 'workers-compensation',
+], calculate => import('./webmcp-business-c.mjs').then(({ businessCohortCTools }) => businessCohortCTools(TOOL_KIT, calculate)));
+cohort([
+  'business-days', 'division-296', 'fbt-car', 'fbt-car-parking', 'fbt-debt-waiver', 'fbt-expense-payment',
+  'fbt-loan', 'fbt-meal-entertainment', 'fbt-property', 'fbt-residual', 'land-tax', 'termination-payment',
+  'transfer-duty',
+], calculate => import('./webmcp-business-d.mjs').then(({ businessCohortDTools }) => businessCohortDTools(TOOL_KIT, calculate)));
+cohort([
+  'rd-tax-offset', 'gst-adjustments', 'age-pension', 'jobseeker-payment', 'help-to-buy', 'home-guarantee',
+  'gst-corrections', 'deferred-tax', 'sole-trader-company', 'trust-streaming', 'gst-food-retailer',
+  'tourist-refund', 'deferred-revenue', 'impairment-test', 'tofa-accruals', 'fbt-return',
+  'fbt-instalment',
+], calculate => import('./webmcp-business-e.mjs').then(({ businessCohortETools }) => businessCohortETools(TOOL_KIT, calculate)));
+cohort([
+  'blackhole-expenditure',
+], calculate => import('./webmcp-business-s6.mjs').then(({ businessS6Tools }) => businessS6Tools(TOOL_KIT, calculate)));
+cohort([
+  'foreign-resident-withholding', 'partnership-net-income', 'trust-loss-tests',
+], calculate => import('./webmcp-business-s8.mjs').then(({ businessS8Tools }) => businessS8Tools(TOOL_KIT, calculate)));
+cohort([
+  'tax-invoice',
+], calculate => import('./webmcp-tax-invoice.mjs').then(({ taxInvoiceTools }) => taxInvoiceTools(TOOL_KIT, calculate)));
+cohort([
+  'instant-asset-write-off', 'leave-provisions',
+], calculate => import('./webmcp-business-s1.mjs').then(({ businessS1Tools }) => businessS1Tools(TOOL_KIT, calculate)));
+cohort([
+  'smsf-tax', 'trading-stock', 'prepayments', 'alcohol-excise', 'thin-capitalisation',
+  'thin-capitalisation-financial-adi', 'rent-assistance', 'ftb-part-b', 'consolidation-eliminations',
+  'debt-forgiveness', 'cgt-rollover', 'book-to-tax', 'smsf-member-allocation',
+], calculate => import('./webmcp-business-f.mjs').then(({ businessCohortFTools }) => businessCohortFTools(TOOL_KIT, calculate)));
+cohort([
+  'motor-vehicle-duty', 'insurance-duty', 'vic-property-taxes',
+], calculate => import('./webmcp-state-duties.mjs').then(({ stateDutyTools }) => stateDutyTools(TOOL_KIT, calculate)));
+
+// Load only the selected cohort. Its getters defer the other engines' schemas.
+export function businessTool(kind, calculate) {
   switch (kind) {
-    case 'asic-fees':
-    case 'ato-penalties-interest':
-    case 'business-use':
-    case 'fixed-fee':
-    case 'franking-account':
-    case 'gic-payment-plan':
-    case 'gst-margin-scheme':
-    case 'hourly':
-    case 'luxury-car-tax':
-    case 'margin':
-    case 'objection-deadline':
-    case 'variance':
-    case 'vehicle-class':
-    case 'wine-equalisation-tax':
-      return (await import('./webmcp-business-a.mjs')).businessCohortATools(TOOL_KIT, calculate)[kind];
-    case 'cash':
-    case 'depreciation-pools':
-    case 'div7a-schedule':
-    case 'first-home-owner-grant':
-    case 'payg-instalments':
-    case 'payroll-tax':
-    case 'payroll-tax-group':
-    case 'payroll-tax-monthly':
-    case 'payroll-tax-reconcile':
-    case 'salary-dividend':
-    case 'sgc-payday':
-    case 'staff':
-      return (await import('./webmcp-business-b.mjs')).businessCohortBTools(TOOL_KIT, calculate)[kind];
-    case 'cgt':
-    case 'cgt-concessions':
-    case 'pcg-2021-4':
-    case 'pcg-2021-4-allocation':
-    case 'psi-determination':
-    case 'rental-property':
-    case 'super-benefit-tax':
-    case 'unused-leave':
-    case 'workers-compensation':
-      return (await import('./webmcp-business-c.mjs')).businessCohortCTools(TOOL_KIT, calculate)[kind];
-    case 'business-days':
-    case 'division-296':
-    case 'fbt-car':
-    case 'fbt-car-parking':
-    case 'fbt-debt-waiver':
-    case 'fbt-expense-payment':
-    case 'fbt-loan':
-    case 'fbt-meal-entertainment':
-    case 'fbt-property':
-    case 'fbt-residual':
-    case 'land-tax':
-    case 'termination-payment':
-    case 'transfer-duty':
-      return (await import('./webmcp-business-d.mjs')).businessCohortDTools(TOOL_KIT, calculate)[kind];
-    case 'rd-tax-offset':
-    case 'gst-adjustments':
-    case 'age-pension':
-    case 'jobseeker-payment':
-    case 'help-to-buy':
-    case 'home-guarantee':
-    case 'gst-corrections':
-    case 'deferred-tax':
-    case 'sole-trader-company':
-    case 'trust-streaming':
-    case 'gst-food-retailer':
-    case 'tourist-refund':
-    case 'deferred-revenue':
-    case 'impairment-test':
-    case 'tofa-accruals':
-    case 'fbt-return':
-    case 'fbt-instalment':
-      return (await import('./webmcp-business-e.mjs')).businessCohortETools(TOOL_KIT, calculate)[kind];
-    case 'blackhole-expenditure':
-      return (await import('./webmcp-business-s6.mjs')).businessS6Tools(TOOL_KIT, calculate)[kind];
-    case 'foreign-resident-withholding':
-    case 'partnership-net-income':
-    case 'trust-loss-tests':
-      return (await import('./webmcp-business-s8.mjs')).businessS8Tools(TOOL_KIT, calculate)[kind];
     case 'casual-overtime':
-      return (await import('./webmcp-casual-overtime.mjs')).casualOvertimeTool(TOOL_KIT, calculate.casualOvertime);
+      return import('./webmcp-casual-overtime.mjs').then(({ casualOvertimeTool }) => casualOvertimeTool(TOOL_KIT, calculate.casualOvertime));
     case 'contractor-employee':
-      return (await import('./webmcp-contractor-employee.mjs')).contractorEmployeeTool(TOOL_KIT, calculate);
+      return import('./webmcp-contractor-employee.mjs').then(({ contractorEmployeeTool }) => contractorEmployeeTool(TOOL_KIT, calculate));
     case 'cgt-parcels':
-      return (await import('./webmcp-cgt-parcels.mjs')).cgtParcelsTool(TOOL_KIT, calculate.cgtParcels);
+      return import('./webmcp-cgt-parcels.mjs').then(({ cgtParcelsTool }) => cgtParcelsTool(TOOL_KIT, calculate.cgtParcels));
     case 'payday-cashflow':
-      return (await import('./webmcp-payday-cashflow.mjs')).paydayCashflowTool(TOOL_KIT, calculate.paydayCashflow);
-    case 'tax-invoice':
-      return (await import('./webmcp-tax-invoice.mjs')).taxInvoiceTools(TOOL_KIT, calculate)[kind];
-    case 'instant-asset-write-off':
-    case 'leave-provisions':
-      return (await import('./webmcp-business-s1.mjs')).businessS1Tools(TOOL_KIT, calculate)[kind];
-    case 'smsf-tax':
-    case 'trading-stock':
-    case 'prepayments':
-    case 'alcohol-excise':
-    case 'thin-capitalisation':
-    case 'thin-capitalisation-financial-adi':
-    case 'rent-assistance':
-    case 'ftb-part-b':
-    case 'consolidation-eliminations':
-    case 'debt-forgiveness':
-    case 'cgt-rollover':
-    case 'book-to-tax':
-    case 'smsf-member-allocation':
-      return (await import('./webmcp-business-f.mjs')).businessCohortFTools(TOOL_KIT, calculate)[kind];
+      return import('./webmcp-payday-cashflow.mjs').then(({ paydayCashflowTool }) => paydayCashflowTool(TOOL_KIT, calculate.paydayCashflow));
     case 'crypto-cgt':
-      return (await import('./webmcp-crypto-cgt.mjs')).cryptoCgtTool(TOOL_KIT, calculate.cryptoCgt, calculate.CRYPTO_CGT_YEARS);
-    case 'motor-vehicle-duty':
-    case 'insurance-duty':
-    case 'vic-property-taxes':
-      return (await import('./webmcp-state-duties.mjs')).stateDutyTools(TOOL_KIT, calculate)[kind];
+      return import('./webmcp-crypto-cgt.mjs').then(({ cryptoCgtTool }) => cryptoCgtTool(TOOL_KIT, calculate.cryptoCgt, calculate.CRYPTO_CGT_YEARS));
     case 'non-resident-withholding':
-      return (await import('./webmcp-non-resident-withholding.mjs')).nonResidentWithholdingTool(TOOL_KIT, calculate);
+      return import('./webmcp-non-resident-withholding.mjs').then(({ nonResidentWithholdingTool }) => nonResidentWithholdingTool(TOOL_KIT, calculate));
     case 'endorsement-review':
-      return (await import('./webmcp-endorsement-review.mjs')).endorsementReviewTool(TOOL_KIT, calculate);
+      return import('./webmcp-endorsement-review.mjs').then(({ endorsementReviewTool }) => endorsementReviewTool(TOOL_KIT, calculate));
     case 'abn-acn-check':
-      return (await import('./webmcp-abn-acn-check.mjs')).identifierCheckTool(TOOL_KIT, calculate);
+      return import('./webmcp-abn-acn-check.mjs').then(({ identifierCheckTool }) => identifierCheckTool(TOOL_KIT, calculate));
     case 'esic':
-      return (await import('./webmcp-esic-vacancy.mjs')).esicTool(TOOL_KIT, calculate);
+      return import('./webmcp-esic-vacancy.mjs').then(({ esicTool }) => esicTool(TOOL_KIT, calculate));
     case 'residential-vacancy-fee':
-      return (await import('./webmcp-esic-vacancy.mjs')).vacancyFeeTool(TOOL_KIT, calculate);
+      return import('./webmcp-esic-vacancy.mjs').then(({ vacancyFeeTool }) => vacancyFeeTool(TOOL_KIT, calculate));
     case 'portable-lsl-levy':
-      return (await import('./webmcp-portable-lsl-levy.mjs')).portableLslLevyTool(TOOL_KIT, calculate);
+      return import('./webmcp-portable-lsl-levy.mjs').then(({ portableLslLevyTool }) => portableLslLevyTool(TOOL_KIT, calculate));
     default: {
-      const tools = coreTools(calculate);
-      return Object.hasOwn(tools, kind) ? tools[kind] : undefined;
+      const load = loaders.get(kind);
+      const cohortTools = load ? load(calculate) : import('./webmcp-business-base.mjs').then(({ coreTools }) => coreTools(calculate));
+      return cohortTools.then(tools => Object.hasOwn(tools, kind) ? Reflect.get(tools, kind) : undefined);
     }
   }
 }

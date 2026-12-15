@@ -1,8 +1,8 @@
-# Secondary treatment: Composition, effective life: 20 years
+# Composition adjustment stations, effective life: 20 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/composition-adjustment-stations/
 
-> Secondary treatment: Composition, effective life: 20 years. Prime cost 5.00%, diminishing value 10.00% if first held from 10 May 2006. Updated 1 July 2010.
+> Composition adjustment stations, effective life: 20 years. Prime cost 5.00%, diminishing value 10.00% if first held from 10 May 2006. Updated 1 July 2010.
 
 # Secondary treatment assets: Composition adjustment stations (including Injection Reheating Up Temperature (IRUT) stations incorporating snorkels, support structures and motors)
 

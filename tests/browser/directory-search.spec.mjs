@@ -21,6 +21,29 @@ test('the published directory contains unique local destinations from each colle
   ]));
 });
 
+test('enabling search keeps the first tools in place', async ({ page }) => {
+  let release;
+  const pending = new Promise(resolve => { release = resolve; });
+  await page.route('**/assets/tool-filter.mjs*', async route => {
+    await pending;
+    await route.continue();
+  });
+  const navigation = page.goto('/tools/', { waitUntil: 'commit' });
+  const links = page.locator('.task-routes');
+  const top = () => links.evaluate(el => el.getBoundingClientRect().top);
+  let before;
+  try {
+    await navigation;
+    await expect(links).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    before = await top();
+  } finally {
+    release();
+  }
+  await expect(page.locator('#tool-search')).toBeVisible();
+  expect(await top()).toBeCloseTo(before, 0);
+});
+
 test('directory search matches aliases across collections without sending the query', async ({ page }) => {
   const requests = [];
   page.on('request', request => requests.push(request.url()));

@@ -18,11 +18,12 @@ const INCOME_TEST_FIELDS = /** @type {const} */ ([['taxable', 'taxable', 'taxabl
 
 /** @param {(name: string) => string} value @param {(amount: number) => string} aud @returns {import('./individual-format.mjs').Result} */
 export function result(value, aud) {
+  const inputs = INCOME_TEST_FIELDS.map(([key, field, label]) => ({ key, amount: value(field), label }));
   const parts = /** @type {import('./income-tests.mjs').IncomeTestParts} */ (Object.fromEntries([
-    ...INCOME_TEST_FIELDS.map(([key, field]) => [key, value(field)]), ['resident', value('resident') === 'yes']]));
+    ...inputs.map(({ key, amount }) => [key, amount]), ['resident', value('resident') === 'yes']]));
   const r = incomeTests(parts);
-  const given = INCOME_TEST_FIELDS.filter(([key]) => key === 'taxable' || Number(parts[key]) !== 0)
-    .map(([key, , label]) => `${label} ${aud(Number(parts[key]))}`);
+  const given = inputs.filter(({ key, amount }) => key === 'taxable' || Number(amount) !== 0)
+    .map(({ amount, label }) => `${label} ${aud(Number(amount))}`);
   return { inputs: `resident all year, ${given.join(', ')}`, principal: 8,
     rows: [['Taxable income without the FHSS amount', aud(r.taxableWithoutFhss)],
       ['Reportable fringe benefits total', aud(r.fringeTotal)], ['Adjusted fringe benefits total', aud(r.adjustedFringe)],

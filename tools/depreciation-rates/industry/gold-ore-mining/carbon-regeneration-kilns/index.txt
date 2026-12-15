@@ -1,4 +1,4 @@
-# Gold ore processing: Carbon, effective life: 12 years
+# Carbon regeneration kilns, effective life: 12 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/gold-ore-mining/carbon-regeneration-kilns/
 

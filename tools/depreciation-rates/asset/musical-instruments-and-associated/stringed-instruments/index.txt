@@ -1,8 +1,8 @@
-# Musical instruments: Stringed, effective life: 10 years
+# Stringed instruments, effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/asset/musical-instruments-and-associated/stringed-instruments/
 
-> Musical instruments: Stringed, effective life: 10 years. Prime cost 10.00%, diminishing value 20.00% if first held from 10 May 2006. Updated 1 January 2001.
+> Stringed instruments, effective life: 10 years. Prime cost 10.00%, diminishing value 20.00% if first held from 10 May 2006. Updated 1 January 2001.
 
 # Musical instruments and associated equipment: Stringed instruments (including banjos, basses, cellos, guitars, harps, mandolins, tiples, ukuleles, violas and violins)
 

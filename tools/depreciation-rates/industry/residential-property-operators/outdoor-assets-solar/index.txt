@@ -1,4 +1,4 @@
-# Swimming pool assets: Solar, effective life: 20 years
+# Heaters: Solar (Table A), effective life: 20 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/outdoor-assets-solar/
 

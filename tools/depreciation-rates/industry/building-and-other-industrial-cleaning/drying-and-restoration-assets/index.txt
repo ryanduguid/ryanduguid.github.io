@@ -1,8 +1,8 @@
-# Drying and restoration assets, effective life: 5 years
+# Building: Drying and restoration assets, effective life: 5 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/building-and-other-industrial-cleaning/drying-and-restoration-assets/
 
-> Drying and restoration assets, effective life: 5 years. Prime cost 20.00%, diminishing value 40.00% if first held from 10 May 2006. Updated 1 July 2010.
+> Drying and restoration assets …, effective life: 5 years. Prime cost 20.00%, diminishing value 40.00% if first held from 10 May 2006. Updated 1 July 2010.
 
 # Drying and restoration assets (including air movers and dehumidifiers)
 

@@ -115,9 +115,16 @@ const engines = new Map([
   ['workers-compensation', ['workers-compensation']],
 ]);
 
+// Names come only from the registries below. A retry can change the query, never the path.
+function loadEngine(name, suffix) {
+  const url = new URL(`./${name}.mjs`, import.meta.url);
+  url.search = suffix;
+  return import(url.href);
+}
+
 export async function loadBusinessCalculators(kinds, suffix = '') {
   const names = new Set(kinds.flatMap(kind => engines.get(kind) ?? []));
-  const modules = await Promise.all([...names].map(name => import(`./${name}.mjs${suffix}`)));
+  const modules = await Promise.all([...names].map(name => loadEngine(name, suffix)));
   return Object.assign({}, ...modules);
 }
 
@@ -137,10 +144,9 @@ const secondary = new Map([
 
 export async function loadIndividualCalculators(kinds, suffix = '') {
   const selected = kinds.filter(kind => individual.has(kind) || secondary.has(kind));
-  const modules = await Promise.all(selected.map(kind => secondary.has(kind)
-    ? import(`./${kind}.mjs${suffix}`)
-    : import(`./individual-${kind}-result.mjs${suffix}`)));
-  const results = new Map(selected.map((kind, i) => [kind, modules[i][secondary.get(kind) ?? 'result']]));
+  const modules = await Promise.all(selected.map(kind =>
+    loadEngine(secondary.has(kind) ? kind : `individual-${kind}-result`, suffix)));
+  const results = new Map(selected.map((kind, i) => [kind, Reflect.get(modules.at(i), secondary.get(kind) ?? 'result')]));
   return {
     individualResult: (kind, value, aud) => results.get(kind)?.(value, aud),
     engines: modules.length ? Object.assign({}, ...modules.map(m => m.engines)) : undefined,

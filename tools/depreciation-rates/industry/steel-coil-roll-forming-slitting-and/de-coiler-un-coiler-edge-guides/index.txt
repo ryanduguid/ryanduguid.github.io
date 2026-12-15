@@ -1,8 +1,8 @@
-# Steel coil slitting: De-coiler, effective life: 10 years
+# De-coiler/un-coiler edge guides, effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/de-coiler-un-coiler-edge-guides/
 
-> Steel coil slitting: De-coiler, effective life: 10 years. Prime cost 10.00%, diminishing value 20.00% if first held from 10 May 2006. Updated 1 July 2012.
+> De-coiler/un-coiler edge guides, effective life: 10 years. Prime cost 10.00%, diminishing value 20.00% if first held from 10 May 2006. Updated 1 July 2012.
 
 # Steel coil slitting assets: De-coiler/un-coiler edge guides
 

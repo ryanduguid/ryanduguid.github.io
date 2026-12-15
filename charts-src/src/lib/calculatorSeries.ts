@@ -34,7 +34,7 @@ function validTable(rows: string[][] | undefined): rows is string[][] {
 }
 
 function moneyCell(text: string | undefined): number {
-  return parseNumericCell(text ?? "") ?? NaN;
+  return parseNumericCell(text ?? "") ?? Number.NaN;
 }
 
 export interface CashExtraDetail {

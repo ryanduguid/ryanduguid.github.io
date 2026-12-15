@@ -1,4 +1,4 @@
-# Road transport: Taxis, effective life: 4 years
+# Cars: Taxis (Table A), effective life: 4 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/road-transport/taxis/
 

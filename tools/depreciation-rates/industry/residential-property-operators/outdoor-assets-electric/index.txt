@@ -1,4 +1,4 @@
-# Swimming pool assets: Electric, effective life: 15 years
+# Heaters: Electric (Table A), effective life: 15 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/outdoor-assets-electric/
 

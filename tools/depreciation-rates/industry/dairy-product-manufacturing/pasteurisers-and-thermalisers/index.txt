@@ -1,8 +1,8 @@
-# Assets commonly: Pasteurisers, effective life: 15 years
+# Pasteurisers and thermalisers, effective life: 15 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/pasteurisers-and-thermalisers/
 
-> Assets commonly: Pasteurisers, effective life: 15 years. Prime cost 6.67%, diminishing value 13.33% if first held from 10 May 2006. Updated 1 July 2017.
+> Pasteurisers and thermalisers, effective life: 15 years. Prime cost 6.67%, diminishing value 13.33% if first held from 10 May 2006. Updated 1 July 2017.
 
 # Assets commonly used for product manufacturing and processing: Pasteurisers and thermalisers
 

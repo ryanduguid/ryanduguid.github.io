@@ -1,4 +1,4 @@
-# Air conditioning assets: Absorption, effective life: 25 years
+# Chillers: Absorption (Table A), effective life: 25 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/absorption/
 

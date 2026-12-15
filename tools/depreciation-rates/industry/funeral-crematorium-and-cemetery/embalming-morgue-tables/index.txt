@@ -1,4 +1,4 @@
-# Mortuary assets: Embalming/morgue, effective life: 15 years
+# Embalming/morgue tables, effective life: 15 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/funeral-crematorium-and-cemetery/embalming-morgue-tables/
 

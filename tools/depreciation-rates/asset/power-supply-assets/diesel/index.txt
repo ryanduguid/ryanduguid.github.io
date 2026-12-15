@@ -1,4 +1,4 @@
-# Table B: Diesel, effective life: 10 years
+# Generators, portable: Diesel (Table B), effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/asset/power-supply-assets/diesel/
 

@@ -4995,6 +4995,8 @@ test('each page can build its descriptor from just its own modules', async () =>
     assert.deepEqual(JSON.parse(JSON.stringify(actual)), JSON.parse(JSON.stringify(expected)), kind);
   }
   assert.deepEqual(await loadBusinessCalculators(['constructor', '../test']), {});
+  assert.equal(await businessTool('constructor', {}), undefined);
+  assert.equal(await businessTool('../test', {}), undefined);
   assert.equal((await loadBusinessCalculators(['gst'])).tofaAccruals, undefined);
 });
 

@@ -1,4 +1,4 @@
-# Waste water assets: Effluent, effective life: 15 years
+# Effluent distribution pipes, effective life: 15 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/effluent-distribution-pipes/
 

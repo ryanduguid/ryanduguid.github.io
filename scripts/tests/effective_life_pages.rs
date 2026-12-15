@@ -935,7 +935,22 @@ fn signs_outside_the_fonts_use_the_symbol_markup_in_the_body_only() {
 fn kept(text: &str) -> Vec<(usize, usize)> {
     let lower = text.to_ascii_lowercase();
     let mut out: Vec<(usize, usize)> = site_tools::effective_life_pages::guide_terms()
-        .chain([" \u{2013} see table a ", " \u{2013} see table b "])
+        .chain([
+            " \u{2013} see table a ",
+            " \u{2013} see table b ",
+            // Literal qualifiers used by title_candidates to distinguish
+            // otherwise identical rows must exercise the same branches.
+            "used predominantly for agricultural spraying or agricultural dusting",
+            "used predominantly for mustering, agricultural spraying or agricultural dusting",
+            " systems",
+            "on-site switchyards with ",
+            " engine",
+            "-electric",
+            "conventional ",
+            "sugar ",
+            " assets",
+            "vapour ",
+        ])
         .flat_map(|term| {
             lower
                 .match_indices(term)
@@ -1361,7 +1376,7 @@ fn titles_and_descriptions_keep_the_row_or_mark_the_cut() {
         (
             "industry/iron-smelting-and-steel-manufacturing/accumulators-and-loopers",
             "Accumulators and loopers, effective life:",
-            "Accumulators and loopers:",
+            "Accumulators and loopers, ANZSIC 21100:",
         ),
         (
             "asset/accommodation-units-in-caravan-tourist/other-accommodation-units",
@@ -1416,7 +1431,7 @@ fn every_title_and_h1_is_complete_and_group_descriptions_stay_bounded() {
                     Some(at) => &group.entries[at],
                     None => group.top.as_ref().unwrap(),
                 };
-                if !title.contains(", effective life: ") {
+                if !title.contains(", effective life: ") || title.contains(" :") {
                     wrong.push(format!("{}: {title}", page.url));
                 }
                 if !h1.contains(entry.text()) {

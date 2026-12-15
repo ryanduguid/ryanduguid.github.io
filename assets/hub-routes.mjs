@@ -93,7 +93,7 @@ if (calcForm && calcInput && calcCount) {
     clearTimeout(timer);
     timer = setTimeout(() => {
       calcCount.textContent = describe(shown);
-      siteMatches(shown ? [] : query, [], location.pathname);
+      void siteMatches(shown ? [] : query, [], location.pathname);
     }, 180);
   };
   // Keep the directory search and position on this history entry. No calculator inputs

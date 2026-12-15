@@ -1,4 +1,4 @@
-# Point of sale assets: Self-checkout, effective life: 6 years
+# Self-checkout registers, effective life: 6 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/supermarket-and-grocery-stores/self-checkout-registers/
 

@@ -1,4 +1,4 @@
-# Battery assets for warehouse: Washers, effective life: 10 years
+# Handling assets: Washers (Table A), effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/other-warehousing-and-storage-services/washers/
 

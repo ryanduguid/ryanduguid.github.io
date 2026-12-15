@@ -82,6 +82,8 @@ test('money and plain number limits keep their formats', () => {
 test('pasted amounts preserve precision and refuse malformed digit grouping', () => {
   assert.equal(pastedNumber(' -$1,234.560 ', true), '-1234.560');
   assert.equal(pastedNumber('85,000', false), '85000');
+  assert.equal(pastedNumber('-$1,234,567.89', true), '-1234567.89');
+  for (const text of ['1234,567', ',123', '123,', '$-123', '$1.2.', '123.', '$.10', '$1,234.5,6']) assert.equal(pastedNumber(text, true), null);
   for (const text of ['$10', '1,23', '1e6', '1.2.3']) assert.equal(pastedNumber(text, false), null);
 });
 

@@ -1605,8 +1605,9 @@ body:not(.page-home) .site-footer__motto {
   display: none;
 }
 
-/* Reserve the search form's space so enabling it doesn't move the topic links. */
+/* Hold the search form's space while the module loads. */
 @media screen and (scripting: enabled) {
+  #tool-filter[hidden],
   #question-filter[hidden] {
     display: grid;
     visibility: hidden;

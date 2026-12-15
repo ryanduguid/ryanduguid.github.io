@@ -1,8 +1,8 @@
-# Musical instruments: Percussion, effective life: 5 years
+# Percussion instruments, effective life: 5 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/asset/musical-instruments-and-associated/percussion-instruments/
 
-> Musical instruments: Percussion, effective life: 5 years. Prime cost 20.00%, diminishing value 40.00% if first held from 10 May 2006. Updated 1 January 2001.
+> Percussion instruments, effective life: 5 years. Prime cost 20.00%, diminishing value 40.00% if first held from 10 May 2006. Updated 1 January 2001.
 
 # Musical instruments and associated equipment: Percussion instruments (including chimes, cymbals, drums, gongs, maracas and tambourines)
 

@@ -22,7 +22,9 @@ import { cryptoCgtTool } from './webmcp-crypto-cgt.mjs';
 import { nonResidentWithholdingTool } from './webmcp-non-resident-withholding.mjs';
 import { endorsementReviewTool } from './webmcp-endorsement-review.mjs';
 import { identifierCheckTool } from './webmcp-abn-acn-check.mjs';
-import { TOOL_KIT, coreTools } from './webmcp-core.mjs';
+import { TOOL_KIT } from './webmcp-core.mjs';
+import { coreTools } from './webmcp-business-base.mjs';
+export { coreTools };
 export * from './webmcp-core.mjs';
 
 /** Tools keyed by the `data-calculator` name of the form whose page registers them.
