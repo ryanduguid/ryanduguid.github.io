@@ -2134,7 +2134,7 @@ test('FBT car parking tool covers methods, matches form attributes and refuses m
   }), /extra is not an input of this tool/);
 });
 
-test('FBT debt waiver tool covers Type 2, Type 1, 2025-26, commercial bad debt and refusals', async () => {
+test('FBT debt waiver tool covers Type 2 gross-up, 2025-26, commercial bad debt and refusals', async () => {
   const tool = tools['fbt-debt-waiver'];
   const def = await tool.execute({ amountWaived: '5000' });
   assert.deepEqual([def.fbtYear, def.fringeBenefit, def.grossUpType, def.grossUpRate, def.fbtRatePercent,
@@ -2142,13 +2142,14 @@ test('FBT debt waiver tool covers Type 2, Type 1, 2025-26, commercial bad debt a
   ['2026-27', true, 2, '1.8868', '47', '5000.00', '9433.96', '4433.96', 'AUD',
     'https://duguid.com.au/tools/business-calculators/fbt-debt-waiver/']);
   assert.doesNotThrow(() => JSON.stringify(def));
-  const type1 = await tool.execute({ amountWaived: '5000', fbtYear: '2025-26', gstCreditEntitled: true });
-  assert.deepEqual([type1.fbtYear, type1.grossUpType, type1.grossUpRate, type1.taxableValue, type1.grossedUpTaxableValue, type1.fbt],
-    ['2025-26', 1, '2.0802', '5000.00', '10401.08', '4888.51']);
+  const prev = await tool.execute({ amountWaived: '1000', fbtYear: '2025-26' });
+  assert.deepEqual([prev.fbtYear, prev.grossUpType, prev.grossUpRate, prev.taxableValue, prev.grossedUpTaxableValue, prev.fbt],
+    ['2025-26', 2, '1.8868', '1000.00', '1886.79', '886.79']);
   const bad = await tool.execute({ amountWaived: '5000', commercialBadDebt: true });
   assert.deepEqual([bad.fringeBenefit, bad.taxableValue, bad.grossedUpTaxableValue, bad.fbt], [false, '0.00', '0.00', '0.00']);
   await assert.rejects(tool.execute({ amountWaived: '0' }), /between 0\.01 and 1000000000/);
   await assert.rejects(tool.execute({ amountWaived: '5000', fbtYear: '2016-17' }), /fbtYear/);
+  await assert.rejects(tool.execute({ amountWaived: '5000', gstCreditEntitled: true }), /gstCreditEntitled is not an input of this tool/);
   await assert.rejects(tool.execute({ amountWaived: '5000', extra: 1 }), /extra is not an input of this tool/);
 });
 

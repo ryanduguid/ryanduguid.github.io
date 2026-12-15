@@ -238,23 +238,22 @@ export function fbtEvResult(form, calculate, { aud, value, money }) {
 }
 
 function debtWaiver(_form, calculate, { aud, value, money }) {
-  const fbtYear = value('fbt-year');
-  const type = value('type');
+  const fbtYear = value('fbt-period');
   const commercialBadDebt = value('commercial-bad-debt') === 'yes';
-  const r = calculate.fbtDebtWaiver({ waived: value('waived'), type, fbtYear, commercialBadDebt });
+  const r = calculate.fbtDebtWaiver({ waived: value('waived'), fbtYear, commercialBadDebt });
   const inputs = `FBT year ${fbtYear}, amount waived ${money('waived')}, `
-    + `${commercialBadDebt ? 'genuine commercial bad debt' : 'employment-related waiver'}, Type ${type} gross-up`;
+    + `${commercialBadDebt ? 'genuine commercial bad debt' : 'employment-related waiver'}`;
   if (!r.fringeBenefit) {
     return { inputs, rows: [['Taxable value', aud(0)]], principal: 0,
       note: 'No debt waiver fringe benefit arises: a genuine bad debt written off solely for commercial reasons is not '
-        + 'provided in respect of employment (section 14; ATO FBT guide, chapter 10). Check income tax bad debt and '
+        + 'provided in respect of employment (section 14; ATO FBT guide, chapter 8). Check income tax bad debt and '
         + 'commercial debt forgiveness rules instead' };
   }
   return { inputs, principal: 2,
-    rows: [['Taxable value', aud(r.taxableValue)], ['Grossed-up taxable value', aud(r.grossedUp)], ['FBT at 47%', aud(r.fbt)]],
+    rows: [['Taxable value', aud(r.taxableValue)], ['Grossed-up taxable value (Type 2)', aud(r.grossedUp)], ['FBT at 47%', aud(r.fbt)]],
     note: 'Under section 15, the taxable value is the full amount waived: neither recipient’s contributions nor the '
-      + 'otherwise deductible rule reduce a debt waiver fringe benefit. If the employee’s total reportable fringe benefits '
-      + 'taxable value for the year is more than $2,000, report it at the Type 2 gross-up rate (1.8868) unless excluded' };
+      + 'otherwise deductible rule reduces a debt waiver fringe benefit. If the total taxable value of the employee’s '
+      + 'non-excluded fringe benefits for the FBT year is more than $2,000, report the benefit at the Type 2 gross-up rate (1.8868)' };
 }
 
 /** The result of the FBT benefit form `form`, for renderResult in accounting-pages.mjs.

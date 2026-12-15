@@ -344,7 +344,7 @@ export const FBT_DEBT_WAIVER_YEARS = ['2017-18', '2018-19', '2019-20', '2020-21'
 
 /** Grossed-up taxable value and FBT in dollars from a taxable value in integer cents, using
  * the statutory Type 1 (s 5B(1B)) or Type 2 (s 5B(1C)) exact ratio at `fbtRate`%.
- * @param {bigint} taxableCents @param {'1' | '2'} type @param {string} [fbtRate] */
+ * @param {bigint} taxableCents @param {string} type @param {string} [fbtRate] */
 export function fbtGrossUp(taxableCents, type, fbtRate = '47') {
   if (!['1', '2'].includes(type)) throw new Error('Choose a gross-up type.');
   // The FBT rate in basis points, b. Type 1, (rate + 10%) / ((1 - rate) x 1.1 x rate), is
@@ -356,21 +356,23 @@ export function fbtGrossUp(taxableCents, type, fbtRate = '47') {
 }
 
 /**
- * @typedef {{waived: string, type: '1' | '2', fbtYear: string, commercialBadDebt: boolean}} FbtDebtWaiver
+ * @typedef {{waived: string, fbtYear: string, commercialBadDebt: boolean}} FbtDebtWaiver
  * @typedef {{fringeBenefit: boolean, taxableValue: number, grossedUp: number, fbt: number}} FbtDebtWaiverValue
  */
 
-/** A debt waiver fringe benefit's taxable value, grossed-up value and FBT (Division 3, ss 14-15).
+/** A debt waiver fringe benefit's taxable value, Type 2 grossed-up value and FBT (Division 3, ss 14-15).
  * Under s 15 the taxable value is the amount of the payment or repayment waived, with no recipient's
- * contribution reduction and no otherwise deductible rule. A genuine bad debt written off solely for
- * commercial reasons is not provided in respect of employment and is not a debt waiver fringe benefit.
+ * contribution reduction and no otherwise deductible rule. Under s 149A and ATO FBT guide chapter 8 (s 8.2),
+ * GST does not affect debt waiver fringe benefits, so they are always grossed up at Type 2 (1 / 0.53, 1.8868).
+ * A genuine bad debt written off solely for commercial reasons is not provided in respect of employment
+ * and is not a debt waiver fringe benefit.
  * @param {FbtDebtWaiver} d
  * @returns {FbtDebtWaiverValue} */
 export function fbtDebtWaiver(d) {
   if (!FBT_DEBT_WAIVER_YEARS.includes(d.fbtYear)) throw new Error('Choose a supported FBT year from 2017-18 to 2026-27.');
   if (typeof d.commercialBadDebt !== 'boolean') throw new Error('Say whether the debt was written off solely as a commercial bad debt.');
   const waived = BigInt(Math.round(number(d.waived, { min: 0.01, max: 1e9, money: true }) * 100));
-  const { grossedUp, fbt } = fbtGrossUp(waived, d.type, '47');
+  const { grossedUp, fbt } = fbtGrossUp(waived, '2', '47');
   if (d.commercialBadDebt) return { fringeBenefit: false, taxableValue: 0, grossedUp: 0, fbt: 0 };
   return { fringeBenefit: true, taxableValue: dollars(waived), grossedUp, fbt };
 }

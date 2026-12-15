@@ -560,10 +560,10 @@ void businessSet['business-days'].execute({ mode: 'count', place: 'NSW', startDa
 void businessSet['division-296'].execute({ totalSuperBalance: '4000000', totalSuperEarnings: '100000' });
 void businessSet['fbt-car'].execute({ method: 'statutory', costPrice: '60000', daysAvailable: 182, gstCreditEntitled: true });
 void businessSet['fbt-car-parking'].execute({ method: 'station', firstBusinessDayFee: '12.36', benefits: 22, feePerBenefit: '12.36' });
-void businessSet['fbt-debt-waiver'].execute({ amountWaived: '5000', fbtYear: '2026-27', gstCreditEntitled: false, commercialBadDebt: false });
-const debtWaiverFbt: number = calculate.fbtDebtWaiver({ waived: '5000', type: '2', fbtYear: '2026-27', commercialBadDebt: false }).fbt;
-// @ts-expect-error Gross-up type is '1' or '2', not numeric.
-calculate.fbtDebtWaiver({ waived: '5000', type: 2, fbtYear: '2026-27', commercialBadDebt: false });
+void businessSet['fbt-debt-waiver'].execute({ amountWaived: '5000', fbtYear: '2026-27', commercialBadDebt: false });
+const debtWaiverFbt: number = calculate.fbtDebtWaiver({ waived: '5000', fbtYear: '2026-27', commercialBadDebt: false }).fbt;
+// @ts-expect-error Whether the write-off is a genuine commercial bad debt is a boolean, not text.
+calculate.fbtDebtWaiver({ waived: '5000', fbtYear: '2026-27', commercialBadDebt: 'no' });
 void debtWaiverFbt;
 void businessSet['fbt-expense-payment'].execute({ method: 'external', expenditure: '500', paidOrReimbursed: '250', incomeUsePercent: '80', portionDeduction: '200' });
 void businessSet['fbt-loan'].execute({ totalDailyBalances: '18250000', interestAccrued: '2000', incomeUsePercent: '60', deductionForAccruedInterest: '1200' });
