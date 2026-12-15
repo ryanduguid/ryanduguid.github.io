@@ -229,6 +229,7 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+15 December 2026 | Reformed Agent | v0.24.0
 14 December 2026 | Subcontract ledger skills | v0.13.0
 12 December 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.15.0
 12 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.6.1
@@ -295,4 +296,3 @@ Date | Tool | Release
 5 October 2026 | Trust distribution checks | solomons-sword/v0.2.0
 5 October 2026 | Division 7A loan review | div7a-loan-review/v0.2.0
 5 October 2026 | Monthly Close Controls | monthly-close-control-plane/v0.2.0
-5 October 2026 | Workpaper Review Gate | review-ready-gate/v0.2.0

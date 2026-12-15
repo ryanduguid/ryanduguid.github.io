@@ -993,7 +993,7 @@ pub fn apply_tool_releases(
         &index,
         &stamp_mcp_index(&node::read(&index)?, data.get("australian-tax-ai-agents"))?,
     )?;
-    Ok(())
+    crate::feed::refresh_releases(root, tools, data)
 }
 
 fn write_tool_releases(root: &Path, host: &mut dyn Host, build: bool) -> Result<u8, String> {

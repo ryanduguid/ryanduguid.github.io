@@ -150,12 +150,22 @@ pub fn refresh_failures(
     let tools = parse_object(&base.join("_data/tools.json"))?;
     let old = text(base, SNAPSHOT).ok();
     let mut failures = snapshot_failures(old.as_deref(), &text(root, SNAPSHOT)?, &tools);
+    if !failures.is_empty() {
+        return Ok(failures);
+    }
 
     // Replay the stamp on a copy of main's pages with the refreshed snapshot.
     let snapshot = parse_object(&root.join(SNAPSHOT))?;
-    let mut stamped: Vec<String> = ["tools/index.html", "sitemap.xml", "index.html", "llms.txt"]
-        .map(str::to_owned)
-        .into();
+    let mut stamped: Vec<String> = [
+        "tools/index.html",
+        "sitemap.xml",
+        "index.html",
+        "llms.txt",
+        "changelog/index.html",
+        "feed.xml",
+    ]
+    .map(str::to_owned)
+    .into();
     stamped.extend(tools.keys().map(|slug| format!("tools/{slug}/index.html")));
     let replay = tempfile::tempdir().map_err(|e| e.to_string())?;
     for rel in &stamped {

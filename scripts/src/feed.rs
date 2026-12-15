@@ -10,7 +10,7 @@ use std::path::Path;
 use std::sync::LazyLock;
 
 pub const CHANGELOG_URL: &str = "https://duguid.com.au/changelog/";
-pub const DOC: &str = "Build feed.xml, an Atom feed of the changelog's dated rows.\n\nRun with --write to regenerate the feed, or --check to fail when the committed\nfeed is stale. Entries come from the two changelog tables only, so the feed can\nnever say more than the page does. --write also gives each dated row the\nid=\"entry-<feed ID>\" anchor its site entry links to, and --check fails when one\nis missing. The anchor then holds the row's published ID, so rewording or moving\nthe row keeps it. Both refuse a changelog without a Tool releases row, on the same\ndate and link, for each tagged release in _data/tool_releases.json; add the row\nby hand. The changelog records calendar dates in\nAustralian Eastern time; each becomes midnight UTC of that date, which needs no\ntime-zone database and stays the same on every machine.\n";
+pub const DOC: &str = "Build feed.xml, an Atom feed of the changelog's dated rows.\n\nRun with --write to regenerate the feed, or --check to fail when the committed\nfeed is stale. Entries come from the two changelog tables only, so the feed can\nnever say more than the page does. --write also gives each dated row the\nid=\"entry-<feed ID>\" anchor its site entry links to, and --check fails when one\nis missing. The anchor then holds the row's published ID, so rewording or moving\nthe row keeps it. Both refuse a changelog without a Tool releases row, on the same\ndate and link, for each tagged release in _data/tool_releases.json; use stamp_source_freshness\n--sync-releases to add missing tag rows. The changelog records calendar dates in\nAustralian Eastern time; each becomes midnight UTC of that date, which needs no\ntime-zone database and stays the same on every machine.\n";
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Entry {
@@ -240,60 +240,136 @@ pub fn anchored(source: &str) -> Result<String, String> {
     Ok(out)
 }
 
-/// Refuses a changelog whose Tool releases table lacks a row, on the same date and
-/// with the same link, for any tagged release in `_data/tool_releases.json`. Rows
-/// are written by hand; an entry without a tag records a source revision, not a
-/// release, so it needs no row but must not link a tagged release.
-pub fn check_release_rows(source: &str, releases: &str) -> Result<(), String> {
-    const DATA: &str = "_data/tool_releases.json";
-    let releases: serde_json::Value =
-        serde_json::from_str(releases).map_err(|e| format!("{DATA}: {e}"))?;
-    let releases = releases
-        .as_object()
-        .ok_or_else(|| format!("{DATA}: expected an object of releases"))?;
-    // Only rows inside the Tool releases section count; without one, every release is missing.
+const RELEASE_DATA: &str = "_data/tool_releases.json";
+
+fn release_section(source: &str) -> Option<regex::Match<'_>> {
     static SECTION: LazyLock<Regex> = LazyLock::new(|| {
         Regex::new(r#"(?s)<section\b[^>]*\baria-labelledby="tool-releases"[^>]*>(.*?)</section>"#)
             .unwrap()
     });
-    let section = SECTION
-        .captures(source)
-        .map_or("", |c| c.get(1).unwrap().as_str());
-    let rows: HashSet<(Date, String)> = rows(section)?
-        .into_iter()
-        .map(|r| (r.entry.date, r.entry.link))
-        .collect();
+    SECTION.captures(source)?.get(1)
+}
+
+struct MissingRelease<'a> {
+    slug: &'a str,
+    tag: &'a str,
+    url: &'a str,
+    date: Date,
+}
+
+fn missing_releases<'a>(
+    existing: &[Row],
+    releases: &'a serde_json::Map<String, serde_json::Value>,
+) -> Result<Vec<MissingRelease<'a>>, String> {
     let mut missing = Vec::new();
     for (slug, release) in releases {
         let release = release
             .as_object()
-            .ok_or_else(|| format!("{DATA}: {slug} is not an object"))?;
+            .ok_or_else(|| format!("{RELEASE_DATA}: {slug} is not an object"))?;
         let field = |name: &str| {
             release
                 .get(name)
                 .and_then(serde_json::Value::as_str)
                 .filter(|value| !value.is_empty())
-                .ok_or_else(|| format!("{DATA}: {slug} has no {name}"))
+                .ok_or_else(|| format!("{RELEASE_DATA}: {slug} has no {name}"))
         };
         let url = field("url")?;
         let date = crate::iso_day(field("date")?)
-            .ok_or_else(|| format!("{DATA}: {slug} has an unreadable date"))?;
+            .ok_or_else(|| format!("{RELEASE_DATA}: {slug} has an unreadable date"))?;
         if !release.contains_key("tag") && !url.contains("/releases/tag/") {
             continue;
         }
         let tag = field("tag")?;
-        if !rows.contains(&(date, url.to_owned())) {
-            missing.push(format!(
-                "changelog: Tool releases has no {} row linking {tag} ({slug} in {DATA}); add one",
-                date.strftime("%-d %B %Y")
-            ));
+        if !existing
+            .iter()
+            .any(|r| r.entry.date == date && r.entry.link == url)
+        {
+            missing.push(MissingRelease {
+                slug,
+                tag,
+                url,
+                date,
+            });
         }
     }
+    Ok(missing)
+}
+
+/// Require a dated link for every tagged release. A source revision needs no row.
+pub fn check_release_rows(source: &str, releases: &str) -> Result<(), String> {
+    let releases: serde_json::Value =
+        serde_json::from_str(releases).map_err(|e| format!("{RELEASE_DATA}: {e}"))?;
+    let releases = releases
+        .as_object()
+        .ok_or_else(|| format!("{RELEASE_DATA}: expected an object of releases"))?;
+    let section = release_section(source).map_or("", |s| s.as_str());
+    let missing = missing_releases(&rows(section)?, releases)?;
     if missing.is_empty() {
-        Ok(())
-    } else {
-        Err(missing.join("\n"))
+        return Ok(());
     }
+    Err(missing
+        .iter()
+        .map(|r| {
+            format!(
+                "changelog: Tool releases has no {} row linking {} ({} in {RELEASE_DATA}); add one",
+                r.date.strftime("%-d %B %Y"),
+                r.tag,
+                r.slug
+            )
+        })
+        .collect::<Vec<_>>()
+        .join("\n"))
+}
+
+/// Insert only missing dated links. Preserve editorial text, review dates and published IDs.
+pub(crate) fn refresh_releases(
+    root: &Path,
+    tools: &serde_json::Map<String, serde_json::Value>,
+    releases: &serde_json::Map<String, serde_json::Value>,
+) -> Result<(), String> {
+    let path = root.join("changelog/index.html");
+    let mut source = crate::read(&path)?;
+    let section = release_section(&source).ok_or("changelog: missing Tool releases section")?;
+    let existing = rows(section.as_str())?;
+    let mut missing = missing_releases(&existing, releases)?;
+    if missing.is_empty() {
+        return Ok(());
+    }
+    let end = section
+        .as_str()
+        .find("</tbody>")
+        .ok_or("changelog: missing Tool releases table body")?;
+    // Insert from the bottom so the offsets of earlier rows stay valid.
+    missing.sort_by_key(|r| r.date);
+    let start = section.start();
+    for r in missing {
+        if existing.iter().any(|row| row.entry.link == r.url) {
+            return Err(format!("changelog: review the existing date for {}", r.url));
+        }
+        let name = tools
+            .get(r.slug)
+            .and_then(|t| t.get("name"))
+            .and_then(serde_json::Value::as_str)
+            .filter(|s| !s.is_empty())
+            .ok_or_else(|| format!("{}: missing tool name", r.slug))?;
+        let at = existing
+            .iter()
+            .find(|row| row.entry.date <= r.date)
+            .map_or(end, |row| row.attributes_at - "<tr".len());
+        let row = anchored(&format!(
+            r#"<tr role="row"><th scope="row" role="rowheader">{}</th><td role="cell">{}</td><td role="cell"><a href="{}">{}</a></td></tr>"#,
+            r.date.strftime("%-d %B %Y"),
+            html::escape(name, false),
+            html::escape(r.url, true),
+            html::escape(r.tag, false)
+        ))?;
+        source.insert_str(start + at, &format!("{row}\n                "));
+    }
+    let feed = root.join("feed.xml");
+    let built = build(&source)?;
+    check_published_ids(&crate::read(&feed)?, &built)?;
+    std::fs::write(feed, built).map_err(|e| e.to_string())?;
+    std::fs::write(path, source).map_err(|e| e.to_string())
 }
 
 pub fn xml_char(c: char) -> bool {

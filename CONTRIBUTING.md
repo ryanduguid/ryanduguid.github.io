@@ -110,17 +110,18 @@ CLI to read releases and compares stable version numbers within
 each package's tag prefix. API failures fail the check. A newer release needs
 editorial review of the changelog and capability descriptions; the check does
 not rewrite pages or evaluation pins. After it, the `tool-releases` job runs
-`stamp_source_freshness --write-tool-releases` and opens one pull request from
-`automation/tool-releases` with the refreshed snapshot, pages and mirrors. Before
-it can push, `stamp_source_freshness --verify-tool-releases` refuses a snapshot
-line that changes more than a release version, date or commit, a stamped page
-that is not what `apply_tool_releases` writes from main, a licence name or JSON-LD
-pin it would not carry itself, and any other file that
-is not a text mirror `build_llms_full --check` regenerates. That
-pull request never auto-merges and is not overwritten whilst open: add the
-changelog row, review the prose, name any licence the refresh left unnamed, then merge it. Install `gh` and sign in with `gh auth login`
-for a local live check. Actions supplies its read-only token to `gh`; the command
-does not read or print the token. Its offline tests run through the site
+`stamp_source_freshness --write-tool-releases` and opens a draft from
+`automation/tool-releases-<commit>`. The draft carries the snapshot, tagged release rows,
+Atom feed, pages and text mirrors. Before publication, the read-only job replays
+the refresh from main and compares the result byte for byte. It verifies the
+snapshot, licence names and JSON-LD pins, then checks the feed and mirrors.
+The workflow leaves an open draft alone and continues checking live sources.
+Review the prose, installation pins, release links and dates, and name any
+licence the refresh left unnamed. Run `site-tools stamp_source_freshness --sync-releases`
+before merging. Release drafts never auto-merge. For local checks, install
+`gh` and sign in with `gh auth login`. Actions supplies its read-only token
+to `gh`. The command does not read or print the token. Its offline tests
+run through the site
 check command above. The same run reads every tool page's `release-meta` line:
 a page may keep a worked example pinned to an older release, but then the page
 text must name the current release too, so a reader installing from the page
@@ -135,12 +136,13 @@ pages (one line per package for the changelog) and one for the release record,
 comments when the list changes, and the first clean run closes it. A check that
 only failed to reach its sources exits 2; with no drift elsewhere, that leaves
 the issue as it was. For a release-only verification after a fix, dispatch `source-freshness.yml`
-with `releases_only=true`. This runs the release check without the date-refresh or
-production jobs. Scheduled runs and manual runs with the default
-input on `main` still run every job. Date refreshes in GitHub Actions require
+with `releases_only=true`. This checks the releases and updates the tracking
+issue. It skips production checks and leaves pull requests alone. Daily runs
+still prepare release drafts. Date refreshes in GitHub Actions require
 `main`; a manual run from another ref fails before refreshing dates.
 
-When a date moves, the publish job pushes `automation/source-freshness` and opens
+When a date moves, the publish job verifies the checked patch digest, pushes
+`automation/source-freshness-<commit>` and opens
 its pull request with a GitHub App token. GitHub holds `pull_request` runs raised
 with `GITHUB_TOKEN` for approval, and an unapproved run ends as a failed run with
 no jobs; App-raised runs start normally. The App is installed on this repository
@@ -150,10 +152,10 @@ private key the secret `SOURCE_FRESHNESS_APP_PRIVATE_KEY`; the job requests a
 token limited to those 2 permissions. The job then enables squash auto-merge, so
 the pull request lands once the required checks pass and the branch is up to date
 with `main`; it refuses a patch that changes anything but `tools/index.html`,
-`tools/index.txt` and the `llms-full` mirrors. GitHub never updates the branch by
-itself, so every run of the workflow on `main` brings an open stamp pull request up
-to date with the same App token. A required check that fails leaves the pull
-request open for a fix.
+`tools/index.txt` and the `llms-full` mirrors. Subsequent scheduled runs update
+the branch only whilst auto-merge is enabled. A draft or a paused pull request
+stays with its reviewer. If initial setup stopped before enabling auto-merge,
+review the existing pull request and enable squash auto-merge there.
 
 The same workflow runs `site-tools check_production`, which fetches the
 live pages and holds them to the delivery promises in the README: the five
@@ -745,7 +747,7 @@ they do not establish billed minutes or savings.
 
 Read the component’s licence at the new tag or source revision. Record its name against that version in `_data/tools.json` and point the product’s software JSON-LD licence to the same file. `--write-tool-releases` records the name itself, and pins the page’s JSON-LD in `scripts/design_baseline.json`, only when the licence file the page links has the same Git blob at the new version as at the version it leaves and that version’s licence is named. A changed file, one it cannot read or a version nobody named is left without an entry: the page then shows ‘Licence for this version’ and the site checks fail until a person names it. Keep install instructions that use an older version linked to that version’s licence.
 
-Run `site-tools stamp_source_freshness --write-tool-releases` to read published stable GitHub release tags and refresh `_data/tool_releases.json`, the twelve tool pages' software JSON-LD, `sitemap.xml`, names in `tools/index.html` and the current MCP version in `llms.txt`. `--build` performs the same source refresh and then runs the ordinary Jekyll build. After editing `_data/tool_releases.json`, `changelog/index.html` or capability prose offline, run `site-tools stamp_source_freshness --sync-releases` to stamp the tool pages, `sitemap.xml`, `tools/index.html`, sorted `index.html` latest releases and `llms.txt`, then rebuild `feed.xml`, `llms-full*.txt` and `scripts/design_baseline.json` in one pass. Review capability prose and update each changed document's review date before committing; the refresh preserves document dates and uses them for sitemap `lastmod`, whilst software entries use the release date. Each tagged release in `_data/tool_releases.json` needs a Tool releases row in `changelog/index.html` with the same date and release link; write it by hand, since `site-tools build_feed` refuses the changelog without one. Regenerate text mirrors with `site-tools build_llms_full --write`. Offline builds use the checked snapshot. Tool identity and source paths live in `_data/tools.json`; the browser Coal LSL calculator has no release tag and records its own source revision instead. Dates use Australia/Sydney.
+Run `site-tools stamp_source_freshness --write-tool-releases` to read published stable GitHub release tags and refresh `_data/tool_releases.json`, the twelve tool pages' software JSON-LD, `sitemap.xml`, names in `tools/index.html` and the current MCP version in `llms.txt`. `--build` performs the same source refresh and then runs the ordinary Jekyll build. After editing `_data/tool_releases.json`, `changelog/index.html` or capability prose offline, run `site-tools stamp_source_freshness --sync-releases` to stamp the tool pages, `sitemap.xml`, `tools/index.html`, sorted `index.html` latest releases and `llms.txt`, then rebuild `feed.xml`, `llms-full*.txt` and `scripts/design_baseline.json` in one pass. Review capability prose and update each changed document's review date before committing; the refresh preserves document dates and uses them for sitemap `lastmod`, whilst software entries use the release date. The refresh adds missing dated tag links to the Tool releases table and rebuilds the Atom feed without changing published IDs. If a link already has a different date, check it against the release before running the refresh again. A source revision alone creates no release row. Regenerate text mirrors with `site-tools build_llms_full --write`. Offline builds use the checked snapshot. Tool identity and source paths live in `_data/tools.json`; the browser Coal LSL calculator has no release tag and records its own source revision instead. Dates use Australia/Sydney.
 
 ## ATO correspondence canary
 
