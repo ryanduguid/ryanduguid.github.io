@@ -1,8 +1,8 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// The FBT car parking, debt waiver, loan, meal entertainment, property, expense payment and residual forms: each reads its fields, runs its
-// engine from assets/fbt-benefits.mjs and returns the rows assets/accounting-pages.mjs renders.
+// The FBT car parking, debt waiver, housing, loan, meal entertainment, property, expense payment and residual forms: each reads its fields, runs its
+// engine from assets/fbt-benefits.mjs or assets/fbt-housing.mjs and returns the rows assets/accounting-pages.mjs renders.
 // The year's rate, threshold and days come from the form's data attributes, which the Node
 // tests bind to the ATO's FBT rates and thresholds page as the include cites it.
 
@@ -332,13 +332,105 @@ function residual(form, calculate, { aud, value, money }) {
   return { inputs, rows, principal: rows.length - 1, note: residualNote(r) };
 }
 
+function housingIndexation(form) {
+  const select = form.elements?.namedItem?.('state');
+  const options = select?.options ? [...select.options] : [];
+  return options.length ? Object.fromEntries(options.map((opt) => [opt.value, opt.dataset.factor])) : undefined;
+}
+
+function housingInputsSummary(method, value, money, type) {
+  if (method === 'remote-area-exempt') return 'remote area of Australia, all section 58ZC conditions confirmed';
+  const rent = `recipient’s rent ${money('contribution')}`;
+  if (method === 'outside-australia') return `outside Australia, market rent ${money('market-value')}, ${rent}, Type ${type} gross-up`;
+  if (method === 'accommodation-business') {
+    const share = value('in-house') === 'yes' ? 'in-house (75%)' : 'non-in-house (100%)';
+    return `accommodation business, ${share}, market rent ${money('market-value')}, ${rent}, Type ${type} gross-up`;
+  }
+  if (method === 'base-year') {
+    return `Australia (non-remote) base year, market rent ${money('market-value')} over ${value('tenancy-days')} days, ${rent}, Type ${type} gross-up`;
+  }
+  return `Australia (non-remote) indexed year, prior statutory annual value ${money('prior-annual')}, ${value('state')}, `
+    + `last base year ending 31 March ${value('base-year-ended')}, ${value('tenancy-days')} days, ${rent}, Type ${type} gross-up`;
+}
+
+function housingNote(method, r, type) {
+  if (r.exempt) {
+    return 'Exempt under section 58ZC and excluded from reportable fringe benefits. Requires all subsection 58ZC(2) '
+      + 'conditions to be met: remote area in Australia for the whole tenancy period, current employee whose usual '
+      + 'place of employment is in a remote area, business necessity or industry custom, and an arm’s length '
+      + 'arrangement not entered into to obtain the concession (or the extended 100 km rule in subsection 140(1A) '
+      + 'for qualifying regional hospitals, charities, ambulance and police employers)';
+  }
+  const parts = [];
+  if (method === 'indexed') {
+    parts.push('A material alteration changing market rent by 10% or more deems a new unit of accommodation '
+      + '(subsection 26(5)) and starts a new base year, which this calculator does not check');
+  }
+  if (r.rfbaStatus === 'reportable') {
+    parts.push('Standalone reportable fringe benefits amount uses Type 2 (1.8868) in whole dollars, cents dropped (s 135P(2)), '
+      + 'regardless of employer FBT type; combine with other non-excluded benefits');
+  } else if (r.rfbaStatus === 'at-or-below-threshold') {
+    parts.push('Standalone taxable value does not exceed $2,000, so this benefit alone triggers no reportable fringe benefits '
+      + 'amount; combine all non-excluded benefits at Type 2 (1.8868) if their total exceeds $2,000');
+  }
+  parts.push(type === '1'
+    ? 'Type 1 requires GST credit entitlement for providing the benefit (such as commercial residential premises), '
+      + 'not merely GST on an invoice'
+    : 'Residential accommodation is ordinarily an input-taxed supply with no GST credits, so Type 2 (1.8868) applies '
+      + 'unless credits are claimable');
+  parts.push('Excludes ss 60 and 61C reductions, s 65J rebates and s 57A caps');
+  return parts.join('. ');
+}
+
+function housingRfbaDisplay(r, aud) {
+  if (r.rfbaStatus === 'reportable') return aud(r.rfba);
+  if (r.rfbaStatus === 'at-or-below-threshold') return 'Not triggered standalone ($2,000.00 or less)';
+  return 'Not needed (nil taxable value)';
+}
+
+function housing(form, calculate, { aud, value, money }) {
+  const year = { fbtRate: form.dataset.fbtRate, ended: form.dataset.yearEnded, days: form.dataset.yearDays,
+    indexation: housingIndexation(form) };
+  const method = value('method');
+  const type = value('type');
+  const r = calculate.fbtHousing({
+    method, marketValue: value('market-value'), inHouse: value('in-house') === 'yes',
+    tenancyDays: value('tenancy-days'), priorStatutoryAnnualValue: value('prior-annual'),
+    state: value('state'), baseYearEnded: value('base-year-ended'), contribution: value('contribution'), type,
+  }, year);
+  const inputs = housingInputsSummary(method, value, money, type);
+  if (r.exempt) {
+    return {
+      inputs,
+      rows: [['Statutory valuation rule', r.provision], ['Taxable value', aud(0)], [`FBT at ${year.fbtRate}%`, aud(0)],
+        ['Reportable fringe benefits amount (s 135P)', 'Exempt: not reportable (s 58ZC)']],
+      principal: 2,
+      note: housingNote(method, r, type),
+    };
+  }
+  const rows = [
+    ['Statutory valuation rule', r.provision],
+    ...(r.indexationFactor === undefined ? [] : [['State indexation factor (s 28)', r.indexationFactor]]),
+    ...(r.inHouseFactor === undefined ? [] : [['In-house valuation factor', r.inHouseFactor]]),
+    ...(r.statutoryAnnualValue === undefined ? [] : [['Statutory annual value', aud(r.statutoryAnnualValue)]]),
+    ['Gross taxable value', aud(r.gross)],
+    ['Recipient’s rent applied', aud(r.contributionApplied)],
+    ['Excess rent', aud(r.excess)],
+    ['Taxable value', aud(r.taxableValue)],
+    [`Grossed-up taxable value (Type ${type})`, aud(r.grossedUp)],
+    [`FBT at ${year.fbtRate}%`, aud(r.fbt)],
+    ['Reportable fringe benefits amount (standalone, s 135P)', housingRfbaDisplay(r, aud)],
+  ];
+  return { inputs, rows, principal: rows.length - 2, note: housingNote(method, r, type) };
+}
+
 /** The result of the FBT benefit form `form`, for renderResult in accounting-pages.mjs.
  * @param {HTMLFormElement} form @param {Record<string, Function>} calculate the engines
  * @param {{aud: Function, value: Function, money: Function}} format the page's helpers */
 export function fbtBenefitResult(form, calculate, format) {
-  const result = new Map([['fbt-car-parking', parking], ['fbt-debt-waiver', debtWaiver], ['fbt-loan', loan],
-    ['fbt-meal-entertainment', meal], ['fbt-property', property], ['fbt-expense-payment', expensePayment],
-    ['fbt-residual', residual]])
+  const result = new Map([['fbt-car-parking', parking], ['fbt-debt-waiver', debtWaiver], ['fbt-housing', housing],
+    ['fbt-loan', loan], ['fbt-meal-entertainment', meal], ['fbt-property', property],
+    ['fbt-expense-payment', expensePayment], ['fbt-residual', residual]])
     .get(form.dataset.calculator);
   if (!result) throw new Error('Unknown calculator.');
   return result(form, calculate, format);

@@ -566,6 +566,15 @@ const debtWaiverFbt: number = calculate.fbtDebtWaiver({ waived: '5000', fbtYear:
 calculate.fbtDebtWaiver({ waived: '5000', fbtYear: '2026-27', commercialBadDebt: 'no' });
 void debtWaiverFbt;
 void businessSet['fbt-expense-payment'].execute({ method: 'external', expenditure: '500', paidOrReimbursed: '250', incomeUsePercent: '80', portionDeduction: '200' });
+void businessSet['fbt-housing'].execute({ method: 'base-year', marketValue: '41600', tenancyDays: 365, employeeContribution: '5200' });
+const housingFbt: number = calculate.fbtHousing({
+  method: 'base-year', marketValue: '41600', tenancyDays: '365', contribution: '5200', type: '2',
+}, { fbtRate: '47', ended: '2027', days: '365' }).fbt;
+// @ts-expect-error State must be one of the 8 Australian state/territory codes.
+calculate.fbtHousing({ method: 'indexed', priorStatutoryAnnualValue: '15745.62', state: 'JBT', baseYearEnded: '2025', tenancyDays: '91', contribution: '0', type: '2' }, { fbtRate: '47', ended: '2027', days: '365' });
+// @ts-expect-error Year parameters (fbtRate, ended and days) are required.
+calculate.fbtHousing({ method: 'base-year', marketValue: '41600', tenancyDays: '365', contribution: '5200', type: '2' });
+void housingFbt;
 void businessSet['fbt-loan'].execute({ totalDailyBalances: '18250000', interestAccrued: '2000', incomeUsePercent: '60', deductionForAccruedInterest: '1200' });
 void businessSet['fbt-meal-entertainment'].execute({ method: 'split', expenses: '4000' });
 void businessSet['fbt-property'].execute({ method: 'in-house-public-price', price: '900', employeeContribution: '500' });

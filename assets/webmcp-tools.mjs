@@ -57,7 +57,7 @@ export * from './webmcp-core.mjs';
  *   | 'deferredRevenue' | 'DEFERRED_REVENUE_YEARS' | 'impairmentTest' | 'IMPAIRMENT_TEST_YEARS'
  *   | 'tofaAccruals' | 'TOFA_YEARS' | 'TOFA_ELECTIONS' | 'TOFA_ENTITIES'
  *   | 'businessCapitalExpenditure' | 'BLACKHOLE_YEARS'
- *   | 'companyTaxStatement' | 'fbtDebtWaiver' | 'fbtResidual' | 'fbtReturn' | 'ITEM_23' | 'FBT_EMPLOYER_KINDS'
+ *   | 'companyTaxStatement' | 'fbtDebtWaiver' | 'fbtHousing' | 'fbtResidual' | 'fbtReturn' | 'ITEM_23' | 'FBT_EMPLOYER_KINDS'
  *   | 'fbtInstalment' | 'FBT_REASONS'
  *   | 'instantAssetWriteOff' | 'IAWO_YEARS' | 'leaveProvisions' | 'LEAVE_YEARS'
  *   | 'smsfTax' | 'SMSF_YEARS'

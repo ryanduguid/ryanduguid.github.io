@@ -209,6 +209,9 @@ const FIGURES = {
       edge('ess-discount', 0, 'income_test.taxable_income', 'below', { holds: positive('amounts.reduction') })],
   },
   'fbt-car-parking': { 11.48: [/# threshold/, edge('fbt-car-parking', 1, 'fee', 'below', { holds: (r) => r.benefit })] },
+  'fbt-housing': {
+    2000: [/# RFBA threshold/, edge('fbt-housing', 7, 'marketValue', 'below', { holds: (r) => r.rfbaStatus === 'reportable' })],
+  },
   'fbt-property': { 1000: [/# (in-house )?reduction/, edge('fbt-property', 1, 'available', 'below')] },
   'fbt-residual': {
     300: [/under # review/, edge('fbt-residual', 5, 'amount', 'above', { holds: (r) => r.minorBenefitStatus === 'review-required' })],
