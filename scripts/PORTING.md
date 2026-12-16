@@ -4,6 +4,11 @@
 
 ## Ported to Rust
 
+- [`build_rates_changelog`](src/rates_changelog.rs) replaces `scripts/build-rates-changelog.mjs` and `scripts/rates-changelog-template.mjs`. After `site-tools build_rates_json --write`, run `site-tools build_rates_changelog --write` to update `rates/changelog/index.html` or `--check` to compare every byte without writing. `check_site` runs the check before Jekyll.
+  - The [rates tests](tests/rates/changelog.rs) compare the whole committed page, including ordering, amounts, dates, source links, duty bands and LF endings. The [template](src/rates_changelog.tmpl) uses Rust format fields. Double literal braces in JSON and Liquid.
+  - The command requires exactly one mode. A missing or stale page returns 1 and bad arguments return 2. It rejects invalid dates and dollar amounts, conflicting schedules, duplicate thresholds, announced rows and non-HTTPS citations before replacing the page. The source labels match a domain or one of its subdomains. Unknown hosts keep their names.
+  - The calculator tests still import the browser modules directly in Node. The changelog reads the local rates JSON and rolling CSVs. It writes one CSV per income year and checks each edition for missing, changed or stale files. The check never removes a retired edition.
+
 - `search_console` ([`scripts/src/search_console/mod.rs`](src/search_console/mod.rs), [`store.rs`](src/search_console/store.rs), [`auth.rs`](src/search_console/auth.rs), [`mcp.rs`](src/search_console/mcp.rs) and [`cli.rs`](src/search_console/cli.rs), tested in `cargo test` inside each module and in [`scripts/tests/search_console.rs`](tests/search_console.rs)):
   - Ports all validation, reporting window calculation (`comparison_windows`), Search Analytics request construction (`build_search_request`), same-site HTTPS URL validation (`validate_site_url`), period-over-period row joining and ranking (`compare_search_rows`), endpoint/response shaping, Windows Credential Manager storage (`CredReadW`, `CredWriteW`, `CredDeleteW` via `windows-sys` matching the `keyring` WinVault record format), OAuth2 PKCE loopback sign-in and token refresh (`ureq`, `sha2`, `base64`, `getrandom`), stdio JSON-RPC 2.0 MCP server (zero-argument `site-tools search_console`) and CLI subcommands.
   - Parity: [`scripts/tests/search_console.rs`](tests/search_console.rs) preserves the golden input/output vectors captured from the retired Python `core.py` (including edge cases and error messages) alongside mocked credential-store, OAuth loopback/refresh and stdio MCP protocol tests. Rows whose metrics are NaN are refused; non-object rows fail cleanly with `Search Console row must be an object`; CLI parsing matches argparse, including `-1.5` and `-.5` tokens as values.
@@ -22,6 +27,7 @@ Constraint numbering follows the repository implementation standard:
 
 | Path | Language / runtime | Constraint | Reason retained |
 | --- | --- | --- | --- |
+| `scripts/form-fields.mjs` and `scripts/super-income-cases.mjs` | Node ESM | 1 | The Node suites import these helpers directly to exercise the browser modules, including form readers and callbacks. |
 | `scripts/*.test.mjs` | Node 24 ESM | 1, 2 | Import the browser ES modules from `assets/*.mjs` under `node:test` to verify the browser calculator engines; `site-tools mutation_check` runs them against mutated copies. |
 | `scripts/render-social-cards.mjs` (+ `scripts/capture-social-cards.spec.mjs`) | Node 24 / Playwright | 1, 2 | Renders SVG social-card templates to PNG using headless Chromium via `@playwright/test`. |
 | `scripts/capture-coal-lsl-proof.mjs` (+ `scripts/capture-coal-lsl-proof.spec.mjs`, `scripts/coal-lsl-proof-fixture.mjs`) | Node 24 / Playwright | 1, 2 | Drives interactive DOM calculation and captures WebP proof screenshots in headless Chromium via `@playwright/test`. |

@@ -103,6 +103,33 @@ fn bad_comparison_data_keeps_full_checks() {
     }
 }
 
+fn commit_change(root: &Path, mode: &str) {
+    match mode {
+        "delete" => {
+            git(root, &["rm", "README.md"]);
+        }
+        "rename" | "move_to_source" => {
+            let destination = if mode == "rename" {
+                "docs/new.md"
+            } else {
+                "scripts/new.py"
+            };
+            std::fs::create_dir_all(root.join(destination).parent().unwrap()).unwrap();
+            git(root, &["mv", "docs/old.md", destination]);
+        }
+        "nested" => std::fs::write(root.join("docs/new.md"), "after\n").unwrap(),
+        "root" | "mixed" => {
+            std::fs::write(root.join("README.md"), "after\n").unwrap();
+            if mode == "mixed" {
+                std::fs::write(root.join("_config.yml"), "changed\n").unwrap();
+            }
+        }
+        _ => panic!("unknown metadata case: {mode}"),
+    }
+    git(root, &["add", "."]);
+    git(root, &["commit", "-m", mode]);
+}
+
 #[test]
 fn actual_merges_deletions_and_renames() {
     let directory = tempfile::tempdir().unwrap();
@@ -124,33 +151,7 @@ fn actual_merges_deletions_and_renames() {
         ("move_to_source", false),
     ] {
         run(&["checkout", "-B", "change", &base]);
-        match mode {
-            "delete" => {
-                run(&["rm", "README.md"]);
-            }
-            "rename" | "move_to_source" => {
-                let destination = if mode == "rename" {
-                    "docs/new.md"
-                } else {
-                    "scripts/new.py"
-                };
-                std::fs::create_dir_all(root.join(destination).parent().unwrap()).unwrap();
-                run(&["mv", "docs/old.md", destination]);
-            }
-            _ => {
-                let target = if mode == "nested" {
-                    "docs/new.md"
-                } else {
-                    "README.md"
-                };
-                std::fs::write(root.join(target), "after\n").unwrap();
-                if mode == "mixed" {
-                    std::fs::write(root.join("_config.yml"), "changed\n").unwrap();
-                }
-            }
-        }
-        run(&["add", "."]);
-        run(&["commit", "-m", mode]);
+        commit_change(root, mode);
         assert!(!ci_metadata_only(
             Some("pull_request"),
             &mut SystemGit { root }
@@ -217,6 +218,8 @@ fn cli_reports_missing_and_unknown_subcommands() {
     for (args, code, diagnostic) in [
         (&[][..], 2, "usage:"),
         (&["unknown_subcommand"][..], 1, "unknown command"),
+        (&["build-bad"][..], 1, "unknown command \"build_bad\""),
+        (&["check_bad"][..], 1, "unknown command \"check_bad\""),
     ] {
         let output = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
             .current_dir(&repository)

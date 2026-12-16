@@ -111,6 +111,7 @@ fn a_stale_binary_refuses_every_writing_invocation() {
     for args in [
         &["build_llms_full", "--write"][..],
         &["build_rates_json", "--check"],
+        &["build_rates_changelog", "--write"],
         &["check_design", "--update-baseline"],
         &["check_design", "--update-from-build", "."],
         &["stamp_source_freshness", "--write"],

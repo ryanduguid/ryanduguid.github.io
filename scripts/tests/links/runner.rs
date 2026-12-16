@@ -1,0 +1,198 @@
+// Copyright 2026 Ryan Duguid
+// SPDX-License-Identifier: Apache-2.0
+
+use super::*;
+
+/// check_site with every command recorded and none run.
+#[derive(Default)]
+struct Recorder {
+    commands: Vec<Vec<String>>,
+    event: Option<&'static str>,
+    git: NoDiff,
+    /// The first command replaces the binary, as `cargo test` replaces
+    /// `target/debug/site-tools`; Linux then names it '<path> (deleted)'.
+    replaced: bool,
+    /// Commands ending with these fail, with exit codes 3, 4 and so on in this order.
+    failing: &'static [&'static str],
+    said: String,
+}
+
+/// A merge comparison that cannot be read, so `--ci` keeps the live checks.
+#[derive(Default)]
+struct NoDiff;
+
+impl site_tools::check_site::Git for NoDiff {
+    fn run(&mut self, _: &[&str], _: bool) -> Result<String, site_tools::check_site::GitError> {
+        Err(site_tools::check_site::GitError::Called)
+    }
+}
+
+impl site_tools::check_site::Host for Recorder {
+    fn event(&self) -> Option<String> {
+        self.event.map(str::to_owned)
+    }
+    fn git(&mut self) -> &mut dyn site_tools::check_site::Git {
+        &mut self.git
+    }
+    fn exe(&self) -> String {
+        if self.replaced && !self.commands.is_empty() {
+            "site-tools (deleted)".into()
+        } else {
+            "site-tools".into()
+        }
+    }
+    fn build(&mut self) -> Result<PathBuf, String> {
+        Ok("unused".into())
+    }
+    fn checked(&mut self, _: &Path) -> Result<PathBuf, String> {
+        Ok("unused-checked".into())
+    }
+    fn run(&mut self, argv: &[String], _: &Path, _: Option<&Path>) -> Result<i32, String> {
+        self.commands.push(argv.to_vec());
+        let line = argv.join(" ");
+        Ok(self
+            .failing
+            .iter()
+            .position(|end| line.ends_with(end))
+            .map_or(0, |index| index as i32 + 3))
+    }
+    fn say(&mut self, text: &str) {
+        self.said.push_str(text);
+    }
+}
+
+#[test]
+fn site_runner_reports_every_failed_check_in_one_run() {
+    use site_tools::check_site::{AFTER_BUILD, BEFORE_BUILD, CHECKS, main_with};
+    // A stale contracts date, a stale llms-full.txt, a live link refused by its host and a
+    // Node suite after it are independent: each must surface.
+    let mut host = Recorder {
+        failing: &[
+            "--test release",
+            "build_llms_full --check",
+            "site-tools check_links",
+            "scripts/business-calculators.test.mjs",
+        ],
+        ..Recorder::default()
+    };
+    assert_eq!(main_with(Path::new("."), &[], &mut host), Ok(3));
+    let ran = host.commands.len();
+    assert_eq!(
+        ran,
+        BEFORE_BUILD.len() + AFTER_BUILD.len() + CHECKS.len(),
+        "every check ran after the first failure"
+    );
+    let summary = host.said.split("site checks failed").nth(1).unwrap();
+    assert!(
+        summary.starts_with(&format!(": 4 of {}\n", CHECKS.len())),
+        "{summary}"
+    );
+    assert!(summary.contains("exit 3: cargo test --locked"), "{summary}");
+    for line in [
+        "--test release\n",
+        "exit 4: site-tools build_llms_full --check\n",
+        "exit 5: site-tools check_links\n",
+        "exit 6: node --test scripts/business-calculators.test.mjs\n",
+    ] {
+        assert!(summary.contains(line), "{summary}");
+    }
+    assert!(!host.said.contains("site checks passed"));
+
+    // A step before the checked tree exists still stops the run.
+    let mut host = Recorder {
+        failing: &["build_ozzit_reference --check"],
+        ..Recorder::default()
+    };
+    assert!(main_with(Path::new("."), &[], &mut host).is_err());
+    assert_eq!(host.commands.len(), 2);
+}
+
+fn expected_commands(passed: &[&str]) -> Vec<Vec<String>> {
+    use site_tools::check_site::{CHECKS, Check};
+    // On Windows the suites build away from target/debug, which may hold the running tool.
+    let cargo = |suite: &str| -> Vec<String> {
+        let separate: &[&str] = if cfg!(windows) {
+            &["--target-dir", "target/check-site"]
+        } else {
+            &[]
+        };
+        [
+            &["cargo", "test", "--locked"][..],
+            separate,
+            &["--test", suite],
+        ]
+        .concat()
+        .into_iter()
+        .map(str::to_owned)
+        .collect()
+    };
+    let mut expected = vec![
+        strings(&["site-tools", "build_calculator_examples", "--check"]),
+        strings(&["site-tools", "build_ozzit_reference", "--check"]),
+        strings(&["site-tools", "build_effective_life_pages", "--check"]),
+        strings(&["site-tools", "build_licence_page", "--check"]),
+        strings(&["site-tools", "build_rates_changelog", "--check"]),
+        cargo("build_site"),
+        cargo("ci_link_selection"),
+        cargo("publication"),
+    ];
+    for check in CHECKS {
+        let mut argv = check.argv("site-tools");
+        if *check == Check::Tool(&["check_links"]) {
+            argv.extend(strings(passed));
+        }
+        expected.push(argv);
+    }
+    expected
+}
+
+#[test]
+fn site_runner_passes_link_modes_only_to_the_link_checker() {
+    use site_tools::check_site::main_with;
+    for (given, event, passed) in [
+        (&[][..], None, &[][..]),
+        (&["--offline"][..], None, &["--offline"][..]),
+        (&[], Some("pull_request"), &[]),
+        (&["--ci"], Some("pull_request"), &["--transient-warnings"]),
+        (&["--ci"], Some("schedule"), &[]),
+        (&["--ci"], Some("workflow_dispatch"), &[]),
+        (&["--ci"], Some("push"), &["--offline"]),
+        (&["--ci", "--offline"], Some("pull_request"), &["--offline"]),
+    ] {
+        let arguments = strings(given);
+        let mut host = Recorder {
+            commands: Vec::new(),
+            event,
+            replaced: false,
+            ..Recorder::default()
+        };
+        assert_eq!(main_with(Path::new("."), &arguments, &mut host), Ok(0));
+        assert_eq!(
+            host.commands,
+            expected_commands(passed),
+            "{arguments:?} {event:?}"
+        );
+    }
+}
+
+#[test]
+fn site_runner_keeps_the_tool_path_it_started_with() {
+    use site_tools::check_site::{Host, main_with};
+    let mut host = Recorder {
+        commands: Vec::new(),
+        event: None,
+        replaced: true,
+        ..Recorder::default()
+    };
+    assert_eq!(
+        main_with(Path::new("."), &strings(&["--offline"]), &mut host),
+        Ok(0)
+    );
+    assert_eq!(host.exe(), "site-tools (deleted)");
+    let tools: Vec<&String> = host.commands.iter().map(|argv| &argv[0]).collect();
+    assert!(tools.iter().any(|tool| *tool == "site-tools"));
+    assert!(
+        tools.iter().all(|tool| *tool != "site-tools (deleted)"),
+        "{tools:?}"
+    );
+}

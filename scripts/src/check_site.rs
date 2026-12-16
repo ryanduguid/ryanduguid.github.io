@@ -6,22 +6,11 @@
 //! The Python checks it ran are now `site-tools` commands and the Rust suites in
 //! `scripts/tests`, run with `cargo test`; the Node tests keep their own runtime.
 //! Suites that read the rendered site get the checked tree through `SITE_CHECKED`.
-use crate::htmlparser::{self, Event};
-use crate::pyre::{I, M, re};
-use crate::seo_core::VOID_ELEMENTS;
+mod selection;
+pub use selection::*;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
-use std::time::{Duration, Instant};
-
-pub const METADATA_ROOT_PATHS: [&str; 6] = [
-    "AGENTS.md",
-    "CLAUDE.md",
-    "CONTRIBUTING.md",
-    "DESIGN.md",
-    "README.md",
-    "SECURITY.md",
-];
-const LINK_MARKERS: &str = r"https?://|//|href|src|url\s*\(|@import|\\|\]\(|\{[{%]|^[ +\-]---\s*$";
+use std::process::Command;
+use std::time::Instant;
 
 /// One step of the site checks.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -104,7 +93,7 @@ pub const CHECKS: &[Check] = &[
 ];
 
 /// The steps before the checked tree exists, in order, around the Jekyll build.
-pub const BEFORE_BUILD: [Check; 6] = [
+pub const BEFORE_BUILD: [Check; 5] = [
     // The worked examples are Jekyll data, so the build must read current ones.
     Check::Tool(&["build_calculator_examples", "--check"]),
     Check::Tool(&["build_ozzit_reference", "--check"]),
@@ -112,8 +101,7 @@ pub const BEFORE_BUILD: [Check; 6] = [
     // check them before Jekyll expands Liquid into _site.
     Check::Tool(&["build_effective_life_pages", "--check"]),
     Check::Tool(&["build_licence_page", "--check"]),
-    Check::External(&["node", "scripts/build-rates-changelog.mjs", "--check"]),
-    Check::External(&["node", "--test", "scripts/build-rates-changelog.test.mjs"]),
+    Check::Tool(&["build_rates_changelog", "--check"]),
 ];
 pub const AFTER_BUILD: [Check; 3] = [
     Check::Tests(&["build_site"]),
@@ -151,342 +139,6 @@ impl Check {
             Check::External(args) => args.iter().map(|a| (*a).to_owned()).collect(),
         }
     }
-}
-
-pub fn can_skip_live_links(event: &str, paths: &[String], diff: &str) -> bool {
-    if event != "pull_request" {
-        return false;
-    }
-    for path in paths {
-        if ["scripts/", "_includes/", "_layouts/"]
-            .iter()
-            .any(|p| path.starts_with(p))
-        {
-            return false;
-        }
-        let suffix = crate::suffix(Path::new(path));
-        if ![
-            ".html", ".md", ".txt", ".css", ".svg", ".png", ".webp", ".jpg",
-        ]
-        .contains(&suffix.as_str())
-        {
-            return false;
-        }
-    }
-    // Inspect context too: a changed value can sit below an unchanged href or url().
-    re(LINK_MARKERS, I | M).search(diff).is_none()
-}
-
-const CONTAINERS: [&str; 10] = [
-    "html", "body", "main", "section", "article", "div", "aside", "header", "footer", "nav",
-];
-
-/// ParagraphParser: spans, in code points, of literal text directly inside paragraphs
-/// within plain containers, or None where the Python parser raised ValueError or left
-/// an element open.
-fn paragraph_spans(source: &[char], text: &str) -> Option<Vec<(usize, usize)>> {
-    let mut offsets = vec![0];
-    offsets.extend(
-        source
-            .iter()
-            .enumerate()
-            .filter(|(_, c)| **c == '\n')
-            .map(|(i, _)| i + 1),
-    );
-    let mut stack: Vec<String> = Vec::new();
-    let mut spans = Vec::new();
-    for positioned in htmlparser::parse(text, false) {
-        match positioned.event {
-            Event::StartTag(tag, _) => {
-                if tag == "p" && stack.iter().any(|t| t == "p") {
-                    return None;
-                }
-                if !VOID_ELEMENTS.contains(&tag.as_str()) {
-                    stack.push(tag);
-                }
-            }
-            Event::EndTag(tag) => {
-                if stack.pop().is_none_or(|top| top != tag) {
-                    return None;
-                }
-            }
-            Event::StartEndTag(tag, _) => {
-                if !VOID_ELEMENTS.contains(&tag.as_str()) {
-                    return None;
-                }
-            }
-            Event::Data(data) => {
-                let Some((top, outer)) = stack.split_last() else {
-                    continue;
-                };
-                if top != "p"
-                    || !outer.iter().all(|t| CONTAINERS.contains(&t.as_str()))
-                    || re(LINK_MARKERS, I | M).search(&data).is_some()
-                    || re(r"[<>{}\[\]=]", 0).search(&data).is_some()
-                {
-                    continue;
-                }
-                let start = offsets[positioned.line - 1] + positioned.offset;
-                let length = data.chars().count();
-                let found = source.get(start..start + length);
-                if !found.is_some_and(|f| f.iter().copied().eq(data.chars())) {
-                    return None;
-                }
-                spans.push((start, start + length));
-            }
-            _ => {}
-        }
-    }
-    stack.is_empty().then_some(spans)
-}
-
-/// Mask only literal paragraph data, retaining every other source character.
-pub fn paragraph_structure(source: &str) -> Option<String> {
-    let mut prefix = "";
-    let mut source = source;
-    if source
-        .trim_start_matches(['\u{feff}', ' ', '\t', '\r', '\n'])
-        .starts_with("---")
-        && !source.starts_with("---\n")
-    {
-        return None;
-    }
-    if source.starts_with("---\n") {
-        let end = source[3..].find("\n---\n")? + 3;
-        (prefix, source) = source.split_at(end + 5);
-    }
-    // The site's header/footer are balanced includes. The exact stylesheet version expression
-    // reads only _config.yml and the social-card expressions only
-    // _data/social_cards.json, whose changes keep live checks; both stay in the compared
-    // structure, so base and candidate must match. Other Liquid stays conservative.
-    let templates = re(
-        concat!(
-            r"\{%\s*include\s+site-(?:header|footer)\.html\s*%\}",
-            r"|(?<!\{)\{\{ site\.asset_version \}\}(?!\})",
-            r"|(?<!\{)\{\{ site\.data\.social_cards(?:\.[a-z]+|\['individual-tax'\])\.(?:output|alt) \}\}(?!\})"
-        ),
-        0,
-    )
-    .sub("", source);
-    if re(r"\{[{%]|\x00", 0).search(&templates).is_some() {
-        return None;
-    }
-    // ponytail: recognise direct paragraph text only; widen for an evidenced prose case.
-    let chars: Vec<char> = source.chars().collect();
-    let spans = paragraph_spans(&chars, source)?;
-    if spans.is_empty() {
-        return None;
-    }
-    let mut masked = String::from(prefix);
-    let mut at = 0;
-    for (start, end) in spans {
-        masked.extend(&chars[at..start]);
-        masked.push('\0');
-        at = end;
-    }
-    masked.extend(&chars[at..]);
-    Some(masked)
-}
-
-/// Why a Git read failed; every failure keeps the full checks.
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub enum GitError {
-    /// CalledProcessError: Git exited non-zero.
-    Called,
-    /// OSError: Git could not start.
-    Os,
-    /// UnicodeError: the output was not UTF-8.
-    Unicode,
-    /// TimeoutExpired.
-    Timeout,
-}
-
-/// `subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True)`.
-pub trait Git {
-    /// Git's standard output, decoded as UTF-8 with universal newlines. With `timeout`,
-    /// Git is killed after 30 seconds.
-    fn run(&mut self, args: &[&str], timeout: bool) -> Result<String, GitError>;
-}
-
-pub struct SystemGit<'a> {
-    pub root: &'a Path,
-}
-
-impl Git for SystemGit<'_> {
-    fn run(&mut self, args: &[&str], timeout: bool) -> Result<String, GitError> {
-        let mut child = Command::new("git")
-            .args(args)
-            .current_dir(self.root)
-            .stdout(Stdio::piped())
-            .stderr(Stdio::null())
-            .spawn()
-            .map_err(|_| GitError::Os)?;
-        let read = |mut pipe: Box<dyn std::io::Read + Send>| {
-            std::thread::spawn(move || {
-                let mut bytes = Vec::new();
-                let _ = pipe.read_to_end(&mut bytes);
-                bytes
-            })
-        };
-        let stdout = read(Box::new(child.stdout.take().expect("piped")));
-        let started = Instant::now();
-        let status = loop {
-            match child.try_wait().map_err(|_| GitError::Os)? {
-                Some(status) => break status,
-                None if timeout && started.elapsed() >= Duration::from_secs(30) => {
-                    let _ = child.kill();
-                    let _ = child.wait();
-                    return Err(GitError::Timeout);
-                }
-                None => std::thread::sleep(Duration::from_millis(5)),
-            }
-        };
-        let bytes = stdout.join().unwrap_or_default();
-        let text = String::from_utf8(bytes).map_err(|_| GitError::Unicode)?;
-        if !status.success() {
-            return Err(GitError::Called);
-        }
-        Ok(text.replace("\r\n", "\n").replace('\r', "\n"))
-    }
-}
-
-/// `ci_offline()` for the CI_EVENT value `event`.
-pub fn ci_offline(event: Option<&str>, git: &mut dyn Git) -> bool {
-    // Branch protection admits a push to main only after its pull request's checks, which
-    // keep live checks for any link change. The weekly schedule keeps the full live sweep.
-    match event {
-        Some("push") => true,
-        Some("pull_request") => pull_request_offline(git).unwrap_or(false),
-        _ => false,
-    }
-}
-
-fn pull_request_offline(git: &mut dyn Git) -> Result<bool, GitError> {
-    // The first parent of GitHub's pull-request merge commit is its base tip.
-    let names = git.run(
-        &[
-            "diff",
-            "--name-only",
-            "--no-renames",
-            "-z",
-            "HEAD^1",
-            "HEAD",
-        ],
-        false,
-    )?;
-    let paths: Vec<String> = names
-        .split('\0')
-        .filter(|p| !p.is_empty())
-        .map(str::to_owned)
-        .collect();
-    // Decide conservatively before reading a diff for an unknown file type.
-    if !can_skip_live_links("pull_request", &paths, "") {
-        return Ok(false);
-    }
-    let mut args = vec![
-        "diff",
-        "--no-ext-diff",
-        "--unified=1000000",
-        "HEAD^1",
-        "HEAD",
-        "--",
-    ];
-    args.extend(paths.iter().map(String::as_str));
-    let diff = git.run(&args, false)?;
-    if can_skip_live_links("pull_request", &paths, &diff) {
-        return Ok(true);
-    }
-    if paths.is_empty() || paths.iter().any(|p| crate::suffix(Path::new(p)) != ".html") {
-        return Ok(false);
-    }
-    if re(
-        r"^(?:old mode|new mode|new file mode|deleted file mode|Binary files|GIT binary patch)",
-        M,
-    )
-    .search(&diff)
-    .is_some()
-    {
-        return Ok(false);
-    }
-    for path in &paths {
-        let mut versions = Vec::new();
-        for revision in ["HEAD^1", "HEAD"] {
-            versions.push(git.run(
-                &["show", "--no-textconv", &format!("{revision}:{path}")],
-                false,
-            )?);
-        }
-        let before = paragraph_structure(&versions[0]);
-        let after = paragraph_structure(&versions[1]);
-        if versions[0] == versions[1] || before.is_none() || before != after {
-            return Ok(false);
-        }
-    }
-    Ok(true)
-}
-
-/// Only unpublished documents may omit browser execution.
-pub fn is_metadata_only(event: &str, paths: &[String]) -> bool {
-    if event != "pull_request" || paths.is_empty() {
-        return false;
-    }
-    paths.iter().all(|path| {
-        !path.chars().any(|c| (c as u32) < 32 || c == '\\')
-            && !path.split('/').any(|part| ["", ".", ".."].contains(&part))
-            && (METADATA_ROOT_PATHS.contains(&path.as_str()) || path.starts_with("docs/"))
-    })
-}
-
-/// `ci_metadata_only()` for the CI_EVENT value `event`.
-pub fn ci_metadata_only(event: Option<&str>, git: &mut dyn Git) -> bool {
-    if event != Some("pull_request") {
-        return false;
-    }
-    let Ok(commit) = git.run(&["cat-file", "-p", "HEAD"], true) else {
-        return false;
-    };
-    let header = commit
-        .split_once("\n\n")
-        .map_or(commit.as_str(), |(h, _)| h);
-    if crate::py::splitlines(header)
-        .iter()
-        .filter(|line| line.starts_with("parent "))
-        .count()
-        != 2
-    {
-        return false;
-    }
-    let Ok(output) = git.run(
-        &[
-            "diff",
-            "--name-only",
-            "--no-renames",
-            "-z",
-            "HEAD^1",
-            "HEAD",
-            "--",
-        ],
-        true,
-    ) else {
-        return false;
-    };
-    let Some(names) = output.strip_suffix('\0') else {
-        return false;
-    };
-    let paths: Vec<String> = names.split('\0').map(str::to_owned).collect();
-    is_metadata_only("pull_request", &paths)
-}
-
-/// Fail when a build change invalidates the metadata-only CI boundary.
-pub fn check_metadata_excluded(rendered: &Path) -> Result<(), String> {
-    for path in METADATA_ROOT_PATHS.iter().chain(&["docs"]) {
-        if rendered.join(path).exists() {
-            return Err(format!(
-                "CI metadata path reached the rendered site: {path}"
-            ));
-        }
-    }
-    Ok(())
 }
 
 /// What check_site needs from its surroundings; tests substitute each part.
@@ -679,33 +331,9 @@ fn run_required(host: &mut dyn Host, step: &Check, exe: &str, root: &Path) -> Re
     Ok(())
 }
 
-pub fn main_with(root: &Path, args: &[String], host: &mut dyn Host) -> Result<u8, String> {
-    let flags = match PARSER.parse(args) {
-        crate::pyargs::Parsed::Flags(flags) => flags,
-        crate::pyargs::Parsed::Exit(code) => return Ok(code),
-    };
-    let mut offline = flags.contains(&"--offline");
-    let ci = flags.contains(&"--ci");
-    let event = host.event();
-    if flags.contains(&"--ci-metadata-only") {
-        if offline || ci {
-            return Ok(
-                PARSER.usage_error("--ci-metadata-only cannot be combined with site-check modes")
-            );
-        }
-        let selected = ci_metadata_only(event.as_deref(), host.git());
-        host.say(if selected { "true\n" } else { "false\n" });
-        return Ok(0);
-    }
-    offline = offline
-        || (ci
-            && (ci_metadata_only(event.as_deref(), host.git())
-                || ci_offline(event.as_deref(), host.git())));
-    // Resolved once: a `cargo test` step can replace the running binary, after which
-    // Linux reports the executable as '<path> (deleted)'.
-    let exe = host.exe();
+fn prepare_site(host: &mut dyn Host, exe: &str, root: &Path) -> Result<PathBuf, String> {
     for step in &BEFORE_BUILD {
-        run_required(host, step, &exe, root)?;
+        run_required(host, step, exe, root)?;
     }
     let started = Instant::now();
     let rendered = host.build();
@@ -716,9 +344,16 @@ pub fn main_with(root: &Path, args: &[String], host: &mut dyn Host) -> Result<u8
     let rendered = rendered?;
     check_metadata_excluded(&rendered)?;
     for step in &AFTER_BUILD {
-        run_required(host, step, &exe, root)?;
+        run_required(host, step, exe, root)?;
     }
-    let checked = host.checked(&rendered)?;
+    host.checked(&rendered)
+}
+
+fn run_checks(root: &Path, host: &mut dyn Host, offline: bool, warn: bool) -> Result<u8, String> {
+    // Resolved once: a `cargo test` step can replace the running binary, after which
+    // Linux reports the executable as '<path> (deleted)'.
+    let exe = host.exe();
+    let checked = prepare_site(host, &exe, root)?;
     // The checks read the same checked tree and not each other's results, so each runs
     // even after another fails; one run then reports every stale file.
     let mut failed: Vec<(i32, String)> = Vec::new();
@@ -728,9 +363,7 @@ pub fn main_with(root: &Path, args: &[String], host: &mut dyn Host) -> Result<u8
         // schedule and manual runs keep them strict.
         let extra: &[&str] = match step {
             Check::Tool(["check_links"]) if offline => &["--offline"],
-            Check::Tool(["check_links"]) if ci && event.as_deref() == Some("pull_request") => {
-                &["--transient-warnings"]
-            }
+            Check::Tool(["check_links"]) if warn => &["--transient-warnings"],
             _ => &[],
         };
         let code = run_check(host, step, &exe, root, Some(&checked), extra)?;
@@ -757,13 +390,43 @@ pub fn main_with(root: &Path, args: &[String], host: &mut dyn Host) -> Result<u8
     Ok(0)
 }
 
+pub fn main_with(root: &Path, args: &[String], host: &mut dyn Host) -> Result<u8, String> {
+    let flags = match PARSER.parse(args) {
+        crate::pyargs::Parsed::Flags(flags) => flags,
+        crate::pyargs::Parsed::Exit(code) => return Ok(code),
+    };
+    let mut offline = flags.contains(&"--offline");
+    let ci = flags.contains(&"--ci");
+    let event = host.event();
+    if flags.contains(&"--ci-metadata-only") {
+        if offline || ci {
+            return Ok(
+                PARSER.usage_error("--ci-metadata-only cannot be combined with site-check modes")
+            );
+        }
+        let selected = ci_metadata_only(event.as_deref(), host.git());
+        host.say(if selected { "true\n" } else { "false\n" });
+        return Ok(0);
+    }
+    offline = offline
+        || (ci
+            && (ci_metadata_only(event.as_deref(), host.git())
+                || ci_offline(event.as_deref(), host.git())));
+    run_checks(
+        root,
+        host,
+        offline,
+        ci && event.as_deref() == Some("pull_request"),
+    )
+}
+
 pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
     main_with(root, args, &mut System::new(root))
 }
 
 #[cfg(test)]
 mod tests {
-    use super::paragraph_spans;
+    use super::selection::paragraph_spans;
 
     #[test]
     fn paragraph_masking_refuses_offsets_that_point_at_different_text() {

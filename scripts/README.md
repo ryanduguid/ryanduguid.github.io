@@ -31,6 +31,7 @@ directory holding `_config.yml` or `scripts/`, or `SITE_ROOT` when set.
 | `build_llms_full [--write \| --check]` | `llms-full.txt`, each page's `index.txt` and `.well-known/llms.txt` |
 | `build_ozzit_reference [--write] [--check]` | the Ozzit page's worked examples and function index |
 | `build_rates_json (--write \| --check)` | `rates/rates.json` from the rate CSVs and announced measures |
+| `build_rates_changelog (--write \| --check)` | Rates changelog and annual CSV downloads from the rates register and rolling tables |
 | `build_site` | `_site/` with the locked Jekyll |
 | `check_agent_files [--verify-live]` | install commands in the machine-readable files |
 | `check_ato_sources [--list] [--baseline DIR] [--out DIR] [--issue FILE] [directory ...]` | the weekly sweep of cited ATO and watched pages (CONTRIBUTING.md) |
