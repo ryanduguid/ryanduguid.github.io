@@ -761,6 +761,19 @@ test('both switches retain focus when zoom changes the header layout', async ({ 
   }
 });
 
+test('the first press outside Menu activates the intended control', async ({ page, isMobile }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('/tools/coal-lsl-levy/');
+  const menu = page.getByRole('button', { name: 'Menu', exact: true });
+  await menu.click();
+  await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  const example = page.getByRole('button', { name: 'Load the fictional example' });
+  if (isMobile) await example.tap();
+  else await example.click();
+  await expect(page.locator('#result-actions')).toBeVisible();
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+});
+
 test('changing layout moves focus only when the header hides the active control', async ({ page }) => {
   await page.setViewportSize({ width: 980, height: 850 });
   await page.goto('/tools/');
