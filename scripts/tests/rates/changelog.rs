@@ -432,7 +432,7 @@ fn missing_or_null_instrument_numbers_omit_the_suffix() {
 
 #[cfg(unix)]
 #[test]
-fn new_files_follow_the_umask_and_existing_permissions_survive_a_rebuild() {
+fn new_files_limit_writes_to_the_owner_and_preserve_the_umask_and_existing_modes() {
     use std::os::unix::fs::PermissionsExt;
     let dir = tempfile::tempdir().unwrap();
     let root = dir.path();
@@ -442,7 +442,7 @@ fn new_files_follow_the_umask_and_existing_permissions_survive_a_rebuild() {
     write_inputs(root);
     let mode = |p: &Path| p.metadata().unwrap().permissions().mode() & 0o777;
     run(root, &["--write"], 0, "Wrote");
-    assert_eq!(mode(&page), mode(&source));
+    assert_eq!(mode(&page), mode(&source) & 0o644);
     fs::set_permissions(&page, fs::Permissions::from_mode(0o640)).unwrap();
     run(root, &["--write"], 0, "Wrote");
     assert_eq!(mode(&page), 0o640);

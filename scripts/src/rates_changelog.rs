@@ -229,8 +229,8 @@ fn write_page(target: &Path, page: &str) -> std::io::Result<()> {
     #[cfg(unix)]
     if existing.is_none() {
         use std::os::unix::fs::PermissionsExt;
-        // The ordinary creation mode, filtered by the caller's umask.
-        options.permissions(std::fs::Permissions::from_mode(0o666));
+        // The page and CSVs are public. Only the owner needs write access.
+        options.permissions(std::fs::Permissions::from_mode(0o644));
     }
     let mut tmp = options.tempfile_in(parent)?;
     tmp.write_all(page.as_bytes())?;
