@@ -105,7 +105,7 @@
       "e68154f980e972d10212c9386446e5bc846e70e821293a14ffda0703d645f8d1"
     ],
     "tools/accounting-questions/company-compliance/index.html": [
-      "907e18862a22eee4f7852222b9d55872528fcc14e329d88900f25a4619a3e240"
+      "547b1d0046bc388d9eb4855dc10ec6daaf7355ddd4f868cc6975c729bdd373ef"
     ],
     "tools/accounting-questions/deductions/index.html": [
       "9e4670daa76b2c4d5fbd275d3d5b553b5aff85cc04c69c71a47d3d042328fd0f"
@@ -120,7 +120,7 @@
       "c3bcce1fa6dc09a07ca7d266e1059579e8996c15074dbe535a1de5618974998d"
     ],
     "tools/accounting-questions/investments-local/index.html": [
-      "d2fc8bb6b33449e509c4b7bef2a45ed4e78228ccb4979f78701fc9123784989c"
+      "3e42b13531e4917916548458e086a71f70b7a03da587ec432d5544a7e4562edc"
     ],
     "tools/accounting-questions/management-reporting/index.html": [
       "1a45dfbfa9d47d2ca49a04edfe5ae31fd249ca9166bfec0781b765bf6a28e0f5"
@@ -626,7 +626,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "2747755f5103686edb03786f7c41860a65a074363e8258f90354ac6448d833cc"
+    "sitemap.xml": "367c436c8dc70d1e94195ddaec70286720f058bc74837ec3b2a2eae67514afbe"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

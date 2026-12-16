@@ -6841,6 +6841,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+16 December 2026 | Rechecked the answers on family trust resolutions and NSW land tax against ATO and Revenue NSW guidance. Both answers still apply.
 16 December 2026 | Added the living-away-from-home allowance calculator for the FBT years ending 31 March 2026 and 2027. It shows the accommodation and food reductions, taxable value, Type 2 gross-up, FBT and standalone reportable amount for one period.
 15 December 2026 | Updated the AI tools installation guide, subcontract ledger guide, evidence register, agent skills manifest and machine indexes for Australian Accounting Skills v0.13.0 (125 workflows, 271 validation cards, Apache License 2.0, Claude Code plugin pinning Aus Accounting MCP 0.15.0 and calculators 2.1.1, including the failure to lodge penalty and Northern Territory payroll tax corrections).
 7 December 2026 | Added answer-first fictional worked examples showing period, basis, primary source and checked date to 11 tax and duty rate pages, 2026-27 BAS due dates, Payday Super business days and all 10 topics in 100 Australian accounting questions. The business days calculator now flags 24 December and 31 December 2026 alongside 28 September and 3 November 2026 for ‘Any state or territory’ and notes that the ATO’s lodgment and payment tables treat all 4 as holidays.
@@ -7161,6 +7162,8 @@ Published 30 August 2026. Last reviewed 15 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- family trust resolutions: https://duguid.com.au/tools/accounting-questions/company-compliance/#q86
+- NSW land tax: https://duguid.com.au/tools/accounting-questions/investments-local/#q98
 - living-away-from-home allowance calculator: https://duguid.com.au/tools/business-calculators/fbt-lafha/
 - AI tools installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
@@ -10946,7 +10949,7 @@ Source: https://duguid.com.au/tools/accounting-questions/company-compliance/
 
 Practical steps, records and official guidance on companies and trusts.
 
-10 of 10 answers checked between 27 September 2026 and 23 November 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
+10 of 10 answers checked between 27 September 2026 and 16 December 2026. Other guidance reviewed 11 September 2026. Page updated 16 December 2026.
 
 Search or build a checklist
 
@@ -11064,7 +11067,7 @@ The tool cannot validate a deed or cure a late or ineffective trustee decision.
 
 Trusts · Trustee resolutions · Trust distributions example
 
-The bold answer was checked on 23 November 2026.
+The bold answer was checked on 16 December 2026.
 
 Link to question 86
 
@@ -11212,7 +11215,7 @@ Source: https://duguid.com.au/tools/accounting-questions/investments-local/
 
 Practical steps, records and official guidance on investments and NSW matters.
 
-10 of 10 answers checked between 27 September 2026 and 4 November 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
+10 of 10 answers checked between 27 September 2026 and 16 December 2026. Other guidance reviewed 11 September 2026. Page updated 16 December 2026.
 
 Search or build a checklist
 
@@ -11364,7 +11367,7 @@ Purchase price and one property’s value alone do not establish the full land t
 
 Land tax · Preparing for the 2026 land tax year, Revenue NSW · Land tax thresholds and rates, Revenue NSW
 
-The bold answer was checked on 1 November 2026.
+The bold answer was checked on 16 December 2026.
 
 Link to question 98
 
