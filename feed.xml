@@ -5,8 +5,15 @@
   <link href="https://duguid.com.au/feed.xml" rel="self" />
   <link href="https://duguid.com.au/changelog/" />
   <id>https://duguid.com.au/changelog/</id>
-  <updated>2026-12-16T00:00:00Z</updated>
+  <updated>2026-12-17T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
+  <entry>
+    <title>Reformed Agent v0.25.1</title>
+    <link href="https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.1" />
+    <id>https://duguid.com.au/changelog/#entry-2026121700251001</id>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary>Reformed Agent: release v0.25.1.</summary>
+  </entry>
   <entry>
     <title>Rechecked the answers on family trust resolutions and NSW land tax against ATO…</title>
     <link href="https://duguid.com.au/changelog/#entry-abca0342bc348ae6" />
@@ -20,6 +27,13 @@
     <id>https://duguid.com.au/changelog/#entry-090b3a4337ccd3c1</id>
     <updated>2026-12-16T00:00:00Z</updated>
     <summary>Added the living-away-from-home allowance calculator for the FBT years ending 31 March 2026 and 2027. It shows the accommodation and food reductions, taxable value, Type 2 gross-up, FBT and standalone reportable amount for one period.</summary>
+  </entry>
+  <entry>
+    <title>Aus Accounting MCP aus-accounting-mcp/v0.15.1</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.1" />
+    <id>https://duguid.com.au/changelog/#entry-5f37c05199314007</id>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>Aus Accounting MCP: release aus-accounting-mcp/v0.15.1.</summary>
   </entry>
   <entry>
     <title>Updated the AI tools installation guide, subcontract ledger guide, evidence…</title>

@@ -22,7 +22,7 @@ Business calculators 110 tools Calculate GST Find an asset 7,430 entries Check a
 
 Built by Ryan Duguid, a senior accountant in Newcastle, NSW.
 
-Last reviewed 13 December 2026.
+Last reviewed 17 December 2026.
 
 ## When profit hides a cash shortfall
 
@@ -131,9 +131,9 @@ Browse reproducible evaluations Set up AI tools
 
 ### Latest tool releases
 
+- Aus Accounting MCP v0.15.1 16 December 2026
 - Subcontractor ledger skills for construction and mining v0.13.0 14 December 2026
 - Workpaper Review Gate v1.3.1 12 December 2026
-- Ozzit v3.13.0 12 December 2026
 
 ### Four-step adoption ladder
 
@@ -318,31 +318,31 @@ I write and maintain this site in my own time and on my own equipment.
 
 Source: https://duguid.com.au/reformed-agent/
 
-> Install Reformed Agent v0.24.0 on Linux, macOS or Windows. The Rust CLI runs without Python or Node.js and supports 17 chat platforms and MCP.
+> Install Reformed Agent v0.25.1 on Linux, macOS or Windows. The Rust CLI runs without Python or Node.js and supports 17 chat platforms and MCP.
 
 # Reformed Agent: a Rust port of Hermes Agent
 
 Reformed Agent is an open source autonomous AI agent runtime in Rust that installs as one binary without Python or Node.js. Reformed Agent forks Hermes Agent Ultra, targets functional parity with NousResearch Hermes Agent and runs in the terminal or across 17 chat platforms.
 
-Published 7 December 2026. Release and installation instructions checked 15 December 2026. Current release v0.24.0. The benchmarks below cover v0.22.0.
+Published 7 December 2026. Release and installation instructions checked 17 December 2026. Current release v0.25.1. The benchmarks below cover v0.22.0.
 
-Install v0.24.0 Inspect source on GitHub
+Install v0.25.1 Inspect source on GitHub
 
 Linux / macOS
 
 ```
 curl -fsSL \
-  https://github.com/yungSNAT/reformed-agent/releases/download/v0.24.0/install.sh \
+  https://github.com/yungSNAT/reformed-agent/releases/download/v0.25.1/install.sh \
   -o install.sh &&
-bash install.sh v0.24.0
+bash install.sh v0.25.1
 ```
 
 Windows
 
 ```
 & {
-  Invoke-WebRequest https://github.com/yungSNAT/reformed-agent/releases/download/v0.24.0/install.ps1 -OutFile install.ps1 -ErrorAction Stop
-  .\install.ps1 -Version v0.24.0
+  Invoke-WebRequest https://github.com/yungSNAT/reformed-agent/releases/download/v0.25.1/install.ps1 -OutFile install.ps1 -ErrorAction Stop
+  .\install.ps1 -Version v0.25.1
 }
 ```
 
@@ -350,14 +350,14 @@ Homebrew
 
 ```
 (test -d "$(brew --repository local/reformed)/Formula" || brew tap-new --no-git local/reformed) &&
-curl -fsSL https://github.com/yungSNAT/reformed-agent/releases/download/v0.24.0/reformed-agent.rb -o "$(brew --repository local/reformed)/Formula/reformed-agent.rb" &&
+curl -fsSL https://github.com/yungSNAT/reformed-agent/releases/download/v0.25.1/reformed-agent.rb -o "$(brew --repository local/reformed)/Formula/reformed-agent.rb" &&
 brew install local/reformed/reformed-agent
 ```
 
 Cargo
 
 ```
-cargo install --git https://github.com/yungSNAT/reformed-agent --tag v0.24.0 hermes-cli --locked --bin reformed
+cargo install --git https://github.com/yungSNAT/reformed-agent --tag v0.25.1 hermes-cli --locked --bin reformed
 ```
 
 Both installers check SHA256SUMS, verify cosign signatures when on PATH and leave any existing hermes binary untouched.
@@ -664,14 +664,14 @@ Release parity gate 32 / 452 tracked rows rechecked, 18 deferred diffs FAIL
 
 Platform support and limits
 
-- Desktop downloads. The v0.24.0 release includes an AppImage for Linux x86-64, a DMG for Apple silicon and an MSI for Windows x86-64. The commands above install the CLI.
+- Desktop downloads. The v0.25.1 release includes an AppImage for Linux x86-64, a DMG for Apple silicon and an MSI for Windows x86-64. The commands above install the CLI.
 - Windows coverage: hosted CI cross-builds for Windows; local Windows test runs cover hermes-config, hermes-cron, hermes-environments and hermes-tools. Local shell commands and cron scripts on Windows need a POSIX sh on PATH.
 - External helper tools: Reformed Agent needs no Python or Node.js runtime itself, but tools that invoke another program (such as FFmpeg for video or npx for some MCP servers) still require that program.
 - No RL batch training runners: the rl_* training tools and batch trajectory runners were removed because they reported simulated runs without calling a model.
 
 ## Verify downloads and try without an API key
 
-The v0.24.0 downloads include SHA256SUMS and signature bundles. Use reformed --version to check the installed version without an API key.
+The v0.25.1 downloads include SHA256SUMS and signature bundles. Use reformed --version to check the installed version without an API key.
 
 Confirm a downloaded archive's GitHub Actions build provenance before extracting:
 
@@ -683,11 +683,11 @@ Set HERMES_REQUIRE_SIGNATURE=true before running the installer to refuse any dow
 
 ### Linux and macOS key-free check
 
-The Unix installer checks the v0.24.0 archive against SHA256SUMS and installs reformed. Use --skip-setup to defer account setup.
+The Unix installer checks the v0.25.1 archive against SHA256SUMS and installs reformed. Use --skip-setup to defer account setup.
 
 ```
-curl -fsSL https://github.com/yungSNAT/reformed-agent/releases/download/v0.24.0/install.sh -o install.sh &&
-bash install.sh v0.24.0 --skip-setup &&
+curl -fsSL https://github.com/yungSNAT/reformed-agent/releases/download/v0.25.1/install.sh -o install.sh &&
+bash install.sh v0.25.1 --skip-setup &&
 reformed --version
 ```
 
@@ -697,10 +697,10 @@ Install the Windows CLI into a separate folder and check the version without cha
 
 ```
 & {
-  $base = 'https://github.com/yungSNAT/reformed-agent/releases/download/v0.24.0'
+  $base = 'https://github.com/yungSNAT/reformed-agent/releases/download/v0.25.1'
   Invoke-WebRequest "$base/install.ps1" -OutFile install.ps1 -ErrorAction Stop
-  .\install.ps1 -Version v0.24.0 -InstallDir .\reformed-agent-v0.24.0 -NoModifyPath -SkipSetup
-  if ($?) { .\reformed-agent-v0.24.0\reformed.exe --version }
+  .\install.ps1 -Version v0.25.1 -InstallDir .\reformed-agent-v0.25.1 -NoModifyPath -SkipSetup
+  if ($?) { .\reformed-agent-v0.25.1\reformed.exe --version }
 }
 ```
 
@@ -708,7 +708,7 @@ The same release includes .deb and .rpm packages for x86-64 and ARM64 Linux.
 
 ## Common questions
 
-These answers cover the v0.24.0 commands and the project’s upstream history.
+These answers cover the v0.25.1 commands and the project’s upstream history.
 
 ### Does Reformed Agent require Python or Node.js?
 
@@ -718,7 +718,7 @@ No. Reformed Agent installs as a standalone Rust executable with no Python or No
 
 Reformed Agent forks Hermes Agent Ultra at v0.22.0 (commit c002f8c4) and targets functional parity with NousResearch Hermes Agent (pinned at commit a6d60eda). Upstream history and divergences are tracked in UPSTREAM_ATTRIBUTION.md and the parity dashboard.
 
-### Which command starts Reformed Agent v0.24.0?
+### Which command starts Reformed Agent v0.25.1?
 
 Run reformed on Linux or macOS, or reformed.exe on Windows. New profiles default to ~/.reformed-agent. Check the upgrade notes before switching an existing profile.
 
@@ -748,20 +748,20 @@ Documentation | Quickstart, MCP guide, local backends and how a turn runs.
 
 ## Links
 
-- v0.24.0: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.24.0
-- Install v0.24.0: https://duguid.com.au/reformed-agent/#install
+- v0.25.1: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.1
+- Install v0.25.1: https://duguid.com.au/reformed-agent/#install
 - Inspect source on GitHub: https://github.com/yungSNAT/reformed-agent
 - installed footprint benchmark: https://github.com/yungSNAT/reformed-agent/blob/main/docs/installed-footprint-benchmark.md
 - Parity Audit: https://github.com/yungSNAT/reformed-agent/actions/workflows/parity-audit.yml
 - PARITY_DASHBOARD.md: https://github.com/yungSNAT/reformed-agent/blob/main/docs/parity/PARITY_DASHBOARD.md
-- upgrade notes: https://github.com/yungSNAT/reformed-agent/blob/v0.24.0/README.md#upgrading-an-existing-install
+- upgrade notes: https://github.com/yungSNAT/reformed-agent/blob/v0.25.1/README.md#upgrading-an-existing-install
 - Ryan Duguid: https://duguid.com.au/about/
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
 - sheawinkler/hermes-agent-ultra: https://github.com/sheawinkler/hermes-agent-ultra
 - NousResearch/hermes-agent: https://github.com/NousResearch/hermes-agent
-- MIT License (fork contributions only): https://github.com/yungSNAT/reformed-agent/blob/v0.24.0/LICENSE
-- NOTICE: https://github.com/yungSNAT/reformed-agent/blob/v0.24.0/NOTICE
-- UPSTREAM_ATTRIBUTION.md: https://github.com/yungSNAT/reformed-agent/blob/v0.24.0/UPSTREAM_ATTRIBUTION.md
+- MIT License (fork contributions only): https://github.com/yungSNAT/reformed-agent/blob/v0.25.1/LICENSE
+- NOTICE: https://github.com/yungSNAT/reformed-agent/blob/v0.25.1/NOTICE
+- UPSTREAM_ATTRIBUTION.md: https://github.com/yungSNAT/reformed-agent/blob/v0.25.1/UPSTREAM_ATTRIBUTION.md
 - Quickstart: https://github.com/yungSNAT/reformed-agent/blob/main/README_QUICKSTART.md
 - MCP guide: https://github.com/yungSNAT/reformed-agent/blob/main/docs/mcp.md
 - local backends: https://github.com/yungSNAT/reformed-agent/blob/main/docs/local-backends.md
@@ -930,15 +930,15 @@ Source: https://duguid.com.au/works-with/claude/
 
 Use https://duguid.com.au/mcp for public stateless checks, local aus-accounting-mcp stdio to run the engine on your machine (subject to your Claude client’s cloud model and data-handling policies) and released accounting skills in Claude Code.
 
-Published 25 October 2026. Last reviewed 13 December 2026.
+Published 25 October 2026. Last reviewed 17 December 2026.
 
 ## Choose a route
 
 ### Calculations through Aus Accounting MCP
 
-Aus Accounting MCP gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing and tax worksheets. GitHub, PyPI and the official MCP Registry list v0.15.0.
+Aus Accounting MCP gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing and tax worksheets. GitHub and PyPI list v0.15.1. The official MCP Registry still lists 0.15.0.
 
-For quick checks in Claude’s web app, the hosted connector v0.2.0 offers 8 stateless tools at https://duguid.com.au/mcp. It runs without an API key until 31 March 2027 00:00 UTC (11 am AEDT). For the full tool set, run the local stdio server in Claude Code or Claude Desktop. The v0.15.0 client integration guide covers manual setup with calculators 2.1.1.
+For quick checks in Claude’s web app, the hosted connector v0.2.0 offers 8 stateless tools at https://duguid.com.au/mcp. It runs without an API key until 31 March 2027 00:00 UTC (11 am AEDT). For the full tool set, run the local stdio server in Claude Code or Claude Desktop. The v0.15.1 client integration guide covers manual setup with calculators 2.1.3.
 
 ### Preparation through accounting skills
 
@@ -958,7 +958,7 @@ Verify the live hosted connector with a fictional, non-confidential GST check be
 ## Set up and try
 
 1. For MCP in Claude Code: install Python 3.14 or later and uv, then open the installation guide and choose the Claude Code tab. Check the installed version; the unpinned command may reuse a cached package.
-2. For MCP in Claude Desktop: open the v0.15.0 bundle after checking its SHA256SUMS. It includes the calculators executable for x86-64 Linux and Windows. For manual pinned stdio setup, use the v0.15.0 guide. The hosted connector download is a Worker archive, not an MCPB bundle.
+2. For MCP in Claude Desktop: open the v0.15.1 bundle after checking its SHA256SUMS. It includes the calculators executable for x86-64 Linux and Windows. For manual pinned stdio setup, use the v0.15.1 guide. The hosted connector download is a Worker archive, not an MCPB bundle.
 3. For skills in Claude Code: use Git, Node and a working Claude Code installation. Choose Skills in the installation guide to copy the tagged release into a project. This route does not start the MCP server.
 
 Try the fictional MCP demonstration before supplying your own figures. It runs a pinned historical release outside Claude, so you can inspect the expected tool output separately from an assistant’s explanation. Retain the version and caveats with the result.
@@ -1002,13 +1002,13 @@ For Xero report access, use the separate Xero exporter guide. Return to Works wi
 ## Links
 
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
-- v0.15.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.0
+- v0.15.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.1
 - hosted connector v0.2.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.2.0
-- v0.15.0 client integration guide: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.15.0/apps/aus-accounting-mcp/README.md#client-integration
+- v0.15.1 client integration guide: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.15.1/apps/aus-accounting-mcp/README.md#client-integration
 - Australian Accounting Skills v0.13.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.13.0
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
 - installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
-- v0.15.0 bundle: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle/v0.15.0
+- v0.15.1 bundle: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle/v0.15.1
 - fictional MCP demonstration: https://duguid.com.au/tools/australian-tax-ai-agents/#try-example
 - released BAS preparation example: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.4.0/docs/bas-walkthrough.md
 - MCP limits: https://duguid.com.au/tools/australian-tax-ai-agents/#limits
@@ -1031,7 +1031,7 @@ Check the records behind each tool, from its published release to the tests you 
 
 Verify a release Inspect a source Reproduce a result
 
-Last reviewed 15 December 2026.
+Last reviewed 17 December 2026.
 
 ## Results you can check
 
@@ -1039,7 +1039,7 @@ Australian Accounting’s Division 7A, Payday Super and MCP results below each c
 
 - Division 7A. On 7 October 2026 the minimum yearly repayment function of the ATO’s Division 7A calculator and decision tool and the div7a-loan-review Python 0.2.0 source agreed to the cent on 12,800 fictional cases with no repayments, for 2019-20 to 2026-27. Its repayment code and rate table are unchanged to the published 0.3.2, but the comparison was not rerun on later releases or the unreleased Rust port. It covers the repayment figure only, not the calculator’s interest or closing balance (record and limits).
 - Payday Super. For wages paid on 30 July 2026, payday-super-check 0.2.3 gives a due date of 11 August 2026, because NT Picnic Day on 3 August is not a business day. The ATO’s worked example gives the same date on the usual 7 business day path. Run and read 5 November 2026.
-- MCP tools. Aus Accounting MCP 0.15.0, the published release, lists 29 tools and serves 179 worksheet kinds with the 2.1.1 calculators executable. Release 0.13.0 served 148 kinds with calculators 1.4.0 and added find_citing_provisions and itr_label. Release 0.12.0 served 102 worksheet kinds with calculators 1.2.0 and 0.11.0 served 66 with calculators 1.1.0. Release 0.10.0 added validate_bsb_format and validate_account_number_format. 0.9.0 added no tool to 0.8.0, which listed 25 local tools on 13 November 2026, including get_reviewed_rate, validate_abn and validate_acn.
+- MCP tools. Aus Accounting MCP 0.15.1, the published release, lists 29 tools and serves 179 worksheet kinds with the 2.1.3 calculators executable. Release 0.13.0 served 148 kinds with calculators 1.4.0 and added find_citing_provisions and itr_label. Release 0.12.0 served 102 worksheet kinds with calculators 1.2.0 and 0.11.0 served 66 with calculators 1.1.0. Release 0.10.0 added validate_bsb_format and validate_account_number_format. 0.9.0 added no tool to 0.8.0, which listed 25 local tools on 13 November 2026, including get_reviewed_rate, validate_abn and validate_acn.
 
 ### Worked-example verification matrix
 
@@ -1157,7 +1157,7 @@ View certificate (PDF) Xero trial balance export and review workflow
 
 Install commands are under Adopt. The package, release, compatibility and licence links below point to maintained records.
 
-- Aus Accounting MCP: MCP Registry, PyPI, repository, releases, engine compatibility source and GNU Affero General Public License v3.0 or later (v0.15.0).
+- Aus Accounting MCP: MCP Registry, PyPI, repository, releases, engine compatibility source and GNU Affero General Public License v3.0 or later (v0.15.1).
 - payday-super-checker: PyPI, repository, releases, release records and Apache License 2.0 (v0.2.3).
 - ATO benchmarks, trust distributions and company tax: ato-benchmark-compare repository, releases and Apache License 2.0 (v0.2.2); Solomon’s Sword repository, releases and GNU Affero General Public License v3.0 or later (v1.0.0); The Exchequer Tally repository, releases and GNU Affero General Public License v3.0 or later (v1.0.0).
 - Agent skills and construction WIP: Australian Accounting Skills, releases and Apache License 2.0 (v0.13.0); Hardhat Ledger, releases and Apache License 2.0 (v0.13.0); TheWIPTally repository and Apache License 2.0 (v0.2.0).
@@ -1245,7 +1245,7 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - Division 7A calculator and decision tool: https://www.ato.gov.au/calculators-and-tools/division-7a-calculator-and-decision-tool
 - record and limits: https://github.com/ryanduguid/australian-accounting/blob/main/packages/div7a-loan-review/docs/ato-calculator-comparison-2026-10-07.md
 - ATO’s worked example: https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/payment-deadlines-for-payday-super
-- 2.1.1 calculators executable: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.15.0/apps/aus-accounting-mcp/README.md
+- 2.1.3 calculators executable: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.15.1/apps/aus-accounting-mcp/README.md
 - scripts/business-calculators.test.mjs: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - scripts/depreciation-rates.test.mjs: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/depreciation-rates.test.mjs
 - scripts/work-expenses.test.mjs: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/work-expenses.test.mjs
@@ -1279,7 +1279,7 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - repository: https://github.com/ryanduguid/australian-accounting
 - releases: https://github.com/ryanduguid/australian-accounting/releases
 - engine compatibility source: https://github.com/ryanduguid/australian-accounting/blob/main/apps/aus-accounting-mcp/pyproject.toml
-- GNU Affero General Public License v3.0 or later (v0.15.0): https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.15.0/apps/aus-accounting-mcp/LICENSE
+- GNU Affero General Public License v3.0 or later (v0.15.1): https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.15.1/apps/aus-accounting-mcp/LICENSE
 - PyPI: https://pypi.org/project/payday-super-checker/
 - repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker
 - release records: https://github.com/ryanduguid/australian-accounting/blob/main/packages/payday-super-checker/RELEASE_NOTES.md
@@ -4693,7 +4693,7 @@ A refusal is a question handed back. A limitation is an answer you should not re
 
 Each entry names the trigger, what it affects, what stays correct and the step that settles it.
 
-Published 16 September 2026. Last reviewed 13 December 2026. The 22 September review qualifies PSC-1 and PSC-2 and records the published workbook difference; the other entries retain their review scope.
+Published 16 September 2026. Last reviewed 17 December 2026. The 22 September review qualifies PSC-1 and PSC-2 and records the published workbook difference; the other entries retain their review scope.
 
 ## What belongs here
 
@@ -4711,7 +4711,7 @@ Every entry below is declared at runtime by the tool that carries it, so a reade
 Recorded as PSC-1 against release payday-super-checker/v0.1.4. Release payday-super-checker/v0.1.6 (20 September 2026) makes the extrapolation an opt-in: a default run withholds the estimate for the row instead.
 
 Field | Detail
-Trigger | Any day in the notional earnings period falls after the last quarter recorded in the tool’s general interest charge table, and the run was started with --allow-stale-gic. Without that flag the row keeps its verdict, its days late and its shortfall and carries no SG charge estimate at all, with a caveat naming the day, the last quarter on record and the file to update. The MCP server has no equivalent option. The published server, aus-accounting-mcp 0.15.0, pins checker 0.2.3, so a result it returns never carries an extrapolated figure. The tagged 0.1.6 Excel workbook differs: it extrapolates after 31 December 2026. The workbook version note records the 0.1.7 correction and verification scope.
+Trigger | Any day in the notional earnings period falls after the last quarter recorded in the tool’s general interest charge table, and the run was started with --allow-stale-gic. Without that flag the row keeps its verdict, its days late and its shortfall and carries no SG charge estimate at all, with a caveat naming the day, the last quarter on record and the file to update. The MCP server has no equivalent option. The published server, aus-accounting-mcp 0.15.1, pins checker 0.2.3, so a result it returns never carries an extrapolated figure. The tagged 0.1.6 Excel workbook differs: it extrapolates after 31 December 2026. The workbook version note records the 0.1.7 correction and verification scope.
 Effect | With the flag, the last known quarterly rate is carried forward, so the notional earnings component under SGAA 1992 s 19A compounds at a rate the ATO has not published for that quarter. The administrative uplift under s 19B(1) is a percentage of shortfalls plus notional earnings, so every scenario with a non-zero uplift moves with the extrapolated figure. The percentage is not fixed: it spans 0% for the low estimate (clean 24-month history with a voluntary disclosure inside 30 days) to 60% for the high estimate (prior history, no disclosure). Both exposure totals move, including the low one: the notional earnings are added into each total before the uplift, so only the low estimate’s uplift component is unmoved, because 0% of a larger base is still nil. Do not read the low estimate as a rate-independent floor.
 Unaffected by this rate issue | The verdict calculation does not use the GIC table. All 6 verdicts, ON_TIME, AT_RISK, LATE, UNPAID, UNKNOWN and SKIPPED, are decided by the deadline and fund receipt tests, which never read the rate table. Deadlines, business-day arithmetic, matched and remitted amounts, and the SG shortfall itself are unaffected. The exposure estimate is the only consumer of the rate. Separately, the receipt amount limitation and the matching limitations below can affect a verdict. A sound verdict does not make the row’s figures sound: a LATE or UNPAID row carries the exposure estimate this entry qualifies when the run asked for it, and shows none on a default run past the table; a SKIPPED row has no estimate to qualify.
 Declared at runtime | Asking for the estimate is the first signal. A caveat on the result then names the table’s end date, the rate carried forward and the file to update. On a default run the caveat instead says the notional earnings and the SG charge estimate were not assessed for that row, and the five charge columns of report.csv are empty rather than nil.
@@ -6361,17 +6361,17 @@ No file is written. The balance check runs before anything reaches disk, and bot
 
 Source: https://duguid.com.au/tools/australian-tax-ai-agents/
 
-> Aus Accounting MCP v0.15.0: a local MCP server for ATO benchmarks, Payday Super timing, GST review and tax worksheets from the calculators executable.
+> Aus Accounting MCP v0.15.1: a local MCP server for ATO benchmarks, Payday Super timing, GST review and tax worksheets from the calculators executable.
 
 # Aus Accounting MCP
 
-Aus Accounting MCP v0.15.0 is a local Model Context Protocol server for Australian accounting checks: ATO small business benchmarks, Payday Super timing, limited Division 7A review, GST coding and BAS reconciliation review, and tax and super worksheets from the calculators executable.
+Aus Accounting MCP v0.15.1 is a local Model Context Protocol server for Australian accounting checks: ATO small business benchmarks, Payday Super timing, limited Division 7A review, GST coding and BAS reconciliation review, and tax and super worksheets from the calculators executable.
 
 Inspect 2 sample calls Install Aus Accounting MCP
 
 The server runs on your machine, but a cloud-backed AI host may send tool inputs and results to its model provider; see the limits.
 
-Current release aus-accounting-mcp v0.15.0, 12 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 15 December 2026.
+Current release aus-accounting-mcp v0.15.1, 16 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 17 December 2026.
 
 Delivery
 
@@ -6449,12 +6449,12 @@ The transcript’s first line shows the source-checkout command, uv run --locked
 
 ## Adopt
 
-The current published release is aus-accounting-mcp/v0.15.0, published on 12 December 2026. GitHub, PyPI and the official MCP Registry list 0.15.0. With calculator release 2.1.1, the server exposes 179 worksheet kinds. Read aus-accounting://scope for each worksheet’s periods, scope and required inputs. The v0.12.0 release served 102 worksheet kinds with calculators 1.2.0 and v0.11.0 served 66 with calculators 1.1.0. The v0.9.0 release history and v0.2.8 demonstration are preserved below.
+The current published release is aus-accounting-mcp/v0.15.1, published on GitHub and PyPI on 16 December 2026. The official MCP Registry still lists 0.15.0. With calculator release 2.1.3, the server exposes 179 worksheet kinds. Read aus-accounting://scope for each worksheet’s periods, scope and required inputs. The v0.12.0 release served 102 worksheet kinds with calculators 1.2.0 and v0.11.0 served 66 with calculators 1.1.0. The v0.9.0 release history and v0.2.8 demonstration are preserved below.
 
 Each route runs its own server and calculators versions:
 
-- Standalone. The Claude Code and Codex commands below start the server from PyPI, 0.15.0 when this page was reviewed. Install calculators 2.1.1 separately and put it on PATH or set AUS_TAX_CALCULATORS_BIN to its absolute path. The server verifies the exact version and the executable’s SHA-256. It recognises the released x86-64 Linux and Windows digests. For a source build, set AUS_TAX_CALCULATORS_SHA256 to its verified digest. The server needs permission to run the verified copy from its temporary directory.
-- Claude Desktop bundle. aus-accounting-mcp-bundle/v0.15.0 installs server 0.15.0 from PyPI on first launch and includes the calculators executable for x86-64 Linux and Windows. On other platforms, the server release notes describe a source build.
+- Standalone. The Claude Code and Codex commands below start the server from PyPI, 0.15.1 when this page was reviewed. Install calculators 2.1.3 separately and put it on PATH or set AUS_TAX_CALCULATORS_BIN to its absolute path. The server verifies the exact version and the executable’s SHA-256. It recognises the released x86-64 Linux and Windows digests. For a source build, set AUS_TAX_CALCULATORS_SHA256 to its verified digest. The server needs permission to run the verified copy from its temporary directory.
+- Claude Desktop bundle. aus-accounting-mcp-bundle/v0.15.1 installs server 0.15.1 from PyPI on first launch and includes the calculators executable for x86-64 Linux and Windows. On other platforms, the server release notes describe a source build.
 - Tagged Claude Code Skills plugin. The Claude Code plugin in Skills v0.13.0 (commit 7c16676a) starts server 0.15.0 from its release commit and uses calculators 2.1.1. Install calculators 2.1.1 separately for it. The Codex plugin in the same release and the copy-only Skills install route below carry the skills only and start no MCP server; add the server with the Codex or Claude Code command below.
 
 ### Release v0.10.0
@@ -6479,7 +6479,7 @@ Open the fictional Excel forecast in desktop Excel, or send a reproducible evalu
 
 Claude Code
 
-Needs Python 3.14 or later and uv. Release v0.15.0 uses the GNU Affero General Public License v3.0 or later. Check the version uvx installs.
+Needs Python 3.14 or later and uv. Release v0.15.1 uses the GNU Affero General Public License v3.0 or later. Check the version uvx installs.
 
 ```
 # Australian Accounting & Tax MCP server for Claude Code
@@ -6488,7 +6488,7 @@ claude mcp add aus-accounting -- uvx aus-accounting-mcp
 
 Codex
 
-Needs Python 3.14 or later and uv. Release v0.15.0 uses the GNU Affero General Public License v3.0 or later. Check the version uvx installs.
+Needs Python 3.14 or later and uv. Release v0.15.1 uses the GNU Affero General Public License v3.0 or later. Check the version uvx installs.
 
 ```
 # Australian Accounting & Tax MCP server for Codex
@@ -6542,7 +6542,7 @@ The tools calculate and refuse. Professional judgement and lodgement stay human.
 
 ### What is aus-accounting-mcp?
 
-A local Model Context Protocol server for ATO benchmark comparison, Payday Super timing, limited Division 7A review and optional search of a configured Markdown library. The reference example uses v0.2.8 and its 7 worksheets. Published v0.15.0 runs the tax and super worksheets of the calculators 2.1.1 executable, alongside GST coding and BAS reconciliation review. Outputs need human review.
+A local Model Context Protocol server for ATO benchmark comparison, Payday Super timing, limited Division 7A review and optional search of a configured Markdown library. The reference example uses v0.2.8 and its 7 worksheets. Published v0.15.1 runs the tax and super worksheets of the calculators 2.1.3 executable, alongside GST coding and BAS reconciliation review. Outputs need human review.
 
 ### Is aus-accounting-mcp a hosted ATO document library?
 
@@ -6588,9 +6588,9 @@ Yes. The listing name is io.github.ryanduguid/aus-accounting. The install comman
 - Inspect 2 sample calls: https://duguid.com.au/tools/australian-tax-ai-agents/#try-example
 - Install Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - limits: https://duguid.com.au/tools/australian-tax-ai-agents/#limits
-- v0.15.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.0
+- v0.15.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.1
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/apps/aus-accounting-mcp
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.15.0/apps/aus-accounting-mcp/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.15.1/apps/aus-accounting-mcp/LICENSE
 - current README: https://github.com/ryanduguid/australian-accounting/tree/main/apps/aus-accounting-mcp/README.md
 - australian-accounting-skills: https://github.com/ryanduguid/australian-accounting-skills
 - australian-tax-calculators: https://github.com/ryanduguid/australian-accounting/blob/australian-tax-calculators/v0.1.5/packages/australian-tax-calculators/README.md
@@ -6606,8 +6606,8 @@ Yes. The listing name is io.github.ryanduguid/aus-accounting. The install comman
 - Income Tax Assessment Act 1936: https://www.legislation.gov.au/C1936A00027/latest/text
 - uv installed: https://docs.astral.sh/uv/
 - MIT License: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.2.8/apps/aus-accounting-mcp/LICENSE
-- calculator release 2.1.1: https://github.com/ryanduguid/australian-accounting/releases/tag/australian-tax-calculators/v2.1.1
-- aus-accounting-mcp-bundle/v0.15.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle/v0.15.0
+- calculator release 2.1.3: https://github.com/ryanduguid/australian-accounting/releases/tag/australian-tax-calculators/v2.1.3
+- aus-accounting-mcp-bundle/v0.15.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle/v0.15.1
 - Skills v0.13.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.13.0/README.md#install
 - v0.10.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.10.0
 - v0.9.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.9.0
@@ -7051,6 +7051,8 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+17 December 2026 | Reformed Agent | v0.25.1
+16 December 2026 | Aus Accounting MCP | aus-accounting-mcp/v0.15.1
 15 December 2026 | Reformed Agent | v0.24.0
 14 December 2026 | Subcontract ledger skills | v0.13.0
 12 December 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.15.0
@@ -7157,7 +7159,7 @@ Date | Tool | Release
 
 Each release links its tagged source. The evaluations record which releases were tested against fictional inputs, and the evidence register records identity, source and release assurance.
 
-Published 30 August 2026. Last reviewed 15 December 2026.
+Published 30 August 2026. Last reviewed 17 December 2026.
 
 ## Links
 
@@ -7237,6 +7239,8 @@ Published 30 August 2026. Last reviewed 15 December 2026.
 - site licence notice: https://duguid.com.au/privacy/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- v0.25.1: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.1
+- aus-accounting-mcp/v0.15.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.1
 - v0.24.0: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.24.0
 - aus-accounting-mcp/v0.15.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.0
 - monthly-close-control-plane/v1.6.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.6.1
