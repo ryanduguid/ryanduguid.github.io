@@ -224,15 +224,9 @@ fn write_page(target: &Path, page: &str) -> std::io::Result<()> {
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => None,
         Err(e) => return Err(e),
     };
-    let mut options = tempfile::Builder::new();
-    options.prefix(".changelog-");
-    #[cfg(unix)]
-    if existing.is_none() {
-        use std::os::unix::fs::PermissionsExt;
-        // The page and CSVs are public. Only the owner needs write access.
-        options.permissions(std::fs::Permissions::from_mode(0o644));
-    }
-    let mut tmp = options.tempfile_in(parent)?;
+    let mut tmp = tempfile::Builder::new()
+        .prefix(".changelog-")
+        .tempfile_in(parent)?;
     tmp.write_all(page.as_bytes())?;
     if let Some(permissions) = existing {
         tmp.as_file().set_permissions(permissions)?;
