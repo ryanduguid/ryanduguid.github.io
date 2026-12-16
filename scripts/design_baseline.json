@@ -18,7 +18,7 @@
       "82d37a3fdd2ab6bf2be6f219bf293144e039c995a32373b630bf56e92fd32b8a"
     ],
     "changelog/index.html": [
-      "c4ce7e816627b91f2cc14fc4dbb773c534a0c1b55966ad2136f2b8a21ba0aa67"
+      "8c504caf56b80ca8fe4bb7700f6e7a187d9eab06c05e14ec1c5ab3e8deebedab"
     ],
     "contact/index.html": [
       "42f19d9deb91c027b0c9c2a50b4501e42ac317d3a6069c7f98d4281aa31b0112"
@@ -36,13 +36,13 @@
       "6a78072d3636169935318ccde794011b712d3d21503c0ecb2725510dd905197f"
     ],
     "evidence/index.html": [
-      "a6ed9ae15f5e473ce9735a354fc7e09a0fba053e7b2406bd8d285173fdc77cfb"
+      "90b69dd6cc71d14d66ec1b63ddf1500abcbda114a343400b2ea8d285d803974d"
     ],
     "examples/profit-vs-cash-flow/index.html": [
       "3b381a2b998f7f554d97439fe3d21f7892562289f4d10589b0fd7fed085559b6"
     ],
     "index.html": [
-      "ed318049ebe8f339d77da50b2b81add99873d6b3c8d8647614798e2ceed6c7ab"
+      "150bd70bbec3ccfa4003fb5402c90ddae1051d8b02e50753f489a68dc301274f"
     ],
     "licence/index.html": [
       "a9ed4143a3bae1350fa384ce68cb3494c112d8bf8d4675fd3a584128b3a760fb"
@@ -93,7 +93,7 @@
       "8fd211ab8ae23beb0bc328fc6a6345e225ef58f37a3c2d4fc4479add1ff30c8a"
     ],
     "reformed-agent/index.html": [
-      "e5b41644037e467d3842edc3bd9b9fb52b0b93db59cac0ee007371e77b2b577f"
+      "6cb537442d2a8437f9f18b984c191a91dd3598e0465ece9284dbbba68788f05a"
     ],
     "tools/accounting-questions/bookkeeping-close/index.html": [
       "9ef3f6fd8c7835a40a6718ccdbe6b4c660871288f68c3fcc4f0b3bcda630dd4c"
@@ -135,7 +135,7 @@
       "d3bb32f91ccb8dcecbc8c94df472198daef269f401c2f98dc1a88dc8347a1be5"
     ],
     "tools/australian-tax-ai-agents/index.html": [
-      "81491896af4745f46f41b65448621974ad8c06f0360ff98214b81a480ed7e3b3"
+      "f5068e45106c0d5e1e4923b7f274d32fe907bef64200400e9ef7596e17bdb16c"
     ],
     "tools/bas-due-dates/index.html": [
       "22c00b7a1d69829e31700622468a9dbceb14f9410f587def0345fc7a634f1348"
@@ -474,7 +474,7 @@
       "dd7478684fe2bfd328f0162a6a75630c705af94fefd18ca71c08b9384e6109d9"
     ],
     "tools/coal-lsl-levy/index.html": [
-      "f828ff785aff92cec151b2cfe16513b7665a9f409ca0476e826a269361afd94d"
+      "1b0eff23365ccdbac74cf09676fc5043480e884f2d2f6b6322b4847841eb47f0"
     ],
     "tools/company-tax-franking/index.html": [
       "7f0c019d09119b340082bbbb3ab3fb0b2729b7d3255c1aa5dd6e969c29c0112d"
@@ -564,7 +564,7 @@
       "ac4e088b6dedf098a1162a2e64589e14a67fa7b53e48e12109df18e199741b6b"
     ],
     "tools/limitations/index.html": [
-      "c5eedbc865361d7994677149937229595cbaed934e0f7ae361f3f39a36ae9145"
+      "0697b919e4b2d4e5224aa923e99c1c38dd2c2e42a2cb77fee54ff612e6be4e7b"
     ],
     "tools/monthly-close-controls/index.html": [
       "ae85fba676be06fbf0936ccfd35e46526af8cd23f863c79381e9f040eb12ef85"
@@ -615,7 +615,7 @@
       "387943ac9a8d6081a5fcb9176c65ceeb5820c439589df7b81f019236a1031881"
     ],
     "works-with/claude/index.html": [
-      "e3880cd651c2ed7ccec2a140bf8246db6e52b96f4286a9b0f838913319fa9b62"
+      "50cb96f5980a9df46916058fa2adc2bc3a720a3012d3a262822a0df7f4866fad"
     ],
     "works-with/index.html": [
       "28b7cd582586c670b4e23cdc456e8ed862018539da4dec50523de5f6631b1bcb"
@@ -626,7 +626,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "367c436c8dc70d1e94195ddaec70286720f058bc74837ec3b2a2eae67514afbe"
+    "sitemap.xml": "ee8ce612508eb8d6e8b8a78e359112156ea83e98e1a8c99857ac9445ac2c3af4"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

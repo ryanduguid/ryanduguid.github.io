@@ -14,7 +14,7 @@ Business calculators 110 tools Calculate GST Find an asset 7,430 entries Check a
 
 Built by Ryan Duguid, a senior accountant in Newcastle, NSW.
 
-Last reviewed 13 December 2026.
+Last reviewed 17 December 2026.
 
 ## When profit hides a cash shortfall
 
@@ -123,9 +123,9 @@ Browse reproducible evaluations Set up AI tools
 
 ### Latest tool releases
 
+- Aus Accounting MCP v0.15.1 16 December 2026
 - Subcontractor ledger skills for construction and mining v0.13.0 14 December 2026
 - Workpaper Review Gate v1.3.1 12 December 2026
-- Ozzit v3.13.0 12 December 2026
 
 ### Four-step adoption ladder
 
