@@ -122,7 +122,7 @@ A Victorian home built for $750,000 on $900,000 of land and building takes the c
 A New South Wales home built for $1 under the grant gets the contract price (section 18(4)) | New South Wales, contract 1 August 2026, new home built under a contract, total value $400,000.00, building contract price $9,999.00, every eligibility fact stated | Grant $9,999.00, the grant cannot be more than the consideration
 The ACT pays nothing on a home built for less than any grant | Australian Capital Territory, contract 1 August 2026, new home built under a contract, total value $400,000.00, building contract price $5,000.00, every eligibility fact stated | Grant $0.00, the Australian Capital Territory has paid none since 1 July 2019
 
-One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Common questions
 
@@ -147,7 +147,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - australian-accounting: https://github.com/ryanduguid/australian-accounting
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - First home super saver calculator: https://duguid.com.au/tools/individual-tax/fhss/
 - Transfer duty rates by state: https://duguid.com.au/rates/transfer-duty/
@@ -242,7 +242,7 @@ Joint applicants with $165,001 in 2026-27: not eligible | 2026-27 joint applican
 One applicant with $100,001 in 2025-26, at the unindexed $100,000: not eligible | 2025-26 single applicant; existing home in Victoria: capital city and regional centre, price $700,000.00, lender’s valuation $700,000.00, deposit $14,000.00, agreed share 30%, taxable income $100,001.00, applied 30 June 2026 | Contribution $210,000.00, not eligible
 An application on 30 June 2027, the last day of 2026-27, at the 2026-27 caps and thresholds: eligible | 2026-27 single applicant; existing home in Victoria: capital city and regional centre, price $700,000.00, lender’s valuation $700,000.00, deposit $14,000.00, agreed share 30%, taxable income $95,000.00, applied 30 June 2027 | Contribution $210,000.00, eligible
 
-One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -255,7 +255,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Home Guarantee Scheme calculator: https://duguid.com.au/tools/business-calculators/home-guarantee/
 - First home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 
@@ -341,7 +341,7 @@ Northern Territory $700,000 home issued 30 June 2026: above the $600,000 single 
 Northern Territory capital city $700,000 home from 1 July 2026: within the $750,000 split cap | 2026-27 First Home Guarantee; Northern Territory: capital city, property value $700,000.00, loan $630,000.00, 2 borrowers, issued 1 July 2026 | Loan-to-value ratio 90.00%, eligible, deposit $70,000.00, price cap $750,000.00
 Exact 95% ratio before 1 July 2026: refused under the earlier ‘between’ wording | 2025-26 First Home Guarantee; New South Wales: capital city and regional centre, property value $1,500,000.00, loan $1,425,000.00, 2 borrowers, issued 2 March 2026 | Refused: not computed: before 1 July 2026 s 29C(2)(i) and (2B)(c) required a ratio 'between' 80 and 95 per cent, which does not settle a ratio of exactly 95
 
-One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -355,7 +355,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - First home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - Help to Buy calculator: https://duguid.com.au/tools/business-calculators/help-to-buy/
 - Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
@@ -433,7 +433,7 @@ The Northern Territory, worked from the Act: the deduction tapers to $2,250,000 
 Australian wages below the state’s wages are refused | New South Wales, wages $2,000,000.00, Australian wages $1,000,000.00 | Refused: enter total Australian wages of at least the wages in the state or territory
 Negative wages are refused | New South Wales, wages -$1.00, Australian wages -$1.00 | Refused: enter an amount between 0 and 100000000000
 
-One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -450,7 +450,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - monthly or other periodic returns: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Staff cost calculator: https://duguid.com.au/tools/business-calculators/staff/
 - Workers compensation premium calculator: https://duguid.com.au/tools/business-calculators/workers-compensation/
 - Payroll and super questions: https://duguid.com.au/tools/accounting-questions/payroll-super/
@@ -563,7 +563,7 @@ Tracing: 35% direct and 7.5% through C (half of C’s 15%), not over 50% | Victo
 South Australia with no designated group employer is refused | South Australia, 2026-27, wages all year; employer A; taxable wages A $1,000,000.00, B $800,000.00; A and B related bodies corporate; designated group employer none | Refused: a South Australian group with no designated group employer is not worked: Sch 1 of the Payroll Tax Act 2009 (SA) has no Part for one
 The ACT: a designated group employer with less than its deduction is refused | the Australian Capital Territory, 2026-27, wages all year; employer A; taxable wages A $1,000,000.00, B $1,000,000.00; A and B related bodies corporate; designated group employer A | Refused: the designated group employer's taxable wages are less than the deduction it takes: the Act's formula would go below nil, and the Act does not say where the rest goes
 
-One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -577,7 +577,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Annual payroll tax reconciliation calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/
 
 ---
@@ -661,7 +661,7 @@ New South Wales with interstate wages in a monthly return is refused | New South
 Northern Territory estimate of $100,000,000 or more is refused | the Northern Territory, August 2026, taxable wages $5,000,000.00, interstate wages $4,000,000.00, estimated taxable wages $60,000,000.00, estimated interstate wages $40,000,000.00, stated deduction $100,000.00 | Refused: the year's estimated taxable and interstate wages reach $100,000,000, and Payroll Tax Act 2009 (NT) s 7A(2) sets 6.5% on the wages paid or payable for the year, not on an estimate, so the month's rate is not settled
 Employer that is a member of a group is refused | New South Wales, August 2026, taxable wages $150,000.00, interstate wages $0.00, estimated taxable wages $1,800,000.00, estimated interstate wages $0.00 | Refused: a member of a group is not worked: each Act sets a group's monthly deduction on the group's wages, and only the designated group employer claims it
 
-One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -676,7 +676,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Annual payroll tax reconciliation calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/
 
 ---
@@ -753,7 +753,7 @@ ACT s 83(3): $20.00 shortfall at the floor stays payable | the Australian Capita
 Queensland ss 30 to 31 and 43J to 43K: payroll tax and mental health levy settled apart | Queensland, 2026-27, wages all year; taxable wages $1,356,789.00; Australian wages $1,789,776.00; periodic tax $20,000.00; periodic levy $10.00 | Adjustment payable $155.64, adjustment refund $0.00, annual levy $0.00, levy payable $0.00, levy refund $10.00
 Group member: refused (must be calculated under grouping) | New South Wales, 2026-27, group member, wages all year; taxable wages $1,500,000.00; Australian wages $1,500,000.00; periodic tax $16,000.00; other refunds $0.00 | Refused: a member of a group is not worked: each jurisdiction tests its threshold, rate and any surcharge or levy on the group's Australian wages, and only one member claims the deduction (Revenue NSW: 'Only one group member can claim the payroll tax threshold in NSW'; the Queensland Revenue Office: 'only the designated group employer (DGE) can claim a deduction')
 
-One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -769,5 +769,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Payroll and super questions: https://duguid.com.au/tools/accounting-questions/payroll-super/

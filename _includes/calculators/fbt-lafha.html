@@ -1,0 +1,41 @@
+<section class="business-calculator" id="fbt-lafha">
+<form method="dialog" class="calculator-split" data-calculator="fbt-lafha" data-fbt-rate="47" autocomplete="off">
+<fieldset disabled aria-describedby="fbt-lafha-input-help"><legend>One allowance period</legend><div class="form-grid">
+<label class="field" for="fbt-lafha-ended">FBT year ending 31 March<select id="fbt-lafha-ended" name="ended" required>
+<option value="2027" selected>2027</option>
+<option value="2026">2026</option></select></label>
+<fieldset class="field"><legend>Which rule applies to this period?</legend>
+<label><input type="radio" name="method" value="maintains-home" checked /> Maintaining an Australian home within the first 12 months (s 31)</label>
+<label><input type="radio" name="method" value="fly-in-fly-out" /> Qualifying fly-in fly-out or drive-in drive-out arrangement (s 31A)</label>
+<label><input type="radio" name="method" value="other" /> Other period, full allowance taxable (s 31B)</label></fieldset>
+<label class="field" for="fbt-lafha-allowance">Total allowance paid (AUD)<input enterkeyhint="next" id="fbt-lafha-allowance" name="allowance" type="number" inputmode="decimal" min="0" max="1000000000" step=".01" value="23640" required /></label>
+<fieldset data-show-field="method" data-show-values="maintains-home fly-in-fly-out"><legend>Accommodation and food reductions</legend>
+<label class="field" for="fbt-lafha-accommodation-component">Accommodation part of the allowance (AUD)<input enterkeyhint="next" id="fbt-lafha-accommodation-component" name="accommodation-component" type="number" inputmode="decimal" min="0" max="1000000000" step=".01" value="14000" /></label>
+<label class="field" for="fbt-lafha-accommodation-expenses">Substantiated accommodation costs (AUD)<input enterkeyhint="next" id="fbt-lafha-accommodation-expenses" name="accommodation-expenses" type="number" inputmode="decimal" min="0" max="1000000000" step=".01" value="14000" /></label>
+<label class="field" for="fbt-lafha-food-component">Food and drink part of the allowance (AUD)<input enterkeyhint="next" id="fbt-lafha-food-component" name="food-component" type="number" inputmode="decimal" min="0" max="1000000000" step=".01" value="9640" /></label>
+<label class="field" for="fbt-lafha-food-expenses">Eligible food and drink expenses after checking records (AUD)<input enterkeyhint="next" id="fbt-lafha-food-expenses" name="food-expenses" type="number" inputmode="decimal" min="0" max="1000000000" step=".01" value="9640" /></label>
+<label class="field" for="fbt-lafha-normal-food-amount">Usual food costs already deducted when setting the allowance (AUD)<input enterkeyhint="next" id="fbt-lafha-normal-food-amount" name="normal-food-amount" type="number" inputmode="decimal" min="0" max="1000000000" step=".01" value="0" /></label>
+<label class="field" for="fbt-lafha-adult-days">Total eligible adult days<input enterkeyhint="next" id="fbt-lafha-adult-days" name="adult-days" type="number" inputmode="numeric" min="0" max="1000000" step="1" value="280" /></label>
+<label class="field" for="fbt-lafha-child-days">Total eligible child days<input enterkeyhint="done" id="fbt-lafha-child-days" name="child-days" type="number" inputmode="numeric" min="0" max="1000000" step="1" value="0" /></label>
+</fieldset>
+</div>
+<p class="field-note" id="fbt-lafha-input-help">For section 31B, only the year and total allowance count. Otherwise enter the expenses supported by your records. Add the days for each eligible person. Two adults away for 7 days give 14 adult days. Count anyone who turned 12 before 1 April at the start of the FBT year as an adult.</p>
+<button type="submit" class="button">Calculate</button></fieldset>
+{% include calculator-example.html inputs="Year ending 31 March 2027, allowance $23,640.00, s 31, accommodation $14,000.00, accepted rent $14,000.00, food $9,640.00, accepted food $9,640.00, normal food already deducted $0.00, adult days 280, child days 0" rows="Allowance paid|$23,640.00;Exempt accommodation|$14,000.00;Statutory food total|$1,680.00;Statutory food amount still to deduct|$1,680.00;Exempt food|$7,960.00;Total reductions|$21,960.00;Taxable value|$1,680.00;Grossed-up taxable value (Type 2)|$3,169.81;FBT at 47%|$1,489.81;Standalone reportable amount|$0.00" principal="8" note="Check the declaration, period and expense records. Combine all reportable benefits for this employee before applying the $2,000 threshold" %}
+{% capture sources %}
+<li><a href="https://www.legislation.gov.au/C2004A03280/latest/text">Fringe Benefits Tax Assessment Act 1986</a>, Division 7 and sections 5B, 135P, 136 and 149A, read 16 December 2026.</li>
+<li><a href="https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00012">ATO guide to living-away-from-home allowances</a> and <a href="https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds">FBT rates and thresholds</a>, read 16 December 2026.</li>
+<li>ATO reasonable food and drink amounts for <a href="https://www.ato.gov.au/law/view/document?docid=TXD/TD20252/NAT/ATO/00001">2025-26 (TD 2025/2)</a> and <a href="https://www.ato.gov.au/law/view/document?docid=TXD/TD20262/NAT/ATO/00001">2026-27 (TD 2026/2)</a>, read 16 December 2026.</li>
+{% endcapture %}{% include sources-applied.html items=sources -%}
+</form>
+<h2>How the FBT living-away-from-home allowance calculator works</h2>
+<p>The FBT living-away-from-home allowance calculator values one allowance for one period in the FBT year ending 31 March 2026 or 2027. A $23,640 allowance with $14,000 of exempt rent and $7,960 of exempt food leaves $1,680 taxable. Type 2 gross-up gives $3,169.81 and FBT at 47% is $1,489.81.</p>
+<p>First confirm the employee lives away from their normal home for work. For section 31, check that the employee or spouse maintains an Australian home available for immediate use, the employee expects to return and the period falls within the first 12 months at that work location. Check the declaration before claiming a reduction. Separate paused periods and exclude days at home from the food calculation.</p>
+<p>Section 31A has separate rules for qualifying FIFO and DIDO employees. Check the roster, accommodation near work, return trips on days off, industry practice, commuting distance and declaration. The Australian home and 12-month tests do not apply to this rule. For other periods, section 31B taxes the full allowance. Run each period separately.</p>
+<h2>Which LAFHA costs reduce taxable value?</h2>
+<p>Exempt accommodation is the lower of the accommodation component and substantiated expenses. For food, allow $42 per adult and $21 per child each week for normal costs. Subtract any normal costs already deducted, down to zero. Deduct the balance from the food component, down to zero, then cap the exemption at eligible expenses. Any amount paid for disadvantage stays taxable.</p>
+<p>Check food records under section 31G before entering eligible expenses. For one adult in Australia the weekly reasonable amount is $341 in 2025-26 and $353 in 2026-27. These amounts guide record keeping. They do not establish what the employee spent. If costs exceed the applicable amount, obtain evidence for the whole expense. Where records are missing, check example 3 in the relevant ATO determination before using a reduction. The calculator does not decide that case.</p>
+<h2>Where does the LAFHA go on the FBT return?</h2>
+<p>Use item 23G in the <a href="/tools/business-calculators/fbt-return/">FBT return calculator</a>. This cash allowance uses Type 2 gross-up (1.8868 displayed). The calculator uses the full ratio and rounds FBT to cents. It shows the standalone reportable amount in whole dollars for taxable values above $2,000. Combine the employee’s reportable benefits and check exclusions before reporting.</p>
+<p>The calculator excludes business travel, reimbursements, employer rebates and caps. For an employee’s usual residence, see the <a href="/tools/business-calculators/fbt-housing/">housing fringe benefits calculator</a>.</p>
+</section>

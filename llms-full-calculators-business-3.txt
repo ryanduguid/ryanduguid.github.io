@@ -63,7 +63,7 @@ A payment above the expenditure is refused | external, expenditure $100.00, paid
 A deduction above the part the employee bore is refused | external, expenditure $100.00, paid $60.00, contribution $10.00, income use 0%, deduction $50.01, price $0.00, notional value $0.00, in-house reduction left $0.00 | Refused: the deduction for the recipient’s portion cannot be more than that portion, the expenditure less the payment net of the contribution
 The otherwise deductible rule for an in-house expense payment is refused, not applied | in-house-other, expenditure $100.00, paid $100.00, contribution $0.00, income use 50%, deduction $0.00, price $0.00, notional value $100.00, in-house reduction left $0.00 | Refused: this calculator does not apply the otherwise deductible rule to an in-house expense payment (subparagraph 24(1)(b)(i)): enter 0% income use and no deduction
 
-One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -78,7 +78,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - ATO’s guide for employers: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00010
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - FBT property calculator: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT loan calculator: https://duguid.com.au/tools/business-calculators/fbt-loan/
@@ -152,7 +152,7 @@ Base year with 0 tenancy days is refused because section 26(2)(a) divides by ten
 Indexed year more than 9 years after last base year is refused (paragraph 26(3)(c)) | indexed, prior statutory annual value $15,745.62, NSW, last base year 2017, 91 days, recipient’s rent $0.00, Type 2; FBT year ending 31 March 2027 | Refused: the last base year must be an FBT year ending 31 March 2018 to 2026: after 9 years without a base year, this year is a base year (paragraph 26(3)(c)), so use the base year rule
 Invalid state code under indexed rule is refused with section 28(5) territory mapping | indexed, prior statutory annual value $15,745.62, JBT, last base year 2025, 91 days, recipient’s rent $0.00, Type 2; FBT year ending 31 March 2027 | Refused: choose NSW, VIC, QLD, SA, WA, TAS, NT or ACT for the unit of accommodation: the Jervis Bay Territory is part of NSW, and Christmas Island and the Cocos (Keeling) Islands are part of NT (subsection 28(5))
 
-One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -167,9 +167,95 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - FBT return calculator: https://duguid.com.au/tools/business-calculators/fbt-return/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - FBT residual fringe benefits calculator: https://duguid.com.au/tools/business-calculators/fbt-residual/
+
+---
+
+# FBT living-away-from-home allowance calculator (LAFHA)
+
+Source: https://duguid.com.au/tools/business-calculators/fbt-lafha/
+
+> Calculate taxable value, Type 2 gross-up, FBT and the standalone reportable amount for one living-away-from-home allowance (LAFHA) period.
+
+# FBT living-away-from-home allowance calculator
+
+Calculate FBT and the standalone reportable amount for one LAFHA period.
+
+Published 16 December 2026. Last checked 16 December 2026.
+
+JavaScript runs the calculator; formulas and sources follow below.
+
+One allowance period
+
+FBT year ending 31 March 2027 2026 Which rule applies to this period? Maintaining an Australian home within the first 12 months (s 31) Qualifying fly-in fly-out or drive-in drive-out arrangement (s 31A) Other period, full allowance taxable (s 31B) Total allowance paid (AUD) Accommodation and food reductions Accommodation part of the allowance (AUD) Substantiated accommodation costs (AUD) Food and drink part of the allowance (AUD) Eligible food and drink expenses after checking records (AUD) Usual food costs already deducted when setting the allowance (AUD) Total eligible adult days Total eligible child days
+
+For section 31B, only the year and total allowance count. Otherwise enter the expenses supported by your records. Add the days for each eligible person. Two adults away for 7 days give 14 adult days. Count anyone who turned 12 before 1 April at the start of the FBT year as an adult.
+
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Year ending 31 March 2027, allowance $23,640.00, s 31, accommodation $14,000.00, accepted rent $14,000.00, food $9,640.00, accepted food $9,640.00, normal food already deducted $0.00, adult days 280, child days 0. Allowance paid $23,640.00 Exempt accommodation $14,000.00 Statutory food total $1,680.00 Statutory food amount still to deduct $1,680.00 Exempt food $7,960.00 Total reductions $21,960.00 Taxable value $1,680.00 Grossed-up taxable value (Type 2) $3,169.81 FBT at 47% $1,489.81 Standalone reportable amount $0.00 Check the declaration, period and expense records. Combine all reportable benefits for this employee before applying the $2,000 threshold.
+
+## How the FBT living-away-from-home allowance calculator works
+
+The FBT living-away-from-home allowance calculator values one allowance for one period in the FBT year ending 31 March 2026 or 2027. A $23,640 allowance with $14,000 of exempt rent and $7,960 of exempt food leaves $1,680 taxable. Type 2 gross-up gives $3,169.81 and FBT at 47% is $1,489.81.
+
+First confirm the employee lives away from their normal home for work. For section 31, check that the employee or spouse maintains an Australian home available for immediate use, the employee expects to return and the period falls within the first 12 months at that work location. Check the declaration before claiming a reduction. Separate paused periods and exclude days at home from the food calculation.
+
+Section 31A has separate rules for qualifying FIFO and DIDO employees. Check the roster, accommodation near work, return trips on days off, industry practice, commuting distance and declaration. The Australian home and 12-month tests do not apply to this rule. For other periods, section 31B taxes the full allowance. Run each period separately.
+
+## Which LAFHA costs reduce taxable value?
+
+Exempt accommodation is the lower of the accommodation component and substantiated expenses. For food, allow $42 per adult and $21 per child each week for normal costs. Subtract any normal costs already deducted, down to zero. Deduct the balance from the food component, down to zero, then cap the exemption at eligible expenses. Any amount paid for disadvantage stays taxable.
+
+Check food records under section 31G before entering eligible expenses. For one adult in Australia the weekly reasonable amount is $341 in 2025-26 and $353 in 2026-27. These amounts guide record keeping. They do not establish what the employee spent. If costs exceed the applicable amount, obtain evidence for the whole expense. Where records are missing, check example 3 in the relevant ATO determination before using a reduction. The calculator does not decide that case.
+
+## Where does the LAFHA go on the FBT return?
+
+Use item 23G in the FBT return calculator. This cash allowance uses Type 2 gross-up (1.8868 displayed). The calculator uses the full ratio and rounds FBT to cents. It shows the standalone reportable amount in whole dollars for taxable values above $2,000. Combine the employee’s reportable benefits and check exclusions before reporting.
+
+The calculator excludes business travel, reimbursements, employer rebates and caps. For an employee’s usual residence, see the housing fringe benefits calculator.
+
+## Worked example
+
+A living-away-from-home allowance of $23,640.00 with $14,000.00 of exempt accommodation and $7,960.00 of exempt food leaves $1,680.00 taxable. The Type 2 grossed-up value is $3,169.81 and FBT is $1,489.81. The calculator above opens on this case.
+
+## Boundary cases
+
+Sources & method
+
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+Boundary cases: FBT living-away-from-home allowance calculator
+
+Case | Inputs | Result
+First 40 weeks at a work location | maintains-home, year ending 31 March 2027, allowance $23,640.00, accommodation $14,000.00, eligible rent $14,000.00, food $9,640.00, eligible food $9,640.00, usual costs deducted $0.00, adult days 280, child days 0 | exempt accommodation $14,000.00, statutory food total $1,680.00, statutory food still to deduct $1,680.00, exempt food $7,960.00, total reductions $21,960.00, taxable value $1,680.00, grossed-up taxable value $3,169.81, FBT $1,489.81, standalone RFBA $0.00
+Last 12 weeks after the 12-month limit | other, year ending 31 March 2026, allowance $7,092.00 | exempt accommodation $0.00, statutory food total $0.00, statutory food still to deduct $0.00, exempt food $0.00, total reductions $0.00, taxable value $7,092.00, grossed-up taxable value $13,381.13, FBT $6,289.13, standalone RFBA $13,381.00
+Usual food costs already deducted | maintains-home, year ending 31 March 2026, allowance $933.00, accommodation $700.00, eligible rent $700.00, food $233.00, eligible food $233.00, usual costs deducted $42.00, adult days 7, child days 0 | exempt accommodation $700.00, statutory food total $42.00, statutory food still to deduct $0.00, exempt food $233.00, total reductions $933.00, taxable value $0.00, grossed-up taxable value $0.00, FBT $0.00, standalone RFBA $0.00
+Food costs below the component and a separate disadvantage payment | maintains-home, year ending 31 March 2026, allowance $900.00, accommodation $500.00, eligible rent $500.00, food $320.00, eligible food $260.00, usual costs deducted $0.00, adult days 7, child days 0 | exempt accommodation $500.00, statutory food total $42.00, statutory food still to deduct $42.00, exempt food $260.00, total reductions $760.00, taxable value $140.00, grossed-up taxable value $264.15, FBT $124.15, standalone RFBA $0.00
+Only $233 of eligible food costs | maintains-home, year ending 31 March 2026, allowance $730.00, accommodation $350.00, eligible rent $350.00, food $300.00, eligible food $233.00, usual costs deducted $0.00, adult days 7, child days 0 | exempt accommodation $350.00, statutory food total $42.00, statutory food still to deduct $42.00, exempt food $233.00, total reductions $583.00, taxable value $147.00, grossed-up taxable value $277.36, FBT $130.36, standalone RFBA $0.00
+Shared rent and 5 days for one adult and 2 children | maintains-home, year ending 31 March 2027, allowance $750.00, accommodation $450.00, eligible rent $225.00, food $300.00, eligible food $300.00, usual costs deducted $0.00, adult days 5, child days 10 | exempt accommodation $225.00, statutory food total $60.00, statutory food still to deduct $60.00, exempt food $240.00, total reductions $465.00, taxable value $285.00, grossed-up taxable value $537.74, FBT $252.74, standalone RFBA $0.00
+52 weeks of qualifying fly-in fly-out work | fly-in-fly-out, year ending 31 March 2027, allowance $39,156.00, accommodation $20,800.00, eligible rent $20,800.00, food $18,356.00, eligible food $18,356.00, usual costs deducted $0.00, adult days 364, child days 0 | exempt accommodation $20,800.00, statutory food total $2,184.00, statutory food still to deduct $2,184.00, exempt food $16,172.00, total reductions $36,972.00, taxable value $2,184.00, grossed-up taxable value $4,120.75, FBT $1,936.75, standalone RFBA $4,120.00
+Standalone taxable value equals the reporting threshold | other, year ending 31 March 2027, allowance $2,000.00 | exempt accommodation $0.00, statutory food total $0.00, statutory food still to deduct $0.00, exempt food $0.00, total reductions $0.00, taxable value $2,000.00, grossed-up taxable value $3,773.58, FBT $1,773.58, standalone RFBA $0.00
+One cent above the reporting threshold | other, year ending 31 March 2027, allowance $2,000.01 | exempt accommodation $0.00, statutory food total $0.00, statutory food still to deduct $0.00, exempt food $0.00, total reductions $0.00, taxable value $2,000.01, grossed-up taxable value $3,773.60, FBT $1,773.59, standalone RFBA $3,773.00
+
+One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Related
+
+- FBT rate and gross-up rates
+- FBT return calculator
+- FBT housing fringe benefits calculator
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- FBT return calculator: https://duguid.com.au/tools/business-calculators/fbt-return/
+- housing fringe benefits calculator: https://duguid.com.au/tools/business-calculators/fbt-housing/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
+- 110 business calculators: https://duguid.com.au/tools/business-calculators/
+- FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 
 ---
 
@@ -227,7 +313,7 @@ Interest at the statutory rate leaves no value | Daily balances $18,250,000.00, 
 A $20,000 loan owed for 100 days accrues by the day | Daily balances $2,000,000.00, accrued $0.00, income use 0%, deduction $0.00, at 8.27% | Notional interest $453.15, taxable value $453.15
 A deduction above the interest accrued is refused | Daily balances $18,250,000.00, accrued $1,000.00, income use 60%, deduction $1,000.01, at 8.27% | Refused: the deduction for the interest accrued cannot be more than that interest
 
-One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -242,7 +328,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - ATO’s guide for employers: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00009
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - Division 7A loan calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - FBT expense payment calculator: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
@@ -306,7 +392,7 @@ Expenses more than 20% above the first year end the register | Register, expense
 A nil first year is refused as unsupported, not let through the 20% rule | Register, expenses $1,500.00, $400.00 of $1,000.00, first valid 2025, earlier years $0.00 and $0.00 | Refused: this calculator does not take a register whose first valid year had nil expenses: enter that year’s expenses
 A register first valid 5 years back has lapsed | Register, expenses $1,500.00, $400.00 of $1,000.00, first valid 2022, earlier years $1,000.00 and $1,000.00 and $1,000.00 and $1,000.00 and $1,000.00 | Refused: the register must have been first valid for an FBT year ending 31 March 2023 to 2027
 
-One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -321,7 +407,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - ATO’s guide for employers: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00015
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - Salary packaging calculator: https://duguid.com.au/tools/individual-tax/salary-packaging/
 - FBT property calculator: https://duguid.com.au/tools/business-calculators/fbt-property/
@@ -511,7 +597,7 @@ The ATO’s NFP worked example 2: a public benevolent institution pays FBT only 
 The ATO’s NFP worked example 3: a public hospital and the $17,000 cap | FBT year ended 31 March 2026, a public hospital, instalments reported $16,000.00; Louise 23A type 1 $2,000.00; Louise 23L type 2 $5,000.00 salary packaged entertainment; Wendy 23A type 1 $25,000.00; Wendy 23E type 2 $15,000.00 excluded | fringe benefits taxable amount $35,005.00, tax payable $16,452.35, payment due $452.35
 Instalments above the year’s FBT: a credit at item 22 | FBT year ended 31 March 2026, a taxable employer, instalments reported $59,736.75; A 23D type 1 $40,779.82; C 23E type 2 $19,244.81 | fringe benefits taxable amount $121,142.00, tax payable $56,936.74, credit due $2,800.01
 
-One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -524,7 +610,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
 - Meal entertainment calculator: https://duguid.com.au/tools/business-calculators/fbt-meal-entertainment/
 
@@ -590,7 +676,7 @@ A contribution above the value leaves nil and an excess that reduces nothing els
 A deduction for the contribution above the contribution is refused | external-cost-price, price $100.00, notional value $0.00, contribution $10.00, income use 0%, deduction $10.01, in-house reduction left $0.00 | Refused: the deduction for the employee’s contribution cannot be more than the contribution
 More than the $1,000 in-house reduction is refused | in-house-other, price $0.00, notional value $100.00, contribution $0.00, income use 0%, deduction $0.00, in-house reduction left $1,000.01 | Refused: enter an amount between 0 and 1000
 
-One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -605,7 +691,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - ATO’s guide for employers: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00018
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - FBT expense payment calculator: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
 - Meal entertainment calculator: https://duguid.com.au/tools/business-calculators/fbt-meal-entertainment/
@@ -675,7 +761,7 @@ Type 2 gross-up (1.8868) on $1,000 external residual benefit | external-notional
 Period benefit crossing 31 March is explicitly refused (section 46) | external-expenditure, period 2027-01-01 to 2027-06-30, amount $1,000.00, contribution $0.00, s 62 left $0.00, Type 1; FBT year ending 31 March 2027 | Refused: this period crosses 31 March (section 46): a continuous period residual benefit extending across 2 FBT years is treated as a separate benefit for each FBT year, so enter the portion wholly within 1 April 2026 to 31 March 2027 rather than annualising. For a regular billing-period benefit (subsection 46(2) and paragraph 149(1)(b)), do not split the bill across 31 March: value the whole bill as a non-period residual benefit in the FBT year payment becomes due and payable
 Airline transport or specialist residual valuation is explicitly refused (ss 48(ab), 49(ab)) | specialist-airline-transport, non-period, amount $1,000.00, contribution $0.00, s 62 left $0.00, Type 1; FBT year ending 31 March 2027 | Refused: this calculator does not value airline transport (paragraphs 48(ab) and 49(ab)) or other specialist residual valuation concessions: value the benefit separately under its specific provision
 
-One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -690,6 +776,6 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - FBT return calculator: https://duguid.com.au/tools/business-calculators/fbt-return/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - FBT property calculator: https://duguid.com.au/tools/business-calculators/fbt-property/

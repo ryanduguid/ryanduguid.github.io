@@ -146,6 +146,13 @@ fbt-housing:
     url: /tools/business-calculators/fbt-return/
   - label: FBT residual fringe benefits calculator
     url: /tools/business-calculators/fbt-residual/
+fbt-lafha:
+  - label: FBT rate and gross-up rates
+    url: /rates/fbt-rate/
+  - label: FBT return calculator
+    url: /tools/business-calculators/fbt-return/
+  - label: FBT housing fringe benefits calculator
+    url: /tools/business-calculators/fbt-housing/
 fbt-loan:
   - label: FBT rate and gross-up rates
     url: /rates/fbt-rate/

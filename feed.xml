@@ -5,8 +5,15 @@
   <link href="https://duguid.com.au/feed.xml" rel="self" />
   <link href="https://duguid.com.au/changelog/" />
   <id>https://duguid.com.au/changelog/</id>
-  <updated>2026-12-15T00:00:00Z</updated>
+  <updated>2026-12-16T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
+  <entry>
+    <title>Added the living-away-from-home allowance calculator for the FBT years ending…</title>
+    <link href="https://duguid.com.au/changelog/#entry-090b3a4337ccd3c1" />
+    <id>https://duguid.com.au/changelog/#entry-090b3a4337ccd3c1</id>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>Added the living-away-from-home allowance calculator for the FBT years ending 31 March 2026 and 2027. It shows the accommodation and food reductions, taxable value, Type 2 gross-up, FBT and standalone reportable amount for one period.</summary>
+  </entry>
   <entry>
     <title>Updated the AI tools installation guide, subcontract ledger guide, evidence…</title>
     <link href="https://duguid.com.au/changelog/#entry-a7ed4d906c14f300" />

@@ -81,7 +81,7 @@ A $75.01 supply with no tax invoice: not claimable | 2025-26 credit time limit; 
 Assessed on the last day of the 4 years: claimable | 2025-26 credit time limit; supply value $500.00, return due 28 October 2021, tax invoice held from 15 September 2025, return given 20 October 2025, assessed 28 October 2025; no earlier attributable return, no section 29-10(5) election, supplier’s period of review not ended without a tax invoice | Claimable, tax invoice needed, entitlement ends 28 October 2025
 Assessed the day after the 4 years: the credit has lapsed | 2025-26 credit time limit; supply value $500.00, return due 28 October 2021, tax invoice held from 15 September 2025, return given 20 October 2025, assessed 29 October 2025; no earlier attributable return, no section 29-10(5) election, supplier’s period of review not ended without a tax invoice | Not claimable, tax invoice needed, entitlement ends 28 October 2025
 
-One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -94,6 +94,6 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - GST adjustments calculator: https://duguid.com.au/tools/business-calculators/gst-adjustments/
 - GST calculator: https://duguid.com.au/tools/business-calculators/gst/

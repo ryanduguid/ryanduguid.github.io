@@ -117,7 +117,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_pcg_2021_4_allocation', 'check_psi_rules', 'calculate_rental_property',
     'calculate_super_benefit_tax', 'calculate_unused_leave_withholding', 'calculate_workers_compensation_premium',
     'calculate_business_days', 'calculate_division_296_tax', 'calculate_fbt_car', 'calculate_fbt_car_parking',
-    'calculate_fbt_debt_waiver', 'calculate_fbt_expense_payment', 'calculate_fbt_housing', 'calculate_fbt_loan', 'calculate_fbt_meal_entertainment', 'calculate_fbt_property', 'calculate_fbt_residual',
+    'calculate_fbt_debt_waiver', 'calculate_fbt_expense_payment', 'calculate_fbt_housing', 'calculate_fbt_lafha', 'calculate_fbt_loan', 'calculate_fbt_meal_entertainment', 'calculate_fbt_property', 'calculate_fbt_residual',
     'calculate_land_tax', 'calculate_termination_payment', 'calculate_transfer_duty',
     'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_age_pension', 'calculate_jobseeker_payment', 'calculate_help_to_buy', 'calculate_home_guarantee', 'calculate_gst_corrections', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_gst_food_retailer_sam', 'calculate_tourist_refund',
     'calculate_deferred_revenue', 'calculate_impairment_test', 'calculate_tofa_accruals',
@@ -1867,7 +1867,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered.filter((key) => !HOSTED_FORMS.has(key) && key !== 'cgt-parcels'), slugs);
-  assert.equal(registered.length + 2, 138);
+  assert.equal(registered.length + 2, 139);
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
@@ -2238,6 +2238,27 @@ test('FBT residual tool covers all 11 regression cases, form attributes and refu
   await assert.rejects(tool.execute({
     method: 'external-cost-price', valuationAmount: '1000', gstCreditEntitled: true, extra: 1,
   }), /extra is not an input of this tool/);
+});
+
+test('LAFHA tool limits fields to the selected rule and returns Type 2 FBT and standalone RFBA', async () => {
+  const tool = tools['fbt-lafha'];
+  const period = { method: 'maintains-home', allowance: '23640', accommodationComponent: '14000',
+    accommodationExpenses: '14000', foodComponent: '9640', foodExpenses: '9640', adultDays: 280, childDays: 0 };
+  const r = await tool.execute(period);
+  assert.deepEqual([r.fbtYearEnding, r.provision, r.exemptAccommodation, r.statutoryFoodTotal,
+    r.applicableStatutoryFoodTotal, r.exemptFood, r.totalReductions, r.taxableValue, r.grossUpType,
+    r.grossUpRate, r.grossedUpTaxableValue, r.fbt, r.rfbaStatus, r.rfbaStandalone, r.currency, r.source],
+  ['2027-03-31', 's 31', '14000.00', '1680.00', '1680.00', '7960.00', '21960.00', '1680.00', 2,
+    '1.8868', '3169.81', '1489.81', 'at-or-below-threshold', '0.00', 'AUD',
+    'https://duguid.com.au/tools/business-calculators/fbt-lafha/']);
+  const fifo = await tool.execute({ ...period, ended: '2026', method: 'fly-in-fly-out', normalFoodAmount: '1680' });
+  assert.deepEqual([fifo.provision, fifo.fbtYearEnding, fifo.fbt], ['s 31A', '2026-03-31', '0.00']);
+  const full = await tool.execute({ method: 'other', allowance: '2000.01' });
+  assert.deepEqual([full.provision, full.rfbaStandalone], ['s 31B', '3773.00']);
+  await assert.rejects(tool.execute({ ...period, method: 'other' }), /does not apply/);
+  await assert.rejects(tool.execute({ method: 'maintains-home', allowance: '100' }), /is required/);
+  await assert.rejects(tool.execute({ ...period, allowance: '1' }), /cannot exceed/);
+  await assert.rejects(tool.execute({ ...period, adultDays: 0 }), /eligible adult or child days/);
 });
 
 test('FBT housing tool covers all 5 methods, HTML factor parity, RFBA boundary, s 58ZC and refusals', async () => {

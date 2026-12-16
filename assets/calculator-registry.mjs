@@ -38,6 +38,7 @@ const engines = new Map([
   ['fbt-debt-waiver', ['fbt-benefits']],
   ['fbt-expense-payment', ['fbt-benefits']],
   ['fbt-housing', ['fbt-housing']],
+  ['fbt-lafha', ['fbt-lafha']],
   ['fbt-instalment', ['fbt-instalment', 'fbt-return-page']],
   ['fbt-loan', ['fbt-benefits']],
   ['fbt-meal-entertainment', ['fbt-benefits']],
