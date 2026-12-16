@@ -21,6 +21,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+16 December 2026 | Rechecked the answers on family trust resolutions and NSW land tax against ATO and Revenue NSW guidance. Both answers still apply.
 16 December 2026 | Added the living-away-from-home allowance calculator for the FBT years ending 31 March 2026 and 2027. It shows the accommodation and food reductions, taxable value, Type 2 gross-up, FBT and standalone reportable amount for one period.
 15 December 2026 | Updated the AI tools installation guide, subcontract ledger guide, evidence register, agent skills manifest and machine indexes for Australian Accounting Skills v0.13.0 (125 workflows, 271 validation cards, Apache License 2.0, Claude Code plugin pinning Aus Accounting MCP 0.15.0 and calculators 2.1.1, including the failure to lodge penalty and Northern Territory payroll tax corrections).
 7 December 2026 | Added answer-first fictional worked examples showing period, basis, primary source and checked date to 11 tax and duty rate pages, 2026-27 BAS due dates, Payday Super business days and all 10 topics in 100 Australian accounting questions. The business days calculator now flags 24 December and 31 December 2026 alongside 28 September and 3 November 2026 for ‘Any state or territory’ and notes that the ATO’s lodgment and payment tables treat all 4 as holidays.
@@ -291,5 +292,3 @@ Date | Tool | Release
 12 October 2026 | Payday Super timing | payday-super-checker/v0.1.10
 12 October 2026 | Construction WIP schedule | the-wip-tally/v0.1.4
 12 October 2026 | Xero trial balance CSV export | xero-trial-balance-export/v0.1.15
-12 October 2026 | Company tax and franking checks | the-exchequer-tally/v0.1.8
-12 October 2026 | Subcontract ledger skills | v0.3.2
