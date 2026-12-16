@@ -3,12 +3,13 @@
 
 use std::process::ExitCode;
 
-const USAGE: &str = "usage: site-tools <command> [arguments]\n\ncommands: build_agent_skills_manifest, build_calculator_examples, build_effective_life, build_effective_life_pages, build_feed, build_licence_page, build_llms_full, build_ozzit_reference, build_rates_changelog, build_rates_json, build_site, check_agent_files, check_ato_sources, check_design, check_links, check_passages, check_production, check_publication, check_rates_register, check_seo, check_site, extract_xero_badge, favicon_render, merge_driver, minify_site, mutation_check, pin_rates_dataset, release_record, render_about_portrait, search_console, serve_site, stamp_source_freshness, visibility_benchmark\n";
+const USAGE: &str = "usage: site-tools <command> [arguments]\n\ncommands: build_agent_skills_manifest, build_calculator_examples, build_effective_life, build_effective_life_pages, build_feed, build_licence_page, build_llms_full, build_ozzit_reference, build_rates_changelog, build_rates_json, build_site, check_agent_files, check_ato_sources, check_deployment, check_design, check_links, check_passages, check_production, check_publication, check_rates_register, check_seo, check_site, extract_xero_badge, favicon_render, indexnow_batches, merge_driver, minify_site, mutation_check, pin_rates_dataset, release_record, render_about_portrait, search_console, serve_site, stamp_source_freshness, visibility_benchmark\n";
 
 /// Commands that write files whatever their arguments, besides the `build_*` commands.
-const WRITING_COMMANDS: [&str; 5] = [
+const WRITING_COMMANDS: [&str; 6] = [
     "extract_xero_badge",
     "favicon_render",
+    "indexnow_batches",
     "minify_site",
     "pin_rates_dataset",
     "render_about_portrait",
@@ -104,6 +105,8 @@ fn run(command: &str, rest: &[String]) -> Result<u8, String> {
     match command {
         // The publication gate reads GitHub only; it needs no site root.
         "check_publication" => site_tools::check_publication::run(rest),
+        "check_deployment" => site_tools::deployment::check(rest),
+        "indexnow_batches" => site_tools::deployment::batches(rest),
         // Git runs the merge driver on temporary files; it needs no site root either.
         "merge_driver" => site_tools::merge_driver::run(rest),
         // Pure Search Console validation and comparison logic needs no site root.

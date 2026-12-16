@@ -947,8 +947,8 @@ jobs:
           set -euo pipefail
           mkdir "$RUNNER_TEMP/validated-site"
           tar --extract --file "$RUNNER_TEMP/pages-artifact/artifact.tar" --directory "$RUNNER_TEMP/validated-site"
-          python3 -c 'import json,os,pathlib; assert json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"validated-site/.well-known/deployment.json").read_text())["sha"] == os.environ["GITHUB_SHA"]'
           chmod +x "$RUNNER_TEMP/site-tools/site-tools"
+          "$RUNNER_TEMP/site-tools/site-tools" check_deployment "$RUNNER_TEMP/validated-site/.well-known/deployment.json" "$GITHUB_SHA"
           "$RUNNER_TEMP/site-tools/site-tools" check_production --source-root "$RUNNER_TEMP/validated-site" --source-only --check-embed
       - name: Snapshot public sitemaps for IndexNow
         id: indexnow
@@ -983,7 +983,7 @@ jobs:
           curl --fail --silent --show-error --retry 3 --max-time 30 \
             "${site%/}/.well-known/deployment.json?revision=$GITHUB_SHA" \
             -o "$RUNNER_TEMP/deployment.json"
-          python3 -c 'import json,os,pathlib; assert json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"deployment.json").read_text())["sha"] == os.environ["GITHUB_SHA"]'
+          "$RUNNER_TEMP/site-tools/site-tools" check_deployment "$RUNNER_TEMP/deployment.json" "$GITHUB_SHA"
           "$RUNNER_TEMP/site-tools/site-tools" check_production --source-root "$RUNNER_TEMP/validated-site" --check-embed
       - name: Notify IndexNow of changed URLs
         if: steps.indexnow.outcome == 'success'
@@ -992,43 +992,7 @@ jobs:
         run: |
           set -euo pipefail
           trap 'echo "::warning::Could not prepare the IndexNow submission"' ERR
-          python3 - <<'PY'
-          import json, os, pathlib, xml.etree.ElementTree as ET
-
-          temp = pathlib.Path(os.environ["RUNNER_TEMP"])
-          root = temp / "validated-site"
-          key = (root / "d8fee9bfe727ec519b462f3401e7a0ae.txt").read_text(encoding="utf-8").strip()
-          ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-
-          def dates(directory):
-              by_url = {}
-              for rel in ("sitemap.xml", "tools/depreciation-rates/sitemap.xml"):
-                  tree = ET.parse(directory / rel)
-                  nodes = tree.findall("sm:url", ns)
-                  if not nodes:
-                      raise ValueError(f"Empty or invalid sitemap: {rel}")
-                  for node in nodes:
-                      loc = node.findtext("sm:loc", default="", namespaces=ns).strip()
-                      lastmod = node.findtext("sm:lastmod", default="", namespaces=ns).strip()
-                      if loc.startswith("https://duguid.com.au/"):
-                          by_url[loc] = max(lastmod, by_url.get(loc, ""))
-              return by_url
-
-          previous = dates(temp / "previous")
-          current = dates(root)
-          urls = sorted(loc for loc in previous.keys() | current.keys()
-                        if previous.get(loc) != current.get(loc))
-          if not urls:
-              print("IndexNow: 0 URLs submitted")
-          for start in range(0, len(urls), 10000):
-              payload = {
-                  "host": "duguid.com.au",
-                  "key": key,
-                  "keyLocation": f"https://duguid.com.au/{key}.txt",
-                  "urlList": urls[start:start + 10000],
-              }
-              (temp / f"indexnow-{start}.json").write_text(json.dumps(payload), encoding="utf-8")
-          PY
+          "$RUNNER_TEMP/site-tools/site-tools" indexnow_batches "$RUNNER_TEMP"
           shopt -s nullglob
           for batch in "$RUNNER_TEMP"/indexnow-*.json; do
             if status=$(curl --silent --show-error --max-time 30 --output /dev/null --write-out '%{http_code}' \

@@ -782,14 +782,11 @@ pub fn is_year_pinned_csv(name: &str) -> bool {
         return false;
     };
     let b = stem.as_bytes();
-    b.len() > 8 && b[b.len() - 8] == b'-' && year_shaped(&b[b.len() - 7..])
-}
-
-pub(crate) fn year_shaped(b: &[u8]) -> bool {
-    b.len() == 7
-        && b[4] == b'-'
-        && b[..4].iter().all(u8::is_ascii_digit)
-        && b[5..].iter().all(u8::is_ascii_digit)
+    b.len() > 8
+        && b[b.len() - 8] == b'-'
+        && b[b.len() - 7..b.len() - 3].iter().all(u8::is_ascii_digit)
+        && b[b.len() - 3] == b'-'
+        && b[b.len() - 2..].iter().all(u8::is_ascii_digit)
 }
 
 /// The rate CSVs, `rates/<table>/<name>.csv`, sorted, with a failure for each table

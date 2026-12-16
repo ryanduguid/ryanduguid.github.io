@@ -217,6 +217,8 @@ fn cli_reports_missing_and_unknown_subcommands() {
     let repository = repository();
     for (args, code, diagnostic) in [
         (&[][..], 2, "usage:"),
+        (&["check_deployment"][..], 1, "check_deployment file commit"),
+        (&["indexnow_batches"][..], 1, "indexnow_batches dir"),
         (&["unknown_subcommand"][..], 1, "unknown command"),
         (&["build-bad"][..], 1, "unknown command \"build_bad\""),
         (&["check_bad"][..], 1, "unknown command \"check_bad\""),

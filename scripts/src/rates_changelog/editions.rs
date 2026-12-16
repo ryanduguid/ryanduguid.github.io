@@ -3,7 +3,7 @@
 
 //! Annual CSV downloads use the original lines of the rolling table.
 use super::{Result, array, field};
-use crate::rates_register::{is_year_pinned_csv, year_shaped};
+use crate::rates_register::is_year_pinned_csv;
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
@@ -35,13 +35,14 @@ pub(super) fn tables(doc: &Value) -> Result<Vec<Table<'_>>> {
             .ok_or_else(|| format!("{name}: expected rows"))?
             .iter()
             .filter_map(|row| row["income_year"].as_str())
-            .filter(|year| year_shaped(year.as_bytes()))
+            .filter(|year| year.len() == 7 && is_year_pinned_csv(&format!("{name}-{year}.csv")))
             .collect();
         if years.is_empty() {
             continue;
         }
         let csv = field(entry, "csv")?
             .strip_prefix(&format!("https://duguid.com.au/rates/{name}/"))
+            .filter(|file| !is_year_pinned_csv(file))
             .and_then(|s| s.strip_suffix(".csv"))
             .ok_or("invalid rolling CSV URL")?;
         for part in [name, csv] {
