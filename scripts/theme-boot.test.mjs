@@ -97,6 +97,12 @@ test('Menu works as the header parses, before the view module runs', async () =>
   events.focusin({ target: outside });
   assert.equal(expanded, 'false');
   events.click({ target: button });
+  const pressed = { closest: selector => selector === ':active' ? pressed : null };
+  events.focusin({ target: pressed });
+  assert.equal(expanded, 'true');
+  events.click({ target: pressed });
+  assert.equal(expanded, 'false');
+  events.click({ target: button });
   events.click({ target: outside });
   assert.equal(expanded, 'false');
   activeElement.closest = selector => selector === '.site-header';

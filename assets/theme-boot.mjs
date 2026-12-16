@@ -22,7 +22,8 @@
     else close();
   });
   doc.addEventListener('focusin', (event) => {
-    if (!event.target.closest('.site-header')) close();
+    // Closing on pointer focus moves the pressed control before the click lands.
+    if (!event.target.closest('.site-header') && !event.target.closest(':active')) close();
   });
   doc.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || !event.target.closest('.site-header')) return;
