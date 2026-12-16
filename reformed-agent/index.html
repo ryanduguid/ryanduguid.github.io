@@ -9,10 +9,10 @@
   <meta name="theme-color" content="#000000" />
   <meta name="color-scheme" content="dark" />
   <title>Reformed Agent: a Rust port of Hermes Agent</title>
-  <meta name="description" content="Install Reformed Agent v0.24.0 on Linux, macOS or Windows. The Rust CLI runs without Python or Node.js and supports 17 chat platforms and MCP." />
+  <meta name="description" content="Install Reformed Agent v0.25.1 on Linux, macOS or Windows. The Rust CLI runs without Python or Node.js and supports 17 chat platforms and MCP." />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta property="og:title" content="Reformed Agent: a Rust port of Hermes Agent" />
-  <meta property="og:description" content="Install Reformed Agent v0.24.0 on Linux, macOS or Windows. The Rust CLI runs without Python or Node.js and supports 17 chat platforms and MCP." />
+  <meta property="og:description" content="Install Reformed Agent v0.25.1 on Linux, macOS or Windows. The Rust CLI runs without Python or Node.js and supports 17 chat platforms and MCP." />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Ryan Duguid" />
   <meta property="og:locale" content="en_AU" />
@@ -24,7 +24,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Reformed Agent: a Rust port of Hermes Agent" />
-  <meta name="twitter:description" content="Install Reformed Agent v0.24.0 on Linux, macOS or Windows. The Rust CLI runs without Python or Node.js and supports 17 chat platforms and MCP." />
+  <meta name="twitter:description" content="Install Reformed Agent v0.25.1 on Linux, macOS or Windows. The Rust CLI runs without Python or Node.js and supports 17 chat platforms and MCP." />
   <meta name="twitter:image" content="https://duguid.com.au/assets/{{ site.data.social_cards['reformed-agent'].output }}" />
   <meta name="twitter:image:alt" content="{{ site.data.social_cards['reformed-agent'].alt }}" />
   <link rel="canonical" href="https://duguid.com.au/reformed-agent/" />
@@ -58,9 +58,9 @@
         <div class="ra-hero__intro">
           <h1>Reformed Agent: a Rust port of Hermes Agent</h1>
           <p class="lead-note">Reformed Agent is an open source autonomous AI agent runtime in Rust that installs as one binary without Python or Node.js. Reformed Agent forks Hermes Agent Ultra, targets functional parity with NousResearch Hermes Agent and runs in the terminal or across 17 chat platforms.</p>
-          <p class="page-meta">Published <time datetime="2026-12-07">7 December 2026</time>. Release and installation instructions checked <time datetime="2026-12-15">15 December 2026</time>. Current release <a href="https://github.com/yungSNAT/reformed-agent/releases/tag/v0.24.0">v0.24.0</a>. The benchmarks below cover v0.22.0.</p>
+          <p class="page-meta">Published <time datetime="2026-12-07">7 December 2026</time>. Release and installation instructions checked <time datetime="2026-12-17">17 December 2026</time>. Current release <a href="https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.1">v0.25.1</a>. The benchmarks below cover v0.22.0.</p>
           <div class="article-actions">
-            <a class="button" href="#install">Install v0.24.0</a>
+            <a class="button" href="#install">Install v0.25.1</a>
             <a href="https://github.com/yungSNAT/reformed-agent">Inspect source on GitHub</a>
           </div>
           <div class="ra-install" role="radiogroup" aria-label="Install commands by platform">
@@ -68,29 +68,29 @@
             <label class="adopt-tab" for="ra-tab-unix">Linux / macOS</label>
             <div class="adopt-panel">
               <pre class="copyable" tabindex="0" role="region" aria-label="Linux and macOS install command"><code>curl -fsSL \
-  https://github.com/yungSNAT/reformed-agent/releases/download/v0.24.0/install.sh \
+  https://github.com/yungSNAT/reformed-agent/releases/download/v0.25.1/install.sh \
   -o install.sh &amp;&amp;
-bash install.sh v0.24.0</code></pre>
+bash install.sh v0.25.1</code></pre>
             </div>
             <input class="adopt-input visually-hidden" type="radio" name="ra-install-tab" id="ra-tab-win" />
             <label class="adopt-tab" for="ra-tab-win">Windows</label>
             <div class="adopt-panel">
               <pre class="copyable" tabindex="0" role="region" aria-label="Windows PowerShell install command"><code>&amp; {
-  Invoke-WebRequest https://github.com/yungSNAT/reformed-agent/releases/download/v0.24.0/install.ps1 -OutFile install.ps1 -ErrorAction Stop
-  .\install.ps1 -Version v0.24.0
+  Invoke-WebRequest https://github.com/yungSNAT/reformed-agent/releases/download/v0.25.1/install.ps1 -OutFile install.ps1 -ErrorAction Stop
+  .\install.ps1 -Version v0.25.1
 }</code></pre>
             </div>
             <input class="adopt-input visually-hidden" type="radio" name="ra-install-tab" id="ra-tab-brew" />
             <label class="adopt-tab" for="ra-tab-brew">Homebrew</label>
             <div class="adopt-panel">
               <pre class="copyable" tabindex="0" role="region" aria-label="Homebrew install command"><code>(test -d "$(brew --repository local/reformed)/Formula" || brew tap-new --no-git local/reformed) &amp;&amp;
-curl -fsSL https://github.com/yungSNAT/reformed-agent/releases/download/v0.24.0/reformed-agent.rb -o "$(brew --repository local/reformed)/Formula/reformed-agent.rb" &amp;&amp;
+curl -fsSL https://github.com/yungSNAT/reformed-agent/releases/download/v0.25.1/reformed-agent.rb -o "$(brew --repository local/reformed)/Formula/reformed-agent.rb" &amp;&amp;
 brew install local/reformed/reformed-agent</code></pre>
             </div>
             <input class="adopt-input visually-hidden" type="radio" name="ra-install-tab" id="ra-tab-cargo" />
             <label class="adopt-tab" for="ra-tab-cargo">Cargo</label>
             <div class="adopt-panel">
-              <pre class="copyable" tabindex="0" role="region" aria-label="Cargo source install command"><code>cargo install --git https://github.com/yungSNAT/reformed-agent --tag v0.24.0 hermes-cli --locked --bin reformed</code></pre>
+              <pre class="copyable" tabindex="0" role="region" aria-label="Cargo source install command"><code>cargo install --git https://github.com/yungSNAT/reformed-agent --tag v0.25.1 hermes-cli --locked --bin reformed</code></pre>
             </div>
             <p class="ra-install__note">Both installers check <code>SHA256SUMS</code>, verify <code>cosign</code> signatures when on <code>PATH</code> and leave any existing <code>hermes</code> binary untouched.</p>
           </div>
@@ -597,7 +597,7 @@ let reply = agent.ask("What time is it?").await?;</code></pre>
             <div class="boundary">
               <p><strong>Platform support and limits</strong></p>
               <ul>
-                <li><strong>Desktop downloads.</strong> The <a href="https://github.com/yungSNAT/reformed-agent/releases/tag/v0.24.0">v0.24.0 release</a> includes an AppImage for Linux x86-64, a DMG for Apple silicon and an MSI for Windows x86-64. The commands above install the CLI.</li>
+                <li><strong>Desktop downloads.</strong> The <a href="https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.1">v0.25.1 release</a> includes an AppImage for Linux x86-64, a DMG for Apple silicon and an MSI for Windows x86-64. The commands above install the CLI.</li>
                 <li><strong>Windows coverage:</strong> hosted CI cross-builds for Windows; local Windows test runs cover <code>hermes-config</code>, <code>hermes-cron</code>, <code>hermes-environments</code> and <code>hermes-tools</code>. Local shell commands and cron scripts on Windows need a POSIX <code>sh</code> on <code>PATH</code>.</li>
                 <li><strong>External helper tools:</strong> Reformed Agent needs no Python or Node.js runtime itself, but tools that invoke another program (such as FFmpeg for video or <code>npx</code> for some MCP servers) still require that program.</li>
                 <li><strong>No RL batch training runners:</strong> the <code>rl_*</code> training tools and batch trajectory runners were removed because they reported simulated runs without calling a model.</li>
@@ -607,31 +607,31 @@ let reply = agent.ask("What time is it?").await?;</code></pre>
 
           <section id="install">
             <h2>Verify downloads and try without an API key</h2>
-            <p>The <a href="https://github.com/yungSNAT/reformed-agent/releases/tag/v0.24.0">v0.24.0 downloads</a> include <code>SHA256SUMS</code> and signature bundles. Use <code>reformed --version</code> to check the installed version without an API key.</p>
+            <p>The <a href="https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.1">v0.25.1 downloads</a> include <code>SHA256SUMS</code> and signature bundles. Use <code>reformed --version</code> to check the installed version without an API key.</p>
             <p>Confirm a downloaded archive's GitHub Actions build provenance before extracting:</p>
             <pre class="copyable" tabindex="0" role="region" aria-label="Verify GitHub build provenance attestation"><code>gh attestation verify reformed-agent-linux-x86_64.tar.gz --repo yungSNAT/reformed-agent</code></pre>
             <p>Set <code>HERMES_REQUIRE_SIGNATURE=true</code> before running the installer to refuse any download whose <code>cosign</code> signature cannot be verified.</p>
 
             <h3>Linux and macOS key-free check</h3>
-            <p>The Unix installer checks the v0.24.0 archive against <code>SHA256SUMS</code> and installs <code>reformed</code>. Use <code>--skip-setup</code> to defer account setup.</p>
-            <pre class="copyable" tabindex="0" role="region" aria-label="Linux and macOS pinned v0.24.0 smoke check"><code>curl -fsSL https://github.com/yungSNAT/reformed-agent/releases/download/v0.24.0/install.sh -o install.sh &amp;&amp;
-bash install.sh v0.24.0 --skip-setup &amp;&amp;
+            <p>The Unix installer checks the v0.25.1 archive against <code>SHA256SUMS</code> and installs <code>reformed</code>. Use <code>--skip-setup</code> to defer account setup.</p>
+            <pre class="copyable" tabindex="0" role="region" aria-label="Linux and macOS pinned v0.25.1 smoke check"><code>curl -fsSL https://github.com/yungSNAT/reformed-agent/releases/download/v0.25.1/install.sh -o install.sh &amp;&amp;
+bash install.sh v0.25.1 --skip-setup &amp;&amp;
 reformed --version</code></pre>
 
             <h3>Windows key-free check</h3>
             <p>Install the Windows CLI into a separate folder and check the version without changing your search path.</p>
-            <pre class="copyable" tabindex="0" role="region" aria-label="Windows PowerShell pinned v0.24.0 smoke check"><code>&amp; {
-  $base = 'https://github.com/yungSNAT/reformed-agent/releases/download/v0.24.0'
+            <pre class="copyable" tabindex="0" role="region" aria-label="Windows PowerShell pinned v0.25.1 smoke check"><code>&amp; {
+  $base = 'https://github.com/yungSNAT/reformed-agent/releases/download/v0.25.1'
   Invoke-WebRequest "$base/install.ps1" -OutFile install.ps1 -ErrorAction Stop
-  .\install.ps1 -Version v0.24.0 -InstallDir .\reformed-agent-v0.24.0 -NoModifyPath -SkipSetup
-  if ($?) { .\reformed-agent-v0.24.0\reformed.exe --version }
+  .\install.ps1 -Version v0.25.1 -InstallDir .\reformed-agent-v0.25.1 -NoModifyPath -SkipSetup
+  if ($?) { .\reformed-agent-v0.25.1\reformed.exe --version }
 }</code></pre>
             <p>The same release includes <code>.deb</code> and <code>.rpm</code> packages for x86-64 and ARM64 Linux.</p>
           </section>
 
           <section id="faq" class="faq">
             <h2>Common questions</h2>
-            <p>These answers cover the v0.24.0 commands and the project’s upstream history.</p>
+            <p>These answers cover the v0.25.1 commands and the project’s upstream history.</p>
             <details class="question">
               <summary><h3>Does Reformed Agent require Python or Node.js?</h3></summary>
               <p>No. Reformed Agent installs as a standalone Rust executable with no Python or Node.js runtime. Tools that invoke an external program, such as FFmpeg for video or npx for some MCP servers, still require that external program on PATH.</p>
@@ -641,8 +641,8 @@ reformed --version</code></pre>
               <p>Reformed Agent forks Hermes Agent Ultra at v0.22.0 (commit c002f8c4) and targets functional parity with NousResearch Hermes Agent (pinned at commit a6d60eda). Upstream history and divergences are tracked in UPSTREAM_ATTRIBUTION.md and the parity dashboard.</p>
             </details>
             <details class="question">
-              <summary><h3>Which command starts Reformed Agent v0.24.0?</h3></summary>
-              <p>Run reformed on Linux or macOS, or reformed.exe on Windows. New profiles default to ~/.reformed-agent. Check the <a href="https://github.com/yungSNAT/reformed-agent/blob/v0.24.0/README.md#upgrading-an-existing-install">upgrade notes</a> before switching an existing profile.</p>
+              <summary><h3>Which command starts Reformed Agent v0.25.1?</h3></summary>
+              <p>Run reformed on Linux or macOS, or reformed.exe on Windows. New profiles default to ~/.reformed-agent. Check the <a href="https://github.com/yungSNAT/reformed-agent/blob/v0.25.1/README.md#upgrading-an-existing-install">upgrade notes</a> before switching an existing profile.</p>
             </details>
             <details class="question">
               <summary><h3>Can I migrate an existing Hermes Agent, Claude Code, Codex or OpenClaw setup?</h3></summary>
@@ -679,7 +679,7 @@ reformed --version</code></pre>
                   </tr>
                   <tr>
                     <th scope="row">Licence scope</th>
-                    <td><a href="https://github.com/yungSNAT/reformed-agent/blob/v0.24.0/LICENSE">MIT License (fork contributions only)</a>. Upstream-authored material retains its upstream terms in <a href="https://github.com/yungSNAT/reformed-agent/blob/v0.24.0/NOTICE">NOTICE</a> and <a href="https://github.com/yungSNAT/reformed-agent/blob/v0.24.0/UPSTREAM_ATTRIBUTION.md">UPSTREAM_ATTRIBUTION.md</a>.</td>
+                    <td><a href="https://github.com/yungSNAT/reformed-agent/blob/v0.25.1/LICENSE">MIT License (fork contributions only)</a>. Upstream-authored material retains its upstream terms in <a href="https://github.com/yungSNAT/reformed-agent/blob/v0.25.1/NOTICE">NOTICE</a> and <a href="https://github.com/yungSNAT/reformed-agent/blob/v0.25.1/UPSTREAM_ATTRIBUTION.md">UPSTREAM_ATTRIBUTION.md</a>.</td>
                   </tr>
                   <tr>
                     <th scope="row">Documentation</th>
@@ -705,10 +705,10 @@ reformed --version</code></pre>
         "url": "https://duguid.com.au/reformed-agent/",
         "headline": "Reformed Agent: a Rust port of Hermes Agent",
         "name": "Reformed Agent: a Rust port of Hermes Agent",
-        "description": "Install Reformed Agent v0.24.0 on Linux, macOS or Windows. The Rust CLI runs without Python or Node.js and supports 17 chat platforms and MCP.",
+        "description": "Install Reformed Agent v0.25.1 on Linux, macOS or Windows. The Rust CLI runs without Python or Node.js and supports 17 chat platforms and MCP.",
         "inLanguage": "en-AU",
         "datePublished": "2026-12-07",
-        "dateModified": "2026-12-15",
+        "dateModified": "2026-12-17",
         "license": "https://duguid.com.au/privacy/#licences",
         "isPartOf": { "@id": "https://duguid.com.au/#website" },
         "author": {
@@ -729,13 +729,13 @@ reformed --version</code></pre>
         "name": "Reformed Agent",
         "url": "https://duguid.com.au/reformed-agent/",
         "description": "A Rust port of Hermes Agent and fork of Hermes Agent Ultra that installs as a single binary without Python or Node.js. The linked MIT License covers fork contributions only; upstream-authored work retains its own terms.",
-        "softwareVersion": "0.24.0",
-        "dateModified": "2026-12-15",
+        "softwareVersion": "0.25.1",
+        "dateModified": "2026-12-17",
         "codeRepository": "https://github.com/yungSNAT/reformed-agent",
-        "downloadUrl": "https://github.com/yungSNAT/reformed-agent/releases/tag/v0.24.0",
-        "releaseNotes": "https://github.com/yungSNAT/reformed-agent/releases/tag/v0.24.0",
+        "downloadUrl": "https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.1",
+        "releaseNotes": "https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.1",
         "softwareRequirements": "No Python or Node.js runtime required; optional external tools (such as FFmpeg, npx or POSIX sh on Windows) are needed only by tools that invoke them.",
-        "license": "https://github.com/yungSNAT/reformed-agent/blob/v0.24.0/LICENSE",
+        "license": "https://github.com/yungSNAT/reformed-agent/blob/v0.25.1/LICENSE",
         "programmingLanguage": "Rust",
         "operatingSystem": "Linux, macOS, Windows",
         "applicationCategory": "DeveloperApplication",
@@ -787,7 +787,7 @@ reformed --version</code></pre>
           },
           {
             "@type": "Question",
-            "name": "Which command starts Reformed Agent v0.24.0?",
+            "name": "Which command starts Reformed Agent v0.25.1?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Run reformed on Linux or macOS, or reformed.exe on Windows. New profiles default to ~/.reformed-agent. Check the upgrade notes before switching an existing profile."

@@ -41,7 +41,8 @@
       "0.13.0": "GNU Affero General Public License v3.0 or later",
       "0.14.0": "GNU Affero General Public License v3.0 or later",
       "0.14.2": "GNU Affero General Public License v3.0 or later",
-      "0.15.0": "GNU Affero General Public License v3.0 or later"
+      "0.15.0": "GNU Affero General Public License v3.0 or later",
+      "0.15.1": "GNU Affero General Public License v3.0 or later"
     }
   },
   "coal-lsl-levy": {
@@ -65,7 +66,8 @@
       "516b76a95e1e078a3c3429ebde3f1b9527989daa": "Apache License 2.0",
       "46543b9f4fc764d35a5d0316ad56e3963bc24ead": "Apache License 2.0",
       "d448f6eaabb9a10cead58fe5065c32d84e3f27f0": "Apache License 2.0",
-      "71a04246b5bfff41fd9b5be799e8309cd69d4535": "Apache License 2.0"
+      "71a04246b5bfff41fd9b5be799e8309cd69d4535": "Apache License 2.0",
+      "7dde1f41cf6e86144420a6de47bfe1a6fbdd04e9": "Apache License 2.0"
     }
   },
   "company-tax-franking": {
