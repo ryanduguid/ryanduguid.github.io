@@ -1,7 +1,7 @@
 {
   "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
   "format": "duguid.com.au/agent-skills-index/1",
-  "generated": "2026-12-15",
+  "generated": "2026-12-18",
   "publisher": {
     "name": "Ryan Duguid",
     "url": "https://duguid.com.au/"
@@ -9,890 +9,904 @@
   "skill_format": "https://agentskills.io/specification",
   "source": {
     "repository": "https://github.com/ryanduguid/australian-accounting-skills",
-    "release": "v0.13.0",
-    "commit": "7c16676a2454c23f1df69d2b6a462718af63aa05",
+    "release": "v0.14.0",
+    "commit": "ec9a465ff32ff80e68c5adc303184011dbcbd8f7",
     "license": "Apache-2.0",
     "install": [
       "git clone https://github.com/ryanduguid/australian-accounting-skills.git accounting-skills-release",
-      "git -C accounting-skills-release checkout --detach 7c16676a2454c23f1df69d2b6a462718af63aa05",
+      "git -C accounting-skills-release checkout --detach ec9a465ff32ff80e68c5adc303184011dbcbd8f7",
       "npx --yes skills@1.5.22 add ./accounting-skills-release --agent codex claude-code --skill '*' --yes --copy"
     ]
   },
-  "note": "Preparation-only accounting workflows for review by an authorised human. Not tax advice and not lodgement. Each url serves the released bytes; check the digest before use. Read on 15 December 2026, v0.13.0 was the latest release under Apache-2.0, the licence declared here, so it is pinned. That is a dated observation: the site check holds it to the declared licence, not to later releases.",
+  "note": "Preparation-only accounting workflows for review by an authorised human. Not tax advice and not lodgement. Each url serves the released bytes; check the digest before use. Read on 18 December 2026, v0.14.0 was the latest release under Apache-2.0, the licence declared here, so it is pinned. That is a dated observation: the site check holds it to the declared licence, not to later releases.",
   "skills": [
     {
       "name": "au-aasb-standards-reference",
       "type": "skill-md",
       "description": "Use when an accounting question needs its AASB Standard: which one governs, the version for the period, its IFRS counterpart, the tier and where to read it.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-aasb-standards-reference/SKILL.md",
-      "digest": "sha256:5bea6ba2f0c0c2ac74623c688133fae08dd12513f347c77ebd78a3104c2772cf"
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-aasb-standards-reference/SKILL.md",
+      "digest": "sha256:08cc6e8455c25aa223cc5dfa6ac06a56dc77a4bf74305cb3d26a49f52cec319e"
     },
     {
       "name": "au-ai-governance-tpb-privacy",
       "type": "skill-md",
       "description": "Review AI governance, TPB(GS) 55/2026 confidentiality, Privacy Act 1988 APP 1.7-1.9 and TFN controls for Australian accounting practices.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-ai-governance-tpb-privacy/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-ai-governance-tpb-privacy/SKILL.md",
       "digest": "sha256:977390c9449216cfa0c651a7a6f706443900a771451abd68604cea28b1645c21"
     },
     {
       "name": "au-aml-ctf-cdd-reliance",
       "type": "skill-md",
       "description": "Use when preparing an Australian practice's initial AML/CTF customer due diligence file for a client, or testing reliance on another entity's KYC checks.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-aml-ctf-cdd-reliance/SKILL.md",
-      "digest": "sha256:023fa3506a881329017c06658f3538604d0be2f235c6646e174f3056a08058b5"
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-aml-ctf-cdd-reliance/SKILL.md",
+      "digest": "sha256:04b56fa9c655ed67fc0b0526f88d8939d0fc29d26c698413a1e20369585514c3"
     },
     {
       "name": "au-aml-ctf-client-coverage",
       "type": "skill-md",
       "description": "Use when reconciling an Australian practice's client list with its AML/CTF customer due diligence records to find missing, incomplete or overdue checks.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-aml-ctf-client-coverage/SKILL.md",
-      "digest": "sha256:a81d929cb89d3da16878cb03e42d675a371a83b66c912ff5005b9c9bee9af924"
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-aml-ctf-client-coverage/SKILL.md",
+      "digest": "sha256:d64a8799d47c9d316d22bbef3289821844f459d39a781a940c91f973469ba177"
     },
     {
       "name": "au-aml-ctf-designated-services",
       "type": "skill-md",
       "description": "Use when an Australian practice tests each service it offers against the AML/CTF Act's table 6 designated services and lists the obligations that follow.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-aml-ctf-designated-services/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-aml-ctf-designated-services/SKILL.md",
       "digest": "sha256:3a69aa55f1510f53ea05b5a29387a41114340938b8cdef15337f23eab1fd078f"
     },
     {
       "name": "au-aml-ctf-risk-assessment",
       "type": "skill-md",
       "description": "Use when an Australian practice prepares or reviews its own AML/CTF risk assessment: a risk register, reasoned ratings, mapped controls and review triggers.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-aml-ctf-risk-assessment/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-aml-ctf-risk-assessment/SKILL.md",
       "digest": "sha256:6c68610d18eace4201f942fede9b9fcc557d150466376cf37de5f7344ee7f424"
     },
     {
       "name": "au-asic-company-changes",
       "type": "skill-md",
       "description": "Use when preparing a proprietary company's ASIC change notices, officeholder or share resolutions, or annual review and solvency checks for directors to sign.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-asic-company-changes/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-asic-company-changes/SKILL.md",
       "digest": "sha256:b3b3b88afc4a6323b11acbc321e4b02360f701f8e46ce4d4fc3d310b95d9431c"
     },
     {
       "name": "au-ato-account-reconciliation",
       "type": "skill-md",
       "description": "Use when reconciling ATO integrated client and income tax accounts to the ledger, with amendments processed after balance date.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-ato-account-reconciliation/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-ato-account-reconciliation/SKILL.md",
       "digest": "sha256:1a3aa4a4a31299dffa8dfb80f897fb9417d7c650164640dc006f43180952ef24"
     },
     {
       "name": "au-ato-correspondence-triage",
       "type": "skill-md",
       "description": "Use when sorting ATO notices, assessments, information notices and DPNs: notice type, client match, statutory triage, dates and owner, with no reply sent.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-ato-correspondence-triage/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-ato-correspondence-triage/SKILL.md",
       "digest": "sha256:96540328bc09c6818a55c6f80b655c31a64e583118138d2ebecb050a62a8f97e"
     },
     {
       "name": "au-ato-objection",
       "type": "skill-md",
       "description": "Use when preparing an objection to an ATO assessment or decision under Part IVC, or a late objection request, for a registered tax agent to review and lodge.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-ato-objection/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-ato-objection/SKILL.md",
       "digest": "sha256:431f5560ff6c8cf8c2bd3c9636901971e7e7f207beb49ef86d5fb71abff657ae"
     },
     {
       "name": "au-ato-penalties-interest",
       "type": "skill-md",
       "description": "Use when checking ATO general interest charge, shortfall interest or late lodgement penalties, or preparing a draft remission request or safe harbour evidence.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-ato-penalties-interest/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-ato-penalties-interest/SKILL.md",
       "digest": "sha256:16bac84a10d866ceb276068c459378684ae96364745be3fbec301dfd2696d0e7"
     },
     {
       "name": "au-award-underpayment-review",
       "type": "skill-md",
       "description": "Use when checking an employer's pay records against a modern award or enterprise agreement for underpayment and preparing a back pay schedule for review.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-award-underpayment-review/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-award-underpayment-review/SKILL.md",
       "digest": "sha256:86c1811d05fbf6bde0d1888ad46a0d66f33c7302638cab76246c8babafd7d038"
     },
     {
       "name": "au-bookkeeping",
       "type": "skill-md",
       "description": "Use when preparing Australian transaction coding and reconciliations before month-end close or BAS work.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-bookkeeping/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-bookkeeping/SKILL.md",
       "digest": "sha256:f6b5c6c0e4fe9692fd9f2186412ff97fb4bb04a6ef0ea3b6f3518436ec2d2d33"
     },
     {
       "name": "au-business-acquisition-review",
       "type": "skill-md",
       "description": "Use when preparing buy-side financial and tax due diligence evidence for an Australian business or share acquisition, with a risk register for the buyer.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-business-acquisition-review/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-business-acquisition-review/SKILL.md",
       "digest": "sha256:fbd0cbd39b5928887a9bcc764ab0c4fb82473dae0d3869f9b05faec4941c848a"
     },
     {
       "name": "au-business-formation",
       "type": "skill-md",
       "description": "Use when assembling registration and commencement evidence for an Australian business after a human selects the structure.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-business-formation/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-business-formation/SKILL.md",
       "digest": "sha256:c74ca935fb450fa8783e3bc91d7fc5661fc31dbde002f5817ca3ebfe2364fa72"
     },
     {
       "name": "au-capital-gains",
       "type": "skill-md",
       "description": "Use when preparing an Australian CGT event register, cost-base evidence or capital-loss reconciliation.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-capital-gains/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-capital-gains/SKILL.md",
       "digest": "sha256:b2a031b25be55cc39421bea5419a2de2d204b63dea08738902a7a98bb1721f15"
     },
     {
       "name": "au-car-expenses",
       "type": "skill-md",
       "description": "Use when preparing an employee's work-related car expense claim by cents per kilometre or logbook, including the 2026-27 standard deduction comparison.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-car-expenses/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-car-expenses/SKILL.md",
       "digest": "sha256:2187df2d1091f8ddd8e4cfbbf3bb127358d9777fe3824ccdde299de498b61325"
     },
     {
       "name": "au-clearing-account-tieout",
       "type": "skill-md",
       "description": "Reconcile GST, PAYGW, super, wages and ATO ICA clearing accounts in integer cents using close-control clearing-tieout for review.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-clearing-account-tieout/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-clearing-account-tieout/SKILL.md",
       "digest": "sha256:de1ac98d57082b4e70c097a0b1ce3654c4bc90b6ff115d444bcdc08ba1ae746a"
     },
     {
       "name": "au-client-acceptance",
       "type": "skill-md",
       "description": "Use when preparing an Australian practice's acceptance or continuance review and engagement terms for a new client, new service or changed engagement.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-client-acceptance/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-client-acceptance/SKILL.md",
       "digest": "sha256:644e9e0260739b6cd2e3acc5ad699692597dfd165e65eca84f02dba7ffdeb304"
     },
     {
       "name": "au-client-departure",
       "type": "skill-md",
       "description": "Use when a client leaves the practice: records by owner, the reply to the new accountant, cloud ledger handover and ATO client list steps.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-client-departure/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-client-departure/SKILL.md",
       "digest": "sha256:266ad0c3ec2981191f86cce77cdb5379634bdf99bda1ac4af5dd087042a61667"
     },
     {
       "name": "au-client-email-triage",
       "type": "skill-md",
       "description": "Use when sorting a client email or thread into an issue register: each question, request, deadline and attachment quoted and routed, with no reply sent.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-client-email-triage/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-client-email-triage/SKILL.md",
       "digest": "sha256:88983e3e6a63055e2fa32d16e5a11ec331686866a9cb4630ef39706b78ab4807"
     },
     {
       "name": "au-client-letter",
       "type": "skill-md",
       "description": "Use when turning approved tax or accounting advice into a draft client advice letter on the firm's template, each sentence traced and nothing added.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-client-letter/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-client-letter/SKILL.md",
       "digest": "sha256:a01c0a5053108631db647b93e1ff4fa6e58a51fd1dea0d4c891355be0c185edf"
     },
     {
       "name": "au-client-meeting-note",
       "type": "skill-md",
       "description": "Use when turning an Australian client meeting transcript or notes into a draft file note for review, each line traced to the source and consent gaps flagged.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-client-meeting-note/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-client-meeting-note/SKILL.md",
       "digest": "sha256:8c12f0a02de1c0fd89e459d4a2fa162a4b526095e32b40cf120317439c8fca47"
     },
     {
       "name": "au-client-rules-profile",
       "type": "skill-md",
       "description": "Use when building or updating a two-tier Firm Policy and Client Override operating profile with explicit human-authored and agent-learned provenance.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-client-rules-profile/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-client-rules-profile/SKILL.md",
       "digest": "sha256:9e11c28c4ec82799bdb46db6d36361ec94a3e1f1a29bada0358eaeab4e1fa1b7"
     },
     {
       "name": "au-company-tax",
       "type": "skill-md",
       "description": "Use when preparing an Australian company tax reconciliation, rate evidence or franking pack, or QA-reviewing a completed company return before sign-off.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-company-tax/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-company-tax/SKILL.md",
       "digest": "sha256:fee726415a60023eac3cc0b15741f055801a1e19689e2078e36f3921caa24637"
     },
     {
       "name": "au-cpi-rent-review",
       "type": "skill-md",
       "description": "Use when running a CPI rent review on a commercial or retail lease: ABS CPI figures, cap, collar or ratchet, and a draft rent increase notice for the landlord.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-cpi-rent-review/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-cpi-rent-review/SKILL.md",
       "digest": "sha256:7abff8a31911177be485f4a3fe571755bae1377b84a9789831b36f66d516d42c"
     },
     {
       "name": "au-crypto-tax",
       "type": "skill-md",
       "description": "Use when preparing Australian tax records from crypto exchange and wallet exports, including disposals, rewards and transfers.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-crypto-tax/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-crypto-tax/SKILL.md",
       "digest": "sha256:4c5b9e6ac02aa3ea6d1b87134df58ab3bb568d824a30a5c6371144025a2e4ecc"
     },
     {
       "name": "au-deceased-estates",
       "type": "skill-md",
       "description": "Use when separating an Australian deceased person's final tax affairs from the estate's income and beneficiary records.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-deceased-estates/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-deceased-estates/SKILL.md",
       "digest": "sha256:6db64ca8154fac7375d2c87fc4c2e1e597df20fa71843cbdb0d7cfab96ef1d23"
     },
     {
       "name": "au-depreciation-schedule",
       "type": "skill-md",
       "description": "Use when preparing a fixed asset register and tax or accounting depreciation schedule: Division 40, pools, instant asset write-off, disposals and capital works.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-depreciation-schedule/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-depreciation-schedule/SKILL.md",
       "digest": "sha256:d1a71c072aa76dd7bc4d315e5db2a8906227f47428dd26fafadeb815efaec8c8"
     },
     {
       "name": "au-director-penalty-review",
       "type": "skill-md",
       "description": "Use when preparing evidence on a director's exposure to ATO director penalties for unpaid PAYG withholding, GST or SGC, including DPN timing and defences.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-director-penalty-review/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-director-penalty-review/SKILL.md",
       "digest": "sha256:8c36152abf32c3522f468474832585d9a9f8736221e8553b6b6ec75bd7037e92"
     },
     {
       "name": "au-division-293",
       "type": "skill-md",
       "description": "Use when preparing or checking a Division 293 tax estimate or notice for an individual whose income and concessional contributions may exceed the threshold.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-division-293/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-division-293/SKILL.md",
       "digest": "sha256:3494e139641932ef9d30251f9eb5dcee62e7a1f51ecdce6a71e7995bfafb90c5"
     },
     {
       "name": "au-division-296",
       "type": "skill-md",
       "description": "Use when preparing or checking a Division 296 tax estimate for an individual whose total super balance may exceed the large or very large balance threshold.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-division-296/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-division-296/SKILL.md",
       "digest": "sha256:b2bd608f9d7a9634d02d0d7cd604de0f90b018992a752a4592f24f96d74cddbb"
     },
     {
       "name": "au-dssp",
       "type": "skill-md",
       "description": "Use when reviewing Dividend Substitution Share Plan (DSSP), dividend reinvestment (DRP) or bonus-share transactions and preparing share-parcel tax records.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-dssp/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-dssp/SKILL.md",
       "digest": "sha256:25f0b8a8f2dc8054a7108d686ff6c04a43bc3814a639ea57c4c7178dcd6d5479"
     },
     {
       "name": "au-employee-share-schemes",
       "type": "skill-md",
       "description": "Use when preparing Australian employee share scheme (ESS), RSU, option or employee-share discount and subsequent-disposal workpapers.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-employee-share-schemes/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-employee-share-schemes/SKILL.md",
       "digest": "sha256:7dba8dcc93034e2cd77635c801f60b707c725b50b285c05ba0d2831882966554"
     },
     {
       "name": "au-etp-redundancy",
       "type": "skill-md",
       "description": "Use when checking the tax and PAYG withholding of a termination payment, including the genuine redundancy limit, the ETP cap and the whole-of-income cap.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-etp-redundancy/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-etp-redundancy/SKILL.md",
       "digest": "sha256:6de0ce92ec31333aa2079c77a49d618e3d0c305c1ed4ab668dfeecb0730f944d"
     },
     {
       "name": "au-family-group-engagement",
       "type": "skill-md",
       "description": "Prepare multi-entity Australian family-group engagement terms, authority checks and AML/CTF routing without treating the group as one legal client.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-family-group-engagement/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-family-group-engagement/SKILL.md",
       "digest": "sha256:0db9a90eb7a6872d10611b7c985d154ffa0dcbfb93079609801678d5b320daa5"
     },
     {
       "name": "au-family-trust-election",
       "type": "skill-md",
       "description": "Use when preparing a trustee's evidence on a family trust or interposed entity election: test individual, family group, start year, losses, franking and FTDT.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-family-trust-election/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-family-trust-election/SKILL.md",
       "digest": "sha256:6d5dd9b76515eb8de3b80cdaec8cb6ad0b6e5f80b8c098b7402b84310feabaf7"
     },
     {
       "name": "au-final-pay-lsl-review",
       "type": "skill-md",
       "description": "Use when reviewing an Australian employee final pay, genuine redundancy tax-free cap, ETP and state Long Service Leave using deterministic calculators.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-final-pay-lsl-review/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-final-pay-lsl-review/SKILL.md",
       "digest": "sha256:fa68e9169bd96f7e0a35a3bee3bcae6c56da5542ffccc3fdc4cb1b52433cfbbb"
     },
     {
       "name": "au-financial-statements",
       "type": "skill-md",
       "description": "Use when preparing Australian draft financial statements and a framework-specific disclosure checklist from a final trial balance.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-financial-statements/SKILL.md",
-      "digest": "sha256:a638bc0039f78436c24fb74602cb6e91bbb26c53b255812dd2f44bcf5d7b5d1f"
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-financial-statements/SKILL.md",
+      "digest": "sha256:f611358fc4de6bf95db551a6249c8bbce41a76626c7ae723bf9ced158208f14f"
     },
     {
       "name": "au-foreign-income",
       "type": "skill-md",
       "description": "Use when preparing Australian foreign-income schedules or evidence for a foreign income tax offset.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-foreign-income/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-foreign-income/SKILL.md",
       "digest": "sha256:03944840b39efc757a2cfa692ff7d13515d444c41124e60afd16cd47b9ac504c"
     },
     {
       "name": "au-foreign-pensions",
       "type": "skill-md",
       "description": "Use when preparing Australian foreign-pension or annuity income, undeducted purchase price (UPP), treaty and arrears workpapers.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-foreign-pensions/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-foreign-pensions/SKILL.md",
       "digest": "sha256:c4d05767f76522f23c6c42a9f9ce8b9f7e3ad74d231c4bb2b189277f610bb979"
     },
     {
       "name": "au-forex-review",
       "type": "skill-md",
       "description": "Use when reconciling foreign-currency balances and identifying Australian tax realisation events separately from accounting translation.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-forex-review/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-forex-review/SKILL.md",
       "digest": "sha256:e7863c71f4d7b7f050adc03ef3c07a31ba34898369aaa26dfac4bf228c242669"
     },
     {
       "name": "au-franking-account",
       "type": "skill-md",
       "description": "Use when rebuilding or reconciling a company's franking account or preparing a dividend resolution and statements: benchmark rule and franking deficit tax.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-franking-account/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-franking-account/SKILL.md",
       "digest": "sha256:3a7d83f9c6e041a5e537f5aa9d310a41fd81b88ab507d8b8f2d9789327840b34"
     },
     {
       "name": "au-gst-property",
       "type": "skill-md",
       "description": "Use when preparing GST evidence for a property purchase, development or sale: going concerns, the margin scheme, GST-free farm land and settlement withholding.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-gst-property/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-gst-property/SKILL.md",
       "digest": "sha256:5bcb24e663cfd7e5fa9d6473ffc1b97805235cddd0d2eb13d6d69f37fec2e040"
     },
     {
       "name": "au-gst-registration-review",
       "type": "skill-md",
       "description": "Use when screening Australian GST registration, transaction classification or credit evidence before BAS preparation.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-gst-registration-review/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-gst-registration-review/SKILL.md",
       "digest": "sha256:4cac9a3e17366a4ef0e196a405518550c29acbe6f334e0893bbc7448f2aa122a"
     },
     {
       "name": "au-individual-return",
       "type": "skill-md",
       "description": "Use when assembling an Australian individual income tax return workpaper from income, deduction and offset evidence.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-individual-return/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-individual-return/SKILL.md",
       "digest": "sha256:42ac122e2e2ee4bd09acab79ce281e5ba35842fd4aaaeb408d18de519c67ea7c"
     },
     {
       "name": "au-inter-entity-loan-reconciliation",
       "type": "skill-md",
       "description": "Reconcile Australian inter-entity loans via close-control inter-entity-tieout, diagnose drift, enforce Bendel UPE and Division 7A gates and draft journals.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-inter-entity-loan-reconciliation/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-inter-entity-loan-reconciliation/SKILL.md",
       "digest": "sha256:263eb17fb5c8ebd70163334256d891df9550bec2634eead1c9702f3196f0ec69"
     },
     {
       "name": "au-land-tax",
       "type": "skill-md",
       "description": "Use when checking an Australian land tax assessment or preparing landholding and exemption evidence for a named state or territory.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-land-tax/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-land-tax/SKILL.md",
       "digest": "sha256:a89e58aa821c6b1ffe0a870eba4ee2e37ce80a672823f2df82f5409dab8d500f"
     },
     {
       "name": "au-lump-sum-arrears",
       "type": "skill-md",
       "description": "Use when preparing lump sum payments in arrears (LSPIA) workpapers: prior-year allocation evidence and separate offset, Medicare levy and surcharge checks.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-lump-sum-arrears/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-lump-sum-arrears/SKILL.md",
       "digest": "sha256:7946fba4a4aa1167ac92b9614dbd5351dd2f4a918b6b7ede64fddb5af2943427"
+    },
+    {
+      "name": "au-luxury-car-tax",
+      "type": "skill-md",
+      "description": "Use when preparing Australian luxury car tax workpapers: scope, LCT value, ABN quoting, adjustments, producer or tourism refunds and BAS labels 1E and 1F.",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-luxury-car-tax/SKILL.md",
+      "digest": "sha256:090eb5e9ba76322c3e3311215434f837cb05419894b8754f150aa72ac5e951d8"
     },
     {
       "name": "au-main-residence",
       "type": "skill-md",
       "description": "Use when preparing CGT main residence exemption evidence: use periods, absence and spouse choices, first income use, adjacent land and partial exemption.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-main-residence/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-main-residence/SKILL.md",
       "digest": "sha256:5a0015e61f1aa477eec37832ecd16555be55d95466b321b873ce7c08efcb4bf7"
     },
     {
       "name": "au-managed-fund-amit",
       "type": "skill-md",
       "description": "Use when preparing Australian managed-fund or ETF annual-tax-statement, AMIT/AMMA attribution and unit cost-base adjustment workpapers.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-managed-fund-amit/SKILL.md",
-      "digest": "sha256:6e2424f9b070d92c7854ed608d86edba3fe58b844cba895e8fa4a801302a448c"
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-managed-fund-amit/SKILL.md",
+      "digest": "sha256:19beee7d1c68cf03922c0476751ed52c6ac798f5aaa89f6dca2bd6b773c862e8"
     },
     {
       "name": "au-medicare-review",
       "type": "skill-md",
       "description": "Use when preparing evidence and separate calculations for Australian Medicare levy, reductions, exemptions and Medicare levy surcharge.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-medicare-review/SKILL.md",
-      "digest": "sha256:f0f81f5417b30d02215f0dac1aeb370400284ce49dc05240a85449b85f23ab65"
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-medicare-review/SKILL.md",
+      "digest": "sha256:72f880c9a00de999ff54c251abbe7cfb24a1ea30ec35e9417038ae6c82dcb03d"
     },
     {
       "name": "au-mit-amit-trustee",
       "type": "skill-md",
       "description": "Use when reviewing an Australian MIT or AMIT trustee's status facts, attribution, AMMA statements, unders and overs, trustee tax or fund payment withholding.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-mit-amit-trustee/SKILL.md",
-      "digest": "sha256:d01aaa0ebe2f0f77f345417c48278a02467f0e1b0b2c8c8af50c071dfbc0f414"
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-mit-amit-trustee/SKILL.md",
+      "digest": "sha256:c911c32f709a5bd9b3982580dd32cbb01602b322083fe603a29b8b9d9bf97ad5"
     },
     {
       "name": "au-non-commercial-losses",
       "type": "skill-md",
       "description": "Use when preparing Division 35 non-commercial business-loss tests, deferral and activity-by-activity loss roll-forwards for individuals or partners.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-non-commercial-losses/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-non-commercial-losses/SKILL.md",
       "digest": "sha256:99e2ecb2f4cb11b5d065dc1420be5a6787fa1084ec0ea8a52c03bd35041be33b"
     },
     {
       "name": "au-nonresident-cgt",
       "type": "skill-md",
       "description": "Use when preparing Australian CGT and withholding evidence for a foreign or temporary resident disposing of an asset.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-nonresident-cgt/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-nonresident-cgt/SKILL.md",
       "digest": "sha256:a2f20e0b6b13a1d6623002b0924b678837f5be9466c64358b28d7802f1a3f351"
     },
     {
       "name": "au-not-for-profit",
       "type": "skill-md",
       "description": "Use when preparing Australian NFP income-tax status evidence, reporting obligations or concession review questions.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-not-for-profit/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-not-for-profit/SKILL.md",
       "digest": "sha256:6aa53d7027a06804cdffd01ab78b91a22f9cdbe3203495145af739f2de56193e"
     },
     {
       "name": "au-partnership-tax",
       "type": "skill-md",
       "description": "Use when preparing Australian partnership income, partner shares and capital accounts, or abstracting a partnership agreement with questions for a solicitor.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-partnership-tax/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-partnership-tax/SKILL.md",
       "digest": "sha256:66625881c31c3019e9ed1a4ab2d43957824476c06c297b8123fd1f1271ebb50f"
     },
     {
       "name": "au-payg-instalment-variation",
       "type": "skill-md",
       "description": "Use when preparing or reviewing a PAYG instalment variation: estimated instalment income and tax, the varied amount or rate, credits and the GIC shortfall test.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-payg-instalment-variation/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-payg-instalment-variation/SKILL.md",
       "digest": "sha256:471c857ebbb3da43a4f8e7af2cfd8aad3692f9675b969667a4764f3eb7cc924a"
     },
     {
       "name": "au-payroll-review",
       "type": "skill-md",
       "description": "Use when checking an Australian pay run's inputs, gross-to-net reconciliation and payroll evidence before authorisation.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-payroll-review/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-payroll-review/SKILL.md",
       "digest": "sha256:b5104017aab9a2b74cebabc64caa2a779c8db60c54a7e8218d2493d03d13c104"
     },
     {
       "name": "au-payroll-tax-states",
       "type": "skill-md",
       "description": "Use when checking an employer's payroll tax registration, threshold, deductions and rate across states and territories, with grouping and apportionment.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-payroll-tax-states/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-payroll-tax-states/SKILL.md",
       "digest": "sha256:f5eab867bf772af894a5fa36b408ef7510228a121b3629362271dbc883795e0a"
     },
     {
       "name": "au-practice-register-reconciliation",
       "type": "skill-md",
       "description": "Reconcile practice entity registers via close-control entity-register, screen ABN/ACN and GST/BAS drift, enforce privacy gates and draft fixes.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-practice-register-reconciliation/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-practice-register-reconciliation/SKILL.md",
       "digest": "sha256:9c83e2723b6aa28868d22b68e576f7117a35b9eacefad38af38026e9acad5d12"
     },
     {
       "name": "au-pre-lodgement-review",
       "type": "skill-md",
       "description": "Use when preparing a pre-lodgement review list for a draft income tax return: missing records, out-of-line claims, income completeness and ATO focus areas.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-pre-lodgement-review/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-pre-lodgement-review/SKILL.md",
       "digest": "sha256:3904966bf2be106c72522c09ecf04bc5466c7554936d130f95ce836b9744d1d2"
     },
     {
       "name": "au-primary-production",
       "type": "skill-md",
       "description": "Use when preparing primary producer workpapers: farm management deposits, income averaging, livestock, farm assets and evidence for passing on the farm.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-primary-production/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-primary-production/SKILL.md",
       "digest": "sha256:97c355c60272914998b8d53b59ff88b862915c52e23c965b25ae7f2431e09508"
     },
     {
       "name": "au-private-ruling-application",
       "type": "skill-md",
       "description": "Use when drafting an ATO private ruling application: scheme facts, questions, provisions, contentions and supporting documents for a registered agent to review.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-private-ruling-application/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-private-ruling-application/SKILL.md",
       "digest": "sha256:b33aa0a24b35261ed79ad2fa836d7f2a24481bc369e6cbd24e3c66037a0c3314"
     },
     {
       "name": "au-professional-clearance",
       "type": "skill-md",
       "description": "Prepare Australian professional clearance requests, APES 110 Section 320 threat reviews and handover records when replacing another accountant.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-professional-clearance/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-professional-clearance/SKILL.md",
       "digest": "sha256:939ff01a0a824af507941c1d21abb870645451e3797edfd50515dc1cad695f85"
     },
     {
       "name": "au-professional-firm-profits",
       "type": "skill-md",
       "description": "Use when preparing evidence on how a professional practitioner's share of firm profit is allocated, against PCG 2021/4 gateways, risk factors and zones.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-professional-firm-profits/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-professional-firm-profits/SKILL.md",
       "digest": "sha256:e0393c8c33ce3fffb0de939afaf4328bdd3a2e2b81871ba14882863615da5f0f"
     },
     {
       "name": "au-property-development-income",
       "type": "skill-md",
       "description": "Use when preparing evidence on whether an Australian property subdivision, development or sale is revenue or capital: realisation, profit-making or business.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-property-development-income/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-property-development-income/SKILL.md",
       "digest": "sha256:e29068e980947e84ab2853f9b9386282c3a1eacd585fc5f883b2ea9c353476ea"
     },
     {
       "name": "au-psi-review",
       "type": "skill-md",
       "description": "Use when screening personal services income (PSI), personal services business (PSB) tests or determinations, and preparing attribution and deduction evidence.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-psi-review/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-psi-review/SKILL.md",
       "digest": "sha256:5c5a40f761da84d4d7e4f3be2b979d918d0df09f0ea8591097d9437d3ebeba49"
     },
     {
       "name": "au-rd-incentive",
       "type": "skill-md",
       "description": "Use when preparing Australian R&D activity records and expenditure reconciliations for specialist review.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-rd-incentive/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-rd-incentive/SKILL.md",
       "digest": "sha256:86cfc2e03542a064604841b5f8328d93a63d81e5c1beec4479c29bd5eaf10ca0"
     },
     {
       "name": "au-rental-property",
       "type": "skill-md",
       "description": "Use when preparing Australian rental income, expense, borrowing and ownership schedules.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-rental-property/SKILL.md",
-      "digest": "sha256:62e3a6712a5150a90592e76cce91b4e2ef3958a91832c17f4775c2182b9eae7a"
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-rental-property/SKILL.md",
+      "digest": "sha256:6c0234caea2ec4f7d3d4e18ab024b5c3b89ca783048e8b63aed95c3d635b7d61"
     },
     {
       "name": "au-restructure-rollovers",
       "type": "skill-md",
       "description": "Use when assembling CGT rollover evidence for a restructure: small business restructure roll-over, assets to a wholly-owned company or an interposed company.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-restructure-rollovers/SKILL.md",
-      "digest": "sha256:2e69e1f5a113750c2ee7f34daa303022ce8ef71ca3f6fb57288408046660c1ff"
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-restructure-rollovers/SKILL.md",
+      "digest": "sha256:d32fd5e8b23316d1d8e404d6914364d856658185d3dfc9f8326b5e12818425dd"
     },
     {
       "name": "au-return-amendment",
       "type": "skill-md",
       "description": "Use when preparing an amendment to an Australian individual income tax assessment or checking the available review pathway.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-return-amendment/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-return-amendment/SKILL.md",
       "digest": "sha256:d132a006853c0ef69819b5f7e685cd63219d06479284467ccc7bc446808563e0"
     },
     {
       "name": "au-sapto",
       "type": "skill-md",
       "description": "Use when preparing Australian seniors and pensioners tax offset (SAPTO) eligibility, rebate-income and unused-spouse-offset workpapers.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-sapto/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-sapto/SKILL.md",
       "digest": "sha256:9d83be8d12d1cbb4e4f57fa9c5cbadaae7e2441e42d2d44ee3b3d48563f8b9da"
     },
     {
       "name": "au-share-buy-back",
       "type": "skill-md",
       "description": "Use when preparing share buy-back workpapers: on- or off-market, capital and dividend components, market value, franking, Corporations Act steps and seller CGT.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-share-buy-back/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-share-buy-back/SKILL.md",
       "digest": "sha256:8cccdabf1bd81c31dc66836d52bb8b48daa12f2396ae81dc4ac22f159f35b00a"
     },
     {
       "name": "au-short-stay-accommodation",
       "type": "skill-md",
       "description": "Use when preparing short-stay letting workpapers for an individual host: platform income, night-by-night use, holiday home evidence, GST and state levies.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-short-stay-accommodation/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-short-stay-accommodation/SKILL.md",
       "digest": "sha256:21eb93a1c8029bc6e51d0a79edccb9cea9daaaed068611e57c7ddbc44cf7ec46"
     },
     {
       "name": "au-small-business-cgt",
       "type": "skill-md",
       "description": "Use when assembling evidence for Australian small business CGT concessions on a proposed or completed disposal.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-small-business-cgt/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-small-business-cgt/SKILL.md",
       "digest": "sha256:aeb59a234993ec882aa5f0f75ec8e30f6d0219cf768837a03ee1b3193224a4ee"
     },
     {
       "name": "au-small-business-income-offset",
       "type": "skill-md",
       "description": "Use when preparing small business income tax offset (SBITO or unincorporated small business tax discount) eligibility and net small business income.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-small-business-income-offset/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-small-business-income-offset/SKILL.md",
       "digest": "sha256:3f5f0d25272e4fb80f93c4b475f701a6b087006c661e07b82efb535b54334b2d"
     },
     {
       "name": "au-smsf-death-benefits",
       "type": "skill-md",
       "description": "Use when an SMSF member dies: nominations and deed rules, who may be paid, lump sum or income stream, transfer balance cap and benefit components.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-smsf-death-benefits/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-smsf-death-benefits/SKILL.md",
       "digest": "sha256:9c0954658f172a36324535086a0118d5b1950eed01b8d6e070ddc19b5be41ac7"
     },
     {
       "name": "au-smsf-year-end",
       "type": "skill-md",
       "description": "Use when assembling Australian SMSF annual accounts, member reconciliations and an independent-auditor hand-off.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-smsf-year-end/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-smsf-year-end/SKILL.md",
       "digest": "sha256:65aa26f49dc8333462c5408db78bffd508f68dcf391643f346b7954492692296"
     },
     {
       "name": "au-sole-trader",
       "type": "skill-md",
       "description": "Use when preparing an Australian sole trader's business-income schedule and its bridge to the individual return.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-sole-trader/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-sole-trader/SKILL.md",
       "digest": "sha256:a8a2142b8990b2b3b4228c19a7b2bec2a303479ea955e36340a43804ed4489f3"
     },
     {
       "name": "au-stripe-payout-reconciliation",
       "type": "skill-md",
       "description": "Use when reconciling payment-processor payouts to bank deposits across gross sales, merchant fees with GST, refunds, disputes and timing variances.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-stripe-payout-reconciliation/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-stripe-payout-reconciliation/SKILL.md",
       "digest": "sha256:52e9ac406a2d856e0030c309d818464655e5a9644bb1d70b5101b6922c395e8a"
     },
     {
       "name": "au-super-contribution-caps",
       "type": "skill-md",
       "description": "Use when checking an individual's super contributions against the caps, carry-forward, bring-forward or salary sacrifice, or a first home super saver release.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-super-contribution-caps/SKILL.md",
-      "digest": "sha256:c2862c918a828333527d2ec3b7f3717db42ee4aae09f1de13e13ffe07935d28d"
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-super-contribution-caps/SKILL.md",
+      "digest": "sha256:3b2541580d2bd92087bd6310dde7e11e3d7aa843b1ca8f9e3d07e9d8e2632651"
     },
     {
       "name": "au-super-guarantee-charge",
       "type": "skill-md",
       "description": "Use when building an employer's super guarantee shortfall register and charge evidence for late or unpaid super, for quarters or Payday Super paydays.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-super-guarantee-charge/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-super-guarantee-charge/SKILL.md",
       "digest": "sha256:ceddb0e613f9e51a409146510a1b83a86a16be188f324f3214b7f86c3ca5d8f6"
     },
     {
       "name": "au-tax-agent-obligations",
       "type": "skill-md",
       "description": "Use when a tax or BAS agent practice reviews its Tax Agent Services Act duties: Code, PI cover, CPE, TPB notices, breach reports, AML/CTF and ATO client list.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-tax-agent-obligations/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-tax-agent-obligations/SKILL.md",
       "digest": "sha256:eaeed440daeda71e4fbb05103105474d3b7e03d1f81f25badd8ab91082ce9a52"
     },
     {
       "name": "au-tax-planning-review",
       "type": "skill-md",
       "description": "Use when preparing evidence and conditional options for an Australian tax-planning discussion with a qualified adviser.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-tax-planning-review/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-tax-planning-review/SKILL.md",
       "digest": "sha256:0f044ffb793f8cbe42745ae0cd5ecc77d0386178931dfe3d2a77d6f1efc24674"
     },
     {
       "name": "au-tax-rates-verification",
       "type": "skill-md",
       "description": "Use when checking Australian tax rates, thresholds or deadlines for a specified period, including 2026-27.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-tax-rates-verification/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-tax-rates-verification/SKILL.md",
       "digest": "sha256:5768ae46f613b4110499ecb2edf5023af79bea232eba9d964d649be4795dee47"
     },
     {
       "name": "au-tax-research",
       "type": "skill-md",
       "description": "Use when researching an Australian tax question or measure for a file note, or screening a client against Budget measures: sources, status, contrary views.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-tax-research/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-tax-research/SKILL.md",
       "digest": "sha256:c3975fc57846aee78eb0a60629ba66378353c091b97dc44a6b30db678f657dca"
     },
     {
       "name": "au-tax-residency",
       "type": "skill-md",
       "description": "Use when assembling Australian tax residency evidence, including arrival, departure and possible departure-CGT consequences.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-tax-residency/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-tax-residency/SKILL.md",
       "digest": "sha256:d460b5c2d7da01c128e3dd10455e5e8be8fea8418fa0d6bd63a8ba9adc1754de"
     },
     {
       "name": "au-transfer-duty",
       "type": "skill-md",
       "description": "Use when preparing stamp or transfer duty evidence for an Australian transaction in a named state or territory.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-transfer-duty/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-transfer-duty/SKILL.md",
       "digest": "sha256:723a449fe48b19128d1887f2dac24bd9aedf6dd06fc58824b46752af7ec85167"
     },
     {
       "name": "au-transfer-pricing",
       "type": "skill-md",
       "description": "Use when preparing Australian international related-party transaction records and documentation gaps for specialist review.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-transfer-pricing/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-transfer-pricing/SKILL.md",
       "digest": "sha256:55e8e0fb174a173da6b6f9856d3320064585b6258192c229782f0563bcefe752"
     },
     {
       "name": "au-travel-expenses",
       "type": "skill-md",
       "description": "Use when preparing an Australian work-related travel claim: trip tests, airfares, accommodation, meals, travel allowances, reasonable amounts and diaries.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-travel-expenses/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-travel-expenses/SKILL.md",
       "digest": "sha256:c2754fac0669e331da68a2287a028d81e51acd738018513c72bd837532937b05"
     },
     {
       "name": "au-trust-deed-review",
       "type": "skill-md",
       "description": "Use when abstracting a discretionary or unit trust deed and its variations, listing questions for the trustee's lawyer and checking resolution readiness.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-trust-deed-review/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-trust-deed-review/SKILL.md",
       "digest": "sha256:0c0d08fd73a9d13a2b14e439b5f7cdcbc2fa0f01675b3ef074af3bbada301012"
     },
     {
       "name": "au-trust-distributions",
       "type": "skill-md",
       "description": "Use when preparing trust income, entitlement and distribution reconciliations, a trustee resolution content schedule, or QA-reviewing a completed trust return.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-trust-distributions/SKILL.md",
-      "digest": "sha256:46f84243b42438b7a2a8dfaed7d789673d1f7c149c360737654f850a155a1935"
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-trust-distributions/SKILL.md",
+      "digest": "sha256:7ae24d6a858421d8db1126099439f3e4430e429d112128cea9caefc931734cdd"
     },
     {
       "name": "au-trust-losses",
       "type": "skill-md",
       "description": "Use when preparing a trust tax loss workpaper: trust type, Schedule 2F tests for a non-fixed trust and family trust election evidence.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-trust-losses/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-trust-losses/SKILL.md",
       "digest": "sha256:4fe4b5a99ed78870cbc9b98e204868a73c80c6643e37a46ef392349b3df25cd2"
     },
     {
       "name": "au-wfh-deductions",
       "type": "skill-md",
       "description": "Use when preparing an individual's working from home deduction under the fixed rate or actual cost method, with the 2026-27 standard deduction comparison.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-wfh-deductions/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-wfh-deductions/SKILL.md",
       "digest": "sha256:4d1d4db3c373c1e9f573b09edbff4402081b7b55b8ea73c295bc7707c02df9ed"
+    },
+    {
+      "name": "au-wine-equalisation-tax",
+      "type": "skill-md",
+      "description": "Use when preparing Australian wine equalisation tax workpapers: scope, dealings, taxable value, quoting, credits, producer rebate and BAS labels 1C and 1D.",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-wine-equalisation-tax/SKILL.md",
+      "digest": "sha256:721582dc617c50610896eff51ab0aafffbdc1baf9b2545b07ba28f11dde51b6c"
     },
     {
       "name": "au-working-holiday-makers",
       "type": "skill-md",
       "description": "Use when checking an employer's withholding, STP and super for a working holiday maker (subclass 417 or 462), or preparing that person's return or departure.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-working-holiday-makers/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-working-holiday-makers/SKILL.md",
       "digest": "sha256:bed128d11627a00014c188805170fd609f753ea656e500701f5f0a2f9cf56597"
     },
     {
       "name": "au-xero-gst-bas-review",
       "type": "skill-md",
       "description": "Use when conducting a 6-step Australian Xero pre-BAS GST review across exact AU TaxType codes, control-account tie-outs and unplaced-line exceptions.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-xero-gst-bas-review/SKILL.md",
-      "digest": "sha256:ad4dfb8b053c4026e4083567c7b31064c80b6e28938dd6617545401d47df7c77"
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-xero-gst-bas-review/SKILL.md",
+      "digest": "sha256:24d8e7e57713335d312bafe5de8458820d687962b211d674dffa30cf9bafc0d5"
     },
     {
       "name": "au-xero-health-check",
       "type": "skill-md",
       "description": "Use when running a read-only diagnostic health check on an Australian Xero file from connected Xero or exported CSV/XLSX reports.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-xero-health-check/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-xero-health-check/SKILL.md",
       "digest": "sha256:d4772a897ad97c9222da3dbdeeab361e261e609b27c3b1f571cbb6abe1a21dab"
     },
     {
       "name": "au-xero-mcp-safety-guardrails",
       "type": "skill-md",
       "description": "Read-only OAuth scope, tool-allowlist, tenant-isolation and TPB/Privacy safety guardrails for AI connections to Xero MCP servers.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/au-xero-mcp-safety-guardrails/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/au-xero-mcp-safety-guardrails/SKILL.md",
       "digest": "sha256:b7fe95ce3bac20e10963291d9dc8d9b88508099841b1e8dfa2c335b7c7a998ba"
     },
     {
       "name": "bas-preparation",
       "type": "skill-md",
       "description": "Use when preparing, reviewing or reconciling a BAS or IAS: Xero transaction GST coding, missing GST, improper credits, label mapping and GST control tie-outs.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/bas-preparation/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/bas-preparation/SKILL.md",
       "digest": "sha256:fa6fbc0fce65a309af72a1fba3673ecfe7f2e80ab66e24f0e097f0653b7caab6"
     },
     {
       "name": "cashflow-forecast-13week",
       "type": "skill-md",
       "description": "Use when building or updating a rolling 13-week cashflow forecast for an Australian SME from debtors, creditors, payroll and ATO timing, with weekly variance.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/cashflow-forecast-13week/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/cashflow-forecast-13week/SKILL.md",
       "digest": "sha256:e2c9bb2e81a3285f040bcdadb243108a5c235171454d5e86555ef6fc81dc5851"
     },
     {
       "name": "coal-lsl-levy",
       "type": "skill-md",
       "description": "Use when an employer has black coal mining workers: Coal LSL eligibility, eligible wages, the monthly levy return, leave reimbursement and payroll tie-out.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/coal-lsl-levy/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/coal-lsl-levy/SKILL.md",
       "digest": "sha256:24746f62411b7fc85a4beb1c6a278f0cf55363ccfe8635c04c5554be716c748e"
     },
     {
       "name": "contract-cost-tracking",
       "type": "skill-md",
       "description": "Use when job costing a construction or contracting job: committed and actual cost, labour, plant, subcontract and materials, margin and cost to complete.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/contract-cost-tracking/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/contract-cost-tracking/SKILL.md",
       "digest": "sha256:90d4a6d1baffc882dbe2040be374fb2fd37ea2e959334ed61353cee7c4899c60"
     },
     {
       "name": "contracting-exports",
       "type": "skill-md",
       "description": "Use when pulling or validating the contracting skills' exports: job P&L, contract and claim registers, plant hire dockets, payroll by job and subcontractors.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/contracting-exports/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/contracting-exports/SKILL.md",
       "digest": "sha256:7f7ed92d7d7e2bb99bcd90555d2c847b21f3637675637b7f0d3445c89dec9f7f"
     },
     {
       "name": "contractor-super-tpar",
       "type": "skill-md",
       "description": "Use when a business pays subcontractors: SGAA s 12 employee screening, an indicative individual SG amount from 1 July 2026, TPAR and no-ABN withholding.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/contractor-super-tpar/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/contractor-super-tpar/SKILL.md",
       "digest": "sha256:a50d8e823ef6edf6c5527cbe30089c6a66b61af0df3c9cf6b262b479a08270cc"
     },
     {
       "name": "div7a-compliance",
       "type": "skill-md",
       "description": "Use when reviewing private company loans, payments or debt forgiveness to shareholders or associates for Division 7A: loan register, agreements and repayments.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/div7a-compliance/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/div7a-compliance/SKILL.md",
       "digest": "sha256:2ef3167d4278066499406e2f9807aaef4b6b562a68971b68c07d9e0acd34c262"
     },
     {
       "name": "fbt-annual-workflow",
       "type": "skill-md",
       "description": "Use when preparing an employer's FBT year-end work: identifying fringe benefits, declarations, gross-up, reportable fringe benefits and the FBT return.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/fbt-annual-workflow/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/fbt-annual-workflow/SKILL.md",
       "digest": "sha256:7b3571a23c07e83947b18b82f538fc097882e33a414e213e1b90ded0e3983e8f"
     },
     {
       "name": "financial-modelling",
       "type": "skill-md",
       "description": "Use when building or reviewing an Australian entity's financial model workbook: assumptions, live formulas, check rows, scenarios and three-way forecasts.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/financial-modelling/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/financial-modelling/SKILL.md",
       "digest": "sha256:0935a91970eb4dcb70374edae0abe62f78d182429eb2b7c0ecd92a0bc4f51108"
     },
     {
       "name": "fuel-tax-credits",
       "type": "skill-md",
       "description": "Use when preparing or reviewing a fuel tax credit claim for a plant-operating business: eligibility, on-road and off-road split, apportionment and BAS labels.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/fuel-tax-credits/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/fuel-tax-credits/SKILL.md",
       "digest": "sha256:6816c904bd4e4c3ddffe0cda8a2a03f97214e24f7107b801d702730add7a985c"
     },
     {
       "name": "marketplace-settlements",
       "type": "skill-md",
       "description": "Use when reconciling marketplace or payment-platform settlement reports: gross sales, refunds, fees, reserves and platform-collected tax to payouts and bank.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/marketplace-settlements/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/marketplace-settlements/SKILL.md",
       "digest": "sha256:bc83a1055d4fca8c0bcf941ada910f7288b3db508d058f68b30a5f648a938e83"
     },
     {
       "name": "month-end-close",
       "type": "skill-md",
       "description": "Use when running or reviewing an Australian month-end close: bank and control reconciliations, accruals, prepayments, variances and a monthly management report.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/month-end-close/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/month-end-close/SKILL.md",
       "digest": "sha256:74ed0c36f527b3bd04e211ba9b73124520ae265e5348b74be9fbd1cb735cbf9d"
     },
     {
       "name": "myob-exports",
       "type": "skill-md",
       "description": "Use when working with MYOB Business or AccountRight exports or a MYOB connector read: what to request, completeness and tie-out checks and the read manifest.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/myob-exports/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/myob-exports/SKILL.md",
       "digest": "sha256:3b3c21aae677eff9b951fec151900ad4a72589510b477ab57ba71b8346e155c5"
     },
     {
       "name": "payroll-tax-contractors",
       "type": "skill-md",
       "description": "Use when testing subcontractor payments for state or territory payroll tax: relevant contract deemed wages, exemptions, labour hire chains, plant and grouping.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/payroll-tax-contractors/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/payroll-tax-contractors/SKILL.md",
       "digest": "sha256:b8dfa7d2b060681596470021a58488d4da9a2cc0293e9ec9975d93874d7a482f"
     },
     {
       "name": "plant-and-equipment-costing",
       "type": "skill-md",
       "description": "Use when costing plant per machine or settling its treatment: standing and running cost, utilisation, wet or dry hire, decline in value and finance choice.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/plant-and-equipment-costing/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/plant-and-equipment-costing/SKILL.md",
       "digest": "sha256:7d1d5522de0127dc67e589968c398f808cec9a86db42e747c793c067decf132e"
     },
     {
       "name": "progress-claim-preparation",
       "type": "skill-md",
       "description": "Use when building or reviewing a NSW or Queensland construction progress payment claim: quantities, variations, retention, GST, trigger date and content.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/progress-claim-preparation/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/progress-claim-preparation/SKILL.md",
       "digest": "sha256:8e804fc65a5ced5848ee73102b10d02497b4d7a34369e5bd2aaab98e8a1f95f9"
     },
     {
       "name": "reconciliation-break-trace",
       "type": "skill-md",
       "description": "Use when a bank, control account or subledger reconciliation does not agree: trace each break to its ledger entry and source, its cause, evidence and owner.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/reconciliation-break-trace/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/reconciliation-break-trace/SKILL.md",
       "digest": "sha256:0a514965f12c2cb7dc1021245dff87cdd56cf09aef47501205f404aed987c713"
     },
     {
       "name": "retention-schedule",
       "type": "skill-md",
       "description": "Use when tracking construction retentions: caps, defects liability periods, release tranches, NSW and Queensland trust account rules and the ledger tie-out.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/retention-schedule/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/retention-schedule/SKILL.md",
       "digest": "sha256:29c6bb960d6583b078da7cf38d72dc1fc7452f4117687de272f9002c981e7971"
     },
     {
       "name": "statement-to-csv",
       "type": "skill-md",
       "description": "Use when converting bank or credit card statement PDFs or a pasted transaction list into an import-ready CSV for accounting software, with balance tie-outs.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/statement-to-csv/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/statement-to-csv/SKILL.md",
       "digest": "sha256:80afa4de290b816063315a9baf8d7ce85d05c8e7f7415dc283bff8a0737f27a7"
     },
     {
       "name": "stp-finalisation",
       "type": "skill-md",
       "description": "Use for Single Touch Payroll year-end finalisation: payroll to GL and STP-filed totals, super guarantee and RFBA checks, and the finalisation checklist.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/stp-finalisation/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/stp-finalisation/SKILL.md",
       "digest": "sha256:4bd870389a4619d5cb3a12524629dedc77668a649d96819a407ab405ebb485af"
     },
     {
       "name": "tax-invoice-review",
       "type": "skill-md",
       "description": "Use when checking tax invoices, recipient-created tax invoices (RCTIs) or Peppol eInvoices before GST credits are claimed or supplier invoices are issued.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/tax-invoice-review/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/tax-invoice-review/SKILL.md",
       "digest": "sha256:e11b3285728809dd6a9fb801a9f1e9fc9a4e1f90a3661f05ce87ac9d4f7de7b0"
     },
     {
       "name": "wip-over-under-billing",
       "type": "skill-md",
       "description": "Use when preparing or reviewing a construction WIP schedule under AASB 15: progress measure, cost to complete, contract assets and liabilities, variations.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/wip-over-under-billing/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/wip-over-under-billing/SKILL.md",
       "digest": "sha256:81fe39d058c9238fd61379f9c3418ec620ea6358b32a5e73ffd3ed4576ddec5e"
     },
     {
       "name": "workers-compensation-premium",
       "type": "skill-md",
       "description": "Use when preparing an employer's workers compensation wages declaration, checking a premium notice or reconciling estimated to actual wages in Australia.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/workers-compensation-premium/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/workers-compensation-premium/SKILL.md",
       "digest": "sha256:553cfc8ca13fdebb6c2a679f8a85925aa3042891c683c1adb569fb8183abb80f"
     },
     {
       "name": "workpaper-tie-out",
       "type": "skill-md",
       "description": "Use when verifying financial statements or a workpaper pack against source documents: tracing lines to workpapers and exports, recalculating and exceptions.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/workpaper-tie-out/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/workpaper-tie-out/SKILL.md",
       "digest": "sha256:bf521cd2e065679157a1cdd45d5cc7e4c6e587fee1c7c2bb5f31eb84caf0196d"
     },
     {
       "name": "xero-exports",
       "type": "skill-md",
       "description": "Use when working with Xero report exports (trial balance, transactions, aged balances, activity statement, payroll): parsing, completeness and debtor review.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/xero-exports/SKILL.md",
-      "digest": "sha256:b53988353eec92857f1f7d5d6f1082603bd3b613ea4dac632fb503cc22f89dc1"
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/xero-exports/SKILL.md",
+      "digest": "sha256:8431b63d37ffb223101e8c7dce11f03254459fc636a2afa90f82e0af491ddb7c"
     },
     {
       "name": "year-end-workpapers",
       "type": "skill-md",
       "description": "Use when building a review-ready annual workpaper pack from a trial balance: lead schedules, movement and analytical review, and an indexed pack for sign-off.",
-      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/7c16676a2454c23f1df69d2b6a462718af63aa05/.claude/skills/year-end-workpapers/SKILL.md",
+      "url": "https://raw.githubusercontent.com/ryanduguid/australian-accounting-skills/ec9a465ff32ff80e68c5adc303184011dbcbd8f7/.claude/skills/year-end-workpapers/SKILL.md",
       "digest": "sha256:0fc0a0fae579f2fd291903d7a820b52bf5d710f28953260452265faa74577afd"
     }
   ]

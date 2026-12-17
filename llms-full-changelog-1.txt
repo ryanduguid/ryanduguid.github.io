@@ -21,6 +21,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+18 December 2026 | Updated the AI tools installation guide, subcontract ledger guide, AI governance guide, evidence register, agent skills manifest and machine indexes for Australian Accounting Skills v0.14.0 (127 workflows, 273 validation cards, 179 routing prompts, Apache License 2.0, adding luxury car tax and wine equalisation tax workflows and updating 11 existing skills for enacted December 2026 legislation; the Claude Code plugin keeps the Aus Accounting MCP 0.15.0 and calculators 2.1.1 pin). Updated the Reformed Agent page for v0.25.2, and updated the profit vs cash flow case and release record for au-fpa-pack v0.13.0 (keeping the worked example pinned to source commit 386c7ff).
 16 December 2026 | Rechecked the answers on family trust resolutions and NSW land tax against ATO and Revenue NSW guidance. Both answers still apply.
 16 December 2026 | Added the living-away-from-home allowance calculator for the FBT years ending 31 March 2026 and 2027. It shows the accommodation and food reductions, taxable value, Type 2 gross-up, FBT and standalone reportable amount for one period.
 15 December 2026 | Updated the AI tools installation guide, subcontract ledger guide, evidence register, agent skills manifest and machine indexes for Australian Accounting Skills v0.13.0 (125 workflows, 271 validation cards, Apache License 2.0, Claude Code plugin pinning Aus Accounting MCP 0.15.0 and calculators 2.1.1, including the failure to lodge penalty and Northern Territory payroll tax corrections).
@@ -231,6 +232,8 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+18 December 2026 | Subcontract ledger skills | v0.14.0
+17 December 2026 | Reformed Agent | v0.25.2
 17 December 2026 | Reformed Agent | v0.25.1
 16 December 2026 | Aus Accounting MCP | aus-accounting-mcp/v0.15.1
 15 December 2026 | Reformed Agent | v0.24.0
@@ -281,15 +284,3 @@ Date | Tool | Release
 20 October 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.6.0
 20 October 2026 | Payday Super timing | payday-super-checker/v0.2.2
 20 October 2026 | ATO benchmark comparison | ato-benchmark-compare/v0.2.2
-20 October 2026 | Division 7A loan review | div7a-loan-review/v0.3.2
-20 October 2026 | Trust distribution checks | solomons-sword/v0.3.2
-19 October 2026 | Ozzit | v3.5.0
-19 October 2026 | Construction WIP schedule | the-wip-tally/v0.2.0
-19 October 2026 | Company tax and franking checks | the-exchequer-tally/v0.2.0
-17 October 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.5.0
-14 October 2026 | Workpaper Review Gate | review-ready-gate/v0.3.0
-14 October 2026 | Subcontract ledger skills | v0.4.0
-14 October 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.4.0
-12 October 2026 | ATO benchmark comparison | ato-benchmark-compare/v0.1.12
-12 October 2026 | Payday Super timing | payday-super-checker/v0.1.10
-12 October 2026 | Construction WIP schedule | the-wip-tally/v0.1.4
