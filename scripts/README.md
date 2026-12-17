@@ -31,9 +31,11 @@ directory holding `_config.yml` or `scripts/`, or `SITE_ROOT` when set.
 | `build_llms_full [--write \| --check]` | `llms-full.txt`, each page's `index.txt` and `.well-known/llms.txt` |
 | `build_ozzit_reference [--write] [--check]` | the Ozzit page's worked examples and function index |
 | `build_rates_json (--write \| --check)` | `rates/rates.json` from the rate CSVs and announced measures |
+| `build_rates_changelog (--write \| --check)` | Rates changelog and annual CSV downloads from the rates register and rolling tables |
 | `build_site` | `_site/` with the locked Jekyll |
 | `check_agent_files [--verify-live]` | install commands in the machine-readable files |
 | `check_ato_sources [--list] [--baseline DIR] [--out DIR] [--issue FILE] [directory ...]` | the weekly sweep of cited ATO and watched pages (CONTRIBUTING.md) |
+| `check_deployment FILE COMMIT` | Verify the revision in an extracted or live deployment marker |
 | `check_design [--update-baseline \| --update-from-build <_site\|.>]` | the design contract and shipped assets |
 | `check_links [--offline]` | links and content in every page |
 | `check_passages` | each page's leads, section sizes and openers (CONTRIBUTING.md) |
@@ -44,6 +46,7 @@ directory holding `_config.yml` or `scripts/`, or `SITE_ROOT` when set.
 | `check_site [--offline] [--ci] [--ci-metadata-only]` | every check, in order |
 | `extract_xero_badge [certificate.pdf]` | the Xero badge from its certificate |
 | `favicon_render` | the favicon rasters from `assets/favicon.svg` |
+| `indexnow_batches DIR` | Compare previous and validated sitemaps and write request files for changed URLs |
 | `merge_driver <base> <current> <incoming>` | the `changelog-rows` Git merge driver (CONTRIBUTING.md) |
 | `minify_site [directory]` | minify the built site in place (defaults to `_site`) |
 | `mutation_check` | run the calculator mutation suite |

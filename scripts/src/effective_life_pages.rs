@@ -21,7 +21,9 @@ mod notes;
 mod site;
 mod unique;
 
+pub(crate) use command::INDEXNOW_KEY;
 pub use command::{Build, LLMS_REL, SITEMAP_REL, files, run};
+pub(crate) use head::ORIGIN;
 pub use head::{DANGLING_WORDS, SYMBOLS, TITLE_MAX};
 use load::{Data, Group, Table};
 use map::AddressMap;
