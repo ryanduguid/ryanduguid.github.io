@@ -184,7 +184,8 @@
       "0.10.0": "Apache License 2.0",
       "0.11.0": "Apache License 2.0",
       "0.12.0": "Apache License 2.0",
-      "0.13.0": "Apache License 2.0"
+      "0.13.0": "Apache License 2.0",
+      "0.14.0": "Apache License 2.0"
     }
   },
   "trust-distributions": {

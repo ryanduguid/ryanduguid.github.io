@@ -131,8 +131,8 @@ Browse reproducible evaluations Set up AI tools
 
 ### Latest tool releases
 
+- Subcontractor ledger skills for construction and mining v0.14.0 18 December 2026
 - Aus Accounting MCP v0.15.1 16 December 2026
-- Subcontractor ledger skills for construction and mining v0.13.0 14 December 2026
 - Workpaper Review Gate v1.3.1 12 December 2026
 
 ### Four-step adoption ladder
