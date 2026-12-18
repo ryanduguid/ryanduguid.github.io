@@ -6309,14 +6309,23 @@ test('lease remeasurement reproduces IFRS 16 Example 14A and handles downward P&
   assert.throws(() => calculations.leaseRemeasurement({ ...LEASE_TERMS, payments: '1' }, { fromPeriod: '2', basis: 'payment', revisedPayment: '100' }), (err) => /at least 2 payments/.test(err.message) && err.field === 'payments');
   assert.throws(() => calculations.leaseRemeasurement(LEASE_TERMS, { fromPeriod: '1', basis: 'payment', revisedPayment: '100' }), (err) => /between 2 and 60/.test(err.message) && err.field === 'review-period');
   assert.throws(() => calculations.leaseRemeasurement(LEASE_TERMS, { fromPeriod: '2', basis: /** @type {any} */ ('other') }), (err) => /Choose how the revised lease payment is entered/.test(err.message) && err.field === 'review-basis');
-  assert.throws(() => calculations.leaseRemeasurement(LEASE_TERMS, { fromPeriod: '2', basis: 'payment', revisedPayment: '0' }), (err) => err.field === 'revised-payment');
-  assert.throws(() => calculations.leaseRemeasurement(LEASE_TERMS, { fromPeriod: '2', basis: 'index', baseIndex: '', currentIndex: '135' }), (err) => err.field === 'base-index');
-  assert.throws(() => calculations.leaseRemeasurement(LEASE_TERMS, { fromPeriod: '2', basis: 'index', baseIndex: '100', currentIndex: '' }), (err) => err.field === 'current-index');
+  assert.throws(() => calculations.leaseRemeasurement(LEASE_TERMS, { fromPeriod: '2', basis: 'payment' }), (err) => err.field === 'revised-payment');
+  assert.throws(() => calculations.leaseRemeasurement(LEASE_TERMS, { fromPeriod: '2', basis: 'index', currentIndex: '135' }), (err) => err.field === 'base-index');
+  assert.throws(() => calculations.leaseRemeasurement(LEASE_TERMS, { fromPeriod: '2', basis: 'index', baseIndex: '100' }), (err) => err.field === 'current-index');
   const tinyLease = { ...LEASE_TERMS, payment: '1', payments: '2', rate: '0', direct: '0' };
   assert.throws(() => calculations.leaseRemeasurement(tinyLease, { fromPeriod: '2', basis: 'index', baseIndex: '10000', currentIndex: '0.01' }), (err) => err.field === 'current-index');
-  assert.throws(() => calculations.leaseRemeasurement(LEASE_TERMS, { fromPeriod: '2', basis: 'rate', changePercent: 'bad' }), (err) => err.field === 'cpi-change');
+  assert.throws(() => calculations.leaseRemeasurement(LEASE_TERMS, { fromPeriod: '2', basis: 'rate' }), (err) => err.field === 'cpi-change');
   assert.throws(() => calculations.leaseRemeasurement(tinyLease, { fromPeriod: '2', basis: 'rate', changePercent: '-99.99' }), (err) => err.field === 'cpi-change');
   assert.throws(() => calculations.leaseRemeasurement({ ...LEASE_TERMS, payment: '100', payments: '10', frequency: 'annual', timing: 'advance', rate: '7.5', direct: '0' }, { fromPeriod: '2', basis: 'payment', revisedPayment: '0.01' }), /negative balance/);
+
+  // Advance lease with residual crossing 1 July covers residual tail row and income-year day split, and fortnightly useful life covers mid-month depreciation.
+  const advResidual = worked(() => calculations.leaseRemeasurement({ ...LEASE_TERMS, start: '2026-01-01', payment: '10000', payments: '5', frequency: 'annual', timing: 'advance', residual: '5000', rate: '5', direct: '0' }, { fromPeriod: '3', basis: 'rate', changePercent: '5' }));
+  assert.equal(advResidual.rows.at(-1).period, 6);
+  assert.equal(advResidual.rows.at(-1).payment, 5000);
+  assert.equal(advResidual.years.at(-1).liability, 0);
+  assert.equal(advResidual.years.at(-1).asset, 0);
+  const midMonthLife = worked(() => calculations.leaseRemeasurement({ ...LEASE_TERMS, start: '2026-07-01', payment: '500', payments: '26', frequency: 'fortnightly', ownership: 'yes', life: '24', direct: '0' }, { fromPeriod: '5', basis: 'rate', changePercent: '5' }));
+  assert.equal(midMonthLife.years.at(-1).asset, 0);
 
   // Useful-life depreciation branches (ownership transfer with life spanning past review, and life ending before review).
   const byLife = worked(() => calculations.leaseRemeasurement({ ...LEASE_TERMS, payments: '24', ownership: 'yes', life: '36', direct: '0' }, { fromPeriod: '13', basis: 'rate', changePercent: '10' }));

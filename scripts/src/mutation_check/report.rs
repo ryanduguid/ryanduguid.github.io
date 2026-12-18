@@ -170,16 +170,16 @@ pub fn generate(
     Ok(render_output(&selected, total, revision, date))
 }
 
+fn write_report_files(output_dir: &Path, report: &ReportOutput) -> std::io::Result<()> {
+    fs::create_dir(output_dir)?;
+    fs::write(output_dir.join("badge.json"), &report.badge_json)?;
+    fs::write(output_dir.join("report.md"), &report.report_md)
+}
+
 /// Create `output_dir` (refusing if it already exists) and write `badge.json` and `report.md`.
 pub fn write_report(output_dir: &Path, report: &ReportOutput) -> Result<(), String> {
-    let io_err = |what: &str, err: std::io::Error| format!("{what}: {err}");
-    fs::create_dir(output_dir)
-        .map_err(|e| io_err(&format!("create {}", output_dir.display()), e))?;
-    fs::write(output_dir.join("badge.json"), &report.badge_json)
-        .map_err(|e| io_err("write badge.json", e))?;
-    fs::write(output_dir.join("report.md"), &report.report_md)
-        .map_err(|e| io_err("write report.md", e))?;
-    Ok(())
+    write_report_files(output_dir, report)
+        .map_err(|err| format!("write {}: {err}", output_dir.display()))
 }
 
 /// Run the `site-tools mutation_report` subcommand.
