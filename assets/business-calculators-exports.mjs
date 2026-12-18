@@ -36,7 +36,7 @@ export { RENTAL_YEARS, rentalProperty } from './rental-property.mjs';
 export { rentalFormInput, rentalInputsText, rentalPropertyResult } from './rental-property-result.mjs';
 export { WC_SCHEMES, workersCompensation, workersCompensationResult } from './workers-compensation.mjs';
 export { FREQUENCIES, financeSchedule, financeResult, interestByIncomeYear } from './finance-schedule.mjs';
-export { lease, leaseComparison, leaseResult } from './lease.mjs';
+export { lease, leaseComparison, leaseRemeasurement, leaseResult } from './lease.mjs';
 export { div7aMinimumRepayment, div7aSchedule, div7aScheduleResult } from './div7a.mjs';
 export { division296, division296Result } from './division-296.mjs';
 export { payrollTax, payrollTaxResult } from './payroll-tax.mjs';

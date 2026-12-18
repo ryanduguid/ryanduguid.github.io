@@ -1167,9 +1167,10 @@ fn check_publication_visibility_agent_files_and_ozzit_reference_cover_cli_and_er
     write(
         oz,
         "scripts/release_record.json",
-        r#"{"components":{"ozzit":{"documented":{"tag":"v1.0.0","version":"1.0.0"},"published":{"version":"2.0.0","asset_sha256":"abc"}}}}"#,
+        r#"{"components":{"ozzit":{"documented":{"tag":"v1.0.0","version":"1.0.0"},"published":{"version":"2.0.0","asset_sha256":"abc","verified":"not-a-date"}}}}"#,
     );
     assert!(ozzit_reference::documented_release(oz).is_err());
+    assert!(ozzit_reference::documented_reviewed_date(oz).is_err());
     // Run --write on a temp copy of the real Ozzit inputs to cover write + stale check paths
     let oz_real = tempfile::tempdir().unwrap();
     let or = oz_real.path();

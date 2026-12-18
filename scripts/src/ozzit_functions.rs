@@ -13,9 +13,10 @@
 //! previous names, one-line descriptions and signatures.
 use crate::check_design::BANNED_VISIBLE_PATTERNS;
 use crate::html::escape;
-use crate::ozzit_reference::{anchor, documented_release, load_index};
+use crate::ozzit_reference::{anchor, documented_release, documented_reviewed_date, load_index};
 use crate::pycsv::DictRow;
 use crate::pyre::{I, re};
+use crate::source_freshness::format_date;
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
@@ -420,6 +421,8 @@ fn entries(module: &Module, functions: &[Value], source: &str) -> String {
 pub fn render_pages(root: &Path) -> Result<Vec<(String, String)>> {
     let mut pages = Vec::new();
     let (tag, _) = documented_release(root)?;
+    let reviewed_date = documented_reviewed_date(root)?;
+    let reviewed_label = format_date(&reviewed_date);
     let source = format!("https://github.com/ryanduguid/Ozzit/blob/{tag}");
     for (module, functions) in MODULES.iter().zip(checked(root, &tag)?) {
         let count = functions.len();
@@ -441,8 +444,10 @@ pub fn render_pages(root: &Path) -> Result<Vec<(String, String)>> {
             ("@@SOURCE@@", format!("{source}/src/{}.txt", module.name)),
             ("@@TAG@@", tag.clone()),
             ("@@COVERS@@", escape(module.covers, true)),
-            ("@@PUBLISHED@@", PUBLISHED.1.to_owned()),
-            ("@@DATE@@", PUBLISHED.0.to_owned()),
+            ("@@PUBLISHED_LABEL@@", PUBLISHED.1.to_owned()),
+            ("@@PUBLISHED_DATE@@", PUBLISHED.0.to_owned()),
+            ("@@REVIEWED_LABEL@@", reviewed_label.clone()),
+            ("@@REVIEWED_DATE@@", reviewed_date.clone()),
             ("@@COUNT@@", count.to_string()),
             ("@@NAME@@", module.name.to_owned()),
             ("@@OTHERS@@", others),

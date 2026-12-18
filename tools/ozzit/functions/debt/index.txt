@@ -10,7 +10,7 @@ The 6 Debt formulas cover debt amortisation and fixed or variable DSCR debt scul
 
 Release v3.13.0. Read from the released Debt formula source, which the workbook compiles.
 
-By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
+By Ryan Duguid. Published 20 October 2026. Last reviewed 13 December 2026.
 
 ## Using these functions
 

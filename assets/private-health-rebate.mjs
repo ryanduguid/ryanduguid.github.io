@@ -29,7 +29,8 @@ export function supportedYear(year) {
 // PHI Act s 22-15(1) to (5E): the percentages in thousandths of a per cent for each adjustment year,
 // keyed by the calendar year of the 1 April it starts on; rows for the oldest person insured under
 // 65, 65 to 69 and 70 or over, columns for the base tier, tier 1 and tier 2. Tier 3 is nil
-// (s 22-15(4)). The percentages from 1 April 2027 were not published on 22 November 2026.
+// (s 22-15(4)). The percentages from 1 April 2027 (following Act No. 116 of 2026, commencing
+// 1 April 2027) were not published when checked on 18 December 2026.
 const FROM_2021 = [[24608, 16405, 8202], [28710, 20507, 12303], [32812, 24608, 16405]];
 /** @type {Map<number, number[][]>} */
 const PERCENTAGES = new Map([
@@ -83,8 +84,8 @@ function percentage(year, code, tier) {
   const table = PERCENTAGES.get(start);
   if (!table) {
     refuse('private_health_insurance_rebate.rate_unpublished', `Benefit code ${code}: the rebate percentages from `
-      + `1 April ${start} were not published when this was checked on 22 November 2026 (the ATO: they `
-      + `‘will become available in March ${start}’).`);
+      + `1 April ${start} (taking account of Act No. 116 of 2026 from 1 April 2027) were not published when this `
+      + `was checked on 18 December 2026 (the ATO: they ‘will become available in March ${start}’).`);
   }
   return tier === 3 ? 0 : /** @type {number} */ (table.at(band)?.at(tier));
 }
