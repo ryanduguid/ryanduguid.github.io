@@ -1105,29 +1105,84 @@ test('TOC scroll-spy reaches every section including the second-last heading and
     }
   }
 
-  // Clicking the second-last TOC link keeps it highlighted through smooth scroll and
-  // when clamped at maxScroll, then scrolling away hands control back to scroll-spy.
+  // Clicking tail and reachable TOC links keeps them highlighted through smooth scroll,
+  // releases when scrolling away, and updates cleanly after a breakpoint resize.
+  const settledAtAnchor = (href) => page.evaluate((id) => {
+    const target = document.getElementById(id.slice(1));
+    const rootPad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const targetMargin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const goalY = Math.max(0, Math.min(maxScroll, target.getBoundingClientRect().top + window.scrollY - rootPad - targetMargin));
+    return Math.abs(window.scrollY - goalY) <= 4;
+  }, href);
+
   await page.setViewportSize({ width: 1440, height: 900 });
-  for (const [route, penultimateHref] of [
+  for (const [route, anchorHref] of [
     ['/about/', '#citing'],
+    ['/privacy/', '#hosting'],
     ['/privacy/', '#ato-canary'],
     ['/evidence/', '#human-accountability-and-refusals'],
   ]) {
     await page.goto(route);
-    await page.locator(`.article-toc a[href="${penultimateHref}"]`).click();
-    await expect.poll(() => page.evaluate((href) => {
-      const target = document.getElementById(href.slice(1));
-      const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      const goalY = Math.max(0, Math.min(maxScroll, target.getBoundingClientRect().top + window.scrollY - pad));
-      return Math.abs(window.scrollY - goalY) <= 4;
-    }, penultimateHref)).toBe(true);
+    await page.locator(`.article-toc a[href="${anchorHref}"]`).click();
+    await expect.poll(() => settledAtAnchor(anchorHref)).toBe(true);
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-    await expect(page.locator(`.article-toc a[href="${penultimateHref}"]`)).toHaveAttribute('aria-current', 'location');
+    await expect(page.locator(`.article-toc a[href="${anchorHref}"]`)).toHaveAttribute('aria-current', 'location');
     await expect(page.locator('.article-toc a[aria-current="location"]')).toHaveCount(1);
 
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     const firstHref = await page.locator('.article-toc a[href^="#"]').first().getAttribute('href');
     await expect(page.locator(`.article-toc a[href="${firstHref}"]`)).toHaveAttribute('aria-current', 'location');
   }
+
+  // Stationary breakpoint resize after settling on /privacy/#ato-canary releases the stale
+  // pin when layout shifts #ato-canary away from its destination and tracks the visible section.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/privacy/');
+  await page.locator('.article-toc a[href="#ato-canary"]').click();
+  await expect.poll(() => settledAtAnchor('#ato-canary')).toBe(true);
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  await expect(page.locator('.article-toc a[href="#ato-canary"]')).toHaveAttribute('aria-current', 'location');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  await expect(page.locator('.article-toc a[aria-current="location"]')).toHaveCount(1);
+  const afterResize = await page.evaluate(() => {
+    const active = document.querySelector('.article-toc a[aria-current="location"]')?.getAttribute('href') ?? null;
+    const canary = document.getElementById('ato-canary');
+    const rootPad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const targetMargin = parseFloat(getComputedStyle(canary).scrollMarginTop) || 0;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const nextTargetY = Math.max(0, Math.min(maxScroll, canary.getBoundingClientRect().top + window.scrollY - rootPad - targetMargin));
+    const header = document.querySelector('.site-header');
+    const threshold = (header ? Math.max(0, header.getBoundingClientRect().bottom) : 0) + 32;
+    const links = [...document.querySelectorAll('.article-toc a[href^="#"]')];
+    const entries = links.map((a) => ({
+      href: a.getAttribute('href'),
+      top: document.getElementById(a.getAttribute('href').slice(1)).getBoundingClientRect().top,
+    }));
+    let effectiveThreshold = threshold;
+    if (maxScroll > 0) {
+      const lastDocTop = window.scrollY + entries.at(-1).top;
+      const overflow = lastDocTop - (maxScroll + threshold);
+      if (overflow > 0) {
+        const rampSpan = Math.min(maxScroll, Math.max(overflow * 2, window.innerHeight));
+        const rampStart = maxScroll - rampSpan;
+        if (window.scrollY > rampStart) {
+          effectiveThreshold = threshold + overflow * Math.min(1, (window.scrollY - rampStart) / rampSpan);
+        }
+      }
+    }
+    let expected = entries[0].href;
+    if (window.scrollY > 0 && document.documentElement.scrollHeight > window.innerHeight
+      && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+      expected = entries.at(-1).href;
+    } else {
+      for (const entry of entries) {
+        if (entry.top <= effectiveThreshold) expected = entry.href;
+      }
+    }
+    return { active, expected, stillAtCanary: Math.abs(window.scrollY - nextTargetY) <= 4 };
+  });
+  expect(afterResize.active).toBe(afterResize.stillAtCanary ? '#ato-canary' : afterResize.expected);
 });

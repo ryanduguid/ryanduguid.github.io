@@ -865,4 +865,79 @@ test('initTocScrollSpy honours clicked and hashed TOC targets then releases on m
   assert.equal(sparse.tocLink2.getAttribute('aria-current'), 'location');
   sparse.win.dispatch('scroll');
   assert.equal(sparse.tocLink2.getAttribute('aria-current'), 'location');
+
+  // getComputedStyle present with null documentElement or non-numeric scrollPaddingTop falls back to 0.
+  sparse.win.getComputedStyle = () => ({ scrollPaddingTop: 'auto', scrollMarginTop: 'auto' });
+  sparse.toc.dispatch('click', { target: sparse.tocLink1 });
+  assert.equal(sparse.tocLink1.getAttribute('aria-current'), 'location');
+  const autoPad = makeHarness({ hasObservers: false });
+  autoPad.win.getComputedStyle = () => ({ scrollPaddingTop: 'auto', scrollMarginTop: 'auto' });
+  initTocScrollSpy(autoPad.toc, autoPad.win, autoPad.doc, autoPad.header);
+  autoPad.toc.dispatch('click', { target: autoPad.tocLink2 });
+  assert.equal(autoPad.tocLink2.getAttribute('aria-current'), 'location');
+});
+
+test('initTocScrollSpy releases settled pins on stationary resize reflow whilst preserving clamped and in-flight pins', () => {
+  // Exact stationary-resize regression: settled pin at #sec-2 releases when resize moves sec-2 away.
+  const h = makeHarness();
+  h.win.scrollY = 600;
+  h.sec1.rect = { top: -400, bottom: -100, height: 300 };
+  h.sec2.rect = { top: 0, bottom: 300, height: 300 };
+  h.win.location.hash = '#sec-2';
+  initTocScrollSpy(h.toc, h.win, h.doc, h.header);
+  h.flushRaf();
+  assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
+  assert.equal(h.tocLink1.getAttribute('aria-current'), null);
+
+  h.sec2.rect = { top: 280, bottom: 580, height: 300 };
+  h.win.dispatch('resize');
+  h.flushRaf();
+  assert.equal(h.win.scrollY, 600);
+  assert.equal(h.tocLink1.getAttribute('aria-current'), 'location');
+  assert.equal(h.tocLink2.getAttribute('aria-current'), null);
+
+  // Complementary cases:
+  // 1) Settled clamped tail pin stays pinned on resize when nextTargetY stays within 4px of targetY.
+  const tail = makeHarness();
+  const sec3 = new FakeElement('section', tail.doc, { id: 'sec-3' });
+  const tocLink3 = new FakeElement('a', tail.doc, { href: '#sec-3' });
+  tail.toc.append(tocLink3);
+  tail.main.append(sec3);
+  tail.win.scrollY = 1200;
+  tail.sec1.rect = { top: -1000, bottom: -700, height: 300 };
+  tail.sec2.rect = { top: 350, bottom: 530, height: 180 };
+  sec3.rect = { top: 550, bottom: 730, height: 180 };
+  tail.win.location.hash = '#sec-2';
+  initTocScrollSpy(tail.toc, tail.win, tail.doc, tail.header);
+  tail.flushRaf();
+  assert.equal(tail.tocLink2.getAttribute('aria-current'), 'location');
+
+  // Target shifts slightly whilst still clamped at maxScroll=1200 (|nextTargetY - targetY| <= 4).
+  tail.sec2.rect = { top: 420, bottom: 600, height: 180 };
+  tail.win.dispatch('resize');
+  tail.flushRaf();
+  assert.equal(tail.tocLink2.getAttribute('aria-current'), 'location');
+
+  // 2) Settled pin where nextTargetY moves > 4px but scrollY is still within 4px of nextTargetY stays pinned.
+  tail.doc.documentElement.scrollHeight = 2100;
+  tail.win.scrollY = 1300;
+  tail.win.dispatch('resize');
+  tail.flushRaf();
+  assert.equal(tail.tocLink2.getAttribute('aria-current'), 'location');
+
+  // 3) Unsettled in-flight pin is NOT cleared by a resize callback mid-scroll.
+  const inflight = makeHarness();
+  inflight.win.scrollY = 0;
+  inflight.sec1.rect = { top: 200, bottom: 500, height: 300 };
+  inflight.sec2.rect = { top: 900, bottom: 1300, height: 400 };
+  initTocScrollSpy(inflight.toc, inflight.win, inflight.doc, inflight.header);
+  inflight.flushRaf();
+  assert.equal(inflight.tocLink1.getAttribute('aria-current'), 'location');
+  inflight.toc.dispatch('click', { target: inflight.tocLink2 });
+  inflight.flushRaf();
+  assert.equal(inflight.tocLink2.getAttribute('aria-current'), 'location');
+  inflight.sec2.rect = { top: 1050, bottom: 1450, height: 400 };
+  inflight.win.dispatch('resize');
+  inflight.flushRaf();
+  assert.equal(inflight.tocLink2.getAttribute('aria-current'), 'location');
 });

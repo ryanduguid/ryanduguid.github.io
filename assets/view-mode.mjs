@@ -112,17 +112,15 @@ export function initTocScrollSpy(toc, win, doc, header) {
   let observedOffset = -1;
   let pinned = null;
 
-  const scrollOffset = (el, prop) => (
-    el && typeof win.getComputedStyle === 'function'
-      ? parseFloat(win.getComputedStyle(el)[prop]) || 0
-      : 0
-  );
-
   const targetScrollY = (entry) => {
     const root = doc.documentElement;
     const scrollY = win.scrollY ?? 0;
     const maxScroll = Math.max(0, (root?.scrollHeight ?? 0) - (win.innerHeight ?? 0));
-    const offset = scrollOffset(root, 'scrollPaddingTop') + scrollOffset(entry.target, 'scrollMarginTop');
+    let offset = 0;
+    if (typeof win.getComputedStyle === 'function') {
+      if (root) offset += parseFloat(win.getComputedStyle(root).scrollPaddingTop) || 0;
+      offset += parseFloat(win.getComputedStyle(entry.target).scrollMarginTop) || 0;
+    }
     return Math.max(0, Math.min(maxScroll, scrollY + entry.target.getBoundingClientRect().top - offset));
   };
 
@@ -135,15 +133,25 @@ export function initTocScrollSpy(toc, win, doc, header) {
     rafId = 0;
     const threshold = measureHeaderThreshold(header);
     const visible = entries.filter((entry) => entry.target.getClientRects().length);
+    const scrollY = win.scrollY ?? 0;
+    if (pinned) {
+      if (!visible.includes(pinned.entry)) {
+        pinned = null;
+      } else if (pinned.settled) {
+        const nextTargetY = targetScrollY(pinned.entry);
+        if (Math.abs(nextTargetY - pinned.targetY) > 4 && Math.abs(scrollY - nextTargetY) > 4) {
+          pinned = null;
+        }
+      }
+    }
     let nextIndex;
-    if (pinned && visible.includes(pinned.entry)) {
+    if (pinned) {
       nextIndex = entries.indexOf(pinned.entry);
     } else {
-      pinned = null;
       const current = selectActiveTocTarget(
         visible.map((entry) => ({ top: entry.target.getBoundingClientRect().top })),
         {
-          scrollY: win.scrollY ?? 0,
+          scrollY,
           innerHeight: win.innerHeight ?? 0,
           scrollHeight: doc.documentElement?.scrollHeight ?? 0,
         },
