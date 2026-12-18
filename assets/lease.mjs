@@ -292,6 +292,8 @@ export function leaseComparison(terms, purchase, remeasurement = null) {
  *   liabilityAdjustment: number, carryingAsset: number, assetAdjustment: number, revisedAsset: number,
  *   profitOrLossGain: number, totalInterest: number, rows: LeaseRow[], fullRows: LeaseRow[],
  *   years: LeaseYear[]}} LeaseRemeasurement
+ * @typedef {{start: number, count: number, frequency: FinanceFrequency, byLife: boolean,
+ *   months: number | null, fromPeriod: number, remeasureDate: number}} DepSchedule
  */
 
 /** @param {string} message @param {string} field */
@@ -311,56 +313,53 @@ function addSpread(map, from, to, value) {
   if (before !== value) put(july, value - before);
 }
 
-/** Carrying right-of-use asset at `remeasureDate` and pre-review depreciation by income year.
- * @param {bigint} cost @param {number} start @param {number} count @param {FinanceFrequency} frequency
- * @param {boolean} byLife @param {number | null} months @param {number} fromPeriod @param {number} remeasureDate */
-function preReviewDepreciation(cost, start, count, frequency, byLife, months, fromPeriod, remeasureDate) {
+/** Carrying right-of-use asset at `dep.remeasureDate` and pre-review depreciation by income year.
+ * @param {bigint} cost @param {DepSchedule} dep */
+function preReviewDepreciation(cost, dep) {
   /** @type {Map<string, bigint>} */
   const years = new Map();
   let accumulated = 0n;
-  if (!byLife) {
-    for (let p = 1; p < fromPeriod; p += 1) {
-      const share = ratioCents(cost * BigInt(p), BigInt(count)) - ratioCents(cost * BigInt(p - 1), BigInt(count));
-      addSpread(years, periodsAfter(start, p - 1, frequency), periodsAfter(start, p, frequency), share);
+  if (!dep.byLife) {
+    for (let p = 1; p < dep.fromPeriod; p += 1) {
+      const share = ratioCents(cost * BigInt(p), BigInt(dep.count)) - ratioCents(cost * BigInt(p - 1), BigInt(dep.count));
+      addSpread(years, periodsAfter(dep.start, p - 1, dep.frequency), periodsAfter(dep.start, p, dep.frequency), share);
       accumulated += share;
     }
     return { carryingAsset: cost - accumulated, years };
   }
-  const totalMonths = /** @type {number} */ (months);
+  const totalMonths = /** @type {number} */ (dep.months);
   for (let m = 1; m <= totalMonths; m += 1) {
-    const from = periodsAfter(start, m - 1, 'monthly');
-    if (from >= remeasureDate) break;
-    const to = periodsAfter(start, m, 'monthly');
+    const from = periodsAfter(dep.start, m - 1, 'monthly');
+    if (from >= dep.remeasureDate) break;
+    const to = periodsAfter(dep.start, m, 'monthly');
     const share = ratioCents(cost * BigInt(m), BigInt(totalMonths)) - ratioCents(cost * BigInt(m - 1), BigInt(totalMonths));
-    const part = to <= remeasureDate ? share : ratioCents(share * BigInt(remeasureDate - from), BigInt(to - from));
-    addSpread(years, from, Math.min(to, remeasureDate), part);
+    const part = to <= dep.remeasureDate ? share : ratioCents(share * BigInt(dep.remeasureDate - from), BigInt(to - from));
+    addSpread(years, from, Math.min(to, dep.remeasureDate), part);
     accumulated += part;
   }
   return { carryingAsset: cost - accumulated, years };
 }
 
-/** Prospective straight-line depreciation of `revisedAsset` from `remeasureDate` to depreciation end.
- * @param {Map<string, bigint>} years @param {bigint} revisedAsset @param {number} start @param {number} count
- * @param {FinanceFrequency} frequency @param {boolean} byLife @param {number | null} months
- * @param {number} fromPeriod @param {number} remeasureDate */
-function addProspectiveDepreciation(years, revisedAsset, start, count, frequency, byLife, months, fromPeriod, remeasureDate) {
+/** Prospective straight-line depreciation of `revisedAsset` from `dep.remeasureDate` to depreciation end.
+ * @param {Map<string, bigint>} years @param {bigint} revisedAsset @param {DepSchedule} dep */
+function addProspectiveDepreciation(years, revisedAsset, dep) {
   if (revisedAsset <= 0n) return;
-  if (!byLife) {
-    const remaining = count - fromPeriod + 1;
+  if (!dep.byLife) {
+    const remaining = dep.count - dep.fromPeriod + 1;
     for (let i = 1; i <= remaining; i += 1) {
       const share = ratioCents(revisedAsset * BigInt(i), BigInt(remaining))
         - ratioCents(revisedAsset * BigInt(i - 1), BigInt(remaining));
-      addSpread(years, periodsAfter(start, fromPeriod - 2 + i, frequency), periodsAfter(start, fromPeriod - 1 + i, frequency), share);
+      addSpread(years, periodsAfter(dep.start, dep.fromPeriod - 2 + i, dep.frequency), periodsAfter(dep.start, dep.fromPeriod - 1 + i, dep.frequency), share);
     }
     return;
   }
-  const depEnd = periodsAfter(start, /** @type {number} */ (months), 'monthly');
-  if (depEnd <= remeasureDate) {
-    addSpread(years, remeasureDate, remeasureDate + 1, revisedAsset);
+  const depEnd = periodsAfter(dep.start, /** @type {number} */ (dep.months), 'monthly');
+  if (depEnd <= dep.remeasureDate) {
+    addSpread(years, dep.remeasureDate, dep.remeasureDate + 1, revisedAsset);
     return;
   }
-  const totalDays = BigInt(depEnd - remeasureDate);
-  let cursor = remeasureDate;
+  const totalDays = BigInt(depEnd - dep.remeasureDate);
+  let cursor = dep.remeasureDate;
   let elapsed = 0n;
   while (cursor < depEnd) {
     const nextJuly = Date.UTC(yearStarting(cursor) + 1, 6, 1) / DAY;
@@ -407,6 +406,82 @@ function revisedPaymentCents(originalPayment, review) {
   throw fieldError('Choose how the revised lease payment is entered.', 'review-basis');
 }
 
+/** Remeasured schedule rows from period `k` to maturity at the unchanged discount rate.
+ * @param {{start: number, count: number, frequency: FinanceFrequency, advance: boolean, fromPeriod: number,
+ *   revisedLiability: bigint, nextPayment: bigint, residual: bigint, rateUnits: bigint, den: bigint}} p
+ * @returns {LeaseRow[]} */
+function buildRemeasuredRows(p) {
+  /** @type {LeaseRow[]} */
+  const rows = [];
+  let balance = p.revisedLiability;
+  const last = p.advance && p.residual ? p.count + 1 : p.count;
+  for (let period = p.fromPeriod; period <= last; period += 1) {
+    const isLast = period === last;
+    const paid = (period <= p.count ? p.nextPayment : 0n) + (isLast ? p.residual : 0n);
+    const immediateAdvance = p.advance && period === p.fromPeriod;
+    const interest = immediateAdvance ? 0n : (isLast ? paid - balance : ratioCents(balance * p.rateUnits, p.den));
+    const closing = balance + interest - paid;
+    if (interest < 0n || closing < 0n) {
+      throw new Error('Rounding each period’s interest to the cent leaves a negative balance or last-period interest. Use a larger revised payment or fewer remaining payments.');
+    }
+    rows.push({
+      period,
+      date: isoDay(periodsAfter(p.start, p.advance ? period - 1 : period, p.frequency)),
+      opening: dollars(balance),
+      payment: dollars(paid),
+      interest: dollars(interest),
+      principal: dollars(paid - interest),
+      closing: dollars(closing),
+    });
+    balance = closing;
+  }
+  return rows;
+}
+
+/** Reconciled income-year totals across pre- and post-review periods.
+ * @param {{start: number, frequency: FinanceFrequency, advance: boolean, fromPeriod: number, remeasureDate: number,
+ *   baseLiability: bigint, baseCost: bigint, liabilityAdjustment: bigint, assetAdjustment: bigint,
+ *   targetRow: LeaseRow, priorRows: LeaseRow[], rows: LeaseRow[], depYears: Map<string, bigint>}} p */
+function buildRemeasuredYears(p) {
+  /** @type {Map<string, bigint>} */
+  const intYears = new Map();
+  /** @type {Map<string, bigint>} */
+  const paidYears = new Map();
+  const record = (/** @type {LeaseRow} */ row, /** @type {boolean} */ skipZero) => {
+    const rowInt = BigInt(Math.round(row.interest * 100));
+    if (!skipZero || rowInt !== 0n) {
+      const back = p.advance ? row.period - 2 : row.period - 1;
+      addSpread(intYears, periodsAfter(p.start, back, p.frequency), dayOf(row.date), rowInt);
+    }
+    const payLabel = yearLabel(yearStarting(dayOf(row.date)));
+    paidYears.set(payLabel, (paidYears.get(payLabel) ?? 0n) + BigInt(Math.round(row.payment * 100)));
+  };
+  for (const row of p.priorRows) record(row, false);
+  if (p.advance) {
+    const preReviewInt = BigInt(Math.round(p.targetRow.interest * 100));
+    addSpread(intYears, periodsAfter(p.start, p.fromPeriod - 2, p.frequency), p.remeasureDate, preReviewInt);
+  }
+  for (const row of p.rows) record(row, true);
+  const reviewYear = yearLabel(yearStarting(p.remeasureDate));
+  const labels = [...new Set([...p.depYears.keys(), ...intYears.keys(), ...paidYears.keys(), reviewYear])]
+    .sort((a, b) => a.localeCompare(b));
+  let owed = p.baseLiability;
+  let carried = p.baseCost;
+  const years = labels.map((year) => {
+    const interest = intYears.get(year) ?? 0n;
+    const paid = paidYears.get(year) ?? 0n;
+    const dep = p.depYears.get(year) ?? 0n;
+    if (year === reviewYear) {
+      owed += p.liabilityAdjustment;
+      carried += p.assetAdjustment;
+    }
+    owed += interest - paid;
+    carried -= dep;
+    return { year, interest: dollars(interest), paid: dollars(paid), liability: dollars(owed), depreciation: dollars(dep), asset: dollars(carried) };
+  });
+  return { years, totalInterest: [...intYears.values()].reduce((acc, v) => acc + v, 0n) };
+}
+
 /** Remeasure a lessee's lease liability and right-of-use asset under AASB 16 paragraphs 27(b),
  * 39, 42(b) and 43 following a change in an index or rate (such as a CPI rent review), discounting
  * the revised remaining payments at the unchanged original discount rate.
@@ -422,130 +497,38 @@ export function leaseRemeasurement(terms, review) {
   const originalPayment = BigInt(Math.round(base.payment * 100));
   const nextPayment = revisedPaymentCents(originalPayment, review);
   const residual = BigInt(cents(terms.residual));
-  const { perYear } = FREQUENCIES[terms.frequency];
   const rateUnits = BigInt(Math.round(base.rate * 10000));
-  const den = BigInt(perYear) * 1000000n;
+  const den = BigInt(FREQUENCIES[terms.frequency].perYear) * 1000000n;
   const remaining = base.payments - k + 1;
-
-  // At the start of period k (just before payment k falls due in advance, or immediately after
-  // payment k - 1 in arrears), remaining payments k..count are discounted at the unchanged rate.
-  const targetRow = base.rows.find((row) => row.period === k);
-  if (!targetRow) throw fieldError('The remeasurement period falls outside the lease schedule.', 'review-period');
+  const targetRow = /** @type {LeaseRow} */ (base.rows.find((row) => row.period === k));
   const carryingLiability = BigInt(Math.round(targetRow.opening * 100))
     + (advance ? BigInt(Math.round(targetRow.interest * 100)) : 0n);
   const revisedLiability = presentValue(nextPayment, remaining, { num: rateUnits, den }, advance, residual);
-
   const start = dayOf(terms.start);
   const remeasureDate = periodsAfter(start, k - 1, terms.frequency);
-  const end = periodsAfter(start, base.payments, terms.frequency);
   const months = terms.life.trim() === '' ? null : number(terms.life, { min: 1, max: 600, integer: true });
-  const lifeEnd = months === null ? null : periodsAfter(start, months, 'monthly');
-  const byLife = lifeEnd !== null && (terms.ownership === 'yes' || lifeEnd < end);
+  const byLife = months !== null && (terms.ownership === 'yes' || periodsAfter(start, months, 'monthly') < periodsAfter(start, base.payments, terms.frequency));
   const baseCost = BigInt(Math.round(base.cost * 100));
-  const { carryingAsset, years: depYears } = preReviewDepreciation(
-    baseCost, start, base.payments, terms.frequency, byLife, months, k, remeasureDate,
-  );
-
-  // AASB 16 paragraph 39: adjust the right-of-use asset, recognising any downward excess in profit or loss.
+  /** @type {DepSchedule} */
+  const dep = { start, count: base.payments, frequency: terms.frequency, byLife, months, fromPeriod: k, remeasureDate };
+  const { carryingAsset, years: depYears } = preReviewDepreciation(baseCost, dep);
   const liabilityAdjustment = revisedLiability - carryingLiability;
-  let assetAdjustment = liabilityAdjustment;
-  let profitOrLossGain = 0n;
-  if (liabilityAdjustment < 0n && -liabilityAdjustment > carryingAsset) {
-    assetAdjustment = -carryingAsset;
-    profitOrLossGain = -liabilityAdjustment - carryingAsset;
-  }
+  const excessDown = liabilityAdjustment < 0n && -liabilityAdjustment > carryingAsset;
+  const assetAdjustment = excessDown ? -carryingAsset : liabilityAdjustment;
+  const profitOrLossGain = excessDown ? -liabilityAdjustment - carryingAsset : 0n;
   const revisedAsset = carryingAsset + assetAdjustment;
-  addProspectiveDepreciation(depYears, revisedAsset, start, base.payments, terms.frequency, byLife, months, k, remeasureDate);
-
-  /** @type {LeaseRow[]} */
-  const rows = [];
-  let balance = revisedLiability;
-  const last = advance && residual ? base.payments + 1 : base.payments;
-  for (let period = k; period <= last; period += 1) {
-    const isLast = period === last;
-    const paid = (period <= base.payments ? nextPayment : 0n) + (isLast ? residual : 0n);
-    const immediateAdvance = advance && period === k;
-    const interest = immediateAdvance ? 0n : (isLast ? paid - balance : ratioCents(balance * rateUnits, den));
-    const closing = balance + interest - paid;
-    if (interest < 0n || closing < 0n) {
-      throw new Error('Rounding each period’s interest to the cent leaves a negative balance or last-period interest. Use a larger revised payment or fewer remaining payments.');
-    }
-    rows.push({
-      period,
-      date: isoDay(periodsAfter(start, advance ? period - 1 : period, terms.frequency)),
-      opening: dollars(balance),
-      payment: dollars(paid),
-      interest: dollars(interest),
-      principal: dollars(paid - interest),
-      closing: dollars(closing),
-    });
-    balance = closing;
-  }
-
-  // Build full remeasured schedule and reconciled income-year table across the whole lease term.
+  addProspectiveDepreciation(depYears, revisedAsset, dep);
+  const rows = buildRemeasuredRows({ start, count: base.payments, frequency: terms.frequency, advance, fromPeriod: k, revisedLiability, nextPayment, residual, rateUnits, den });
   const priorRows = base.rows.filter((row) => row.period < k);
-  const fullRows = [...priorRows, ...rows];
-  /** @type {Map<string, bigint>} */
-  const intYears = new Map();
-  /** @type {Map<string, bigint>} */
-  const paidYears = new Map();
-  for (const row of priorRows) {
-    const rowInt = BigInt(Math.round(row.interest * 100));
-    const back = advance ? row.period - 2 : row.period - 1;
-    addSpread(intYears, periodsAfter(start, back, terms.frequency), dayOf(row.date), rowInt);
-    const payLabel = yearLabel(yearStarting(dayOf(row.date)));
-    paidYears.set(payLabel, (paidYears.get(payLabel) ?? 0n) + BigInt(Math.round(row.payment * 100)));
-  }
-  if (advance) {
-    const preReviewInt = BigInt(Math.round(targetRow.interest * 100));
-    addSpread(intYears, periodsAfter(start, k - 2, terms.frequency), remeasureDate, preReviewInt);
-  }
-  for (const row of rows) {
-    const rowInt = BigInt(Math.round(row.interest * 100));
-    if (rowInt !== 0n) {
-      const back = advance ? row.period - 2 : row.period - 1;
-      addSpread(intYears, periodsAfter(start, back, terms.frequency), dayOf(row.date), rowInt);
-    }
-    const payLabel = yearLabel(yearStarting(dayOf(row.date)));
-    paidYears.set(payLabel, (paidYears.get(payLabel) ?? 0n) + BigInt(Math.round(row.payment * 100)));
-  }
-  const reviewYear = yearLabel(yearStarting(remeasureDate));
-  const labels = [...new Set([...depYears.keys(), ...intYears.keys(), ...paidYears.keys(), reviewYear])]
-    .sort((a, b) => a.localeCompare(b));
-  let owed = BigInt(Math.round(base.liability * 100));
-  let carried = baseCost;
-  const years = labels.map((year) => {
-    const interest = intYears.get(year) ?? 0n;
-    const paid = paidYears.get(year) ?? 0n;
-    const dep = depYears.get(year) ?? 0n;
-    if (year === reviewYear) {
-      owed += liabilityAdjustment;
-      carried += assetAdjustment;
-    }
-    owed += interest - paid;
-    carried -= dep;
-    return { year, interest: dollars(interest), paid: dollars(paid), liability: dollars(owed), depreciation: dollars(dep), asset: dollars(carried) };
-  });
-  const totalInterest = [...intYears.values()].reduce((acc, v) => acc + v, 0n);
-
+  const { years, totalInterest } = buildRemeasuredYears({ start, frequency: terms.frequency, advance, fromPeriod: k, remeasureDate, baseLiability: BigInt(Math.round(base.liability * 100)), baseCost, liabilityAdjustment, assetAdjustment, targetRow, priorRows, rows, depYears });
   return {
-    fromPeriod: k,
-    date: isoDay(remeasureDate),
-    remainingPayments: remaining,
-    originalPayment: dollars(originalPayment),
-    revisedPayment: dollars(nextPayment),
-    rate: base.rate,
-    carryingLiability: dollars(carryingLiability),
-    revisedLiability: dollars(revisedLiability),
-    liabilityAdjustment: dollars(liabilityAdjustment),
-    carryingAsset: dollars(carryingAsset),
-    assetAdjustment: dollars(assetAdjustment),
-    revisedAsset: dollars(revisedAsset),
-    profitOrLossGain: dollars(profitOrLossGain),
-    totalInterest: dollars(totalInterest),
-    rows,
-    fullRows,
-    years,
+    fromPeriod: k, date: isoDay(remeasureDate), remainingPayments: remaining,
+    originalPayment: dollars(originalPayment), revisedPayment: dollars(nextPayment), rate: base.rate,
+    carryingLiability: dollars(carryingLiability), revisedLiability: dollars(revisedLiability),
+    liabilityAdjustment: dollars(liabilityAdjustment), carryingAsset: dollars(carryingAsset),
+    assetAdjustment: dollars(assetAdjustment), revisedAsset: dollars(revisedAsset),
+    profitOrLossGain: dollars(profitOrLossGain), totalInterest: dollars(totalInterest),
+    rows, fullRows: [...priorRows, ...rows], years,
   };
 }
 

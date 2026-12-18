@@ -83,10 +83,9 @@ function percentage(year, code, tier) {
   const start = Number(year.slice(0, 4)) + later;
   const table = PERCENTAGES.get(start);
   if (!table) {
-    const actNote = start >= 2027 ? ' (taking account of Act No. 116 of 2026 from 1 April 2027)' : '';
     refuse('private_health_insurance_rebate.rate_unpublished', `Benefit code ${code}: the rebate percentages from `
-      + `1 April ${start}${actNote} were not published when this was checked on 18 December 2026 (the ATO: they `
-      + `‘will become available in March ${start}’).`);
+      + `1 April ${start} (taking account of Act No. 116 of 2026 from 1 April 2027) were not published when this `
+      + `was checked on 18 December 2026 (the ATO: they ‘will become available in March ${start}’).`);
   }
   return tier === 3 ? 0 : /** @type {number} */ (table.at(band)?.at(tier));
 }

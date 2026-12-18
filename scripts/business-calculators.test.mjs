@@ -6309,8 +6309,30 @@ test('lease remeasurement reproduces IFRS 16 Example 14A and handles downward P&
   assert.throws(() => calculations.leaseRemeasurement({ ...LEASE_TERMS, payments: '1' }, { fromPeriod: '2', basis: 'payment', revisedPayment: '100' }), (err) => /at least 2 payments/.test(err.message) && err.field === 'payments');
   assert.throws(() => calculations.leaseRemeasurement(LEASE_TERMS, { fromPeriod: '1', basis: 'payment', revisedPayment: '100' }), (err) => /between 2 and 60/.test(err.message) && err.field === 'review-period');
   assert.throws(() => calculations.leaseRemeasurement(LEASE_TERMS, { fromPeriod: '2', basis: /** @type {any} */ ('other') }), (err) => /Choose how the revised lease payment is entered/.test(err.message) && err.field === 'review-basis');
+  assert.throws(() => calculations.leaseRemeasurement(LEASE_TERMS, { fromPeriod: '2', basis: 'payment', revisedPayment: '0' }), (err) => err.field === 'revised-payment');
   assert.throws(() => calculations.leaseRemeasurement(LEASE_TERMS, { fromPeriod: '2', basis: 'index', baseIndex: '', currentIndex: '135' }), (err) => err.field === 'base-index');
+  assert.throws(() => calculations.leaseRemeasurement(LEASE_TERMS, { fromPeriod: '2', basis: 'index', baseIndex: '100', currentIndex: '' }), (err) => err.field === 'current-index');
+  const tinyLease = { ...LEASE_TERMS, payment: '1', payments: '2', rate: '0', direct: '0' };
+  assert.throws(() => calculations.leaseRemeasurement(tinyLease, { fromPeriod: '2', basis: 'index', baseIndex: '10000', currentIndex: '0.01' }), (err) => err.field === 'current-index');
+  assert.throws(() => calculations.leaseRemeasurement(LEASE_TERMS, { fromPeriod: '2', basis: 'rate', changePercent: 'bad' }), (err) => err.field === 'cpi-change');
+  assert.throws(() => calculations.leaseRemeasurement(tinyLease, { fromPeriod: '2', basis: 'rate', changePercent: '-99.99' }), (err) => err.field === 'cpi-change');
   assert.throws(() => calculations.leaseRemeasurement({ ...LEASE_TERMS, payment: '100', payments: '10', frequency: 'annual', timing: 'advance', rate: '7.5', direct: '0' }, { fromPeriod: '2', basis: 'payment', revisedPayment: '0.01' }), /negative balance/);
+
+  // Useful-life depreciation branches (ownership transfer with life spanning past review, and life ending before review).
+  const byLife = worked(() => calculations.leaseRemeasurement({ ...LEASE_TERMS, payments: '24', ownership: 'yes', life: '36', direct: '0' }, { fromPeriod: '13', basis: 'rate', changePercent: '10' }));
+  assert.equal(byLife.years.at(-1).asset, 0);
+  const fullyDep = worked(() => calculations.leaseRemeasurement({ ...LEASE_TERMS, payments: '24', ownership: 'no', life: '6', direct: '0' }, { fromPeriod: '13', basis: 'rate', changePercent: '10' }));
+  assert.equal(fullyDep.carryingAsset, 0);
+  assert.equal(fullyDep.years.at(-1).asset, 0);
+
+  // Lease result covers downward journal with P&L gain, zero adjustment, and residual in lease comparison.
+  const downFields = { ...formDefaults(leaseHtml), payment: '1000', payments: '24', rate: '6', direct: '0', incentives: '18000', residual: '500', remeasure: 'yes', 'review-period': '13', 'review-basis': 'rate', 'cpi-change': '-80', compare: 'yes' };
+  const downRes = calculations.leaseResult((name) => downFields[name], aud);
+  assert.deepEqual(downRes.tables.remeasurement.map((row) => row[0]), ['Debit lease liability', 'Credit right-of-use asset', 'Credit profit or loss (gain on remeasurement)']);
+  assert.ok(downRes.rows.some(([label]) => /profit or loss/.test(label)));
+  const flatFields = { ...formDefaults(leaseHtml), remeasure: 'yes', 'review-period': '13', 'review-basis': 'rate', 'cpi-change': '0' };
+  const flatRes = calculations.leaseResult((name) => flatFields[name], aud);
+  assert.deepEqual(flatRes.tables.remeasurement, [['No remeasurement adjustment required', aud(0)]]);
 });
 
 // The workers compensation premium page: how each call and result reads, each scheme's published

@@ -172,11 +172,13 @@ pub fn generate(
 
 /// Create `output_dir` (refusing if it already exists) and write `badge.json` and `report.md`.
 pub fn write_report(output_dir: &Path, report: &ReportOutput) -> Result<(), String> {
-    fs::create_dir(output_dir).map_err(|err| format!("create {}: {err}", output_dir.display()))?;
+    let io_err = |what: &str, err: std::io::Error| format!("{what}: {err}");
+    fs::create_dir(output_dir)
+        .map_err(|e| io_err(&format!("create {}", output_dir.display()), e))?;
     fs::write(output_dir.join("badge.json"), &report.badge_json)
-        .map_err(|err| format!("write badge.json: {err}"))?;
+        .map_err(|e| io_err("write badge.json", e))?;
     fs::write(output_dir.join("report.md"), &report.report_md)
-        .map_err(|err| format!("write report.md: {err}"))?;
+        .map_err(|e| io_err("write report.md", e))?;
     Ok(())
 }
 
@@ -358,7 +360,7 @@ mod tests {
     }
 
     #[test]
-    fn rejects_empty_scope_empty_controls_duplicate_names_and_bad_cli_args() {
+    fn rejects_empty_scope_empty_controls_and_duplicate_names() {
         let mut no_selected = sample_table();
         no_selected.mutations.retain(|m| m.file != SELECTED_FILE);
         assert_eq!(
@@ -401,7 +403,10 @@ mod tests {
             .unwrap_err(),
             "Incomplete mutation run or ambiguous plan"
         );
+    }
 
+    #[test]
+    fn rejects_bad_cli_args_and_missing_log() {
         assert_eq!(run(&["--help".into()]).unwrap_err(), USAGE.trim_end());
         assert_eq!(run(&["only-one".into()]).unwrap_err(), USAGE.trim_end());
         let temp = tempfile::tempdir().expect("tempdir");
