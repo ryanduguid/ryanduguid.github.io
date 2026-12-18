@@ -777,19 +777,54 @@ test('initTocScrollSpy honours clicked and hashed TOC targets then releases on m
   h.flushRaf();
   assert.equal(tocLink3.getAttribute('aria-current'), 'location');
 
-  // Interrupting an unsettled smooth scroll by scrolling the opposite direction releases pin immediately.
+  // Interrupting an unsettled smooth scroll by drifting away in small 1-2px increments
+  // must not ratchet minDist upward; once total drift exceeds 2px past minDist, pin releases.
   setScroll(100);
   h.win.dispatch('scroll');
   h.flushRaf();
   h.toc.dispatch('click', { target: h.tocLink2 });
   h.flushRaf();
   assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
-  setScroll(50);
+  // Move partway toward target (minDist shrinks from 1100 to 10), staying unsettled (> 4px).
+  setScroll(1190);
+  h.win.dispatch('scroll');
+  h.flushRaf();
+  assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
+  // Drift away in 1px steps: +1px and +2px stay pinned without ratcheting, +3px releases.
+  setScroll(1189);
+  h.win.dispatch('scroll');
+  h.flushRaf();
+  assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
+  setScroll(1188);
+  h.win.dispatch('scroll');
+  h.flushRaf();
+  assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
+  setScroll(1187);
+  h.win.dispatch('scroll');
+  h.flushRaf();
+  // Because pin cleared at 1187 (not ratcheted), scrolling to 1200 now selects sec-3 via scroll-spy.
+  setScroll(1200);
+  h.win.dispatch('scroll');
+  h.flushRaf();
+  assert.equal(tocLink3.getAttribute('aria-current'), 'location');
+
+  // Repeating slow 1px/2px drift from scrollY=100 directly releases pin at 97 -> sec-1.
+  setScroll(100);
+  h.win.dispatch('scroll');
+  h.flushRaf();
+  h.toc.dispatch('click', { target: h.tocLink2 });
+  h.flushRaf();
+  assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
+  setScroll(98);
+  h.win.dispatch('scroll');
+  h.flushRaf();
+  assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
+  setScroll(97);
   h.win.dispatch('scroll');
   h.flushRaf();
   assert.equal(h.tocLink1.getAttribute('aria-current'), 'location');
 
-  // hashchange to a TOC entry pins it; hiding that target or changing to a non-TOC hash releases it.
+  // hashchange/click to a hidden TOC target clears pin cleanly via pinEntry's hidden-target guard.
   setScroll(1200);
   h.win.location.hash = '#sec-3';
   h.win.dispatch('hashchange');
@@ -801,6 +836,9 @@ test('initTocScrollSpy honours clicked and hashed TOC targets then releases on m
   assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
   h.sec2.hidden = true;
   h.win.dispatch('scroll');
+  h.flushRaf();
+  assert.equal(tocLink3.getAttribute('aria-current'), 'location');
+  h.toc.dispatch('click', { target: h.tocLink2 });
   h.flushRaf();
   assert.equal(tocLink3.getAttribute('aria-current'), 'location');
   h.sec2.hidden = false;

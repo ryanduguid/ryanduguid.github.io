@@ -176,7 +176,7 @@ export function initTocScrollSpy(toc, win, doc, header) {
     } else {
       const targetY = targetScrollY(entry);
       const dist = Math.abs((win.scrollY ?? 0) - targetY);
-      pinned = { entry, targetY, lastDist: dist, settled: dist <= 4 };
+      pinned = { entry, targetY, minDist: dist, settled: dist <= 4 };
     }
     scheduleSync();
   };
@@ -184,10 +184,10 @@ export function initTocScrollSpy(toc, win, doc, header) {
   const onScroll = () => {
     if (pinned) {
       const dist = Math.abs((win.scrollY ?? 0) - pinned.targetY);
-      if (pinned.settled ? dist > 4 : dist > pinned.lastDist + 2) {
+      if (pinned.settled ? dist > 4 : dist > pinned.minDist + 2) {
         pinned = null;
       } else {
-        pinned.lastDist = dist;
+        if (dist < pinned.minDist) pinned.minDist = dist;
         if (dist <= 4) pinned.settled = true;
       }
     }

@@ -202,7 +202,15 @@ test('page edges and gaps that the visual evaluation found touching', async ({ p
       label: links.closest('.more-index').querySelector('h2').textContent.trim(),
       gap: links.getBoundingClientRect().top - links.previousElementSibling.getBoundingClientRect().bottom,
     }));
-    return { results, moreLinkGaps };
+    const rowLinks = [...document.querySelectorAll('.adoption-links > a, .more-index__links a')].map((link) => {
+      const style = getComputedStyle(link);
+      return {
+        label: link.textContent.trim().slice(0, 48),
+        paddingTop: parseFloat(style.paddingTop),
+        paddingBottom: parseFloat(style.paddingBottom),
+      };
+    });
+    return { results, moreLinkGaps, rowLinks };
   });
   expect(headingRules.results.filter((r) => r.isMoreIndex)).toHaveLength(3);
   for (const rule of headingRules.results) {
@@ -217,6 +225,11 @@ test('page edges and gaps that the visual evaluation found touching', async ({ p
   expect(headingRules.moreLinkGaps).toHaveLength(2);
   for (const item of headingRules.moreLinkGaps) {
     expect(item.gap, `${item.label} paragraph-to-links gap`).toBeGreaterThanOrEqual(16);
+  }
+  expect(headingRules.rowLinks.length).toBeGreaterThan(0);
+  for (const link of headingRules.rowLinks) {
+    expect(link.paddingTop, `${link.label} padding-top`).toBeGreaterThanOrEqual(16);
+    expect(link.paddingBottom, `${link.label} padding-bottom`).toBeGreaterThanOrEqual(16);
   }
 
   await page.goto('/changelog/');
