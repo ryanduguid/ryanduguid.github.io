@@ -507,7 +507,8 @@ export function leaseRemeasurement(terms, review) {
   const start = dayOf(terms.start);
   const remeasureDate = periodsAfter(start, k - 1, terms.frequency);
   const months = terms.life.trim() === '' ? null : number(terms.life, { min: 1, max: 600, integer: true });
-  const byLife = months !== null && (terms.ownership === 'yes' || periodsAfter(start, months, 'monthly') < periodsAfter(start, base.payments, terms.frequency));
+  const lifeEnd = months === null ? null : periodsAfter(start, months, 'monthly');
+  const byLife = lifeEnd !== null && (terms.ownership === 'yes' || lifeEnd < periodsAfter(start, base.payments, terms.frequency));
   const baseCost = BigInt(Math.round(base.cost * 100));
   /** @type {DepSchedule} */
   const dep = { start, count: base.payments, frequency: terms.frequency, byLife, months, fromPeriod: k, remeasureDate };
