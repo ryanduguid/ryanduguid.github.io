@@ -59,6 +59,30 @@ export function hourlyRate(cost, profit, hours) {
 
 /** Rounding steps a fixed fee can round up to, in cents. */
 const FEE_STEPS = new Map([['0.01', 1n], ['10', 1000n], ['50', 5000n], ['100', 10000n]]);
+const QUOTE_FEE_STEPS = new Map([['0.01', 1n], ['5', 500n], ['10', 1000n], ['50', 5000n], ['100', 10000n]]);
+
+/** Round `numerator / denominator` up to the next whole multiple of `step`.
+ * @param {bigint} numerator @param {bigint} denominator @param {bigint} step */
+const roundUpToStep = (numerator, denominator, step) => (numerator + denominator - 1n) / denominator * step;
+
+/** Margin-adjusted rounding denominator for `margin` hundredths of a per cent and `step` cents.
+ * @param {bigint} margin @param {bigint} step */
+const marginDenominator = (margin, step) => (10000n - margin) * step;
+
+/** GST, $1B guard and monthly instalment schedule shared by fixed-fee quotes.
+ * @param {bigint} fee @param {bigint} time @param {boolean} addGst @param {bigint} count */
+function feeTotals(fee, time, addGst, count) {
+  const tax = addGst ? ratioCents(fee, 10n) : 0n;
+  const total = fee + tax;
+  if (total > 100000000000n) throw new Error('The fee is over $1,000,000,000. Use smaller amounts.');
+  // Each instalment is the total divided evenly, rounded down to the cent; the first also
+  // carries the cents left over, so the instalments add up to the total and the share paid
+  // after any number of months is never less than that many months' share of the fee.
+  const instalment = total / count;
+  return { fee: Number(fee) / 100, gst: Number(tax) / 100, total: Number(total) / 100,
+    first: Number(total - instalment * (count - 1n)) / 100, instalment: Number(instalment) / 100,
+    effectiveRate: ratioMoney(fee * 100n, time) };
+}
 
 /** A fixed fee from estimated hours at an hourly rate, or at a cost per hour with a target
  * margin on the fee, then GST and monthly instalments that add up to it to the cent.
@@ -76,18 +100,90 @@ export function fixedFee(hours, rate, marginPercent, roundTo, addGst, instalment
   const count = BigInt(number(instalments, { min: 1, max: 24, integer: true }));
   // hours x rate / (1 - margin), in cents, rounded up to the step so the fee keeps the margin.
   const numerator = time * BigInt(cents(rate)) * 100n;
-  const denominator = (10000n - margin) * step;
-  const fee = (numerator + denominator - 1n) / denominator * step;
-  const tax = addGst ? ratioCents(fee, 10n) : 0n;
-  const total = fee + tax;
-  if (total > 100000000000n) throw new Error('The fee is over $1,000,000,000. Use smaller amounts.');
-  // Each instalment is the total divided evenly, rounded down to the cent; the first also
-  // carries the cents left over, so the instalments add up to the total and the share paid
-  // after any number of months is never less than that many months' share of the fee.
-  const instalment = total / count;
-  return { fee: Number(fee) / 100, gst: Number(tax) / 100, total: Number(total) / 100,
-    first: Number(total - instalment * (count - 1n)) / 100, instalment: Number(instalment) / 100,
-    effectiveRate: ratioMoney(fee * 100n, time) };
+  const fee = roundUpToStep(numerator, marginDenominator(margin, step), step);
+  return feeTotals(fee, time, addGst, count);
+}
+
+/** Validate and price one service line in a fixed fee quote.
+ * @param {{ entity?: string, service?: string, hours: string, complexity?: string, occurrences?: string }} line
+ * @param {number} idx
+ * @param {{ rateCents: bigint, buffer: bigint, denominator: bigint, step: bigint }} cfg */
+function priceFixedFeeLine(line, idx, cfg) {
+  if (!line || typeof line !== 'object') throw new Error('Each service line must be an object.');
+  if (line.entity !== undefined && typeof line.entity !== 'string') throw new Error('Entity name must be text.');
+  if (line.service !== undefined && typeof line.service !== 'string') throw new Error('Service name must be text.');
+  const rawEntity = (line.entity ?? '').trim();
+  const rawService = (line.service ?? '').trim();
+  if (rawEntity.length > 120) throw new Error('Entity name must be 120 characters or fewer.');
+  if (rawService.length > 120) throw new Error('Service name must be 120 characters or fewer.');
+  const entity = rawEntity || 'Primary entity';
+  const service = rawService || `Service ${idx + 1}`;
+  const hoursScaled = BigInt(Math.round(number(line.hours, { min: 0.01, max: 8784 }) * 100));
+  const factorScaled = BigInt(Math.round(number(line.complexity ?? '1', { min: 0.5, max: 3 }) * 100));
+  const occ = BigInt(number(line.occurrences ?? '1', { min: 1, max: 52, integer: true }));
+  const numerator = hoursScaled * factorScaled * cfg.rateCents * (10000n + cfg.buffer);
+  const feePerOccurrence = roundUpToStep(numerator, cfg.denominator, cfg.step);
+  const annualFee = feePerOccurrence * occ;
+  const annualHours = hoursScaled * occ;
+  return {
+    annualFee,
+    annualHours,
+    parsed: {
+      entity, service, hours: Number(hoursScaled) / 100, complexity: Number(factorScaled) / 100,
+      occurrences: Number(occ), annualHours: Number(annualHours) / 100,
+      feePerOccurrence: Number(feePerOccurrence) / 100, annualFee: Number(annualFee) / 100,
+    },
+  };
+}
+
+/** Multi-service and family-group fixed fee quote with complexity factor, scope buffer and annual
+ * occurrences, rounded up per occurrence to the chosen step so margin and buffer are preserved.
+ * @param {{
+ *   rate: string,
+ *   marginPercent?: string,
+ *   scopeBufferPercent?: string,
+ *   roundTo?: '0.01' | '5' | '10' | '50' | '100',
+ *   addGst?: boolean,
+ *   instalments?: string,
+ *   lines: Array<{ entity?: string, service?: string, hours: string, complexity?: string, occurrences?: string }>,
+ * }} input */
+export function fixedFeeQuote(input) {
+  if (!input || typeof input !== 'object') throw new Error('Enter fixed fee quote inputs.');
+  const { rate, marginPercent = '0', scopeBufferPercent = '0', roundTo = '10', addGst = true, instalments = '12', lines } = input;
+  const step = QUOTE_FEE_STEPS.get(roundTo);
+  if (!step) throw new Error('Choose a rounding step.');
+  if (typeof addGst !== 'boolean') throw new Error('GST must be true or false.');
+  if (!Array.isArray(lines) || lines.length === 0 || lines.length > 12) {
+    throw new Error('Enter between 1 and 12 service lines.');
+  }
+  const rateCents = BigInt(cents(rate));
+  const margin = BigInt(Math.round(number(marginPercent, { max: 99.99 }) * 100));
+  const buffer = BigInt(Math.round(number(scopeBufferPercent, { max: 50 }) * 100));
+  const count = BigInt(number(instalments, { min: 1, max: 24, integer: true }));
+  const denominator = 10000n * marginDenominator(margin, step);
+  const parsedLines = [];
+  /** @type {Map<string, { entity: string, hours: bigint, fee: bigint }>} */
+  const byEntity = new Map();
+  let totalFee = 0n;
+  let totalHours = 0n;
+  for (const [idx, line] of lines.entries()) {
+    const priced = priceFixedFeeLine(line, idx, { rateCents, buffer, denominator, step });
+    totalFee += priced.annualFee;
+    totalHours += priced.annualHours;
+    const existing = byEntity.get(priced.parsed.entity) ?? { entity: priced.parsed.entity, hours: 0n, fee: 0n };
+    existing.hours += priced.annualHours;
+    existing.fee += priced.annualFee;
+    byEntity.set(priced.parsed.entity, existing);
+    parsedLines.push(priced.parsed);
+  }
+  const entities = [...byEntity.values()].map((entry) => ({
+    entity: entry.entity, hours: Number(entry.hours) / 100, fee: Number(entry.fee) / 100,
+  }));
+  return {
+    ...feeTotals(totalFee, totalHours, addGst, count),
+    totalHours: Number(totalHours) / 100,
+    lines: parsedLines, entities,
+  };
 }
 
 /** @param {string} actual @param {string} budget @param {'income' | 'cost'} kind */

@@ -139,6 +139,16 @@ const fee: number = calculate.fixedFee('18.5', '95', '40', '10', true, '12').fir
 calculate.fixedFee('18.5', '95', '40', '5', true, '12');
 // @ts-expect-error Adding GST is a boolean flag.
 calculate.fixedFee('18.5', '95', '40', '10', 'yes', '12');
+const familyQuote: number = calculate.fixedFeeQuote({
+  rate: '95', marginPercent: '40', roundTo: '5', addGst: true, instalments: '12',
+  scopeBufferPercent: '10',
+  lines: [{ service: 'Individual return', entity: 'Alex', hours: '4', complexity: '1.15', occurrences: '1' }],
+}).entities[0].fee;
+calculate.fixedFeeQuote({
+  // @ts-expect-error A fixed fee quote rounds up to the cent, $5, $10, $50 or $100 only.
+  rate: '95', marginPercent: '40', roundTo: '25', addGst: true, instalments: '12',
+  lines: [{ hours: '4' }],
+});
 const member = { balance: '4000000', earnings: '100000', child: false, settlement: false, died: false };
 const division296Year = { largeThreshold: '3000000', veryLargeThreshold: '10000000', rate: '15', veryLargeRate: '10' };
 const division296Total: number = calculate.division296(member, division296Year).total;

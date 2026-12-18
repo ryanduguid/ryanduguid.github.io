@@ -1,0 +1,57 @@
+{
+  "format": "duguid.com.au/mcp-discovery/1",
+  "publisher": {
+    "name": "Ryan Duguid",
+    "url": "https://duguid.com.au/"
+  },
+  "servers": [
+    {
+      "name": "io.github.ryanduguid/aus-accounting",
+      "title": "aus-accounting-mcp",
+      "description": "Keyless hosted Australian tax calculators (HTTP) and local stdio server with deterministic Australian tax, BAS, Division 7A, Payday Super, GST and FBT worksheets. Not advice.",
+      "repository": "https://github.com/ryanduguid/australian-accounting",
+      "docs": "https://duguid.com.au/tools/australian-tax-ai-agents/",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://duguid.com.au/mcp"
+        }
+      ],
+      "packages": [
+        {
+          "registry": "pypi",
+          "identifier": "aus-accounting-mcp",
+          "transport": "stdio"
+        }
+      ],
+      "transport": [
+        "streamable-http",
+        "stdio"
+      ],
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "name": "io.github.ryanduguid/au-fpa-pack",
+      "title": "OzFPA",
+      "description": "Local Australian FP&A stdio server for 13-week cash workbooks and variance summaries. Not advice.",
+      "repository": "https://github.com/ryanduguid/OzFPA",
+      "docs": "https://duguid.com.au/examples/profit-vs-cash-flow/",
+      "packages": [
+        {
+          "registry": "pypi",
+          "identifier": "au-fpa-pack",
+          "transport": "stdio"
+        }
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "license": "Apache-2.0 AND MIT"
+    }
+  ],
+  "webmcp": {
+    "directory": "https://duguid.com.au/tools/",
+    "index": "https://duguid.com.au/llms.txt",
+    "agent_skills": "https://duguid.com.au/.well-known/agent-skills/index.json"
+  }
+}
