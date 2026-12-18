@@ -1083,12 +1083,73 @@ const CUSTOM_HANDLERS = new Map([
     const addGst = form.elements.namedItem('gst').checked;
     const step = value('round');
     const months = Number(value('instalments'));
-    const r = calculate.fixedFee(value('hours'), value('rate'), value('margin'), step, addGst, value('instalments'));
-    return { result: { inputs: `${count(value('hours'), 'hour')} at ${money('rate')} an hour, ${value('margin')}% margin, fee rounded up to ${step === '0.01' ? 'the cent' : `the next $${step}`}, ${addGst ? 'GST added' : 'no GST'}, ${count(value('instalments'), 'monthly instalment')}`, principal: 2,
-      rows: [['Fee before GST', aud(r.fee)], ['GST', aud(r.gst)], ['Fee including GST', aud(r.total)],
-        [months === 1 ? 'Paid at once' : 'First instalment', aud(r.first)],
-        ...(months === 1 ? [] : [[`Instalments 2 to ${months}, each`, aud(r.instalment)]]),
-        ['Effective hourly rate before GST', aud(r.effectiveRate)]] } };
+    const complexity = (value('complexity') || '1').trim();
+    const buffer = (value('buffer') || '0').trim();
+    const occurrences = (value('occurrences') || '1').trim();
+    const extraLines = [];
+    for (let i = 2; i <= 8; i += 1) {
+      const h = (value(`line-${i}-hours`) || '').trim();
+      if (h) {
+        extraLines.push({
+          entity: (value(`line-${i}-entity`) || '').trim(),
+          service: (value(`line-${i}-service`) || '').trim(),
+          hours: h,
+          complexity: (value(`line-${i}-complexity`) || '1').trim(),
+          occurrences: (value(`line-${i}-occurrences`) || '1').trim(),
+        });
+      }
+    }
+    const line1Entity = (value('line-1-entity') || '').trim();
+    const line1Service = (value('line-1-service') || '').trim();
+    const defaultLine1 = (line1Entity === '' || line1Entity === 'Primary entity')
+      && (line1Service === '' || line1Service === 'Service 1');
+    if (extraLines.length === 0 && defaultLine1
+      && Number(complexity) === 1 && Number(buffer) === 0 && Number(occurrences) === 1 && step !== '5') {
+      const r = calculate.fixedFee(value('hours'), value('rate'), value('margin'), step, addGst, value('instalments'));
+      return { result: { inputs: `${count(value('hours'), 'hour')} at ${money('rate')} an hour, ${value('margin')}% margin, fee rounded up to ${step === '0.01' ? 'the cent' : `the next $${step}`}, ${addGst ? 'GST added' : 'no GST'}, ${count(value('instalments'), 'monthly instalment')}`, principal: 2,
+        rows: [['Fee before GST', aud(r.fee)], ['GST', aud(r.gst)], ['Fee including GST', aud(r.total)],
+          [months === 1 ? 'Paid at once' : 'First instalment', aud(r.first)],
+          ...(months === 1 ? [] : [[`Instalments 2 to ${months}, each`, aud(r.instalment)]]),
+          ['Effective hourly rate before GST', aud(r.effectiveRate)]] } };
+    }
+    const primaryLine = {
+      entity: line1Entity || 'Primary entity',
+      service: line1Service || 'Service 1',
+      hours: value('hours'),
+      complexity,
+      occurrences,
+    };
+    const r = calculate.fixedFeeQuote({
+      rate: value('rate'),
+      marginPercent: value('margin'),
+      scopeBufferPercent: buffer,
+      roundTo: step,
+      addGst,
+      instalments: value('instalments'),
+      lines: [primaryLine, ...extraLines],
+    });
+    const entityRows = r.entities.length > 1
+      ? r.entities.map((e) => [`${e.entity} (${e.hours} hours, before GST)`, aud(e.fee)])
+      : [];
+    const lineSummary = r.lines
+      .map((l) => `${l.entity} (${l.service}): ${aud(l.feePerOccurrence)} × ${l.occurrences} = ${aud(l.annualFee)}`)
+      .join('; ');
+    return {
+      result: {
+        inputs: `${r.lines.length} service ${r.lines.length === 1 ? 'line' : 'lines'} (${r.totalHours} estimated hours) at ${money('rate')} an hour, ${value('margin')}% margin, ${buffer}% scope buffer, rounded up to ${step === '0.01' ? 'the cent' : `the next $${step}`}, ${addGst ? 'GST added' : 'no GST'}, ${count(value('instalments'), 'monthly instalment')}`,
+        principal: entityRows.length + 2,
+        rows: [
+          ...entityRows,
+          ['Annual fee before GST', aud(r.fee)],
+          ['GST', aud(r.gst)],
+          ['Annual fee including GST', aud(r.total)],
+          [months === 1 ? 'Paid at once' : 'First instalment', aud(r.first)],
+          ...(months === 1 ? [] : [[`Instalments 2 to ${months}, each`, aud(r.instalment)]]),
+          ['Effective hourly rate before GST', aud(r.effectiveRate)],
+        ],
+        note: lineSummary,
+      },
+    };
   }],
   ['variance', ({ calculate, value, money }) => {
     const r = calculate.variance(value('actual'), value('budget'), value('kind'));

@@ -91,30 +91,111 @@ export function hourlyTool(kit, hourlyRate) {
   });
 }
 
-/** @param {ToolKit} kit @param {BusinessCalculators['fixedFee']} fixedFee */
-export function fixedFeeTool(kit, fixedFee) {
+/** @param {ToolKit} kit @param {BusinessCalculators['fixedFee']} fixedFee @param {BusinessCalculators['fixedFeeQuote']} fixedFeeQuote */
+export function fixedFeeTool(kit, fixedFee, fixedFeeQuote) {
   const { text, choice, whole, record, tool, dollars, CALCULATORS } = kit;
   return tool({
     name: 'calculate_fixed_fee',
     title: 'Fixed fee pricing calculator',
     description: 'Fixed fee in AUD from estimated hours at an hourly rate (or cost per hour with a target margin percentage '
-      + 'under 100%), rounded up to the chosen dollar step ($0.01, $10, $50 or $100), with optional 10% GST, monthly '
-      + 'instalments (1 to 24) that sum to the total to the cent and the effective hourly rate before GST.',
+      + 'under 100%), optional complexity factor (0.5 to 3), scope buffer (0 to 50%), occurrences a year (1 to 52) and '
+      + 'multi-service or family-group lines (up to 12), rounded up to the chosen dollar step ($0.01, $10, $50 or $100), '
+      + 'with optional 10% GST, monthly instalments (1 to 24) that sum to the total to the cent and the effective hourly '
+      + 'rate before GST.',
     inputSchema: record({
-      hours: text('amount', 'Estimated hours for the work, from 0.01 to 8784 with at most 2 decimal places.'),
+      hours: text('amount', 'Estimated hours for the primary work, from 0.01 to 8784 with at most 2 decimal places.'),
       rate: text('amount', 'Hourly rate or cost per hour before GST, in AUD with at most 2 decimal places.'),
       marginPercent: text('percent', 'Target margin as a percentage of the fee, 0 to 99.99; "0" when omitted.'),
       roundTo: choice(['0.01', '10', '50', '100'], 'Dollar step the fee before GST rounds up to; "0.01" when omitted.'),
       addGst: { type: 'boolean', description: 'true to add 10% GST to the fee; false when omitted.' },
       instalments: whole(1, 24, 'Number of monthly instalments, from 1 to 24; 1 when omitted.'),
-    }, ['hours', 'rate']),
-    run({ hours, rate, marginPercent = '0', roundTo = '0.01', addGst = false, instalments = 1 }) {
-      const r = fixedFee(hours, rate, marginPercent, roundTo, addGst, String(instalments));
+      complexityFactor: text('amount', 'Optional complexity multiplier from 0.5 to 3; "1" when omitted.'),
+      scopeBufferPercent: text('percent', 'Optional scope buffer percentage from 0 to 50; "0" when omitted.'),
+      occurrences: whole(1, 52, 'Optional occurrences per year from 1 to 52; 1 when omitted.'),
+      lines: {
+        type: 'array',
+        minItems: 1,
+        maxItems: 12,
+        description: 'Optional multi-service or family-group lines (1 to 12); cannot be combined with top-level hours, complexityFactor or occurrences.',
+        items: record({
+          entity: { type: 'string', maxLength: 120, description: 'Entity name (for family-group subtotals, up to 120 characters).' },
+          service: { type: 'string', maxLength: 120, description: 'Service description (up to 120 characters).' },
+          hours: text('amount', 'Estimated hours per occurrence, 0.01 to 8784.'),
+          complexity: text('amount', 'Complexity multiplier, 0.5 to 3; "1" when omitted.'),
+          occurrences: whole(1, 52, 'Occurrences per year, 1 to 52; 1 when omitted.'),
+        }, ['hours']),
+      },
+    }, ['rate']),
+    run({
+      hours, rate, marginPercent = '0', roundTo = '0.01', addGst = false, instalments = 1,
+      complexityFactor, scopeBufferPercent, occurrences, lines,
+    }) {
+      const useQuote = Array.isArray(lines)
+        || complexityFactor !== undefined
+        || scopeBufferPercent !== undefined
+        || occurrences !== undefined;
+      if (!useQuote) {
+        if (hours === undefined) throw new Error('Enter hours or provide lines.');
+        const r = fixedFee(hours, rate, marginPercent, roundTo, addGst, String(instalments));
+        return {
+          feeBeforeGst: dollars(r.fee), gst: dollars(r.gst), feeIncludingGst: dollars(r.total),
+          firstInstalment: dollars(r.first), remainingInstalment: instalments === 1 ? null : dollars(r.instalment),
+          instalments, effectiveHourlyRate: dollars(r.effectiveRate),
+          currency: 'AUD', source: `${CALCULATORS}fixed-fee/`,
+        };
+      }
+      if (Array.isArray(lines)
+        && (hours !== undefined || complexityFactor !== undefined || occurrences !== undefined)) {
+        throw new Error('Provide either lines or top-level hours, complexityFactor and occurrences, not both.');
+      }
+      const quoteLines = Array.isArray(lines)
+        ? lines.map((l) => ({
+          entity: l.entity,
+          service: l.service,
+          hours: l.hours,
+          complexity: l.complexity ?? '1',
+          occurrences: String(l.occurrences ?? 1),
+        }))
+        : (() => {
+          if (hours === undefined) throw new Error('Enter hours or provide lines.');
+          return [{
+            hours,
+            complexity: complexityFactor ?? '1',
+            occurrences: String(occurrences ?? 1),
+          }];
+        })();
+      const r = fixedFeeQuote({
+        rate,
+        marginPercent,
+        scopeBufferPercent: scopeBufferPercent ?? '0',
+        roundTo,
+        addGst,
+        instalments: String(instalments),
+        lines: quoteLines,
+      });
       return {
-        feeBeforeGst: dollars(r.fee), gst: dollars(r.gst), feeIncludingGst: dollars(r.total),
-        firstInstalment: dollars(r.first), remainingInstalment: instalments === 1 ? null : dollars(r.instalment),
-        instalments, effectiveHourlyRate: dollars(r.effectiveRate),
-        currency: 'AUD', source: `${CALCULATORS}fixed-fee/`,
+        feeBeforeGst: dollars(r.fee),
+        gst: dollars(r.gst),
+        feeIncludingGst: dollars(r.total),
+        firstInstalment: dollars(r.first),
+        remainingInstalment: instalments === 1 ? null : dollars(r.instalment),
+        instalments,
+        totalHours: r.totalHours,
+        effectiveHourlyRate: dollars(r.effectiveRate),
+        lines: r.lines.map((l) => ({
+          entity: l.entity,
+          service: l.service,
+          occurrences: l.occurrences,
+          feePerOccurrence: dollars(l.feePerOccurrence),
+          annualFeeBeforeGst: dollars(l.annualFee),
+        })),
+        entities: r.entities.map((e) => ({
+          entity: e.entity,
+          hours: e.hours,
+          annualFeeBeforeGst: dollars(e.fee),
+        })),
+        currency: 'AUD',
+        source: `${CALCULATORS}fixed-fee/`,
       };
     },
   });
@@ -406,7 +487,7 @@ export function gstMarginSchemeTool(kit, gstMarginScheme) {
  * Business Calculators Cohort A (14 tools), keyed by each form's `data-calculator` slug.
  * @param {ToolKit} kit
  * @param {Pick<BusinessCalculators, 'asicFee' | 'ASIC_FEES' | 'atoPenaltiesInterest' | 'ATO_PENALTY_YEARS'
- *   | 'businessUse' | 'fixedFee' | 'frankingAccount' | 'FRANKING_EVENTS' | 'gicPaymentPlan'
+ *   | 'businessUse' | 'fixedFee' | 'fixedFeeQuote' | 'frankingAccount' | 'FRANKING_EVENTS' | 'gicPaymentPlan'
  *   | 'gstMarginScheme' | 'hourlyRate' | 'luxuryCarTax' | 'LCT_YEARS' | 'LCT_THRESHOLDS'
  *   | 'margin' | 'objectionDeadline' | 'variance' | 'vehicleClass' | 'wineEqualisationTax' | 'WET_YEARS'>} calculate
  */
@@ -415,7 +496,7 @@ export function businessCohortATools(kit, calculate) {
     get 'asic-fees'() { return asicFeesTool(kit, calculate.asicFee, calculate.ASIC_FEES); },
     get 'ato-penalties-interest'() { return atoPenaltiesInterestTool(kit, calculate.atoPenaltiesInterest, calculate.ATO_PENALTY_YEARS); },
     get 'business-use'() { return businessUseTool(kit, calculate.businessUse); },
-    get 'fixed-fee'() { return fixedFeeTool(kit, calculate.fixedFee); },
+    get 'fixed-fee'() { return fixedFeeTool(kit, calculate.fixedFee, calculate.fixedFeeQuote); },
     get 'franking-account'() { return frankingAccountTool(kit, calculate.frankingAccount, calculate.FRANKING_EVENTS); },
     get 'gic-payment-plan'() { return gicPaymentPlanTool(kit, calculate.gicPaymentPlan); },
     get 'gst-margin-scheme'() { return gstMarginSchemeTool(kit, calculate.gstMarginScheme); },

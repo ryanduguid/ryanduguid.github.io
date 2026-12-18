@@ -14,9 +14,29 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 Fixed fee pricing inputs
 
-Estimated hours for the work Hourly rate or cost per hour, before GST (AUD) Target margin on the fee (%) Monthly instalments Round the fee up to The cent The next $10 The next $50 The next $100
+Estimated hours for the work Hourly rate or cost per hour, before GST (AUD) Target margin on the fee (%) Complexity factor (0.5 to 3) Scope buffer (%) Occurrences a year Monthly instalments Round the fee up to The cent The next $5 The next $10 The next $50 The next $100
 
 Add GST at 10%
+
+Price multiple services or a family group (up to 8 lines)
+
+Name the primary entity and service below, then fill in any additional lines. Leave a line’s hours blank to omit it.
+
+Line 1 entity Line 1 service
+
+Line 2 entity Line 2 service Line 2 hours Line 2 complexity Line 2 times a year
+
+Line 3 entity Line 3 service Line 3 hours Line 3 complexity Line 3 times a year
+
+Line 4 entity Line 4 service Line 4 hours Line 4 complexity Line 4 times a year
+
+Line 5 entity Line 5 service Line 5 hours Line 5 complexity Line 5 times a year
+
+Line 6 entity Line 6 service Line 6 hours Line 6 complexity Line 6 times a year
+
+Line 7 entity Line 7 service Line 7 hours Line 7 complexity Line 7 times a year
+
+Line 8 entity Line 8 service Line 8 hours Line 8 complexity Line 8 times a year
 
 Enter a 0% margin when the rate already includes your profit. The hourly pricing calculator works out a rate from annual costs, target profit and billable hours; with a target profit of $0 it gives your cost per hour.
 
@@ -24,13 +44,13 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 
 ## How the fixed fee pricing calculator works
 
-The fixed fee pricing calculator turns an estimate of hours into a fee you can quote before the work starts. Enter your hourly rate with a 0% margin, or your cost per hour with the margin you want the fee to carry: fee = hours × rate / (1 − margin). A margin is a share of the fee, so a 40% margin on a $95 cost is $158.33 an hour, not the $133 a 40% markup would give. The fee then rounds up to the cent or to the next $10, $50 or $100, so rounding never takes it below your rate or margin.
+The fixed fee pricing calculator turns an estimate of hours into a fee you can quote before the work starts, for a single engagement or a multi-entity family group of up to 8 service lines. Enter your hourly rate with a 0% margin, or your cost per hour with the margin you want the fee to carry: per-occurrence fee = hours × complexity factor × rate / (1 − margin) × (1 + scope buffer). A margin is a share of the fee, so a 40% margin on a $95 cost is $158.33 an hour, not the $133 a 40% markup would give. Each occurrence rounds up to the cent or to the next $5, $10, $50 or $100, so rounding never erodes your target margin or scope buffer.
 
-GST at 10% is added to the fee when you tick the box, and the fee including GST is split into monthly instalments. Each instalment is the total divided evenly and rounded down to the cent; the first instalment also carries the cents left over, at most one cent for each instalment after it. The instalments add up to the fee to the cent, every instalment after the first is the same amount for a recurring payment, and if the engagement ends early the client has paid at least an even share of the fee for each month paid. The effective hourly rate is the fee before GST over the hours, so you can see what rounding and the margin earn an hour.
+Each service fee is multiplied by its annual occurrences (for example 4 for quarterly BAS or 12 for monthly bookkeeping), grouped by entity and summed to the annual total. GST at 10% is added when you tick the box, and the fee including GST is split into monthly instalments. Each instalment is the total divided evenly and rounded down to the cent; the first instalment carries the cents left over, so the instalments sum to the total to the cent and a client ending an engagement early has paid at least an even share for each month elapsed. APES 305 para 4.8 recommends documenting the fee basis, entity schedule and instalment terms in the engagement letter before work commences.
 
 ## What the fixed fee pricing calculator leaves out
 
-The fixed fee pricing calculator prices one piece of work. For several services or entities, price each and add the fees. It does not suggest a market rate, allow for work beyond the hours you estimated, or decide whether your supply is taxable: add GST only if you are registered for GST and the supply is taxable.
+The calculator does not suggest a market rate or decide whether your supply is taxable: add GST only if you are registered for GST and the supply is taxable. Out-of-scope events such as ATO audits, restructures or prior-year catch-ups should be quoted as separate variations rather than absorbed into the scope buffer.
 
 ## Worked example
 

@@ -411,6 +411,51 @@ test('fixed fee refuses a full margin, an unknown step, an instalment count outs
   refuse(['1', '909090909.1', '0', '0.01', true, '1'], 'The fee is over $1,000,000,000. Use smaller amounts.');
 });
 
+test('fixedFeeQuote prices multi-service family groups with complexity factor, scope buffer and occurrences', () => {
+  const group = calculations.fixedFeeQuote({
+    rate: '220',
+    marginPercent: '0',
+    scopeBufferPercent: '5',
+    roundTo: '50',
+    addGst: true,
+    instalments: '12',
+    lines: [
+      { entity: 'Wattle Individuals', service: 'Individual returns', hours: '4.5', complexity: '1', occurrences: '1' },
+      { entity: 'Wattle Family Trust', service: 'Trust return and accounts', hours: '6', complexity: '1.25', occurrences: '1' },
+      { entity: 'Wattle Pty Ltd', service: 'Company return and accounts', hours: '8', complexity: '1.25', occurrences: '1' },
+      { entity: 'Wattle Pty Ltd', service: 'Quarterly BAS', hours: '2.5', complexity: '1', occurrences: '4' },
+      { entity: 'Wattle Super Fund', service: 'SMSF return and accounts', hours: '5', complexity: '1.5', occurrences: '1' },
+    ],
+  });
+  // Per-occurrence fees rounded up to $50: 4.5*220*1.05=1039.5->1050; 6*1.25*220*1.05=1732.5->1750;
+  // 8*1.25*220*1.05=2310->2350; 2.5*220*1.05=577.5->600 (*4 = 2400); 5*1.5*220*1.05=1732.5->1750.
+  assert.equal(group.fee, 9300);
+  assert.equal(group.gst, 930);
+  assert.equal(group.total, 10230);
+  assert.equal(group.totalHours, 33.5);
+  assert.equal(group.first, 852.5);
+  assert.equal(group.instalment, 852.5);
+  assert.equal(group.effectiveRate, 277.61);
+  assert.deepEqual(group.entities, [
+    { entity: 'Wattle Individuals', hours: 4.5, fee: 1050 },
+    { entity: 'Wattle Family Trust', hours: 6, fee: 1750 },
+    { entity: 'Wattle Pty Ltd', hours: 18, fee: 4750 },
+    { entity: 'Wattle Super Fund', hours: 5, fee: 1750 },
+  ]);
+  assert.equal(calculations.fixedFeeQuote({
+    rate: '100', roundTo: '5', addGst: false, instalments: '1', lines: [{ hours: '1.01' }],
+  }).fee, 105);
+  assert.throws(() => calculations.fixedFeeQuote({ rate: '100', scopeBufferPercent: '51', lines: [{ hours: '1' }] }),
+    /amount between 0 and 50/);
+  assert.throws(() => calculations.fixedFeeQuote({ rate: '100', lines: [{ hours: '1', complexity: '0.4' }] }),
+    /amount between 0\.5 and 3/);
+  assert.throws(() => calculations.fixedFeeQuote({ rate: '100', lines: [] }), /between 1 and 12/);
+  assert.throws(() => calculations.fixedFeeQuote(null), /Enter fixed fee quote inputs/);
+  assert.throws(() => calculations.fixedFeeQuote({ rate: '100', lines: [null] }), /must be an object/);
+  assert.throws(() => calculations.fixedFeeQuote({ rate: '100', lines: [{ hours: '1', entity: 42 }] }), /Entity name must be text/);
+  assert.throws(() => calculations.fixedFeeQuote({ rate: '100', lines: [{ hours: '1', service: 'a'.repeat(121) }] }), /120 characters or fewer/);
+});
+
 test('hourly pricing uses billable hours and annual target profit', () => {
   assert.equal(hourlyRate('80000', '20000', '1000').rate, 100);
   assert.throws(() => hourlyRate('80000', '20000', '0'), /amount between 0\.01 and 8784/);

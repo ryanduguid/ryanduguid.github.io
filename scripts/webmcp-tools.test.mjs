@@ -1036,6 +1036,26 @@ test('fixed fee tool returns the page worked example and refuses invalid or unkn
   await assert.rejects(tool.execute({ hours: '10', rate: '100', roundTo: '5' }), /roundTo does not match/);
   await assert.rejects(tool.execute({ hours: '10', rate: '100', instalments: 25 }), /instalments must be a whole number/);
   await assert.rejects(tool.execute({ hours: '10', rate: '100', discount: '5' }), /discount is not an input of this tool/);
+  const multi = await tool.execute({
+    rate: '220', scopeBufferPercent: '5', roundTo: '50', addGst: true, instalments: 12,
+    lines: [
+      { entity: 'Wattle Pty Ltd', service: 'Company return', hours: '8', complexity: '1.25', occurrences: 1 },
+      { entity: 'Wattle Pty Ltd', service: 'Quarterly BAS', hours: '2.5', complexity: '1', occurrences: 4 },
+    ],
+  });
+  assert.equal(multi.feeBeforeGst, '4750.00');
+  assert.equal(multi.gst, '475.00');
+  assert.equal(multi.feeIncludingGst, '5225.00');
+  assert.equal(multi.entities.length, 1);
+  assert.equal(multi.entities[0].annualFeeBeforeGst, '4750.00');
+  await assert.rejects(
+    tool.execute({ rate: '220', hours: '5', lines: [{ hours: '8' }] }),
+    /Provide either lines or top-level hours/,
+  );
+  await assert.rejects(
+    tool.execute({ rate: '220', lines: [{ hours: '8', entity: 'x'.repeat(121) }] }),
+    /at most 120|120 characters/,
+  );
 });
 
 test('franking account tool returns the page worked example, handles opening deficits and refuses invalid or unknown inputs', async () => {
