@@ -16,14 +16,14 @@
 </fieldset>
 <label class="check-field"><input type="checkbox" name="gst" checked /> Add GST at 10%</label></div>
 <details><summary>Price multiple services or a family group (up to 8 lines)</summary>
-<p class="field-note">Name the primary entity and service below, then fill in any additional lines. Leave a line’s hours blank to omit it.</p>
+<p class="field-note" id="fixed-fee-lines-help">Name the primary entity and service below, then fill in any additional lines. Leave a line’s hours blank to omit it.</p>
 <div class="form-grid">
-<label class="field" for="fixed-fee-line-1-entity">Line 1 entity<input id="fixed-fee-line-1-entity" name="line-1-entity" type="text" maxlength="120" value="Primary entity" /></label>
+<label class="field" for="fixed-fee-line-1-entity">Line 1 entity<input id="fixed-fee-line-1-entity" name="line-1-entity" type="text" maxlength="120" value="Primary entity" aria-describedby="fixed-fee-lines-help" /></label>
 <label class="field" for="fixed-fee-line-1-service">Line 1 service<input id="fixed-fee-line-1-service" name="line-1-service" type="text" maxlength="120" value="Service 1" /></label>
 {% for n in (2..8) %}
 <label class="field" for="fixed-fee-line-{{ n }}-entity">Line {{ n }} entity<input id="fixed-fee-line-{{ n }}-entity" name="line-{{ n }}-entity" type="text" maxlength="120" value="" /></label>
 <label class="field" for="fixed-fee-line-{{ n }}-service">Line {{ n }} service<input id="fixed-fee-line-{{ n }}-service" name="line-{{ n }}-service" type="text" maxlength="120" value="" /></label>
-<label class="field" for="fixed-fee-line-{{ n }}-hours">Line {{ n }} hours<input id="fixed-fee-line-{{ n }}-hours" name="line-{{ n }}-hours" type="number" min="0.01" max="8784" step=".01" value="" /></label>
+<label class="field" for="fixed-fee-line-{{ n }}-hours">Line {{ n }} hours<input id="fixed-fee-line-{{ n }}-hours" name="line-{{ n }}-hours" type="number" min="0.01" max="8784" step=".01" value="" aria-describedby="fixed-fee-lines-help" /></label>
 <label class="field" for="fixed-fee-line-{{ n }}-complexity">Line {{ n }} complexity<input id="fixed-fee-line-{{ n }}-complexity" name="line-{{ n }}-complexity" type="number" min="0.5" max="3" step=".05" value="1" /></label>
 <label class="field" for="fixed-fee-line-{{ n }}-occurrences">Line {{ n }} times a year<input id="fixed-fee-line-{{ n }}-occurrences" name="line-{{ n }}-occurrences" type="number" min="1" max="52" step="1" value="1" /></label>
 {% endfor %}
