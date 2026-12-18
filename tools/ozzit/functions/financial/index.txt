@@ -10,7 +10,7 @@ The 84 Financial formulas cover amortisation, depreciation, corkscrews, IRR, rol
 
 Release v3.13.0. Read from the released Financial formula source, which the workbook compiles.
 
-By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
+By Ryan Duguid. Published 20 October 2026. Last reviewed 13 December 2026.
 
 ## Using these functions
 

@@ -6308,6 +6308,78 @@ test('the lease comparison refuses a car above the car limit and inputs it canno
   }
 });
 
+test('lease remeasurement reproduces IFRS 16 Example 14A and handles downward P&L excess', () => {
+  // IFRS 16 Illustrative Example 14A: 10-year annual lease in advance at CU50,000, 5% IBR,
+  // CPI rises from 125 to 135 at start of year 3 (payment 3 onwards -> CU54,000).
+  const terms14a = { ...LEASE_TERMS, payment: '50000', payments: '10', frequency: 'annual', timing: 'advance', rate: '5', direct: '0' };
+  const rm = worked(() => calculations.leaseRemeasurement(terms14a, { fromPeriod: '3', basis: 'index', baseIndex: '125', currentIndex: '135' }));
+  assert.equal(rm.revisedPayment, 54000);
+  assert.equal(rm.remainingPayments, 8);
+  assert.equal(rm.rate, 5);
+  assert.ok(Math.abs(rm.carryingLiability - 339319) <= 1, `carrying ${rm.carryingLiability}`);
+  assert.ok(Math.abs(rm.revisedLiability - 366464) <= 1, `revised ${rm.revisedLiability}`);
+  assert.ok(Math.abs(rm.liabilityAdjustment - 27145) <= 1, `adjustment ${rm.liabilityAdjustment}`);
+  assert.equal(rm.assetAdjustment, rm.liabilityAdjustment);
+  assert.equal(rm.profitOrLossGain, 0);
+  assert.equal(rm.rows.at(-1).closing, 0);
+  assert.equal(rm.years.at(-1).liability, 0);
+  assert.equal(rm.years.at(-1).asset, 0);
+  assert.equal(rm.fullRows.length, 9);
+
+  // Downward index adjustment exceeding the right-of-use asset's carrying amount hits profit or loss (AASB 16 para 39).
+  const incentiveTerms = { ...LEASE_TERMS, payment: '1000', payments: '24', frequency: 'monthly', timing: 'arrears', rate: '6', direct: '0', incentives: '18000' };
+  const down = worked(() => calculations.leaseRemeasurement(incentiveTerms, { fromPeriod: '13', basis: 'rate', changePercent: '-80' }));
+  assert.equal(down.revisedPayment, 200);
+  assert.equal(down.revisedAsset, 0);
+  assert.ok(down.profitOrLossGain > 0, `expected P&L gain, got ${down.profitOrLossGain}`);
+  assert.equal(Math.round((down.assetAdjustment - down.profitOrLossGain) * 100), Math.round(down.liabilityAdjustment * 100));
+  assert.equal(down.years.at(-1).liability, 0);
+  assert.equal(down.years.at(-1).asset, 0);
+
+  // Lease result updates schedule, income years, total interest, comparison and remeasurement journal when enabled.
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' }).replace(/^-/, '−');
+  const baseFields = { ...formDefaults(leaseHtml), remeasure: 'no' };
+  const baseRes = calculations.leaseResult((name) => baseFields[name], aud);
+  const fields = { ...formDefaults(leaseHtml), remeasure: 'yes', 'review-period': '13', 'review-basis': 'payment', 'revised-payment': '1050' };
+  const res = calculations.leaseResult((name) => fields[name], aud);
+  assert.deepEqual(res.tables.remeasurement.map((row) => row[0]), ['Debit right-of-use asset', 'Credit lease liability']);
+  assert.notEqual(res.rows[2][1], baseRes.rows[2][1], 'total interest should reflect remeasured lease');
+  assert.equal(res.tables.schedule[12][3], aud(1050));
+  assert.equal(res.tables.years.at(-1)[3], aud(0));
+  assert.equal(res.tables.years.at(-1)[5], aud(0));
+  assert.notEqual(res.tables.comparison.find((row) => row[0] === 'Cash paid')[1], baseRes.tables.comparison.find((row) => row[0] === 'Cash paid')[1]);
+  assert.match(res.csv, /Remeasurement from payment 13/);
+
+  // Validation refusals attach `.field` and guard negative intermediate balances.
+  assert.throws(() => calculations.leaseRemeasurement({ ...LEASE_TERMS, payments: '1' }, { fromPeriod: '2', basis: 'payment', revisedPayment: '100' }), (err) => /at least 2 payments/.test(err.message) && err.field === 'payments');
+  assert.throws(() => calculations.leaseRemeasurement(LEASE_TERMS, { fromPeriod: '1', basis: 'payment', revisedPayment: '100' }), (err) => /between 2 and 60/.test(err.message) && err.field === 'review-period');
+  assert.throws(() => calculations.leaseRemeasurement(LEASE_TERMS, { fromPeriod: '2', basis: /** @type {any} */ ('other') }), (err) => /Choose how the revised lease payment is entered/.test(err.message) && err.field === 'review-basis');
+  assert.throws(() => calculations.leaseRemeasurement(LEASE_TERMS, { fromPeriod: '2', basis: 'payment', revisedPayment: '0' }), (err) => err.field === 'revised-payment');
+  assert.throws(() => calculations.leaseRemeasurement(LEASE_TERMS, { fromPeriod: '2', basis: 'index', baseIndex: '', currentIndex: '135' }), (err) => err.field === 'base-index');
+  assert.throws(() => calculations.leaseRemeasurement(LEASE_TERMS, { fromPeriod: '2', basis: 'index', baseIndex: '100', currentIndex: '' }), (err) => err.field === 'current-index');
+  const tinyLease = { ...LEASE_TERMS, payment: '1', payments: '2', rate: '0', direct: '0' };
+  assert.throws(() => calculations.leaseRemeasurement(tinyLease, { fromPeriod: '2', basis: 'index', baseIndex: '10000', currentIndex: '0.01' }), (err) => err.field === 'current-index');
+  assert.throws(() => calculations.leaseRemeasurement(LEASE_TERMS, { fromPeriod: '2', basis: 'rate', changePercent: 'bad' }), (err) => err.field === 'cpi-change');
+  assert.throws(() => calculations.leaseRemeasurement(tinyLease, { fromPeriod: '2', basis: 'rate', changePercent: '-99.99' }), (err) => err.field === 'cpi-change');
+  assert.throws(() => calculations.leaseRemeasurement({ ...LEASE_TERMS, payment: '100', payments: '10', frequency: 'annual', timing: 'advance', rate: '7.5', direct: '0' }, { fromPeriod: '2', basis: 'payment', revisedPayment: '0.01' }), /negative balance/);
+
+  // Useful-life depreciation branches (ownership transfer with life spanning past review, and life ending before review).
+  const byLife = worked(() => calculations.leaseRemeasurement({ ...LEASE_TERMS, payments: '24', ownership: 'yes', life: '36', direct: '0' }, { fromPeriod: '13', basis: 'rate', changePercent: '10' }));
+  assert.equal(byLife.years.at(-1).asset, 0);
+  const fullyDep = worked(() => calculations.leaseRemeasurement({ ...LEASE_TERMS, payments: '24', ownership: 'no', life: '6', direct: '0' }, { fromPeriod: '13', basis: 'rate', changePercent: '10' }));
+  assert.equal(fullyDep.carryingAsset, 0);
+  assert.equal(fullyDep.years.at(-1).asset, 0);
+
+  // Lease result covers downward journal with P&L gain, zero adjustment, and residual in lease comparison.
+  const downFields = { ...formDefaults(leaseHtml), payment: '1000', payments: '24', rate: '6', direct: '0', incentives: '18000', residual: '500', remeasure: 'yes', 'review-period': '13', 'review-basis': 'rate', 'cpi-change': '-80', compare: 'yes' };
+  const downRes = calculations.leaseResult((name) => downFields[name], aud);
+  assert.deepEqual(downRes.tables.remeasurement.map((row) => row[0]), ['Debit lease liability', 'Credit right-of-use asset', 'Credit profit or loss (gain on remeasurement)']);
+  assert.ok(downRes.rows.some(([label]) => /profit or loss/.test(label)));
+  const flatFields = { ...formDefaults(leaseHtml), remeasure: 'yes', 'review-period': '13', 'review-basis': 'rate', 'cpi-change': '0' };
+  const flatRes = calculations.leaseResult((name) => flatFields[name], aud);
+  assert.deepEqual(flatRes.tables.remeasurement, [['No remeasurement adjustment required', aud(0)]]);
+});
+
 // The workers compensation premium page: how each call and result reads, each scheme's published
 // examples and the edges of its method.
 const wcHtml = readFileSync(new URL('../_includes/calculators/workers-compensation.html', import.meta.url), 'utf8');

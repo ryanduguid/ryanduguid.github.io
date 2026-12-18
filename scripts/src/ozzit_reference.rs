@@ -99,6 +99,29 @@ pub fn documented_release(root: &Path) -> Result<(String, Json)> {
     Ok((tag.py_str(), sha256))
 }
 
+/// The ISO verification date (`YYYY-MM-DD`) of the Ozzit release in `scripts/release_record.json`.
+pub fn documented_reviewed_date(root: &Path) -> Result<String> {
+    let key = Json::str_obj;
+    let record = crate::release_record::load(root)?;
+    let component = subscript(&subscript(&record, &key("components"))?, &key("ozzit"))?;
+    let published = subscript(&component, &key("published"))?;
+    let verified = subscript(&published, &key("verified"))?;
+    let date = text(&verified, "strip")?;
+    let valid = date.len() == 10
+        && date.as_bytes()[4] == b'-'
+        && date.as_bytes()[7] == b'-'
+        && date
+            .bytes()
+            .enumerate()
+            .all(|(i, b)| matches!(i, 4 | 7) || b.is_ascii_digit());
+    if !valid {
+        return Err(value_error(&format!(
+            "Invalid Ozzit verified date {date:?}: expected YYYY-MM-DD"
+        )));
+    }
+    Ok(date)
+}
+
 pub fn load_index(root: &Path) -> Result<Vec<DictRow>> {
     let (tag, _) = documented_release(root)?;
     let path = root.join(format!("assets/ozzit-functions-{tag}.csv"));

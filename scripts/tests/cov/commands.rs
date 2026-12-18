@@ -103,6 +103,7 @@ fn help_does_not_start_a_writer_or_interpret_an_option_as_a_checkout() {
         "extract_xero_badge",
         "favicon_render",
         "minify_site",
+        "mutation_report",
         "build_site",
         "render_about_portrait",
     ] {
@@ -116,6 +117,48 @@ fn help_does_not_start_a_writer_or_interpret_an_option_as_a_checkout() {
             assert!(String::from_utf8(output.stdout).unwrap().contains(command));
         }
     }
+    let bad_mr = Command::new(env!("CARGO_BIN_EXE_site-tools"))
+        .arg("mutation_report")
+        .output()
+        .unwrap();
+    assert!(!bad_mr.status.success());
+    let table = site_tools::mutation_check::Table::embedded();
+    let mut log_lines: Vec<String> = table
+        .controls
+        .iter()
+        .map(|c| format!("control   {}: invalid", c.name))
+        .collect();
+    log_lines.extend(
+        table
+            .mutations
+            .iter()
+            .map(|m| format!("caught    {}", m.name)),
+    );
+    log_lines.push(format!(
+        "mutation check: {} mutations accounted for",
+        table.mutations.len()
+    ));
+    let mr_dir = tempfile::tempdir().unwrap();
+    let mr_log = mr_dir.path().join("outcomes.txt");
+    let mr_out = mr_dir.path().join("report");
+    std::fs::write(&mr_log, format!("{}\n", log_lines.join("\n"))).unwrap();
+    let ok_mr = Command::new(env!("CARGO_BIN_EXE_site-tools"))
+        .args([
+            "mutation_report",
+            mr_log.to_str().unwrap(),
+            "0",
+            mr_out.to_str().unwrap(),
+        ])
+        .env("GITHUB_SHA", "0123456789abcdef0123456789abcdef01234567")
+        .output()
+        .unwrap();
+    assert!(
+        ok_mr.status.success(),
+        "{}",
+        String::from_utf8_lossy(&ok_mr.stderr)
+    );
+    assert!(mr_out.join("badge.json").is_file());
+    assert!(mr_out.join("report.md").is_file());
     assert_eq!(pin_rates::run(dir.path(), &s(&["--bad-flag"])).unwrap(), 2);
     assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 0);
 }

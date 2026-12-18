@@ -314,6 +314,11 @@ const fbtQuarter: string = calculate.fbtInstalment({ year_ended: 2027, quarter: 
 const leaseTerms = { payment: '1000', payments: '60', frequency: 'monthly', timing: 'arrears', rate: '7.5', start: '2026-07-01', residual: '0',
   prepaid: '0', incentives: '0', direct: '500', restoration: '0', ownership: 'no', life: '' } as const;
 const leaseLiability: number = calculate.lease(leaseTerms).liability;
+const leaseRemeasured: number = calculate.leaseRemeasurement(leaseTerms, {
+  fromPeriod: '13', basis: 'index', baseIndex: '125', currentIndex: '135',
+}).revisedLiability;
+// @ts-expect-error Remeasurement basis is index, rate or payment.
+calculate.leaseRemeasurement(leaseTerms, { fromPeriod: '13', basis: 'cpi' });
 // @ts-expect-error Ownership is the form's yes or no, not a boolean.
 calculate.lease({ ...leaseTerms, ownership: false });
 // @ts-expect-error A lease payment is a decimal string, as the form passes it.

@@ -188,8 +188,8 @@ const gstOn = (value) => ratioCents(value, 10n);
  * GST credit (section 27-5 of the Income Tax Assessment Act 1997): lease payments when paid
  * (section 8-1), and for hire purchase the notional interest (Division 240) and, for hire purchase
  * and buying, the asset's decline in value (Division 40) to 30 June of the last year.
- * @param {LeaseTerms} terms @param {Purchase} purchase */
-export function leaseComparison(terms, purchase) {
+ * @param {LeaseTerms} terms @param {Purchase} purchase @param {LeaseRemeasurement | null} [remeasurement] */
+export function leaseComparison(terms, purchase, remeasurement = null) {
   if (purchase.car !== 'yes' && purchase.car !== 'no') throw new Error('Choose whether the asset is a car above the car limit.');
   if (purchase.car === 'yes') {
     throw new Error('A car above the car limit is not compared: a lease of one is a luxury car lease under Division 242, and its GST credit is capped by section 69-10 of the GST Act.');
@@ -228,9 +228,12 @@ export function leaseComparison(terms, purchase) {
 
   // The lease: each regular payment, the one at commencement included, then the residual bought.
   const leaseYears = blank();
-  const payment = BigInt(Math.round(leased.payment * 100));
+  const basePayment = BigInt(Math.round(leased.payment * 100));
+  const nextPayment = remeasurement ? BigInt(Math.round(remeasurement.revisedPayment * 100)) : basePayment;
+  const reviewStart = remeasurement ? remeasurement.fromPeriod : leased.payments + 1;
   const advance = terms.timing === 'advance';
   for (let k = 0; k < leased.payments; k += 1) {
+    const payment = k + 1 >= reviewStart ? nextPayment : basePayment;
     const date = isoDay(periodsAfter(dayOf(terms.start), advance ? k : k + 1, terms.frequency));
     add(leaseYears, date, 'cash', gross(payment));
     if (claim) add(leaseYears, date, 'credits', gstOn(payment));
@@ -280,6 +283,255 @@ export function leaseComparison(terms, purchase) {
     hpPayment: hp.payment, lastYear: yearLabel(lastYear) };
 }
 
+/**
+ * @typedef {'payment' | 'index' | 'rate'} RemeasureBasis
+ * @typedef {{fromPeriod: string, basis: RemeasureBasis, revisedPayment?: string, baseIndex?: string,
+ *   currentIndex?: string, changePercent?: string}} LeaseReview
+ * @typedef {{fromPeriod: number, date: string, remainingPayments: number, originalPayment: number,
+ *   revisedPayment: number, rate: number, carryingLiability: number, revisedLiability: number,
+ *   liabilityAdjustment: number, carryingAsset: number, assetAdjustment: number, revisedAsset: number,
+ *   profitOrLossGain: number, totalInterest: number, rows: LeaseRow[], fullRows: LeaseRow[],
+ *   years: LeaseYear[]}} LeaseRemeasurement
+ * @typedef {{start: number, count: number, frequency: FinanceFrequency, byLife: boolean,
+ *   months: number | null, fromPeriod: number, remeasureDate: number}} DepSchedule
+ */
+
+/** @param {string} message @param {string} field */
+const fieldError = (message, field) => Object.assign(new Error(message), { field });
+
+/** Split an amount accruing over `[from, to)` across income years by days, half up before 1 July.
+ * @param {Map<string, bigint>} map @param {number} from @param {number} to @param {bigint} value */
+function addSpread(map, from, to, value) {
+  if (value === 0n || to <= from) return;
+  const put = (/** @type {number} */ day, /** @type {bigint} */ amt) => {
+    const label = yearLabel(yearStarting(day));
+    map.set(label, (map.get(label) ?? 0n) + amt);
+  };
+  const july = Date.UTC(yearStarting(to - 1), 6, 1) / DAY;
+  const before = july > from && july < to ? ratioCents(value * BigInt(july - from), BigInt(to - from)) : value;
+  put(from, before);
+  if (before !== value) put(july, value - before);
+}
+
+/** Carrying right-of-use asset at `dep.remeasureDate` and pre-review depreciation by income year.
+ * @param {bigint} cost @param {DepSchedule} dep */
+function preReviewDepreciation(cost, dep) {
+  /** @type {Map<string, bigint>} */
+  const years = new Map();
+  let accumulated = 0n;
+  if (!dep.byLife) {
+    for (let p = 1; p < dep.fromPeriod; p += 1) {
+      const share = ratioCents(cost * BigInt(p), BigInt(dep.count)) - ratioCents(cost * BigInt(p - 1), BigInt(dep.count));
+      addSpread(years, periodsAfter(dep.start, p - 1, dep.frequency), periodsAfter(dep.start, p, dep.frequency), share);
+      accumulated += share;
+    }
+    return { carryingAsset: cost - accumulated, years };
+  }
+  const totalMonths = /** @type {number} */ (dep.months);
+  for (let m = 1; m <= totalMonths; m += 1) {
+    const from = periodsAfter(dep.start, m - 1, 'monthly');
+    if (from >= dep.remeasureDate) break;
+    const to = periodsAfter(dep.start, m, 'monthly');
+    const share = ratioCents(cost * BigInt(m), BigInt(totalMonths)) - ratioCents(cost * BigInt(m - 1), BigInt(totalMonths));
+    const part = to <= dep.remeasureDate ? share : ratioCents(share * BigInt(dep.remeasureDate - from), BigInt(to - from));
+    addSpread(years, from, Math.min(to, dep.remeasureDate), part);
+    accumulated += part;
+  }
+  return { carryingAsset: cost - accumulated, years };
+}
+
+/** Prospective straight-line depreciation of `revisedAsset` from `dep.remeasureDate` to depreciation end.
+ * @param {Map<string, bigint>} years @param {bigint} revisedAsset @param {DepSchedule} dep */
+function addProspectiveDepreciation(years, revisedAsset, dep) {
+  if (revisedAsset <= 0n) return;
+  if (!dep.byLife) {
+    const remaining = dep.count - dep.fromPeriod + 1;
+    for (let i = 1; i <= remaining; i += 1) {
+      const share = ratioCents(revisedAsset * BigInt(i), BigInt(remaining))
+        - ratioCents(revisedAsset * BigInt(i - 1), BigInt(remaining));
+      addSpread(years, periodsAfter(dep.start, dep.fromPeriod - 2 + i, dep.frequency), periodsAfter(dep.start, dep.fromPeriod - 1 + i, dep.frequency), share);
+    }
+    return;
+  }
+  const depEnd = periodsAfter(dep.start, /** @type {number} */ (dep.months), 'monthly');
+  if (depEnd <= dep.remeasureDate) {
+    addSpread(years, dep.remeasureDate, dep.remeasureDate + 1, revisedAsset);
+    return;
+  }
+  const totalDays = BigInt(depEnd - dep.remeasureDate);
+  let cursor = dep.remeasureDate;
+  let elapsed = 0n;
+  while (cursor < depEnd) {
+    const nextJuly = Date.UTC(yearStarting(cursor) + 1, 6, 1) / DAY;
+    const segEnd = Math.min(depEnd, nextJuly);
+    const nextElapsed = elapsed + BigInt(segEnd - cursor);
+    const share = ratioCents(revisedAsset * nextElapsed, totalDays) - ratioCents(revisedAsset * elapsed, totalDays);
+    const label = yearLabel(yearStarting(cursor));
+    years.set(label, (years.get(label) ?? 0n) + share);
+    cursor = segEnd;
+    elapsed = nextElapsed;
+  }
+}
+
+/** Revised periodic payment in cents from direct payment, index ratio or percentage change.
+ * @param {bigint} originalPayment @param {LeaseReview} review */
+function revisedPaymentCents(originalPayment, review) {
+  if (review.basis === 'payment') {
+    try { return BigInt(cents(review.revisedPayment ?? '', 0.01)); } catch (err) {
+      throw fieldError(err instanceof Error ? err.message : String(err), 'revised-payment');
+    }
+  }
+  if (review.basis === 'index') {
+    let base;
+    let current;
+    try { base = BigInt(Math.round(number(review.baseIndex ?? '', { min: 0.0001, max: 1e9, places: 4 }) * 10000)); } catch (err) {
+      throw fieldError(err instanceof Error ? err.message : String(err), 'base-index');
+    }
+    try { current = BigInt(Math.round(number(review.currentIndex ?? '', { min: 0.0001, max: 1e9, places: 4 }) * 10000)); } catch (err) {
+      throw fieldError(err instanceof Error ? err.message : String(err), 'current-index');
+    }
+    const next = ratioCents(originalPayment * current, base);
+    if (next <= 0n) throw fieldError('The revised lease payment must be at least $0.01.', 'current-index');
+    return next;
+  }
+  if (review.basis === 'rate') {
+    let pct;
+    try { pct = number(review.changePercent ?? '', { min: -99.99, max: 1000, places: 4 }); } catch (err) {
+      throw fieldError(err instanceof Error ? err.message : String(err), 'cpi-change');
+    }
+    const next = ratioCents(originalPayment * BigInt(Math.round((100 + pct) * 10000)), 1000000n);
+    if (next <= 0n) throw fieldError('The revised lease payment must be at least $0.01.', 'cpi-change');
+    return next;
+  }
+  throw fieldError('Choose how the revised lease payment is entered.', 'review-basis');
+}
+
+/** Remeasured schedule rows from period `k` to maturity at the unchanged discount rate.
+ * @param {{start: number, count: number, frequency: FinanceFrequency, advance: boolean, fromPeriod: number,
+ *   revisedLiability: bigint, nextPayment: bigint, residual: bigint, rateUnits: bigint, den: bigint}} p
+ * @returns {LeaseRow[]} */
+function buildRemeasuredRows(p) {
+  /** @type {LeaseRow[]} */
+  const rows = [];
+  let balance = p.revisedLiability;
+  const last = p.advance && p.residual ? p.count + 1 : p.count;
+  for (let period = p.fromPeriod; period <= last; period += 1) {
+    const isLast = period === last;
+    const paid = (period <= p.count ? p.nextPayment : 0n) + (isLast ? p.residual : 0n);
+    const immediateAdvance = p.advance && period === p.fromPeriod;
+    const interest = immediateAdvance ? 0n : (isLast ? paid - balance : ratioCents(balance * p.rateUnits, p.den));
+    const closing = balance + interest - paid;
+    if (interest < 0n || closing < 0n) {
+      throw new Error('Rounding each period’s interest to the cent leaves a negative balance or last-period interest. Use a larger revised payment or fewer remaining payments.');
+    }
+    rows.push({
+      period,
+      date: isoDay(periodsAfter(p.start, p.advance ? period - 1 : period, p.frequency)),
+      opening: dollars(balance),
+      payment: dollars(paid),
+      interest: dollars(interest),
+      principal: dollars(paid - interest),
+      closing: dollars(closing),
+    });
+    balance = closing;
+  }
+  return rows;
+}
+
+/** Reconciled income-year totals across pre- and post-review periods.
+ * @param {{start: number, frequency: FinanceFrequency, advance: boolean, fromPeriod: number, remeasureDate: number,
+ *   baseLiability: bigint, baseCost: bigint, liabilityAdjustment: bigint, assetAdjustment: bigint,
+ *   targetRow: LeaseRow, priorRows: LeaseRow[], rows: LeaseRow[], depYears: Map<string, bigint>}} p */
+function buildRemeasuredYears(p) {
+  /** @type {Map<string, bigint>} */
+  const intYears = new Map();
+  /** @type {Map<string, bigint>} */
+  const paidYears = new Map();
+  const record = (/** @type {LeaseRow} */ row, /** @type {boolean} */ skipZero) => {
+    const rowInt = BigInt(Math.round(row.interest * 100));
+    if (!skipZero || rowInt !== 0n) {
+      const back = p.advance ? row.period - 2 : row.period - 1;
+      addSpread(intYears, periodsAfter(p.start, back, p.frequency), dayOf(row.date), rowInt);
+    }
+    const payLabel = yearLabel(yearStarting(dayOf(row.date)));
+    paidYears.set(payLabel, (paidYears.get(payLabel) ?? 0n) + BigInt(Math.round(row.payment * 100)));
+  };
+  for (const row of p.priorRows) record(row, false);
+  if (p.advance) {
+    const preReviewInt = BigInt(Math.round(p.targetRow.interest * 100));
+    addSpread(intYears, periodsAfter(p.start, p.fromPeriod - 2, p.frequency), p.remeasureDate, preReviewInt);
+  }
+  for (const row of p.rows) record(row, true);
+  const reviewYear = yearLabel(yearStarting(p.remeasureDate));
+  const labels = [...new Set([...p.depYears.keys(), ...intYears.keys(), ...paidYears.keys(), reviewYear])]
+    .sort((a, b) => a.localeCompare(b));
+  let owed = p.baseLiability;
+  let carried = p.baseCost;
+  const years = labels.map((year) => {
+    const interest = intYears.get(year) ?? 0n;
+    const paid = paidYears.get(year) ?? 0n;
+    const dep = p.depYears.get(year) ?? 0n;
+    if (year === reviewYear) {
+      owed += p.liabilityAdjustment;
+      carried += p.assetAdjustment;
+    }
+    owed += interest - paid;
+    carried -= dep;
+    return { year, interest: dollars(interest), paid: dollars(paid), liability: dollars(owed), depreciation: dollars(dep), asset: dollars(carried) };
+  });
+  return { years, totalInterest: [...intYears.values()].reduce((acc, v) => acc + v, 0n) };
+}
+
+/** Remeasure a lessee's lease liability and right-of-use asset under AASB 16 paragraphs 27(b),
+ * 39, 42(b) and 43 following a change in an index or rate (such as a CPI rent review), discounting
+ * the revised remaining payments at the unchanged original discount rate.
+ * @param {LeaseTerms} terms @param {LeaseReview} review @returns {LeaseRemeasurement} */
+export function leaseRemeasurement(terms, review) {
+  const base = lease(terms);
+  if (base.payments < 2) throw fieldError('Remeasurement needs at least 2 payments in the lease term.', 'payments');
+  let k;
+  try { k = number(review.fromPeriod, { min: 2, max: base.payments, integer: true }); } catch (err) {
+    throw fieldError(err instanceof Error ? err.message : String(err), 'review-period');
+  }
+  const advance = terms.timing === 'advance';
+  const originalPayment = BigInt(Math.round(base.payment * 100));
+  const nextPayment = revisedPaymentCents(originalPayment, review);
+  const residual = BigInt(cents(terms.residual));
+  const rateUnits = BigInt(Math.round(base.rate * 10000));
+  const den = BigInt(FREQUENCIES[terms.frequency].perYear) * 1000000n;
+  const remaining = base.payments - k + 1;
+  const targetRow = /** @type {LeaseRow} */ (base.rows.find((row) => row.period === k));
+  const carryingLiability = BigInt(Math.round(targetRow.opening * 100))
+    + (advance ? BigInt(Math.round(targetRow.interest * 100)) : 0n);
+  const revisedLiability = presentValue(nextPayment, remaining, { num: rateUnits, den }, advance, residual);
+  const start = dayOf(terms.start);
+  const remeasureDate = periodsAfter(start, k - 1, terms.frequency);
+  const months = terms.life.trim() === '' ? null : number(terms.life, { min: 1, max: 600, integer: true });
+  const byLife = months !== null && (terms.ownership === 'yes' || periodsAfter(start, months, 'monthly') < periodsAfter(start, base.payments, terms.frequency));
+  const baseCost = BigInt(Math.round(base.cost * 100));
+  /** @type {DepSchedule} */
+  const dep = { start, count: base.payments, frequency: terms.frequency, byLife, months, fromPeriod: k, remeasureDate };
+  const { carryingAsset, years: depYears } = preReviewDepreciation(baseCost, dep);
+  const liabilityAdjustment = revisedLiability - carryingLiability;
+  const excessDown = liabilityAdjustment < 0n && -liabilityAdjustment > carryingAsset;
+  const assetAdjustment = excessDown ? -carryingAsset : liabilityAdjustment;
+  const profitOrLossGain = excessDown ? -liabilityAdjustment - carryingAsset : 0n;
+  const revisedAsset = carryingAsset + assetAdjustment;
+  addProspectiveDepreciation(depYears, revisedAsset, dep);
+  const rows = buildRemeasuredRows({ start, count: base.payments, frequency: terms.frequency, advance, fromPeriod: k, revisedLiability, nextPayment, residual, rateUnits, den });
+  const priorRows = base.rows.filter((row) => row.period < k);
+  const { years, totalInterest } = buildRemeasuredYears({ start, frequency: terms.frequency, advance, fromPeriod: k, remeasureDate, baseLiability: BigInt(Math.round(base.liability * 100)), baseCost, liabilityAdjustment, assetAdjustment, targetRow, priorRows, rows, depYears });
+  return {
+    fromPeriod: k, date: isoDay(remeasureDate), remainingPayments: remaining,
+    originalPayment: dollars(originalPayment), revisedPayment: dollars(nextPayment), rate: base.rate,
+    carryingLiability: dollars(carryingLiability), revisedLiability: dollars(revisedLiability),
+    liabilityAdjustment: dollars(liabilityAdjustment), carryingAsset: dollars(carryingAsset),
+    assetAdjustment: dollars(assetAdjustment), revisedAsset: dollars(revisedAsset),
+    profitOrLossGain: dollars(profitOrLossGain), totalInterest: dollars(totalInterest),
+    rows, fullRows: [...priorRows, ...rows], years,
+  };
+}
+
 const GST_CASES = { credit: 'GST charged and claimed in full', 'no-credit': 'GST charged and not claimed', none: 'no GST charged' };
 const OPTIONS = /** @type {const} */ ([['lease', 'Lease'], ['hirePurchase', 'Hire purchase'], ['buy', 'Buying outright']]);
 /** The lease form's amounts that are left out of its inputs sentence when nil, and how each reads. */
@@ -301,19 +553,31 @@ export function leaseResult(value, aud) {
   const inputs = [`${r.payments} ${noun} payment${r.payments === 1 ? '' : 's'} of ${aud(r.payment)} in ${terms.timing}`,
     `${r.rate}% a year discount rate`, ...extras, `commencing ${longDate(terms.start)}`,
     terms.ownership === 'yes' ? `ownership transfers, useful life ${terms.life.trim()} months` : ''].filter(Boolean).join(', ');
+  const rm = value('remeasure') === 'yes'
+    ? leaseRemeasurement(terms, {
+      fromPeriod: value('review-period'),
+      basis: /** @type {RemeasureBasis} */ (value('review-basis')),
+      revisedPayment: value('revised-payment'),
+      baseIndex: value('base-index'),
+      currentIndex: value('current-index'),
+      changePercent: value('cpi-change'),
+    })
+    : null;
+  const displayYears = rm ? rm.years : r.years;
+  const displayTotalInterest = rm ? rm.totalInterest : r.totalInterest;
   const rows = [['Lease liability at commencement', aud(r.liability)], ['Right-of-use asset at commencement', aud(r.cost)],
-    ['Total interest over the lease', aud(r.totalInterest)], ['Lease term ends', longDate(r.end)],
+    ['Total interest over the lease', aud(displayTotalInterest)], ['Lease term ends', longDate(r.end)],
     ['Right-of-use asset depreciated straight line to', longDate(r.depreciationEnd)]];
   /** @type {(string | false)[]} */
   const notes = [r.shortTerm && 'The lease term is 12 months or less, so unless the lease contains a purchase option, paragraphs 5 and 6 let the lessee elect to expense the payments instead'];
-  const all = r.rows.map((row) => ({ ...row, label: row.period > r.payments ? 'Residual' : String(row.period) }));
+  const all = (rm ? rm.fullRows : r.rows).map((row) => ({ ...row, label: row.period > r.payments ? 'Residual' : String(row.period) }));
   const commencement = [['Debit right-of-use asset', aud(r.cost)], ['Credit lease liability', aud(r.liability)],
     ...(r.restoration ? [['Credit provision for restoration', aud(r.restoration)]] : []),
     ...(r.paidAtStart ? [[r.paidAtStart > 0 ? 'Credit bank: paid at or before commencement, less incentives' : 'Debit bank: incentives received, less what was paid',
       aud(Math.abs(r.paidAtStart))]] : [])];
   /** @type {Record<string, string[][]>} */
   const tables = {
-    years: r.years.map((y) => [y.year, aud(y.interest), aud(y.paid), aud(y.liability), aud(y.depreciation), aud(y.asset)]),
+    years: displayYears.map((y) => [y.year, aud(y.interest), aud(y.paid), aud(y.liability), aud(y.depreciation), aud(y.asset)]),
     schedule: all.map((row) => [row.label, shortDate(row.date), aud(row.opening), aud(row.payment), aud(row.interest), aud(row.principal), aud(row.closing)]),
     commencement,
   };
@@ -321,16 +585,16 @@ export function leaseResult(value, aud) {
   const csv = ['Currency,AUD', 'AASB 16 lessee estimate; interest rounded half up to the cent each period; the last period takes the rounding',
     `Lease liability at commencement,${money(r.liability)}`, `Right-of-use asset at commencement,${money(r.cost)}`,
     `Payments,${r.payments} ${noun} of ${money(r.payment)} in ${terms.timing}`, `Discount rate (% a year),${r.rate}`,
-    `Lease term ends,${r.end}`, `Depreciated to,${r.depreciationEnd}`, `Total interest,${money(r.totalInterest)}`, '',
+    `Lease term ends,${r.end}`, `Depreciated to,${r.depreciationEnd}`, `Total interest,${money(displayTotalInterest)}`, '',
     'Income year,Interest,Lease payments,Lease liability at 30 June,Depreciation,Right-of-use asset at 30 June',
-    ...r.years.map((y) => [y.year, ...[y.interest, y.paid, y.liability, y.depreciation, y.asset].map(money)].join(',')), '',
+    ...displayYears.map((y) => [y.year, ...[y.interest, y.paid, y.liability, y.depreciation, y.asset].map(money)].join(',')), '',
     'Payment,Date,Opening,Payment,Interest,Principal,Closing',
     ...all.map((row) => [row.label, row.date, ...[row.opening, row.payment, row.interest, row.principal, row.closing].map(money)].join(','))];
   if (value('compare') === 'yes') {
     /** @type {Purchase} */
     const purchase = { price: value('price'), gst: /** @type {GstCase} */ (value('gst')), hpRate: value('hp-rate'), life: value('effective-life'),
       method: /** @type {'prime-cost' | 'diminishing-value'} */ (value('method')), taxRate: value('tax-rate'), car: /** @type {'yes' | 'no'} */ (value('car')) };
-    const c = leaseComparison(terms, purchase);
+    const c = leaseComparison(terms, purchase, rm);
     const total = (/** @type {string} */ label, /** @type {'cash' | 'credits' | 'deductions' | 'taxSaved' | 'net' | 'taxValue'} */ field) =>
       [label, ...OPTIONS.map(([key]) => aud(c[key][field]))];
     tables.comparison = [...c.lease.years.map((line, i) => [`Net cost, ${line.year}`, ...OPTIONS.map(([key]) => aud(c[key].years[i].net))]),
@@ -343,6 +607,37 @@ export function leaseResult(value, aud) {
     'Option,Income year,Cash paid,GST credits,Deductions,Tax saved,Net cost',
     ...OPTIONS.flatMap(([key, name]) => c[key].years.map((line) => [name, line.year, ...[line.cash, line.credits, line.deductions, line.taxSaved, line.net].map(money)].join(','))),
     ...OPTIONS.map(([key, name]) => `${name},Tax value left at 30 June ${c.lastYear.slice(0, 2)}${c.lastYear.slice(-2)},${money(c[key].taxValue)}`));
+  }
+  if (rm) {
+    const abs = (/** @type {number} */ amount) => aud(Math.abs(amount));
+    /** @type {string[][]} */
+    const journal = [];
+    if (rm.liabilityAdjustment > 0) {
+      journal.push(['Debit right-of-use asset', abs(rm.assetAdjustment)], ['Credit lease liability', abs(rm.liabilityAdjustment)]);
+    } else if (rm.liabilityAdjustment < 0) {
+      journal.push(['Debit lease liability', abs(rm.liabilityAdjustment)]);
+      if (rm.assetAdjustment !== 0) journal.push(['Credit right-of-use asset', abs(rm.assetAdjustment)]);
+      if (rm.profitOrLossGain > 0) journal.push(['Credit profit or loss (gain on remeasurement)', abs(rm.profitOrLossGain)]);
+    } else {
+      journal.push(['No remeasurement adjustment required', aud(0)]);
+    }
+    tables.remeasurement = journal;
+    rows.push(
+      [`Remeasured lease liability from payment ${rm.fromPeriod} (${longDate(rm.date)})`, aud(rm.revisedLiability)],
+      ['Lease liability adjustment (unchanged discount rate)', aud(rm.liabilityAdjustment)],
+      ['Revised right-of-use asset carrying amount', aud(rm.revisedAsset)],
+    );
+    if (rm.profitOrLossGain > 0) rows.push(['Excess downward adjustment to profit or loss (para 39)', aud(rm.profitOrLossGain)]);
+    notes.push(`CPI/index remeasurement from payment ${rm.fromPeriod} (${longDate(rm.date)}): payment ${aud(rm.originalPayment)} to ${aud(rm.revisedPayment)} over ${rm.remainingPayments} remaining payments at the unchanged ${rm.rate}% discount rate (AASB 16 paras 42(b) and 43)`);
+    csv.push('', `Remeasurement from payment ${rm.fromPeriod},${rm.date}`,
+      `Revised payment,${money(rm.revisedPayment)}`,
+      `Carrying liability before remeasurement,${money(rm.carryingLiability)}`,
+      `Remeasured liability,${money(rm.revisedLiability)}`,
+      `Liability adjustment,${money(rm.liabilityAdjustment)}`,
+      `Carrying right-of-use asset before remeasurement,${money(rm.carryingAsset)}`,
+      `Right-of-use asset adjustment,${money(rm.assetAdjustment)}`,
+      `Revised right-of-use asset,${money(rm.revisedAsset)}`,
+      `Profit or loss gain,${money(rm.profitOrLossGain)}`);
   }
   const live = notes.filter(Boolean);
   return { inputs, rows, principal: 0, note: live.length ? live.join('. ') : undefined, tables, csv: csv.join('\r\n') };

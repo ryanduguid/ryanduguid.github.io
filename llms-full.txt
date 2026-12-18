@@ -9244,7 +9244,7 @@ Source: https://duguid.com.au/tools/accounting-questions/deductions/
 
 Practical steps, records and official guidance on deductions.
 
-10 of 10 answers checked between 27 September 2026 and 2 November 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
+10 of 10 answers checked between 27 September 2026 and 18 December 2026. Other guidance reviewed 11 September 2026. Page updated 18 December 2026.
 
 Search or build a checklist
 
@@ -9264,7 +9264,7 @@ All 10 answers are available below. JavaScript adds search, selection and checkl
 
 ### How do I calculate my working-from-home deduction?
 
-Under the fixed rate method, you claim 70 cents for each hour you work from home in 2024-25 and 2025-26. The actual cost method is the alternative. Compare the eligible working-from-home methods for the income year using the required evidence for each.
+Under the fixed rate method, you claim 70 cents for each hour you work from home in 2024-25, 2025-26 and 2026-27. The actual cost method is the alternative. Compare the eligible working-from-home methods for the income year using the required evidence for each.
 
 1. Record actual hours worked at home and the costs or rate that the chosen method covers.
 2. Keep separately claimed costs out of any category already included in the chosen method.
@@ -9277,7 +9277,7 @@ Eligibility, rates and record requirements must be checked for the year; this si
 
 Deductions you can claim · Working from home fixed rate method · Business use apportionment calculator
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 18 December 2026.
 
 Link to question 11
 
@@ -12203,6 +12203,8 @@ AASB 16 lease inputs
 
 Regular lease payment, excluding GST you can claim (AUD) Number of payments in the lease term Payments fall Weekly Fortnightly Monthly Quarterly Yearly Each payment falls At the end of its period (in arrears) At the start of its period (in advance) Discount rate: the rate implicit in the lease, or your incremental borrowing rate (% a year) Commencement date Residual value guarantee you expect to pay, or a purchase option reasonably certain to be exercised (AUD) Lease payments made before commencement (AUD) Lease incentives received (AUD) Initial direct costs (AUD) Estimated cost to dismantle, remove or restore (AUD) Ownership transfers, or the purchase option is reasonably certain No: depreciate over the lease term Yes: depreciate over the useful life Useful life from commencement, in months (if ownership transfers, or if shorter than the term)
 
+CPI or index remeasurement No Yes
+
 Compare with hire purchase and buying, after GST and tax Yes No
 
 Price to buy, excluding GST (AUD) GST Charged, and you claim full GST credits Charged, and you claim none Not charged Hire purchase interest rate (% a year) Effective life for tax (years, such as 8 or 6 2/3) Decline in value method Diminishing value Prime cost Your tax rate on the deductions (%) A car costing more than the car limit No Yes
@@ -12219,11 +12221,13 @@ The calculator measures a lessee’s lease under AASB 16 at commencement and set
 
 Each period’s interest is the period rate on the liability. The schedule sets out every payment’s interest and principal, which are the journal for that payment, and the income year table gives each year’s interest, payments, straight-line depreciation and the liability and asset at 30 June. Depreciation is an equal amount each payment period over the lease term, or each month over the useful life where ownership transfers. Download schedule CSV saves the tables as plain figures.
 
+With the CPI or index review option on, the calculator remeasures the remaining lease payments from the chosen period using the unchanged original discount rate (AASB 16 paragraphs 27(b), 42(b) and 43), adjusts the right-of-use asset under paragraph 39 and recognises any downward adjustment beyond the asset’s carrying amount in profit or loss.
+
 With the comparison on, the page puts the same asset under hire purchase at your rate and bought outright, beside the lease, for each income year to the year the lease term ends: cash paid with GST, GST credits, deductions, the tax they save at your rate and the net cost. The lease deducts its payments when they are paid. Hire purchase deducts its notional interest and, like buying, the asset’s decline in value. The tax value left at the end is what can still be deducted after it: the residual if a lease buys the asset, and the asset’s adjustable value otherwise.
 
 ## What the AASB 16 lease calculator does not cover
 
-The calculator does not decide whether a contract is or contains a lease, the lease term, the discount rate or whether a purchase option is reasonably certain. It flags a short-term lease but not a lease of a low-value asset, which paragraph 5(b) also lets the lessee expense. It does not remeasure a lease: a change in an index or rate, a lease modification, a reassessed term or option, an early payout, or variable payments that do not depend on an index or rate. It does not separate non-lease components, apply the revaluation or fair value models, impairment, a sale and leaseback, a lessor’s accounting, not-for-profit concessionary leases or deferred tax.
+The calculator does not decide whether a contract is or contains a lease, the lease term, the discount rate or whether a purchase option is reasonably certain. It flags a short-term lease but not a lease of a low-value asset, which paragraph 5(b) also lets the lessee expense. Outside a single CPI or index review using the unchanged discount rate, it does not model floating-rate resets, lease modifications, a reassessed term or option, an early payout, multiple stacked reviews or variable payments that do not depend on an index or rate. It does not separate non-lease components, apply the revaluation or fair value models, impairment, a sale and leaseback, a lessor’s accounting, not-for-profit concessionary leases or deferred tax.
 
 The comparison does not discount the cash flows, value the asset at the end of the term, apply the prepayment rules to a payment in advance, the luxury car lease rules (it refuses a car above the car limit), small business simplified depreciation or an instant asset write-off, or an asset first used after the commencement date. It takes GST credits on the payment dates rather than at the end of each tax period, and the tax saved at 30 June of each year. Confirm the treatment with the agreement, the financier’s statements and a registered tax agent or auditor.
 
@@ -26356,7 +26360,7 @@ The 17 Dates formulas cover periods, timelines, schedules, overlaps and Australi
 
 Release v3.13.0. Read from the released Dates formula source, which the workbook compiles.
 
-By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
+By Ryan Duguid. Published 20 October 2026. Last reviewed 13 December 2026.
 
 ## Using these functions
 
@@ -27028,7 +27032,7 @@ The 18 Essentials formulas cover row and column totals, averages, counts and ran
 
 Release v3.13.0. Read from the released Essentials formula source, which the workbook compiles.
 
-By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
+By Ryan Duguid. Published 20 October 2026. Last reviewed 13 December 2026.
 
 ## Using these functions
 
@@ -27512,7 +27516,7 @@ The 84 Financial formulas cover amortisation, depreciation, corkscrews, IRR, rol
 
 Release v3.13.0. Read from the released Financial formula source, which the workbook compiles.
 
-By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
+By Ryan Duguid. Published 20 October 2026. Last reviewed 13 December 2026.
 
 ## Using these functions
 
@@ -30359,7 +30363,7 @@ The 48 Ratios formulas cover liquidity, gearing, margin, return, market and work
 
 Release v3.13.0. Read from the released Ratios formula source, which the workbook compiles.
 
-By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
+By Ryan Duguid. Published 20 October 2026. Last reviewed 13 December 2026.
 
 ## Using these functions
 
@@ -31854,7 +31858,7 @@ The 18 Utilities formulas cover standalone copies of the Essentials functions, e
 
 Release v3.13.0. Read from the released Utilities formula source, which the workbook compiles.
 
-By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
+By Ryan Duguid. Published 20 October 2026. Last reviewed 13 December 2026.
 
 ## Using these functions
 
@@ -32338,7 +32342,7 @@ The 6 Debt formulas cover debt amortisation and fixed or variable DSCR debt scul
 
 Release v3.13.0. Read from the released Debt formula source, which the workbook compiles.
 
-By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
+By Ryan Duguid. Published 20 October 2026. Last reviewed 13 December 2026.
 
 ## Using these functions
 
