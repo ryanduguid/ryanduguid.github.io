@@ -10,7 +10,7 @@ Free calculators, ATO rate tables and open source review tools. No sign-up. Calc
 
 Browse all tools View rates
 
-Business calculators 110 tools Calculate GST Find an asset 7,430 entries Check a BAS pack
+Business calculators 110 tools Calculate GST Find an asset 7,430 entries See a worked BAS pack
 
 Built by Ryan Duguid, a senior accountant in Newcastle, NSW.
 
@@ -141,7 +141,7 @@ Browse reproducible evaluations Set up AI tools
 - Business calculators 110 tools: https://duguid.com.au/tools/business-calculators/
 - Calculate GST: https://duguid.com.au/tools/business-calculators/gst/
 - Find an asset 7,430 entries: https://duguid.com.au/tools/depreciation-rates/
-- Check a BAS pack: https://duguid.com.au/tools/workpaper-review-gate/
+- See a worked BAS pack: https://duguid.com.au/tools/workpaper-review-gate/#worked-example
 - Open the 45-day example: https://duguid.com.au/examples/profit-vs-cash-flow/
 - Source data: https://duguid.com.au/assets/examples/lumbridge/sensitivity.json
 - Search all tools: https://duguid.com.au/tools/#tool-search
@@ -149,6 +149,7 @@ Browse reproducible evaluations Set up AI tools
 - Use accounting functions in Excel: https://duguid.com.au/tools/ozzit/
 - Review a month-end close: https://duguid.com.au/tools/monthly-close-controls/
 - Calculate a Coal LSL levy: https://duguid.com.au/tools/coal-lsl-levy/
+- Check a BAS pack before manager review: https://duguid.com.au/tools/workpaper-review-gate/
 - 100 accounting questions: https://duguid.com.au/tools/accounting-questions/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 - About Ryan Duguid: https://duguid.com.au/about/
