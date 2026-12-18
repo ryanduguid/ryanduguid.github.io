@@ -28,11 +28,11 @@
     "url": "https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.6.1"
   },
   "ozzit": {
-    "version": "3.13.0",
-    "tag": "v3.13.0",
-    "date": "2026-12-12",
-    "dateLabel": "12 December 2026",
-    "url": "https://github.com/ryanduguid/Ozzit/releases/tag/v3.13.0"
+    "version": "3.14.0",
+    "tag": "v3.14.0",
+    "date": "2026-12-18",
+    "dateLabel": "18 December 2026",
+    "url": "https://github.com/ryanduguid/Ozzit/releases/tag/v3.14.0"
   },
   "payday-super": {
     "version": "0.2.3",

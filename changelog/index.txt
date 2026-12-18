@@ -224,6 +224,7 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+18 December 2026 | Ozzit | v3.14.0
 18 December 2026 | Subcontract ledger skills | v0.14.0
 17 December 2026 | Reformed Agent | v0.25.2
 17 December 2026 | Reformed Agent | v0.25.1
@@ -420,6 +421,7 @@ Published 30 August 2026. Last reviewed 18 December 2026.
 - site licence notice: https://duguid.com.au/privacy/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- v3.14.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.14.0
 - v0.25.1: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.1
 - aus-accounting-mcp/v0.15.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.1
 - v0.24.0: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.24.0
