@@ -299,16 +299,20 @@ export function leaseComparison(terms, purchase, remeasurement = null) {
 /** @param {string} message @param {string} field */
 const fieldError = (message, field) => Object.assign(new Error(message), { field });
 
+/** @template T @param {string} field @param {() => T} fn @returns {T} */
+function parseField(field, fn) {
+  try { return fn(); } catch (err) { throw fieldError(/** @type {Error} */ (err).message, field); }
+}
+
 /** Split an amount accruing over `[from, to)` across income years by days, half up before 1 July.
  * @param {Map<string, bigint>} map @param {number} from @param {number} to @param {bigint} value */
 function addSpread(map, from, to, value) {
-  if (value === 0n || to <= from) return;
   const put = (/** @type {number} */ day, /** @type {bigint} */ amt) => {
     const label = yearLabel(yearStarting(day));
     map.set(label, (map.get(label) ?? 0n) + amt);
   };
   const july = Date.UTC(yearStarting(to - 1), 6, 1) / DAY;
-  const before = july > from && july < to ? ratioCents(value * BigInt(july - from), BigInt(to - from)) : value;
+  const before = july > from ? ratioCents(value * BigInt(july - from), BigInt(to - from)) : value;
   put(from, before);
   if (before !== value) put(july, value - before);
 }
@@ -377,28 +381,17 @@ function addProspectiveDepreciation(years, revisedAsset, dep) {
  * @param {bigint} originalPayment @param {LeaseReview} review */
 function revisedPaymentCents(originalPayment, review) {
   if (review.basis === 'payment') {
-    try { return BigInt(cents(review.revisedPayment ?? '', 0.01)); } catch (err) {
-      throw fieldError(err instanceof Error ? err.message : String(err), 'revised-payment');
-    }
+    return parseField('revised-payment', () => BigInt(cents(review.revisedPayment ?? '', 0.01)));
   }
   if (review.basis === 'index') {
-    let base;
-    let current;
-    try { base = BigInt(Math.round(number(review.baseIndex ?? '', { min: 0.0001, max: 1e9, places: 4 }) * 10000)); } catch (err) {
-      throw fieldError(err instanceof Error ? err.message : String(err), 'base-index');
-    }
-    try { current = BigInt(Math.round(number(review.currentIndex ?? '', { min: 0.0001, max: 1e9, places: 4 }) * 10000)); } catch (err) {
-      throw fieldError(err instanceof Error ? err.message : String(err), 'current-index');
-    }
+    const base = parseField('base-index', () => BigInt(Math.round(number(review.baseIndex ?? '', { min: 0.0001, max: 1e9, places: 4 }) * 10000)));
+    const current = parseField('current-index', () => BigInt(Math.round(number(review.currentIndex ?? '', { min: 0.0001, max: 1e9, places: 4 }) * 10000)));
     const next = ratioCents(originalPayment * current, base);
     if (next <= 0n) throw fieldError('The revised lease payment must be at least $0.01.', 'current-index');
     return next;
   }
   if (review.basis === 'rate') {
-    let pct;
-    try { pct = number(review.changePercent ?? '', { min: -99.99, max: 1000, places: 4 }); } catch (err) {
-      throw fieldError(err instanceof Error ? err.message : String(err), 'cpi-change');
-    }
+    const pct = parseField('cpi-change', () => number(review.changePercent ?? '', { min: -99.99, max: 1000, places: 4 }));
     const next = ratioCents(originalPayment * BigInt(Math.round((100 + pct) * 10000)), 1000000n);
     if (next <= 0n) throw fieldError('The revised lease payment must be at least $0.01.', 'cpi-change');
     return next;
@@ -447,21 +440,21 @@ function buildRemeasuredYears(p) {
   const intYears = new Map();
   /** @type {Map<string, bigint>} */
   const paidYears = new Map();
-  const record = (/** @type {LeaseRow} */ row, /** @type {boolean} */ skipZero) => {
+  const record = (/** @type {LeaseRow} */ row) => {
     const rowInt = BigInt(Math.round(row.interest * 100));
-    if (!skipZero || rowInt !== 0n) {
+    if (rowInt !== 0n) {
       const back = p.advance ? row.period - 2 : row.period - 1;
       addSpread(intYears, periodsAfter(p.start, back, p.frequency), dayOf(row.date), rowInt);
     }
     const payLabel = yearLabel(yearStarting(dayOf(row.date)));
     paidYears.set(payLabel, (paidYears.get(payLabel) ?? 0n) + BigInt(Math.round(row.payment * 100)));
   };
-  for (const row of p.priorRows) record(row, false);
+  for (const row of p.priorRows) record(row);
   if (p.advance) {
     const preReviewInt = BigInt(Math.round(p.targetRow.interest * 100));
     addSpread(intYears, periodsAfter(p.start, p.fromPeriod - 2, p.frequency), p.remeasureDate, preReviewInt);
   }
-  for (const row of p.rows) record(row, true);
+  for (const row of p.rows) record(row);
   const reviewYear = yearLabel(yearStarting(p.remeasureDate));
   const labels = [...new Set([...p.depYears.keys(), ...intYears.keys(), ...paidYears.keys(), reviewYear])]
     .sort((a, b) => a.localeCompare(b));
@@ -489,10 +482,7 @@ function buildRemeasuredYears(p) {
 export function leaseRemeasurement(terms, review) {
   const base = lease(terms);
   if (base.payments < 2) throw fieldError('Remeasurement needs at least 2 payments in the lease term.', 'payments');
-  let k;
-  try { k = number(review.fromPeriod, { min: 2, max: base.payments, integer: true }); } catch (err) {
-    throw fieldError(err instanceof Error ? err.message : String(err), 'review-period');
-  }
+  const k = parseField('review-period', () => number(review.fromPeriod, { min: 2, max: base.payments, integer: true }));
   const advance = terms.timing === 'advance';
   const originalPayment = BigInt(Math.round(base.payment * 100));
   const nextPayment = revisedPaymentCents(originalPayment, review);
