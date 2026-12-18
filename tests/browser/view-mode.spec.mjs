@@ -1051,3 +1051,83 @@ test('IntersectionObserver scroll-spy tracks active sections deterministically w
     scrolls: window.__s3NeutralScrolls,
   }))).toEqual({ ...beforeNeutral, scrolls: 0 });
 });
+
+test('TOC scroll-spy reaches every section including the second-last heading and honours TOC clicks', async ({ page }) => {
+  test.setTimeout(60_000);
+  const routes = ['/about/', '/privacy/', '/evidence/'];
+  const viewports = [
+    { width: 1440, height: 900 },
+    { width: 1280, height: 900 },
+    { width: 1280, height: 800 },
+    { width: 390, height: 844 },
+  ];
+
+  for (const viewport of viewports) {
+    await page.setViewportSize(viewport);
+    for (const route of routes) {
+      await page.goto(route);
+      await page.evaluate(() => document.fonts.ready);
+
+      const { expectedHrefs, visited } = await page.evaluate(async () => {
+        const links = [...document.querySelectorAll('.article-toc a[href^="#"]')];
+        const hrefs = links.map((el) => el.getAttribute('href'));
+        const targets = hrefs.map((href) => document.getElementById(decodeURIComponent(href.slice(1))));
+        const header = document.querySelector('.site-header');
+        const sticky = header && getComputedStyle(header).position === 'sticky';
+        const stickyBottom = sticky ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const docTops = targets.map((el) => el.getBoundingClientRect().top + window.scrollY);
+        const ys = new Set([0, maxScroll]);
+        const step = Math.max(40, Math.floor(maxScroll / 25));
+        for (let y = 0; y <= maxScroll; y += step) ys.add(y);
+        // Add dense steps across the bottom ramp zone so every short tail section is sampled.
+        const rampBase = Math.max(0, maxScroll - Math.min(maxScroll, window.innerHeight));
+        const rampStep = Math.max(12, Math.floor((maxScroll - rampBase) / 20));
+        for (let y = rampBase; y <= maxScroll; y += rampStep) ys.add(y);
+        // Sample right past each heading's threshold too.
+        for (const top of docTops) {
+          const threshold = (sticky ? stickyBottom : 0) + 32;
+          ys.add(Math.max(0, Math.min(maxScroll, Math.ceil(top - threshold) + 4)));
+        }
+        const sortedYs = [...ys].sort((a, b) => a - b);
+        const seen = [];
+        for (const y of sortedYs) {
+          window.scrollTo({ top: y, behavior: 'instant' });
+          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          const active = document.querySelector('.article-toc a[aria-current="location"]')?.getAttribute('href') ?? null;
+          if (active && seen.at(-1) !== active) seen.push(active);
+        }
+        return { expectedHrefs: hrefs, visited: seen };
+      });
+
+      expect(expectedHrefs.length, `${route} @ ${viewport.width}x${viewport.height}`).toBeGreaterThan(3);
+      expect(visited, `${route} @ ${viewport.width}x${viewport.height}`).toEqual(expectedHrefs);
+    }
+  }
+
+  // Clicking the second-last TOC link keeps it highlighted through smooth scroll and
+  // when clamped at maxScroll, then scrolling away hands control back to scroll-spy.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const [route, penultimateHref] of [
+    ['/about/', '#citing'],
+    ['/privacy/', '#ato-canary'],
+    ['/evidence/', '#human-accountability-and-refusals'],
+  ]) {
+    await page.goto(route);
+    await page.locator(`.article-toc a[href="${penultimateHref}"]`).click();
+    await expect.poll(() => page.evaluate((href) => {
+      const target = document.getElementById(href.slice(1));
+      const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const goalY = Math.max(0, Math.min(maxScroll, target.getBoundingClientRect().top + window.scrollY - pad));
+      return Math.abs(window.scrollY - goalY) <= 4;
+    }, penultimateHref)).toBe(true);
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await expect(page.locator(`.article-toc a[href="${penultimateHref}"]`)).toHaveAttribute('aria-current', 'location');
+    await expect(page.locator('.article-toc a[aria-current="location"]')).toHaveCount(1);
+
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    const firstHref = await page.locator('.article-toc a[href^="#"]').first().getAttribute('href');
+    await expect(page.locator(`.article-toc a[href="${firstHref}"]`)).toHaveAttribute('aria-current', 'location');
+  }
+});

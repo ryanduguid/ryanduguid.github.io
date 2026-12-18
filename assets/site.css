@@ -1750,7 +1750,7 @@ body:not(.page-home) .site-footer__motto {
 }
 
 .task-routes h2 {
-  padding-bottom: var(--space-3);
+  padding-bottom: var(--space-4);
   border-bottom: var(--rule-strong) solid var(--colour-ink);
 }
 
@@ -2583,7 +2583,7 @@ body:not(.page-home) .site-footer__motto {
   grid-template-columns: minmax(12rem, 0.85fr) minmax(0, 1.15fr);
   gap: var(--space-4);
   align-items: baseline;
-  padding-block: var(--space-3);
+  padding-block: var(--space-4);
   border-bottom: var(--rule-thin) solid var(--colour-rule-strong);
   color: var(--colour-ink);
   text-decoration: none;
@@ -2816,8 +2816,13 @@ body:not(.page-home) .site-footer__motto {
 }
 
 .more-index > h2 {
-  padding-bottom: var(--space-5);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-4);
   border-bottom: var(--rule-strong) solid var(--colour-ink);
+}
+
+.more-index > p + .more-index__links {
+  margin-top: var(--space-4);
 }
 
 .more-index__links {
@@ -2826,7 +2831,7 @@ body:not(.page-home) .site-footer__motto {
 }
 
 .more-index__links a {
-  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  padding: var(--space-4) var(--space-4) var(--space-4) 0;
   border-bottom: var(--rule-thin) solid var(--colour-rule);
   font-size: var(--text-small);
   text-decoration: none;

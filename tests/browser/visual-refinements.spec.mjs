@@ -160,6 +160,65 @@ test('page edges and gaps that the visual evaluation found touching', async ({ p
   expect(toolsGaps.beforeList).toBeGreaterThanOrEqual(12);
   expect(toolsGaps.afterList).toBeGreaterThanOrEqual(16);
 
+  // Every heading divider rule (border-bottom) on /tools/ keeps at least 16px
+  // (--space-4) clearance above the line and before the content block below it,
+  // and all three .more-index headings keep 24px (--space-5) below their rule.
+  const headingRules = await page.evaluate(() => {
+    const firstTextTop = (el) => {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (!node.textContent.trim()) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const rect = range.getBoundingClientRect();
+        if (rect.height > 0) return rect.top;
+      }
+      return el.getBoundingClientRect().top;
+    };
+    const results = [];
+    for (const [selector, contentSelector] of [
+      ['.task-routes > h2', 'a > strong'],
+      ['.collection-group > header', 'h3'],
+      ['.more-index > h2', null],
+    ]) {
+      for (const el of document.querySelectorAll(selector)) {
+        const style = getComputedStyle(el);
+        const borderBottom = parseFloat(style.borderBottomWidth);
+        const paddingBottom = parseFloat(style.paddingBottom);
+        const next = el.nextElementSibling;
+        const content = contentSelector ? next.querySelector(contentSelector) : next;
+        const rect = el.getBoundingClientRect();
+        results.push({
+          label: el.textContent.trim().replace(/\s+/g, ' ').slice(0, 48),
+          borderBottom,
+          paddingBottom,
+          gapToNextContent: content.getBoundingClientRect().top - rect.bottom,
+          gapToNextText: firstTextTop(next) - rect.bottom,
+          isMoreIndex: el.matches('.more-index > h2'),
+        });
+      }
+    }
+    const moreLinkGaps = [...document.querySelectorAll('.more-index > p + .more-index__links')].map((links) => ({
+      label: links.closest('.more-index').querySelector('h2').textContent.trim(),
+      gap: links.getBoundingClientRect().top - links.previousElementSibling.getBoundingClientRect().bottom,
+    }));
+    return { results, moreLinkGaps };
+  });
+  expect(headingRules.results.filter((r) => r.isMoreIndex)).toHaveLength(3);
+  for (const rule of headingRules.results) {
+    expect(rule.borderBottom, `${rule.label} border-bottom`).toBeGreaterThan(0);
+    expect(rule.paddingBottom, `${rule.label} padding above rule`).toBeGreaterThanOrEqual(16);
+    expect(rule.gapToNextContent, `${rule.label} clearance below rule`).toBeGreaterThanOrEqual(16);
+    if (rule.isMoreIndex) {
+      expect(rule.gapToNextContent, `${rule.label} margin below rule`).toBeGreaterThanOrEqual(24);
+      expect(rule.gapToNextText, `${rule.label} text clearance below rule`).toBeGreaterThanOrEqual(24);
+    }
+  }
+  expect(headingRules.moreLinkGaps).toHaveLength(2);
+  for (const item of headingRules.moreLinkGaps) {
+    expect(item.gap, `${item.label} paragraph-to-links gap`).toBeGreaterThanOrEqual(16);
+  }
+
   await page.goto('/changelog/');
   // A row is as tall as its longest cell, so count the date's own text lines.
   const dateLines = await page.locator('.changelog-section tbody th').evaluateAll((cells) => cells.slice(0, 5).map((cell) => {

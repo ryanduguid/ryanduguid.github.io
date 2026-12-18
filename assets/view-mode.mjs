@@ -32,9 +32,23 @@ export function selectActiveTocTarget(entries, scrollState, threshold) {
   if (scrollY > 0 && scrollHeight > innerHeight && scrollY + innerHeight >= scrollHeight - 2) {
     return entries.length - 1;
   }
+  const maxScroll = Math.max(0, scrollHeight - innerHeight);
+  let effectiveThreshold = threshold;
+  if (maxScroll > 0) {
+    const lastDocTop = scrollY + entries.at(-1).top;
+    const overflow = lastDocTop - (maxScroll + threshold);
+    if (overflow > 0) {
+      const rampSpan = Math.min(maxScroll, Math.max(overflow * 2, innerHeight));
+      const rampStart = maxScroll - rampSpan;
+      if (scrollY > rampStart) {
+        const progress = Math.min(1, (scrollY - rampStart) / rampSpan);
+        effectiveThreshold = threshold + overflow * progress;
+      }
+    }
+  }
   let active = 0;
   for (const [index, entry] of entries.entries()) {
-    if (entry.top <= threshold) active = index;
+    if (entry.top <= effectiveThreshold) active = index;
   }
   return active;
 }
@@ -96,21 +110,47 @@ export function initTocScrollSpy(toc, win, doc, header) {
   let rafId = 0;
   let observer = null;
   let observedOffset = -1;
+  let pinned = null;
+
+  const scrollOffset = (el, prop) => (
+    el && typeof win.getComputedStyle === 'function'
+      ? parseFloat(win.getComputedStyle(el)[prop]) || 0
+      : 0
+  );
+
+  const targetScrollY = (entry) => {
+    const root = doc.documentElement;
+    const scrollY = win.scrollY ?? 0;
+    const maxScroll = Math.max(0, (root?.scrollHeight ?? 0) - (win.innerHeight ?? 0));
+    const offset = scrollOffset(root, 'scrollPaddingTop') + scrollOffset(entry.target, 'scrollMarginTop');
+    return Math.max(0, Math.min(maxScroll, scrollY + entry.target.getBoundingClientRect().top - offset));
+  };
+
+  const findEntryByHash = (hash) => {
+    const id = decodeFragment(hash);
+    return id ? entries.find((entry) => entry.target.id === id) ?? null : null;
+  };
 
   const sync = () => {
     rafId = 0;
     const threshold = measureHeaderThreshold(header);
     const visible = entries.filter((entry) => entry.target.getClientRects().length);
-    const current = selectActiveTocTarget(
-      visible.map((entry) => ({ top: entry.target.getBoundingClientRect().top })),
-      {
-        scrollY: win.scrollY ?? 0,
-        innerHeight: win.innerHeight ?? 0,
-        scrollHeight: doc.documentElement?.scrollHeight ?? 0,
-      },
-      threshold,
-    );
-    const nextIndex = entries.indexOf(visible.at(current));
+    let nextIndex;
+    if (pinned && visible.includes(pinned.entry)) {
+      nextIndex = entries.indexOf(pinned.entry);
+    } else {
+      pinned = null;
+      const current = selectActiveTocTarget(
+        visible.map((entry) => ({ top: entry.target.getBoundingClientRect().top })),
+        {
+          scrollY: win.scrollY ?? 0,
+          innerHeight: win.innerHeight ?? 0,
+          scrollHeight: doc.documentElement?.scrollHeight ?? 0,
+        },
+        threshold,
+      );
+      nextIndex = entries.indexOf(visible.at(current));
+    }
     if (nextIndex !== activeIndex) {
       activeIndex = nextIndex;
       for (const [index, entry] of entries.entries()) {
@@ -128,6 +168,30 @@ export function initTocScrollSpy(toc, win, doc, header) {
     } else {
       sync();
     }
+  };
+
+  const pinEntry = (entry) => {
+    if (!entry || !entry.target.getClientRects().length) {
+      pinned = null;
+    } else {
+      const targetY = targetScrollY(entry);
+      const dist = Math.abs((win.scrollY ?? 0) - targetY);
+      pinned = { entry, targetY, lastDist: dist, settled: dist <= 4 };
+    }
+    scheduleSync();
+  };
+
+  const onScroll = () => {
+    if (pinned) {
+      const dist = Math.abs((win.scrollY ?? 0) - pinned.targetY);
+      if (pinned.settled ? dist > 4 : dist > pinned.lastDist + 2) {
+        pinned = null;
+      } else {
+        pinned.lastDist = dist;
+        if (dist <= 4) pinned.settled = true;
+      }
+    }
+    scheduleSync();
   };
 
   const observeTargets = () => {
@@ -151,10 +215,18 @@ export function initTocScrollSpy(toc, win, doc, header) {
   };
 
   observeTargets();
-  scheduleSync();
-  win.addEventListener('scroll', scheduleSync, { passive: true });
-  win.addEventListener('hashchange', scheduleSync);
+  const initial = findEntryByHash(win.location?.hash);
+  if (initial) pinEntry(initial);
+  else scheduleSync();
+  win.addEventListener('scroll', onScroll, { passive: true });
+  win.addEventListener('hashchange', () => pinEntry(findEntryByHash(win.location?.hash)));
   win.addEventListener('resize', refresh, { passive: true });
+  toc.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target?.closest?.('a');
+    const entry = entries.find((item) => item.link === link);
+    if (entry) pinEntry(entry);
+  });
   toc.addEventListener('toggle', scheduleSync, true);
   observeScrollSpyLayout(doc, win, entries, scheduleSync);
 
