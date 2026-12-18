@@ -374,6 +374,42 @@ test('pure normalisation, fragment decoding and scroll-spy helpers', () => {
   assert.equal(selectActiveTocTarget([{ top: -200 }, { top: 90 }, { top: 400 }], { scrollY: 400, innerHeight: 800, scrollHeight: 2000 }, 104), 1);
   assert.equal(selectActiveTocTarget([{ top: -500 }, { top: -100 }, { top: 450 }], { scrollY: 1200, innerHeight: 800, scrollHeight: 2000 }, 104), 2);
   assert.equal(selectActiveTocTarget([{ top: 200 }, { top: 500 }], { scrollY: 0, innerHeight: 800, scrollHeight: 800 }, 104), 0);
+
+  // Unreachable short tail sections (e.g. /privacy/ #ato-canary -> #accessibility) ramp smoothly
+  // so every section is reached monotonically without skipping the second-last heading.
+  for (const scenario of [
+    { docTops: [260, 620, 1080, 1480, 1780, 2020, 2190], innerHeight: 900, scrollHeight: 2600 },
+    { docTops: [260, 560, 820, 1010], innerHeight: 900, scrollHeight: 1320 },
+    { docTops: [240, 480, 680], innerHeight: 844, scrollHeight: 1080 },
+  ]) {
+    const maxScroll = scenario.scrollHeight - scenario.innerHeight;
+    const seen = [];
+    for (let y = 0; y <= maxScroll; y += 8) {
+      const idx = selectActiveTocTarget(
+        scenario.docTops.map((top) => ({ top: top - y })),
+        { scrollY: y, innerHeight: scenario.innerHeight, scrollHeight: scenario.scrollHeight },
+        104,
+      );
+      if (seen.at(-1) !== idx) seen.push(idx);
+    }
+    const endIdx = selectActiveTocTarget(
+      scenario.docTops.map((top) => ({ top: top - maxScroll })),
+      { scrollY: maxScroll, innerHeight: scenario.innerHeight, scrollHeight: scenario.scrollHeight },
+      104,
+    );
+    if (seen.at(-1) !== endIdx) seen.push(endIdx);
+    assert.deepEqual(seen, scenario.docTops.map((_, i) => i));
+  }
+
+  // Above the bottom ramp zone, effectiveThreshold remains the exact header threshold.
+  assert.equal(
+    selectActiveTocTarget(
+      [{ top: 100 }, { top: 250 }, { top: 1950 }, { top: 2150 }],
+      { scrollY: 100, innerHeight: 900, scrollHeight: 2600 },
+      104,
+    ),
+    0,
+  );
 });
 
 test('a late disclosure leaves an active question index in place', () => {
@@ -663,4 +699,245 @@ test('initViewMode handles 404 unindexed fallback, fetch failure retry, storage 
     globalThis.window = saved.window;
     globalThis.document = saved.document;
   }
+});
+
+test('initTocScrollSpy honours clicked and hashed TOC targets then releases on manual scroll', () => {
+  const h = makeHarness();
+  const sec3 = new FakeElement('section', h.doc, { id: 'sec-3' });
+  const tocLink3 = new FakeElement('a', h.doc, { href: '#sec-3' });
+  h.toc.append(tocLink3);
+  h.main.append(sec3);
+
+  // Tail sections sec-2 and sec-3 both sit beyond maxScroll + threshold (1200 + 104 = 1304).
+  const docTops = { 'sec-1': 200, 'sec-2': 1550, 'sec-3': 1750 };
+  const setScroll = (y) => {
+    h.win.scrollY = y;
+    h.sec1.rect = { top: docTops['sec-1'] - y, bottom: docTops['sec-1'] - y + 300, height: 300 };
+    h.sec2.rect = { top: docTops['sec-2'] - y, bottom: docTops['sec-2'] - y + 180, height: 180 };
+    sec3.rect = { top: docTops['sec-3'] - y, bottom: docTops['sec-3'] - y + 180, height: 180 };
+  };
+  h.win.getComputedStyle = (el) => (
+    el === h.doc.documentElement
+      ? { scrollPaddingTop: '88px', scrollMarginTop: '0px' }
+      : { scrollPaddingTop: '', scrollMarginTop: el === h.sec2 ? '16px' : 'auto' }
+  );
+
+  // Initial URL hash matching a TOC target pins it immediately on init.
+  h.win.location.hash = '#sec-2';
+  setScroll(1200);
+  initTocScrollSpy(h.toc, h.win, h.doc, h.header);
+  h.flushRaf();
+  assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
+  assert.equal(tocLink3.getAttribute('aria-current'), null);
+
+  // Scrolling away from the settled target clears the pin and restores scroll-spy.
+  setScroll(200);
+  h.win.dispatch('scroll');
+  h.flushRaf();
+  assert.equal(h.tocLink1.getAttribute('aria-current'), 'location');
+
+  // Modifier clicks, defaultPrevented clicks, and non-TOC clicks are ignored.
+  for (const event of [
+    { target: h.tocLink2, defaultPrevented: true },
+    { target: h.tocLink2, button: 1 },
+    { target: h.tocLink2, metaKey: true },
+    { target: h.tocLink2, ctrlKey: true },
+    { target: h.tocLink2, shiftKey: true },
+    { target: h.tocLink2, altKey: true },
+    { target: h.toc },
+  ]) {
+    h.toc.dispatch('click', event);
+  }
+  h.flushRaf();
+  assert.equal(h.tocLink1.getAttribute('aria-current'), 'location');
+
+  // Clicking sec-2 from near the top tracks smooth scrolling toward maxScroll, settles, and releases on scroll up.
+  h.toc.dispatch('click', { target: h.tocLink2 });
+  h.flushRaf();
+  assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
+  setScroll(700);
+  h.win.dispatch('scroll');
+  h.flushRaf();
+  assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
+  setScroll(1200);
+  h.win.dispatch('scroll');
+  h.flushRaf();
+  assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
+  // Small jitter within 4px stays settled; scrolling further away releases pin.
+  setScroll(1198);
+  h.win.dispatch('scroll');
+  h.flushRaf();
+  assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
+  setScroll(1100);
+  h.win.dispatch('scroll');
+  h.flushRaf();
+  assert.equal(h.tocLink2.getAttribute('aria-current'), 'location'); // ramp selects sec-2 here too
+  setScroll(1200);
+  h.win.dispatch('scroll');
+  h.flushRaf();
+  assert.equal(tocLink3.getAttribute('aria-current'), 'location');
+
+  // Interrupting an unsettled smooth scroll by drifting away in small 1-2px increments
+  // must not ratchet minDist upward; once total drift exceeds 2px past minDist, pin releases.
+  setScroll(100);
+  h.win.dispatch('scroll');
+  h.flushRaf();
+  h.toc.dispatch('click', { target: h.tocLink2 });
+  h.flushRaf();
+  assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
+  // Move partway toward target (minDist shrinks from 1100 to 10), staying unsettled (> 4px).
+  setScroll(1190);
+  h.win.dispatch('scroll');
+  h.flushRaf();
+  assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
+  // Drift away in 1px steps: +1px and +2px stay pinned without ratcheting, +3px releases.
+  setScroll(1189);
+  h.win.dispatch('scroll');
+  h.flushRaf();
+  assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
+  setScroll(1188);
+  h.win.dispatch('scroll');
+  h.flushRaf();
+  assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
+  setScroll(1187);
+  h.win.dispatch('scroll');
+  h.flushRaf();
+  // Because pin cleared at 1187 (not ratcheted), scrolling to 1200 now selects sec-3 via scroll-spy.
+  setScroll(1200);
+  h.win.dispatch('scroll');
+  h.flushRaf();
+  assert.equal(tocLink3.getAttribute('aria-current'), 'location');
+
+  // Repeating slow 1px/2px drift from scrollY=100 directly releases pin at 97 -> sec-1.
+  setScroll(100);
+  h.win.dispatch('scroll');
+  h.flushRaf();
+  h.toc.dispatch('click', { target: h.tocLink2 });
+  h.flushRaf();
+  assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
+  setScroll(98);
+  h.win.dispatch('scroll');
+  h.flushRaf();
+  assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
+  setScroll(97);
+  h.win.dispatch('scroll');
+  h.flushRaf();
+  assert.equal(h.tocLink1.getAttribute('aria-current'), 'location');
+
+  // hashchange/click to a hidden TOC target clears pin cleanly via pinEntry's hidden-target guard.
+  setScroll(1200);
+  h.win.location.hash = '#sec-3';
+  h.win.dispatch('hashchange');
+  h.flushRaf();
+  assert.equal(tocLink3.getAttribute('aria-current'), 'location');
+  h.win.location.hash = '#sec-2';
+  h.win.dispatch('hashchange');
+  h.flushRaf();
+  assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
+  h.sec2.hidden = true;
+  h.win.dispatch('scroll');
+  h.flushRaf();
+  assert.equal(tocLink3.getAttribute('aria-current'), 'location');
+  h.toc.dispatch('click', { target: h.tocLink2 });
+  h.flushRaf();
+  assert.equal(tocLink3.getAttribute('aria-current'), 'location');
+  h.sec2.hidden = false;
+  h.win.location.hash = '#sec-2';
+  h.win.dispatch('hashchange');
+  h.flushRaf();
+  assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
+  h.win.location.hash = '#top';
+  h.win.dispatch('hashchange');
+  h.flushRaf();
+  assert.equal(tocLink3.getAttribute('aria-current'), 'location');
+  h.win.location.hash = '';
+  h.win.dispatch('hashchange');
+  h.flushRaf();
+  assert.equal(tocLink3.getAttribute('aria-current'), 'location');
+
+  // Sparse window/doc (missing getComputedStyle, scrollY, innerHeight, documentElement) still pins/unpins safely.
+  const sparse = makeHarness({ hasObservers: false });
+  sparse.doc.documentElement = null;
+  delete sparse.win.scrollY;
+  delete sparse.win.innerHeight;
+  initTocScrollSpy(sparse.toc, sparse.win, sparse.doc, null);
+  sparse.toc.dispatch('click', { target: sparse.tocLink2 });
+  assert.equal(sparse.tocLink2.getAttribute('aria-current'), 'location');
+  sparse.win.dispatch('scroll');
+  assert.equal(sparse.tocLink2.getAttribute('aria-current'), 'location');
+
+  // getComputedStyle present with null documentElement or non-numeric scrollPaddingTop falls back to 0.
+  sparse.win.getComputedStyle = () => ({ scrollPaddingTop: 'auto', scrollMarginTop: 'auto' });
+  sparse.toc.dispatch('click', { target: sparse.tocLink1 });
+  assert.equal(sparse.tocLink1.getAttribute('aria-current'), 'location');
+  const autoPad = makeHarness({ hasObservers: false });
+  autoPad.win.getComputedStyle = () => ({ scrollPaddingTop: 'auto', scrollMarginTop: 'auto' });
+  initTocScrollSpy(autoPad.toc, autoPad.win, autoPad.doc, autoPad.header);
+  autoPad.toc.dispatch('click', { target: autoPad.tocLink2 });
+  assert.equal(autoPad.tocLink2.getAttribute('aria-current'), 'location');
+});
+
+test('initTocScrollSpy releases settled pins on stationary resize reflow whilst preserving clamped and in-flight pins', () => {
+  // Exact stationary-resize regression: settled pin at #sec-2 releases when resize moves sec-2 away.
+  const h = makeHarness();
+  h.win.scrollY = 600;
+  h.sec1.rect = { top: -400, bottom: -100, height: 300 };
+  h.sec2.rect = { top: 0, bottom: 300, height: 300 };
+  h.win.location.hash = '#sec-2';
+  initTocScrollSpy(h.toc, h.win, h.doc, h.header);
+  h.flushRaf();
+  assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
+  assert.equal(h.tocLink1.getAttribute('aria-current'), null);
+
+  h.sec2.rect = { top: 280, bottom: 580, height: 300 };
+  h.win.dispatch('resize');
+  h.flushRaf();
+  assert.equal(h.win.scrollY, 600);
+  assert.equal(h.tocLink1.getAttribute('aria-current'), 'location');
+  assert.equal(h.tocLink2.getAttribute('aria-current'), null);
+
+  // Complementary cases:
+  // 1) Settled clamped tail pin stays pinned on resize when nextTargetY stays within 4px of targetY.
+  const tail = makeHarness();
+  const sec3 = new FakeElement('section', tail.doc, { id: 'sec-3' });
+  const tocLink3 = new FakeElement('a', tail.doc, { href: '#sec-3' });
+  tail.toc.append(tocLink3);
+  tail.main.append(sec3);
+  tail.win.scrollY = 1200;
+  tail.sec1.rect = { top: -1000, bottom: -700, height: 300 };
+  tail.sec2.rect = { top: 350, bottom: 530, height: 180 };
+  sec3.rect = { top: 550, bottom: 730, height: 180 };
+  tail.win.location.hash = '#sec-2';
+  initTocScrollSpy(tail.toc, tail.win, tail.doc, tail.header);
+  tail.flushRaf();
+  assert.equal(tail.tocLink2.getAttribute('aria-current'), 'location');
+
+  // Target shifts slightly whilst still clamped at maxScroll=1200 (|nextTargetY - targetY| <= 4).
+  tail.sec2.rect = { top: 420, bottom: 600, height: 180 };
+  tail.win.dispatch('resize');
+  tail.flushRaf();
+  assert.equal(tail.tocLink2.getAttribute('aria-current'), 'location');
+
+  // 2) Settled pin where nextTargetY moves > 4px but scrollY is still within 4px of nextTargetY stays pinned.
+  tail.doc.documentElement.scrollHeight = 2100;
+  tail.win.scrollY = 1300;
+  tail.win.dispatch('resize');
+  tail.flushRaf();
+  assert.equal(tail.tocLink2.getAttribute('aria-current'), 'location');
+
+  // 3) Unsettled in-flight pin is NOT cleared by a resize callback mid-scroll.
+  const inflight = makeHarness();
+  inflight.win.scrollY = 0;
+  inflight.sec1.rect = { top: 200, bottom: 500, height: 300 };
+  inflight.sec2.rect = { top: 900, bottom: 1300, height: 400 };
+  initTocScrollSpy(inflight.toc, inflight.win, inflight.doc, inflight.header);
+  inflight.flushRaf();
+  assert.equal(inflight.tocLink1.getAttribute('aria-current'), 'location');
+  inflight.toc.dispatch('click', { target: inflight.tocLink2 });
+  inflight.flushRaf();
+  assert.equal(inflight.tocLink2.getAttribute('aria-current'), 'location');
+  inflight.sec2.rect = { top: 1050, bottom: 1450, height: 400 };
+  inflight.win.dispatch('resize');
+  inflight.flushRaf();
+  assert.equal(inflight.tocLink2.getAttribute('aria-current'), 'location');
 });

@@ -83,15 +83,15 @@ const homeHeightBaseline = {
 const representativeHeightBaseline = {
   mobile: new Map([
     ['/', homeHeightBaseline.mobile],
-    // 10,549px at 390px (10 Dec 2026, S5-B 5-collection spotlight) + 234px guard = 10,783px.
-    ['/tools/', 10783],
+    // 11,006px at 390px (18 Dec 2026, /tools/ divider spacing) + 234px guard = 11,240px.
+    ['/tools/', 11240],
     // 20,818px at 390px (7 Dec 2026, with worked-example verification matrix) + 234px guard = 21,052px.
     ['/evidence/', 21052],
   ]),
   desktop: new Map([
     ['/', homeHeightBaseline.desktop],
-    // 5,977px at 1440px (10 Dec 2026, S5-B 5-collection spotlight) + 234px guard = 6,211px.
-    ['/tools/', 6211],
+    // 6,332px at 1440px (18 Dec 2026, /tools/ divider spacing) + 234px guard = 6,566px.
+    ['/tools/', 6566],
     // 17,684px at 1440px (7 Dec 2026, with worked-example verification matrix) + 234px guard = 17,918px.
     ['/evidence/', 17918],
   ]),
