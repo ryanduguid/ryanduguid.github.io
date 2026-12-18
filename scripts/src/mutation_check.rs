@@ -10,6 +10,7 @@
 //! exactly once also fails, so the table cannot go stale.
 //!
 //! Run with: site-tools mutation_check
+pub mod report;
 mod tap;
 mod targeting;
 

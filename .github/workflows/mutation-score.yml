@@ -37,7 +37,7 @@ jobs:
           cargo build --locked --manifest-path scripts/Cargo.toml --bin site-tools
           code=0
           scripts/target/debug/site-tools mutation_check > "$RUNNER_TEMP/outcomes.txt" || code=$?
-          node .github/mutation-score/report.mjs "$RUNNER_TEMP/outcomes.txt" "$code" "$out"
+          scripts/target/debug/site-tools mutation_report "$RUNNER_TEMP/outcomes.txt" "$code" "$out"
           echo >> "$out/report.md"
           echo "[Run $GITHUB_RUN_ID, attempt $GITHUB_RUN_ATTEMPT]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT)" >> "$out/report.md"
           cat "$out/report.md" >> "$GITHUB_STEP_SUMMARY"

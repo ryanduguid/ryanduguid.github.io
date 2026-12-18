@@ -50,6 +50,7 @@ directory holding `_config.yml` or `scripts/`, or `SITE_ROOT` when set.
 | `merge_driver <base> <current> <incoming>` | the `changelog-rows` Git merge driver (CONTRIBUTING.md) |
 | `minify_site [directory]` | minify the built site in place (defaults to `_site`) |
 | `mutation_check` | run the calculator mutation suite |
+| `mutation_report <outcomes> <exit-code> <out-dir>` | write `badge.json` and `report.md` for the ABN and ACN mutation subset |
 | `pin_rates_dataset <checkout>` | `rates_dataset_extract.json` |
 | `release_record [--verify-live]` | release claims against `release_record.json` |
 | `render_about_portrait <cutout.png>` | the About page's ASCII portrait from a transparent-background headshot |

@@ -802,7 +802,8 @@
       "boundary": "Eligibility, rates and record requirements must be checked for the year; this site does not select the method for you.",
       "source": "deductions",
       "tool": "use",
-      "fact": "Under the fixed rate method, you claim 70 cents for each hour you work from home in 2024-25 and 2025-26. The actual cost method is the alternative.",
+      "fact": "Under the fixed rate method, you claim 70 cents for each hour you work from home in 2024-25, 2025-26 and 2026-27. The actual cost method is the alternative.",
+      "fact_checked": "2026-12-18",
       "fact_sources": [
         "wfh"
       ],

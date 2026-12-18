@@ -10,7 +10,7 @@ The 18 Essentials formulas cover row and column totals, averages, counts and ran
 
 Release v3.13.0. Read from the released Essentials formula source, which the workbook compiles.
 
-By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
+By Ryan Duguid. Published 20 October 2026. Last reviewed 13 December 2026.
 
 ## Using these functions
 

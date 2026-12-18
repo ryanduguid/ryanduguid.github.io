@@ -49,7 +49,8 @@ export function beneficiaryOffset(input) {
 
 // ITAA 1997 ss 61-20 and 61-30 as the ATO publishes them in each year's T5 instructions: the
 // maximum offset, the ATO's daily rate for part of the year, both in cents, and the FTB Part B
-// income limit in dollars. 2026-27's were not published on 22 November 2026.
+// income limit in dollars. The 2026-27 FTB Part B income limit is $124,327, whilst the 2026-27
+// maximum offset and daily rate (s 61-30) were not published when checked on 18 December 2026.
 /** @type {Map<string, number[]>} */
 export const INVALID_CARER = new Map([
   ['2025-26', [339600, 930, 120007]], ['2024-25', [330000, 904, 117194]], ['2023-24', [315200, 861, 112578]],
@@ -80,8 +81,9 @@ export const CARER_CASES = new Map([
  * worksheets). @param {CarerInput} input */
 export function invalidCarerOffset(input) {
   if (input.year === '2026-27') {
-    refuse('invalid_carer_tax_offset.rate_unpublished', 'The 2026-27 offset amount and FTB Part B income limit, both '
-      + 'indexed (ITAA 1997 ss 61-30 and 61-20), had not been published when this was checked on 22 November 2026.');
+    refuse('invalid_carer_tax_offset.rate_unpublished', 'The 2026-27 FTB Part B income limit is $124,327 '
+      + '(ITAA 1997 s 61-20), whilst the indexed 2026-27 offset amount and daily rate (s 61-30) had not '
+      + 'been published when this was checked on 18 December 2026.');
   }
   const year = supportedYear(input.year);
   if (!['spouse', 'other'].includes(input.dependant)) {

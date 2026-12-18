@@ -108,7 +108,7 @@
       "547b1d0046bc388d9eb4855dc10ec6daaf7355ddd4f868cc6975c729bdd373ef"
     ],
     "tools/accounting-questions/deductions/index.html": [
-      "9e4670daa76b2c4d5fbd275d3d5b553b5aff85cc04c69c71a47d3d042328fd0f"
+      "012d17425a5ac72567c0b160712f5ef095c2a13e8d36f6c6f3926defa5c6f74e"
     ],
     "tools/accounting-questions/general-tax/index.html": [
       "dc71540a51bc85166053455679c828ab57e0793eb1730685bfa6892de9b0c1de"
@@ -315,7 +315,7 @@
       "7f32d4a71744fc32c44f60d3ba6398fa8d7fbb7563f5ef29a68f7617932beac8"
     ],
     "tools/business-calculators/index.html": [
-      "c30213c82dcb39b0d092b17b5eb7a5a328257847dea7e29c474d38ecc788297e"
+      "2dc8fd698c0e6ecc449292975a72d6a83c297620e34120258dd7e5a51222ad49"
     ],
     "tools/business-calculators/instant-asset-write-off/index.html": [
       "6971df28b7445bbd839771159f0183fc5e366f38b8cb99da111046e975215889"
@@ -330,7 +330,7 @@
       "90b1d2897a81b87c05cb1a74bb0937f468ac5e1806fa0b19603b5fff589b9e09"
     ],
     "tools/business-calculators/lease/index.html": [
-      "f1ada462de82074cba52c6f7841f68cb0420b3de3bd1a9984582dbaab56d7077"
+      "3479afcf4817ecbf2b96c2485cfd5bff9fae52879f195005168d1cde50d74a33"
     ],
     "tools/business-calculators/leave-provisions/index.html": [
       "df29e4cc45ef19c5cadd2aaf8cfd59facf551cf6e76f10eb77747a37569cf694"
@@ -570,22 +570,22 @@
       "ae85fba676be06fbf0936ccfd35e46526af8cd23f863c79381e9f040eb12ef85"
     ],
     "tools/ozzit/functions/dates/index.html": [
-      "5537d607cb25ce9b8bcfcf42f4ce0bdd7d0eb96f7ad50b8b211243e3b4b59069"
+      "d71d3a88b0506234372fda99480ded41dfb4f77213687e79acb0940f4cb783c2"
     ],
     "tools/ozzit/functions/debt/index.html": [
-      "470e2321131fbcc444d81cfbd4e1be891b5c2fbbcd1dff81c45b8336fe70485f"
+      "d84c314a835595765f1f5910b806875ca3cb05a31f7d0c9b7fc966a8c69f43ce"
     ],
     "tools/ozzit/functions/essentials/index.html": [
-      "9ea4f92d3fa17cad8776f1112b2370c13c3540c510dbc09b6890f37fe161a70c"
+      "817e60201fc0b53ab409b814b272d36ce3ce794ddf2e6094f009e3ac488b823a"
     ],
     "tools/ozzit/functions/financial/index.html": [
-      "b3179f33bf6821f6f1f3a75ec0c86d5150319768c4c4282058a4e6aa43074824"
+      "5b711dd6e2c21fa0eb627b4c16c4abe46cc575dc940b3cd892bf8ce85ebb4232"
     ],
     "tools/ozzit/functions/ratios/index.html": [
-      "c4712ffbf55840fbae10f50c32f0a7f416508332fefa4faf630920570e3158de"
+      "b7b8b4a5349fed3e8226a501f2e0f6f5d81765d558e5c5ceb154a7c50c8d549e"
     ],
     "tools/ozzit/functions/utilities/index.html": [
-      "690d1aac511039178d318da3fc97dc759354d24bee14cb996f4b2ce25f36bfff"
+      "31d4388057394583cbe42ca83255a984f63762b9ca06f1f86526290ccc5e0f5c"
     ],
     "tools/ozzit/index.html": [
       "6cc340ac65ba900b6abd78ec3a6c1c1f4ba945bb3e447dfe0602097f57b77d93"
@@ -626,7 +626,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "c0cb16c280e1c5d49590fedd054127b52b2dfbec6504d8a9cc7ef8764758e2f5"
+    "sitemap.xml": "1dd3fca8dd4d222ba9c223387104a14cc7569551afda37130a0042862282285e"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
