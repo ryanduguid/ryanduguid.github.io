@@ -1056,6 +1056,14 @@ test('fixed fee tool returns the page worked example and refuses invalid or unkn
     tool.execute({ rate: '220', lines: [{ hours: '8', entity: 'x'.repeat(121) }] }),
     /at most 120|120 characters/,
   );
+  await assert.rejects(tool.execute({ rate: '220' }), /Enter hours or provide lines/);
+  await assert.rejects(tool.execute({ rate: '220', scopeBufferPercent: '10' }), /Enter hours or provide lines/);
+  const minimalLine = await tool.execute({ rate: '100', lines: [{ hours: '2' }] });
+  assert.deepEqual([minimalLine.feeBeforeGst, minimalLine.remainingInstalment], ['200.00', null]);
+  const buffered = await tool.execute({ rate: '100', hours: '2', scopeBufferPercent: '10' });
+  assert.equal(buffered.feeBeforeGst, '220.00');
+  const scaled = await tool.execute({ rate: '100', hours: '2', complexityFactor: '1.5', occurrences: 4 });
+  assert.equal(scaled.feeBeforeGst, '1200.00');
 });
 
 test('franking account tool returns the page worked example, handles opening deficits and refuses invalid or unknown inputs', async () => {

@@ -453,7 +453,11 @@ test('fixedFeeQuote prices multi-service family groups with complexity factor, s
   assert.throws(() => calculations.fixedFeeQuote(null), /Enter fixed fee quote inputs/);
   assert.throws(() => calculations.fixedFeeQuote({ rate: '100', lines: [null] }), /must be an object/);
   assert.throws(() => calculations.fixedFeeQuote({ rate: '100', lines: [{ hours: '1', entity: 42 }] }), /Entity name must be text/);
+  assert.throws(() => calculations.fixedFeeQuote({ rate: '100', lines: [{ hours: '1', service: 42 }] }), /Service name must be text/);
+  assert.throws(() => calculations.fixedFeeQuote({ rate: '100', lines: [{ hours: '1', entity: 'a'.repeat(121) }] }), /120 characters or fewer/);
   assert.throws(() => calculations.fixedFeeQuote({ rate: '100', lines: [{ hours: '1', service: 'a'.repeat(121) }] }), /120 characters or fewer/);
+  assert.throws(() => calculations.fixedFeeQuote({ rate: '100', roundTo: '2', lines: [{ hours: '1' }] }), /Choose a rounding step/);
+  assert.throws(() => calculations.fixedFeeQuote({ rate: '100', addGst: /** @type {any} */ ('yes'), lines: [{ hours: '1' }] }), /GST must be true or false/);
 });
 
 test('hourly pricing uses billable hours and annual target profit', () => {
