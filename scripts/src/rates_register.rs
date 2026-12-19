@@ -866,11 +866,16 @@ pub fn check_tables(rates: &Path, today: Date) -> Result<Vec<String>> {
             let cell = |key: &str| raw(key).unwrap_or_default();
             let (quote, digest) = (cell("source_quote"), cell("source_quote_sha256"));
             let mut dated = vec!["checked_at"];
-            if !quote.is_empty() || !digest.is_empty() {
+            if !quote.is_empty() || !digest.is_empty() || !cell("source_quote_read_at").is_empty() {
                 dated.push("source_quote_read_at");
                 if crate::sha256(&quote) != digest {
                     failures.push(format!(
                         "{at} source_quote_sha256: {digest:?} is not the SHA-256 of source_quote"
+                    ));
+                }
+                if quote != quote.split_whitespace().collect::<Vec<_>>().join(" ") {
+                    failures.push(format!(
+                        "{at} source_quote: each run of whitespace must be one space"
                     ));
                 }
                 let table = name.split('/').next().unwrap_or_default();
@@ -881,10 +886,18 @@ pub fn check_tables(rates: &Path, today: Date) -> Result<Vec<String>> {
                     Some((_, column)) => {
                         let figure = cell(column);
                         // Each run of digits, points and commas, without a closing point or
-                        // comma or its thousands separators, is one stated figure.
+                        // comma or its thousands separators, is one stated figure; a
+                        // `_percent` figure counts only when `%` follows it at once.
                         let stated = quote
-                            .split(|c: char| !(c.is_ascii_digit() || c == '.' || c == ','))
-                            .any(|t| t.trim_end_matches(['.', ',']).replace(',', "") == figure);
+                            .split_inclusive(|c: char| {
+                                !(c.is_ascii_digit() || c == '.' || c == ',')
+                            })
+                            .filter(|t| !column.ends_with("_percent") || t.ends_with('%'))
+                            .any(|t| {
+                                t.trim_end_matches(|c: char| !c.is_ascii_digit())
+                                    .replace(',', "")
+                                    == figure
+                            });
                         if figure.is_empty() || !stated {
                             failures.push(format!(
                                 "{at} source_quote: does not state the {column} figure {figure:?}"

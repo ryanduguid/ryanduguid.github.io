@@ -86,7 +86,7 @@ fn quote_failures(table: &str, figure: &str, quote: &str, digest: &str, read: &s
 
 #[test]
 fn a_source_quote_must_match_its_digest_and_state_the_figure() {
-    let quote = "A rate of 47% applies, and 1,200,000 is not it.";
+    let quote = "A rate of 47% applies, and 1,200,000% is not it.";
     let digest = site_tools::sha256(quote);
     assert_eq!(
         quote_failures("fbt-rate", "47", quote, &digest, "2026-11-03"),
@@ -168,6 +168,56 @@ fn a_source_quote_must_match_its_digest_and_state_the_figure() {
         "2026-11-03",
     );
     assert!(any(&failures, "does not state"), "{failures:?}");
+}
+
+#[test]
+fn a_percent_figure_is_stated_only_by_a_number_followed_by_a_percent_sign() {
+    let quote = "A fringe benefits tax (FBT) rate of 47% applies across the 31 March 2023 to 31 March 2027 FBT years.";
+    let digest = site_tools::sha256(quote);
+    assert_eq!(
+        quote_failures("fbt-rate", "47", quote, &digest, "2026-11-03"),
+        Vec::<String>::new()
+    );
+    for figure in ["31", "2027"] {
+        let failures = quote_failures("fbt-rate", figure, quote, &digest, "2026-11-03");
+        assert!(any(&failures, "does not state"), "{figure}: {failures:?}");
+    }
+    for quote in ["A rate of 47.5% applies.", "A rate of 147% applies."] {
+        let failures = quote_failures(
+            "fbt-rate",
+            "47",
+            quote,
+            &site_tools::sha256(quote),
+            "2026-11-03",
+        );
+        assert!(any(&failures, "does not state"), "{quote}: {failures:?}");
+    }
+}
+
+#[test]
+fn a_read_date_or_uneven_whitespace_puts_a_row_under_the_quote_checks() {
+    let failures = quote_failures("fbt-rate", "47", "", "", "not-a-date");
+    assert!(
+        any(
+            &failures,
+            "source_quote_read_at: 'not-a-date' is not a YYYY-MM-DD date"
+        ),
+        "{failures:?}"
+    );
+    for quote in ["A rate of 47%\u{a0}applies.", "A rate of 47%  applies."] {
+        let failures = quote_failures(
+            "fbt-rate",
+            "47",
+            quote,
+            &site_tools::sha256(quote),
+            "2026-11-03",
+        );
+        assert_eq!(
+            failures,
+            ["fbt-rate/fbt-rate.csv row 1 source_quote: each run of whitespace must be one space"],
+            "{quote:?}"
+        );
+    }
 }
 
 #[test]
