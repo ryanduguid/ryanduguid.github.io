@@ -455,9 +455,9 @@ export function workExpensesTool(kit, workExpenses, workExpensesYears) {
       logBookCarInCategoryA: { type: 'boolean', description: 'self_education: true when Category A includes log book car expenses (required when categoryD > 0).' },
       prescribedCourse: { type: 'boolean', description: 'self_education, 2020-21 and 2021-22 only: true for a prescribed course of education.' },
       categoryE: text('cost', 'self_education, 2020-21 and 2021-22 with prescribedCourse true only: non-deductible Category E expenses in AUD; "0" when omitted.'),
-      assessableLabourIncome: text('cost', 'From 2026-27, with otherWorkRelatedDeductions and australianResident or none of them: '
+      assessableLabourIncome: text('trillionCost', 'From 2026-27, with otherWorkRelatedDeductions and australianResident or none of them: '
         + 'assessable labour income in AUD, for the standard deduction (ITAA 1997 s 25-130) beside this claim.'),
-      otherWorkRelatedDeductions: text('cost', 'From 2026-27, for the standard deduction: other work-related deductions claimed '
+      otherWorkRelatedDeductions: text('trillionCost', 'From 2026-27, for the standard deduction: other work-related deductions claimed '
         + 'outside this method in AUD (s 25-130(2)(c) to (g)).'),
       australianResident: { type: 'boolean', description: 'From 2026-27, for the standard deduction: true when an Australian '
         + 'resident at any time in the year; false gives none (s 25-130(1)(b)).' },

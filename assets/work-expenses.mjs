@@ -286,7 +286,8 @@ const STANDARD_CAP = 1000n * UNIT;
 /** The standard deduction's facts, once given for a year s 25-130 applies to; null when none is given.
  * @param {WorkExpensesFacts} facts @param {string} when @param {number} first */
 function standardFacts(facts, when, first) {
-  const given = STANDARD_FACTS.filter((name) => facts[name] !== undefined);
+  const given = Object.entries(facts).filter(([name, value]) => STANDARD_FACTS.includes(name) && value !== undefined)
+    .map(([name]) => name);
   if (!given.length) return null;
   if (first < 2026) {
     refuseWorkExpenses('work_expenses.standard_deduction_unavailable', 'The standard deduction for work-related expenses '
@@ -324,8 +325,8 @@ function checkNames(facts, method, year, first) {
       'log_book_car_in_category_a', ...(early ? ['prescribed_course'] : []),
       ...(early && facts.prescribed_course === true ? ['category_e'] : [])],
   })[method];
-  const extra = Object.keys(facts).find((k) => facts[k] !== undefined && !SHARED.includes(k) && !names.includes(k)
-    && !STANDARD_FACTS.includes(k));
+  const extra = Object.entries(facts).find(([k, v]) => v !== undefined && !SHARED.includes(k) && !names.includes(k)
+    && !STANDARD_FACTS.includes(k))?.[0];
   if (extra) refuseWorkExpenses('input.field_unknown', `${extra} is not an input of work-expenses with method ${method} in ${year}.`);
 }
 

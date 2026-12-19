@@ -121,9 +121,9 @@ function lowAndMiddleIncomeOffset(income, year) {
  * net labour income, which may be negative (s 61-155(2)) and is then taxed at nil, as it is up to the tax-free
  * threshold (s 61-155(1)(b)). Net labour income is given only where the offset applies, as
  * australian-accounting's personal-tax-estimate takes it.
- * @param {string | undefined} netLabour whole dollars @param {string} year @param {boolean} applies
+ * @param {string | undefined} netLabour whole dollars @param {number[][]} scale @param {boolean} applies
  * @returns {number} cents */
-function workingAustraliansOffset(netLabour, year, applies) {
+function workingAustraliansOffset(netLabour, scale, applies) {
   if (!applies) {
     if (netLabour !== undefined) {
       throw new Error('Net labour income is entered only for a full-year Australian resident from 2027-28, for the working '
@@ -136,7 +136,7 @@ function workingAustraliansOffset(netLabour, year, applies) {
       + '(ITAA 1997 s 61-160).');
   }
   const net = number(netLabour, { min: -1e9, max: 1e9, integer: true, money: true });
-  return Math.min(25000, halfUp(scaleTax(Math.max(0, net), RESIDENT_SCALES[year])));
+  return Math.min(25000, halfUp(scaleTax(Math.max(0, net), scale)));
 }
 
 /** Medicare Levy Act 1986 ss 6(1) and 7: nil to the threshold amount, then the lesser of 2% of
@@ -178,7 +178,7 @@ export function incomeTax(taxableIncome, year, residency, partYear, netLabour) {
     : (current ? WORKING_HOLIDAY_SCALE : WORKING_HOLIDAY_SCALE_TO_2023_24);
   const tax = part ? partYearTax(income, scale, part.threshold) : halfUp(scaleTax(income, scale));
   const watoApplies = residency === 'resident' && year >= '2027-28';
-  const wato = Math.min(tax, workingAustraliansOffset(netLabour, year, watoApplies));
+  const wato = Math.min(tax, workingAustraliansOffset(netLabour, scale, watoApplies));
   const offset = resident ? Math.min(tax - wato, halfUp(lowIncomeOffset(income))) : 0;
   const lmito = resident ? Math.min(tax - wato - offset, halfUp(lowAndMiddleIncomeOffset(income, year))) : 0;
   // A full-year resident has no non-resident days, which leaves the levy whole.
