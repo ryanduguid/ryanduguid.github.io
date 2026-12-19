@@ -16,8 +16,12 @@ const root = resolve(process.env.SITE_ROOT || process.cwd());
 const CARD = join('.well-known', 'mcp', 'server-card.json');
 const SCHEMA = 'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json';
 
+function readUtf8(path) {
+  return readFileSync(path, 'utf8'); // eslint-disable-line security/detect-non-literal-fs-filename -- fixed repo or _site path
+}
+
 function readJson(path) {
-  return JSON.parse(readFileSync(path, 'utf8')); // eslint-disable-line security/detect-non-literal-fs-filename -- fixed repo or _site path
+  return JSON.parse(readUtf8(path));
 }
 
 test('the Server Card is valid v1 and agrees with mcp.json', () => {
@@ -25,9 +29,9 @@ test('the Server Card is valid v1 and agrees with mcp.json', () => {
   const discovery = readJson(join(sourceRoot, '.well-known', 'mcp.json'));
 
   assert.equal(card.$schema, SCHEMA);
-  for (const field of ['name', 'version', 'description']) {
-    assert.equal(typeof card[field], 'string', `card.${field} is required`);
-  }
+  assert.equal(typeof card.name, 'string', 'card.name is required');
+  assert.equal(typeof card.version, 'string', 'card.version is required');
+  assert.equal(typeof card.description, 'string', 'card.description is required');
   assert.match(card.name, /^[a-zA-Z0-9.-]+\/[a-zA-Z0-9._-]+$/);
   assert.match(card.version, /^\d+\.\d+\.\d+$/, 'card.version must be an exact release');
   assert.ok(card.description.length >= 1 && card.description.length <= 100, 'card.description is 1 to 100 characters');
@@ -46,7 +50,7 @@ test('the Server Card is valid v1 and agrees with mcp.json', () => {
   assert.ok(card.description.startsWith(server.description.split(' (HTTP)')[0]));
 
   // The version is the hosted connector release the site documents.
-  const page = readFileSync(join(sourceRoot, 'works-with', 'claude', 'index.html'), 'utf8');
+  const page = readUtf8(join(sourceRoot, 'works-with', 'claude', 'index.html'));
   assert.ok(page.includes(`aus-accounting-connector/v${card.version}`), 'card.version must match the documented connector release');
 
   if (process.env.SITE_ROOT || root !== sourceRoot) {
