@@ -232,6 +232,8 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+19 December 2026 | Subcontractor ledger skills for construction and mining | v0.15.0
+19 December 2026 | Ozzit | v3.15.1
 18 December 2026 | Subcontract ledger skills | v0.14.0
 17 December 2026 | Reformed Agent | v0.25.2
 17 December 2026 | Reformed Agent | v0.25.1
@@ -283,4 +285,3 @@ Date | Tool | Release
 28 October 2026 | Subcontract ledger skills | v0.5.0
 20 October 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.6.0
 20 October 2026 | Payday Super timing | payday-super-checker/v0.2.2
-20 October 2026 | ATO benchmark comparison | ato-benchmark-compare/v0.2.2

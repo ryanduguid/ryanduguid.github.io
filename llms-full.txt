@@ -131,9 +131,9 @@ Browse reproducible evaluations Set up AI tools
 
 ### Latest tool releases
 
-- Subcontractor ledger skills for construction and mining v0.14.0 18 December 2026
+- Subcontractor ledger skills for construction and mining v0.15.0 19 December 2026
+- Ozzit v3.15.1 19 December 2026
 - Aus Accounting MCP v0.15.1 16 December 2026
-- Workpaper Review Gate v1.3.1 12 December 2026
 
 ### Four-step adoption ladder
 
@@ -943,7 +943,7 @@ For quick checks in Claude’s web app, the hosted connector v0.2.0 offers 8 sta
 
 ### Preparation through accounting skills
 
-The released Australian Accounting Skills v0.14.0 gives Claude Code workflows for preparing and checking workpapers. The subcontract ledger guide covers progress claims, retentions and WIP preparation.
+The released Australian Accounting Skills v0.15.0 gives Claude Code workflows for preparing and checking workpapers. The subcontract ledger guide covers progress claims, retentions and WIP preparation.
 
 Skills are instructions used by the agent. They do not disable the agent’s other tools or enforce its permissions. Review the agent’s file, command and external-service access separately.
 
@@ -1006,7 +1006,7 @@ For Xero report access, use the separate Xero exporter guide. Return to Works wi
 - v0.15.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.1
 - hosted connector v0.2.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.2.0
 - v0.15.1 client integration guide: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.15.1/apps/aus-accounting-mcp/README.md#client-integration
-- Australian Accounting Skills v0.14.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.14.0
+- Australian Accounting Skills v0.15.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.15.0
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
 - installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - v0.15.1 bundle: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle/v0.15.1
@@ -5957,7 +5957,7 @@ Source: https://duguid.com.au/tools/subcontractor-ledgers/
 
 The subcontractor ledger skills for Claude Code cover progress claims, retention schedules, work in progress and overbilling and underbilling under AASB 15, fuel tax credits, the Coal LSL levy, payroll tax on contractors, and plant and equipment costing.
 
-Current release australian-accounting-skills v0.14.0, 18 December 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 18 December 2026.
+Current release australian-accounting-skills v0.15.0, 19 December 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 18 December 2026.
 
 Delivery
 
@@ -6043,13 +6043,15 @@ Not as working figures. Each skill encodes the workflow, the tie-outs and the ex
 
 ## Links
 
-- v0.14.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.14.0
+- v0.15.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.15.0
 - australian-accounting-skills: https://github.com/ryanduguid/australian-accounting-skills/tree/main
-- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.14.0/LICENSE
+- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.15.0/LICENSE
 - Get the skill pack: https://duguid.com.au/tools/subcontractor-ledgers/#get-it
 - Repeat the evaluation: https://duguid.com.au/tools/subcontractor-ledgers/#reproduce
 - TheWIPTally: https://duguid.com.au/tools/wip-schedule/
 - evaluation method: https://github.com/ryanduguid/australian-accounting-skills/blob/e152a3acf1b5daf59eecc52cbf8503b4d9fac31f/docs/EVAL.md
+- v0.14.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.14.0
+- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.14.0/LICENSE
 - Adopt: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - v0.4.0 installation guide: https://github.com/ryanduguid/australian-accounting-skills/blob/2e16e47016c6451c0fe8fc8af8a47cf7e7fc3034/docs/installation.md#tagged-65-workflow-release
 - Source on GitHub: https://github.com/ryanduguid/australian-accounting-skills
@@ -7053,6 +7055,8 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+19 December 2026 | Subcontractor ledger skills for construction and mining | v0.15.0
+19 December 2026 | Ozzit | v3.15.1
 18 December 2026 | Subcontract ledger skills | v0.14.0
 17 December 2026 | Reformed Agent | v0.25.2
 17 December 2026 | Reformed Agent | v0.25.1
@@ -7249,6 +7253,8 @@ Published 30 August 2026. Last reviewed 18 December 2026.
 - site licence notice: https://duguid.com.au/privacy/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- v0.15.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.15.0
+- v3.15.1: https://github.com/ryanduguid/Ozzit/releases/tag/v3.15.1
 - v0.25.1: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.1
 - aus-accounting-mcp/v0.15.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.1
 - v0.24.0: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.24.0
@@ -25586,7 +25592,7 @@ Download Ozzit v3.13.0 Browse worked formulas
 
 XLSX, 651,491 bytes. Needs Microsoft 365 or Excel 2024 or later. No add-in or macro.
 
-Current release Ozzit v3.13.0, 12 December 2026, from the Ozzit repository. Release licence: Apache License 2.0. Published 18 September 2026. Last reviewed 13 December 2026.
+Current release Ozzit v3.15.1, 19 December 2026, from the Ozzit repository. Release licence: Apache License 2.0. Published 18 September 2026. Last reviewed 13 December 2026.
 
 Delivery
 
@@ -26108,10 +26114,11 @@ Download Ozzit v3.13.0 from the GitHub release page or the Homebrew tap (publish
 
 - Download Ozzit v3.13.0: https://github.com/ryanduguid/Ozzit/releases/download/v3.13.0/ozzit.xlsx
 - Browse worked formulas: https://duguid.com.au/tools/ozzit/#functions
-- v3.13.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.13.0
+- v3.15.1: https://github.com/ryanduguid/Ozzit/releases/tag/v3.15.1
 - Ozzit: https://github.com/ryanduguid/Ozzit/tree/main
-- Apache License 2.0: https://github.com/ryanduguid/Ozzit/blob/v3.13.0/LICENSE
+- Apache License 2.0: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/LICENSE
 - Read the workings, the Excel check and the limits: https://duguid.com.au/tools/ozzit/#worked-example
+- Apache License 2.0: https://github.com/ryanduguid/Ozzit/blob/v3.13.0/LICENSE
 - Ryan Duguid Public Attribution Licence 1.0: https://github.com/ryanduguid/Ozzit/blob/v3.7.0/LICENSE
 - MIT License: https://github.com/ryanduguid/Ozzit/blob/v3.4.2/LICENCE
 - Read the inputs and raw results: https://duguid.com.au/assets/ozzit-reference-v3.6.0.json
@@ -26334,6 +26341,7 @@ Download Ozzit v3.13.0 from the GitHub release page or the Homebrew tap (publish
 - v3.13.0 README: https://github.com/ryanduguid/Ozzit/blob/v3.13.0/README.md
 - v3.1.0 grant: https://github.com/ryanduguid/Ozzit/blob/v3.1.0/ATTRIBUTION.md
 - v3.2.0 grant: https://github.com/ryanduguid/Ozzit/blob/v3.2.0/ATTRIBUTION.md
+- release page: https://github.com/ryanduguid/Ozzit/releases/tag/v3.13.0
 - Homebrew tap: https://github.com/ryanduguid/homebrew-tap
 - Read the source, guides and changelog: https://github.com/ryanduguid/Ozzit
 - guide to opening the workbook and copying functions: https://github.com/ryanduguid/Ozzit/blob/v3.13.0/docs/workbook-use.md
