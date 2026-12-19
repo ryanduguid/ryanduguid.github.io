@@ -14,21 +14,24 @@ export function result(value, aud) {
   const offsets = incomeTaxOptions(value, spouse);
   const partYear = value('residency') === 'part-year' ? { months: Number(value('part-year-months')),
     nonResidentDays: Number(value('non-resident-days')), eligiblePensioner: value('eligible-pensioner') === 'yes' } : undefined;
+  const netLabour = resident && value('year') >= '2027-28' ? value('net-labour') : undefined;
   const r = taxEstimate({ year: value('year'), residency: value('residency'), taxable: value('income'),
     fringe: value('fringe'), super: value('super'), losses: value('losses'), foreign: value('foreign'), studyLoan: loan,
     uncoveredDays: value('uncovered'), spouse: spouse ? value('spouse-income') : null, children: value('children'),
-    withheld: value('withheld'), offsets, partYear });
+    withheld: value('withheld'), offsets, partYear, netLabour });
   const children = Number(value('children'));
   const [before, after, refundable] = offsets ? optionRows(r, aud) : [[], [], []];
   const rows = [...(partYear ? [['Tax-free threshold', aud(Number(r.threshold))]] : []), ['Tax on taxable income', aud(r.tax)],
-    ...before, ['Low income tax offset', aud(r.offset)]];
+    ...(r.wato === undefined ? [] : [['Working Australians tax offset', aud(r.wato)]]), ...before, ['Low income tax offset', aud(r.offset)]];
   if (['2020-21', '2021-22'].includes(value('year'))) rows.push(['Low and middle income tax offset', aud(r.lmito)]);
   rows.push(...after, ['Medicare levy', aud(r.medicare)], ['Medicare levy surcharge', aud(r.surcharge)]);
   if (loan) rows.push(['Study and training loan repayment', aud(r.studyLoan)]);
   rows.push(...refundable, ['Total tax, levies and repayment', aud(r.assessed)], ['Tax withheld', aud(r.withheld)], settle(r.refund, aud));
-  const surcharge = [resident ? `Income for surcharge purposes ${whole(r.surchargeIncome)}${spouse ? ' and the spouse’s' : ''} `
-    + `against a ${spouse || children ? 'family' : 'singles'} threshold of ${whole(r.surchargeThreshold)}: `
-    + (r.surchargeRate ? `${r.surchargeRate}% for the days without cover` : 'no surcharge') : NOT_RESIDENT[value('residency')],
+  const threshold = r.surchargeThreshold === null ? 'with no day without cover: no surcharge, the year’s thresholds not yet published'
+    : `against a ${spouse || children ? 'family' : 'singles'} threshold of ${whole(r.surchargeThreshold)}: `
+      + (r.surchargeRate ? `${r.surchargeRate}% for the days without cover` : 'no surcharge');
+  const surcharge = [resident ? `Income for surcharge purposes ${whole(r.surchargeIncome)}${spouse ? ' and the spouse’s' : ''} ${threshold}`
+    : NOT_RESIDENT[value('residency')],
   ...(offsets ? optionNotes(r, spouse) : [])].join('. ');
   const uncoveredDays = Number(value('uncovered'));
   const yearDays = daysInYear(value('year'));
@@ -52,6 +55,7 @@ export function result(value, aud) {
       + `${children === 1 ? '1 dependent child' : `${children || 'no'} dependent children`}, tax withheld ${aud(Number(value('withheld')))}`
       + (partYear ? `, ${count(partYear.months, 'month')} as a resident and ${count(partYear.nonResidentDays, 'day')} not, `
         + `${partYear.eligiblePensioner ? 'an' : 'not an'} eligible pensioner` : '')
+      + (netLabour === undefined ? '' : `, net labour income ${aud(Number(netLabour))}`)
       + (offsets ? optionInputs(value, offsets, aud) : ''),
     principal: rows.length - 1, rows, callout, note: surcharge };
 }

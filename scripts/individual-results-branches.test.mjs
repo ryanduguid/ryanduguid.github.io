@@ -160,6 +160,20 @@ test('a later income tax estimate has no LMITO or loan row and counts several ch
   assert.match(r.inputs, /no study or training loan, 365 days without private hospital cover, no spouse and 2 dependent children,/);
 });
 
+test('a 2027-28 income tax estimate shows the working Australians tax offset and no surcharge threshold', () => {
+  // australian-accounting's 2027-28 estimate: $84,300 taxable, $84,000 net labour income, $250 offset, $22 refund.
+  const r = result('income-tax', { year: '2027-28', income: '84300', 'net-labour': '84000', fringe: '0', uncovered: '0',
+    withheld: '17000' });
+  assert.deepEqual(r.rows.slice(0, 3), [['Tax on taxable income', '$15,542.00'], ['Working Australians tax offset', '$250.00'],
+    ['Low income tax offset', '$0.00']]);
+  assert.equal(row(r, 'Refund estimate'), '$22.00');
+  assert.match(r.inputs, /, net labour income \$84,000\.00$/);
+  assert.equal(r.note, 'Income for surcharge purposes $84,300 with no day without cover: no surcharge, the year’s thresholds not yet published');
+  const foreign = result('income-tax', { year: '2027-28', residency: 'foreign', uncovered: '0', 'net-labour': '1' });
+  assert.equal(row(foreign, 'Working Australians tax offset'), undefined);
+  assert.doesNotMatch(foreign.inputs, /net labour income/);
+});
+
 test('a take-home salary that includes super names it so', () => {
   // $80,000 including super at the 2025-26 rate of 12%: $80,000 / 1.12 salary and the rest super.
   const r = result('take-home-pay', { year: '2025-26', super: 'included', salary: '80000' });

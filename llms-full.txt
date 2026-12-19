@@ -1982,17 +1982,17 @@ Primary source Download CSV
 
 ## Individual income tax rates for residents
 
-15%
+14%
 
-15% on taxable income from $18,201 to $45,000 for 2026-27, then 30%, 37% and 45%. The ATO had published Medicare levy low-income thresholds to 2025-26 only when checked on 17 November 2026, so the 2026-27 thresholds are the Medicare Levy Act’s.
+14% on taxable income from $18,201 to $45,000 for 2027-28 under enacted law, then 30%, 37% and 45%. The ATO had published Medicare levy low-income thresholds to 2025-26 only when checked on 17 November 2026, so the 2026-27 and 2027-28 thresholds are the Medicare Levy Act’s.
 
 Source checked
 
-14 November 2026, and 17 November 2026 for the 2026-27 Medicare levy thresholds
+14 November 2026, 17 November 2026 for the 2026-27 and 2027-28 Medicare levy thresholds, and 18 December 2026 for the 2027-28 rates
 
 Scope
 
-Resident rates from 2019-20 and single Medicare levy low-income thresholds from 2020-21.
+Resident rates from 2019-20 to 2027-28 and single Medicare levy low-income thresholds from 2020-21.
 
 Primary source Download CSV
 
@@ -2428,15 +2428,16 @@ Source: https://duguid.com.au/rates/changelog/
 
 # Australian tax and duty rates changelog
 
-Chronological before-and-after record of 69 enacted rate and threshold changes derived directly from rates.json (12 CSVs: 11 enacted rate tables and 1 announced-measures table). Announced proposals not yet law stay separate on announced tax measures.
+Chronological before-and-after record of 70 enacted rate and threshold changes derived directly from rates.json (12 CSVs: 11 enacted rate tables and 1 announced-measures table). Announced proposals not yet law stay separate on announced tax measures.
 
-Published 7 December 2026. Last reviewed 15 December 2026. Latest rate-table source check 12 December 2026.
+Published 7 December 2026. Last reviewed 15 December 2026. Latest rate-table source check 18 December 2026.
 
 ## Enacted rate and threshold changes
 
 Each row records a step where a verified figure changed between consecutive periods in its CSV, newest effective date first. General interest charge (GIC) transitions start from 1 July 2019 to match the annual tables’ horizon; earlier quarterly GIC rates back to July 1999 remain in the full GIC table. For study and training loans, this table tracks the minimum repayment threshold and calculation basis, whilst upper marginal repayment thresholds also indexed in 2026-27 on the study loan repayment page.
 
 Effective from | Rate or threshold | Before | After | Primary source
+1 July 2027 | Individual income tax rates (residents) | 0% ($0 to $18,200); 15% ($18,201 to $45,000); 30% ($45,001 to $135,000); 37% ($135,001 to $190,000); 45% (over $190,000) | 0% ($0 to $18,200); 14% ($18,201 to $45,000); 30% ($45,001 to $135,000); 37% ($135,001 to $190,000); 45% (over $190,000) | Federal Register of Legislation (checked 18 December 2026)
 1 January 2027 | General interest charge (GIC) annual rate | 11.51% | 11.93% | ATO (checked 12 December 2026)
 1 October 2026 | General interest charge (GIC) annual rate | 11.43% | 11.51% | ATO (checked 12 December 2026)
 1 July 2026 | Car limit for depreciation | $69,674 (2025-26) | $69,883 (2026-27) | ATO (checked 13 November 2026)
@@ -2533,7 +2534,7 @@ Rate table | Year-pinned CSV snapshots
 Car limit for depreciation | car-limit-2026-27.csv, car-limit-2025-26.csv, car-limit-2024-25.csv, car-limit-2023-24.csv, car-limit-2022-23.csv, car-limit-2021-22.csv, car-limit-2020-21.csv, car-limit-2019-20.csv
 Cents per kilometre car expense rate | cents-per-kilometre-2026-27.csv, cents-per-kilometre-2025-26.csv, cents-per-kilometre-2024-25.csv
 Division 7A benchmark interest rate | div7a-benchmark-rate-2026-27.csv, div7a-benchmark-rate-2025-26.csv, div7a-benchmark-rate-2024-25.csv, div7a-benchmark-rate-2023-24.csv, div7a-benchmark-rate-2022-23.csv, div7a-benchmark-rate-2021-22.csv, div7a-benchmark-rate-2020-21.csv, div7a-benchmark-rate-2019-20.csv
-Individual income tax rates | individual-income-tax-2026-27.csv, individual-income-tax-2025-26.csv, individual-income-tax-2024-25.csv, individual-income-tax-2023-24.csv, individual-income-tax-2022-23.csv, individual-income-tax-2021-22.csv, individual-income-tax-2020-21.csv, individual-income-tax-2019-20.csv
+Individual income tax rates | individual-income-tax-2027-28.csv, individual-income-tax-2026-27.csv, individual-income-tax-2025-26.csv, individual-income-tax-2024-25.csv, individual-income-tax-2023-24.csv, individual-income-tax-2022-23.csv, individual-income-tax-2021-22.csv, individual-income-tax-2020-21.csv, individual-income-tax-2019-20.csv
 Maximum super contribution base | maximum-contribution-base-2026-27.csv, maximum-contribution-base-2025-26.csv, maximum-contribution-base-2024-25.csv, maximum-contribution-base-2023-24.csv, maximum-contribution-base-2022-23.csv, maximum-contribution-base-2021-22.csv
 Study and training loan repayment thresholds | study-loan-repayment-2026-27.csv, study-loan-repayment-2025-26.csv, study-loan-repayment-2024-25.csv, study-loan-repayment-2023-24.csv, study-loan-repayment-2022-23.csv, study-loan-repayment-2021-22.csv, study-loan-repayment-2020-21.csv
 
@@ -2551,6 +2552,8 @@ Study and training loan repayment thresholds | study-loan-repayment-2026-27.csv,
 - announced tax measures: https://duguid.com.au/rates/announced-not-yet-law/
 - full GIC table: https://duguid.com.au/rates/general-interest-charge/
 - study loan repayment page: https://duguid.com.au/rates/study-loan-repayment/
+- Individual income tax rates (residents): https://duguid.com.au/rates/individual-income-tax/
+- Federal Register of Legislation: https://www.legislation.gov.au/C2025A00028/asmade/text
 - ATO: https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
 - ATO: https://www.ato.gov.au/businesses-and-organisations/small-business-newsroom/car-thresholds-from-1-july
@@ -2558,7 +2561,6 @@ Study and training loan repayment thresholds | study-loan-repayment-2026-27.csv,
 - Federal Register of Legislation (F2026L00785): https://www.legislation.gov.au/F2026L00785/asmade
 - Division 7A benchmark interest rate: https://duguid.com.au/rates/div7a-benchmark-rate/
 - RBA: https://www.rba.gov.au/statistics/tables/csv/f5-data.csv
-- Individual income tax rates (residents): https://duguid.com.au/rates/individual-income-tax/
 - ATO: https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents
 - Maximum super contribution base: https://duguid.com.au/rates/maximum-contribution-base/
 - ATO: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee
@@ -2603,6 +2605,7 @@ Study and training loan repayment thresholds | study-loan-repayment-2026-27.csv,
 - div7a-benchmark-rate-2021-22.csv: https://duguid.com.au/rates/div7a-benchmark-rate/div7a-benchmark-rate-2021-22.csv
 - div7a-benchmark-rate-2020-21.csv: https://duguid.com.au/rates/div7a-benchmark-rate/div7a-benchmark-rate-2020-21.csv
 - div7a-benchmark-rate-2019-20.csv: https://duguid.com.au/rates/div7a-benchmark-rate/div7a-benchmark-rate-2019-20.csv
+- individual-income-tax-2027-28.csv: https://duguid.com.au/rates/individual-income-tax/individual-income-tax-2027-28.csv
 - individual-income-tax-2026-27.csv: https://duguid.com.au/rates/individual-income-tax/individual-income-tax-2026-27.csv
 - individual-income-tax-2025-26.csv: https://duguid.com.au/rates/individual-income-tax/individual-income-tax-2025-26.csv
 - individual-income-tax-2024-25.csv: https://duguid.com.au/rates/individual-income-tax/individual-income-tax-2024-25.csv
@@ -3400,29 +3403,40 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ---
 
-# What tax rate applies above $18,200 for 2026-27? 15%
+# What tax rate applies above $18,200 for 2027-28? 14%
 
 Source: https://duguid.com.au/rates/individual-income-tax/
 
-> 15% on taxable income from $18,201 to $45,000 for 2026-27, then 30%, 37% and 45%. Resident rates back to 2019-20 and Medicare levy thresholds, from the ATO.
+> 14% on taxable income from $18,201 to $45,000 for 2027-28 under enacted law, then 30%, 37% and 45%. Resident rates back to 2019-20 and Medicare levy thresholds.
 
-15%
+14%
 
 # Individual income tax rates for residents
 
-15% is the first rate above the $18,200 tax-free threshold for 2026-27, down from 16% for 2024-25 and 2025-26.
+14% is the first rate above the $18,200 tax-free threshold for 2027-28 under enacted law, down from 15% for 2026-27 and 16% for 2024-25 and 2025-26.
 
-These are the ATO’s rates for someone who was an Australian resident for tax purposes for the full year and is entitled to the full tax-free threshold. They do not include the 2% Medicare levy. When checked on 17 November 2026 the ATO had published Medicare levy low-income thresholds to 2025-26 only, so the 2026-27 thresholds are the Medicare Levy Act’s.
+These are the rates for someone who was an Australian resident for tax purposes for the full year and is entitled to the full tax-free threshold: the ATO’s to 2026-27 and, for 2027-28, the Income Tax Rates Act 1986’s as the 2025 amending Act sets them. They do not include the 2% Medicare levy. When checked on 17 November 2026 the ATO had published Medicare levy low-income thresholds to 2025-26 only, so the 2026-27 and 2027-28 thresholds are the Medicare Levy Act’s.
 
-Published 14 November 2026. Last reviewed 23 November 2026. Source checked 14 November 2026. Source checked 17 November 2026 for the 2026-27 Medicare levy thresholds.
+Published 14 November 2026. Last reviewed 18 December 2026. Source checked 14 November 2026. Source checked 17 November 2026 for the 2026-27 and 2027-28 Medicare levy thresholds. Source checked 18 December 2026 for the 2027-28 rates.
 
-Last verified 2026-11-17 Sources & method
+Last verified 2026-12-18 Sources & method
 
-Read on 14 November 2026 from the ATO’s Tax rates: Australian resident page (last updated 13 August 2026), its Medicare levy reduction for low-income earners page (last updated 30 June 2026) and its myTax Medicare levy reduction or exemption instructions for 2020-21 to 2024-25. The 2026-27 Medicare levy thresholds were read from the Medicare Levy Act 1986 on 17 November 2026.
+Read on 14 November 2026 from the ATO’s Tax rates: Australian resident page (last updated 13 August 2026), its Medicare levy reduction for low-income earners page (last updated 30 June 2026) and its myTax Medicare levy reduction or exemption instructions for 2020-21 to 2024-25. The 2026-27 Medicare levy thresholds were read from the Medicare Levy Act 1986 on 17 November 2026. The 2027-28 rates were read on 18 December 2026 from the Treasury Laws Amendment (More Cost of Living Relief) Act 2025 as made.
 
 The interactive chart needs JavaScript. The published table below gives all values.
 
-2026-27 resident marginal income tax rate steps across taxable income brackets.
+2027-28 resident marginal income tax rate steps across taxable income brackets.
+
+## Rates for 2027-28
+
+14% on taxable income from $18,201 to $45,000 for 2027-28. Schedule 1 item 2 to the Treasury Laws Amendment (More Cost of Living Relief) Act 2025 (No. 28, 2025) adds this table to Schedule 7 of the Income Tax Rates Act 1986 for 2027-28 and later years. The other rates and band limits do not change.
+
+Taxable income | Tax on this income
+$0 to $18,200 | Nil
+$18,201 to $45,000 | 14% of the excess over $18,200
+$45,001 to $135,000 | $3,752 plus 30% of the excess over $45,000
+$135,001 to $190,000 | $30,752 plus 37% of the excess over $135,000
+$190,001 and over | $51,102 plus 45% of the excess over $190,000
 
 ## Rates for 2026-27
 
@@ -3465,6 +3479,7 @@ The ATO page also lists resident rates back to 1983-84. They are not listed here
 The Medicare levy is 2% of taxable income. A single person not entitled to the seniors and pensioners tax offset pays no levy on taxable income at or below the lower threshold and a reduced levy up to the upper threshold. Thresholds for families and for people entitled to that offset are on the ATO pages and are not listed here.
 
 Income year | Lower threshold | Upper threshold
+2027-28 | $28,011 | $35,013
 2026-27 | $28,011 | $35,013
 2025-26 | $28,011 | $35,013
 2024-25 | $27,222 | $34,027
@@ -3473,9 +3488,9 @@ Income year | Lower threshold | Upper threshold
 2021-22 | $23,365 | $29,206
 2020-21 | $23,226 | $29,032
 
-The 2026-27 row is the law in force on 17 November 2026, not an ATO table: that day the ATO’s Medicare levy reduction page gave thresholds for 2025-26 and no later year. Section 3(1) of the Medicare Levy Act 1986, in compilation 53 of 1 July 2026 (the latest on 17 November 2026), sets $28,011 and $35,013, and Schedule 5 to the Treasury Laws Amendment (Delivering an Efficient and Trusted Tax System) Act 2026 (No. 58, 2026) applies them to 2025-26 and later years. That Act received assent on 30 June 2026, the last day of 2025-26, and raised that year’s figures, so a later Act could still change them for 2026-27. The ATO’s myTax instructions for 2019-20 give no threshold table, so that year is not listed.
+The 2026-27 and 2027-28 rows are the law in force on 17 November 2026, not an ATO table: that day the ATO’s Medicare levy reduction page gave thresholds for 2025-26 and no later year. Section 3(1) of the Medicare Levy Act 1986, in compilation 53 of 1 July 2026 (the latest on 17 November 2026), sets $28,011 and $35,013, and Schedule 5 to the Treasury Laws Amendment (Delivering an Efficient and Trusted Tax System) Act 2026 (No. 58, 2026) applies them to 2025-26 and later years. That Act received assent on 30 June 2026, the last day of 2025-26, and raised that year’s figures, so a later Act could still change them for 2026-27 or 2027-28. The ATO’s myTax instructions for 2019-20 give no threshold table, so that year is not listed.
 
-Download the table as CSV. Each row of the CSV gives the page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 14 November 2026 except the 2026-27 Medicare levy row, read from the Act on 17 November 2026. Rows with component resident_tax hold the tax bands; rows with medicare_levy_low_income_single hold the lower and upper thresholds in income_from and income_to. Cite as Duguid, R. (2026). Australian resident income tax rates by year [Data set]. https://duguid.com.au/rates/individual-income-tax/. Verify against current ATO guidance before relying on a figure.
+Download the table as CSV. Each row of the CSV gives the page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 14 November 2026 except the 2026-27 and 2027-28 Medicare levy rows, read from the Act on 17 November 2026, and the 2027-28 tax rows, read from the amending Act on 18 December 2026. Rows with component resident_tax hold the tax bands; rows with medicare_levy_low_income_single hold the lower and upper thresholds in income_from and income_to. Cite as Duguid, R. (2026). Australian resident income tax rates by year [Data set]. https://duguid.com.au/rates/individual-income-tax/. Verify against current ATO guidance before relying on a figure.
 
 ## Worked example
 
@@ -3484,6 +3499,14 @@ $20,920.00 of income tax and Medicare levy. In a fictional 2026-27 example, a si
 Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: Stage 3 resident tax scale and 2% Medicare levy above $35,013, assuming no tax offsets, study loan repayment or Medicare levy surcharge; test scenarios on the income tax calculator. Primary source: ATO resident tax rates and Medicare Levy Act 1986 s 3(1) (checked 14 November 2026 and 17 November 2026).
 
 ## Common questions
+
+### What are the resident income tax rates for 2027-28?
+
+Nil up to $18,200, 14% from $18,201 to $45,000, 30% from $45,001 to $135,000, 37% from $135,001 to $190,000 and 45% from $190,001, each on the income in that band. Schedule 1 to the Treasury Laws Amendment (More Cost of Living Relief) Act 2025 sets them for 2027-28 and later years. The rates do not include the 2% Medicare levy.
+
+### What changes for 2027-28?
+
+The rate on taxable income from $18,201 to $45,000 falls from 15% to 14%, so the tax on $45,000 falls from $4,020 to $3,752. The band limits do not change.
 
 ### What are the resident income tax rates for 2026-27?
 
@@ -3495,11 +3518,11 @@ The rate on taxable income from $18,201 to $45,000 fell from 16% to 15%, so the 
 
 ### What are the 2026-27 Medicare levy low-income thresholds?
 
-Under the law in force on 17 November 2026, $28,011 and $35,013 for a single person not entitled to the seniors and pensioners tax offset, the same as 2025-26. Section 3(1) of the Medicare Levy Act 1986, as compiled on 1 July 2026, sets those figures, and Act No. 58 of 2026 applies them to 2025-26 and later years. The ATO had not published 2026-27 thresholds that day, and a later Act can still change them.
+Under the law in force on 17 November 2026, $28,011 and $35,013 for a single person not entitled to the seniors and pensioners tax offset, the same as 2025-26 and 2027-28. Section 3(1) of the Medicare Levy Act 1986, as compiled on 1 July 2026, sets those figures, and Act No. 58 of 2026 applies them to 2025-26 and later years. The ATO had not published 2026-27 thresholds that day, and a later Act can still change them.
 
 ### Do these rates apply to everyone?
 
-No. The ATO gives them for someone who was an Australian resident for tax purposes for the full year and is entitled to the full tax-free threshold. Check the ATO’s guidance for any other case.
+No. They are for someone who was an Australian resident for tax purposes for the full year and is entitled to the full tax-free threshold. Check the ATO’s guidance for any other case.
 
 Figures here reflect the sources named above as at the dates given. Check current ATO guidance or the legislation before relying on a figure.
 
@@ -3517,6 +3540,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Tax rates: Australian resident: https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents
 - Medicare levy reduction for low-income earners: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners
+- Treasury Laws Amendment (More Cost of Living Relief) Act 2025: https://www.legislation.gov.au/C2025A00028/asmade/text
 - Medicare Levy Act 1986: https://www.legislation.gov.au/C2004A03351/latest/text
 - Download the table as CSV: https://duguid.com.au/rates/individual-income-tax/individual-income-tax-rates.csv
 - income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
@@ -16867,15 +16891,15 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ---
 
-# Income tax and refund calculator, 2020-21 to 2026-27
+# Income tax and refund calculator, 2020-21 to 2027-28
 
 Source: https://duguid.com.au/tools/individual-tax/income-tax/
 
-> Calculate Australian income tax, offsets, Medicare levy, MLS, HELP repayment and refund estimate for 2020-21 to 2026-27, with each step cited to legislation.
+> Calculate Australian income tax, offsets, Medicare levy, MLS, HELP repayment and refund estimate for 2020-21 to 2027-28, with each step cited to legislation.
 
 # Income tax calculator
 
-Income tax, offsets, Medicare levy and surcharge, the private health insurance rebate and any study loan repayment for 2020-21 to 2026-27, and the refund or amount owing on the tax withheld.
+Income tax, offsets, Medicare levy and surcharge, the private health insurance rebate and any study loan repayment for 2020-21 to 2027-28, and the refund or amount owing on the tax withheld.
 
 Published 17 November 2026. Last checked 18 November 2026.
 
@@ -16883,7 +16907,7 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 Income tax inputs for one full income year
 
-Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
+Income year 2027-28 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
 
 Residency for tax purposes Australian resident Foreign resident Working holiday maker (visa 417 or 462) Part-year resident
 
@@ -16909,7 +16933,7 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 
 ## How the income tax calculator works
 
-The income tax calculator works out one individual’s tax for a full income year from 2020-21 to 2026-27: the tax on taxable income at the year’s rates, the offsets, the Medicare levy and the Medicare levy surcharge. The offsets are the low income tax offset and, for 2020-21 and 2021-22, the low and middle income tax offset. It then takes that total, and any study or training loan repayment, from the tax withheld you enter, to estimate a refund or an amount owing.
+The income tax calculator works out one individual’s tax for a full income year from 2020-21 to 2027-28: the tax on taxable income at the year’s rates, the offsets, the Medicare levy and the Medicare levy surcharge. The offsets are the low income tax offset, for 2020-21 and 2021-22 the low and middle income tax offset and, from 2027-28, the working Australians tax offset. It then takes that total, and any study or training loan repayment, from the tax withheld you enter, to estimate a refund or an amount owing.
 
 It can also work out the beneficiary tax offset, the invalid and invalid carer tax offset, the zone or overseas forces tax offset, the foreign income tax offset and the private health insurance rebate. The first 4 come off the tax but not below nil. The rebate is worked from your private health insurance statement: what you were entitled to at your tier, less the premium reduction you received, comes off the total and can make it negative; a premium reduction above your entitlement is added to the total.
 
@@ -16919,7 +16943,7 @@ The Medicare levy surcharge applies to a resident without private patient hospit
 
 A part-year resident’s threshold is $13,464 plus $4,736 for each month of residence over 12, and the levy is reduced for the days not resident.
 
-For 2026-27 the Medicare levy thresholds are those the Act held on 17 November 2026, the same as 2025-26. If Parliament raises them for 2026-27, a person just above $28,011 will pay less than shown here.
+For 2026-27 and 2027-28 the Medicare levy thresholds are those the Act held on 17 November 2026, the same as 2025-26. If Parliament raises them, a person just above $28,011 will pay less than shown here.
 
 ## What the income tax calculator does not compute
 
@@ -17033,6 +17057,8 @@ A dollar above it: 1% | 2026-27, Australian resident, taxable income $113,001, 3
 Own income at the Medicare threshold amount: nil whatever the spouse earns | 2026-27, Australian resident, taxable income $28,011, 365 days without hospital cover, spouse $300,000, withheld $0.00 | Tax $1,471.65, offset $700.00, Medicare levy $0.00, surcharge $0.00, total $771.65, owing $771.65
 Foreign resident: no surcharge | 2026-27, foreign resident, taxable income $200,000, 365 days without hospital cover, withheld $0.00 | Tax $65,350.00, offset $0.00, Medicare levy $0.00, surcharge $0.00, total $65,350.00, owing $65,350.00
 Study loan with withholding short: an amount owing | 2026-27, Australian resident, taxable income $90,000, study loan, withheld $19,500.50 | Tax $17,520.00, offset $0.00, Medicare levy $1,800.00, surcharge $0.00, study loan $3,070.80, total $22,390.80, owing $2,890.30
+2027-28: the working Australians tax offset of $250, before the low income tax offset | 2027-28, Australian resident, taxable income $84,300, net labour income $84,000, withheld $17,000.00 | Tax $15,542.00, WATO $250.00, offset $0.00, Medicare levy $1,686.00, surcharge $0.00, total $16,978.00, refund $22.00
+2027-28: under $250 the offset is the tax on net labour income | 2027-28, Australian resident, taxable income $30,000, net labour income $19,000, withheld $0.00 | Tax $1,652.00, WATO $112.00, offset $700.00, Medicare levy $198.90, surcharge $0.00, total $1,038.90, owing $1,038.90
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
@@ -17054,7 +17080,7 @@ Paste the snippet below into an https: page to embed the standalone income tax c
 
 ### Which income years does this Australian income tax calculator support?
 
-The income tax calculator covers 2020-21 to 2026-27 for Australian residents, foreign residents and working holiday makers, applying each year’s statutory brackets, LITO, Medicare levy and HELP thresholds.
+The income tax calculator covers 2020-21 to 2027-28 for Australian residents, foreign residents and working holiday makers, applying each year’s statutory brackets, LITO, the working Australians tax offset from 2027-28, Medicare levy and HELP thresholds.
 
 ### Does the calculator send my income figures to a server?
 

@@ -118,17 +118,17 @@ Primary source Download CSV
 
 ## Individual income tax rates for residents
 
-15%
+14%
 
-15% on taxable income from $18,201 to $45,000 for 2026-27, then 30%, 37% and 45%. The ATO had published Medicare levy low-income thresholds to 2025-26 only when checked on 17 November 2026, so the 2026-27 thresholds are the Medicare Levy Act’s.
+14% on taxable income from $18,201 to $45,000 for 2027-28 under enacted law, then 30%, 37% and 45%. The ATO had published Medicare levy low-income thresholds to 2025-26 only when checked on 17 November 2026, so the 2026-27 and 2027-28 thresholds are the Medicare Levy Act’s.
 
 Source checked
 
-14 November 2026, and 17 November 2026 for the 2026-27 Medicare levy thresholds
+14 November 2026, 17 November 2026 for the 2026-27 and 2027-28 Medicare levy thresholds, and 18 December 2026 for the 2027-28 rates
 
 Scope
 
-Resident rates from 2019-20 and single Medicare levy low-income thresholds from 2020-21.
+Resident rates from 2019-20 to 2027-28 and single Medicare levy low-income thresholds from 2020-21.
 
 Primary source Download CSV
 
@@ -564,15 +564,16 @@ Source: https://duguid.com.au/rates/changelog/
 
 # Australian tax and duty rates changelog
 
-Chronological before-and-after record of 69 enacted rate and threshold changes derived directly from rates.json (12 CSVs: 11 enacted rate tables and 1 announced-measures table). Announced proposals not yet law stay separate on announced tax measures.
+Chronological before-and-after record of 70 enacted rate and threshold changes derived directly from rates.json (12 CSVs: 11 enacted rate tables and 1 announced-measures table). Announced proposals not yet law stay separate on announced tax measures.
 
-Published 7 December 2026. Last reviewed 15 December 2026. Latest rate-table source check 12 December 2026.
+Published 7 December 2026. Last reviewed 15 December 2026. Latest rate-table source check 18 December 2026.
 
 ## Enacted rate and threshold changes
 
 Each row records a step where a verified figure changed between consecutive periods in its CSV, newest effective date first. General interest charge (GIC) transitions start from 1 July 2019 to match the annual tables’ horizon; earlier quarterly GIC rates back to July 1999 remain in the full GIC table. For study and training loans, this table tracks the minimum repayment threshold and calculation basis, whilst upper marginal repayment thresholds also indexed in 2026-27 on the study loan repayment page.
 
 Effective from | Rate or threshold | Before | After | Primary source
+1 July 2027 | Individual income tax rates (residents) | 0% ($0 to $18,200); 15% ($18,201 to $45,000); 30% ($45,001 to $135,000); 37% ($135,001 to $190,000); 45% (over $190,000) | 0% ($0 to $18,200); 14% ($18,201 to $45,000); 30% ($45,001 to $135,000); 37% ($135,001 to $190,000); 45% (over $190,000) | Federal Register of Legislation (checked 18 December 2026)
 1 January 2027 | General interest charge (GIC) annual rate | 11.51% | 11.93% | ATO (checked 12 December 2026)
 1 October 2026 | General interest charge (GIC) annual rate | 11.43% | 11.51% | ATO (checked 12 December 2026)
 1 July 2026 | Car limit for depreciation | $69,674 (2025-26) | $69,883 (2026-27) | ATO (checked 13 November 2026)
@@ -669,7 +670,7 @@ Rate table | Year-pinned CSV snapshots
 Car limit for depreciation | car-limit-2026-27.csv, car-limit-2025-26.csv, car-limit-2024-25.csv, car-limit-2023-24.csv, car-limit-2022-23.csv, car-limit-2021-22.csv, car-limit-2020-21.csv, car-limit-2019-20.csv
 Cents per kilometre car expense rate | cents-per-kilometre-2026-27.csv, cents-per-kilometre-2025-26.csv, cents-per-kilometre-2024-25.csv
 Division 7A benchmark interest rate | div7a-benchmark-rate-2026-27.csv, div7a-benchmark-rate-2025-26.csv, div7a-benchmark-rate-2024-25.csv, div7a-benchmark-rate-2023-24.csv, div7a-benchmark-rate-2022-23.csv, div7a-benchmark-rate-2021-22.csv, div7a-benchmark-rate-2020-21.csv, div7a-benchmark-rate-2019-20.csv
-Individual income tax rates | individual-income-tax-2026-27.csv, individual-income-tax-2025-26.csv, individual-income-tax-2024-25.csv, individual-income-tax-2023-24.csv, individual-income-tax-2022-23.csv, individual-income-tax-2021-22.csv, individual-income-tax-2020-21.csv, individual-income-tax-2019-20.csv
+Individual income tax rates | individual-income-tax-2027-28.csv, individual-income-tax-2026-27.csv, individual-income-tax-2025-26.csv, individual-income-tax-2024-25.csv, individual-income-tax-2023-24.csv, individual-income-tax-2022-23.csv, individual-income-tax-2021-22.csv, individual-income-tax-2020-21.csv, individual-income-tax-2019-20.csv
 Maximum super contribution base | maximum-contribution-base-2026-27.csv, maximum-contribution-base-2025-26.csv, maximum-contribution-base-2024-25.csv, maximum-contribution-base-2023-24.csv, maximum-contribution-base-2022-23.csv, maximum-contribution-base-2021-22.csv
 Study and training loan repayment thresholds | study-loan-repayment-2026-27.csv, study-loan-repayment-2025-26.csv, study-loan-repayment-2024-25.csv, study-loan-repayment-2023-24.csv, study-loan-repayment-2022-23.csv, study-loan-repayment-2021-22.csv, study-loan-repayment-2020-21.csv
 
@@ -687,6 +688,8 @@ Study and training loan repayment thresholds | study-loan-repayment-2026-27.csv,
 - announced tax measures: https://duguid.com.au/rates/announced-not-yet-law/
 - full GIC table: https://duguid.com.au/rates/general-interest-charge/
 - study loan repayment page: https://duguid.com.au/rates/study-loan-repayment/
+- Individual income tax rates (residents): https://duguid.com.au/rates/individual-income-tax/
+- Federal Register of Legislation: https://www.legislation.gov.au/C2025A00028/asmade/text
 - ATO: https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
 - ATO: https://www.ato.gov.au/businesses-and-organisations/small-business-newsroom/car-thresholds-from-1-july
@@ -694,7 +697,6 @@ Study and training loan repayment thresholds | study-loan-repayment-2026-27.csv,
 - Federal Register of Legislation (F2026L00785): https://www.legislation.gov.au/F2026L00785/asmade
 - Division 7A benchmark interest rate: https://duguid.com.au/rates/div7a-benchmark-rate/
 - RBA: https://www.rba.gov.au/statistics/tables/csv/f5-data.csv
-- Individual income tax rates (residents): https://duguid.com.au/rates/individual-income-tax/
 - ATO: https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents
 - Maximum super contribution base: https://duguid.com.au/rates/maximum-contribution-base/
 - ATO: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee
@@ -739,6 +741,7 @@ Study and training loan repayment thresholds | study-loan-repayment-2026-27.csv,
 - div7a-benchmark-rate-2021-22.csv: https://duguid.com.au/rates/div7a-benchmark-rate/div7a-benchmark-rate-2021-22.csv
 - div7a-benchmark-rate-2020-21.csv: https://duguid.com.au/rates/div7a-benchmark-rate/div7a-benchmark-rate-2020-21.csv
 - div7a-benchmark-rate-2019-20.csv: https://duguid.com.au/rates/div7a-benchmark-rate/div7a-benchmark-rate-2019-20.csv
+- individual-income-tax-2027-28.csv: https://duguid.com.au/rates/individual-income-tax/individual-income-tax-2027-28.csv
 - individual-income-tax-2026-27.csv: https://duguid.com.au/rates/individual-income-tax/individual-income-tax-2026-27.csv
 - individual-income-tax-2025-26.csv: https://duguid.com.au/rates/individual-income-tax/individual-income-tax-2025-26.csv
 - individual-income-tax-2024-25.csv: https://duguid.com.au/rates/individual-income-tax/individual-income-tax-2024-25.csv

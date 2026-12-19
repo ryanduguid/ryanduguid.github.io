@@ -9,7 +9,7 @@ fn annual_csvs_keep_every_row_and_report_missing_changed_and_retired_editions() 
     let root = dir.path();
     fs::create_dir(root.join("rates")).unwrap();
     write_inputs(root);
-    run(root, &["--write"], 0, "40 year-pinned CSVs");
+    run(root, &["--write"], 0, "41 year-pinned CSVs");
     let mut count = 0;
     for table in fs::read_dir(root.join("rates")).unwrap().flatten() {
         if !table.path().is_dir() {
@@ -26,7 +26,7 @@ fn annual_csvs_keep_every_row_and_report_missing_changed_and_retired_editions() 
             }
         }
     }
-    assert_eq!(count, 40);
+    assert_eq!(count, 41);
     let csv = root.join("rates/car-limit/car-limit-2026-27.csv");
     fs::remove_file(&csv).unwrap();
     run(root, &["--check"], 1, "2026-27.csv is missing");

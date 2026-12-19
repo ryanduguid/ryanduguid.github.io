@@ -14,7 +14,7 @@ import { foreignTaxOffset } from './foreign-income-tax-offset.mjs';
 /**
  * @typedef {{year: string, residency: string, taxable: string, fringe: string, super: string, losses: string,
  *   foreign: string, studyLoan: boolean, uncoveredDays: string, spouse: string | null, children: string,
- *   withheld: string, offsets?: Offsets, partYear?: import('./income-tax.mjs').PartYear}} Return
+ *   withheld: string, offsets?: Offsets, partYear?: import('./income-tax.mjs').PartYear, netLabour?: string}} Return
  */
 
 /** Taxable income and the other parts of income, each in whole dollars; `spouse` is the spouse's
@@ -38,7 +38,7 @@ export function taxEstimate(r) {
     throw new Error('The study loan repayment is worked out for a full-year resident only: for a part-year resident, '
       + 'answer No and see the study and training loan repayment calculator.');
   }
-  const tax = incomeTax(r.taxable, r.year, r.residency, r.partYear);
+  const tax = incomeTax(r.taxable, r.year, r.residency, r.partYear, r.netLabour);
   const taxable = wholeDollars(r.taxable);
   const surcharge = medicareLevySurcharge({ year: r.year, taxable, fringe, super: contributions, losses, spouse,
     children, uncoveredDays: r.residency === 'resident' ? days : 0 });
@@ -62,7 +62,7 @@ export function taxEstimate(r) {
 /** The estimate with the further offsets. The non-refundable ones come off the tax on taxable
  * income in the order of ITAA 1997 s 63-10(1), never below nil: the beneficiary tax offset (item
  * 15), then the low income and low and middle income tax offsets, the invalid and invalid carer
- * tax offset and the zone or overseas forces tax offset (item 20). None reduces the Medicare levy
+ * tax offset and the zone or overseas forces tax offset (item 20), after the working Australians tax offset (item 3). None reduces the Medicare levy
  * or the surcharge. The zone offset's relevant rebate amount includes the invalid carer offset
  * (ITAA 1936 s 79A(4)). The private health insurance tax offset is refundable (s 67-23 item 5) and
  * comes off the total, which it can take below nil; an excess premium reduction is added to it
@@ -73,7 +73,7 @@ export function taxEstimate(r) {
  * never below nil (the ATO's Guide to foreign income tax offset rules 2026, 'About the FITO limit');
  * its worked limit takes this estimate's taxable income and its Medicare levy and surcharge as the
  * levy on that income (s 770-75(3)), and works only for a resident.
- * @template {{tax: number, offset: number, lmito: number, medicare: number, surcharge: number, studyLoan: number,
+ * @template {{tax: number, wato?: number, offset: number, lmito: number, medicare: number, surcharge: number, studyLoan: number,
  *   withheld: number, surchargeIncome: number}} T
  * @param {T} base @param {Return} r @param {Offsets} o */
 function withOffsets(base, r, o) {
@@ -109,7 +109,8 @@ function withOffsets(base, r, o) {
     left -= applied;
     return applied / 100;
   };
-  const applied = { beneficiary: apply(benefit?.offset ?? 0), offset: apply(base.offset), lmito: apply(base.lmito),
+  const applied = { ...(base.wato === undefined ? {} : { wato: apply(base.wato) }), beneficiary: apply(benefit?.offset ?? 0),
+    offset: apply(base.offset), lmito: apply(base.lmito),
     carerOffset: apply(carer?.offset ?? 0), zoneOffset: apply(zone?.offset ?? 0) };
   let unusedForeign = cents(foreign?.offset ?? 0);
   const take = (/** @type {number} */ from) => {

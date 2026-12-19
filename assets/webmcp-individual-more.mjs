@@ -50,7 +50,9 @@ const WORK_EXPENSES_DESCRIPTION = 'An employee\'s working from home, car (cents 
   + 'at least 12 continuous weeks), and s 8-1 / TR 2024/3 self-education rules including the $250 s 82A reduction to 2021-22. '
   + 'Refuses reimbursed expenses, allowance-covered expenses, cars not owned or leased, expired or unrepresentative log books '
   + 'and fields belonging to another method or year. Does not check records, apportion costs, compute decline in value or cover '
-  + 'occupancy expenses. Sources on ';
+  + 'occupancy expenses. From 2026-27, given assessableLabourIncome, otherWorkRelatedDeductions and australianResident, it '
+  + 'also shows the standard deduction of up to $1,000 for work-related expenses (ITAA 1997 s 25-130) left beside the claim '
+  + 'and what claiming the method adds. Sources on ';
 
 const GOVERNMENT_SUPER_DESCRIPTION = 'Super co-contribution, low income superannuation tax offset (LISTO) and optional spouse '
   + 'contribution tax offset in AUD for one person resident in Australia all year, 2020-21 to 2026-27, under the '
@@ -351,6 +353,8 @@ const WORK_EXPENSE_FIELDS = /** @type {const} */ ([
   ['connection', 'connection'], ['employedWhenIncurred', 'employed_when_incurred'],
   ['categoryA', 'category_a'], ['categoryB', 'category_b'], ['categoryC', 'category_c'], ['categoryD', 'category_d'],
   ['logBookCarInCategoryA', 'log_book_car_in_category_a'], ['prescribedCourse', 'prescribed_course'], ['categoryE', 'category_e'],
+  ['assessableLabourIncome', 'assessable_labour_income'], ['otherWorkRelatedDeductions', 'other_work_related_deductions'],
+  ['australianResident', 'australian_resident'],
 ]);
 const HOME_EXPENSE_DEFAULTS = ['energy', 'phone', 'internet', 'stationery', 'cleaning', 'furniture_decline', 'asset_decline', 'repairs'];
 const EDUCATION_CATEGORY_DEFAULTS = ['category_a', 'category_b', 'category_c', 'category_d'];
@@ -451,6 +455,12 @@ export function workExpensesTool(kit, workExpenses, workExpensesYears) {
       logBookCarInCategoryA: { type: 'boolean', description: 'self_education: true when Category A includes log book car expenses (required when categoryD > 0).' },
       prescribedCourse: { type: 'boolean', description: 'self_education, 2020-21 and 2021-22 only: true for a prescribed course of education.' },
       categoryE: text('cost', 'self_education, 2020-21 and 2021-22 with prescribedCourse true only: non-deductible Category E expenses in AUD; "0" when omitted.'),
+      assessableLabourIncome: text('trillionCost', 'From 2026-27, with otherWorkRelatedDeductions and australianResident or none of them: '
+        + 'assessable labour income in AUD, for the standard deduction (ITAA 1997 s 25-130) beside this claim.'),
+      otherWorkRelatedDeductions: text('trillionCost', 'From 2026-27, for the standard deduction: other work-related deductions claimed '
+        + 'outside this method in AUD (s 25-130(2)(c) to (g)).'),
+      australianResident: { type: 'boolean', description: 'From 2026-27, for the standard deduction: true when an Australian '
+        + 'resident at any time in the year; false gives none (s 25-130(1)(b)).' },
     }, ['method', 'incomeYear', 'scopeConfirmed']),
     run(input) {
       const r = workExpenses(workExpensesFacts(input));

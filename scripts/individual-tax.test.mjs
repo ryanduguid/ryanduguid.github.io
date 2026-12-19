@@ -169,7 +169,8 @@ const INPUTS = {
       + `${dollars(f.spouse_contributions)}` : ''),
   fhssAmounts: (f) => `ATO determination: concessional ${dollars(f.concessional)}, non-concessional ${dollars(f.nonConcessional)}, earnings ${dollars(f.associatedEarnings)}`
     + (f.actualRelease ? `, requested ${dollars(f.requestedAmount)} on ${f.releaseRequestDate}, gross released ${dollars(f.actualRelease)}` : ''),
-  taxEstimate: (r) => `${r.year}, ${RESIDENCY[r.residency]}, ${parts(r)}${r.studyLoan ? ', study loan' : ''}`
+  taxEstimate: (r) => `${r.year}, ${RESIDENCY[r.residency]}, ${parts(r)}${r.netLabour === undefined ? '' : `, net labour income ${signed(r.netLabour)}`}`
+    + `${r.studyLoan ? ', study loan' : ''}`
     + `${r.uncoveredDays === '0' ? '' : `, ${r.uncoveredDays} days without hospital cover`}`
     + `${r.spouse === null ? '' : `, spouse ${whole(r.spouse)}`}${r.children === '0' ? '' : `, ${r.children} children`}`
     + `, withheld ${dollars(r.withheld)}`,
@@ -247,7 +248,7 @@ const OUTPUTS = {
     + (r.amounts.spouse_contribution_offset === undefined ? '' : `, spouse offset ${dollars(r.amounts.spouse_contribution_offset)}`),
   fhssAmounts: (r) => `Maximum release ${dollars(r.maximum_release_amount)}, assessable ${dollars(r.assessable_fhss_released_amount)}, `
     + `PAYG ${dollars(r.tax_withheld)}, after withholding ${dollars(r.after_withholding)}, offset ${dollars(r.fhss_tax_offset)}`,
-  taxEstimate: (r, call) => `Tax ${dollars(r.tax)}, offset ${dollars(r.offset)}`
+  taxEstimate: (r, call) => `Tax ${dollars(r.tax)}${r.wato === undefined ? '' : `, WATO ${dollars(r.wato)}`}, offset ${dollars(r.offset)}`
     + `${['2020-21', '2021-22'].includes(call.year) ? `, LMITO ${dollars(r.lmito)}` : ''}, Medicare levy ${dollars(r.medicare)}, `
     + `surcharge ${dollars(r.surcharge)}${call.studyLoan ? `, study loan ${dollars(r.studyLoan)}` : ''}, `
     + `total ${dollars(r.assessed)}, ${settle(r.refund)}`,
@@ -773,7 +774,7 @@ test('the Medicare levy surcharge follows the tiers, family thresholds and days 
     assert.equal(couple(amount + 1), surcharge, year);
   }
   assert.equal(mls({ taxable: 120000, uncoveredDays: 0 }).surcharge, 0);
-  assert.deepEqual(INCOME_TAX_YEARS.map(daysInYear), [365, 365, 365, 366, 365, 365, 365]);
+  assert.deepEqual(INCOME_TAX_YEARS.map(daysInYear), [366, 365, 365, 365, 366, 365, 365, 365]);
   assert.throws(() => mls({ taxable: 1, uncoveredDays: 366 }), { message: 'Enter the days without hospital cover as a whole number from 0 to 365.' });
   for (const [year, singles] of [['2026-27', [105000, 123000, 164000]], ['2025-26', [101000, 118000, 158000]],
     ['2024-25', [97000, 113000, 151000]], ['2023-24', [93000, 108000, 144000]], ['2022-23', [90000, 105000, 140000]],
@@ -794,14 +795,73 @@ test('the estimate is the tax withheld less the year’s tax, levies and repayme
   assert.throws(() => taxEstimate({ ...ESTIMATE, studyLoan: 'yes' }), { message: 'Say whether you have a study or training loan.' });
 });
 
+// australian-accounting's tests/year_2027_28.rs, worked there by hand: Income Tax Rates Act 1986 Sch 7 Part I as
+// Act No. 28, 2025 Sch 1 item 2 sets it, and the working Australians tax offset (ITAA 1997 ss 61-150 to 61-160).
+test('2027-28 uses the 14% table and the working Australians tax offset, applied first', () => {
+  const tax = (income) => incomeTax(income, '2027-28', 'foreign').tax;
+  assert.deepEqual(['100000', '200000'].map(tax), [30000, 65350]);
+  for (const [income, basic] of [['18200', 0], ['45000', 3752], ['100000', 20252], ['135000', 30752], ['190000', 51102],
+    ['250000', 78102]]) {
+    assert.equal(incomeTax(income, '2027-28', 'resident', undefined, '0').tax, basic, income);
+  }
+  // $84,000 of net labour income: 3,752 + 30% of 39,000 = 15,452, so the full $250; no LITO above $66,667.
+  assert.deepEqual(incomeTax('84300', '2027-28', 'resident', undefined, '84000'),
+    { tax: 15542, wato: 250, offset: 0, lmito: 0, netTax: 15292, medicare: 1686, total: 16978 });
+  // Under $250 it is the tax on net labour income, before LITO's $700: 14% of $800 and of $1.
+  for (const [net, wato] of [['19000', 112], ['18201', 0.14], ['18200', 0], ['-1000', 0], ['-1,000', 0]]) {
+    const r = incomeTax('30000', '2027-28', 'resident', undefined, net);
+    assert.deepEqual([r.wato, r.offset, r.medicare], [wato, 700, 198.9], net);
+  }
+  assert.equal(incomeTax('30000', '2027-28', 'resident', undefined, '19000').netTax, 840);
+  // Limited by basic tax: $19,000 of taxable income has $112 of tax, all the offset can take.
+  assert.deepEqual(incomeTax('19000', '2027-28', 'resident', undefined, '30000'),
+    { tax: 112, wato: 112, offset: 0, lmito: 0, netTax: 0, medicare: 0, total: 0 });
+  assert.equal(incomeTax('100000', '2027-28', 'working-holiday').tax, 23250);
+  assert.equal(incomeTax('84300', '2026-27', 'resident').wato, undefined);
+});
+
+test('2027-28 refuses what its unpublished figures or the offset leave unworked', () => {
+  assert.throws(() => incomeTax('85000', '2027-28', 'resident'),
+    { message: 'Enter your net labour income: from 2027-28 the working Australians tax offset is worked out on it (ITAA 1997 s 61-160).' });
+  const unknown = 'Net labour income is entered only for a full-year Australian resident from 2027-28, for the working Australians tax offset (ITAA 1997 s 61-155).';
+  assert.throws(() => incomeTax('85000', '2026-27', 'resident', undefined, '85000'), { message: unknown });
+  assert.throws(() => incomeTax('85000', '2027-28', 'foreign', undefined, '85000'), { message: unknown });
+  for (const net of ['85000.50', '1000000001', 'x']) {
+    assert.throws(() => incomeTax('85000', '2027-28', 'resident', undefined, net), /digits only|no more than 0 decimal places|whole number between/);
+  }
+  assert.throws(() => incomeTax('85000', '2027-28', 'part-year', { months: 6, eligiblePensioner: false, nonResidentDays: 0 }),
+    { message: 'The part-year resident option covers 2024-25 to 2026-27.' });
+  const facts = { year: '2027-28', taxable: 200000, fringe: 5000, super: 0, losses: 0, spouse: null, children: 0 };
+  assert.deepEqual(medicareLevySurcharge({ ...facts, uncoveredDays: 0 }), { income: 205000, threshold: null, rate: 0, surcharge: 0 });
+  assert.deepEqual(medicareLevySurcharge({ ...facts, spouse: 150000, children: 2, uncoveredDays: 0 }).surcharge, 0);
+  assert.throws(() => medicareLevySurcharge({ ...facts, uncoveredDays: 1 }), { message: '2027-28 is supported only with 0 days '
+    + 'without hospital cover, when no surcharge applies: the 2027-28 Medicare levy surcharge income thresholds are not yet published.' });
+  assert.throws(() => medicareLevySurcharge({ ...facts, uncoveredDays: 367 }), /from 0 to 366/);
+});
+
+test('a 2027-28 estimate carries the offset through the further offsets, which refuse that year', () => {
+  const ESTIMATE = { year: '2027-28', residency: 'resident', taxable: '84300', fringe: '0', super: '0', losses: '0',
+    foreign: '0', studyLoan: false, uncoveredDays: '0', spouse: null, children: '0', withheld: '17000', netLabour: '84000' };
+  const r = taxEstimate(ESTIMATE);
+  assert.deepEqual([r.wato, r.netTax, r.surchargeThreshold, r.assessed, r.refund], [250, 15292, null, 16978, 22]);
+  const withNone = taxEstimate({ ...ESTIMATE, offsets: {} });
+  assert.deepEqual([withNone.wato, withNone.netTax, withNone.assessed], [250, 15292, 16978]);
+  assert.equal(taxEstimate({ ...ESTIMATE, year: '2026-27', netLabour: undefined, offsets: {} }).wato, undefined);
+  assert.throws(() => taxEstimate({ ...ESTIMATE, offsets: { rebatableBenefit: '1000' } }),
+    { code: 'period.unsupported', message: 'This part covers 2020-21 to 2026-27: its 2027-28 figures are not yet published or checked.' });
+  assert.throws(() => taxEstimate({ ...ESTIMATE, studyLoan: true }), /2027-28 study and training loan repayment thresholds/);
+});
+
 test('the engines refuse inputs they cannot work', () => {
-  assert.throws(() => incomeTax('50000', '2019-20', 'resident'), { message: 'Choose an income year from 2020-21 to 2026-27.' });
+  assert.throws(() => incomeTax('50000', '2019-20', 'resident'), { message: 'Choose an income year from 2020-21 to 2027-28.' });
   assert.throws(() => incomeTax('50000', '2026-27', 'temporary'),
     { message: 'Choose Australian resident, foreign resident or working holiday maker.' });
   assert.throws(() => incomeTax('50000', '2026-27', 'part-year'), /Give the months with a part-year residency period/);
   for (const value of ['', '-1', '50000.50', '1e5', '1000000001']) assert.throws(() => incomeTax(value, '2026-27', 'resident'), /using digits only|whole number between 0 and 1000000000/);
   assert.throws(() => studyLoanRepayment({ taxable: '1', fringe: '0', losses: '0', super: '0', foreign: '0' }, '2019-20'),
-    { message: 'Choose an income year from 2020-21 to 2026-27.' });
+    { message: 'Choose an income year from 2020-21 to 2027-28.' });
+  assert.throws(() => studyLoanRepayment({ taxable: '1', fringe: '0', losses: '0', super: '0', foreign: '0' }, '2027-28'),
+    { message: 'The 2027-28 study and training loan repayment thresholds are not yet published.' });
   assert.throws(() => studyLoanRepayment({ taxable: '1', fringe: '0', losses: '0', super: '0' }, '2026-27'), /each part of repayment income/);
   assert.throws(() => pay({ salary: '1', includesSuper: 'yes' }), { message: 'Say whether the salary includes super.' });
   assert.throws(() => pay({ year: '2020-21', salary: '1' }), { message: 'Choose an income year from 2021-22 to 2026-27.' });
@@ -1476,7 +1536,7 @@ test('the sole trader calculator refuses what it does not work', () => {
   assert.throws(() => sole({ gst: 'yes' }), { message: 'Say whether the business is registered for GST.' });
   assert.throws(() => sole({ offset: 'yes' }), { message: 'Say whether the business qualifies for the small business income tax offset.' });
   for (const value of ['', '-1', '1.001', '1e5', '1000000001']) assert.throws(() => sole({ income: value }), value);
-  assert.deepEqual(SOLE_TRADER_YEARS, INCOME_TAX_YEARS.filter((year) => year >= '2021-22'));
+  assert.deepEqual(SOLE_TRADER_YEARS, INCOME_TAX_YEARS.filter((year) => year >= '2021-22' && year <= '2026-27'));
 });
 
 // Income tests. Read 19 November 2026: ITAA 1997 s 995-1 and s 293-20 (Compilation No. 268), ITAA 1936 s 6(1),

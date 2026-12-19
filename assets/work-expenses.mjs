@@ -12,6 +12,8 @@
 // - ITAA 1997 s 8-1, TR 2024/3 and the ATO's 'Self-education expenses' page; the $250 reduction of
 //   ITAA 1936 s 82A as the ATO's 'Self-education reduction in expenses' and TR 98/9 apply it, for
 //   2021-22 and earlier (Act No. 84, 2022, Schedule 3 items 26 and 33).
+// - From 2026-27, given the 3 facts it turns on, the standard deduction for work-related expenses
+//   beside the method's claim: ITAA 1997 s 25-130 (Act No. 49, 2026, Schedule 4 item 17(1)).
 // Amounts carry exactly as big integers; the log book's business use percentage and deduction are exact.
 // Each amount shows rounded half up to the cent, and a return amount disregards the cents of the
 // unrounded total.
@@ -277,6 +279,39 @@ function selfEducation(facts, year, first) {
 
 const SHARED = ['method', 'year', 'scope_confirmed', 'reimbursed', 'allowance_received'];
 const CAR = ['owned_or_leased', 'business_kilometres'];
+/** The standard deduction's facts (ITAA 1997 s 25-130): all 3 or none. */
+const STANDARD_FACTS = ['assessable_labour_income', 'other_work_related_deductions', 'australian_resident'];
+const STANDARD_CAP = 1000n * UNIT;
+
+/** The standard deduction's facts, once given for a year s 25-130 applies to; null when none is given.
+ * @param {WorkExpensesFacts} facts @param {string} when @param {number} first */
+function standardFacts(facts, when, first) {
+  const given = Object.entries(facts).filter(([name, value]) => STANDARD_FACTS.includes(name) && value !== undefined)
+    .map(([name]) => name);
+  if (!given.length) return null;
+  if (first < 2026) {
+    refuseWorkExpenses('work_expenses.standard_deduction_unavailable', 'The standard deduction for work-related expenses '
+      + '(ITAA 1997 s 25-130) applies to assessments for 2026-27 and later years only (Act No. 49, 2026, Schedule 4 item 17(1)).');
+  }
+  const missing = STANDARD_FACTS.find((name) => !given.includes(name));
+  if (missing) refuseWorkExpenses('input.missing_field', `${missing} is required${when}.`);
+  return { labour: amount(facts, 'assessable_labour_income'), other: amount(facts, 'other_work_related_deductions'),
+    resident: flag(facts, 'australian_resident') };
+}
+
+/** The standard deduction beside the method's return amount `claimed` and without it (s 25-130(1) and (2)): the
+ * lesser of $1,000 and assessable labour income for a resident, nil for anyone else, reduced but not below nil by
+ * the covered deductions claimed. @param {{labour: bigint, other: bigint, resident: boolean}} s @param {bigint} claimed */
+function standardAmounts(s, claimed) {
+  const limit = !s.resident ? 0n : s.labour < STANDARD_CAP ? s.labour : STANDARD_CAP;
+  const left = (/** @type {bigint} */ covered) => (limit > covered ? limit - covered : 0n);
+  const all = claimed + s.other;
+  const withIt = all + left(all);
+  const without = s.other + left(s.other);
+  return Object.fromEntries(Object.entries({ standard_deduction_limit: limit, work_related_deductions_claimed: all,
+    standard_deduction: left(all), deductions_if_claimed: withIt, standard_deduction_if_not_claimed: left(s.other),
+    deductions_if_not_claimed: without, claiming_adds: withIt - without }).map(([id, value]) => [id, centsText(units(value))]));
+}
 
 /** The inputs the method and year take, as the command's: an input for another method or year is refused.
  * @param {WorkExpensesFacts} facts @param {string} method @param {string} year @param {number} first */
@@ -290,17 +325,23 @@ function checkNames(facts, method, year, first) {
       'log_book_car_in_category_a', ...(early ? ['prescribed_course'] : []),
       ...(early && facts.prescribed_course === true ? ['category_e'] : [])],
   })[method];
-  const extra = Object.keys(facts).find((k) => facts[k] !== undefined && !SHARED.includes(k) && !names.includes(k));
+  const extra = Object.entries(facts).find(([k, v]) => v !== undefined && !SHARED.includes(k) && !names.includes(k)
+    && !STANDARD_FACTS.includes(k))?.[0];
   if (extra) refuseWorkExpenses('input.field_unknown', `${extra} is not an input of work-expenses with method ${method} in ${year}.`);
 }
 
-/** The worksheet for one method and year. Facts use the command's input names.
+/** The worksheet for one method and year, with the standard deduction steps after the method's own when its
+ * facts are given. Facts use the command's input names.
  * @param {WorkExpensesFacts} facts @returns {WorkExpenses} */
 export function workExpenses(facts) {
   const { year, method, first } = checkScope(facts);
+  const standard = standardFacts(facts, ` with method ${method} in ${year}`, first);
   checkNames(facts, method, year, first);
-  if (method === 'home_office') return homeOffice(facts, year, first);
-  if (method === 'car_cents_per_kilometre') return centsPerKilometre(facts, year);
-  if (method === 'car_log_book') return logBook(facts, year, first);
-  return selfEducation(facts, year, first);
+  const r = method === 'home_office' ? homeOffice(facts, year, first) : method === 'car_cents_per_kilometre'
+    ? centsPerKilometre(facts, year) : method === 'car_log_book' ? logBook(facts, year, first) : selfEducation(facts, year, first);
+  if (standard) {
+    const claimed = r.amounts[r.higherMethod ? `${r.higherMethod}_return_amount` : 'return_amount'];
+    Object.assign(r.amounts, standardAmounts(standard, BigInt(claimed.slice(0, -3)) * UNIT));
+  }
+  return r;
 }

@@ -237,3 +237,41 @@ test('the note cites PCG 2023/1 for running expenses from 2022-23 and the ATO’
   assert.match(note('2022-23'), /\(PCG 2023\/1 paras 18\(b\) and 49 to 55\)/);
   assert.doesNotMatch(note('2022-23'), /PCG 2020\/3/);
 });
+
+// ITAA 1997 s 25-130 (Act No. 49, 2026, Schedule 4) beside the method's return amount, as australian-accounting's
+// work-expenses command works it: the lesser of $1,000 and labour income, less the covered deductions claimed.
+test('from 2026-27 the standard deduction sits beside the claim and shows what claiming adds', () => {
+  const facts = { assessable_labour_income: '50000', other_work_related_deductions: '200', australian_resident: true };
+  const r = work(home('2026-27', '843', facts));
+  assert.deepEqual([r.amounts.fixed_rate_return_amount, r.amounts.standard_deduction_limit, r.amounts.work_related_deductions_claimed,
+    r.amounts.standard_deduction, r.amounts.deductions_if_claimed, r.amounts.standard_deduction_if_not_claimed,
+    r.amounts.deductions_if_not_claimed, r.amounts.claiming_adds], ['590.00', '1000.00', '790.00', '210.00', '1000.00', '800.00',
+    '1000.00', '0.00']);
+  // Labour income under $1,000 caps the limit; 5,000 km at 91c is $4,550, which adds $3,750 over the $800 standard deduction.
+  const lowLabour = work({ ...car('2026-27', '6000'), ...facts, assessable_labour_income: '800', other_work_related_deductions: '0' }).amounts;
+  assert.deepEqual([lowLabour.standard_deduction_limit, lowLabour.standard_deduction, lowLabour.claiming_adds], ['800.00', '0.00', '3750.00']);
+  const foreign = work(edu('2026-27', { ...facts, category_a: '300', australian_resident: false })).amounts;
+  assert.deepEqual([foreign.standard_deduction_limit, foreign.deductions_if_not_claimed, foreign.claiming_adds], ['0.00', '200.00', '300.00']);
+  assert.equal(work(log({ ...facts, year: '2026-27' })).amounts.work_related_deductions_claimed, '12119.00');
+  assert.equal(work(home('2026-27', '843')).amounts.standard_deduction, undefined);
+  refused(home('2025-26', '843', facts), 'work_expenses.standard_deduction_unavailable');
+  refused(home('2026-27', '843', { ...facts, australian_resident: undefined }), 'input.missing_field');
+  refused(home('2026-27', '843', { ...facts, australian_resident: 'yes' }), 'input.flag_invalid');
+  refused(home('2026-27', '843', { ...facts, assessable_labour_income: '-1' }), 'input.amount_invalid');
+});
+
+test('the form gives the standard deduction facts for 2026-27 only and shows its rows', () => {
+  const form = { method: 'car_cents_per_kilometre', year: '2026-27', scope: 'yes', reimbursed: 'no', allowance: 'no', owned: 'yes',
+    'business-kilometres': '100', standard: 'yes', 'labour-income': '60000', 'other-deductions': '50', resident: 'no' };
+  assert.equal('assessable_labour_income' in workExpensesFormFacts(answers({ ...form, year: '2025-26' })), false);
+  const result = workExpensesResult(answers(form), (n) => `$${n.toFixed(2)}`);
+  assert.deepEqual(result.rows.slice(-6), [['Standard deduction limit', '$0.00'],
+    ['Work-related deductions claimed, this method included', '$141.00'], ['Standard deduction left beside them', '$0.00'],
+    ['Deductions with this claim', '$141.00'], ['Deductions without it, with the standard deduction', '$50.00'],
+    ['What claiming this method adds', '$91.00']]);
+  assert.equal(result.principal, 3);
+  assert.equal(result.inputs, 'Car, cents per kilometre, 2026-27, 100 business km, assessable labour income $60000.00, '
+    + 'other work-related deductions $50.00, not an Australian resident');
+  const resident = workExpensesResult(answers({ ...form, resident: 'yes' }), (n) => `$${n.toFixed(2)}`);
+  assert.match(resident.inputs, /other work-related deductions \$50\.00$/);
+});

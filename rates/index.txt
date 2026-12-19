@@ -110,17 +110,17 @@ Primary source Download CSV
 
 ## Individual income tax rates for residents
 
-15%
+14%
 
-15% on taxable income from $18,201 to $45,000 for 2026-27, then 30%, 37% and 45%. The ATO had published Medicare levy low-income thresholds to 2025-26 only when checked on 17 November 2026, so the 2026-27 thresholds are the Medicare Levy Act’s.
+14% on taxable income from $18,201 to $45,000 for 2027-28 under enacted law, then 30%, 37% and 45%. The ATO had published Medicare levy low-income thresholds to 2025-26 only when checked on 17 November 2026, so the 2026-27 and 2027-28 thresholds are the Medicare Levy Act’s.
 
 Source checked
 
-14 November 2026, and 17 November 2026 for the 2026-27 Medicare levy thresholds
+14 November 2026, 17 November 2026 for the 2026-27 and 2027-28 Medicare levy thresholds, and 18 December 2026 for the 2027-28 rates
 
 Scope
 
-Resident rates from 2019-20 and single Medicare levy low-income thresholds from 2020-21.
+Resident rates from 2019-20 to 2027-28 and single Medicare levy low-income thresholds from 2020-21.
 
 Primary source Download CSV
 
