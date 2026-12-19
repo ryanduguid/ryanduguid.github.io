@@ -2216,7 +2216,10 @@ let
         {"type_2_gross_up", type number},
         {"source", type text},
         {"source_url", type text},
-        {"checked_at", type date}
+        {"checked_at", type date},
+        {"source_quote", type text},
+        {"source_quote_sha256", type text},
+        {"source_quote_read_at", type date}
     }, "en-AU")
 in
     Rates
