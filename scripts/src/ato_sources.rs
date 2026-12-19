@@ -908,6 +908,14 @@ pub struct RateRechecks {
     /// A page read with neither a 'Last updated' nor a 'Published' date, so only the text
     /// comparison watches it: its URL and the tables citing it.
     pub undated: Vec<(String, Vec<String>)>,
+    /// A read page whose text, whitespace aside, no longer holds the `source_quote` of
+    /// rows citing it: its URL and those rows.
+    pub vanished: Vec<(String, Vec<String>)>,
+}
+
+/// Text with each run of whitespace, no-break spaces included, as one space.
+fn words(text: &str) -> String {
+    text.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
 /// Each URL a rate CSV cites, without its fragment, with the newest `checked_at` of the
@@ -941,7 +949,8 @@ fn newest_checks(csv: &Path, name: &str) -> Result<Vec<(String, String)>, String
 
 /// Each cited page dated after a rate table citing it was last checked against it, and
 /// each read page with no date. A recheck redates the rows it confirms, so the newest
-/// `checked_at` of the rows citing the page stands for the table.
+/// `checked_at` of the rows citing the page stands for the table. Each row whose
+/// `source_quote` the read page no longer holds is listed by row.
 pub fn rates_to_recheck(
     directory: &Path,
     texts: &HashMap<String, String>,
@@ -969,6 +978,33 @@ pub fn rates_to_recheck(
                     Some((_, tables)) => tables.push(name.clone()),
                     None => found.undated.push((url, vec![name.clone()])),
                 },
+            }
+        }
+        for (index, row) in crate::pycsv::dict_reader(&node::read(&csv)?)?
+            .iter()
+            .enumerate()
+        {
+            let cell = |key: &str| {
+                row.iter()
+                    .find(|(k, _)| k == key)
+                    .and_then(|(_, v)| v.clone())
+                    .unwrap_or_default()
+            };
+            let quote = cell("source_quote");
+            let url = cell("source_url")
+                .split('#')
+                .next()
+                .unwrap_or_default()
+                .to_owned();
+            let Some(text) = texts.get(&url).filter(|_| !quote.is_empty()) else {
+                continue;
+            };
+            if !words(text).contains(&words(&quote)) {
+                let at = format!("{name} row {}", index + 1);
+                match found.vanished.iter_mut().find(|(u, _)| *u == url) {
+                    Some((_, rows)) => rows.push(at),
+                    None => found.vanished.push((url, vec![at])),
+                }
             }
         }
     }
@@ -1918,6 +1954,7 @@ pub fn sweep_with(
         let RateRechecks {
             stale,
             undated: unstamped,
+            vanished,
         } = rates_to_recheck(directory, &texts)?;
         let named = |tables: Vec<String>| {
             tables
@@ -1930,6 +1967,13 @@ pub fn sweep_with(
             let failure = format!(
                 "updated {updated}, after the rate rows citing it in {} were checked; recheck those rows against the page and set their `checked_at`",
                 named(tables)
+            );
+            findings.review.push(recheck(url, failure));
+        }
+        for (url, rows) in vanished {
+            let failure = format!(
+                "no longer holds the `source_quote` of {}; recheck those rows' figures against the page and requote them",
+                named(rows)
             );
             findings.review.push(recheck(url, failure));
         }

@@ -69,6 +69,107 @@ fn a_rate_row_without_a_source_or_check_date_is_refused() {
     assert!(any(&failures, "checked_at: None is not"), "{failures:?}");
 }
 
+/// One `table` row with a source quote, its digest and its read date.
+fn quote_failures(table: &str, figure: &str, quote: &str, digest: &str, read: &str) -> Vec<String> {
+    let rates = tempfile::tempdir().unwrap();
+    std::fs::create_dir(rates.path().join(table)).unwrap();
+    std::fs::write(
+        rates.path().join(format!("{table}/{table}.csv")),
+        format!(
+            "fbt_year_ending,fbt_rate_percent,source_url,checked_at,source_quote,source_quote_sha256,source_quote_read_at\n\
+             2027-03-31,{figure},https://www.ato.gov.au/x,2026-11-03,\"{quote}\",{digest},{read}\n"
+        ),
+    )
+    .unwrap();
+    check_tables(rates.path(), Date::fromisoformat("2026-11-03").unwrap()).unwrap()
+}
+
+#[test]
+fn a_source_quote_must_match_its_digest_and_state_the_figure() {
+    let quote = "A rate of 47% applies, and 1,200,000 is not it.";
+    let digest = site_tools::sha256(quote);
+    assert_eq!(
+        quote_failures("fbt-rate", "47", quote, &digest, "2026-11-03"),
+        Vec::<String>::new()
+    );
+    assert_eq!(
+        quote_failures("fbt-rate", "1200000", quote, &digest, "2026-11-03"),
+        Vec::<String>::new()
+    );
+    let altered = format!("{}0", &digest[..63]);
+    for (table, figure, quote, digest, read, expected) in [
+        (
+            "fbt-rate",
+            "47",
+            quote,
+            altered.as_str(),
+            "2026-11-03",
+            "fbt-rate/fbt-rate.csv row 1 source_quote_sha256: ",
+        ),
+        (
+            "fbt-rate",
+            "4.7",
+            quote,
+            &digest,
+            "2026-11-03",
+            "source_quote: does not state the fbt_rate_percent figure \"4.7\"",
+        ),
+        (
+            "fbt-rate",
+            "",
+            quote,
+            &digest,
+            "2026-11-03",
+            "source_quote: does not state the fbt_rate_percent figure \"\"",
+        ),
+        (
+            "fbt-rate",
+            "47",
+            "",
+            &digest,
+            "2026-11-03",
+            "is not the SHA-256 of source_quote",
+        ),
+        (
+            "car-limit",
+            "47",
+            quote,
+            &digest,
+            "2026-11-03",
+            "no figure column is named for quotes in car-limit",
+        ),
+        (
+            "fbt-rate",
+            "47",
+            quote,
+            &digest,
+            "",
+            "row 1 source_quote_read_at: '' is not a YYYY-MM-DD date",
+        ),
+        (
+            "fbt-rate",
+            "47",
+            quote,
+            &digest,
+            "2026-11-04",
+            "source_quote_read_at: '2026-11-04' is in the future",
+        ),
+    ] {
+        let failures = quote_failures(table, figure, quote, digest, read);
+        assert!(any(&failures, expected), "{expected}: {failures:?}");
+    }
+    // A figure inside a longer number is not stated.
+    let quote = "A rate of 470% applies.";
+    let failures = quote_failures(
+        "fbt-rate",
+        "47",
+        quote,
+        &site_tools::sha256(quote),
+        "2026-11-03",
+    );
+    assert!(any(&failures, "does not state"), "{failures:?}");
+}
+
 #[test]
 fn a_lookalike_host_credentials_or_an_empty_table_is_refused() {
     let header = "income_year,car_limit,source_url,checked_at";

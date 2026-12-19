@@ -1,11 +1,11 @@
-fbt_year_ending,fbt_rate_percent,type_1_gross_up,type_2_gross_up,source,source_url,checked_at
-2027-03-31,47,2.0802,1.8868,ATO FBT rates and thresholds,https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds,2026-11-13
-2026-03-31,47,2.0802,1.8868,ATO FBT rates and thresholds,https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds,2026-11-13
-2025-03-31,47,2.0802,1.8868,ATO FBT rates and thresholds,https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds,2026-11-13
-2024-03-31,47,2.0802,1.8868,ATO FBT rates and thresholds,https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds,2026-11-13
-2023-03-31,47,2.0802,1.8868,ATO FBT rates and thresholds,https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds,2026-11-13
-2022-03-31,47,2.0802,1.8868,ATO FBT historical rates and thresholds,https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-historical-rates-and-thresholds,2026-11-13
-2021-03-31,47,2.0802,1.8868,ATO FBT historical rates and thresholds,https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-historical-rates-and-thresholds,2026-11-13
-2020-03-31,47,2.0802,1.8868,ATO FBT historical rates and thresholds,https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-historical-rates-and-thresholds,2026-11-13
-2019-03-31,47,2.0802,1.8868,ATO FBT historical rates and thresholds,https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-historical-rates-and-thresholds,2026-11-13
-2018-03-31,47,2.0802,1.8868,ATO FBT historical rates and thresholds,https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-historical-rates-and-thresholds,2026-11-13
+fbt_year_ending,fbt_rate_percent,type_1_gross_up,type_2_gross_up,source,source_url,checked_at,source_quote,source_quote_sha256,source_quote_read_at
+2027-03-31,47,2.0802,1.8868,ATO FBT rates and thresholds,https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds,2026-11-13,A fringe benefits tax (FBT) rate of 47% applies across the 31 March 2023 to 31 March 2027 FBT years.,f2707a8097d0697fbd68cc6f8621b23e568755afc9aba63207290c24a410dd77,2026-12-20
+2026-03-31,47,2.0802,1.8868,ATO FBT rates and thresholds,https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds,2026-11-13,A fringe benefits tax (FBT) rate of 47% applies across the 31 March 2023 to 31 March 2027 FBT years.,f2707a8097d0697fbd68cc6f8621b23e568755afc9aba63207290c24a410dd77,2026-12-20
+2025-03-31,47,2.0802,1.8868,ATO FBT rates and thresholds,https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds,2026-11-13,A fringe benefits tax (FBT) rate of 47% applies across the 31 March 2023 to 31 March 2027 FBT years.,f2707a8097d0697fbd68cc6f8621b23e568755afc9aba63207290c24a410dd77,2026-12-20
+2024-03-31,47,2.0802,1.8868,ATO FBT rates and thresholds,https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds,2026-11-13,A fringe benefits tax (FBT) rate of 47% applies across the 31 March 2023 to 31 March 2027 FBT years.,f2707a8097d0697fbd68cc6f8621b23e568755afc9aba63207290c24a410dd77,2026-12-20
+2023-03-31,47,2.0802,1.8868,ATO FBT rates and thresholds,https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds,2026-11-13,A fringe benefits tax (FBT) rate of 47% applies across the 31 March 2023 to 31 March 2027 FBT years.,f2707a8097d0697fbd68cc6f8621b23e568755afc9aba63207290c24a410dd77,2026-12-20
+2022-03-31,47,2.0802,1.8868,ATO FBT historical rates and thresholds,https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-historical-rates-and-thresholds,2026-11-13,,,
+2021-03-31,47,2.0802,1.8868,ATO FBT historical rates and thresholds,https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-historical-rates-and-thresholds,2026-11-13,,,
+2020-03-31,47,2.0802,1.8868,ATO FBT historical rates and thresholds,https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-historical-rates-and-thresholds,2026-11-13,,,
+2019-03-31,47,2.0802,1.8868,ATO FBT historical rates and thresholds,https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-historical-rates-and-thresholds,2026-11-13,,,
+2018-03-31,47,2.0802,1.8868,ATO FBT historical rates and thresholds,https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-historical-rates-and-thresholds,2026-11-13,,,
