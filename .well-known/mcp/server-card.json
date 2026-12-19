@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.github.ryanduguid/aus-accounting",
+  "version": "0.2.0",
+  "description": "Keyless hosted Australian tax calculators over Streamable HTTP. Not advice.",
+  "websiteUrl": "https://duguid.com.au/tools/australian-tax-ai-agents/",
+  "repository": {
+    "url": "https://github.com/ryanduguid/australian-accounting",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://duguid.com.au/mcp"
+    }
+  ]
+}
