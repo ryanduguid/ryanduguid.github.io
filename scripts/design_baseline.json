@@ -72,7 +72,7 @@
       "05b66ef8bbd4354b1f3f3354f4545748508fbfa474917eebd2d4b7b7c2063518"
     ],
     "rates/index.html": [
-      "9425420906f996a9f193f115389c5146a1b5f394a9e59331f74670072a29ea0b"
+      "27913139a7167e4482f19a2ad3de2829c6a3d9f328cc71509fc90d97a77b8fb2"
     ],
     "rates/individual-income-tax/index.html": [
       "72361cb063c5880602bf966b42d89e2f21505d21a15e1575c81024b7a694c417"
@@ -626,7 +626,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "1bd943f12c7c693aab7a59aab1c15ea511f7390e4e82596fc8ad24d800ec8915"
+    "sitemap.xml": "f848ae41e64bb32d097bcaa583e88f2eece3fd23c64d365239f65f8aa0e67dcb"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

@@ -10,7 +10,9 @@
 //! named by exactly one replacement; register.json lists every series file once;
 //! SHA256SUMS covers every file and matches LF bytes on disk; professional review names a
 //! person. Beside the register, every row of each rate CSV under `rates/` names an https
-//! `source_url` on a primary host and a `checked_at` date that is not in the future.
+//! `source_url` on a primary host and a `checked_at` date that is not in the future. A
+//! row with a `source_quote` carries its SHA-256 in `source_quote_sha256`, states its
+//! table's figure in the quote and dates the quote's reading in `source_quote_read_at`.
 use crate::py::{self, Date};
 use crate::pyformat::py_str;
 use crate::pyjson::{self, Json};
@@ -53,6 +55,8 @@ const JURISDICTIONS: [&str; 9] = [
 ];
 const STATUSES: [&str; 3] = ["superseded", "unverified", "verified"];
 const REVIEWS: [&str; 2] = ["automated-retrieval", "professional-review"];
+/// The column whose figure a quoted row's `source_quote` must state, by rate table.
+const QUOTED_FIGURES: [(&str, &str); 1] = [("fbt-rate", "fbt_rate_percent")];
 const SLUG: &str = "^[a-z0-9]+(-[a-z0-9]+)*$";
 const DECIMAL: &str = r"^-?[0-9]+(\.[0-9]+)?$";
 const ROW_REQUIRED: [&str; 9] = [
@@ -846,12 +850,12 @@ pub fn check_tables(rates: &Path, today: Date) -> Result<Vec<String>> {
         }
         for (index, row) in rows.iter().enumerate() {
             let at = format!("{name} row {}", index + 1);
-            let get = |key: &str| {
+            let raw = |key: &str| {
                 row.iter()
                     .find(|(k, _)| k == key)
                     .and_then(|(_, v)| v.clone())
-                    .map(Json::Str)
             };
+            let get = |key: &str| raw(key).map(Json::Str);
             let url = get("source_url");
             https_host(
                 url.as_ref(),
@@ -859,10 +863,55 @@ pub fn check_tables(rates: &Path, today: Date) -> Result<Vec<String>> {
                 &mut failures,
                 true,
             )?;
-            let checked = get("checked_at");
-            let at = format!("{at} checked_at");
-            if date(checked.as_ref(), &at, &mut failures).is_some_and(|d| d > today) {
-                failures.push(format!("{at}: {} is in the future", repr(checked.as_ref())));
+            let cell = |key: &str| raw(key).unwrap_or_default();
+            let (quote, digest) = (cell("source_quote"), cell("source_quote_sha256"));
+            let mut dated = vec!["checked_at"];
+            if !quote.is_empty() || !digest.is_empty() || !cell("source_quote_read_at").is_empty() {
+                dated.push("source_quote_read_at");
+                if crate::sha256(&quote) != digest {
+                    failures.push(format!(
+                        "{at} source_quote_sha256: {digest:?} is not the SHA-256 of source_quote"
+                    ));
+                }
+                if quote != quote.split_whitespace().collect::<Vec<_>>().join(" ") {
+                    failures.push(format!(
+                        "{at} source_quote: each run of whitespace must be one space"
+                    ));
+                }
+                let table = name.split('/').next().unwrap_or_default();
+                match QUOTED_FIGURES.iter().find(|(t, _)| *t == table) {
+                    None => failures.push(format!(
+                        "{at} source_quote: no figure column is named for quotes in {table}"
+                    )),
+                    Some((_, column)) => {
+                        let figure = cell(column);
+                        // Each run of digits, points and commas, without a closing point or
+                        // comma or its thousands separators, is one stated figure; a
+                        // `_percent` figure counts only when `%` follows it at once.
+                        let stated = quote
+                            .split_inclusive(|c: char| {
+                                !(c.is_ascii_digit() || c == '.' || c == ',')
+                            })
+                            .filter(|t| !column.ends_with("_percent") || t.ends_with('%'))
+                            .any(|t| {
+                                t.trim_end_matches(|c: char| !c.is_ascii_digit())
+                                    .replace(',', "")
+                                    == figure
+                            });
+                        if figure.is_empty() || !stated {
+                            failures.push(format!(
+                                "{at} source_quote: does not state the {column} figure {figure:?}"
+                            ));
+                        }
+                    }
+                }
+            }
+            for key in dated {
+                let value = get(key);
+                let at = format!("{at} {key}");
+                if date(value.as_ref(), &at, &mut failures).is_some_and(|d| d > today) {
+                    failures.push(format!("{at}: {} is in the future", repr(value.as_ref())));
+                }
             }
         }
     }

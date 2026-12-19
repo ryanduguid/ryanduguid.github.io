@@ -289,6 +289,7 @@ fn a_rate_table_checked_before_its_page_was_updated_is_listed_for_recheck() {
                     "rates/super-guarantee/super-guarantee-rates.csv".to_owned(),
                 ]
             )],
+            vanished: vec![],
         }
     );
     // 'Published' dates a page only when it has no 'Last updated'.
@@ -341,6 +342,71 @@ fn a_stale_rate_table_fails_the_sweep_and_names_its_csv() {
     let report = report(&out);
     assert!(
         report.contains("Updated 2026-11-03, after the rate rows citing it in `site/rates/general-interest-charge/general-interest-charge-rates.csv` were checked"),
+        "{report}"
+    );
+}
+
+/// A rate row's `source_quote` must still appear in the text read from its page, with any
+/// run of whitespace, no-break spaces included, matching any other; a row without a
+/// quote, or whose page was not read, is not compared.
+#[test]
+fn a_rate_row_whose_quote_left_its_page_is_listed() {
+    let root = tempfile::tempdir().unwrap();
+    let kept = "https://www.ato.gov.au/kept-page";
+    let changed = "https://www.ato.gov.au/changed-page";
+    let unread = "https://www.ato.gov.au/unread-page";
+    write(
+        &root.path().join("rates/fbt-rate/fbt-rates.csv"),
+        &format!(
+            "fbt_year_ending,fbt_rate_percent,source_url,checked_at,source_quote\n\
+             2027-03-31,47,{kept}#rates,2026-11-13,A rate of 47% applies across the years.\n\
+             2026-03-31,47,{changed},2026-11-13,A rate of 47% applies.\n\
+             2025-03-31,47,{changed},2026-11-13,\n\
+             2024-03-31,47,{changed},2026-11-13,The rate is 47%.\n\
+             2023-03-31,47,{unread},2026-11-13,A rate of 47% applies.\n"
+        ),
+    );
+    let texts = HashMap::from([
+        (
+            kept.to_owned(),
+            "Current rate\nA rate of 47%\u{a0}applies across\nthe years.".to_owned(),
+        ),
+        (changed.to_owned(), "A rate of 48% applies.".to_owned()),
+    ]);
+    assert_eq!(
+        rates_to_recheck(root.path(), &texts).unwrap().vanished,
+        [(
+            changed.to_owned(),
+            vec![
+                "rates/fbt-rate/fbt-rates.csv row 2".to_owned(),
+                "rates/fbt-rate/fbt-rates.csv row 4".to_owned(),
+            ]
+        )]
+    );
+}
+
+#[test]
+fn a_vanished_quote_fails_the_sweep_and_names_its_row() {
+    let root = tempfile::tempdir().unwrap();
+    let site = site(root.path());
+    write(
+        &site.join("rates/general-interest-charge/general-interest-charge-rates.csv"),
+        &format!(
+            "quarter_start,annual_rate_percent,source_url,checked_at,source_quote\n2026-10-01,11.17,{PAGE},2026-11-01,The rate is 11.17%.\n"
+        ),
+    );
+    let out = root.path().join("out");
+    let code = sweep_with(
+        &args(root.path(), &out),
+        &mut pages(&HashMap::new()),
+        &mut |url| panic!("no PDF is cited: {url}"),
+        &mut |url| panic!("nothing moved: {url}"),
+    )
+    .unwrap();
+    assert_eq!(code, 2);
+    let report = report(&out);
+    assert!(
+        report.contains("No longer holds the `source_quote` of `site/rates/general-interest-charge/general-interest-charge-rates.csv row 1`"),
         "{report}"
     );
 }
