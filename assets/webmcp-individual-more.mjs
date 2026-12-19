@@ -456,9 +456,11 @@ export function workExpensesTool(kit, workExpenses, workExpensesYears) {
       prescribedCourse: { type: 'boolean', description: 'self_education, 2020-21 and 2021-22 only: true for a prescribed course of education.' },
       categoryE: text('cost', 'self_education, 2020-21 and 2021-22 with prescribedCourse true only: non-deductible Category E expenses in AUD; "0" when omitted.'),
       assessableLabourIncome: text('trillionCost', 'From 2026-27, with otherWorkRelatedDeductions and australianResident or none of them: '
-        + 'assessable labour income in AUD, for the standard deduction (ITAA 1997 s 25-130) beside this claim.'),
+        + 'assessable labour income in AUD: salary, wages and the other amounts from which tax must be withheld that '
+        + 's 25-130(4) lists, for the standard deduction (ITAA 1997 s 25-130) beside this claim.'),
       otherWorkRelatedDeductions: text('trillionCost', 'From 2026-27, for the standard deduction: other work-related deductions claimed '
-        + 'outside this method in AUD (s 25-130(2)(c) to (g)).'),
+        + 'outside this method in AUD (s 25-130(2)(c) to (g)), leaving out income protection, sickness and accident insurance '
+        + 'premiums and trade, business or professional association membership, which s 25-130(3) disregards.'),
       australianResident: { type: 'boolean', description: 'From 2026-27, for the standard deduction: true when an Australian '
         + 'resident at any time in the year; false gives none (s 25-130(1)(b)).' },
     }, ['method', 'incomeYear', 'scopeConfirmed']),

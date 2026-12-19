@@ -20,7 +20,8 @@ const INCOME_TAX_DESCRIPTION = 'One Australian individual\'s income tax for a fu
   + 'income besides working holiday taxable income, a first home super saver released amount, '
   + 'an amount on which family trust '
   + 'distribution tax has been paid, or the 2023-24 and earlier reduction of income for surcharge purposes by a super '
-  + 'lump sum, and it assumes the study loan debt is at least the repayment, which the debt still owed caps. A part-year '
+  + 'lump sum, or the minimum tax on capital gains from CGT events on or after 1 July 2027 (ITAA 1997 Division 119), '
+  + 'and it assumes the study loan debt is at least the repayment, which the debt still owed caps. A part-year '
   + 'resident (2024-25 to 2026-27) gets the pro-rated tax-free threshold, the full low income tax offset and the Medicare '
   + 'levy less the non-resident days’ share, with no surcharge or study loan repayment. For 2027-28, whose surcharge and study '
   + 'loan thresholds are not yet published, it refuses a study loan repayment and, for a resident, any day without hospital cover.';
@@ -110,7 +111,8 @@ export function incomeTaxTool(taxEstimate, incomeYears) {
       residency: INCOME_TAX_RESIDENCY,
       taxableIncome: whole(0, 1e9, 'Taxable income in whole AUD.'),
       netLabourIncome: whole(-1e9, 1e9, 'Required for residency resident from 2027-28 only: net labour income in whole AUD, '
-        + 'labour income less the deductions against it (ITAA 1997 s 61-155), for the working Australians tax offset.'),
+        + 'salary, wages, sole trader business income, personal services income, employee share scheme discounts and labour '
+        + 'hire payments, less the deductions that relate to them (ITAA 1997 s 61-155(2)), for the working Australians tax offset.'),
       partYear: { ...record({
         monthsResident: whole(1, 12, 'Months of the income year in which the person was a resident on at least 1 day.'),
         nonResidentDays: whole(0, 365, 'Days in the income year the person was not a resident.'),

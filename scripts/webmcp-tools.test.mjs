@@ -557,6 +557,7 @@ test('income tax tool applies the 2027-28 working Australians tax offset on net 
   await assert.rejects(tool.execute({ incomeYear: '2027-28', residency: 'resident', taxableIncome: 84300, netLabourIncome: 84000,
     daysWithoutHospitalCover: 1 }), /supported only with 0 days without hospital cover/);
   assert.match(tool.description, /working Australians tax offset from 2027-28/);
+  assert.match(tool.description, /minimum tax on capital gains from CGT events on or after 1 July 2027 \(ITAA 1997 Division 119\)/);
 });
 
 // australian-accounting's personal-tax-estimate test: resident from 15 October 2025, 9 months and 106 days not.
