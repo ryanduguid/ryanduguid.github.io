@@ -43,7 +43,7 @@ pub const CODEX_MCP_INSTALL_PATTERN: &str =
 pub const STABLE_SKILLS_INSTALL_PATTERN: &str = concat!(
     r"\bgit\s+clone\s+https://github\.com/ryanduguid/australian-accounting-skills\.git\s+",
     r"accounting-skills-release\s+git\s+-C\s+accounting-skills-release\s+checkout\s+",
-    r"--detach\s+v0\.14\.0\s+",
+    r"--detach\s+v0\.15\.0\s+",
     r"npx\s+--yes\s+skills@1\.5\.22\s+add\s+",
     r"\./accounting-skills-release\s+--agent\s+codex\s+claude-code\s+",
     r"--skill\s+'\*'\s+--yes\s+--copy\b"
@@ -125,7 +125,7 @@ pub const CURRENT_SOFTWARE_REPOSITORIES: [(&str, &str, &str, &str); 10] = [
         "Ozzit",
         "ozzit",
         "https://github.com/ryanduguid/Ozzit",
-        "185 native Excel LAMBDA functions plus 6 help tables for AU modelling and GST arithmetic.",
+        "199 native Excel LAMBDA functions plus 7 help tables for AU modelling and GST arithmetic.",
     ),
     (
         "accounting-excel-toolkit",

@@ -86,27 +86,27 @@
       "distribution": "ozzit.xlsx",
       "repository": "https://github.com/ryanduguid/Ozzit",
       "published": {
-        "version": "3.13.0",
-        "released_utc": "2026-12-12T02:52:19Z",
-        "verified": "2026-12-13",
-        "release_url": "https://github.com/ryanduguid/Ozzit/releases/tag/v3.13.0",
-        "download_url": "https://github.com/ryanduguid/Ozzit/releases/download/v3.13.0/ozzit.xlsx",
-        "asset_sha256": "c95fdd4f8d251096a2c537f52efb1deb040d60e67ffe6c6e01e089a3656ad673",
-        "asset_bytes": 651491
+        "version": "3.15.1",
+        "released_utc": "2026-12-18T16:02:59Z",
+        "verified": "2026-12-19",
+        "release_url": "https://github.com/ryanduguid/Ozzit/releases/tag/v3.15.1",
+        "download_url": "https://github.com/ryanduguid/Ozzit/releases/download/v3.15.1/ozzit.xlsx",
+        "asset_sha256": "534164677e7ec24189a745b856b4e9a1d8d150508c0e8c23dbd764d8fd6bbcea",
+        "asset_bytes": 706240
       },
       "documented": {
         "page": "tools/ozzit/index.html",
-        "version": "3.13.0",
-        "visible_label": "Current release Ozzit v3.13.0",
-        "software_version": "3.13.0",
-        "tag": "v3.13.0",
+        "version": "3.15.1",
+        "visible_label": "Current release Ozzit v3.15.1",
+        "software_version": "3.15.1",
+        "tag": "v3.15.1",
         "supporting_files": [
           "CITATION.cff",
           "functions.csv",
           "docs/workbook-use.md"
         ],
-        "asset_sha256": "c95fdd4f8d251096a2c537f52efb1deb040d60e67ffe6c6e01e089a3656ad673",
-        "asset_bytes": 651491
+        "asset_sha256": "534164677e7ec24189a745b856b4e9a1d8d150508c0e8c23dbd764d8fd6bbcea",
+        "asset_bytes": 706240
       }
     },
     "au-fpa-pack": {
@@ -114,10 +114,10 @@
       "distribution": "au-fpa-pack",
       "repository": "https://github.com/ryanduguid/OzFPA",
       "published": {
-        "version": "0.13.0",
-        "released_utc": "2026-12-17T21:54:59Z",
-        "verified": "2026-12-18",
-        "release_url": "https://github.com/ryanduguid/OzFPA/releases/tag/v0.13.0",
+        "version": "0.14.0",
+        "released_utc": "2026-12-18T16:34:06Z",
+        "verified": "2026-12-19",
+        "release_url": "https://github.com/ryanduguid/OzFPA/releases/tag/v0.14.0",
         "pypi_url": "https://pypi.org/project/au-fpa-pack/"
       },
       "documented": {

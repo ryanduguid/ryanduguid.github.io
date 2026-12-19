@@ -9,10 +9,10 @@
   <meta name="theme-color" content="#000000" />
   <meta name="color-scheme" content="dark" />
   <title>Ozzit Financial functions: Excel LAMBDA reference</title>
-  <meta name="description" content="Parameters and worked examples for 84 Ozzit Financial Excel LAMBDA functions: amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases." />
+  <meta name="description" content="Parameters and worked examples for 99 Ozzit Financial Excel LAMBDA functions: amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases." />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta property="og:title" content="Ozzit Financial functions: Excel LAMBDA reference" />
-  <meta property="og:description" content="Parameters and worked examples for 84 Ozzit Financial Excel LAMBDA functions: amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases." />
+  <meta property="og:description" content="Parameters and worked examples for 99 Ozzit Financial Excel LAMBDA functions: amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases." />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Ryan Duguid" />
   <meta property="og:locale" content="en_AU" />
@@ -24,7 +24,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Ozzit Financial functions: Excel LAMBDA reference" />
-  <meta name="twitter:description" content="Parameters and worked examples for 84 Ozzit Financial Excel LAMBDA functions: amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases." />
+  <meta name="twitter:description" content="Parameters and worked examples for 99 Ozzit Financial Excel LAMBDA functions: amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases." />
   <meta name="twitter:image" content="https://duguid.com.au/assets/{{ site.data.social_cards.tools.output }}" />
   <meta name="twitter:image:alt" content="{{ site.data.social_cards.tools.alt }}" />
   <link rel="canonical" href="https://duguid.com.au/tools/ozzit/functions/financial/" />
@@ -57,16 +57,16 @@
         </nav>
         <div class="article-intro">
           <h1>Ozzit Financial functions</h1>
-          <p class="lead-note">The 84 Financial formulas cover amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.</p>
-          <p class="release-meta">Release v3.13.0. Read from the released <a href="https://github.com/ryanduguid/Ozzit/blob/v3.13.0/src/Financial.txt">Financial formula source</a>, which the workbook compiles.</p>
-          <p class="page-meta">By <a href="/about/">Ryan Duguid</a>. Published 20 October 2026. Last reviewed 13 December 2026.</p>
+          <p class="lead-note">The 99 Financial formulas cover amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.</p>
+          <p class="release-meta">Release v3.15.1. Read from the released <a href="https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Financial.txt">Financial formula source</a>, which the workbook compiles.</p>
+          <p class="page-meta">By <a href="/about/">Ryan Duguid</a>. Published 20 October 2026. Last reviewed 19 December 2026.</p>
         </div>
       </header>
       <div class="article-layout site-shell">
         <nav class="article-toc" aria-label="On this page">
           <p>On this page</p>
           <a href="#use">Using these functions</a>
-          <a href="#functions">All 84 functions</a>
+          <a href="#functions">All 99 functions</a>
           <a href="#modules">Other modules</a>
         </nav>
         <div class="article-body">
@@ -74,14 +74,29 @@
           <section id="use">
             <h2>Using these functions</h2>
             <p>Each named formula is a native Excel <code>LAMBDA</code> in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.</p>
-            <p>The text below is the help each function carries in the v3.13.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. <a href="/tools/ozzit/#download">Download the workbook and check its hash</a>.</p>
+            <p>The text below is the help each function carries in the v3.15.1 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. <a href="/tools/ozzit/#download">Download the workbook and check its hash</a>.</p>
           </section>
 
           <section id="functions">
-            <h2>All 84 functions</h2>
+            <h2>All 99 functions</h2>
 <!-- Generated by site-tools build_ozzit_reference from the function reference. -->
 <ul class="function-index__list" role="list">
   <li><a href="#oz-aboutfinancial"><code>oz.AboutFinancial<span class="function-symbol">λ</span></code></a></li>
+  <li><a href="#oz-aboutfinancialmore"><code>oz.AboutFinancialMore<span class="function-symbol">λ</span></code></a></li>
+  <li><a href="#oz-fbtloan"><code>oz.FBTLoan<span class="function-symbol">λ</span></code></a></li>
+  <li><a href="#oz-fbtexpense"><code>oz.FBTExpense<span class="function-symbol">λ</span></code></a></li>
+  <li><a href="#oz-fbtdebtwaiver"><code>oz.FBTDebtWaiver<span class="function-symbol">λ</span></code></a></li>
+  <li><a href="#oz-salarypackage"><code>oz.SalaryPackage<span class="function-symbol">λ</span></code></a></li>
+  <li><a href="#oz-novatedlease"><code>oz.NovatedLease<span class="function-symbol">λ</span></code></a></li>
+  <li><a href="#oz-cpifactor"><code>oz.CPIFactor<span class="function-symbol">λ</span></code></a></li>
+  <li><a href="#oz-realrate"><code>oz.RealRate<span class="function-symbol">λ</span></code></a></li>
+  <li><a href="#oz-nominalrate"><code>oz.NominalRate<span class="function-symbol">λ</span></code></a></li>
+  <li><a href="#oz-realvalue"><code>oz.RealValue<span class="function-symbol">λ</span></code></a></li>
+  <li><a href="#oz-leaseescalation"><code>oz.LeaseEscalation<span class="function-symbol">λ</span></code></a></li>
+  <li><a href="#oz-supercatchup"><code>oz.SuperCatchUp<span class="function-symbol">λ</span></code></a></li>
+  <li><a href="#oz-bonuswithholding"><code>oz.BonusWithholding<span class="function-symbol">λ</span></code></a></li>
+  <li><a href="#oz-bonuspool"><code>oz.BonusPool<span class="function-symbol">λ</span></code></a></li>
+  <li><a href="#oz-individualtaxtotal"><code>oz.IndividualTaxTotal<span class="function-symbol">λ</span></code></a></li>
   <li><a href="#oz-corkscrew"><code>oz.Corkscrew<span class="function-symbol">λ</span></code></a></li>
   <li><a href="#oz-corkscrewreversal"><code>oz.CorkScrewReversal<span class="function-symbol">λ</span></code></a></li>
   <li><a href="#oz-intonint"><code>oz.IntOnInt<span class="function-symbol">λ</span></code></a></li>
@@ -170,6 +185,258 @@
     <h3 id="oz-aboutfinancial-name"><code>oz.AboutFinancial<span class="function-symbol">λ</span></code></h3>
     <p>Displays this module's repository URL and function list</p>
     <p class="field-note">Previous name: <code>nabla.f.About<span class="function-symbol">λ</span></code>.</p>
+  </section>
+  <section id="oz-aboutfinancialmore" aria-labelledby="oz-aboutfinancialmore-name">
+    <h3 id="oz-aboutfinancialmore-name"><code>oz.AboutFinancialMore<span class="function-symbol">λ</span></code></h3>
+    <p>Displays the second half of the Financial module's function list</p>
+  </section>
+  <section id="oz-fbtloan" aria-labelledby="oz-fbtloan-name">
+    <h3 id="oz-fbtloan-name"><code>oz.FBTLoan<span class="function-symbol">λ</span></code></h3>
+    <p><code>oz.FBTLoan<span class="function-symbol">λ</span>(DailyBalanceSum, AccruedInterest, StatutoryRate, [FBTYear], [IncomeUse], [AccruedDeduction])</code></p>
+    <p>Loan fringe benefit taxable value under FBTAA 1986 Division 4 (ss 18 and 19) with otherwise deductible rule, unrounded</p>
+    <p>Loan fringe benefit taxable value under FBTAA 1986 Division 4 (ss 18 and 19).</p>
+    <p class="field-note">Note: Notional interest is DailyBalanceSum * StatutoryRate / DaysInFBTYear (365, or 366 when FBTYear ending 31 March contains 29 February). Gross taxable value is MAX(0, Notional - AccruedInterest). Under the s 19 otherwise deductible rule, GrossDeduction is Notional * IncomeUse, NotionalDeduction is MAX(0, GrossDeduction - AccruedDeduction), reducing gross taxable value to not below nil. Unrounded. ATO statutory rate for FBT year ending 31 March 2027 is 8.27% (0.0827). Arithmetic only: confirm FBT loan classification and employee declarations.</p>
+    <p>Parameters:</p>
+    <dl aria-label="Parameters of oz.FBTLoanλ">
+      <div><dt><code>DailyBalanceSum</code> (required)</dt><dd>Sum of daily loan balances in the FBT year (0 to under 10^15).</dd></div>
+      <div><dt><code>AccruedInterest</code> (required)</dt><dd>Actual interest accrued in the FBT year (0 to under 10^13).</dd></div>
+      <div><dt><code>StatutoryRate</code> (required)</dt><dd>ATO statutory benchmark interest rate (above 0 and under 1, e.g. 0.0827).</dd></div>
+      <div><dt><code>FBTYear</code> (optional, Default = 2027)</dt><dd>Whole year ending 31 March (1988 to 2100).</dd></div>
+      <div><dt><code>IncomeUse</code> (optional, Default = 0)</dt><dd>Employee income-producing use share (0 to 1).</dd></div>
+      <div><dt><code>AccruedDeduction</code> (optional, Default = 0)</dt><dd>Deduction for AccruedInterest (0 to AccruedInterest).</dd></div>
+    </dl>
+    <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.FBTLoanλ"><code>=TAKE(oz.FBTLoan<span class="function-symbol">λ</span>(18250000, 2000, 0.0827, 2027, 0.6, 1200), -1, -1)</code></pre>
+    <p>The workbook help shows <code>854</code>.</p>
+  </section>
+  <section id="oz-fbtexpense" aria-labelledby="oz-fbtexpense-name">
+    <h3 id="oz-fbtexpense-name"><code>oz.FBTExpense<span class="function-symbol">λ</span></code></h3>
+    <p><code>oz.FBTExpense<span class="function-symbol">λ</span>(Expenditure, Paid, [EmployeeContribution], [IncomeUse], [PortionDeduction])</code></p>
+    <p>External expense payment fringe benefit taxable value under FBTAA 1986 Division 5 (ss 20, 23 and 24(1)), unrounded</p>
+    <p>External expense payment fringe benefit taxable value under FBTAA ss 20, 23 and 24(1).</p>
+    <p class="field-note">Note: Values an external expense payment benefit (s 23): Paid less EmployeeContribution (capped at Paid), reduced by the s 24(1) otherwise deductible rule on Expenditure (GrossDeduction = Expenditure * IncomeUse less PortionDeduction, capped at the post-contribution value). Recipient's portion is Expenditure - Paid + Contribution (s 136(1)); PortionDeduction cannot exceed it and Paid cannot exceed Expenditure. In-house expense payments (s 22A) are outside scope. Unrounded.</p>
+    <p>Parameters:</p>
+    <dl aria-label="Parameters of oz.FBTExpenseλ">
+      <div><dt><code>Expenditure</code> (required)</dt><dd>Employee's total expenditure (0 to under 10^13).</dd></div>
+      <div><dt><code>Paid</code> (required)</dt><dd>Amount employer paid or reimbursed (0 to Expenditure).</dd></div>
+      <div><dt><code>EmployeeContribution</code> (optional, Default = 0)</dt><dd>Employee's contribution to the employer (0 to under 10^13).</dd></div>
+      <div><dt><code>IncomeUse</code> (optional, Default = 0)</dt><dd>Employee income-producing use share of Expenditure (0 to 1).</dd></div>
+      <div><dt><code>PortionDeduction</code> (optional, Default = 0)</dt><dd>Deduction for recipient's portion (0 to Expenditure - Paid + Contribution).</dd></div>
+    </dl>
+    <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.FBTExpenseλ"><code>=TAKE(oz.FBTExpense<span class="function-symbol">λ</span>(1200, 1000, 100, 0.75, 225), -1, -1)</code></pre>
+    <p>The workbook help shows <code>225</code>.</p>
+  </section>
+  <section id="oz-fbtdebtwaiver" aria-labelledby="oz-fbtdebtwaiver-name">
+    <h3 id="oz-fbtdebtwaiver-name"><code>oz.FBTDebtWaiver<span class="function-symbol">λ</span></code></h3>
+    <p><code>oz.FBTDebtWaiver<span class="function-symbol">λ</span>(WaivedAmount, [CommercialBadDebt])</code></p>
+    <p>Debt waiver fringe benefit taxable value, Type 2 gross-up, 47% FBT and RFBA under FBTAA 1986 Division 3 (ss 14, 15 and 135P)</p>
+    <p>Debt waiver fringe benefit taxable value, Type 2 gross-up, FBT and RFBA.</p>
+    <p class="field-note">Note: Under FBTAA s 15 the taxable value is WaivedAmount with no employee contribution or otherwise deductible reduction. Debt waivers are never GST-creditable (s 149A) so they always gross up at Type 2 (100/53 at the 47% FBT rate, FBT years from 1 April 2017). A genuine commercial bad debt written off solely for non-employment reasons (CommercialBadDebt = TRUE) gives nil FBT. RFBA applies when taxable value exceeds $2,000 (s 135P(1)), with cents dropped. Unrounded except RFBA.</p>
+    <p>Parameters:</p>
+    <dl aria-label="Parameters of oz.FBTDebtWaiverλ">
+      <div><dt><code>WaivedAmount</code> (required)</dt><dd>Amount of payment or repayment waived (0 to under 10^13).</dd></div>
+      <div><dt><code>CommercialBadDebt</code> (optional, Default = FALSE)</dt><dd>TRUE if written off purely as a commercial bad debt.</dd></div>
+    </dl>
+    <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.FBTDebtWaiverλ"><code>=TAKE(oz.FBTDebtWaiver<span class="function-symbol">λ</span>(5300), -4, -1)</code></pre>
+    <p>The workbook help shows <code>5300; 10000; 4700; 10000</code>.</p>
+  </section>
+  <section id="oz-salarypackage" aria-labelledby="oz-salarypackage-name">
+    <h3 id="oz-salarypackage-name"><code>oz.SalaryPackage<span class="function-symbol">λ</span></code></h3>
+    <p><code>oz.SalaryPackage<span class="function-symbol">λ</span>(Salary, Type2Benefits, [Type1Benefits], [MealEntertainment], [EmployerType], [IncomeYear], [MealsType1], [HasHELP], [PrivateCover], [Resident])</code></p>
+    <p>Annual salary packaging comparison for s 57A FBT-exempt and s 65J rebatable employers, composing IndividualTaxTotal<span class="function-symbol">λ</span></p>
+    <p>Salary packaging FBT cap, RFBA, tax saving and net gain for s 57A and s 65J employers.</p>
+    <p class="field-note">Note: Grosses up Type 1 (57000/27401) and Type 2 (100/53) benefits (s 5B(1F)-(1G)), applies the employer cap ($30,000 for charity/rebatable; $17,000 for hospital) and up to $5,000 of salary-packaged meal entertainment (s 5B(1E) / s 65J(2B)), then composes IndividualTaxTotal<span class="function-symbol">λ</span> before and after packaging (including RFBA on MLS and HELP when packaged benefits exceed $2,000, s 135P/135Q). After-packaging income plus RFBA must be under 10^13. Net annual gain is TaxSaved - FBT. Arithmetic only; ignores low-income offsets and super SG.</p>
+    <p>Parameters:</p>
+    <dl aria-label="Parameters of oz.SalaryPackageλ">
+      <div><dt><code>Salary</code> (required)</dt><dd>Gross annual salary before packaging (0 to under 10^13).</dd></div>
+      <div><dt><code>Type2Benefits</code> (required)</dt><dd>Type 2 (no GST credit) packaged benefits (0 to Salary).</dd></div>
+      <div><dt><code>Type1Benefits</code> (optional, Default = 0)</dt><dd>Type 1 (GST-creditable) packaged benefits (0 to Salary - Type2Benefits).</dd></div>
+      <div><dt><code>MealEntertainment</code> (optional, Default = 0)</dt><dd>Salary-packaged meal entertainment (0 to Salary - Type2Benefits - Type1Benefits).</dd></div>
+      <div><dt><code>EmployerType</code> (optional, Default = charity)</dt><dd>charity ($30k s 57A), hospital ($17k s 57A) or rebatable ($30k s 65J 47% rebate).</dd></div>
+      <div><dt><code>IncomeYear</code> (optional, Default = 2027)</dt><dd>Income year ending 30 June: 2025, 2026 or 2027.</dd></div>
+      <div><dt><code>MealsType1</code> (optional, Default = FALSE)</dt><dd>TRUE if MealEntertainment is Type 1; FALSE for Type 2.</dd></div>
+      <div><dt><code>HasHELP</code> (optional, Default = FALSE)</dt><dd>TRUE if employee has a study and training loan.</dd></div>
+      <div><dt><code>PrivateCover</code> (optional, Default = TRUE)</dt><dd>TRUE if employee holds complying hospital cover.</dd></div>
+      <div><dt><code>Resident</code> (optional, Default = TRUE)</dt><dd>TRUE for Australian resident; FALSE for foreign resident.</dd></div>
+    </dl>
+    <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.SalaryPackageλ"><code>=TAKE(oz.SalaryPackage<span class="function-symbol">λ</span>(100000, 15900), -1, -1)</code></pre>
+    <p>The workbook help shows <code>5088</code>.</p>
+  </section>
+  <section id="oz-novatedlease" aria-labelledby="oz-novatedlease-name">
+    <h3 id="oz-novatedlease-name"><code>oz.NovatedLease<span class="function-symbol">λ</span></code></h3>
+    <p><code>oz.NovatedLease<span class="function-symbol">λ</span>(Salary, CarPrice, GSTCosts, OtherCosts, [ElectricExempt], [IncomeYear], [DaysAvailable], [FBTYear], [ReducedBase], [HasHELP], [PrivateCover], [Resident])</code></p>
+    <p>Annual novated car lease comparison under FBTAA s 8A EV exemption or s 9 ECM, composing FBTCarStatutory<span class="function-symbol">λ</span> and IndividualTaxTotal<span class="function-symbol">λ</span></p>
+    <p>Annual novated car lease saving under FBTAA s 8A EV exemption or s 9 ECM.</p>
+    <p class="field-note">Note: Composes FBTCarStatutory<span class="function-symbol">λ</span> (20% statutory value, or 2/3 base after 4 full FBT years) and IndividualTaxTotal<span class="function-symbol">λ</span> against paying GSTCosts + OtherCosts post-tax. Employer claims 1/11 GST credit on GSTCosts. When ElectricExempt is TRUE (s 8A), all net costs are pre-tax and statutory value over $2,000 is reportable (s 135P(3)). When FALSE (ECM), the employee contributes the statutory value post-tax (eliminating FBT and RFBA) and 10/11 of that contribution offsets net costs; fails #NUM! if 10/11 exceeds net costs. After-lease income plus RFBA must be under 10^13. Arithmetic only: caller confirms s 8A EV/LCT eligibility and lease terms.</p>
+    <p>Parameters:</p>
+    <dl aria-label="Parameters of oz.NovatedLeaseλ">
+      <div><dt><code>Salary</code> (required)</dt><dd>Gross annual salary before novated lease (0 to under 10^13).</dd></div>
+      <div><dt><code>CarPrice</code> (required)</dt><dd>Car FBT base cost price before any 4-year reduction (above 0 to under 10^13).</dd></div>
+      <div><dt><code>GSTCosts</code> (required)</dt><dd>Annual GST-inclusive lease and running costs (0 to Salary).</dd></div>
+      <div><dt><code>OtherCosts</code> (required)</dt><dd>Annual GST-free or no-GST car costs (0 to Salary - GSTCosts).</dd></div>
+      <div><dt><code>ElectricExempt</code> (optional, Default = FALSE)</dt><dd>TRUE for s 8A exempt EV; FALSE for Employee Contribution Method.</dd></div>
+      <div><dt><code>IncomeYear</code> (optional, Default = 2027)</dt><dd>Income year ending 30 June: 2025, 2026 or 2027.</dd></div>
+      <div><dt><code>DaysAvailable</code> (optional, Default = full FBT year)</dt><dd>Whole days available for private use.</dd></div>
+      <div><dt><code>FBTYear</code> (optional, Default = IncomeYear)</dt><dd>FBT year ending 31 March (2018 to 2100).</dd></div>
+      <div><dt><code>ReducedBase</code> (optional, Default = FALSE)</dt><dd>TRUE to apply two-thirds base value after 4 full FBT years (s 9(2)(a)).</dd></div>
+      <div><dt><code>HasHELP</code> (optional, Default = FALSE)</dt><dd>TRUE if employee has a study and training loan.</dd></div>
+      <div><dt><code>PrivateCover</code> (optional, Default = TRUE)</dt><dd>TRUE if employee holds complying hospital cover.</dd></div>
+      <div><dt><code>Resident</code> (optional, Default = TRUE)</dt><dd>TRUE for Australian resident; FALSE for foreign resident.</dd></div>
+    </dl>
+    <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.NovatedLeaseλ"><code>=TAKE(oz.NovatedLease<span class="function-symbol">λ</span>(120000, 55000, 16500, 1000, TRUE, 2027), -1, -1)</code></pre>
+    <p>The workbook help shows <code>6620</code>.</p>
+  </section>
+  <section id="oz-cpifactor" aria-labelledby="oz-cpifactor-name">
+    <h3 id="oz-cpifactor-name"><code>oz.CPIFactor<span class="function-symbol">λ</span></code></h3>
+    <p><code>oz.CPIFactor<span class="function-symbol">λ</span>(CurrentCPI, BaseCPI, [FloorAtOne])</code></p>
+    <p>Australian CPI indexation factor rounded to 3 decimal places half up under ITAA 1997 Subdivision 960-M (ss 960-270(2) and 960-275(1A) and (5))</p>
+    <p>Australian CPI indexation factor under ITAA 1997 Subdivision 960-M.</p>
+    <p class="field-note">Note: Divides the sum of CurrentCPI by the sum of BaseCPI and rounds to 3 decimal places (exact half up on whole thousandths, ITAA 1997 s 960-275(5), avoiding binary drift on ties such as 219.9 / 200.0 = 1.0995 -&gt; 1.100). Accepts either 4 quarterly CPI index numbers (s 960-275(1A)) or 1 index number on each side, each to at most 3 decimal places. When FloorAtOne is TRUE (default), factors of 1.000 or less return 1 (s 960-270(2)). Pass FALSE for the unfloored factor. Arithmetic only: confirm the ABS CPI series, reference base and statute.</p>
+    <p>Parameters:</p>
+    <dl aria-label="Parameters of oz.CPIFactorλ">
+      <div><dt><code>CurrentCPI</code> (required)</dt><dd>One positive CPI index number, or a 1D array of 4 quarterly CPI numbers (above 0, under 100,000,000, at most 3 decimal places).</dd></div>
+      <div><dt><code>BaseCPI</code> (required)</dt><dd>One positive CPI index number, or a 1D array of 4 quarterly CPI numbers, matching CurrentCPI's count.</dd></div>
+      <div><dt><code>FloorAtOne</code> (optional, Default = TRUE)</dt><dd>TRUE floors factors at 1 (s 960-270(2)); FALSE keeps factors below 1.</dd></div>
+    </dl>
+    <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.CPIFactorλ"><code>=oz.CPIFactor<span class="function-symbol">λ</span>({137.4,138.8,139.1,139.4}, {133.7,135.3,136.1,137.4})</code></pre>
+    <p>The workbook help shows <code>1.022</code>.</p>
+  </section>
+  <section id="oz-realrate" aria-labelledby="oz-realrate-name">
+    <h3 id="oz-realrate-name"><code>oz.RealRate<span class="function-symbol">λ</span></code></h3>
+    <p><code>oz.RealRate<span class="function-symbol">λ</span>(NominalRate, InflationRate)</code></p>
+    <p>Exact Fisher real rate: (1 + NominalRate) / (1 + InflationRate) - 1, unrounded</p>
+    <p>Exact Fisher real rate from nominal and inflation rates.</p>
+    <p class="field-note">Note: Applies the exact Fisher identity (1 + NominalRate) / (1 + InflationRate) - 1 to a scalar or matching 1D arrays (or a scalar paired with a 1D array). Rates must be on the same compounding basis (e.g. both effective annual or both per period). NominalRate<span class="function-symbol">λ</span>() is the inverse. Unrounded.</p>
+    <p>Parameters:</p>
+    <dl aria-label="Parameters of oz.RealRateλ">
+      <div><dt><code>NominalRate</code> (required)</dt><dd>Nominal rate, or a 1D array of them, each above -1 and under 10.</dd></div>
+      <div><dt><code>InflationRate</code> (required)</dt><dd>Inflation rate on the same basis, or a 1D array matching NominalRate, each above -1 and under 10.</dd></div>
+    </dl>
+    <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.RealRateλ"><code>=oz.RealRate<span class="function-symbol">λ</span>(0.0712, 0.03)</code></pre>
+    <p>The workbook help shows <code>0.04</code>.</p>
+  </section>
+  <section id="oz-nominalrate" aria-labelledby="oz-nominalrate-name">
+    <h3 id="oz-nominalrate-name"><code>oz.NominalRate<span class="function-symbol">λ</span></code></h3>
+    <p><code>oz.NominalRate<span class="function-symbol">λ</span>(RealRate, InflationRate)</code></p>
+    <p>Exact Fisher nominal rate: (1 + RealRate) * (1 + InflationRate) - 1, unrounded</p>
+    <p>Exact Fisher nominal rate from real and inflation rates.</p>
+    <p class="field-note">Note: Applies the exact Fisher identity (1 + RealRate) * (1 + InflationRate) - 1 to a scalar or matching 1D arrays (or a scalar paired with a 1D array). Rates must be on the same compounding basis (e.g. both effective annual or both per period). RealRate<span class="function-symbol">λ</span>() is the inverse. Unrounded.</p>
+    <p>Parameters:</p>
+    <dl aria-label="Parameters of oz.NominalRateλ">
+      <div><dt><code>RealRate</code> (required)</dt><dd>Real rate, or a 1D array of them, each above -1 and under 10.</dd></div>
+      <div><dt><code>InflationRate</code> (required)</dt><dd>Inflation rate on the same basis, or a 1D array matching RealRate, each above -1 and under 10.</dd></div>
+    </dl>
+    <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.NominalRateλ"><code>=oz.NominalRate<span class="function-symbol">λ</span>(0.04, 0.03)</code></pre>
+    <p>The workbook help shows <code>0.0712</code>.</p>
+  </section>
+  <section id="oz-realvalue" aria-labelledby="oz-realvalue-name">
+    <h3 id="oz-realvalue-name"><code>oz.RealValue<span class="function-symbol">λ</span></code></h3>
+    <p><code>oz.RealValue<span class="function-symbol">λ</span>(Amounts, IndexSeries, [BaseIndex])</code></p>
+    <p>Deflates a row of nominal amounts to constant-dollar real terms using a matching CPI or index series and optional base index, unrounded</p>
+    <p>Deflates a row of nominal amounts to constant-dollar real terms.</p>
+    <p class="field-note">Note: Computes Amounts * BaseIndex / IndexSeries for each period across a row. When BaseIndex is omitted, defaults to the first value of IndexSeries (period-1 constant dollars). Pass the last index value for end-period dollars, or 100 for ABS Sep 2025 = 100.0 reference-base dollars. Unrounded.</p>
+    <p>Parameters:</p>
+    <dl aria-label="Parameters of oz.RealValueλ">
+      <div><dt><code>Amounts</code> (required)</dt><dd>One row of nominal amounts, each strictly between -10,000,000,000,000 and 10,000,000,000,000.</dd></div>
+      <div><dt><code>IndexSeries</code> (required)</dt><dd>One row of positive index numbers matching Amounts' columns (above 0 and under 10,000,000,000,000).</dd></div>
+      <div><dt><code>BaseIndex</code> (optional)</dt><dd>Reference base index (above 0 and under 10,000,000,000,000). Defaults to the first value of IndexSeries.</dd></div>
+    </dl>
+    <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.RealValueλ"><code>=oz.RealValue<span class="function-symbol">λ</span>({100,105,110.25}, {100,105,110.25})</code></pre>
+    <p>The workbook help shows <code>100, 100, 100</code>.</p>
+  </section>
+  <section id="oz-leaseescalation" aria-labelledby="oz-leaseescalation-name">
+    <h3 id="oz-leaseescalation-name"><code>oz.LeaseEscalation<span class="function-symbol">λ</span></code></h3>
+    <p><code>oz.LeaseEscalation<span class="function-symbol">λ</span>(BasePayment, Periods, ReviewEvery, EscalationRates, [Cap], [Collar], [Ratchet])</code></p>
+    <p>Escalated periodic lease payment row stepped every ReviewEvery periods by EscalationRates with optional Cap, Collar and downward Ratchet, unrounded</p>
+    <p>Row of escalated lease payments with optional cap, collar and ratchet.</p>
+    <p class="field-note">Note: Generates a 1-row schedule of lease payments across Periods periods, stepping every ReviewEvery periods (e.g. 12 for annual CPI reviews on a monthly lease). Each review rate is bounded by Collar (minimum), Cap (maximum) and Ratchet (when TRUE, prevents negative escalation). Feed the resulting row into LeaseLiability<span class="function-symbol">λ</span>(), LeaseSchedule<span class="function-symbol">λ</span>() or LeaseRemeasure<span class="function-symbol">λ</span>() for AASB 16 cash-flow modelling. Unrounded.</p>
+    <p>Parameters:</p>
+    <dl aria-label="Parameters of oz.LeaseEscalationλ">
+      <div><dt><code>BasePayment</code> (required)</dt><dd>Initial periodic payment, above 0 and under 10,000,000,000,000.</dd></div>
+      <div><dt><code>Periods</code> (required)</dt><dd>Total payment periods, whole number from 1 to 1,000.</dd></div>
+      <div><dt><code>ReviewEvery</code> (required)</dt><dd>Periods between rent reviews, whole number from 1 to 1,000.</dd></div>
+      <div><dt><code>EscalationRates</code> (required)</dt><dd>Single review rate, or a 1-row array with 1 rate per review (INT((Periods - 1) / ReviewEvery)), each above -1 and under 10.</dd></div>
+      <div><dt><code>Cap</code> (optional)</dt><dd>Maximum escalation rate per review (above -1 and under 10).</dd></div>
+      <div><dt><code>Collar</code> (optional)</dt><dd>Minimum escalation rate per review (above -1 and under 10; at most Cap).</dd></div>
+      <div><dt><code>Ratchet</code> (optional, Default = FALSE)</dt><dd>TRUE prevents downward resets (effective rate at least 0; requires Cap &gt;= 0 if set).</dd></div>
+    </dl>
+    <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.LeaseEscalationλ"><code>=oz.LeaseEscalation<span class="function-symbol">λ</span>(1000, 6, 2, 0.05)</code></pre>
+    <p>The workbook help shows <code>1000, 1000, 1050, 1050, 1102.5, 1102.5</code>.</p>
+  </section>
+  <section id="oz-supercatchup" aria-labelledby="oz-supercatchup-name">
+    <h3 id="oz-supercatchup-name"><code>oz.SuperCatchUp<span class="function-symbol">λ</span></code></h3>
+    <p><code>oz.SuperCatchUp<span class="function-symbol">λ</span>(IncomeYear, PriorTSB, Contributions, UnusedCaps)</code></p>
+    <p>Superannuation 5-year carry-forward concessional contributions cap under ITAA 1997 s 291-20(3) to (7), 2019-20 to 2026-27, unrounded</p>
+    <p>Superannuation 5-year carry-forward concessional cap, ITAA 1997 s 291-20(3)-(7).</p>
+    <p class="field-note">Note: Applies ITAA 1997 s 291-20(1)-(7) and ATO general caps (QC18123, 11 Sep 2026: 2018-19 to 2020-21 $25,000; 2021-22 to 2023-24 $27,500; 2024-25 to 2025-26 $30,000; 2026-27 $32,500). Eligible only when PriorTSB is strictly under $500,000 ($500,000.00 is ineligible). Applies the current general cap first, then consumes unexpired remaining unused amounts (within 5 preceding years, from 2018-19) oldest originating year first. Excludes expired years; returns #VALUE! or #NUM! on blank, text, duplicate, negative, pre-2018-19, current/future, cap-exceeding or unsupported year inputs. Unrounded. Arithmetic only: not financial advice or a recommendation to contribute; does not calculate TSB, Division 293 tax or excess concessional tax.</p>
+    <p>Parameters:</p>
+    <dl aria-label="Parameters of oz.SuperCatchUpλ">
+      <div><dt><code>IncomeYear</code> (required)</dt><dd>Target financial year ending 30 June: 2020 (2019-20) to 2027 (2026-27).</dd></div>
+      <div><dt><code>PriorTSB</code> (required)</dt><dd>Total superannuation balance at 30 June of the preceding year, 0 to under 10,000,000,000,000.</dd></div>
+      <div><dt><code>Contributions</code> (required)</dt><dd>Total current-year concessional contributions across all funds, 0 to under 10,000,000,000,000.</dd></div>
+      <div><dt><code>UnusedCaps</code> (required)</dt><dd>2-column array [OriginYear, RemainingUnused] of remaining unapplied unused cap amounts by originating year ending 30 June (2019 to IncomeYear - 1; each amount 0 to that year's general cap).</dd></div>
+    </dl>
+    <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.SuperCatchUpλ"><code>=DROP(TAKE(oz.SuperCatchUp<span class="function-symbol">λ</span>(2025, 200000, 97500, {2020,14000;2021,13000;2022,14500;2023,13500;2024,12500}), 8, 2), 2, 1)</code></pre>
+    <p>The workbook help shows <code>30000; 67500; 97500; 67500; 0; 0</code>.</p>
+  </section>
+  <section id="oz-bonuswithholding" aria-labelledby="oz-bonuswithholding-name">
+    <h3 id="oz-bonuswithholding-name"><code>oz.BonusWithholding<span class="function-symbol">λ</span></code></h3>
+    <p><code>oz.BonusWithholding<span class="function-symbol">λ</span>(Earnings, Bonus, Coefficients, [Period], [Method], [Periods], [AverageEarnings], [PriorAdditional], [PriorWithheld])</code></p>
+    <p>PAYG withholding on a bonus, commission or back payment under the ATO's Schedule 5 (Method A or Method B(ii)), reusing Schedule 1 formulas</p>
+    <p>PAYG withholding on a bonus, commission or back payment under ATO Schedule 5 (Method A or B(ii)).</p>
+    <p class="field-note">Note: Applies ATO Schedule 5 (NAT 3348, 17 June 2026) via PAYGWithholding<span class="function-symbol">λ</span> and the caller's Schedule 1 table. Returns a 3-column row: regular withholding, bonus withholding (capped at 47%, cents ignored, nil if negative) and total. Period is W (52), F (26) or M (12); quarterly is refused. Method is A or B(ii). Excludes Schedule 8 HELP, Method B(i), variations and Schedule 15.</p>
+    <p>Parameters:</p>
+    <dl aria-label="Parameters of oz.BonusWithholdingλ">
+      <div><dt><code>Earnings</code> (required)</dt><dd>Current regular gross earnings in whole cents, 0 to under 10,000,000,000.</dd></div>
+      <div><dt><code>Bonus</code> (required)</dt><dd>Current additional payment in whole cents, 0 to under 10,000,000,000.</dd></div>
+      <div><dt><code>Coefficients</code> (required)</dt><dd>Schedule 1 coefficient table (3 columns: weekly earnings less than, a, b).</dd></div>
+      <div><dt><code>Period</code> (optional, Default = "W")</dt><dd>"W" weekly (52), "F" fortnightly (26) or "M" monthly (12).</dd></div>
+      <div><dt><code>Method</code> (optional, Default = "A")</dt><dd>"A" or "B(ii)".</dd></div>
+      <div><dt><code>Periods</code> (optional, Method A only)</dt><dd>Whole pay periods under 12 months, 1 to the year's periods.</dd></div>
+      <div><dt><code>AverageEarnings</code> (optional, Method B(ii)</dt><dd>only, Default = Earnings) Average gross earnings per period to date.</dd></div>
+      <div><dt><code>PriorAdditional</code> (optional, Method B(ii)</dt><dd>only, Default = 0) Earlier Method B(ii) additional payments this year.</dd></div>
+      <div><dt><code>PriorWithheld</code> (optional, Method B(ii)</dt><dd>only, Default = 0) Earlier Method B(ii) withholding on those payments.</dd></div>
+    </dl>
+    <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.BonusWithholdingλ"><code>=oz.BonusWithholding<span class="function-symbol">λ</span>(1400, 900, {362,0,0;538,0.15,54.3462;673,0.25,108.2135;721,0.17,54.3473;865,0.179,60.8377;1282,0.3227,185.1935;2596,0.32,181.7319;3653,0.39,363.4627;3653,0.47,655.7704})</code></pre>
+    <p>The workbook help shows <code>267; 260; 527</code>.</p>
+  </section>
+  <section id="oz-bonuspool" aria-labelledby="oz-bonuspool-name">
+    <h3 id="oz-bonuspool-name"><code>oz.BonusPool<span class="function-symbol">λ</span></code></h3>
+    <p><code>oz.BonusPool<span class="function-symbol">λ</span>(Pool, Weights, [Modifiers])</code></p>
+    <p>Weighted or pro-rata bonus pool allocation with exact largest-remainder cent reconciliation so allocated amounts sum to the pool exactly</p>
+    <p>Weighted or pro-rata bonus pool allocation with exact cent rounding reconciliation.</p>
+    <p class="field-note">Note: Allocates Pool across Weights (times Modifiers if given) in whole cents using largest-remainder (Hamilton) rounding, breaking ties by input position. Sums to Pool to the exact cent; zero weight gets 0. Preserves row or column orientation of Weights.</p>
+    <p>Parameters:</p>
+    <dl aria-label="Parameters of oz.BonusPoolλ">
+      <div><dt><code>Pool</code> (required)</dt><dd>Total bonus pool in whole cents, 0 to under 10,000,000,000.</dd></div>
+      <div><dt><code>Weights</code> (required)</dt><dd>One column or row of non-negative weights, each under 10,000,000,000.</dd></div>
+      <div><dt><code>Modifiers</code> (optional)</dt><dd>One column or row matching Weights's shape of non-negative multipliers.</dd></div>
+    </dl>
+    <pre class="copyable" tabindex="0" role="region" aria-label="Example 1: oz.BonusPoolλ"><code>=oz.BonusPool<span class="function-symbol">λ</span>(100, {1;1;1})</code></pre>
+    <p>The workbook help shows <code>33.34; 33.33; 33.33</code>.</p>
+    <pre class="copyable" tabindex="0" role="region" aria-label="Example 2: oz.BonusPoolλ"><code>=oz.BonusPool<span class="function-symbol">λ</span>(10000, {80000;100000;120000}, {1;0.5;1.25})</code></pre>
+    <p>The workbook help shows <code>2857.14; 1785.72; 5357.14</code>.</p>
+  </section>
+  <section id="oz-individualtaxtotal" aria-labelledby="oz-individualtaxtotal-name">
+    <h3 id="oz-individualtaxtotal-name"><code>oz.IndividualTaxTotal<span class="function-symbol">λ</span></code></h3>
+    <p><code>oz.IndividualTaxTotal<span class="function-symbol">λ</span>(TaxableIncome, IncomeYear, [Resident], [PrivateCover], [HasHELP], [SurchargeIncome], [MLSBase], [Family], [Dependants], [RepaymentIncome])</code></p>
+    <p>Combined individual income tax, 2% Medicare levy, Medicare levy surcharge and compulsory study and training loan repayment for 2024-25 to 2026-27, unrounded</p>
+    <p>Combined income tax, 2% Medicare levy, MLS and HELP repayment, 2024-25 to 2026-27.</p>
+    <p class="field-note">Note: Wraps IncomeTax<span class="function-symbol">λ</span> with the 2% Medicare levy (Medicare Levy Act s 6), MLS (ATO QC49961) and HELP repayment (ATO QC16176: 2024-25 whole-of- income; 2025-26 and 2026-27 marginal). Returns named components plus Total, unrounded. Foreign residents pay 0 Medicare levy and 0 MLS. Excludes low-income reductions (2026-27 not legislated), exemptions, part-year rules, offsets and HELP balance caps.</p>
+    <p>Parameters:</p>
+    <dl aria-label="Parameters of oz.IndividualTaxTotalλ">
+      <div><dt><code>TaxableIncome</code> (required)</dt><dd>Taxable income, 0 to under 10,000,000,000,000.</dd></div>
+      <div><dt><code>IncomeYear</code> (required)</dt><dd>Year ending 30 June: 2025, 2026 or 2027.</dd></div>
+      <div><dt><code>Resident</code> (optional, Default = TRUE)</dt><dd>TRUE/1 resident, FALSE/0 foreign resident.</dd></div>
+      <div><dt><code>PrivateCover</code> (optional, Default = TRUE)</dt><dd>TRUE if full-year hospital cover held; FALSE tests MLS.</dd></div>
+      <div><dt><code>HasHELP</code> (optional, Default = FALSE)</dt><dd>TRUE if liable for study and training loan repayment.</dd></div>
+      <div><dt><code>SurchargeIncome</code> (optional, Default = TaxableIncome)</dt><dd>Income for MLS purposes (family combined if Family = TRUE).</dd></div>
+      <div><dt><code>MLSBase</code> (optional, Default = TaxableIncome)</dt><dd>Taxable income plus reportable fringe benefits and FTDT amount.</dd></div>
+      <div><dt><code>Family</code> (optional, Default = FALSE)</dt><dd>TRUE for family MLS thresholds, FALSE for single.</dd></div>
+      <div><dt><code>Dependants</code> (optional, Default = 0)</dt><dd>Whole MLS dependent children (0 to 100); needs Family = TRUE if &gt; 0.</dd></div>
+      <div><dt><code>RepaymentIncome</code> (optional, Default = TaxableIncome)</dt><dd>Study and training loan repayment income (e.g. IncomeTest<span class="function-symbol">λ</span>).</dd></div>
+    </dl>
+    <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.IndividualTaxTotalλ"><code>=TAKE(oz.IndividualTaxTotal<span class="function-symbol">λ</span>(90000, 2027, TRUE, FALSE, FALSE, 117000, 117000), -5, -1)</code></pre>
+    <p>The workbook help shows <code>17520; 1800; 1170; 0; 20490</code>.</p>
   </section>
   <section id="oz-corkscrew" aria-labelledby="oz-corkscrew-name">
     <h3 id="oz-corkscrew-name"><code>oz.Corkscrew<span class="function-symbol">λ</span></code></h3>
@@ -1117,7 +1384,7 @@ Result (the tax for 2026-27 and 2027-28)
     <p>The workbook help shows <code>50000</code>.</p>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example 3: oz.RedundancyTaxFreeλ"><code>=oz.RedundancyTaxFree<span class="function-symbol">λ</span>(10000, 0, 2025, 10000)</code></pre>
     <p>The workbook help shows <code>2524</code>.</p>
-    <p class="field-note">Part of this function’s help text is not reproduced here. <a href="https://github.com/ryanduguid/Ozzit/blob/v3.13.0/src/Financial.txt">Read it in the released source<span class="visually-hidden">, oz.RedundancyTaxFree<span class="function-symbol">λ</span></span></a>.</p>
+    <p class="field-note">Part of this function’s help text is not reproduced here. <a href="https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Financial.txt">Read it in the released source<span class="visually-hidden">, oz.RedundancyTaxFree<span class="function-symbol">λ</span></span></a>.</p>
   </section>
   <section id="oz-etptax" aria-labelledby="oz-etptax-name">
     <h3 id="oz-etptax-name"><code>oz.ETPTax<span class="function-symbol">λ</span></code></h3>
@@ -1137,7 +1404,7 @@ Result (the tax for 2026-27 and 2027-28)
     <p>The workbook help shows <code>95000; 5000; 30750</code>.</p>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example 2: oz.ETPTaxλ"><code>=oz.ETPTax<span class="function-symbol">λ</span>(300000, 2026, TRUE, 0, TRUE)</code></pre>
     <p>The workbook help shows <code>260000; 40000; 57000</code>.</p>
-    <p class="field-note">Part of this function’s help text is not reproduced here. <a href="https://github.com/ryanduguid/Ozzit/blob/v3.13.0/src/Financial.txt">Read it in the released source<span class="visually-hidden">, oz.ETPTax<span class="function-symbol">λ</span></span></a>.</p>
+    <p class="field-note">Part of this function’s help text is not reproduced here. <a href="https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Financial.txt">Read it in the released source<span class="visually-hidden">, oz.ETPTax<span class="function-symbol">λ</span></span></a>.</p>
   </section>
   <section id="oz-fbtmealsplit" aria-labelledby="oz-fbtmealsplit-name">
     <h3 id="oz-fbtmealsplit-name"><code>oz.FBTMealSplit<span class="function-symbol">λ</span></code></h3>
@@ -1476,10 +1743,10 @@ Result (the 3 scores and the aggregate)
         "image": "https://duguid.com.au/assets/{{ site.data.social_cards.tools.output }}",
         "headline": "Ozzit Financial functions: Excel LAMBDA reference",
         "name": "Ozzit Financial functions: Excel LAMBDA reference",
-        "description": "Parameters and worked examples for 84 Ozzit Financial Excel LAMBDA functions: amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases.",
+        "description": "Parameters and worked examples for 99 Ozzit Financial Excel LAMBDA functions: amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases.",
         "inLanguage": "en-AU",
         "datePublished": "2026-10-20",
-        "dateModified": "2026-12-13",
+        "dateModified": "2026-12-19",
         "license": "https://duguid.com.au/privacy/#licences",
         "isPartOf": { "@id": "https://duguid.com.au/#website" },
         "author": { "@type": "Person", "@id": "https://duguid.com.au/about/#person", "name": "Ryan Duguid" },
@@ -1491,10 +1758,10 @@ Result (the 3 scores and the aggregate)
         "@id": "https://duguid.com.au/tools/ozzit/functions/financial/#webpage",
         "url": "https://duguid.com.au/tools/ozzit/functions/financial/",
         "name": "Ozzit Financial functions: Excel LAMBDA reference",
-        "description": "Parameters and worked examples for 84 Ozzit Financial Excel LAMBDA functions: amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases.",
+        "description": "Parameters and worked examples for 99 Ozzit Financial Excel LAMBDA functions: amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases.",
         "inLanguage": "en-AU",
         "datePublished": "2026-10-20",
-        "dateModified": "2026-12-13",
+        "dateModified": "2026-12-19",
         "license": "https://duguid.com.au/privacy/#licences",
         "isPartOf": { "@id": "https://duguid.com.au/#website" },
         "author": { "@id": "https://duguid.com.au/about/#person" },
@@ -1514,7 +1781,7 @@ Result (the 3 scores and the aggregate)
     ]
   }
   </script>
-  <script type="module" src="/assets/ozzit-tools.mjs" data-ozzit-reference="/assets/ozzit-function-reference-v3.13.0.json"></script>
+  <script type="module" src="/assets/ozzit-tools.mjs" data-ozzit-reference="/assets/ozzit-function-reference-v3.15.1.json"></script>
   <script type="module" src="/assets/copy-commands.mjs"></script>
 </body>
 </html>

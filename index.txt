@@ -14,7 +14,7 @@ Business calculators 110 tools Calculate GST Find an asset 7,430 entries See a w
 
 Built by Ryan Duguid, a senior accountant in Newcastle, NSW.
 
-Last reviewed 17 December 2026.
+Last reviewed 19 December 2026.
 
 ## When profit hides a cash shortfall
 
@@ -105,7 +105,7 @@ Read my background and credentials, then check the releases, source reviews and 
 ### Start at your practice pace
 
 1. Browser · no install Zero-install calculators: Run 110 business and 25 individual calculators locally in your browser. Business calculators Individual tax
-2. Excel and skills · desktop Desktop workbooks and workflows: Add 185 native LAMBDA functions in Excel or copy released ledger skills. Ozzit Ledger skills
+2. Excel and skills · desktop Desktop workbooks and workflows: Add 199 native LAMBDA functions in Excel or copy released ledger skills. Ozzit Ledger skills
 3. Local MCP and review gate · practice Repeatable practice controls: Run deterministic BAS checks, close controls and local MCP tools. MCP setup Review gate
 
 ## Contributions to other projects
@@ -123,9 +123,9 @@ Browse reproducible evaluations Set up AI tools
 
 ### Latest tool releases
 
-- Subcontractor ledger skills for construction and mining v0.14.0 18 December 2026
+- Subcontractor ledger skills for construction and mining v0.15.0 19 December 2026
+- Ozzit v3.15.1 19 December 2026
 - Aus Accounting MCP v0.15.1 16 December 2026
-- Workpaper Review Gate v1.3.1 12 December 2026
 
 ### Four-step adoption ladder
 
