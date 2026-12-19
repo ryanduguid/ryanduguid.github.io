@@ -17,8 +17,13 @@ export function refuse(code, message) {
   throw Object.assign(new Error(message), { code });
 }
 
-/** One of the page's income years, refusing another with the commands' code. @param {string} year */
+/** One of the page's income years, refusing another with the commands' code. The offsets, the rebate and the
+ * foreign income conversion are not worked for 2027-28: australian-accounting refuses that year for each of them.
+ * @param {string} year */
 export function supportedYear(year) {
+  if (year === '2027-28') {
+    refuse('period.unsupported', 'This part covers 2020-21 to 2026-27: its 2027-28 figures are not yet published or checked.');
+  }
   try {
     return incomeYear(year);
   } catch (error) {

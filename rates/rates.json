@@ -6,6 +6,11 @@
   "advice_status": "Not advice. Verify each figure against its primary source at the time of use.",
   "checks": [
     {
+      "checked_at": "2026-12-18",
+      "table": "individual-income-tax",
+      "row_count": 5
+    },
+    {
       "checked_at": "2026-12-12",
       "table": "general-interest-charge",
       "row_count": 111
@@ -13,7 +18,7 @@
     {
       "checked_at": "2026-11-17",
       "table": "individual-income-tax",
-      "row_count": 1
+      "row_count": 2
     },
     {
       "checked_at": "2026-11-15",
@@ -1372,6 +1377,78 @@
       "page": "https://duguid.com.au/rates/individual-income-tax/",
       "csv": "https://duguid.com.au/rates/individual-income-tax/individual-income-tax-rates.csv",
       "rows": [
+        {
+          "income_year": "2027-28",
+          "component": "resident_tax",
+          "income_from": "0",
+          "income_to": "18200",
+          "base_amount": "0",
+          "rate_percent": "0",
+          "notes": "Income Tax Rates Act 1986 Sch 7 Part I cl 1 for 2027-28 and later years, as Treasury Laws Amendment (More Cost of Living Relief) Act 2025 Sch 1 item 2 sets it",
+          "source_url": "https://www.legislation.gov.au/C2025A00028/asmade/text",
+          "checked_at": "2026-12-18",
+          "status": "legislated"
+        },
+        {
+          "income_year": "2027-28",
+          "component": "resident_tax",
+          "income_from": "18201",
+          "income_to": "45000",
+          "base_amount": "0",
+          "rate_percent": "14",
+          "notes": "Income Tax Rates Act 1986 Sch 7 Part I cl 1 for 2027-28 and later years, as Treasury Laws Amendment (More Cost of Living Relief) Act 2025 Sch 1 item 2 sets it",
+          "source_url": "https://www.legislation.gov.au/C2025A00028/asmade/text",
+          "checked_at": "2026-12-18",
+          "status": "legislated"
+        },
+        {
+          "income_year": "2027-28",
+          "component": "resident_tax",
+          "income_from": "45001",
+          "income_to": "135000",
+          "base_amount": "3752",
+          "rate_percent": "30",
+          "notes": "Income Tax Rates Act 1986 Sch 7 Part I cl 1 for 2027-28 and later years, as Treasury Laws Amendment (More Cost of Living Relief) Act 2025 Sch 1 item 2 sets it",
+          "source_url": "https://www.legislation.gov.au/C2025A00028/asmade/text",
+          "checked_at": "2026-12-18",
+          "status": "legislated"
+        },
+        {
+          "income_year": "2027-28",
+          "component": "resident_tax",
+          "income_from": "135001",
+          "income_to": "190000",
+          "base_amount": "30752",
+          "rate_percent": "37",
+          "notes": "Income Tax Rates Act 1986 Sch 7 Part I cl 1 for 2027-28 and later years, as Treasury Laws Amendment (More Cost of Living Relief) Act 2025 Sch 1 item 2 sets it",
+          "source_url": "https://www.legislation.gov.au/C2025A00028/asmade/text",
+          "checked_at": "2026-12-18",
+          "status": "legislated"
+        },
+        {
+          "income_year": "2027-28",
+          "component": "resident_tax",
+          "income_from": "190001",
+          "income_to": "",
+          "base_amount": "51102",
+          "rate_percent": "45",
+          "notes": "Income Tax Rates Act 1986 Sch 7 Part I cl 1 for 2027-28 and later years, as Treasury Laws Amendment (More Cost of Living Relief) Act 2025 Sch 1 item 2 sets it",
+          "source_url": "https://www.legislation.gov.au/C2025A00028/asmade/text",
+          "checked_at": "2026-12-18",
+          "status": "legislated"
+        },
+        {
+          "income_year": "2027-28",
+          "component": "medicare_levy_low_income_single",
+          "income_from": "28011",
+          "income_to": "35013",
+          "base_amount": "",
+          "rate_percent": "",
+          "notes": "Single, all other taxpayers; Medicare Levy Act 1986 s 3(1), compilation 53, which Act No. 58 of 2026 applies to 2025-26 and later years",
+          "source_url": "https://www.legislation.gov.au/C2004A03351/latest/text",
+          "checked_at": "2026-11-17",
+          "status": "legislated"
+        },
         {
           "income_year": "2026-27",
           "component": "resident_tax",

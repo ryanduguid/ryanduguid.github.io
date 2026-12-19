@@ -46,7 +46,7 @@ fn committed_page_matches_including_dates_sources_and_line_endings() {
         .lines()
         .filter(|s| s.contains(r#"<th scope="row" class="nowrap">"#))
         .collect();
-    assert_eq!(changes.len(), 69);
+    assert_eq!(changes.len(), 70);
     let dates = changes.iter().map(|line| {
         line.split_once("datetime=\"")
             .unwrap()
@@ -216,7 +216,7 @@ fn cli_checks_writes_and_rejects_drift_without_overwriting_it() {
     run(root, &["--check"], 1, "is missing");
     assert!(!page.exists());
     run(root, &["--write"], 0, "Wrote");
-    run(root, &["--check"], 0, "40 year-pinned CSVs are up to date");
+    run(root, &["--check"], 0, "41 year-pinned CSVs are up to date");
     fs::write(&page, "stale\n").unwrap();
     run(root, &["--check"], 1, "is out of date");
     assert_eq!(fs::read_to_string(&page).unwrap(), "stale\n");

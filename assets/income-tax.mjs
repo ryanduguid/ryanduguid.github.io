@@ -2,22 +2,24 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Income tax for one individual for a full income year: the basic tax on taxable income, the
-// low income tax offset, the low and middle income tax offset, the Medicare levy of a single
+// working Australians tax offset, the low income tax offset, the low and middle income tax offset, the Medicare levy of a single
 // person with no dependants and the Medicare levy surcharge. Each rate and threshold is the Act's,
 // cited beside its table. Amounts are worked in tenths of a cent, where whole-dollar income times
 // a rate to one decimal place per cent is exact, and each amount rounds half up to the cent.
 import { number } from './money.mjs';
 
 /** The income years these tables cover, newest first. */
-export const INCOME_TAX_YEARS = ['2026-27', '2025-26', '2024-25', '2023-24', '2022-23', '2021-22', '2020-21'];
+export const INCOME_TAX_YEARS = ['2027-28', '2026-27', '2025-26', '2024-25', '2023-24', '2022-23', '2021-22', '2020-21'];
 
 // Income Tax Rates Act 1986, Compilation No. 66 (1 July 2026), read 17 November 2026: each band
 // as [the whole dollars it starts above, its rate per cent]. Schedule 7 Part I clause 1, the tables
 // for the 2024-25 or 2025-26 and the 2026-27 years of income, above the tax-free threshold of
-// $18,200 (s 3(1)). 2020-21 to 2023-24: the ATO's 'Tax rates – Australian resident' (last updated
+// $18,200 (s 3(1)); for 2027-28 and later years, 14%, as Schedule 1 item 2 to the Treasury Laws
+// Amendment (More Cost of Living Relief) Act 2025 (C2025A00028) sets it. 2020-21 to 2023-24: the ATO's 'Tax rates – Australian resident' (last updated
 // 13 August 2026), read 18 November 2026: 19% to $45,000, 32.5% to $120,000, 37% to $180,000.
 /** @type {Record<string, number[][]>} */
 export const RESIDENT_SCALES = {
+  '2027-28': [[18200, 14], [45000, 30], [135000, 37], [190000, 45]],
   '2026-27': [[18200, 15], [45000, 30], [135000, 37], [190000, 45]],
   '2025-26': [[18200, 16], [45000, 30], [135000, 37], [190000, 45]],
   '2024-25': [[18200, 16], [45000, 30], [135000, 37], [190000, 45]],
@@ -36,17 +38,17 @@ const FOREIGN_SCALE_TO_2023_24 = [[0, 32.5], [120000, 37], [180000, 45]];
 // 18 November 2026.
 const WORKING_HOLIDAY_SCALE = [[0, 15], [45000, 30], [135000, 37], [190000, 45]];
 const WORKING_HOLIDAY_SCALE_TO_2023_24 = [[0, 15], [45000, 32.5], [120000, 37], [180000, 45]];
-const FROM_2024_25 = ['2026-27', '2025-26', '2024-25'];
+const FROM_2024_25 = ['2027-28', '2026-27', '2025-26', '2024-25'];
 
 // Medicare Levy Act 1986 s 3(1): [threshold amount, phase-in limit] for a person not entitled to
 // the seniors and pensioners offset, read 18 November 2026 in the compilation that set each year's
-// figures: Compilation No. 53 (1 July 2026, Act No. 58, 2026) for 2025-26, which 2026-27 takes
-// until the Act changes; No. 52 (28 March 2025) for 2024-25; No. 50 (6 March 2024) for 2023-24;
+// figures: Compilation No. 53 (1 July 2026, Act No. 58, 2026) for 2025-26, which 2026-27 and
+// 2027-28 take until the Act changes (Act No. 58, 2026, Schedule 5 item 14); No. 52 (28 March 2025) for 2024-25; No. 50 (6 March 2024) for 2023-24;
 // No. 49 (24 June 2023) for 2022-23; No. 48 (1 April 2022) for 2021-22; No. 47 (30 June 2021) for
 // 2020-21. Section 8D(3)(c) uses each year's threshold amount too.
 /** @type {Record<string, number[]>} */
 export const MEDICARE_THRESHOLDS = {
-  '2026-27': [28011, 35013], '2025-26': [28011, 35013], '2024-25': [27222, 34027], '2023-24': [26000, 32500],
+  '2027-28': [28011, 35013], '2026-27': [28011, 35013], '2025-26': [28011, 35013], '2024-25': [27222, 34027], '2023-24': [26000, 32500],
   '2022-23': [24276, 30345], '2021-22': [23365, 29206], '2020-21': [23226, 29032],
 };
 
@@ -54,6 +56,7 @@ export const MEDICARE_THRESHOLDS = {
 // read 18 November 2026: the singles tier 1, 2 and 3 thresholds, indexed from 2023-24. Figures
 // from the ATO's 'Medicare levy surcharge income, thresholds and rates' (last updated 22 June
 // 2026) for 2022-23 to 2026-27, and its 2021 return instructions for 2020-21, read 18 November 2026.
+// The 2027-28 thresholds are indexed (s 22-45) and not yet published, so that year has none.
 /** @type {Record<string, number[]>} */
 export const SURCHARGE_THRESHOLDS = {
   '2026-27': [105000, 123000, 164000], '2025-26': [101000, 118000, 158000], '2024-25': [97000, 113000, 151000],
@@ -65,7 +68,7 @@ const RESIDENCY = ['resident', 'foreign', 'working-holiday', 'part-year'];
 
 /** @param {string} year */
 export function incomeYear(year) {
-  if (!INCOME_TAX_YEARS.includes(year)) throw new Error('Choose an income year from 2020-21 to 2026-27.');
+  if (!INCOME_TAX_YEARS.includes(year)) throw new Error('Choose an income year from 2020-21 to 2027-28.');
   return year;
 }
 
@@ -113,6 +116,29 @@ function lowAndMiddleIncomeOffset(income, year) {
   return tenths + (year === '2021-22' && income !== 126000 ? 420000 : 0);
 }
 
+/** ITAA 1997 ss 61-150 to 61-160 (Act No. 49, 2026, Schedule 3, for 2027-28 and later years): a resident's
+ * working Australians tax offset is the lesser of $250 and the basic income tax at the resident rates on their
+ * net labour income, which may be negative (s 61-155(2)) and is then taxed at nil, as it is up to the tax-free
+ * threshold (s 61-155(1)(b)). Net labour income is given only where the offset applies, as
+ * australian-accounting's personal-tax-estimate takes it.
+ * @param {string | undefined} netLabour whole dollars @param {string} year @param {boolean} applies
+ * @returns {number} cents */
+function workingAustraliansOffset(netLabour, year, applies) {
+  if (!applies) {
+    if (netLabour !== undefined) {
+      throw new Error('Net labour income is entered only for a full-year Australian resident from 2027-28, for the working '
+        + 'Australians tax offset (ITAA 1997 s 61-155).');
+    }
+    return 0;
+  }
+  if (netLabour === undefined) {
+    throw new Error('Enter your net labour income: from 2027-28 the working Australians tax offset is worked out on it '
+      + '(ITAA 1997 s 61-160).');
+  }
+  const net = number(netLabour, { min: -1e9, max: 1e9, integer: true, money: true });
+  return Math.min(25000, halfUp(scaleTax(Math.max(0, net), RESIDENT_SCALES[year])));
+}
+
 /** Medicare Levy Act 1986 ss 6(1) and 7: nil to the threshold amount, then the lesser of 2% of
  * taxable income and 10% of the excess over the threshold amount.
  * @param {number} income whole dollars @param {string} year @returns {number} cents */
@@ -121,7 +147,8 @@ function medicareLevy(income, year) {
   return income <= threshold ? 0 : Math.min(income * 2, (income - threshold) * 10);
 }
 
-/** One full year's tax on `taxableIncome`. A resident pays the Part I rates, gets the low income
+/** One full year's tax on `taxableIncome`. A resident pays the Part I rates, gets the working Australians tax
+ * offset from 2027-28 (s 61-150, on `netLabour`, applied first: s 63-10(1) item 3), the low income
  * tax offset (s 61-110(1)) and, for 2020-21 and 2021-22, the low and middle income tax offset
  * (s 61-105(1)), and pays the Medicare levy; a foreign resident pays the Part II rates; a working
  * holiday maker, taken as a foreign resident with all of their taxable income working holiday
@@ -135,8 +162,9 @@ function medicareLevy(income, year) {
  * @param {string} taxableIncome whole dollars
  * @param {string} year an income year in INCOME_TAX_YEARS
  * @param {string} residency 'resident', 'foreign', 'working-holiday' or 'part-year'
- * @param {PartYear} [partYear] the part-year resident's facts, for 'part-year' only */
-export function incomeTax(taxableIncome, year, residency, partYear) {
+ * @param {PartYear} [partYear] the part-year resident's facts, for 'part-year' only
+ * @param {string} [netLabour] net labour income in whole dollars, for a resident from 2027-28 only */
+export function incomeTax(taxableIncome, year, residency, partYear, netLabour) {
   incomeYear(year);
   if (!RESIDENCY.includes(residency)) {
     throw new Error('Choose Australian resident, foreign resident or working holiday maker.');
@@ -149,17 +177,22 @@ export function incomeTax(taxableIncome, year, residency, partYear) {
     ? (current ? FOREIGN_SCALE : FOREIGN_SCALE_TO_2023_24)
     : (current ? WORKING_HOLIDAY_SCALE : WORKING_HOLIDAY_SCALE_TO_2023_24);
   const tax = part ? partYearTax(income, scale, part.threshold) : halfUp(scaleTax(income, scale));
-  const offset = resident ? Math.min(tax, halfUp(lowIncomeOffset(income))) : 0;
-  const lmito = resident ? Math.min(tax - offset, halfUp(lowAndMiddleIncomeOffset(income, year))) : 0;
+  const watoApplies = residency === 'resident' && year >= '2027-28';
+  const wato = Math.min(tax, workingAustraliansOffset(netLabour, year, watoApplies));
+  const offset = resident ? Math.min(tax - wato, halfUp(lowIncomeOffset(income))) : 0;
+  const lmito = resident ? Math.min(tax - wato - offset, halfUp(lowAndMiddleIncomeOffset(income, year))) : 0;
   // A full-year resident has no non-resident days, which leaves the levy whole.
   const medicare = resident ? partYearLevy(medicareLevy(income, year), part?.nonResidentDays ?? 0, daysInYear(year)) : 0;
-  return { tax: tax / 100, offset: offset / 100, lmito: lmito / 100, netTax: (tax - offset - lmito) / 100,
-    medicare: medicare / 100, total: (tax - offset - lmito + medicare) / 100,
+  const netTax = tax - wato - offset - lmito;
+  return { tax: tax / 100, ...(watoApplies ? { wato: wato / 100 } : {}), offset: offset / 100, lmito: lmito / 100,
+    netTax: netTax / 100, medicare: medicare / 100, total: (netTax + medicare) / 100,
     ...(part ? { threshold: part.threshold / 12 } : {}) };
 }
 
-/** The income years the part-year option covers: those of australian-accounting's resident-tax. */
-export const PART_YEAR_YEARS = FROM_2024_25;
+/** The income years the part-year option covers: those of australian-accounting's resident-tax before
+ * 2027-28, for which its personal-tax-estimate refuses a part-year resident, as no ATO guidance says
+ * whether the pro-rated threshold applies to the tax on net labour income (ITAA 1997 s 61-160). */
+export const PART_YEAR_YEARS = ['2026-27', '2025-26', '2024-25'];
 
 /**
  * @typedef {{months: number, eligiblePensioner: boolean, nonResidentDays: number}} PartYear
@@ -234,7 +267,7 @@ export const daysInYear = (year) => {
  * Levy Act 1986 s 8B(3) and (4)). The rate applies to taxable income under that Act and to
  * reportable fringe benefits under the A New Tax System (Medicare Levy Surcharge-Fringe Benefits)
  * Act 1999 ss 12, 13 and 15, times the uncovered days over the days in the year, rounded half up to the cent.
- * @param {Surcharge} s @returns {{income: number, threshold: number, rate: number, surcharge: number}} */
+ * @param {Surcharge} s @returns {{income: number, threshold: number | null, rate: number, surcharge: number}} */
 export function medicareLevySurcharge(s) {
   incomeYear(s.year);
   const days = daysInYear(s.year);
@@ -248,6 +281,15 @@ export function medicareLevySurcharge(s) {
     throw new Error('Enter surcharge income amounts as non-negative whole dollars.');
   }
   const income = s.taxable + s.fringe + s.super + s.losses;
+  if (!Object.hasOwn(SURCHARGE_THRESHOLDS, s.year)) {
+    // Medicare Levy Act 1986 ss 8B(1)(c), 8C(1)(c) and 8D(1)(b), and the Fringe Benefits Act ss 12 to 14, apply only
+    // for a period without private patient hospital cover, so with none the surcharge is nil whatever the thresholds.
+    if (s.uncoveredDays > 0) {
+      throw new Error(`${s.year} is supported only with 0 days without hospital cover, when no surcharge applies: the `
+        + `${s.year} Medicare levy surcharge income thresholds are not yet published.`);
+    }
+    return { income, threshold: null, rate: 0, surcharge: 0 };
+  }
   const family = s.spouse !== null || s.children > 0;
   const tested = income + (s.spouse ?? 0);
   const [first, second, third] = SURCHARGE_THRESHOLDS[s.year]

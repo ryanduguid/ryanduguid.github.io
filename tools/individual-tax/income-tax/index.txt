@@ -1,12 +1,12 @@
-# Income tax and refund calculator, 2020-21 to 2026-27
+# Income tax and refund calculator, 2020-21 to 2027-28
 
 Source: https://duguid.com.au/tools/individual-tax/income-tax/
 
-> Calculate Australian income tax, offsets, Medicare levy, MLS, HELP repayment and refund estimate for 2020-21 to 2026-27, with each step cited to legislation.
+> Calculate Australian income tax, offsets, Medicare levy, MLS, HELP repayment and refund estimate for 2020-21 to 2027-28, with each step cited to legislation.
 
 # Income tax calculator
 
-Income tax, offsets, Medicare levy and surcharge, the private health insurance rebate and any study loan repayment for 2020-21 to 2026-27, and the refund or amount owing on the tax withheld.
+Income tax, offsets, Medicare levy and surcharge, the private health insurance rebate and any study loan repayment for 2020-21 to 2027-28, and the refund or amount owing on the tax withheld.
 
 Published 17 November 2026. Last checked 18 November 2026.
 
@@ -14,7 +14,7 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 Income tax inputs for one full income year
 
-Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
+Income year 2027-28 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
 
 Residency for tax purposes Australian resident Foreign resident Working holiday maker (visa 417 or 462) Part-year resident
 
@@ -40,7 +40,7 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 
 ## How the income tax calculator works
 
-The income tax calculator works out one individual’s tax for a full income year from 2020-21 to 2026-27: the tax on taxable income at the year’s rates, the offsets, the Medicare levy and the Medicare levy surcharge. The offsets are the low income tax offset and, for 2020-21 and 2021-22, the low and middle income tax offset. It then takes that total, and any study or training loan repayment, from the tax withheld you enter, to estimate a refund or an amount owing.
+The income tax calculator works out one individual’s tax for a full income year from 2020-21 to 2027-28: the tax on taxable income at the year’s rates, the offsets, the Medicare levy and the Medicare levy surcharge. The offsets are the low income tax offset, for 2020-21 and 2021-22 the low and middle income tax offset and, from 2027-28, the working Australians tax offset. It then takes that total, and any study or training loan repayment, from the tax withheld you enter, to estimate a refund or an amount owing.
 
 It can also work out the beneficiary tax offset, the invalid and invalid carer tax offset, the zone or overseas forces tax offset, the foreign income tax offset and the private health insurance rebate. The first 4 come off the tax but not below nil. The rebate is worked from your private health insurance statement: what you were entitled to at your tier, less the premium reduction you received, comes off the total and can make it negative; a premium reduction above your entitlement is added to the total.
 
@@ -50,7 +50,7 @@ The Medicare levy surcharge applies to a resident without private patient hospit
 
 A part-year resident’s threshold is $13,464 plus $4,736 for each month of residence over 12, and the levy is reduced for the days not resident.
 
-For 2026-27 the Medicare levy thresholds are those the Act held on 17 November 2026, the same as 2025-26. If Parliament raises them for 2026-27, a person just above $28,011 will pay less than shown here.
+For 2026-27 and 2027-28 the Medicare levy thresholds are those the Act held on 17 November 2026, the same as 2025-26. If Parliament raises them, a person just above $28,011 will pay less than shown here.
 
 ## What the income tax calculator does not compute
 
@@ -164,6 +164,8 @@ A dollar above it: 1% | 2026-27, Australian resident, taxable income $113,001, 3
 Own income at the Medicare threshold amount: nil whatever the spouse earns | 2026-27, Australian resident, taxable income $28,011, 365 days without hospital cover, spouse $300,000, withheld $0.00 | Tax $1,471.65, offset $700.00, Medicare levy $0.00, surcharge $0.00, total $771.65, owing $771.65
 Foreign resident: no surcharge | 2026-27, foreign resident, taxable income $200,000, 365 days without hospital cover, withheld $0.00 | Tax $65,350.00, offset $0.00, Medicare levy $0.00, surcharge $0.00, total $65,350.00, owing $65,350.00
 Study loan with withholding short: an amount owing | 2026-27, Australian resident, taxable income $90,000, study loan, withheld $19,500.50 | Tax $17,520.00, offset $0.00, Medicare levy $1,800.00, surcharge $0.00, study loan $3,070.80, total $22,390.80, owing $2,890.30
+2027-28: the working Australians tax offset of $250, before the low income tax offset | 2027-28, Australian resident, taxable income $84,300, net labour income $84,000, withheld $17,000.00 | Tax $15,542.00, WATO $250.00, offset $0.00, Medicare levy $1,686.00, surcharge $0.00, total $16,978.00, refund $22.00
+2027-28: under $250 the offset is the tax on net labour income | 2027-28, Australian resident, taxable income $30,000, net labour income $19,000, withheld $0.00 | Tax $1,652.00, WATO $112.00, offset $700.00, Medicare levy $198.90, surcharge $0.00, total $1,038.90, owing $1,038.90
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
@@ -185,7 +187,7 @@ Paste the snippet below into an https: page to embed the standalone income tax c
 
 ### Which income years does this Australian income tax calculator support?
 
-The income tax calculator covers 2020-21 to 2026-27 for Australian residents, foreign residents and working holiday makers, applying each year’s statutory brackets, LITO, Medicare levy and HELP thresholds.
+The income tax calculator covers 2020-21 to 2027-28 for Australian residents, foreign residents and working holiday makers, applying each year’s statutory brackets, LITO, the working Australians tax offset from 2027-28, Medicare levy and HELP thresholds.
 
 ### Does the calculator send my income figures to a server?
 
