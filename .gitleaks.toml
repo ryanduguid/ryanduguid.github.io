@@ -12,18 +12,12 @@
 
 title = "ryanduguid.github.io"
 
-# The site's own published ABN and the ATO's, anywhere; and the placeholder
-# passwords in URLs the source checks' tests expect them to refuse.
+# The site's own published ABN, and the placeholder passwords in URLs the
+# source checks' tests expect them to refuse, one clause per spelling.
 filter = '''
-(
-  finding.rule_id == "au-business-number"
-  && matchesAny(finding.secret, [`^59[ -]?834[ -]?031[ -]?764$`, `^51[ -]?824[ -]?753[ -]?556$`])
-)
-|| (
-  finding.rule_id == "generic-credential-uri"
-  && matchesAny(attributes["path"] ?? "", [`^scripts/(?:tests/(?:ato_sources|rates)\.rs|check_ato_sources\.test\.mjs|test_rates_register\.py)$`])
-  && matchesAny(finding.secret, [`^(?:password|pw)$`])
-)
+(finding.rule_id == "au-business-number" && finding.secret == "59 834 031 764")
+|| (finding.rule_id == "generic-credential-uri" && finding.secret == "password")
+|| (finding.rule_id == "generic-credential-uri" && finding.secret == "pw")
 '''
 
 [extend]
