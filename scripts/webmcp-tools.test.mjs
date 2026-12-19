@@ -543,6 +543,21 @@ test('income tax tool returns the page worked example: the ATO’s Tom with $21,
   const family = await individual['income-tax'].execute({ incomeYear: '2026-27', residency: 'resident', taxableIncome: 113001,
     spouseIncome: 100000, dependentChildren: 3, daysWithoutHospitalCover: 365 });
   assert.equal(family.medicareLevySurcharge, '1130.01');
+  assert.equal(family.workingAustraliansTaxOffset, undefined);
+});
+
+// australian-accounting's tests/year_2027_28.rs: $84,300 taxable and $84,000 net labour income in 2027-28.
+test('income tax tool applies the 2027-28 working Australians tax offset on net labour income', async () => {
+  const tool = individual['income-tax'];
+  const r = await tool.execute({ incomeYear: '2027-28', residency: 'resident', taxableIncome: 84300, netLabourIncome: 84000,
+    taxWithheld: '17000' });
+  assert.deepEqual([r.taxOnTaxableIncome, r.workingAustraliansTaxOffset, r.lowIncomeTaxOffset, r.medicareLevy,
+    r.medicareLevySurcharge, r.total, r.refund], ['15542.00', '250.00', '0.00', '1686.00', '0.00', '16978.00', '22.00']);
+  await assert.rejects(tool.execute({ incomeYear: '2027-28', residency: 'resident', taxableIncome: 84300 }), /Enter your net labour income/);
+  await assert.rejects(tool.execute({ incomeYear: '2027-28', residency: 'resident', taxableIncome: 84300, netLabourIncome: 84000,
+    daysWithoutHospitalCover: 1 }), /supported only with 0 days without hospital cover/);
+  assert.match(tool.description, /working Australians tax offset from 2027-28/);
+  assert.match(tool.description, /minimum tax on capital gains from CGT events on or after 1 July 2027 \(ITAA 1997 Division 119\)/);
 });
 
 // australian-accounting's personal-tax-estimate test: resident from 15 October 2025, 9 months and 106 days not.
@@ -950,6 +965,10 @@ test('work expenses tool covers all 4 methods and refuses cross-method, expired 
     logBookRepresentative: true }), /logBookWeeks must be a whole number from 12 to 53/);
   await assert.rejects(tool.execute({ method: 'home_office', incomeYear: '2025-26', scopeConfirmed: true, hours: '843',
     runningExpensesIncurred: true, rent: '500' }), /rent is not an input of this tool/);
+  const standard = await tool.execute({ method: 'home_office', incomeYear: '2026-27', scopeConfirmed: true, hours: '843',
+    runningExpensesIncurred: true, assessableLabourIncome: '50000', otherWorkRelatedDeductions: '200', australianResident: true });
+  assert.deepEqual([standard.amounts.standard_deduction, standard.amounts.claiming_adds], ['210.00', '0.00']);
+  assert.match(tool.description, /standard deduction/);
 });
 
 test('government super tool returns co-contribution, LISTO and spouse offset and refuses invalid or unknown inputs', async () => {

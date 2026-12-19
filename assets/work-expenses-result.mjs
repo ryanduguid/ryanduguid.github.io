@@ -48,6 +48,10 @@ export function workExpensesFormFacts(value) {
         log_book_representative: yes('representative') });
     }
   }
+  if (year >= '2026-27' && yes('standard')) {
+    Object.assign(facts, { assessable_labour_income: value('labour-income'),
+      other_work_related_deductions: value('other-deductions'), australian_resident: yes('resident') });
+  }
   return facts;
 }
 
@@ -128,5 +132,14 @@ export function workExpensesResult(value, aud) {
   const cash = (/** @type {string | undefined} */ text) => aud(Number(text));
   const shown = r.method === 'home_office' ? homeRows(r, facts, cash) : r.method === 'self_education' ? educationRows(r, cash)
     : carRows(r, cash);
-  return { inputs: inputsText(facts, aud), rows: shown.rows, principal: shown.principal, note: shown.note || undefined };
+  const a = r.amounts;
+  const standard = a.standard_deduction === undefined ? [] : [['Standard deduction limit', cash(a.standard_deduction_limit)],
+    ['Work-related deductions claimed, this method included', cash(a.work_related_deductions_claimed)],
+    ['Standard deduction left beside them', cash(a.standard_deduction)], ['Deductions with this claim', cash(a.deductions_if_claimed)],
+    ['Deductions without it, with the standard deduction', cash(a.deductions_if_not_claimed)],
+    ['What claiming this method adds', cash(a.claiming_adds)]];
+  return { inputs: inputsText(facts, aud) + (standard.length ? `, assessable labour income ${aud(Number(facts.assessable_labour_income))}, `
+    + `other work-related deductions ${aud(Number(facts.other_work_related_deductions))}`
+    + `${facts.australian_resident ? '' : ', not an Australian resident'}` : ''),
+  rows: [...shown.rows, ...standard], principal: shown.principal, note: shown.note || undefined };
 }

@@ -11,7 +11,8 @@ const RESIDENCY = choice(['resident', 'foreign', 'working-holiday'], 'Residency 
 const settled = (value) => ({ refund: dollars(Math.max(0, value)), amountOwing: dollars(Math.max(0, -value)) });
 
 const INCOME_TAX_DESCRIPTION = 'One Australian individual\'s income tax for a full income year in AUD: tax on taxable income, the low '
-  + 'income tax offset, the low and middle income tax offset for 2020-21 and 2021-22, the Medicare levy, the Medicare '
+  + 'income tax offset, the low and middle income tax offset for 2020-21 and 2021-22, the working Australians tax offset '
+  + 'from 2027-28 (on netLabourIncome, applied first), the Medicare levy, the Medicare '
   + 'levy surcharge for the days without private patient hospital cover and any compulsory study loan repayment, '
   + 'less the tax withheld, as a refund or an amount owing, each rounded half up to the cent. Every rate is cited '
   + `on ${INDIVIDUAL}income-tax/. It does not compute other offsets, deductions, the Medicare levy reduction `
@@ -19,9 +20,11 @@ const INCOME_TAX_DESCRIPTION = 'One Australian individual\'s income tax for a fu
   + 'income besides working holiday taxable income, a first home super saver released amount, '
   + 'an amount on which family trust '
   + 'distribution tax has been paid, or the 2023-24 and earlier reduction of income for surcharge purposes by a super '
-  + 'lump sum, and it assumes the study loan debt is at least the repayment, which the debt still owed caps. A part-year '
+  + 'lump sum, or the minimum tax on capital gains from CGT events on or after 1 July 2027 (ITAA 1997 Division 119), '
+  + 'and it assumes the study loan debt is at least the repayment, which the debt still owed caps. A part-year '
   + 'resident (2024-25 to 2026-27) gets the pro-rated tax-free threshold, the full low income tax offset and the Medicare '
-  + 'levy less the non-resident days’ share, with no surcharge or study loan repayment.';
+  + 'levy less the non-resident days’ share, with no surcharge or study loan repayment. For 2027-28, whose surcharge and study '
+  + 'loan thresholds are not yet published, it refuses a study loan repayment and, for a resident, any day without hospital cover.';
 const INCOME_TAX_RESIDENCY = choice(['resident', 'foreign', 'working-holiday', 'part-year'], 'Residency for tax purposes: '
   + 'resident (Australian resident all year), foreign (foreign resident all year), working-holiday (working holiday maker, '
   + 'visa 417 or 462) or part-year (Australian resident for part of 2024-25 to 2026-27, with partYear).');
@@ -107,6 +110,9 @@ export function incomeTaxTool(taxEstimate, incomeYears) {
       incomeYear: choice(incomeYears, `Income year, ${incomeYears.at(-1)} to ${incomeYears[0]}.`),
       residency: INCOME_TAX_RESIDENCY,
       taxableIncome: whole(0, 1e9, 'Taxable income in whole AUD.'),
+      netLabourIncome: whole(-1e9, 1e9, 'Required for residency resident from 2027-28 only: net labour income in whole AUD, '
+        + 'salary, wages, sole trader business income, personal services income, employee share scheme discounts and labour '
+        + 'hire payments, less the deductions that relate to them (ITAA 1997 s 61-155(2)), for the working Australians tax offset.'),
       partYear: { ...record({
         monthsResident: whole(1, 12, 'Months of the income year in which the person was a resident on at least 1 day.'),
         nonResidentDays: whole(0, 365, 'Days in the income year the person was not a resident.'),
@@ -125,17 +131,19 @@ export function incomeTaxTool(taxEstimate, incomeYears) {
     }, ['incomeYear', 'residency', 'taxableIncome']),
     run({ incomeYear, residency, taxableIncome, reportableFringeBenefits = 0, reportableSuperContributions = 0,
       totalNetInvestmentLoss = 0, exemptForeignEmploymentIncome = 0, studyLoan = false, daysWithoutHospitalCover = 0,
-      spouseIncome, dependentChildren = 0, taxWithheld = '0', partYear }) {
+      spouseIncome, dependentChildren = 0, taxWithheld = '0', partYear, netLabourIncome }) {
       if ((residency === 'part-year') !== (partYear !== undefined)) throw new Error('Give partYear with residency part-year only.');
       const r = taxEstimate({ year: incomeYear, residency, taxable: String(taxableIncome),
         fringe: String(reportableFringeBenefits), super: String(reportableSuperContributions),
         losses: String(totalNetInvestmentLoss), foreign: String(exemptForeignEmploymentIncome), studyLoan,
         uncoveredDays: String(daysWithoutHospitalCover), spouse: spouseIncome === undefined ? null : String(spouseIncome),
         children: String(dependentChildren), withheld: taxWithheld, partYear: partYear && { months: partYear.monthsResident,
-          nonResidentDays: partYear.nonResidentDays, eligiblePensioner: partYear.eligiblePensioner } });
+          nonResidentDays: partYear.nonResidentDays, eligiblePensioner: partYear.eligiblePensioner },
+        netLabour: netLabourIncome === undefined ? undefined : String(netLabourIncome) });
       return {
         ...(partYear ? { taxFreeThreshold: dollars(Number(r.threshold)) } : {}),
-        taxOnTaxableIncome: dollars(r.tax), lowIncomeTaxOffset: dollars(r.offset), lowAndMiddleIncomeTaxOffset: dollars(r.lmito),
+        taxOnTaxableIncome: dollars(r.tax), ...(r.wato === undefined ? {} : { workingAustraliansTaxOffset: dollars(r.wato) }),
+        lowIncomeTaxOffset: dollars(r.offset), lowAndMiddleIncomeTaxOffset: dollars(r.lmito),
         medicareLevy: dollars(r.medicare), medicareLevySurcharge: dollars(r.surcharge), studyLoanRepayment: dollars(r.studyLoan),
         total: dollars(r.assessed), taxWithheld: dollars(r.withheld), ...settled(r.refund), currency: 'AUD',
         source: `${INDIVIDUAL}income-tax/`,

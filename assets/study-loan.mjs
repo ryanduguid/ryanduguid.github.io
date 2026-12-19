@@ -50,6 +50,7 @@ const PARTS = ['taxable', 'fringe', 'losses', 'super', 'foreign'];
  * @param {RepaymentParts} parts @param {string} year */
 export function studyLoanRepayment(parts, year) {
   const table = STUDY_LOAN_YEARS[incomeYear(year)];
+  if (!table) throw new Error(`The ${year} study and training loan repayment thresholds are not yet published.`);
   if (!PARTS.every((part) => typeof parts?.[/** @type {keyof RepaymentParts} */ (part)] === 'string')) {
     throw new Error('Enter each part of repayment income, 0 if none.');
   }
