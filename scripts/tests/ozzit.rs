@@ -344,13 +344,28 @@ fn modules_hold_every_named_formula_largest_first() {
     ));
     assert_eq!(output.matches("<details").count(), 6);
     assert!(!output.contains("<details open"));
-    // Unstyled lists keep their semantics in Safari only with an explicit role.
+    // Unstyled lists keep their semantics in Safari only with an explicit role. The
+    // 99 Financial names are split into 2 headed lists of 50 and 49.
     assert_eq!(
         output
             .matches("<ul class=\"function-index__list\" role=\"list\">")
             .count(),
-        6
+        7
     );
+    let tags = regex::Regex::new("<[^>]+>").unwrap();
+    let groups: Vec<String> = regex::Regex::new("<h4>(.*?)</h4>")
+        .unwrap()
+        .captures_iter(&output)
+        .map(|c| tags.replace_all(&c[1], "").into_owned())
+        .collect();
+    assert_eq!(
+        groups,
+        [
+            "Financial: oz.AboutFinancialMoreλ to oz.IndividualTaxTotalλ",
+            "Financial: oz.IntOnIntλ to oz.YearToDateλ"
+        ]
+    );
+    assert_eq!(output.matches("<h4>").count(), 2);
 }
 
 #[test]
@@ -523,7 +538,7 @@ fn wrong_count_fails_the_check() {
         .unwrap();
     assert_eq!(output.status.code(), Some(1));
     let message = format!(
-        "tools/index.html: states [6, 9] help tables; the {} index has 6",
+        "tools/index.html: states [7, 9] help tables; the {} index has 7",
         tag()
     );
     assert!(String::from_utf8_lossy(&output.stdout).contains(&message));

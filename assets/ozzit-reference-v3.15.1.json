@@ -1,0 +1,8 @@
+{
+  "release": "v3.15.1",
+  "workbook_sha256": "534164677e7ec24189a745b856b4e9a1d8d150508c0e8c23dbd764d8fd6bbcea",
+  "example_evidence": {
+    "release": "v3.6.0",
+    "workbook_sha256": "95006168d685496f27b04ab95099a7c103d3013cf031178046ffcbfcfd88d65b"
+  }
+}

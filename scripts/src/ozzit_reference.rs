@@ -20,6 +20,8 @@ use std::path::Path;
 const EXAMPLES: &str = "scripts/ozzit_reference_examples.json";
 const OUTPUT: &str = "_includes/ozzit-reference.html";
 const INDEX_OUTPUT: &str = "_includes/ozzit-function-index.html";
+/// The most names in one list of the function index.
+const INDEX_GROUP: usize = 50;
 /// Pages that state the library's size. Each stated count must match the index, and
 /// each Ozzit release a page links or labels must be the documented one.
 pub const COUNT_PAGES: [&str; 5] = [
@@ -200,20 +202,35 @@ pub fn render_index(root: &Path) -> Result<String> {
             escape(module, true),
             members.len()
         ));
-        // Safari drops list semantics from an unstyled list unless the role is explicit.
-        parts.push("  <ul class=\"function-index__list\" role=\"list\">".into());
         let page = crate::ozzit_functions::module_for(module)
             .map(crate::ozzit_functions::page_path)
             .ok_or_else(|| value_error(&format!("{module}: no module reference page")))?;
-        for row in members {
-            let call = format!("oz.{}", field_text(row, "signature", "__add__")?);
-            let id = anchor(field_text(row, "function", "removeprefix")?);
-            parts.push(format!(
-                "    <li id=\"{id}\"><a href=\"{page}#{id}\"><code>{}</code></a></li>",
-                code(&call)
-            ));
+        // A module longer than INDEX_GROUP is split into near-equal headed lists, so no
+        // section passes the passage word limit.
+        let size = members.len().div_ceil(members.len().div_ceil(INDEX_GROUP));
+        for group in members.chunks(size) {
+            if group.len() < members.len() {
+                let first = field_text(group[0], "function", "removeprefix")?;
+                let last = field_text(group[group.len() - 1], "function", "removeprefix")?;
+                parts.push(format!(
+                    "  <h4>{}: {} to {}</h4>",
+                    escape(module, true),
+                    code(first),
+                    code(last)
+                ));
+            }
+            // Safari drops list semantics from an unstyled list unless the role is explicit.
+            parts.push("  <ul class=\"function-index__list\" role=\"list\">".into());
+            for row in group {
+                let call = format!("oz.{}", field_text(row, "signature", "__add__")?);
+                let id = anchor(field_text(row, "function", "removeprefix")?);
+                parts.push(format!(
+                    "    <li id=\"{id}\"><a href=\"{page}#{id}\"><code>{}</code></a></li>",
+                    code(&call)
+                ));
+            }
+            parts.push("  </ul>".into());
         }
-        parts.push("  </ul>".into());
         let source = format!("https://github.com/ryanduguid/Ozzit/blob/{tag}/src/{module}.txt");
         parts.push(format!(
             "  <p><a href=\"{}\">Released {} source</a></p>",

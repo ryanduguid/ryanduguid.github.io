@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/
 
 Browse collections or find a business calculator. Each tool links to its version’s licence.
 
-Last reviewed 13 December 2026.
+Last reviewed 19 December 2026.
 
 ## Try a worked example
 
@@ -24,7 +24,7 @@ Understand why profit and cash differ: A delayed receipt creates a cash shortfal
 
 100 prompts Accounting questions: Review prompts across 10 topics with legislative citations and explicit refusal boundaries.
 
-185 functions Ozzit Excel LAMBDA library: Native Excel LAMBDA functions for GST, financial years, depreciation, loans and AASB 16 leases.
+199 functions Ozzit Excel LAMBDA library: Native Excel LAMBDA functions for GST, financial years, depreciation, loans and AASB 16 leases.
 
 Also in your browser: Coal LSL levy calculator and 2026-27 BAS due dates. Software: Works with Xero and Claude.
 
@@ -152,7 +152,7 @@ Try an example Source code Last commit 16 December 2026
 
 ### Ozzit
 
-185 native Excel LAMBDA functions and 6 help tables for GST, financial years, depreciation, amortisation and AASB 16 lessee schedules.
+199 native Excel LAMBDA functions and 7 help tables for GST, financial years, depreciation, amortisation and AASB 16 lessee schedules.
 
 Delivery
 

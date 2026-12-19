@@ -28,11 +28,11 @@
     "url": "https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.6.1"
   },
   "ozzit": {
-    "version": "3.13.0",
-    "tag": "v3.13.0",
-    "date": "2026-12-12",
-    "dateLabel": "12 December 2026",
-    "url": "https://github.com/ryanduguid/Ozzit/releases/tag/v3.13.0"
+    "version": "3.15.1",
+    "tag": "v3.15.1",
+    "date": "2026-12-19",
+    "dateLabel": "19 December 2026",
+    "url": "https://github.com/ryanduguid/Ozzit/releases/tag/v3.15.1"
   },
   "payday-super": {
     "version": "0.2.3",
@@ -42,11 +42,11 @@
     "url": "https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v0.2.3"
   },
   "subcontractor-ledgers": {
-    "version": "0.14.0",
-    "tag": "v0.14.0",
-    "date": "2026-12-18",
-    "dateLabel": "18 December 2026",
-    "url": "https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.14.0"
+    "version": "0.15.0",
+    "tag": "v0.15.0",
+    "date": "2026-12-19",
+    "dateLabel": "19 December 2026",
+    "url": "https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.15.0"
   },
   "trust-distributions": {
     "version": "1.0.0",

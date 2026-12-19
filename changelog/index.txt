@@ -13,6 +13,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+19 December 2026 | Updated the Ozzit reference, its module pages and machine indexes for Ozzit v3.15.1 (199 LAMBDA functions and 7 help tables, 206 named formulas, Apache License 2.0). It adds CPI indexation, real and nominal rates, lease escalation, loan, expense payment and debt waiver fringe benefits, salary packaging and novated lease functions, and includes v3.14.0, which added bonus withholding and allocation, an individual tax total with the Medicare levy and study loan repayment, and superannuation carry-forward caps. The ten worked formulas keep their v3.6.0 Excel evidence; their source is unchanged from v3.13.0. Updated the AI tools installation guide, subcontract ledger guide, AI governance guide, evidence register, agent skills manifest and machine indexes for Australian Accounting Skills v0.15.0 (130 workflows, 276 validation cards, 182 routing prompts, Apache License 2.0, adding Centrelink entitlements, Federal Budget impact and visa worker employment workflows; the Claude Code plugin keeps the Aus Accounting MCP 0.15.0 and calculators 2.1.1 pin), and updated the profit vs cash flow case and release record for au-fpa-pack v0.14.0 (keeping the worked example pinned to source commit 386c7ff).
 18 December 2026 | Updated the AI tools installation guide, subcontract ledger guide, AI governance guide, evidence register, agent skills manifest and machine indexes for Australian Accounting Skills v0.14.0 (127 workflows, 273 validation cards, 179 routing prompts, Apache License 2.0, adding luxury car tax and wine equalisation tax workflows and updating 11 existing skills for enacted December 2026 legislation; the Claude Code plugin keeps the Aus Accounting MCP 0.15.0 and calculators 2.1.1 pin). Updated the Reformed Agent page for v0.25.2, and updated the profit vs cash flow case and release record for au-fpa-pack v0.13.0 (keeping the worked example pinned to source commit 386c7ff).
 16 December 2026 | Rechecked the answers on family trust resolutions and NSW land tax against ATO and Revenue NSW guidance. Both answers still apply.
 16 December 2026 | Added the living-away-from-home allowance calculator for the FBT years ending 31 March 2026 and 2027. It shows the accommodation and food reductions, taxable value, Type 2 gross-up, FBT and standalone reportable amount for one period.
@@ -224,6 +225,8 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+19 December 2026 | Subcontractor ledger skills for construction and mining | v0.15.0
+19 December 2026 | Ozzit | v3.15.1
 18 December 2026 | Subcontract ledger skills | v0.14.0
 17 December 2026 | Reformed Agent | v0.25.2
 17 December 2026 | Reformed Agent | v0.25.1
@@ -334,20 +337,24 @@ Date | Tool | Release
 
 Each release links its tagged source. The evaluations record which releases were tested against fictional inputs, and the evidence register records identity, source and release assurance.
 
-Published 30 August 2026. Last reviewed 18 December 2026.
+Published 30 August 2026. Last reviewed 19 December 2026.
 
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- Ozzit reference: https://duguid.com.au/tools/ozzit/
+- Ozzit v3.15.1: https://github.com/ryanduguid/Ozzit/releases/tag/v3.15.1
 - AI tools installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
 - AI governance guide: https://duguid.com.au/tools/ai-governance-accounting-firms/
 - evidence register: https://duguid.com.au/evidence/
 - agent skills manifest: https://duguid.com.au/.well-known/agent-skills/index.json
+- Australian Accounting Skills v0.15.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.15.0
+- profit vs cash flow case: https://duguid.com.au/examples/profit-vs-cash-flow/
+- au-fpa-pack v0.14.0: https://github.com/ryanduguid/OzFPA/releases/tag/v0.14.0
 - Australian Accounting Skills v0.14.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.14.0
 - Reformed Agent page: https://duguid.com.au/reformed-agent/
 - v0.25.2: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.2
-- profit vs cash flow case: https://duguid.com.au/examples/profit-vs-cash-flow/
 - au-fpa-pack v0.13.0: https://github.com/ryanduguid/OzFPA/releases/tag/v0.13.0
 - family trust resolutions: https://duguid.com.au/tools/accounting-questions/company-compliance/#q86
 - NSW land tax: https://duguid.com.au/tools/accounting-questions/investments-local/#q98
@@ -400,7 +407,6 @@ Published 30 August 2026. Last reviewed 18 December 2026.
 - contractor against employee: https://duguid.com.au/tools/business-calculators/contractor-employee/
 - first home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - Aus Accounting MCP guide: https://duguid.com.au/tools/australian-tax-ai-agents/
-- Ozzit reference: https://duguid.com.au/tools/ozzit/
 - aus-accounting-mcp v0.12.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.12.0
 - Ozzit v3.8.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.8.0
 - Homebrew tap: https://github.com/ryanduguid/homebrew-tap
