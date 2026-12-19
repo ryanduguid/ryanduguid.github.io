@@ -4,7 +4,9 @@
 // The Server Card (MCP Server Card extension, schema v1) describes the hosted
 // connector that .well-known/mcp.json lists. Server Cards cover remote
 // connectivity only, so the card names the one server with a remote and must
-// agree with its mcp.json entry.
+// agree with its mcp.json entry. Clients find the card through the AI Catalog
+// at .well-known/ai-catalog.json (AI Catalog specification, release candidate
+// 0.9), which lists it by URL.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -14,6 +16,7 @@ import { join, resolve } from 'node:path';
 const sourceRoot = resolve(import.meta.dirname, '..');
 const root = resolve(process.env.SITE_ROOT || process.cwd());
 const CARD = join('.well-known', 'mcp', 'server-card.json');
+const CATALOG = join('.well-known', 'ai-catalog.json');
 const SCHEMA = 'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json';
 
 function readUtf8(path) {
@@ -22,6 +25,14 @@ function readUtf8(path) {
 
 function readJson(path) {
   return JSON.parse(readUtf8(path));
+}
+
+// Under a built tree, the built copy of a file must equal its source.
+function assertBuiltCopy(file, expected) {
+  if (!process.env.SITE_ROOT && root === sourceRoot) return;
+  const built = join(root, file);
+  assert.ok(existsSync(built), `_site/${file} must exist`); // eslint-disable-line security/detect-non-literal-fs-filename -- fixed _site path
+  assert.deepEqual(readJson(built), expected);
 }
 
 test('the Server Card is valid v1 and agrees with mcp.json', () => {
@@ -53,9 +64,22 @@ test('the Server Card is valid v1 and agrees with mcp.json', () => {
   const page = readUtf8(join(sourceRoot, 'works-with', 'claude', 'index.html'));
   assert.ok(page.includes(`aus-accounting-connector/v${card.version}`), 'card.version must match the documented connector release');
 
-  if (process.env.SITE_ROOT || root !== sourceRoot) {
-    const built = join(root, CARD);
-    assert.ok(existsSync(built), '_site/.well-known/mcp/server-card.json must exist'); // eslint-disable-line security/detect-non-literal-fs-filename -- fixed _site path
-    assert.deepEqual(readJson(built), card);
-  }
+  assertBuiltCopy(CARD, card);
+});
+
+test('the AI Catalog lists the Server Card and nothing else', () => {
+  const card = readJson(join(sourceRoot, CARD));
+  const catalog = readJson(join(sourceRoot, CATALOG));
+
+  assert.deepEqual(catalog, {
+    specVersion: '0.9',
+    entries: [
+      {
+        identifier: `urn:air:duguid.com.au:${card.name.split('/')[1]}:mcp`,
+        type: 'application/mcp-server-card+json',
+        url: 'https://duguid.com.au/.well-known/mcp/server-card.json',
+      },
+    ],
+  });
+  assertBuiltCopy(CATALOG, catalog);
 });
