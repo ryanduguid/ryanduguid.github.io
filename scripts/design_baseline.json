@@ -75,7 +75,7 @@
       "9425420906f996a9f193f115389c5146a1b5f394a9e59331f74670072a29ea0b"
     ],
     "rates/individual-income-tax/index.html": [
-      "102fa81229ce496eca3eac9d04f25d6219f8fd6c138a290de7a5608fda7d4377"
+      "72361cb063c5880602bf966b42d89e2f21505d21a15e1575c81024b7a694c417"
     ],
     "rates/maximum-contribution-base/index.html": [
       "ca82f09a78ccdf5f82add41178b77bef86fa92ed104a2e8bb9342086ffad93d5"
@@ -513,7 +513,7 @@
       "251da169c8971dfbc468574ae1579ea758b4ce95d27830b79d9d659baee29ccb"
     ],
     "tools/individual-tax/income-tax/index.html": [
-      "fc1b11246dc188e4e7a6ce8a3da4b71713b3863bd5c51f0a70877653f4f1bcf3"
+      "3d913b28a94e349ff8a0dd5b50a9a7e3c1f11261dca76e985ca7b3ac6db28d0f"
     ],
     "tools/individual-tax/income-tests/index.html": [
       "059533df889c6b9692655ac27555927c1e20d392ad12b8b670235c930b8ffc41"
@@ -561,7 +561,7 @@
       "01f654ac0756f085c7fead43ad0a2953488bba7eae6ec3ddfd8633896bcab7e8"
     ],
     "tools/individual-tax/work-expenses/index.html": [
-      "ac4e088b6dedf098a1162a2e64589e14a67fa7b53e48e12109df18e199741b6b"
+      "e4742ce2b72c82594d37166b3cb0c3921f6f370ca31c73017bd7f8ae7363ee28"
     ],
     "tools/limitations/index.html": [
       "0697b919e4b2d4e5224aa923e99c1c38dd2c2e42a2cb77fee54ff612e6be4e7b"
@@ -626,7 +626,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "5383e18e65db39d905d09530011bf30ace90d8849759dbdeae05d4e78ad0e476"
+    "sitemap.xml": "1bd943f12c7c693aab7a59aab1c15ea511f7390e4e82596fc8ad24d800ec8915"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
