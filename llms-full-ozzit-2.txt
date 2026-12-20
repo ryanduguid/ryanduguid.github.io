@@ -16,15 +16,15 @@ Source: https://duguid.com.au/tools/ozzit/functions/financial/
 
 The 99 Financial formulas cover amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
 
-Release v3.15.1. Read from the released Financial formula source, which the workbook compiles.
+Release v3.16.0. Read from the released Financial formula source, which the workbook compiles.
 
-By Ryan Duguid. Published 20 October 2026. Last reviewed 19 December 2026.
+By Ryan Duguid. Published 20 October 2026. Last reviewed 20 December 2026.
 
 ## Using these functions
 
 Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
 
-The text below is the help each function carries in the v3.15.1 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
+The text below is the help each function carries in the v3.16.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
 
 ## All 99 functions
 
@@ -654,11 +654,11 @@ The workbook help shows 2857.14; 1785.72; 5357.14.
 
 oz.IndividualTaxTotalλ(TaxableIncome, IncomeYear, [Resident], [PrivateCover], [HasHELP], [SurchargeIncome], [MLSBase], [Family], [Dependants], [RepaymentIncome])
 
-Combined individual income tax, 2% Medicare levy, Medicare levy surcharge and compulsory study and training loan repayment for 2024-25 to 2026-27, unrounded
+Combined individual income tax, 2% Medicare levy, Medicare levy surcharge and compulsory study and training loan repayment for 2024-25 to 2026-27, and income tax and Medicare levy for 2027-28, unrounded
 
-Combined income tax, 2% Medicare levy, MLS and HELP repayment, 2024-25 to 2026-27.
+Income tax and 2% Medicare levy, 2024-25 to 2027-28; MLS and HELP to 2026-27.
 
-Note: Wraps IncomeTaxλ with the 2% Medicare levy (Medicare Levy Act s 6), MLS (ATO QC49961) and HELP repayment (ATO QC16176: 2024-25 whole-of- income; 2025-26 and 2026-27 marginal). Returns named components plus Total, unrounded. Foreign residents pay 0 Medicare levy and 0 MLS. Excludes low-income reductions (2026-27 not legislated), exemptions, part-year rules, offsets and HELP balance caps.
+Note: Wraps IncomeTaxλ with the 2% Medicare levy (Medicare Levy Act s 6), MLS (ATO QC49961) and HELP repayment (ATO QC16176: 2024-25 whole-of- income; 2025-26 and 2026-27 marginal). Returns named components plus Total, unrounded. Foreign residents pay 0 Medicare levy and 0 MLS. Excludes low-income reductions, exemptions, part-year rules, offsets (such as the working Australians tax offset), capital gains minimum tax and HELP balance caps. No 2027-28 MLS or HELP (unpublished).
 
 Parameters:
 
@@ -668,7 +668,7 @@ Taxable income, 0 to under 10,000,000,000,000.
 
 IncomeYear (required)
 
-Year ending 30 June: 2025, 2026 or 2027.
+Year ending 30 June: 2025 to 2028.
 
 Resident (optional, Default = TRUE)
 

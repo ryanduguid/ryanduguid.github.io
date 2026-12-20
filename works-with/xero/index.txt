@@ -8,19 +8,19 @@ Source: https://duguid.com.au/works-with/xero/
 
 Export a Xero trial balance to a local CSV for review in Excel, Power BI or pandas. Both monthly movement and year-to-date totals must balance before the exporter writes the file.
 
-Published 25 October 2026. Last reviewed 4 November 2026.
+Published 25 October 2026. Last reviewed 20 December 2026.
 
 ## Export a trial balance
 
 Xero trial balance CSV export reads Xero’s Trial Balance reporting API and produces consistent account, debit, credit and year-to-date columns. A balanced file is an input for review; it does not establish that the accounts are complete or correctly classified.
 
-Use the released Python exporter, v1.0.1. The tool guide keeps the pinned installation commands and first export together. The repository’s default branch contains an unreleased Rust implementation with a different installation path.
+Use the released native exporter, v1.0.1. The tool guide keeps the pinned installation commands and first export together. Use xero-tb-auth for consent and export-tb for the CSV.
 
 Open the Xero installation and first run guide
 
 ## What you need
 
-1. Python 3.11 or later, Git and a local working directory for the released exporter.
+1. Rust 1.99 or later, Git and a local working directory for the released exporter.
 2. A Xero developer app with the local callback configured as the installation guide specifies. Keep its client secret and token files on your own machine. Xero’s free Starter plan lets an app have up to 5 connections, at 1,000 API calls a day per organisation. Core allows up to 50 for A$35 a month excluding tax, including 10 GB of API data egress, then A$2.40 a GB. An integration an accountant or bookkeeper builds solely for their own practice or a single client is exempt from this pricing, as Xero determines.
 3. A Xero user able to grant the requested access to the organisation. Start with the Demo Company before using a live organisation.
 4. An as-at date, the intended organisation and a decision about accrual or cash basis. Check those choices against the report you expect.
@@ -65,7 +65,7 @@ Return to Works with for the other supported software route.
 ## Links
 
 - Xero trial balance CSV export: https://duguid.com.au/tools/xero-trial-balance/
-- released Python exporter, v1.0.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.1
+- released native exporter, v1.0.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.1
 - Open the Xero installation and first run guide: https://duguid.com.au/tools/xero-trial-balance/#get-it
 - Starter plan: https://developer.xero.com/pricing
 - exempt from this pricing: https://developer.xero.com/faq/pricing-and-policy-updates

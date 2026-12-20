@@ -60,7 +60,7 @@ tool: xero-trial-balance
         <div class="article-intro">
           <h1>{{ tool.name }}</h1>
           <p class="lead-note">The Xero trial balance export pulls the trial balance from Xero’s own reporting API and refuses to write the CSV unless both the month’s movement and the year-to-date figures balance.</p>
-    {% include tool-meta.html published="24 August 2026" reviewed="23 November 2026" %}
+    {% include tool-meta.html published="24 August 2026" reviewed="20 December 2026" %}
 {% include tool-facts.html %}
           <div class="article-actions">
             <a class="button" href="#get-it">Install the exporter</a>
@@ -69,7 +69,7 @@ tool: xero-trial-balance
         </div>
         <section class="article-preview" aria-labelledby="xero-tb-preview-title">
           <h2 id="xero-tb-preview-title">Export a dated trial balance</h2>
-          <pre class="copyable" tabindex="0" role="region" aria-label="Dated Xero trial balance export command"><code>python export_tb.py --date 2026-06-30</code></pre>
+          <pre class="copyable" tabindex="0" role="region" aria-label="Dated Xero trial balance export command"><code>export-tb --date 2026-06-30</code></pre>
           <p class="preview-result"><strong>CSV written</strong> only when movement and YTD balance</p>
           <p>Unbalanced YTD figures exit 1 and write no CSV file in v0.1.6 tests. <a href="#synthetic-worked-example">Compare both fictional outcomes</a>.</p>
         </section>
@@ -123,17 +123,17 @@ tool: xero-trial-balance
     </section>
     <section id="get-it" class="install-panel">
     <h2>Get it</h2>
-    <p class="install-needs">The commands install v0.1.15 under the <a href="https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v0.1.15/packages/xero-trial-balance-export/LICENSE">MIT License</a>. Setup needs Python 3.11 or later and a Xero developer app, about 5 minutes of one-off setup. Xero’s free <a href="https://developer.xero.com/pricing">Starter plan</a> lets an app have up to 5 connections, at 1,000 API calls a day per organisation; <a href="/works-with/xero/">Works with Xero</a> covers the paid plans and Xero’s exemption for an integration built solely for your own practice or a single client. It works with Xero’s free Demo Company, so nothing has to touch a live ledger. A command-line tool for whoever runs Python at your firm.</p>
+    <p class="install-needs">The commands install v1.0.1 under the <a href="https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.1/packages/xero-trial-balance-export/LICENSE">GNU Affero General Public License v3.0 or later</a>. Setup needs Git, Rust 1.99 or later and a Xero developer app, about 5 minutes of one-off setup. Xero’s free <a href="https://developer.xero.com/pricing">Starter plan</a> lets an app have up to 5 connections, at 1,000 API calls a day per organisation; <a href="/works-with/xero/">Works with Xero</a> covers the paid plans and Xero’s exemption for an integration built solely for your own practice or a single client. It works with Xero’s free Demo Company, so nothing has to touch a live ledger.</p>
     <pre tabindex="0" role="region" aria-label="Installation commands"><code><span class="cmd">git clone https://github.com/ryanduguid/accounting-review-pipeline.git</span>
-<span class="cmd">git -C accounting-review-pipeline checkout xero-trial-balance-export/v0.1.15</span>
+<span class="cmd">git -C accounting-review-pipeline checkout xero-trial-balance-export/v1.0.1</span>
 <span class="cmd">cd accounting-review-pipeline/packages/xero-trial-balance-export</span>
-<span class="cmd">python -m pip install --require-hashes -r requirements.lock</span>
+<span class="cmd">cargo install --locked --path .</span>
 <span class="comment"># copy .env.example to .env and add the app's client ID and secret, then:</span>
-<span class="cmd">python auth.py</span></code></pre>
+<span class="cmd">xero-tb-auth</span></code></pre>
     <p>First success takes one command. After the one-off consent step above, export a dated trial balance:</p>
-    <pre tabindex="0" role="region" aria-label="First run command"><code><span class="cmd">python export_tb.py --date 2026-06-30</span>
+    <pre tabindex="0" role="region" aria-label="First run command"><code><span class="cmd">export-tb --date 2026-06-30</span>
 <span class="comment"># writes a CSV such as demo-company-au-...-tb-2026-06-30-accrual.csv, only when both balance checks pass</span></code></pre>
-    <p>The commands below install the current release, v0.1.15 (<a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/xero-trial-balance-export/v0.1.15/packages/xero-trial-balance-export">its source</a>). The default branch below is newer, unreleased work. The <a href="#synthetic-worked-example">fictional worked example</a> stays pinned to v0.1.6, the release its evaluation tests.</p>
+    <p>The commands above install the current release, v1.0.1 (<a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/xero-trial-balance-export/v1.0.1/packages/xero-trial-balance-export">its source</a>). The native commands replace the Python scripts. The CSV columns and token cache carry over. The <a href="#synthetic-worked-example">fictional worked example</a> stays pinned to v0.1.6, the release its evaluation tests.</p>
     <p><a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export">Source on GitHub</a></p>
     <p>Software issue using fictional data? <a href="https://github.com/ryanduguid/accounting-review-pipeline/issues">Open an issue</a> or <a href="mailto:ryan@duguid.com.au?subject=Xero%20trial%20balance%20CSV%20export">email with the tool named in the subject</a>. If the email link does not open, the <a href="/contact/">contact page</a> spells the address out. Wrong rate, date or rule on this page? <a href="https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml">Report a correction</a>.</p>
     <!-- geo-blocks -->
@@ -222,7 +222,7 @@ tool: xero-trial-balance
       "description": "Export a trial balance from the Xero API to a CSV for Excel, Power BI or pandas. Check debit and credit totals before using the figures in a workpaper.",
       "inLanguage": "en-AU",
       "datePublished": "2026-08-24",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-20",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"
@@ -298,7 +298,7 @@ tool: xero-trial-balance
       "codeRepository": "https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export",
       "license": "https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.1/packages/xero-trial-balance-export/LICENSE",
       "sameAs": [
-        "https://pypi.org/project/xero-trial-balance-export/"
+        "https://crates.io/crates/xero-trial-balance-export"
       ],
       "offers": {
         "@type": "Offer",

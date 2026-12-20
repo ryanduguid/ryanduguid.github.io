@@ -272,13 +272,14 @@
       "xero-trial-balance-export"
     ],
     "sameAs": [
-      "https://pypi.org/project/xero-trial-balance-export/"
+      "https://crates.io/crates/xero-trial-balance-export"
     ],
-    "delivery": "Python",
-    "needs": "Python 3.11 or later and a Xero developer app (free Starter plan: up to 5 connections, 1,000 API calls a day per organisation)",
+    "delivery": "Rust",
+    "needs": "A native executable and a Xero developer app (free Starter plan: up to 5 connections, 1,000 API calls a day per organisation)",
     "boundary": "Read-only Xero scope; no ledger writes.",
     "licences": {
-      "0.1.15": "MIT License"
+      "0.1.15": "MIT License",
+      "1.0.1": "GNU Affero General Public License v3.0 or later"
     }
   }
 }

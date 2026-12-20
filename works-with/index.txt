@@ -8,7 +8,7 @@ Source: https://duguid.com.au/works-with/
 
 Find a tool for the software you already use. Start with a read-only Xero export or accounting tools and workflows for Claude.
 
-Published 25 October 2026. Last reviewed 25 October 2026.
+Published 25 October 2026. Last reviewed 20 December 2026.
 
 ## Xero
 
@@ -20,7 +20,7 @@ Xero trial balance CSV export
 
 Needs
 
-Python, a Xero developer app and consent for the selected organisation.
+The native exporter, a Xero developer app and consent for the selected organisation.
 
 Try first
 

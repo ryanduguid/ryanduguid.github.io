@@ -60,7 +60,7 @@ tool: monthly-close-controls
         <div class="article-intro">
           <h1>{{ tool.name }}</h1>
           <p class="lead-note">Monthly Close Controls compares current and prior Xero-shaped trial balance CSVs and writes an exception report for a human reviewer.</p>
-    {% include tool-meta.html published="11 September 2026" reviewed="13 December 2026" %}
+    {% include tool-meta.html published="11 September 2026" reviewed="20 December 2026" %}
 {% include tool-facts.html %}
           <div class="article-actions">
             <a class="button" href="#worked-example">Inspect the eight exceptions</a>
@@ -163,7 +163,7 @@ tool: monthly-close-controls
 <span class="cmd">cd packages/monthly-close-control-plane</span></code></pre>
             <pre tabindex="0" role="region" aria-label="Run the fictional monthly close review"><code><span class="cmd">cargo run --locked --release --bin close-control -- review --current examples/current_trial_balance.csv --prior examples/prior_trial_balance.csv --mapping examples/account_mapping.csv --subledger examples/subledger_balances.csv --absolute-threshold 10000 --percentage-threshold 0.10 --reconciliation-tolerance 0.01 --review-note examples/review_note.json --output ../../../close-control-demo</span></code></pre>
             <p>After Cargo’s build messages, expect exit code 2 and <code>close-control: REVIEW; 8 exception(s); 6 client query(ies) drafted</code>, followed by the absolute path of each of the 4 pack files. The output directory is beside the checkout. Keep review packs outside version control; the command refuses an output directory inside a checkout.</p>
-            <p>The <a href="https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.6.1">12 December 2026 release (v1.6.1)</a> adds checks for unusual balances and postings outside the close period. The <code>close-control signoff</code> command records review decisions locally and flags workpapers that have changed since review or approval. Use <code>close-control clearing-tieout</code> for quarterly and year-end clearing account checks. You can download <code>close-control</code> for Linux, macOS and Windows on x86_64 and aarch64. The executables include signed provenance and run without a Rust toolchain. The release uses the <a href="https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.6.1/packages/monthly-close-control-plane/LICENSE">GNU Affero General Public License v3.0 or later</a>. Its <a href="https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.6.1/packages/monthly-close-control-plane/RELEASING.md">release guide</a> shows how to verify a download.</p>
+            <p>The <a href="https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.7.0">20 December 2026 release (v1.7.0)</a> adds <code>close-control bas --source-ledger</code> to compare workpaper rows with an independent ledger by line ID. It flags missing, extra and changed rows without changing the draft. This option is available on the command line only. The <code>close-control signoff</code> command records review decisions locally and flags workpapers that have changed since review or approval. Use <code>close-control clearing-tieout</code> for quarterly and year-end clearing account checks. You can download <code>close-control</code> for Linux, macOS and Windows on x86_64 and aarch64. The executables include signed provenance and run without a Rust toolchain. The release uses the <a href="https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.7.0/packages/monthly-close-control-plane/LICENSE">GNU Affero General Public License v3.0 or later</a>. Its <a href="https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.7.0/packages/monthly-close-control-plane/RELEASING.md">release guide</a> shows how to verify a download.</p>
             <p><a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/monthly-close-control-plane">Source on GitHub</a></p>
             <p>Software issue using fictional data? <a href="https://github.com/ryanduguid/accounting-review-pipeline/issues">Open an issue</a>. Wrong rate, date or rule on this page? <a href="https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml">Report a correction</a>.</p>
           </section>
@@ -217,7 +217,7 @@ tool: monthly-close-controls
       "description": "Compare Xero trial balance CSVs, flag monthly close exceptions and prepare a review pack. Includes a fictional example, exact results and source.",
       "inLanguage": "en-AU",
       "datePublished": "2026-09-11",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-20",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"
