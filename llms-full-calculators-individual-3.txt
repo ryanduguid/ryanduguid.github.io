@@ -76,7 +76,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 - Do I need to lodge a tax return?
 - Income tax calculator
 
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+Planning estimate. Confirm tax treatment separately.
 
 ## Links
 

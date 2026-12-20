@@ -96,7 +96,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Sole trader tax set-aside calculator
 - Companies and trusts questions
 
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+Planning estimate. Confirm tax treatment separately.
 
 ## Links
 

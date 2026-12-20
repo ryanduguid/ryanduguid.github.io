@@ -64,7 +64,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - ASIC fees calculator
 - Tax invoice generator
 
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+Check digit test only. Confirm registration separately.
 
 ## Links
 
