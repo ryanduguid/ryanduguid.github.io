@@ -1,0 +1,127 @@
+# Weighers: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/weighers/
+
+> Weighers: effective life of 10 to 25 years in 8 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Weighers: effective life by industry
+
+Rows named or headed ‘Weighers’ most often have an effective life of 20 years: 5 of the 8 that the Commissioner’s 2025 effective life determination lists across 6 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset. The related rows below include 1 from Table B.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named or headed ‘Weighers’
+
+The lives range from 10 to 25 years: 5 of the 8 rows have an effective life of 20 years.
+
+Rows named or headed ‘Weighers’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Weighers (Fruit and vegetable processing) | Fruit and vegetable processing | 20 years | 5.00% | 10.00%
+Weighers (Flour milling assets / Packaging assets / Grain mill product manufacturing) | Grain mill product manufacturing | 25 years | 4.00% | 8.00%
+Weighers (Rice milling assets / Packaging assets / Grain mill product manufacturing) | Grain mill product manufacturing | 20 years | 5.00% | 10.00%
+Weighers (Storage, feeding and ingredient handling assets) | Bakery product manufacturing | 10 years | 10.00% | 20.00%
+Weighers (Soft drink, cordial and syrup manufacturing) | Soft drink, cordial and syrup manufacturing | 20 years | 5.00% | 10.00%
+Weighers (Malt handling and cleaning assets) | Beer manufacturing (except non-alcoholic beer) | 20 years | 5.00% | 10.00%
+Fixed (weighbridges) | Motor vehicle manufacturing | 20 years | 5.00% | 10.00%
+Mobile (Weighers) | Motor vehicle manufacturing | 10 years | 10.00% | 20.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Weighers’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Egg grader and packing systems (including box erectors, box sealers, candling machines, conveyors, crack, dirt, leak and blood detectors, denesters (egg inners and trays), egg loaders, egg oilers, egg tray stackers, egg washers, egg weigher and transfer systems, imprinters (egg and box), packers (inners, trays and boxes) and wrappers) | Poultry farming for breeding, eggs and meat | 10 years | 10.00% | 20.00%
+Belt weighers (Measuring and monitoring assets) | Oil and fat manufacturing | 15 years | 6.67% | 13.33%
+Weighbridges/weighers (Barley and malt handling assets) | Grain mill product manufacturing | 20 years | 5.00% | 10.00%
+Flow weighers | Grain mill product manufacturing | 20 years | 5.00% | 10.00%
+Inspection equipment (including check weighers and metal detectors) | Grain mill product manufacturing | 10 years | 10.00% | 20.00%
+Make-up assets (including croissant making machines, crumpet making machines, crumbers, cutters, depositors, dividers, dough pumps, dough piece check weighers, extruders, final moulder/panners, first/intermediate provers, gauge rolls, laminators, meat cookers, meat extruders, moulders, muffin making machines, pie making machines, roll making machines, rounder/airflow handers, sheeters and stampers) | Bakery product manufacturing | 12 1/2 years | 8.00% | 16.00%
+Packaging assets (including accumulators, bag closers, bread baggers, box and carton making machines, finished product check weighers, flow wrappers, metal detectors, robotic pick and place assets and shrink wrappers) | Bakery product manufacturing | 10 years | 10.00% | 20.00%
+Conveyor belt weighers (Support assets) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Inspection equipment (including check weighers, metal detectors, counting machines) | Sugar manufacturing | 10 years | 10.00% | 20.00%
+Multihead and singlehead weighers (Sugar manufacturing) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Inspection equipment (including check weighers, metal detectors, scales, vision scanners etc) | Confectionery manufacturing | 8 years | 12.50% | 25.00%
+Multihead and singlehead weighers (Confectionery manufacturing) | Confectionery manufacturing | 10 years | 10.00% | 20.00%
+Multihead and singlehead weighers (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Multihead and singlehead weighers (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Multihead weighers | Other food product manufacturing n.e.c. | 12 years | 8.33% | 16.67%
+Frozen pre-prepared meal manufacturing assets (including cookers and kettles, depositors, fillers, meat injectors and tenderisers, mixers, multihead weighers, ovens, particle and sauce applicators and rice/pasta cookers) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Form fill and seal assets (including bagging units and multihead weighers) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Weighbridges/weighers (Grape handling assets) | Wine and other alcoholic beverage manufacturing | 20 years | 5.00% | 10.00%
+Conveyor belt weighers (Grain assets) | Basic organic chemical manufacturing | 15 years | 6.67% | 13.33%
+Conveyor belt weighers (Distribution, handling and storage assets) | Basic inorganic chemical manufacturing | 15 years | 6.67% | 13.33%
+Belt weighers (Salt manufacturing and refining assets) | Basic inorganic chemical manufacturing | 15 years | 6.67% | 13.33%
+Net weighers | Basic inorganic chemical manufacturing | 5 years | 20.00% | 40.00%
+Check weighers | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Coil and slab weighers | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Belt weighers (Materials handling assets) | Iron smelting and steel manufacturing | 5 years | 20.00% | 40.00%
+Coal handling assets (including conveyors, slot bunker, transfer towers, and weighers) | Electricity supply | 30 years | 3.33% | 6.67%
+Multihead and singlehead weighers (Packaging machines) | Table B, Packaging machines | 10 years | 10.00% | 20.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/weighers/#source
+- Weighers (Fruit and vegetable processing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/weighers/
+- Weighers (Flour milling assets / Packaging assets / Grain mill product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/flour-milling-assets-weighers/
+- Weighers (Rice milling assets / Packaging assets / Grain mill product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/rice-milling-assets-weighers/
+- Weighers (Storage, feeding and ingredient handling assets): https://duguid.com.au/tools/depreciation-rates/industry/bakery-product-manufacturing/weighers/
+- Weighers (Soft drink, cordial and syrup manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/weighers/
+- Weighers (Malt handling and cleaning assets): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/weighers/
+- Fixed (weighbridges): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/fixed/
+- Mobile (Weighers): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/weighers-mobile/
+- Egg grader and packing systems (including box erectors, box sealers, candling machines, conveyors, crack, dirt, leak and blood detectors, denesters (egg inners and trays), egg loaders, egg oilers, egg tray stackers, egg washers, egg weigher and transfer systems, imprinters (egg and box), packers (inners, trays and boxes) and wrappers): https://duguid.com.au/tools/depreciation-rates/industry/poultry-farming-for-breeding-eggs-and/egg-grader-and-packing-systems/
+- Belt weighers (Measuring and monitoring assets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/belt-weighers/
+- Weighbridges/weighers (Barley and malt handling assets): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/weighbridges-weighers/
+- Flow weighers: https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/flow-weighers/
+- Inspection equipment (including check weighers and metal detectors): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/inspection-equipment/
+- Make-up assets (including croissant making machines, crumpet making machines, crumbers, cutters, depositors, dividers, dough pumps, dough piece check weighers, extruders, final moulder/panners, first/intermediate provers, gauge rolls, laminators, meat cookers, meat extruders, moulders, muffin making machines, pie making machines, roll making machines, rounder/airflow handers, sheeters and stampers): https://duguid.com.au/tools/depreciation-rates/industry/bakery-product-manufacturing/make-up-assets/
+- Packaging assets (including accumulators, bag closers, bread baggers, box and carton making machines, finished product check weighers, flow wrappers, metal detectors, robotic pick and place assets and shrink wrappers): https://duguid.com.au/tools/depreciation-rates/industry/bakery-product-manufacturing/packaging-assets/
+- Conveyor belt weighers (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/conveyor-belt-weighers/
+- Inspection equipment (including check weighers, metal detectors, counting machines): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/inspection-equipment/
+- Multihead and singlehead weighers (Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/multihead-and-singlehead-weighers/
+- Inspection equipment (including check weighers, metal detectors, scales, vision scanners etc): https://duguid.com.au/tools/depreciation-rates/industry/confectionery-manufacturing/inspection-equipment/
+- Multihead and singlehead weighers (Confectionery manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/confectionery-manufacturing/multihead-and-singlehead-weighers/
+- Multihead and singlehead weighers (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-multihead-and-singlehead-weighers/
+- Multihead and singlehead weighers (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-multihead-and-singlehead-weighers/
+- Multihead weighers: https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/multihead-weighers/
+- Frozen pre-prepared meal manufacturing assets (including cookers and kettles, depositors, fillers, meat injectors and tenderisers, mixers, multihead weighers, ovens, particle and sauce applicators and rice/pasta cookers): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/frozen-pre-prepared-meal-manufacturing-assets/
+- Form fill and seal assets (including bagging units and multihead weighers): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/form-fill-and-seal-assets/
+- Weighbridges/weighers (Grape handling assets): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/weighbridges-weighers/
+- Conveyor belt weighers (Grain assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/conveyor-belt-weighers/
+- Conveyor belt weighers (Distribution, handling and storage assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/conveyor-belt-weighers/
+- Belt weighers (Salt manufacturing and refining assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/belt-weighers/
+- Net weighers: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/net-weighers/
+- Check weighers: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/check-weighers/
+- Coil and slab weighers: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/coil-and-slab-weighers/
+- Belt weighers (Materials handling assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/belt-weighers/
+- Coal handling assets (including conveyors, slot bunker, transfer towers, and weighers): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/coal-handling-assets/
+- Multihead and singlehead weighers (Packaging machines): https://duguid.com.au/tools/depreciation-rates/asset/packaging-machines/multihead-and-singlehead-weighers/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/non-ferrous-meta
 
 ‘Testing assets: Spectrometers’, for an asset used in Non-ferrous metal casting, has an effective life of 10 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 January 2004.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -50,6 +50,10 @@ Spectrometers (Laboratory assets) | Sugar manufacturing | 10 years | 10.00% | 20
 Spectrometers (Support assets) | Sugar manufacturing | 10 years | 10.00% | 20.00%
 Spectrometers (Paint and coatings manufacturing) | Paint and coatings manufacturing | 10 years | 10.00% | 20.00%
 
+## Compare across industries
+
+Spectrometers: effective life by industry compares the 4 rows named ‘Spectrometers’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 10 years to work out each year’s decline in value.
@@ -72,6 +76,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Spectrometers (Laboratory assets): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-spectrometers/
 - Spectrometers (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-spectrometers/
 - Spectrometers (Paint and coatings manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/paint-and-coatings-manufacturing/spectrometers/
+- Spectrometers: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/spectrometers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

@@ -1,0 +1,81 @@
+# Cartoners: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/cartoners/
+
+> Cartoners: effective life of 10 to 15 years in 2 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Cartoners: effective life by industry
+
+Rows named ‘Cartoners’ have an effective life of 10 to 15 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 2 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset. The related rows below include 1 from Table B.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named ‘Cartoners’
+
+The lives differ from row to row.
+
+Rows named ‘Cartoners’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Cartoners (including inner and outer cartoning machines) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Cartoners (Packaging assets) | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Cartoners’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Carton erecting, packing and closing machines (including cartoners) (Dried fruit (other than sun-dried) manufacturing assets / Packaging assets / Fruit and vegetable processing) | Fruit and vegetable processing | 15 years | 6.67% | 13.33%
+Carton erecting, packing and closing machines (including cartoners) (Jam, pickles and sauces manufacturing assets / Packaging assets / Fruit and vegetable processing) | Fruit and vegetable processing | 12 years | 8.33% | 16.67%
+Carton erecting, packing and closing machines (including cartoners) (Preserved fruit and vegetable manufacturing assets / Packaging assets / Fruit and vegetable processing) | Fruit and vegetable processing | 15 years | 6.67% | 13.33%
+Carton erecting, packing and closing machines (including cartoners) (Grain mill product manufacturing) | Grain mill product manufacturing | 15 years | 6.67% | 13.33%
+Packaging assets (including cartoners, casepackers, case palletisers, checkweighers, fillers, label applicators, robotic pick and place packaging machines, shrink wrappers and stretch wrappers etc) | Cereal and pasta product manufacturing | 12 years | 8.33% | 16.67%
+Carton erecting, packing and closing machines (including cartoners) (Sugar manufacturing) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Case erecting, packing and closing machines (including cartoners) (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Case erecting, packing and closing machines (including cartoners) (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Tea packaging assets generally (including cartoners, casepackers, case palletisers, checkweighers, fillers, label applicators, shrink wrappers and stretch wrappers etc) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Carton erecting, packing and closing machines (including cartoners) (Packaging machines) | Table B, Packaging machines | 10 years | 10.00% | 20.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/cartoners/#source
+- Cartoners (including inner and outer cartoning machines): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/cartoners/
+- Cartoners (Packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/cartoners/
+- Carton erecting, packing and closing machines (including cartoners) (Dried fruit (other than sun-dried) manufacturing assets / Packaging assets / Fruit and vegetable processing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/carton-erecting-packing-and-closing-machines-89fd72/
+- Carton erecting, packing and closing machines (including cartoners) (Jam, pickles and sauces manufacturing assets / Packaging assets / Fruit and vegetable processing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/jam-pickles-and-sauces-carton-erecting-packing-and-closing-machines/
+- Carton erecting, packing and closing machines (including cartoners) (Preserved fruit and vegetable manufacturing assets / Packaging assets / Fruit and vegetable processing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/carton-erecting-packing-and-closing-machines-d001c0/
+- Carton erecting, packing and closing machines (including cartoners) (Grain mill product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/carton-erecting-packing-and-closing-machines/
+- Packaging assets (including cartoners, casepackers, case palletisers, checkweighers, fillers, label applicators, robotic pick and place packaging machines, shrink wrappers and stretch wrappers etc): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/packaging-assets/
+- Carton erecting, packing and closing machines (including cartoners) (Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/carton-erecting-packing-and-closing-machines/
+- Case erecting, packing and closing machines (including cartoners) (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-case-erecting-packing-and-closing-machines/
+- Case erecting, packing and closing machines (including cartoners) (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-case-erecting-packing-and-closing-machines/
+- Tea packaging assets generally (including cartoners, casepackers, case palletisers, checkweighers, fillers, label applicators, shrink wrappers and stretch wrappers etc): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/tea-packaging-assets-generally/
+- Carton erecting, packing and closing machines (including cartoners) (Packaging machines): https://duguid.com.au/tools/depreciation-rates/asset/packaging-machines/carton-erecting-packing-and-closing-machines/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

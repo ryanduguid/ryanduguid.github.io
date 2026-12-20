@@ -1,0 +1,106 @@
+# Monitors: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/monitors/
+
+> Monitors: effective life of 2 to 10 years in 8 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Monitors: effective life by industry
+
+Rows named or headed ‘Monitors’ have an effective life of 2 to 10 years in the Commissioner’s 2025 effective life determination, which lists 8 of them across 3 industries and Table B.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). The rows below show which of them are in Table B.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named or headed ‘Monitors’
+
+The lives range from 2 to 10 years: 3 of the 8 rows have an effective life of 5 years.
+
+Rows named or headed ‘Monitors’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Monitors (Post production video assets) | Motion picture and video activities | 5 years | 20.00% | 40.00%
+Monitors (Sound recording assets) | Motion picture and video activities | 2 years | 50.00% | 100.00%
+Audio monitors (Monitors) | Television broadcasting | 10 years | 10.00% | 20.00%
+Cathode ray tube (CRT) monitors | Television broadcasting | 8 years | 12.50% | 25.00%
+LCD and Plasma monitors | Television broadcasting | 5 years | 20.00% | 40.00%
+Virtual monitor wall systems (including rear projection monitor walls) | Television broadcasting | 5 years | 20.00% | 40.00%
+Monitors (Residential property operators) | Residential property operators | 4 years | 25.00% | 50.00%
+Monitors (Table B) | Table B, Security and monitoring assets | 4 years | 25.00% | 50.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Monitors’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Instruments (including temperature probes, control panels, gas analysers, location sensors, carbon monoxide monitors, pressure controls, temperature controls, pyrometers, strip position sensors, gamma ray detectors, hot metal detectors, x-ray gauges, width gauges, thickness gauges) | Iron smelting and steel manufacturing | 7 years | 14.29% | 28.57%
+Flight information display signs (including monitors and LED screens) | Airport operations and other air transport support services | 7 years | 14.29% | 28.57%
+Video monitors | Motion picture and video activities | 5 years | 20.00% | 40.00%
+Audio monitors (Radio broadcasting) | Radio broadcasting | 10 years | 10.00% | 20.00%
+Signal receiving and monitoring assets (including audio processors, decoders, modulation monitors, spectrum analysers etc) | Radio broadcasting | 10 years | 10.00% | 20.00%
+Signal measurement, monitoring and testing assets (including modulation monitors, RF analysers, test signal generators, vectorscopes and waveform monitors) | Television broadcasting | 12 years | 8.33% | 16.67%
+Animal patient monitoring assets (including blood pressure monitors, carbon dioxide (CO2) end-tidal monitors, ECGs and pulse oximeters) | Veterinary services | 7 years | 14.29% | 28.57%
+Video monitors and video recorders (Endoscopic camera systems) | Hospitals | 7 years | 14.29% | 28.57%
+Cardiac monitors | Hospitals | 7 years | 14.29% | 28.57%
+Foetal monitors | Hospitals | 7 years | 14.29% | 28.57%
+Vital signs monitors | Hospitals | 7 years | 14.29% | 28.57%
+Foetal heart monitors, external | General practice medical services | 7 years | 14.29% | 28.57%
+Portable observation machines (including vital signs monitors) | General practice medical services | 7 years | 14.29% | 28.57%
+Video monitors and video recorders (Non-computerised) | Podiatry services | 7 years | 14.29% | 28.57%
+Photo calibration monitors | Photographic film processing | 8 years | 12.50% | 25.00%
+Computer monitors | Table B, Computers and computer equipment | 4 years | 25.00% | 50.00%
+Generally (including barcode scanners, cash drawers, dedicated computers, electronic funds transfer point of sale (EFTPOS) machines, keyboards, monitors, printers and terminals) | Table B, Point of sale assets | 6 years | 16.67% | 33.33%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/monitors/#source
+- Monitors (Post production video assets): https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-and-video-activities/post-production-video-assets-monitors/
+- Monitors (Sound recording assets): https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-and-video-activities/sound-recording-assets-monitors/
+- Audio monitors (Monitors): https://duguid.com.au/tools/depreciation-rates/industry/television-broadcasting/audio-monitors/
+- Cathode ray tube (CRT) monitors: https://duguid.com.au/tools/depreciation-rates/industry/television-broadcasting/cathode-ray-tube-monitors/
+- LCD and Plasma monitors: https://duguid.com.au/tools/depreciation-rates/industry/television-broadcasting/lcd-and-plasma-monitors/
+- Virtual monitor wall systems (including rear projection monitor walls): https://duguid.com.au/tools/depreciation-rates/industry/television-broadcasting/virtual-monitor-wall-systems/
+- Monitors (Residential property operators): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/monitors/
+- Monitors (Table B): https://duguid.com.au/tools/depreciation-rates/asset/security-and-monitoring-assets/monitors/
+- Instruments (including temperature probes, control panels, gas analysers, location sensors, carbon monoxide monitors, pressure controls, temperature controls, pyrometers, strip position sensors, gamma ray detectors, hot metal detectors, x-ray gauges, width gauges, thickness gauges): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/instruments/
+- Flight information display signs (including monitors and LED screens): https://duguid.com.au/tools/depreciation-rates/industry/airport-operations-and-other-air/flight-information-display-signs/
+- Video monitors: https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-and-video-activities/video-monitors/
+- Audio monitors (Radio broadcasting): https://duguid.com.au/tools/depreciation-rates/industry/radio-broadcasting/audio-monitors/
+- Signal receiving and monitoring assets (including audio processors, decoders, modulation monitors, spectrum analysers etc): https://duguid.com.au/tools/depreciation-rates/industry/radio-broadcasting/signal-receiving-and-monitoring-assets/
+- Signal measurement, monitoring and testing assets (including modulation monitors, RF analysers, test signal generators, vectorscopes and waveform monitors): https://duguid.com.au/tools/depreciation-rates/industry/television-broadcasting/signal-measurement-monitoring-and-testing-assets/
+- Animal patient monitoring assets (including blood pressure monitors, carbon dioxide (CO2) end-tidal monitors, ECGs and pulse oximeters): https://duguid.com.au/tools/depreciation-rates/industry/veterinary-services/animal-patient-monitoring-assets/
+- Video monitors and video recorders (Endoscopic camera systems): https://duguid.com.au/tools/depreciation-rates/industry/hospitals/video-monitors-and-video-recorders/
+- Cardiac monitors: https://duguid.com.au/tools/depreciation-rates/industry/hospitals/cardiac-monitors/
+- Foetal monitors: https://duguid.com.au/tools/depreciation-rates/industry/hospitals/foetal-monitors/
+- Vital signs monitors: https://duguid.com.au/tools/depreciation-rates/industry/hospitals/vital-signs-monitors/
+- Foetal heart monitors, external: https://duguid.com.au/tools/depreciation-rates/industry/general-practice-medical-services/foetal-heart-monitors-external/
+- Portable observation machines (including vital signs monitors): https://duguid.com.au/tools/depreciation-rates/industry/general-practice-medical-services/portable-observation-machines/
+- Video monitors and video recorders (Non-computerised): https://duguid.com.au/tools/depreciation-rates/industry/podiatry-services/video-monitors-and-video-recorders/
+- Photo calibration monitors: https://duguid.com.au/tools/depreciation-rates/industry/photographic-film-processing/photo-calibration-monitors/
+- Computer monitors: https://duguid.com.au/tools/depreciation-rates/asset/computers-and-computer-equipment/computer-monitors/
+- Generally (including barcode scanners, cash drawers, dedicated computers, electronic funds transfer point of sale (EFTPOS) machines, keyboards, monitors, printers and terminals): https://duguid.com.au/tools/depreciation-rates/asset/point-of-sale-assets/generally/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

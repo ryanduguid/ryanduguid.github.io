@@ -18,7 +18,7 @@
       "82d37a3fdd2ab6bf2be6f219bf293144e039c995a32373b630bf56e92fd32b8a"
     ],
     "changelog/index.html": [
-      "a0eeaf3a1a87607f3c16ce2c795e45e7350d0be6eca5e3f52714207f6cb86a2c"
+      "33bdb8e80f8938095c4e18d44d31b7527f57b118753f048627e4b3a6b053e6bd"
     ],
     "contact/index.html": [
       "42f19d9deb91c027b0c9c2a50b4501e42ac317d3a6069c7f98d4281aa31b0112"
@@ -480,7 +480,7 @@
       "7f0c019d09119b340082bbbb3ab3fb0b2729b7d3255c1aa5dd6e969c29c0112d"
     ],
     "tools/depreciation-rates/index.html": [
-      "2fe4a7b2f23123d68f2a040c9aa913989c5c866ceff24629dda8885fc3c2331f"
+      "8c4a8a678ac4863fa32e360222d46c8669c4f6172273a0d3d6af7e06ff828949"
     ],
     "tools/index.html": [
       "222f6f692620370440aeb74968f2453e5a2eb70e054abde375a196eac5de1755"
@@ -626,7 +626,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "1b3b97c9c7fd88df7eb59a794376c2188be1f4d1d9a82a0707a94a6449133e6e"
+    "sitemap.xml": "c2c915d4b871bde09a7821b075cf5d9df05971354e556101dd145a39e36d25f3"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
@@ -696,7 +696,7 @@
     "rates/super-guarantee/index.html": "0cbdba5eb572c4af581f5505530c22b9f3b2d423b40eed889487ca5486ea2df4"
   },
   "protected_text": {
-    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7878,
+    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 8306,
     "Nothing here is accounting, tax, legal or financial advice. The tools are review aids for a qualified professional, not compliance determinations.": 1,
     "This site does not offer tax or BAS agent services or take requests for tax advice or lodgement.": 1
   }

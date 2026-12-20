@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-an
 
 ‘Feeders: Sinter’, for an asset used in Iron smelting and steel manufacturing, has an effective life of 17 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2009.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -38,6 +38,10 @@ Coke (Feeders) | 15 years | 6.67% | 13.33%
 Ore (Feeders) | 23 years | 4.35% | 8.70%
 Sinter (this page) | 17 years | 5.88% | 11.76%
 
+## Compare across industries
+
+Feeders: effective life by industry compares the 13 rows named or headed ‘Feeders’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 17 years to work out each year’s decline in value.
@@ -56,6 +60,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
 - Coke (Feeders): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/feeders-coke/
 - Ore (Feeders): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/feeders-ore/
+- Feeders: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/feeders/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

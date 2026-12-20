@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-m
 
 ‘Customer installations assets: Freezers …’, for an asset used in Industrial gas manufacturing, has an effective life of 15 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2011.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -56,6 +56,10 @@ Freezers (Household assets) | Rental and hiring services (except real estate) | 
 Freezers (Kitchen assets) | Residential property operators | 12 years | 8.33% | 16.67%
 Freezers (Scientific, medical and pharmaceutical research assets) | Scientific research services | 10 years | 10.00% | 20.00%
 
+## Compare across industries
+
+Freezers: effective life by industry compares the 11 rows named or headed ‘Freezers’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 15 years to work out each year’s decline in value.
@@ -82,6 +86,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Freezers (Household assets): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/freezers/
 - Freezers (Kitchen assets): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/freezers/
 - Freezers (Scientific, medical and pharmaceutical research assets): https://duguid.com.au/tools/depreciation-rates/industry/scientific-research-services/freezers/
+- Freezers: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/freezers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

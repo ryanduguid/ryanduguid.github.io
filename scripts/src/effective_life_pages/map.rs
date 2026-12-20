@@ -9,7 +9,7 @@ use serde_json::{Value, json};
 use std::collections::{HashMap, HashSet};
 
 pub const MAP_REL: &str = "tools/depreciation-rates/effective-life-pages.json";
-const DESCRIPTION: &str = "The address, dates and content hash of every page under /tools/depreciation-rates/industry/ and /tools/depreciation-rates/asset/. key names the page: the table alone for an index page, the table and group heading for a group page, and for a row also its headings and wording as the determination prints them. site-tools build_effective_life_pages writes this file: an address, once here, does not change, published does not move, and modified moves only when the page's content, whose SHA-256 without its dates is sha256, changes.";
+const DESCRIPTION: &str = "The address, dates and content hash of every page under /tools/depreciation-rates/industry/, /tools/depreciation-rates/asset/ and /tools/depreciation-rates/compare/. key names the page: the table alone for an index page, the table and group heading for a group page, and for a row also its headings and wording as the determination prints them; N alone for the index of asset names, and N with the name's words, plurals folded, for a name page. site-tools build_effective_life_pages writes this file: an address, once here, does not change, published does not move, and modified moves only when the page's content, whose SHA-256 without its dates is sha256, changes.";
 
 /// One page as the map records it.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -58,7 +58,7 @@ fn record(item: &Value) -> Result<Record> {
     // family's folders.
     if !family_url(&record.url) {
         return Err(format!(
-            "{MAP_REL}: {} is not an address under /tools/depreciation-rates/industry/ or /tools/depreciation-rates/asset/",
+            "{MAP_REL}: {} is not an address under /tools/depreciation-rates/industry/, /tools/depreciation-rates/asset/ or /tools/depreciation-rates/compare/",
             record.url
         ));
     }
@@ -87,6 +87,7 @@ fn family_url(url: &str) -> bool {
     let Some(rest) = [
         "/tools/depreciation-rates/industry/",
         "/tools/depreciation-rates/asset/",
+        "/tools/depreciation-rates/compare/",
     ]
     .iter()
     .find_map(|base| url.strip_prefix(base)) else {

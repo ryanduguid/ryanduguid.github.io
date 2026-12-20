@@ -1,0 +1,94 @@
+# Cameras: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/cameras/
+
+> Cameras: effective life of 4 to 10 years in 8 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Cameras: effective life by industry
+
+Rows named or headed ‘Cameras’ have an effective life of 4 to 10 years in the Commissioner’s 2025 effective life determination, which lists 8 of them across 4 industries and Table B.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). The rows below show which of them are in Table B.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named or headed ‘Cameras’
+
+The lives range from 4 to 10 years: 3 of the 8 rows have an effective life of 4 years.
+
+Rows named or headed ‘Cameras’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+16 mm and 35 mm film cameras | Motion picture and video activities | 10 years | 10.00% | 20.00%
+Digital cameras (Cameras) | Motion picture and video activities | 5 years | 20.00% | 40.00%
+Portable cameras (including camcorders, electronic field production (EFP) and electronic news gathering (ENG) cameras) | Television broadcasting | 8 years | 12.50% | 25.00%
+Studio cameras | Television broadcasting | 10 years | 10.00% | 20.00%
+Cameras (Residential property operators) | Residential property operators | 4 years | 25.00% | 50.00%
+Analogue (Cameras (including anterior segment cameras, retinal cameras, fundus cameras)) | Optometry and optical dispensing | 8 years | 12.50% | 25.00%
+Digital (Cameras (including anterior segment cameras, retinal cameras, fundus cameras)) | Optometry and optical dispensing | 4 years | 25.00% | 50.00%
+Cameras (Table B) | Table B, Security and monitoring assets | 4 years | 25.00% | 50.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Cameras’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Optical character recognition cameras | Other transport support services n.e.c. | 4 years | 25.00% | 50.00%
+Digital cameras (Scientific, medical and pharmaceutical research assets) | Scientific research services | 3 years | 33.33% | 66.67%
+Airborne imaging (cameras) | Surveying and mapping services | 7 years | 14.29% | 28.57%
+Ground imaging (pole cameras) | Surveying and mapping services | 5 years | 20.00% | 40.00%
+Compact cameras (including point and shoot cameras) | Professional photographic services | 3 years | 33.33% | 66.67%
+Compact system cameras (including bridge cameras, micro four-thirds cameras, mirrorless cameras) | Professional photographic services | 3 years | 33.33% | 66.67%
+SLR cameras (including full-frame SLR cameras) | Professional photographic services | 3 years | 33.33% | 66.67%
+Printers, video cameras, video camera adaptors, couplers and heads, video image capture systems and video processors | Hospitals | 5 years | 20.00% | 40.00%
+Still cameras | Hospitals | 7 years | 14.29% | 28.57%
+Video cameras | Podiatry services | 5 years | 20.00% | 40.00%
+Licence plate recognition cameras and systems | Table B, Car park assets | 5 years | 20.00% | 40.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/cameras/#source
+- 16 mm and 35 mm film cameras: https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-and-video-activities/16-mm-and-35-mm-film-cameras/
+- Digital cameras (Cameras): https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-and-video-activities/digital-cameras/
+- Portable cameras (including camcorders, electronic field production (EFP) and electronic news gathering (ENG) cameras): https://duguid.com.au/tools/depreciation-rates/industry/television-broadcasting/portable-cameras/
+- Studio cameras: https://duguid.com.au/tools/depreciation-rates/industry/television-broadcasting/studio-cameras/
+- Cameras (Residential property operators): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/cameras/
+- Analogue (Cameras (including anterior segment cameras, retinal cameras, fundus cameras)): https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-optical-dispensing/analogue/
+- Digital (Cameras (including anterior segment cameras, retinal cameras, fundus cameras)): https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-optical-dispensing/digital/
+- Cameras (Table B): https://duguid.com.au/tools/depreciation-rates/asset/security-and-monitoring-assets/cameras/
+- Optical character recognition cameras: https://duguid.com.au/tools/depreciation-rates/industry/other-transport-support-services-n-e-c/optical-character-recognition-cameras/
+- Digital cameras (Scientific, medical and pharmaceutical research assets): https://duguid.com.au/tools/depreciation-rates/industry/scientific-research-services/digital-cameras/
+- Airborne imaging (cameras): https://duguid.com.au/tools/depreciation-rates/industry/surveying-and-mapping-services/airborne-imaging/
+- Ground imaging (pole cameras): https://duguid.com.au/tools/depreciation-rates/industry/surveying-and-mapping-services/ground-imaging/
+- Compact cameras (including point and shoot cameras): https://duguid.com.au/tools/depreciation-rates/industry/professional-photographic-services/compact-cameras/
+- Compact system cameras (including bridge cameras, micro four-thirds cameras, mirrorless cameras): https://duguid.com.au/tools/depreciation-rates/industry/professional-photographic-services/compact-system-cameras/
+- SLR cameras (including full-frame SLR cameras): https://duguid.com.au/tools/depreciation-rates/industry/professional-photographic-services/slr-cameras/
+- Printers, video cameras, video camera adaptors, couplers and heads, video image capture systems and video processors: https://duguid.com.au/tools/depreciation-rates/industry/hospitals/printers-video-cameras-video-camera-adaptors-couplers-and/
+- Still cameras: https://duguid.com.au/tools/depreciation-rates/industry/hospitals/still-cameras/
+- Video cameras: https://duguid.com.au/tools/depreciation-rates/industry/podiatry-services/video-cameras/
+- Licence plate recognition cameras and systems: https://duguid.com.au/tools/depreciation-rates/asset/car-park-assets/licence-plate-recognition-cameras-and-systems/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

@@ -1,0 +1,90 @@
+# Covers: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/covers/
+
+> Covers: effective life of 8 years in 2 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Covers: effective life by industry
+
+Rows named ‘Covers’ have an effective life of 8 years in the Commissioner’s 2025 effective life determination, which lists 2 of them in 1 industry and Table B.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). The rows below show which of them are in Table B.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named ‘Covers’
+
+Every row of this name has an effective life of 8 years.
+
+Rows named ‘Covers’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Covers (including blankets) (Residential property operators) | Residential property operators | 8 years | 12.50% | 25.00%
+Covers (including blankets) (Table B) | Table B, Swimming pool assets | 8 years | 12.50% | 25.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Covers’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Dam liners and covers | AGRICULTURE, FORESTRY AND FISHING | 20 years | 5.00% | 10.00%
+Vine covers | Fruit and tree nut growing | 3 years | 33.33% | 66.67%
+Pond covers (Waste water assets) | Meat processing | 10 years | 10.00% | 20.00%
+Dam bladders and covers | Sugar manufacturing | 12 years | 8.33% | 16.67%
+Covers for molasses ponds | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Lagoon and pond covers | Other food product manufacturing n.e.c. | 12 years | 8.33% | 16.67%
+Dam covers (Molasses assets) | Basic organic chemical manufacturing | 12 years | 8.33% | 16.67%
+Dam covers (Dunder and stillage assets (molasses feedstock)) | Basic organic chemical manufacturing | 12 years | 8.33% | 16.67%
+Pond covers (Waste water treatment assets) | Basic organic chemical manufacturing | 12 years | 8.33% | 16.67%
+Cast house floor iron and slag runner systems, covers, and tilting spouts | Iron smelting and steel manufacturing | 5 years | 20.00% | 40.00%
+Inner covers | Iron smelting and steel manufacturing | 4 years | 25.00% | 50.00%
+Dam covers (Dams) | Sewerage and drainage services | 20 years | 5.00% | 10.00%
+Night blinds/covers | Supermarket and grocery stores | 10 years | 10.00% | 20.00%
+Cinema seating (including frames, seat bodies and covers) | Motion picture exhibition | 7 years | 14.29% | 28.57%
+Sandpits, freestanding (including portable sandpits and sandpit covers) | Child care services | 7 years | 14.29% | 28.57%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/covers/#source
+- Covers (including blankets) (Residential property operators): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/covers/
+- Covers (including blankets) (Table B): https://duguid.com.au/tools/depreciation-rates/asset/swimming-pool-assets/covers/
+- Dam liners and covers: https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/dam-liners-and-covers/
+- Vine covers: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-tree-nut-growing/vine-covers/
+- Pond covers (Waste water assets): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/pond-covers/
+- Dam bladders and covers: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/dam-bladders-and-covers/
+- Covers for molasses ponds: https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/covers-for-molasses-ponds/
+- Lagoon and pond covers: https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/lagoon-and-pond-covers/
+- Dam covers (Molasses assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/molasses-assets-dam-covers/
+- Dam covers (Dunder and stillage assets (molasses feedstock)): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/dunder-and-stillage-assets-dam-covers/
+- Pond covers (Waste water treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/pond-covers/
+- Cast house floor iron and slag runner systems, covers, and tilting spouts: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/cast-house-floor-iron-and-slag-runner-systems-covers-and/
+- Inner covers: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/inner-covers/
+- Dam covers (Dams): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/dam-covers/
+- Night blinds/covers: https://duguid.com.au/tools/depreciation-rates/industry/supermarket-and-grocery-stores/night-blinds-covers/
+- Cinema seating (including frames, seat bodies and covers): https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-exhibition/cinema-seating/
+- Sandpits, freestanding (including portable sandpits and sandpit covers): https://duguid.com.au/tools/depreciation-rates/industry/child-care-services/sandpits-freestanding/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

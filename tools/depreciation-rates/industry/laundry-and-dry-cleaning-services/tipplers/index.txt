@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-
 
 ‘Laundry handling assets: Tipplers’, for an asset used in Laundry and dry cleaning services, has an effective life of 10 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2011.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -48,6 +48,10 @@ Similarly named rows. Effective lives and rates from the source determination.
 Row | Industry or table | Life | Prime cost | Diminishing value
 Tipplers (Receival station assets) | Sugar manufacturing | 25 years | 4.00% | 8.00%
 
+## Compare across industries
+
+Tipplers: effective life by industry compares the 2 rows named ‘Tipplers’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 10 years to work out each year’s decline in value.
@@ -68,6 +72,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Hoppers (Laundry handling assets): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/hoppers/
 - Monorail and bag loading systems: https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/monorail-and-bag-loading-systems/
 - Tipplers (Receival station assets): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/tipplers/
+- Tipplers: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/tipplers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

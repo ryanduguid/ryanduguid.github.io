@@ -1,0 +1,84 @@
+# Stacks: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/stacks/
+
+> Stacks: effective life of 20 to 30 years in 9 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Stacks: effective life by industry
+
+Rows named or headed ‘Stacks’ have an effective life of 20 to 30 years in the Commissioner’s 2025 effective life determination, which lists 9 of them across 5 industries and Table B.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). The rows below show which of them are in Table B.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named or headed ‘Stacks’
+
+The lives range from 20 to 30 years: 4 of the 9 rows have an effective life of 20 years.
+
+Rows named or headed ‘Stacks’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Stacks (chimney) | MINING | 30 years | 3.33% | 6.67%
+Stacks (steel flues) | Oil and fat manufacturing | 20 years | 5.00% | 10.00%
+Stacks (exhaust, vent and flare) | Basic inorganic chemical manufacturing | 20 years | 5.00% | 10.00%
+Stacks (excluding stacks incorporated in kiln bypass systems) | Cement manufacturing | 25 years | 4.00% | 8.00%
+Stacks (including flare off stacks (incorporating burners and derricks)) | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Concrete stacks (including concrete reinforced stacks) | Table B, Stacks (chimney stacks, exhaust stacks, flues etc) | 30 years | 3.33% | 6.67%
+Flare stacks (Stacks (chimney stacks, exhaust stacks, flues etc)) | Table B, Stacks (chimney stacks, exhaust stacks, flues etc) | 25 years | 4.00% | 8.00%
+Reinforced plastic stacks | Table B, Stacks (chimney stacks, exhaust stacks, flues etc) | 25 years | 4.00% | 8.00%
+Steel stacks (steel flues) | Table B, Stacks (chimney stacks, exhaust stacks, flues etc) | 20 years | 5.00% | 10.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Stacks’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Scrubbers and stacks | Mineral sand mining | 20 years | 5.00% | 10.00%
+Flare stacks (Assets used in other processes) | Petroleum refining | 25 years | 4.00% | 8.00%
+Ammonia incinerators, ammonia stills, tanks, decanters, pumps, condensers (including support structures, stacks) | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Flare stacks – continuous use | Waste treatment and disposal services | 15 years | 6.67% | 13.33%
+Flare stacks – standby stacks | Waste treatment and disposal services | 7 1/2 years | 13.33% | 26.67%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/stacks/#source
+- Stacks (chimney): https://duguid.com.au/tools/depreciation-rates/industry/mining/stacks/
+- Stacks (steel flues): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/stacks/
+- Stacks (exhaust, vent and flare): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/stacks/
+- Stacks (excluding stacks incorporated in kiln bypass systems): https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/stacks/
+- Stacks (including flare off stacks (incorporating burners and derricks)): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/stacks/
+- Concrete stacks (including concrete reinforced stacks): https://duguid.com.au/tools/depreciation-rates/asset/stacks/concrete-stacks/
+- Flare stacks (Stacks (chimney stacks, exhaust stacks, flues etc)): https://duguid.com.au/tools/depreciation-rates/asset/stacks/flare-stacks/
+- Reinforced plastic stacks: https://duguid.com.au/tools/depreciation-rates/asset/stacks/reinforced-plastic-stacks/
+- Steel stacks (steel flues): https://duguid.com.au/tools/depreciation-rates/asset/stacks/steel-stacks/
+- Scrubbers and stacks: https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/scrubbers-and-stacks/
+- Flare stacks (Assets used in other processes): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-refining/flare-stacks/
+- Ammonia incinerators, ammonia stills, tanks, decanters, pumps, condensers (including support structures, stacks): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/ammonia-incinerators-ammonia-stills-tanks-decanters-pumps/
+- Flare stacks – continuous use: https://duguid.com.au/tools/depreciation-rates/industry/waste-treatment-and-disposal-services/flare-stacks-continuous-use/
+- Flare stacks – standby stacks: https://duguid.com.au/tools/depreciation-rates/industry/waste-treatment-and-disposal-services/flare-stacks-standby-stacks/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

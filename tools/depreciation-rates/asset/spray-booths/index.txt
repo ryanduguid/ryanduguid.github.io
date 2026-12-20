@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/asset/spray-booths/
 
 ‘Spray booths’ in Table B, which applies where no Table A row applies to the asset in its industry, has an effective life of 15 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2014.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -39,6 +39,10 @@ Spray booths (Paint and coatings manufacturing assets) | Paint and coatings manu
 Spray booths (Spray booth assets) | Wooden furniture and upholstered seat manufacturing | 15 years | 6.67% | 13.33%
 Spray booths (Painting assets) | Other machinery and equipment repair and maintenance | 15 years | 6.67% | 13.33%
 
+## Compare across industries
+
+Spray booths: effective life by industry compares the 4 rows named ‘Spray booths’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 15 years to work out each year’s decline in value.
@@ -58,6 +62,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Spray booths (Paint and coatings manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/paint-and-coatings-manufacturing/spray-booths/
 - Spray booths (Spray booth assets): https://duguid.com.au/tools/depreciation-rates/industry/wooden-furniture-and-upholstered-seat/spray-booths/
 - Spray booths (Painting assets): https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/spray-booths/
+- Spray booths: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/spray-booths/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

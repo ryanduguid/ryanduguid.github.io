@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-
 
 ‘Electricity supply assets: Steam turbine generators’, for an asset used in Basic inorganic chemical manufacturing, has an effective life of 25 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2013.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -40,6 +40,10 @@ Steam turbine generators (Co-generation) | Electricity supply | 30 years | 3.33%
 Steam turbine generators (Combined cycle) | Electricity supply | 30 years | 3.33% | 6.67%
 Steam turbine generators (Thermal) | Electricity supply | 30 years | 3.33% | 6.67%
 
+## Compare across industries
+
+Steam turbine generators: effective life by industry compares the 4 rows named ‘Steam turbine generators’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 25 years to work out each year’s decline in value.
@@ -59,6 +63,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Steam turbine generators (Co-generation): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/co-generation-steam-turbine-generators/
 - Steam turbine generators (Combined cycle): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/combined-cycle-steam-turbine-generators/
 - Steam turbine generators (Thermal): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/thermal-steam-turbine-generators/
+- Steam turbine generators: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/steam-turbine-generators/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

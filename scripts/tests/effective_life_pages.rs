@@ -8,7 +8,7 @@ use serde_json::{Value, json};
 use site_tools::effective_life::{DATA_REL, Life};
 use site_tools::effective_life_pages::load::{Entry, Table, load};
 use site_tools::effective_life_pages::map::MAP_REL;
-use site_tools::effective_life_pages::{Build, Kind, address, files, plan};
+use site_tools::effective_life_pages::{Build, FOLDERS, Kind, Page, Plan, address, files, plan};
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
@@ -79,7 +79,9 @@ fn every_life_has_one_page_and_every_address_is_unique() {
     // Table B rows: 44 with rows under them, 64 with a life of their own (asset pages)
     // and 4 that only point to another row (no page).
     assert_eq!((groups, table_b_leaves), (196 + 44, 64));
-    assert_eq!(plan.pages.len(), 2 + 196 + 44 + 7430);
+    // 427 asset names that rows in 2 or more groups carry, and the page listing them.
+    assert_eq!(plan.names.len(), 427);
+    assert_eq!(plan.pages.len(), 2 + 196 + 44 + 7430 + 1 + 427);
     let mut urls = HashSet::new();
     let mut keys = HashSet::new();
     for page in &plan.pages {
@@ -202,8 +204,9 @@ fn other_heads() -> [HashSet<String>; 3] {
     for path in site_tools::seo_core::html_files(&root()) {
         // Jekyll leaves out `scripts`, where the other suites keep a rendered copy of
         // the site, these pages included.
-        if path.starts_with(family.join("industry"))
-            || path.starts_with(family.join("asset"))
+        if FOLDERS
+            .iter()
+            .any(|folder| path.starts_with(family.join(folder)))
             || path.starts_with(root().join("scripts"))
         {
             continue;
@@ -308,7 +311,7 @@ fn every_page_has_its_own_short_title_description_and_heading() {
             "{rel}: the heading {heading} repeats"
         );
     }
-    assert_eq!(titles.len(), 2 + 240 + 7430);
+    assert_eq!(titles.len(), 2 + 240 + 7430 + 428);
 }
 
 /// The text between a lead's first pair of single quotation marks.
@@ -544,16 +547,32 @@ fn row(text: &str, depth: u64, years: Option<u32>) -> Value {
     }
 }
 
-/// A small data file: one Table A sub-industry and one Table B letter.
-fn fixture(a_rows: Vec<Value>, b_rows: Vec<Value>) -> String {
+/// A small data file: a Table A sub-industry for each list of rows, and one Table B letter.
+fn industries(sections: Vec<Vec<Value>>, b_rows: Vec<Value>) -> String {
+    let places = [
+        ("Grain growing", "0149"),
+        ("Sheep farming", "0141"),
+        ("Dairy cattle farming", "0160"),
+    ];
+    assert!(sections.len() <= places.len());
+    let sections: Vec<Value> = sections
+        .into_iter()
+        .zip(places)
+        .map(
+            |(rows, (heading, anzsic))| json!({"heading": heading, "anzsic": anzsic, "rows": rows}),
+        )
+        .collect();
     json!({
         "source": source(),
-        "table_a": [{"heading": "Agriculture, forestry and fishing", "anzsic": "01", "sections": [
-            {"heading": "Grain growing", "anzsic": "0149", "rows": a_rows}
-        ]}],
+        "table_a": [{"heading": "Agriculture, forestry and fishing", "anzsic": "01", "sections": sections}],
         "table_b": [{"heading": "A", "rows": b_rows}]
     })
     .to_string()
+}
+
+/// A small data file: one Table A sub-industry and one Table B letter.
+fn fixture(a_rows: Vec<Value>, b_rows: Vec<Value>) -> String {
+    industries(vec![a_rows], b_rows)
 }
 
 #[test]
@@ -1041,10 +1060,30 @@ fn masked_build() -> &'static Build {
     BUILT.get_or_init(|| files(&masked(), None, Some(DAY)).expect("the masked family builds"))
 }
 
+/// The pages the instrument's order fixes. Which names get a page depends on the words
+/// themselves, which masking changes, so the name pages are left out.
+fn fixed_pages(plan: &Plan) -> Vec<&Page> {
+    plan.pages
+        .iter()
+        .filter(|page| !matches!(page.kind, Kind::Names | Kind::Name(_)))
+        .collect()
+}
+
+/// A row page without its link to a name page, which masking can add or remove.
+fn without_name_link(html: &str) -> String {
+    let Some(start) = html.find("        <section id=\"by-name\">") else {
+        return html.to_owned();
+    };
+    let close = "</section>\n";
+    let end = start + html[start..].find(close).expect("the section closes") + close.len();
+    format!("{}{}", &html[..start], &html[end..])
+}
+
 /// How many of each element a page has, without attributes or text, and the length of
 /// its lead in words: what the generator's choices about a row decide. Counts, not
 /// order, as lists sorted by name reorder when the names are masked.
 fn shape(html: &str) -> Shape {
+    let html = &without_name_link(html);
     static TAGS: OnceLock<regex::Regex> = OnceLock::new();
     let tags = TAGS.get_or_init(|| regex::Regex::new(r"<(/?[a-z0-9]+)[^>]*>").unwrap());
     let mut counts: std::collections::BTreeMap<&str, usize> = std::collections::BTreeMap::new();
@@ -1058,16 +1097,19 @@ fn shape(html: &str) -> Shape {
 
 /// Masking keeps every branch the real rows take: each page, paired by its place in
 /// the plan, has the same elements and the same lead length. So the masked pages
-/// exercise the same wording the real pages carry.
+/// exercise the same wording the real pages carry. The masked build still has name
+/// pages, so the wording rules read their sentences too.
 #[test]
 fn masking_the_instrument_keeps_every_page_shape() {
     let real = plan(&load(&committed()).unwrap()).unwrap();
     let masked = plan(&load(&masked()).unwrap()).unwrap();
-    assert_eq!(real.pages.len(), masked.pages.len());
+    assert!(!masked.names.is_empty());
+    let (real, masked) = (fixed_pages(&real), fixed_pages(&masked));
+    assert_eq!(real.len(), masked.len());
     let html = |build: &'static Build, url: &str| {
         &build.files[&format!("{}index.html", url.trim_start_matches('/'))]
     };
-    let pairs: Vec<_> = real.pages.iter().zip(&masked.pages).collect();
+    let pairs: Vec<_> = real.iter().zip(&masked).collect();
     let workers = std::thread::available_parallelism().map_or(2, |n| n.get().min(8));
     let chunk_size = pairs.len().div_ceil(workers);
     let differ: Vec<(&String, Shape, Shape)> = std::thread::scope(|scope| {
@@ -1383,6 +1425,17 @@ fn titles_and_descriptions_keep_the_row_or_mark_the_cut() {
             "Other accommodation units",
             "Other accommodation units",
         ),
+        // A name too long for the fuller titles and descriptions takes the shorter ones.
+        (
+            "compare/carton-erecting-packing-and-closing-machines",
+            "closing machines: effective life",
+            "by industry, with both depreciation rates.",
+        ),
+        (
+            "compare/door-controls-and-motor-drive-systems-for-automatic-sliding-doors",
+            "Door controls and motor drive systems for automatic sliding doors",
+            "of the 2025 determination, by industry.",
+        ),
     ] {
         let path = root().join(format!("tools/depreciation-rates/{rel}/index.html"));
         let html = std::fs::read_to_string(path).unwrap();
@@ -1467,7 +1520,17 @@ fn every_title_and_h1_is_complete_and_group_descriptions_stay_bounded() {
                     wrong.push(format!("{}: {description}", page.url));
                 }
             }
-            Kind::Index(_) => {}
+            Kind::Name(index) => {
+                let label = &plan.names[index].label;
+                let lead = between(html, "<p class=\"lead-note\">", "</p>");
+                if !title.starts_with(label.as_str())
+                    || h1 != format!("{label}: effective life by industry")
+                    || words(lead) > site_tools::passages::LEAD_WORDS
+                {
+                    wrong.push(format!("{}: {title}: {lead}", page.url));
+                }
+            }
+            Kind::Index(_) | Kind::Names => {}
         }
     }
     assert!(
@@ -1501,4 +1564,221 @@ fn table_b_headings_do_not_stutter_and_pages_link_to_dataset() {
             "{rel}: WebPage JSON-LD must link to the LI 2025/20 Dataset"
         );
     }
+}
+
+/// Rows that 3 industries and Table B word alike. 'Generally' names no asset, 'Other
+/// assets' is on the list of names that mean nothing alone, 'Ploughs' has 2 rows and
+/// 'Seeders' sits in one industry, so none of those is a name with a page. 'Pipes &
+/// fittings' is in one industry and Table B, and its ampersand must reach a page escaped.
+/// The 'Forklifts' row under 'Battery chargers' is a charger, not a forklift.
+fn shared() -> String {
+    industries(
+        vec![
+            vec![
+                row("Forklifts", 0, Some(5)),
+                row("Fencing:", 0, None),
+                row("Generally", 1, Some(30)),
+                row("Hot water systems (excluding piping)", 0, Some(10)),
+                row("Carpet", 0, Some(8)),
+                row("Other assets", 0, Some(3)),
+                row("Ploughs", 0, Some(4)),
+                row("Planting assets:", 0, None),
+                row("Seeders", 1, Some(5)),
+                row("Sowing assets:", 0, None),
+                row("Seeders", 1, Some(6)),
+                row("Tilling assets:", 0, None),
+                row("Seeders", 1, Some(7)),
+                row("Trailers", 0, Some(10)),
+                row("Box trailers", 0, Some(10)),
+                row(
+                    "Trailers having a gross vehicle mass greater than 4.5 tonnes",
+                    0,
+                    Some(15),
+                ),
+                row("Trailer or truck mounted", 0, Some(8)),
+                row("Trailer hitches", 0, Some(7)),
+                row("Tractors (incorporating trailers)", 0, Some(12)),
+                row("Wheel lifters incorporating trailers", 0, Some(6)),
+                row("Harvesters (excluding augers, trailers)", 0, Some(9)),
+                row("Sprayers (other than trailers)", 0, Some(9)),
+                row("Balers (not trailers)", 0, Some(9)),
+                row("Spreaders (except trailers)", 0, Some(9)),
+                row("Bins (excluding lids) and trailers", 0, Some(9)),
+                row(
+                    "Wagons (including bins and trailers, excluding fixed trailers)",
+                    0,
+                    Some(9),
+                ),
+                row("Pipes & fittings", 0, Some(20)),
+            ],
+            vec![
+                row("Forklifts", 0, Some(11)),
+                row("Yards:", 0, None),
+                row("Generally", 1, Some(20)),
+                row("Hot water systems", 0, Some(10)),
+                row("Carpets (excluding carpet tiles)", 0, Some(7)),
+                row("Other assets", 0, Some(3)),
+                row("Ploughs", 0, Some(4)),
+                row("Trailers", 0, Some(12)),
+            ],
+            vec![
+                row("Forklifts:", 0, None),
+                row("Container handling", 1, Some(7)),
+                row("Sheds:", 0, None),
+                row("Generally", 1, Some(40)),
+                row("Hot water systems", 0, Some(10)),
+                row("Carpet", 0, Some(8)),
+                row("Other assets", 0, Some(3)),
+            ],
+        ],
+        vec![
+            row("Forklifts", 0, Some(11)),
+            row("Racks", 0, Some(10)),
+            row("Shelving:", 0, None),
+            row("Racks", 1, Some(10)),
+            row("Storage assets:", 0, None),
+            row("Racks", 1, Some(12)),
+            row("Pallet assets:", 0, None),
+            row("Racks", 1, Some(14)),
+            row("Cool room assets:", 0, None),
+            row("Racks", 1, Some(16)),
+            row("Battery chargers:", 0, None),
+            row("Forklifts", 1, Some(9)),
+            row("Pipes & fittings", 0, Some(25)),
+            row("Yard assets:", 0, None),
+            row("Boat trailers", 1, Some(10)),
+            row("Poly pipes & fittings", 1, Some(15)),
+        ],
+    )
+}
+
+#[test]
+fn a_name_page_needs_an_asset_name_in_2_groups_and_3_rows() {
+    let data = load(&shared()).unwrap();
+    let pages = plan(&data).unwrap().names;
+    let found: Vec<(&str, usize, usize)> = pages
+        .iter()
+        .map(|name| (name.label.as_str(), name.named.len(), name.related.len()))
+        .collect();
+    assert_eq!(
+        found,
+        [
+            ("Carpet", 3, 0),
+            ("Forklifts", 4, 0),
+            ("Hot water systems", 3, 0),
+            ("Pipes & fittings", 2, 1),
+            ("Racks", 5, 0),
+            ("Trailers", 2, 5),
+        ]
+    );
+    // A related row ends with the name, starts with it in the plural or lists it before
+    // a stop word, or after the brackets holding one close. What a row incorporates or
+    // excludes, in brackets or not, and 'Trailer or truck mounted' are not trailers.
+    let related: Vec<&str> = pages[5]
+        .related
+        .iter()
+        .map(|&(group, entry)| data.groups[group].entries[entry.unwrap()].text())
+        .collect();
+    assert_eq!(
+        related,
+        [
+            "Box trailers",
+            "Trailers having a gross vehicle mass greater than 4.5 tonnes",
+            "Bins (excluding lids) and trailers",
+            "Wagons (including bins and trailers, excluding fixed trailers)",
+            "Boat trailers",
+        ]
+    );
+    let real = load(&committed()).unwrap();
+    let real = plan(&real).unwrap().names;
+    assert!(real.iter().all(|name| name.label != "Generally"));
+}
+
+#[test]
+fn a_name_page_lists_each_row_and_life_and_its_rows_link_back() {
+    let build = files(&shared(), None, Some(DAY)).unwrap();
+    let page = |rel: &str| &build.files[&format!("tools/depreciation-rates/{rel}/index.html")];
+    let forklifts = page("compare/forklifts");
+    assert!(forklifts.contains("<p class=\"lead-note\">Rows named or headed ‘Forklifts’ most often have an effective life of 11 years: 2 of the 4 that the Commissioner’s 2025 effective life determination lists across 3 industries and Table B.</p>"));
+    assert!(forklifts.contains("The rows below show which of them are in Table B."));
+    assert!(!forklifts.contains("<section id=\"related\">"));
+    let rows = between(forklifts, "<section id=\"rows\">", "</section>");
+    assert!(
+        rows.contains(
+            "<p>The lives range from 5 to 11 years: 2 of the 4 rows have an effective life of 11 years.</p>"
+        )
+    );
+    for (address, life) in [
+        ("industry/grain-growing/forklifts", "5 years"),
+        ("industry/sheep-farming/forklifts", "11 years"),
+        (
+            "industry/dairy-cattle-farming/container-handling",
+            "7 years",
+        ),
+        ("asset/forklifts", "11 years"),
+    ] {
+        let link = format!("<a href=\"/tools/depreciation-rates/{address}/\"");
+        let row = between(rows, &link, "</tr>");
+        assert!(
+            row.contains(&format!("<td>{life}</td>")),
+            "{address}: {row}"
+        );
+        assert!(page(address).contains("<a href=\"/tools/depreciation-rates/compare/forklifts/\">Forklifts: effective life by industry</a> compares the 4 rows named or headed ‘Forklifts’"), "{address}");
+    }
+
+    let hot_water = page("compare/hot-water-systems");
+    assert!(hot_water.contains("which lists 3 of them across 3 industries.</p>"));
+    assert!(hot_water.contains("<p>Every row of this name has an effective life of 10 years.</p>"));
+    let no_table_b = "No Table B row has this name, so find the row that matches your asset in <a href=\"/tools/depreciation-rates/asset/\">Table B: effective lives by asset</a>.";
+    assert!(hot_water.contains(&format!("{no_table_b}</p>")));
+    // Fewer than half the racks share a life, so the lead gives the range.
+    assert!(page("compare/racks").contains("<p class=\"lead-note\">Rows named ‘Racks’ have an effective life of 10 to 16 years in the Commissioner’s 2025 effective life determination, which lists 5 of them in Table B.</p>"));
+    // A charger for forklifts is no forklift: the page leaves it out and it has no link.
+    assert!(!forklifts.contains("/asset/battery-chargers/"));
+    assert!(!page("asset/battery-chargers/forklifts").contains("<section id=\"by-name\">"));
+    assert!(page("compare/carpet").contains("<h1>Carpet: effective life by industry</h1>"));
+
+    let trailers = page("compare/trailers");
+    assert!(trailers.contains("<p>The lives differ from row to row.</p>"));
+    assert!(trailers.contains(&format!(
+        "{no_table_b} The related rows below include 1 from Table B.</p>"
+    )));
+    let related = between(trailers, "<section id=\"related\">", "</section>");
+    assert!(
+        related.contains("/industry/grain-growing/box-trailers/")
+            && related.contains("<td>15 years</td>")
+    );
+    assert!(!page("industry/grain-growing/box-trailers").contains("<section id=\"by-name\">"));
+
+    // Instrument text reaches a name page, its index row and a row's link back escaped.
+    let pipes = page("compare/pipes-fittings");
+    assert!(pipes.contains("<h1>Pipes &amp; fittings: effective life by industry</h1>"));
+    assert!(pipes.contains("<p class=\"lead-note\">Rows named ‘Pipes &amp; fittings’ have an effective life of 20 to 25 years in the Commissioner’s 2025 effective life determination, which lists 2 of them in 1 industry and Table B.</p>"));
+    assert!(pipes.contains("<h2>Rows named ‘Pipes &amp; fittings’</h2>"));
+    assert!(!pipes.contains("Pipes & fittings"));
+    assert!(page("industry/grain-growing/pipes-fittings").contains("<a href=\"/tools/depreciation-rates/compare/pipes-fittings/\">Pipes &amp; fittings: effective life by industry</a> compares the 2 rows named ‘Pipes &amp; fittings’"));
+
+    let index = page("compare");
+    assert!(index.contains("<a href=\"/tools/depreciation-rates/compare/pipes-fittings/\">Pipes &amp; fittings</a></th><td>2</td><td>20 to 25 years</td>"));
+    assert_eq!(index.matches("<section id=\"names-").count(), 6);
+    assert!(index.contains("<a href=\"/tools/depreciation-rates/compare/forklifts/\">Forklifts</a></th><td>4</td><td>5 to 11 years</td>"));
+    // The deploy writes an `index.md` copy wherever a page has its text mirror.
+    assert!(
+        build
+            .files
+            .contains_key("tools/depreciation-rates/compare/forklifts/index.txt")
+    );
+    assert!(
+        build.files["tools/depreciation-rates/sitemap.xml"].contains(
+            "<loc>https://duguid.com.au/tools/depreciation-rates/compare/forklifts/</loc>"
+        )
+    );
+    let llms = &build.files["tools/depreciation-rates/llms.txt"];
+    assert!(llms.contains(
+        "- [Effective lives by asset name](https://duguid.com.au/tools/depreciation-rates/compare/)"
+    ));
+    assert!(llms.contains("- [Forklifts: effective life by industry](https://duguid.com.au/tools/depreciation-rates/compare/forklifts/)"));
+    assert!(build.files["_includes/effective-life-groups.html"].contains("For the 6 asset names used in more than one industry or table, <a href=\"/tools/depreciation-rates/compare/\">compare effective lives by asset name</a>."));
+    // A second build is the same, whatever order the names were found in.
+    assert!(files(&shared(), None, Some(DAY)).unwrap().files == build.files);
 }

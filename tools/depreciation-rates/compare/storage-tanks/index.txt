@@ -1,0 +1,163 @@
+# Storage tanks: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/storage-tanks/
+
+> Storage tanks: effective life of 15 to 30 years in 12 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Storage tanks: effective life by industry
+
+Rows named or headed ‘Storage tanks’ most often have an effective life of 20 years: 6 of the 12 that the Commissioner’s 2025 effective life determination lists across 7 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named or headed ‘Storage tanks’
+
+The lives range from 15 to 30 years: 6 of the 12 rows have an effective life of 20 years.
+
+Rows named or headed ‘Storage tanks’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Generally (Fruit and vegetable processing) | Fruit and vegetable processing | 30 years | 3.33% | 6.67%
+Jacketed (Storage tanks) | Fruit and vegetable processing | 20 years | 5.00% | 10.00%
+Refrigerated (Storage tanks) | Fruit and vegetable processing | 20 years | 5.00% | 10.00%
+Storage tanks (including jacketed tanks) | Cereal and pasta product manufacturing | 20 years | 5.00% | 10.00%
+Storage tanks (including polyvinylchloride (PVC) and steel construction) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Generally (Oil refinery assets / Assets used in other processes / Storage tanks / Petroleum refining) | Petroleum refining | 25 years | 4.00% | 8.00%
+Used in amine treating, merox extraction, merox sweetening or potassium carbonate treating | Petroleum refining | 20 years | 5.00% | 10.00%
+Storage tanks (including silica thickener vessels) | Concrete product manufacturing | 25 years | 4.00% | 8.00%
+Fuel storage tanks (Storage tanks) | Motor vehicle manufacturing | 20 years | 5.00% | 10.00%
+Gas storage tanks (including argon, compressed natural gas (CNG) and nitrogen gas storage tanks) | Motor vehicle manufacturing | 30 years | 3.33% | 6.67%
+Lubricant storage tanks | Motor vehicle manufacturing | 20 years | 5.00% | 10.00%
+Storage tanks | Petroleum product wholesaling | 30 years | 3.33% | 6.67%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Storage tanks’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Fuel storage tanks (Materials handling assets) | MINING | 30 years | 3.33% | 6.67%
+Gas storage tanks and spheres | MINING | 25 years | 4.00% | 8.00%
+Water storage tanks (Materials handling assets) | MINING | 30 years | 3.33% | 6.67%
+Fuel storage tanks (Infrastructure support assets) | Coal mining | 30 years | 3.33% | 6.67%
+Gas storage tanks (Infrastructure support assets) | Coal mining | 25 years | 4.00% | 8.00%
+Water storage tanks (Infrastructure support assets) | Coal mining | 30 years | 3.33% | 6.67%
+LNG holding facility assets (including boil off gas compressors, cryogenic storage tanks, loading arms, pumps and tanks) | Oil and gas extraction | 30 years | 3.33% | 6.67%
+Storage and loading assets (including cryogenic storage tanks, jetties, loading arms, LPG chillers and pumps) | Oil and gas extraction | 30 years | 3.33% | 6.67%
+Elution storage tanks | Gold ore mining | 17 years | 5.88% | 11.76%
+Tallow storage tanks | Meat processing | 15 years | 6.67% | 13.33%
+Effluent storage tanks | Meat processing | 15 years | 6.67% | 13.33%
+Water storage tanks (Water assets) | Meat processing | 20 years | 5.00% | 10.00%
+Chemical storage tanks (Dairy product manufacturing) | Dairy product manufacturing | 15 years | 6.67% | 13.33%
+Water storage tanks (Dairy product manufacturing) | Dairy product manufacturing | 20 years | 5.00% | 10.00%
+Bulk oil storage tanks | Oil and fat manufacturing | 30 years | 3.33% | 6.67%
+Water storage tanks (Tanks (excluding molasses storage tanks)) | Sugar manufacturing | 25 years | 4.00% | 8.00%
+Water storage tanks (Sugar manufacturing) | Sugar manufacturing | 25 years | 4.00% | 8.00%
+Holding and storage tanks generally (including water storage tanks) | Other food product manufacturing n.e.c. | 20 years | 5.00% | 10.00%
+Refrigeration assets (including compressors, condensers, evaporators and storage tanks) | Wine and other alcoholic beverage manufacturing | 15 years | 6.67% | 13.33%
+Water storage tanks (Tanks (including insulation, agitators, pump over systems and monitoring instrumentation)) | Wine and other alcoholic beverage manufacturing | 30 years | 3.33% | 6.67%
+Wine storage tanks | Wine and other alcoholic beverage manufacturing | 30 years | 3.33% | 6.67%
+Gas storage tanks (Tank truck assets) | Industrial gas manufacturing | 20 years | 5.00% | 10.00%
+Hoppers, mixing tanks and storage tanks | Basic organic chemical manufacturing | 25 years | 4.00% | 8.00%
+Ammonia storage tanks | Basic inorganic chemical manufacturing | 30 years | 3.33% | 6.67%
+Remelt and solution storage tanks (incorporating heating coils and stirrers) | Basic inorganic chemical manufacturing | 25 years | 4.00% | 8.00%
+Bulk storage tanks | Paint and coatings manufacturing | 25 years | 4.00% | 8.00%
+Acid compound structures, pumps, overflow and storage tanks | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Ammonia absorbers (including pumps, ammonia storage tanks, and distribution pipes including valves) | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Generally (including alumina cooling assets, hydrate storage tanks and hydrate washing assets) | Alumina production | 30 years | 3.33% | 6.67%
+Cooling water supply assets (including cooling towers, storage tanks and water conditioning/dosing assets) | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
+Tanks and pools (including recycling tanks, sludge tanks and pools, storage tanks etc) | Motor vehicle manufacturing | 20 years | 5.00% | 10.00%
+Chemical storage tanks (Water treatment assets) | Water supply | 30 years | 3.33% | 6.67%
+Chemical storage tanks (Sewage treatment assets) | Sewerage and drainage services | 30 years | 3.33% | 6.67%
+Water storage tanks (Sewage treatment assets) | Sewerage and drainage services | 80 years | 1.25% | 2.50%
+Chemical storage tanks (WHOLESALE TRADE) | WHOLESALE TRADE | 15 years | 6.67% | 13.33%
+Water storage tanks (WHOLESALE TRADE) | WHOLESALE TRADE | 20 years | 5.00% | 10.00%
+Petroleum product storage tanks – fibreglass and steel | Petroleum product wholesaling | 20 years | 5.00% | 10.00%
+LPG storage tanks | Petroleum product wholesaling | 20 years | 5.00% | 10.00%
+Underground fuel storage tanks – steel and fibreglass | Fuel retailing | 20 years | 5.00% | 10.00%
+LPG storage tanks – above ground and underground | Fuel retailing | 30 years | 3.33% | 6.67%
+Chemical storage tanks (Motion picture film processing assets) | Motion picture and video activities | 15 years | 6.67% | 13.33%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/storage-tanks/#source
+- Generally (Fruit and vegetable processing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/generally/
+- Jacketed (Storage tanks): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/jacketed/
+- Refrigerated (Storage tanks): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/refrigerated/
+- Storage tanks (including jacketed tanks): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/storage-tanks/
+- Storage tanks (including polyvinylchloride (PVC) and steel construction): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/storage-tanks/
+- Generally (Oil refinery assets / Assets used in other processes / Storage tanks / Petroleum refining): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-refining/storage-tanks-generally/
+- Used in amine treating, merox extraction, merox sweetening or potassium carbonate treating: https://duguid.com.au/tools/depreciation-rates/industry/petroleum-refining/used-in-amine-treating-merox-extraction-merox-sweetening-or/
+- Storage tanks (including silica thickener vessels): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/storage-tanks/
+- Fuel storage tanks (Storage tanks): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/fuel-storage-tanks/
+- Gas storage tanks (including argon, compressed natural gas (CNG) and nitrogen gas storage tanks): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/gas-storage-tanks/
+- Lubricant storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/lubricant-storage-tanks/
+- Storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/storage-tanks/
+- Fuel storage tanks (Materials handling assets): https://duguid.com.au/tools/depreciation-rates/industry/mining/fuel-storage-tanks/
+- Gas storage tanks and spheres: https://duguid.com.au/tools/depreciation-rates/industry/mining/gas-storage-tanks-and-spheres/
+- Water storage tanks (Materials handling assets): https://duguid.com.au/tools/depreciation-rates/industry/mining/water-storage-tanks/
+- Fuel storage tanks (Infrastructure support assets): https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/fuel-storage-tanks/
+- Gas storage tanks (Infrastructure support assets): https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/gas-storage-tanks/
+- Water storage tanks (Infrastructure support assets): https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/water-storage-tanks/
+- LNG holding facility assets (including boil off gas compressors, cryogenic storage tanks, loading arms, pumps and tanks): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/lng-holding-facility-assets/
+- Storage and loading assets (including cryogenic storage tanks, jetties, loading arms, LPG chillers and pumps): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/storage-and-loading-assets/
+- Elution storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/gold-ore-mining/elution-storage-tanks/
+- Tallow storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/tallow-storage-tanks/
+- Effluent storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/effluent-storage-tanks/
+- Water storage tanks (Water assets): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/water-storage-tanks/
+- Chemical storage tanks (Dairy product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/chemical-storage-tanks/
+- Water storage tanks (Dairy product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/water-storage-tanks/
+- Bulk oil storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/bulk-oil-storage-tanks/
+- Water storage tanks (Tanks (excluding molasses storage tanks)): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-water-storage-tanks/
+- Water storage tanks (Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-water-storage-tanks/
+- Holding and storage tanks generally (including water storage tanks): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/holding-and-storage-tanks-generally/
+- Refrigeration assets (including compressors, condensers, evaporators and storage tanks): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/refrigeration-assets/
+- Water storage tanks (Tanks (including insulation, agitators, pump over systems and monitoring instrumentation)): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/water-storage-tanks/
+- Wine storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/wine-storage-tanks/
+- Gas storage tanks (Tank truck assets): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/gas-storage-tanks/
+- Hoppers, mixing tanks and storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/hoppers-mixing-tanks-and-storage-tanks/
+- Ammonia storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/ammonia-storage-tanks/
+- Remelt and solution storage tanks (incorporating heating coils and stirrers): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/remelt-and-solution-storage-tanks/
+- Bulk storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/paint-and-coatings-manufacturing/bulk-storage-tanks/
+- Acid compound structures, pumps, overflow and storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/acid-compound-structures-pumps-overflow-and-storage-tanks/
+- Ammonia absorbers (including pumps, ammonia storage tanks, and distribution pipes including valves): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/ammonia-absorbers/
+- Generally (including alumina cooling assets, hydrate storage tanks and hydrate washing assets): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/generally/
+- Cooling water supply assets (including cooling towers, storage tanks and water conditioning/dosing assets): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/cooling-water-supply-assets/
+- Tanks and pools (including recycling tanks, sludge tanks and pools, storage tanks etc): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/tanks-and-pools/
+- Chemical storage tanks (Water treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/chemical-storage-tanks/
+- Chemical storage tanks (Sewage treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/chemical-storage-tanks/
+- Water storage tanks (Sewage treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/water-storage-tanks/
+- Chemical storage tanks (WHOLESALE TRADE): https://duguid.com.au/tools/depreciation-rates/industry/wholesale-trade/chemical-storage-tanks/
+- Water storage tanks (WHOLESALE TRADE): https://duguid.com.au/tools/depreciation-rates/industry/wholesale-trade/water-storage-tanks/
+- Petroleum product storage tanks – fibreglass and steel: https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/petroleum-product-storage-tanks-fibreglass-and-steel/
+- LPG storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/lpg-storage-tanks/
+- Underground fuel storage tanks – steel and fibreglass: https://duguid.com.au/tools/depreciation-rates/industry/fuel-retailing/underground-fuel-storage-tanks-steel-and-fibreglass/
+- LPG storage tanks – above ground and underground: https://duguid.com.au/tools/depreciation-rates/industry/fuel-retailing/lpg-storage-tanks-above-ground-and-underground/
+- Chemical storage tanks (Motion picture film processing assets): https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-and-video-activities/chemical-storage-tanks/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

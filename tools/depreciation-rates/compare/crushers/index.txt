@@ -1,0 +1,117 @@
+# Crushers: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/crushers/
+
+> Crushers: effective life of 13 to 25 years in 13 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Crushers: effective life by industry
+
+Rows named or headed ‘Crushers’ have an effective life of 13 to 25 years in the Commissioner’s 2025 effective life determination, which lists 13 of them across 6 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named or headed ‘Crushers’
+
+The lives range from 13 to 25 years: 6 of the 13 rows have an effective life of 20 years.
+
+Rows named or headed ‘Crushers’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Cone and gyratory | MINING | 25 years | 4.00% | 8.00%
+Feeder breaker | MINING | 20 years | 5.00% | 10.00%
+Generally (Crushing and milling assets / Crushers / MINING) | MINING | 25 years | 4.00% | 8.00%
+Impact and rotary | MINING | 20 years | 5.00% | 10.00%
+Jaw (Crushers) | MINING | 25 years | 4.00% | 8.00%
+Roller (including roll sizers) | MINING | 20 years | 5.00% | 10.00%
+Generally (Construction material mining) | Construction material mining | 20 years | 5.00% | 10.00%
+Mobile (track or wheel mounted machinery including screening and conveying components) | Construction material mining | 15 years | 6.67% | 13.33%
+Crusher (including duster) | Wool scouring | 13 years | 7.69% | 15.38%
+Crushers (Salt manufacturing and refining assets) | Basic inorganic chemical manufacturing | 25 years | 4.00% | 8.00%
+Crushers (Slag processing assets) | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Crushers (Coal screening assets) | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Crushers (Ash and dust handling and disposal) | Electricity supply | 15 years | 6.67% | 13.33%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Crushers’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Impact crushers | MINING | 10 years | 10.00% | 20.00%
+Crushing assets (including feeder breakers, impact, roller and rotary crushers) | Coal mining | 20 years | 5.00% | 10.00%
+Cone/gyratory crushers | Gold ore mining | 20 years | 5.00% | 10.00%
+Jaw crushers (Crushing assets) | Gold ore mining | 20 years | 5.00% | 10.00%
+Generally (including drying ovens, pulverisers, crushers, gas fired ovens, fume cupboards) | Gold ore mining | 15 years | 6.67% | 13.33%
+Hydraulic oversize rock breakers (mounted above primary crusher) | Construction material mining | 8 years | 12.50% | 25.00%
+Salt crushers | Dairy product manufacturing | 20 years | 5.00% | 10.00%
+Crushers/destemmers (Grape handling assets) | Wine and other alcoholic beverage manufacturing | 15 years | 6.67% | 13.33%
+Cullet crushers | Glass and glass product manufacturing | 25 years | 4.00% | 8.00%
+Raw material crushers and ball mills | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Spike roll crushers (incorporating bogey flex, electric motors, primary gearboxes, fluid couplings, grillage bars and crash decks) | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
+Quality control assets (including coal sampling assets and secondary crushers) | Electricity supply | 30 years | 3.33% | 6.67%
+Glass breakers and crushers | Waste remediation and materials recovery services | 6 years | 16.67% | 33.33%
+Jaw crushers (Coal laboratory assets / Sample preparation assets / Scientific testing and analysis services) | Scientific testing and analysis services | 10 years | 10.00% | 20.00%
+Cone crushers | Scientific testing and analysis services | 20 years | 5.00% | 10.00%
+Jaw crushers (Mineral processing and metallurgical laboratory assets / Sample preparation assets / Scientific testing and analysis services) | Scientific testing and analysis services | 10 years | 10.00% | 20.00%
+Oil filter crushers | Automotive repair and maintenance | 10 years | 10.00% | 20.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/crushers/#source
+- Cone and gyratory: https://duguid.com.au/tools/depreciation-rates/industry/mining/cone-and-gyratory/
+- Feeder breaker: https://duguid.com.au/tools/depreciation-rates/industry/mining/feeder-breaker/
+- Generally (Crushing and milling assets / Crushers / MINING): https://duguid.com.au/tools/depreciation-rates/industry/mining/crushers-generally/
+- Impact and rotary: https://duguid.com.au/tools/depreciation-rates/industry/mining/impact-and-rotary/
+- Jaw (Crushers): https://duguid.com.au/tools/depreciation-rates/industry/mining/jaw/
+- Roller (including roll sizers): https://duguid.com.au/tools/depreciation-rates/industry/mining/roller/
+- Generally (Construction material mining): https://duguid.com.au/tools/depreciation-rates/industry/construction-material-mining/generally/
+- Mobile (track or wheel mounted machinery including screening and conveying components): https://duguid.com.au/tools/depreciation-rates/industry/construction-material-mining/mobile/
+- Crusher (including duster): https://duguid.com.au/tools/depreciation-rates/industry/wool-scouring/crusher/
+- Crushers (Salt manufacturing and refining assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/crushers/
+- Crushers (Slag processing assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/assets-used-in-common-in-iron-crushers/
+- Crushers (Coal screening assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/coke-making-assets-crushers/
+- Crushers (Ash and dust handling and disposal): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/crushers/
+- Impact crushers: https://duguid.com.au/tools/depreciation-rates/industry/mining/impact-crushers/
+- Crushing assets (including feeder breakers, impact, roller and rotary crushers): https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/crushing-assets/
+- Cone/gyratory crushers: https://duguid.com.au/tools/depreciation-rates/industry/gold-ore-mining/cone-gyratory-crushers/
+- Jaw crushers (Crushing assets): https://duguid.com.au/tools/depreciation-rates/industry/gold-ore-mining/jaw-crushers/
+- Generally (including drying ovens, pulverisers, crushers, gas fired ovens, fume cupboards): https://duguid.com.au/tools/depreciation-rates/industry/gold-ore-mining/generally/
+- Hydraulic oversize rock breakers (mounted above primary crusher): https://duguid.com.au/tools/depreciation-rates/industry/construction-material-mining/hydraulic-oversize-rock-breakers/
+- Salt crushers: https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/salt-crushers/
+- Crushers/destemmers (Grape handling assets): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/crushers-destemmers/
+- Cullet crushers: https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/cullet-crushers/
+- Raw material crushers and ball mills: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/raw-material-crushers-and-ball-mills/
+- Spike roll crushers (incorporating bogey flex, electric motors, primary gearboxes, fluid couplings, grillage bars and crash decks): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/spike-roll-crushers/
+- Quality control assets (including coal sampling assets and secondary crushers): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/quality-control-assets/
+- Glass breakers and crushers: https://duguid.com.au/tools/depreciation-rates/industry/waste-remediation-and-materials-recovery/glass-breakers-and-crushers/
+- Jaw crushers (Coal laboratory assets / Sample preparation assets / Scientific testing and analysis services): https://duguid.com.au/tools/depreciation-rates/industry/scientific-testing-and-analysis-services/coal-laboratory-assets-jaw-crushers/
+- Cone crushers: https://duguid.com.au/tools/depreciation-rates/industry/scientific-testing-and-analysis-services/cone-crushers/
+- Jaw crushers (Mineral processing and metallurgical laboratory assets / Sample preparation assets / Scientific testing and analysis services): https://duguid.com.au/tools/depreciation-rates/industry/scientific-testing-and-analysis-services/mineral-processing-and-jaw-crushers/
+- Oil filter crushers: https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/oil-filter-crushers/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

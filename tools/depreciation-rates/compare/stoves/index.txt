@@ -1,0 +1,67 @@
+# Stoves: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/stoves/
+
+> Stoves: effective life of 12 to 30 years in 2 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Stoves: effective life by industry
+
+Rows named ‘Stoves’ have an effective life of 12 to 30 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 2 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named ‘Stoves’
+
+The lives differ from row to row.
+
+Rows named ‘Stoves’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Stoves (incorporating refractory, shell, foundations, fan and valves) | Iron smelting and steel manufacturing | 30 years | 3.33% | 6.67%
+Stoves (Kitchen assets) | Residential property operators | 12 years | 8.33% | 16.67%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Stoves’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Stoves mixed gas main systems | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Food preparation assets – large commercial type (including cooktops, fryers, multi-function centres, self-cooking centres, single tray meal service, soup kettles, stoves) | Retirement village and accommodation for the aged operation | 10 years | 10.00% | 20.00%
+Food cooking assets (including combination ovens, cooktops, fryers, soup kettles and stoves) | Child care services | 10 years | 10.00% | 20.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/stoves/#source
+- Stoves (incorporating refractory, shell, foundations, fan and valves): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/stoves/
+- Stoves (Kitchen assets): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/stoves/
+- Stoves mixed gas main systems: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/stoves-mixed-gas-main-systems/
+- Food preparation assets – large commercial type (including cooktops, fryers, multi-function centres, self-cooking centres, single tray meal service, soup kettles, stoves): https://duguid.com.au/tools/depreciation-rates/industry/retirement-village-and-accommodation-for/food-preparation-assets-large-commercial-type/
+- Food cooking assets (including combination ovens, cooktops, fryers, soup kettles and stoves): https://duguid.com.au/tools/depreciation-rates/industry/child-care-services/food-cooking-assets/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

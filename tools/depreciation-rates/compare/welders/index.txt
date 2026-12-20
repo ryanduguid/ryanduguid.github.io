@@ -1,0 +1,106 @@
+# Welders: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/welders/
+
+> Welders: effective life of 5 to 17 years in 16 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Welders: effective life by industry
+
+Rows named or headed ‘Welders’ most often have an effective life of 10 years: 9 of the 16 that the Commissioner’s 2025 effective life determination lists across 8 industries and Table B.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). The rows below show which of them are in Table B.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named or headed ‘Welders’
+
+The lives range from 5 to 17 years: 9 of the 16 rows have an effective life of 10 years.
+
+Rows named or headed ‘Welders’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Welders (Steel strip metallic coating assets) | Iron smelting and steel manufacturing | 17 years | 5.88% | 11.76%
+Welders (Tin-plating mill assets) | Iron smelting and steel manufacturing | 17 years | 5.88% | 11.76%
+Welders (Sheet metal tanks manufacturing assets) | Boiler, tank and other heavy gauge metal container manufacturing | 5 years | 20.00% | 40.00%
+Welders (including ARC welders, MIG welders and TIG welders) | Motor vehicle manufacturing | 10 years | 10.00% | 20.00%
+Welders (ARC welders, MIG welders etc) | Motor vehicle manufacturing | 10 years | 10.00% | 20.00%
+Diesel (Welders / CONSTRUCTION) | CONSTRUCTION | 10 years | 10.00% | 20.00%
+Electric (Welders / CONSTRUCTION) | CONSTRUCTION | 5 years | 20.00% | 40.00%
+Diesel (Rental and hiring services (except real estate)) | Rental and hiring services (except real estate) | 10 years | 10.00% | 20.00%
+Electric (Rental and hiring services (except real estate)) | Rental and hiring services (except real estate) | 5 years | 20.00% | 40.00%
+Electric (Automotive repair and maintenance) | Automotive repair and maintenance | 10 years | 10.00% | 20.00%
+Oxy-acetylene (Welders) | Automotive repair and maintenance | 10 years | 10.00% | 20.00%
+Welders (Smash repair assets) | Automotive body, paint and interior repair n.e.c. | 5 years | 20.00% | 40.00%
+Welders (including ARC, MIG, TIG, multi process and oxy-acetylene welders/cutters) | Other machinery and equipment repair and maintenance | 10 years | 10.00% | 20.00%
+Diesel (Welders / Table B) | Table B, Welders | 10 years | 10.00% | 20.00%
+Electric (Welders / Table B) | Table B, Welders | 5 years | 20.00% | 40.00%
+Oxygen welders and cutters | Table B, Welders | 10 years | 10.00% | 20.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Welders’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Plastic welders | Rigid and semi-rigid polymer product manufacturing | 9 years | 11.11% | 22.22%
+Closed section induction welders | Steel coil roll forming, slitting and blanking and sheet metal forming | 15 years | 6.67% | 13.33%
+Closed section laser welders | Steel coil roll forming, slitting and blanking and sheet metal forming | 10 years | 10.00% | 20.00%
+Handheld and portable spot welders (including transformers) | Motor vehicle manufacturing | 10 years | 10.00% | 20.00%
+MIG welders | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
+TIG welders | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
+Vertical electric welders (pedestal welders) | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
+Welding assets (including robot welders and spot welding towers) (Assembly assets) | Railway rolling stock manufacturing and repair services | 10 years | 10.00% | 20.00%
+Welding assets (including robot welders and spot welding towers) (Maintenance and refurbishment assets) | Railway rolling stock manufacturing and repair services | 10 years | 10.00% | 20.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/welders/#source
+- Welders (Steel strip metallic coating assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/steel-strip-metallic-coating-welders/
+- Welders (Tin-plating mill assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/tin-plating-mill-assets-welders/
+- Welders (Sheet metal tanks manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/boiler-tank-and-other-heavy-gauge-metal/welders/
+- Welders (including ARC welders, MIG welders and TIG welders): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/metal-stamping-and-blanking-welders/
+- Welders (ARC welders, MIG welders etc): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/motor-car-engine-assembly-and-welders/
+- Diesel (Welders / CONSTRUCTION): https://duguid.com.au/tools/depreciation-rates/industry/construction/welders-diesel/
+- Electric (Welders / CONSTRUCTION): https://duguid.com.au/tools/depreciation-rates/industry/construction/welders-electric/
+- Diesel (Rental and hiring services (except real estate)): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/welders-diesel/
+- Electric (Rental and hiring services (except real estate)): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/electric/
+- Electric (Automotive repair and maintenance): https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/electric/
+- Oxy-acetylene (Welders): https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/oxy-acetylene/
+- Welders (Smash repair assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-body-paint-and-interior/welders/
+- Welders (including ARC, MIG, TIG, multi process and oxy-acetylene welders/cutters): https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/welders/
+- Diesel (Welders / Table B): https://duguid.com.au/tools/depreciation-rates/asset/welders/diesel/
+- Electric (Welders / Table B): https://duguid.com.au/tools/depreciation-rates/asset/welders/electric/
+- Oxygen welders and cutters: https://duguid.com.au/tools/depreciation-rates/asset/welders/oxygen-welders-and-cutters/
+- Plastic welders: https://duguid.com.au/tools/depreciation-rates/industry/rigid-and-semi-rigid-polymer-product/plastic-welders/
+- Closed section induction welders: https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/closed-section-induction-welders/
+- Closed section laser welders: https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/closed-section-laser-welders/
+- Handheld and portable spot welders (including transformers): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/handheld-and-portable-spot-welders/
+- MIG welders: https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/mig-welders/
+- TIG welders: https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/tig-welders/
+- Vertical electric welders (pedestal welders): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/vertical-electric-welders/
+- Welding assets (including robot welders and spot welding towers) (Assembly assets): https://duguid.com.au/tools/depreciation-rates/industry/railway-rolling-stock-manufacturing-and/assembly-assets-welding-assets/
+- Welding assets (including robot welders and spot welding towers) (Maintenance and refurbishment assets): https://duguid.com.au/tools/depreciation-rates/industry/railway-rolling-stock-manufacturing-and/maintenance-and-refurbishment-welding-assets/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

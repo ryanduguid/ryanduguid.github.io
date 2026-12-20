@@ -1,0 +1,86 @@
+# Filtration assets: effective life by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/filtration-assets/
+
+> Filtration assets: effective life of 8 to 30 years in 11 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Filtration assets: effective life by industry
+
+Rows named or headed ‘Filtration assets’ have an effective life of 8 to 30 years in the Commissioner’s 2025 effective life determination, which lists 11 of them across 7 industries and Table B.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). The rows below show which of them are in Table B.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named or headed ‘Filtration assets’
+
+The lives range from 8 to 30 years: 4 of the 11 rows have an effective life of 15 years.
+
+Rows named or headed ‘Filtration assets’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Filtration assets (including pressure filtration and vacuum filtration equipment) | MINING | 15 years | 6.67% | 13.33%
+Filtration assets (including belt, drum and vacuum filters) | Coal mining | 15 years | 6.67% | 13.33%
+Plate and frame presses and polished filters | Oil and fat manufacturing | 30 years | 3.33% | 6.67%
+Pressure leaf filters | Oil and fat manufacturing | 20 years | 5.00% | 10.00%
+Filtration assets (including plate and frame presses and pressure leaf filters) | Oil and fat manufacturing | 15 years | 6.67% | 13.33%
+Filtration assets | Paint and coatings manufacturing | 15 years | 6.67% | 13.33%
+Filtration assets (including pumps) (Swimming pools and spas) | Accommodation | 8 years | 12.50% | 25.00%
+Filtration assets (including pumps) (Fixed spa assets) | Residential property operators | 10 years | 10.00% | 20.00%
+Filtration assets (including pumps) (Residential property operators) | Residential property operators | 10 years | 10.00% | 20.00%
+Filtration assets (including pumps) (Horse training pool assets) | Horse training (racing) | 8 years | 12.50% | 25.00%
+Filtration assets (including pumps) (Table B) | Table B, Swimming pool assets | 12 years | 8.33% | 16.67%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Filtration assets’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Water treatment assets (including filtration assets, foam fractionators, oxygen and ozone generators and UV sterilizers) | Aquaculture | 10 years | 10.00% | 20.00%
+Water filtration assets (including ion exchange assets and reverse osmosis assets) | Basic organic chemical manufacturing | 15 years | 6.67% | 13.33%
+Filtration assets for hydrate and slurry (including filters used for clarification of liquor and filters used for coarse hydrate) | Alumina production | 15 years | 6.67% | 13.33%
+Water play area filtration assets and water pumps | Child care services | 7 years | 14.29% | 28.57%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/filtration-assets/#source
+- Filtration assets (including pressure filtration and vacuum filtration equipment): https://duguid.com.au/tools/depreciation-rates/industry/mining/filtration-assets/
+- Filtration assets (including belt, drum and vacuum filters): https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/filtration-assets/
+- Plate and frame presses and polished filters: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/plate-and-frame-presses-and-polished-filters/
+- Pressure leaf filters: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/pressure-leaf-filters/
+- Filtration assets (including plate and frame presses and pressure leaf filters): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/filtration-assets/
+- Filtration assets: https://duguid.com.au/tools/depreciation-rates/industry/paint-and-coatings-manufacturing/filtration-assets/
+- Filtration assets (including pumps) (Swimming pools and spas): https://duguid.com.au/tools/depreciation-rates/industry/accommodation/filtration-assets/
+- Filtration assets (including pumps) (Fixed spa assets): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/fixed-spa-assets-filtration-assets/
+- Filtration assets (including pumps) (Residential property operators): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/swimming-pool-assets-filtration-assets/
+- Filtration assets (including pumps) (Horse training pool assets): https://duguid.com.au/tools/depreciation-rates/industry/horse-training-racing/filtration-assets/
+- Filtration assets (including pumps) (Table B): https://duguid.com.au/tools/depreciation-rates/asset/swimming-pool-assets/filtration-assets/
+- Water treatment assets (including filtration assets, foam fractionators, oxygen and ozone generators and UV sterilizers): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/water-treatment-assets/
+- Water filtration assets (including ion exchange assets and reverse osmosis assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/water-filtration-assets/
+- Filtration assets for hydrate and slurry (including filters used for clarification of liquor and filters used for coarse hydrate): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/filtration-assets-for-hydrate-and-slurry/
+- Water play area filtration assets and water pumps: https://duguid.com.au/tools/depreciation-rates/industry/child-care-services/water-play-area-filtration-assets-and-water-pumps/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

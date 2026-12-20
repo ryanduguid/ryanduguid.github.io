@@ -1,0 +1,109 @@
+# Printers: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/printers/
+
+> Printers: effective life of 5 to 7 years in 4 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Printers: effective life by industry
+
+Rows named ‘Printers’ most often have an effective life of 5 years: 3 of the 4 that the Commissioner’s 2025 effective life determination lists across 4 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset. The related rows below include 2 from Table B.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named ‘Printers’
+
+The lives range from 5 to 7 years: 3 of the 4 rows have an effective life of 5 years.
+
+Rows named ‘Printers’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Printers (Filling and packing assets) | Paint and coatings manufacturing | 7 years | 14.29% | 28.57%
+Printers (Plasterboard/cornice plant assets) | Plaster product manufacturing | 5 years | 20.00% | 40.00%
+Printers (Finishing line and packaging assets) | Concrete product manufacturing | 5 years | 20.00% | 40.00%
+Printers (Mail house assets) | Postal services | 5 years | 20.00% | 40.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Printers’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Bar code label printers | Meat processing | 3 years | 33.33% | 66.67%
+Inkjet and laser label printers | Dairy product manufacturing | 7 years | 14.29% | 28.57%
+Printers and ink coders | Spirit manufacturing | 8 years | 12.50% | 25.00%
+Plotters and printers | Clothing manufacturing | 8 years | 12.50% | 25.00%
+Digital printing assets (including flatbed digital printers, ink based thermal imaging printers, ink jet printers, spray jet digital printers and toner based printers) | Printing | 5 years | 20.00% | 40.00%
+Inkjet addressing printers | Printing support services | 5 years | 20.00% | 40.00%
+Labelling machines (including date printers) | Basic inorganic chemical manufacturing | 5 years | 20.00% | 40.00%
+Ink jet batch label printers | Human pharmaceutical and medicinal product manufacturing | 7 years | 14.29% | 28.57%
+Offset rollers, hot stamping machines, ink jet coders and printers and indent printers | Rigid and semi-rigid polymer product manufacturing | 5 years | 20.00% | 40.00%
+Digital printers | Glass and glass product manufacturing | 5 years | 20.00% | 40.00%
+In-line printers and labellers | Steel coil roll forming, slitting and blanking and sheet metal forming | 7 years | 14.29% | 28.57%
+Label printers | Supermarket and grocery stores | 5 years | 20.00% | 40.00%
+Barcode label printers | Courier pick-up and delivery services | 5 years | 20.00% | 40.00%
+Cheque processing machines (including proof machines, endorsers, MICR encoders, printers, readers, sorters and scanners) | Banking, building society and credit union operations | 5 years | 20.00% | 40.00%
+Photographic printers/plotters | Professional photographic services | 4 years | 25.00% | 50.00%
+Printers, video cameras, video camera adaptors, couplers and heads, video image capture systems and video processors | Hospitals | 5 years | 20.00% | 40.00%
+ID card printers | Photographic film processing | 10 years | 10.00% | 20.00%
+Large format flatbed digital printers | Photographic film processing | 5 years | 20.00% | 40.00%
+Roll to roll printers | Photographic film processing | 15 years | 6.67% | 13.33%
+Textile printers (including direct to fabric printers and direct to garment printers) | Photographic film processing | 5 years | 20.00% | 40.00%
+Additive manufacturing printers (including 3D printers) | Table B, Additive manufacturing printers (including 3D printers) | 3 years | 33.33% | 66.67%
+Generally (including barcode scanners, cash drawers, dedicated computers, electronic funds transfer point of sale (EFTPOS) machines, keyboards, monitors, printers and terminals) | Table B, Point of sale assets | 6 years | 16.67% | 33.33%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/printers/#source
+- Printers (Filling and packing assets): https://duguid.com.au/tools/depreciation-rates/industry/paint-and-coatings-manufacturing/printers/
+- Printers (Plasterboard/cornice plant assets): https://duguid.com.au/tools/depreciation-rates/industry/plaster-product-manufacturing/printers/
+- Printers (Finishing line and packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/printers/
+- Printers (Mail house assets): https://duguid.com.au/tools/depreciation-rates/industry/postal-services/printers/
+- Bar code label printers: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/bar-code-label-printers/
+- Inkjet and laser label printers: https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/inkjet-and-laser-label-printers/
+- Printers and ink coders: https://duguid.com.au/tools/depreciation-rates/industry/spirit-manufacturing/printers-and-ink-coders/
+- Plotters and printers: https://duguid.com.au/tools/depreciation-rates/industry/clothing-manufacturing/plotters-and-printers/
+- Digital printing assets (including flatbed digital printers, ink based thermal imaging printers, ink jet printers, spray jet digital printers and toner based printers): https://duguid.com.au/tools/depreciation-rates/industry/printing/digital-printing-assets/
+- Inkjet addressing printers: https://duguid.com.au/tools/depreciation-rates/industry/printing-support-services/inkjet-addressing-printers/
+- Labelling machines (including date printers): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/labelling-machines/
+- Ink jet batch label printers: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/ink-jet-batch-label-printers/
+- Offset rollers, hot stamping machines, ink jet coders and printers and indent printers: https://duguid.com.au/tools/depreciation-rates/industry/rigid-and-semi-rigid-polymer-product/offset-rollers-hot-stamping-machines-ink-jet-coders-and/
+- Digital printers: https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/digital-printers/
+- In-line printers and labellers: https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/in-line-printers-and-labellers/
+- Label printers: https://duguid.com.au/tools/depreciation-rates/industry/supermarket-and-grocery-stores/label-printers/
+- Barcode label printers: https://duguid.com.au/tools/depreciation-rates/industry/courier-pick-up-and-delivery-services/barcode-label-printers/
+- Cheque processing machines (including proof machines, endorsers, MICR encoders, printers, readers, sorters and scanners): https://duguid.com.au/tools/depreciation-rates/industry/banking-building-society-and-credit/cheque-processing-machines/
+- Photographic printers/plotters: https://duguid.com.au/tools/depreciation-rates/industry/professional-photographic-services/photographic-printers-plotters/
+- Printers, video cameras, video camera adaptors, couplers and heads, video image capture systems and video processors: https://duguid.com.au/tools/depreciation-rates/industry/hospitals/printers-video-cameras-video-camera-adaptors-couplers-and/
+- ID card printers: https://duguid.com.au/tools/depreciation-rates/industry/photographic-film-processing/id-card-printers/
+- Large format flatbed digital printers: https://duguid.com.au/tools/depreciation-rates/industry/photographic-film-processing/large-format-flatbed-digital-printers/
+- Roll to roll printers: https://duguid.com.au/tools/depreciation-rates/industry/photographic-film-processing/roll-to-roll-printers/
+- Textile printers (including direct to fabric printers and direct to garment printers): https://duguid.com.au/tools/depreciation-rates/industry/photographic-film-processing/textile-printers/
+- Additive manufacturing printers (including 3D printers): https://duguid.com.au/tools/depreciation-rates/asset/additive-manufacturing-printers/
+- Generally (including barcode scanners, cash drawers, dedicated computers, electronic funds transfer point of sale (EFTPOS) machines, keyboards, monitors, printers and terminals): https://duguid.com.au/tools/depreciation-rates/asset/point-of-sale-assets/generally/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

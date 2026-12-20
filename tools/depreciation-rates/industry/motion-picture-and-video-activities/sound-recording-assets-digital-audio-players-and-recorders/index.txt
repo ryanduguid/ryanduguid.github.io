@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-a
 
 ‘Sound recording assets: Digital audio players and recorders …’, for an asset used in Motion picture and video activities, has an effective life of 2 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 January 2006.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -56,6 +56,10 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Digital audio players and recorders (including CD, DVD, mini disc, hard disc and solid state players and recorders) | Radio broadcasting | 5 years | 20.00% | 40.00%
 Digital audio players and recorders (including CD players and recorders, digital audio tape (DAT) players, DVD players and recorders, and mini disc players and recorders) | Television broadcasting | 5 years | 20.00% | 40.00%
 
+## Compare across industries
+
+Digital audio players and recorders: effective life by industry compares the 4 rows named ‘Digital audio players and recorders’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 2 years to work out each year’s decline in value.
@@ -82,6 +86,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Vision switchers: https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-and-video-activities/vision-switchers/
 - Digital audio players and recorders (including CD, DVD, mini disc, hard disc and solid state players and recorders): https://duguid.com.au/tools/depreciation-rates/industry/radio-broadcasting/digital-audio-players-and-recorders/
 - Digital audio players and recorders (including CD players and recorders, digital audio tape (DAT) players, DVD players and recorders, and mini disc players and recorders): https://duguid.com.au/tools/depreciation-rates/industry/television-broadcasting/digital-audio-players-and-recorders/
+- Digital audio players and recorders: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/digital-audio-players-and-recorders/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

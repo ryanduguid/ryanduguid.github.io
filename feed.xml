@@ -8,6 +8,13 @@
   <updated>2026-12-20T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
   <entry>
+    <title>Added 427 pages that each compare one asset name across industries and tables…</title>
+    <link href="https://duguid.com.au/changelog/#entry-c23c3ff5758a52f3" />
+    <id>https://duguid.com.au/changelog/#entry-c23c3ff5758a52f3</id>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>Added 427 pages that each compare one asset name across industries and tables, such as forklifts, carpets and hot water systems. Each lists every row of that name in the 2025 effective life determination with its industry, effective life, prime cost rate and diminishing value rate, then the related rows. Each row page of a shared name links to its comparison.</summary>
+  </entry>
+  <entry>
     <title>Xero trial balance CSV export tool xero-trial-balance-export/v1.0.1</title>
     <link href="https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.1" />
     <id>https://duguid.com.au/changelog/#entry-f04d3f444acc0c99</id>

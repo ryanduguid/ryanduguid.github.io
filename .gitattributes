@@ -28,6 +28,7 @@ assets/charts/bklit-charts.* linguist-generated
 # where it outweighed the Rust that OpenSSF Scorecard reads for fuzz targets.
 tools/depreciation-rates/industry/** linguist-generated
 tools/depreciation-rates/asset/** linguist-generated
+tools/depreciation-rates/compare/** linguist-generated
 
 # Every pull request that adds or edits a page rewrites the files the builders
 # write from the pages, so two of them always conflicted there. With the

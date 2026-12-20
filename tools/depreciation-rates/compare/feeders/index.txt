@@ -1,0 +1,143 @@
+# Feeders: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/feeders/
+
+> Feeders: effective life of 5 to 23 years in 13 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Feeders: effective life by industry
+
+Rows named or headed ‘Feeders’ have an effective life of 5 to 23 years in the Commissioner’s 2025 effective life determination, which lists 13 of them across 9 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named or headed ‘Feeders’
+
+The lives range from 5 to 23 years: 5 of the 13 rows have an effective life of 15 years.
+
+Rows named or headed ‘Feeders’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Feeders (including grain feeders, oat feeders, hay feeders) | Sheep farming | 15 years | 6.67% | 13.33%
+Feeders (including belt, pendulum, scatter and blower) | Aquaculture | 5 years | 20.00% | 40.00%
+Generally (including apron and belt) | MINING | 20 years | 5.00% | 10.00%
+Vibrating (MINING) | MINING | 15 years | 6.67% | 13.33%
+Generally (including apron and belt feeders) | Coal mining | 20 years | 5.00% | 10.00%
+Vibrating feeders (Feeders) | Coal mining | 15 years | 6.67% | 13.33%
+Vibrating (Iron ore mining) | Iron ore mining | 10 years | 10.00% | 20.00%
+Feeders (including loss-in-weight feeders and volumetric feeders) | Dairy product manufacturing | 10 years | 10.00% | 20.00%
+Feeders (including loss-in-weight and screwtype feeders) | Cereal and pasta product manufacturing | 10 years | 10.00% | 20.00%
+Feeders (General) | Plaster product manufacturing | 15 years | 6.67% | 13.33%
+Coke (Feeders) | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Ore (Feeders) | Iron smelting and steel manufacturing | 23 years | 4.35% | 8.70%
+Sinter (Feeders) | Iron smelting and steel manufacturing | 17 years | 5.88% | 11.76%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Feeders’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Bale feeders | Beef cattle farming | 10 years | 10.00% | 20.00%
+Automatic calf feeders | Dairy cattle farming | 10 years | 10.00% | 20.00%
+Hanging cable systems (for feeders, drinkers and nest housing) | Poultry farming for breeding, eggs and meat | 15 years | 6.67% | 13.33%
+Weighing machines (including weighers for feeders and conveyors) | MINING | 20 years | 5.00% | 10.00%
+Materials handling assets (including bins, bucket and conveying elevators, conveyors, feeders, hoppers, loading systems, paddle mixers and tailings stackers) | Mineral sand mining | 30 years | 3.33% | 6.67%
+Material handling assets (including chutes, feeders, hoppers, product bins and surge bins) | Construction material mining | 20 years | 5.00% | 10.00%
+Screw and weigh belt feeders | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Bale breaker (including wool feeder and wool opener) | Wool scouring | 15 years | 6.67% | 13.33%
+Material handling assets (including conveyors, elevators, hoists, feeders and hoppers) | Sanitary paper product manufacturing | 15 years | 6.67% | 13.33%
+Weigh feeders (Salt manufacturing and refining assets) | Basic inorganic chemical manufacturing | 10 years | 10.00% | 20.00%
+Tablet/capsule fillers, feeders and counters | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Granule transfer assets (including feeders, loaders, and vacuum transfer systems) | Rigid and semi-rigid polymer product manufacturing | 10 years | 10.00% | 20.00%
+Box feeders | Ceramic product manufacturing | 20 years | 5.00% | 10.00%
+Rack feeders | Concrete product manufacturing | 15 years | 6.67% | 13.33%
+Vibro feeders | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Motorised feeders | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Roller feeders | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
+Table feeders | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
+Vibrating feeders (Materials handling assets) | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
+Weigh feeders (Materials handling assets) | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
+Screw feeders | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Grip feeders | Steel coil roll forming, slitting and blanking and sheet metal forming | 10 years | 10.00% | 20.00%
+Support assets (including decoilers, loaders, unloaders, pallet transfer, sheet feeders, crane savers etc) | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
+Solid fuel preparation assets (including fuel feeders and milling assets) | Electricity supply | 30 years | 3.33% | 6.67%
+Chemical feeders and hoppers (Water treatment assets) | Water supply | 25 years | 4.00% | 8.00%
+Chemical feeders and hoppers (Sewage treatment assets) | Sewerage and drainage services | 25 years | 4.00% | 8.00%
+Bounce conveyors and feeders | Waste remediation and materials recovery services | 10 years | 10.00% | 20.00%
+Receival station assets (including belt feeder, hopper and tippler) | Water transport and support services | 30 years | 3.33% | 6.67%
+Wire feeders | Other machinery and equipment repair and maintenance | 5 years | 20.00% | 40.00%
+Flatwork processing assets (including automatic pickers, feeders, folders and stackers) | Laundry and dry cleaning services | 13 years | 7.69% | 15.38%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/feeders/#source
+- Feeders (including grain feeders, oat feeders, hay feeders): https://duguid.com.au/tools/depreciation-rates/industry/sheep-farming/feeders/
+- Feeders (including belt, pendulum, scatter and blower): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/feeders/
+- Generally (including apron and belt): https://duguid.com.au/tools/depreciation-rates/industry/mining/materials-handling-assets-generally/
+- Vibrating (MINING): https://duguid.com.au/tools/depreciation-rates/industry/mining/vibrating/
+- Generally (including apron and belt feeders): https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/feeders-generally/
+- Vibrating feeders (Feeders): https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/vibrating-feeders/
+- Vibrating (Iron ore mining): https://duguid.com.au/tools/depreciation-rates/industry/iron-ore-mining/vibrating/
+- Feeders (including loss-in-weight feeders and volumetric feeders): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/feeders/
+- Feeders (including loss-in-weight and screwtype feeders): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/feeders/
+- Feeders (General): https://duguid.com.au/tools/depreciation-rates/industry/plaster-product-manufacturing/feeders/
+- Coke (Feeders): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/feeders-coke/
+- Ore (Feeders): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/feeders-ore/
+- Sinter (Feeders): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/sinter/
+- Bale feeders: https://duguid.com.au/tools/depreciation-rates/industry/beef-cattle-farming/bale-feeders/
+- Automatic calf feeders: https://duguid.com.au/tools/depreciation-rates/industry/dairy-cattle-farming/automatic-calf-feeders/
+- Hanging cable systems (for feeders, drinkers and nest housing): https://duguid.com.au/tools/depreciation-rates/industry/poultry-farming-for-breeding-eggs-and/hanging-cable-systems/
+- Weighing machines (including weighers for feeders and conveyors): https://duguid.com.au/tools/depreciation-rates/industry/mining/weighing-machines/
+- Materials handling assets (including bins, bucket and conveying elevators, conveyors, feeders, hoppers, loading systems, paddle mixers and tailings stackers): https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/materials-handling-assets/
+- Material handling assets (including chutes, feeders, hoppers, product bins and surge bins): https://duguid.com.au/tools/depreciation-rates/industry/construction-material-mining/material-handling-assets/
+- Screw and weigh belt feeders: https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/screw-and-weigh-belt-feeders/
+- Bale breaker (including wool feeder and wool opener): https://duguid.com.au/tools/depreciation-rates/industry/wool-scouring/bale-breaker/
+- Material handling assets (including conveyors, elevators, hoists, feeders and hoppers): https://duguid.com.au/tools/depreciation-rates/industry/sanitary-paper-product-manufacturing/material-handling-assets/
+- Weigh feeders (Salt manufacturing and refining assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/weigh-feeders/
+- Tablet/capsule fillers, feeders and counters: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/tablet-capsule-fillers-feeders-and-counters/
+- Granule transfer assets (including feeders, loaders, and vacuum transfer systems): https://duguid.com.au/tools/depreciation-rates/industry/rigid-and-semi-rigid-polymer-product/granule-transfer-assets/
+- Box feeders: https://duguid.com.au/tools/depreciation-rates/industry/ceramic-product-manufacturing/box-feeders/
+- Rack feeders: https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/rack-feeders/
+- Vibro feeders: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/vibro-feeders/
+- Motorised feeders: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/motorised-feeders/
+- Roller feeders: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/roller-feeders/
+- Table feeders: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/table-feeders/
+- Vibrating feeders (Materials handling assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/vibrating-feeders/
+- Weigh feeders (Materials handling assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/weigh-feeders/
+- Screw feeders: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/screw-feeders/
+- Grip feeders: https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/grip-feeders/
+- Support assets (including decoilers, loaders, unloaders, pallet transfer, sheet feeders, crane savers etc): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/support-assets/
+- Solid fuel preparation assets (including fuel feeders and milling assets): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/solid-fuel-preparation-assets/
+- Chemical feeders and hoppers (Water treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/chemical-feeders-and-hoppers/
+- Chemical feeders and hoppers (Sewage treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/chemical-feeders-and-hoppers/
+- Bounce conveyors and feeders: https://duguid.com.au/tools/depreciation-rates/industry/waste-remediation-and-materials-recovery/bounce-conveyors-and-feeders/
+- Receival station assets (including belt feeder, hopper and tippler): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/receival-station-assets/
+- Wire feeders: https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/wire-feeders/
+- Flatwork processing assets (including automatic pickers, feeders, folders and stackers): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/flatwork-processing-assets/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

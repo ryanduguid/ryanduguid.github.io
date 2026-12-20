@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegeta
 
 ‘Filling and sealing assets: Filling machines …’, for an asset used in Fruit and vegetable processing, has an effective life of 15 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2018.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -56,6 +56,10 @@ Filling machines (including bag in box fillers, cup fillers and aseptic fillers)
 Filling machines (Bottle and can filling and sealing assets) | Beer manufacturing (except non-alcoholic beer) | 20 years | 5.00% | 10.00%
 Filling machines (Filling and packing assets) | Paint and coatings manufacturing | 15 years | 6.67% | 13.33%
 
+## Compare across industries
+
+Filling machines: effective life by industry compares the 8 rows named ‘Filling machines’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 15 years to work out each year’s decline in value.
@@ -82,6 +86,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Filling machines (including bag in box fillers, cup fillers and aseptic fillers): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/filling-machines/
 - Filling machines (Bottle and can filling and sealing assets): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/filling-machines/
 - Filling machines (Filling and packing assets): https://duguid.com.au/tools/depreciation-rates/industry/paint-and-coatings-manufacturing/filling-machines/
+- Filling machines: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/filling-machines/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

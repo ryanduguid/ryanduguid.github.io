@@ -1,0 +1,93 @@
+# Benches: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/benches/
+
+> Benches: effective life of 8 to 15 years in 2 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Benches: effective life by industry
+
+Rows named ‘Benches’ have an effective life of 8 to 15 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 2 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named ‘Benches’
+
+The lives differ from row to row.
+
+Rows named ‘Benches’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Benches | WHOLESALE TRADE | 15 years | 6.67% | 13.33%
+Benches (including abdominal crunch, adjustable, declined, inclined and flat benches) | Health and fitness centres and gymnasia operation | 8 years | 12.50% | 25.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Benches’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Benches and tables (Planting assets) | Nursery and floriculture production | 10 years | 10.00% | 20.00%
+Benches and tables (Ancillary assets) | Cured meat and smallgoods manufacturing | 15 years | 6.67% | 13.33%
+Benches and tables (Ancillary and support assets) | Dairy product manufacturing | 15 years | 6.67% | 13.33%
+Laminar flow benches and biohazard cabinets | Human pharmaceutical and medicinal product manufacturing | 8 years | 12.50% | 25.00%
+Benches and cutting tables (including magnetic field benches, marking out tables, welding benches etc) (Maintenance workshop and tool room assets) | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
+Benches and cutting tables (including magnetic field benches, marking out tables, welding benches etc) (Toolroom assets) | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
+Cab test benches and CRC cable testing assets | Railway rolling stock manufacturing and repair services | 5 years | 20.00% | 40.00%
+Benches and tables (Aircraft manufacturing and repair services) | Aircraft manufacturing and repair services | 10 years | 10.00% | 20.00%
+Work benches and tables (Support assets) | Wooden furniture and upholstered seat manufacturing | 10 years | 10.00% | 20.00%
+Benches (stainless steel), free standing | Supermarket and grocery stores | 20 years | 5.00% | 10.00%
+Preparation benches, freestanding | Cafes, restaurants, takeaway food services, pubs, taverns, bars and clubs (hospitality) | 20 years | 5.00% | 10.00%
+Benchtop (including work benches and tables) | Scientific testing and analysis services | 10 years | 10.00% | 20.00%
+Electrical test benches | Automotive repair and maintenance | 10 years | 10.00% | 20.00%
+Fuel injection pump test benches | Automotive repair and maintenance | 5 years | 20.00% | 40.00%
+Aligning benches | Automotive body, paint and interior repair n.e.c. | 15 years | 6.67% | 13.33%
+Work benches and tables (Workshop assets) | Other machinery and equipment repair and maintenance | 15 years | 6.67% | 13.33%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/benches/#source
+- Benches: https://duguid.com.au/tools/depreciation-rates/industry/wholesale-trade/benches/
+- Benches (including abdominal crunch, adjustable, declined, inclined and flat benches): https://duguid.com.au/tools/depreciation-rates/industry/health-and-fitness-centres-and-gymnasia/benches/
+- Benches and tables (Planting assets): https://duguid.com.au/tools/depreciation-rates/industry/nursery-and-floriculture-production/benches-and-tables/
+- Benches and tables (Ancillary assets): https://duguid.com.au/tools/depreciation-rates/industry/cured-meat-and-smallgoods-manufacturing/benches-and-tables/
+- Benches and tables (Ancillary and support assets): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/benches-and-tables/
+- Laminar flow benches and biohazard cabinets: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/laminar-flow-benches-and-biohazard-cabinets/
+- Benches and cutting tables (including magnetic field benches, marking out tables, welding benches etc) (Maintenance workshop and tool room assets): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/metal-stamping-and-blanking-benches-and-cutting-tables/
+- Benches and cutting tables (including magnetic field benches, marking out tables, welding benches etc) (Toolroom assets): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/motor-car-engine-assembly-and-benches-and-cutting-tables/
+- Cab test benches and CRC cable testing assets: https://duguid.com.au/tools/depreciation-rates/industry/railway-rolling-stock-manufacturing-and/cab-test-benches-and-crc-cable-testing-assets/
+- Benches and tables (Aircraft manufacturing and repair services): https://duguid.com.au/tools/depreciation-rates/industry/aircraft-manufacturing-and-repair/benches-and-tables/
+- Work benches and tables (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/wooden-furniture-and-upholstered-seat/work-benches-and-tables/
+- Benches (stainless steel), free standing: https://duguid.com.au/tools/depreciation-rates/industry/supermarket-and-grocery-stores/benches-free-standing/
+- Preparation benches, freestanding: https://duguid.com.au/tools/depreciation-rates/industry/cafes-restaurants-takeaway-food-services/preparation-benches-freestanding/
+- Benchtop (including work benches and tables): https://duguid.com.au/tools/depreciation-rates/industry/scientific-testing-and-analysis-services/sample-preparation-assets-benchtop/
+- Electrical test benches: https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/electrical-test-benches/
+- Fuel injection pump test benches: https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/fuel-injection-pump-test-benches/
+- Aligning benches: https://duguid.com.au/tools/depreciation-rates/industry/automotive-body-paint-and-interior/aligning-benches/
+- Work benches and tables (Workshop assets): https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/work-benches-and-tables/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/petroleum-refini
 
 ‘Storage tanks: Used in amine treating, merox extraction, merox sweetening or potassium carbonate treating’, for an asset used in Petroleum refining, has an effective life of 20 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2002.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -37,6 +37,10 @@ Row | Life | Prime cost | Diminishing value
 Generally (Oil refinery assets / Assets used in other processes / Storage tanks / Petroleum refining) | 25 years | 4.00% | 8.00%
 Used in amine treating, merox extraction, merox sweetening or potassium carbonate treating (this page) | 20 years | 5.00% | 10.00%
 
+## Compare across industries
+
+Storage tanks: effective life by industry compares the 12 rows named or headed ‘Storage tanks’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 20 years to work out each year’s decline in value.
@@ -54,6 +58,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - determination F2025L01097: https://duguid.com.au/tools/depreciation-rates/industry/petroleum-refining/used-in-amine-treating-merox-extraction-merox-sweetening-or/#source
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
 - Generally (Oil refinery assets / Assets used in other processes / Storage tanks / Petroleum refining): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-refining/storage-tanks-generally/
+- Storage tanks: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/storage-tanks/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

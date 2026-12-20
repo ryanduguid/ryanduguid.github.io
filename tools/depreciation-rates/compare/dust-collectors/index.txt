@@ -1,0 +1,83 @@
+# Dust collectors: effective life by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/dust-collectors/
+
+> Dust collectors: effective life of 12 to 20 years in 3 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Dust collectors: effective life by industry
+
+Rows named ‘Dust collectors’ most often have an effective life of 20 years: 2 of the 3 that the Commissioner’s 2025 effective life determination lists across 2 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named ‘Dust collectors’
+
+The lives range from 12 to 20 years: 2 of the 3 rows have an effective life of 20 years.
+
+Rows named ‘Dust collectors’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Dust collectors (including ducting, but excluding bagacillo collection systems) | Sugar manufacturing | 20 years | 5.00% | 10.00%
+Dust collectors (including ducting) | Sugar manufacturing | 20 years | 5.00% | 10.00%
+Dust collectors | Waste remediation and materials recovery services | 12 years | 8.33% | 16.67%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Dust collectors’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Extraction assets (including dust collectors and fans) | Other agriculture and fishing support services | 9 years | 11.11% | 22.22%
+Dust collection assets (including ductwork, dust collectors, scrubbers and fans) | Oil and fat manufacturing | 20 years | 5.00% | 10.00%
+Cyclones and dust collectors | Grain mill product manufacturing | 20 years | 5.00% | 10.00%
+Extraction and evaporation assets (including blowers, dust collectors, dryers, fans) | Grain mill product manufacturing | 15 years | 6.67% | 13.33%
+Dust management assets (including bag and dust filters, dust collectors, dust extraction hood and ducting and exhaust fans and socks) (Pet food manufacturing assets / Support assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Dust management assets (including bag and dust filters, dust collectors, dust extraction hood and ducting and exhaust fans and socks) (Prepared animal and bird feed manufacturing assets generally / Support assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Dust collection assets (including ductwork, dust collectors, extraction fans etc) | Other food product manufacturing n.e.c. | 20 years | 5.00% | 10.00%
+Dust control assets (including ductwork, dust collectors, scrubbers and fans) | Sanitary paper product manufacturing | 15 years | 6.67% | 13.33%
+Dust collectors and fume extracting assets (including bag dust collectors, blowers, cyclones and fans) | Paint and coatings manufacturing | 20 years | 5.00% | 10.00%
+Dust collection assets (including bag dust collectors, blowers, cyclones and fans) | Plaster product manufacturing | 20 years | 5.00% | 10.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/dust-collectors/#source
+- Dust collectors (including ducting, but excluding bagacillo collection systems): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-dust-collectors/
+- Dust collectors (including ducting): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-dust-collectors/
+- Dust collectors: https://duguid.com.au/tools/depreciation-rates/industry/waste-remediation-and-materials-recovery/dust-collectors/
+- Extraction assets (including dust collectors and fans): https://duguid.com.au/tools/depreciation-rates/industry/other-agriculture-and-fishing-support/extraction-assets/
+- Dust collection assets (including ductwork, dust collectors, scrubbers and fans): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/dust-collection-assets/
+- Cyclones and dust collectors: https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/cyclones-and-dust-collectors/
+- Extraction and evaporation assets (including blowers, dust collectors, dryers, fans): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/extraction-and-evaporation-assets/
+- Dust management assets (including bag and dust filters, dust collectors, dust extraction hood and ducting and exhaust fans and socks) (Pet food manufacturing assets / Support assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-dust-management-assets/
+- Dust management assets (including bag and dust filters, dust collectors, dust extraction hood and ducting and exhaust fans and socks) (Prepared animal and bird feed manufacturing assets generally / Support assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-dust-management-assets/
+- Dust collection assets (including ductwork, dust collectors, extraction fans etc): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/dust-collection-assets/
+- Dust control assets (including ductwork, dust collectors, scrubbers and fans): https://duguid.com.au/tools/depreciation-rates/industry/sanitary-paper-product-manufacturing/dust-control-assets/
+- Dust collectors and fume extracting assets (including bag dust collectors, blowers, cyclones and fans): https://duguid.com.au/tools/depreciation-rates/industry/paint-and-coatings-manufacturing/dust-collectors-and-fume-extracting-assets/
+- Dust collection assets (including bag dust collectors, blowers, cyclones and fans): https://duguid.com.au/tools/depreciation-rates/industry/plaster-product-manufacturing/dust-collection-assets/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

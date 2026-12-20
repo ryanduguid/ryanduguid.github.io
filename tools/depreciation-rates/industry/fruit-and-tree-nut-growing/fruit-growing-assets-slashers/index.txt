@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-tree-n
 
 ‘Cleaning and mulching assets: Slashers’, for an asset used in Fruit and tree nut growing, has an effective life of 8 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2008.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -50,6 +50,10 @@ Slashers (Agriculture) | Agriculture | 7 years | 14.29% | 28.57%
 Slashers (Vegetable growing (outdoors) and sugar cane growing) | Vegetable growing (outdoors) and sugar cane growing | 8 years | 12.50% | 25.00%
 Slashers (Tractor attachments) | Gardening services | 4 years | 25.00% | 50.00%
 
+## Compare across industries
+
+Slashers: effective life by industry compares the 5 rows named ‘Slashers’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 8 years to work out each year’s decline in value.
@@ -72,6 +76,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Slashers (Agriculture): https://duguid.com.au/tools/depreciation-rates/industry/agriculture/slashers/
 - Slashers (Vegetable growing (outdoors) and sugar cane growing): https://duguid.com.au/tools/depreciation-rates/industry/vegetable-growing-outdoors-and-sugar/slashers/
 - Slashers (Tractor attachments): https://duguid.com.au/tools/depreciation-rates/industry/gardening-services/slashers/
+- Slashers: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/slashers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

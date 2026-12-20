@@ -1,0 +1,66 @@
+# Digital cameras: effective life by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/digital-cameras/
+
+> Digital cameras: effective life of 3 to 5 years in 9 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Digital cameras: effective life by industry
+
+Rows named or headed ‘Digital cameras’ most often have an effective life of 3 years: 5 of the 9 that the Commissioner’s 2025 effective life determination lists across 3 industries and Table B.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). The rows below show which of them are in Table B.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named or headed ‘Digital cameras’
+
+The lives range from 3 to 5 years: 5 of the 9 rows have an effective life of 3 years.
+
+Rows named or headed ‘Digital cameras’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Digital cameras (Cameras) | Motion picture and video activities | 5 years | 20.00% | 40.00%
+Digital cameras (Scientific, medical and pharmaceutical research assets) | Scientific research services | 3 years | 33.33% | 66.67%
+Compact cameras (including point and shoot cameras) | Professional photographic services | 3 years | 33.33% | 66.67%
+Compact system cameras (including bridge cameras, micro four-thirds cameras, mirrorless cameras) | Professional photographic services | 3 years | 33.33% | 66.67%
+Medium format single lens reflex (SLR) camera systems (including camera bodies and digital backs) | Professional photographic services | 4 years | 25.00% | 50.00%
+SLR cameras (including full-frame SLR cameras) | Professional photographic services | 3 years | 33.33% | 66.67%
+Camera lenses (Digital cameras) | Table B, Digital cameras | 5 years | 20.00% | 40.00%
+Medium format single lens reflex (SLR) system (including camera bodies and digital backs) | Table B, Digital cameras | 4 years | 25.00% | 50.00%
+Others (Digital cameras) | Table B, Digital cameras | 3 years | 33.33% | 66.67%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/digital-cameras/#source
+- Digital cameras (Cameras): https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-and-video-activities/digital-cameras/
+- Digital cameras (Scientific, medical and pharmaceutical research assets): https://duguid.com.au/tools/depreciation-rates/industry/scientific-research-services/digital-cameras/
+- Compact cameras (including point and shoot cameras): https://duguid.com.au/tools/depreciation-rates/industry/professional-photographic-services/compact-cameras/
+- Compact system cameras (including bridge cameras, micro four-thirds cameras, mirrorless cameras): https://duguid.com.au/tools/depreciation-rates/industry/professional-photographic-services/compact-system-cameras/
+- Medium format single lens reflex (SLR) camera systems (including camera bodies and digital backs): https://duguid.com.au/tools/depreciation-rates/industry/professional-photographic-services/medium-format-single-lens-reflex-camera-systems/
+- SLR cameras (including full-frame SLR cameras): https://duguid.com.au/tools/depreciation-rates/industry/professional-photographic-services/slr-cameras/
+- Camera lenses (Digital cameras): https://duguid.com.au/tools/depreciation-rates/asset/digital-cameras/camera-lenses/
+- Medium format single lens reflex (SLR) system (including camera bodies and digital backs): https://duguid.com.au/tools/depreciation-rates/asset/digital-cameras/medium-format-single-lens-reflex-system/
+- Others (Digital cameras): https://duguid.com.au/tools/depreciation-rates/asset/digital-cameras/others/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-
 
 ‘Steel coil blanking or shear line assets: Levellers’, for an asset used in Steel coil roll forming, slitting and blanking and sheet metal forming, has an effective life of 15 years (F2025L01097), last reviewed and determined on 1 July 2012.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -55,6 +55,10 @@ Similarly named rows. Effective lives and rates from the source determination.
 Row | Industry or table | Life | Prime cost | Diminishing value
 Levellers (incorporating gearboxes and drives) | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
 
+## Compare across industries
+
+Levellers: effective life by industry compares the 2 rows named ‘Levellers’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 15 years to work out each year’s decline in value.
@@ -82,6 +86,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Scissor lifts (Steel coil blanking or shear line assets): https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/scissor-lifts/
 - Stackers (Steel coil blanking or shear line assets): https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/steel-coil-blanking-or-shear-stackers/
 - Levellers (incorporating gearboxes and drives): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/levellers/
+- Levellers: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/levellers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

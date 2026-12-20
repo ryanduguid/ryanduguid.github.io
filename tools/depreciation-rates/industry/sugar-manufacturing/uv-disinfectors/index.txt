@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufactur
 
 ‘Bottling assets: UV disinfectors’, for an asset used in Sugar manufacturing, has an effective life of 15 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2011.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -47,6 +47,10 @@ Similarly named rows. Effective lives and rates from the source determination.
 Row | Industry or table | Life | Prime cost | Diminishing value
 UV disinfectors (Tertiary treatment assets) | Sewerage and drainage services | 25 years | 4.00% | 8.00%
 
+## Compare across industries
+
+Packaging assets: effective life by industry compares the 200 rows named or headed ‘Packaging assets’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 15 years to work out each year’s decline in value.
@@ -66,6 +70,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Bottle capping, filling and unscrambling machines: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/bottle-capping-filling-and-unscrambling-machines/
 - Syrup and treacle filter presses: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/syrup-and-treacle-filter-presses/
 - UV disinfectors (Tertiary treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/uv-disinfectors/
+- Packaging assets: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/packaging-assets/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

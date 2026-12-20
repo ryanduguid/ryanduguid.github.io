@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-an
 
 ‘Emissions control assets: Dust catchers (incorporating supporting structures)’, for an asset used in Iron smelting and steel manufacturing, has an effective life of 15 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2010.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -46,6 +46,10 @@ Scrubbers (incorporating support structure and spray systems) | 15 years | 6.67%
 Uptakes, bleeders and platforms, downcomers, dust dumping, valves and hydraulics | 15 years | 6.67% | 13.33%
 Waste gas collector mains and ducts (Blast furnace assets / Emissions control assets / Iron smelting and steel manufacturing) | 15 years | 6.67% | 13.33%
 
+## Compare across industries
+
+Emissions control assets: effective life by industry compares the 45 rows named or headed ‘Emissions control assets’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 15 years to work out each year’s decline in value.
@@ -70,6 +74,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Scrubbers (incorporating support structure and spray systems): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/blast-furnace-assets-scrubbers/
 - Uptakes, bleeders and platforms, downcomers, dust dumping, valves and hydraulics: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/uptakes-bleeders-and-platforms-downcomers-dust-dumping/
 - Waste gas collector mains and ducts (Blast furnace assets / Emissions control assets / Iron smelting and steel manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/blast-furnace-assets-waste-gas-collector-mains-and-ducts/
+- Emissions control assets: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/emissions-control-assets/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
