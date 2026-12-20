@@ -8018,7 +8018,7 @@ test('the ATO penalties page opens on spec G9 and dates its sources', () => {
   assert.deepEqual(result.tables.working, [['21 November 2025 to 31 December 2025', '41 days', '10.61% a year'],
     ['1 January 2026 to 31 March 2026', '90 days', '10.65% a year'], ['1 April 2026 to 30 June 2026', '91 days', '10.96% a year']]);
   for (const cited of ['General interest charge (GIC) rates</a> (last updated 7 December 2026)', 'Penalty units</a> (last updated 26 June 2026), read 22 November 2026',
-    'Credit interest rates and calculation</a> (last updated 19 June 2026), read 22 November 2026', 'each the GIC rate less 4 percentage points']) {
+    'Credit interest rates and calculation</a> (last updated 8 December 2026), read 21 December 2026', 'each the GIC rate less 4 percentage points']) {
     assert.ok(atoHtml.includes(cited), cited);
   }
 });
@@ -8101,10 +8101,11 @@ test('SIC and the base interest rate come from the GIC table less 4 and 7 points
   assert.deepEqual([sicDay('2027-01-01'), sicDay('2026-10-01'), sicDay('2026-01-01'), sicDay('2005-04-01')], [7.93, 7.51, 6.65, 8.63]);
   assert.equal(atoCode({ question: 'sic', year: '2026-27', amount: '100', due_date: '2005-03-31', notice_date: '2026-07-01' }), 'ato_interest_penalties.rate_unpublished');
   assert.equal(atoCode({ question: 'sic', year: '2026-27', amount: '100', due_date: '2027-03-31', notice_date: '2027-04-02' }), 'ato_interest_penalties.rate_unpublished');
-  const base = ato({ question: 'early_payment_interest', year: '2026-27', amount: '100', liability: 'income_tax', paid_on: '2026-09-01',
-    due_date: '2026-10-31', full_self_assessment: true }).stretches.map((s) => s.rate);
-  // The ATO's credit interest page: 4.43% for July to September 2026; October to December is the GIC rate 11.51% less 7.
-  assert.deepEqual(base, [4.43, 4.51]);
+  const base = ato({ question: 'early_payment_interest', year: '2026-27', amount: '100', liability: 'income_tax', paid_on: '2023-07-01',
+    due_date: '2027-03-31', full_self_assessment: true }).stretches.map((s) => s.rate);
+  // The ATO's credit interest page (last updated 8 December 2026): every quarter it lists, July 2023 to March 2027.
+  assert.deepEqual(base, [3.9, 4.15, 4.38, 4.34, 4.36, 4.38, 4.42, 4.17, 3.78, 3.61, 3.65, 3.96, 4.43, 4.51, 4.93]);
+  assert.ok(atoHtml.includes('4.51% for October to December 2026 and 4.93% for January to March 2027'));
 });
 
 test('the penalty unit is the ATO table’s value at the start of each 28-day period', () => {
