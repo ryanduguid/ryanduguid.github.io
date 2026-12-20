@@ -3,7 +3,7 @@
 
 //! What every page can look up: the data, the addresses and the rows that share wording.
 use super::load::{Data, Entry, Group, Table};
-use super::{BASE_URL, Kind, Plan, Result, address, asset, group, unique};
+use super::{BASE_URL, Kind, Plan, Result, address, asset, group, name, unique};
 use std::collections::HashMap;
 
 /// A row with a life, by its group and its place there: `None` for a Table B top-level row.
@@ -14,6 +14,8 @@ pub struct Site<'a> {
     pub plan: &'a Plan,
     /// The rows with a life whose own wording, without asides, gives the same words.
     pub same_words: HashMap<Vec<String>, Vec<RowRef>>,
+    /// The place in the plan's names of each name with a page, by its words.
+    pub names: HashMap<Vec<String>, usize>,
     /// Each page's H1, title and description, by address; no 2 pages share one.
     heads: HashMap<&'a str, Head>,
 }
@@ -32,6 +34,8 @@ fn candidates(data: &Data, plan: &Plan) -> [Vec<Vec<String>>; 3] {
     for page in &plan.pages {
         let [h1, title, description] = match page.kind {
             Kind::Index(table) => group::index_candidates(&data.source, table),
+            Kind::Names => name::index_candidates(&data.source, plan.names.len()),
+            Kind::Name(index) => name::candidates_for(data, &plan.names[index]),
             Kind::Group => group::candidates(&data.groups[page.group]),
             Kind::Asset(row) => {
                 let group = &data.groups[page.group];
@@ -134,10 +138,17 @@ impl<'a> Site<'a> {
                 )
             })
             .collect();
+        let names = plan
+            .names
+            .iter()
+            .enumerate()
+            .map(|(index, name)| (name.key.clone(), index))
+            .collect();
         Ok(Site {
             data,
             plan,
             same_words,
+            names,
             heads,
         })
     }
@@ -212,7 +223,7 @@ impl<'a> Site<'a> {
     }
 }
 
-fn self_entry(data: &Data, (group, entry): RowRef) -> &Entry {
+pub(super) fn self_entry(data: &Data, (group, entry): RowRef) -> &Entry {
     let group = &data.groups[group];
     match entry {
         None => group

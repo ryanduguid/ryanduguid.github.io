@@ -1,0 +1,95 @@
+# Kilns: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/kilns/
+
+> Kilns: effective life of 20 to 40 years in 6 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Kilns: effective life by industry
+
+Rows named ‘Kilns’ have an effective life of 20 to 40 years in the Commissioner’s 2025 effective life determination, which lists 6 of them across 5 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Kilns
+
+The lives differ: 3 of the 6 rows have an effective life of 20 years.
+
+Rows named Kilns. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Kilns (Hop growers’ plant) | Agriculture | 20 years | 5.00% | 10.00%
+Concrete (Kilns) | Grain mill product manufacturing | 40 years | 2.50% | 5.00%
+Stainless steel (Kilns) | Grain mill product manufacturing | 25 years | 4.00% | 8.00%
+Kilns (Salt manufacturing and refining assets) | Basic inorganic chemical manufacturing | 20 years | 5.00% | 10.00%
+Kilns (Clay brick and paver manufacturing assets) | Ceramic product manufacturing | 20 years | 5.00% | 10.00%
+Kilns (incorporating kiln shell, inlet chamber, roller stations, thrust unit, kiln hood, burner and drive) | Cement manufacturing | 25 years | 4.00% | 8.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Kilns’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Calcination process assets (including kilns) | MINING | 25 years | 4.00% | 8.00%
+Roasting process assets (including kilns and furnaces) | MINING | 30 years | 3.33% | 6.67%
+Carbon regeneration kilns (Gold ore processing assets) | Gold ore mining | 12 years | 8.33% | 16.67%
+Rotary dryer kilns | Mineral sand mining | 30 years | 3.33% | 6.67%
+Thermal reduction assets (including cooler kilns, cooling towers, heat exchangers and reduction kilns) | Mineral sand mining | 30 years | 3.33% | 6.67%
+Carbon regeneration kilns (Clarification and de-colourising assets) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Furnaces, barley smokers, crispers and malt kilns | Spirit manufacturing | 15 years | 6.67% | 13.33%
+Timber drying kilns and reconditioners | Log sawmilling and timber dressing | 15 years | 6.67% | 13.33%
+Major assets (including bleaching towers, digesters, electrostatic precipitators, evaporators, lime kilns, pulp baling lines, recovery boilers, and strippers) | Pulp, paper and converted paper product manufacturing | 20 years | 5.00% | 10.00%
+Rapid fire shuttle kilns (used in the manufacture of ceramic tiles) | Ceramic product manufacturing | 13 1/3 years | 7.50% | 15.00%
+Lime kilns (incorporating rollers, tyres, support structures, drives, motors and gearboxes) | Iron smelting and steel manufacturing | 25 years | 4.00% | 8.00%
+Rotary kilns (incorporating bearings, drive gear and drive system) | Iron smelting and steel manufacturing | 30 years | 3.33% | 6.67%
+Calciners and kilns | Alumina production | 25 years | 4.00% | 8.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/kilns/#source
+- Kilns (Hop growers’ plant): https://duguid.com.au/tools/depreciation-rates/industry/agriculture/kilns/
+- Concrete (Kilns): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/kilns-concrete/
+- Stainless steel (Kilns): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/kilns-stainless-steel/
+- Kilns (Salt manufacturing and refining assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/kilns/
+- Kilns (Clay brick and paver manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/ceramic-product-manufacturing/kilns/
+- Kilns (incorporating kiln shell, inlet chamber, roller stations, thrust unit, kiln hood, burner and drive): https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/kilns/
+- Calcination process assets (including kilns): https://duguid.com.au/tools/depreciation-rates/industry/mining/calcination-process-assets/
+- Roasting process assets (including kilns and furnaces): https://duguid.com.au/tools/depreciation-rates/industry/mining/roasting-process-assets/
+- Carbon regeneration kilns (Gold ore processing assets): https://duguid.com.au/tools/depreciation-rates/industry/gold-ore-mining/carbon-regeneration-kilns/
+- Rotary dryer kilns: https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/rotary-dryer-kilns/
+- Thermal reduction assets (including cooler kilns, cooling towers, heat exchangers and reduction kilns): https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/thermal-reduction-assets/
+- Carbon regeneration kilns (Clarification and de-colourising assets): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/carbon-regeneration-kilns/
+- Furnaces, barley smokers, crispers and malt kilns: https://duguid.com.au/tools/depreciation-rates/industry/spirit-manufacturing/furnaces-barley-smokers-crispers-and-malt-kilns/
+- Timber drying kilns and reconditioners: https://duguid.com.au/tools/depreciation-rates/industry/log-sawmilling-and-timber-dressing/timber-drying-kilns-and-reconditioners/
+- Major assets (including bleaching towers, digesters, electrostatic precipitators, evaporators, lime kilns, pulp baling lines, recovery boilers, and strippers): https://duguid.com.au/tools/depreciation-rates/industry/pulp-paper-and-converted-paper-product/major-assets/
+- Rapid fire shuttle kilns (used in the manufacture of ceramic tiles): https://duguid.com.au/tools/depreciation-rates/industry/ceramic-product-manufacturing/rapid-fire-shuttle-kilns/
+- Lime kilns (incorporating rollers, tyres, support structures, drives, motors and gearboxes): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/lime-kilns/
+- Rotary kilns (incorporating bearings, drive gear and drive system): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/rotary-kilns/
+- Calciners and kilns: https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/calciners-and-kilns/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-
 
 ‘Steel coil slitting assets: Coil cars’, for an asset used in Steel coil roll forming, slitting and blanking and sheet metal forming, has an effective life of 15 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2012.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -56,6 +56,10 @@ Similarly named rows. Effective lives and rates from the source determination.
 Row | Industry or table | Life | Prime cost | Diminishing value
 Coil cars (including hydraulic sliding floor plates) | Iron smelting and steel manufacturing | 13 years | 7.69% | 15.38%
 
+## Compare across industries
+
+Coil cars: effective life by industry compares the 4 rows named ‘Coil cars’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 15 years to work out each year’s decline in value.
@@ -83,6 +87,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Downenders (incorporating conveyors, hydraulics and controls): https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/downenders/
 - Steel coil roll forming, slitting and blanking and sheet metal forming: https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/
 - Coil cars (including hydraulic sliding floor plates): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/coil-cars/
+- Coil cars: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/coil-cars/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

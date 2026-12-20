@@ -1,0 +1,119 @@
+# Instruments: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/instruments/
+
+> Instruments: effective life of 5 to 12 1/2 years in 8 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Instruments: effective life by industry
+
+Rows named ‘Instruments’ have an effective life of 5 to 12 1/2 years in the Commissioner’s 2025 effective life determination, which lists 8 of them across 6 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Instruments
+
+The lives differ from row to row.
+
+Rows named Instruments. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Instruments (including sensors) | Nursery and floriculture production | 10 years | 10.00% | 20.00%
+Instruments (including sensors and water quality meters) | Aquaculture | 5 years | 20.00% | 40.00%
+Instruments (MINING) | MINING | 10 years | 10.00% | 20.00%
+Instruments (Coal mining) | Coal mining | 10 years | 10.00% | 20.00%
+Instruments (Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas (LNG) or liquid petroleum gas (LPG) but not if the manufacture occurs in an oil refinery) | Oil and gas extraction | 12 1/2 years | 8.00% | 16.00%
+Instruments (including level, pressure and temperature indicators) (Gas production assets) | Oil and gas extraction | 12 1/2 years | 8.00% | 16.00%
+Instruments (including level, pressure and temperature indicators) (Oil production assets) | Oil and gas extraction | 12 1/2 years | 8.00% | 16.00%
+Instruments (including temperature probes, control panels, gas analysers, location sensors, carbon monoxide monitors, pressure controls, temperature controls, pyrometers, strip position sensors, gamma ray detectors, hot metal detectors, x-ray gauges, width gauges, thickness gauges) | Iron smelting and steel manufacturing | 7 years | 14.29% | 28.57%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Instruments’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Instruments for measuring backfat or eye muscle or detecting pregnancy, ultrasound type (incorporating probe and monitor) | Sheep farming | 5 years | 20.00% | 40.00%
+Instruments for measuring wool fibre fineness, laser type | Sheep farming | 10 years | 10.00% | 20.00%
+Instruments for measuring backfat or detecting pregnancy, ultrasound types (incorporating probes and monitors) | Pig farming | 5 years | 20.00% | 40.00%
+Ground geophysical assets (including gravity instruments, resistivity receivers and transmitters, scintillometers and spectrometers) | Mineral exploration services | 5 years | 20.00% | 40.00%
+Instruments and sensors | Meat processing | 10 years | 10.00% | 20.00%
+Control system and monitoring assets (including programmable logic controllers (PLCs), variable speed drives (VSDs), instruments and sensors) | Sanitary paper product manufacturing | 10 years | 10.00% | 20.00%
+Intermediate bulk containers, bins and vessels (including instruments, pipes, pumps and valves) used to hold and transfer formulations during various stages of production | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Flight instruments | Scenic and sightseeing transport | 10 years | 10.00% | 20.00%
+Digital measuring instruments (including vehicle classifiers (laser or infrared) and electronic toll collection readers (radio frequency)) | Other transport support services n.e.c. | 4 years | 25.00% | 50.00%
+Atomic Absorption Spectroscopy (AAS) instruments | Scientific testing and analysis services | 10 years | 10.00% | 20.00%
+Auto titration instruments | Scientific testing and analysis services | 7 years | 14.29% | 28.57%
+Endoscopes (flexible and rigid) and endoscopic surgical instruments | Hospitals | 4 years | 25.00% | 50.00%
+Handheld manually operated instruments | Hospitals | 8 years | 12.50% | 25.00%
+Powered instruments (including drills, saws, shavers, non-disposable instrument accessories and power sources) | Hospitals | 7 years | 14.29% | 28.57%
+Surgical instruments (including forceps, needle holders, scissors, skin graft knives) | General practice medical services | 8 years | 12.50% | 25.00%
+Trolleys (including instrument and treatment trolleys) | General practice medical services | 10 years | 10.00% | 20.00%
+Hand-held manually operated instruments | Dental services | 3 years | 33.33% | 66.67%
+Podiatric instruments | Podiatry services | 3 years | 33.33% | 66.67%
+Control systems and control system assets (including control cabinets and panels, instruments, programmable logic controllers (PLCs), sensors, switchgear telemetry and variable speed drives (VSDs)) | Table B, Control systems and control system assets (including control cabinets and panels, instruments, programmable logic controllers (PLCs), sensors, switchgear telemetry and variable speed drives (VSDs)) | 10 years | 10.00% | 20.00%
+Brass instruments (including bugles, cornets, euphoniums, horns, sousaphones, trombones, trumpets and tubas) | Table B, Musical instruments and associated equipment | 10 years | 10.00% | 20.00%
+Percussion instruments (including chimes, cymbals, drums, gongs, maracas and tambourines) | Table B, Musical instruments and associated equipment | 5 years | 20.00% | 40.00%
+Stringed instruments (including banjos, basses, cellos, guitars, harps, mandolins, tiples, ukuleles, violas and violins) | Table B, Musical instruments and associated equipment | 10 years | 10.00% | 20.00%
+Woodwind instruments (including bagpipes, bassoons, clarinets, flutes, oboes, pan pipes, piccolos and recorders) | Table B, Musical instruments and associated equipment | 10 years | 10.00% | 20.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/instruments/#source
+- Instruments (including sensors): https://duguid.com.au/tools/depreciation-rates/industry/nursery-and-floriculture-production/instruments/
+- Instruments (including sensors and water quality meters): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/instruments/
+- Instruments (MINING): https://duguid.com.au/tools/depreciation-rates/industry/mining/instruments/
+- Instruments (Coal mining): https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/instruments/
+- Instruments (Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas (LNG) or liquid petroleum gas (LPG) but not if the manufacture occurs in an oil refinery): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/assets-used-to-manufacture-instruments/
+- Instruments (including level, pressure and temperature indicators) (Gas production assets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/gas-production-assets-instruments/
+- Instruments (including level, pressure and temperature indicators) (Oil production assets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/oil-production-assets-instruments/
+- Instruments (including temperature probes, control panels, gas analysers, location sensors, carbon monoxide monitors, pressure controls, temperature controls, pyrometers, strip position sensors, gamma ray detectors, hot metal detectors, x-ray gauges, width gauges, thickness gauges): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/instruments/
+- Instruments for measuring backfat or eye muscle or detecting pregnancy, ultrasound type (incorporating probe and monitor): https://duguid.com.au/tools/depreciation-rates/industry/sheep-farming/instruments-for-measuring-backfat-or-eye-muscle-or-detecting/
+- Instruments for measuring wool fibre fineness, laser type: https://duguid.com.au/tools/depreciation-rates/industry/sheep-farming/instruments-for-measuring-wool-fibre-fineness-laser-type/
+- Instruments for measuring backfat or detecting pregnancy, ultrasound types (incorporating probes and monitors): https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/instruments-for-measuring-backfat-or-detecting-pregnancy/
+- Ground geophysical assets (including gravity instruments, resistivity receivers and transmitters, scintillometers and spectrometers): https://duguid.com.au/tools/depreciation-rates/industry/mineral-exploration-services/ground-geophysical-assets/
+- Instruments and sensors: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/instruments-and-sensors/
+- Control system and monitoring assets (including programmable logic controllers (PLCs), variable speed drives (VSDs), instruments and sensors): https://duguid.com.au/tools/depreciation-rates/industry/sanitary-paper-product-manufacturing/control-system-and-monitoring-assets/
+- Intermediate bulk containers, bins and vessels (including instruments, pipes, pumps and valves) used to hold and transfer formulations during various stages of production: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/intermediate-bulk-containers-bins-and-vessels-used-to-hold/
+- Flight instruments: https://duguid.com.au/tools/depreciation-rates/industry/scenic-and-sightseeing-transport/flight-instruments/
+- Digital measuring instruments (including vehicle classifiers (laser or infrared) and electronic toll collection readers (radio frequency)): https://duguid.com.au/tools/depreciation-rates/industry/other-transport-support-services-n-e-c/digital-measuring-instruments/
+- Atomic Absorption Spectroscopy (AAS) instruments: https://duguid.com.au/tools/depreciation-rates/industry/scientific-testing-and-analysis-services/atomic-absorption-spectroscopy-instruments/
+- Auto titration instruments: https://duguid.com.au/tools/depreciation-rates/industry/scientific-testing-and-analysis-services/auto-titration-instruments/
+- Endoscopes (flexible and rigid) and endoscopic surgical instruments: https://duguid.com.au/tools/depreciation-rates/industry/hospitals/endoscopes-and-endoscopic-surgical-instruments/
+- Handheld manually operated instruments: https://duguid.com.au/tools/depreciation-rates/industry/hospitals/handheld-manually-operated-instruments/
+- Powered instruments (including drills, saws, shavers, non-disposable instrument accessories and power sources): https://duguid.com.au/tools/depreciation-rates/industry/hospitals/powered-instruments/
+- Surgical instruments (including forceps, needle holders, scissors, skin graft knives): https://duguid.com.au/tools/depreciation-rates/industry/general-practice-medical-services/surgical-instruments/
+- Trolleys (including instrument and treatment trolleys): https://duguid.com.au/tools/depreciation-rates/industry/general-practice-medical-services/trolleys/
+- Hand-held manually operated instruments: https://duguid.com.au/tools/depreciation-rates/industry/dental-services/hand-held-manually-operated-instruments/
+- Podiatric instruments: https://duguid.com.au/tools/depreciation-rates/industry/podiatry-services/podiatric-instruments/
+- Control systems and control system assets (including control cabinets and panels, instruments, programmable logic controllers (PLCs), sensors, switchgear telemetry and variable speed drives (VSDs)): https://duguid.com.au/tools/depreciation-rates/asset/control-systems-and-control-system/
+- Brass instruments (including bugles, cornets, euphoniums, horns, sousaphones, trombones, trumpets and tubas): https://duguid.com.au/tools/depreciation-rates/asset/musical-instruments-and-associated/brass-instruments/
+- Percussion instruments (including chimes, cymbals, drums, gongs, maracas and tambourines): https://duguid.com.au/tools/depreciation-rates/asset/musical-instruments-and-associated/percussion-instruments/
+- Stringed instruments (including banjos, basses, cellos, guitars, harps, mandolins, tiples, ukuleles, violas and violins): https://duguid.com.au/tools/depreciation-rates/asset/musical-instruments-and-associated/stringed-instruments/
+- Woodwind instruments (including bagpipes, bassoons, clarinets, flutes, oboes, pan pipes, piccolos and recorders): https://duguid.com.au/tools/depreciation-rates/asset/musical-instruments-and-associated/woodwind-instruments/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

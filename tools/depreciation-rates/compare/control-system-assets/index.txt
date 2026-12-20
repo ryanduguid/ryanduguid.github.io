@@ -1,0 +1,143 @@
+# Control system assets: effective life by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/control-system-assets/
+
+> Control system assets: effective life of 5 to 20 years in 39 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Control system assets: effective life by industry
+
+Rows named ‘Control system assets’ have an effective life of 5 to 20 years in the Commissioner’s 2025 effective life determination, which lists 39 of them across 18 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Control system assets
+
+The lives differ: 33 of the 39 rows have an effective life of 10 years.
+
+Rows named Control system assets. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Flow meters (Control systems assets) | Meat processing | 10 years | 10.00% | 20.00%
+Instruments and sensors | Meat processing | 10 years | 10.00% | 20.00%
+Turbidity meters | Meat processing | 7 years | 14.29% | 28.57%
+Variable speed drives (VSDs) (Meat processing) | Meat processing | 10 years | 10.00% | 20.00%
+Control system assets (excluding personal computers but including program logic controllers (PLCs) and switchgear) | Fruit and vegetable processing | 10 years | 10.00% | 20.00%
+Control cabinets and switchgear (Sugar milling assets / Support assets / Control system assets / Sugar manufacturing) | Sugar manufacturing | 10 years | 10.00% | 20.00%
+Instrumentation (Sugar milling assets / Support assets / Control system assets / Sugar manufacturing) | Sugar manufacturing | 10 years | 10.00% | 20.00%
+Programmable logic controllers (PLCs) (Control system assets) | Sugar manufacturing | 10 years | 10.00% | 20.00%
+Switchboards (Sugar milling assets / Support assets / Control system assets / Sugar manufacturing) | Sugar manufacturing | 20 years | 5.00% | 10.00%
+Variable speed drives (VSDs) (Sugar milling assets / Support assets / Control system assets / Sugar manufacturing) | Sugar manufacturing | 10 years | 10.00% | 20.00%
+Control cabinets and switchgear (Sugar refining assets / Support assets / Control system assets / Sugar manufacturing) | Sugar manufacturing | 10 years | 10.00% | 20.00%
+Instrumentation (Sugar refining assets / Support assets / Control system assets / Sugar manufacturing) | Sugar manufacturing | 10 years | 10.00% | 20.00%
+Program logic controllers (PLCs) | Sugar manufacturing | 10 years | 10.00% | 20.00%
+Switchboards (Sugar refining assets / Support assets / Control system assets / Sugar manufacturing) | Sugar manufacturing | 20 years | 5.00% | 10.00%
+Variable speed drives (VSDs) (Sugar refining assets / Support assets / Control system assets / Sugar manufacturing) | Sugar manufacturing | 10 years | 10.00% | 20.00%
+Control system assets (including programmable logic controllers (PLCs) and variable speed drives (VSDs)) | Other food product manufacturing n.e.c. | 10 years | 10.00% | 20.00%
+Control system assets (including control cabinets and switchgear, instrumentation, programmable logic controllers (PLCs) and variable speed drives (VSDs)) | Other food product manufacturing n.e.c. | 10 years | 10.00% | 20.00%
+Control system assets (excluding personal computers, but including program logic controllers (PLCs) and switchgear) | Soft drink, cordial and syrup manufacturing | 10 years | 10.00% | 20.00%
+Control system assets (excluding personal computers) | Beer manufacturing (except non-alcoholic beer) | 10 years | 10.00% | 20.00%
+Control systems assets (excluding computers) | Petroleum refining | 10 years | 10.00% | 20.00%
+Control cabinets and panels, programmable logic controllers (PLCs) and variable speed drives (VSDs) | Industrial gas manufacturing | 10 years | 10.00% | 20.00%
+System monitoring assets (including instrumentation and sensors and transmitters for level, pressure, speed and temperature measurement) (Industrial gas manufacturing) | Industrial gas manufacturing | 10 years | 10.00% | 20.00%
+Control cabinets and panels, programmable logic controllers (PLCs), switchgear and variable speed drives (VSDs) | Basic organic chemical manufacturing | 10 years | 10.00% | 20.00%
+System monitoring assets (including instrumentation and sensors and transmitters for level, pressure, speed and temperature measurement) (Basic organic chemical manufacturing) | Basic organic chemical manufacturing | 10 years | 10.00% | 20.00%
+Control cabinets and panels, program logic controllers (PLCs), switchgear and variable speed drives (VSDs) | Basic inorganic chemical manufacturing | 10 years | 10.00% | 20.00%
+System monitoring assets (including instrumentation and sensors and transmitters for level, pressure, speed and temperature measurement) (Basic inorganic chemical manufacturing) | Basic inorganic chemical manufacturing | 10 years | 10.00% | 20.00%
+Control system assets (including control cabinets and panels, programmable logic controllers (PLCs), switchgear and variable speed drives (VSDs)) | Polymer film and sheet packaging material manufacturing | 10 years | 10.00% | 20.00%
+Control system assets (Paint and coatings manufacturing assets) | Paint and coatings manufacturing | 10 years | 10.00% | 20.00%
+Control system assets (Prefabricated concrete product manufacturing assets) | Concrete product manufacturing | 10 years | 10.00% | 20.00%
+Instruments (including temperature probes, control panels, gas analysers, location sensors, carbon monoxide monitors, pressure controls, temperature controls, pyrometers, strip position sensors, gamma ray detectors, hot metal detectors, x-ray gauges, width gauges, thickness gauges) | Iron smelting and steel manufacturing | 7 years | 14.29% | 28.57%
+Programmable logic controllers (PLCs) and distributed control systems (DCS) | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
+Uninterruptible power supplies (UPS) | Iron smelting and steel manufacturing | 5 years | 20.00% | 40.00%
+Control systems assets (Alumina manufacturing (including bauxite refining and calcined alumina manufacturing)) | Alumina production | 10 years | 10.00% | 20.00%
+Control systems assets (Aluminium smelting) | Aluminium smelting | 10 years | 10.00% | 20.00%
+Motion controllers | Steel coil roll forming, slitting and blanking and sheet metal forming | 10 years | 10.00% | 20.00%
+Programmable logic controllers (PLCs) (Control systems assets) | Steel coil roll forming, slitting and blanking and sheet metal forming | 10 years | 10.00% | 20.00%
+Potentiometers (Control systems assets) | Steel coil roll forming, slitting and blanking and sheet metal forming | 5 years | 20.00% | 40.00%
+Variable speed drives (VSDs) (Steel coil roll forming, slitting and blanking and sheet metal forming) | Steel coil roll forming, slitting and blanking and sheet metal forming | 10 years | 10.00% | 20.00%
+Control system assets (including supervisory control and data acquisition (SCADA) systems and vehicle preparation systems) | Railway rolling stock manufacturing and repair services | 10 years | 10.00% | 20.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Control system assets’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Control system assets – programmable logic controllers (PLCs) and hardware | Water transport and support services | 10 years | 10.00% | 20.00%
+Control systems and control system assets (Postal delivery services) | Postal services | 10 years | 10.00% | 20.00%
+Control systems and control system assets (Materials handling equipment) | Courier pick-up and delivery services | 10 years | 10.00% | 20.00%
+Control systems and control system assets (including control cabinets and panels, instruments, programmable logic controllers (PLCs), sensors, switchgear telemetry and variable speed drives (VSDs)) | Table B, Control systems and control system assets (including control cabinets and panels, instruments, programmable logic controllers (PLCs), sensors, switchgear telemetry and variable speed drives (VSDs)) | 10 years | 10.00% | 20.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/control-system-assets/#source
+- Flow meters (Control systems assets): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/flow-meters/
+- Instruments and sensors: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/instruments-and-sensors/
+- Turbidity meters: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/turbidity-meters/
+- Variable speed drives (VSDs) (Meat processing): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/variable-speed-drives/
+- Control system assets (excluding personal computers but including program logic controllers (PLCs) and switchgear): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/control-system-assets/
+- Control cabinets and switchgear (Sugar milling assets / Support assets / Control system assets / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-control-cabinets-and-switchgear/
+- Instrumentation (Sugar milling assets / Support assets / Control system assets / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-instrumentation/
+- Programmable logic controllers (PLCs) (Control system assets): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/programmable-logic-controllers/
+- Switchboards (Sugar milling assets / Support assets / Control system assets / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-switchboards/
+- Variable speed drives (VSDs) (Sugar milling assets / Support assets / Control system assets / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-variable-speed-drives/
+- Control cabinets and switchgear (Sugar refining assets / Support assets / Control system assets / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-control-cabinets-and-switchgear/
+- Instrumentation (Sugar refining assets / Support assets / Control system assets / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-instrumentation/
+- Program logic controllers (PLCs): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/program-logic-controllers/
+- Switchboards (Sugar refining assets / Support assets / Control system assets / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-switchboards/
+- Variable speed drives (VSDs) (Sugar refining assets / Support assets / Control system assets / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-variable-speed-drives/
+- Control system assets (including programmable logic controllers (PLCs) and variable speed drives (VSDs)): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/coffee-processing-assets-control-system-assets/
+- Control system assets (including control cabinets and switchgear, instrumentation, programmable logic controllers (PLCs) and variable speed drives (VSDs)): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/tea-processing-assets-control-system-assets/
+- Control system assets (excluding personal computers, but including program logic controllers (PLCs) and switchgear): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/control-system-assets/
+- Control system assets (excluding personal computers): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/control-system-assets/
+- Control systems assets (excluding computers): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-refining/control-systems-assets/
+- Control cabinets and panels, programmable logic controllers (PLCs) and variable speed drives (VSDs): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/control-cabinets-and-panels-programmable-logic-controllers/
+- System monitoring assets (including instrumentation and sensors and transmitters for level, pressure, speed and temperature measurement) (Industrial gas manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/system-monitoring-assets/
+- Control cabinets and panels, programmable logic controllers (PLCs), switchgear and variable speed drives (VSDs): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/control-cabinets-and-panels-programmable-logic-controllers/
+- System monitoring assets (including instrumentation and sensors and transmitters for level, pressure, speed and temperature measurement) (Basic organic chemical manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/system-monitoring-assets/
+- Control cabinets and panels, program logic controllers (PLCs), switchgear and variable speed drives (VSDs): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/control-cabinets-and-panels-program-logic-controllers/
+- System monitoring assets (including instrumentation and sensors and transmitters for level, pressure, speed and temperature measurement) (Basic inorganic chemical manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/system-monitoring-assets/
+- Control system assets (including control cabinets and panels, programmable logic controllers (PLCs), switchgear and variable speed drives (VSDs)): https://duguid.com.au/tools/depreciation-rates/industry/polymer-film-and-sheet-packaging/control-system-assets/
+- Control system assets (Paint and coatings manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/paint-and-coatings-manufacturing/control-system-assets/
+- Control system assets (Prefabricated concrete product manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/control-system-assets/
+- Instruments (including temperature probes, control panels, gas analysers, location sensors, carbon monoxide monitors, pressure controls, temperature controls, pyrometers, strip position sensors, gamma ray detectors, hot metal detectors, x-ray gauges, width gauges, thickness gauges): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/instruments/
+- Programmable logic controllers (PLCs) and distributed control systems (DCS): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/programmable-logic-controllers-and-distributed-control/
+- Uninterruptible power supplies (UPS): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/uninterruptible-power-supplies/
+- Control systems assets (Alumina manufacturing (including bauxite refining and calcined alumina manufacturing)): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/control-systems-assets/
+- Control systems assets (Aluminium smelting): https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/control-systems-assets/
+- Motion controllers: https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/motion-controllers/
+- Programmable logic controllers (PLCs) (Control systems assets): https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/programmable-logic-controllers/
+- Potentiometers (Control systems assets): https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/potentiometers/
+- Variable speed drives (VSDs) (Steel coil roll forming, slitting and blanking and sheet metal forming): https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/variable-speed-drives/
+- Control system assets (including supervisory control and data acquisition (SCADA) systems and vehicle preparation systems): https://duguid.com.au/tools/depreciation-rates/industry/railway-rolling-stock-manufacturing-and/control-system-assets/
+- Control system assets – programmable logic controllers (PLCs) and hardware: https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/control-system-assets-programmable-logic-controllers-and/
+- Control systems and control system assets (Postal delivery services): https://duguid.com.au/tools/depreciation-rates/industry/postal-services/control-systems-and-control-system-assets/
+- Control systems and control system assets (Materials handling equipment): https://duguid.com.au/tools/depreciation-rates/industry/courier-pick-up-and-delivery-services/control-systems-and-control-system-assets/
+- Control systems and control system assets (including control cabinets and panels, instruments, programmable logic controllers (PLCs), sensors, switchgear telemetry and variable speed drives (VSDs)): https://duguid.com.au/tools/depreciation-rates/asset/control-systems-and-control-system/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

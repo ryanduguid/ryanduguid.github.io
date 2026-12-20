@@ -1,0 +1,89 @@
+# Vacuum cleaners: effective life by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/vacuum-cleaners/
+
+> Vacuum cleaners: effective life of 3 to 10 years in 12 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Vacuum cleaners: effective life by industry
+
+Rows named ‘Vacuum cleaners’ have an effective life of 3 to 10 years in the Commissioner’s 2025 effective life determination, which lists 12 of them across 6 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Vacuum cleaners
+
+The lives differ: 5 of the 12 rows have an effective life of 10 years.
+
+Rows named Vacuum cleaners. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Vacuum cleaners (Accommodation) | Accommodation | 3 years | 33.33% | 66.67%
+Hoses (Ducted) | Residential property operators | 10 years | 10.00% | 20.00%
+Motors (Ducted) | Residential property operators | 10 years | 10.00% | 20.00%
+Wands (Ducted) | Residential property operators | 10 years | 10.00% | 20.00%
+Portable (Vacuum cleaners) | Residential property operators | 10 years | 10.00% | 20.00%
+Backpack and pull along machines (Building and other industrial cleaning services) | Building and other industrial cleaning services | 3 years | 33.33% | 66.67%
+Other portable (including upright machines) | Building and other industrial cleaning services | 5 years | 20.00% | 40.00%
+Ride-on or stand on | Building and other industrial cleaning services | 7 years | 14.29% | 28.57%
+Vacuum cleaners (Support assets) | Child care services | 3 years | 33.33% | 66.67%
+Vacuum cleaners (Detailing assets) | Automotive body, paint and interior repair n.e.c. | 10 years | 10.00% | 20.00%
+Backpack and pull along machines (Laundry and dry cleaning services) | Laundry and dry cleaning services | 3 years | 33.33% | 66.67%
+Other portable cleaners (including upright machines) | Laundry and dry cleaning services | 5 years | 20.00% | 40.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Vacuum cleaners’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Portable wet and dry vacuum cleaners | Wooden furniture and upholstered seat manufacturing | 5 years | 20.00% | 40.00%
+Vacuum cleaners, portable | Rental and hiring services (except real estate) | 5 years | 20.00% | 40.00%
+Batteries, deep cycle (including those used in ride-on polishers, scrubbers, sweepers and vacuum cleaners) | Building and other industrial cleaning services | 2 years | 50.00% | 100.00%
+Vacuum cleaners, ride on | Retirement village and accommodation for the aged operation | 7 years | 14.29% | 28.57%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/vacuum-cleaners/#source
+- Vacuum cleaners (Accommodation): https://duguid.com.au/tools/depreciation-rates/industry/accommodation/vacuum-cleaners/
+- Hoses (Ducted): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/hoses/
+- Motors (Ducted): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/ducted-motors/
+- Wands (Ducted): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/wands/
+- Portable (Vacuum cleaners): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/vacuum-cleaners-portable/
+- Backpack and pull along machines (Building and other industrial cleaning services): https://duguid.com.au/tools/depreciation-rates/industry/building-and-other-industrial-cleaning/backpack-and-pull-along-machines/
+- Other portable (including upright machines): https://duguid.com.au/tools/depreciation-rates/industry/building-and-other-industrial-cleaning/other-portable/
+- Ride-on or stand on: https://duguid.com.au/tools/depreciation-rates/industry/building-and-other-industrial-cleaning/ride-on-or-stand-on/
+- Vacuum cleaners (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/child-care-services/vacuum-cleaners/
+- Vacuum cleaners (Detailing assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-body-paint-and-interior/vacuum-cleaners/
+- Backpack and pull along machines (Laundry and dry cleaning services): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/backpack-and-pull-along-machines/
+- Other portable cleaners (including upright machines): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/other-portable-cleaners/
+- Portable wet and dry vacuum cleaners: https://duguid.com.au/tools/depreciation-rates/industry/wooden-furniture-and-upholstered-seat/portable-wet-and-dry-vacuum-cleaners/
+- Vacuum cleaners, portable: https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/vacuum-cleaners-portable/
+- Batteries, deep cycle (including those used in ride-on polishers, scrubbers, sweepers and vacuum cleaners): https://duguid.com.au/tools/depreciation-rates/industry/building-and-other-industrial-cleaning/batteries-deep-cycle/
+- Vacuum cleaners, ride on: https://duguid.com.au/tools/depreciation-rates/industry/retirement-village-and-accommodation-for/vacuum-cleaners-ride-on/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

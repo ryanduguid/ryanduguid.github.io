@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegeta
 
 ‘Processing assets: Drying assets (including dehydrators and dryers)’, for an asset used in Fruit and vegetable processing, has an effective life of 20 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2018.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -58,6 +58,10 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Drying assets (including vacuum dryers) | Oil and fat manufacturing | 20 years | 5.00% | 10.00%
 Drying assets | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
 
+## Compare across industries
+
+Drying assets: effective life by industry compares the 10 rows named ‘Drying assets’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 20 years to work out each year’s decline in value.
@@ -86,6 +90,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Washing assets (including barrel washers, brush washers and ripple washers): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/washing-assets/
 - Drying assets (including vacuum dryers): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/drying-assets/
 - Drying assets: https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/drying-assets/
+- Drying assets: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/drying-assets/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

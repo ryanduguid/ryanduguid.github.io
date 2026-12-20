@@ -1,0 +1,99 @@
+# Shears: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/shears/
+
+> Shears: effective life of 3 to 20 years in 7 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Shears: effective life by industry
+
+Rows named ‘Shears’ have an effective life of 3 to 20 years in the Commissioner’s 2025 effective life determination, which lists 7 of them across 3 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Shears
+
+The lives differ: 3 of the 7 rows have an effective life of 15 years.
+
+Rows named Shears. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Shears (Batching, grinding and mixing assets) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Shears (including crop, divide, scrap, rotary trim, guillotine and end shears) | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Shears (incorporating motors and drives) | Iron smelting and steel manufacturing | 17 years | 5.88% | 11.76%
+Shears (Steel railway clip manufacturing assets) | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Shears (Steel strip organic coating assets) | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Hand-held type | Boiler, tank and other heavy gauge metal container manufacturing | 3 years | 33.33% | 66.67%
+Guillotine type | Boiler, tank and other heavy gauge metal container manufacturing | 15 years | 6.67% | 13.33%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Shears’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Contra shears and drum filters | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Crop shears (incorporating assemblies and main drive motors) | Iron smelting and steel manufacturing | 17 years | 5.88% | 11.76%
+Hydraulic shears | Iron smelting and steel manufacturing | 17 years | 5.88% | 11.76%
+Crop shears (Steel strip metallic coating assets) | Iron smelting and steel manufacturing | 17 years | 5.88% | 11.76%
+Crop shears (Tin-plating mill assets) | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Cut to length shears and guillotines | Steel coil roll forming, slitting and blanking and sheet metal forming | 15 years | 6.67% | 13.33%
+Flying shears (Steel coil blanking or shear line assets) | Steel coil roll forming, slitting and blanking and sheet metal forming | 10 years | 10.00% | 20.00%
+Flying shears (Steel coil roll forming assets) | Steel coil roll forming, slitting and blanking and sheet metal forming | 10 years | 10.00% | 20.00%
+Shears and guillotines | Steel coil roll forming, slitting and blanking and sheet metal forming | 15 years | 6.67% | 13.33%
+Entry shears | Steel coil roll forming, slitting and blanking and sheet metal forming | 15 years | 6.67% | 13.33%
+Guillotine shears (Press shop assets) | Motor vehicle manufacturing | 20 years | 5.00% | 10.00%
+Chain blocks, rod shears, jacks etc | CONSTRUCTION | 13 1/3 years | 7.50% | 15.00%
+Hand tools (including pruner, rake, hedge shears, loppers and tree saws) | Gardening services | 3 years | 33.33% | 66.67%
+Guillotine shears (Workshop assets) | Other machinery and equipment repair and maintenance | 15 years | 6.67% | 13.33%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/shears/#source
+- Shears (Batching, grinding and mixing assets): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/shears/
+- Shears (including crop, divide, scrap, rotary trim, guillotine and end shears): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/plate-mill-assets-shears/
+- Shears (incorporating motors and drives): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/rod-bar-structural-and-rail-mill-shears/
+- Shears (Steel railway clip manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/steel-railway-track-product-shears/
+- Shears (Steel strip organic coating assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/steel-strip-organic-coating-shears/
+- Hand-held type: https://duguid.com.au/tools/depreciation-rates/industry/boiler-tank-and-other-heavy-gauge-metal/hand-held-type/
+- Guillotine type: https://duguid.com.au/tools/depreciation-rates/industry/boiler-tank-and-other-heavy-gauge-metal/guillotine-type/
+- Contra shears and drum filters: https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/contra-shears-and-drum-filters/
+- Crop shears (incorporating assemblies and main drive motors): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/hot-strip-mill-assets-crop-shears/
+- Hydraulic shears: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/hydraulic-shears/
+- Crop shears (Steel strip metallic coating assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/steel-strip-metallic-coating-crop-shears/
+- Crop shears (Tin-plating mill assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/tin-plating-mill-assets-crop-shears/
+- Cut to length shears and guillotines: https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/cut-to-length-shears-and-guillotines/
+- Flying shears (Steel coil blanking or shear line assets): https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/steel-coil-blanking-or-shear-flying-shears/
+- Flying shears (Steel coil roll forming assets): https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/steel-coil-roll-forming-assets-flying-shears/
+- Shears and guillotines: https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/shears-and-guillotines/
+- Entry shears: https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/entry-shears/
+- Guillotine shears (Press shop assets): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/guillotine-shears/
+- Chain blocks, rod shears, jacks etc: https://duguid.com.au/tools/depreciation-rates/industry/construction/chain-blocks-rod-shears-jacks-etc/
+- Hand tools (including pruner, rake, hedge shears, loppers and tree saws): https://duguid.com.au/tools/depreciation-rates/industry/gardening-services/hand-tools/
+- Guillotine shears (Workshop assets): https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/guillotine-shears/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

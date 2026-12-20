@@ -1,0 +1,95 @@
+# Quality control assets: effective life by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/quality-control-assets/
+
+> Quality control assets: effective life of 5 to 30 years in 18 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Quality control assets: effective life by industry
+
+Rows named ‘Quality control assets’ have an effective life of 5 to 30 years in the Commissioner’s 2025 effective life determination, which lists 18 of them across 7 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Quality control assets
+
+The lives differ: 8 of the 18 rows have an effective life of 10 years.
+
+Rows named Quality control assets. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Magnets (Other agriculture and fishing support services) | Other agriculture and fishing support services | 7 years | 14.29% | 28.57%
+Metal detectors (Other agriculture and fishing support services) | Other agriculture and fishing support services | 8 years | 12.50% | 25.00%
+Quality control assets (including metal detectors and magnets) | Oil and fat manufacturing | 10 years | 10.00% | 20.00%
+Laboratory testing equipment (including near infrared analysers) | Grain mill product manufacturing | 10 years | 10.00% | 20.00%
+Test kitchen assets (including dough makers, breadmakers, ovens, provers) | Grain mill product manufacturing | 10 years | 10.00% | 20.00%
+Test mills | Grain mill product manufacturing | 25 years | 4.00% | 8.00%
+Inspection equipment (including check weighers and metal detectors) | Grain mill product manufacturing | 10 years | 10.00% | 20.00%
+Laboratory equipment (including moisture testing machines) | Grain mill product manufacturing | 10 years | 10.00% | 20.00%
+Magnets (Grain mill product manufacturing) | Grain mill product manufacturing | 10 years | 10.00% | 20.00%
+Metal detectors (Cereal and pasta product manufacturing) | Cereal and pasta product manufacturing | 10 years | 10.00% | 20.00%
+X-ray detectors (Quality control assets) | Cereal and pasta product manufacturing | 5 years | 20.00% | 40.00%
+Magnets and magnetic separators | Other food product manufacturing n.e.c. | 7 years | 14.29% | 28.57%
+Metal detectors (Other food product manufacturing n.e.c.) | Other food product manufacturing n.e.c. | 10 years | 10.00% | 20.00%
+X-ray units | Other food product manufacturing n.e.c. | 5 years | 20.00% | 40.00%
+Automatic web inspection systems | Printing | 6 years | 16.67% | 33.33%
+Gas Chromatograph (GC) testers | Printing | 8 years | 12.50% | 25.00%
+Others (including densitometers, plate readers and spectrophotometers) | Printing | 5 years | 20.00% | 40.00%
+Quality control assets (including coal sampling assets and secondary crushers) | Electricity supply | 30 years | 3.33% | 6.67%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Quality control assets’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Quality control assets generally (including cylinder head thickness testers, digital torque wrenches, gauges, inspection equipment generally, measuring equipment generally, microscopes, scales, scanners, testing equipment generally, thermometers, vibration meters etc) | Motor vehicle manufacturing | 10 years | 10.00% | 20.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/quality-control-assets/#source
+- Magnets (Other agriculture and fishing support services): https://duguid.com.au/tools/depreciation-rates/industry/other-agriculture-and-fishing-support/magnets/
+- Metal detectors (Other agriculture and fishing support services): https://duguid.com.au/tools/depreciation-rates/industry/other-agriculture-and-fishing-support/metal-detectors/
+- Quality control assets (including metal detectors and magnets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/quality-control-assets/
+- Laboratory testing equipment (including near infrared analysers): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/laboratory-testing-equipment/
+- Test kitchen assets (including dough makers, breadmakers, ovens, provers): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/test-kitchen-assets/
+- Test mills: https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/test-mills/
+- Inspection equipment (including check weighers and metal detectors): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/inspection-equipment/
+- Laboratory equipment (including moisture testing machines): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/laboratory-equipment/
+- Magnets (Grain mill product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/magnets/
+- Metal detectors (Cereal and pasta product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/metal-detectors/
+- X-ray detectors (Quality control assets): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/x-ray-detectors/
+- Magnets and magnetic separators: https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/magnets-and-magnetic-separators/
+- Metal detectors (Other food product manufacturing n.e.c.): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/peanut-processing-assets-metal-detectors/
+- X-ray units: https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/x-ray-units/
+- Automatic web inspection systems: https://duguid.com.au/tools/depreciation-rates/industry/printing/automatic-web-inspection-systems/
+- Gas Chromatograph (GC) testers: https://duguid.com.au/tools/depreciation-rates/industry/printing/gas-chromatograph-testers/
+- Others (including densitometers, plate readers and spectrophotometers): https://duguid.com.au/tools/depreciation-rates/industry/printing/quality-control-assets-others/
+- Quality control assets (including coal sampling assets and secondary crushers): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/quality-control-assets/
+- Quality control assets generally (including cylinder head thickness testers, digital torque wrenches, gauges, inspection equipment generally, measuring equipment generally, microscopes, scales, scanners, testing equipment generally, thermometers, vibration meters etc): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/quality-control-assets-generally/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

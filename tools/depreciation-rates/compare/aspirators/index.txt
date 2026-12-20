@@ -1,0 +1,69 @@
+# Aspirators: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/aspirators/
+
+> Aspirators: effective life of 10 to 20 years in 3 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Aspirators: effective life by industry
+
+Rows named ‘Aspirators’ have an effective life of 10 to 20 years in the Commissioner’s 2025 effective life determination, which lists 3 of them across 3 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Aspirators
+
+The lives differ: 2 of the 3 rows have an effective life of 20 years.
+
+Rows named Aspirators. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Aspirators (Processing assets) | Fruit and vegetable processing | 20 years | 5.00% | 10.00%
+Aspirators (Product and raw material receiving and handling assets) | Cereal and pasta product manufacturing | 20 years | 5.00% | 10.00%
+Aspirators (Peanut processing assets) | Other food product manufacturing n.e.c. | 10 years | 10.00% | 20.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Aspirators’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+De-stoners (including aspirators) | Grain mill product manufacturing | 15 years | 6.67% | 13.33%
+Ultrasonic aspirators | Hospitals | 10 years | 10.00% | 20.00%
+Hydro-aspirators (Mortuary assets) | Funeral, crematorium and cemetery services | 10 years | 10.00% | 20.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/aspirators/#source
+- Aspirators (Processing assets): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/aspirators/
+- Aspirators (Product and raw material receiving and handling assets): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/aspirators/
+- Aspirators (Peanut processing assets): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/aspirators/
+- De-stoners (including aspirators): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/de-stoners/
+- Ultrasonic aspirators: https://duguid.com.au/tools/depreciation-rates/industry/hospitals/ultrasonic-aspirators/
+- Hydro-aspirators (Mortuary assets): https://duguid.com.au/tools/depreciation-rates/industry/funeral-crematorium-and-cemetery/hydro-aspirators/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

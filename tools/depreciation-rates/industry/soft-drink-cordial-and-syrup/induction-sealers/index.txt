@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordi
 
 ‘Filling and sealing assets: Induction sealers’, for an asset used in Soft drink, cordial and syrup manufacturing, has an effective life of 10 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2009.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -50,6 +50,10 @@ Similarly named rows. Effective lives and rates from the source determination.
 Row | Industry or table | Life | Prime cost | Diminishing value
 Induction sealers (Capping machines) | Fruit and vegetable processing | 5 years | 20.00% | 40.00%
 
+## Compare across industries
+
+Packaging assets: effective life by industry compares the 200 rows named ‘Packaging assets’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 10 years to work out each year’s decline in value.
@@ -72,6 +76,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Filling machines (including bag in box fillers, cup fillers and aseptic fillers): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/filling-machines/
 - Inspection machines (Filling and sealing assets): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/inspection-machines/
 - Induction sealers (Capping machines): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/induction-sealers/
+- Packaging assets: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/packaging-assets/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

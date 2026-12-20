@@ -1,0 +1,243 @@
+# Bins: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/bins/
+
+> Bins: effective life of 5 to 30 years in 37 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Bins: effective life by industry
+
+Rows named ‘Bins’ have an effective life of 5 to 30 years in the Commissioner’s 2025 effective life determination, which lists 37 of them across 16 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Bins
+
+The lives differ: 9 of the 37 rows have an effective life of 15 years.
+
+Rows named Bins. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Plastic (Vegetable growing (outdoors) and sugar cane growing) | Vegetable growing (outdoors) and sugar cane growing | 10 years | 10.00% | 20.00%
+Timber (Vegetable growing (outdoors) and sugar cane growing) | Vegetable growing (outdoors) and sugar cane growing | 5 years | 20.00% | 40.00%
+Plastic (Coffee, olive and tree nut growing assets / General assets / Bins / Fruit and tree nut growing) | Fruit and tree nut growing | 10 years | 10.00% | 20.00%
+Timber (Coffee, olive and tree nut growing assets / General assets / Bins / Fruit and tree nut growing) | Fruit and tree nut growing | 5 years | 20.00% | 40.00%
+Plastic (Fruit growing assets / General assets / Bins / Fruit and tree nut growing) | Fruit and tree nut growing | 10 years | 10.00% | 20.00%
+Timber (Fruit growing assets / General assets / Bins / Fruit and tree nut growing) | Fruit and tree nut growing | 5 years | 20.00% | 40.00%
+Bins (includes raw material bins, charging hopper/feedbins, cake bins and holding bins) | Meat processing | 15 years | 6.67% | 13.33%
+Plastic (Cured meat and smallgoods manufacturing) | Cured meat and smallgoods manufacturing | 5 years | 20.00% | 40.00%
+Stainless steel (Bins) | Cured meat and smallgoods manufacturing | 15 years | 6.67% | 13.33%
+Bins (Product and raw material handling assets) | Fruit and vegetable processing | 10 years | 10.00% | 20.00%
+Bins (including tippers and raw material bins) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Bins (including mash, outloading, surge, supply and raw material bins) | Prepared animal and bird feed manufacturing | 30 years | 3.33% | 6.67%
+Bins (including receiving and refrigerated) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Bins | Rigid and semi-rigid polymer product manufacturing | 10 years | 10.00% | 20.00%
+Bins (General) | Plaster product manufacturing | 20 years | 5.00% | 10.00%
+Bins (including weigh bins, but excluding concrete bins) | Ready-mixed concrete manufacturing | 15 years | 6.67% | 13.33%
+Bins (excluding concrete bins) (Batching and mixing assets) | Concrete product manufacturing | 15 years | 6.67% | 13.33%
+Bins (Concrete roof tile manufacturing assets) | Concrete product manufacturing | 15 years | 6.67% | 13.33%
+Bins (excluding concrete bins) (Concrete manufacturing assets) | Concrete product manufacturing | 15 years | 6.67% | 13.33%
+Bins (Materials handling assets) | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Bins (including furnace coke, dust disposal bins) | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Coke bins | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Ore bins | Iron smelting and steel manufacturing | 23 years | 4.35% | 8.70%
+Sinter bins | Iron smelting and steel manufacturing | 17 years | 5.88% | 11.76%
+Domestic mobile bins (plastic) | Solid waste collection services | 10 years | 10.00% | 20.00%
+Industrial mobile rubbish bins (metal) | Solid waste collection services | 8 years | 12.50% | 25.00%
+Industrial mobile rubbish bins (plastic) | Solid waste collection services | 5 years | 20.00% | 40.00%
+Metal skips for hire | Solid waste collection services | 8 years | 12.50% | 25.00%
+Roll-on roll-off containers | Solid waste collection services | 10 years | 10.00% | 20.00%
+Stationary and portable compactor bins | Solid waste collection services | 8 years | 12.50% | 25.00%
+Bins generally (including metal bins) (Waste treatment and disposal services) | Waste treatment and disposal services | 7 years | 14.29% | 28.57%
+Compactor bins (Waste treatment and disposal services) | Waste treatment and disposal services | 6 years | 16.67% | 33.33%
+Mobile bins (including rubbish bins) (Waste treatment and disposal services) | Waste treatment and disposal services | 5 years | 20.00% | 40.00%
+Bins generally (including metal bins) (Waste remediation and materials recovery services) | Waste remediation and materials recovery services | 7 years | 14.29% | 28.57%
+Compactor bins (Waste remediation and materials recovery services) | Waste remediation and materials recovery services | 6 years | 16.67% | 33.33%
+Mobile bins (including rubbish bins) (Waste remediation and materials recovery services) | Waste remediation and materials recovery services | 5 years | 20.00% | 40.00%
+Bins (General assets) | Packaging services | 5 years | 20.00% | 40.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Bins’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Chaser bins (Harvesting assets) | Agriculture | 15 years | 6.67% | 13.33%
+Field bins (Harvesting assets) | Agriculture | 20 years | 5.00% | 10.00%
+Seed and fertilizer bins | Agriculture | 15 years | 6.67% | 13.33%
+Bins and pallets | Nursery and floriculture production | 5 years | 20.00% | 40.00%
+Cane haul out bins | Vegetable growing (outdoors) and sugar cane growing | 12 years | 8.33% | 16.67%
+Trailers (including grape chaser bins) | Fruit and tree nut growing | 15 years | 6.67% | 13.33%
+Feed bins (including hay racks) | Beef cattle farming | 15 years | 6.67% | 13.33%
+Steam flaking surge bins | Beef cattle feedlots | 15 years | 6.67% | 13.33%
+Bins and crates | Aquaculture | 5 years | 20.00% | 40.00%
+Chaser bins (Product and raw material handling and receiving assets) | Other agriculture and fishing support services | 15 years | 6.67% | 13.33%
+Field bins (Product and raw material handling and receiving assets) | Other agriculture and fishing support services | 10 years | 10.00% | 20.00%
+Bins, chutes, hoppers, bunkers and silos | MINING | 30 years | 3.33% | 6.67%
+Bins, chutes, hoppers, silos and storage bunkers | Coal mining | 30 years | 3.33% | 6.67%
+Materials handling assets (including bins, bucket and conveying elevators, conveyors, feeders, hoppers, loading systems, paddle mixers and tailings stackers) | Mineral sand mining | 30 years | 3.33% | 6.67%
+Material handling assets (including chutes, feeders, hoppers, product bins and surge bins) | Construction material mining | 20 years | 5.00% | 10.00%
+Dump and product bins | Meat processing | 15 years | 6.67% | 13.33%
+Offal bins | Meat processing | 15 years | 6.67% | 13.33%
+Lifters (including small bin, box, drum, roll and vacuum lifters) | Dairy product manufacturing | 10 years | 10.00% | 20.00%
+Powder bins | Dairy product manufacturing | 20 years | 5.00% | 10.00%
+Filling and sealing/capping machines (including various types used in the industry such as bag, bin, bottle, bulk, can, carton, pouch and tub filling and sealing/capping machines; form fill and seal machines; preformed cup filling and sealing machines; seamers and clinchers) | Dairy product manufacturing | 15 years | 6.67% | 13.33%
+Bins, cages and hoppers | Fruit and vegetable processing | 20 years | 5.00% | 10.00%
+Bins and containers | Oil and fat manufacturing | 20 years | 5.00% | 10.00%
+Rail bins | Sugar manufacturing | 20 years | 5.00% | 10.00%
+Road bins | Sugar manufacturing | 12 years | 8.33% | 16.67%
+Lime and mud storage bins | Sugar manufacturing | 25 years | 4.00% | 8.00%
+Bagasse bins (incorporating stacking and reclaim systems) | Sugar manufacturing | 30 years | 3.33% | 6.67%
+Sugar storage bins and silos | Sugar manufacturing | 30 years | 3.33% | 6.67%
+Bins, hoppers and silos | Sugar manufacturing | 30 years | 3.33% | 6.67%
+Storage bins (Pet food manufacturing assets / Raw material receiving, storage and handling assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 20 years | 5.00% | 10.00%
+Storage bins (Prepared animal and bird feed manufacturing assets generally / Raw material receiving, storage and handling assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 20 years | 5.00% | 10.00%
+Feed delivery bins | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Bins and hoppers (including gravity bins and holding bins) | Other food product manufacturing n.e.c. | 20 years | 5.00% | 10.00%
+Bins and hoppers (including gravity bins, holding bins, shell bins, surge bins etc) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Ice storage bins, feed bins and rake bins | Soft drink, cordial and syrup manufacturing | 20 years | 5.00% | 10.00%
+Grape bins (plastic) | Wine and other alcoholic beverage manufacturing | 5 years | 20.00% | 40.00%
+J Bins | Textile floor covering manufacturing | 20 years | 5.00% | 10.00%
+Heating plant (includes storage bins/silos) | Log sawmilling and timber dressing | 15 years | 6.67% | 13.33%
+Log debarking plant (includes decks, carriages, hydraulic grabs and fixed cranes, butt reducer, debarker, kicker sorter and bins/pockets) | Log sawmilling and timber dressing | 10 years | 10.00% | 20.00%
+Bins – waste, chip and fuel | Log sawmilling and timber dressing | 15 years | 6.67% | 13.33%
+Storage assets (including bins and trolleys) | Sanitary paper product manufacturing | 10 years | 10.00% | 20.00%
+Load out bins/silos | Basic inorganic chemical manufacturing | 25 years | 4.00% | 8.00%
+Intermediate bulk containers, bins and vessels (including instruments, pipes, pumps and valves) used to hold and transfer formulations during various stages of production | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Other assets (including batch conveyors, batch mixers, bins, hoppers and weigh hoppers) | Glass and glass product manufacturing | 25 years | 4.00% | 8.00%
+Hoppers, bins and tanks | Cement manufacturing | 20 years | 5.00% | 10.00%
+Furnace charging bins | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Flux bins | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Mould powder bins | Iron smelting and steel manufacturing | 23 years | 4.35% | 8.70%
+Train loading assets (including conveyors, product bins and towers) | Alumina production | 30 years | 3.33% | 6.67%
+Scrap chopper bins and carriages | Steel coil roll forming, slitting and blanking and sheet metal forming | 20 years | 5.00% | 10.00%
+Stillages, storage bins, tote boxes and trolleys | Motor vehicle manufacturing | 10 years | 10.00% | 20.00%
+Produce bins | Supermarket and grocery stores | 12 years | 8.33% | 16.67%
+Housekeeping assets (including bins, buckets, floor signs and toilet brushes) | Accommodation | 1 year | 100.00% | 200.00%
+Linen bins | Accommodation | 15 years | 6.67% | 13.33%
+Trolleys, freight barrows, cages and bins | Courier pick-up and delivery services | 10 years | 10.00% | 20.00%
+Garbage bins | Residential property operators | 10 years | 10.00% | 20.00%
+Waste storage and disposal bins (including crane bins, hooklift bins, skip bins and other industrial use bins) | Table B, Waste storage and disposal bins (including crane bins, hooklift bins, skip bins and other industrial use bins) | 10 years | 10.00% | 20.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/bins/#source
+- Plastic (Vegetable growing (outdoors) and sugar cane growing): https://duguid.com.au/tools/depreciation-rates/industry/vegetable-growing-outdoors-and-sugar/plastic/
+- Timber (Vegetable growing (outdoors) and sugar cane growing): https://duguid.com.au/tools/depreciation-rates/industry/vegetable-growing-outdoors-and-sugar/timber/
+- Plastic (Coffee, olive and tree nut growing assets / General assets / Bins / Fruit and tree nut growing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-tree-nut-growing/coffee-olive-and-tree-nut-plastic/
+- Timber (Coffee, olive and tree nut growing assets / General assets / Bins / Fruit and tree nut growing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-tree-nut-growing/coffee-olive-and-tree-nut-timber/
+- Plastic (Fruit growing assets / General assets / Bins / Fruit and tree nut growing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-tree-nut-growing/fruit-growing-assets-plastic/
+- Timber (Fruit growing assets / General assets / Bins / Fruit and tree nut growing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-tree-nut-growing/fruit-growing-assets-timber/
+- Bins (includes raw material bins, charging hopper/feedbins, cake bins and holding bins): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/bins/
+- Plastic (Cured meat and smallgoods manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/cured-meat-and-smallgoods-manufacturing/plastic/
+- Stainless steel (Bins): https://duguid.com.au/tools/depreciation-rates/industry/cured-meat-and-smallgoods-manufacturing/stainless-steel/
+- Bins (Product and raw material handling assets): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/bins/
+- Bins (including tippers and raw material bins): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-bins/
+- Bins (including mash, outloading, surge, supply and raw material bins): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-bins/
+- Bins (including receiving and refrigerated): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/bins/
+- Bins: https://duguid.com.au/tools/depreciation-rates/industry/rigid-and-semi-rigid-polymer-product/bins/
+- Bins (General): https://duguid.com.au/tools/depreciation-rates/industry/plaster-product-manufacturing/bins/
+- Bins (including weigh bins, but excluding concrete bins): https://duguid.com.au/tools/depreciation-rates/industry/ready-mixed-concrete-manufacturing/bins/
+- Bins (excluding concrete bins) (Batching and mixing assets): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/concrete-block-brick-and-paver-bins/
+- Bins (Concrete roof tile manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/concrete-roof-tile-manufacturing-bins/
+- Bins (excluding concrete bins) (Concrete manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/prefabricated-concrete-product-bins/
+- Bins (Materials handling assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/basic-oxygen-steelmaking-and-bins/
+- Bins (including furnace coke, dust disposal bins): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/coke-making-assets-bins/
+- Coke bins: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/coke-bins/
+- Ore bins: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/ore-bins/
+- Sinter bins: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/sinter-bins/
+- Domestic mobile bins (plastic): https://duguid.com.au/tools/depreciation-rates/industry/solid-waste-collection-services/domestic-mobile-bins/
+- Industrial mobile rubbish bins (metal): https://duguid.com.au/tools/depreciation-rates/industry/solid-waste-collection-services/industrial-mobile-rubbish-bins-metal/
+- Industrial mobile rubbish bins (plastic): https://duguid.com.au/tools/depreciation-rates/industry/solid-waste-collection-services/industrial-mobile-rubbish-bins-plastic/
+- Metal skips for hire: https://duguid.com.au/tools/depreciation-rates/industry/solid-waste-collection-services/metal-skips-for-hire/
+- Roll-on roll-off containers: https://duguid.com.au/tools/depreciation-rates/industry/solid-waste-collection-services/roll-on-roll-off-containers/
+- Stationary and portable compactor bins: https://duguid.com.au/tools/depreciation-rates/industry/solid-waste-collection-services/stationary-and-portable-compactor-bins/
+- Bins generally (including metal bins) (Waste treatment and disposal services): https://duguid.com.au/tools/depreciation-rates/industry/waste-treatment-and-disposal-services/bins-generally/
+- Compactor bins (Waste treatment and disposal services): https://duguid.com.au/tools/depreciation-rates/industry/waste-treatment-and-disposal-services/compactor-bins/
+- Mobile bins (including rubbish bins) (Waste treatment and disposal services): https://duguid.com.au/tools/depreciation-rates/industry/waste-treatment-and-disposal-services/mobile-bins/
+- Bins generally (including metal bins) (Waste remediation and materials recovery services): https://duguid.com.au/tools/depreciation-rates/industry/waste-remediation-and-materials-recovery/bins-generally/
+- Compactor bins (Waste remediation and materials recovery services): https://duguid.com.au/tools/depreciation-rates/industry/waste-remediation-and-materials-recovery/compactor-bins/
+- Mobile bins (including rubbish bins) (Waste remediation and materials recovery services): https://duguid.com.au/tools/depreciation-rates/industry/waste-remediation-and-materials-recovery/mobile-bins/
+- Bins (General assets): https://duguid.com.au/tools/depreciation-rates/industry/packaging-services/bins/
+- Chaser bins (Harvesting assets): https://duguid.com.au/tools/depreciation-rates/industry/agriculture/chaser-bins/
+- Field bins (Harvesting assets): https://duguid.com.au/tools/depreciation-rates/industry/agriculture/field-bins/
+- Seed and fertilizer bins: https://duguid.com.au/tools/depreciation-rates/industry/agriculture/seed-and-fertilizer-bins/
+- Bins and pallets: https://duguid.com.au/tools/depreciation-rates/industry/nursery-and-floriculture-production/bins-and-pallets/
+- Cane haul out bins: https://duguid.com.au/tools/depreciation-rates/industry/vegetable-growing-outdoors-and-sugar/cane-haul-out-bins/
+- Trailers (including grape chaser bins): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-tree-nut-growing/fruit-growing-assets-trailers/
+- Feed bins (including hay racks): https://duguid.com.au/tools/depreciation-rates/industry/beef-cattle-farming/feed-bins/
+- Steam flaking surge bins: https://duguid.com.au/tools/depreciation-rates/industry/beef-cattle-feedlots/steam-flaking-surge-bins/
+- Bins and crates: https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/bins-and-crates/
+- Chaser bins (Product and raw material handling and receiving assets): https://duguid.com.au/tools/depreciation-rates/industry/other-agriculture-and-fishing-support/chaser-bins/
+- Field bins (Product and raw material handling and receiving assets): https://duguid.com.au/tools/depreciation-rates/industry/other-agriculture-and-fishing-support/field-bins/
+- Bins, chutes, hoppers, bunkers and silos: https://duguid.com.au/tools/depreciation-rates/industry/mining/bins-chutes-hoppers-bunkers-and-silos/
+- Bins, chutes, hoppers, silos and storage bunkers: https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/bins-chutes-hoppers-silos-and-storage-bunkers/
+- Materials handling assets (including bins, bucket and conveying elevators, conveyors, feeders, hoppers, loading systems, paddle mixers and tailings stackers): https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/materials-handling-assets/
+- Material handling assets (including chutes, feeders, hoppers, product bins and surge bins): https://duguid.com.au/tools/depreciation-rates/industry/construction-material-mining/material-handling-assets/
+- Dump and product bins: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/dump-and-product-bins/
+- Offal bins: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/offal-bins/
+- Lifters (including small bin, box, drum, roll and vacuum lifters): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/lifters/
+- Powder bins: https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/powder-bins/
+- Filling and sealing/capping machines (including various types used in the industry such as bag, bin, bottle, bulk, can, carton, pouch and tub filling and sealing/capping machines; form fill and seal machines; preformed cup filling and sealing machines; seamers and clinchers): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/filling-and-sealing-capping-machines/
+- Bins, cages and hoppers: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/bins-cages-and-hoppers/
+- Bins and containers: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/bins-and-containers/
+- Rail bins: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/rail-bins/
+- Road bins: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/road-bins/
+- Lime and mud storage bins: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/lime-and-mud-storage-bins/
+- Bagasse bins (incorporating stacking and reclaim systems): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/bagasse-bins/
+- Sugar storage bins and silos: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-storage-bins-and-silos/
+- Bins, hoppers and silos: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/bins-hoppers-and-silos/
+- Storage bins (Pet food manufacturing assets / Raw material receiving, storage and handling assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-storage-bins/
+- Storage bins (Prepared animal and bird feed manufacturing assets generally / Raw material receiving, storage and handling assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-storage-bins/
+- Feed delivery bins: https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/feed-delivery-bins/
+- Bins and hoppers (including gravity bins and holding bins): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/coffee-processing-assets-bins-and-hoppers/
+- Bins and hoppers (including gravity bins, holding bins, shell bins, surge bins etc): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/peanut-processing-assets-bins-and-hoppers/
+- Ice storage bins, feed bins and rake bins: https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/ice-storage-bins-feed-bins-and-rake-bins/
+- Grape bins (plastic): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/grape-bins/
+- J Bins: https://duguid.com.au/tools/depreciation-rates/industry/textile-floor-covering-manufacturing/j-bins/
+- Heating plant (includes storage bins/silos): https://duguid.com.au/tools/depreciation-rates/industry/log-sawmilling-and-timber-dressing/heating-plant/
+- Log debarking plant (includes decks, carriages, hydraulic grabs and fixed cranes, butt reducer, debarker, kicker sorter and bins/pockets): https://duguid.com.au/tools/depreciation-rates/industry/log-sawmilling-and-timber-dressing/log-debarking-plant/
+- Bins – waste, chip and fuel: https://duguid.com.au/tools/depreciation-rates/industry/log-sawmilling-and-timber-dressing/bins-waste-chip-and-fuel/
+- Storage assets (including bins and trolleys): https://duguid.com.au/tools/depreciation-rates/industry/sanitary-paper-product-manufacturing/storage-assets/
+- Load out bins/silos: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/load-out-bins-silos/
+- Intermediate bulk containers, bins and vessels (including instruments, pipes, pumps and valves) used to hold and transfer formulations during various stages of production: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/intermediate-bulk-containers-bins-and-vessels-used-to-hold/
+- Other assets (including batch conveyors, batch mixers, bins, hoppers and weigh hoppers): https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/other-assets/
+- Hoppers, bins and tanks: https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/hoppers-bins-and-tanks/
+- Furnace charging bins: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/furnace-charging-bins/
+- Flux bins: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/flux-bins/
+- Mould powder bins: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/mould-powder-bins/
+- Train loading assets (including conveyors, product bins and towers): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/train-loading-assets/
+- Scrap chopper bins and carriages: https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/scrap-chopper-bins-and-carriages/
+- Stillages, storage bins, tote boxes and trolleys: https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/stillages-storage-bins-tote-boxes-and-trolleys-1f758b/
+- Produce bins: https://duguid.com.au/tools/depreciation-rates/industry/supermarket-and-grocery-stores/produce-bins/
+- Housekeeping assets (including bins, buckets, floor signs and toilet brushes): https://duguid.com.au/tools/depreciation-rates/industry/accommodation/housekeeping-assets/
+- Linen bins: https://duguid.com.au/tools/depreciation-rates/industry/accommodation/linen-bins/
+- Trolleys, freight barrows, cages and bins: https://duguid.com.au/tools/depreciation-rates/industry/courier-pick-up-and-delivery-services/trolleys-freight-barrows-cages-and-bins/
+- Garbage bins: https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/garbage-bins/
+- Waste storage and disposal bins (including crane bins, hooklift bins, skip bins and other industrial use bins): https://duguid.com.au/tools/depreciation-rates/asset/waste-storage-and-disposal-bins/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

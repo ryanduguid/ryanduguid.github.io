@@ -1,0 +1,85 @@
+# Racking: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/racking/
+
+> Racking: effective life of 15 to 20 years in 9 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Racking: effective life by industry
+
+Rows named ‘Racking’ have an effective life of 15 to 20 years in the Commissioner’s 2025 effective life determination, which lists 9 of them across 7 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Racking
+
+The lives differ: 7 of the 9 rows have an effective life of 20 years.
+
+Rows named Racking. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Racking (Ancillary and support assets) | Dairy product manufacturing | 15 years | 6.67% | 13.33%
+Racking (Pet food manufacturing assets / Support assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 20 years | 5.00% | 10.00%
+Racking (Prepared animal and bird feed manufacturing assets generally / Support assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 20 years | 5.00% | 10.00%
+Racking | Rigid and semi-rigid polymer product manufacturing | 20 years | 5.00% | 10.00%
+External (Racking) | Paint and coatings manufacturing | 15 years | 6.67% | 13.33%
+Internal (Racking) | Paint and coatings manufacturing | 20 years | 5.00% | 10.00%
+Racking (Steel coil roll forming, slitting and blanking and sheet metal forming) | Steel coil roll forming, slitting and blanking and sheet metal forming | 20 years | 5.00% | 10.00%
+Racking (Sheet metal tanks manufacturing assets) | Boiler, tank and other heavy gauge metal container manufacturing | 20 years | 5.00% | 10.00%
+Racking (Support and other assets) | Supermarket and grocery stores | 20 years | 5.00% | 10.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Racking’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Storage racking and stillages | Meat processing | 10 years | 10.00% | 20.00%
+Racking and shelving | Cured meat and smallgoods manufacturing | 10 years | 10.00% | 20.00%
+Racking and storage assets | Railway rolling stock manufacturing and repair services | 20 years | 5.00% | 10.00%
+Display shelving and racking | Fuel retailing | 10 years | 10.00% | 20.00%
+Storage assets (including racking, shelving, safety cabinets and storage cabinets) | Other machinery and equipment repair and maintenance | 10 years | 10.00% | 20.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/racking/#source
+- Racking (Ancillary and support assets): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/racking/
+- Racking (Pet food manufacturing assets / Support assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-racking/
+- Racking (Prepared animal and bird feed manufacturing assets generally / Support assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-racking/
+- Racking: https://duguid.com.au/tools/depreciation-rates/industry/rigid-and-semi-rigid-polymer-product/racking/
+- External (Racking): https://duguid.com.au/tools/depreciation-rates/industry/paint-and-coatings-manufacturing/external/
+- Internal (Racking): https://duguid.com.au/tools/depreciation-rates/industry/paint-and-coatings-manufacturing/internal/
+- Racking (Steel coil roll forming, slitting and blanking and sheet metal forming): https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/racking/
+- Racking (Sheet metal tanks manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/boiler-tank-and-other-heavy-gauge-metal/racking/
+- Racking (Support and other assets): https://duguid.com.au/tools/depreciation-rates/industry/supermarket-and-grocery-stores/racking/
+- Storage racking and stillages: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/storage-racking-and-stillages/
+- Racking and shelving: https://duguid.com.au/tools/depreciation-rates/industry/cured-meat-and-smallgoods-manufacturing/racking-and-shelving/
+- Racking and storage assets: https://duguid.com.au/tools/depreciation-rates/industry/railway-rolling-stock-manufacturing-and/racking-and-storage-assets/
+- Display shelving and racking: https://duguid.com.au/tools/depreciation-rates/industry/fuel-retailing/display-shelving-and-racking/
+- Storage assets (including racking, shelving, safety cabinets and storage cabinets): https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/storage-assets/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

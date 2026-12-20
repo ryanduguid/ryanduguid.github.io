@@ -1,0 +1,120 @@
+# Cooling towers: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/cooling-towers/
+
+> Cooling towers: effective life of 10 to 30 years in 24 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Cooling towers: effective life by industry
+
+Rows named ‘Cooling towers’ have an effective life of 10 to 30 years in the Commissioner’s 2025 effective life determination, which lists 24 of them across 15 industries and Table B.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). The rows below show which of them are in Table B.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Cooling towers
+
+The lives differ: 11 of the 24 rows have an effective life of 15 years.
+
+Rows named Cooling towers. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Cooling towers (Cooling assets) | Dairy product manufacturing | 15 years | 6.67% | 13.33%
+Cooling towers (including packaged type) | Oil and fat manufacturing | 20 years | 5.00% | 10.00%
+Field erected (Sugar milling assets / Water treatment and cooling assets / Cooling towers / Sugar manufacturing) | Sugar manufacturing | 25 years | 4.00% | 8.00%
+Packaged (Sugar milling assets / Water treatment and cooling assets / Cooling towers / Sugar manufacturing) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Field erected (Sugar refining assets / Support assets / Cooling towers / Sugar manufacturing) | Sugar manufacturing | 25 years | 4.00% | 8.00%
+Packaged (Sugar refining assets / Support assets / Cooling towers / Sugar manufacturing) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Cooling towers (Wet process assets) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Cooling towers (Wine and other alcoholic beverage manufacturing) | Wine and other alcoholic beverage manufacturing | 15 years | 6.67% | 13.33%
+Field erected (Industrial gas manufacturing) | Industrial gas manufacturing | 20 years | 5.00% | 10.00%
+Packaged (Industrial gas manufacturing) | Industrial gas manufacturing | 15 years | 6.67% | 13.33%
+Cooling towers (Support and other assets) | Basic organic chemical manufacturing | 20 years | 5.00% | 10.00%
+Cooling towers (Basic inorganic chemical manufacturing) | Basic inorganic chemical manufacturing | 20 years | 5.00% | 10.00%
+Cooling towers (Rigid and semi-rigid polymer product manufacturing) | Rigid and semi-rigid polymer product manufacturing | 15 years | 6.67% | 13.33%
+Cooling towers (incorporating fans, motors, access platforms and stairs) (Basic oxygen steelmaking (BOS) and electric arc furnace (EAF) steel making assets / Water treatment assets / Iron smelting and steel manufacturing) | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Cooling towers (incorporating fans, motors, access platforms and stairs) (Blast furnace assets / Water treatment assets / Iron smelting and steel manufacturing) | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Cooling towers (incorporating fans, motors, access platforms and stairs) (Coke making assets / Water treatment assets / Iron smelting and steel manufacturing) | Iron smelting and steel manufacturing | 25 years | 4.00% | 8.00%
+Cooling towers (incorporating fans, motors, access platforms and stairs) (Primary metal product casting assets / Water treatment assets / Iron smelting and steel manufacturing) | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Cooling towers (Water treatment assets) | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Cooling towers (Railway rolling stock manufacturing and repair services) | Railway rolling stock manufacturing and repair services | 15 years | 6.67% | 13.33%
+Cooling towers (concrete or timber) | Electricity supply | 30 years | 3.33% | 6.67%
+Cooling towers (Snowmaking assets including) | Other transport n.e.c. | 15 years | 6.67% | 13.33%
+Cooling towers (Data centre cooling assets) | Electronic information storage services | 10 years | 10.00% | 20.00%
+Cooling towers (Air conditioning assets (excluding ducting, pipes and vents)) | Residential property operators | 15 years | 6.67% | 13.33%
+Cooling towers (Air-conditioning assets (excluding pipes, duct work and vents)) | Table B, Air-conditioning assets (excluding pipes, duct work and vents) | 15 years | 6.67% | 13.33%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Cooling towers’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Cooling process assets (including cooling towers) | MINING | 25 years | 4.00% | 8.00%
+Thermal reduction assets (including cooler kilns, cooling towers, heat exchangers and reduction kilns) | Mineral sand mining | 30 years | 3.33% | 6.67%
+Refrigeration assets (including compressors, cooling towers, condensers and pumps) | Fruit and vegetable processing | 15 years | 6.67% | 13.33%
+Chilled water systems generally (including chillers, condensers and cooling towers) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Condensers and cooling towers | Soft drink, cordial and syrup manufacturing | 10 years | 10.00% | 20.00%
+Refrigeration assets (including compressors, cooling towers, condensers, evaporators and pumps) | Soft drink, cordial and syrup manufacturing | 15 years | 6.67% | 13.33%
+Precipitation assets (including classification assets, cooling towers, crystallisation assets, heat exchangers, tanks and vessels) | Alumina production | 30 years | 3.33% | 6.67%
+Cooling water supply assets (including cooling towers, storage tanks and water conditioning/dosing assets) | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/cooling-towers/#source
+- Cooling towers (Cooling assets): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/cooling-towers/
+- Cooling towers (including packaged type): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/cooling-towers/
+- Field erected (Sugar milling assets / Water treatment and cooling assets / Cooling towers / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-field-erected/
+- Packaged (Sugar milling assets / Water treatment and cooling assets / Cooling towers / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-packaged/
+- Field erected (Sugar refining assets / Support assets / Cooling towers / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-field-erected/
+- Packaged (Sugar refining assets / Support assets / Cooling towers / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-packaged/
+- Cooling towers (Wet process assets): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/cooling-towers/
+- Cooling towers (Wine and other alcoholic beverage manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/cooling-towers/
+- Field erected (Industrial gas manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/field-erected/
+- Packaged (Industrial gas manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/packaged/
+- Cooling towers (Support and other assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/cooling-towers/
+- Cooling towers (Basic inorganic chemical manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/cooling-towers/
+- Cooling towers (Rigid and semi-rigid polymer product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/rigid-and-semi-rigid-polymer-product/cooling-towers/
+- Cooling towers (incorporating fans, motors, access platforms and stairs) (Basic oxygen steelmaking (BOS) and electric arc furnace (EAF) steel making assets / Water treatment assets / Iron smelting and steel manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/basic-oxygen-steelmaking-and-cooling-towers/
+- Cooling towers (incorporating fans, motors, access platforms and stairs) (Blast furnace assets / Water treatment assets / Iron smelting and steel manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/blast-furnace-assets-cooling-towers/
+- Cooling towers (incorporating fans, motors, access platforms and stairs) (Coke making assets / Water treatment assets / Iron smelting and steel manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/coke-making-assets-cooling-towers/
+- Cooling towers (incorporating fans, motors, access platforms and stairs) (Primary metal product casting assets / Water treatment assets / Iron smelting and steel manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/primary-metal-product-casting-cooling-towers/
+- Cooling towers (Water treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/steel-railway-track-product-cooling-towers/
+- Cooling towers (Railway rolling stock manufacturing and repair services): https://duguid.com.au/tools/depreciation-rates/industry/railway-rolling-stock-manufacturing-and/cooling-towers/
+- Cooling towers (concrete or timber): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/cooling-towers/
+- Cooling towers (Snowmaking assets including): https://duguid.com.au/tools/depreciation-rates/industry/other-transport-n-e-c/cooling-towers/
+- Cooling towers (Data centre cooling assets): https://duguid.com.au/tools/depreciation-rates/industry/electronic-information-storage-services/cooling-towers/
+- Cooling towers (Air conditioning assets (excluding ducting, pipes and vents)): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/cooling-towers/
+- Cooling towers (Air-conditioning assets (excluding pipes, duct work and vents)): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/cooling-towers/
+- Cooling process assets (including cooling towers): https://duguid.com.au/tools/depreciation-rates/industry/mining/cooling-process-assets/
+- Thermal reduction assets (including cooler kilns, cooling towers, heat exchangers and reduction kilns): https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/thermal-reduction-assets/
+- Refrigeration assets (including compressors, cooling towers, condensers and pumps): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/refrigeration-assets/
+- Chilled water systems generally (including chillers, condensers and cooling towers): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/chilled-water-systems-generally/
+- Condensers and cooling towers: https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/condensers-and-cooling-towers/
+- Refrigeration assets (including compressors, cooling towers, condensers, evaporators and pumps): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/refrigeration-assets/
+- Precipitation assets (including classification assets, cooling towers, crystallisation assets, heat exchangers, tanks and vessels): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/precipitation-assets/
+- Cooling water supply assets (including cooling towers, storage tanks and water conditioning/dosing assets): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/cooling-water-supply-assets/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

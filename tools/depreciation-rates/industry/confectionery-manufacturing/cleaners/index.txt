@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/confectionery-ma
 
 ‘Jelly and sugar lolly making assets: Cleaners (brush and laser)’, for an asset used in Confectionery manufacturing, has an effective life of 10 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2016.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -51,6 +51,10 @@ Similarly named rows. Effective lives and rates from the source determination.
 Row | Industry or table | Life | Prime cost | Diminishing value
 Cleaners (Tennis court assets) | Residential property operators | 3 years | 33.33% | 66.67%
 
+## Compare across industries
+
+Cleaners: effective life by industry compares the 2 rows named ‘Cleaners’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 10 years to work out each year’s decline in value.
@@ -74,6 +78,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Starch conditioners: https://duguid.com.au/tools/depreciation-rates/industry/confectionery-manufacturing/starch-conditioners/
 - Starch moguls: https://duguid.com.au/tools/depreciation-rates/industry/confectionery-manufacturing/starch-moguls/
 - Cleaners (Tennis court assets): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/cleaners/
+- Cleaners: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/cleaners/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/other-manufactur
 
 ‘Umbrella manufacturers’ plant: Lathes’, for an asset used in Other manufacturing n.e.c., has an effective life of 13 1/3 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 January 2001.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -50,6 +50,10 @@ Lathes (including above floor and under floor wheel lathes) (Maintenance and ref
 Lathes (Automotive and heavy vehicle repair and maintenance assets) | Automotive repair and maintenance | 20 years | 5.00% | 10.00%
 Lathes (Field service assets) | Other machinery and equipment repair and maintenance | 5 years | 20.00% | 40.00%
 
+## Compare across industries
+
+Lathes: effective life by industry compares the 9 rows named ‘Lathes’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 13 1/3 years to work out each year’s decline in value.
@@ -72,6 +76,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Lathes (including above floor and under floor wheel lathes) (Maintenance and refurbishment assets): https://duguid.com.au/tools/depreciation-rates/industry/railway-rolling-stock-manufacturing-and/maintenance-and-refurbishment-lathes/
 - Lathes (Automotive and heavy vehicle repair and maintenance assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/lathes/
 - Lathes (Field service assets): https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/lathes/
+- Lathes: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/lathes/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

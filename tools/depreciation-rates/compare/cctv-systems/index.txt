@@ -1,0 +1,76 @@
+# CCTV systems: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/cctv-systems/
+
+> CCTV systems: effective life of 2 to 5 years in 14 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# CCTV systems: effective life by industry
+
+Rows named ‘CCTV systems’ have an effective life of 2 to 5 years in the Commissioner’s 2025 effective life determination, which lists 14 of them across 5 industries and Table B.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). The rows below show which of them are in Table B.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named CCTV systems
+
+The lives differ: 8 of the 14 rows have an effective life of 4 years.
+
+Rows named CCTV systems. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+CCTV systems (Ready-mixed concrete manufacturing) | Ready-mixed concrete manufacturing | 5 years | 20.00% | 40.00%
+CCTV systems (Assets used in common in iron smelting and steel manufacturing processes) | Iron smelting and steel manufacturing | 3 years | 33.33% | 66.67%
+CCTV systems (Communication, computer and passenger support assets) | Tramway and light rail passenger transport services | 4 years | 25.00% | 50.00%
+CCTV systems (Communication, computer and passenger assets) | Rail freight and passenger transport services | 4 years | 25.00% | 50.00%
+Cameras (Residential property operators) | Residential property operators | 4 years | 25.00% | 50.00%
+Monitors (Residential property operators) | Residential property operators | 4 years | 25.00% | 50.00%
+Digital (Residential property operators) | Residential property operators | 4 years | 25.00% | 50.00%
+Time lapse (Residential property operators) | Residential property operators | 2 years | 50.00% | 100.00%
+Switching units (including multiplexes) | Residential property operators | 5 years | 20.00% | 40.00%
+Cameras (Table B) | Table B, Security and monitoring assets | 4 years | 25.00% | 50.00%
+Monitors (Table B) | Table B, Security and monitoring assets | 4 years | 25.00% | 50.00%
+Digital (Table B) | Table B, Security and monitoring assets | 4 years | 25.00% | 50.00%
+Time lapse (Table B) | Table B, Security and monitoring assets | 2 years | 50.00% | 100.00%
+Switching units (including multiplexers) | Table B, Security and monitoring assets | 5 years | 20.00% | 40.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/cctv-systems/#source
+- CCTV systems (Ready-mixed concrete manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/ready-mixed-concrete-manufacturing/cctv-systems/
+- CCTV systems (Assets used in common in iron smelting and steel manufacturing processes): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/cctv-systems/
+- CCTV systems (Communication, computer and passenger support assets): https://duguid.com.au/tools/depreciation-rates/industry/tramway-and-light-rail-passenger/cctv-systems/
+- CCTV systems (Communication, computer and passenger assets): https://duguid.com.au/tools/depreciation-rates/industry/rail-freight-and-passenger-transport/cctv-systems/
+- Cameras (Residential property operators): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/cameras/
+- Monitors (Residential property operators): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/monitors/
+- Digital (Residential property operators): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/digital/
+- Time lapse (Residential property operators): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/time-lapse/
+- Switching units (including multiplexes): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/switching-units/
+- Cameras (Table B): https://duguid.com.au/tools/depreciation-rates/asset/security-and-monitoring-assets/cameras/
+- Monitors (Table B): https://duguid.com.au/tools/depreciation-rates/asset/security-and-monitoring-assets/monitors/
+- Digital (Table B): https://duguid.com.au/tools/depreciation-rates/asset/security-and-monitoring-assets/digital/
+- Time lapse (Table B): https://duguid.com.au/tools/depreciation-rates/asset/security-and-monitoring-assets/time-lapse/
+- Switching units (including multiplexers): https://duguid.com.au/tools/depreciation-rates/asset/security-and-monitoring-assets/switching-units/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

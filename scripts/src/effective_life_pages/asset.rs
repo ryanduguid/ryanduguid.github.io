@@ -452,6 +452,7 @@ pub fn render(site: &Site, row: RowRef) -> String {
     out.push_str(&notes::reading(group, entry));
     out.push_str(&nearby(site, row));
     out.push_str(&elsewhere(site, row));
+    out.push_str(&super::name::pointer(site, row));
     out.push_str(&notes::calculator(life));
     out.push_str(&ending(site, &trail, &head.description));
     out
@@ -512,7 +513,7 @@ fn where_cell(group: &Group) -> String {
 }
 
 /// A table of rows with a life, each linked to its page; this page's own row is not linked.
-fn rows_table(
+pub(super) fn rows_table(
     site: &Site,
     label: &str,
     rows: &[RowRef],

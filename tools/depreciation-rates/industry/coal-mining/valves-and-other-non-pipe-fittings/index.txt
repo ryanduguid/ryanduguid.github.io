@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/valv
 
 ‘Infrastructure support assets: Valves and other non pipe fittings’, for an asset used in Coal mining, has an effective life of 10 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2003.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -58,6 +58,10 @@ Valves and other non-pipe fittings (Pipes and pipelines) | Iron smelting and ste
 Valves and other non-pipe fittings (Water treatment assets) | Iron smelting and steel manufacturing | 8 years | 12.50% | 25.00%
 Valves and other non-pipe fittings (Pipelines) | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
 
+## Compare across industries
+
+Valves and other non-pipe fittings: effective life by industry compares the 4 rows named ‘Valves and other non-pipe fittings’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 10 years to work out each year’s decline in value.
@@ -87,6 +91,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Valves and other non-pipe fittings (Pipes and pipelines): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/basic-oxygen-steelmaking-and-valves-and-other-non-pipe-fittings/
 - Valves and other non-pipe fittings (Water treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/blast-furnace-assets-valves-and-other-non-pipe-fittings/
 - Valves and other non-pipe fittings (Pipelines): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/primary-metal-product-casting-valves-and-other-non-pipe-fittings/
+- Valves and other non-pipe fittings: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/valves-and-other-non-pipe-fittings/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

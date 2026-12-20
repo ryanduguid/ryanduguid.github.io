@@ -1,0 +1,83 @@
+# Jacks: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/jacks/
+
+> Jacks: effective life of 3 to 10 years in 7 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Jacks: effective life by industry
+
+Rows named ‘Jacks’ have an effective life of 3 to 10 years in the Commissioner’s 2025 effective life determination, which lists 7 of them across 3 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Jacks
+
+The lives differ: 3 of the 7 rows have an effective life of 5 years.
+
+Rows named Jacks. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Jacks | Aircraft manufacturing and repair services | 10 years | 10.00% | 20.00%
+Used for car and light truck repairs (Automotive and heavy vehicle repair and maintenance assets / Jacks / Floor jacks / Automotive repair and maintenance) | Automotive repair and maintenance | 3 years | 33.33% | 66.67%
+Used for heavy vehicle repairs (Automotive and heavy vehicle repair and maintenance assets / Jacks / Floor jacks / Automotive repair and maintenance) | Automotive repair and maintenance | 5 years | 20.00% | 40.00%
+Used for car and light truck repairs (Transmission jacks) | Automotive repair and maintenance | 8 years | 12.50% | 25.00%
+Used for heavy vehicle repairs (Transmission jacks) | Automotive repair and maintenance | 5 years | 20.00% | 40.00%
+Vehicle positioning jacks | Automotive repair and maintenance | 3 years | 33.33% | 66.67%
+Jacks (including air hydraulic jacks, hydro pneumatic jacks, floor jacks, transmission jacks, trolley jacks and truck jacks) | Other machinery and equipment repair and maintenance | 5 years | 20.00% | 40.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Jacks’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Pallet jacks and pallet trucks (Lifting and handling assets) | Dairy product manufacturing | 10 years | 10.00% | 20.00%
+Pallet jacks | Boiler, tank and other heavy gauge metal container manufacturing | 10 years | 10.00% | 20.00%
+Lifting assets generally (including hydraulic double lift jacks, locomotive jacks and stands) | Railway rolling stock manufacturing and repair services | 20 years | 5.00% | 10.00%
+Lifting assets (including pallet jacks) | Waste remediation and materials recovery services | 10 years | 10.00% | 20.00%
+Chain blocks, rod shears, jacks etc | CONSTRUCTION | 13 1/3 years | 7.50% | 15.00%
+Pallet jacks and pallet trucks (Loading bay assets) | Table B, Loading bay assets | 10 years | 10.00% | 20.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/jacks/#source
+- Jacks: https://duguid.com.au/tools/depreciation-rates/industry/aircraft-manufacturing-and-repair/jacks/
+- Used for car and light truck repairs (Automotive and heavy vehicle repair and maintenance assets / Jacks / Floor jacks / Automotive repair and maintenance): https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/floor-jacks-used-for-car-and-light-truck-repairs/
+- Used for heavy vehicle repairs (Automotive and heavy vehicle repair and maintenance assets / Jacks / Floor jacks / Automotive repair and maintenance): https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/floor-jacks-used-for-heavy-vehicle-repairs/
+- Used for car and light truck repairs (Transmission jacks): https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/transmission-jacks-used-for-car-and-light-truck-repairs/
+- Used for heavy vehicle repairs (Transmission jacks): https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/transmission-jacks-used-for-heavy-vehicle-repairs/
+- Vehicle positioning jacks: https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/vehicle-positioning-jacks/
+- Jacks (including air hydraulic jacks, hydro pneumatic jacks, floor jacks, transmission jacks, trolley jacks and truck jacks): https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/jacks/
+- Pallet jacks and pallet trucks (Lifting and handling assets): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/pallet-jacks-and-pallet-trucks/
+- Pallet jacks: https://duguid.com.au/tools/depreciation-rates/industry/boiler-tank-and-other-heavy-gauge-metal/pallet-jacks/
+- Lifting assets generally (including hydraulic double lift jacks, locomotive jacks and stands): https://duguid.com.au/tools/depreciation-rates/industry/railway-rolling-stock-manufacturing-and/lifting-assets-generally/
+- Lifting assets (including pallet jacks): https://duguid.com.au/tools/depreciation-rates/industry/waste-remediation-and-materials-recovery/lifting-assets/
+- Chain blocks, rod shears, jacks etc: https://duguid.com.au/tools/depreciation-rates/industry/construction/chain-blocks-rod-shears-jacks-etc/
+- Pallet jacks and pallet trucks (Loading bay assets): https://duguid.com.au/tools/depreciation-rates/asset/loading-bay-assets/pallet-jacks-and-pallet-trucks/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

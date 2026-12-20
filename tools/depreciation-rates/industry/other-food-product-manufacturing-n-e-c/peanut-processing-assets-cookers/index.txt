@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/other-food-produ
 
 ‘Peanut oil crushing assets: Cookers’, for an asset used in Other food product manufacturing n.e.c., has an effective life of 15 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2009.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -51,6 +51,10 @@ Cookers (including conditioners and preheaters) | Oil and fat manufacturing | 25
 Cookers (Preparatory and extraction assets) | Oil and fat manufacturing | 15 years | 6.67% | 13.33%
 Cookers (Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets)) | Cereal and pasta product manufacturing | 15 years | 6.67% | 13.33%
 
+## Compare across industries
+
+Cookers: effective life by industry compares the 12 rows named ‘Cookers’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 15 years to work out each year’s decline in value.
@@ -74,6 +78,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Cookers (including conditioners and preheaters): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/edible-oil-or-fat-blended-cookers/
 - Cookers (Preparatory and extraction assets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/linseed-or-flaxseed-and-other-cookers/
 - Cookers (Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets)): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/cookers/
+- Cookers: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/cookers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

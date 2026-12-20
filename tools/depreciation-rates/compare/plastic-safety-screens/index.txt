@@ -1,0 +1,54 @@
+# Plastic safety screens: effective life by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/plastic-safety-screens/
+
+> Plastic safety screens: effective life of 2 years in 3 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Plastic safety screens: effective life by industry
+
+Rows named ‘Plastic safety screens’ have an effective life of 2 years in the Commissioner’s 2025 effective life determination, which lists 3 of them across 2 industries and Table B.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). The rows below show which of them are in Table B.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Plastic safety screens
+
+Every row of this name has an effective life of 2 years.
+
+Rows named Plastic safety screens. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Plastic safety screens (including sneeze guards) (RETAIL TRADE) | RETAIL TRADE | 2 years | 50.00% | 100.00%
+Plastic safety screens (including sneeze guards) (Cafes, restaurants, takeaway food services, pubs, taverns, bars and clubs (hospitality)) | Cafes, restaurants, takeaway food services, pubs, taverns, bars and clubs (hospitality) | 2 years | 50.00% | 100.00%
+Plastic safety screens (including sneeze guards) (Table B) | Table B, Plastic safety screens (including sneeze guards) | 2 years | 50.00% | 100.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/plastic-safety-screens/#source
+- Plastic safety screens (including sneeze guards) (RETAIL TRADE): https://duguid.com.au/tools/depreciation-rates/industry/retail-trade/plastic-safety-screens/
+- Plastic safety screens (including sneeze guards) (Cafes, restaurants, takeaway food services, pubs, taverns, bars and clubs (hospitality)): https://duguid.com.au/tools/depreciation-rates/industry/cafes-restaurants-takeaway-food-services/plastic-safety-screens/
+- Plastic safety screens (including sneeze guards) (Table B): https://duguid.com.au/tools/depreciation-rates/asset/plastic-safety-screens/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

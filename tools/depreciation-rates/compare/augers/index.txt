@@ -1,0 +1,101 @@
+# Augers: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/augers/
+
+> Augers: effective life of 10 to 20 years in 9 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Augers: effective life by industry
+
+Rows named ‘Augers’ have an effective life of 10 to 20 years in the Commissioner’s 2025 effective life determination, which lists 9 of them across 9 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Augers
+
+The lives differ: 6 of the 9 rows have an effective life of 10 years.
+
+Rows named Augers. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Augers (including conveyors) | Agriculture | 15 years | 6.67% | 13.33%
+Augers (Ancillary grain handling equipment) | Beef cattle feedlots | 10 years | 10.00% | 20.00%
+Augers (Feed milling and handling assets) | Dairy cattle farming | 10 years | 10.00% | 20.00%
+Augers (Ancillary equipment) | Poultry farming for breeding, eggs and meat | 10 years | 10.00% | 20.00%
+Augers (Product and raw material handling and receiving assets) | Other agriculture and fishing support services | 12 years | 8.33% | 16.67%
+Augers (Blasting assets) | Other mining support services | 10 years | 10.00% | 20.00%
+Augers (Raw material receiving, storage and handling assets) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Augers (Support assets) | Soft drink, cordial and syrup manufacturing | 20 years | 5.00% | 10.00%
+Augers (Salt manufacturing and refining assets) | Basic inorganic chemical manufacturing | 10 years | 10.00% | 20.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Augers’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Feeding systems (including troughs, trolleys, chains, hoppers, pans, tubes with auger and drive units) | Poultry farming for breeding, eggs and meat | 10 years | 10.00% | 20.00%
+Conveyors (including augers, belt conveyors and bucket elevators) | Fruit and vegetable processing | 15 years | 6.67% | 13.33%
+Augers, conveyors, elevators and hoppers | Oil and fat manufacturing | 15 years | 6.67% | 13.33%
+Augers, conveyors and elevators (Barley and malt handling assets) | Grain mill product manufacturing | 15 years | 6.67% | 13.33%
+Augers, conveyors and elevators (Product and raw material handling and receiving assets) | Grain mill product manufacturing | 15 years | 6.67% | 13.33%
+Augers, conveyors and elevators (Liquid feed assets) | Prepared animal and bird feed manufacturing | 7 years | 14.29% | 28.57%
+Portable conveying assets (including augers and belt conveyors) | Prepared animal and bird feed manufacturing | 5 years | 20.00% | 40.00%
+Material handling assets (including augers, belt conveyors, bucket elevators, elevators and vibratory conveyors) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Materials handling assets (including augers, belt conveyors, bucket elevators, elevators and vibratory conveyors) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Materials handling assets (including augers, belt conveyors, bucket elevators, vibratory conveyors, structures, gearboxes and motors) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Augers/conveyers and elevators | Beer manufacturing (except non-alcoholic beer) | 15 years | 6.67% | 13.33%
+Others (including auger and bucket) | Table B, Mini-skid steer loader attachments | 5 years | 20.00% | 40.00%
+Ancillary mechanical assets (including augers, bucket elevators, conveyors etc) | Table B, Silos | 15 years | 6.67% | 13.33%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/augers/#source
+- Augers (including conveyors): https://duguid.com.au/tools/depreciation-rates/industry/agriculture/augers/
+- Augers (Ancillary grain handling equipment): https://duguid.com.au/tools/depreciation-rates/industry/beef-cattle-feedlots/augers/
+- Augers (Feed milling and handling assets): https://duguid.com.au/tools/depreciation-rates/industry/dairy-cattle-farming/augers/
+- Augers (Ancillary equipment): https://duguid.com.au/tools/depreciation-rates/industry/poultry-farming-for-breeding-eggs-and/augers/
+- Augers (Product and raw material handling and receiving assets): https://duguid.com.au/tools/depreciation-rates/industry/other-agriculture-and-fishing-support/augers/
+- Augers (Blasting assets): https://duguid.com.au/tools/depreciation-rates/industry/other-mining-support-services/augers/
+- Augers (Raw material receiving, storage and handling assets): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/augers/
+- Augers (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/augers/
+- Augers (Salt manufacturing and refining assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/augers/
+- Feeding systems (including troughs, trolleys, chains, hoppers, pans, tubes with auger and drive units): https://duguid.com.au/tools/depreciation-rates/industry/poultry-farming-for-breeding-eggs-and/feeding-systems/
+- Conveyors (including augers, belt conveyors and bucket elevators): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/fruit-juice-and-fruit-juice-conveyors/
+- Augers, conveyors, elevators and hoppers: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/augers-conveyors-elevators-and-hoppers/
+- Augers, conveyors and elevators (Barley and malt handling assets): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/malt-manufacturing-assets-augers-conveyors-and-elevators/
+- Augers, conveyors and elevators (Product and raw material handling and receiving assets): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/rice-milling-assets-augers-conveyors-and-elevators/
+- Augers, conveyors and elevators (Liquid feed assets): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/augers-conveyors-and-elevators/
+- Portable conveying assets (including augers and belt conveyors): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/portable-conveying-assets/
+- Material handling assets (including augers, belt conveyors, bucket elevators, elevators and vibratory conveyors): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/material-handling-assets/
+- Materials handling assets (including augers, belt conveyors, bucket elevators, elevators and vibratory conveyors): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/peanut-processing-assets-materials-handling-assets/
+- Materials handling assets (including augers, belt conveyors, bucket elevators, vibratory conveyors, structures, gearboxes and motors): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/tea-processing-assets-materials-handling-assets/
+- Augers/conveyers and elevators: https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/augers-conveyers-and-elevators/
+- Others (including auger and bucket): https://duguid.com.au/tools/depreciation-rates/asset/mini-skid-steer-loader-attachments/others/
+- Ancillary mechanical assets (including augers, bucket elevators, conveyors etc): https://duguid.com.au/tools/depreciation-rates/asset/silos/ancillary-mechanical-assets/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

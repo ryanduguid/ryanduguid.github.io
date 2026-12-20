@@ -1,0 +1,84 @@
+# Batteries: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/batteries/
+
+> Batteries: effective life of 3 to 5 years in 3 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Batteries: effective life by industry
+
+Rows named ‘Batteries’ have an effective life of 3 to 5 years in the Commissioner’s 2025 effective life determination, which lists 3 of them across 2 industries and Table B.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). The rows below show which of them are in Table B.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Batteries
+
+The lives differ: 2 of the 3 rows have an effective life of 5 years.
+
+Rows named Batteries. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Batteries (deep cycle) | Water transport and support services | 3 years | 33.33% | 66.67%
+Batteries (detachable for recharging) (Other warehousing and storage services) | Other warehousing and storage services | 5 years | 20.00% | 40.00%
+Batteries (detachable for recharging) (Table B) | Table B, Warehouse and distribution centre equipment and machines | 5 years | 20.00% | 40.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Batteries’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Coke ovens batteries (including ovens, doors, individual oven gas off takes from supply and extraction mains) | Iron smelting and steel manufacturing | 30 years | 3.33% | 6.67%
+Emergency power supply assets (including batteries and uninterruptible power supply (UPS) assets) (Co-generation) | Electricity supply | 15 years | 6.67% | 13.33%
+Emergency power supply assets (including batteries and uninterruptible power supply (UPS) assets) (Combined cycle) | Electricity supply | 15 years | 6.67% | 13.33%
+Emergency power supply assets (including batteries and uninterruptible power supply (UPS) assets) (Diesel or gas engine) | Electricity supply | 15 years | 6.67% | 13.33%
+Emergency power supply assets (including batteries and uninterruptible power supply (UPS) assets) (Gas turbine) | Electricity supply | 15 years | 6.67% | 13.33%
+Emergency power supply assets (including batteries and uninterruptible power supply (UPS) assets) (Hydro-electric) | Electricity supply | 15 years | 6.67% | 13.33%
+Emergency power supply assets (including batteries and uninterruptible power supply (UPS) assets) (Thermal) | Electricity supply | 15 years | 6.67% | 13.33%
+Batteries, rectifiers | Telecommunications services | 6 years | 16.67% | 33.33%
+Uninterruptible power supply (UPS) systems batteries | Electronic information storage services | 5 years | 20.00% | 40.00%
+Batteries, deep cycle (including those used in ride-on polishers, scrubbers, sweepers and vacuum cleaners) | Building and other industrial cleaning services | 2 years | 50.00% | 100.00%
+Storage batteries | Table B, Power supply assets | 15 years | 6.67% | 13.33%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/batteries/#source
+- Batteries (deep cycle): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/batteries/
+- Batteries (detachable for recharging) (Other warehousing and storage services): https://duguid.com.au/tools/depreciation-rates/industry/other-warehousing-and-storage-services/batteries/
+- Batteries (detachable for recharging) (Table B): https://duguid.com.au/tools/depreciation-rates/asset/warehouse-and-distribution-centre/batteries/
+- Coke ovens batteries (including ovens, doors, individual oven gas off takes from supply and extraction mains): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/coke-ovens-batteries/
+- Emergency power supply assets (including batteries and uninterruptible power supply (UPS) assets) (Co-generation): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/co-generation-emergency-power-supply-assets/
+- Emergency power supply assets (including batteries and uninterruptible power supply (UPS) assets) (Combined cycle): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/combined-cycle-emergency-power-supply-assets/
+- Emergency power supply assets (including batteries and uninterruptible power supply (UPS) assets) (Diesel or gas engine): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/diesel-or-gas-engine-emergency-power-supply-assets/
+- Emergency power supply assets (including batteries and uninterruptible power supply (UPS) assets) (Gas turbine): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/gas-turbine-emergency-power-supply-assets/
+- Emergency power supply assets (including batteries and uninterruptible power supply (UPS) assets) (Hydro-electric): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/hydro-electric-emergency-power-supply-assets/
+- Emergency power supply assets (including batteries and uninterruptible power supply (UPS) assets) (Thermal): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/thermal-emergency-power-supply-assets/
+- Batteries, rectifiers: https://duguid.com.au/tools/depreciation-rates/industry/telecommunications-services/batteries-rectifiers/
+- Uninterruptible power supply (UPS) systems batteries: https://duguid.com.au/tools/depreciation-rates/industry/electronic-information-storage-services/uninterruptible-power-supply-systems-batteries/
+- Batteries, deep cycle (including those used in ride-on polishers, scrubbers, sweepers and vacuum cleaners): https://duguid.com.au/tools/depreciation-rates/industry/building-and-other-industrial-cleaning/batteries-deep-cycle/
+- Storage batteries: https://duguid.com.au/tools/depreciation-rates/asset/power-supply-assets/storage-batteries/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

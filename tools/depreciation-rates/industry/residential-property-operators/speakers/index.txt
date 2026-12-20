@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/residential-prop
 
 ‘Emergency warning and intercommunication systems …: Speakers’, for an asset used in Residential property operators, has an effective life of 12 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2004.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -51,6 +51,10 @@ Speakers (Screening theatre assets) | Motion picture and video activities | 10 y
 Speakers (Sound recording assets) | Motion picture and video activities | 5 years | 20.00% | 40.00%
 Speakers (Emergency warning and intercommunication systems) | Table B, Fire control and alarm assets | 12 years | 8.33% | 16.67%
 
+## Compare across industries
+
+Speakers: effective life by industry compares the 5 rows named ‘Speakers’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 12 years to work out each year’s decline in value.
@@ -74,6 +78,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Speakers (Screening theatre assets): https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-and-video-activities/screening-theatre-assets-speakers/
 - Speakers (Sound recording assets): https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-and-video-activities/sound-recording-assets-speakers/
 - Speakers (Emergency warning and intercommunication systems): https://duguid.com.au/tools/depreciation-rates/asset/fire-control-and-alarm-assets/speakers/
+- Speakers: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/speakers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

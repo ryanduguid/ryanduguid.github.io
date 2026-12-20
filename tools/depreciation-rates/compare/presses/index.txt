@@ -1,0 +1,199 @@
+# Presses: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/presses/
+
+> Presses: effective life of 10 to 25 years in 16 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Presses: effective life by industry
+
+Rows named ‘Presses’ have an effective life of 10 to 25 years in the Commissioner’s 2025 effective life determination, which lists 16 of them across 11 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Presses
+
+The lives differ: 7 of the 16 rows have an effective life of 20 years.
+
+Rows named Presses. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Presses (Assets for cheese manufacturing) | Dairy product manufacturing | 20 years | 5.00% | 10.00%
+Basket (Presses) | Wine and other alcoholic beverage manufacturing | 20 years | 5.00% | 10.00%
+Continuous (screw) | Wine and other alcoholic beverage manufacturing | 15 years | 6.67% | 13.33%
+Pneumatic (airbag) | Wine and other alcoholic beverage manufacturing | 15 years | 6.67% | 13.33%
+Presses | Plywood and veneer manufacturing | 25 years | 4.00% | 8.00%
+Presses (including pre-press, hot and cold presses) | Reconstituted wood product manufacturing | 25 years | 4.00% | 8.00%
+Presses (including mid web, narrow web, very wide web and wide web flexographic presses) | Printing | 12 1/2 years | 8.00% | 16.00%
+Presses (Manufacturing, trimming and pressing assets) | Concrete product manufacturing | 20 years | 5.00% | 10.00%
+Presses (Steel railway clip manufacturing assets) | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Presses (including production presses and production supporting presses such as die spotting presses, tryout presses etc) | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
+Presses (including bearing mounting, bench, brake, hydraulic power and wheel presses) (Assembly assets) | Railway rolling stock manufacturing and repair services | 20 years | 5.00% | 10.00%
+Presses (including bearing mounting, bench, brake, hydraulic power and wheel presses) (Maintenance and refurbishment assets) | Railway rolling stock manufacturing and repair services | 20 years | 5.00% | 10.00%
+Hydraulic presses (Presses) | Other machinery and equipment repair and maintenance | 10 years | 10.00% | 20.00%
+Punch and shear machines | Other machinery and equipment repair and maintenance | 15 years | 6.67% | 13.33%
+Air operated, semi automatic | Laundry and dry cleaning services | 15 years | 6.67% | 13.33%
+Manual (Presses (including flat, utility and scissor legger presses)) | Laundry and dry cleaning services | 20 years | 5.00% | 10.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Presses’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Wool presses (Woolshed assets) | Sheep farming | 20 years | 5.00% | 10.00%
+Filtration/dewatering assets (including candle filter presses, dewatering towers, horizontal belt filters and hydrocyclones) | Mineral sand mining | 15 years | 6.67% | 13.33%
+Screw presses/expeller presses (Rendering plant) | Meat processing | 13 years | 7.69% | 15.38%
+Bale presses | Meat processing | 10 years | 10.00% | 20.00%
+Belt filter presses | Meat processing | 15 years | 6.67% | 13.33%
+Solids dewatering presses | Meat processing | 10 years | 10.00% | 20.00%
+Extractors (including presses and reamers) | Fruit and vegetable processing | 20 years | 5.00% | 10.00%
+Extruders (including screw presses) | Oil and fat manufacturing | 20 years | 5.00% | 10.00%
+Plate and frame presses and polished filters | Oil and fat manufacturing | 30 years | 3.33% | 6.67%
+Extruders (including expellers and screw presses) | Oil and fat manufacturing | 15 years | 6.67% | 13.33%
+Filtration assets (including plate and frame presses and pressure leaf filters) | Oil and fat manufacturing | 15 years | 6.67% | 13.33%
+Long goods/short goods pasta making assets (including blanchers/cookers, formers, gnocchi making machines, laminators, presses, ravioli making machines, sheeters etc) | Cereal and pasta product manufacturing | 12 1/2 years | 8.00% | 16.00%
+Syrup and treacle filter presses | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Pellet presses (including air flow and die feeder presses) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Screw presses/expeller presses (Peanut oil crushing assets) | Other food product manufacturing n.e.c. | 13 years | 7.69% | 15.38%
+Sample cutting assets (including stamping presses) | Textile floor covering manufacturing | 15 years | 6.67% | 13.33%
+Fusing machines and presses | Clothing manufacturing | 8 years | 12.50% | 25.00%
+Hybrid heatset and non-heatset webfed offset presses (incorporating integrated control systems, dryers and other peripheral equipment) | Printing | 15 years | 6.67% | 13.33%
+Non-heatset (coldset) webfed offset presses (incorporating integrated control systems, folders, pasters, reelstands and other peripheral equipment) | Printing | 15 years | 6.67% | 13.33%
+Heatset webfed offset presses (incorporating integrated control systems, coaters and other peripheral equipment) | Printing | 15 years | 6.67% | 13.33%
+Sheetfed presses (incorporating integrated control systems, coaters and other peripheral equipment) | Printing | 12 1/2 years | 8.00% | 16.00%
+Automatic presses (including in-line multicolour presses) | Printing | 15 years | 6.67% | 13.33%
+Cylinder presses | Printing | 15 years | 6.67% | 13.33%
+Others (including manual, semi-automatic and three quarter automatic carousel, flatbed and rotary screen printing presses) | Printing | 20 years | 5.00% | 10.00%
+Dry ice presses | Industrial gas manufacturing | 20 years | 5.00% | 10.00%
+Tablet presses | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Hydraulic presses (Rigid and semi-rigid polymer product manufacturing) | Rigid and semi-rigid polymer product manufacturing | 10 years | 10.00% | 20.00%
+Others (including conveyor handling assets, encapsulation presses, hot melt adhesive applicators, robots and tooling) | Glass and glass product manufacturing | 15 years | 6.67% | 13.33%
+Double glazing assets (including butyl coating machines, conveyors, presses, sealing machines and spacer robots) | Glass and glass product manufacturing | 15 years | 6.67% | 13.33%
+Glass laminating assets (including assembly clean room assets, autoclaves, heaters, laminating lehr furnaces, ovens, pre-presses, presses and vacuum bag furnaces) | Glass and glass product manufacturing | 15 years | 6.67% | 13.33%
+Roller presses | Cement manufacturing | 20 years | 5.00% | 10.00%
+Cranes (used to load boards into presses and unload boards from presses) | Concrete product manufacturing | 15 years | 6.67% | 13.33%
+Crop shear and presses | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Form presses | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Punch presses | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Trim presses (hydraulic type and crank type) | Non-ferrous metal casting | 15 years | 6.67% | 13.33%
+In-line presses and punches | Steel coil roll forming, slitting and blanking and sheet metal forming | 15 years | 6.67% | 13.33%
+Keyway broaching presses | Steel coil roll forming, slitting and blanking and sheet metal forming | 15 years | 6.67% | 13.33%
+Brake presses | Steel coil roll forming, slitting and blanking and sheet metal forming | 20 years | 5.00% | 10.00%
+Power presses, rotary cambering, scale testing and scragging machines | Spring and wire product manufacturing | 20 years | 5.00% | 10.00%
+Axle and frame alignment assets (including frame presses) | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
+Press brakes (brake presses) | Motor vehicle manufacturing | 25 years | 4.00% | 8.00%
+Maintenance machines and tool room assets generally (including boring machines, folding machines, grinding machines, guillotines, hydraulic benders and presses, lapping machines, lathes, milling machines, NC machines and pipe threaders) | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
+Portable presses (including hydraulic power presses) | Railway rolling stock manufacturing and repair services | 10 years | 10.00% | 20.00%
+Benchtop power tools (including biscuit/domino joiners, drill presses, jigsaws, laminate trimmers, mortisers, planners, routers, spindle sanders etc but excluding saws) | Wooden furniture and upholstered seat manufacturing | 5 years | 20.00% | 40.00%
+Pedestal drills (drill presses) | Wooden furniture and upholstered seat manufacturing | 10 years | 10.00% | 20.00%
+Belt presses | Sewerage and drainage services | 15 years | 6.67% | 13.33%
+Screw presses | Sewerage and drainage services | 20 years | 5.00% | 10.00%
+Wool presses (Wool wholesaling) | Wool wholesaling | 20 years | 5.00% | 10.00%
+Vacuum presses | Podiatry services | 3 years | 33.33% | 66.67%
+Drill presses | Automotive repair and maintenance | 15 years | 6.67% | 13.33%
+Hydraulic presses (Automotive and heavy vehicle repair and maintenance assets) | Automotive repair and maintenance | 10 years | 10.00% | 20.00%
+Drilling machines (including drill presses, magnetic drills, pedestal drills and radial arm drills) | Other machinery and equipment repair and maintenance | 10 years | 10.00% | 20.00%
+Garment finishers (including collar and cuff presses, form finishers, pant toppers and puff irons) | Laundry and dry cleaning services | 10 years | 10.00% | 20.00%
+Digital presses | Photographic film processing | 5 years | 20.00% | 40.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/presses/#source
+- Presses (Assets for cheese manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/presses/
+- Basket (Presses): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/basket/
+- Continuous (screw): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/continuous/
+- Pneumatic (airbag): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/pneumatic/
+- Presses: https://duguid.com.au/tools/depreciation-rates/industry/plywood-and-veneer-manufacturing/presses/
+- Presses (including pre-press, hot and cold presses): https://duguid.com.au/tools/depreciation-rates/industry/reconstituted-wood-product-manufacturing/presses/
+- Presses (including mid web, narrow web, very wide web and wide web flexographic presses): https://duguid.com.au/tools/depreciation-rates/industry/printing/presses/
+- Presses (Manufacturing, trimming and pressing assets): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/presses/
+- Presses (Steel railway clip manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/presses/
+- Presses (including production presses and production supporting presses such as die spotting presses, tryout presses etc): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/presses/
+- Presses (including bearing mounting, bench, brake, hydraulic power and wheel presses) (Assembly assets): https://duguid.com.au/tools/depreciation-rates/industry/railway-rolling-stock-manufacturing-and/assembly-assets-presses/
+- Presses (including bearing mounting, bench, brake, hydraulic power and wheel presses) (Maintenance and refurbishment assets): https://duguid.com.au/tools/depreciation-rates/industry/railway-rolling-stock-manufacturing-and/maintenance-and-refurbishment-presses/
+- Hydraulic presses (Presses): https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/hydraulic-presses/
+- Punch and shear machines: https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/punch-and-shear-machines/
+- Air operated, semi automatic: https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/air-operated-semi-automatic/
+- Manual (Presses (including flat, utility and scissor legger presses)): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/manual/
+- Wool presses (Woolshed assets): https://duguid.com.au/tools/depreciation-rates/industry/sheep-farming/wool-presses/
+- Filtration/dewatering assets (including candle filter presses, dewatering towers, horizontal belt filters and hydrocyclones): https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/filtration-dewatering-assets/
+- Screw presses/expeller presses (Rendering plant): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/screw-presses-expeller-presses/
+- Bale presses: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/bale-presses/
+- Belt filter presses: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/belt-filter-presses/
+- Solids dewatering presses: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/solids-dewatering-presses/
+- Extractors (including presses and reamers): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/extractors/
+- Extruders (including screw presses): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/edible-oil-or-fat-blended-extruders/
+- Plate and frame presses and polished filters: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/plate-and-frame-presses-and-polished-filters/
+- Extruders (including expellers and screw presses): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/linseed-or-flaxseed-and-other-extruders/
+- Filtration assets (including plate and frame presses and pressure leaf filters): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/filtration-assets/
+- Long goods/short goods pasta making assets (including blanchers/cookers, formers, gnocchi making machines, laminators, presses, ravioli making machines, sheeters etc): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/long-goods-short-goods-pasta-making-assets/
+- Syrup and treacle filter presses: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/syrup-and-treacle-filter-presses/
+- Pellet presses (including air flow and die feeder presses): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pellet-presses/
+- Screw presses/expeller presses (Peanut oil crushing assets): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/screw-presses-expeller-presses/
+- Sample cutting assets (including stamping presses): https://duguid.com.au/tools/depreciation-rates/industry/textile-floor-covering-manufacturing/sample-cutting-assets/
+- Fusing machines and presses: https://duguid.com.au/tools/depreciation-rates/industry/clothing-manufacturing/fusing-machines-and-presses/
+- Hybrid heatset and non-heatset webfed offset presses (incorporating integrated control systems, dryers and other peripheral equipment): https://duguid.com.au/tools/depreciation-rates/industry/printing/hybrid-heatset-and-non-heatset-webfed-offset-presses/
+- Non-heatset (coldset) webfed offset presses (incorporating integrated control systems, folders, pasters, reelstands and other peripheral equipment): https://duguid.com.au/tools/depreciation-rates/industry/printing/non-heatset-webfed-offset-presses/
+- Heatset webfed offset presses (incorporating integrated control systems, coaters and other peripheral equipment): https://duguid.com.au/tools/depreciation-rates/industry/printing/heatset-webfed-offset-presses/
+- Sheetfed presses (incorporating integrated control systems, coaters and other peripheral equipment): https://duguid.com.au/tools/depreciation-rates/industry/printing/sheetfed-presses/
+- Automatic presses (including in-line multicolour presses): https://duguid.com.au/tools/depreciation-rates/industry/printing/automatic-presses/
+- Cylinder presses: https://duguid.com.au/tools/depreciation-rates/industry/printing/cylinder-presses/
+- Others (including manual, semi-automatic and three quarter automatic carousel, flatbed and rotary screen printing presses): https://duguid.com.au/tools/depreciation-rates/industry/printing/screen-printing-assets-others/
+- Dry ice presses: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/dry-ice-presses/
+- Tablet presses: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/tablet-presses/
+- Hydraulic presses (Rigid and semi-rigid polymer product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/rigid-and-semi-rigid-polymer-product/hydraulic-presses/
+- Others (including conveyor handling assets, encapsulation presses, hot melt adhesive applicators, robots and tooling): https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/others/
+- Double glazing assets (including butyl coating machines, conveyors, presses, sealing machines and spacer robots): https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/double-glazing-assets/
+- Glass laminating assets (including assembly clean room assets, autoclaves, heaters, laminating lehr furnaces, ovens, pre-presses, presses and vacuum bag furnaces): https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/glass-laminating-assets/
+- Roller presses: https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/roller-presses/
+- Cranes (used to load boards into presses and unload boards from presses): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/cranes/
+- Crop shear and presses: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/crop-shear-and-presses/
+- Form presses: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/form-presses/
+- Punch presses: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/punch-presses/
+- Trim presses (hydraulic type and crank type): https://duguid.com.au/tools/depreciation-rates/industry/non-ferrous-metal-casting/trim-presses/
+- In-line presses and punches: https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/in-line-presses-and-punches/
+- Keyway broaching presses: https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/keyway-broaching-presses/
+- Brake presses: https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/brake-presses/
+- Power presses, rotary cambering, scale testing and scragging machines: https://duguid.com.au/tools/depreciation-rates/industry/spring-and-wire-product-manufacturing/power-presses-rotary-cambering-scale-testing-and-scragging/
+- Axle and frame alignment assets (including frame presses): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/axle-and-frame-alignment-assets/
+- Press brakes (brake presses): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/press-brakes/
+- Maintenance machines and tool room assets generally (including boring machines, folding machines, grinding machines, guillotines, hydraulic benders and presses, lapping machines, lathes, milling machines, NC machines and pipe threaders): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/maintenance-machines-and-tool-room-assets-generally/
+- Portable presses (including hydraulic power presses): https://duguid.com.au/tools/depreciation-rates/industry/railway-rolling-stock-manufacturing-and/portable-presses/
+- Benchtop power tools (including biscuit/domino joiners, drill presses, jigsaws, laminate trimmers, mortisers, planners, routers, spindle sanders etc but excluding saws): https://duguid.com.au/tools/depreciation-rates/industry/wooden-furniture-and-upholstered-seat/benchtop-power-tools/
+- Pedestal drills (drill presses): https://duguid.com.au/tools/depreciation-rates/industry/wooden-furniture-and-upholstered-seat/pedestal-drills/
+- Belt presses: https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/belt-presses/
+- Screw presses: https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/screw-presses/
+- Wool presses (Wool wholesaling): https://duguid.com.au/tools/depreciation-rates/industry/wool-wholesaling/wool-presses/
+- Vacuum presses: https://duguid.com.au/tools/depreciation-rates/industry/podiatry-services/vacuum-presses/
+- Drill presses: https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/drill-presses/
+- Hydraulic presses (Automotive and heavy vehicle repair and maintenance assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/hydraulic-presses/
+- Drilling machines (including drill presses, magnetic drills, pedestal drills and radial arm drills): https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/drilling-machines/
+- Garment finishers (including collar and cuff presses, form finishers, pant toppers and puff irons): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/garment-finishers/
+- Digital presses: https://duguid.com.au/tools/depreciation-rates/industry/photographic-film-processing/digital-presses/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

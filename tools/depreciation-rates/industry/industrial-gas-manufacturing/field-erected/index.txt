@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-m
 
 ‘Cooling towers: Field erected’, for an asset used in Industrial gas manufacturing, has an effective life of 20 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2011.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -47,6 +47,10 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Field erected (Sugar milling assets / Water treatment and cooling assets / Cooling towers / Sugar manufacturing) | Sugar manufacturing | 25 years | 4.00% | 8.00%
 Field erected (Sugar refining assets / Support assets / Cooling towers / Sugar manufacturing) | Sugar manufacturing | 25 years | 4.00% | 8.00%
 
+## Compare across industries
+
+Cooling towers: effective life by industry compares the 24 rows named ‘Cooling towers’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 20 years to work out each year’s decline in value.
@@ -66,6 +70,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Packaged (Industrial gas manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/packaged/
 - Field erected (Sugar milling assets / Water treatment and cooling assets / Cooling towers / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-field-erected/
 - Field erected (Sugar refining assets / Support assets / Cooling towers / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-field-erected/
+- Cooling towers: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/cooling-towers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

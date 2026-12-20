@@ -1,0 +1,170 @@
+# Silos: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/silos/
+
+> Silos: effective life of 10 to 50 years in 41 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Silos: effective life by industry
+
+Rows named ‘Silos’ have an effective life of 10 to 50 years in the Commissioner’s 2025 effective life determination, which lists 41 of them across 18 industries and Table B.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). The rows below show which of them are in Table B.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Silos
+
+The lives differ: 13 of the 41 rows have an effective life of 30 years.
+
+Rows named Silos. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Ancillary equipment | Agriculture | 20 years | 5.00% | 10.00%
+Grain (metal) | Agriculture | 30 years | 3.33% | 6.67%
+Silos (steel) (Feed milling and handling assets) | Dairy cattle farming | 20 years | 5.00% | 10.00%
+Grain storage | Pig farming | 20 years | 5.00% | 10.00%
+Readyfeed (Silos) | Pig farming | 10 years | 10.00% | 20.00%
+Silos (Ancillary and support assets) | Dairy product manufacturing | 20 years | 5.00% | 10.00%
+Conditioning/sealed (Oil and fat manufacturing) | Oil and fat manufacturing | 20 years | 5.00% | 10.00%
+Meal (Silos) | Oil and fat manufacturing | 20 years | 5.00% | 10.00%
+Seed (Silos) | Oil and fat manufacturing | 30 years | 3.33% | 6.67%
+Concrete (Silos) | Grain mill product manufacturing | 50 years | 2.00% | 4.00%
+Conditioning/sealed (Grain mill product manufacturing) | Grain mill product manufacturing | 20 years | 5.00% | 10.00%
+Flexible (Silos) | Grain mill product manufacturing | 10 years | 10.00% | 20.00%
+Galvanised (Silos) | Grain mill product manufacturing | 30 years | 3.33% | 6.67%
+Steel (Grain mill product manufacturing) | Grain mill product manufacturing | 40 years | 2.50% | 5.00%
+Galvanised construction (Grain mill product manufacturing) | Grain mill product manufacturing | 30 years | 3.33% | 6.67%
+Steel construction (Grain mill product manufacturing) | Grain mill product manufacturing | 40 years | 2.50% | 5.00%
+Steel (Cereal and pasta product manufacturing) | Cereal and pasta product manufacturing | 30 years | 3.33% | 6.67%
+Used for flour (semolina) | Cereal and pasta product manufacturing | 25 years | 4.00% | 8.00%
+Silos (Pet food manufacturing assets / Raw material receiving, storage and handling assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 20 years | 5.00% | 10.00%
+Silos (including polyvinylchloride (PVC) and steel construction) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Silos (Prepared animal and bird feed manufacturing assets generally / Raw material receiving, storage and handling assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 30 years | 3.33% | 6.67%
+Silos (Coffee processing assets) | Other food product manufacturing n.e.c. | 25 years | 4.00% | 8.00%
+Silos (flour) | Other food product manufacturing n.e.c. | 25 years | 4.00% | 8.00%
+Silos (metal) | Other food product manufacturing n.e.c. | 30 years | 3.33% | 6.67%
+Galvanised construction (Beer manufacturing (except non-alcoholic beer)) | Beer manufacturing (except non-alcoholic beer) | 30 years | 3.33% | 6.67%
+Steel construction (Beer manufacturing (except non-alcoholic beer)) | Beer manufacturing (except non-alcoholic beer) | 40 years | 2.50% | 5.00%
+Silos (Grain assets) | Basic organic chemical manufacturing | 30 years | 3.33% | 6.67%
+Silos (Support assets) | Polymer film and sheet packaging material manufacturing | 25 years | 4.00% | 8.00%
+Bag silos for expanded polystyrene beads | Rigid and semi-rigid polymer product manufacturing | 10 years | 10.00% | 20.00%
+Silos (Batch house assets) | Glass and glass product manufacturing | 40 years | 2.50% | 5.00%
+Concrete, generally | Cement manufacturing | 50 years | 2.00% | 4.00%
+Concrete (used for gypsum or wetslag, or at port facilities) | Cement manufacturing | 40 years | 2.50% | 5.00%
+Steel, generally | Cement manufacturing | 30 years | 3.33% | 6.67%
+Steel (used for gypsum or wet slag, or at port facilities) | Cement manufacturing | 20 years | 5.00% | 10.00%
+Silos (steel) (General) | Plaster product manufacturing | 20 years | 5.00% | 10.00%
+Silos (Ready-mixed concrete manufacturing) | Ready-mixed concrete manufacturing | 30 years | 3.33% | 6.67%
+Silos (Concrete product manufacturing) | Concrete product manufacturing | 30 years | 3.33% | 6.67%
+Ancillary mechanical assets (including augers, bucket elevators, conveyors etc) | Table B, Silos | 15 years | 6.67% | 13.33%
+Concrete construction | Table B, Silos | 50 years | 2.00% | 4.00%
+Galvanised construction (Bulk handling) | Table B, Silos | 30 years | 3.33% | 6.67%
+Steel construction (Bulk handling) | Table B, Silos | 40 years | 2.50% | 5.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Silos’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Drying silos (Tree nut assets) | AGRICULTURE, FORESTRY AND FISHING | 20 years | 5.00% | 10.00%
+Silos – conditioning | Other agriculture and fishing support services | 20 years | 5.00% | 10.00%
+Bins, chutes, hoppers, bunkers and silos | MINING | 30 years | 3.33% | 6.67%
+Bins, chutes, hoppers, silos and storage bunkers | Coal mining | 30 years | 3.33% | 6.67%
+Flour silos | Bakery product manufacturing | 25 years | 4.00% | 8.00%
+Sugar storage bins and silos | Sugar manufacturing | 30 years | 3.33% | 6.67%
+Bins, hoppers and silos | Sugar manufacturing | 30 years | 3.33% | 6.67%
+Heating plant (includes storage bins/silos) | Log sawmilling and timber dressing | 15 years | 6.67% | 13.33%
+Load out bins/silos | Basic inorganic chemical manufacturing | 25 years | 4.00% | 8.00%
+Hoppers, weigh hoppers, chutes, silos | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Generally (including conveyors, silos and stockpile reclaiming assets) | Aluminium smelting | 30 years | 3.33% | 6.67%
+On-site storage silos, concrete or steel (Ash and dust handling and disposal) | Electricity supply | 30 years | 3.33% | 6.67%
+Day bunkers and silos, concrete or steel (incorporating top side conveyor system) | Electricity supply | 30 years | 3.33% | 6.67%
+On-site storage silos, concrete or steel (Solid fuels) | Electricity supply | 30 years | 3.33% | 6.67%
+Lime silos | Water supply | 50 years | 2.00% | 4.00%
+Drying silos (Tree nuts assets) | Packaging services | 15 years | 6.67% | 13.33%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/silos/#source
+- Ancillary equipment: https://duguid.com.au/tools/depreciation-rates/industry/agriculture/ancillary-equipment/
+- Grain (metal): https://duguid.com.au/tools/depreciation-rates/industry/agriculture/grain/
+- Silos (steel) (Feed milling and handling assets): https://duguid.com.au/tools/depreciation-rates/industry/dairy-cattle-farming/silos/
+- Grain storage: https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/grain-storage/
+- Readyfeed (Silos): https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/readyfeed/
+- Silos (Ancillary and support assets): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/silos/
+- Conditioning/sealed (Oil and fat manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/conditioning-sealed/
+- Meal (Silos): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/meal/
+- Seed (Silos): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/seed/
+- Concrete (Silos): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/flour-milling-assets-concrete/
+- Conditioning/sealed (Grain mill product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/conditioning-sealed/
+- Flexible (Silos): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/flexible/
+- Galvanised (Silos): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/galvanised/
+- Steel (Grain mill product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/steel/
+- Galvanised construction (Grain mill product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/galvanised-construction/
+- Steel construction (Grain mill product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/steel-construction/
+- Steel (Cereal and pasta product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/steel/
+- Used for flour (semolina): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/used-for-flour/
+- Silos (Pet food manufacturing assets / Raw material receiving, storage and handling assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-silos/
+- Silos (including polyvinylchloride (PVC) and steel construction): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/liquid-feed-assets-silos/
+- Silos (Prepared animal and bird feed manufacturing assets generally / Raw material receiving, storage and handling assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/raw-material-receiving-storage-silos/
+- Silos (Coffee processing assets): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/coffee-processing-assets-silos/
+- Silos (flour): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/frozen-pre-prepared-food-silos/
+- Silos (metal): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/peanut-processing-assets-silos/
+- Galvanised construction (Beer manufacturing (except non-alcoholic beer)): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/galvanised-construction/
+- Steel construction (Beer manufacturing (except non-alcoholic beer)): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/steel-construction/
+- Silos (Grain assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/silos/
+- Silos (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/polymer-film-and-sheet-packaging/silos/
+- Bag silos for expanded polystyrene beads: https://duguid.com.au/tools/depreciation-rates/industry/rigid-and-semi-rigid-polymer-product/bag-silos-for-expanded-polystyrene-beads/
+- Silos (Batch house assets): https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/silos/
+- Concrete, generally: https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/concrete-generally/
+- Concrete (used for gypsum or wetslag, or at port facilities): https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/concrete/
+- Steel, generally: https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/steel-generally/
+- Steel (used for gypsum or wet slag, or at port facilities): https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/steel/
+- Silos (steel) (General): https://duguid.com.au/tools/depreciation-rates/industry/plaster-product-manufacturing/silos/
+- Silos (Ready-mixed concrete manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/ready-mixed-concrete-manufacturing/silos/
+- Silos (Concrete product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/silos/
+- Ancillary mechanical assets (including augers, bucket elevators, conveyors etc): https://duguid.com.au/tools/depreciation-rates/asset/silos/ancillary-mechanical-assets/
+- Concrete construction: https://duguid.com.au/tools/depreciation-rates/asset/silos/concrete-construction/
+- Galvanised construction (Bulk handling): https://duguid.com.au/tools/depreciation-rates/asset/silos/galvanised-construction/
+- Steel construction (Bulk handling): https://duguid.com.au/tools/depreciation-rates/asset/silos/steel-construction/
+- Drying silos (Tree nut assets): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/drying-silos/
+- Silos – conditioning: https://duguid.com.au/tools/depreciation-rates/industry/other-agriculture-and-fishing-support/silos-conditioning/
+- Bins, chutes, hoppers, bunkers and silos: https://duguid.com.au/tools/depreciation-rates/industry/mining/bins-chutes-hoppers-bunkers-and-silos/
+- Bins, chutes, hoppers, silos and storage bunkers: https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/bins-chutes-hoppers-silos-and-storage-bunkers/
+- Flour silos: https://duguid.com.au/tools/depreciation-rates/industry/bakery-product-manufacturing/flour-silos/
+- Sugar storage bins and silos: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-storage-bins-and-silos/
+- Bins, hoppers and silos: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/bins-hoppers-and-silos/
+- Heating plant (includes storage bins/silos): https://duguid.com.au/tools/depreciation-rates/industry/log-sawmilling-and-timber-dressing/heating-plant/
+- Load out bins/silos: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/load-out-bins-silos/
+- Hoppers, weigh hoppers, chutes, silos: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/hoppers-weigh-hoppers-chutes-silos/
+- Generally (including conveyors, silos and stockpile reclaiming assets): https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/materials-handling-assets-generally/
+- On-site storage silos, concrete or steel (Ash and dust handling and disposal): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/ash-and-dust-handling-and-on-site-storage-silos-concrete-or-steel/
+- Day bunkers and silos, concrete or steel (incorporating top side conveyor system): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/day-bunkers-and-silos-concrete-or-steel/
+- On-site storage silos, concrete or steel (Solid fuels): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/solid-fuels-on-site-storage-silos-concrete-or-steel/
+- Lime silos: https://duguid.com.au/tools/depreciation-rates/industry/water-supply/lime-silos/
+- Drying silos (Tree nuts assets): https://duguid.com.au/tools/depreciation-rates/industry/packaging-services/drying-silos/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

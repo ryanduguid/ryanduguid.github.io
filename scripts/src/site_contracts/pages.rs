@@ -981,8 +981,9 @@ fn step(name: &str, href: &str) -> (String, Option<String>, String) {
     )
 }
 
-/// The parent steps of an effective life page's trail: the depreciation rates page, its
-/// table's index page and, for a row, its group page, named `group` (that page's H1).
+/// The parent steps of an effective life page's trail: the depreciation rates page, the
+/// index page of its table or of the asset names and, for a row, its group page, named
+/// `group` (that page's H1).
 fn effective_life_parents(rel: &str, group: &str) -> Option<Vec<(String, Option<String>, String)>> {
     if !crate::effective_life_pages::is_page(rel) {
         return None;
@@ -993,6 +994,7 @@ fn effective_life_parents(rel: &str, group: &str) -> Option<Vec<(String, Option<
     let parts: Vec<&str> = rest.split('/').filter(|part| !part.is_empty()).collect();
     let index = match parts[0] {
         "industry" => "Table A: effective lives by industry",
+        "compare" => "Effective lives by asset name",
         _ => "Table B: effective lives by asset",
     };
     let mut steps = vec![

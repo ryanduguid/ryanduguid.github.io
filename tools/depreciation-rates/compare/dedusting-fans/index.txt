@@ -1,0 +1,57 @@
+# Dedusting fans: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/dedusting-fans/
+
+> Dedusting fans: effective life of 10 to 20 years in 4 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Dedusting fans: effective life by industry
+
+Rows named ‘Dedusting fans’ have an effective life of 10 to 20 years in the Commissioner’s 2025 effective life determination, which lists 4 of them across 2 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Dedusting fans
+
+The lives differ: 2 of the 4 rows have an effective life of 20 years.
+
+Rows named Dedusting fans. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Dedusting fans (Emissions control assets) | Cement manufacturing | 20 years | 5.00% | 10.00%
+Dedusting fans (including extraction dusting incorporating gearboxes and drives) (Waste gas cleaning and dedusting assets) | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Dedusting fans (including extraction dusting incorporating gearboxes and drives) (Emissions control assets) | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Dedusting fans (Waste gas cleaning and dedusting assets) | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/dedusting-fans/#source
+- Dedusting fans (Emissions control assets): https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/dedusting-fans/
+- Dedusting fans (including extraction dusting incorporating gearboxes and drives) (Waste gas cleaning and dedusting assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/coke-making-assets-dedusting-fans/
+- Dedusting fans (including extraction dusting incorporating gearboxes and drives) (Emissions control assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/primary-metal-product-casting-dedusting-fans/
+- Dedusting fans (Waste gas cleaning and dedusting assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/sinter-making-assets-dedusting-fans/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

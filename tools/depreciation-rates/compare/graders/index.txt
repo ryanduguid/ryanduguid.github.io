@@ -1,0 +1,95 @@
+# Graders: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/graders/
+
+> Graders: effective life of 8 to 15 years in 12 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Graders: effective life by industry
+
+Rows named ‘Graders’ have an effective life of 8 to 15 years in the Commissioner’s 2025 effective life determination, which lists 12 of them across 7 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Graders
+
+The lives differ: 5 of the 12 rows have an effective life of 10 years.
+
+Rows named Graders. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Electronic (AGRICULTURE, FORESTRY AND FISHING) | AGRICULTURE, FORESTRY AND FISHING | 10 years | 10.00% | 20.00%
+Mechanical (AGRICULTURE, FORESTRY AND FISHING) | AGRICULTURE, FORESTRY AND FISHING | 15 years | 6.67% | 13.33%
+Optical (AGRICULTURE, FORESTRY AND FISHING) | AGRICULTURE, FORESTRY AND FISHING | 8 years | 12.50% | 25.00%
+Graders (Aquaculture) | Aquaculture | 10 years | 10.00% | 20.00%
+Graders (Surface mobile mining machines) | MINING | 10 years | 10.00% | 20.00%
+Graders (Underground mobile mining machines) | MINING | 10 years | 10.00% | 20.00%
+Graders (Construction material mining) | Construction material mining | 15 years | 6.67% | 13.33%
+Graders (Salt harvesting assets) | Other non-metallic mineral mining and quarrying n.e.c. | 8 years | 12.50% | 25.00%
+Graders (Processing assets) | Fruit and vegetable processing | 15 years | 6.67% | 13.33%
+Electronic (Packaging services) | Packaging services | 10 years | 10.00% | 20.00%
+Mechanical (Packaging services) | Packaging services | 15 years | 6.67% | 13.33%
+Optical (Packaging services) | Packaging services | 8 years | 12.50% | 25.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Graders’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Mushroom graders | Mushroom growing | 5 years | 20.00% | 40.00%
+Weight graders | Meat processing | 5 years | 20.00% | 40.00%
+Length graders | Grain mill product manufacturing | 20 years | 5.00% | 10.00%
+Vibratory screens (including graders and scalpers) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Generally (includes multi saw/trimmer, pack docker, planner/molder, resaw or optimiser docker, stress grader and tilt hoist) | Log sawmilling and timber dressing | 10 years | 10.00% | 20.00%
+Motor graders (CONSTRUCTION) | CONSTRUCTION | 10 years | 10.00% | 20.00%
+Motor graders (Table B) | Table B, Motor graders | 10 years | 10.00% | 20.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/graders/#source
+- Electronic (AGRICULTURE, FORESTRY AND FISHING): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/electronic/
+- Mechanical (AGRICULTURE, FORESTRY AND FISHING): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/mechanical/
+- Optical (AGRICULTURE, FORESTRY AND FISHING): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/optical/
+- Graders (Aquaculture): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/graders/
+- Graders (Surface mobile mining machines): https://duguid.com.au/tools/depreciation-rates/industry/mining/surface-mobile-mining-machines-graders/
+- Graders (Underground mobile mining machines): https://duguid.com.au/tools/depreciation-rates/industry/mining/underground-mobile-mining-graders/
+- Graders (Construction material mining): https://duguid.com.au/tools/depreciation-rates/industry/construction-material-mining/graders/
+- Graders (Salt harvesting assets): https://duguid.com.au/tools/depreciation-rates/industry/other-non-metallic-mineral-mining-and/graders/
+- Graders (Processing assets): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/graders/
+- Electronic (Packaging services): https://duguid.com.au/tools/depreciation-rates/industry/packaging-services/electronic/
+- Mechanical (Packaging services): https://duguid.com.au/tools/depreciation-rates/industry/packaging-services/mechanical/
+- Optical (Packaging services): https://duguid.com.au/tools/depreciation-rates/industry/packaging-services/optical/
+- Mushroom graders: https://duguid.com.au/tools/depreciation-rates/industry/mushroom-growing/mushroom-graders/
+- Weight graders: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/weight-graders/
+- Length graders: https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/length-graders/
+- Vibratory screens (including graders and scalpers): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-vibratory-screens/
+- Generally (includes multi saw/trimmer, pack docker, planner/molder, resaw or optimiser docker, stress grader and tilt hoist): https://duguid.com.au/tools/depreciation-rates/industry/log-sawmilling-and-timber-dressing/dry-or-planner-mill-plant-generally/
+- Motor graders (CONSTRUCTION): https://duguid.com.au/tools/depreciation-rates/industry/construction/motor-graders/
+- Motor graders (Table B): https://duguid.com.au/tools/depreciation-rates/asset/motor-graders/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

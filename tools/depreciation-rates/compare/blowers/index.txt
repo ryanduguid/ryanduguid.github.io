@@ -1,0 +1,151 @@
+# Blowers: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/blowers/
+
+> Blowers: effective life of 3 to 20 years in 10 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Blowers: effective life by industry
+
+Rows named ‘Blowers’ have an effective life of 3 to 20 years in the Commissioner’s 2025 effective life determination, which lists 10 of them across 10 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Blowers
+
+The lives differ: 4 of the 10 rows have an effective life of 20 years.
+
+Rows named Blowers. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Blowers (Cleaning and mulching assets) | Fruit and tree nut growing | 10 years | 10.00% | 20.00%
+Blowers (Assets for dairy powder manufacturing) | Dairy product manufacturing | 15 years | 6.67% | 13.33%
+Blowers (Grain mill product manufacturing) | Grain mill product manufacturing | 20 years | 5.00% | 10.00%
+Blowers (Wet process assets) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Blowers (Other food product manufacturing n.e.c.) | Other food product manufacturing n.e.c. | 20 years | 5.00% | 10.00%
+Blowers (Soft drink, cordial and syrup manufacturing) | Soft drink, cordial and syrup manufacturing | 20 years | 5.00% | 10.00%
+Blowers (Beer manufacturing (except non-alcoholic beer)) | Beer manufacturing (except non-alcoholic beer) | 20 years | 5.00% | 10.00%
+Blowers (Wine and other alcoholic beverage manufacturing) | Wine and other alcoholic beverage manufacturing | 10 years | 10.00% | 20.00%
+Blowers (Hot pits) | Plaster product manufacturing | 12 years | 8.33% | 16.67%
+Blowers (Arboriculture and gardening services) | Gardening services | 3 years | 33.33% | 66.67%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Blowers’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Feeders (including belt, pendulum, scatter and blower) | Aquaculture | 5 years | 20.00% | 40.00%
+Blowers, high pressure | Iron ore mining | 15 years | 6.67% | 13.33%
+Aeration assets (including aerators, attritioners, blowers and turbine impeller agitated vessels) | Mineral sand mining | 20 years | 5.00% | 10.00%
+Blowers, fans and evaporative coolers | Grain mill product manufacturing | 15 years | 6.67% | 13.33%
+Aeration blowers | Grain mill product manufacturing | 15 years | 6.67% | 13.33%
+Extraction and evaporation assets (including blowers, dust collectors, dryers, fans) | Grain mill product manufacturing | 15 years | 6.67% | 13.33%
+Blowers, flour sifters and grain soak systems | Bakery product manufacturing | 15 years | 6.67% | 13.33%
+Blowers and fans (Sugar milling assets / Support assets / Sugar manufacturing) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Blowers and fans (Sugar refining assets / Support assets / Sugar manufacturing) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Grain cleaning and shifting assets (including grain blowers and grain shifters) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Blowers and fans (Ancillary and support assets) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Blowers and fans (Other food product manufacturing n.e.c.) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Auxiliary assets (including agitators, blowers/fans conveyors, heat exchangers and condensers, pipes and pumps) | Pulp, paper and converted paper product manufacturing | 15 years | 6.67% | 13.33%
+Fans/blowers (Assets used in other processes) | Petroleum refining | 30 years | 3.33% | 6.67%
+Blowers and compressors | Industrial gas manufacturing | 15 years | 6.67% | 13.33%
+Cooling assets for dried distillers grain (including blowers and fans, chillers, ducting and other cooling assets) | Basic organic chemical manufacturing | 20 years | 5.00% | 10.00%
+Blowers and fans (Support and other assets) | Basic organic chemical manufacturing | 20 years | 5.00% | 10.00%
+Blowers and compressors (incorporating drives) | Basic inorganic chemical manufacturing | 25 years | 4.00% | 8.00%
+Blowers and fans (generally) | Basic inorganic chemical manufacturing | 20 years | 5.00% | 10.00%
+Prill tower blowers and fans | Basic inorganic chemical manufacturing | 20 years | 5.00% | 10.00%
+Bottle and vial inverters and blowers | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Dust collectors and fume extracting assets (including bag dust collectors, blowers, cyclones and fans) | Paint and coatings manufacturing | 20 years | 5.00% | 10.00%
+Blowers and fans (Ancillary assets) | Glass and glass product manufacturing | 25 years | 4.00% | 8.00%
+Dust collection assets (including bag dust collectors, blowers, cyclones and fans) | Plaster product manufacturing | 20 years | 5.00% | 10.00%
+Fans/blowers (excluding blowers used with hot pits) | Plaster product manufacturing | 20 years | 5.00% | 10.00%
+Air blowers | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Dilution blowers | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
+Core making machines (core blowers) | Non-ferrous metal casting | 15 years | 6.67% | 13.33%
+Aerators and blowers (Assets used in water supply) | Water supply | 20 years | 5.00% | 10.00%
+Aerators and blowers (Bore water treatment assets) | Water supply | 20 years | 5.00% | 10.00%
+Chemical blowers (Water treatment assets) | Water supply | 15 years | 6.67% | 13.33%
+Chemical blowers (Sewage treatment assets) | Sewerage and drainage services | 15 years | 6.67% | 13.33%
+Aerators and blowers (Biological nutrient removal (BNR) assets) | Sewerage and drainage services | 20 years | 5.00% | 10.00%
+Sludge aerators and blowers | Sewerage and drainage services | 80 years | 1.25% | 2.50%
+Backwash air blowers | Sewerage and drainage services | 20 years | 5.00% | 10.00%
+Flare skid assets generally (including blowers, monitoring systems and flame arresters, but excluding flare stacks) | Waste treatment and disposal services | 7 1/2 years | 13.33% | 26.67%
+Snow grooming assets (including free groomers, snow blowers and winches) | Other transport n.e.c. | 8 years | 12.50% | 25.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/blowers/#source
+- Blowers (Cleaning and mulching assets): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-tree-nut-growing/blowers/
+- Blowers (Assets for dairy powder manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/blowers/
+- Blowers (Grain mill product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/blowers/
+- Blowers (Wet process assets): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/blowers/
+- Blowers (Other food product manufacturing n.e.c.): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/blowers/
+- Blowers (Soft drink, cordial and syrup manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/blowers/
+- Blowers (Beer manufacturing (except non-alcoholic beer)): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/blowers/
+- Blowers (Wine and other alcoholic beverage manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/blowers/
+- Blowers (Hot pits): https://duguid.com.au/tools/depreciation-rates/industry/plaster-product-manufacturing/blowers/
+- Blowers (Arboriculture and gardening services): https://duguid.com.au/tools/depreciation-rates/industry/gardening-services/blowers/
+- Feeders (including belt, pendulum, scatter and blower): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/feeders/
+- Blowers, high pressure: https://duguid.com.au/tools/depreciation-rates/industry/iron-ore-mining/blowers-high-pressure/
+- Aeration assets (including aerators, attritioners, blowers and turbine impeller agitated vessels): https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/aeration-assets/
+- Blowers, fans and evaporative coolers: https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/blowers-fans-and-evaporative-coolers/
+- Aeration blowers: https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/aeration-blowers/
+- Extraction and evaporation assets (including blowers, dust collectors, dryers, fans): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/extraction-and-evaporation-assets/
+- Blowers, flour sifters and grain soak systems: https://duguid.com.au/tools/depreciation-rates/industry/bakery-product-manufacturing/blowers-flour-sifters-and-grain-soak-systems/
+- Blowers and fans (Sugar milling assets / Support assets / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-blowers-and-fans/
+- Blowers and fans (Sugar refining assets / Support assets / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-blowers-and-fans/
+- Grain cleaning and shifting assets (including grain blowers and grain shifters): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/grain-cleaning-and-shifting-assets/
+- Blowers and fans (Ancillary and support assets): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/frozen-pre-prepared-food-blowers-and-fans/
+- Blowers and fans (Other food product manufacturing n.e.c.): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/tea-processing-assets-blowers-and-fans/
+- Auxiliary assets (including agitators, blowers/fans conveyors, heat exchangers and condensers, pipes and pumps): https://duguid.com.au/tools/depreciation-rates/industry/pulp-paper-and-converted-paper-product/auxiliary-assets/
+- Fans/blowers (Assets used in other processes): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-refining/fans-blowers/
+- Blowers and compressors: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/blowers-and-compressors/
+- Cooling assets for dried distillers grain (including blowers and fans, chillers, ducting and other cooling assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/cooling-assets-for-dried-distillers-grain/
+- Blowers and fans (Support and other assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/blowers-and-fans/
+- Blowers and compressors (incorporating drives): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/blowers-and-compressors/
+- Blowers and fans (generally): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/blowers-and-fans/
+- Prill tower blowers and fans: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/prill-tower-blowers-and-fans/
+- Bottle and vial inverters and blowers: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/bottle-and-vial-inverters-and-blowers/
+- Dust collectors and fume extracting assets (including bag dust collectors, blowers, cyclones and fans): https://duguid.com.au/tools/depreciation-rates/industry/paint-and-coatings-manufacturing/dust-collectors-and-fume-extracting-assets/
+- Blowers and fans (Ancillary assets): https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/blowers-and-fans/
+- Dust collection assets (including bag dust collectors, blowers, cyclones and fans): https://duguid.com.au/tools/depreciation-rates/industry/plaster-product-manufacturing/dust-collection-assets/
+- Fans/blowers (excluding blowers used with hot pits): https://duguid.com.au/tools/depreciation-rates/industry/plaster-product-manufacturing/fans-blowers/
+- Air blowers: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/air-blowers/
+- Dilution blowers: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/dilution-blowers/
+- Core making machines (core blowers): https://duguid.com.au/tools/depreciation-rates/industry/non-ferrous-metal-casting/core-making-machines/
+- Aerators and blowers (Assets used in water supply): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/aerators-and-blowers-7850cb/
+- Aerators and blowers (Bore water treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/bore-water-treatment-assets-aerators-and-blowers/
+- Chemical blowers (Water treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/chemical-blowers/
+- Chemical blowers (Sewage treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/chemical-blowers/
+- Aerators and blowers (Biological nutrient removal (BNR) assets): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/aerators-and-blowers/
+- Sludge aerators and blowers: https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/sludge-aerators-and-blowers/
+- Backwash air blowers: https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/backwash-air-blowers/
+- Flare skid assets generally (including blowers, monitoring systems and flame arresters, but excluding flare stacks): https://duguid.com.au/tools/depreciation-rates/industry/waste-treatment-and-disposal-services/flare-skid-assets-generally/
+- Snow grooming assets (including free groomers, snow blowers and winches): https://duguid.com.au/tools/depreciation-rates/industry/other-transport-n-e-c/snow-grooming-assets/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

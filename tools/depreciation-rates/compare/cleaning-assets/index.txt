@@ -1,0 +1,80 @@
+# Cleaning assets: effective life by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/cleaning-assets/
+
+> Cleaning assets: effective life of 5 to 20 years in 7 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Cleaning assets: effective life by industry
+
+Rows named ‘Cleaning assets’ have an effective life of 5 to 20 years in the Commissioner’s 2025 effective life determination, which lists 7 of them across 5 industries and Table B.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). The rows below show which of them are in Table B.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Cleaning assets
+
+The lives differ from row to row.
+
+Rows named Cleaning assets. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+De-stoners and gravity separators | Other food product manufacturing n.e.c. | 20 years | 5.00% | 10.00%
+Pre-cleaners (intake cleaners) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Cleaning assets (including magnetic separators, screeners and sieves) | Basic organic chemical manufacturing | 20 years | 5.00% | 10.00%
+Cleaning assets (including high pressure cleaners) | Railway rolling stock manufacturing and repair services | 5 years | 20.00% | 40.00%
+Cleaning assets (Residential property operators) | Residential property operators | 7 years | 14.29% | 28.57%
+Cleaning assets (Horse training pool assets) | Horse training (racing) | 5 years | 20.00% | 40.00%
+Cleaning assets (Table B) | Table B, Swimming pool assets | 7 years | 14.29% | 28.57%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Cleaning assets’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Cleaning and pre-cleaning assets (including seed cleaners and vibratory screens) | Oil and fat manufacturing | 15 years | 6.67% | 13.33%
+Barley and malt cleaning assets (including deculmers, dust extractors, indented cylinders, magnetic cleaners, malt shakers, screeners) | Grain mill product manufacturing | 15 years | 6.67% | 13.33%
+Grain cleaning assets (including screeners, destoners and magnetic separators) | Beer manufacturing (except non-alcoholic beer) | 20 years | 5.00% | 10.00%
+Vacuum extraction and cleaning assets | Waste remediation and materials recovery services | 10 years | 10.00% | 20.00%
+Carpet cleaning assets, portable (including rotary scrubbers and encapsulation machines) | Laundry and dry cleaning services | 5 years | 20.00% | 40.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/cleaning-assets/#source
+- De-stoners and gravity separators: https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/de-stoners-and-gravity-separators/
+- Pre-cleaners (intake cleaners): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/pre-cleaners/
+- Cleaning assets (including magnetic separators, screeners and sieves): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/cleaning-assets/
+- Cleaning assets (including high pressure cleaners): https://duguid.com.au/tools/depreciation-rates/industry/railway-rolling-stock-manufacturing-and/cleaning-assets/
+- Cleaning assets (Residential property operators): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/cleaning-assets/
+- Cleaning assets (Horse training pool assets): https://duguid.com.au/tools/depreciation-rates/industry/horse-training-racing/cleaning-assets/
+- Cleaning assets (Table B): https://duguid.com.au/tools/depreciation-rates/asset/swimming-pool-assets/cleaning-assets/
+- Cleaning and pre-cleaning assets (including seed cleaners and vibratory screens): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/cleaning-and-pre-cleaning-assets/
+- Barley and malt cleaning assets (including deculmers, dust extractors, indented cylinders, magnetic cleaners, malt shakers, screeners): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/barley-and-malt-cleaning-assets/
+- Grain cleaning assets (including screeners, destoners and magnetic separators): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/grain-cleaning-assets/
+- Vacuum extraction and cleaning assets: https://duguid.com.au/tools/depreciation-rates/industry/waste-remediation-and-materials-recovery/vacuum-extraction-and-cleaning-assets/
+- Carpet cleaning assets, portable (including rotary scrubbers and encapsulation machines): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/carpet-cleaning-assets-portable/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

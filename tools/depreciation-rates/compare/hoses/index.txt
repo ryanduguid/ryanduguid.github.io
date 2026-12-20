@@ -1,0 +1,91 @@
+# Hoses: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/hoses/
+
+> Hoses: effective life of 2 to 10 years in 10 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Hoses: effective life by industry
+
+Rows named ‘Hoses’ have an effective life of 2 to 10 years in the Commissioner’s 2025 effective life determination, which lists 10 of them across 5 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Hoses
+
+The lives differ: 5 of the 10 rows have an effective life of 5 years.
+
+Rows named Hoses. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Hoses (Support assets) | Wine and other alcoholic beverage manufacturing | 5 years | 20.00% | 40.00%
+Hoses (Tank truck assets) | Industrial gas manufacturing | 5 years | 20.00% | 40.00%
+Hoses (Tanker filling assets) | Basic organic chemical manufacturing | 2 years | 50.00% | 100.00%
+Hoses (Bulk fuel regional depot assets (excluding LPG assets)) | Petroleum product wholesaling | 2 years | 50.00% | 100.00%
+Hoses (Bulk fuel regional depot assets (excluding LPG assets) / Rigid fuel tank truck assets / Pumping systems / Petroleum product wholesaling) | Petroleum product wholesaling | 2 years | 50.00% | 100.00%
+Hoses (Bulk fuel terminal assets (excluding LPG assets)) | Petroleum product wholesaling | 2 years | 50.00% | 100.00%
+Hoses (LPG depot and terminal assets) | Petroleum product wholesaling | 5 years | 20.00% | 40.00%
+Hoses (LPG fleet refuelling facility) | Petroleum product wholesaling | 5 years | 20.00% | 40.00%
+Hoses (LPG depot and terminal assets / LPG tank truck assets / Pumping systems / Petroleum product wholesaling) | Petroleum product wholesaling | 5 years | 20.00% | 40.00%
+Hoses (Ducted) | Residential property operators | 10 years | 10.00% | 20.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Hoses’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+High pressure pumps and hoses | Dairy cattle farming | 10 years | 10.00% | 20.00%
+Above ground (polyethylene (PE) and polyvinylchloride (PVC) including lay flat hoses) | Aquaculture | 10 years | 10.00% | 20.00%
+High pressure hoses | Industrial gas manufacturing | 10 years | 10.00% | 20.00%
+Tanker filling hoses | Industrial gas manufacturing | 10 years | 10.00% | 20.00%
+Filling hoses | Basic inorganic chemical manufacturing | 10 years | 10.00% | 20.00%
+Hoses and nozzles (Fire control assets) | Residential property operators | 10 years | 10.00% | 20.00%
+Hoses and nozzles (Fire control and alarm assets) | Table B, Fire control and alarm assets | 10 years | 10.00% | 20.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/hoses/#source
+- Hoses (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/hoses/
+- Hoses (Tank truck assets): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/hoses/
+- Hoses (Tanker filling assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/hoses/
+- Hoses (Bulk fuel regional depot assets (excluding LPG assets)): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/hoses-52c4d5/
+- Hoses (Bulk fuel regional depot assets (excluding LPG assets) / Rigid fuel tank truck assets / Pumping systems / Petroleum product wholesaling): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/bulk-fuel-regional-depot-assets-pumping-systems-hoses/
+- Hoses (Bulk fuel terminal assets (excluding LPG assets)): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/bulk-fuel-terminal-assets-hoses/
+- Hoses (LPG depot and terminal assets): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/hoses-29bf2f/
+- Hoses (LPG fleet refuelling facility): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/lpg-fleet-refuelling-facility-hoses/
+- Hoses (LPG depot and terminal assets / LPG tank truck assets / Pumping systems / Petroleum product wholesaling): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/lpg-depot-and-terminal-assets-pumping-systems-hoses/
+- Hoses (Ducted): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/hoses/
+- High pressure pumps and hoses: https://duguid.com.au/tools/depreciation-rates/industry/dairy-cattle-farming/high-pressure-pumps-and-hoses/
+- Above ground (polyethylene (PE) and polyvinylchloride (PVC) including lay flat hoses): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/above-ground/
+- High pressure hoses: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/high-pressure-hoses/
+- Tanker filling hoses: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/tanker-filling-hoses/
+- Filling hoses: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/filling-hoses/
+- Hoses and nozzles (Fire control assets): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/hoses-and-nozzles/
+- Hoses and nozzles (Fire control and alarm assets): https://duguid.com.au/tools/depreciation-rates/asset/fire-control-and-alarm-assets/hoses-and-nozzles/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

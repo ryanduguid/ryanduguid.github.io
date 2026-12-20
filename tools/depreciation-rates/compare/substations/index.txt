@@ -1,0 +1,73 @@
+# Substations: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/substations/
+
+> Substations: effective life of 40 years in 3 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Substations: effective life by industry
+
+Rows named ‘Substations’ have an effective life of 40 years in the Commissioner’s 2025 effective life determination, which lists 3 of them across 2 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Substations
+
+Every row of this name has an effective life of 40 years.
+
+Rows named Substations. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Substations (incorporating switchgear and circuit breakers) (Tramway and light rail passenger transport services) | Tramway and light rail passenger transport services | 40 years | 2.50% | 5.00%
+Substations (incorporating switchgear and circuit breakers) (Infrastructure assets / Electrification assets / Rail freight and passenger transport services) | Rail freight and passenger transport services | 40 years | 2.50% | 5.00%
+Substations (incorporating switchgear and circuit breakers) (Monorail operation assets / Infrastructure assets / Electrification assets / Rail freight and passenger transport services) | Rail freight and passenger transport services | 40 years | 2.50% | 5.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Substations’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Electrical infrastructure assets (including power reticulation, substations, switchgear and transformers) | MINING | 25 years | 4.00% | 8.00%
+Electrical infrastructure assets (including reticulation assets, substations, switch gear and transformers) | Coal mining | 25 years | 4.00% | 8.00%
+Distribution substations/transformers, pole or ground pad mounted | Electricity supply | 40 years | 2.50% | 5.00%
+Distribution zone substations (excluding control, monitoring, communications and protection systems) | Electricity supply | 40 years | 2.50% | 5.00%
+Transmission substations (excluding power transformers and control, monitoring, communications and protection systems) | Electricity supply | 40 years | 2.50% | 5.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/substations/#source
+- Substations (incorporating switchgear and circuit breakers) (Tramway and light rail passenger transport services): https://duguid.com.au/tools/depreciation-rates/industry/tramway-and-light-rail-passenger/substations/
+- Substations (incorporating switchgear and circuit breakers) (Infrastructure assets / Electrification assets / Rail freight and passenger transport services): https://duguid.com.au/tools/depreciation-rates/industry/rail-freight-and-passenger-transport/infrastructure-assets-substations/
+- Substations (incorporating switchgear and circuit breakers) (Monorail operation assets / Infrastructure assets / Electrification assets / Rail freight and passenger transport services): https://duguid.com.au/tools/depreciation-rates/industry/rail-freight-and-passenger-transport/monorail-operation-assets-substations/
+- Electrical infrastructure assets (including power reticulation, substations, switchgear and transformers): https://duguid.com.au/tools/depreciation-rates/industry/mining/electrical-infrastructure-assets/
+- Electrical infrastructure assets (including reticulation assets, substations, switch gear and transformers): https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/electrical-infrastructure-assets/
+- Distribution substations/transformers, pole or ground pad mounted: https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/distribution-substations-transformers-pole-or-ground-pad/
+- Distribution zone substations (excluding control, monitoring, communications and protection systems): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/distribution-zone-substations/
+- Transmission substations (excluding power transformers and control, monitoring, communications and protection systems): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/transmission-substations/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

@@ -1,0 +1,109 @@
+# Motors: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/motors/
+
+> Motors: effective life of 8 to 20 years in 11 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Motors: effective life by industry
+
+Rows named ‘Motors’ have an effective life of 8 to 20 years in the Commissioner’s 2025 effective life determination, which lists 11 of them across 3 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Motors
+
+The lives differ: 7 of the 11 rows have an effective life of 10 years.
+
+Rows named Motors. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Motors (Piston ring manufacturing plant) | Other motor vehicle parts manufacturing | 20 years | 5.00% | 10.00%
+Motors (Umbrella manufacturers’ plant) | Other manufacturing n.e.c. | 20 years | 5.00% | 10.00%
+Motors (Skylights) | Residential property operators | 10 years | 10.00% | 20.00%
+Motors (Ducted) | Residential property operators | 10 years | 10.00% | 20.00%
+Motors (Window shutters, automatic) | Residential property operators | 10 years | 10.00% | 20.00%
+Motors (Automatic garage doors) | Residential property operators | 10 years | 10.00% | 20.00%
+Motors (Folding arm awnings) | Residential property operators | 10 years | 10.00% | 20.00%
+Motors (Gates, electrical) | Residential property operators | 10 years | 10.00% | 20.00%
+Motors (Operable pergola louvres) | Residential property operators | 15 years | 6.67% | 13.33%
+Motors (Roller blinds) | Residential property operators | 10 years | 10.00% | 20.00%
+Motors (Sewage treatment assets) | Residential property operators | 8 years | 12.50% | 25.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Motors’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Bottom hole assemblies (including logging while drilling tools, measuring while drilling tools, motors and stabilisers) | Other mining support services | 5 years | 20.00% | 40.00%
+Materials handling assets (including augers, belt conveyors, bucket elevators, vibratory conveyors, structures, gearboxes and motors) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Disperser and mixer motors | Paint and coatings manufacturing | 15 years | 6.67% | 13.33%
+Conveyor systems (including structures, belts, gearboxes and motors) | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Roller shutter electric motors | RETAIL TRADE | 20 years | 5.00% | 10.00%
+Controls and motors (Garage doors, electric (excluding doors)) | Accommodation | 5 years | 20.00% | 40.00%
+Controls and motors (Gates, electric (excluding gates)) | Accommodation | 5 years | 20.00% | 40.00%
+Outboard motors | Water transport and support services | 5 years | 20.00% | 40.00%
+Drive and return station assets (including braking systems, drive systems, gear boxes, motors, variable speed drives (VSDs) and tensioning systems) (Monocable circulating detachable, reversible and fixed ropeway assets operated in non-snowfield areas) | Scenic and sightseeing transport | 15 years | 6.67% | 13.33%
+Drive and return station assets (including braking systems, drive systems, gear boxes, motors, variable speed drives (VSDs) and tensioning systems) (Monocable circulating fixed grip and detachable ropeway assets operated in snowfield areas (including double, triple and quad chair lifts, T-bar, poma and surface lifts)) | Other transport n.e.c. | 20 years | 5.00% | 10.00%
+Damper motors (including variable air volume box controller) | Residential property operators | 10 years | 10.00% | 20.00%
+Oral surgical motors | Dental services | 5 years | 20.00% | 40.00%
+Lighting plant, electric motors, moving parts | Amusement parks and centres operation and amusement and other recreational activities n.e.c. | 20 years | 5.00% | 10.00%
+Effluent treatment systems incorporating motors, electronic circuitry, pumps, and separators | Automotive repair and maintenance | 8 years | 12.50% | 25.00%
+Damper motors (including variable air volume box controllers) | Table B, Air-conditioning assets (excluding pipes, duct work and vents) | 10 years | 10.00% | 20.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/motors/#source
+- Motors (Piston ring manufacturing plant): https://duguid.com.au/tools/depreciation-rates/industry/other-motor-vehicle-parts-manufacturing/motors/
+- Motors (Umbrella manufacturers’ plant): https://duguid.com.au/tools/depreciation-rates/industry/other-manufacturing-n-e-c/motors/
+- Motors (Skylights): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/skylights-motors/
+- Motors (Ducted): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/ducted-motors/
+- Motors (Window shutters, automatic): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/window-shutters-automatic-motors/
+- Motors (Automatic garage doors): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/automatic-garage-doors-motors/
+- Motors (Folding arm awnings): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/folding-arm-awnings-motors/
+- Motors (Gates, electrical): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/gates-electrical-motors/
+- Motors (Operable pergola louvres): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/operable-pergola-louvres-motors/
+- Motors (Roller blinds): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/roller-blinds-motors/
+- Motors (Sewage treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/sewage-treatment-assets-motors/
+- Bottom hole assemblies (including logging while drilling tools, measuring while drilling tools, motors and stabilisers): https://duguid.com.au/tools/depreciation-rates/industry/other-mining-support-services/bottom-hole-assemblies/
+- Materials handling assets (including augers, belt conveyors, bucket elevators, vibratory conveyors, structures, gearboxes and motors): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/tea-processing-assets-materials-handling-assets/
+- Disperser and mixer motors: https://duguid.com.au/tools/depreciation-rates/industry/paint-and-coatings-manufacturing/disperser-and-mixer-motors/
+- Conveyor systems (including structures, belts, gearboxes and motors): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/primary-metal-product-casting-conveyor-systems/
+- Roller shutter electric motors: https://duguid.com.au/tools/depreciation-rates/industry/retail-trade/roller-shutter-electric-motors/
+- Controls and motors (Garage doors, electric (excluding doors)): https://duguid.com.au/tools/depreciation-rates/industry/accommodation/garage-doors-electric-controls-and-motors/
+- Controls and motors (Gates, electric (excluding gates)): https://duguid.com.au/tools/depreciation-rates/industry/accommodation/gates-electric-controls-and-motors/
+- Outboard motors: https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/outboard-motors/
+- Drive and return station assets (including braking systems, drive systems, gear boxes, motors, variable speed drives (VSDs) and tensioning systems) (Monocable circulating detachable, reversible and fixed ropeway assets operated in non-snowfield areas): https://duguid.com.au/tools/depreciation-rates/industry/scenic-and-sightseeing-transport/drive-and-return-station-assets/
+- Drive and return station assets (including braking systems, drive systems, gear boxes, motors, variable speed drives (VSDs) and tensioning systems) (Monocable circulating fixed grip and detachable ropeway assets operated in snowfield areas (including double, triple and quad chair lifts, T-bar, poma and surface lifts)): https://duguid.com.au/tools/depreciation-rates/industry/other-transport-n-e-c/drive-and-return-station-assets/
+- Damper motors (including variable air volume box controller): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/damper-motors/
+- Oral surgical motors: https://duguid.com.au/tools/depreciation-rates/industry/dental-services/oral-surgical-motors/
+- Lighting plant, electric motors, moving parts: https://duguid.com.au/tools/depreciation-rates/industry/amusement-parks-and-centres-operation/lighting-plant-electric-motors-moving-parts/
+- Effluent treatment systems incorporating motors, electronic circuitry, pumps, and separators: https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/effluent-treatment-systems-incorporating-motors-electronic/
+- Damper motors (including variable air volume box controllers): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/damper-motors/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

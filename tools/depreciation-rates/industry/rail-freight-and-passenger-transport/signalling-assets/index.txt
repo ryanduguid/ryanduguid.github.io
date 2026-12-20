@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/rail-freight-and
 
 ‘Infrastructure assets: Signalling assets …’, for an asset used in Rail freight and passenger transport services, has an effective life of 15 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 January 2002.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -49,6 +49,10 @@ Similarly named rows. Effective lives and rates from the source determination.
 Row | Industry or table | Life | Prime cost | Diminishing value
 Signalling assets (including automatic points) | Tramway and light rail passenger transport services | 15 years | 6.67% | 13.33%
 
+## Compare across industries
+
+Signalling assets: effective life by industry compares the 2 rows named ‘Signalling assets’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 15 years to work out each year’s decline in value.
@@ -68,6 +72,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Passenger information and ticketing system: https://duguid.com.au/tools/depreciation-rates/industry/rail-freight-and-passenger-transport/passenger-information-and-ticketing-system/
 - Turnouts and crossings: https://duguid.com.au/tools/depreciation-rates/industry/rail-freight-and-passenger-transport/turnouts-and-crossings/
 - Signalling assets (including automatic points): https://duguid.com.au/tools/depreciation-rates/industry/tramway-and-light-rail-passenger/signalling-assets/
+- Signalling assets: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/signalling-assets/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

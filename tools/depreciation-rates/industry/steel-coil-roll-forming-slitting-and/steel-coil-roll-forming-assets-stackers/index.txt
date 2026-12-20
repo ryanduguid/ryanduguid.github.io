@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-
 
 ‘Support assets: Stackers (drop and suction)’, for an asset used in Steel coil roll forming, slitting and blanking and sheet metal forming, has an effective life of 15 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2012.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -56,6 +56,10 @@ Stackers (Sorter and trimming line plant) | Log sawmilling and timber dressing |
 Stackers (Newspaper mailroom assets) | Printing support services | 15 years | 6.67% | 13.33%
 Stackers (Stockpile assets) | Cement manufacturing | 25 years | 4.00% | 8.00%
 
+## Compare across industries
+
+Stackers: effective life by industry compares the 6 rows named ‘Stackers’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 15 years to work out each year’s decline in value.
@@ -84,6 +88,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Stackers (Sorter and trimming line plant): https://duguid.com.au/tools/depreciation-rates/industry/log-sawmilling-and-timber-dressing/sorter-and-trimming-line-plant-stackers/
 - Stackers (Newspaper mailroom assets): https://duguid.com.au/tools/depreciation-rates/industry/printing-support-services/stackers/
 - Stackers (Stockpile assets): https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/stackers/
+- Stackers: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/stackers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

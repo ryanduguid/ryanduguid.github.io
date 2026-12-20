@@ -1,0 +1,91 @@
+# Guillotines: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/guillotines/
+
+> Guillotines: effective life of 15 to 20 years in 4 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Guillotines: effective life by industry
+
+Rows named ‘Guillotines’ have an effective life of 15 to 20 years in the Commissioner’s 2025 effective life determination, which lists 4 of them across 4 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Guillotines
+
+The lives differ: 3 of the 4 rows have an effective life of 15 years.
+
+Rows named Guillotines. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Guillotines (Cold formed and nut based cereal bar manufacturing assets) | Cereal and pasta product manufacturing | 15 years | 6.67% | 13.33%
+Guillotines (Manufacturing, trimming and pressing assets) | Concrete product manufacturing | 20 years | 5.00% | 10.00%
+Guillotines (Steel sheet metal forming assets) | Steel coil roll forming, slitting and blanking and sheet metal forming | 15 years | 6.67% | 13.33%
+Guillotines (Mail house assets) | Postal services | 15 years | 6.67% | 13.33%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Guillotines’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Production assets generally for bacon, ham, meat emulsion products, smallgoods etc (including band saws, cookers, cutters, deboning machines, dicing machines, emulsifiers, filling machines, grinding machines, guillotines, injecting machines, massaging machines, meat pumps, microwave cooking tunnels, mixing machines, netting machines, pump grinders, sausage linkers, shredders, tumbling machines etc) | Cured meat and smallgoods manufacturing | 12 years | 8.33% | 16.67%
+Cutters and guillotines | Confectionery manufacturing | 12 years | 8.33% | 16.67%
+Benchtop finishing assets used in small printing establishments (including benchtop guillotines, coil, plastic comb and spiral binders, portable banding and tying machines, small roll laminators and tabletop folders) | Printing support services | 5 years | 20.00% | 40.00%
+Guillotines and ancillary assets (including joggers, stackers and transomats) | Printing support services | 15 years | 6.67% | 13.33%
+Shears (including crop, divide, scrap, rotary trim, guillotine and end shears) | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Cut to length shears and guillotines | Steel coil roll forming, slitting and blanking and sheet metal forming | 15 years | 6.67% | 13.33%
+Shears and guillotines | Steel coil roll forming, slitting and blanking and sheet metal forming | 15 years | 6.67% | 13.33%
+Maintenance machines and tool room assets generally (including boring machines, folding machines, grinding machines, guillotines, hydraulic benders and presses, lapping machines, lathes, milling machines, NC machines and pipe threaders) | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
+Tool grinding and maintenance machines (including boring machines, broach sharpening machines, grinding machines, guillotines, lapping machines, milling machines, toolroom lathes etc) | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
+Cutting assets (including guillotines, plasma cutters and profilers) | Railway rolling stock manufacturing and repair services | 15 years | 6.67% | 13.33%
+Sheet metal machines (including benders and folders, guillotines and roll formers) | Aircraft manufacturing and repair services | 15 years | 6.67% | 13.33%
+Cutting machines (guillotines) | Photographic film processing | 10 years | 10.00% | 20.00%
+Mitre guillotines | Photographic film processing | 25 years | 4.00% | 8.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/guillotines/#source
+- Guillotines (Cold formed and nut based cereal bar manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/guillotines/
+- Guillotines (Manufacturing, trimming and pressing assets): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/guillotines/
+- Guillotines (Steel sheet metal forming assets): https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/guillotines/
+- Guillotines (Mail house assets): https://duguid.com.au/tools/depreciation-rates/industry/postal-services/guillotines/
+- Production assets generally for bacon, ham, meat emulsion products, smallgoods etc (including band saws, cookers, cutters, deboning machines, dicing machines, emulsifiers, filling machines, grinding machines, guillotines, injecting machines, massaging machines, meat pumps, microwave cooking tunnels, mixing machines, netting machines, pump grinders, sausage linkers, shredders, tumbling machines etc): https://duguid.com.au/tools/depreciation-rates/industry/cured-meat-and-smallgoods-manufacturing/production-assets-generally-for-bacon-ham-meat-emulsion/
+- Cutters and guillotines: https://duguid.com.au/tools/depreciation-rates/industry/confectionery-manufacturing/cutters-and-guillotines/
+- Benchtop finishing assets used in small printing establishments (including benchtop guillotines, coil, plastic comb and spiral binders, portable banding and tying machines, small roll laminators and tabletop folders): https://duguid.com.au/tools/depreciation-rates/industry/printing-support-services/benchtop-finishing-assets-used-in-small-printing/
+- Guillotines and ancillary assets (including joggers, stackers and transomats): https://duguid.com.au/tools/depreciation-rates/industry/printing-support-services/guillotines-and-ancillary-assets/
+- Shears (including crop, divide, scrap, rotary trim, guillotine and end shears): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/plate-mill-assets-shears/
+- Cut to length shears and guillotines: https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/cut-to-length-shears-and-guillotines/
+- Shears and guillotines: https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/shears-and-guillotines/
+- Maintenance machines and tool room assets generally (including boring machines, folding machines, grinding machines, guillotines, hydraulic benders and presses, lapping machines, lathes, milling machines, NC machines and pipe threaders): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/maintenance-machines-and-tool-room-assets-generally/
+- Tool grinding and maintenance machines (including boring machines, broach sharpening machines, grinding machines, guillotines, lapping machines, milling machines, toolroom lathes etc): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/tool-grinding-and-maintenance-machines/
+- Cutting assets (including guillotines, plasma cutters and profilers): https://duguid.com.au/tools/depreciation-rates/industry/railway-rolling-stock-manufacturing-and/maintenance-and-refurbishment-cutting-assets/
+- Sheet metal machines (including benders and folders, guillotines and roll formers): https://duguid.com.au/tools/depreciation-rates/industry/aircraft-manufacturing-and-repair/sheet-metal-machines/
+- Cutting machines (guillotines): https://duguid.com.au/tools/depreciation-rates/industry/photographic-film-processing/cutting-machines/
+- Mitre guillotines: https://duguid.com.au/tools/depreciation-rates/industry/photographic-film-processing/mitre-guillotines/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

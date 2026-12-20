@@ -1,0 +1,185 @@
+# Fans: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/fans/
+
+> Fans: effective life of 4 to 15 years in 9 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Fans: effective life by industry
+
+Rows named ‘Fans’ have an effective life of 4 to 15 years in the Commissioner’s 2025 effective life determination, which lists 9 of them across 8 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Fans
+
+The lives differ: 5 of the 9 rows have an effective life of 10 years.
+
+Rows named Fans. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Exhaust (tunnel, minivent) | Pig farming | 10 years | 10.00% | 20.00%
+Stirrer (Fans) | Pig farming | 10 years | 10.00% | 20.00%
+Fans (Incubation room assets) | Dairy product manufacturing | 4 years | 25.00% | 50.00%
+Fans (Kiln assets) | Grain mill product manufacturing | 15 years | 6.67% | 13.33%
+Fans (Air handling system assets used in potato storage structures) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Fans | Solid waste collection services | 10 years | 10.00% | 20.00%
+Fans (Transfer stations and landfill operation assets) | Waste treatment and disposal services | 10 years | 10.00% | 20.00%
+Fans (Materials recovery facility (MRF) assets) | Waste remediation and materials recovery services | 10 years | 10.00% | 20.00%
+Fans (including wall mounted) | Health and fitness centres and gymnasia operation | 5 years | 20.00% | 40.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Fans’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Ventilation fans (Environmental control assets) | Nursery and floriculture production | 5 years | 20.00% | 40.00%
+Frost fans | Fruit and tree nut growing | 15 years | 6.67% | 13.33%
+Exhaust fans (tunnel, minivent) | Poultry farming for breeding, eggs and meat | 12 years | 8.33% | 16.67%
+Stirrer fans | Poultry farming for breeding, eggs and meat | 15 years | 6.67% | 13.33%
+Extraction assets (including dust collectors and fans) | Other agriculture and fishing support services | 9 years | 11.11% | 22.22%
+Tunnel vent and exhaust fans | MINING | 15 years | 6.67% | 13.33%
+Tunnel vent or exhaust fans | Coal mining | 15 years | 6.67% | 13.33%
+Dust collection assets (including ductwork, dust collectors, scrubbers and fans) | Oil and fat manufacturing | 20 years | 5.00% | 10.00%
+Environmental control assets (including scrubbers, ductwork, fans, biofilters and concrete containers) | Oil and fat manufacturing | 20 years | 5.00% | 10.00%
+Blowers, fans and evaporative coolers | Grain mill product manufacturing | 15 years | 6.67% | 13.33%
+Extraction and evaporation assets (including blowers, dust collectors, dryers, fans) | Grain mill product manufacturing | 15 years | 6.67% | 13.33%
+Blowers and fans (Sugar milling assets / Support assets / Sugar manufacturing) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Blowers and fans (Sugar refining assets / Support assets / Sugar manufacturing) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Cooling systems (including fans and cyclones) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Dust management assets (including bag and dust filters, dust collectors, dust extraction hood and ducting and exhaust fans and socks) (Pet food manufacturing assets / Support assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Cooling fans and cyclones | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Dust management assets (including bag and dust filters, dust collectors, dust extraction hood and ducting and exhaust fans and socks) (Prepared animal and bird feed manufacturing assets generally / Support assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Blowers and fans (Ancillary and support assets) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Blowers and fans (Other food product manufacturing n.e.c.) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Auxiliary assets (including agitators, blowers/fans conveyors, heat exchangers and condensers, pipes and pumps) | Pulp, paper and converted paper product manufacturing | 15 years | 6.67% | 13.33%
+Dust control assets (including ductwork, dust collectors, scrubbers and fans) | Sanitary paper product manufacturing | 15 years | 6.67% | 13.33%
+Fans/blowers (Assets used in other processes) | Petroleum refining | 30 years | 3.33% | 6.67%
+Cooling assets for dried distillers grain (including blowers and fans, chillers, ducting and other cooling assets) | Basic organic chemical manufacturing | 20 years | 5.00% | 10.00%
+Blowers and fans (Support and other assets) | Basic organic chemical manufacturing | 20 years | 5.00% | 10.00%
+Blowers and fans (generally) | Basic inorganic chemical manufacturing | 20 years | 5.00% | 10.00%
+Prill tower blowers and fans | Basic inorganic chemical manufacturing | 20 years | 5.00% | 10.00%
+Dust collectors and fume extracting assets (including bag dust collectors, blowers, cyclones and fans) | Paint and coatings manufacturing | 20 years | 5.00% | 10.00%
+Blowers and fans (Ancillary assets) | Glass and glass product manufacturing | 25 years | 4.00% | 8.00%
+Dedusting fans (Emissions control assets) | Cement manufacturing | 20 years | 5.00% | 10.00%
+ID (induced draught) fans | Cement manufacturing | 15 years | 6.67% | 13.33%
+Dust collection assets (including bag dust collectors, blowers, cyclones and fans) | Plaster product manufacturing | 20 years | 5.00% | 10.00%
+Fans/blowers (excluding blowers used with hot pits) | Plaster product manufacturing | 20 years | 5.00% | 10.00%
+Waste gas extractor fans and silencers | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Dedusting fans (including extraction dusting incorporating gearboxes and drives) (Waste gas cleaning and dedusting assets) | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Cooling tunnel ventilation fans | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
+Cooler fans (Pellet making assets / Cooler assets / Iron smelting and steel manufacturing) | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
+Waste gas extractor fans | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Waste heat recovery fans | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
+Dedusting fans (including extraction dusting incorporating gearboxes and drives) (Emissions control assets) | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Steam exhaust fans | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
+Cooler fans (Sinter making assets / Cooler assets / Iron smelting and steel manufacturing) | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
+Dedusting fans (Waste gas cleaning and dedusting assets) | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
+Ventilation fans (Ancillary and support assets) | Motor vehicle manufacturing | 20 years | 5.00% | 10.00%
+Exhaust fans | Motor vehicle manufacturing | 10 years | 10.00% | 20.00%
+Dust and fume extraction assets (including ducting, extraction fans, hoppers etc) | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
+Range hood exhaust fans | Supermarket and grocery stores | 12 years | 8.33% | 16.67%
+Kitchen exhaust fans | Cafes, restaurants, takeaway food services, pubs, taverns, bars and clubs (hospitality) | 5 years | 20.00% | 40.00%
+Inflator fans | Scenic and sightseeing transport | 15 years | 6.67% | 13.33%
+Ceiling fans (Assets generally) | Residential property operators | 5 years | 20.00% | 40.00%
+Ventilation fans (Assets generally) | Residential property operators | 20 years | 5.00% | 10.00%
+Exhaust fans (including light/heating) | Residential property operators | 10 years | 10.00% | 20.00%
+Pressurisation and extraction fans (Residential property operators) | Residential property operators | 25 years | 4.00% | 8.00%
+Ceiling fans (Table B) | Table B, Ceiling fans | 10 years | 10.00% | 20.00%
+Pressurisation and extraction fans (Table B) | Table B, Fire control and alarm assets | 25 years | 4.00% | 8.00%
+Ventilation fans (excluding ducting, piping and vents) | Table B, Ventilation fans (excluding ducting, piping and vents) | 20 years | 5.00% | 10.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/fans/#source
+- Exhaust (tunnel, minivent): https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/exhaust/
+- Stirrer (Fans): https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/stirrer/
+- Fans (Incubation room assets): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/fans/
+- Fans (Kiln assets): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/fans/
+- Fans (Air handling system assets used in potato storage structures): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/fans/
+- Fans: https://duguid.com.au/tools/depreciation-rates/industry/solid-waste-collection-services/fans/
+- Fans (Transfer stations and landfill operation assets): https://duguid.com.au/tools/depreciation-rates/industry/waste-treatment-and-disposal-services/fans/
+- Fans (Materials recovery facility (MRF) assets): https://duguid.com.au/tools/depreciation-rates/industry/waste-remediation-and-materials-recovery/fans/
+- Fans (including wall mounted): https://duguid.com.au/tools/depreciation-rates/industry/health-and-fitness-centres-and-gymnasia/fans/
+- Ventilation fans (Environmental control assets): https://duguid.com.au/tools/depreciation-rates/industry/nursery-and-floriculture-production/ventilation-fans/
+- Frost fans: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-tree-nut-growing/frost-fans/
+- Exhaust fans (tunnel, minivent): https://duguid.com.au/tools/depreciation-rates/industry/poultry-farming-for-breeding-eggs-and/exhaust-fans/
+- Stirrer fans: https://duguid.com.au/tools/depreciation-rates/industry/poultry-farming-for-breeding-eggs-and/stirrer-fans/
+- Extraction assets (including dust collectors and fans): https://duguid.com.au/tools/depreciation-rates/industry/other-agriculture-and-fishing-support/extraction-assets/
+- Tunnel vent and exhaust fans: https://duguid.com.au/tools/depreciation-rates/industry/mining/tunnel-vent-and-exhaust-fans/
+- Tunnel vent or exhaust fans: https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/tunnel-vent-or-exhaust-fans/
+- Dust collection assets (including ductwork, dust collectors, scrubbers and fans): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/dust-collection-assets/
+- Environmental control assets (including scrubbers, ductwork, fans, biofilters and concrete containers): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/environmental-control-assets/
+- Blowers, fans and evaporative coolers: https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/blowers-fans-and-evaporative-coolers/
+- Extraction and evaporation assets (including blowers, dust collectors, dryers, fans): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/extraction-and-evaporation-assets/
+- Blowers and fans (Sugar milling assets / Support assets / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-blowers-and-fans/
+- Blowers and fans (Sugar refining assets / Support assets / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-blowers-and-fans/
+- Cooling systems (including fans and cyclones): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/cooling-systems/
+- Dust management assets (including bag and dust filters, dust collectors, dust extraction hood and ducting and exhaust fans and socks) (Pet food manufacturing assets / Support assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-dust-management-assets/
+- Cooling fans and cyclones: https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/cooling-fans-and-cyclones/
+- Dust management assets (including bag and dust filters, dust collectors, dust extraction hood and ducting and exhaust fans and socks) (Prepared animal and bird feed manufacturing assets generally / Support assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-dust-management-assets/
+- Blowers and fans (Ancillary and support assets): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/frozen-pre-prepared-food-blowers-and-fans/
+- Blowers and fans (Other food product manufacturing n.e.c.): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/tea-processing-assets-blowers-and-fans/
+- Auxiliary assets (including agitators, blowers/fans conveyors, heat exchangers and condensers, pipes and pumps): https://duguid.com.au/tools/depreciation-rates/industry/pulp-paper-and-converted-paper-product/auxiliary-assets/
+- Dust control assets (including ductwork, dust collectors, scrubbers and fans): https://duguid.com.au/tools/depreciation-rates/industry/sanitary-paper-product-manufacturing/dust-control-assets/
+- Fans/blowers (Assets used in other processes): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-refining/fans-blowers/
+- Cooling assets for dried distillers grain (including blowers and fans, chillers, ducting and other cooling assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/cooling-assets-for-dried-distillers-grain/
+- Blowers and fans (Support and other assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/blowers-and-fans/
+- Blowers and fans (generally): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/blowers-and-fans/
+- Prill tower blowers and fans: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/prill-tower-blowers-and-fans/
+- Dust collectors and fume extracting assets (including bag dust collectors, blowers, cyclones and fans): https://duguid.com.au/tools/depreciation-rates/industry/paint-and-coatings-manufacturing/dust-collectors-and-fume-extracting-assets/
+- Blowers and fans (Ancillary assets): https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/blowers-and-fans/
+- Dedusting fans (Emissions control assets): https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/dedusting-fans/
+- ID (induced draught) fans: https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/id-fans/
+- Dust collection assets (including bag dust collectors, blowers, cyclones and fans): https://duguid.com.au/tools/depreciation-rates/industry/plaster-product-manufacturing/dust-collection-assets/
+- Fans/blowers (excluding blowers used with hot pits): https://duguid.com.au/tools/depreciation-rates/industry/plaster-product-manufacturing/fans-blowers/
+- Waste gas extractor fans and silencers: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/waste-gas-extractor-fans-and-silencers/
+- Dedusting fans (including extraction dusting incorporating gearboxes and drives) (Waste gas cleaning and dedusting assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/coke-making-assets-dedusting-fans/
+- Cooling tunnel ventilation fans: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/cooling-tunnel-ventilation-fans/
+- Cooler fans (Pellet making assets / Cooler assets / Iron smelting and steel manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/pellet-making-assets-cooler-fans/
+- Waste gas extractor fans: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/waste-gas-extractor-fans/
+- Waste heat recovery fans: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/waste-heat-recovery-fans/
+- Dedusting fans (including extraction dusting incorporating gearboxes and drives) (Emissions control assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/primary-metal-product-casting-dedusting-fans/
+- Steam exhaust fans: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/steam-exhaust-fans/
+- Cooler fans (Sinter making assets / Cooler assets / Iron smelting and steel manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/sinter-making-assets-cooler-fans/
+- Dedusting fans (Waste gas cleaning and dedusting assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/sinter-making-assets-dedusting-fans/
+- Ventilation fans (Ancillary and support assets): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/ventilation-fans/
+- Exhaust fans: https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/exhaust-fans/
+- Dust and fume extraction assets (including ducting, extraction fans, hoppers etc): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/dust-and-fume-extraction-assets/
+- Range hood exhaust fans: https://duguid.com.au/tools/depreciation-rates/industry/supermarket-and-grocery-stores/range-hood-exhaust-fans/
+- Kitchen exhaust fans: https://duguid.com.au/tools/depreciation-rates/industry/cafes-restaurants-takeaway-food-services/kitchen-exhaust-fans/
+- Inflator fans: https://duguid.com.au/tools/depreciation-rates/industry/scenic-and-sightseeing-transport/inflator-fans/
+- Ceiling fans (Assets generally): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/ceiling-fans/
+- Ventilation fans (Assets generally): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/ventilation-fans/
+- Exhaust fans (including light/heating): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/exhaust-fans/
+- Pressurisation and extraction fans (Residential property operators): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/pressurisation-and-extraction-fans/
+- Ceiling fans (Table B): https://duguid.com.au/tools/depreciation-rates/asset/ceiling-fans/
+- Pressurisation and extraction fans (Table B): https://duguid.com.au/tools/depreciation-rates/asset/fire-control-and-alarm-assets/pressurisation-and-extraction-fans/
+- Ventilation fans (excluding ducting, piping and vents): https://duguid.com.au/tools/depreciation-rates/asset/ventilation-fans/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

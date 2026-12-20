@@ -4,7 +4,8 @@
 //! `site-tools build_effective_life_pages`: write and check a page for every effective
 //! life in `tools/depreciation-rates/effective-life.json`, a page for each Table A
 //! sub-industry and each top-level Table B row with rows under it, an index page for each
-//! table, a text mirror of each page, the family's sitemap, its section `llms.txt` and the
+//! table, a page for each asset name that several industries share and an index of those,
+//! a text mirror of each page, the family's sitemap, its section `llms.txt` and the
 //! address map, under `tools/depreciation-rates/`. The pages are committed, because GitHub
 //! Pages builds this site from the branch with no step of its own; `--check` rebuilds them
 //! in memory and fails on any difference.
@@ -17,6 +18,7 @@ mod head;
 mod json_ld;
 pub mod load;
 pub mod map;
+mod name;
 mod notes;
 mod site;
 mod unique;
@@ -39,7 +41,7 @@ pub const BASE: &str = "tools/depreciation-rates";
 pub const BASE_URL: &str = "/tools/depreciation-rates/";
 /// The folders the generator owns; it writes nothing else except the files `command`
 /// names beside them.
-pub const FOLDERS: [&str; 2] = ["industry", "asset"];
+pub const FOLDERS: [&str; 3] = ["industry", "asset", name::FOLDER];
 
 /// True for a path below the site root, such as
 /// `tools/depreciation-rates/asset/computers/index.html`, inside the generated family.
@@ -54,7 +56,8 @@ pub fn is_page(rel: &str) -> bool {
 pub const SENTINEL_PUBLISHED: &str = "1900-01-01";
 pub const SENTINEL_MODIFIED: &str = "1900-01-02";
 
-/// One page: a group, a row with a life, or a table's index.
+/// One page: a group, a row with a life, a table's index, an asset name or the index of
+/// those names.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Kind {
     Group,
@@ -62,6 +65,10 @@ pub enum Kind {
     /// with a life and no rows under it has `None`, and its group's address.
     Asset(Option<usize>),
     Index(Table),
+    /// The page listing every asset name with a page.
+    Names,
+    /// An asset name across industries, by its place in the plan's names.
+    Name(usize),
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -80,6 +87,9 @@ pub struct Plan {
     pub group_urls: Vec<String>,
     /// For each group, the address of each entry; `None` for an entry with no life.
     pub entry_urls: Vec<Vec<Option<String>>>,
+    /// The asset names with a page, and the address of each.
+    pub names: Vec<name::Name>,
+    pub name_urls: Vec<String>,
     pub pages: Vec<Page>,
 }
 
@@ -92,6 +102,9 @@ fn is_leaf(group: &Group) -> bool {
 pub fn is_cross_reference(group: &Group) -> bool {
     group.table == Table::B && !is_leaf(group) && group.entries.is_empty()
 }
+
+/// What starts the key of a name page and of the index of names.
+const NAME_KEY: &str = "N";
 
 fn table_key(table: Table) -> String {
     match table {
@@ -181,13 +194,41 @@ fn row_pages(
     Ok(urls)
 }
 
-/// Every page and its address, in the instrument's order after the 2 index pages: an
-/// address the map holds for a page's key, else the address rule's.
+/// The index of the asset names, then a page for each name.
+fn name_pages(plan: &mut Plan, map: &AddressMap) {
+    let index_key = vec![NAME_KEY.to_owned()];
+    let index_url = settle(map, &index_key, name::index_url());
+    plan.pages.push(Page {
+        group: 0,
+        kind: Kind::Names,
+        key: index_key,
+        url: index_url.clone(),
+    });
+    for index in 0..plan.names.len() {
+        let name = &plan.names[index];
+        let key = vec![NAME_KEY.to_owned(), name.key.join(" ")];
+        let rule = format!("{index_url}{}/", address::name_slug(&name.label));
+        let url = settle(map, &key, rule);
+        plan.name_urls.push(url.clone());
+        plan.pages.push(Page {
+            group: 0,
+            kind: Kind::Name(index),
+            key,
+            url,
+        });
+    }
+}
+
+/// Every page and its address: the 2 index pages, the groups and their rows in the
+/// instrument's order, then the asset names. An address is the one the map holds for a
+/// page's key, else the address rule's.
 pub fn plan_with(data: &Data, map: &AddressMap) -> Result<Plan> {
     let slugs = address::group_slugs(&data.groups)?;
     let mut plan = Plan {
         group_urls: Vec::new(),
         entry_urls: Vec::new(),
+        names: name::names(data),
+        name_urls: Vec::new(),
         pages: Vec::new(),
     };
     for table in [Table::A, Table::B] {
@@ -203,6 +244,7 @@ pub fn plan_with(data: &Data, map: &AddressMap) -> Result<Plan> {
     for (index, (group, slug)) in data.groups.iter().zip(&slugs).enumerate() {
         group_pages(&mut plan, map, index, group, slug)?;
     }
+    name_pages(&mut plan, map);
     let mut seen = std::collections::HashSet::new();
     if let Some(page) = plan
         .pages
@@ -225,6 +267,8 @@ pub fn render(site: &site::Site, page: &Page) -> String {
         Kind::Index(table) => group::render_index(site, table),
         Kind::Group => group::render(site, page.group),
         Kind::Asset(entry) => asset::render(site, (page.group, entry)),
+        Kind::Names => name::render_index(site),
+        Kind::Name(index) => name::render(site, index),
     })
 }
 

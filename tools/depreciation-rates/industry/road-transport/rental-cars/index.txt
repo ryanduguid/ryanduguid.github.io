@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/road-transport/r
 
 ‘Cars …: Rental cars’, for an asset used in Road transport, has an effective life of 5 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2016.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -48,6 +48,10 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Rental cars (Rental and hiring services (except real estate)) | Rental and hiring services (except real estate) | 5 years | 20.00% | 40.00%
 Rental cars (Table B) | Table B, Motor vehicles and trailers | 5 years | 20.00% | 40.00%
 
+## Compare across industries
+
+Rental cars: effective life by industry compares the 3 rows named ‘Rental cars’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 5 years to work out each year’s decline in value.
@@ -68,6 +72,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Taxis (Road transport): https://duguid.com.au/tools/depreciation-rates/industry/road-transport/taxis/
 - Rental cars (Rental and hiring services (except real estate)): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/rental-cars/
 - Rental cars (Table B): https://duguid.com.au/tools/depreciation-rates/asset/motor-vehicles-and-trailers/rental-cars/
+- Rental cars: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/rental-cars/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

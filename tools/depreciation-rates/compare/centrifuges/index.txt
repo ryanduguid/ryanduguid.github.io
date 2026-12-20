@@ -1,0 +1,99 @@
+# Centrifuges: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/centrifuges/
+
+> Centrifuges: effective life of 5 to 20 years in 11 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Centrifuges: effective life by industry
+
+Rows named ‘Centrifuges’ have an effective life of 5 to 20 years in the Commissioner’s 2025 effective life determination, which lists 11 of them across 10 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Centrifuges
+
+The lives differ: 4 of the 11 rows have an effective life of 15 years.
+
+Rows named Centrifuges. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Centrifuges (Classification, gravity separation and dewatering assets) | MINING | 15 years | 6.67% | 13.33%
+Centrifuges (Coal preparation assets) | Coal mining | 15 years | 6.67% | 13.33%
+Centrifuges (Support assets) | Soft drink, cordial and syrup manufacturing | 15 years | 6.67% | 13.33%
+Centrifuges (Cellaring assets) | Beer manufacturing (except non-alcoholic beer) | 15 years | 6.67% | 13.33%
+Centrifuges (Separation/filtration assets) | Wine and other alcoholic beverage manufacturing | 10 years | 10.00% | 20.00%
+Centrifuges (Salt manufacturing and refining assets) | Basic inorganic chemical manufacturing | 12 years | 8.33% | 16.67%
+Centrifuges (Sludge dewatering assets) | Sewerage and drainage services | 20 years | 5.00% | 10.00%
+Bench top centrifuges | Scientific research services | 5 years | 20.00% | 40.00%
+Others (Centrifuges) | Scientific research services | 10 years | 10.00% | 20.00%
+Centrifuges (Pathology assets) | Veterinary services | 5 years | 20.00% | 40.00%
+Centrifuges (Pathologists’ assets) | Pathology and diagnostic imaging services | 5 years | 20.00% | 40.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Centrifuges’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Classification and gravity separation assets (including centrifuges, cones, cyclones, screw classifiers, spirals and tables) | Mineral sand mining | 15 years | 6.67% | 13.33%
+Fluid assets (including centrifuges, pumps and shear units) | Other mining support services | 10 years | 10.00% | 20.00%
+Decanters/centrifuges (Rendering plant) | Meat processing | 12 years | 8.33% | 16.67%
+Tripe cookers/centrifuges | Meat processing | 10 years | 10.00% | 20.00%
+Concentrates and syrup assets (including centrifuges, decanters and syrupers) | Fruit and vegetable processing | 15 years | 6.67% | 13.33%
+Centrifuges, decanters and separators | Oil and fat manufacturing | 20 years | 5.00% | 10.00%
+Other laboratory equipment (including autoclaves, centrifuges, drying ovens, fume cupboards and UV sterilisers) | Basic organic chemical manufacturing | 10 years | 10.00% | 20.00%
+Other laboratory equipment (including centrifuges, drying ovens, fume cupboards etc) | Basic inorganic chemical manufacturing | 10 years | 10.00% | 20.00%
+Gravity separation assets (including centrifuges and cyclones) | Scientific testing and analysis services | 10 years | 10.00% | 20.00%
+Other laboratory assets (including autoclaves, centrifuges, microscopes, ovens etc) | Table B, Laboratory assets used in quality control, sample checking etc | 10 years | 10.00% | 20.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/centrifuges/#source
+- Centrifuges (Classification, gravity separation and dewatering assets): https://duguid.com.au/tools/depreciation-rates/industry/mining/centrifuges/
+- Centrifuges (Coal preparation assets): https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/centrifuges/
+- Centrifuges (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/centrifuges/
+- Centrifuges (Cellaring assets): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/centrifuges/
+- Centrifuges (Separation/filtration assets): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/centrifuges/
+- Centrifuges (Salt manufacturing and refining assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/centrifuges/
+- Centrifuges (Sludge dewatering assets): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/centrifuges/
+- Bench top centrifuges: https://duguid.com.au/tools/depreciation-rates/industry/scientific-research-services/bench-top-centrifuges/
+- Others (Centrifuges): https://duguid.com.au/tools/depreciation-rates/industry/scientific-research-services/centrifuges-others/
+- Centrifuges (Pathology assets): https://duguid.com.au/tools/depreciation-rates/industry/veterinary-services/centrifuges/
+- Centrifuges (Pathologists’ assets): https://duguid.com.au/tools/depreciation-rates/industry/pathology-and-diagnostic-imaging/centrifuges/
+- Classification and gravity separation assets (including centrifuges, cones, cyclones, screw classifiers, spirals and tables): https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/classification-and-gravity-separation-assets/
+- Fluid assets (including centrifuges, pumps and shear units): https://duguid.com.au/tools/depreciation-rates/industry/other-mining-support-services/fluid-assets/
+- Decanters/centrifuges (Rendering plant): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/decanters-centrifuges/
+- Tripe cookers/centrifuges: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/tripe-cookers-centrifuges/
+- Concentrates and syrup assets (including centrifuges, decanters and syrupers): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/concentrates-and-syrup-assets/
+- Centrifuges, decanters and separators: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/centrifuges-decanters-and-separators/
+- Other laboratory equipment (including autoclaves, centrifuges, drying ovens, fume cupboards and UV sterilisers): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/other-laboratory-equipment/
+- Other laboratory equipment (including centrifuges, drying ovens, fume cupboards etc): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/other-laboratory-equipment/
+- Gravity separation assets (including centrifuges and cyclones): https://duguid.com.au/tools/depreciation-rates/industry/scientific-testing-and-analysis-services/gravity-separation-assets/
+- Other laboratory assets (including autoclaves, centrifuges, microscopes, ovens etc): https://duguid.com.au/tools/depreciation-rates/asset/laboratory-assets-used-in-quality/other-laboratory-assets/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

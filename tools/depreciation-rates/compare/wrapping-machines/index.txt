@@ -1,0 +1,92 @@
+# Wrapping machines: effective life by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/wrapping-machines/
+
+> Wrapping machines: effective life of 10 to 15 years in 8 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Wrapping machines: effective life by industry
+
+Rows named ‘Wrapping machines’ have an effective life of 10 to 15 years in the Commissioner’s 2025 effective life determination, which lists 8 of them across 6 industries and Table B.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). The rows below show which of them are in Table B.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Wrapping machines
+
+The lives differ: 5 of the 8 rows have an effective life of 10 years.
+
+Rows named Wrapping machines. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Dairy product manufacturing) | Dairy product manufacturing | 12 years | 8.33% | 16.67%
+Wrapping machines (including shrink and stretch wrappers) (Oil and fat manufacturing) | Oil and fat manufacturing | 15 years | 6.67% | 13.33%
+Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Sugar manufacturing) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Wrapping machines (including shrink and stretch wrappers) (Sanitary paper product manufacturing) | Sanitary paper product manufacturing | 10 years | 10.00% | 20.00%
+Wrapping machines (including shrink and stretch wrappers) (Polymer film and sheet packaging material manufacturing) | Polymer film and sheet packaging material manufacturing | 10 years | 10.00% | 20.00%
+Wrapping machines (including pallet wrappers, shrink wrappers, stretch wrappers and strapping machines) | Table B, Packaging machines | 10 years | 10.00% | 20.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Wrapping machines’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Packing assets (including bagging and wrapping machines) (Grading and packing line assets used on farm) | AGRICULTURE, FORESTRY AND FISHING | 10 years | 10.00% | 20.00%
+Cheese wrapping machines (including overwrappers and thermoforming machines) | Dairy product manufacturing | 12 years | 8.33% | 16.67%
+Bagging machines (including flow wrappers, form fill and seal machines, and roll wrapping machines) (Packaging assets) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Bagging machines (including flow wrappers, form fill and seal machines and roll wrapping machines) (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Bagging machines (including flow wrappers, form fill and seal machines and roll wrapping machines) (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Bagging machines (including flow wrappers and roll wrapping machines) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Bagging and wrapping machines (including palletisers) | Printing support services | 10 years | 10.00% | 20.00%
+Newspaper wrapping machines | Other store-based retailing | 10 years | 10.00% | 20.00%
+Packing assets (including bagging and wrapping machines) (Fruit and vegetables pack houses assets used off farm) | Packaging services | 10 years | 10.00% | 20.00%
+Bagging machines (including flow wrappers, form fill and seal machines, and roll wrapping machines) (Packaging machines) | Table B, Packaging machines | 10 years | 10.00% | 20.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/wrapping-machines/#source
+- Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Dairy product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/wrapping-machines/
+- Wrapping machines (including shrink and stretch wrappers) (Oil and fat manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/wrapping-machines/
+- Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/wrapping-machines/
+- Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-wrapping-machines/
+- Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-wrapping-machines/
+- Wrapping machines (including shrink and stretch wrappers) (Sanitary paper product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sanitary-paper-product-manufacturing/wrapping-machines/
+- Wrapping machines (including shrink and stretch wrappers) (Polymer film and sheet packaging material manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/polymer-film-and-sheet-packaging/wrapping-machines/
+- Wrapping machines (including pallet wrappers, shrink wrappers, stretch wrappers and strapping machines): https://duguid.com.au/tools/depreciation-rates/asset/packaging-machines/wrapping-machines/
+- Packing assets (including bagging and wrapping machines) (Grading and packing line assets used on farm): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/packing-assets/
+- Cheese wrapping machines (including overwrappers and thermoforming machines): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/cheese-wrapping-machines/
+- Bagging machines (including flow wrappers, form fill and seal machines, and roll wrapping machines) (Packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/bagging-machines/
+- Bagging machines (including flow wrappers, form fill and seal machines and roll wrapping machines) (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-bagging-machines/
+- Bagging machines (including flow wrappers, form fill and seal machines and roll wrapping machines) (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-bagging-machines/
+- Bagging machines (including flow wrappers and roll wrapping machines): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/bagging-machines/
+- Bagging and wrapping machines (including palletisers): https://duguid.com.au/tools/depreciation-rates/industry/printing-support-services/bagging-and-wrapping-machines/
+- Newspaper wrapping machines: https://duguid.com.au/tools/depreciation-rates/industry/other-store-based-retailing/newspaper-wrapping-machines/
+- Packing assets (including bagging and wrapping machines) (Fruit and vegetables pack houses assets used off farm): https://duguid.com.au/tools/depreciation-rates/industry/packaging-services/packing-assets/
+- Bagging machines (including flow wrappers, form fill and seal machines, and roll wrapping machines) (Packaging machines): https://duguid.com.au/tools/depreciation-rates/asset/packaging-machines/bagging-machines/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

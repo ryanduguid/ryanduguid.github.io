@@ -1,0 +1,79 @@
+# Diagnostic assets: effective life by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/diagnostic-assets/
+
+> Diagnostic assets: effective life of 5 to 10 years in 8 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Diagnostic assets: effective life by industry
+
+Rows named ‘Diagnostic assets’ have an effective life of 5 to 10 years in the Commissioner’s 2025 effective life determination, which lists 8 of them across 3 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Diagnostic assets
+
+The lives differ from row to row.
+
+Rows named Diagnostic assets. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Diagnostic assets (including ophthalmoscope, otoscope, handles and power supply) | Veterinary services | 10 years | 10.00% | 20.00%
+Diagnostic and roller dynamometers, performance and emissions testers | Automotive repair and maintenance | 10 years | 10.00% | 20.00%
+Engine analysers | Automotive repair and maintenance | 5 years | 20.00% | 40.00%
+Electrical test benches | Automotive repair and maintenance | 10 years | 10.00% | 20.00%
+Fuel injection pump test benches | Automotive repair and maintenance | 5 years | 20.00% | 40.00%
+Oscilloscopes (Diagnostic assets) | Automotive repair and maintenance | 10 years | 10.00% | 20.00%
+Scan tools | Automotive repair and maintenance | 5 years | 20.00% | 40.00%
+Diagnostic assets | Other machinery and equipment repair and maintenance | 5 years | 20.00% | 40.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Diagnostic assets’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Glaucoma diagnostic assets (including ocular coherence tomographs (OCTs), scanning laser ophthalmoscopes and scanning laser polarimeters) | Optometry and optical dispensing | 5 years | 20.00% | 40.00%
+Ultrasound diagnostic assets (including A-scan biometers, A/B scan biometers, B-scan biometers, laser interference biometers, pachymeters and ultrasound biomicroscopes (UBMs)) | Optometry and optical dispensing | 5 years | 20.00% | 40.00%
+Vehicle specific diagnostic assets | Other machinery and equipment repair and maintenance | 5 years | 20.00% | 40.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/diagnostic-assets/#source
+- Diagnostic assets (including ophthalmoscope, otoscope, handles and power supply): https://duguid.com.au/tools/depreciation-rates/industry/veterinary-services/diagnostic-assets/
+- Diagnostic and roller dynamometers, performance and emissions testers: https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/diagnostic-and-roller-dynamometers-performance-and-emissions/
+- Engine analysers: https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/engine-analysers/
+- Electrical test benches: https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/electrical-test-benches/
+- Fuel injection pump test benches: https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/fuel-injection-pump-test-benches/
+- Oscilloscopes (Diagnostic assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/oscilloscopes/
+- Scan tools: https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/scan-tools/
+- Diagnostic assets: https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/diagnostic-assets/
+- Glaucoma diagnostic assets (including ocular coherence tomographs (OCTs), scanning laser ophthalmoscopes and scanning laser polarimeters): https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-optical-dispensing/glaucoma-diagnostic-assets/
+- Ultrasound diagnostic assets (including A-scan biometers, A/B scan biometers, B-scan biometers, laser interference biometers, pachymeters and ultrasound biomicroscopes (UBMs)): https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-optical-dispensing/ultrasound-diagnostic-assets/
+- Vehicle specific diagnostic assets: https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/vehicle-specific-diagnostic-assets/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

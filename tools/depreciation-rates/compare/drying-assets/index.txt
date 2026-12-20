@@ -1,0 +1,79 @@
+# Drying assets: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/drying-assets/
+
+> Drying assets: effective life of 12 to 30 years in 10 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Drying assets: effective life by industry
+
+Rows named ‘Drying assets’ have an effective life of 12 to 30 years in the Commissioner’s 2025 effective life determination, which lists 10 of them across 6 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Drying assets
+
+The lives differ: 5 of the 10 rows have an effective life of 20 years.
+
+Rows named Drying assets. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Generally (including flash and fluid bed dryers and fluid bed heaters) | Mineral sand mining | 20 years | 5.00% | 10.00%
+Rotary dryer kilns | Mineral sand mining | 30 years | 3.33% | 6.67%
+Drying assets (including dehydrators and dryers) | Fruit and vegetable processing | 20 years | 5.00% | 10.00%
+Drying assets (including vacuum dryers) | Oil and fat manufacturing | 20 years | 5.00% | 10.00%
+Drying assets | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Fluid bed dryers (Drying assets) | Cement manufacturing | 20 years | 5.00% | 10.00%
+Hot gas generators | Cement manufacturing | 15 years | 6.67% | 13.33%
+Rotary dryers | Cement manufacturing | 20 years | 5.00% | 10.00%
+Tumble dryers, standalone | Laundry and dry cleaning services | 12 years | 8.33% | 16.67%
+Tunnel dryers and garment finishers (including steam cabinets) | Laundry and dry cleaning services | 15 years | 6.67% | 13.33%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Drying assets’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Air cooling and drying assets (excluding adsorption systems shown above) | Basic inorganic chemical manufacturing | 20 years | 5.00% | 10.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/drying-assets/#source
+- Generally (including flash and fluid bed dryers and fluid bed heaters): https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/drying-assets-generally/
+- Rotary dryer kilns: https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/rotary-dryer-kilns/
+- Drying assets (including dehydrators and dryers): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/drying-assets/
+- Drying assets (including vacuum dryers): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/drying-assets/
+- Drying assets: https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/drying-assets/
+- Fluid bed dryers (Drying assets): https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/fluid-bed-dryers/
+- Hot gas generators: https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/hot-gas-generators/
+- Rotary dryers: https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/rotary-dryers/
+- Tumble dryers, standalone: https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/tumble-dryers-standalone/
+- Tunnel dryers and garment finishers (including steam cabinets): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/tunnel-dryers-and-garment-finishers/
+- Air cooling and drying assets (excluding adsorption systems shown above): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/air-cooling-and-drying-assets/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

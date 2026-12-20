@@ -1,0 +1,145 @@
+# Heat exchangers: effective life by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/heat-exchangers/
+
+> Heat exchangers: effective life of 10 to 30 years in 29 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Heat exchangers: effective life by industry
+
+Rows named ‘Heat exchangers’ have an effective life of 10 to 30 years in the Commissioner’s 2025 effective life determination, which lists 29 of them across 18 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Heat exchangers
+
+The lives differ: 14 of the 29 rows have an effective life of 15 years.
+
+Rows named Heat exchangers. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Heat exchangers (Central production facility assets) | Oil and gas extraction | 30 years | 3.33% | 6.67%
+Heat exchangers (Water assets) | Meat processing | 10 years | 10.00% | 20.00%
+Heat exchangers (Assets commonly used for product manufacturing and processing) | Dairy product manufacturing | 15 years | 6.67% | 13.33%
+Heat exchangers (Fruit and vegetable processing) | Fruit and vegetable processing | 10 years | 10.00% | 20.00%
+Heat exchangers (Oil and fat manufacturing) | Oil and fat manufacturing | 15 years | 6.67% | 13.33%
+Heat exchangers (Sugar milling assets / Support assets / Sugar manufacturing) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Heat exchangers (Sugar refining assets / Support assets / Sugar manufacturing) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Heat exchangers (Ancillary and support assets) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Heat exchangers (Soft drink, cordial and syrup manufacturing) | Soft drink, cordial and syrup manufacturing | 15 years | 6.67% | 13.33%
+Heat exchangers (Beer manufacturing (except non-alcoholic beer)) | Beer manufacturing (except non-alcoholic beer) | 15 years | 6.67% | 13.33%
+Heat exchangers (plate or tube) | Spirit manufacturing | 15 years | 6.67% | 13.33%
+Heat exchangers (Wine and other alcoholic beverage manufacturing) | Wine and other alcoholic beverage manufacturing | 15 years | 6.67% | 13.33%
+Generally (Heat exchangers) | Petroleum refining | 25 years | 4.00% | 8.00%
+Used in amine treating, bitumen blowing, catalytic de-waxing, continuous coking, delayed coking, hydrodesulphurisation, hydrotreating, potassium carbonate treating, vacuum distillation or visbreaking | Petroleum refining | 20 years | 5.00% | 10.00%
+Heat exchangers (Air and gas cooling and heating assets) | Industrial gas manufacturing | 15 years | 6.67% | 13.33%
+Heat exchangers (excluding column reboilers) | Basic organic chemical manufacturing | 15 years | 6.67% | 13.33%
+Process gas | Basic inorganic chemical manufacturing | 20 years | 5.00% | 10.00%
+Waste heat boilers (Ammonia manufacturing assets / Heat exchangers / Basic inorganic chemical manufacturing) | Basic inorganic chemical manufacturing | 20 years | 5.00% | 10.00%
+Heat exchangers (not specified elsewhere) | Basic inorganic chemical manufacturing | 20 years | 5.00% | 10.00%
+Air coolers and heaters | Basic inorganic chemical manufacturing | 25 years | 4.00% | 8.00%
+Ammonia vapourisers | Basic inorganic chemical manufacturing | 20 years | 5.00% | 10.00%
+Gas coolers and heaters | Basic inorganic chemical manufacturing | 20 years | 5.00% | 10.00%
+Superheaters (Heat exchangers) | Basic inorganic chemical manufacturing | 15 years | 6.67% | 13.33%
+Waste heat boilers (Ammonium nitrate manufacturing assets / Nitric acid manufacturing assets / Heat exchangers / Basic inorganic chemical manufacturing) | Basic inorganic chemical manufacturing | 20 years | 5.00% | 10.00%
+Heat exchangers (Extrusion assets) | Polymer film and sheet packaging material manufacturing | 15 years | 6.67% | 13.33%
+Heat exchangers (Rigid and semi-rigid polymer product manufacturing) | Rigid and semi-rigid polymer product manufacturing | 15 years | 6.67% | 13.33%
+Heat exchangers (Basic oxygen steelmaking (BOS) and electric arc furnace (EAF) steel making assets / Water treatment assets / Iron smelting and steel manufacturing) | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
+Heat exchangers (Blast furnace assets / Water treatment assets / Iron smelting and steel manufacturing) | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
+Heat exchangers (Primary metal product casting assets / Water treatment assets / Iron smelting and steel manufacturing) | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Heat exchangers’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Condensers/heat exchangers | Poultry hatcheries | 10 years | 10.00% | 20.00%
+Indirect heating system (including heat exchangers and passive heating) | Aquaculture | 10 years | 10.00% | 20.00%
+Domestic gas processing assets (including centrifugal compressor, column, gas turbine, heat exchanger, piping and turbo expander) | Oil and gas extraction | 30 years | 3.33% | 6.67%
+Fractionation train assets (including air coolers, columns, compressors, heat exchangers, piping and pumps) | Oil and gas extraction | 30 years | 3.33% | 6.67%
+LNG train assets (including centrifugal compressors, columns, cryogenic heat exchangers, gas turbine drivers and other heat exchangers) | Oil and gas extraction | 30 years | 3.33% | 6.67%
+Stabiliser process assets (including columns, heat exchangers, pumps and reciprocating compressors) | Oil and gas extraction | 30 years | 3.33% | 6.67%
+Thermal reduction assets (including cooler kilns, cooling towers, heat exchangers and reduction kilns) | Mineral sand mining | 30 years | 3.33% | 6.67%
+Pasteurisers (including heat exchangers) (Pasteurisation assets) | Fruit and vegetable processing | 15 years | 6.67% | 13.33%
+Pasteurisers (including heat exchangers) (Support assets) | Fruit and vegetable processing | 10 years | 10.00% | 20.00%
+Scraped surface heat exchangers (including perfectors and crystallisers) | Oil and fat manufacturing | 25 years | 4.00% | 8.00%
+Heating chambers (including coils and heat exchangers) | Prepared animal and bird feed manufacturing | 12 years | 8.33% | 16.67%
+Auxiliary assets (including agitators, blowers/fans conveyors, heat exchangers and condensers, pipes and pumps) | Pulp, paper and converted paper product manufacturing | 15 years | 6.67% | 13.33%
+Digestion assets (including desilication tanks, digester vessels, flash tanks, heat exchangers, heaters, mills and trihydrate bauxite treatment assets) | Alumina production | 30 years | 3.33% | 6.67%
+Precipitation assets (including classification assets, cooling towers, crystallisation assets, heat exchangers, tanks and vessels) | Alumina production | 30 years | 3.33% | 6.67%
+Rear door heat exchangers (RDHx) | Electronic information storage services | 15 years | 6.67% | 13.33%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/heat-exchangers/#source
+- Heat exchangers (Central production facility assets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/heat-exchangers/
+- Heat exchangers (Water assets): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/heat-exchangers/
+- Heat exchangers (Assets commonly used for product manufacturing and processing): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/heat-exchangers/
+- Heat exchangers (Fruit and vegetable processing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/heat-exchangers/
+- Heat exchangers (Oil and fat manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/heat-exchangers/
+- Heat exchangers (Sugar milling assets / Support assets / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-heat-exchangers/
+- Heat exchangers (Sugar refining assets / Support assets / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-heat-exchangers/
+- Heat exchangers (Ancillary and support assets): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/heat-exchangers/
+- Heat exchangers (Soft drink, cordial and syrup manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/heat-exchangers/
+- Heat exchangers (Beer manufacturing (except non-alcoholic beer)): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/heat-exchangers/
+- Heat exchangers (plate or tube): https://duguid.com.au/tools/depreciation-rates/industry/spirit-manufacturing/heat-exchangers/
+- Heat exchangers (Wine and other alcoholic beverage manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/heat-exchangers/
+- Generally (Heat exchangers): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-refining/heat-exchangers-generally/
+- Used in amine treating, bitumen blowing, catalytic de-waxing, continuous coking, delayed coking, hydrodesulphurisation, hydrotreating, potassium carbonate treating, vacuum distillation or visbreaking: https://duguid.com.au/tools/depreciation-rates/industry/petroleum-refining/used-in-amine-treating-bitumen-blowing-catalytic-de-waxing-39301c/
+- Heat exchangers (Air and gas cooling and heating assets): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/heat-exchangers/
+- Heat exchangers (excluding column reboilers): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/heat-exchangers/
+- Process gas: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/process-gas/
+- Waste heat boilers (Ammonia manufacturing assets / Heat exchangers / Basic inorganic chemical manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/ammonia-manufacturing-assets-waste-heat-boilers/
+- Heat exchangers (not specified elsewhere): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/heat-exchangers/
+- Air coolers and heaters: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/air-coolers-and-heaters/
+- Ammonia vapourisers: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/ammonia-vapourisers/
+- Gas coolers and heaters: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/gas-coolers-and-heaters/
+- Superheaters (Heat exchangers): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/superheaters/
+- Waste heat boilers (Ammonium nitrate manufacturing assets / Nitric acid manufacturing assets / Heat exchangers / Basic inorganic chemical manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/ammonium-nitrate-manufacturing-waste-heat-boilers/
+- Heat exchangers (Extrusion assets): https://duguid.com.au/tools/depreciation-rates/industry/polymer-film-and-sheet-packaging/heat-exchangers/
+- Heat exchangers (Rigid and semi-rigid polymer product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/rigid-and-semi-rigid-polymer-product/heat-exchangers/
+- Heat exchangers (Basic oxygen steelmaking (BOS) and electric arc furnace (EAF) steel making assets / Water treatment assets / Iron smelting and steel manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/basic-oxygen-steelmaking-and-heat-exchangers/
+- Heat exchangers (Blast furnace assets / Water treatment assets / Iron smelting and steel manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/blast-furnace-assets-heat-exchangers/
+- Heat exchangers (Primary metal product casting assets / Water treatment assets / Iron smelting and steel manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/primary-metal-product-casting-heat-exchangers/
+- Condensers/heat exchangers: https://duguid.com.au/tools/depreciation-rates/industry/poultry-hatcheries/condensers-heat-exchangers/
+- Indirect heating system (including heat exchangers and passive heating): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/indirect-heating-system/
+- Domestic gas processing assets (including centrifugal compressor, column, gas turbine, heat exchanger, piping and turbo expander): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/domestic-gas-processing-assets/
+- Fractionation train assets (including air coolers, columns, compressors, heat exchangers, piping and pumps): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/fractionation-train-assets/
+- LNG train assets (including centrifugal compressors, columns, cryogenic heat exchangers, gas turbine drivers and other heat exchangers): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/lng-train-assets/
+- Stabiliser process assets (including columns, heat exchangers, pumps and reciprocating compressors): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/stabiliser-process-assets/
+- Thermal reduction assets (including cooler kilns, cooling towers, heat exchangers and reduction kilns): https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/thermal-reduction-assets/
+- Pasteurisers (including heat exchangers) (Pasteurisation assets): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/fruit-juice-and-fruit-juice-pasteurisers/
+- Pasteurisers (including heat exchangers) (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/preserved-fruit-and-vegetable-pasteurisers/
+- Scraped surface heat exchangers (including perfectors and crystallisers): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/scraped-surface-heat-exchangers/
+- Heating chambers (including coils and heat exchangers): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/heating-chambers/
+- Auxiliary assets (including agitators, blowers/fans conveyors, heat exchangers and condensers, pipes and pumps): https://duguid.com.au/tools/depreciation-rates/industry/pulp-paper-and-converted-paper-product/auxiliary-assets/
+- Digestion assets (including desilication tanks, digester vessels, flash tanks, heat exchangers, heaters, mills and trihydrate bauxite treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/digestion-assets/
+- Precipitation assets (including classification assets, cooling towers, crystallisation assets, heat exchangers, tanks and vessels): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/precipitation-assets/
+- Rear door heat exchangers (RDHx): https://duguid.com.au/tools/depreciation-rates/industry/electronic-information-storage-services/rear-door-heat-exchangers/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

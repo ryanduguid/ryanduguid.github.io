@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/spirit-manufactu
 
 ‘Support assets: Pumps (including macerating pumps)’, for an asset used in Spirit manufacturing, has an effective life of 7 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2018.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -73,6 +73,10 @@ Pumps (Beer manufacturing (except non-alcoholic beer)) | Beer manufacturing (exc
 Pumps (Wine and other alcoholic beverage manufacturing) | Wine and other alcoholic beverage manufacturing | 15 years | 6.67% | 13.33%
 Pumps (Tank truck assets) | Industrial gas manufacturing | 10 years | 10.00% | 20.00%
 
+## Compare across industries
+
+Pumps: effective life by industry compares the 91 rows named ‘Pumps’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 7 years to work out each year’s decline in value.
@@ -116,6 +120,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Pumps (Beer manufacturing (except non-alcoholic beer)): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/pumps/
 - Pumps (Wine and other alcoholic beverage manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/pumps/
 - Pumps (Tank truck assets): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/pumps/
+- Pumps: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

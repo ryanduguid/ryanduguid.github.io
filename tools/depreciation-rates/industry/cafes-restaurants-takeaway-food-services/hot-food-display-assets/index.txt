@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/cafes-restaurant
 
 ‘Food preparation and service assets: Hot food display assets (including bain marie)’, for an asset used in Cafes, restaurants, takeaway food services, pubs, taverns, bars and clubs (hospitality), has an effective life of 10 years (F2025L01097), last reviewed and determined on 1 July 2005.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -56,6 +56,10 @@ Hot food display assets (including bain marie) (RETAIL TRADE) | RETAIL TRADE | 1
 Hot food display assets (including bain maries) | Fuel retailing | 10 years | 10.00% | 20.00%
 Hot food display assets (including bain marie, hot boxes and pie warmers) | Supermarket and grocery stores | 10 years | 10.00% | 20.00%
 
+## Compare across industries
+
+Hot food display assets: effective life by industry compares the 4 rows named ‘Hot food display assets’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 10 years to work out each year’s decline in value.
@@ -82,6 +86,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Hot food display assets (including bain marie) (RETAIL TRADE): https://duguid.com.au/tools/depreciation-rates/industry/retail-trade/hot-food-display-assets/
 - Hot food display assets (including bain maries): https://duguid.com.au/tools/depreciation-rates/industry/fuel-retailing/hot-food-display-assets/
 - Hot food display assets (including bain marie, hot boxes and pie warmers): https://duguid.com.au/tools/depreciation-rates/industry/supermarket-and-grocery-stores/hot-food-display-assets/
+- Hot food display assets: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/hot-food-display-assets/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

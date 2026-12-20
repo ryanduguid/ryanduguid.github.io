@@ -1,0 +1,85 @@
+# Stretch wrappers: effective life by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/stretch-wrappers/
+
+> Stretch wrappers: effective life of 10 to 15 years in 3 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Stretch wrappers: effective life by industry
+
+Rows named ‘Stretch wrappers’ have an effective life of 10 to 15 years in the Commissioner’s 2025 effective life determination, which lists 3 of them across 3 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Stretch wrappers
+
+The lives differ: 2 of the 3 rows have an effective life of 15 years.
+
+Rows named Stretch wrappers. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Stretch wrappers (pallet wrappers) | Fruit and vegetable processing | 15 years | 6.67% | 13.33%
+Stretch wrappers (Handling assets) | Soft drink, cordial and syrup manufacturing | 15 years | 6.67% | 13.33%
+Stretch wrappers (Support assets) | Steel coil roll forming, slitting and blanking and sheet metal forming | 10 years | 10.00% | 20.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Stretch wrappers’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Dairy product manufacturing) | Dairy product manufacturing | 12 years | 8.33% | 16.67%
+Wrapping machines (including shrink and stretch wrappers) (Oil and fat manufacturing) | Oil and fat manufacturing | 15 years | 6.67% | 13.33%
+Packaging assets (including cartoners, casepackers, case palletisers, checkweighers, fillers, label applicators, robotic pick and place packaging machines, shrink wrappers and stretch wrappers etc) | Cereal and pasta product manufacturing | 12 years | 8.33% | 16.67%
+Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Sugar manufacturing) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Tea packaging assets generally (including cartoners, casepackers, case palletisers, checkweighers, fillers, label applicators, shrink wrappers and stretch wrappers etc) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Wrapping machines (including shrink and stretch wrappers) (Sanitary paper product manufacturing) | Sanitary paper product manufacturing | 10 years | 10.00% | 20.00%
+Wrapping machines (including shrink and stretch wrappers) (Polymer film and sheet packaging material manufacturing) | Polymer film and sheet packaging material manufacturing | 10 years | 10.00% | 20.00%
+Glass product handling and packaging assets (including case packers, flat glass lifters and stackers, palletisers, strapping machines, shrink wrappers, stretch wrappers and trolley shuttle cars) | Glass and glass product manufacturing | 12 years | 8.33% | 16.67%
+Wrapping machines (including pallet wrappers, shrink wrappers, stretch wrappers and strapping machines) | Table B, Packaging machines | 10 years | 10.00% | 20.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/stretch-wrappers/#source
+- Stretch wrappers (pallet wrappers): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/stretch-wrappers/
+- Stretch wrappers (Handling assets): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/stretch-wrappers/
+- Stretch wrappers (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/stretch-wrappers/
+- Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Dairy product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/wrapping-machines/
+- Wrapping machines (including shrink and stretch wrappers) (Oil and fat manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/wrapping-machines/
+- Packaging assets (including cartoners, casepackers, case palletisers, checkweighers, fillers, label applicators, robotic pick and place packaging machines, shrink wrappers and stretch wrappers etc): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/packaging-assets/
+- Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/wrapping-machines/
+- Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-wrapping-machines/
+- Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-wrapping-machines/
+- Tea packaging assets generally (including cartoners, casepackers, case palletisers, checkweighers, fillers, label applicators, shrink wrappers and stretch wrappers etc): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/tea-packaging-assets-generally/
+- Wrapping machines (including shrink and stretch wrappers) (Sanitary paper product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sanitary-paper-product-manufacturing/wrapping-machines/
+- Wrapping machines (including shrink and stretch wrappers) (Polymer film and sheet packaging material manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/polymer-film-and-sheet-packaging/wrapping-machines/
+- Glass product handling and packaging assets (including case packers, flat glass lifters and stackers, palletisers, strapping machines, shrink wrappers, stretch wrappers and trolley shuttle cars): https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/glass-product-handling-and-packaging-assets/
+- Wrapping machines (including pallet wrappers, shrink wrappers, stretch wrappers and strapping machines): https://duguid.com.au/tools/depreciation-rates/asset/packaging-machines/wrapping-machines/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

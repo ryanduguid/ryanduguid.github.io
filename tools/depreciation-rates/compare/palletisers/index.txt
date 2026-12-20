@@ -1,0 +1,111 @@
+# Palletisers: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/palletisers/
+
+> Palletisers: effective life of 10 to 20 years in 10 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Palletisers: effective life by industry
+
+Rows named ‘Palletisers’ have an effective life of 10 to 20 years in the Commissioner’s 2025 effective life determination, which lists 10 of them across 9 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Palletisers
+
+The lives differ from row to row.
+
+Rows named Palletisers. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Palletisers (Egg grading and packing assets) | Poultry farming for breeding, eggs and meat | 10 years | 10.00% | 20.00%
+Palletisers (Fruit juice and fruit juice drink manufacturing assets / Handling assets / Fruit and vegetable processing) | Fruit and vegetable processing | 20 years | 5.00% | 10.00%
+Palletisers (Jam, pickles and sauces manufacturing assets / Packaging assets / Fruit and vegetable processing) | Fruit and vegetable processing | 10 years | 10.00% | 20.00%
+Palletisers (Packaging and quality control assets) | Other food product manufacturing n.e.c. | 12 years | 8.33% | 16.67%
+Palletisers (Soft drink, cordial and syrup manufacturing) | Soft drink, cordial and syrup manufacturing | 20 years | 5.00% | 10.00%
+Palletisers (Bottle and can handling assets) | Beer manufacturing (except non-alcoholic beer) | 20 years | 5.00% | 10.00%
+Palletisers (Handling and packing assets) | Wine and other alcoholic beverage manufacturing | 15 years | 6.67% | 13.33%
+Palletisers (Human pharmaceutical and medicinal product manufacturing) | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Palletisers (Polymer film and sheet packaging material manufacturing) | Polymer film and sheet packaging material manufacturing | 12 years | 8.33% | 16.67%
+Palletisers (Cement manufacturing) | Cement manufacturing | 15 years | 6.67% | 13.33%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Palletisers’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Palletisers and de-palletisers (Meat processing) | Meat processing | 10 years | 10.00% | 20.00%
+Palletisers and depalletisers (Dairy product manufacturing) | Dairy product manufacturing | 15 years | 6.67% | 13.33%
+Jar de-palletisers | Fruit and vegetable processing | 15 years | 6.67% | 13.33%
+Palletisers and depalletisers (Oil and fat manufacturing) | Oil and fat manufacturing | 20 years | 5.00% | 10.00%
+Palletisers and depalletisers (Flour milling assets / Packaging assets / Grain mill product manufacturing) | Grain mill product manufacturing | 15 years | 6.67% | 13.33%
+Palletisers and depalletisers (Rice milling assets / Packaging assets / Grain mill product manufacturing) | Grain mill product manufacturing | 15 years | 6.67% | 13.33%
+Packaging assets (including cartoners, casepackers, case palletisers, checkweighers, fillers, label applicators, robotic pick and place packaging machines, shrink wrappers and stretch wrappers etc) | Cereal and pasta product manufacturing | 12 years | 8.33% | 16.67%
+Palletisers and de-palletisers (Sugar manufacturing) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Cartoning and boxing machines (including erectors, robots, case packers, palletisers, strappers etc) | Confectionery manufacturing | 12 years | 8.33% | 16.67%
+Palletisers and depalletisers (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Palletisers and depalletisers (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Packaging assets (including packers, palletisers, shrink wrappers and strapping machines) | Other food product manufacturing n.e.c. | 10 years | 10.00% | 20.00%
+Tea packaging assets generally (including cartoners, casepackers, case palletisers, checkweighers, fillers, label applicators, shrink wrappers and stretch wrappers etc) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Bagging and wrapping machines (including palletisers) | Printing support services | 10 years | 10.00% | 20.00%
+Robotic palletisers | Paint and coatings manufacturing | 10 years | 10.00% | 20.00%
+Glass product handling and packaging assets (including case packers, flat glass lifters and stackers, palletisers, strapping machines, shrink wrappers, stretch wrappers and trolley shuttle cars) | Glass and glass product manufacturing | 12 years | 8.33% | 16.67%
+Palletisers and depalletisers (Packaging machines) | Table B, Packaging machines | 12 years | 8.33% | 16.67%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/palletisers/#source
+- Palletisers (Egg grading and packing assets): https://duguid.com.au/tools/depreciation-rates/industry/poultry-farming-for-breeding-eggs-and/palletisers/
+- Palletisers (Fruit juice and fruit juice drink manufacturing assets / Handling assets / Fruit and vegetable processing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/fruit-juice-and-fruit-juice-palletisers/
+- Palletisers (Jam, pickles and sauces manufacturing assets / Packaging assets / Fruit and vegetable processing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/jam-pickles-and-sauces-palletisers/
+- Palletisers (Packaging and quality control assets): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/palletisers/
+- Palletisers (Soft drink, cordial and syrup manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/palletisers/
+- Palletisers (Bottle and can handling assets): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/palletisers/
+- Palletisers (Handling and packing assets): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/palletisers/
+- Palletisers (Human pharmaceutical and medicinal product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/palletisers/
+- Palletisers (Polymer film and sheet packaging material manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/polymer-film-and-sheet-packaging/palletisers/
+- Palletisers (Cement manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/palletisers/
+- Palletisers and de-palletisers (Meat processing): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/palletisers-and-de-palletisers/
+- Palletisers and depalletisers (Dairy product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/palletisers-and-depalletisers/
+- Jar de-palletisers: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/jar-de-palletisers/
+- Palletisers and depalletisers (Oil and fat manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/palletisers-and-depalletisers/
+- Palletisers and depalletisers (Flour milling assets / Packaging assets / Grain mill product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/flour-milling-assets-palletisers-and-depalletisers/
+- Palletisers and depalletisers (Rice milling assets / Packaging assets / Grain mill product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/rice-milling-assets-palletisers-and-depalletisers/
+- Packaging assets (including cartoners, casepackers, case palletisers, checkweighers, fillers, label applicators, robotic pick and place packaging machines, shrink wrappers and stretch wrappers etc): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/packaging-assets/
+- Palletisers and de-palletisers (Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/palletisers-and-de-palletisers/
+- Cartoning and boxing machines (including erectors, robots, case packers, palletisers, strappers etc): https://duguid.com.au/tools/depreciation-rates/industry/confectionery-manufacturing/cartoning-and-boxing-machines/
+- Palletisers and depalletisers (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-palletisers-and-depalletisers/
+- Palletisers and depalletisers (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-palletisers-and-depalletisers/
+- Packaging assets (including packers, palletisers, shrink wrappers and strapping machines): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/packaging-assets/
+- Tea packaging assets generally (including cartoners, casepackers, case palletisers, checkweighers, fillers, label applicators, shrink wrappers and stretch wrappers etc): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/tea-packaging-assets-generally/
+- Bagging and wrapping machines (including palletisers): https://duguid.com.au/tools/depreciation-rates/industry/printing-support-services/bagging-and-wrapping-machines/
+- Robotic palletisers: https://duguid.com.au/tools/depreciation-rates/industry/paint-and-coatings-manufacturing/robotic-palletisers/
+- Glass product handling and packaging assets (including case packers, flat glass lifters and stackers, palletisers, strapping machines, shrink wrappers, stretch wrappers and trolley shuttle cars): https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/glass-product-handling-and-packaging-assets/
+- Palletisers and depalletisers (Packaging machines): https://duguid.com.au/tools/depreciation-rates/asset/packaging-machines/palletisers-and-depalletisers/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

@@ -1,0 +1,129 @@
+# Coolers: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/coolers/
+
+> Coolers: effective life of 15 to 25 years in 4 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Coolers: effective life by industry
+
+Rows named ‘Coolers’ have an effective life of 15 to 25 years in the Commissioner’s 2025 effective life determination, which lists 4 of them across 3 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Coolers
+
+The lives differ: 3 of the 4 rows have an effective life of 15 years.
+
+Rows named Coolers. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Coolers (Molasses storage assets) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Coolers (including counterflow, horizontal and vertical) (Dry process assets) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Coolers (including counterflow, horizontal and vertical) (Drying, coating, cooling and addition assets) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Coolers (incorporating pan conveyors and drives) | Iron smelting and steel manufacturing | 25 years | 4.00% | 8.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Coolers’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Evaporative coolers (Environmental control assets) | Nursery and floriculture production | 10 years | 10.00% | 20.00%
+Vacuum coolers | Mushroom growing | 10 years | 10.00% | 20.00%
+Plate coolers | Dairy cattle farming | 15 years | 6.67% | 13.33%
+Milk chillers/plate coolers/energy recovery systems | Dairy cattle farming | 10 years | 10.00% | 20.00%
+Fractionation train assets (including air coolers, columns, compressors, heat exchangers, piping and pumps) | Oil and gas extraction | 30 years | 3.33% | 6.67%
+Blowers, fans and evaporative coolers | Grain mill product manufacturing | 15 years | 6.67% | 13.33%
+Refrigeration assets (including chillers, compressors, condensers, evaporative coolers and pumps) | Grain mill product manufacturing | 15 years | 6.67% | 13.33%
+Cooling assets (including chillers and coolers) | Cereal and pasta product manufacturing | 10 years | 10.00% | 20.00%
+Cooling tunnels, tray and vacuum coolers | Bakery product manufacturing | 20 years | 5.00% | 10.00%
+Spiral coolers, spiral freezers | Bakery product manufacturing | 10 years | 10.00% | 20.00%
+Evaporative coolers (Batching, grinding and mixing assets) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Board coolers | Reconstituted wood product manufacturing | 25 years | 4.00% | 8.00%
+Evaporative coolers (nitrogen cooled) and spray coolers | Industrial gas manufacturing | 20 years | 5.00% | 10.00%
+Bulk flow coolers | Basic inorganic chemical manufacturing | 20 years | 5.00% | 10.00%
+Fluid bed coolers | Basic inorganic chemical manufacturing | 20 years | 5.00% | 10.00%
+Rotary drum machines (including coaters, coolers, driers and granulators) | Basic inorganic chemical manufacturing | 20 years | 5.00% | 10.00%
+Air coolers and heaters | Basic inorganic chemical manufacturing | 25 years | 4.00% | 8.00%
+Gas coolers and heaters | Basic inorganic chemical manufacturing | 20 years | 5.00% | 10.00%
+Stills (coolers) | Other basic chemical product manufacturing n.e.c. | 40 years | 2.50% | 5.00%
+Mould heaters, die heaters and coolers | Rigid and semi-rigid polymer product manufacturing | 10 years | 10.00% | 20.00%
+Air to air coolers | Cement manufacturing | 20 years | 5.00% | 10.00%
+Cement coolers | Cement manufacturing | 20 years | 5.00% | 10.00%
+Grate coolers (incorporating grate conveyor and quenching fans) | Cement manufacturing | 25 years | 4.00% | 8.00%
+Stucco coolers | Plaster product manufacturing | 20 years | 5.00% | 10.00%
+Kiln contact coolers (including agitator, agitator hydraulic system and rotary valves) | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Distillation columns, dephlegorators, pumps, tanks, coolers, condensers and pre heaters | Iron smelting and steel manufacturing | 30 years | 3.33% | 6.67%
+Final coolers | Iron smelting and steel manufacturing | 35 years | 2.86% | 5.71%
+Electric and steam pumps, tar tanks, strainers, salt water coolers (including supporting structures and distribution pipes to cooler off takes including valves) | Iron smelting and steel manufacturing | 40 years | 2.50% | 5.00%
+Annular coolers (incorporating pans, pan conveyors and drives) | Iron smelting and steel manufacturing | 25 years | 4.00% | 8.00%
+Horizontal air coolers (incorporating ducting fans and nozzles) | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Vertical air coolers (incorporating ducting, fans and motors) | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Evaporative coolers, portable | Rental and hiring services (except real estate) | 5 years | 20.00% | 40.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/coolers/#source
+- Coolers (Molasses storage assets): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/coolers/
+- Coolers (including counterflow, horizontal and vertical) (Dry process assets): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-coolers/
+- Coolers (including counterflow, horizontal and vertical) (Drying, coating, cooling and addition assets): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-coolers/
+- Coolers (incorporating pan conveyors and drives): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/coolers/
+- Evaporative coolers (Environmental control assets): https://duguid.com.au/tools/depreciation-rates/industry/nursery-and-floriculture-production/evaporative-coolers/
+- Vacuum coolers: https://duguid.com.au/tools/depreciation-rates/industry/mushroom-growing/vacuum-coolers/
+- Plate coolers: https://duguid.com.au/tools/depreciation-rates/industry/dairy-cattle-farming/plate-coolers/
+- Milk chillers/plate coolers/energy recovery systems: https://duguid.com.au/tools/depreciation-rates/industry/dairy-cattle-farming/milk-chillers-plate-coolers-energy-recovery-systems/
+- Fractionation train assets (including air coolers, columns, compressors, heat exchangers, piping and pumps): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/fractionation-train-assets/
+- Blowers, fans and evaporative coolers: https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/blowers-fans-and-evaporative-coolers/
+- Refrigeration assets (including chillers, compressors, condensers, evaporative coolers and pumps): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/refrigeration-assets/
+- Cooling assets (including chillers and coolers): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/cooling-assets/
+- Cooling tunnels, tray and vacuum coolers: https://duguid.com.au/tools/depreciation-rates/industry/bakery-product-manufacturing/cooling-tunnels-tray-and-vacuum-coolers/
+- Spiral coolers, spiral freezers: https://duguid.com.au/tools/depreciation-rates/industry/bakery-product-manufacturing/spiral-coolers-spiral-freezers/
+- Evaporative coolers (Batching, grinding and mixing assets): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/evaporative-coolers/
+- Board coolers: https://duguid.com.au/tools/depreciation-rates/industry/reconstituted-wood-product-manufacturing/board-coolers/
+- Evaporative coolers (nitrogen cooled) and spray coolers: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/evaporative-coolers-and-spray-coolers/
+- Bulk flow coolers: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/bulk-flow-coolers/
+- Fluid bed coolers: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/fluid-bed-coolers/
+- Rotary drum machines (including coaters, coolers, driers and granulators): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/rotary-drum-machines/
+- Air coolers and heaters: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/air-coolers-and-heaters/
+- Gas coolers and heaters: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/gas-coolers-and-heaters/
+- Stills (coolers): https://duguid.com.au/tools/depreciation-rates/industry/other-basic-chemical-product/stills/
+- Mould heaters, die heaters and coolers: https://duguid.com.au/tools/depreciation-rates/industry/rigid-and-semi-rigid-polymer-product/mould-heaters-die-heaters-and-coolers/
+- Air to air coolers: https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/air-to-air-coolers/
+- Cement coolers: https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/cement-coolers/
+- Grate coolers (incorporating grate conveyor and quenching fans): https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/grate-coolers/
+- Stucco coolers: https://duguid.com.au/tools/depreciation-rates/industry/plaster-product-manufacturing/stucco-coolers/
+- Kiln contact coolers (including agitator, agitator hydraulic system and rotary valves): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/kiln-contact-coolers/
+- Distillation columns, dephlegorators, pumps, tanks, coolers, condensers and pre heaters: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/distillation-columns-dephlegorators-pumps-tanks-coolers/
+- Final coolers: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/final-coolers/
+- Electric and steam pumps, tar tanks, strainers, salt water coolers (including supporting structures and distribution pipes to cooler off takes including valves): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/electric-and-steam-pumps-tar-tanks-strainers-salt-water/
+- Annular coolers (incorporating pans, pan conveyors and drives): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/annular-coolers/
+- Horizontal air coolers (incorporating ducting fans and nozzles): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/horizontal-air-coolers/
+- Vertical air coolers (incorporating ducting, fans and motors): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/vertical-air-coolers/
+- Evaporative coolers, portable: https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/evaporative-coolers-portable/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

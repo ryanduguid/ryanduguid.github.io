@@ -1,0 +1,67 @@
+# Skid steer loaders: effective life by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/skid-steer-loaders/
+
+> Skid steer loaders: effective life of 7 to 12 years in 3 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Skid steer loaders: effective life by industry
+
+Rows named ‘Skid steer loaders’ have an effective life of 7 to 12 years in the Commissioner’s 2025 effective life determination, which lists 3 of them across 2 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Skid steer loaders
+
+The lives differ: 2 of the 3 rows have an effective life of 7 years.
+
+Rows named Skid steer loaders. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Skid steer loader | MINING | 7 years | 14.29% | 28.57%
+Skid steer loaders (Underground mobile mining machines) | MINING | 12 years | 8.33% | 16.67%
+Skid steer loaders (CONSTRUCTION) | CONSTRUCTION | 7 years | 14.29% | 28.57%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Skid steer loaders’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Mini excavators and skid steer loaders | Funeral, crematorium and cemetery services | 10 years | 10.00% | 20.00%
+Mini-skid steer loaders (with a carrying capacity less than or equal to 1100 kg) | Table B, Mini-skid steer loaders (with a carrying capacity less than or equal to 1100 kg) | 5 years | 20.00% | 40.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/skid-steer-loaders/#source
+- Skid steer loader: https://duguid.com.au/tools/depreciation-rates/industry/mining/skid-steer-loader/
+- Skid steer loaders (Underground mobile mining machines): https://duguid.com.au/tools/depreciation-rates/industry/mining/skid-steer-loaders/
+- Skid steer loaders (CONSTRUCTION): https://duguid.com.au/tools/depreciation-rates/industry/construction/skid-steer-loaders/
+- Mini excavators and skid steer loaders: https://duguid.com.au/tools/depreciation-rates/industry/funeral-crematorium-and-cemetery/mini-excavators-and-skid-steer-loaders/
+- Mini-skid steer loaders (with a carrying capacity less than or equal to 1100 kg): https://duguid.com.au/tools/depreciation-rates/asset/mini-skid-steer-loaders/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

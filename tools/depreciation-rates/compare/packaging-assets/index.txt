@@ -1,0 +1,459 @@
+# Packaging assets: effective life by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/packaging-assets/
+
+> Packaging assets: effective life of 3 to 25 years in 200 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Packaging assets: effective life by industry
+
+Rows named ‘Packaging assets’ have an effective life of 3 to 25 years in the Commissioner’s 2025 effective life determination, which lists 200 of them across 26 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Packaging assets
+
+The lives differ: 85 of the 200 rows have an effective life of 10 years.
+
+Rows named Packaging assets. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Bunching and bundling machines | Nursery and floriculture production | 15 years | 6.67% | 13.33%
+Deleafers (Packaging assets) | Nursery and floriculture production | 15 years | 6.67% | 13.33%
+Grading machines | Nursery and floriculture production | 15 years | 6.67% | 13.33%
+Packaging assets (including vacuum and modified atmospheric packing) | Aquaculture | 10 years | 10.00% | 20.00%
+Bagging machines (Other agriculture and fishing support services) | Other agriculture and fishing support services | 10 years | 10.00% | 20.00%
+Labellers (Other agriculture and fishing support services) | Other agriculture and fishing support services | 5 years | 20.00% | 40.00%
+Platform scales (Packaging assets) | Other agriculture and fishing support services | 10 years | 10.00% | 20.00%
+Automatic carton erecting and lidding machines | Meat processing | 10 years | 10.00% | 20.00%
+Bagging machines (Meat processing) | Meat processing | 5 years | 20.00% | 40.00%
+Bar code label printers | Meat processing | 3 years | 33.33% | 66.67%
+Bar code readers | Meat processing | 4 years | 25.00% | 50.00%
+Carton weigh label stations | Meat processing | 7 years | 14.29% | 28.57%
+Flow wrappers (Packaging assets) | Meat processing | 10 years | 10.00% | 20.00%
+Labelling machines (Meat processing) | Meat processing | 5 years | 20.00% | 40.00%
+Meat compactors | Meat processing | 10 years | 10.00% | 20.00%
+Metal detectors (Packaging assets) | Meat processing | 10 years | 10.00% | 20.00%
+Netting machines | Meat processing | 5 years | 20.00% | 40.00%
+Palletisers and de-palletisers (Meat processing) | Meat processing | 10 years | 10.00% | 20.00%
+Shrink wrappers (Meat processing) | Meat processing | 10 years | 10.00% | 20.00%
+Strapping machines | Meat processing | 5 years | 20.00% | 40.00%
+Transfer belt conveyors (incorporating belts, drive motors and supporting structures) | Meat processing | 10 years | 10.00% | 20.00%
+Rotary systems | Meat processing | 12 years | 8.33% | 16.67%
+Tunnel systems | Meat processing | 12 years | 8.33% | 16.67%
+Weighing scales (Packaging assets) | Meat processing | 4 years | 25.00% | 50.00%
+Bottle and lid unscramblers | Dairy product manufacturing | 15 years | 6.67% | 13.33%
+Butter patting machines | Dairy product manufacturing | 20 years | 5.00% | 10.00%
+Cartoning assets (including carton and case erecting, packing and closing machines, and carton and box sealers/tapers) | Dairy product manufacturing | 15 years | 6.67% | 13.33%
+Checkweighers (Packaging assets) | Dairy product manufacturing | 10 years | 10.00% | 20.00%
+Cheese wrapping machines (including overwrappers and thermoforming machines) | Dairy product manufacturing | 12 years | 8.33% | 16.67%
+Debaggers (debagging tables) | Dairy product manufacturing | 20 years | 5.00% | 10.00%
+Filling and sealing/capping machines (including various types used in the industry such as bag, bin, bottle, bulk, can, carton, pouch and tub filling and sealing/capping machines; form fill and seal machines; preformed cup filling and sealing machines; seamers and clinchers) | Dairy product manufacturing | 15 years | 6.67% | 13.33%
+Flow wrappers (including continuous heat seal wrappers) | Dairy product manufacturing | 15 years | 6.67% | 13.33%
+Inkjet and laser label printers | Dairy product manufacturing | 7 years | 14.29% | 28.57%
+Palletisers and depalletisers (Dairy product manufacturing) | Dairy product manufacturing | 15 years | 6.67% | 13.33%
+Palletising robots (Packaging assets) | Dairy product manufacturing | 10 years | 10.00% | 20.00%
+Product identification labellers (including coding machines and label applicators) | Dairy product manufacturing | 10 years | 10.00% | 20.00%
+Shrink tunnels | Dairy product manufacturing | 10 years | 10.00% | 20.00%
+Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Dairy product manufacturing) | Dairy product manufacturing | 12 years | 8.33% | 16.67%
+Box sealers (including taping machines) | Fruit and vegetable processing | 10 years | 10.00% | 20.00%
+Carton erecting, packing and closing machines (including cartoners) (Dried fruit (other than sun-dried) manufacturing assets / Packaging assets / Fruit and vegetable processing) | Fruit and vegetable processing | 15 years | 6.67% | 13.33%
+Carton erecting, packing and closing machines (including cartoners) (Jam, pickles and sauces manufacturing assets / Packaging assets / Fruit and vegetable processing) | Fruit and vegetable processing | 12 years | 8.33% | 16.67%
+Palletisers (Jam, pickles and sauces manufacturing assets / Packaging assets / Fruit and vegetable processing) | Fruit and vegetable processing | 10 years | 10.00% | 20.00%
+Carton erecting, packing and closing machines (including cartoners) (Preserved fruit and vegetable manufacturing assets / Packaging assets / Fruit and vegetable processing) | Fruit and vegetable processing | 15 years | 6.67% | 13.33%
+Labellers (Preserved fruit and vegetable manufacturing assets / Packaging assets / Fruit and vegetable processing) | Fruit and vegetable processing | 10 years | 10.00% | 20.00%
+Capping machines (Packaging assets) | Oil and fat manufacturing | 15 years | 6.67% | 13.33%
+Cartoning assets (including carton and case erecting, packing and closing machines) | Oil and fat manufacturing | 15 years | 6.67% | 13.33%
+Coding machines (Packaging assets) | Oil and fat manufacturing | 10 years | 10.00% | 20.00%
+Filling machines (Packaging assets) | Oil and fat manufacturing | 20 years | 5.00% | 10.00%
+Labellers (Oil and fat manufacturing) | Oil and fat manufacturing | 10 years | 10.00% | 20.00%
+Palletisers and depalletisers (Oil and fat manufacturing) | Oil and fat manufacturing | 20 years | 5.00% | 10.00%
+Robots (pick and place packaging machines) | Oil and fat manufacturing | 10 years | 10.00% | 20.00%
+Wrapping machines (including shrink and stretch wrappers) (Oil and fat manufacturing) | Oil and fat manufacturing | 15 years | 6.67% | 13.33%
+Carton erecting, packing and closing machines (including cartoners) (Grain mill product manufacturing) | Grain mill product manufacturing | 15 years | 6.67% | 13.33%
+Hoists (Packaging assets) | Grain mill product manufacturing | 15 years | 6.67% | 13.33%
+Label applicators (Packaging assets) | Grain mill product manufacturing | 10 years | 10.00% | 20.00%
+Palletisers and depalletisers (Flour milling assets / Packaging assets / Grain mill product manufacturing) | Grain mill product manufacturing | 15 years | 6.67% | 13.33%
+Vertical form fill and seal/volumetric fillers (including valve bag fillers) | Grain mill product manufacturing | 15 years | 6.67% | 13.33%
+Weighers (Flour milling assets / Packaging assets / Grain mill product manufacturing) | Grain mill product manufacturing | 25 years | 4.00% | 8.00%
+Palletisers and depalletisers (Rice milling assets / Packaging assets / Grain mill product manufacturing) | Grain mill product manufacturing | 15 years | 6.67% | 13.33%
+Weighers (Rice milling assets / Packaging assets / Grain mill product manufacturing) | Grain mill product manufacturing | 20 years | 5.00% | 10.00%
+Packaging assets (including cartoners, casepackers, case palletisers, checkweighers, fillers, label applicators, robotic pick and place packaging machines, shrink wrappers and stretch wrappers etc) | Cereal and pasta product manufacturing | 12 years | 8.33% | 16.67%
+Packaging assets (including accumulators, bag closers, bread baggers, box and carton making machines, finished product check weighers, flow wrappers, metal detectors, robotic pick and place assets and shrink wrappers) | Bakery product manufacturing | 10 years | 10.00% | 20.00%
+Bagging machines (including flow wrappers, form fill and seal machines, and roll wrapping machines) (Packaging assets) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Bottle capping, filling and unscrambling machines | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Syrup and treacle filter presses | Sugar manufacturing | 15 years | 6.67% | 13.33%
+UV disinfectors (Bottling assets) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Carton erecting, packing and closing machines (including cartoners) (Sugar manufacturing) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Case erecting, packing and closing machines (including casepackers) (Packaging assets) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Inspection equipment (including check weighers, metal detectors, counting machines) | Sugar manufacturing | 10 years | 10.00% | 20.00%
+Multihead and singlehead weighers (Sugar manufacturing) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Palletisers and de-palletisers (Sugar manufacturing) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Product identification labellers (including decorating, applicator and coding machines) | Sugar manufacturing | 10 years | 10.00% | 20.00%
+Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Sugar manufacturing) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Bagging machines (including flow wrappers, form fill seal machines, shaped foil wrappers, stick/bunch/sleeve wrappers etc) | Confectionery manufacturing | 15 years | 6.67% | 13.33%
+Cartoning and boxing machines (including erectors, robots, case packers, palletisers, strappers etc) | Confectionery manufacturing | 12 years | 8.33% | 16.67%
+Inspection equipment (including check weighers, metal detectors, scales, vision scanners etc) | Confectionery manufacturing | 8 years | 12.50% | 25.00%
+Multihead and singlehead weighers (Confectionery manufacturing) | Confectionery manufacturing | 10 years | 10.00% | 20.00%
+Bagging machines (including flow wrappers, form fill and seal machines and roll wrapping machines) (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Can and tray labelling assets | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Case erecting, packing and closing machines (including cartoners) (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Inspection equipment (including checkweighers, metal detectors, counting machines etc) (Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Multihead and singlehead weighers (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Palletisers and depalletisers (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Robotic lid, tray and sealing assets | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Robotic pick and place assets | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Bagging machines (including flow wrappers, form fill and seal machines and roll wrapping machines) (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Case erecting, packing and closing machines (including cartoners) (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Inspection equipment (including checkweighers, metal detectors, counting machines) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Multihead and singlehead weighers (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Palletisers and depalletisers (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Robotic pick and place, lid, tray and sealing assets | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Form fill and seal packaging machines (including flat bottom, flat top and bottom, pillow shape, stand up and vacuum brick pack packaging machines) | Other food product manufacturing n.e.c. | 12 years | 8.33% | 16.67%
+Inspection equipment (including checkweighers, metal detectors, counting machines etc) (Other food product manufacturing n.e.c.) | Other food product manufacturing n.e.c. | 12 years | 8.33% | 16.67%
+Multihead weighers | Other food product manufacturing n.e.c. | 12 years | 8.33% | 16.67%
+Packaging assets (including packers, palletisers, shrink wrappers and strapping machines) | Other food product manufacturing n.e.c. | 10 years | 10.00% | 20.00%
+Bagging machines (including flow wrappers and roll wrapping machines) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Form fill and seal packaging machines | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Generally (including flat bottom, flat top and bottom, pillow shape and stand up packaging machines) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Vacuum brick pack packaging machines | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Tea packaging assets generally (including cartoners, casepackers, case palletisers, checkweighers, fillers, label applicators, shrink wrappers and stretch wrappers etc) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Capping machines (Soft drink, cordial and syrup manufacturing) | Soft drink, cordial and syrup manufacturing | 15 years | 6.67% | 13.33%
+Container dryers (incorporating air knives and blowers) (Soft drink, cordial and syrup manufacturing) | Soft drink, cordial and syrup manufacturing | 10 years | 10.00% | 20.00%
+Cooling and warming tunnels | Soft drink, cordial and syrup manufacturing | 10 years | 10.00% | 20.00%
+Filling machines (including bag in box fillers, cup fillers and aseptic fillers) | Soft drink, cordial and syrup manufacturing | 20 years | 5.00% | 10.00%
+Induction sealers (Filling and sealing assets) | Soft drink, cordial and syrup manufacturing | 10 years | 10.00% | 20.00%
+Inspection machines (Filling and sealing assets) | Soft drink, cordial and syrup manufacturing | 10 years | 10.00% | 20.00%
+Bottle and can rinsing machines (Handling assets) | Soft drink, cordial and syrup manufacturing | 20 years | 5.00% | 10.00%
+Depalletisers (Soft drink, cordial and syrup manufacturing) | Soft drink, cordial and syrup manufacturing | 20 years | 5.00% | 10.00%
+Pallet binders | Soft drink, cordial and syrup manufacturing | 10 years | 10.00% | 20.00%
+Palletisers (Soft drink, cordial and syrup manufacturing) | Soft drink, cordial and syrup manufacturing | 20 years | 5.00% | 10.00%
+Strap cutting machines | Soft drink, cordial and syrup manufacturing | 10 years | 10.00% | 20.00%
+Stretch wrappers (Handling assets) | Soft drink, cordial and syrup manufacturing | 15 years | 6.67% | 13.33%
+Carton packers (Packing assets) | Soft drink, cordial and syrup manufacturing | 15 years | 6.67% | 13.33%
+Coding machines (including container coders and outer date coders) (Soft drink, cordial and syrup manufacturing) | Soft drink, cordial and syrup manufacturing | 7 years | 14.29% | 28.57%
+Label applicators (Soft drink, cordial and syrup manufacturing) | Soft drink, cordial and syrup manufacturing | 7 years | 14.29% | 28.57%
+Labellers (Soft drink, cordial and syrup manufacturing) | Soft drink, cordial and syrup manufacturing | 15 years | 6.67% | 13.33%
+Multipack machines (Soft drink, cordial and syrup manufacturing) | Soft drink, cordial and syrup manufacturing | 10 years | 10.00% | 20.00%
+Shrink wrappers (Packing assets) | Soft drink, cordial and syrup manufacturing | 15 years | 6.67% | 13.33%
+Tunnel pasteurisers (Packing assets) | Soft drink, cordial and syrup manufacturing | 10 years | 10.00% | 20.00%
+Filling machines (Bottle and can filling and sealing assets) | Beer manufacturing (except non-alcoholic beer) | 20 years | 5.00% | 10.00%
+Inspection machines (Bottle and can filling and sealing assets) | Beer manufacturing (except non-alcoholic beer) | 10 years | 10.00% | 20.00%
+Bottle and can rinsing machines (Bottle and can handling assets) | Beer manufacturing (except non-alcoholic beer) | 20 years | 5.00% | 10.00%
+Depalletisers (Bottle and can handling assets) | Beer manufacturing (except non-alcoholic beer) | 20 years | 5.00% | 10.00%
+Palletisers (Bottle and can handling assets) | Beer manufacturing (except non-alcoholic beer) | 20 years | 5.00% | 10.00%
+Carton packers (Bottle and can packing assets) | Beer manufacturing (except non-alcoholic beer) | 15 years | 6.67% | 13.33%
+Date coders (Bottle and can packing assets) | Beer manufacturing (except non-alcoholic beer) | 7 years | 14.29% | 28.57%
+Labellers (Bottle and can packing assets) | Beer manufacturing (except non-alcoholic beer) | 15 years | 6.67% | 13.33%
+Multipack machines (Bottle and can packing assets) | Beer manufacturing (except non-alcoholic beer) | 10 years | 10.00% | 20.00%
+Outer date coders (Bottle and can packing assets) | Beer manufacturing (except non-alcoholic beer) | 7 years | 14.29% | 28.57%
+Shrink wrappers (Bottle and can packing assets) | Beer manufacturing (except non-alcoholic beer) | 15 years | 6.67% | 13.33%
+Tunnel pasteurisers (Bottle and can packing assets) | Beer manufacturing (except non-alcoholic beer) | 10 years | 10.00% | 20.00%
+Conveyers (Packaging assets) | Beer manufacturing (except non-alcoholic beer) | 15 years | 6.67% | 13.33%
+Capping machines (Keg line assets) | Beer manufacturing (except non-alcoholic beer) | 15 years | 6.67% | 13.33%
+Coding machines (Keg line assets) | Beer manufacturing (except non-alcoholic beer) | 7 years | 14.29% | 28.57%
+External washing machines | Beer manufacturing (except non-alcoholic beer) | 20 years | 5.00% | 10.00%
+Internal washer and filler machines | Beer manufacturing (except non-alcoholic beer) | 20 years | 5.00% | 10.00%
+Kegs (stainless steel) | Beer manufacturing (except non-alcoholic beer) | 15 years | 6.67% | 13.33%
+Pasteurisers (Keg line assets) | Beer manufacturing (except non-alcoholic beer) | 20 years | 5.00% | 10.00%
+Cap feed systems | Wine and other alcoholic beverage manufacturing | 15 years | 6.67% | 13.33%
+Cappers (Bottle and cask filling, sealing and coding assets) | Wine and other alcoholic beverage manufacturing | 15 years | 6.67% | 13.33%
+Carton packing machines | Wine and other alcoholic beverage manufacturing | 15 years | 6.67% | 13.33%
+Corkers (Bottle and cask filling, sealing and coding assets) | Wine and other alcoholic beverage manufacturing | 15 years | 6.67% | 13.33%
+Crown sealers (sparkling wine) | Wine and other alcoholic beverage manufacturing | 15 years | 6.67% | 13.33%
+Date coders (Bottle and cask filling, sealing and coding assets) | Wine and other alcoholic beverage manufacturing | 7 years | 14.29% | 28.57%
+Fillers (Bottle and cask filling, sealing and coding assets) | Wine and other alcoholic beverage manufacturing | 15 years | 6.67% | 13.33%
+Foilers (Bottle and cask filling, sealing and coding assets) | Wine and other alcoholic beverage manufacturing | 15 years | 6.67% | 13.33%
+Inspection machines (Bottle and cask filling, sealing and coding assets) | Wine and other alcoholic beverage manufacturing | 10 years | 10.00% | 20.00%
+Labellers (Bottle and cask filling, sealing and coding assets) | Wine and other alcoholic beverage manufacturing | 10 years | 10.00% | 20.00%
+Rinsers (Bottle and cask filling, sealing and coding assets) | Wine and other alcoholic beverage manufacturing | 15 years | 6.67% | 13.33%
+Carton erectors/sealers/tapers | Wine and other alcoholic beverage manufacturing | 15 years | 6.67% | 13.33%
+Conveyors (loose bottle, carton and pallet) | Wine and other alcoholic beverage manufacturing | 15 years | 6.67% | 13.33%
+Depalletisers (Handling and packing assets) | Wine and other alcoholic beverage manufacturing | 15 years | 6.67% | 13.33%
+Outer date coders (Handling and packing assets) | Wine and other alcoholic beverage manufacturing | 5 years | 20.00% | 40.00%
+Palletisers (Handling and packing assets) | Wine and other alcoholic beverage manufacturing | 15 years | 6.67% | 13.33%
+Shrink wrappers (Handling and packing assets) | Wine and other alcoholic beverage manufacturing | 15 years | 6.67% | 13.33%
+Packaging assets (Plywood and veneer manufacturing) | Plywood and veneer manufacturing | 20 years | 5.00% | 10.00%
+Packaging assets (Reconstituted wood product manufacturing) | Reconstituted wood product manufacturing | 20 years | 5.00% | 10.00%
+Cartoning assets (including bundlers, carton and case erectors, packing and closing machines) | Sanitary paper product manufacturing | 10 years | 10.00% | 20.00%
+Coding and labelling machines | Sanitary paper product manufacturing | 10 years | 10.00% | 20.00%
+Robots (including automatic guided vehicles (AGVs) and pick and place packaging machines) | Sanitary paper product manufacturing | 10 years | 10.00% | 20.00%
+Stackers and baggers | Sanitary paper product manufacturing | 10 years | 10.00% | 20.00%
+Wrapping machines (including shrink and stretch wrappers) (Sanitary paper product manufacturing) | Sanitary paper product manufacturing | 10 years | 10.00% | 20.00%
+Accumulators (Packaging assets) | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Batch, barcode, label, and volume readers | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Blister pack packaging machines | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Blow-fill-seal (BFS) machines | Human pharmaceutical and medicinal product manufacturing | 12 years | 8.33% | 16.67%
+Bottle and vial inverters and blowers | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Bottle and vial unscramblers | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Bundlers and bundle packing machines | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Cappers and sealers (including tamper proof sealers) | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Cartoners (Packaging assets) | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Check weighers | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Cream, liquid and powder filling and sealing machines (including bag, bottle, syringe and tube fillers and sealers) | Human pharmaceutical and medicinal product manufacturing | 12 years | 8.33% | 16.67%
+Desiccant and cotton wool depositors/inserters | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Dropper and leaflet inserters | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Flaming stations | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Flow wrappers and shrink wrappers | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Ink jet batch label printers | Human pharmaceutical and medicinal product manufacturing | 7 years | 14.29% | 28.57%
+Labelling machines (Human pharmaceutical and medicinal product manufacturing) | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Palletisers (Human pharmaceutical and medicinal product manufacturing) | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Pinhole inspectors | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Robotic pick and place packaging machines (Packaging assets) | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Sleevers (Packaging assets) | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Tablet/capsule fillers, feeders and counters | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Labelling machines (Polymer film and sheet packaging material manufacturing) | Polymer film and sheet packaging material manufacturing | 7 years | 14.29% | 28.57%
+Palletisers (Polymer film and sheet packaging material manufacturing) | Polymer film and sheet packaging material manufacturing | 12 years | 8.33% | 16.67%
+Wrapping machines (including shrink and stretch wrappers) (Polymer film and sheet packaging material manufacturing) | Polymer film and sheet packaging material manufacturing | 10 years | 10.00% | 20.00%
+Packing/bagging machines | Cement manufacturing | 15 years | 6.67% | 13.33%
+Palletisers (Cement manufacturing) | Cement manufacturing | 15 years | 6.67% | 13.33%
+Wrappers (Packaging assets) | Cement manufacturing | 10 years | 10.00% | 20.00%
+General (including collectors, compilers and cranes) | Concrete product manufacturing | 20 years | 5.00% | 10.00%
+Robots (Packaging assets) | Concrete product manufacturing | 10 years | 10.00% | 20.00%
+Shrink wrappers (Concrete product manufacturing) | Concrete product manufacturing | 10 years | 10.00% | 20.00%
+Strapping assets | Concrete product manufacturing | 10 years | 10.00% | 20.00%
+Wrapping assets | Concrete product manufacturing | 10 years | 10.00% | 20.00%
+Carton sealers and box taping machines | WHOLESALE TRADE | 12 years | 8.33% | 16.67%
+Automatic labelling wrappers, modified atmosphere packaging (MAP) and vacuum chamber packaging machines | Supermarket and grocery stores | 10 years | 10.00% | 20.00%
+Benchtop heat wrappers | Supermarket and grocery stores | 10 years | 10.00% | 20.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Packaging assets’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Glass product handling and packaging assets (including case packers, flat glass lifters and stackers, palletisers, strapping machines, shrink wrappers, stretch wrappers and trolley shuttle cars) | Glass and glass product manufacturing | 12 years | 8.33% | 16.67%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/packaging-assets/#source
+- Bunching and bundling machines: https://duguid.com.au/tools/depreciation-rates/industry/nursery-and-floriculture-production/bunching-and-bundling-machines/
+- Deleafers (Packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/nursery-and-floriculture-production/deleafers/
+- Grading machines: https://duguid.com.au/tools/depreciation-rates/industry/nursery-and-floriculture-production/grading-machines/
+- Packaging assets (including vacuum and modified atmospheric packing): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/packaging-assets/
+- Bagging machines (Other agriculture and fishing support services): https://duguid.com.au/tools/depreciation-rates/industry/other-agriculture-and-fishing-support/bagging-machines/
+- Labellers (Other agriculture and fishing support services): https://duguid.com.au/tools/depreciation-rates/industry/other-agriculture-and-fishing-support/labellers/
+- Platform scales (Packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/other-agriculture-and-fishing-support/platform-scales/
+- Automatic carton erecting and lidding machines: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/automatic-carton-erecting-and-lidding-machines/
+- Bagging machines (Meat processing): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/bagging-machines/
+- Bar code label printers: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/bar-code-label-printers/
+- Bar code readers: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/bar-code-readers/
+- Carton weigh label stations: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/carton-weigh-label-stations/
+- Flow wrappers (Packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/flow-wrappers/
+- Labelling machines (Meat processing): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/labelling-machines/
+- Meat compactors: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/meat-compactors/
+- Metal detectors (Packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/metal-detectors/
+- Netting machines: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/netting-machines/
+- Palletisers and de-palletisers (Meat processing): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/palletisers-and-de-palletisers/
+- Shrink wrappers (Meat processing): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/shrink-wrappers/
+- Strapping machines: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/strapping-machines/
+- Transfer belt conveyors (incorporating belts, drive motors and supporting structures): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/transfer-belt-conveyors/
+- Rotary systems: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/rotary-systems/
+- Tunnel systems: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/tunnel-systems/
+- Weighing scales (Packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/weighing-scales/
+- Bottle and lid unscramblers: https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/bottle-and-lid-unscramblers/
+- Butter patting machines: https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/butter-patting-machines/
+- Cartoning assets (including carton and case erecting, packing and closing machines, and carton and box sealers/tapers): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/cartoning-assets/
+- Checkweighers (Packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/checkweighers/
+- Cheese wrapping machines (including overwrappers and thermoforming machines): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/cheese-wrapping-machines/
+- Debaggers (debagging tables): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/debaggers/
+- Filling and sealing/capping machines (including various types used in the industry such as bag, bin, bottle, bulk, can, carton, pouch and tub filling and sealing/capping machines; form fill and seal machines; preformed cup filling and sealing machines; seamers and clinchers): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/filling-and-sealing-capping-machines/
+- Flow wrappers (including continuous heat seal wrappers): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/flow-wrappers/
+- Inkjet and laser label printers: https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/inkjet-and-laser-label-printers/
+- Palletisers and depalletisers (Dairy product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/palletisers-and-depalletisers/
+- Palletising robots (Packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/palletising-robots/
+- Product identification labellers (including coding machines and label applicators): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/product-identification-labellers/
+- Shrink tunnels: https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/shrink-tunnels/
+- Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Dairy product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/wrapping-machines/
+- Box sealers (including taping machines): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/box-sealers/
+- Carton erecting, packing and closing machines (including cartoners) (Dried fruit (other than sun-dried) manufacturing assets / Packaging assets / Fruit and vegetable processing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/carton-erecting-packing-and-closing-machines-89fd72/
+- Carton erecting, packing and closing machines (including cartoners) (Jam, pickles and sauces manufacturing assets / Packaging assets / Fruit and vegetable processing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/jam-pickles-and-sauces-carton-erecting-packing-and-closing-machines/
+- Palletisers (Jam, pickles and sauces manufacturing assets / Packaging assets / Fruit and vegetable processing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/jam-pickles-and-sauces-palletisers/
+- Carton erecting, packing and closing machines (including cartoners) (Preserved fruit and vegetable manufacturing assets / Packaging assets / Fruit and vegetable processing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/carton-erecting-packing-and-closing-machines-d001c0/
+- Labellers (Preserved fruit and vegetable manufacturing assets / Packaging assets / Fruit and vegetable processing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/preserved-fruit-and-vegetable-labellers/
+- Capping machines (Packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/capping-machines/
+- Cartoning assets (including carton and case erecting, packing and closing machines): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/cartoning-assets/
+- Coding machines (Packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/coding-machines/
+- Filling machines (Packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/filling-machines/
+- Labellers (Oil and fat manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/labellers/
+- Palletisers and depalletisers (Oil and fat manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/palletisers-and-depalletisers/
+- Robots (pick and place packaging machines): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/robots/
+- Wrapping machines (including shrink and stretch wrappers) (Oil and fat manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/wrapping-machines/
+- Carton erecting, packing and closing machines (including cartoners) (Grain mill product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/carton-erecting-packing-and-closing-machines/
+- Hoists (Packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/hoists/
+- Label applicators (Packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/label-applicators/
+- Palletisers and depalletisers (Flour milling assets / Packaging assets / Grain mill product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/flour-milling-assets-palletisers-and-depalletisers/
+- Vertical form fill and seal/volumetric fillers (including valve bag fillers): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/vertical-form-fill-and-seal-volumetric-fillers/
+- Weighers (Flour milling assets / Packaging assets / Grain mill product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/flour-milling-assets-weighers/
+- Palletisers and depalletisers (Rice milling assets / Packaging assets / Grain mill product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/rice-milling-assets-palletisers-and-depalletisers/
+- Weighers (Rice milling assets / Packaging assets / Grain mill product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/rice-milling-assets-weighers/
+- Packaging assets (including cartoners, casepackers, case palletisers, checkweighers, fillers, label applicators, robotic pick and place packaging machines, shrink wrappers and stretch wrappers etc): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/packaging-assets/
+- Packaging assets (including accumulators, bag closers, bread baggers, box and carton making machines, finished product check weighers, flow wrappers, metal detectors, robotic pick and place assets and shrink wrappers): https://duguid.com.au/tools/depreciation-rates/industry/bakery-product-manufacturing/packaging-assets/
+- Bagging machines (including flow wrappers, form fill and seal machines, and roll wrapping machines) (Packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/bagging-machines/
+- Bottle capping, filling and unscrambling machines: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/bottle-capping-filling-and-unscrambling-machines/
+- Syrup and treacle filter presses: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/syrup-and-treacle-filter-presses/
+- UV disinfectors (Bottling assets): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/uv-disinfectors/
+- Carton erecting, packing and closing machines (including cartoners) (Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/carton-erecting-packing-and-closing-machines/
+- Case erecting, packing and closing machines (including casepackers) (Packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/case-erecting-packing-and-closing-machines/
+- Inspection equipment (including check weighers, metal detectors, counting machines): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/inspection-equipment/
+- Multihead and singlehead weighers (Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/multihead-and-singlehead-weighers/
+- Palletisers and de-palletisers (Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/palletisers-and-de-palletisers/
+- Product identification labellers (including decorating, applicator and coding machines): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/product-identification-labellers/
+- Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/wrapping-machines/
+- Bagging machines (including flow wrappers, form fill seal machines, shaped foil wrappers, stick/bunch/sleeve wrappers etc): https://duguid.com.au/tools/depreciation-rates/industry/confectionery-manufacturing/bagging-machines/
+- Cartoning and boxing machines (including erectors, robots, case packers, palletisers, strappers etc): https://duguid.com.au/tools/depreciation-rates/industry/confectionery-manufacturing/cartoning-and-boxing-machines/
+- Inspection equipment (including check weighers, metal detectors, scales, vision scanners etc): https://duguid.com.au/tools/depreciation-rates/industry/confectionery-manufacturing/inspection-equipment/
+- Multihead and singlehead weighers (Confectionery manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/confectionery-manufacturing/multihead-and-singlehead-weighers/
+- Bagging machines (including flow wrappers, form fill and seal machines and roll wrapping machines) (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-bagging-machines/
+- Can and tray labelling assets: https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/can-and-tray-labelling-assets/
+- Case erecting, packing and closing machines (including cartoners) (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-case-erecting-packing-and-closing-machines/
+- Inspection equipment (including checkweighers, metal detectors, counting machines etc) (Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-inspection-equipment/
+- Multihead and singlehead weighers (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-multihead-and-singlehead-weighers/
+- Palletisers and depalletisers (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-palletisers-and-depalletisers/
+- Robotic lid, tray and sealing assets: https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/robotic-lid-tray-and-sealing-assets/
+- Robotic pick and place assets: https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/robotic-pick-and-place-assets/
+- Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-wrapping-machines/
+- Bagging machines (including flow wrappers, form fill and seal machines and roll wrapping machines) (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-bagging-machines/
+- Case erecting, packing and closing machines (including cartoners) (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-case-erecting-packing-and-closing-machines/
+- Inspection equipment (including checkweighers, metal detectors, counting machines): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-inspection-equipment/
+- Multihead and singlehead weighers (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-multihead-and-singlehead-weighers/
+- Palletisers and depalletisers (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-palletisers-and-depalletisers/
+- Robotic pick and place, lid, tray and sealing assets: https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/robotic-pick-and-place-lid-tray-and-sealing-assets/
+- Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-wrapping-machines/
+- Form fill and seal packaging machines (including flat bottom, flat top and bottom, pillow shape, stand up and vacuum brick pack packaging machines): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/coffee-processing-assets-form-fill-and-seal-packaging-machines/
+- Inspection equipment (including checkweighers, metal detectors, counting machines etc) (Other food product manufacturing n.e.c.): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/inspection-equipment/
+- Multihead weighers: https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/multihead-weighers/
+- Packaging assets (including packers, palletisers, shrink wrappers and strapping machines): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/packaging-assets/
+- Bagging machines (including flow wrappers and roll wrapping machines): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/bagging-machines/
+- Form fill and seal packaging machines: https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/tea-processing-assets-form-fill-and-seal-packaging-machines/
+- Generally (including flat bottom, flat top and bottom, pillow shape and stand up packaging machines): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/packaging-machines-generally/
+- Vacuum brick pack packaging machines: https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/vacuum-brick-pack-packaging-machines/
+- Tea packaging assets generally (including cartoners, casepackers, case palletisers, checkweighers, fillers, label applicators, shrink wrappers and stretch wrappers etc): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/tea-packaging-assets-generally/
+- Capping machines (Soft drink, cordial and syrup manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/capping-machines/
+- Container dryers (incorporating air knives and blowers) (Soft drink, cordial and syrup manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/container-dryers/
+- Cooling and warming tunnels: https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/cooling-and-warming-tunnels/
+- Filling machines (including bag in box fillers, cup fillers and aseptic fillers): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/filling-machines/
+- Induction sealers (Filling and sealing assets): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/induction-sealers/
+- Inspection machines (Filling and sealing assets): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/inspection-machines/
+- Bottle and can rinsing machines (Handling assets): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/bottle-and-can-rinsing-machines/
+- Depalletisers (Soft drink, cordial and syrup manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/depalletisers/
+- Pallet binders: https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/pallet-binders/
+- Palletisers (Soft drink, cordial and syrup manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/palletisers/
+- Strap cutting machines: https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/strap-cutting-machines/
+- Stretch wrappers (Handling assets): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/stretch-wrappers/
+- Carton packers (Packing assets): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/carton-packers/
+- Coding machines (including container coders and outer date coders) (Soft drink, cordial and syrup manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/coding-machines/
+- Label applicators (Soft drink, cordial and syrup manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/label-applicators/
+- Labellers (Soft drink, cordial and syrup manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/labellers/
+- Multipack machines (Soft drink, cordial and syrup manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/multipack-machines/
+- Shrink wrappers (Packing assets): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/shrink-wrappers/
+- Tunnel pasteurisers (Packing assets): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/tunnel-pasteurisers/
+- Filling machines (Bottle and can filling and sealing assets): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/filling-machines/
+- Inspection machines (Bottle and can filling and sealing assets): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/inspection-machines/
+- Bottle and can rinsing machines (Bottle and can handling assets): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/bottle-and-can-rinsing-machines/
+- Depalletisers (Bottle and can handling assets): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/depalletisers/
+- Palletisers (Bottle and can handling assets): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/palletisers/
+- Carton packers (Bottle and can packing assets): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/carton-packers/
+- Date coders (Bottle and can packing assets): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/date-coders/
+- Labellers (Bottle and can packing assets): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/labellers/
+- Multipack machines (Bottle and can packing assets): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/multipack-machines/
+- Outer date coders (Bottle and can packing assets): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/outer-date-coders/
+- Shrink wrappers (Bottle and can packing assets): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/shrink-wrappers/
+- Tunnel pasteurisers (Bottle and can packing assets): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/tunnel-pasteurisers/
+- Conveyers (Packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/conveyers/
+- Capping machines (Keg line assets): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/capping-machines/
+- Coding machines (Keg line assets): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/coding-machines/
+- External washing machines: https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/external-washing-machines/
+- Internal washer and filler machines: https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/internal-washer-and-filler-machines/
+- Kegs (stainless steel): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/kegs/
+- Pasteurisers (Keg line assets): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/pasteurisers/
+- Cap feed systems: https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/cap-feed-systems/
+- Cappers (Bottle and cask filling, sealing and coding assets): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/cappers/
+- Carton packing machines: https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/carton-packing-machines/
+- Corkers (Bottle and cask filling, sealing and coding assets): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/corkers/
+- Crown sealers (sparkling wine): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/crown-sealers/
+- Date coders (Bottle and cask filling, sealing and coding assets): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/date-coders/
+- Fillers (Bottle and cask filling, sealing and coding assets): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/fillers/
+- Foilers (Bottle and cask filling, sealing and coding assets): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/foilers/
+- Inspection machines (Bottle and cask filling, sealing and coding assets): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/inspection-machines/
+- Labellers (Bottle and cask filling, sealing and coding assets): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/labellers/
+- Rinsers (Bottle and cask filling, sealing and coding assets): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/rinsers/
+- Carton erectors/sealers/tapers: https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/carton-erectors-sealers-tapers/
+- Conveyors (loose bottle, carton and pallet): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/conveyors/
+- Depalletisers (Handling and packing assets): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/depalletisers/
+- Outer date coders (Handling and packing assets): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/outer-date-coders/
+- Palletisers (Handling and packing assets): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/palletisers/
+- Shrink wrappers (Handling and packing assets): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/shrink-wrappers/
+- Packaging assets (Plywood and veneer manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/plywood-and-veneer-manufacturing/packaging-assets/
+- Packaging assets (Reconstituted wood product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/reconstituted-wood-product-manufacturing/packaging-assets/
+- Cartoning assets (including bundlers, carton and case erectors, packing and closing machines): https://duguid.com.au/tools/depreciation-rates/industry/sanitary-paper-product-manufacturing/cartoning-assets/
+- Coding and labelling machines: https://duguid.com.au/tools/depreciation-rates/industry/sanitary-paper-product-manufacturing/coding-and-labelling-machines/
+- Robots (including automatic guided vehicles (AGVs) and pick and place packaging machines): https://duguid.com.au/tools/depreciation-rates/industry/sanitary-paper-product-manufacturing/robots/
+- Stackers and baggers: https://duguid.com.au/tools/depreciation-rates/industry/sanitary-paper-product-manufacturing/stackers-and-baggers/
+- Wrapping machines (including shrink and stretch wrappers) (Sanitary paper product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sanitary-paper-product-manufacturing/wrapping-machines/
+- Accumulators (Packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/accumulators/
+- Batch, barcode, label, and volume readers: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/batch-barcode-label-and-volume-readers/
+- Blister pack packaging machines: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/blister-pack-packaging-machines/
+- Blow-fill-seal (BFS) machines: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/blow-fill-seal-machines/
+- Bottle and vial inverters and blowers: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/bottle-and-vial-inverters-and-blowers/
+- Bottle and vial unscramblers: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/bottle-and-vial-unscramblers/
+- Bundlers and bundle packing machines: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/bundlers-and-bundle-packing-machines/
+- Cappers and sealers (including tamper proof sealers): https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/cappers-and-sealers/
+- Cartoners (Packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/cartoners/
+- Check weighers: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/check-weighers/
+- Cream, liquid and powder filling and sealing machines (including bag, bottle, syringe and tube fillers and sealers): https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/cream-liquid-and-powder-filling-and-sealing-machines/
+- Desiccant and cotton wool depositors/inserters: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/desiccant-and-cotton-wool-depositors-inserters/
+- Dropper and leaflet inserters: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/dropper-and-leaflet-inserters/
+- Flaming stations: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/flaming-stations/
+- Flow wrappers and shrink wrappers: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/flow-wrappers-and-shrink-wrappers/
+- Ink jet batch label printers: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/ink-jet-batch-label-printers/
+- Labelling machines (Human pharmaceutical and medicinal product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/labelling-machines/
+- Palletisers (Human pharmaceutical and medicinal product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/palletisers/
+- Pinhole inspectors: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/pinhole-inspectors/
+- Robotic pick and place packaging machines (Packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/robotic-pick-and-place-packaging-machines/
+- Sleevers (Packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/sleevers/
+- Tablet/capsule fillers, feeders and counters: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/tablet-capsule-fillers-feeders-and-counters/
+- Labelling machines (Polymer film and sheet packaging material manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/polymer-film-and-sheet-packaging/labelling-machines/
+- Palletisers (Polymer film and sheet packaging material manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/polymer-film-and-sheet-packaging/palletisers/
+- Wrapping machines (including shrink and stretch wrappers) (Polymer film and sheet packaging material manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/polymer-film-and-sheet-packaging/wrapping-machines/
+- Packing/bagging machines: https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/packing-bagging-machines/
+- Palletisers (Cement manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/palletisers/
+- Wrappers (Packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/wrappers/
+- General (including collectors, compilers and cranes): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/packaging-assets-general/
+- Robots (Packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/concrete-roof-tile-manufacturing-robots/
+- Shrink wrappers (Concrete product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/shrink-wrappers/
+- Strapping assets: https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/strapping-assets/
+- Wrapping assets: https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/wrapping-assets/
+- Carton sealers and box taping machines: https://duguid.com.au/tools/depreciation-rates/industry/wholesale-trade/carton-sealers-and-box-taping-machines/
+- Automatic labelling wrappers, modified atmosphere packaging (MAP) and vacuum chamber packaging machines: https://duguid.com.au/tools/depreciation-rates/industry/supermarket-and-grocery-stores/automatic-labelling-wrappers-modified-atmosphere-packaging/
+- Benchtop heat wrappers: https://duguid.com.au/tools/depreciation-rates/industry/supermarket-and-grocery-stores/benchtop-heat-wrappers/
+- Glass product handling and packaging assets (including case packers, flat glass lifters and stackers, palletisers, strapping machines, shrink wrappers, stretch wrappers and trolley shuttle cars): https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/glass-product-handling-and-packaging-assets/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

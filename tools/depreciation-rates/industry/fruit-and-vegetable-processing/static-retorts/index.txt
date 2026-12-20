@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegeta
 
 ‘Cookers: Static retorts’, for an asset used in Fruit and vegetable processing, has an effective life of 15 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2018.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -38,6 +38,10 @@ Rotary atmospheric sterilisers | 20 years | 5.00% | 10.00%
 Rotary pressure sterilisers | 10 years | 10.00% | 20.00%
 Static retorts (this page) | 15 years | 6.67% | 13.33%
 
+## Compare across industries
+
+Cookers: effective life by industry compares the 12 rows named ‘Cookers’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 15 years to work out each year’s decline in value.
@@ -56,6 +60,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
 - Rotary atmospheric sterilisers: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/rotary-atmospheric-sterilisers/
 - Rotary pressure sterilisers: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/rotary-pressure-sterilisers/
+- Cookers: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/cookers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

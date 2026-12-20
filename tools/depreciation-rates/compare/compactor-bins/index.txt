@@ -1,0 +1,63 @@
+# Compactor bins: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/compactor-bins/
+
+> Compactor bins: effective life of 6 years in 2 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Compactor bins: effective life by industry
+
+Rows named ‘Compactor bins’ have an effective life of 6 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 2 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Compactor bins
+
+Every row of this name has an effective life of 6 years.
+
+Rows named Compactor bins. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Compactor bins (Waste treatment and disposal services) | Waste treatment and disposal services | 6 years | 16.67% | 33.33%
+Compactor bins (Waste remediation and materials recovery services) | Waste remediation and materials recovery services | 6 years | 16.67% | 33.33%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Compactor bins’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Stationary and portable compactor bins | Solid waste collection services | 8 years | 12.50% | 25.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/compactor-bins/#source
+- Compactor bins (Waste treatment and disposal services): https://duguid.com.au/tools/depreciation-rates/industry/waste-treatment-and-disposal-services/compactor-bins/
+- Compactor bins (Waste remediation and materials recovery services): https://duguid.com.au/tools/depreciation-rates/industry/waste-remediation-and-materials-recovery/compactor-bins/
+- Stationary and portable compactor bins: https://duguid.com.au/tools/depreciation-rates/industry/solid-waste-collection-services/stationary-and-portable-compactor-bins/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

@@ -1,0 +1,77 @@
+# Folders: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/folders/
+
+> Folders: effective life of 10 to 20 years in 5 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Folders: effective life by industry
+
+Rows named ‘Folders’ have an effective life of 10 to 20 years in the Commissioner’s 2025 effective life determination, which lists 5 of them across 5 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Folders
+
+The lives differ: 2 of the 5 rows have an effective life of 12 1/2 years.
+
+Rows named Folders. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Folders (Post-press (finishing) trade services assets) | Printing support services | 12 1/2 years | 8.00% | 16.00%
+Folders (Steel sheet metal forming assets) | Steel coil roll forming, slitting and blanking and sheet metal forming | 10 years | 10.00% | 20.00%
+Folders (including pan brakes) | Motor vehicle manufacturing | 20 years | 5.00% | 10.00%
+Folders (Mail house assets) | Postal services | 12 1/2 years | 8.00% | 16.00%
+Folders (Bending machines) | Other machinery and equipment repair and maintenance | 15 years | 6.67% | 13.33%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Folders’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Secondary process assets (including cake folders, creamers, depositors, enrobers, icing machines, sandwiching machines and sprinklers) | Bakery product manufacturing | 12 1/2 years | 8.00% | 16.00%
+General (including bar tack, binding, feed off the arm, single folder, two-needle, underwire) | Clothing manufacturing | 10 years | 10.00% | 20.00%
+Benchtop finishing assets used in small printing establishments (including benchtop guillotines, coil, plastic comb and spiral binders, portable banding and tying machines, small roll laminators and tabletop folders) | Printing support services | 5 years | 20.00% | 40.00%
+Sheet metal machines (including benders and folders, guillotines and roll formers) | Aircraft manufacturing and repair services | 15 years | 6.67% | 13.33%
+Flatwork processing assets (including automatic pickers, feeders, folders and stackers) | Laundry and dry cleaning services | 13 years | 7.69% | 15.38%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/folders/#source
+- Folders (Post-press (finishing) trade services assets): https://duguid.com.au/tools/depreciation-rates/industry/printing-support-services/folders/
+- Folders (Steel sheet metal forming assets): https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/folders/
+- Folders (including pan brakes): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/folders/
+- Folders (Mail house assets): https://duguid.com.au/tools/depreciation-rates/industry/postal-services/folders/
+- Folders (Bending machines): https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/folders/
+- Secondary process assets (including cake folders, creamers, depositors, enrobers, icing machines, sandwiching machines and sprinklers): https://duguid.com.au/tools/depreciation-rates/industry/bakery-product-manufacturing/secondary-process-assets/
+- General (including bar tack, binding, feed off the arm, single folder, two-needle, underwire): https://duguid.com.au/tools/depreciation-rates/industry/clothing-manufacturing/general/
+- Benchtop finishing assets used in small printing establishments (including benchtop guillotines, coil, plastic comb and spiral binders, portable banding and tying machines, small roll laminators and tabletop folders): https://duguid.com.au/tools/depreciation-rates/industry/printing-support-services/benchtop-finishing-assets-used-in-small-printing/
+- Sheet metal machines (including benders and folders, guillotines and roll formers): https://duguid.com.au/tools/depreciation-rates/industry/aircraft-manufacturing-and-repair/sheet-metal-machines/
+- Flatwork processing assets (including automatic pickers, feeders, folders and stackers): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/flatwork-processing-assets/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

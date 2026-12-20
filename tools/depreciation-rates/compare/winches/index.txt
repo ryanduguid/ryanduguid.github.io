@@ -1,0 +1,69 @@
+# Winches: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/winches/
+
+> Winches: effective life of 10 to 13 1/3 years in 2 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Winches: effective life by industry
+
+Rows named ‘Winches’ have an effective life of 10 to 13 1/3 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 2 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Winches
+
+The lives differ from row to row.
+
+Rows named Winches. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Winches (Poultry farming for breeding, eggs and meat) | Poultry farming for breeding, eggs and meat | 10 years | 10.00% | 20.00%
+Winches (CONSTRUCTION) | CONSTRUCTION | 13 1/3 years | 7.50% | 15.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Winches’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Filling and emptying machines (including bag fillers, bed winches, cassette fillers and tunnel fillers) | Mushroom growing | 10 years | 10.00% | 20.00%
+Cable systems (including winches and high leads) | Forestry and logging | 8 years | 12.50% | 25.00%
+Snigging plant (including cable and grapple skidders, wheel loaders with log grabs, bulldozers, excavators, arches and winches) | Forestry and logging | 7 years | 14.29% | 28.57%
+Snow grooming assets (including free groomers, snow blowers and winches) | Other transport n.e.c. | 8 years | 12.50% | 25.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/winches/#source
+- Winches (Poultry farming for breeding, eggs and meat): https://duguid.com.au/tools/depreciation-rates/industry/poultry-farming-for-breeding-eggs-and/winches/
+- Winches (CONSTRUCTION): https://duguid.com.au/tools/depreciation-rates/industry/construction/winches/
+- Filling and emptying machines (including bag fillers, bed winches, cassette fillers and tunnel fillers): https://duguid.com.au/tools/depreciation-rates/industry/mushroom-growing/filling-and-emptying-machines/
+- Cable systems (including winches and high leads): https://duguid.com.au/tools/depreciation-rates/industry/forestry-and-logging/cable-systems/
+- Snigging plant (including cable and grapple skidders, wheel loaders with log grabs, bulldozers, excavators, arches and winches): https://duguid.com.au/tools/depreciation-rates/industry/forestry-and-logging/snigging-plant/
+- Snow grooming assets (including free groomers, snow blowers and winches): https://duguid.com.au/tools/depreciation-rates/industry/other-transport-n-e-c/snow-grooming-assets/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

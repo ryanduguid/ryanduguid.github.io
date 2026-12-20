@@ -1,0 +1,101 @@
+# Metal detectors: effective life by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/metal-detectors/
+
+> Metal detectors: effective life of 8 to 10 years in 8 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Metal detectors: effective life by industry
+
+Rows named ‘Metal detectors’ have an effective life of 8 to 10 years in the Commissioner’s 2025 effective life determination, which lists 8 of them across 7 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Metal detectors
+
+The lives differ: 7 of the 8 rows have an effective life of 10 years.
+
+Rows named Metal detectors. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Metal detectors (Other agriculture and fishing support services) | Other agriculture and fishing support services | 8 years | 12.50% | 25.00%
+Metal detectors (Packaging assets) | Meat processing | 10 years | 10.00% | 20.00%
+Metal detectors (Cereal and pasta product manufacturing) | Cereal and pasta product manufacturing | 10 years | 10.00% | 20.00%
+Metal detectors (Packaging and quality control assets) | Other food product manufacturing n.e.c. | 10 years | 10.00% | 20.00%
+Metal detectors (Other food product manufacturing n.e.c.) | Other food product manufacturing n.e.c. | 10 years | 10.00% | 20.00%
+Metal detectors (Support assets) | Sanitary paper product manufacturing | 10 years | 10.00% | 20.00%
+Metal detectors (Salt manufacturing and refining assets) | Basic inorganic chemical manufacturing | 10 years | 10.00% | 20.00%
+Metal detectors (Production assets) | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Metal detectors’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Belt magnets, samplers, metal detectors and analysers | MINING | 15 years | 6.67% | 13.33%
+Analysers, belt magnets, grinding mills, metal detectors and samplers | Coal mining | 15 years | 6.67% | 13.33%
+Contaminant detectors (including magnets, metal detectors and x-ray units) | Dairy product manufacturing | 10 years | 10.00% | 20.00%
+Metal detectors and camera vision scanners | Fruit and vegetable processing | 10 years | 10.00% | 20.00%
+Quality control assets (including metal detectors and magnets) | Oil and fat manufacturing | 10 years | 10.00% | 20.00%
+Inspection equipment (including check weighers and metal detectors) | Grain mill product manufacturing | 10 years | 10.00% | 20.00%
+Packaging assets (including accumulators, bag closers, bread baggers, box and carton making machines, finished product check weighers, flow wrappers, metal detectors, robotic pick and place assets and shrink wrappers) | Bakery product manufacturing | 10 years | 10.00% | 20.00%
+Inspection equipment (including check weighers, metal detectors, counting machines) | Sugar manufacturing | 10 years | 10.00% | 20.00%
+Inspection equipment (including check weighers, metal detectors, scales, vision scanners etc) | Confectionery manufacturing | 8 years | 12.50% | 25.00%
+Inspection equipment (including checkweighers, metal detectors, counting machines etc) (Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Inspection equipment (including checkweighers, metal detectors, counting machines) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Inspection equipment (including checkweighers, metal detectors, counting machines etc) (Other food product manufacturing n.e.c.) | Other food product manufacturing n.e.c. | 12 years | 8.33% | 16.67%
+Instruments (including temperature probes, control panels, gas analysers, location sensors, carbon monoxide monitors, pressure controls, temperature controls, pyrometers, strip position sensors, gamma ray detectors, hot metal detectors, x-ray gauges, width gauges, thickness gauges) | Iron smelting and steel manufacturing | 7 years | 14.29% | 28.57%
+Inspection equipment (including checkweighers, metal detectors, counting machines etc) (Packaging machines) | Table B, Packaging machines | 10 years | 10.00% | 20.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/metal-detectors/#source
+- Metal detectors (Other agriculture and fishing support services): https://duguid.com.au/tools/depreciation-rates/industry/other-agriculture-and-fishing-support/metal-detectors/
+- Metal detectors (Packaging assets): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/metal-detectors/
+- Metal detectors (Cereal and pasta product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/metal-detectors/
+- Metal detectors (Packaging and quality control assets): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/frozen-pre-prepared-food-metal-detectors/
+- Metal detectors (Other food product manufacturing n.e.c.): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/peanut-processing-assets-metal-detectors/
+- Metal detectors (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/sanitary-paper-product-manufacturing/metal-detectors/
+- Metal detectors (Salt manufacturing and refining assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/metal-detectors/
+- Metal detectors (Production assets): https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/metal-detectors/
+- Belt magnets, samplers, metal detectors and analysers: https://duguid.com.au/tools/depreciation-rates/industry/mining/belt-magnets-samplers-metal-detectors-and-analysers/
+- Analysers, belt magnets, grinding mills, metal detectors and samplers: https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/analysers-belt-magnets-grinding-mills-metal-detectors-and/
+- Contaminant detectors (including magnets, metal detectors and x-ray units): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/contaminant-detectors/
+- Metal detectors and camera vision scanners: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/metal-detectors-and-camera-vision-scanners/
+- Quality control assets (including metal detectors and magnets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/quality-control-assets/
+- Inspection equipment (including check weighers and metal detectors): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/inspection-equipment/
+- Packaging assets (including accumulators, bag closers, bread baggers, box and carton making machines, finished product check weighers, flow wrappers, metal detectors, robotic pick and place assets and shrink wrappers): https://duguid.com.au/tools/depreciation-rates/industry/bakery-product-manufacturing/packaging-assets/
+- Inspection equipment (including check weighers, metal detectors, counting machines): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/inspection-equipment/
+- Inspection equipment (including check weighers, metal detectors, scales, vision scanners etc): https://duguid.com.au/tools/depreciation-rates/industry/confectionery-manufacturing/inspection-equipment/
+- Inspection equipment (including checkweighers, metal detectors, counting machines etc) (Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-inspection-equipment/
+- Inspection equipment (including checkweighers, metal detectors, counting machines): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-inspection-equipment/
+- Inspection equipment (including checkweighers, metal detectors, counting machines etc) (Other food product manufacturing n.e.c.): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/inspection-equipment/
+- Instruments (including temperature probes, control panels, gas analysers, location sensors, carbon monoxide monitors, pressure controls, temperature controls, pyrometers, strip position sensors, gamma ray detectors, hot metal detectors, x-ray gauges, width gauges, thickness gauges): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/instruments/
+- Inspection equipment (including checkweighers, metal detectors, counting machines etc) (Packaging machines): https://duguid.com.au/tools/depreciation-rates/asset/packaging-machines/inspection-equipment/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

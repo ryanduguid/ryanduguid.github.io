@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/agriculture/mois
 
 ‘General assets: Moisture meters’, for an asset used in Agriculture, has an effective life of 5 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 January 2007.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -51,6 +51,10 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Moisture meters (Sampling assets) | Other food product manufacturing n.e.c. | 5 years | 20.00% | 40.00%
 Moisture meters (Miscellaneous plant) | Log sawmilling and timber dressing | 3 years | 33.33% | 66.67%
 
+## Compare across industries
+
+Moisture meters: effective life by industry compares the 3 rows named ‘Moisture meters’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 5 years to work out each year’s decline in value.
@@ -74,6 +78,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Slashers (Agriculture): https://duguid.com.au/tools/depreciation-rates/industry/agriculture/slashers/
 - Moisture meters (Sampling assets): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/moisture-meters/
 - Moisture meters (Miscellaneous plant): https://duguid.com.au/tools/depreciation-rates/industry/log-sawmilling-and-timber-dressing/moisture-meters/
+- Moisture meters: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/moisture-meters/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

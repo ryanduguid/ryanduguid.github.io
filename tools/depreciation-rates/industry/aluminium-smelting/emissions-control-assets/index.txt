@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelti
 
 ‘Emissions control assets …’, for an asset used in Aluminium smelting, has an effective life of 20 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 January 2003.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -54,6 +54,10 @@ Similarly named rows. Effective lives and rates from the source determination.
 Row | Industry or table | Life | Prime cost | Diminishing value
 Emissions control assets (including baghouse filters and electrostatic precipitators) (Alumina manufacturing (including bauxite refining and calcined alumina manufacturing)) | Alumina production | 20 years | 5.00% | 10.00%
 
+## Compare across industries
+
+Emissions control assets: effective life by industry compares the 45 rows named ‘Emissions control assets’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 20 years to work out each year’s decline in value.
@@ -79,6 +83,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Pot line/reduction line assets (excluding cell tending machines, cranes and gantries): https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/pot-line-reduction-line-assets/
 - Pumps (Aluminium smelting): https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/pumps/
 - Emissions control assets (including baghouse filters and electrostatic precipitators) (Alumina manufacturing (including bauxite refining and calcined alumina manufacturing)): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/emissions-control-assets/
+- Emissions control assets: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/emissions-control-assets/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-
 
 ‘Presses …: Manual’, for an asset used in Laundry and dry cleaning services, has an effective life of 20 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2011.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -58,6 +58,10 @@ Manual (Keratometers (Ophthalmometers)) | Optometry and optical dispensing | 12 
 Manual (Chassis measuring assets) | Automotive body, paint and interior repair n.e.c. | 10 years | 10.00% | 20.00%
 Manual (Engravers) | Funeral, crematorium and cemetery services | 20 years | 5.00% | 10.00%
 
+## Compare across industries
+
+Presses: effective life by industry compares the 16 rows named ‘Presses’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 20 years to work out each year’s decline in value.
@@ -86,6 +90,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Manual (Keratometers (Ophthalmometers)): https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-optical-dispensing/manual/
 - Manual (Chassis measuring assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-body-paint-and-interior/manual/
 - Manual (Engravers): https://duguid.com.au/tools/depreciation-rates/industry/funeral-crematorium-and-cemetery/manual/
+- Presses: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/presses/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

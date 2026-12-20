@@ -1,0 +1,161 @@
+# Filters: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/filters/
+
+> Filters: effective life of 5 to 20 years in 4 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Filters: effective life by industry
+
+Rows named ‘Filters’ have an effective life of 5 to 20 years in the Commissioner’s 2025 effective life determination, which lists 4 of them across 4 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Filters
+
+The lives differ from row to row.
+
+Rows named Filters. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Filters (Milking and milk handling assets) | Dairy cattle farming | 15 years | 6.67% | 13.33%
+Filters (including membrane, pressure and vacuum filters) | Fruit and vegetable processing | 20 years | 5.00% | 10.00%
+Filters (Rigid fuel tank truck assets) | Petroleum product wholesaling | 5 years | 20.00% | 40.00%
+Filters (including carbon and sand) | Laundry and dry cleaning services | 10 years | 10.00% | 20.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Filters’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Filtration assets (including belt, drum and vacuum filters) | Coal mining | 15 years | 6.67% | 13.33%
+Baghouse filters and extractors | Mineral sand mining | 30 years | 3.33% | 6.67%
+Filtration/dewatering assets (including candle filter presses, dewatering towers, horizontal belt filters and hydrocyclones) | Mineral sand mining | 15 years | 6.67% | 13.33%
+Environmental control equipment (including condensers and associated equipment, bio-filters, air-scrubbers, after-burners and dissolved air flotation systems) | Meat processing | 10 years | 10.00% | 20.00%
+Effluent drum filters | Meat processing | 10 years | 10.00% | 20.00%
+Raw water filters | Meat processing | 15 years | 6.67% | 13.33%
+Carbon filters | Fruit and vegetable processing | 15 years | 6.67% | 13.33%
+Membrane filters generally (including microfiltration (MF), nanofiltration (NF) and reverse osmosis (RO) membrane filters) | Fruit and vegetable processing | 7 years | 14.29% | 28.57%
+UF membrane filters | Fruit and vegetable processing | 5 years | 20.00% | 40.00%
+Micro filters | Fruit and vegetable processing | 20 years | 5.00% | 10.00%
+Plate and frame presses and polished filters | Oil and fat manufacturing | 30 years | 3.33% | 6.67%
+Pressure leaf filters | Oil and fat manufacturing | 20 years | 5.00% | 10.00%
+Filtration assets (including plate and frame presses and pressure leaf filters) | Oil and fat manufacturing | 15 years | 6.67% | 13.33%
+Rotary vacuum mud filters | Sugar manufacturing | 20 years | 5.00% | 10.00%
+Ash filters (including rotary and horizontal belt vacuum filters) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Deep bed filters | Sugar manufacturing | 30 years | 3.33% | 6.67%
+Contra shears and drum filters | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Dust management assets (including bag and dust filters, dust collectors, dust extraction hood and ducting and exhaust fans and socks) (Pet food manufacturing assets / Support assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Effluent screens and filters | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
+Dust management assets (including bag and dust filters, dust collectors, dust extraction hood and ducting and exhaust fans and socks) (Prepared animal and bird feed manufacturing assets generally / Support assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Sludge dewatering assets (including filters, separators etc) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Water treatment filters (including carbon filters and membrane filters) | Other food product manufacturing n.e.c. | 10 years | 10.00% | 20.00%
+Filter assets (including bag filters, carbon filters, cartridge filters, ozone filters and UV filters) | Soft drink, cordial and syrup manufacturing | 15 years | 6.67% | 13.33%
+Beer filters | Beer manufacturing (except non-alcoholic beer) | 20 years | 5.00% | 10.00%
+Mash filters | Beer manufacturing (except non-alcoholic beer) | 20 years | 5.00% | 10.00%
+Yeast filters/dryers | Beer manufacturing (except non-alcoholic beer) | 15 years | 6.67% | 13.33%
+Water filters, reverse osmosis (RO) filters and water softeners | Spirit manufacturing | 10 years | 10.00% | 20.00%
+Rotary filters | Petroleum refining | 20 years | 5.00% | 10.00%
+Filters and strainers | Basic organic chemical manufacturing | 15 years | 6.67% | 13.33%
+Solution filters | Basic inorganic chemical manufacturing | 20 years | 5.00% | 10.00%
+Catalyst filters | Basic inorganic chemical manufacturing | 25 years | 4.00% | 8.00%
+Vertical plate pressure filters (incorporating filters, plates, membranes, water sprays, ladders, bomb bay doors) | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Gravel and sand filters | Iron smelting and steel manufacturing | 25 years | 4.00% | 8.00%
+Activated carbon packed bed filters | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Emissions control assets (including baghouse filters and electrostatic precipitators) (Alumina manufacturing (including bauxite refining and calcined alumina manufacturing)) | Alumina production | 20 years | 5.00% | 10.00%
+Filtration assets for hydrate and slurry (including filters used for clarification of liquor and filters used for coarse hydrate) | Alumina production | 15 years | 6.67% | 13.33%
+Emissions control assets (including baghouse filters and electrostatic precipitators) (Aluminium smelting) | Aluminium smelting | 20 years | 5.00% | 10.00%
+Metal casting assets (including casting machines, casting wheels, crucibles, foam filters, furnaces, in-line metal treatment assets, stacking machines and weighing machines) | Aluminium smelting | 20 years | 5.00% | 10.00%
+Compressed air system assets (including compressors, dryers and filters and receivers) | Railway rolling stock manufacturing and repair services | 10 years | 10.00% | 20.00%
+Bio-filters (Sludge processing assets) | Sewerage and drainage services | 80 years | 1.25% | 2.50%
+Leachate pumps and filters | Waste remediation and materials recovery services | 10 years | 10.00% | 20.00%
+Filters, fuel | Airport operations and other air transport support services | 25 years | 4.00% | 8.00%
+Coloured and graduated filters and filter stages | Motion picture and video activities | 3 years | 33.33% | 66.67%
+Camera lens accessories (including adapters, filters, matte boxes and stabilisers) | Television broadcasting | 12 years | 8.33% | 16.67%
+Satellite earth station electronic assets (including bandwidth managers, decoders, demodulators downconverters, encoders, filters, modulators, receivers, transmitters and upconverters) | Telecommunications services | 10 years | 10.00% | 20.00%
+Water filters, electrical | Residential property operators | 15 years | 6.67% | 13.33%
+Pressure filters | Scientific testing and analysis services | 8 years | 12.50% | 25.00%
+Vacuum filters | Scientific testing and analysis services | 7 years | 14.29% | 28.57%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/filters/#source
+- Filters (Milking and milk handling assets): https://duguid.com.au/tools/depreciation-rates/industry/dairy-cattle-farming/filters/
+- Filters (including membrane, pressure and vacuum filters): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/filters/
+- Filters (Rigid fuel tank truck assets): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/filters/
+- Filters (including carbon and sand): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/filters/
+- Filtration assets (including belt, drum and vacuum filters): https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/filtration-assets/
+- Baghouse filters and extractors: https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/baghouse-filters-and-extractors/
+- Filtration/dewatering assets (including candle filter presses, dewatering towers, horizontal belt filters and hydrocyclones): https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/filtration-dewatering-assets/
+- Environmental control equipment (including condensers and associated equipment, bio-filters, air-scrubbers, after-burners and dissolved air flotation systems): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/environmental-control-equipment/
+- Effluent drum filters: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/effluent-drum-filters/
+- Raw water filters: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/raw-water-filters/
+- Carbon filters: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/carbon-filters/
+- Membrane filters generally (including microfiltration (MF), nanofiltration (NF) and reverse osmosis (RO) membrane filters): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/membrane-filters-generally/
+- UF membrane filters: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/uf-membrane-filters/
+- Micro filters: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/micro-filters/
+- Plate and frame presses and polished filters: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/plate-and-frame-presses-and-polished-filters/
+- Pressure leaf filters: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/pressure-leaf-filters/
+- Filtration assets (including plate and frame presses and pressure leaf filters): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/filtration-assets/
+- Rotary vacuum mud filters: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/rotary-vacuum-mud-filters/
+- Ash filters (including rotary and horizontal belt vacuum filters): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/ash-filters/
+- Deep bed filters: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/deep-bed-filters/
+- Contra shears and drum filters: https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/contra-shears-and-drum-filters/
+- Dust management assets (including bag and dust filters, dust collectors, dust extraction hood and ducting and exhaust fans and socks) (Pet food manufacturing assets / Support assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-dust-management-assets/
+- Effluent screens and filters: https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/effluent-screens-and-filters/
+- Dust management assets (including bag and dust filters, dust collectors, dust extraction hood and ducting and exhaust fans and socks) (Prepared animal and bird feed manufacturing assets generally / Support assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-dust-management-assets/
+- Sludge dewatering assets (including filters, separators etc): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/sludge-dewatering-assets/
+- Water treatment filters (including carbon filters and membrane filters): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/water-treatment-filters/
+- Filter assets (including bag filters, carbon filters, cartridge filters, ozone filters and UV filters): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/filter-assets/
+- Beer filters: https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/beer-filters/
+- Mash filters: https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/mash-filters/
+- Yeast filters/dryers: https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/yeast-filters-dryers/
+- Water filters, reverse osmosis (RO) filters and water softeners: https://duguid.com.au/tools/depreciation-rates/industry/spirit-manufacturing/water-filters-reverse-osmosis-filters-and-water-softeners/
+- Rotary filters: https://duguid.com.au/tools/depreciation-rates/industry/petroleum-refining/rotary-filters/
+- Filters and strainers: https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/filters-and-strainers/
+- Solution filters: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/solution-filters/
+- Catalyst filters: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/catalyst-filters/
+- Vertical plate pressure filters (incorporating filters, plates, membranes, water sprays, ladders, bomb bay doors): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/vertical-plate-pressure-filters/
+- Gravel and sand filters: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/gravel-and-sand-filters/
+- Activated carbon packed bed filters: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/activated-carbon-packed-bed-filters/
+- Emissions control assets (including baghouse filters and electrostatic precipitators) (Alumina manufacturing (including bauxite refining and calcined alumina manufacturing)): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/emissions-control-assets/
+- Filtration assets for hydrate and slurry (including filters used for clarification of liquor and filters used for coarse hydrate): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/filtration-assets-for-hydrate-and-slurry/
+- Emissions control assets (including baghouse filters and electrostatic precipitators) (Aluminium smelting): https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/emissions-control-assets/
+- Metal casting assets (including casting machines, casting wheels, crucibles, foam filters, furnaces, in-line metal treatment assets, stacking machines and weighing machines): https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/metal-casting-assets/
+- Compressed air system assets (including compressors, dryers and filters and receivers): https://duguid.com.au/tools/depreciation-rates/industry/railway-rolling-stock-manufacturing-and/compressed-air-system-assets/
+- Bio-filters (Sludge processing assets): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/bio-filters/
+- Leachate pumps and filters: https://duguid.com.au/tools/depreciation-rates/industry/waste-remediation-and-materials-recovery/leachate-pumps-and-filters/
+- Filters, fuel: https://duguid.com.au/tools/depreciation-rates/industry/airport-operations-and-other-air/filters-fuel/
+- Coloured and graduated filters and filter stages: https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-and-video-activities/coloured-and-graduated-filters-and-filter-stages/
+- Camera lens accessories (including adapters, filters, matte boxes and stabilisers): https://duguid.com.au/tools/depreciation-rates/industry/television-broadcasting/camera-lens-accessories/
+- Satellite earth station electronic assets (including bandwidth managers, decoders, demodulators downconverters, encoders, filters, modulators, receivers, transmitters and upconverters): https://duguid.com.au/tools/depreciation-rates/industry/telecommunications-services/satellite-earth-station-electronic-assets/
+- Water filters, electrical: https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/water-filters-electrical/
+- Pressure filters: https://duguid.com.au/tools/depreciation-rates/industry/scientific-testing-and-analysis-services/pressure-filters/
+- Vacuum filters: https://duguid.com.au/tools/depreciation-rates/industry/scientific-testing-and-analysis-services/vacuum-filters/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

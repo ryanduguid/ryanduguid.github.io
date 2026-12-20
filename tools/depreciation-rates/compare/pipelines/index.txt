@@ -1,0 +1,93 @@
+# Pipelines: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/pipelines/
+
+> Pipelines: effective life of 10 to 50 years in 7 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Pipelines: effective life by industry
+
+Rows named ‘Pipelines’ have an effective life of 10 to 50 years in the Commissioner’s 2025 effective life determination, which lists 7 of them across 4 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named Pipelines
+
+The lives differ from row to row.
+
+Rows named Pipelines. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Pipelines (Piping assets) | Industrial gas manufacturing | 30 years | 3.33% | 6.67%
+Pipelines (incorporating fittings and valves) (Molasses assets) | Basic organic chemical manufacturing | 25 years | 4.00% | 8.00%
+Pipelines (incorporating fittings and valves) (Dunder and stillage assets (molasses feedstock)) | Basic organic chemical manufacturing | 25 years | 4.00% | 8.00%
+Water pipelines | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Valves and other non-pipe fittings (Pipelines) | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
+Generally (Pipelines (including high, medium or low pressure trunk, primary or secondary mains or services)) | Gas supply | 50 years | 2.00% | 4.00%
+Polyvinylchloride (PVC) pipelines | Gas supply | 30 years | 3.33% | 6.67%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Pipelines’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Infield pipelines | Oil and gas extraction | 15 years | 6.67% | 13.33%
+Piping, pipelines and pipework (stainless steel) | Cured meat and smallgoods manufacturing | 20 years | 5.00% | 10.00%
+Piping, pipelines and pipework | Dairy product manufacturing | 20 years | 5.00% | 10.00%
+Pipes and pipelines (including pigging) | Fruit and vegetable processing | 15 years | 6.67% | 13.33%
+Pipes and pipelines (Support assets) | Oil and fat manufacturing | 25 years | 4.00% | 8.00%
+Pipes and pipelines (Preparatory and extraction assets) | Oil and fat manufacturing | 20 years | 5.00% | 10.00%
+Ammonia pipelines (incorporating fittings and valves) | Basic inorganic chemical manufacturing | 30 years | 3.33% | 6.67%
+Gas pipelines (incorporating fittings and valves) | Basic inorganic chemical manufacturing | 30 years | 3.33% | 6.67%
+Slurry disposal pipelines | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Pipelines – transmission, spur or lateral | Gas supply | 50 years | 2.00% | 4.00%
+Automatic welding machines (used at sea in construction of submarine pipelines) | Other heavy and civil engineering construction | 10 years | 10.00% | 20.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/pipelines/#source
+- Pipelines (Piping assets): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/pipelines/
+- Pipelines (incorporating fittings and valves) (Molasses assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/molasses-assets-pipelines/
+- Pipelines (incorporating fittings and valves) (Dunder and stillage assets (molasses feedstock)): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/dunder-and-stillage-assets-pipelines/
+- Water pipelines: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/water-pipelines/
+- Valves and other non-pipe fittings (Pipelines): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/primary-metal-product-casting-valves-and-other-non-pipe-fittings/
+- Generally (Pipelines (including high, medium or low pressure trunk, primary or secondary mains or services)): https://duguid.com.au/tools/depreciation-rates/industry/gas-supply/generally/
+- Polyvinylchloride (PVC) pipelines: https://duguid.com.au/tools/depreciation-rates/industry/gas-supply/polyvinylchloride-pipelines/
+- Infield pipelines: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/infield-pipelines/
+- Piping, pipelines and pipework (stainless steel): https://duguid.com.au/tools/depreciation-rates/industry/cured-meat-and-smallgoods-manufacturing/piping-pipelines-and-pipework/
+- Piping, pipelines and pipework: https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/piping-pipelines-and-pipework/
+- Pipes and pipelines (including pigging): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/pipes-and-pipelines/
+- Pipes and pipelines (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/edible-oil-or-fat-blended-pipes-and-pipelines/
+- Pipes and pipelines (Preparatory and extraction assets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/linseed-or-flaxseed-and-other-pipes-and-pipelines/
+- Ammonia pipelines (incorporating fittings and valves): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/ammonia-pipelines/
+- Gas pipelines (incorporating fittings and valves): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/gas-pipelines/
+- Slurry disposal pipelines: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/slurry-disposal-pipelines/
+- Pipelines – transmission, spur or lateral: https://duguid.com.au/tools/depreciation-rates/industry/gas-supply/pipelines-transmission-spur-or-lateral/
+- Automatic welding machines (used at sea in construction of submarine pipelines): https://duguid.com.au/tools/depreciation-rates/industry/other-heavy-and-civil-engineering/automatic-welding-machines/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/
