@@ -349,7 +349,7 @@ Release parity gate 32 / 452 tracked rows rechecked, 18 deferred diffs FAIL
 Platform support and limits
 
 - Desktop downloads. The v0.25.2 release includes an AppImage for Linux x86-64, a DMG for Apple silicon and an MSI for Windows x86-64. The commands above install the CLI.
-- Windows coverage: hosted CI cross-builds for Windows; local Windows test runs cover hermes-config, hermes-cron, hermes-environments and hermes-tools. Local shell commands and cron scripts on Windows need a POSIX sh on PATH.
+- Windows coverage. Hosted CI cross-compiles the CLI for Windows on Linux. Windows runners test the CLI, desktop app and packages including hermes-config, hermes-cron, hermes-environments and hermes-tools. On pull requests, native tests run once the request is ready for review, unless CI reports no Rust changes. Local shell commands and cron scripts on Windows need a POSIX sh on PATH.
 - External helper tools: Reformed Agent needs no Python or Node.js runtime itself, but tools that invoke another program (such as FFmpeg for video or npx for some MCP servers) still require that program.
 - No RL batch training runners: the rl_* training tools and batch trajectory runners were removed because they reported simulated runs without calling a model.
 
