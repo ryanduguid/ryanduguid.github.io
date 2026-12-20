@@ -668,7 +668,7 @@ By Ryan Duguid. Published 20 October 2026. Last reviewed 20 December 2026.
 
 ## Using these functions
 
-Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
+Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 7 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
 
 The text below is the help each function carries in the v3.16.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
 
@@ -2163,7 +2163,7 @@ By Ryan Duguid. Published 20 October 2026. Last reviewed 20 December 2026.
 
 ## Using these functions
 
-Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
+Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 7 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
 
 The text below is the help each function carries in the v3.16.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
 

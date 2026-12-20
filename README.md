@@ -58,8 +58,8 @@ What this site adds: its formulas, primary source links and tests are public her
 
 ## Local preview
 
-The pages share a Jekyll header and footer. Install Ruby 3.3 and Bundler
-2.7.2. Python is only needed for the optional pre-commit hooks.
+The pages share a Jekyll header and footer. Install Ruby 3.3 and the Bundler
+version pinned in [Gemfile.lock](Gemfile.lock). Python is only needed for the optional pre-commit hooks.
 Install the locked build dependencies once:
 
 ```bash
