@@ -543,7 +543,7 @@ Ozzit includes GST, PAYG withholding on salary and bonuses, general-rate income 
 
 ### Where do I get the current release?
 
-Download Ozzit v3.16.0 from the GitHub release page. The release includes ozzit.xlsx, SHA256SUMS, a provenance record and a Sigstore attestation bundle. Compare the downloaded workbook’s SHA-256 with the published value before use.
+Download Ozzit v3.16.0 from the GitHub release page dated 20 December 2026. The release includes ozzit.xlsx, SHA256SUMS, a provenance record and a Sigstore attestation bundle. Compare the downloaded workbook’s SHA-256 with the published value before use.
 
 ## Related
 
