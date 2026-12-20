@@ -1,0 +1,133 @@
+# Cleaners: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/cleaners/
+
+> Cleaners: effective life of 3 to 10 years in 2 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Cleaners: effective life by industry
+
+Rows named ‘Cleaners’ have an effective life of 3 to 10 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 2 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named ‘Cleaners’
+
+The lives differ from row to row.
+
+Rows named ‘Cleaners’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Cleaners (brush and laser) | Confectionery manufacturing | 10 years | 10.00% | 20.00%
+Cleaners (Tennis court assets) | Residential property operators | 3 years | 33.33% | 66.67%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Cleaners’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Water pressure cleaners (AGRICULTURE, FORESTRY AND FISHING) | AGRICULTURE, FORESTRY AND FISHING | 5 years | 20.00% | 40.00%
+Peanut pre-cleaners | Agriculture | 10 years | 10.00% | 20.00%
+Pea-viners, pea cleaners, vine and straw conveyors | Vegetable growing (outdoors) and sugar cane growing | 10 years | 10.00% | 20.00%
+Water pressure cleaners (General assets) | Fruit and tree nut growing | 5 years | 20.00% | 40.00%
+Grain cleaners | Beef cattle feedlots | 10 years | 10.00% | 20.00%
+High pressure cleaners | Pig farming | 3 years | 33.33% | 66.67%
+Tongue cleaners | Meat processing | 10 years | 10.00% | 20.00%
+Cleaning and pre-cleaning assets (including seed cleaners and vibratory screens) | Oil and fat manufacturing | 15 years | 6.67% | 13.33%
+Grain screen cleaners | Grain mill product manufacturing | 12 years | 8.33% | 16.67%
+Barley and malt cleaning assets (including deculmers, dust extractors, indented cylinders, magnetic cleaners, malt shakers, screeners) | Grain mill product manufacturing | 15 years | 6.67% | 13.33%
+Paddy cleaners and pre-cleaners | Grain mill product manufacturing | 20 years | 5.00% | 10.00%
+Ancillary assets (including basket/crate washers, basket stack movers, crate/pan stackers and unstackers, depanners/detinners, foil handling denesters, oil spray units, pan cleaners, and topping applicators) | Bakery product manufacturing | 15 years | 6.67% | 13.33%
+Pre-cleaners (intake cleaners) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Other assets (including cleaners, flotation cells, pulpers and repulpers, refiners, screens and washers/thickeners) | Pulp, paper and converted paper product manufacturing | 15 years | 6.67% | 13.33%
+Stock preparation assets (including cleaners, flotation cells, pulpers and repulpers, refiners, screens and washers/thickeners) | Pulp, paper and converted paper product manufacturing | 15 years | 6.67% | 13.33%
+Washing machines and tanks (including ultrasonic cleaners/washers and other hot solvent small parts washing assets) (Maintenance workshop and tool room assets) | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
+Washing machines and tanks (including ultrasonic cleaners/washers and other hot solvent small parts washing assets) (Toolroom assets) | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
+Cleaning assets (including high pressure cleaners) | Railway rolling stock manufacturing and repair services | 5 years | 20.00% | 40.00%
+Portable wet and dry vacuum cleaners | Wooden furniture and upholstered seat manufacturing | 5 years | 20.00% | 40.00%
+Vacuum cleaners (Accommodation) | Accommodation | 3 years | 33.33% | 66.67%
+Generally (including ballast wagons/cleaners/regulators, rail grinders, sleeper laying machines and track recorders) | Rail freight and passenger transport services | 20 years | 5.00% | 10.00%
+Film handling and maintenance equipment (including splicers, footage counters, spools and reels, stripper plates, rewinders, spinners, trolleys and cleaners) | Motion picture exhibition | 10 years | 10.00% | 20.00%
+Vacuum cleaners, portable | Rental and hiring services (except real estate) | 5 years | 20.00% | 40.00%
+Batteries, deep cycle (including those used in ride-on polishers, scrubbers, sweepers and vacuum cleaners) | Building and other industrial cleaning services | 2 years | 50.00% | 100.00%
+Benchtop ultrasonic cleaners | HEALTH CARE AND SOCIAL ASSISTANCE | 7 years | 14.29% | 28.57%
+Ultrasonic cleaners and baths | Hospitals | 7 years | 14.29% | 28.57%
+Handpiece cleaners | Dental services | 5 years | 20.00% | 40.00%
+Vacuum cleaners, ride on | Retirement village and accommodation for the aged operation | 7 years | 14.29% | 28.57%
+Steam cleaners (Support assets) | Child care services | 3 years | 33.33% | 66.67%
+Vacuum cleaners (Support assets) | Child care services | 3 years | 33.33% | 66.67%
+Parts cleaners and washers | Automotive repair and maintenance | 7 years | 14.29% | 28.57%
+Steam cleaners (Detailing assets) | Automotive body, paint and interior repair n.e.c. | 10 years | 10.00% | 20.00%
+Vacuum cleaners (Detailing assets) | Automotive body, paint and interior repair n.e.c. | 10 years | 10.00% | 20.00%
+Water pressure cleaners (Smash repair assets) | Automotive body, paint and interior repair n.e.c. | 3 years | 33.33% | 66.67%
+Pressure cleaners/washers | Other machinery and equipment repair and maintenance | 4 years | 25.00% | 50.00%
+Other portable cleaners (including upright machines) | Laundry and dry cleaning services | 5 years | 20.00% | 40.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/cleaners/#source
+- Cleaners (brush and laser): https://duguid.com.au/tools/depreciation-rates/industry/confectionery-manufacturing/cleaners/
+- Cleaners (Tennis court assets): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/cleaners/
+- Water pressure cleaners (AGRICULTURE, FORESTRY AND FISHING): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/water-pressure-cleaners/
+- Peanut pre-cleaners: https://duguid.com.au/tools/depreciation-rates/industry/agriculture/peanut-pre-cleaners/
+- Pea-viners, pea cleaners, vine and straw conveyors: https://duguid.com.au/tools/depreciation-rates/industry/vegetable-growing-outdoors-and-sugar/pea-viners-pea-cleaners-vine-and-straw-conveyors/
+- Water pressure cleaners (General assets): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-tree-nut-growing/water-pressure-cleaners/
+- Grain cleaners: https://duguid.com.au/tools/depreciation-rates/industry/beef-cattle-feedlots/grain-cleaners/
+- High pressure cleaners: https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/high-pressure-cleaners/
+- Tongue cleaners: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/tongue-cleaners/
+- Cleaning and pre-cleaning assets (including seed cleaners and vibratory screens): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/cleaning-and-pre-cleaning-assets/
+- Grain screen cleaners: https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/grain-screen-cleaners/
+- Barley and malt cleaning assets (including deculmers, dust extractors, indented cylinders, magnetic cleaners, malt shakers, screeners): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/barley-and-malt-cleaning-assets/
+- Paddy cleaners and pre-cleaners: https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/paddy-cleaners-and-pre-cleaners/
+- Ancillary assets (including basket/crate washers, basket stack movers, crate/pan stackers and unstackers, depanners/detinners, foil handling denesters, oil spray units, pan cleaners, and topping applicators): https://duguid.com.au/tools/depreciation-rates/industry/bakery-product-manufacturing/ancillary-assets/
+- Pre-cleaners (intake cleaners): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/pre-cleaners/
+- Other assets (including cleaners, flotation cells, pulpers and repulpers, refiners, screens and washers/thickeners): https://duguid.com.au/tools/depreciation-rates/industry/pulp-paper-and-converted-paper-product/other-assets/
+- Stock preparation assets (including cleaners, flotation cells, pulpers and repulpers, refiners, screens and washers/thickeners): https://duguid.com.au/tools/depreciation-rates/industry/pulp-paper-and-converted-paper-product/stock-preparation-assets/
+- Washing machines and tanks (including ultrasonic cleaners/washers and other hot solvent small parts washing assets) (Maintenance workshop and tool room assets): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/metal-stamping-and-blanking-washing-machines-and-tanks/
+- Washing machines and tanks (including ultrasonic cleaners/washers and other hot solvent small parts washing assets) (Toolroom assets): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/motor-car-engine-assembly-and-washing-machines-and-tanks/
+- Cleaning assets (including high pressure cleaners): https://duguid.com.au/tools/depreciation-rates/industry/railway-rolling-stock-manufacturing-and/cleaning-assets/
+- Portable wet and dry vacuum cleaners: https://duguid.com.au/tools/depreciation-rates/industry/wooden-furniture-and-upholstered-seat/portable-wet-and-dry-vacuum-cleaners/
+- Vacuum cleaners (Accommodation): https://duguid.com.au/tools/depreciation-rates/industry/accommodation/vacuum-cleaners/
+- Generally (including ballast wagons/cleaners/regulators, rail grinders, sleeper laying machines and track recorders): https://duguid.com.au/tools/depreciation-rates/industry/rail-freight-and-passenger-transport/rail-mounted-track-generally/
+- Film handling and maintenance equipment (including splicers, footage counters, spools and reels, stripper plates, rewinders, spinners, trolleys and cleaners): https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-exhibition/film-handling-and-maintenance-equipment/
+- Vacuum cleaners, portable: https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/vacuum-cleaners-portable/
+- Batteries, deep cycle (including those used in ride-on polishers, scrubbers, sweepers and vacuum cleaners): https://duguid.com.au/tools/depreciation-rates/industry/building-and-other-industrial-cleaning/batteries-deep-cycle/
+- Benchtop ultrasonic cleaners: https://duguid.com.au/tools/depreciation-rates/industry/health-care-and-social-assistance/benchtop-ultrasonic-cleaners/
+- Ultrasonic cleaners and baths: https://duguid.com.au/tools/depreciation-rates/industry/hospitals/ultrasonic-cleaners-and-baths/
+- Handpiece cleaners: https://duguid.com.au/tools/depreciation-rates/industry/dental-services/handpiece-cleaners/
+- Vacuum cleaners, ride on: https://duguid.com.au/tools/depreciation-rates/industry/retirement-village-and-accommodation-for/vacuum-cleaners-ride-on/
+- Steam cleaners (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/child-care-services/steam-cleaners/
+- Vacuum cleaners (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/child-care-services/vacuum-cleaners/
+- Parts cleaners and washers: https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/parts-cleaners-and-washers/
+- Steam cleaners (Detailing assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-body-paint-and-interior/steam-cleaners/
+- Vacuum cleaners (Detailing assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-body-paint-and-interior/vacuum-cleaners/
+- Water pressure cleaners (Smash repair assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-body-paint-and-interior/water-pressure-cleaners/
+- Pressure cleaners/washers: https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/pressure-cleaners-washers/
+- Other portable cleaners (including upright machines): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/other-portable-cleaners/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

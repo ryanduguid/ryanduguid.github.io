@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufactur
 
 ‘Packaging assets: Inspection equipment …’, for an asset used in Sugar manufacturing, has an effective life of 10 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2011.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -59,6 +59,10 @@ Inspection equipment (including checkweighers, metal detectors, counting machine
 Inspection equipment (including checkweighers, metal detectors, counting machines etc) (Other food product manufacturing n.e.c.) | Other food product manufacturing n.e.c. | 12 years | 8.33% | 16.67%
 Inspection equipment (including checkweighers, metal detectors, counting machines etc) (Packaging machines) | Table B, Packaging machines | 10 years | 10.00% | 20.00%
 
+## Compare across industries
+
+Packaging assets: effective life by industry compares the 200 rows named or headed ‘Packaging assets’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 10 years to work out each year’s decline in value.
@@ -88,6 +92,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Inspection equipment (including checkweighers, metal detectors, counting machines): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-inspection-equipment/
 - Inspection equipment (including checkweighers, metal detectors, counting machines etc) (Other food product manufacturing n.e.c.): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/inspection-equipment/
 - Inspection equipment (including checkweighers, metal detectors, counting machines etc) (Packaging machines): https://duguid.com.au/tools/depreciation-rates/asset/packaging-machines/inspection-equipment/
+- Packaging assets: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/packaging-assets/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

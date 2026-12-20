@@ -61,6 +61,11 @@ fn cap(words: Vec<String>, max: usize) -> Vec<String> {
     out
 }
 
+/// The address part of a name page, from the name's label.
+pub fn name_slug(label: &str) -> String {
+    cap(words(label), SLUG_MAX).join("-")
+}
+
 pub fn group_slug(group: &Group) -> String {
     let heading = match group.table {
         Table::A => group.heading.clone(),

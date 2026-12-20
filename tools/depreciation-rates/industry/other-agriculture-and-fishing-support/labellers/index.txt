@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/other-agricultur
 
 ‘Packaging assets: Labellers’, for an asset used in Other agriculture and fishing support services, has an effective life of 5 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2017.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -54,6 +54,10 @@ Labellers (Bottling assets) | Spirit manufacturing | 10 years | 10.00% | 20.00%
 Labellers (Bottle and cask filling, sealing and coding assets) | Wine and other alcoholic beverage manufacturing | 10 years | 10.00% | 20.00%
 Labellers (including laser coders and label applicators) | Paint and coatings manufacturing | 7 years | 14.29% | 28.57%
 
+## Compare across industries
+
+Labellers: effective life by industry compares the 9 rows named ‘Labellers’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 5 years to work out each year’s decline in value.
@@ -80,6 +84,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Labellers (Bottling assets): https://duguid.com.au/tools/depreciation-rates/industry/spirit-manufacturing/labellers/
 - Labellers (Bottle and cask filling, sealing and coding assets): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/labellers/
 - Labellers (including laser coders and label applicators): https://duguid.com.au/tools/depreciation-rates/industry/paint-and-coatings-manufacturing/labellers/
+- Labellers: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/labellers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

@@ -16,9 +16,10 @@ import config from '../../playwright.config.mjs';
 const routes = [
   ...[...readFileSync('sitemap.xml', 'utf8').matchAll(/<loc>https:\/\/duguid\.com\.au([^<]+)<\/loc>/g)]
     .map(([, path]) => [path, path]),
-  // The effective life pages have their own sitemap of 7,672 pages, all from one
+  // The effective life pages have their own sitemap of 8,100 pages, all from one
   // generator, so a fixed sample stands for them: both indexes, the largest group,
-  // a row in it, a row whose heading has a sign outside the web fonts and a Table B row.
+  // a row in it, a row whose heading has a sign outside the web fonts, a Table B row,
+  // the index of asset names and the name page with the most rows.
   ...[
     '/tools/depreciation-rates/industry/',
     '/tools/depreciation-rates/asset/',
@@ -26,6 +27,8 @@ const routes = [
     '/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/accumulators-and-loopers/',
     '/tools/depreciation-rates/industry/telecommunications-services/high-capacity-licensed-microwave-radio-system-68-mb/',
     '/tools/depreciation-rates/asset/accommodation-units-in-caravan-tourist/other-accommodation-units/',
+    '/tools/depreciation-rates/compare/',
+    '/tools/depreciation-rates/compare/tanks/',
   ].map((path) => [path, path]),
   ['not-found page', '/404.html'],
 ];

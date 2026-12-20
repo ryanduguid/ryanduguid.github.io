@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta
 
 ‘Cold formed and nut based cereal bar manufacturing assets: Enrobers’, for an asset used in Cereal and pasta product manufacturing, has an effective life of 12 1/2 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2008.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -53,6 +53,10 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Enrobers (including dippers) | Dairy product manufacturing | 15 years | 6.67% | 13.33%
 Enrobers (chocolate, coconut etc) | Confectionery manufacturing | 15 years | 6.67% | 13.33%
 
+## Compare across industries
+
+Enrobers: effective life by industry compares the 3 rows named ‘Enrobers’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 12 1/2 years to work out each year’s decline in value.
@@ -78,6 +82,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Tempering machines (Cold formed and nut based cereal bar manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/tempering-machines/
 - Enrobers (including dippers): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/enrobers/
 - Enrobers (chocolate, coconut etc): https://duguid.com.au/tools/depreciation-rates/industry/confectionery-manufacturing/enrobers/
+- Enrobers: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/enrobers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

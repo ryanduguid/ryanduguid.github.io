@@ -1667,6 +1667,16 @@ fn nested_collection_breadcrumbs_name_their_hub() {
     );
     assert!(contracts::collection_breadcrumb_shape(contracts::EMBED_REL, "Leaf", "").is_none());
     assert_eq!(
+        names("tools/depreciation-rates/compare/forklifts/index.html"),
+        [
+            "Home",
+            "Tools",
+            "Depreciation rates",
+            "Effective lives by asset name",
+            "Leaf"
+        ]
+    );
+    assert_eq!(
         names("tools/accounting-questions/gst-bas/index.html"),
         ["Home", "Tools", "Accounting questions", "Leaf"]
     );

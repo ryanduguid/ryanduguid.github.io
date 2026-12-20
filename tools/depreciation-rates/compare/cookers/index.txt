@@ -1,0 +1,111 @@
+# Cookers: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/cookers/
+
+> Cookers: effective life of 10 to 25 years in 12 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Cookers: effective life by industry
+
+Rows named or headed ‘Cookers’ have an effective life of 10 to 25 years in the Commissioner’s 2025 effective life determination, which lists 12 of them across 5 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named or headed ‘Cookers’
+
+The lives range from 10 to 25 years: 5 of the 12 rows have an effective life of 15 years.
+
+Rows named or headed ‘Cookers’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Cookers (Aquaculture) | Aquaculture | 10 years | 10.00% | 20.00%
+Cookers (Dried fruit (other than sun-dried) manufacturing assets / Processing assets / Fruit and vegetable processing) | Fruit and vegetable processing | 15 years | 6.67% | 13.33%
+Cookers (Jam, pickles and sauces manufacturing assets / Processing assets / Fruit and vegetable processing) | Fruit and vegetable processing | 10 years | 10.00% | 20.00%
+Rotary atmospheric sterilisers | Fruit and vegetable processing | 20 years | 5.00% | 10.00%
+Rotary pressure sterilisers | Fruit and vegetable processing | 10 years | 10.00% | 20.00%
+Static retorts | Fruit and vegetable processing | 15 years | 6.67% | 13.33%
+Cookers (including conditioners and preheaters) | Oil and fat manufacturing | 25 years | 4.00% | 8.00%
+Cookers (Preparatory and extraction assets) | Oil and fat manufacturing | 15 years | 6.67% | 13.33%
+Cookers (Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets)) | Cereal and pasta product manufacturing | 15 years | 6.67% | 13.33%
+Cookers (Frozen appetiser and finger food manufacturing assets) | Other food product manufacturing n.e.c. | 12 years | 8.33% | 16.67%
+Cookers (Processing assets generally) | Other food product manufacturing n.e.c. | 12 years | 8.33% | 16.67%
+Cookers (Peanut oil crushing assets) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Cookers’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Cookers and driers (includes batch cookers, continuous cookers, continuous driers and pre-heater) | Meat processing | 15 years | 6.67% | 13.33%
+Tripe cookers/centrifuges | Meat processing | 10 years | 10.00% | 20.00%
+Ovens and cookers (including gyro, spiral, steam, thermal fluid fryers, vertical airflow etc) | Poultry processing | 15 years | 6.67% | 13.33%
+Production assets generally for bacon, ham, meat emulsion products, smallgoods etc (including band saws, cookers, cutters, deboning machines, dicing machines, emulsifiers, filling machines, grinding machines, guillotines, injecting machines, massaging machines, meat pumps, microwave cooking tunnels, mixing machines, netting machines, pump grinders, sausage linkers, shredders, tumbling machines etc) | Cured meat and smallgoods manufacturing | 12 years | 8.33% | 16.67%
+Syrup cookers and kettles (including fire cookers) | Cereal and pasta product manufacturing | 15 years | 6.67% | 13.33%
+Cookers/kettles (Fill preparation assets) | Cereal and pasta product manufacturing | 15 years | 6.67% | 13.33%
+Long goods/short goods pasta making assets (including blanchers/cookers, formers, gnocchi making machines, laminators, presses, ravioli making machines, sheeters etc) | Cereal and pasta product manufacturing | 12 1/2 years | 8.00% | 16.00%
+Make-up assets (including croissant making machines, crumpet making machines, crumbers, cutters, depositors, dividers, dough pumps, dough piece check weighers, extruders, final moulder/panners, first/intermediate provers, gauge rolls, laminators, meat cookers, meat extruders, moulders, muffin making machines, pie making machines, roll making machines, rounder/airflow handers, sheeters and stampers) | Bakery product manufacturing | 12 1/2 years | 8.00% | 16.00%
+Cookers, drying rooms, ovens, roasters, mixers and melting stations (caramel, fruit, nougat, wafer etc) | Confectionery manufacturing | 15 years | 6.67% | 13.33%
+Frozen lasagne manufacturing assets generally (including cookers, cutters, depositors, extruders, lasagne making machines, mixers and sheeters) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Frozen pre-prepared meal manufacturing assets (including cookers and kettles, depositors, fillers, meat injectors and tenderisers, mixers, multihead weighers, ovens, particle and sauce applicators and rice/pasta cookers) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Jet cookers | Basic organic chemical manufacturing | 10 years | 10.00% | 20.00%
+Sushi making assets (including rice cookers, rice mixers and sushi robots) | Supermarket and grocery stores | 7 years | 14.29% | 28.57%
+Bench top appliances – small portable type (including blenders, food processors, grills, rice cookers and toasters) | Cafes, restaurants, takeaway food services, pubs, taverns, bars and clubs (hospitality) | 3 years | 33.33% | 66.67%
+Sliding trays and cookers | Residential property operators | 10 years | 10.00% | 20.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/cookers/#source
+- Cookers (Aquaculture): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/cookers/
+- Cookers (Dried fruit (other than sun-dried) manufacturing assets / Processing assets / Fruit and vegetable processing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/dried-fruit-manufacturing-assets-cookers/
+- Cookers (Jam, pickles and sauces manufacturing assets / Processing assets / Fruit and vegetable processing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/jam-pickles-and-sauces-cookers/
+- Rotary atmospheric sterilisers: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/rotary-atmospheric-sterilisers/
+- Rotary pressure sterilisers: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/rotary-pressure-sterilisers/
+- Static retorts: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/static-retorts/
+- Cookers (including conditioners and preheaters): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/edible-oil-or-fat-blended-cookers/
+- Cookers (Preparatory and extraction assets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/linseed-or-flaxseed-and-other-cookers/
+- Cookers (Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets)): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/cookers/
+- Cookers (Frozen appetiser and finger food manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/frozen-appetiser-and-finger-food-cookers/
+- Cookers (Processing assets generally): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/processing-assets-generally-cookers/
+- Cookers (Peanut oil crushing assets): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/peanut-processing-assets-cookers/
+- Cookers and driers (includes batch cookers, continuous cookers, continuous driers and pre-heater): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/cookers-and-driers/
+- Tripe cookers/centrifuges: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/tripe-cookers-centrifuges/
+- Ovens and cookers (including gyro, spiral, steam, thermal fluid fryers, vertical airflow etc): https://duguid.com.au/tools/depreciation-rates/industry/poultry-processing/ovens-and-cookers/
+- Production assets generally for bacon, ham, meat emulsion products, smallgoods etc (including band saws, cookers, cutters, deboning machines, dicing machines, emulsifiers, filling machines, grinding machines, guillotines, injecting machines, massaging machines, meat pumps, microwave cooking tunnels, mixing machines, netting machines, pump grinders, sausage linkers, shredders, tumbling machines etc): https://duguid.com.au/tools/depreciation-rates/industry/cured-meat-and-smallgoods-manufacturing/production-assets-generally-for-bacon-ham-meat-emulsion/
+- Syrup cookers and kettles (including fire cookers): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/syrup-cookers-and-kettles/
+- Cookers/kettles (Fill preparation assets): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/cookers-kettles/
+- Long goods/short goods pasta making assets (including blanchers/cookers, formers, gnocchi making machines, laminators, presses, ravioli making machines, sheeters etc): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/long-goods-short-goods-pasta-making-assets/
+- Make-up assets (including croissant making machines, crumpet making machines, crumbers, cutters, depositors, dividers, dough pumps, dough piece check weighers, extruders, final moulder/panners, first/intermediate provers, gauge rolls, laminators, meat cookers, meat extruders, moulders, muffin making machines, pie making machines, roll making machines, rounder/airflow handers, sheeters and stampers): https://duguid.com.au/tools/depreciation-rates/industry/bakery-product-manufacturing/make-up-assets/
+- Cookers, drying rooms, ovens, roasters, mixers and melting stations (caramel, fruit, nougat, wafer etc): https://duguid.com.au/tools/depreciation-rates/industry/confectionery-manufacturing/cookers-drying-rooms-ovens-roasters-mixers-and-melting/
+- Frozen lasagne manufacturing assets generally (including cookers, cutters, depositors, extruders, lasagne making machines, mixers and sheeters): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/frozen-lasagne-manufacturing-assets-generally/
+- Frozen pre-prepared meal manufacturing assets (including cookers and kettles, depositors, fillers, meat injectors and tenderisers, mixers, multihead weighers, ovens, particle and sauce applicators and rice/pasta cookers): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/frozen-pre-prepared-meal-manufacturing-assets/
+- Jet cookers: https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/jet-cookers/
+- Sushi making assets (including rice cookers, rice mixers and sushi robots): https://duguid.com.au/tools/depreciation-rates/industry/supermarket-and-grocery-stores/sushi-making-assets/
+- Bench top appliances – small portable type (including blenders, food processors, grills, rice cookers and toasters): https://duguid.com.au/tools/depreciation-rates/industry/cafes-restaurants-takeaway-food-services/bench-top-appliances-small-portable-type/
+- Sliding trays and cookers: https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/sliding-trays-and-cookers/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

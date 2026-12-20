@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta
 
 ‘Quality control assets: Metal detectors’, for an asset used in Cereal and pasta product manufacturing, has an effective life of 10 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2008.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -52,6 +52,10 @@ Metal detectors (Support assets) | Sanitary paper product manufacturing | 10 yea
 Metal detectors (Salt manufacturing and refining assets) | Basic inorganic chemical manufacturing | 10 years | 10.00% | 20.00%
 Metal detectors (Production assets) | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
 
+## Compare across industries
+
+Metal detectors: effective life by industry compares the 8 rows named ‘Metal detectors’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 10 years to work out each year’s decline in value.
@@ -76,6 +80,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Metal detectors (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/sanitary-paper-product-manufacturing/metal-detectors/
 - Metal detectors (Salt manufacturing and refining assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/metal-detectors/
 - Metal detectors (Production assets): https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/metal-detectors/
+- Metal detectors: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/metal-detectors/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

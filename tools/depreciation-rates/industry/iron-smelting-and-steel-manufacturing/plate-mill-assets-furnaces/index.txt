@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-an
 
 ‘Plate mill assets: Furnaces …’, for an asset used in Iron smelting and steel manufacturing, has an effective life of 20 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2010.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -61,6 +61,10 @@ Similarly named rows. Effective lives and rates from the source determination.
 Row | Industry or table | Life | Prime cost | Diminishing value
 Furnaces (including dosing, holding and melting) | Non-ferrous metal casting | 15 years | 6.67% | 13.33%
 
+## Compare across industries
+
+Furnaces: effective life by industry compares the 5 rows named or headed ‘Furnaces’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 20 years to work out each year’s decline in value.
@@ -89,6 +93,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Shears (including crop, divide, scrap, rotary trim, guillotine and end shears): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/plate-mill-assets-shears/
 - Iron smelting and steel manufacturing: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/
 - Furnaces (including dosing, holding and melting): https://duguid.com.au/tools/depreciation-rates/industry/non-ferrous-metal-casting/furnaces/
+- Furnaces: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/furnaces/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

@@ -1,0 +1,531 @@
+# Tanks: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
+
+> Tanks: effective life of 10 to 40 years in 71 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Tanks: effective life by industry
+
+Rows named or headed ‘Tanks’ have an effective life of 10 to 40 years in the Commissioner’s 2025 effective life determination, which lists 71 of them across 26 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named or headed ‘Tanks’
+
+The lives range from 10 to 40 years: 26 of the 71 rows have an effective life of 20 years.
+
+Rows named or headed ‘Tanks’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Tanks (AGRICULTURE, FORESTRY AND FISHING) | AGRICULTURE, FORESTRY AND FISHING | 10 years | 10.00% | 20.00%
+Tanks (Fruit and tree nut growing) | Fruit and tree nut growing | 10 years | 10.00% | 20.00%
+Constant density and thickening | Mineral sand mining | 20 years | 5.00% | 10.00%
+Generally (including acid leaching and water) | Mineral sand mining | 15 years | 6.67% | 13.33%
+Chemical storage tanks (Dairy product manufacturing) | Dairy product manufacturing | 15 years | 6.67% | 13.33%
+Water storage tanks (Dairy product manufacturing) | Dairy product manufacturing | 20 years | 5.00% | 10.00%
+Tanks (including storage, mixing, process and balance tanks) | Dairy product manufacturing | 20 years | 5.00% | 10.00%
+Blending and mixing tanks | Fruit and vegetable processing | 25 years | 4.00% | 8.00%
+Debittering tanks | Fruit and vegetable processing | 30 years | 3.33% | 6.67%
+Generally (Fruit and vegetable processing) | Fruit and vegetable processing | 30 years | 3.33% | 6.67%
+Jacketed (Storage tanks) | Fruit and vegetable processing | 20 years | 5.00% | 10.00%
+Refrigerated (Storage tanks) | Fruit and vegetable processing | 20 years | 5.00% | 10.00%
+Waste water storage/treatment tanks (Tanks) | Fruit and vegetable processing | 20 years | 5.00% | 10.00%
+Tanks (Molasses storage assets) | Sugar manufacturing | 30 years | 3.33% | 6.67%
+Water storage tanks (Tanks (excluding molasses storage tanks)) | Sugar manufacturing | 25 years | 4.00% | 8.00%
+Mild steel (Sugar milling assets / Support assets / Tanks (excluding molasses storage tanks) / Other tanks / Sugar manufacturing) | Sugar manufacturing | 20 years | 5.00% | 10.00%
+Plastic (Sugar milling assets / Support assets / Tanks (excluding molasses storage tanks) / Other tanks / Sugar manufacturing) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Stainless steel (Sugar milling assets / Support assets / Tanks (excluding molasses storage tanks) / Other tanks / Sugar manufacturing) | Sugar manufacturing | 30 years | 3.33% | 6.67%
+Water storage tanks (Sugar manufacturing) | Sugar manufacturing | 25 years | 4.00% | 8.00%
+Mild steel (Sugar refining assets / Support assets / Tanks / Other tanks / Sugar manufacturing) | Sugar manufacturing | 20 years | 5.00% | 10.00%
+Plastic (Sugar refining assets / Support assets / Tanks / Other tanks / Sugar manufacturing) | Sugar manufacturing | 15 years | 6.67% | 13.33%
+Stainless steel (Sugar refining assets / Support assets / Tanks / Other tanks / Sugar manufacturing) | Sugar manufacturing | 30 years | 3.33% | 6.67%
+Tanks (including holding, liquid storage and water) | Prepared animal and bird feed manufacturing | 20 years | 5.00% | 10.00%
+Tanks (Support assets) | Other food product manufacturing n.e.c. | 30 years | 3.33% | 6.67%
+Hot water | Soft drink, cordial and syrup manufacturing | 25 years | 4.00% | 8.00%
+Liquid carbon dioxide (CO2) storage (Soft drink, cordial and syrup manufacturing) | Soft drink, cordial and syrup manufacturing | 20 years | 5.00% | 10.00%
+Chemical storage (Storage) | Soft drink, cordial and syrup manufacturing | 20 years | 5.00% | 10.00%
+Generally (Storage) | Soft drink, cordial and syrup manufacturing | 30 years | 3.33% | 6.67%
+Beer fermentation and storage | Beer manufacturing (except non-alcoholic beer) | 30 years | 3.33% | 6.67%
+Chemical storage (Tanks) | Beer manufacturing (except non-alcoholic beer) | 20 years | 5.00% | 10.00%
+Cold service storage | Beer manufacturing (except non-alcoholic beer) | 25 years | 4.00% | 8.00%
+Condensate collection | Beer manufacturing (except non-alcoholic beer) | 25 years | 4.00% | 8.00%
+Hot service storage | Beer manufacturing (except non-alcoholic beer) | 25 years | 4.00% | 8.00%
+Liquid carbon dioxide (CO2) storage (Beer manufacturing (except non-alcoholic beer)) | Beer manufacturing (except non-alcoholic beer) | 20 years | 5.00% | 10.00%
+Trub (Tanks) | Beer manufacturing (except non-alcoholic beer) | 25 years | 4.00% | 8.00%
+Yeast storage | Beer manufacturing (except non-alcoholic beer) | 25 years | 4.00% | 8.00%
+Pressure tanks (for sparkling wine) | Wine and other alcoholic beverage manufacturing | 20 years | 5.00% | 10.00%
+Waste water storage/treatment tanks (Tanks (including insulation, agitators, pump over systems and monitoring instrumentation)) | Wine and other alcoholic beverage manufacturing | 15 years | 6.67% | 13.33%
+Water storage tanks (Tanks (including insulation, agitators, pump over systems and monitoring instrumentation)) | Wine and other alcoholic beverage manufacturing | 30 years | 3.33% | 6.67%
+Open (Wine fermenters) | Wine and other alcoholic beverage manufacturing | 30 years | 3.33% | 6.67%
+Rotary (Wine fermenters) | Wine and other alcoholic beverage manufacturing | 30 years | 3.33% | 6.67%
+Static (Wine fermenters) | Wine and other alcoholic beverage manufacturing | 30 years | 3.33% | 6.67%
+Sweeping arm | Wine and other alcoholic beverage manufacturing | 30 years | 3.33% | 6.67%
+Wine storage tanks | Wine and other alcoholic beverage manufacturing | 30 years | 3.33% | 6.67%
+Tanks (Pulp and paper mill assets) | Pulp, paper and converted paper product manufacturing | 20 years | 5.00% | 10.00%
+Tanks (Liquid carbon dioxide (CO2) storage assets) | Industrial gas manufacturing | 30 years | 3.33% | 6.67%
+Tanks (Molasses assets) | Basic organic chemical manufacturing | 30 years | 3.33% | 6.67%
+Tanks (including fertiliser additive mixing and buffer tanks) | Basic organic chemical manufacturing | 20 years | 5.00% | 10.00%
+Plastic (Chemical tanks (including clean–in-place (CIP) tanks)) | Basic organic chemical manufacturing | 15 years | 6.67% | 13.33%
+Other (Chemical tanks (including clean–in-place (CIP) tanks)) | Basic organic chemical manufacturing | 20 years | 5.00% | 10.00%
+Stainless steel (Ethanol and petroleum tanks) | Basic organic chemical manufacturing | 30 years | 3.33% | 6.67%
+Other (Ethanol and petroleum tanks) | Basic organic chemical manufacturing | 25 years | 4.00% | 8.00%
+Water tanks (including condensate collection tanks) | Basic organic chemical manufacturing | 25 years | 4.00% | 8.00%
+Tanks (Nitric acid storage assets) | Basic inorganic chemical manufacturing | 25 years | 4.00% | 8.00%
+Tanks (Eucalyptus oil plant) | Other basic chemical product manufacturing n.e.c. | 40 years | 2.50% | 5.00%
+Tanks (General) | Plaster product manufacturing | 20 years | 5.00% | 10.00%
+Tanks (Fuel storage assets) | Ready-mixed concrete manufacturing | 25 years | 4.00% | 8.00%
+Conditioner, slurry, polymer, liquid flocculants and mixer tanks | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Water tanks (Basic oxygen steelmaking (BOS) and electric arc furnace (EAF) steel making assets / Water treatment assets / Tanks / Iron smelting and steel manufacturing) | Iron smelting and steel manufacturing | 25 years | 4.00% | 8.00%
+Sludge, chemical storage and dosing tanks | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Water tanks (Primary metal product casting assets / Water treatment assets / Tanks / Iron smelting and steel manufacturing) | Iron smelting and steel manufacturing | 25 years | 4.00% | 8.00%
+Tanks (Iron smelting and steel manufacturing) | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Tanks (Waste water treatment assets) | Motor vehicle manufacturing | 30 years | 3.33% | 6.67%
+Tanks (including washing and water tanks) | Railway rolling stock manufacturing and repair services | 20 years | 5.00% | 10.00%
+Chemical storage tanks (WHOLESALE TRADE) | WHOLESALE TRADE | 15 years | 6.67% | 13.33%
+Water storage tanks (WHOLESALE TRADE) | WHOLESALE TRADE | 20 years | 5.00% | 10.00%
+Tanks (Fuel supply assets) | Airport operations and other air transport support services | 25 years | 4.00% | 8.00%
+Tanks (including waste oil tanks) | Automotive repair and maintenance | 20 years | 5.00% | 10.00%
+Tanks (Automotive body, paint and interior repair n.e.c.) | Automotive body, paint and interior repair n.e.c. | 20 years | 5.00% | 10.00%
+Tanks (Waste water filtering system assets) | Automotive body, paint and interior repair n.e.c. | 15 years | 6.67% | 13.33%
+Tanks (Waste water treatment and recycling system assets) | Laundry and dry cleaning services | 20 years | 5.00% | 10.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Tanks’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Fermentation tanks (Coffee assets) | AGRICULTURE, FORESTRY AND FISHING | 10 years | 10.00% | 20.00%
+Effluent recycle tanks | AGRICULTURE, FORESTRY AND FISHING | 12 years | 8.33% | 16.67%
+Evaporative cooling systems (including frames, pipes, pumps, tanks and coolpads) | Poultry farming for breeding, eggs and meat | 10 years | 10.00% | 20.00%
+Effluent tanks (concrete) | Pig farming | 20 years | 5.00% | 10.00%
+Electrolysis process assets (including electrowinning process and electro refining process assets including tanks) | MINING | 20 years | 5.00% | 10.00%
+Precipitation process assets (including tanks and agitators) | MINING | 20 years | 5.00% | 10.00%
+Fuel storage tanks (Materials handling assets) | MINING | 30 years | 3.33% | 6.67%
+Gas storage tanks and spheres | MINING | 25 years | 4.00% | 8.00%
+Water storage tanks (Materials handling assets) | MINING | 30 years | 3.33% | 6.67%
+Flotation assets (including tanks, launders, agitators, air supply and reagent dosing equipment) | MINING | 20 years | 5.00% | 10.00%
+Flotation assets (including agitation air supply systems, launders, reagent dosing systems and tanks) | Coal mining | 20 years | 5.00% | 10.00%
+Fuel storage tanks (Infrastructure support assets) | Coal mining | 30 years | 3.33% | 6.67%
+Gas storage tanks (Infrastructure support assets) | Coal mining | 25 years | 4.00% | 8.00%
+Water storage tanks (Infrastructure support assets) | Coal mining | 30 years | 3.33% | 6.67%
+LNG holding facility assets (including boil off gas compressors, cryogenic storage tanks, loading arms, pumps and tanks) | Oil and gas extraction | 30 years | 3.33% | 6.67%
+Storage and loading assets (including cryogenic storage tanks, jetties, loading arms, LPG chillers and pumps) | Oil and gas extraction | 30 years | 3.33% | 6.67%
+Flash tanks (Trunkline onshore terminal (TOT) assets) | Oil and gas extraction | 20 years | 5.00% | 10.00%
+Storage ponds and tanks for water and brine | Oil and gas extraction | 30 years | 3.33% | 6.67%
+Elution storage tanks | Gold ore mining | 17 years | 5.88% | 11.76%
+Mobile fluid tanks | Other mining support services | 10 years | 10.00% | 20.00%
+Frac tanks | Other mining support services | 10 years | 10.00% | 20.00%
+Blood drying equipment (includes blood holding tanks, agitated holding tanks, coagulators, driers, decanters and dried blood hoppers) | Meat processing | 10 years | 10.00% | 20.00%
+Tallow storage tanks | Meat processing | 15 years | 6.67% | 13.33%
+Scalding tanks | Meat processing | 15 years | 6.67% | 13.33%
+Effluent storage tanks | Meat processing | 15 years | 6.67% | 13.33%
+Water storage tanks (Water assets) | Meat processing | 20 years | 5.00% | 10.00%
+Waxing tanks | Poultry processing | 8 years | 12.50% | 25.00%
+Shrink dip tanks and shrink wrap tunnels | Poultry processing | 10 years | 10.00% | 20.00%
+Shrink dip tanks and shrink tunnels | Cured meat and smallgoods manufacturing | 10 years | 10.00% | 20.00%
+Clean-in-place (CIP) system assets (including pipes, pumps and tanks) (Ancillary and support assets) | Dairy product manufacturing | 15 years | 6.67% | 13.33%
+Fermentation tanks (Assets for yoghurt manufacturing) | Dairy product manufacturing | 20 years | 5.00% | 10.00%
+Sulphur tanks | Fruit and vegetable processing | 15 years | 6.67% | 13.33%
+Break tanks | Fruit and vegetable processing | 20 years | 5.00% | 10.00%
+Washers (including brush washers, flume tanks and pre-clean water hoppers) | Fruit and vegetable processing | 15 years | 6.67% | 13.33%
+Clean-in-place (CIP) system assets (including pipes, pumps and tanks) (Support assets) | Fruit and vegetable processing | 15 years | 6.67% | 13.33%
+Tanks and vats (including blending, holding and mixing tanks) (Jam, pickles and sauces manufacturing assets / Processing assets / Fruit and vegetable processing) | Fruit and vegetable processing | 15 years | 6.67% | 13.33%
+Tanks and vats (including blending, holding and mixing tanks) (Preserved fruit and vegetable manufacturing assets / Processing assets / Fruit and vegetable processing) | Fruit and vegetable processing | 15 years | 6.67% | 13.33%
+Bulk oil storage tanks | Oil and fat manufacturing | 30 years | 3.33% | 6.67%
+Tanks and vats | Oil and fat manufacturing | 15 years | 6.67% | 13.33%
+Clean-in-place (CIP) system assets (including pipes, pumps and tanks) (Malt manufacturing assets) | Grain mill product manufacturing | 15 years | 6.67% | 13.33%
+Slurry tanks | Grain mill product manufacturing | 25 years | 4.00% | 8.00%
+Digester/aeration tanks (Grain mill product manufacturing) | Grain mill product manufacturing | 25 years | 4.00% | 8.00%
+Storage tanks (including jacketed tanks) | Cereal and pasta product manufacturing | 20 years | 5.00% | 10.00%
+Flash tanks (Cane juice filtration and clarification assets) | Sugar manufacturing | 20 years | 5.00% | 10.00%
+Tanks and vats (chocolate, egg, syrup etc) | Confectionery manufacturing | 14 years | 7.14% | 14.29%
+Liquid tanks (including molasses and tallow) | Prepared animal and bird feed manufacturing | 20 years | 5.00% | 10.00%
+Liners for tanks | Prepared animal and bird feed manufacturing | 5 years | 20.00% | 40.00%
+Storage tanks (including polyvinylchloride (PVC) and steel construction) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Holding and storage tanks generally (including water storage tanks) | Other food product manufacturing n.e.c. | 20 years | 5.00% | 10.00%
+Digester/aeration tanks (Other food product manufacturing n.e.c.) | Other food product manufacturing n.e.c. | 25 years | 4.00% | 8.00%
+De-aerated water system assets (including pipes, pumps and tanks) (Soft drink, cordial and syrup manufacturing) | Soft drink, cordial and syrup manufacturing | 20 years | 5.00% | 10.00%
+Additive dosing systems assets (including pipes, pumps and tanks) | Soft drink, cordial and syrup manufacturing | 20 years | 5.00% | 10.00%
+Clean-in-place system (CIP) assets (including pipes, pumps and tanks) (Soft drink, cordial and syrup manufacturing) | Soft drink, cordial and syrup manufacturing | 15 years | 6.67% | 13.33%
+Syrup preparation assets (including tanks) | Soft drink, cordial and syrup manufacturing | 15 years | 6.67% | 13.33%
+Digester/aeration tanks (Soft drink, cordial and syrup manufacturing) | Soft drink, cordial and syrup manufacturing | 25 years | 4.00% | 8.00%
+De-aerated water system assets (including pipes, pumps and tanks) (Cellaring assets) | Beer manufacturing (except non-alcoholic beer) | 20 years | 5.00% | 10.00%
+Additive and hops dosing systems assets (including pipes, pumps and tanks) | Beer manufacturing (except non-alcoholic beer) | 20 years | 5.00% | 10.00%
+Gas collection and storage assets (including pipes bladders and tanks) | Beer manufacturing (except non-alcoholic beer) | 25 years | 4.00% | 8.00%
+Clean-in-place system (CIP) assets (including pipes, pumps and tanks) (Beer manufacturing (except non-alcoholic beer)) | Beer manufacturing (except non-alcoholic beer) | 15 years | 6.67% | 13.33%
+Digester/aeration tanks (Beer manufacturing (except non-alcoholic beer)) | Beer manufacturing (except non-alcoholic beer) | 25 years | 4.00% | 8.00%
+Fermenters, washbacks, vats and holding tanks | Spirit manufacturing | 25 years | 4.00% | 8.00%
+Gas storage pressure tanks | Wine and other alcoholic beverage manufacturing | 20 years | 5.00% | 10.00%
+Refrigeration assets (including compressors, condensers, evaporators and storage tanks) | Wine and other alcoholic beverage manufacturing | 15 years | 6.67% | 13.33%
+Chemical preparation assets (including tanks and pipes used for chemical preparation) | Pulp, paper and converted paper product manufacturing | 10 years | 10.00% | 20.00%
+Gas buffer and surge tanks | Industrial gas manufacturing | 25 years | 4.00% | 8.00%
+Calcium hydroxide settling ponds and tanks | Industrial gas manufacturing | 20 years | 5.00% | 10.00%
+Gas storage tanks (Tank truck assets) | Industrial gas manufacturing | 20 years | 5.00% | 10.00%
+Vacuum insulated tanks | Industrial gas manufacturing | 30 years | 3.33% | 6.67%
+Flash tanks (Cooking assets) | Basic organic chemical manufacturing | 20 years | 5.00% | 10.00%
+Liquefaction tanks (including cook tubes and slurry tanks) | Basic organic chemical manufacturing | 20 years | 5.00% | 10.00%
+Starch tanks | Basic organic chemical manufacturing | 25 years | 4.00% | 8.00%
+Fermentation tanks (Fermentation assets) | Basic organic chemical manufacturing | 30 years | 3.33% | 6.67%
+Filtering assets (including feed tanks, filtering vessels and hydrocyclone systems) | Basic organic chemical manufacturing | 20 years | 5.00% | 10.00%
+Hoppers, mixing tanks and storage tanks | Basic organic chemical manufacturing | 25 years | 4.00% | 8.00%
+Stillage and syrup tanks | Basic organic chemical manufacturing | 25 years | 4.00% | 8.00%
+Digester/aeration tanks (Basic organic chemical manufacturing) | Basic organic chemical manufacturing | 25 years | 4.00% | 8.00%
+Ammonia bullet tanks (including storage and surge tanks) | Basic inorganic chemical manufacturing | 30 years | 3.33% | 6.67%
+Ammonia storage tanks | Basic inorganic chemical manufacturing | 30 years | 3.33% | 6.67%
+ISOtainers and portable tanks | Basic inorganic chemical manufacturing | 15 years | 6.67% | 13.33%
+Clarifiers and settling tanks | Basic inorganic chemical manufacturing | 20 years | 5.00% | 10.00%
+Coating product tanks | Basic inorganic chemical manufacturing | 25 years | 4.00% | 8.00%
+Condensate tanks, flash drums and separators | Basic inorganic chemical manufacturing | 20 years | 5.00% | 10.00%
+Remelt and solution storage tanks (incorporating heating coils and stirrers) | Basic inorganic chemical manufacturing | 25 years | 4.00% | 8.00%
+Weak acid tanks | Basic inorganic chemical manufacturing | 30 years | 3.33% | 6.67%
+Salt flake growing tanks | Basic inorganic chemical manufacturing | 15 years | 6.67% | 13.33%
+Water baths/tanks, spray tanks, vacuum cooling | Rigid and semi-rigid polymer product manufacturing | 15 years | 6.67% | 13.33%
+Water tanks (Rigid and semi-rigid polymer product manufacturing) | Rigid and semi-rigid polymer product manufacturing | 15 years | 6.67% | 13.33%
+Bulk storage tanks | Paint and coatings manufacturing | 25 years | 4.00% | 8.00%
+Furnace tanks | Glass and glass product manufacturing | 12 years | 8.33% | 16.67%
+Hoppers, bins and tanks | Cement manufacturing | 20 years | 5.00% | 10.00%
+Polyethylene (PE) water tanks | Ready-mixed concrete manufacturing | 8 years | 12.50% | 25.00%
+Colour tanks (incorporating stirrers) | Concrete product manufacturing | 15 years | 6.67% | 13.33%
+Applicator batching assets (including hoppers, mixers and tanks, but excluding batching assets for anti-scuff hot glue/max applicators and oil applicators) | Concrete product manufacturing | 15 years | 6.67% | 13.33%
+Oil tanks (Concrete roof tile manufacturing assets) | Concrete product manufacturing | 30 years | 3.33% | 6.67%
+Oil tanks (General assets) | Concrete product manufacturing | 30 years | 3.33% | 6.67%
+Storage tanks (including silica thickener vessels) | Concrete product manufacturing | 25 years | 4.00% | 8.00%
+Acid compound structures, pumps, overflow and storage tanks | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Ammonia absorbers (including pumps, ammonia storage tanks, and distribution pipes including valves) | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Ammonia incinerators, ammonia stills, tanks, decanters, pumps, condensers (including support structures, stacks) | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Distillation columns, dephlegorators, pumps, tanks, coolers, condensers and pre heaters | Iron smelting and steel manufacturing | 30 years | 3.33% | 6.67%
+Sludge tanks, pre heaters, distillation columns, tanks, decanters, condensers, and pumps | Iron smelting and steel manufacturing | 35 years | 2.86% | 5.71%
+Electric and steam pumps, tar tanks, strainers, salt water coolers (including supporting structures and distribution pipes to cooler off takes including valves) | Iron smelting and steel manufacturing | 40 years | 2.50% | 5.00%
+Feed tanks, evaporators, centrifuge units, conveyors (including belts, structures, drives and chutes, jet condensers, hot water tanks, driers including chutes, drives, and support structures, pumps, vibrating screens, cyclones, and scraper conveyors) | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
+Decanters, make tanks (incorporating scrapers and drives, storage tanks, steam and electric pumps, liquor tank and strainers) | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Bentonite tanks | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Process water tanks | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Slurry tanks (incorporating agitators) | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Fluxing tanks | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Slab or billet cooler tanks (incorporating grid stands) | Iron smelting and steel manufacturing | 30 years | 3.33% | 6.67%
+Anti-corrosion dip tanks | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Pickling tanks (including scrubbing units and rolls and electrical grids) | Iron smelting and steel manufacturing | 13 years | 7.69% | 15.38%
+Rinse tanks | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Generally (including alumina cooling assets, hydrate storage tanks and hydrate washing assets) | Alumina production | 30 years | 3.33% | 6.67%
+Clarification of liquor stream assets (including counter current washing tanks, flash tanks, lime burning assets, lime handling assets, lime slaking assets, settling tanks and other tanks and vessels) | Alumina production | 30 years | 3.33% | 6.67%
+Digestion assets (including desilication tanks, digester vessels, flash tanks, heat exchangers, heaters, mills and trihydrate bauxite treatment assets) | Alumina production | 30 years | 3.33% | 6.67%
+Precipitation assets (including classification assets, cooling towers, crystallisation assets, heat exchangers, tanks and vessels) | Alumina production | 30 years | 3.33% | 6.67%
+Quenching tanks | Non-ferrous metal casting | 20 years | 5.00% | 10.00%
+Fuel storage tanks (Storage tanks) | Motor vehicle manufacturing | 20 years | 5.00% | 10.00%
+Gas storage tanks (including argon, compressed natural gas (CNG) and nitrogen gas storage tanks) | Motor vehicle manufacturing | 30 years | 3.33% | 6.67%
+Lubricant storage tanks | Motor vehicle manufacturing | 20 years | 5.00% | 10.00%
+Dip tank electro coating assets (including alkaline cleaner tanks, electro application tanks, surface conditioner tanks and water rinse tanks) | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
+Washing machines and tanks (including ultrasonic cleaners/washers and other hot solvent small parts washing assets) (Maintenance workshop and tool room assets) | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
+Cooling water supply assets (including cooling towers, storage tanks and water conditioning/dosing assets) | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
+Heat treatment assets (including furnaces and quench tanks) | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
+Washing machines and tanks (including ultrasonic cleaners/washers and other hot solvent small parts washing assets) (Toolroom assets) | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
+Tanks and pools (including recycling tanks, sludge tanks and pools, storage tanks etc) | Motor vehicle manufacturing | 20 years | 5.00% | 10.00%
+Reservoirs and tanks | Water supply | 80 years | 1.25% | 2.50%
+Reservoirs, elevated tanks and standpipes: whether made from steel or concrete | Water supply | 80 years | 1.25% | 2.50%
+Water supply pumping station detention tanks | Water supply | 80 years | 1.25% | 2.50%
+Balance tanks | Water supply | 80 years | 1.25% | 2.50%
+Batching tanks | Water supply | 80 years | 1.25% | 2.50%
+Clear water tanks (Bore water treatment assets) | Water supply | 80 years | 1.25% | 2.50%
+Filtration tanks (Bore water treatment assets) | Water supply | 80 years | 1.25% | 2.50%
+Chemical storage tanks (Water treatment assets) | Water supply | 30 years | 3.33% | 6.67%
+Clear water tanks (Water treatment assets) | Water supply | 80 years | 1.25% | 2.50%
+Filtration tanks (incorporating scrapers) | Water supply | 80 years | 1.25% | 2.50%
+Flocculation tanks (incorporating scrapers) | Water supply | 80 years | 1.25% | 2.50%
+Wash water holding tanks | Water supply | 80 years | 1.25% | 2.50%
+Detention tanks | Sewerage and drainage services | 80 years | 1.25% | 2.50%
+Chemical storage tanks (Sewage treatment assets) | Sewerage and drainage services | 30 years | 3.33% | 6.67%
+Sludge thickening tanks (incorporating scrapers) | Sewerage and drainage services | 80 years | 1.25% | 2.50%
+Primary sedimentation tanks (incorporating scrapers and weirs) | Sewerage and drainage services | 80 years | 1.25% | 2.50%
+BNR tanks (incorporating mixed liquor stream, anoxic, anaerobic and swing zones and diffusers) | Sewerage and drainage services | 80 years | 1.25% | 2.50%
+Secondary treatment tanks (incorporating scrapers and weirs) | Sewerage and drainage services | 80 years | 1.25% | 2.50%
+Chlorine contact tanks | Sewerage and drainage services | 80 years | 1.25% | 2.50%
+Filtration tanks (Tertiary treatment assets) | Sewerage and drainage services | 80 years | 1.25% | 2.50%
+Water storage tanks (Sewage treatment assets) | Sewerage and drainage services | 80 years | 1.25% | 2.50%
+Bulk fuel above ground tanks | Waste treatment and disposal services | 20 years | 5.00% | 10.00%
+Petroleum product storage tanks – fibreglass and steel | Petroleum product wholesaling | 20 years | 5.00% | 10.00%
+Aluminium tanks or barrels | Petroleum product wholesaling | 10 years | 10.00% | 20.00%
+Aluminium tanks | Petroleum product wholesaling | 12 years | 8.33% | 16.67%
+Storage tanks | Petroleum product wholesaling | 30 years | 3.33% | 6.67%
+LPG storage tanks | Petroleum product wholesaling | 20 years | 5.00% | 10.00%
+Underground fuel storage tanks – steel and fibreglass | Fuel retailing | 20 years | 5.00% | 10.00%
+LPG storage tanks – above ground and underground | Fuel retailing | 30 years | 3.33% | 6.67%
+Beer dispensing system assets (including, tanks, taps tubes and valves) | Cafes, restaurants, takeaway food services, pubs, taverns, bars and clubs (hospitality) | 15 years | 6.67% | 13.33%
+Fuel cylinders and tanks (incorporating shut off valves) | Scenic and sightseeing transport | 20 years | 5.00% | 10.00%
+Chemical storage tanks (Motion picture film processing assets) | Motion picture and video activities | 15 years | 6.67% | 13.33%
+Water buffer tanks | Electronic information storage services | 20 years | 5.00% | 10.00%
+Rainwater tanks (Water pumps) | Residential property operators | 5 years | 20.00% | 40.00%
+Liquid nitrogen assets (including dewars and tanks) | Scientific research services | 10 years | 10.00% | 20.00%
+Liquid nitrogen storage dewers and tanks | General practice medical services | 10 years | 10.00% | 20.00%
+Pet enclosures and structures, freestanding (including bird aviaries, chicken coops, fish tanks, guinea pig cages and rabbit hutches) | Child care services | 10 years | 10.00% | 20.00%
+Fibreglass aquarium tanks | Nature reserves and conservation parks operation | 20 years | 5.00% | 10.00%
+Collection vessels/tanks | Other machinery and equipment repair and maintenance | 20 years | 5.00% | 10.00%
+Tanks and separators | Other machinery and equipment repair and maintenance | 15 years | 6.67% | 13.33%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/tanks/#source
+- Tanks (AGRICULTURE, FORESTRY AND FISHING): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/tanks/
+- Tanks (Fruit and tree nut growing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-tree-nut-growing/tanks/
+- Constant density and thickening: https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/constant-density-and-thickening/
+- Generally (including acid leaching and water): https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/tanks-generally/
+- Chemical storage tanks (Dairy product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/chemical-storage-tanks/
+- Water storage tanks (Dairy product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/water-storage-tanks/
+- Tanks (including storage, mixing, process and balance tanks): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/tanks/
+- Blending and mixing tanks: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/blending-and-mixing-tanks/
+- Debittering tanks: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/debittering-tanks/
+- Generally (Fruit and vegetable processing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/generally/
+- Jacketed (Storage tanks): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/jacketed/
+- Refrigerated (Storage tanks): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/refrigerated/
+- Waste water storage/treatment tanks (Tanks): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/waste-water-storage-treatment-tanks/
+- Tanks (Molasses storage assets): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/tanks/
+- Water storage tanks (Tanks (excluding molasses storage tanks)): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-water-storage-tanks/
+- Mild steel (Sugar milling assets / Support assets / Tanks (excluding molasses storage tanks) / Other tanks / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-other-tanks-mild-steel/
+- Plastic (Sugar milling assets / Support assets / Tanks (excluding molasses storage tanks) / Other tanks / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-plastic/
+- Stainless steel (Sugar milling assets / Support assets / Tanks (excluding molasses storage tanks) / Other tanks / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-other-tanks-stainless-steel/
+- Water storage tanks (Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-water-storage-tanks/
+- Mild steel (Sugar refining assets / Support assets / Tanks / Other tanks / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-other-tanks-mild-steel/
+- Plastic (Sugar refining assets / Support assets / Tanks / Other tanks / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-plastic/
+- Stainless steel (Sugar refining assets / Support assets / Tanks / Other tanks / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-other-tanks-stainless-steel/
+- Tanks (including holding, liquid storage and water): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/tanks/
+- Tanks (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/tanks/
+- Hot water: https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/hot-water/
+- Liquid carbon dioxide (CO2) storage (Soft drink, cordial and syrup manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/liquid-carbon-dioxide-storage/
+- Chemical storage (Storage): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/chemical-storage/
+- Generally (Storage): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/generally/
+- Beer fermentation and storage: https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/beer-fermentation-and-storage/
+- Chemical storage (Tanks): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/chemical-storage/
+- Cold service storage: https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/cold-service-storage/
+- Condensate collection: https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/condensate-collection/
+- Hot service storage: https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/hot-service-storage/
+- Liquid carbon dioxide (CO2) storage (Beer manufacturing (except non-alcoholic beer)): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/liquid-carbon-dioxide-storage/
+- Trub (Tanks): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/trub/
+- Yeast storage: https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/yeast-storage/
+- Pressure tanks (for sparkling wine): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/pressure-tanks/
+- Waste water storage/treatment tanks (Tanks (including insulation, agitators, pump over systems and monitoring instrumentation)): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/waste-water-storage-treatment-tanks/
+- Water storage tanks (Tanks (including insulation, agitators, pump over systems and monitoring instrumentation)): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/water-storage-tanks/
+- Open (Wine fermenters): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/open/
+- Rotary (Wine fermenters): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/rotary/
+- Static (Wine fermenters): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/static/
+- Sweeping arm: https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/sweeping-arm/
+- Wine storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/wine-storage-tanks/
+- Tanks (Pulp and paper mill assets): https://duguid.com.au/tools/depreciation-rates/industry/pulp-paper-and-converted-paper-product/tanks/
+- Tanks (Liquid carbon dioxide (CO2) storage assets): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/tanks/
+- Tanks (Molasses assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/molasses-assets-tanks/
+- Tanks (including fertiliser additive mixing and buffer tanks): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/dunder-and-stillage-assets-tanks/
+- Plastic (Chemical tanks (including clean–in-place (CIP) tanks)): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/chemical-tanks-plastic/
+- Other (Chemical tanks (including clean–in-place (CIP) tanks)): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/chemical-tanks-other/
+- Stainless steel (Ethanol and petroleum tanks): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/stainless-steel/
+- Other (Ethanol and petroleum tanks): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/ethanol-and-petroleum-tanks-other/
+- Water tanks (including condensate collection tanks): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/water-tanks/
+- Tanks (Nitric acid storage assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/tanks/
+- Tanks (Eucalyptus oil plant): https://duguid.com.au/tools/depreciation-rates/industry/other-basic-chemical-product/tanks/
+- Tanks (General): https://duguid.com.au/tools/depreciation-rates/industry/plaster-product-manufacturing/tanks/
+- Tanks (Fuel storage assets): https://duguid.com.au/tools/depreciation-rates/industry/ready-mixed-concrete-manufacturing/tanks/
+- Conditioner, slurry, polymer, liquid flocculants and mixer tanks: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/conditioner-slurry-polymer-liquid-flocculants-and-mixer/
+- Water tanks (Basic oxygen steelmaking (BOS) and electric arc furnace (EAF) steel making assets / Water treatment assets / Tanks / Iron smelting and steel manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/basic-oxygen-steelmaking-and-water-tanks/
+- Sludge, chemical storage and dosing tanks: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/sludge-chemical-storage-and-dosing-tanks/
+- Water tanks (Primary metal product casting assets / Water treatment assets / Tanks / Iron smelting and steel manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/primary-metal-product-casting-water-tanks/
+- Tanks (Iron smelting and steel manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/tanks/
+- Tanks (Waste water treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/tanks/
+- Tanks (including washing and water tanks): https://duguid.com.au/tools/depreciation-rates/industry/railway-rolling-stock-manufacturing-and/tanks/
+- Chemical storage tanks (WHOLESALE TRADE): https://duguid.com.au/tools/depreciation-rates/industry/wholesale-trade/chemical-storage-tanks/
+- Water storage tanks (WHOLESALE TRADE): https://duguid.com.au/tools/depreciation-rates/industry/wholesale-trade/water-storage-tanks/
+- Tanks (Fuel supply assets): https://duguid.com.au/tools/depreciation-rates/industry/airport-operations-and-other-air/tanks/
+- Tanks (including waste oil tanks): https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/tanks/
+- Tanks (Automotive body, paint and interior repair n.e.c.): https://duguid.com.au/tools/depreciation-rates/industry/automotive-body-paint-and-interior/car-wash-and-detailing-assets-tanks/
+- Tanks (Waste water filtering system assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-body-paint-and-interior/smash-repair-assets-tanks/
+- Tanks (Waste water treatment and recycling system assets): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/tanks/
+- Fermentation tanks (Coffee assets): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/fermentation-tanks/
+- Effluent recycle tanks: https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/effluent-recycle-tanks/
+- Evaporative cooling systems (including frames, pipes, pumps, tanks and coolpads): https://duguid.com.au/tools/depreciation-rates/industry/poultry-farming-for-breeding-eggs-and/evaporative-cooling-systems/
+- Effluent tanks (concrete): https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/effluent-tanks/
+- Electrolysis process assets (including electrowinning process and electro refining process assets including tanks): https://duguid.com.au/tools/depreciation-rates/industry/mining/electrolysis-process-assets/
+- Precipitation process assets (including tanks and agitators): https://duguid.com.au/tools/depreciation-rates/industry/mining/precipitation-process-assets/
+- Fuel storage tanks (Materials handling assets): https://duguid.com.au/tools/depreciation-rates/industry/mining/fuel-storage-tanks/
+- Gas storage tanks and spheres: https://duguid.com.au/tools/depreciation-rates/industry/mining/gas-storage-tanks-and-spheres/
+- Water storage tanks (Materials handling assets): https://duguid.com.au/tools/depreciation-rates/industry/mining/water-storage-tanks/
+- Flotation assets (including tanks, launders, agitators, air supply and reagent dosing equipment): https://duguid.com.au/tools/depreciation-rates/industry/mining/flotation-assets/
+- Flotation assets (including agitation air supply systems, launders, reagent dosing systems and tanks): https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/flotation-assets/
+- Fuel storage tanks (Infrastructure support assets): https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/fuel-storage-tanks/
+- Gas storage tanks (Infrastructure support assets): https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/gas-storage-tanks/
+- Water storage tanks (Infrastructure support assets): https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/water-storage-tanks/
+- LNG holding facility assets (including boil off gas compressors, cryogenic storage tanks, loading arms, pumps and tanks): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/lng-holding-facility-assets/
+- Storage and loading assets (including cryogenic storage tanks, jetties, loading arms, LPG chillers and pumps): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/storage-and-loading-assets/
+- Flash tanks (Trunkline onshore terminal (TOT) assets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/flash-tanks/
+- Storage ponds and tanks for water and brine: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/storage-ponds-and-tanks-for-water-and-brine/
+- Elution storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/gold-ore-mining/elution-storage-tanks/
+- Mobile fluid tanks: https://duguid.com.au/tools/depreciation-rates/industry/other-mining-support-services/mobile-fluid-tanks/
+- Frac tanks: https://duguid.com.au/tools/depreciation-rates/industry/other-mining-support-services/frac-tanks/
+- Blood drying equipment (includes blood holding tanks, agitated holding tanks, coagulators, driers, decanters and dried blood hoppers): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/blood-drying-equipment/
+- Tallow storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/tallow-storage-tanks/
+- Scalding tanks: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/scalding-tanks/
+- Effluent storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/effluent-storage-tanks/
+- Water storage tanks (Water assets): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/water-storage-tanks/
+- Waxing tanks: https://duguid.com.au/tools/depreciation-rates/industry/poultry-processing/waxing-tanks/
+- Shrink dip tanks and shrink wrap tunnels: https://duguid.com.au/tools/depreciation-rates/industry/poultry-processing/shrink-dip-tanks-and-shrink-wrap-tunnels/
+- Shrink dip tanks and shrink tunnels: https://duguid.com.au/tools/depreciation-rates/industry/cured-meat-and-smallgoods-manufacturing/shrink-dip-tanks-and-shrink-tunnels/
+- Clean-in-place (CIP) system assets (including pipes, pumps and tanks) (Ancillary and support assets): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/clean-in-place-system-assets/
+- Fermentation tanks (Assets for yoghurt manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/fermentation-tanks/
+- Sulphur tanks: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/sulphur-tanks/
+- Break tanks: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/break-tanks/
+- Washers (including brush washers, flume tanks and pre-clean water hoppers): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/washers/
+- Clean-in-place (CIP) system assets (including pipes, pumps and tanks) (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/clean-in-place-system-assets/
+- Tanks and vats (including blending, holding and mixing tanks) (Jam, pickles and sauces manufacturing assets / Processing assets / Fruit and vegetable processing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/jam-pickles-and-sauces-tanks-and-vats/
+- Tanks and vats (including blending, holding and mixing tanks) (Preserved fruit and vegetable manufacturing assets / Processing assets / Fruit and vegetable processing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/preserved-fruit-and-vegetable-tanks-and-vats/
+- Bulk oil storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/bulk-oil-storage-tanks/
+- Tanks and vats: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/tanks-and-vats/
+- Clean-in-place (CIP) system assets (including pipes, pumps and tanks) (Malt manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/clean-in-place-system-assets/
+- Slurry tanks: https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/slurry-tanks/
+- Digester/aeration tanks (Grain mill product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/digester-aeration-tanks/
+- Storage tanks (including jacketed tanks): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/storage-tanks/
+- Flash tanks (Cane juice filtration and clarification assets): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/flash-tanks/
+- Tanks and vats (chocolate, egg, syrup etc): https://duguid.com.au/tools/depreciation-rates/industry/confectionery-manufacturing/tanks-and-vats/
+- Liquid tanks (including molasses and tallow): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/liquid-tanks/
+- Liners for tanks: https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/liners-for-tanks/
+- Storage tanks (including polyvinylchloride (PVC) and steel construction): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/storage-tanks/
+- Holding and storage tanks generally (including water storage tanks): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/holding-and-storage-tanks-generally/
+- Digester/aeration tanks (Other food product manufacturing n.e.c.): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/digester-aeration-tanks/
+- De-aerated water system assets (including pipes, pumps and tanks) (Soft drink, cordial and syrup manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/de-aerated-water-system-assets/
+- Additive dosing systems assets (including pipes, pumps and tanks): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/additive-dosing-systems-assets/
+- Clean-in-place system (CIP) assets (including pipes, pumps and tanks) (Soft drink, cordial and syrup manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/clean-in-place-system-assets/
+- Syrup preparation assets (including tanks): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/syrup-preparation-assets/
+- Digester/aeration tanks (Soft drink, cordial and syrup manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/digester-aeration-tanks/
+- De-aerated water system assets (including pipes, pumps and tanks) (Cellaring assets): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/de-aerated-water-system-assets/
+- Additive and hops dosing systems assets (including pipes, pumps and tanks): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/additive-and-hops-dosing-systems-assets/
+- Gas collection and storage assets (including pipes bladders and tanks): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/gas-collection-and-storage-assets/
+- Clean-in-place system (CIP) assets (including pipes, pumps and tanks) (Beer manufacturing (except non-alcoholic beer)): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/clean-in-place-system-assets/
+- Digester/aeration tanks (Beer manufacturing (except non-alcoholic beer)): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/digester-aeration-tanks/
+- Fermenters, washbacks, vats and holding tanks: https://duguid.com.au/tools/depreciation-rates/industry/spirit-manufacturing/fermenters-washbacks-vats-and-holding-tanks/
+- Gas storage pressure tanks: https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/gas-storage-pressure-tanks/
+- Refrigeration assets (including compressors, condensers, evaporators and storage tanks): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/refrigeration-assets/
+- Chemical preparation assets (including tanks and pipes used for chemical preparation): https://duguid.com.au/tools/depreciation-rates/industry/pulp-paper-and-converted-paper-product/chemical-preparation-assets/
+- Gas buffer and surge tanks: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/gas-buffer-and-surge-tanks/
+- Calcium hydroxide settling ponds and tanks: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/calcium-hydroxide-settling-ponds-and-tanks/
+- Gas storage tanks (Tank truck assets): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/gas-storage-tanks/
+- Vacuum insulated tanks: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/vacuum-insulated-tanks/
+- Flash tanks (Cooking assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/flash-tanks/
+- Liquefaction tanks (including cook tubes and slurry tanks): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/liquefaction-tanks/
+- Starch tanks: https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/starch-tanks/
+- Fermentation tanks (Fermentation assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/fermentation-tanks/
+- Filtering assets (including feed tanks, filtering vessels and hydrocyclone systems): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/filtering-assets/
+- Hoppers, mixing tanks and storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/hoppers-mixing-tanks-and-storage-tanks/
+- Stillage and syrup tanks: https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/stillage-and-syrup-tanks/
+- Digester/aeration tanks (Basic organic chemical manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/digester-aeration-tanks/
+- Ammonia bullet tanks (including storage and surge tanks): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/ammonia-bullet-tanks/
+- Ammonia storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/ammonia-storage-tanks/
+- ISOtainers and portable tanks: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/isotainers-and-portable-tanks/
+- Clarifiers and settling tanks: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/clarifiers-and-settling-tanks/
+- Coating product tanks: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/coating-product-tanks/
+- Condensate tanks, flash drums and separators: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/condensate-tanks-flash-drums-and-separators/
+- Remelt and solution storage tanks (incorporating heating coils and stirrers): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/remelt-and-solution-storage-tanks/
+- Weak acid tanks: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/weak-acid-tanks/
+- Salt flake growing tanks: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/salt-flake-growing-tanks/
+- Water baths/tanks, spray tanks, vacuum cooling: https://duguid.com.au/tools/depreciation-rates/industry/rigid-and-semi-rigid-polymer-product/water-baths-tanks-spray-tanks-vacuum-cooling/
+- Water tanks (Rigid and semi-rigid polymer product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/rigid-and-semi-rigid-polymer-product/water-tanks/
+- Bulk storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/paint-and-coatings-manufacturing/bulk-storage-tanks/
+- Furnace tanks: https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/furnace-tanks/
+- Hoppers, bins and tanks: https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/hoppers-bins-and-tanks/
+- Polyethylene (PE) water tanks: https://duguid.com.au/tools/depreciation-rates/industry/ready-mixed-concrete-manufacturing/polyethylene-water-tanks/
+- Colour tanks (incorporating stirrers): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/colour-tanks/
+- Applicator batching assets (including hoppers, mixers and tanks, but excluding batching assets for anti-scuff hot glue/max applicators and oil applicators): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/applicator-batching-assets/
+- Oil tanks (Concrete roof tile manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/concrete-roof-tile-manufacturing-oil-tanks/
+- Oil tanks (General assets): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/fibre-cement-building-boards-oil-tanks/
+- Storage tanks (including silica thickener vessels): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/storage-tanks/
+- Acid compound structures, pumps, overflow and storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/acid-compound-structures-pumps-overflow-and-storage-tanks/
+- Ammonia absorbers (including pumps, ammonia storage tanks, and distribution pipes including valves): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/ammonia-absorbers/
+- Ammonia incinerators, ammonia stills, tanks, decanters, pumps, condensers (including support structures, stacks): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/ammonia-incinerators-ammonia-stills-tanks-decanters-pumps/
+- Distillation columns, dephlegorators, pumps, tanks, coolers, condensers and pre heaters: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/distillation-columns-dephlegorators-pumps-tanks-coolers/
+- Sludge tanks, pre heaters, distillation columns, tanks, decanters, condensers, and pumps: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/sludge-tanks-pre-heaters-distillation-columns-tanks/
+- Electric and steam pumps, tar tanks, strainers, salt water coolers (including supporting structures and distribution pipes to cooler off takes including valves): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/electric-and-steam-pumps-tar-tanks-strainers-salt-water/
+- Feed tanks, evaporators, centrifuge units, conveyors (including belts, structures, drives and chutes, jet condensers, hot water tanks, driers including chutes, drives, and support structures, pumps, vibrating screens, cyclones, and scraper conveyors): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/feed-tanks-evaporators-centrifuge-units-conveyors/
+- Decanters, make tanks (incorporating scrapers and drives, storage tanks, steam and electric pumps, liquor tank and strainers): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/decanters-make-tanks/
+- Bentonite tanks: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/bentonite-tanks/
+- Process water tanks: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/process-water-tanks/
+- Slurry tanks (incorporating agitators): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/slurry-tanks/
+- Fluxing tanks: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/fluxing-tanks/
+- Slab or billet cooler tanks (incorporating grid stands): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/slab-or-billet-cooler-tanks/
+- Anti-corrosion dip tanks: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/anti-corrosion-dip-tanks/
+- Pickling tanks (including scrubbing units and rolls and electrical grids): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/pickling-tanks/
+- Rinse tanks: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/rinse-tanks/
+- Generally (including alumina cooling assets, hydrate storage tanks and hydrate washing assets): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/generally/
+- Clarification of liquor stream assets (including counter current washing tanks, flash tanks, lime burning assets, lime handling assets, lime slaking assets, settling tanks and other tanks and vessels): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/clarification-of-liquor-stream-assets/
+- Digestion assets (including desilication tanks, digester vessels, flash tanks, heat exchangers, heaters, mills and trihydrate bauxite treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/digestion-assets/
+- Precipitation assets (including classification assets, cooling towers, crystallisation assets, heat exchangers, tanks and vessels): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/precipitation-assets/
+- Quenching tanks: https://duguid.com.au/tools/depreciation-rates/industry/non-ferrous-metal-casting/quenching-tanks/
+- Fuel storage tanks (Storage tanks): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/fuel-storage-tanks/
+- Gas storage tanks (including argon, compressed natural gas (CNG) and nitrogen gas storage tanks): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/gas-storage-tanks/
+- Lubricant storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/lubricant-storage-tanks/
+- Dip tank electro coating assets (including alkaline cleaner tanks, electro application tanks, surface conditioner tanks and water rinse tanks): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/dip-tank-electro-coating-assets/
+- Washing machines and tanks (including ultrasonic cleaners/washers and other hot solvent small parts washing assets) (Maintenance workshop and tool room assets): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/metal-stamping-and-blanking-washing-machines-and-tanks/
+- Cooling water supply assets (including cooling towers, storage tanks and water conditioning/dosing assets): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/cooling-water-supply-assets/
+- Heat treatment assets (including furnaces and quench tanks): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/motor-car-engine-assembly-and-heat-treatment-assets/
+- Washing machines and tanks (including ultrasonic cleaners/washers and other hot solvent small parts washing assets) (Toolroom assets): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/motor-car-engine-assembly-and-washing-machines-and-tanks/
+- Tanks and pools (including recycling tanks, sludge tanks and pools, storage tanks etc): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/tanks-and-pools/
+- Reservoirs and tanks: https://duguid.com.au/tools/depreciation-rates/industry/water-supply/reservoirs-and-tanks/
+- Reservoirs, elevated tanks and standpipes: whether made from steel or concrete: https://duguid.com.au/tools/depreciation-rates/industry/water-supply/reservoirs-elevated-tanks-and-standpipes/
+- Water supply pumping station detention tanks: https://duguid.com.au/tools/depreciation-rates/industry/water-supply/water-supply-pumping-station-detention-tanks/
+- Balance tanks: https://duguid.com.au/tools/depreciation-rates/industry/water-supply/balance-tanks/
+- Batching tanks: https://duguid.com.au/tools/depreciation-rates/industry/water-supply/batching-tanks/
+- Clear water tanks (Bore water treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/bore-water-treatment-assets-clear-water-tanks/
+- Filtration tanks (Bore water treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/bore-water-treatment-assets-filtration-tanks/
+- Chemical storage tanks (Water treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/chemical-storage-tanks/
+- Clear water tanks (Water treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/water-treatment-assets-clear-water-tanks/
+- Filtration tanks (incorporating scrapers): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/water-treatment-assets-filtration-tanks/
+- Flocculation tanks (incorporating scrapers): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/flocculation-tanks/
+- Wash water holding tanks: https://duguid.com.au/tools/depreciation-rates/industry/water-supply/wash-water-holding-tanks/
+- Detention tanks: https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/detention-tanks/
+- Chemical storage tanks (Sewage treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/chemical-storage-tanks/
+- Sludge thickening tanks (incorporating scrapers): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/sludge-thickening-tanks/
+- Primary sedimentation tanks (incorporating scrapers and weirs): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/primary-sedimentation-tanks/
+- BNR tanks (incorporating mixed liquor stream, anoxic, anaerobic and swing zones and diffusers): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/bnr-tanks/
+- Secondary treatment tanks (incorporating scrapers and weirs): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/secondary-treatment-tanks/
+- Chlorine contact tanks: https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/chlorine-contact-tanks/
+- Filtration tanks (Tertiary treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/filtration-tanks/
+- Water storage tanks (Sewage treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/water-storage-tanks/
+- Bulk fuel above ground tanks: https://duguid.com.au/tools/depreciation-rates/industry/waste-treatment-and-disposal-services/bulk-fuel-above-ground-tanks/
+- Petroleum product storage tanks – fibreglass and steel: https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/petroleum-product-storage-tanks-fibreglass-and-steel/
+- Aluminium tanks or barrels: https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/aluminium-tanks-or-barrels/
+- Aluminium tanks: https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/aluminium-tanks/
+- Storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/storage-tanks/
+- LPG storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/lpg-storage-tanks/
+- Underground fuel storage tanks – steel and fibreglass: https://duguid.com.au/tools/depreciation-rates/industry/fuel-retailing/underground-fuel-storage-tanks-steel-and-fibreglass/
+- LPG storage tanks – above ground and underground: https://duguid.com.au/tools/depreciation-rates/industry/fuel-retailing/lpg-storage-tanks-above-ground-and-underground/
+- Beer dispensing system assets (including, tanks, taps tubes and valves): https://duguid.com.au/tools/depreciation-rates/industry/cafes-restaurants-takeaway-food-services/beer-dispensing-system-assets/
+- Fuel cylinders and tanks (incorporating shut off valves): https://duguid.com.au/tools/depreciation-rates/industry/scenic-and-sightseeing-transport/fuel-cylinders-and-tanks/
+- Chemical storage tanks (Motion picture film processing assets): https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-and-video-activities/chemical-storage-tanks/
+- Water buffer tanks: https://duguid.com.au/tools/depreciation-rates/industry/electronic-information-storage-services/water-buffer-tanks/
+- Rainwater tanks (Water pumps): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/rainwater-tanks/
+- Liquid nitrogen assets (including dewars and tanks): https://duguid.com.au/tools/depreciation-rates/industry/scientific-research-services/liquid-nitrogen-assets/
+- Liquid nitrogen storage dewers and tanks: https://duguid.com.au/tools/depreciation-rates/industry/general-practice-medical-services/liquid-nitrogen-storage-dewers-and-tanks/
+- Pet enclosures and structures, freestanding (including bird aviaries, chicken coops, fish tanks, guinea pig cages and rabbit hutches): https://duguid.com.au/tools/depreciation-rates/industry/child-care-services/pet-enclosures-and-structures-freestanding/
+- Fibreglass aquarium tanks: https://duguid.com.au/tools/depreciation-rates/industry/nature-reserves-and-conservation-parks/fibreglass-aquarium-tanks/
+- Collection vessels/tanks: https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/collection-vessels-tanks/
+- Tanks and separators: https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/tanks-and-separators/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

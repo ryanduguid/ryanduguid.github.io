@@ -1,0 +1,167 @@
+# Ovens: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/ovens/
+
+> Ovens: effective life of 6 to 20 years in 18 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Ovens: effective life by industry
+
+Rows named or headed ‘Ovens’ have an effective life of 6 to 20 years in the Commissioner’s 2025 effective life determination, which lists 18 of them across 12 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset. The related rows below include 1 from Table B.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named or headed ‘Ovens’
+
+The lives differ from row to row.
+
+Rows named or headed ‘Ovens’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Ovens (Assets for ice cream manufacturing) | Dairy product manufacturing | 15 years | 6.67% | 13.33%
+Ovens (electric and gas-fired) | Cereal and pasta product manufacturing | 20 years | 5.00% | 10.00%
+Rack ovens | Bakery product manufacturing | 8 years | 12.50% | 25.00%
+Tray type ovens (including swing tray) | Bakery product manufacturing | 20 years | 5.00% | 10.00%
+Generally (Tunnel ovens) | Bakery product manufacturing | 20 years | 5.00% | 10.00%
+Lidding systems | Bakery product manufacturing | 10 years | 10.00% | 20.00%
+Ovens (convection) | Bakery product manufacturing (non-factory based) | 8 years | 12.50% | 25.00%
+Ovens (multi-decked, rotating rack or static rack, rotating deck) | Bakery product manufacturing (non-factory based) | 10 years | 10.00% | 20.00%
+Ovens (including horizontal, tunnel and vertical) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Ovens (Pizza base making assets) | Other food product manufacturing n.e.c. | 20 years | 5.00% | 10.00%
+Ovens (including roasters and dryers) | Other food product manufacturing n.e.c. | 10 years | 10.00% | 20.00%
+Ovens (Carpet manufacturing assets) | Textile floor covering manufacturing | 20 years | 5.00% | 10.00%
+Ovens (Paint and coatings manufacturing) | Paint and coatings manufacturing | 15 years | 6.67% | 13.33%
+Ovens (Ready-mixed concrete manufacturing) | Ready-mixed concrete manufacturing | 8 years | 12.50% | 25.00%
+Ovens (Bakery assets) | Supermarket and grocery stores | 10 years | 10.00% | 20.00%
+Ovens (including chicken ovens and smoker ovens) | Supermarket and grocery stores | 10 years | 10.00% | 20.00%
+Ovens (Kitchen assets) | Residential property operators | 12 years | 8.33% | 16.67%
+Ovens (Scientific, medical and pharmaceutical research assets) | Scientific research services | 6 years | 16.67% | 33.33%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Ovens’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Generally (including drying ovens, pulverisers, crushers, gas fired ovens, fume cupboards) | Gold ore mining | 15 years | 6.67% | 13.33%
+Ovens and cookers (including gyro, spiral, steam, thermal fluid fryers, vertical airflow etc) | Poultry processing | 15 years | 6.67% | 13.33%
+Furnace ovens | Oil and fat manufacturing | 15 years | 6.67% | 13.33%
+Test kitchen assets (including dough makers, breadmakers, ovens, provers) | Grain mill product manufacturing | 10 years | 10.00% | 20.00%
+Bread crumb assets (including baggers, debaggers, hammer mills, ovens, screw conveyors and sifters) | Bakery product manufacturing | 20 years | 5.00% | 10.00%
+Moisture determination ovens | Sugar manufacturing | 10 years | 10.00% | 20.00%
+Cookers, drying rooms, ovens, roasters, mixers and melting stations (caramel, fruit, nougat, wafer etc) | Confectionery manufacturing | 15 years | 6.67% | 13.33%
+Frozen pre-prepared meal manufacturing assets (including cookers and kettles, depositors, fillers, meat injectors and tenderisers, mixers, multihead weighers, ovens, particle and sauce applicators and rice/pasta cookers) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
+Other laboratory equipment (including autoclaves, centrifuges, drying ovens, fume cupboards and UV sterilisers) | Basic organic chemical manufacturing | 10 years | 10.00% | 20.00%
+Other laboratory equipment (including centrifuges, drying ovens, fume cupboards etc) | Basic inorganic chemical manufacturing | 10 years | 10.00% | 20.00%
+Drying ovens | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Annealing ovens | Rigid and semi-rigid polymer product manufacturing | 25 years | 4.00% | 8.00%
+Glass laminating assets (including assembly clean room assets, autoclaves, heaters, laminating lehr furnaces, ovens, pre-presses, presses and vacuum bag furnaces) | Glass and glass product manufacturing | 15 years | 6.67% | 13.33%
+Heat soaking ovens | Glass and glass product manufacturing | 20 years | 5.00% | 10.00%
+Generally (including spectrometers, gas chromatographs, titrators, calorimeters, laser granulometers, photometers, moisture analysers, drying ovens) | Cement manufacturing | 8 years | 12.50% | 25.00%
+Drying tunnels (including heating ovens) | Concrete product manufacturing | 10 years | 10.00% | 20.00%
+Coke ovens batteries (including ovens, doors, individual oven gas off takes from supply and extraction mains) | Iron smelting and steel manufacturing | 30 years | 3.33% | 6.67%
+Curing ovens (Steel strip metallic coating assets) | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Curing ovens (Steel strip organic coating assets) | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Heat treatment ovens | Non-ferrous metal casting | 20 years | 5.00% | 10.00%
+Generally (including baking/curing ovens, paint mixing booths/rooms, pre-treatment/sanding booths and wash down booths including cab degreasers) | Motor vehicle manufacturing | 20 years | 5.00% | 10.00%
+Spray booths and combination spray booth baking ovens | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
+Furnaces and ovens (including ladles and stress relief ovens) | Railway rolling stock manufacturing and repair services | 20 years | 5.00% | 10.00%
+Industrial ovens | Aircraft manufacturing and repair services | 15 years | 6.67% | 13.33%
+Lens curing and drying ovens | Photographic, optical and ophthalmic equipment manufacturing | 10 years | 10.00% | 20.00%
+Microwave ovens (Convenience store assets) | Fuel retailing | 5 years | 20.00% | 40.00%
+Microwave ovens (Support and other assets) | Supermarket and grocery stores | 5 years | 20.00% | 40.00%
+Microwave ovens (Accommodation) | Accommodation | 5 years | 20.00% | 40.00%
+Cooking appliances, large commercial type (including cook tops, deep fryers, grills, kebab machines, ovens and salamanders) | Cafes, restaurants, takeaway food services, pubs, taverns, bars and clubs (hospitality) | 10 years | 10.00% | 20.00%
+Microwave ovens (Food preparation and service assets) | Cafes, restaurants, takeaway food services, pubs, taverns, bars and clubs (hospitality) | 5 years | 20.00% | 40.00%
+Microwave ovens (Household assets) | Rental and hiring services (except real estate) | 6 years | 16.67% | 33.33%
+Microwave ovens (Residential property operators) | Residential property operators | 8 years | 12.50% | 25.00%
+Moisture testing ovens (including nitrogen setup apparatus) | Scientific testing and analysis services | 10 years | 10.00% | 20.00%
+Food cooking assets (including combination ovens, cooktops, fryers, soup kettles and stoves) | Child care services | 10 years | 10.00% | 20.00%
+Microwave ovens (Child care services) | Child care services | 5 years | 20.00% | 40.00%
+Spray bake ovens | Automotive body, paint and interior repair n.e.c. | 12 years | 8.33% | 16.67%
+Other laboratory assets (including autoclaves, centrifuges, microscopes, ovens etc) | Table B, Laboratory assets used in quality control, sample checking etc | 10 years | 10.00% | 20.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/ovens/#source
+- Ovens (Assets for ice cream manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/ovens/
+- Ovens (electric and gas-fired): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/ovens/
+- Rack ovens: https://duguid.com.au/tools/depreciation-rates/industry/bakery-product-manufacturing/rack-ovens/
+- Tray type ovens (including swing tray): https://duguid.com.au/tools/depreciation-rates/industry/bakery-product-manufacturing/tray-type-ovens/
+- Generally (Tunnel ovens): https://duguid.com.au/tools/depreciation-rates/industry/bakery-product-manufacturing/tunnel-ovens-generally/
+- Lidding systems: https://duguid.com.au/tools/depreciation-rates/industry/bakery-product-manufacturing/lidding-systems/
+- Ovens (convection): https://duguid.com.au/tools/depreciation-rates/industry/bakery-product-manufacturing-non-factory/ovens-convection/
+- Ovens (multi-decked, rotating rack or static rack, rotating deck): https://duguid.com.au/tools/depreciation-rates/industry/bakery-product-manufacturing-non-factory/ovens-multi-decked-rotating-rack-or-static-rack-rotating/
+- Ovens (including horizontal, tunnel and vertical): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/ovens/
+- Ovens (Pizza base making assets): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/frozen-pre-prepared-food-ovens/
+- Ovens (including roasters and dryers): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/peanut-processing-assets-ovens/
+- Ovens (Carpet manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/textile-floor-covering-manufacturing/ovens/
+- Ovens (Paint and coatings manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/paint-and-coatings-manufacturing/ovens/
+- Ovens (Ready-mixed concrete manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/ready-mixed-concrete-manufacturing/ovens/
+- Ovens (Bakery assets): https://duguid.com.au/tools/depreciation-rates/industry/supermarket-and-grocery-stores/bakery-assets-ovens/
+- Ovens (including chicken ovens and smoker ovens): https://duguid.com.au/tools/depreciation-rates/industry/supermarket-and-grocery-stores/deli-assets-ovens/
+- Ovens (Kitchen assets): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/ovens/
+- Ovens (Scientific, medical and pharmaceutical research assets): https://duguid.com.au/tools/depreciation-rates/industry/scientific-research-services/ovens/
+- Generally (including drying ovens, pulverisers, crushers, gas fired ovens, fume cupboards): https://duguid.com.au/tools/depreciation-rates/industry/gold-ore-mining/generally/
+- Ovens and cookers (including gyro, spiral, steam, thermal fluid fryers, vertical airflow etc): https://duguid.com.au/tools/depreciation-rates/industry/poultry-processing/ovens-and-cookers/
+- Furnace ovens: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/furnace-ovens/
+- Test kitchen assets (including dough makers, breadmakers, ovens, provers): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/test-kitchen-assets/
+- Bread crumb assets (including baggers, debaggers, hammer mills, ovens, screw conveyors and sifters): https://duguid.com.au/tools/depreciation-rates/industry/bakery-product-manufacturing/bread-crumb-assets/
+- Moisture determination ovens: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/moisture-determination-ovens/
+- Cookers, drying rooms, ovens, roasters, mixers and melting stations (caramel, fruit, nougat, wafer etc): https://duguid.com.au/tools/depreciation-rates/industry/confectionery-manufacturing/cookers-drying-rooms-ovens-roasters-mixers-and-melting/
+- Frozen pre-prepared meal manufacturing assets (including cookers and kettles, depositors, fillers, meat injectors and tenderisers, mixers, multihead weighers, ovens, particle and sauce applicators and rice/pasta cookers): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/frozen-pre-prepared-meal-manufacturing-assets/
+- Other laboratory equipment (including autoclaves, centrifuges, drying ovens, fume cupboards and UV sterilisers): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/other-laboratory-equipment/
+- Other laboratory equipment (including centrifuges, drying ovens, fume cupboards etc): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/other-laboratory-equipment/
+- Drying ovens: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/drying-ovens/
+- Annealing ovens: https://duguid.com.au/tools/depreciation-rates/industry/rigid-and-semi-rigid-polymer-product/annealing-ovens/
+- Glass laminating assets (including assembly clean room assets, autoclaves, heaters, laminating lehr furnaces, ovens, pre-presses, presses and vacuum bag furnaces): https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/glass-laminating-assets/
+- Heat soaking ovens: https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/heat-soaking-ovens/
+- Generally (including spectrometers, gas chromatographs, titrators, calorimeters, laser granulometers, photometers, moisture analysers, drying ovens): https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/generally/
+- Drying tunnels (including heating ovens): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/drying-tunnels/
+- Coke ovens batteries (including ovens, doors, individual oven gas off takes from supply and extraction mains): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/coke-ovens-batteries/
+- Curing ovens (Steel strip metallic coating assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/steel-strip-metallic-coating-curing-ovens/
+- Curing ovens (Steel strip organic coating assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/steel-strip-organic-coating-curing-ovens/
+- Heat treatment ovens: https://duguid.com.au/tools/depreciation-rates/industry/non-ferrous-metal-casting/heat-treatment-ovens/
+- Generally (including baking/curing ovens, paint mixing booths/rooms, pre-treatment/sanding booths and wash down booths including cab degreasers): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/generally/
+- Spray booths and combination spray booth baking ovens: https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/spray-booths-and-combination-spray-booth-baking-ovens/
+- Furnaces and ovens (including ladles and stress relief ovens): https://duguid.com.au/tools/depreciation-rates/industry/railway-rolling-stock-manufacturing-and/furnaces-and-ovens/
+- Industrial ovens: https://duguid.com.au/tools/depreciation-rates/industry/aircraft-manufacturing-and-repair/industrial-ovens/
+- Lens curing and drying ovens: https://duguid.com.au/tools/depreciation-rates/industry/photographic-optical-and-ophthalmic/lens-curing-and-drying-ovens/
+- Microwave ovens (Convenience store assets): https://duguid.com.au/tools/depreciation-rates/industry/fuel-retailing/microwave-ovens/
+- Microwave ovens (Support and other assets): https://duguid.com.au/tools/depreciation-rates/industry/supermarket-and-grocery-stores/microwave-ovens/
+- Microwave ovens (Accommodation): https://duguid.com.au/tools/depreciation-rates/industry/accommodation/microwave-ovens/
+- Cooking appliances, large commercial type (including cook tops, deep fryers, grills, kebab machines, ovens and salamanders): https://duguid.com.au/tools/depreciation-rates/industry/cafes-restaurants-takeaway-food-services/cooking-appliances-large-commercial-type/
+- Microwave ovens (Food preparation and service assets): https://duguid.com.au/tools/depreciation-rates/industry/cafes-restaurants-takeaway-food-services/microwave-ovens/
+- Microwave ovens (Household assets): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/microwave-ovens/
+- Microwave ovens (Residential property operators): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/microwave-ovens/
+- Moisture testing ovens (including nitrogen setup apparatus): https://duguid.com.au/tools/depreciation-rates/industry/scientific-testing-and-analysis-services/moisture-testing-ovens/
+- Food cooking assets (including combination ovens, cooktops, fryers, soup kettles and stoves): https://duguid.com.au/tools/depreciation-rates/industry/child-care-services/food-cooking-assets/
+- Microwave ovens (Child care services): https://duguid.com.au/tools/depreciation-rates/industry/child-care-services/microwave-ovens/
+- Spray bake ovens: https://duguid.com.au/tools/depreciation-rates/industry/automotive-body-paint-and-interior/spray-bake-ovens/
+- Other laboratory assets (including autoclaves, centrifuges, microscopes, ovens etc): https://duguid.com.au/tools/depreciation-rates/asset/laboratory-assets-used-in-quality/other-laboratory-assets/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

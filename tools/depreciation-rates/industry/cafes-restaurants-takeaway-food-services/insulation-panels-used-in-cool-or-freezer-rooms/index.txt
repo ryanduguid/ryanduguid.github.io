@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/cafes-restaurant
 
 ‘Refrigeration assets: Insulation panels used in cool or freezer rooms’, for an asset used in Cafes, restaurants, takeaway food services, pubs, taverns, bars and clubs (hospitality), has an effective life of 40 years (F2025L01097), last reviewed and determined on 1 July 2014.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -49,6 +49,10 @@ Insulation panels used in cool or freezer rooms (RETAIL TRADE) | RETAIL TRADE | 
 Insulation panels used in cool or freezer rooms (Refrigeration and freezing assets) | Supermarket and grocery stores | 30 years | 3.33% | 6.67%
 Insulation panels used in cool or freezer rooms (Table B) | Table B, Refrigeration assets | 40 years | 2.50% | 5.00%
 
+## Compare across industries
+
+Insulation panels used in cool or freezer rooms: effective life by industry compares the 4 rows named ‘Insulation panels used in cool or freezer rooms’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 40 years to work out each year’s decline in value.
@@ -70,6 +74,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Insulation panels used in cool or freezer rooms (RETAIL TRADE): https://duguid.com.au/tools/depreciation-rates/industry/retail-trade/insulation-panels-used-in-cool-or-freezer-rooms/
 - Insulation panels used in cool or freezer rooms (Refrigeration and freezing assets): https://duguid.com.au/tools/depreciation-rates/industry/supermarket-and-grocery-stores/insulation-panels-used-in-cool-or-freezer-rooms/
 - Insulation panels used in cool or freezer rooms (Table B): https://duguid.com.au/tools/depreciation-rates/asset/refrigeration-assets/insulation-panels-used-in-cool-or-freezer-rooms/
+- Insulation panels used in cool or freezer rooms: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/insulation-panels-used-in-cool-or-freezer-rooms/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

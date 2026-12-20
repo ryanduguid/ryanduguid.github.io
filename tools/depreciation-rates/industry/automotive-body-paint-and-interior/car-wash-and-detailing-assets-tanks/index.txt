@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/automotive-body-
 
 ‘Water treatment assets: Tanks’, for an asset used in Automotive body, paint and interior repair n.e.c., has an effective life of 20 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2009.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -65,6 +65,10 @@ Tanks (Fuel supply assets) | Airport operations and other air transport support 
 Tanks (including waste oil tanks) | Automotive repair and maintenance | 20 years | 5.00% | 10.00%
 Tanks (Waste water treatment and recycling system assets) | Laundry and dry cleaning services | 20 years | 5.00% | 10.00%
 
+## Compare across industries
+
+Tanks: effective life by industry compares the 71 rows named or headed ‘Tanks’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 20 years to work out each year’s decline in value.
@@ -102,6 +106,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Tanks (Fuel supply assets): https://duguid.com.au/tools/depreciation-rates/industry/airport-operations-and-other-air/tanks/
 - Tanks (including waste oil tanks): https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/tanks/
 - Tanks (Waste water treatment and recycling system assets): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/tanks/
+- Tanks: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

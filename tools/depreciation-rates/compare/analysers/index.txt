@@ -1,0 +1,129 @@
+# Analysers: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/analysers/
+
+> Analysers: effective life of 10 years in 3 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Analysers: effective life by industry
+
+Rows named ‘Analysers’ have an effective life of 10 years in the Commissioner’s 2025 effective life determination, which lists 3 of them across 3 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset. The related rows below include 1 from Table B.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named ‘Analysers’
+
+Every row of this name has an effective life of 10 years.
+
+Rows named ‘Analysers’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Analysers (including meat analysers) | Cured meat and smallgoods manufacturing | 10 years | 10.00% | 20.00%
+Analysers (Basic organic chemical manufacturing) | Basic organic chemical manufacturing | 10 years | 10.00% | 20.00%
+Analysers (Basic inorganic chemical manufacturing) | Basic inorganic chemical manufacturing | 10 years | 10.00% | 20.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Analysers’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Belt magnets, samplers, metal detectors and analysers | MINING | 15 years | 6.67% | 13.33%
+Analysers, belt magnets, grinding mills, metal detectors and samplers | Coal mining | 15 years | 6.67% | 13.33%
+Electronic (including high performance liquid chromatography or HPLC machines, refractometers, spectrometry machines and titrimetric analysers) | Fruit and vegetable processing | 7 years | 14.29% | 28.57%
+Gas chromatograph analysers | Oil and fat manufacturing | 10 years | 10.00% | 20.00%
+Moisture and protein analysers, electronic (including near infrared analysers) | Oil and fat manufacturing | 10 years | 10.00% | 20.00%
+Laboratory testing equipment (including near infrared analysers) | Grain mill product manufacturing | 10 years | 10.00% | 20.00%
+Near infrared transmission systems and analysers | Prepared animal and bird feed manufacturing | 7 years | 14.29% | 28.57%
+Electronic (including analysers and spectrometers) | Other food product manufacturing n.e.c. | 7 years | 14.29% | 28.57%
+Laboratory analysers (Peanut processing assets / Laboratory assets / Other food product manufacturing n.e.c.) | Other food product manufacturing n.e.c. | 5 years | 20.00% | 40.00%
+Laboratory analysers (Tea processing assets / Laboratory assets / Other food product manufacturing n.e.c.) | Other food product manufacturing n.e.c. | 10 years | 10.00% | 20.00%
+Other analysers | Industrial gas manufacturing | 10 years | 10.00% | 20.00%
+Laboratory analysers (including coagulators, carbon analysers, colour readers, gas chromatographs, high performance liquid chromatographs (HPLCs), and spectrophotometers) | Human pharmaceutical and medicinal product manufacturing | 5 years | 20.00% | 40.00%
+Laboratory analysers (Polymer film and sheet packaging material manufacturing) | Polymer film and sheet packaging material manufacturing | 10 years | 10.00% | 20.00%
+Laboratory analysers (Rigid and semi-rigid polymer product manufacturing) | Rigid and semi-rigid polymer product manufacturing | 10 years | 10.00% | 20.00%
+Generally (including spectrometers, gas chromatographs, titrators, calorimeters, laser granulometers, photometers, moisture analysers, drying ovens) | Cement manufacturing | 8 years | 12.50% | 25.00%
+Raw material analysers | Cement manufacturing | 5 years | 20.00% | 40.00%
+XRF/XRD analysers | Cement manufacturing | 5 years | 20.00% | 40.00%
+Instruments (including temperature probes, control panels, gas analysers, location sensors, carbon monoxide monitors, pressure controls, temperature controls, pyrometers, strip position sensors, gamma ray detectors, hot metal detectors, x-ray gauges, width gauges, thickness gauges) | Iron smelting and steel manufacturing | 7 years | 14.29% | 28.57%
+Chlorine analysers, mini labs, pH meters, turbidity analysers and meters | Water supply | 7 years | 14.29% | 28.57%
+Chlorine residual analysers and pH meters | Sewerage and drainage services | 7 years | 14.29% | 28.57%
+Film colour analysers and colour grading machines | Motion picture and video activities | 8 years | 12.50% | 25.00%
+Signal measurement, monitoring and testing assets (including modulation monitors, RF analysers, test signal generators, vectorscopes and waveform monitors) | Television broadcasting | 12 years | 8.33% | 16.67%
+Carbon and sulphur analysers (Coal laboratory assets / Laboratory analytical equipment and instruments / Scientific testing and analysis services) | Scientific testing and analysis services | 7 years | 14.29% | 28.57%
+CHN analysers (including carbon, hydrogen and nitrogen) | Scientific testing and analysis services | 7 years | 14.29% | 28.57%
+Particle size analysers (Coal laboratory assets / Laboratory analytical equipment and instruments / Scientific testing and analysis services) | Scientific testing and analysis services | 10 years | 10.00% | 20.00%
+Carbon and sulphur analysers (Mineral processing and metallurgical laboratory assets / Laboratory analytical equipment and instruments / Scientific testing and analysis services) | Scientific testing and analysis services | 7 years | 14.29% | 28.57%
+Particle size analysers (Mineral processing and metallurgical laboratory assets / Laboratory analytical equipment and instruments / Scientific testing and analysis services) | Scientific testing and analysis services | 10 years | 10.00% | 20.00%
+Thermogravimetric Analysers (TGAs) | Scientific testing and analysis services | 7 years | 14.29% | 28.57%
+Electrolyte analysers | Veterinary services | 4 years | 25.00% | 50.00%
+Laboratory analysers (Pathologists’ assets) | Pathology and diagnostic imaging services | 5 years | 20.00% | 40.00%
+Wave front analysers | Optometry and optical dispensing | 4 years | 25.00% | 50.00%
+Engine analysers | Automotive repair and maintenance | 5 years | 20.00% | 40.00%
+Automated and electronically based laboratory assets (including analysers, refractometers, spectrometry machines etc) | Table B, Laboratory assets used in quality control, sample checking etc | 7 years | 14.29% | 28.57%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/analysers/#source
+- Analysers (including meat analysers): https://duguid.com.au/tools/depreciation-rates/industry/cured-meat-and-smallgoods-manufacturing/analysers/
+- Analysers (Basic organic chemical manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/analysers/
+- Analysers (Basic inorganic chemical manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/analysers/
+- Belt magnets, samplers, metal detectors and analysers: https://duguid.com.au/tools/depreciation-rates/industry/mining/belt-magnets-samplers-metal-detectors-and-analysers/
+- Analysers, belt magnets, grinding mills, metal detectors and samplers: https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/analysers-belt-magnets-grinding-mills-metal-detectors-and/
+- Electronic (including high performance liquid chromatography or HPLC machines, refractometers, spectrometry machines and titrimetric analysers): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/electronic/
+- Gas chromatograph analysers: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/gas-chromatograph-analysers/
+- Moisture and protein analysers, electronic (including near infrared analysers): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/moisture-and-protein-analysers-electronic/
+- Laboratory testing equipment (including near infrared analysers): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/laboratory-testing-equipment/
+- Near infrared transmission systems and analysers: https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/near-infrared-transmission-systems-and-analysers/
+- Electronic (including analysers and spectrometers): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/electronic/
+- Laboratory analysers (Peanut processing assets / Laboratory assets / Other food product manufacturing n.e.c.): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/peanut-processing-assets-laboratory-analysers/
+- Laboratory analysers (Tea processing assets / Laboratory assets / Other food product manufacturing n.e.c.): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/tea-processing-assets-laboratory-analysers/
+- Other analysers: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/other-analysers/
+- Laboratory analysers (including coagulators, carbon analysers, colour readers, gas chromatographs, high performance liquid chromatographs (HPLCs), and spectrophotometers): https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/laboratory-analysers/
+- Laboratory analysers (Polymer film and sheet packaging material manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/polymer-film-and-sheet-packaging/laboratory-analysers/
+- Laboratory analysers (Rigid and semi-rigid polymer product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/rigid-and-semi-rigid-polymer-product/laboratory-analysers/
+- Generally (including spectrometers, gas chromatographs, titrators, calorimeters, laser granulometers, photometers, moisture analysers, drying ovens): https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/generally/
+- Raw material analysers: https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/raw-material-analysers/
+- XRF/XRD analysers: https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/xrf-xrd-analysers/
+- Instruments (including temperature probes, control panels, gas analysers, location sensors, carbon monoxide monitors, pressure controls, temperature controls, pyrometers, strip position sensors, gamma ray detectors, hot metal detectors, x-ray gauges, width gauges, thickness gauges): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/instruments/
+- Chlorine analysers, mini labs, pH meters, turbidity analysers and meters: https://duguid.com.au/tools/depreciation-rates/industry/water-supply/chlorine-analysers-mini-labs-ph-meters-turbidity-analysers/
+- Chlorine residual analysers and pH meters: https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/chlorine-residual-analysers-and-ph-meters/
+- Film colour analysers and colour grading machines: https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-and-video-activities/film-colour-analysers-and-colour-grading-machines/
+- Signal measurement, monitoring and testing assets (including modulation monitors, RF analysers, test signal generators, vectorscopes and waveform monitors): https://duguid.com.au/tools/depreciation-rates/industry/television-broadcasting/signal-measurement-monitoring-and-testing-assets/
+- Carbon and sulphur analysers (Coal laboratory assets / Laboratory analytical equipment and instruments / Scientific testing and analysis services): https://duguid.com.au/tools/depreciation-rates/industry/scientific-testing-and-analysis-services/coal-laboratory-assets-carbon-and-sulphur-analysers/
+- CHN analysers (including carbon, hydrogen and nitrogen): https://duguid.com.au/tools/depreciation-rates/industry/scientific-testing-and-analysis-services/chn-analysers/
+- Particle size analysers (Coal laboratory assets / Laboratory analytical equipment and instruments / Scientific testing and analysis services): https://duguid.com.au/tools/depreciation-rates/industry/scientific-testing-and-analysis-services/coal-laboratory-assets-particle-size-analysers/
+- Carbon and sulphur analysers (Mineral processing and metallurgical laboratory assets / Laboratory analytical equipment and instruments / Scientific testing and analysis services): https://duguid.com.au/tools/depreciation-rates/industry/scientific-testing-and-analysis-services/mineral-processing-and-carbon-and-sulphur-analysers/
+- Particle size analysers (Mineral processing and metallurgical laboratory assets / Laboratory analytical equipment and instruments / Scientific testing and analysis services): https://duguid.com.au/tools/depreciation-rates/industry/scientific-testing-and-analysis-services/mineral-processing-and-particle-size-analysers/
+- Thermogravimetric Analysers (TGAs): https://duguid.com.au/tools/depreciation-rates/industry/scientific-testing-and-analysis-services/thermogravimetric-analysers/
+- Electrolyte analysers: https://duguid.com.au/tools/depreciation-rates/industry/veterinary-services/electrolyte-analysers/
+- Laboratory analysers (Pathologists’ assets): https://duguid.com.au/tools/depreciation-rates/industry/pathology-and-diagnostic-imaging/laboratory-analysers/
+- Wave front analysers: https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-optical-dispensing/wave-front-analysers/
+- Engine analysers: https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/engine-analysers/
+- Automated and electronically based laboratory assets (including analysers, refractometers, spectrometry machines etc): https://duguid.com.au/tools/depreciation-rates/asset/laboratory-assets-used-in-quality/automated-and-electronically-based-laboratory-assets/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

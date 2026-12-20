@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/asset/power-tools/battery
 
 ‘Hand tools: Battery’ in Table B, which applies where no Table A row applies to the asset in its industry, has an effective life of 3 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2008.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -48,6 +48,10 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Battery (Hand tools, powered) | Aircraft manufacturing and repair services | 3 years | 33.33% | 66.67%
 Battery (CONSTRUCTION) | CONSTRUCTION | 3 years | 33.33% | 66.67%
 
+## Compare across industries
+
+Hand tools: effective life by industry compares the 15 rows named or headed ‘Hand tools’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 3 years to work out each year’s decline in value.
@@ -68,6 +72,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Electric (Power tools / Hand tools / Table B): https://duguid.com.au/tools/depreciation-rates/asset/power-tools/hand-tools-electric/
 - Battery (Hand tools, powered): https://duguid.com.au/tools/depreciation-rates/industry/aircraft-manufacturing-and-repair/battery/
 - Battery (CONSTRUCTION): https://duguid.com.au/tools/depreciation-rates/industry/construction/battery/
+- Hand tools: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/hand-tools/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

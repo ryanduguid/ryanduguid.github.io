@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufactur
 
 ‘Support assets: Refractometers’, for an asset used in Sugar manufacturing, has an effective life of 10 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2011.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -53,6 +53,10 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Refractometers (General assets) | Fruit and tree nut growing | 10 years | 10.00% | 20.00%
 Refractometers (automated) | Optometry and optical dispensing | 5 years | 20.00% | 40.00%
 
+## Compare across industries
+
+Refractometers: effective life by industry compares the 3 rows named ‘Refractometers’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 10 years to work out each year’s decline in value.
@@ -78,6 +82,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Weighbridges (Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-weighbridges/
 - Refractometers (General assets): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-tree-nut-growing/refractometers/
 - Refractometers (automated): https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-optical-dispensing/refractometers/
+- Refractometers: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/refractometers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

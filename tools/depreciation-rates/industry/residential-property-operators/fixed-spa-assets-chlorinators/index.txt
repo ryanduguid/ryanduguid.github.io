@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/residential-prop
 
 ‘Fixed spa assets: Chlorinators’, for an asset used in Residential property operators, has an effective life of 10 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2019.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -50,6 +50,10 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Chlorinators (Swimming pools and spas) | Accommodation | 8 years | 12.50% | 25.00%
 Chlorinators (Table B) | Table B, Swimming pool assets | 12 years | 8.33% | 16.67%
 
+## Compare across industries
+
+Chlorinators: effective life by industry compares the 4 rows named ‘Chlorinators’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 10 years to work out each year’s decline in value.
@@ -70,6 +74,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Heaters (electric or gas): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/heaters/
 - Chlorinators (Swimming pools and spas): https://duguid.com.au/tools/depreciation-rates/industry/accommodation/chlorinators/
 - Chlorinators (Table B): https://duguid.com.au/tools/depreciation-rates/asset/swimming-pool-assets/chlorinators/
+- Chlorinators: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/chlorinators/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

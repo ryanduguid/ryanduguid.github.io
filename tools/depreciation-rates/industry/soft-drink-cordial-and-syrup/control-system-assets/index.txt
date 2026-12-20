@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordi
 
 ‘Support assets: Control system assets …’, for an asset used in Soft drink, cordial and syrup manufacturing, has an effective life of 10 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2009.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -68,6 +68,10 @@ Control system assets (Paint and coatings manufacturing assets) | Paint and coat
 Control system assets (Prefabricated concrete product manufacturing assets) | Concrete product manufacturing | 10 years | 10.00% | 20.00%
 Control system assets (including supervisory control and data acquisition (SCADA) systems and vehicle preparation systems) | Railway rolling stock manufacturing and repair services | 10 years | 10.00% | 20.00%
 
+## Compare across industries
+
+Control system assets: effective life by industry compares the 39 rows named or headed ‘Control system assets’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 10 years to work out each year’s decline in value.
@@ -105,6 +109,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Control system assets (Paint and coatings manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/paint-and-coatings-manufacturing/control-system-assets/
 - Control system assets (Prefabricated concrete product manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/control-system-assets/
 - Control system assets (including supervisory control and data acquisition (SCADA) systems and vehicle preparation systems): https://duguid.com.au/tools/depreciation-rates/industry/railway-rolling-stock-manufacturing-and/control-system-assets/
+- Control system assets: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/control-system-assets/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

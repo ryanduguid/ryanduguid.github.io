@@ -1,0 +1,93 @@
+# Buckets: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/buckets/
+
+> Buckets: effective life of 6 to 10 years in 2 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Buckets: effective life by industry
+
+Rows named ‘Buckets’ have an effective life of 6 to 10 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 2 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset. The related rows below include 2 from Table B.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named ‘Buckets’
+
+The lives differ from row to row.
+
+Rows named ‘Buckets’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Buckets (Laser controlled scraping assets) | Agriculture | 10 years | 10.00% | 20.00%
+Buckets (including kibbles, skips and tippers) | Concrete product manufacturing | 6 years | 16.67% | 33.33%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Buckets’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Materials handling assets (including bins, bucket and conveying elevators, conveyors, feeders, hoppers, loading systems, paddle mixers and tailings stackers) | Mineral sand mining | 30 years | 3.33% | 6.67%
+Stemming buckets | Other mining support services | 7 years | 14.29% | 28.57%
+Filling machines (including aseptic, bucket and portion control) | Fruit and vegetable processing | 15 years | 6.67% | 13.33%
+Conveyors (including belt, bucket, roller and screw conveyors) | Cereal and pasta product manufacturing | 15 years | 6.67% | 13.33%
+Elevators and distributors (including bucket and transfer elevators) (Pet food manufacturing assets / Raw material receiving, storage and handling assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Elevators and distributors (including bucket and transfer elevators) (Prepared animal and bird feed manufacturing assets generally / Raw material receiving, storage and handling assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Conveyors (including belt, drag and screw conveyors, bucket and rake elevators and chutes) | Basic organic chemical manufacturing | 15 years | 6.67% | 13.33%
+Flying buckets | Concrete product manufacturing | 10 years | 10.00% | 20.00%
+Scrap metal buckets, skips and stands | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Concrete kibble buckets (CONSTRUCTION) | CONSTRUCTION | 15 years | 6.67% | 13.33%
+Hoppers, skips and hoist buckets | CONSTRUCTION | 10 years | 10.00% | 20.00%
+Housekeeping assets (including bins, buckets, floor signs and toilet brushes) | Accommodation | 1 year | 100.00% | 200.00%
+Concrete kibble buckets (Rental and hiring services (except real estate)) | Rental and hiring services (except real estate) | 15 years | 6.67% | 13.33%
+Float-sink buckets | Scientific testing and analysis services | 8 years | 12.50% | 25.00%
+Concrete kibble buckets (Table B) | Table B, Concreting assets | 15 years | 6.67% | 13.33%
+Others (including auger and bucket) | Table B, Mini-skid steer loader attachments | 5 years | 20.00% | 40.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/buckets/#source
+- Buckets (Laser controlled scraping assets): https://duguid.com.au/tools/depreciation-rates/industry/agriculture/buckets/
+- Buckets (including kibbles, skips and tippers): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/buckets/
+- Materials handling assets (including bins, bucket and conveying elevators, conveyors, feeders, hoppers, loading systems, paddle mixers and tailings stackers): https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/materials-handling-assets/
+- Stemming buckets: https://duguid.com.au/tools/depreciation-rates/industry/other-mining-support-services/stemming-buckets/
+- Filling machines (including aseptic, bucket and portion control): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/jam-pickles-and-sauces-filling-machines/
+- Conveyors (including belt, bucket, roller and screw conveyors): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/conveyors/
+- Elevators and distributors (including bucket and transfer elevators) (Pet food manufacturing assets / Raw material receiving, storage and handling assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-elevators-and-distributors/
+- Elevators and distributors (including bucket and transfer elevators) (Prepared animal and bird feed manufacturing assets generally / Raw material receiving, storage and handling assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-elevators-and-distributors/
+- Conveyors (including belt, drag and screw conveyors, bucket and rake elevators and chutes): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/grain-assets-conveyors/
+- Flying buckets: https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/flying-buckets/
+- Scrap metal buckets, skips and stands: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/scrap-metal-buckets-skips-and-stands/
+- Concrete kibble buckets (CONSTRUCTION): https://duguid.com.au/tools/depreciation-rates/industry/construction/concrete-kibble-buckets/
+- Hoppers, skips and hoist buckets: https://duguid.com.au/tools/depreciation-rates/industry/construction/hoppers-skips-and-hoist-buckets/
+- Housekeeping assets (including bins, buckets, floor signs and toilet brushes): https://duguid.com.au/tools/depreciation-rates/industry/accommodation/housekeeping-assets/
+- Concrete kibble buckets (Rental and hiring services (except real estate)): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/concrete-kibble-buckets/
+- Float-sink buckets: https://duguid.com.au/tools/depreciation-rates/industry/scientific-testing-and-analysis-services/float-sink-buckets/
+- Concrete kibble buckets (Table B): https://duguid.com.au/tools/depreciation-rates/asset/concreting-assets/concrete-kibble-buckets/
+- Others (including auger and bucket): https://duguid.com.au/tools/depreciation-rates/asset/mini-skid-steer-loader-attachments/others/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

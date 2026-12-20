@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-tree-n
 
 ‘Cleaning and mulching assets: Mulchers’, for an asset used in Fruit and tree nut growing, has an effective life of 8 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2007.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -50,6 +50,10 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Mulchers (Agriculture) | Agriculture | 10 years | 10.00% | 20.00%
 Mulchers (Vegetable growing (outdoors) and sugar cane growing) | Vegetable growing (outdoors) and sugar cane growing | 8 years | 12.50% | 25.00%
 
+## Compare across industries
+
+Mulchers: effective life by industry compares the 4 rows named ‘Mulchers’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 8 years to work out each year’s decline in value.
@@ -72,6 +76,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Sweeper attachments (Coffee, olive and tree nut growing assets / Cleaning and mulching assets / Fruit and tree nut growing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-tree-nut-growing/coffee-olive-and-tree-nut-sweeper-attachments/
 - Mulchers (Agriculture): https://duguid.com.au/tools/depreciation-rates/industry/agriculture/mulchers/
 - Mulchers (Vegetable growing (outdoors) and sugar cane growing): https://duguid.com.au/tools/depreciation-rates/industry/vegetable-growing-outdoors-and-sugar/mulchers/
+- Mulchers: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/mulchers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

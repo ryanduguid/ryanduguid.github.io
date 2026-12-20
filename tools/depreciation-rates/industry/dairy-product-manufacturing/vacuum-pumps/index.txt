@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-ma
 
 ‘Pumps: Vacuum pumps’, for an asset used in Dairy product manufacturing, has an effective life of 12 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2017.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -52,6 +52,10 @@ Vacuum pumps (Sewage service connection assets) | Sewerage and drainage services
 Vacuum pumps (WHOLESALE TRADE) | WHOLESALE TRADE | 12 years | 8.33% | 16.67%
 Vacuum pumps (Air conditioning assets) | Automotive repair and maintenance | 5 years | 20.00% | 40.00%
 
+## Compare across industries
+
+Vacuum pumps: effective life by industry compares the 8 rows named or headed ‘Vacuum pumps’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 12 years to work out each year’s decline in value.
@@ -76,6 +80,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Vacuum pumps (Sewage service connection assets): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/vacuum-pumps/
 - Vacuum pumps (WHOLESALE TRADE): https://duguid.com.au/tools/depreciation-rates/industry/wholesale-trade/vacuum-pumps/
 - Vacuum pumps (Air conditioning assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/vacuum-pumps/
+- Vacuum pumps: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/vacuum-pumps/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

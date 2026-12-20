@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturi
 
 ‘Cellaring assets: Centrifuges’, for an asset used in Beer manufacturing (except non-alcoholic beer), has an effective life of 15 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2008.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -56,6 +56,10 @@ Centrifuges (Sludge dewatering assets) | Sewerage and drainage services | 20 yea
 Centrifuges (Pathology assets) | Veterinary services | 5 years | 20.00% | 40.00%
 Centrifuges (Pathologists’ assets) | Pathology and diagnostic imaging services | 5 years | 20.00% | 40.00%
 
+## Compare across industries
+
+Centrifuges: effective life by industry compares the 11 rows named or headed ‘Centrifuges’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 15 years to work out each year’s decline in value.
@@ -84,6 +88,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Centrifuges (Sludge dewatering assets): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/centrifuges/
 - Centrifuges (Pathology assets): https://duguid.com.au/tools/depreciation-rates/industry/veterinary-services/centrifuges/
 - Centrifuges (Pathologists’ assets): https://duguid.com.au/tools/depreciation-rates/industry/pathology-and-diagnostic-imaging/centrifuges/
+- Centrifuges: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/centrifuges/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

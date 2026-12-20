@@ -1,0 +1,96 @@
+# Cages: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/cages/
+
+> Cages: effective life of 10 to 20 years in 4 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Cages: effective life by industry
+
+Rows named ‘Cages’ most often have an effective life of 10 years: 3 of the 4 that the Commissioner’s 2025 effective life determination lists across 3 industries and Table B.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). The rows below show which of them are in Table B.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named ‘Cages’
+
+The lives range from 10 to 20 years: 3 of the 4 rows have an effective life of 10 years.
+
+Rows named ‘Cages’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Cages (for egg layers) | Poultry farming for breeding, eggs and meat | 20 years | 5.00% | 10.00%
+Cages (including cardboard cages and pallet cages) | Dairy product manufacturing | 10 years | 10.00% | 20.00%
+Cages (Other warehousing and storage services) | Other warehousing and storage services | 10 years | 10.00% | 20.00%
+Cages (Table B) | Table B, Warehouse and distribution centre equipment and machines | 10 years | 10.00% | 20.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Cages’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Egg belt systems (under cage/nest housing) (including belts, rollers, tensioners and drive units) | Poultry farming for breeding, eggs and meat | 15 years | 6.67% | 13.33%
+Manure belt systems (under cage/nest housing) (including polypropylene belts, scrapers, rollers, tensioners and drive units) | Poultry farming for breeding, eggs and meat | 15 years | 6.67% | 13.33%
+Sea cages (incorporating rings, nets, ropes, anchors, weights and stanchions) | Aquaculture | 10 years | 10.00% | 20.00%
+Cages, stillages and trolleys (stainless steel) | Cured meat and smallgoods manufacturing | 15 years | 6.67% | 13.33%
+Bins, cages and hoppers | Fruit and vegetable processing | 20 years | 5.00% | 10.00%
+Tunnel guarding (including safety cages) | Steel coil roll forming, slitting and blanking and sheet metal forming | 15 years | 6.67% | 13.33%
+Tyre inflation cages (Motor vehicle tyre or tube retailing) | Motor vehicle tyre or tube retailing | 10 years | 10.00% | 20.00%
+Trolleys, stock type (including roll cages, platform trolleys, etc) | Supermarket and grocery stores | 10 years | 10.00% | 20.00%
+Trolleys, freight barrows, cages and bins | Courier pick-up and delivery services | 10 years | 10.00% | 20.00%
+Roll cages (Other warehousing and storage services) | Other warehousing and storage services | 10 years | 10.00% | 20.00%
+Fibreglass, plastic and polyethylene (PE) cages | Veterinary services | 10 years | 10.00% | 20.00%
+Stainless steel cages | Veterinary services | 20 years | 5.00% | 10.00%
+Pet enclosures and structures, freestanding (including bird aviaries, chicken coops, fish tanks, guinea pig cages and rabbit hutches) | Child care services | 10 years | 10.00% | 20.00%
+Animal cages and sheds | Nature reserves and conservation parks operation | 20 years | 5.00% | 10.00%
+Tyre inflation cages (Automotive and heavy vehicle repair and maintenance assets) | Automotive repair and maintenance | 10 years | 10.00% | 20.00%
+Roll cages (Table B) | Table B, Warehouse and distribution centre equipment and machines | 10 years | 10.00% | 20.00%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/cages/#source
+- Cages (for egg layers): https://duguid.com.au/tools/depreciation-rates/industry/poultry-farming-for-breeding-eggs-and/cages/
+- Cages (including cardboard cages and pallet cages): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/cages/
+- Cages (Other warehousing and storage services): https://duguid.com.au/tools/depreciation-rates/industry/other-warehousing-and-storage-services/cages/
+- Cages (Table B): https://duguid.com.au/tools/depreciation-rates/asset/warehouse-and-distribution-centre/cages/
+- Egg belt systems (under cage/nest housing) (including belts, rollers, tensioners and drive units): https://duguid.com.au/tools/depreciation-rates/industry/poultry-farming-for-breeding-eggs-and/egg-belt-systems/
+- Manure belt systems (under cage/nest housing) (including polypropylene belts, scrapers, rollers, tensioners and drive units): https://duguid.com.au/tools/depreciation-rates/industry/poultry-farming-for-breeding-eggs-and/manure-belt-systems/
+- Sea cages (incorporating rings, nets, ropes, anchors, weights and stanchions): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/sea-cages/
+- Cages, stillages and trolleys (stainless steel): https://duguid.com.au/tools/depreciation-rates/industry/cured-meat-and-smallgoods-manufacturing/cages-stillages-and-trolleys/
+- Bins, cages and hoppers: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/bins-cages-and-hoppers/
+- Tunnel guarding (including safety cages): https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/tunnel-guarding/
+- Tyre inflation cages (Motor vehicle tyre or tube retailing): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-tyre-or-tube-retailing/tyre-inflation-cages/
+- Trolleys, stock type (including roll cages, platform trolleys, etc): https://duguid.com.au/tools/depreciation-rates/industry/supermarket-and-grocery-stores/trolleys-stock-type/
+- Trolleys, freight barrows, cages and bins: https://duguid.com.au/tools/depreciation-rates/industry/courier-pick-up-and-delivery-services/trolleys-freight-barrows-cages-and-bins/
+- Roll cages (Other warehousing and storage services): https://duguid.com.au/tools/depreciation-rates/industry/other-warehousing-and-storage-services/roll-cages/
+- Fibreglass, plastic and polyethylene (PE) cages: https://duguid.com.au/tools/depreciation-rates/industry/veterinary-services/fibreglass-plastic-and-polyethylene-cages/
+- Stainless steel cages: https://duguid.com.au/tools/depreciation-rates/industry/veterinary-services/stainless-steel-cages/
+- Pet enclosures and structures, freestanding (including bird aviaries, chicken coops, fish tanks, guinea pig cages and rabbit hutches): https://duguid.com.au/tools/depreciation-rates/industry/child-care-services/pet-enclosures-and-structures-freestanding/
+- Animal cages and sheds: https://duguid.com.au/tools/depreciation-rates/industry/nature-reserves-and-conservation-parks/animal-cages-and-sheds/
+- Tyre inflation cages (Automotive and heavy vehicle repair and maintenance assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/tyre-inflation-cages/
+- Roll cages (Table B): https://duguid.com.au/tools/depreciation-rates/asset/warehouse-and-distribution-centre/roll-cages/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

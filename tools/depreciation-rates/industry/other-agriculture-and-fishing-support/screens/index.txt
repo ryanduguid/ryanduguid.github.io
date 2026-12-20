@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/other-agricultur
 
 ‘Cleaning and pre-cleaning assets: Screens’, for an asset used in Other agriculture and fishing support services, has an effective life of 10 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2017.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -49,6 +49,10 @@ Screens (Post production sound assets) | Motion picture and video activities | 5
 Screens (Screening theatre assets) | Motion picture and video activities | 8 years | 12.50% | 25.00%
 Screens (Office furniture, freestanding) | Table B, Office furniture, freestanding | 20 years | 5.00% | 10.00%
 
+## Compare across industries
+
+Screens: effective life by industry compares the 4 rows named ‘Screens’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 10 years to work out each year’s decline in value.
@@ -70,6 +74,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Screens (Post production sound assets): https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-and-video-activities/post-production-sound-assets-screens/
 - Screens (Screening theatre assets): https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-and-video-activities/screening-theatre-assets-screens/
 - Screens (Office furniture, freestanding): https://duguid.com.au/tools/depreciation-rates/asset/office-furniture-freestanding/screens/
+- Screens: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/screens/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

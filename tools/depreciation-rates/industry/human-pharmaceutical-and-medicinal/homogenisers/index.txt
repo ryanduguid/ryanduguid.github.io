@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceut
 
 ‘Production assets: Homogenisers’, for an asset used in Human pharmaceutical and medicinal product manufacturing, has an effective life of 7 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 January 2004.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -59,6 +59,10 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Homogenisers (Assets commonly used for product manufacturing and processing) | Dairy product manufacturing | 15 years | 6.67% | 13.33%
 Homogenisers (Scientific, medical and pharmaceutical research assets) | Scientific research services | 7 years | 14.29% | 28.57%
 
+## Compare across industries
+
+Homogenisers: effective life by industry compares the 3 rows named ‘Homogenisers’, with the industry, effective life and rates of each.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and this effective life of 7 years to work out each year’s decline in value.
@@ -89,6 +93,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Human pharmaceutical and medicinal product manufacturing: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/
 - Homogenisers (Assets commonly used for product manufacturing and processing): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/homogenisers/
 - Homogenisers (Scientific, medical and pharmaceutical research assets): https://duguid.com.au/tools/depreciation-rates/industry/scientific-research-services/homogenisers/
+- Homogenisers: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/homogenisers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

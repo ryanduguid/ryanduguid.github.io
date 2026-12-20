@@ -1,0 +1,145 @@
+# Valves: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/valves/
+
+> Valves: effective life of 7 to 40 years in 21 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Valves: effective life by industry
+
+Rows named or headed ‘Valves’ most often have an effective life of 10 years: 12 of the 21 that the Commissioner’s 2025 effective life determination lists across 14 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named or headed ‘Valves’
+
+The lives range from 7 to 40 years: 12 of the 21 rows have an effective life of 10 years.
+
+Rows named or headed ‘Valves’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Valves (Gas production assets) | Oil and gas extraction | 12 1/2 years | 8.00% | 16.00%
+Valves (Oil production assets) | Oil and gas extraction | 12 1/2 years | 8.00% | 16.00%
+Valves (Dairy product manufacturing) | Dairy product manufacturing | 15 years | 6.67% | 13.33%
+Valves (Fruit and vegetable processing) | Fruit and vegetable processing | 10 years | 10.00% | 20.00%
+Valves (Piping and valves) | Sugar manufacturing | 10 years | 10.00% | 20.00%
+Valves (Pipes and valves) | Sugar manufacturing | 10 years | 10.00% | 20.00%
+Valves (Other food product manufacturing n.e.c.) | Other food product manufacturing n.e.c. | 10 years | 10.00% | 20.00%
+Valves (Soft drink, cordial and syrup manufacturing) | Soft drink, cordial and syrup manufacturing | 10 years | 10.00% | 20.00%
+Valves (Beer manufacturing (except non-alcoholic beer)) | Beer manufacturing (except non-alcoholic beer) | 10 years | 10.00% | 20.00%
+Valves (Pipes and fittings) | Wine and other alcoholic beverage manufacturing | 10 years | 10.00% | 20.00%
+Valves (Industrial gas manufacturing) | Industrial gas manufacturing | 10 years | 10.00% | 20.00%
+Valves (Basic organic chemical manufacturing) | Basic organic chemical manufacturing | 10 years | 10.00% | 20.00%
+Valves (Basic inorganic chemical manufacturing) | Basic inorganic chemical manufacturing | 10 years | 10.00% | 20.00%
+Valves (Assets used by irrigation water providers) | Water supply | 40 years | 2.50% | 5.00%
+Generally (Water supply) | Water supply | 30 years | 3.33% | 6.67%
+Pressure reducing valves (Water supply) | Water supply | 25 years | 4.00% | 8.00%
+Generally (Sewerage and drainage services) | Sewerage and drainage services | 25 years | 4.00% | 8.00%
+Pressure reducing valves (Sewerage and drainage services) | Sewerage and drainage services | 30 years | 3.33% | 6.67%
+Valves (LPG fleet refuelling facility) | Petroleum product wholesaling | 10 years | 10.00% | 20.00%
+Valves (Pumping systems) | Petroleum product wholesaling | 7 years | 14.29% | 28.57%
+Valves (Product piping systems) | Petroleum product wholesaling | 10 years | 10.00% | 20.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Valves’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Reclaim tunnel flow valves and activators | MINING | 25 years | 4.00% | 8.00%
+Valves and other non pipe fittings | Coal mining | 10 years | 10.00% | 20.00%
+Valves including control valves | Oil and gas extraction | 12 1/2 years | 8.00% | 16.00%
+Rotary valves (Batching, grinding and mixing assets) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
+Process control valves | Other food product manufacturing n.e.c. | 10 years | 10.00% | 20.00%
+Carbonators (including controls, pumps and valves) (Support assets) | Soft drink, cordial and syrup manufacturing | 20 years | 5.00% | 10.00%
+Carbonators (including controls, pumps and valves) (Cellaring assets) | Beer manufacturing (except non-alcoholic beer) | 20 years | 5.00% | 10.00%
+Control valves | Pulp, paper and converted paper product manufacturing | 15 years | 6.67% | 13.33%
+Cylinder valves | Industrial gas manufacturing | 10 years | 10.00% | 20.00%
+Pipes and valves | Industrial gas manufacturing | 10 years | 10.00% | 20.00%
+Rotary valves (Salt manufacturing and refining assets) | Basic inorganic chemical manufacturing | 15 years | 6.67% | 13.33%
+Intermediate bulk containers, bins and vessels (including instruments, pipes, pumps and valves) used to hold and transfer formulations during various stages of production | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
+Rotary valves (General) | Plaster product manufacturing | 15 years | 6.67% | 13.33%
+Kiln contact coolers (including agitator, agitator hydraulic system and rotary valves) | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Valves and other non-pipe fittings (Pipes and pipelines) | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
+Uptakes, bleeders and platforms, downcomers, dust dumping, valves and hydraulics | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Valves and other non-pipe fittings (Water treatment assets) | Iron smelting and steel manufacturing | 8 years | 12.50% | 25.00%
+Ammonia absorbers (including pumps, ammonia storage tanks, and distribution pipes including valves) | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
+Benzol scrubbers (including pumps and distribution pipe work including valves) | Iron smelting and steel manufacturing | 35 years | 2.86% | 5.71%
+Electric and steam pumps, tar tanks, strainers, salt water coolers (including supporting structures and distribution pipes to cooler off takes including valves) | Iron smelting and steel manufacturing | 40 years | 2.50% | 5.00%
+Dust collection systems, dust drop out boxes and dust disposal rotary valves (incorporating motors and gearboxes) | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
+Valves and other non-pipe fittings (Pipelines) | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
+Beer dispensing system assets (including, tanks, taps tubes and valves) | Cafes, restaurants, takeaway food services, pubs, taverns, bars and clubs (hospitality) | 15 years | 6.67% | 13.33%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/valves/#source
+- Valves (Gas production assets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/gas-production-assets-valves/
+- Valves (Oil production assets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/oil-production-assets-valves/
+- Valves (Dairy product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/valves/
+- Valves (Fruit and vegetable processing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/valves/
+- Valves (Piping and valves): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-valves/
+- Valves (Pipes and valves): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-valves/
+- Valves (Other food product manufacturing n.e.c.): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/valves/
+- Valves (Soft drink, cordial and syrup manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/valves/
+- Valves (Beer manufacturing (except non-alcoholic beer)): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/valves/
+- Valves (Pipes and fittings): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/valves/
+- Valves (Industrial gas manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/valves/
+- Valves (Basic organic chemical manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/valves/
+- Valves (Basic inorganic chemical manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/valves/
+- Valves (Assets used by irrigation water providers): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/valves/
+- Generally (Water supply): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/generally/
+- Pressure reducing valves (Water supply): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/pressure-reducing-valves/
+- Generally (Sewerage and drainage services): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/generally/
+- Pressure reducing valves (Sewerage and drainage services): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/pressure-reducing-valves/
+- Valves (LPG fleet refuelling facility): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/lpg-fleet-refuelling-facility-valves/
+- Valves (Pumping systems): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/pumping-systems-valves/
+- Valves (Product piping systems): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/product-piping-systems-valves/
+- Reclaim tunnel flow valves and activators: https://duguid.com.au/tools/depreciation-rates/industry/mining/reclaim-tunnel-flow-valves-and-activators/
+- Valves and other non pipe fittings: https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/valves-and-other-non-pipe-fittings/
+- Valves including control valves: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/valves-including-control-valves/
+- Rotary valves (Batching, grinding and mixing assets): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/rotary-valves/
+- Process control valves: https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/process-control-valves/
+- Carbonators (including controls, pumps and valves) (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/carbonators/
+- Carbonators (including controls, pumps and valves) (Cellaring assets): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/carbonators/
+- Control valves: https://duguid.com.au/tools/depreciation-rates/industry/pulp-paper-and-converted-paper-product/control-valves/
+- Cylinder valves: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/cylinder-valves/
+- Pipes and valves: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/pipes-and-valves/
+- Rotary valves (Salt manufacturing and refining assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/rotary-valves/
+- Intermediate bulk containers, bins and vessels (including instruments, pipes, pumps and valves) used to hold and transfer formulations during various stages of production: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/intermediate-bulk-containers-bins-and-vessels-used-to-hold/
+- Rotary valves (General): https://duguid.com.au/tools/depreciation-rates/industry/plaster-product-manufacturing/rotary-valves/
+- Kiln contact coolers (including agitator, agitator hydraulic system and rotary valves): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/kiln-contact-coolers/
+- Valves and other non-pipe fittings (Pipes and pipelines): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/basic-oxygen-steelmaking-and-valves-and-other-non-pipe-fittings/
+- Uptakes, bleeders and platforms, downcomers, dust dumping, valves and hydraulics: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/uptakes-bleeders-and-platforms-downcomers-dust-dumping/
+- Valves and other non-pipe fittings (Water treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/blast-furnace-assets-valves-and-other-non-pipe-fittings/
+- Ammonia absorbers (including pumps, ammonia storage tanks, and distribution pipes including valves): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/ammonia-absorbers/
+- Benzol scrubbers (including pumps and distribution pipe work including valves): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/benzol-scrubbers/
+- Electric and steam pumps, tar tanks, strainers, salt water coolers (including supporting structures and distribution pipes to cooler off takes including valves): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/electric-and-steam-pumps-tar-tanks-strainers-salt-water/
+- Dust collection systems, dust drop out boxes and dust disposal rotary valves (incorporating motors and gearboxes): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/dust-collection-systems-dust-drop-out-boxes-and-dust/
+- Valves and other non-pipe fittings (Pipelines): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/primary-metal-product-casting-valves-and-other-non-pipe-fittings/
+- Beer dispensing system assets (including, tanks, taps tubes and valves): https://duguid.com.au/tools/depreciation-rates/industry/cafes-restaurants-takeaway-food-services/beer-dispensing-system-assets/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

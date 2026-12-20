@@ -5,8 +5,15 @@
   <link href="https://duguid.com.au/feed.xml" rel="self" />
   <link href="https://duguid.com.au/changelog/" />
   <id>https://duguid.com.au/changelog/</id>
-  <updated>2026-12-19T00:00:00Z</updated>
+  <updated>2026-12-20T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
+  <entry>
+    <title>Added 427 pages that each compare one asset name across industries and tables…</title>
+    <link href="https://duguid.com.au/changelog/#entry-c23c3ff5758a52f3" />
+    <id>https://duguid.com.au/changelog/#entry-c23c3ff5758a52f3</id>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>Added 427 pages that each compare one asset name across industries and tables, such as forklifts, carpets and hot water systems. Each lists every row of that name in the 2025 effective life determination with its industry, effective life, prime cost rate and diminishing value rate, then the related rows. Each row page of a shared name links to its comparison.</summary>
+  </entry>
   <entry>
     <title>Updated the Ozzit reference, its module pages and machine indexes for Ozzit…</title>
     <link href="https://duguid.com.au/changelog/#entry-6ccefc06ba923d63" />

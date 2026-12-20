@@ -1,0 +1,87 @@
+# Aerators: effective life and depreciation rates by industry
+
+Source: https://duguid.com.au/tools/depreciation-rates/compare/aerators/
+
+> Aerators: effective life of 10 to 20 years in 7 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+
+# Aerators: effective life by industry
+
+Rows named ‘Aerators’ most often have an effective life of 20 years: 5 of the 7 that the Commissioner’s 2025 effective life determination lists across 7 industries.
+
+Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+
+## Which row applies
+
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset.
+
+Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
+
+## Rows named ‘Aerators’
+
+The lives range from 10 to 20 years: 5 of the 7 rows have an effective life of 20 years.
+
+Rows named ‘Aerators’. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Aerators (Assets for yoghurt manufacturing) | Dairy product manufacturing | 15 years | 6.67% | 13.33%
+Aerators (Grain mill product manufacturing) | Grain mill product manufacturing | 20 years | 5.00% | 10.00%
+Aerators (Other food product manufacturing n.e.c.) | Other food product manufacturing n.e.c. | 20 years | 5.00% | 10.00%
+Aerators (Soft drink, cordial and syrup manufacturing) | Soft drink, cordial and syrup manufacturing | 20 years | 5.00% | 10.00%
+Aerators (Beer manufacturing (except non-alcoholic beer)) | Beer manufacturing (except non-alcoholic beer) | 20 years | 5.00% | 10.00%
+Aerators (Wine and other alcoholic beverage manufacturing) | Wine and other alcoholic beverage manufacturing | 10 years | 10.00% | 20.00%
+Aerators (Basic organic chemical manufacturing) | Basic organic chemical manufacturing | 20 years | 5.00% | 10.00%
+
+## Related rows
+
+Related rows name a narrower kind of ‘Aerators’ or include it in the assets they cover. Check that a row’s description fits before using it.
+
+Related rows. Effective lives and rates from the source determination.
+
+Row | Industry or table | Life | Prime cost | Diminishing value
+Soil aerators | Nursery and floriculture production | 10 years | 10.00% | 20.00%
+Aeration assets (including aerators, attritioners, blowers and turbine impeller agitated vessels) | Mineral sand mining | 20 years | 5.00% | 10.00%
+Aerators and agitators | Meat processing | 10 years | 10.00% | 20.00%
+Silo aerators | Basic organic chemical manufacturing | 15 years | 6.67% | 13.33%
+Aerators and blowers (Assets used in water supply) | Water supply | 20 years | 5.00% | 10.00%
+Aerators and blowers (Bore water treatment assets) | Water supply | 20 years | 5.00% | 10.00%
+Aerators and blowers (Biological nutrient removal (BNR) assets) | Sewerage and drainage services | 20 years | 5.00% | 10.00%
+Sludge aerators and blowers | Sewerage and drainage services | 80 years | 1.25% | 2.50%
+
+## Work out a deduction
+
+The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
+
+## Source
+
+Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
+
+Based on content from the Federal Register of Legislation at 13 November 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.
+
+Reused under the Creative Commons Attribution 4.0 International licence. The tables show the published headings, dates in words and 2 rates calculated from each effective life.
+
+## Links
+
+- Table B: effective lives by asset: https://duguid.com.au/tools/depreciation-rates/asset/
+- which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
+- source determination: https://duguid.com.au/tools/depreciation-rates/compare/aerators/#source
+- Aerators (Assets for yoghurt manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/aerators/
+- Aerators (Grain mill product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/aerators/
+- Aerators (Other food product manufacturing n.e.c.): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/aerators/
+- Aerators (Soft drink, cordial and syrup manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/aerators/
+- Aerators (Beer manufacturing (except non-alcoholic beer)): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/aerators/
+- Aerators (Wine and other alcoholic beverage manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/aerators/
+- Aerators (Basic organic chemical manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/aerators/
+- Soil aerators: https://duguid.com.au/tools/depreciation-rates/industry/nursery-and-floriculture-production/soil-aerators/
+- Aeration assets (including aerators, attritioners, blowers and turbine impeller agitated vessels): https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/aeration-assets/
+- Aerators and agitators: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/aerators-and-agitators/
+- Silo aerators: https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/silo-aerators/
+- Aerators and blowers (Assets used in water supply): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/aerators-and-blowers-7850cb/
+- Aerators and blowers (Bore water treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/bore-water-treatment-assets-aerators-and-blowers/
+- Aerators and blowers (Biological nutrient removal (BNR) assets): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/aerators-and-blowers/
+- Sludge aerators and blowers: https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/sludge-aerators-and-blowers/
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
+- register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
+- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/
