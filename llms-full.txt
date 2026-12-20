@@ -14058,7 +14058,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - PSI rules checker
 - Companies and trusts questions
 
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+Planning estimate. Confirm tax treatment separately.
 
 ## Links
 
@@ -14721,7 +14721,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Sole trader tax set-aside calculator
 - Companies and trusts questions
 
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+Planning estimate. Confirm tax treatment separately.
 
 ## Links
 
@@ -15286,7 +15286,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - ABN and ACN check digit checker
 - ASIC fees calculator
 
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+Planning estimate. Confirm entitlement and dates separately.
 
 ## Links
 
@@ -15365,7 +15365,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - ASIC fees calculator
 - Tax invoice generator
 
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+Check digit test only. Confirm registration separately.
 
 ## Links
 
@@ -15549,7 +15549,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Business days calculator
 - 2026-27 BAS due dates
 
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+Planning estimate. Confirm the notice date and the deadline separately.
 
 ## Links
 
@@ -18267,7 +18267,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 - Income tax calculator
 - Income tests calculator
 
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+Planning estimate. Confirm whether you must lodge and the due date separately.
 
 ## Links
 
@@ -18605,7 +18605,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 - Do I need to lodge a tax return?
 - Income tax calculator
 
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+Planning estimate. Confirm tax treatment separately.
 
 ## Links
 
@@ -23577,7 +23577,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Trust streaming calculator
 - Book-to-tax calculator
 
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+Planning estimate. Confirm tax treatment and dates separately.
 
 ## Links
 
@@ -24096,7 +24096,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Objection deadline checker
 - 2026-27 BAS due dates
 
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+Planning estimate. Confirm the dates and public holidays you count separately.
 
 ## Links
 

@@ -390,7 +390,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Objection deadline checker
 - 2026-27 BAS due dates
 
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+Planning estimate. Confirm the dates and public holidays you count separately.
 
 ## Links
 

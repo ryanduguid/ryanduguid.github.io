@@ -2538,6 +2538,77 @@ fn calculator_and_question_dates_come_from_the_page() {
     }
 }
 
+/// Only calculators that work out money amounts say how amounts round. A calculator page
+/// that works none out sets `field_note`, and its rendered page shows that note instead.
+#[test]
+fn only_money_calculators_state_how_amounts_round() {
+    if !rendered() {
+        return;
+    }
+    let note = regex::Regex::new(r#"<p class="field-note">([^<]*)</p>\s*</div></article></main>"#)
+        .unwrap();
+    let source = repository();
+    let mut own_note = Vec::new();
+    let mut money = Vec::new();
+    for section in ["business-calculators", "individual-tax"] {
+        for dir in std::fs::read_dir(source.join("tools").join(section)).unwrap() {
+            let path = dir.unwrap().path().join("index.html");
+            let Ok(text) = std::fs::read_to_string(&path) else {
+                continue;
+            };
+            if !text.starts_with("---\nlayout: calculator\n") {
+                continue;
+            }
+            let rel = path.strip_prefix(&source).unwrap();
+            let html = std::fs::read_to_string(root().join(rel)).unwrap();
+            let shown = &note
+                .captures(&html)
+                .unwrap_or_else(|| panic!("{}: no field note", rel.display()))[1];
+            let name = rel.parent().unwrap().file_name().unwrap().to_string_lossy();
+            let front = text.lines().skip(1).take_while(|line| *line != "---");
+            match front
+                .filter_map(|line| line.strip_prefix("field_note: "))
+                .next()
+            {
+                Some(own) => {
+                    assert_eq!(shown, own.trim_matches('"'), "{}", rel.display());
+                    assert!(
+                        !shown.contains("AUD") && !shown.contains("cent"),
+                        "{}: a calculator without money amounts states AUD rounding",
+                        rel.display()
+                    );
+                    own_note.push(name.into_owned());
+                }
+                None => {
+                    assert!(
+                        shown.starts_with("Planning estimates in AUD.") && shown.contains("cent"),
+                        "{}: a money calculator must state how amounts round",
+                        rel.display()
+                    );
+                    money.push(name.into_owned());
+                }
+            }
+        }
+    }
+    for name in [
+        "abn-acn-check",
+        "business-days",
+        "objection-deadline",
+        "residency-days",
+    ] {
+        assert!(
+            own_note.iter().any(|n| n == name),
+            "{name} works out no money amounts"
+        );
+    }
+    for name in ["gst", "income-tax", "payg-instalments"] {
+        assert!(
+            money.iter().any(|n| n == name),
+            "{name} works out money amounts"
+        );
+    }
+}
+
 #[test]
 fn calculator_dates_are_not_older_than_what_they_depend_on() {
     if !rendered() {
