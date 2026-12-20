@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/boilers/
 
 # Boilers: effective life by industry
 
-Rows named ‘Boilers’ have an effective life of 10 to 25 years in the Commissioner’s 2025 effective life determination, which lists 26 of them across 20 industries and Table B.
+Rows named ‘Boilers’ most often have an effective life of 20 years: 20 of the 26 that the Commissioner’s 2025 effective life determination lists across 20 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named ‘Boilers’
 
-The lives differ: 20 of the 26 rows have an effective life of 20 years.
+The lives range from 10 to 25 years: 20 of the 26 rows have an effective life of 20 years.
 
 Rows named ‘Boilers’. Effective lives and rates from the source determination.
 

@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named or headed ‘Monitors’
 
-The lives differ: 3 of the 8 rows have an effective life of 5 years.
+The lives range from 2 to 10 years: 3 of the 8 rows have an effective life of 5 years.
 
 Rows named or headed ‘Monitors’. Effective lives and rates from the source determination.
 

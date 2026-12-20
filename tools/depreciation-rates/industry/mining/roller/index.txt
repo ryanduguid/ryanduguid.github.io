@@ -45,7 +45,7 @@ Roller (including roll sizers) (this page) | 20 years | 5.00% | 10.00%
 
 ## Compare across industries
 
-Rollers: effective life by industry compares the 4 rows named ‘Rollers’, with the industry, effective life and rates of each.
+Crushers: effective life by industry compares the 13 rows named or headed ‘Crushers’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 
@@ -68,7 +68,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Generally (Crushing and milling assets / Crushers / MINING): https://duguid.com.au/tools/depreciation-rates/industry/mining/crushers-generally/
 - Impact and rotary: https://duguid.com.au/tools/depreciation-rates/industry/mining/impact-and-rotary/
 - Jaw (Crushers): https://duguid.com.au/tools/depreciation-rates/industry/mining/jaw/
-- Rollers: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/rollers/
+- Crushers: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/crushers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

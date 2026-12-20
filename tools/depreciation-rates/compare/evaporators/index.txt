@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named ‘Evaporators’
 
-The lives differ: 3 of the 7 rows have an effective life of 20 years.
+The lives range from 15 to 30 years: 3 of the 7 rows have an effective life of 20 years.
 
 Rows named ‘Evaporators’. Effective lives and rates from the source determination.
 

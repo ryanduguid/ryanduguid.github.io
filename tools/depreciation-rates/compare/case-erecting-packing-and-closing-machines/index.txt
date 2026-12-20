@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/case-erecting-pac
 
 # Case erecting, packing and closing machines: effective life by industry
 
-Rows named ‘Case erecting, packing and closing machines’ have an effective life of 10 to 15 years in the Commissioner’s 2025 effective life determination, which lists 5 of them across 3 industries and Table B.
+Rows named ‘Case erecting, packing and closing machines’ most often have an effective life of 10 years: 3 of the 5 that the Commissioner’s 2025 effective life determination lists across 3 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named ‘Case erecting, packing and closing machines’
 
-The lives differ: 3 of the 5 rows have an effective life of 10 years.
+The lives range from 10 to 15 years: 3 of the 5 rows have an effective life of 10 years.
 
 Rows named ‘Case erecting, packing and closing machines’. Effective lives and rates from the source determination.
 

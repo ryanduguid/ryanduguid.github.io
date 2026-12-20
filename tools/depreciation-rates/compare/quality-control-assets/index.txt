@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named or headed ‘Quality control assets’
 
-The lives differ: 8 of the 18 rows have an effective life of 10 years.
+The lives range from 5 to 30 years: 8 of the 18 rows have an effective life of 10 years.
 
 Rows named or headed ‘Quality control assets’. Effective lives and rates from the source determination.
 

@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/carpets/
 
 # Carpets: effective life by industry
 
-Rows named ‘Carpets’ have an effective life of 4 to 8 years in the Commissioner’s 2025 effective life determination, which lists 9 of them across 8 industries and Table B.
+Rows named ‘Carpets’ most often have an effective life of 8 years: 5 of the 9 that the Commissioner’s 2025 effective life determination lists across 8 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named ‘Carpets’
 
-The lives differ: 5 of the 9 rows have an effective life of 8 years.
+The lives range from 4 to 8 years: 5 of the 9 rows have an effective life of 8 years.
 
 Rows named ‘Carpets’. Effective lives and rates from the source determination.
 

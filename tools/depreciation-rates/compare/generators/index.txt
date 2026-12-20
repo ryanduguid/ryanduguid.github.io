@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named or headed ‘Generators’
 
-The lives differ: 5 of the 15 rows have an effective life of 10 years.
+The lives range from 5 to 25 years: 5 of the 15 rows have an effective life of 10 years.
 
 Rows named or headed ‘Generators’. Effective lives and rates from the source determination.
 

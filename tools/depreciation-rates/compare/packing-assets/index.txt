@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named or headed ‘Packing assets’
 
-The lives differ: 7 of the 18 rows have an effective life of 10 years.
+The lives range from 7 to 20 years: 7 of the 18 rows have an effective life of 10 years.
 
 Rows named or headed ‘Packing assets’. Effective lives and rates from the source determination.
 

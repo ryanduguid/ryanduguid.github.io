@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/power-generators/
 
 # Power generators: effective life by industry
 
-Rows named or headed ‘Power generators’ have an effective life of 15 to 40 years in the Commissioner’s 2025 effective life determination, which lists 73 of them across 3 industries.
+Rows named or headed ‘Power generators’ most often have an effective life of 30 years: 41 of the 73 that the Commissioner’s 2025 effective life determination lists across 3 industries.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named or headed ‘Power generators’
 
-The lives differ: 41 of the 73 rows have an effective life of 30 years.
+The lives range from 15 to 40 years: 41 of the 73 rows have an effective life of 30 years.
 
 Rows named or headed ‘Power generators’. Effective lives and rates from the source determination.
 

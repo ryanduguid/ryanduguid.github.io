@@ -347,9 +347,11 @@ top-level row or heading somewhere) and the page would list 3 or more rows. The
 page lists the rows of that name, including rows under a heading of that name,
 then the related rows: those whose wording ends with the name, starts with it in
 the plural or lists it in an aside. What a row excludes or incorporates is not
-read. Each row of that name links back to the page. `NOT_ASSETS` in
-`scripts/src/effective_life_pages/name.rs` holds the plural names that mean
-nothing without their heading, such as 'Other assets'.
+read. Each row of that name links back to the page. In
+`scripts/src/effective_life_pages/name.rs`, `NOT_ASSETS` holds the plural names
+that mean nothing without their heading, such as 'Other assets', and `KINDS`
+the rows that only say which kind of their heading's asset they are, such as
+'Roller' under 'Crushers'.
 
 `tools/depreciation-rates/effective-life-pages.json` is the address map: each
 page's key (its table, headings and wording, or `N` and a name's words),

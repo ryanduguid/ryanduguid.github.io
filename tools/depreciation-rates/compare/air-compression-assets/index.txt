@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named or headed ‘Air compression assets’
 
-The lives differ: 8 of the 27 rows have an effective life of 12 years.
+The lives range from 7 to 20 years: 8 of the 27 rows have an effective life of 12 years.
 
 Rows named or headed ‘Air compression assets’. Effective lives and rates from the source determination.
 

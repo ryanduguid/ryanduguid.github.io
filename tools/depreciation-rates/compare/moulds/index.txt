@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named or headed ‘Moulds’
 
-The lives differ: 3 of the 12 rows have an effective life of 7 years.
+The lives range from 2 to 15 years: 3 of the 12 rows have an effective life of 7 years.
 
 Rows named or headed ‘Moulds’. Effective lives and rates from the source determination.
 

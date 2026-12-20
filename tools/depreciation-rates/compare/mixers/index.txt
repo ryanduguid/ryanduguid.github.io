@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/mixers/
 
 # Mixers: effective life by industry
 
-Rows named ‘Mixers’ have an effective life of 5 to 25 years in the Commissioner’s 2025 effective life determination, which lists 18 of them across 12 industries.
+Rows named ‘Mixers’ most often have an effective life of 15 years: 9 of the 18 that the Commissioner’s 2025 effective life determination lists across 12 industries.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named ‘Mixers’
 
-The lives differ: 9 of the 18 rows have an effective life of 15 years.
+The lives range from 5 to 25 years: 9 of the 18 rows have an effective life of 15 years.
 
 Rows named ‘Mixers’. Effective lives and rates from the source determination.
 

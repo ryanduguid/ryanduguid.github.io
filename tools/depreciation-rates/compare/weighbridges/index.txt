@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/weighbridges/
 
 # Weighbridges: effective life by industry
 
-Rows named ‘Weighbridges’ have an effective life of 15 to 25 years in the Commissioner’s 2025 effective life determination, which lists 16 of them across 13 industries and Table B.
+Rows named ‘Weighbridges’ most often have an effective life of 20 years: 11 of the 16 that the Commissioner’s 2025 effective life determination lists across 13 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named ‘Weighbridges’
 
-The lives differ: 11 of the 16 rows have an effective life of 20 years.
+The lives range from 15 to 25 years: 11 of the 16 rows have an effective life of 20 years.
 
 Rows named ‘Weighbridges’. Effective lives and rates from the source determination.
 

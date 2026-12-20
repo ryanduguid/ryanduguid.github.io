@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/cattle-crushes/
 
 # Cattle crushes: effective life by industry
 
-Rows named ‘Cattle crushes’ have an effective life of 6 to 10 years in the Commissioner’s 2025 effective life determination, which lists 3 of them across 3 industries.
+Rows named ‘Cattle crushes’ most often have an effective life of 10 years: 2 of the 3 that the Commissioner’s 2025 effective life determination lists across 3 industries.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named ‘Cattle crushes’
 
-The lives differ: 2 of the 3 rows have an effective life of 10 years.
+The lives range from 6 to 10 years: 2 of the 3 rows have an effective life of 10 years.
 
 Rows named ‘Cattle crushes’. Effective lives and rates from the source determination.
 

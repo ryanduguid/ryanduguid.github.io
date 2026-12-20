@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named or headed ‘Pumps’
 
-The lives differ: 23 of the 91 rows have an effective life of 15 years.
+The lives range from 3 to 40 years: 23 of the 91 rows have an effective life of 15 years.
 
 Rows named or headed ‘Pumps’. Effective lives and rates from the source determination.
 

@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named or headed ‘Waste water treatment assets’
 
-The lives differ: 24 of the 50 rows have an effective life of 20 years.
+The lives range from 3 to 40 years: 24 of the 50 rows have an effective life of 20 years.
 
 Rows named or headed ‘Waste water treatment assets’. Effective lives and rates from the source determination.
 

@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named or headed ‘Cranes’
 
-The lives differ: 7 of the 20 rows have an effective life of 25 years.
+The lives range from 10 to 40 years: 7 of the 20 rows have an effective life of 25 years.
 
 Rows named or headed ‘Cranes’. Effective lives and rates from the source determination.
 

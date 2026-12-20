@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named or headed ‘Centrifuges’
 
-The lives differ: 4 of the 11 rows have an effective life of 15 years.
+The lives range from 5 to 20 years: 4 of the 11 rows have an effective life of 15 years.
 
 Rows named or headed ‘Centrifuges’. Effective lives and rates from the source determination.
 

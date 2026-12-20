@@ -40,7 +40,7 @@ Pneumatic (airbag) | 15 years | 6.67% | 13.33%
 
 ## Compare across industries
 
-Baskets: effective life by industry compares the 3 rows named ‘Baskets’, with the industry, effective life and rates of each.
+Presses: effective life by industry compares the 16 rows named or headed ‘Presses’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 
@@ -60,7 +60,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
 - Continuous (screw): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/continuous/
 - Pneumatic (airbag): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/pneumatic/
-- Baskets: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/baskets/
+- Presses: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/presses/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/aerators/
 
 # Aerators: effective life by industry
 
-Rows named ‘Aerators’ have an effective life of 10 to 20 years in the Commissioner’s 2025 effective life determination, which lists 7 of them across 7 industries.
+Rows named ‘Aerators’ most often have an effective life of 20 years: 5 of the 7 that the Commissioner’s 2025 effective life determination lists across 7 industries.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named ‘Aerators’
 
-The lives differ: 5 of the 7 rows have an effective life of 20 years.
+The lives range from 10 to 20 years: 5 of the 7 rows have an effective life of 20 years.
 
 Rows named ‘Aerators’. Effective lives and rates from the source determination.
 

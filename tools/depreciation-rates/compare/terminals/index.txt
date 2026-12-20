@@ -2,11 +2,11 @@
 
 Source: https://duguid.com.au/tools/depreciation-rates/compare/terminals/
 
-> Terminals: effective life of 4 to 10 years in 3 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+> Terminals: effective life of 4 years in 2 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
 
 # Terminals: effective life by industry
 
-Rows named ‘Terminals’ have an effective life of 4 to 10 years in the Commissioner’s 2025 effective life determination, which lists 3 of them across 2 industries and Table B.
+Rows named ‘Terminals’ have an effective life of 4 years in the Commissioner’s 2025 effective life determination, which lists 2 of them in 1 industry and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,12 +18,11 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named ‘Terminals’
 
-The lives differ: 2 of the 3 rows have an effective life of 4 years.
+Every row of this name has an effective life of 4 years.
 
 Rows named ‘Terminals’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
-Terminal (Loading arms) | Petroleum product wholesaling | 10 years | 10.00% | 20.00%
 Terminals (on person) (Other warehousing and storage services) | Other warehousing and storage services | 4 years | 25.00% | 50.00%
 Terminals (on person) (Table B) | Table B, Warehouse and distribution centre equipment and machines | 4 years | 25.00% | 50.00%
 
@@ -54,7 +53,6 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
 - source determination: https://duguid.com.au/tools/depreciation-rates/compare/terminals/#source
-- Terminal (Loading arms): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/terminal/
 - Terminals (on person) (Other warehousing and storage services): https://duguid.com.au/tools/depreciation-rates/industry/other-warehousing-and-storage-services/terminals/
 - Terminals (on person) (Table B): https://duguid.com.au/tools/depreciation-rates/asset/warehouse-and-distribution-centre/terminals/
 - Multiplexers (including wave division, terminal, and add-drop): https://duguid.com.au/tools/depreciation-rates/industry/telecommunications-services/backbone-network-assets-multiplexers/

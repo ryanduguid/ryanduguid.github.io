@@ -62,7 +62,7 @@ Forklifts (Warehouse and distribution centre equipment and machines / Battery as
 
 ## Compare across industries
 
-Forklifts: effective life by industry compares the 10 rows named or headed ‘Forklifts’, with the industry, effective life and rates of each.
+Forklifts: effective life by industry compares the 8 rows named or headed ‘Forklifts’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

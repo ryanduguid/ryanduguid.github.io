@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/augers/
 
 # Augers: effective life by industry
 
-Rows named ‘Augers’ have an effective life of 10 to 20 years in the Commissioner’s 2025 effective life determination, which lists 9 of them across 9 industries.
+Rows named ‘Augers’ most often have an effective life of 10 years: 6 of the 9 that the Commissioner’s 2025 effective life determination lists across 9 industries.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named ‘Augers’
 
-The lives differ: 6 of the 9 rows have an effective life of 10 years.
+The lives range from 10 to 20 years: 6 of the 9 rows have an effective life of 10 years.
 
 Rows named ‘Augers’. Effective lives and rates from the source determination.
 

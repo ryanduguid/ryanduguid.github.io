@@ -48,7 +48,7 @@ Centrifugal (Residential property operators) | Residential property operators | 
 
 ## Compare across industries
 
-Centrifugals: effective life by industry compares the 5 rows named ‘Centrifugals’, with the industry, effective life and rates of each.
+Chillers: effective life by industry compares the 17 rows named or headed ‘Chillers’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 
@@ -68,7 +68,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
 - Absorption (Table B): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/absorption/
 - Centrifugal (Residential property operators): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/centrifugal/
-- Centrifugals: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/centrifugals/
+- Chillers: effective life by industry: https://duguid.com.au/tools/depreciation-rates/compare/chillers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/storage-tanks/
 
 # Storage tanks: effective life by industry
 
-Rows named or headed ‘Storage tanks’ have an effective life of 15 to 30 years in the Commissioner’s 2025 effective life determination, which lists 12 of them across 7 industries.
+Rows named or headed ‘Storage tanks’ most often have an effective life of 20 years: 6 of the 12 that the Commissioner’s 2025 effective life determination lists across 7 industries.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named or headed ‘Storage tanks’
 
-The lives differ: 6 of the 12 rows have an effective life of 20 years.
+The lives range from 15 to 30 years: 6 of the 12 rows have an effective life of 20 years.
 
 Rows named or headed ‘Storage tanks’. Effective lives and rates from the source determination.
 

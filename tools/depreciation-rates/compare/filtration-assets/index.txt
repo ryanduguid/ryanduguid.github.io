@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named or headed ‘Filtration assets’
 
-The lives differ: 4 of the 11 rows have an effective life of 15 years.
+The lives range from 8 to 30 years: 4 of the 11 rows have an effective life of 15 years.
 
 Rows named or headed ‘Filtration assets’. Effective lives and rates from the source determination.
 

@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/wrapping-machines
 
 # Wrapping machines: effective life by industry
 
-Rows named ‘Wrapping machines’ have an effective life of 10 to 15 years in the Commissioner’s 2025 effective life determination, which lists 8 of them across 6 industries and Table B.
+Rows named ‘Wrapping machines’ most often have an effective life of 10 years: 5 of the 8 that the Commissioner’s 2025 effective life determination lists across 6 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named ‘Wrapping machines’
 
-The lives differ: 5 of the 8 rows have an effective life of 10 years.
+The lives range from 10 to 15 years: 5 of the 8 rows have an effective life of 10 years.
 
 Rows named ‘Wrapping machines’. Effective lives and rates from the source determination.
 

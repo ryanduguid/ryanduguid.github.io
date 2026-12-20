@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/hoses/
 
 # Hoses: effective life by industry
 
-Rows named ‘Hoses’ have an effective life of 2 to 10 years in the Commissioner’s 2025 effective life determination, which lists 10 of them across 5 industries.
+Rows named ‘Hoses’ most often have an effective life of 5 years: 5 of the 10 that the Commissioner’s 2025 effective life determination lists across 5 industries.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named ‘Hoses’
 
-The lives differ: 5 of the 10 rows have an effective life of 5 years.
+The lives range from 2 to 10 years: 5 of the 10 rows have an effective life of 5 years.
 
 Rows named ‘Hoses’. Effective lives and rates from the source determination.
 

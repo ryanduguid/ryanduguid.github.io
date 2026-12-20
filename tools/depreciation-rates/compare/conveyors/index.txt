@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/conveyors/
 
 # Conveyors: effective life by industry
 
-Rows named or headed ‘Conveyors’ have an effective life of 1 to 30 years in the Commissioner’s 2025 effective life determination, which lists 53 of them across 34 industries and Table B.
+Rows named or headed ‘Conveyors’ most often have an effective life of 15 years: 30 of the 53 that the Commissioner’s 2025 effective life determination lists across 34 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named or headed ‘Conveyors’
 
-The lives differ: 30 of the 53 rows have an effective life of 15 years.
+The lives range from 1 to 30 years: 30 of the 53 rows have an effective life of 15 years.
 
 Rows named or headed ‘Conveyors’. Effective lives and rates from the source determination.
 

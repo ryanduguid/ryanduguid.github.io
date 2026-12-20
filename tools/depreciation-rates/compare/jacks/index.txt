@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named or headed ‘Jacks’
 
-The lives differ: 3 of the 7 rows have an effective life of 5 years.
+The lives range from 3 to 10 years: 3 of the 7 rows have an effective life of 5 years.
 
 Rows named or headed ‘Jacks’. Effective lives and rates from the source determination.
 

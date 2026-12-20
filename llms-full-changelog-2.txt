@@ -91,7 +91,7 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
-- 429 pages that each compare one asset name across industries and tables: https://duguid.com.au/tools/depreciation-rates/compare/
+- 427 pages that each compare one asset name across industries and tables: https://duguid.com.au/tools/depreciation-rates/compare/
 - forklifts: https://duguid.com.au/tools/depreciation-rates/compare/forklifts/
 - carpets: https://duguid.com.au/tools/depreciation-rates/compare/carpets/
 - hot water systems: https://duguid.com.au/tools/depreciation-rates/compare/hot-water-systems/

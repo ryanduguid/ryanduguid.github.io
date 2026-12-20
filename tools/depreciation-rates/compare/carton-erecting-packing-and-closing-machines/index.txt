@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/carton-erecting-p
 
 # Carton erecting, packing and closing machines: effective life by industry
 
-Rows named ‘Carton erecting, packing and closing machines’ have an effective life of 10 to 15 years in the Commissioner’s 2025 effective life determination, which lists 6 of them across 3 industries and Table B.
+Rows named ‘Carton erecting, packing and closing machines’ most often have an effective life of 15 years: 4 of the 6 that the Commissioner’s 2025 effective life determination lists across 3 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named ‘Carton erecting, packing and closing machines’
 
-The lives differ: 4 of the 6 rows have an effective life of 15 years.
+The lives range from 10 to 15 years: 4 of the 6 rows have an effective life of 15 years.
 
 Rows named ‘Carton erecting, packing and closing machines’. Effective lives and rates from the source determination.
 

@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/water-troughs/
 
 # Water troughs: effective life by industry
 
-Rows named or headed ‘Water troughs’ have an effective life of 10 to 25 years in the Commissioner’s 2025 effective life determination, which lists 6 of them across 3 industries.
+Rows named or headed ‘Water troughs’ most often have an effective life of 10 years: 3 of the 6 that the Commissioner’s 2025 effective life determination lists across 3 industries.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named or headed ‘Water troughs’
 
-The lives differ: 3 of the 6 rows have an effective life of 10 years.
+The lives range from 10 to 25 years: 3 of the 6 rows have an effective life of 10 years.
 
 Rows named or headed ‘Water troughs’. Effective lives and rates from the source determination.
 

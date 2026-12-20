@@ -2,11 +2,11 @@
 
 Source: https://duguid.com.au/tools/depreciation-rates/compare/
 
-> 429 asset names that the 2025 effective life determination uses in more than one industry or table, each linking to a comparison of its rows, lives and rates.
+> 427 asset names that the 2025 effective life determination uses in more than one industry or table, each linking to a comparison of its rows, lives and rates.
 
 # Effective lives by asset name
 
-429 asset names that the Commissioner’s 2025 effective life determination uses in more than one industry or table. Choose a name to compare its rows.
+427 asset names that the Commissioner’s 2025 effective life determination uses in more than one industry or table. Choose a name to compare its rows.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -46,7 +46,7 @@ Balers | 6 | 7 to 15 years
 Ball mills | 2 | 25 years
 Band saws | 4 | 5 to 10 years
 Bandsaws | 2 | 10 years
-Baskets | 3 | 6 to 20 years
+Baskets | 2 | 6 to 8 years
 Batteries | 3 | 3 to 5 years
 Battery chargers | 8 | 4 to 11 years
 Belt weighers | 3 | 5 to 15 years
@@ -82,7 +82,6 @@ Case erecting, packing and closing machines | 5 | 10 to 15 years
 Cattle crushes | 3 | 6 to 10 years
 Cattle yards | 4 | 20 to 30 years
 CCTV systems | 14 | 2 to 5 years
-Centrifugals | 5 | 20 to 25 years
 Centrifuges | 11 | 5 to 20 years
 Chainsaws | 6 | 2 to 5 years
 Chaser bins | 2 | 15 years
@@ -221,7 +220,6 @@ Filtration systems | 2 | 15 years
 Filtration tanks | 3 | 80 years
 Fire prevention systems | 3 | 15 to 20 years
 Fire protection systems | 3 | 15 years
-Fittings | 2 | 5 to 20 years
 Flare stacks | 2 | 25 years
 Flare tips | 4 | 5 to 10 years
 Flash tanks | 3 | 20 years
@@ -231,7 +229,7 @@ Flow meters | 11 | 10 to 20 years
 Flow wrappers | 3 | 10 to 15 years
 Fluid bed dryers | 3 | 12 to 20 years
 Folders | 5 | 10 to 20 years
-Forklifts | 10 | 5 to 11 years
+Forklifts | 8 | 5 to 11 years
 Freezers | 11 | 6 to 20 years
 Fuel storage tanks | 3 | 20 to 30 years
 Furnaces | 5 | 15 to 25 years
@@ -436,7 +434,7 @@ Rental cars | 3 | 5 years
 Reverse osmosis system assets | 4 | 20 years
 Robots | 10 | 10 years
 Roll cages | 2 | 10 years
-Rollers | 4 | 3 to 20 years
+Rollers | 3 | 3 to 20 years
 Roller mills | 4 | 15 to 25 years
 Room units | 2 | 10 years
 Rotary sieves | 2 | 10 to 12 years
@@ -503,7 +501,7 @@ Table games | 2 | 5 to 5 1/2 years
 Tanks | 71 | 10 to 40 years
 Tanks and vats | 4 | 14 to 15 years
 Television sets | 5 | 5 to 10 years
-Terminals | 3 | 4 to 10 years
+Terminals | 2 | 4 years
 Thickening assets | 3 | 20 to 25 years
 Tipplers | 2 | 10 to 25 years
 Towers | 5 | 15 to 30 years
@@ -637,7 +635,6 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Cattle crushes: https://duguid.com.au/tools/depreciation-rates/compare/cattle-crushes/
 - Cattle yards: https://duguid.com.au/tools/depreciation-rates/compare/cattle-yards/
 - CCTV systems: https://duguid.com.au/tools/depreciation-rates/compare/cctv-systems/
-- Centrifugals: https://duguid.com.au/tools/depreciation-rates/compare/centrifugals/
 - Centrifuges: https://duguid.com.au/tools/depreciation-rates/compare/centrifuges/
 - Chainsaws: https://duguid.com.au/tools/depreciation-rates/compare/chainsaws/
 - Chaser bins: https://duguid.com.au/tools/depreciation-rates/compare/chaser-bins/
@@ -758,7 +755,6 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Filtration tanks: https://duguid.com.au/tools/depreciation-rates/compare/filtration-tanks/
 - Fire prevention systems: https://duguid.com.au/tools/depreciation-rates/compare/fire-prevention-systems/
 - Fire protection systems: https://duguid.com.au/tools/depreciation-rates/compare/fire-protection-systems/
-- Fittings: https://duguid.com.au/tools/depreciation-rates/compare/fittings/
 - Flare stacks: https://duguid.com.au/tools/depreciation-rates/compare/flare-stacks/
 - Flare tips: https://duguid.com.au/tools/depreciation-rates/compare/flare-tips/
 - Flash tanks: https://duguid.com.au/tools/depreciation-rates/compare/flash-tanks/

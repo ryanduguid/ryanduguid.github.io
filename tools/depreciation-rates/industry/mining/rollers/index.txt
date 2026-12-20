@@ -60,7 +60,7 @@ Rollers (Tennis court assets) | Residential property operators | 3 years | 33.33
 
 ## Compare across industries
 
-Rollers: effective life by industry compares the 4 rows named ‘Rollers’, with the industry, effective life and rates of each.
+Rollers: effective life by industry compares the 3 rows named ‘Rollers’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

@@ -79,9 +79,9 @@ fn every_life_has_one_page_and_every_address_is_unique() {
     // Table B rows: 44 with rows under them, 64 with a life of their own (asset pages)
     // and 4 that only point to another row (no page).
     assert_eq!((groups, table_b_leaves), (196 + 44, 64));
-    // 429 asset names that rows in 2 or more groups carry, and the page listing them.
-    assert_eq!(plan.names.len(), 429);
-    assert_eq!(plan.pages.len(), 2 + 196 + 44 + 7430 + 1 + 429);
+    // 427 asset names that rows in 2 or more groups carry, and the page listing them.
+    assert_eq!(plan.names.len(), 427);
+    assert_eq!(plan.pages.len(), 2 + 196 + 44 + 7430 + 1 + 427);
     let mut urls = HashSet::new();
     let mut keys = HashSet::new();
     for page in &plan.pages {
@@ -311,7 +311,7 @@ fn every_page_has_its_own_short_title_description_and_heading() {
             "{rel}: the heading {heading} repeats"
         );
     }
-    assert_eq!(titles.len(), 2 + 240 + 7430 + 430);
+    assert_eq!(titles.len(), 2 + 240 + 7430 + 428);
 }
 
 /// The text between a lead's first pair of single quotation marks.
@@ -1570,6 +1570,7 @@ fn table_b_headings_do_not_stutter_and_pages_link_to_dataset() {
 /// assets' is on the list of names that mean nothing alone, 'Ploughs' has 2 rows and
 /// 'Seeders' sits in one industry, so none of those is a name with a page. 'Pipes &
 /// fittings' is in one industry and Table B, and its ampersand must reach a page escaped.
+/// The 'Forklifts' row under 'Battery chargers' is a charger, not a forklift.
 fn shared() -> String {
     industries(
         vec![
@@ -1637,6 +1638,12 @@ fn shared() -> String {
             row("Racks", 1, Some(10)),
             row("Storage assets:", 0, None),
             row("Racks", 1, Some(12)),
+            row("Pallet assets:", 0, None),
+            row("Racks", 1, Some(14)),
+            row("Cool room assets:", 0, None),
+            row("Racks", 1, Some(16)),
+            row("Battery chargers:", 0, None),
+            row("Forklifts", 1, Some(9)),
             row("Pipes & fittings", 0, Some(25)),
             row("Yard assets:", 0, None),
             row("Boat trailers", 1, Some(10)),
@@ -1660,7 +1667,7 @@ fn a_name_page_needs_an_asset_name_in_2_groups_and_3_rows() {
             ("Forklifts", 4, 0),
             ("Hot water systems", 3, 0),
             ("Pipes & fittings", 2, 1),
-            ("Racks", 3, 0),
+            ("Racks", 5, 0),
             ("Trailers", 2, 5),
         ]
     );
@@ -1692,13 +1699,13 @@ fn a_name_page_lists_each_row_and_life_and_its_rows_link_back() {
     let build = files(&shared(), None, Some(DAY)).unwrap();
     let page = |rel: &str| &build.files[&format!("tools/depreciation-rates/{rel}/index.html")];
     let forklifts = page("compare/forklifts");
-    assert!(forklifts.contains("<p class=\"lead-note\">Rows named or headed ‘Forklifts’ have an effective life of 5 to 11 years in the Commissioner’s 2025 effective life determination, which lists 4 of them across 3 industries and Table B.</p>"));
+    assert!(forklifts.contains("<p class=\"lead-note\">Rows named or headed ‘Forklifts’ most often have an effective life of 11 years: 2 of the 4 that the Commissioner’s 2025 effective life determination lists across 3 industries and Table B.</p>"));
     assert!(forklifts.contains("The rows below show which of them are in Table B."));
     assert!(!forklifts.contains("<section id=\"related\">"));
     let rows = between(forklifts, "<section id=\"rows\">", "</section>");
     assert!(
         rows.contains(
-            "<p>The lives differ: 2 of the 4 rows have an effective life of 11 years.</p>"
+            "<p>The lives range from 5 to 11 years: 2 of the 4 rows have an effective life of 11 years.</p>"
         )
     );
     for (address, life) in [
@@ -1724,7 +1731,11 @@ fn a_name_page_lists_each_row_and_life_and_its_rows_link_back() {
     assert!(hot_water.contains("<p>Every row of this name has an effective life of 10 years.</p>"));
     let no_table_b = "No Table B row has this name, so find the row that matches your asset in <a href=\"/tools/depreciation-rates/asset/\">Table B: effective lives by asset</a>.";
     assert!(hot_water.contains(&format!("{no_table_b}</p>")));
-    assert!(page("compare/racks").contains("<p class=\"lead-note\">Rows named ‘Racks’ have an effective life of 10 to 12 years in the Commissioner’s 2025 effective life determination, which lists 3 of them in Table B.</p>"));
+    // Fewer than half the racks share a life, so the lead gives the range.
+    assert!(page("compare/racks").contains("<p class=\"lead-note\">Rows named ‘Racks’ have an effective life of 10 to 16 years in the Commissioner’s 2025 effective life determination, which lists 5 of them in Table B.</p>"));
+    // A charger for forklifts is no forklift: the page leaves it out and it has no link.
+    assert!(!forklifts.contains("/asset/battery-chargers/"));
+    assert!(!page("asset/battery-chargers/forklifts").contains("<section id=\"by-name\">"));
     assert!(page("compare/carpet").contains("<h1>Carpet: effective life by industry</h1>"));
 
     let trailers = page("compare/trailers");

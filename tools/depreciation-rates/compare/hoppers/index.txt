@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named ‘Hoppers’
 
-The lives differ: 10 of the 21 rows have an effective life of 15 years.
+The lives range from 7 to 25 years: 10 of the 21 rows have an effective life of 15 years.
 
 Rows named ‘Hoppers’. Effective lives and rates from the source determination.
 

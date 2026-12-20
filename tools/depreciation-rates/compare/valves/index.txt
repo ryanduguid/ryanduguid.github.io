@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/valves/
 
 # Valves: effective life by industry
 
-Rows named or headed ‘Valves’ have an effective life of 7 to 40 years in the Commissioner’s 2025 effective life determination, which lists 21 of them across 14 industries.
+Rows named or headed ‘Valves’ most often have an effective life of 10 years: 12 of the 21 that the Commissioner’s 2025 effective life determination lists across 14 industries.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named or headed ‘Valves’
 
-The lives differ: 12 of the 21 rows have an effective life of 10 years.
+The lives range from 7 to 40 years: 12 of the 21 rows have an effective life of 10 years.
 
 Rows named or headed ‘Valves’. Effective lives and rates from the source determination.
 

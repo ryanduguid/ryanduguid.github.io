@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/balers/
 
 # Balers: effective life by industry
 
-Rows named ‘Balers’ have an effective life of 7 to 15 years in the Commissioner’s 2025 effective life determination, which lists 6 of them across 5 industries and Table B.
+Rows named ‘Balers’ most often have an effective life of 7 years: 3 of the 6 that the Commissioner’s 2025 effective life determination lists across 5 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named ‘Balers’
 
-The lives differ: 3 of the 6 rows have an effective life of 7 years.
+The lives range from 7 to 15 years: 3 of the 6 rows have an effective life of 7 years.
 
 Rows named ‘Balers’. Effective lives and rates from the source determination.
 

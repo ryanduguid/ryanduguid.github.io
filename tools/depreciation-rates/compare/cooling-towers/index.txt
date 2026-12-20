@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named or headed ‘Cooling towers’
 
-The lives differ: 11 of the 24 rows have an effective life of 15 years.
+The lives range from 10 to 30 years: 11 of the 24 rows have an effective life of 15 years.
 
 Rows named or headed ‘Cooling towers’. Effective lives and rates from the source determination.
 

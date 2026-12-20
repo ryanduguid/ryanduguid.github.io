@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named or headed ‘Graders’
 
-The lives differ: 5 of the 12 rows have an effective life of 10 years.
+The lives range from 8 to 15 years: 5 of the 12 rows have an effective life of 10 years.
 
 Rows named or headed ‘Graders’. Effective lives and rates from the source determination.
 

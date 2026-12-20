@@ -51,7 +51,7 @@ Baskets (Hot air balloon assets) | Scenic and sightseeing transport | 6 years | 
 
 ## Compare across industries
 
-Baskets: effective life by industry compares the 3 rows named ‘Baskets’, with the industry, effective life and rates of each.
+Baskets: effective life by industry compares the 2 rows named ‘Baskets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

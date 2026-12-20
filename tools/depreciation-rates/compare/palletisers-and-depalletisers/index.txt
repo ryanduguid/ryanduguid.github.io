@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/palletisers-and-d
 
 # Palletisers and depalletisers: effective life by industry
 
-Rows named ‘Palletisers and depalletisers’ have an effective life of 12 to 20 years in the Commissioner’s 2025 effective life determination, which lists 7 of them across 4 industries and Table B.
+Rows named ‘Palletisers and depalletisers’ most often have an effective life of 15 years: 5 of the 7 that the Commissioner’s 2025 effective life determination lists across 4 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named ‘Palletisers and depalletisers’
 
-The lives differ: 5 of the 7 rows have an effective life of 15 years.
+The lives range from 12 to 20 years: 5 of the 7 rows have an effective life of 15 years.
 
 Rows named ‘Palletisers and depalletisers’. Effective lives and rates from the source determination.
 

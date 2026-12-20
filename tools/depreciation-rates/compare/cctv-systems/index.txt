@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/cctv-systems/
 
 # CCTV systems: effective life by industry
 
-Rows named or headed ‘CCTV systems’ have an effective life of 2 to 5 years in the Commissioner’s 2025 effective life determination, which lists 14 of them across 5 industries and Table B.
+Rows named or headed ‘CCTV systems’ most often have an effective life of 4 years: 8 of the 14 that the Commissioner’s 2025 effective life determination lists across 5 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named or headed ‘CCTV systems’
 
-The lives differ: 8 of the 14 rows have an effective life of 4 years.
+The lives range from 2 to 5 years: 8 of the 14 rows have an effective life of 4 years.
 
 Rows named or headed ‘CCTV systems’. Effective lives and rates from the source determination.
 

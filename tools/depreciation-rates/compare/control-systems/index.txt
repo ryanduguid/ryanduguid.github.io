@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/control-systems/
 
 # Control systems: effective life by industry
 
-Rows named or headed ‘Control systems’ have an effective life of 10 to 20 years in the Commissioner’s 2025 effective life determination, which lists 44 of them across 32 industries.
+Rows named or headed ‘Control systems’ most often have an effective life of 10 years: 42 of the 44 that the Commissioner’s 2025 effective life determination lists across 32 industries.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named or headed ‘Control systems’
 
-The lives differ: 42 of the 44 rows have an effective life of 10 years.
+The lives range from 10 to 20 years: 42 of the 44 rows have an effective life of 10 years.
 
 Rows named or headed ‘Control systems’. Effective lives and rates from the source determination.
 

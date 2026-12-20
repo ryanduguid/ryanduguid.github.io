@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named ‘Speakers’
 
-The lives differ: 2 of the 5 rows have an effective life of 12 years.
+The lives range from 5 to 12 years: 2 of the 5 rows have an effective life of 12 years.
 
 Rows named ‘Speakers’. Effective lives and rates from the source determination.
 

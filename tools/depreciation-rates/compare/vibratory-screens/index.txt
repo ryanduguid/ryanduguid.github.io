@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/vibratory-screens
 
 # Vibratory screens: effective life by industry
 
-Rows named ‘Vibratory screens’ have an effective life of 15 to 20 years in the Commissioner’s 2025 effective life determination, which lists 4 of them across 3 industries.
+Rows named ‘Vibratory screens’ most often have an effective life of 15 years: 3 of the 4 that the Commissioner’s 2025 effective life determination lists across 3 industries.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named ‘Vibratory screens’
 
-The lives differ: 3 of the 4 rows have an effective life of 15 years.
+The lives range from 15 to 20 years: 3 of the 4 rows have an effective life of 15 years.
 
 Rows named ‘Vibratory screens’. Effective lives and rates from the source determination.
 

@@ -2,11 +2,11 @@
 
 Source: https://duguid.com.au/tools/depreciation-rates/compare/forklifts/
 
-> Forklifts: effective life of 5 to 11 years in 10 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
+> Forklifts: effective life of 5 to 11 years in 8 rows of the 2025 determination, by industry, with prime cost and diminishing value rates.
 
 # Forklifts: effective life by industry
 
-Rows named or headed ‘Forklifts’ have an effective life of 5 to 11 years in the Commissioner’s 2025 effective life determination, which lists 10 of them across 7 industries and Table B.
+Rows named or headed ‘Forklifts’ most often have an effective life of 11 years: 6 of the 8 that the Commissioner’s 2025 effective life determination lists across 6 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named or headed ‘Forklifts’
 
-The lives differ: 8 of the 10 rows have an effective life of 11 years.
+The lives range from 5 to 11 years: 6 of the 8 rows have an effective life of 11 years.
 
 Rows named or headed ‘Forklifts’. Effective lives and rates from the source determination.
 
@@ -28,11 +28,9 @@ Forklifts (Materials recovery facility (MRF) assets) | Waste remediation and mat
 Forklifts (CONSTRUCTION) | CONSTRUCTION | 11 years | 9.09% | 18.18%
 Container handling | Water transport and support services | 7 1/2 years | 13.33% | 26.67%
 General handling | Water transport and support services | 11 years | 9.09% | 18.18%
-Forklifts (Other warehousing and storage services) | Other warehousing and storage services | 11 years | 9.09% | 18.18%
 Forklifts (Marina operation) | Amusement parks and centres operation and amusement and other recreational activities n.e.c. | 11 years | 9.09% | 18.18%
 Forklifts (Workshop assets) | Other machinery and equipment repair and maintenance | 11 years | 9.09% | 18.18%
 Forklifts (Table B) | Table B, Forklifts | 11 years | 9.09% | 18.18%
-Forklifts (Warehouse and distribution centre equipment and machines / Battery assets for warehouse vehicles (including pallet trucks and forklifts) / Battery chargers / Table B) | Table B, Warehouse and distribution centre equipment and machines | 11 years | 9.09% | 18.18%
 
 ## Related rows
 
@@ -67,11 +65,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Forklifts (CONSTRUCTION): https://duguid.com.au/tools/depreciation-rates/industry/construction/forklifts/
 - Container handling: https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/container-handling/
 - General handling: https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/general-handling/
-- Forklifts (Other warehousing and storage services): https://duguid.com.au/tools/depreciation-rates/industry/other-warehousing-and-storage-services/forklifts/
 - Forklifts (Marina operation): https://duguid.com.au/tools/depreciation-rates/industry/amusement-parks-and-centres-operation/forklifts/
 - Forklifts (Workshop assets): https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/forklifts/
 - Forklifts (Table B): https://duguid.com.au/tools/depreciation-rates/asset/forklifts/
-- Forklifts (Warehouse and distribution centre equipment and machines / Battery assets for warehouse vehicles (including pallet trucks and forklifts) / Battery chargers / Table B): https://duguid.com.au/tools/depreciation-rates/asset/warehouse-and-distribution-centre/forklifts/
 - Machinery (including forklifts, front end loaders, bunker fillers and pre-wet turners): https://duguid.com.au/tools/depreciation-rates/industry/mushroom-growing/machinery/
 - Bulker bag unloaders (including electric hoist, forklift and trolley based unloaders): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/bulker-bag-unloaders/
 - Forklifts used in waste handling: https://duguid.com.au/tools/depreciation-rates/industry/waste-treatment-and-disposal-services/forklifts-used-in-waste-handling/

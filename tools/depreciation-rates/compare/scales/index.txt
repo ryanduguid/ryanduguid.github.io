@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named or headed ‘Scales’
 
-The lives differ: 7 of the 17 rows have an effective life of 5 years.
+The lives range from 3 to 20 years: 7 of the 17 rows have an effective life of 5 years.
 
 Rows named or headed ‘Scales’. Effective lives and rates from the source determination.
 

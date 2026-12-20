@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/racks/
 
 # Racks: effective life by industry
 
-Rows named ‘Racks’ have an effective life of 5 to 20 years in the Commissioner’s 2025 effective life determination, which lists 15 of them across 13 industries and Table B.
+Rows named ‘Racks’ most often have an effective life of 20 years: 10 of the 15 that the Commissioner’s 2025 effective life determination lists across 13 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named ‘Racks’
 
-The lives differ: 10 of the 15 rows have an effective life of 20 years.
+The lives range from 5 to 20 years: 10 of the 15 rows have an effective life of 20 years.
 
 Rows named ‘Racks’. Effective lives and rates from the source determination.
 

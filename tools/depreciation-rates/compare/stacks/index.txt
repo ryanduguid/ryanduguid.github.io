@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named or headed ‘Stacks’
 
-The lives differ: 4 of the 9 rows have an effective life of 20 years.
+The lives range from 20 to 30 years: 4 of the 9 rows have an effective life of 20 years.
 
 Rows named or headed ‘Stacks’. Effective lives and rates from the source determination.
 

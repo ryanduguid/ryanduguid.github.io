@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/flow-meters/
 
 # Flow meters: effective life by industry
 
-Rows named ‘Flow meters’ have an effective life of 10 to 20 years in the Commissioner’s 2025 effective life determination, which lists 11 of them across 10 industries.
+Rows named ‘Flow meters’ most often have an effective life of 10 years: 8 of the 11 that the Commissioner’s 2025 effective life determination lists across 10 industries.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -18,7 +18,7 @@ Similar names can cover different equipment, so read each row’s full descripti
 
 ## Rows named ‘Flow meters’
 
-The lives differ: 8 of the 11 rows have an effective life of 10 years.
+The lives range from 10 to 20 years: 8 of the 11 rows have an effective life of 10 years.
 
 Rows named ‘Flow meters’. Effective lives and rates from the source determination.
 
