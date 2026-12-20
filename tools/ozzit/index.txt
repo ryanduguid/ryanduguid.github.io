@@ -496,7 +496,7 @@ For an older workbook, check the licence at its tag. The v3.16.0 changelog recor
 Needs Microsoft 365 or Excel 2024 or later. Nothing is installed for the workbook alone, or install the workbook and CLI via Homebrew.
 
 - Download the v3.16.0 workbook under the Apache License 2.0. The release page also publishes SHA256SUMS, a provenance record and a Sigstore attestation bundle.
-- Or install via the Homebrew tap: brew tap ryanduguid/tap && brew install ozzit (installs the ozzit CLI and places ozzit.xlsx, oz.txt and functions.csv under $(brew --prefix)/share/ozzit).
+- Or install via the Homebrew tap: brew install ryanduguid/tap/ozzit (installs the ozzit CLI and places ozzit.xlsx, oz.txt and functions.csv under $(brew --prefix)/share/ozzit).
 - Check the file before you trust it: the v3.16.0 asset is 707,364 bytes with SHA-256 34d2d345cdae06d5b9fcbc96f30c7dac949636835ca823d172efbe248a95d8c7.
 - Read the source, guides and changelog, or start with the guide to opening the workbook and copying functions.
 

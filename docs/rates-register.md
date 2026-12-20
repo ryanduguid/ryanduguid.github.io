@@ -81,11 +81,9 @@ own copy of the check date and its own fact wording:
 | `standards.aasb.gov.au/aasb-15-dec-2022` | `contract-cost-tracking`, `wip-over-under-billing` |
 | `legislation.nsw.gov.au/view/whole/html/inforce/current/act-1999-046` | `progress-claim-preparation`, `retention-schedule` |
 
-On `main`, `wip-over-under-billing/sources.json` still cites the archived
-`github.com/ryanduguid/TheWIPTally`. The Phase 1 skills pull request (#76)
-repoints it to the monorepo path with a fresh `checked_at`; that skill's
-`SKILL.md` keeps the old URL because `tests/test_hardhat_consolidation.py`
-byte-pins that file.
+The WIP over and under billing skill and its source register both link to the
+[TheWIPTally package](https://github.com/ryanduguid/australian-accounting/tree/a5a56e5e126c6d8eabb6341cbba2f2a18e0c3d7b/packages/the-wip-tally)
+in the Australian Accounting repository.
 
 ### 1.2 Site: `ryanduguid.github.io/rates/`
 
