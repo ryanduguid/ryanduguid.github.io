@@ -6308,7 +6308,7 @@ Related work: XeroAPI accepted my correction to its command-line report flags. I
 
 Read-only (accounting.reports.trialbalance.read); this tool cannot write to any ledger.
 
-MIT-licensed utility code, no warranty; outputs feed professional review like any other workpaper input.
+The exporter comes without a warranty. Review the CSV before you use it as a workpaper input.
 
 ## Get it
 
