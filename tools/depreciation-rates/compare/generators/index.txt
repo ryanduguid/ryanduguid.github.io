@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/generators/
 
 # Generators: effective life by industry
 
-Rows named ‘Generators’ have an effective life of 5 to 25 years in the Commissioner’s 2025 effective life determination, which lists 15 of them across 10 industries and Table B.
+Rows named or headed ‘Generators’ have an effective life of 5 to 25 years in the Commissioner’s 2025 effective life determination, which lists 15 of them across 10 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Generators
+## Rows named or headed ‘Generators’
 
 The lives differ: 5 of the 15 rows have an effective life of 10 years.
 
-Rows named Generators. Effective lives and rates from the source determination.
+Rows named or headed ‘Generators’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Generators (emergency) (Poultry farming for breeding, eggs and meat) | Poultry farming for breeding, eggs and meat | 20 years | 5.00% | 10.00%

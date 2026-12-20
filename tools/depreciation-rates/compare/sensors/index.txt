@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/sensors/
 
 # Sensors: effective life by industry
 
-Rows named ‘Sensors’ have an effective life of 4 to 15 years in the Commissioner’s 2025 effective life determination, which lists 5 of them across 3 industries and Table B.
+Rows named or headed ‘Sensors’ have an effective life of 4 to 15 years in the Commissioner’s 2025 effective life determination, which lists 5 of them across 3 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Sensors
+## Rows named or headed ‘Sensors’
 
 The lives differ: 2 of the 5 rows have an effective life of 10 years.
 
-Rows named Sensors. Effective lives and rates from the source determination.
+Rows named or headed ‘Sensors’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Sensors (Animal housing environmental control assets) | Poultry farming for breeding, eggs and meat | 4 years | 25.00% | 50.00%

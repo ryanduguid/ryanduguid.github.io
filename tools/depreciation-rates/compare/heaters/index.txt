@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/heaters/
 
 # Heaters: effective life by industry
 
-Rows named ‘Heaters’ have an effective life of 8 to 20 years in the Commissioner’s 2025 effective life determination, which lists 15 of them across 4 industries and Table B.
+Rows named or headed ‘Heaters’ have an effective life of 8 to 20 years in the Commissioner’s 2025 effective life determination, which lists 15 of them across 4 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Heaters
+## Rows named or headed ‘Heaters’
 
 The lives differ: 9 of the 15 rows have an effective life of 15 years.
 
-Rows named Heaters. Effective lives and rates from the source determination.
+Rows named or headed ‘Heaters’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Heaters (Animal housing environmental control assets) | Poultry farming for breeding, eggs and meat | 15 years | 6.67% | 13.33%

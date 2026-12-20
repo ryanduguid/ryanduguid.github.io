@@ -48,7 +48,7 @@ Weighbridges (incorporating load cells) | 20 years | 5.00% | 10.00%
 
 ## Compare across industries
 
-Materials handling assets: effective life by industry compares the 88 rows named ‘Materials handling assets’, with the industry, effective life and rates of each.
+Materials handling assets: effective life by industry compares the 88 rows named or headed ‘Materials handling assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

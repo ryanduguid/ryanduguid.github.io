@@ -41,7 +41,7 @@ Manual (Presses (including flat, utility and scissor legger presses)) | 20 years
 
 ## Compare across industries
 
-Presses: effective life by industry compares the 16 rows named ‘Presses’, with the industry, effective life and rates of each.
+Presses: effective life by industry compares the 16 rows named or headed ‘Presses’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

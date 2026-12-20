@@ -56,7 +56,7 @@ Emissions control assets (including baghouse filters and electrostatic precipita
 
 ## Compare across industries
 
-Emissions control assets: effective life by industry compares the 45 rows named ‘Emissions control assets’, with the industry, effective life and rates of each.
+Emissions control assets: effective life by industry compares the 45 rows named or headed ‘Emissions control assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

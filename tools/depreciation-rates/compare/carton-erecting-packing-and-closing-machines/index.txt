@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Carton erecting, packing and closing machines
+## Rows named ‘Carton erecting, packing and closing machines’
 
 The lives differ: 4 of the 6 rows have an effective life of 15 years.
 
-Rows named Carton erecting, packing and closing machines. Effective lives and rates from the source determination.
+Rows named ‘Carton erecting, packing and closing machines’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Carton erecting, packing and closing machines (including cartoners) (Dried fruit (other than sun-dried) manufacturing assets / Packaging assets / Fruit and vegetable processing) | Fruit and vegetable processing | 15 years | 6.67% | 13.33%

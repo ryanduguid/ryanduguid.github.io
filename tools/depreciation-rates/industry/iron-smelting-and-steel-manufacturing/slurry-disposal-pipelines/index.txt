@@ -40,7 +40,7 @@ Valves and other non-pipe fittings (Pipes and pipelines) | 10 years | 10.00% | 2
 
 ## Compare across industries
 
-Pipes and pipelines: effective life by industry compares the 16 rows named ‘Pipes and pipelines’, with the industry, effective life and rates of each.
+Pipes and pipelines: effective life by industry compares the 16 rows named or headed ‘Pipes and pipelines’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

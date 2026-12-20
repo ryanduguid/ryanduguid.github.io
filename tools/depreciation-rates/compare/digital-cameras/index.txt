@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/digital-cameras/
 
 # Digital cameras: effective life by industry
 
-Rows named ‘Digital cameras’ have an effective life of 3 to 5 years in the Commissioner’s 2025 effective life determination, which lists 9 of them across 3 industries and Table B.
+Rows named or headed ‘Digital cameras’ have an effective life of 3 to 5 years in the Commissioner’s 2025 effective life determination, which lists 9 of them across 3 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Digital cameras
+## Rows named or headed ‘Digital cameras’
 
 The lives differ: 5 of the 9 rows have an effective life of 3 years.
 
-Rows named Digital cameras. Effective lives and rates from the source determination.
+Rows named or headed ‘Digital cameras’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Digital cameras (Cameras) | Motion picture and video activities | 5 years | 20.00% | 40.00%

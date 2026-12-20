@@ -40,7 +40,7 @@ Sinter bins | 17 years | 5.88% | 11.76%
 
 ## Compare across industries
 
-Bins: effective life by industry compares the 37 rows named ‘Bins’, with the industry, effective life and rates of each.
+Bins: effective life by industry compares the 37 rows named or headed ‘Bins’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

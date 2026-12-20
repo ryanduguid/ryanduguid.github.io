@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/motorcycles/
 
 # Motorcycles: effective life by industry
 
-Rows named ‘Motorcycles’ have an effective life of 5 to 7 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 1 industry and Table B.
+Rows named ‘Motorcycles’ have an effective life of 5 to 7 years in the Commissioner’s 2025 effective life determination, which lists 2 of them in 1 industry and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Motorcycles
+## Rows named ‘Motorcycles’
 
 The lives differ from row to row.
 
-Rows named Motorcycles. Effective lives and rates from the source determination.
+Rows named ‘Motorcycles’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Motorcycles (Postal delivery services) | Postal services | 5 years | 20.00% | 40.00%

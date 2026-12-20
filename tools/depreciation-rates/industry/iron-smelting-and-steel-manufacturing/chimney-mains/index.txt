@@ -47,7 +47,7 @@ Uptakes, bleeders and platforms, downcomers, dust dumping, valves and hydraulics
 
 ## Compare across industries
 
-Emissions control assets: effective life by industry compares the 45 rows named ‘Emissions control assets’, with the industry, effective life and rates of each.
+Emissions control assets: effective life by industry compares the 45 rows named or headed ‘Emissions control assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

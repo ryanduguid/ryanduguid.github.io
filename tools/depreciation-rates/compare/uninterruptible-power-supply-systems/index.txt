@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/uninterruptible-p
 
 # Uninterruptible power supply systems: effective life by industry
 
-Rows named ‘Uninterruptible power supply systems’ have an effective life of 5 to 15 years in the Commissioner’s 2025 effective life determination, which lists 7 of them across 4 industries and Table B.
+Rows named or headed ‘Uninterruptible power supply systems’ have an effective life of 5 to 15 years in the Commissioner’s 2025 effective life determination, which lists 7 of them across 4 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Uninterruptible power supply systems
+## Rows named or headed ‘Uninterruptible power supply systems’
 
 The lives differ: 3 of the 7 rows have an effective life of 5 years.
 
-Rows named Uninterruptible power supply systems. Effective lives and rates from the source determination.
+Rows named or headed ‘Uninterruptible power supply systems’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Line interactive type | RETAIL TRADE | 5 years | 20.00% | 40.00%

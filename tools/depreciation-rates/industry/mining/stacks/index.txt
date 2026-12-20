@@ -61,7 +61,7 @@ Stacks (including flare off stacks (incorporating burners and derricks)) | Iron 
 
 ## Compare across industries
 
-Stacks: effective life by industry compares the 9 rows named ‘Stacks’, with the industry, effective life and rates of each.
+Stacks: effective life by industry compares the 9 rows named or headed ‘Stacks’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

@@ -1,6 +1,6 @@
 # Effective lives of depreciating assets
 
-> One page for each of the 7,430 effective lives in Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097), grouped by Table A industry and Table B asset. This file lists the index and group pages, and the pages that compare one asset name across industries; each group page links its rows.
+> One page for each of the 7,430 effective lives in Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097), grouped by Table A industry and Table B asset. This file lists the index and group pages, and the pages that compare one asset name across industries and tables; each group page links its rows.
 
 ## Data
 
@@ -647,7 +647,6 @@
 - [Tunnel pasteurisers: effective life by industry](https://duguid.com.au/tools/depreciation-rates/compare/tunnel-pasteurisers/)
 - [Turning machines: effective life by industry](https://duguid.com.au/tools/depreciation-rates/compare/turning-machines/)
 - [Tyre pressure gauges: effective life by industry](https://duguid.com.au/tools/depreciation-rates/compare/tyre-pressure-gauges/)
-- [Tyre spreaders: effective life by industry](https://duguid.com.au/tools/depreciation-rates/compare/tyre-spreaders/)
 - [Ultrasound systems: effective life by industry](https://duguid.com.au/tools/depreciation-rates/compare/ultrasound-systems/)
 - [Uninterruptible power supply systems: effective life by industry](https://duguid.com.au/tools/depreciation-rates/compare/uninterruptible-power-supply-systems/)
 - [Vacuum cleaners: effective life by industry](https://duguid.com.au/tools/depreciation-rates/compare/vacuum-cleaners/)

@@ -61,7 +61,7 @@ Valves (Assets used by irrigation water providers) | Water supply | 40 years | 2
 
 ## Compare across industries
 
-Valves: effective life by industry compares the 21 rows named ‘Valves’, with the industry, effective life and rates of each.
+Valves: effective life by industry compares the 21 rows named or headed ‘Valves’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

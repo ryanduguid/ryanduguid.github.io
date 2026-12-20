@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/filtration-assets
 
 # Filtration assets: effective life by industry
 
-Rows named ‘Filtration assets’ have an effective life of 8 to 30 years in the Commissioner’s 2025 effective life determination, which lists 11 of them across 7 industries and Table B.
+Rows named or headed ‘Filtration assets’ have an effective life of 8 to 30 years in the Commissioner’s 2025 effective life determination, which lists 11 of them across 7 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Filtration assets
+## Rows named or headed ‘Filtration assets’
 
 The lives differ: 4 of the 11 rows have an effective life of 15 years.
 
-Rows named Filtration assets. Effective lives and rates from the source determination.
+Rows named or headed ‘Filtration assets’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Filtration assets (including pressure filtration and vacuum filtration equipment) | MINING | 15 years | 6.67% | 13.33%

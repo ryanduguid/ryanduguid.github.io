@@ -44,7 +44,7 @@ Open an industry in Table A or a letter in Table B to read its rows in the deter
 
 ## A page for every life
 
-Each of the 7,430 effective lives has its own page, linked from its industry in Table A or its asset in Table B. For the 430 asset names that several industries share, compare effective lives by asset name.
+Each of the 7,430 effective lives has its own page, linked from its industry in Table A or its asset in Table B. For the 429 asset names used in more than one industry or table, compare effective lives by asset name.
 
 Table A: effective lives by industry (196 pages)
 

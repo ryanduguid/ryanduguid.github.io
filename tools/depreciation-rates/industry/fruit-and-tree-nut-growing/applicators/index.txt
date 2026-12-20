@@ -55,7 +55,7 @@ Applicators (including coating and sealing applicators) | Concrete product manuf
 
 ## Compare across industries
 
-Applicators: effective life by industry compares the 5 rows named ‘Applicators’, with the industry, effective life and rates of each.
+Applicators: effective life by industry compares the 5 rows named or headed ‘Applicators’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

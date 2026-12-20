@@ -6,21 +6,21 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/safes/
 
 # Safes: effective life by industry
 
-Rows named ‘Safes’ have an effective life of 7 to 100 years in the Commissioner’s 2025 effective life determination, which lists 9 of them across 4 industries.
+Rows named or headed ‘Safes’ have an effective life of 7 to 100 years in the Commissioner’s 2025 effective life determination, which lists 9 of them across 4 industries.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
-Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset.
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Safes
+## Rows named or headed ‘Safes’
 
 The lives differ from row to row.
 
-Rows named Safes. Effective lives and rates from the source determination.
+Rows named or headed ‘Safes’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Safes (Raw material storage and dispensing assets) | Human pharmaceutical and medicinal product manufacturing | 20 years | 5.00% | 10.00%

@@ -79,9 +79,9 @@ fn every_life_has_one_page_and_every_address_is_unique() {
     // Table B rows: 44 with rows under them, 64 with a life of their own (asset pages)
     // and 4 that only point to another row (no page).
     assert_eq!((groups, table_b_leaves), (196 + 44, 64));
-    // 430 asset names that rows in 2 or more groups carry, and the page listing them.
-    assert_eq!(plan.names.len(), 430);
-    assert_eq!(plan.pages.len(), 2 + 196 + 44 + 7430 + 1 + 430);
+    // 429 asset names that rows in 2 or more groups carry, and the page listing them.
+    assert_eq!(plan.names.len(), 429);
+    assert_eq!(plan.pages.len(), 2 + 196 + 44 + 7430 + 1 + 429);
     let mut urls = HashSet::new();
     let mut keys = HashSet::new();
     for page in &plan.pages {
@@ -311,7 +311,7 @@ fn every_page_has_its_own_short_title_description_and_heading() {
             "{rel}: the heading {heading} repeats"
         );
     }
-    assert_eq!(titles.len(), 2 + 240 + 7430 + 431);
+    assert_eq!(titles.len(), 2 + 240 + 7430 + 430);
 }
 
 /// The text between a lead's first pair of single quotation marks.
@@ -554,6 +554,7 @@ fn industries(sections: Vec<Vec<Value>>, b_rows: Vec<Value>) -> String {
         ("Sheep farming", "0141"),
         ("Dairy cattle farming", "0160"),
     ];
+    assert!(sections.len() <= places.len());
     let sections: Vec<Value> = sections
         .into_iter()
         .zip(places)
@@ -1567,7 +1568,8 @@ fn table_b_headings_do_not_stutter_and_pages_link_to_dataset() {
 
 /// Rows that 3 industries and Table B word alike. 'Generally' names no asset, 'Other
 /// assets' is on the list of names that mean nothing alone, 'Ploughs' has 2 rows and
-/// 'Seeders' sits in one industry, so none of those is a name with a page.
+/// 'Seeders' sits in one industry, so none of those is a name with a page. 'Pipes &
+/// fittings' is in one industry and Table B, and its ampersand must reach a page escaped.
 fn shared() -> String {
     industries(
         vec![
@@ -1595,12 +1597,18 @@ fn shared() -> String {
                 row("Trailer or truck mounted", 0, Some(8)),
                 row("Trailer hitches", 0, Some(7)),
                 row("Tractors (incorporating trailers)", 0, Some(12)),
-                row("Harvesters (excluding trailers)", 0, Some(9)),
+                row("Wheel lifters incorporating trailers", 0, Some(6)),
+                row("Harvesters (excluding augers, trailers)", 0, Some(9)),
+                row("Sprayers (other than trailers)", 0, Some(9)),
+                row("Balers (not trailers)", 0, Some(9)),
+                row("Spreaders (except trailers)", 0, Some(9)),
+                row("Bins (excluding lids) and trailers", 0, Some(9)),
                 row(
                     "Wagons (including bins and trailers, excluding fixed trailers)",
                     0,
                     Some(9),
                 ),
+                row("Pipes & fittings", 0, Some(20)),
             ],
             vec![
                 row("Forklifts", 0, Some(11)),
@@ -1629,6 +1637,10 @@ fn shared() -> String {
             row("Racks", 1, Some(10)),
             row("Storage assets:", 0, None),
             row("Racks", 1, Some(12)),
+            row("Pipes & fittings", 0, Some(25)),
+            row("Yard assets:", 0, None),
+            row("Boat trailers", 1, Some(10)),
+            row("Poly pipes & fittings", 1, Some(15)),
         ],
     )
 }
@@ -1647,14 +1659,15 @@ fn a_name_page_needs_an_asset_name_in_2_groups_and_3_rows() {
             ("Carpet", 3, 0),
             ("Forklifts", 4, 0),
             ("Hot water systems", 3, 0),
+            ("Pipes & fittings", 2, 1),
             ("Racks", 3, 0),
-            ("Trailers", 2, 3),
+            ("Trailers", 2, 5),
         ]
     );
-    // A related row ends with the name, starts with it in the plural or lists it in an
-    // aside before 'excluding'. A component a row incorporates and 'Trailer or truck
-    // mounted' are not trailers.
-    let related: Vec<&str> = pages[4]
+    // A related row ends with the name, starts with it in the plural or lists it before
+    // a stop word, or after the brackets holding one close. What a row incorporates or
+    // excludes, in brackets or not, and 'Trailer or truck mounted' are not trailers.
+    let related: Vec<&str> = pages[5]
         .related
         .iter()
         .map(|&(group, entry)| data.groups[group].entries[entry.unwrap()].text())
@@ -1664,7 +1677,9 @@ fn a_name_page_needs_an_asset_name_in_2_groups_and_3_rows() {
         [
             "Box trailers",
             "Trailers having a gross vehicle mass greater than 4.5 tonnes",
+            "Bins (excluding lids) and trailers",
             "Wagons (including bins and trailers, excluding fixed trailers)",
+            "Boat trailers",
         ]
     );
     let real = load(&committed()).unwrap();
@@ -1677,7 +1692,7 @@ fn a_name_page_lists_each_row_and_life_and_its_rows_link_back() {
     let build = files(&shared(), None, Some(DAY)).unwrap();
     let page = |rel: &str| &build.files[&format!("tools/depreciation-rates/{rel}/index.html")];
     let forklifts = page("compare/forklifts");
-    assert!(forklifts.contains("<p class=\"lead-note\">Rows named ‘Forklifts’ have an effective life of 5 to 11 years in the Commissioner’s 2025 effective life determination, which lists 4 of them across 3 industries and Table B.</p>"));
+    assert!(forklifts.contains("<p class=\"lead-note\">Rows named or headed ‘Forklifts’ have an effective life of 5 to 11 years in the Commissioner’s 2025 effective life determination, which lists 4 of them across 3 industries and Table B.</p>"));
     assert!(forklifts.contains("The rows below show which of them are in Table B."));
     assert!(!forklifts.contains("<section id=\"related\">"));
     let rows = between(forklifts, "<section id=\"rows\">", "</section>");
@@ -1701,18 +1716,22 @@ fn a_name_page_lists_each_row_and_life_and_its_rows_link_back() {
             row.contains(&format!("<td>{life}</td>")),
             "{address}: {row}"
         );
-        assert!(page(address).contains("<a href=\"/tools/depreciation-rates/compare/forklifts/\">Forklifts: effective life by industry</a> compares the 4 rows named ‘Forklifts’"), "{address}");
+        assert!(page(address).contains("<a href=\"/tools/depreciation-rates/compare/forklifts/\">Forklifts: effective life by industry</a> compares the 4 rows named or headed ‘Forklifts’"), "{address}");
     }
 
     let hot_water = page("compare/hot-water-systems");
     assert!(hot_water.contains("which lists 3 of them across 3 industries.</p>"));
     assert!(hot_water.contains("<p>Every row of this name has an effective life of 10 years.</p>"));
-    assert!(hot_water.contains("No Table B row has this name, so look for the closest description in <a href=\"/tools/depreciation-rates/asset/\">Table B: effective lives by asset</a>."));
-    assert!(page("compare/racks").contains("which lists 3 of them in Table B.</p>"));
+    let no_table_b = "No Table B row has this name, so find the row that matches your asset in <a href=\"/tools/depreciation-rates/asset/\">Table B: effective lives by asset</a>.";
+    assert!(hot_water.contains(&format!("{no_table_b}</p>")));
+    assert!(page("compare/racks").contains("<p class=\"lead-note\">Rows named ‘Racks’ have an effective life of 10 to 12 years in the Commissioner’s 2025 effective life determination, which lists 3 of them in Table B.</p>"));
     assert!(page("compare/carpet").contains("<h1>Carpet: effective life by industry</h1>"));
 
     let trailers = page("compare/trailers");
     assert!(trailers.contains("<p>The lives differ from row to row.</p>"));
+    assert!(trailers.contains(&format!(
+        "{no_table_b} The related rows below include 1 from Table B.</p>"
+    )));
     let related = between(trailers, "<section id=\"related\">", "</section>");
     assert!(
         related.contains("/industry/grain-growing/box-trailers/")
@@ -1720,8 +1739,17 @@ fn a_name_page_lists_each_row_and_life_and_its_rows_link_back() {
     );
     assert!(!page("industry/grain-growing/box-trailers").contains("<section id=\"by-name\">"));
 
+    // Instrument text reaches a name page, its index row and a row's link back escaped.
+    let pipes = page("compare/pipes-fittings");
+    assert!(pipes.contains("<h1>Pipes &amp; fittings: effective life by industry</h1>"));
+    assert!(pipes.contains("<p class=\"lead-note\">Rows named ‘Pipes &amp; fittings’ have an effective life of 20 to 25 years in the Commissioner’s 2025 effective life determination, which lists 2 of them in 1 industry and Table B.</p>"));
+    assert!(pipes.contains("<h2>Rows named ‘Pipes &amp; fittings’</h2>"));
+    assert!(!pipes.contains("Pipes & fittings"));
+    assert!(page("industry/grain-growing/pipes-fittings").contains("<a href=\"/tools/depreciation-rates/compare/pipes-fittings/\">Pipes &amp; fittings: effective life by industry</a> compares the 2 rows named ‘Pipes &amp; fittings’"));
+
     let index = page("compare");
-    assert_eq!(index.matches("<section id=\"names-").count(), 5);
+    assert!(index.contains("<a href=\"/tools/depreciation-rates/compare/pipes-fittings/\">Pipes &amp; fittings</a></th><td>2</td><td>20 to 25 years</td>"));
+    assert_eq!(index.matches("<section id=\"names-").count(), 6);
     assert!(index.contains("<a href=\"/tools/depreciation-rates/compare/forklifts/\">Forklifts</a></th><td>4</td><td>5 to 11 years</td>"));
     // The deploy writes an `index.md` copy wherever a page has its text mirror.
     assert!(
@@ -1739,5 +1767,7 @@ fn a_name_page_lists_each_row_and_life_and_its_rows_link_back() {
         "- [Effective lives by asset name](https://duguid.com.au/tools/depreciation-rates/compare/)"
     ));
     assert!(llms.contains("- [Forklifts: effective life by industry](https://duguid.com.au/tools/depreciation-rates/compare/forklifts/)"));
-    assert!(build.files["_includes/effective-life-groups.html"].contains("For the 5 asset names that several industries share, <a href=\"/tools/depreciation-rates/compare/\">compare effective lives by asset name</a>."));
+    assert!(build.files["_includes/effective-life-groups.html"].contains("For the 6 asset names used in more than one industry or table, <a href=\"/tools/depreciation-rates/compare/\">compare effective lives by asset name</a>."));
+    // A second build is the same, whatever order the names were found in.
+    assert!(files(&shared(), None, Some(DAY)).unwrap().files == build.files);
 }

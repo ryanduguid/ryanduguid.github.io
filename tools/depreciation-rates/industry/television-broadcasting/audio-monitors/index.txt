@@ -40,7 +40,7 @@ Audio monitors (Radio broadcasting) | Radio broadcasting | 10 years | 10.00% | 2
 
 ## Compare across industries
 
-Monitors: effective life by industry compares the 8 rows named ‘Monitors’, with the industry, effective life and rates of each.
+Monitors: effective life by industry compares the 8 rows named or headed ‘Monitors’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

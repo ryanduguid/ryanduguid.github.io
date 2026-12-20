@@ -63,7 +63,7 @@ Extruders (Clay brick and paver manufacturing assets) | Ceramic product manufact
 
 ## Compare across industries
 
-Extruders: effective life by industry compares the 11 rows named ‘Extruders’, with the industry, effective life and rates of each.
+Extruders: effective life by industry compares the 11 rows named or headed ‘Extruders’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

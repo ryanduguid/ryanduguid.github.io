@@ -65,7 +65,7 @@ Electric (Welders / Table B) | Table B, Welders | 5 years | 20.00% | 40.00%
 
 ## Compare across industries
 
-Hoists: effective life by industry compares the 11 rows named ‘Hoists’, with the industry, effective life and rates of each.
+Hoists: effective life by industry compares the 11 rows named or headed ‘Hoists’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

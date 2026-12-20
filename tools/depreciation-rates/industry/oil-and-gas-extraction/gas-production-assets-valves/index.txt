@@ -71,7 +71,7 @@ Valves (Product piping systems) | Petroleum product wholesaling | 10 years | 10.
 
 ## Compare across industries
 
-Valves: effective life by industry compares the 21 rows named ‘Valves’, with the industry, effective life and rates of each.
+Valves: effective life by industry compares the 21 rows named or headed ‘Valves’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

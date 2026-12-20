@@ -75,7 +75,7 @@ Control systems (Electrical and instrumentation assets) | Pulp, paper and conver
 
 ## Compare across industries
 
-Control systems: effective life by industry compares the 44 rows named ‘Control systems’, with the industry, effective life and rates of each.
+Control systems: effective life by industry compares the 44 rows named or headed ‘Control systems’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

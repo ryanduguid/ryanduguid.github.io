@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/headsets/
 
 # Headsets: effective life by industry
 
-Rows named ‘Headsets’ have an effective life of 4 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 1 industry and Table B.
+Rows named ‘Headsets’ have an effective life of 4 years in the Commissioner’s 2025 effective life determination, which lists 2 of them in 1 industry and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Headsets
+## Rows named ‘Headsets’
 
 Every row of this name has an effective life of 4 years.
 
-Rows named Headsets. Effective lives and rates from the source determination.
+Rows named ‘Headsets’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Headsets (Other warehousing and storage services) | Other warehousing and storage services | 4 years | 25.00% | 50.00%

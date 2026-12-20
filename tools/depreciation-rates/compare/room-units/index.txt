@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/room-units/
 
 # Room units: effective life by industry
 
-Rows named ‘Room units’ have an effective life of 10 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 1 industry and Table B.
+Rows named ‘Room units’ have an effective life of 10 years in the Commissioner’s 2025 effective life determination, which lists 2 of them in 1 industry and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Room units
+## Rows named ‘Room units’
 
 Every row of this name has an effective life of 10 years.
 
-Rows named Room units. Effective lives and rates from the source determination.
+Rows named ‘Room units’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Room units (Air conditioning assets (excluding ducting, pipes and vents)) | Residential property operators | 10 years | 10.00% | 20.00%

@@ -50,7 +50,7 @@ Safes (portable) | Banking, building society and credit union operations | 40 ye
 
 ## Compare across industries
 
-Safes: effective life by industry compares the 9 rows named ‘Safes’, with the industry, effective life and rates of each.
+Safes: effective life by industry compares the 9 rows named or headed ‘Safes’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

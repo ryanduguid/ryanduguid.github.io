@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Racks
+## Rows named ‘Racks’
 
 The lives differ: 10 of the 15 rows have an effective life of 20 years.
 
-Rows named Racks. Effective lives and rates from the source determination.
+Rows named ‘Racks’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Racks (General assets) | Nursery and floriculture production | 15 years | 6.67% | 13.33%

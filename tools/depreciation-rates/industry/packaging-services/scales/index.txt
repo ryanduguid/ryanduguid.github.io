@@ -58,7 +58,7 @@ Scales (Mail house assets) | Postal services | 5 years | 20.00% | 40.00%
 
 ## Compare across industries
 
-Scales: effective life by industry compares the 17 rows named ‘Scales’, with the industry, effective life and rates of each.
+Scales: effective life by industry compares the 17 rows named or headed ‘Scales’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

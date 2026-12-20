@@ -61,7 +61,7 @@ Shears (Batching, grinding and mixing assets) | Prepared animal and bird feed ma
 
 ## Compare across industries
 
-Shears: effective life by industry compares the 7 rows named ‘Shears’, with the industry, effective life and rates of each.
+Shears: effective life by industry compares the 7 rows named or headed ‘Shears’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

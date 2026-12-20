@@ -52,7 +52,7 @@ Cyclones (Materials handling assets) | Iron smelting and steel manufacturing | 1
 
 ## Compare across industries
 
-Cyclones: effective life by industry compares the 9 rows named ‘Cyclones’, with the industry, effective life and rates of each.
+Cyclones: effective life by industry compares the 9 rows named or headed ‘Cyclones’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

@@ -41,7 +41,7 @@ Other (Gas) | 15 years | 6.67% | 13.33%
 
 ## Compare across industries
 
-Heaters: effective life by industry compares the 15 rows named ‘Heaters’, with the industry, effective life and rates of each.
+Heaters: effective life by industry compares the 15 rows named or headed ‘Heaters’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

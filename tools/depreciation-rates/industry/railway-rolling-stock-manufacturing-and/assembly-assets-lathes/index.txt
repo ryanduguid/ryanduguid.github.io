@@ -65,7 +65,7 @@ Lathes (Field service assets) | Other machinery and equipment repair and mainten
 
 ## Compare across industries
 
-Lathes: effective life by industry compares the 9 rows named ‘Lathes’, with the industry, effective life and rates of each.
+Lathes: effective life by industry compares the 9 rows named or headed ‘Lathes’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

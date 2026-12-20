@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/battery-chargers/
 
 # Battery chargers: effective life by industry
 
-Rows named ‘Battery chargers’ have an effective life of 4 to 11 years in the Commissioner’s 2025 effective life determination, which lists 8 of them across 3 industries and Table B.
+Rows named or headed ‘Battery chargers’ have an effective life of 4 to 11 years in the Commissioner’s 2025 effective life determination, which lists 8 of them across 3 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Battery chargers
+## Rows named or headed ‘Battery chargers’
 
 The lives differ from row to row.
 
-Rows named Battery chargers. Effective lives and rates from the source determination.
+Rows named or headed ‘Battery chargers’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Forklifts (Other warehousing and storage services) | Other warehousing and storage services | 11 years | 9.09% | 18.18%

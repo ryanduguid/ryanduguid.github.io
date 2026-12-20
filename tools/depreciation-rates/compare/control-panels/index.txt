@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/control-panels/
 
 # Control panels: effective life by industry
 
-Rows named ‘Control panels’ have an effective life of 5 years in the Commissioner’s 2025 effective life determination, which lists 3 of them across 1 industry and Table B.
+Rows named ‘Control panels’ have an effective life of 5 years in the Commissioner’s 2025 effective life determination, which lists 3 of them in 1 industry and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Control panels
+## Rows named ‘Control panels’
 
 Every row of this name has an effective life of 5 years.
 
-Rows named Control panels. Effective lives and rates from the source determination.
+Rows named ‘Control panels’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Control panels (Gardening watering installations) | Residential property operators | 5 years | 20.00% | 40.00%

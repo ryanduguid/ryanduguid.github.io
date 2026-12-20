@@ -53,7 +53,7 @@ Pipelines (Piping assets) | Industrial gas manufacturing | 30 years | 3.33% | 6.
 
 ## Compare across industries
 
-Pipelines: effective life by industry compares the 7 rows named ‘Pipelines’, with the industry, effective life and rates of each.
+Pipelines: effective life by industry compares the 7 rows named or headed ‘Pipelines’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

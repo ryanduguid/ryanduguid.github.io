@@ -39,7 +39,7 @@ Valves and other non-pipe fittings (Pipelines) | 10 years | 10.00% | 20.00%
 
 ## Compare across industries
 
-Pipelines: effective life by industry compares the 7 rows named ‘Pipelines’, with the industry, effective life and rates of each.
+Pipelines: effective life by industry compares the 7 rows named or headed ‘Pipelines’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

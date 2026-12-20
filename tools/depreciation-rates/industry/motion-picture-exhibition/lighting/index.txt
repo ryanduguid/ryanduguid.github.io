@@ -60,7 +60,7 @@ Lighting (Rail freight and passenger transport services) | Rail freight and pass
 
 ## Compare across industries
 
-Lighting: effective life by industry compares the 6 rows named ‘Lighting’, with the industry, effective life and rates of each.
+Lighting: effective life by industry compares the 6 rows named or headed ‘Lighting’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

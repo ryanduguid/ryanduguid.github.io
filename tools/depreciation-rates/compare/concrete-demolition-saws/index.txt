@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Concrete demolition saws
+## Rows named ‘Concrete demolition saws’
 
 Every row of this name has an effective life of 3 years.
 
-Rows named Concrete demolition saws. Effective lives and rates from the source determination.
+Rows named ‘Concrete demolition saws’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Concrete demolition saws (CONSTRUCTION) | CONSTRUCTION | 3 years | 33.33% | 66.67%

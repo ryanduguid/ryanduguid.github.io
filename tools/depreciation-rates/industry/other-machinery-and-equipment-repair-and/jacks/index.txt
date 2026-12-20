@@ -52,7 +52,7 @@ Jacks | Aircraft manufacturing and repair services | 10 years | 10.00% | 20.00%
 
 ## Compare across industries
 
-Jacks: effective life by industry compares the 7 rows named ‘Jacks’, with the industry, effective life and rates of each.
+Jacks: effective life by industry compares the 7 rows named or headed ‘Jacks’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

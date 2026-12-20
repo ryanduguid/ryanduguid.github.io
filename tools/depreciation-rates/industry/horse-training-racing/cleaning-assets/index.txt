@@ -51,7 +51,7 @@ Cleaning assets (Table B) | Table B, Swimming pool assets | 7 years | 14.29% | 2
 
 ## Compare across industries
 
-Cleaning assets: effective life by industry compares the 7 rows named ‘Cleaning assets’, with the industry, effective life and rates of each.
+Cleaning assets: effective life by industry compares the 7 rows named or headed ‘Cleaning assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

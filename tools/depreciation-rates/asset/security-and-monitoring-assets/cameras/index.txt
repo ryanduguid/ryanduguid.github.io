@@ -49,7 +49,7 @@ Cameras (Residential property operators) | Residential property operators | 4 ye
 
 ## Compare across industries
 
-Cameras: effective life by industry compares the 8 rows named ‘Cameras’, with the industry, effective life and rates of each.
+Cameras: effective life by industry compares the 8 rows named or headed ‘Cameras’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

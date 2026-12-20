@@ -52,7 +52,7 @@ General (Plates) | Concrete product manufacturing | 7 years | 14.29% | 28.57%
 
 ## Compare across industries
 
-Tables: effective life by industry compares the 4 rows named ‘Tables’, with the industry, effective life and rates of each.
+Tables: effective life by industry compares the 4 rows named or headed ‘Tables’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

@@ -54,7 +54,7 @@ Washers (Other warehousing and storage services) | Other warehousing and storage
 
 ## Compare across industries
 
-Washers: effective life by industry compares the 6 rows named ‘Washers’, with the industry, effective life and rates of each.
+Washers: effective life by industry compares the 6 rows named or headed ‘Washers’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

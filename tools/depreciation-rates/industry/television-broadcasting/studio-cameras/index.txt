@@ -39,7 +39,7 @@ Studio cameras (this page) | 10 years | 10.00% | 20.00%
 
 ## Compare across industries
 
-Cameras: effective life by industry compares the 8 rows named ‘Cameras’, with the industry, effective life and rates of each.
+Cameras: effective life by industry compares the 8 rows named or headed ‘Cameras’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

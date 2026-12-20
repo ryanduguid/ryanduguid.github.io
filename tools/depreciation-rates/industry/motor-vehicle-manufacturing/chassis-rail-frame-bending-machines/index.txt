@@ -43,7 +43,7 @@ Tube benders | 12 years | 8.33% | 16.67%
 
 ## Compare across industries
 
-Bending machines: effective life by industry compares the 10 rows named ‘Bending machines’, with the industry, effective life and rates of each.
+Bending machines: effective life by industry compares the 10 rows named or headed ‘Bending machines’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

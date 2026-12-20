@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/stacks/
 
 # Stacks: effective life by industry
 
-Rows named ‘Stacks’ have an effective life of 20 to 30 years in the Commissioner’s 2025 effective life determination, which lists 9 of them across 5 industries and Table B.
+Rows named or headed ‘Stacks’ have an effective life of 20 to 30 years in the Commissioner’s 2025 effective life determination, which lists 9 of them across 5 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Stacks
+## Rows named or headed ‘Stacks’
 
 The lives differ: 4 of the 9 rows have an effective life of 20 years.
 
-Rows named Stacks. Effective lives and rates from the source determination.
+Rows named or headed ‘Stacks’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Stacks (chimney) | MINING | 30 years | 3.33% | 6.67%

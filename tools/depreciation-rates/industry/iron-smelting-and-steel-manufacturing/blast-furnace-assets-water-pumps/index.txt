@@ -55,7 +55,7 @@ Water pumps (WHOLESALE TRADE) | WHOLESALE TRADE | 15 years | 6.67% | 13.33%
 
 ## Compare across industries
 
-Water pumps: effective life by industry compares the 8 rows named ‘Water pumps’, with the industry, effective life and rates of each.
+Water pumps: effective life by industry compares the 8 rows named or headed ‘Water pumps’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

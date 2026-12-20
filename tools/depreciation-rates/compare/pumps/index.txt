@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
 
 # Pumps: effective life by industry
 
-Rows named ‘Pumps’ have an effective life of 3 to 40 years in the Commissioner’s 2025 effective life determination, which lists 91 of them across 43 industries and Table B.
+Rows named or headed ‘Pumps’ have an effective life of 3 to 40 years in the Commissioner’s 2025 effective life determination, which lists 91 of them across 43 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Pumps
+## Rows named or headed ‘Pumps’
 
 The lives differ: 23 of the 91 rows have an effective life of 15 years.
 
-Rows named Pumps. Effective lives and rates from the source determination.
+Rows named or headed ‘Pumps’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Pumps (AGRICULTURE, FORESTRY AND FISHING) | AGRICULTURE, FORESTRY AND FISHING | 3 years | 33.33% | 66.67%
@@ -218,7 +218,6 @@ Syringe driven infusion pumps | Retirement village and accommodation for the age
 Water play area filtration assets and water pumps | Child care services | 7 years | 14.29% | 28.57%
 Filtration assets (including pumps) (Horse training pool assets) | Horse training (racing) | 8 years | 12.50% | 25.00%
 Vacuum pumps (Air conditioning assets) | Automotive repair and maintenance | 5 years | 20.00% | 40.00%
-Effluent treatment systems incorporating motors, electronic circuitry, pumps, and separators | Automotive repair and maintenance | 8 years | 12.50% | 25.00%
 Guns and pumps | Automotive repair and maintenance | 3 years | 33.33% | 66.67%
 Air conditioning service assets (including refrigerant management/charging stations, refrigerant recovery machines, refrigerant recovery and recycling machines and vacuum pumps) | Other machinery and equipment repair and maintenance | 5 years | 20.00% | 40.00%
 Torque wrench pumps (pneumatic and electric driven) | Other machinery and equipment repair and maintenance | 5 years | 20.00% | 40.00%
@@ -428,7 +427,6 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Water play area filtration assets and water pumps: https://duguid.com.au/tools/depreciation-rates/industry/child-care-services/water-play-area-filtration-assets-and-water-pumps/
 - Filtration assets (including pumps) (Horse training pool assets): https://duguid.com.au/tools/depreciation-rates/industry/horse-training-racing/filtration-assets/
 - Vacuum pumps (Air conditioning assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/vacuum-pumps/
-- Effluent treatment systems incorporating motors, electronic circuitry, pumps, and separators: https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/effluent-treatment-systems-incorporating-motors-electronic/
 - Guns and pumps: https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/guns-and-pumps/
 - Air conditioning service assets (including refrigerant management/charging stations, refrigerant recovery machines, refrigerant recovery and recycling machines and vacuum pumps): https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/air-conditioning-service-assets/
 - Torque wrench pumps (pneumatic and electric driven): https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/torque-wrench-pumps/

@@ -44,7 +44,7 @@ Overlocker (this page) | 15 years | 6.67% | 13.33%
 
 ## Compare across industries
 
-Sewing machines: effective life by industry compares the 11 rows named ‘Sewing machines’, with the industry, effective life and rates of each.
+Sewing machines: effective life by industry compares the 11 rows named or headed ‘Sewing machines’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

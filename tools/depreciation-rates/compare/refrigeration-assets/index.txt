@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/refrigeration-ass
 
 # Refrigeration assets: effective life by industry
 
-Rows named ‘Refrigeration assets’ have an effective life of 8 to 40 years in the Commissioner’s 2025 effective life determination, which lists 19 of them across 12 industries and Table B.
+Rows named or headed ‘Refrigeration assets’ have an effective life of 8 to 40 years in the Commissioner’s 2025 effective life determination, which lists 19 of them across 12 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Refrigeration assets
+## Rows named or headed ‘Refrigeration assets’
 
 The lives differ: 7 of the 19 rows have an effective life of 15 years.
 
-Rows named Refrigeration assets. Effective lives and rates from the source determination.
+Rows named or headed ‘Refrigeration assets’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Insulation panels used in cool rooms | Nursery and floriculture production | 40 years | 2.50% | 5.00%

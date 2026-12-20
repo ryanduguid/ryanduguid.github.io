@@ -54,7 +54,7 @@ Diagnostic assets (including ophthalmoscope, otoscope, handles and power supply)
 
 ## Compare across industries
 
-Diagnostic assets: effective life by industry compares the 8 rows named ‘Diagnostic assets’, with the industry, effective life and rates of each.
+Diagnostic assets: effective life by industry compares the 8 rows named or headed ‘Diagnostic assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

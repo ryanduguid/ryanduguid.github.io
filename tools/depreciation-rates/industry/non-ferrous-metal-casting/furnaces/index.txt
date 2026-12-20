@@ -55,7 +55,7 @@ Furnaces (incorporating slab pushers, bumpers, pyrometers, off takes from king v
 
 ## Compare across industries
 
-Furnaces: effective life by industry compares the 5 rows named ‘Furnaces’, with the industry, effective life and rates of each.
+Furnaces: effective life by industry compares the 5 rows named or headed ‘Furnaces’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

@@ -39,7 +39,7 @@ Tunnel dryers and garment finishers (including steam cabinets) | 15 years | 6.67
 
 ## Compare across industries
 
-Drying assets: effective life by industry compares the 10 rows named ‘Drying assets’, with the industry, effective life and rates of each.
+Drying assets: effective life by industry compares the 10 rows named or headed ‘Drying assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

@@ -50,7 +50,7 @@ Compressors – reciprocating (Air compressors (portable)) | Table B, Air compre
 
 ## Compare across industries
 
-Air compressors: effective life by industry compares the 38 rows named ‘Air compressors’, with the industry, effective life and rates of each.
+Air compressors: effective life by industry compares the 38 rows named or headed ‘Air compressors’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

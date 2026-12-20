@@ -57,7 +57,7 @@ Measuring assets (including height gauges, micrometers, surface measuring machin
 
 ## Compare across industries
 
-Measuring assets: effective life by industry compares the 5 rows named ‘Measuring assets’, with the industry, effective life and rates of each.
+Measuring assets: effective life by industry compares the 5 rows named or headed ‘Measuring assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

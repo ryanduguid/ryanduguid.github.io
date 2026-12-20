@@ -59,7 +59,7 @@ Chillers | Ready-mixed concrete manufacturing | 15 years | 6.67% | 13.33%
 
 ## Compare across industries
 
-Chillers: effective life by industry compares the 17 rows named ‘Chillers’, with the industry, effective life and rates of each.
+Chillers: effective life by industry compares the 17 rows named or headed ‘Chillers’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

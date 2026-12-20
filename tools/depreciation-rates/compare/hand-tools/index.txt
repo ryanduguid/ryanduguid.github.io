@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/hand-tools/
 
 # Hand tools: effective life by industry
 
-Rows named ‘Hand tools’ have an effective life of 3 to 10 years in the Commissioner’s 2025 effective life determination, which lists 15 of them across 8 industries and Table B.
+Rows named or headed ‘Hand tools’ have an effective life of 3 to 10 years in the Commissioner’s 2025 effective life determination, which lists 15 of them across 8 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Hand tools
+## Rows named or headed ‘Hand tools’
 
 The lives differ: 7 of the 15 rows have an effective life of 5 years.
 
-Rows named Hand tools. Effective lives and rates from the source determination.
+Rows named or headed ‘Hand tools’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Hand tools (Coffee, olive and tree nut growing assets / Pruning assets / Pneumatic pruners / Fruit and tree nut growing) | Fruit and tree nut growing | 5 years | 20.00% | 40.00%

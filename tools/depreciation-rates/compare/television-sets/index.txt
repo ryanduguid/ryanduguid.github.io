@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Television sets
+## Rows named ‘Television sets’
 
 The lives differ: 3 of the 5 rows have an effective life of 8 years.
 
-Rows named Television sets. Effective lives and rates from the source determination.
+Rows named ‘Television sets’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Television sets (Household assets) | Rental and hiring services (except real estate) | 8 years | 12.50% | 25.00%

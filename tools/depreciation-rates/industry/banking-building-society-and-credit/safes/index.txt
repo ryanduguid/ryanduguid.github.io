@@ -51,7 +51,7 @@ Safes (Cash handling assets) | Supermarket and grocery stores | 15 years | 6.67%
 
 ## Compare across industries
 
-Safes: effective life by industry compares the 9 rows named ‘Safes’, with the industry, effective life and rates of each.
+Safes: effective life by industry compares the 9 rows named or headed ‘Safes’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

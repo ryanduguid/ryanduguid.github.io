@@ -41,7 +41,7 @@ Particle sizers (this page) | 5 years | 20.00% | 40.00%
 
 ## Compare across industries
 
-Laboratory assets: effective life by industry compares the 35 rows named ‘Laboratory assets’, with the industry, effective life and rates of each.
+Laboratory assets: effective life by industry compares the 35 rows named or headed ‘Laboratory assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

@@ -39,7 +39,7 @@ Ore (Weigh feeders) | 23 years | 4.35% | 8.70%
 
 ## Compare across industries
 
-Weigh feeders: effective life by industry compares the 4 rows named ‘Weigh feeders’, with the industry, effective life and rates of each.
+Weigh feeders: effective life by industry compares the 4 rows named or headed ‘Weigh feeders’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

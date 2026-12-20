@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Concrete kibble buckets
+## Rows named ‘Concrete kibble buckets’
 
 Every row of this name has an effective life of 15 years.
 
-Rows named Concrete kibble buckets. Effective lives and rates from the source determination.
+Rows named ‘Concrete kibble buckets’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Concrete kibble buckets (CONSTRUCTION) | CONSTRUCTION | 15 years | 6.67% | 13.33%

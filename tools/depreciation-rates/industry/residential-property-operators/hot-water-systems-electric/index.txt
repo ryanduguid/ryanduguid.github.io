@@ -64,7 +64,7 @@ Electric (Welders / Table B) | Table B, Welders | 5 years | 20.00% | 40.00%
 
 ## Compare across industries
 
-Hot water systems: effective life by industry compares the 10 rows named ‘Hot water systems’, with the industry, effective life and rates of each.
+Hot water systems: effective life by industry compares the 10 rows named or headed ‘Hot water systems’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

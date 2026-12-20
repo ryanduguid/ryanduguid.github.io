@@ -41,7 +41,7 @@ Variable speed drives (VSDs) (Meat processing) | 10 years | 10.00% | 20.00%
 
 ## Compare across industries
 
-Control system assets: effective life by industry compares the 39 rows named ‘Control system assets’, with the industry, effective life and rates of each.
+Control system assets: effective life by industry compares the 39 rows named or headed ‘Control system assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

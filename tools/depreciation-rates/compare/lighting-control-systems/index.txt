@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Lighting control systems
+## Rows named ‘Lighting control systems’
 
 The lives differ from row to row.
 
-Rows named Lighting control systems. Effective lives and rates from the source determination.
+Rows named ‘Lighting control systems’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Lighting control systems (Lighting assets) | Motion picture and video activities | 10 years | 10.00% | 20.00%

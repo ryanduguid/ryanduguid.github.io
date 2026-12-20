@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Weighbridges
+## Rows named ‘Weighbridges’
 
 The lives differ: 11 of the 16 rows have an effective life of 20 years.
 
-Rows named Weighbridges. Effective lives and rates from the source determination.
+Rows named ‘Weighbridges’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Weighbridges (Ancillary and support assets) | Dairy product manufacturing | 20 years | 5.00% | 10.00%

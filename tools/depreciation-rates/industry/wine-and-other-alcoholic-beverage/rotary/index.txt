@@ -53,7 +53,7 @@ Rotary (Automated milking systems) | Dairy cattle farming | 10 years | 10.00% | 
 
 ## Compare across industries
 
-Tanks: effective life by industry compares the 71 rows named ‘Tanks’, with the industry, effective life and rates of each.
+Tanks: effective life by industry compares the 71 rows named or headed ‘Tanks’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

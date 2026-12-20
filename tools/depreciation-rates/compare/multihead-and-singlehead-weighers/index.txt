@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Multihead and singlehead weighers
+## Rows named ‘Multihead and singlehead weighers’
 
 The lives differ: 4 of the 5 rows have an effective life of 10 years.
 
-Rows named Multihead and singlehead weighers. Effective lives and rates from the source determination.
+Rows named ‘Multihead and singlehead weighers’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Multihead and singlehead weighers (Sugar manufacturing) | Sugar manufacturing | 15 years | 6.67% | 13.33%

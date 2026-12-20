@@ -6,21 +6,21 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/blowers-and-fans/
 
 # Blowers and fans: effective life by industry
 
-Rows named ‘Blowers and fans’ have an effective life of 15 to 25 years in the Commissioner’s 2025 effective life determination, which lists 9 of them across 6 industries.
+Rows named or headed ‘Blowers and fans’ have an effective life of 15 to 25 years in the Commissioner’s 2025 effective life determination, which lists 9 of them across 6 industries.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
-Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset.
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Blowers and fans
+## Rows named or headed ‘Blowers and fans’
 
 The lives differ: 5 of the 9 rows have an effective life of 15 years.
 
-Rows named Blowers and fans. Effective lives and rates from the source determination.
+Rows named or headed ‘Blowers and fans’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Generally (Blowers and fans) | Cereal and pasta product manufacturing | 25 years | 4.00% | 8.00%

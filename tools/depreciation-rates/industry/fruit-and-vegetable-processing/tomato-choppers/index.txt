@@ -47,7 +47,7 @@ Washers (including brush washers, flume tanks and pre-clean water hoppers) | 15 
 
 ## Compare across industries
 
-Extraction assets: effective life by industry compares the 14 rows named ‘Extraction assets’, with the industry, effective life and rates of each.
+Extraction assets: effective life by industry compares the 14 rows named or headed ‘Extraction assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

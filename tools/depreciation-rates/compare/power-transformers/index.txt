@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Power transformers
+## Rows named ‘Power transformers’
 
 The lives differ: 4 of the 6 rows have an effective life of 40 years.
 
-Rows named Power transformers. Effective lives and rates from the source determination.
+Rows named ‘Power transformers’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Power transformers (Ancillary and support assets) | Dairy product manufacturing | 40 years | 2.50% | 5.00%

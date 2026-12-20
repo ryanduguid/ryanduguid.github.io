@@ -61,7 +61,7 @@ Dehumidifiers (Swimming pool assets) | Retirement village and accommodation for 
 
 ## Compare across industries
 
-Dehumidifiers: effective life by industry compares the 4 rows named ‘Dehumidifiers’, with the industry, effective life and rates of each.
+Dehumidifiers: effective life by industry compares the 4 rows named or headed ‘Dehumidifiers’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

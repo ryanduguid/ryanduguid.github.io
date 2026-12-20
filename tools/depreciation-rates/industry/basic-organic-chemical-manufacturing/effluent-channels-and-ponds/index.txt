@@ -43,7 +43,7 @@ Pond liners (Waste water treatment assets) | 20 years | 5.00% | 10.00%
 
 ## Compare across industries
 
-Waste water treatment assets: effective life by industry compares the 50 rows named ‘Waste water treatment assets’, with the industry, effective life and rates of each.
+Waste water treatment assets: effective life by industry compares the 50 rows named or headed ‘Waste water treatment assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

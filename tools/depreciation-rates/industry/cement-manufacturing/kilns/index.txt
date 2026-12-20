@@ -55,7 +55,7 @@ Kilns (Clay brick and paver manufacturing assets) | Ceramic product manufacturin
 
 ## Compare across industries
 
-Kilns: effective life by industry compares the 6 rows named ‘Kilns’, with the industry, effective life and rates of each.
+Kilns: effective life by industry compares the 6 rows named or headed ‘Kilns’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

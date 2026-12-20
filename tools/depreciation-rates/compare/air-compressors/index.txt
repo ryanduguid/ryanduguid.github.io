@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/air-compressors/
 
 # Air compressors: effective life by industry
 
-Rows named ‘Air compressors’ have an effective life of 5 to 30 years in the Commissioner’s 2025 effective life determination, which lists 38 of them across 23 industries and Table B.
+Rows named or headed ‘Air compressors’ have an effective life of 5 to 30 years in the Commissioner’s 2025 effective life determination, which lists 38 of them across 23 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Air compressors
+## Rows named or headed ‘Air compressors’
 
 The lives differ: 20 of the 38 rows have an effective life of 10 years.
 
-Rows named Air compressors. Effective lives and rates from the source determination.
+Rows named or headed ‘Air compressors’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Air compressors (Robotic milking system assets) | Dairy cattle farming | 5 years | 20.00% | 40.00%

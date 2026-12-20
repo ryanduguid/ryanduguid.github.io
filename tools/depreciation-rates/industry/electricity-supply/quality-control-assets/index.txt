@@ -53,7 +53,7 @@ Quality control assets (including metal detectors and magnets) | Oil and fat man
 
 ## Compare across industries
 
-Quality control assets: effective life by industry compares the 18 rows named ‘Quality control assets’, with the industry, effective life and rates of each.
+Quality control assets: effective life by industry compares the 18 rows named or headed ‘Quality control assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

@@ -53,7 +53,7 @@ Crushers (Coal screening assets) | Iron smelting and steel manufacturing | 20 ye
 
 ## Compare across industries
 
-Crushers: effective life by industry compares the 13 rows named ‘Crushers’, with the industry, effective life and rates of each.
+Crushers: effective life by industry compares the 13 rows named or headed ‘Crushers’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

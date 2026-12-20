@@ -52,7 +52,7 @@ Air (Mattresses) | Retirement village and accommodation for the aged operation |
 
 ## Compare across industries
 
-Hand tools: effective life by industry compares the 15 rows named ‘Hand tools’, with the industry, effective life and rates of each.
+Hand tools: effective life by industry compares the 15 rows named or headed ‘Hand tools’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

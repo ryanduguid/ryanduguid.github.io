@@ -55,7 +55,7 @@ Ventilation fans (excluding ducting, piping and vents) | Table B, Ventilation fa
 
 ## Compare across industries
 
-Ventilation fans: effective life by industry compares the 6 rows named ‘Ventilation fans’, with the industry, effective life and rates of each.
+Ventilation fans: effective life by industry compares the 6 rows named or headed ‘Ventilation fans’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

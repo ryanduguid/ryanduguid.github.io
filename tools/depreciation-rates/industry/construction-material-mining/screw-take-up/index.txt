@@ -39,7 +39,7 @@ Screw take-up (this page) | 15 years | 6.67% | 13.33%
 
 ## Compare across industries
 
-Conveyors: effective life by industry compares the 53 rows named ‘Conveyors’, with the industry, effective life and rates of each.
+Conveyors: effective life by industry compares the 53 rows named or headed ‘Conveyors’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

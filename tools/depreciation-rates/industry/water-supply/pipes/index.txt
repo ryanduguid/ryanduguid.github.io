@@ -65,7 +65,7 @@ Pipes (Laundry and dry cleaning services) | Laundry and dry cleaning services | 
 
 ## Compare across industries
 
-Pipes: effective life by industry compares the 13 rows named ‘Pipes’, with the industry, effective life and rates of each.
+Pipes: effective life by industry compares the 13 rows named or headed ‘Pipes’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

@@ -58,7 +58,7 @@ Dust extraction systems (Ready-mixed concrete manufacturing) | Ready-mixed concr
 
 ## Compare across industries
 
-Dust extraction systems: effective life by industry compares the 6 rows named ‘Dust extraction systems’, with the industry, effective life and rates of each.
+Dust extraction systems: effective life by industry compares the 6 rows named or headed ‘Dust extraction systems’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

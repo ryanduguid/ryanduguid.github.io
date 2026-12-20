@@ -6,21 +6,21 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/jacks/
 
 # Jacks: effective life by industry
 
-Rows named ‘Jacks’ have an effective life of 3 to 10 years in the Commissioner’s 2025 effective life determination, which lists 7 of them across 3 industries.
+Rows named or headed ‘Jacks’ have an effective life of 3 to 10 years in the Commissioner’s 2025 effective life determination, which lists 7 of them across 3 industries.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
-Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset. The related rows below include 1 from Table B.
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Jacks
+## Rows named or headed ‘Jacks’
 
 The lives differ: 3 of the 7 rows have an effective life of 5 years.
 
-Rows named Jacks. Effective lives and rates from the source determination.
+Rows named or headed ‘Jacks’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Jacks | Aircraft manufacturing and repair services | 10 years | 10.00% | 20.00%

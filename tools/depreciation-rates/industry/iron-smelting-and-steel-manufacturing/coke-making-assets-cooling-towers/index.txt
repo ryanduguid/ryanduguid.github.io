@@ -54,7 +54,7 @@ Cooling towers (Air-conditioning assets (excluding pipes, duct work and vents)) 
 
 ## Compare across industries
 
-Cooling towers: effective life by industry compares the 24 rows named ‘Cooling towers’, with the industry, effective life and rates of each.
+Cooling towers: effective life by industry compares the 24 rows named or headed ‘Cooling towers’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

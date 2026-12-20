@@ -61,7 +61,7 @@ Conveyor systems (incorporating chutes, gravity take-up assemblies, headframes, 
 
 ## Compare across industries
 
-Conveyor systems: effective life by industry compares the 14 rows named ‘Conveyor systems’, with the industry, effective life and rates of each.
+Conveyor systems: effective life by industry compares the 14 rows named or headed ‘Conveyor systems’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

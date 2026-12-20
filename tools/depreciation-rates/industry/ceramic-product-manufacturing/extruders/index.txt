@@ -68,7 +68,7 @@ Extruders (Concrete roof tile manufacturing assets) | Concrete product manufactu
 
 ## Compare across industries
 
-Extruders: effective life by industry compares the 11 rows named ‘Extruders’, with the industry, effective life and rates of each.
+Extruders: effective life by industry compares the 11 rows named or headed ‘Extruders’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

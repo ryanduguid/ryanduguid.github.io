@@ -33,7 +33,7 @@ This life was last determined on 1 July 2004. An earlier determination may apply
 
 ## Compare across industries
 
-Heaters: effective life by industry compares the 15 rows named ‘Heaters’, with the industry, effective life and rates of each.
+Heaters: effective life by industry compares the 15 rows named or headed ‘Heaters’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

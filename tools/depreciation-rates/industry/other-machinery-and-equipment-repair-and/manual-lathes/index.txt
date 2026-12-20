@@ -39,7 +39,7 @@ Manual lathes (this page) | 20 years | 5.00% | 10.00%
 
 ## Compare across industries
 
-Lathes: effective life by industry compares the 9 rows named ‘Lathes’, with the industry, effective life and rates of each.
+Lathes: effective life by industry compares the 9 rows named or headed ‘Lathes’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

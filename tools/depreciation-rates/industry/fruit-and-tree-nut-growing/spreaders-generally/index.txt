@@ -67,7 +67,7 @@ Generally (Infrastructure support assets / Pipes and pipelines (including valves
 
 ## Compare across industries
 
-Spreaders: effective life by industry compares the 4 rows named ‘Spreaders’, with the industry, effective life and rates of each.
+Spreaders: effective life by industry compares the 4 rows named or headed ‘Spreaders’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

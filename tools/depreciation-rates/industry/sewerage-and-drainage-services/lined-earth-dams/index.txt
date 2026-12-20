@@ -39,7 +39,7 @@ Dam covers (Dams) | 20 years | 5.00% | 10.00%
 
 ## Compare across industries
 
-Dams: effective life by industry compares the 6 rows named ‘Dams’, with the industry, effective life and rates of each.
+Dams: effective life by industry compares the 6 rows named or headed ‘Dams’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

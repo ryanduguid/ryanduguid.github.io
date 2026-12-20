@@ -75,7 +75,7 @@ Pumps (Tank truck assets) | Industrial gas manufacturing | 10 years | 10.00% | 2
 
 ## Compare across industries
 
-Pumps: effective life by industry compares the 91 rows named ‘Pumps’, with the industry, effective life and rates of each.
+Pumps: effective life by industry compares the 91 rows named or headed ‘Pumps’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

@@ -59,7 +59,7 @@ Extraction and evaporation assets (including decanters, evaporators/finishers, f
 
 ## Compare across industries
 
-Extraction and evaporation assets: effective life by industry compares the 4 rows named ‘Extraction and evaporation assets’, with the industry, effective life and rates of each.
+Extraction and evaporation assets: effective life by industry compares the 4 rows named or headed ‘Extraction and evaporation assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

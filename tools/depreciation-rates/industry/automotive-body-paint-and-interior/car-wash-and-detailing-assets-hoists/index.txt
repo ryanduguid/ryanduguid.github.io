@@ -52,7 +52,7 @@ Hoists (Lifting assets) | Other machinery and equipment repair and maintenance |
 
 ## Compare across industries
 
-Hoists: effective life by industry compares the 11 rows named ‘Hoists’, with the industry, effective life and rates of each.
+Hoists: effective life by industry compares the 11 rows named or headed ‘Hoists’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

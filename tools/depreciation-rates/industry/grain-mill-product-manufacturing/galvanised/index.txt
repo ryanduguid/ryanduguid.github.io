@@ -42,7 +42,7 @@ Steel (Grain mill product manufacturing) | 40 years | 2.50% | 5.00%
 
 ## Compare across industries
 
-Silos: effective life by industry compares the 41 rows named ‘Silos’, with the industry, effective life and rates of each.
+Silos: effective life by industry compares the 41 rows named or headed ‘Silos’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

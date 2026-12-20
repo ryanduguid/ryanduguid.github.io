@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/tables/
 
 # Tables: effective life by industry
 
-Rows named ‘Tables’ have an effective life of 10 to 20 years in the Commissioner’s 2025 effective life determination, which lists 4 of them across 2 industries and Table B.
+Rows named or headed ‘Tables’ have an effective life of 10 to 20 years in the Commissioner’s 2025 effective life determination, which lists 4 of them across 2 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Tables
+## Rows named or headed ‘Tables’
 
 The lives differ: 2 of the 4 rows have an effective life of 15 years.
 
-Rows named Tables. Effective lives and rates from the source determination.
+Rows named or headed ‘Tables’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Tables (including packing and sorting tables) (AGRICULTURE, FORESTRY AND FISHING) | AGRICULTURE, FORESTRY AND FISHING | 15 years | 6.67% | 13.33%

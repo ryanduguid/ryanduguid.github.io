@@ -51,7 +51,7 @@ Crushing assets (Bauxite crushing and handling assets) | Alumina production | 30
 
 ## Compare across industries
 
-Crushing assets: effective life by industry compares the 7 rows named ‘Crushing assets’, with the industry, effective life and rates of each.
+Crushing assets: effective life by industry compares the 7 rows named or headed ‘Crushing assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

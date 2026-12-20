@@ -50,7 +50,7 @@ Primary dust collection systems (incorporating electrostatic precipitators or ba
 
 ## Compare across industries
 
-Power generators: effective life by industry compares the 73 rows named ‘Power generators’, with the industry, effective life and rates of each.
+Power generators: effective life by industry compares the 73 rows named or headed ‘Power generators’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

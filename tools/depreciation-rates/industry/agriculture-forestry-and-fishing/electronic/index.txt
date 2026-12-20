@@ -57,7 +57,7 @@ Electronic (Massage and treatments beds) | Hairdressing and beauty services | 7 
 
 ## Compare across industries
 
-Graders: effective life by industry compares the 12 rows named ‘Graders’, with the industry, effective life and rates of each.
+Graders: effective life by industry compares the 12 rows named or headed ‘Graders’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

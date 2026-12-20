@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/cameras/
 
 # Cameras: effective life by industry
 
-Rows named ‘Cameras’ have an effective life of 4 to 10 years in the Commissioner’s 2025 effective life determination, which lists 8 of them across 4 industries and Table B.
+Rows named or headed ‘Cameras’ have an effective life of 4 to 10 years in the Commissioner’s 2025 effective life determination, which lists 8 of them across 4 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Cameras
+## Rows named or headed ‘Cameras’
 
 The lives differ: 3 of the 8 rows have an effective life of 4 years.
 
-Rows named Cameras. Effective lives and rates from the source determination.
+Rows named or headed ‘Cameras’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 16 mm and 35 mm film cameras | Motion picture and video activities | 10 years | 10.00% | 20.00%

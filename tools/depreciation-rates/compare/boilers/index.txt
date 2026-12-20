@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Boilers
+## Rows named ‘Boilers’
 
 The lives differ: 20 of the 26 rows have an effective life of 20 years.
 
-Rows named Boilers. Effective lives and rates from the source determination.
+Rows named ‘Boilers’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Boilers (including piping) | Nursery and floriculture production | 20 years | 5.00% | 10.00%

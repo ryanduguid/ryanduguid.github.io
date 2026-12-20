@@ -51,7 +51,7 @@ Battery chargers (Workshop assets) | Other machinery and equipment repair and ma
 
 ## Compare across industries
 
-Battery chargers: effective life by industry compares the 8 rows named ‘Battery chargers’, with the industry, effective life and rates of each.
+Battery chargers: effective life by industry compares the 8 rows named or headed ‘Battery chargers’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

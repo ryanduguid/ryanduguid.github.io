@@ -54,7 +54,7 @@ Chemical storage (Storage) | Soft drink, cordial and syrup manufacturing | 20 ye
 
 ## Compare across industries
 
-Tanks: effective life by industry compares the 71 rows named ‘Tanks’, with the industry, effective life and rates of each.
+Tanks: effective life by industry compares the 71 rows named or headed ‘Tanks’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

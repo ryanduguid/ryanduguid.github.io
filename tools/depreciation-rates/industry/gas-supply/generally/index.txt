@@ -70,7 +70,7 @@ Generally (including classifying, desliming, and hydrocyclones) | MINING | 15 ye
 
 ## Compare across industries
 
-Pipelines: effective life by industry compares the 7 rows named ‘Pipelines’, with the industry, effective life and rates of each.
+Pipelines: effective life by industry compares the 7 rows named or headed ‘Pipelines’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

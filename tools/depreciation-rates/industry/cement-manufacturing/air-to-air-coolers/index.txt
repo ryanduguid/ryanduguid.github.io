@@ -39,7 +39,7 @@ Grate coolers (incorporating grate conveyor and quenching fans) | 25 years | 4.0
 
 ## Compare across industries
 
-Cooling assets: effective life by industry compares the 9 rows named ‘Cooling assets’, with the industry, effective life and rates of each.
+Cooling assets: effective life by industry compares the 9 rows named or headed ‘Cooling assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

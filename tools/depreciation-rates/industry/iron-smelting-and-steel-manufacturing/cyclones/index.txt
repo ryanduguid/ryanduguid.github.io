@@ -60,7 +60,7 @@ Cyclones (Salt manufacturing and refining assets) | Basic inorganic chemical man
 
 ## Compare across industries
 
-Cyclones: effective life by industry compares the 9 rows named ‘Cyclones’, with the industry, effective life and rates of each.
+Cyclones: effective life by industry compares the 9 rows named or headed ‘Cyclones’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

@@ -56,7 +56,7 @@ Polyethylene (Table B) | Table B, Rainwater tanks | 15 years | 6.67% | 13.33%
 
 ## Compare across industries
 
-Water troughs: effective life by industry compares the 6 rows named ‘Water troughs’, with the industry, effective life and rates of each.
+Water troughs: effective life by industry compares the 6 rows named or headed ‘Water troughs’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

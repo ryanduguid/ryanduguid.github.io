@@ -39,7 +39,7 @@ WHIMS (wet high intensity magnetic separators) | 15 years | 6.67% | 13.33%
 
 ## Compare across industries
 
-Magnetic separation assets: effective life by industry compares the 4 rows named ‘Magnetic separation assets’, with the industry, effective life and rates of each.
+Magnetic separation assets: effective life by industry compares the 4 rows named or headed ‘Magnetic separation assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

@@ -49,7 +49,7 @@ Gas (Table B) | Table B, Swimming pool assets | 15 years | 6.67% | 13.33%
 
 ## Compare across industries
 
-Hot water systems: effective life by industry compares the 10 rows named ‘Hot water systems’, with the industry, effective life and rates of each.
+Hot water systems: effective life by industry compares the 10 rows named or headed ‘Hot water systems’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

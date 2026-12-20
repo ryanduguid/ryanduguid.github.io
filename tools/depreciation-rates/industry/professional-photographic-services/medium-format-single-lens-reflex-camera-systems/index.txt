@@ -43,7 +43,7 @@ SLR cameras (including full-frame SLR cameras) | 3 years | 33.33% | 66.67%
 
 ## Compare across industries
 
-Digital cameras: effective life by industry compares the 9 rows named ‘Digital cameras’, with the industry, effective life and rates of each.
+Digital cameras: effective life by industry compares the 9 rows named or headed ‘Digital cameras’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

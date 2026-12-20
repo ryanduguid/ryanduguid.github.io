@@ -39,7 +39,7 @@ Refrigeration generally | 10 years | 10.00% | 20.00%
 
 ## Compare across industries
 
-Refrigeration assets: effective life by industry compares the 19 rows named ‘Refrigeration assets’, with the industry, effective life and rates of each.
+Refrigeration assets: effective life by industry compares the 19 rows named or headed ‘Refrigeration assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

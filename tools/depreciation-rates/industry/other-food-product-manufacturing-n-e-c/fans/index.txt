@@ -58,7 +58,7 @@ Fans (including wall mounted) | Health and fitness centres and gymnasia operatio
 
 ## Compare across industries
 
-Fans: effective life by industry compares the 9 rows named ‘Fans’, with the industry, effective life and rates of each.
+Fans: effective life by industry compares the 9 rows named or headed ‘Fans’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

@@ -57,7 +57,7 @@ Hot water systems (excluding commercial boilers and piping) (Support assets) | R
 
 ## Compare across industries
 
-Hot water systems: effective life by industry compares the 10 rows named ‘Hot water systems’, with the industry, effective life and rates of each.
+Hot water systems: effective life by industry compares the 10 rows named or headed ‘Hot water systems’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

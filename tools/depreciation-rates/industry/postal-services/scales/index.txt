@@ -65,7 +65,7 @@ Scales (excluding platform scales) (Fruit and vegetables pack houses assets used
 
 ## Compare across industries
 
-Scales: effective life by industry compares the 17 rows named ‘Scales’, with the industry, effective life and rates of each.
+Scales: effective life by industry compares the 17 rows named or headed ‘Scales’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

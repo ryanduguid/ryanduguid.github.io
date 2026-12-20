@@ -41,7 +41,7 @@ Generally (including dewatering dryers) | 15 years | 6.67% | 13.33%
 
 ## Compare across industries
 
-Dryers: effective life by industry compares the 23 rows named ‘Dryers’, with the industry, effective life and rates of each.
+Dryers: effective life by industry compares the 23 rows named or headed ‘Dryers’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

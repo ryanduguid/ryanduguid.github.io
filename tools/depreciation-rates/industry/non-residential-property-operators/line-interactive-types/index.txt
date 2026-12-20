@@ -39,7 +39,7 @@ Online double conversion types | 10 years | 10.00% | 20.00%
 
 ## Compare across industries
 
-Uninterruptible power supply systems: effective life by industry compares the 7 rows named ‘Uninterruptible power supply systems’, with the industry, effective life and rates of each.
+Uninterruptible power supply systems: effective life by industry compares the 7 rows named or headed ‘Uninterruptible power supply systems’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

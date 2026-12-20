@@ -39,7 +39,7 @@ Stirrer fans (this page) | 15 years | 6.67% | 13.33%
 
 ## Compare across industries
 
-Ventilation fans: effective life by industry compares the 6 rows named ‘Ventilation fans’, with the industry, effective life and rates of each.
+Ventilation fans: effective life by industry compares the 6 rows named or headed ‘Ventilation fans’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

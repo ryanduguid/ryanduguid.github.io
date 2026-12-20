@@ -48,7 +48,7 @@ Packaged (Industrial gas manufacturing) | Industrial gas manufacturing | 15 year
 
 ## Compare across industries
 
-Cooling towers: effective life by industry compares the 24 rows named ‘Cooling towers’, with the industry, effective life and rates of each.
+Cooling towers: effective life by industry compares the 24 rows named or headed ‘Cooling towers’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

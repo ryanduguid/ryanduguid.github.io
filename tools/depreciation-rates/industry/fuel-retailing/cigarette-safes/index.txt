@@ -40,7 +40,7 @@ Cigarette safes (this page) | 7 years | 14.29% | 28.57%
 
 ## Compare across industries
 
-Safes: effective life by industry compares the 9 rows named ‘Safes’, with the industry, effective life and rates of each.
+Safes: effective life by industry compares the 9 rows named or headed ‘Safes’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

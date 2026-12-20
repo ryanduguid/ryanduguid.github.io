@@ -58,7 +58,7 @@ Waste water treatment assets (Motion picture film processing assets) | Motion pi
 
 ## Compare across industries
 
-Waste water treatment assets: effective life by industry compares the 50 rows named ‘Waste water treatment assets’, with the industry, effective life and rates of each.
+Waste water treatment assets: effective life by industry compares the 50 rows named or headed ‘Waste water treatment assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

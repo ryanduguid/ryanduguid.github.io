@@ -41,7 +41,7 @@ Tower structures (this page) | 30 years | 3.33% | 6.67%
 
 ## Compare across industries
 
-Towers: effective life by industry compares the 5 rows named ‘Towers’, with the industry, effective life and rates of each.
+Towers: effective life by industry compares the 5 rows named or headed ‘Towers’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

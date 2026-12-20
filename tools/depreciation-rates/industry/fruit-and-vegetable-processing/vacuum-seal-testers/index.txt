@@ -40,7 +40,7 @@ Vision inspection assets (including cap inspection/rejection systems and label i
 
 ## Compare across industries
 
-Inspection assets: effective life by industry compares the 10 rows named ‘Inspection assets’, with the industry, effective life and rates of each.
+Inspection assets: effective life by industry compares the 10 rows named or headed ‘Inspection assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

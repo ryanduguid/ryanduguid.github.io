@@ -59,7 +59,7 @@ Generators (incorporating attached engine management and generator monitoring in
 
 ## Compare across industries
 
-Generators: effective life by industry compares the 15 rows named ‘Generators’, with the industry, effective life and rates of each.
+Generators: effective life by industry compares the 15 rows named or headed ‘Generators’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

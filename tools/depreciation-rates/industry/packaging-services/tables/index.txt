@@ -57,7 +57,7 @@ Tables (including packing and sorting tables) (AGRICULTURE, FORESTRY AND FISHING
 
 ## Compare across industries
 
-Tables: effective life by industry compares the 4 rows named ‘Tables’, with the industry, effective life and rates of each.
+Tables: effective life by industry compares the 4 rows named or headed ‘Tables’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

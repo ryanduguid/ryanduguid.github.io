@@ -61,7 +61,7 @@ Racking (Support and other assets) | Supermarket and grocery stores | 20 years |
 
 ## Compare across industries
 
-Racking: effective life by industry compares the 9 rows named ‘Racking’, with the industry, effective life and rates of each.
+Racking: effective life by industry compares the 9 rows named or headed ‘Racking’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

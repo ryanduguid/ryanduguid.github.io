@@ -71,7 +71,7 @@ Bins (General assets) | Packaging services | 5 years | 20.00% | 40.00%
 
 ## Compare across industries
 
-Bins: effective life by industry compares the 37 rows named ‘Bins’, with the industry, effective life and rates of each.
+Bins: effective life by industry compares the 37 rows named or headed ‘Bins’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

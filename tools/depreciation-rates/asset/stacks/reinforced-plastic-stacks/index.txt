@@ -41,7 +41,7 @@ Steel stacks (steel flues) | 20 years | 5.00% | 10.00%
 
 ## Compare across industries
 
-Stacks: effective life by industry compares the 9 rows named ‘Stacks’, with the industry, effective life and rates of each.
+Stacks: effective life by industry compares the 9 rows named or headed ‘Stacks’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

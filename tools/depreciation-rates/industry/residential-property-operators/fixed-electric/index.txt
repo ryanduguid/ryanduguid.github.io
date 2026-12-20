@@ -57,7 +57,7 @@ Electric (Welders / Table B) | Table B, Welders | 5 years | 20.00% | 40.00%
 
 ## Compare across industries
 
-Heaters: effective life by industry compares the 15 rows named ‘Heaters’, with the industry, effective life and rates of each.
+Heaters: effective life by industry compares the 15 rows named or headed ‘Heaters’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

@@ -60,7 +60,7 @@ Concrete (Swimming pools (used as plant in a business)) | Table B, Swimming pool
 
 ## Compare across industries
 
-Water troughs: effective life by industry compares the 6 rows named ‘Water troughs’, with the industry, effective life and rates of each.
+Water troughs: effective life by industry compares the 6 rows named or headed ‘Water troughs’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

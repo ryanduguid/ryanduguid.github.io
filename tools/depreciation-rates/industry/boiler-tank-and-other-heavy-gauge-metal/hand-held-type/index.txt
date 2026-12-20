@@ -39,7 +39,7 @@ Guillotine type | 15 years | 6.67% | 13.33%
 
 ## Compare across industries
 
-Shears: effective life by industry compares the 7 rows named ‘Shears’, with the industry, effective life and rates of each.
+Shears: effective life by industry compares the 7 rows named or headed ‘Shears’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

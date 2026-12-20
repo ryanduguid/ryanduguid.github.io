@@ -55,7 +55,7 @@ Vacuum pumps (WHOLESALE TRADE) | WHOLESALE TRADE | 12 years | 8.33% | 16.67%
 
 ## Compare across industries
 
-Vacuum pumps: effective life by industry compares the 8 rows named ‘Vacuum pumps’, with the industry, effective life and rates of each.
+Vacuum pumps: effective life by industry compares the 8 rows named or headed ‘Vacuum pumps’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

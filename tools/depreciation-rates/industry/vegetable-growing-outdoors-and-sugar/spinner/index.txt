@@ -39,7 +39,7 @@ Spinner (this page) | 5 years | 20.00% | 40.00%
 
 ## Compare across industries
 
-Fertiliser spreaders: effective life by industry compares the 5 rows named ‘Fertiliser spreaders’, with the industry, effective life and rates of each.
+Fertiliser spreaders: effective life by industry compares the 5 rows named or headed ‘Fertiliser spreaders’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

@@ -61,7 +61,7 @@ Blowers and fans (Ancillary assets) | Glass and glass product manufacturing | 25
 
 ## Compare across industries
 
-Blowers and fans: effective life by industry compares the 9 rows named ‘Blowers and fans’, with the industry, effective life and rates of each.
+Blowers and fans: effective life by industry compares the 9 rows named or headed ‘Blowers and fans’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

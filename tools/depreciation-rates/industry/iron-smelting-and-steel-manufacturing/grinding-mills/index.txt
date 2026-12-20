@@ -48,7 +48,7 @@ Grinding mills (Sample preparation assets) | Scientific testing and analysis ser
 
 ## Compare across industries
 
-Grinding mills: effective life by industry compares the 6 rows named ‘Grinding mills’, with the industry, effective life and rates of each.
+Grinding mills: effective life by industry compares the 6 rows named or headed ‘Grinding mills’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

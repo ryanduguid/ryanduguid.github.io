@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/cooling-towers/
 
 # Cooling towers: effective life by industry
 
-Rows named ‘Cooling towers’ have an effective life of 10 to 30 years in the Commissioner’s 2025 effective life determination, which lists 24 of them across 15 industries and Table B.
+Rows named or headed ‘Cooling towers’ have an effective life of 10 to 30 years in the Commissioner’s 2025 effective life determination, which lists 24 of them across 15 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Cooling towers
+## Rows named or headed ‘Cooling towers’
 
 The lives differ: 11 of the 24 rows have an effective life of 15 years.
 
-Rows named Cooling towers. Effective lives and rates from the source determination.
+Rows named or headed ‘Cooling towers’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Cooling towers (Cooling assets) | Dairy product manufacturing | 15 years | 6.67% | 13.33%

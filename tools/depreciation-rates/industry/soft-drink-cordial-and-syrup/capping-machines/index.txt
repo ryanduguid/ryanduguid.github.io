@@ -55,7 +55,7 @@ Capping machines (Keg line assets) | Beer manufacturing (except non-alcoholic be
 
 ## Compare across industries
 
-Capping machines: effective life by industry compares the 7 rows named ‘Capping machines’, with the industry, effective life and rates of each.
+Capping machines: effective life by industry compares the 7 rows named or headed ‘Capping machines’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

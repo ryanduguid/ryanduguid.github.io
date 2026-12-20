@@ -75,7 +75,7 @@ Pumps (Wine and other alcoholic beverage manufacturing) | Wine and other alcohol
 
 ## Compare across industries
 
-Pumps: effective life by industry compares the 91 rows named ‘Pumps’, with the industry, effective life and rates of each.
+Pumps: effective life by industry compares the 91 rows named or headed ‘Pumps’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

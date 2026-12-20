@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Carpets
+## Rows named ‘Carpets’
 
 The lives differ: 5 of the 9 rows have an effective life of 8 years.
 
-Rows named Carpets. Effective lives and rates from the source determination.
+Rows named ‘Carpets’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Carpet (RETAIL TRADE) | RETAIL TRADE | 8 years | 12.50% | 25.00%

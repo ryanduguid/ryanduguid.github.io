@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/cranes/
 
 # Cranes: effective life by industry
 
-Rows named ‘Cranes’ have an effective life of 10 to 40 years in the Commissioner’s 2025 effective life determination, which lists 20 of them across 11 industries and Table B.
+Rows named or headed ‘Cranes’ have an effective life of 10 to 40 years in the Commissioner’s 2025 effective life determination, which lists 20 of them across 11 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Cranes
+## Rows named or headed ‘Cranes’
 
 The lives differ: 7 of the 20 rows have an effective life of 25 years.
 
-Rows named Cranes. Effective lives and rates from the source determination.
+Rows named or headed ‘Cranes’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Cranes (Surface mobile mining machines) | MINING | 20 years | 5.00% | 10.00%

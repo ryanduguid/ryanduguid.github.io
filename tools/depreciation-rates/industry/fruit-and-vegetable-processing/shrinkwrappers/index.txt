@@ -47,7 +47,7 @@ Straw applicators | 20 years | 5.00% | 10.00%
 
 ## Compare across industries
 
-Packing assets: effective life by industry compares the 18 rows named ‘Packing assets’, with the industry, effective life and rates of each.
+Packing assets: effective life by industry compares the 18 rows named or headed ‘Packing assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

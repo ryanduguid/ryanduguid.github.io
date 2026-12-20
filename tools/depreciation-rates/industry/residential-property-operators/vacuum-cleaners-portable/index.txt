@@ -51,7 +51,7 @@ Portable (Fogging machines (insecticide, including cold foggers and thermal fogg
 
 ## Compare across industries
 
-Vacuum cleaners: effective life by industry compares the 12 rows named ‘Vacuum cleaners’, with the industry, effective life and rates of each.
+Vacuum cleaners: effective life by industry compares the 12 rows named or headed ‘Vacuum cleaners’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

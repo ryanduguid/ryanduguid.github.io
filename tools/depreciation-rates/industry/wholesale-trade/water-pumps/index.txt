@@ -53,7 +53,7 @@ Water pumps (Iron smelting and steel manufacturing) | Iron smelting and steel ma
 
 ## Compare across industries
 
-Water pumps: effective life by industry compares the 8 rows named ‘Water pumps’, with the industry, effective life and rates of each.
+Water pumps: effective life by industry compares the 8 rows named or headed ‘Water pumps’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

@@ -41,7 +41,7 @@ Steel (used for gypsum or wet slag, or at port facilities) | 20 years | 5.00% | 
 
 ## Compare across industries
 
-Silos: effective life by industry compares the 41 rows named ‘Silos’, with the industry, effective life and rates of each.
+Silos: effective life by industry compares the 41 rows named or headed ‘Silos’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

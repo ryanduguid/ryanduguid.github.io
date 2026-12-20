@@ -55,7 +55,7 @@ Air compression assets (including air dryers, air receivers, compressors and pac
 
 ## Compare across industries
 
-Air compression assets: effective life by industry compares the 27 rows named ‘Air compression assets’, with the industry, effective life and rates of each.
+Air compression assets: effective life by industry compares the 27 rows named or headed ‘Air compression assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

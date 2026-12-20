@@ -41,7 +41,7 @@ Monorails and overhead conveyors (Bus and truck manufacturing assets (including 
 
 ## Compare across industries
 
-Conveyors: effective life by industry compares the 53 rows named ‘Conveyors’, with the industry, effective life and rates of each.
+Conveyors: effective life by industry compares the 53 rows named or headed ‘Conveyors’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

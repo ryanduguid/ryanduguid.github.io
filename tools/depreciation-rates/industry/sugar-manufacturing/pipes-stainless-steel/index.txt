@@ -60,7 +60,7 @@ Stainless steel (Trolleys and bins) | Laundry and dry cleaning services | 15 yea
 
 ## Compare across industries
 
-Pipes: effective life by industry compares the 13 rows named ‘Pipes’, with the industry, effective life and rates of each.
+Pipes: effective life by industry compares the 13 rows named or headed ‘Pipes’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

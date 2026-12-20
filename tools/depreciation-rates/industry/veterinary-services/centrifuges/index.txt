@@ -55,7 +55,7 @@ Centrifuges (Pathologists’ assets) | Pathology and diagnostic imaging services
 
 ## Compare across industries
 
-Centrifuges: effective life by industry compares the 11 rows named ‘Centrifuges’, with the industry, effective life and rates of each.
+Centrifuges: effective life by industry compares the 11 rows named or headed ‘Centrifuges’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

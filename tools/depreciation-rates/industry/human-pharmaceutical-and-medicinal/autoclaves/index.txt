@@ -55,7 +55,7 @@ Autoclaves (incorporating rails) | Concrete product manufacturing | 30 years | 3
 
 ## Compare across industries
 
-Autoclaves: effective life by industry compares the 4 rows named ‘Autoclaves’, with the industry, effective life and rates of each.
+Autoclaves: effective life by industry compares the 4 rows named or headed ‘Autoclaves’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

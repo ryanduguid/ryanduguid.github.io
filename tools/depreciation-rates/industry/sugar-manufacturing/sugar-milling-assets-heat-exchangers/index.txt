@@ -69,7 +69,7 @@ Heat exchangers (Primary metal product casting assets / Water treatment assets /
 
 ## Compare across industries
 
-Heat exchangers: effective life by industry compares the 29 rows named ‘Heat exchangers’, with the industry, effective life and rates of each.
+Heat exchangers: effective life by industry compares the 29 rows named or headed ‘Heat exchangers’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

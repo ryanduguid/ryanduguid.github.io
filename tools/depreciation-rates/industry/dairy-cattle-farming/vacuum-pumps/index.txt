@@ -57,7 +57,7 @@ Vacuum pumps (Air conditioning assets) | Automotive repair and maintenance | 5 y
 
 ## Compare across industries
 
-Vacuum pumps: effective life by industry compares the 8 rows named ‘Vacuum pumps’, with the industry, effective life and rates of each.
+Vacuum pumps: effective life by industry compares the 8 rows named or headed ‘Vacuum pumps’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

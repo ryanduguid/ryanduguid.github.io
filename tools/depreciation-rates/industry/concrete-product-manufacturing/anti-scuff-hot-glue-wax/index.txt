@@ -40,7 +40,7 @@ Oil (excluding oil tanks) | 10 years | 10.00% | 20.00%
 
 ## Compare across industries
 
-Applicators: effective life by industry compares the 5 rows named ‘Applicators’, with the industry, effective life and rates of each.
+Applicators: effective life by industry compares the 5 rows named or headed ‘Applicators’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

@@ -53,7 +53,7 @@ Cleaning assets (Horse training pool assets) | Horse training (racing) | 5 years
 
 ## Compare across industries
 
-Cleaning assets: effective life by industry compares the 7 rows named ‘Cleaning assets’, with the industry, effective life and rates of each.
+Cleaning assets: effective life by industry compares the 7 rows named or headed ‘Cleaning assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

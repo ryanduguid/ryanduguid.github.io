@@ -12,15 +12,15 @@ Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 No
 
 ## Which row applies
 
-Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset.
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Dust collection assets
+## Rows named ‘Dust collection assets’
 
 The lives differ: 5 of the 6 rows have an effective life of 20 years.
 
-Rows named Dust collection assets. Effective lives and rates from the source determination.
+Rows named ‘Dust collection assets’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Dust collection assets (including ductwork, dust collectors, scrubbers and fans) | Oil and fat manufacturing | 20 years | 5.00% | 10.00%

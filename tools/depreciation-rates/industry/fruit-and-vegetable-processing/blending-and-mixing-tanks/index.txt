@@ -40,7 +40,7 @@ Waste water storage/treatment tanks (Tanks) | 20 years | 5.00% | 10.00%
 
 ## Compare across industries
 
-Tanks: effective life by industry compares the 71 rows named ‘Tanks’, with the industry, effective life and rates of each.
+Tanks: effective life by industry compares the 71 rows named or headed ‘Tanks’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

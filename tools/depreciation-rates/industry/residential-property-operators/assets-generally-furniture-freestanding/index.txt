@@ -64,7 +64,7 @@ Furniture, freestanding (including tables, seating and toy storage boxes) | Chil
 
 ## Compare across industries
 
-Furniture, freestanding: effective life by industry compares the 6 rows named ‘Furniture, freestanding’, with the industry, effective life and rates of each.
+Furniture, freestanding: effective life by industry compares the 6 rows named or headed ‘Furniture, freestanding’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

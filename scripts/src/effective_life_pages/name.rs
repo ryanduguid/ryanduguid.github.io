@@ -35,10 +35,13 @@ const NOT_ASSETS: [&str; 10] = [
     "Used for car and light truck repairs",
     "Used for heavy vehicle repairs",
 ];
-/// The words that end the part of an aside listing what a row covers: what a row excludes
-/// ('excluding', 'other than') is not in it, and what it incorporates is a component, not
-/// a separate asset (paragraph 4 of the guide to Schedule 2).
-const ASIDE_STOPS: [&str; 5] = ["excluding", "except", "incorporating", "not", "than"];
+/// The words that end the part of a row's wording listing what it covers: what a row
+/// excludes is not in it, and what it incorporates is a component, not a separate asset
+/// (paragraph 4 of the guide to Schedule 2).
+const STOPS: [&str; 3] = ["excluding", "except", "incorporating"];
+/// The words that do so only in a bracketed aside, as in '(other than trailers)'. Outside
+/// one they describe the asset, as in 'greater than 4.5 tonnes'.
+const ASIDE_STOPS: [&str; 2] = ["not", "than"];
 
 /// An asset name that rows in 2 or more groups carry, with the rows its page lists.
 pub struct Name {
@@ -48,6 +51,8 @@ pub struct Name {
     pub label: String,
     /// The rows whose own name, or a heading above them, is this name.
     pub named: Vec<RowRef>,
+    /// Whether a heading, not its own wording, gives any of those rows the name.
+    pub headed: bool,
     /// The other rows whose wording ends with the name, starts with it or lists it.
     pub related: Vec<RowRef>,
 }
@@ -108,11 +113,13 @@ fn rows(data: &Data) -> Vec<Row<'_>> {
 type Phrase = (Vec<String>, bool);
 
 /// The phrases of a row's wording. Brackets, commas, semicolons, colons, slashes, dashes,
-/// 'and' and 'or' end a phrase; an aside is read only up to a word in `ASIDE_STOPS`.
+/// 'and' and 'or' end a phrase. A stop word ends the reading until the brackets it sits in
+/// close, so one outside brackets ends it for the row.
 fn phrases(text: &str) -> Vec<Phrase> {
     let mut out = Vec::new();
     let mut depth = 0usize;
-    let mut stopped = false;
+    // The depth of brackets a stop word was met at.
+    let mut stopped: Option<usize> = None;
     let mut piece = String::new();
     for c in text.chars().chain(std::iter::once(',')) {
         if !matches!(c, '(' | ')' | ',' | ';' | ':' | '/' | '\u{2013}') {
@@ -121,8 +128,11 @@ fn phrases(text: &str) -> Vec<Phrase> {
         }
         let mut phrase = Vec::new();
         for word in words(&piece) {
-            stopped |= depth > 0 && ASIDE_STOPS.contains(&word.as_str());
-            if stopped {
+            if STOPS.contains(&word.as_str()) || (depth > 0 && ASIDE_STOPS.contains(&word.as_str()))
+            {
+                stopped = Some(depth);
+            }
+            if stopped.is_some() {
                 break;
             }
             if word == "and" || word == "or" {
@@ -137,7 +147,7 @@ fn phrases(text: &str) -> Vec<Phrase> {
             '(' => depth += 1,
             ')' => {
                 depth = depth.saturating_sub(1);
-                stopped &= depth > 0;
+                stopped = stopped.filter(|&at| at <= depth);
             }
             _ => {}
         }
@@ -161,7 +171,8 @@ fn names_asset(key: &[String], last: &str, (phrase, aside): &Phrase) -> bool {
             .eq(key.iter().map(String::as_str))
             && (*aside || part[size - 1] == last)
     };
-    is_name(&phrase[phrase.len() - size..]) || is_name(&phrase[..size]) && plural(&phrase[size - 1])
+    is_name(&phrase[phrase.len() - size..])
+        || (is_name(&phrase[..size]) && plural(&phrase[size - 1]))
 }
 
 /// The names that stand by themselves somewhere: a top-level row or heading of a group.
@@ -251,10 +262,12 @@ pub fn names(data: &Data) -> Vec<Name> {
             key,
             label,
             named: Vec::new(),
+            headed: false,
             related: Vec::new(),
         };
         for (at, row) in rows.iter().enumerate() {
             if keys[at].contains(&name.key) {
+                name.headed |= keys[at].last() != Some(&name.key);
                 name.named.push(row.at);
             } else if phrases[at]
                 .iter()
@@ -371,7 +384,7 @@ pub fn index_candidates(source: &Source, names: usize) -> [Vec<String>; 3] {
         vec![INDEX_NAME.to_owned()],
         vec![format!("{INDEX_NAME}, compared across industries")],
         vec![format!(
-            "{} assets that the {} effective life determination lists in more than one industry, each linking to a comparison of its rows, lives and depreciation rates.",
+            "{} asset names that the {} effective life determination uses in more than one industry or table, each linking to a comparison of its rows, lives and rates.",
             count(names),
             source.year()
         )],
@@ -387,17 +400,23 @@ fn trail_to_index() -> Trail {
     ]
 }
 
-/// Where the rows of a name sit: its Table A industries, Table B, or both.
+/// Where the rows of a name sit: its Table A industries, Table B, or both. A name is in 2
+/// or more groups, so one with a single industry is in Table B too.
 fn places(industries: usize, table_b: bool) -> String {
-    let unit = if industries == 1 {
-        "industry"
-    } else {
-        "industries"
-    };
     match (industries, table_b) {
         (0, _) => "in Table B".to_owned(),
-        (_, false) => format!("across {industries} {unit}"),
-        (_, true) => format!("across {industries} {unit} and Table B"),
+        (1, _) => "in 1 industry and Table B".to_owned(),
+        (_, false) => format!("across {industries} industries"),
+        (_, true) => format!("across {industries} industries and Table B"),
+    }
+}
+
+/// How a name's rows come by it: 'named', or 'named or headed' when a heading gives it.
+fn named(name: &Name) -> &'static str {
+    if name.headed {
+        "named or headed"
+    } else {
+        "named"
     }
 }
 
@@ -413,7 +432,8 @@ fn lead(site: &Site, name: &Name) -> String {
         .map(|row| row.0)
         .collect();
     format!(
-        "Rows named ‘{}’ have an effective life of {} in the Commissioner’s {} effective life determination, which lists {} of them {}.",
+        "Rows {} ‘{}’ have an effective life of {} in the Commissioner’s {} effective life determination, which lists {} of them {}.",
+        named(name),
         esc(&name.label),
         span(site.data, &name.named),
         site.data.source.year(),
@@ -450,8 +470,21 @@ pub fn render(site: &Site, index: usize) -> String {
     let table_b = if name.named.iter().any(|row| in_table_b(site, row)) {
         "The rows below show which of them are in Table B.".to_owned()
     } else {
+        let related = name
+            .related
+            .iter()
+            .filter(|row| in_table_b(site, row))
+            .count();
+        let related = if related == 0 {
+            String::new()
+        } else {
+            format!(
+                " The related rows below include {} from Table B.",
+                count(related)
+            )
+        };
         format!(
-            "No Table B row has this name, so look for the closest description in <a href=\"{}\">{}</a>.",
+            "No Table B row has this name, so find the row that matches your asset in <a href=\"{}\">{}</a>.{related}",
             site_index_url(Table::B),
             index_name(Table::B)
         )
@@ -462,7 +495,7 @@ pub fn render(site: &Site, index: usize) -> String {
     out.push_str(&rows_section(
         site,
         "rows",
-        &format!("Rows named {}", name.label),
+        &format!("Rows {} ‘{}’", named(name), name.label),
         &lives_note(site.data, &name.named),
         &name.named,
     ));
@@ -530,9 +563,10 @@ pub fn pointer(site: &Site, row: RowRef) -> String {
     let name = &site.plan.names[index];
     let url = &site.plan.name_urls[index];
     format!(
-        "        <section id=\"by-name\">\n        <h2>Compare across industries</h2>\n        <p><a href=\"{url}\">{}</a> compares the {} rows named ‘{}’, with the industry, effective life and rates of each.</p>\n        </section>\n",
+        "        <section id=\"by-name\">\n        <h2>Compare across industries</h2>\n        <p><a href=\"{url}\">{}</a> compares the {} rows {} ‘{}’, with the industry, effective life and rates of each.</p>\n        </section>\n",
         esc(&site.head(url).h1),
         count(name.named.len()),
+        named(name),
         esc(&name.label)
     )
 }

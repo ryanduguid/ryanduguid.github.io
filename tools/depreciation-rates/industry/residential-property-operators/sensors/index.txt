@@ -50,7 +50,7 @@ Sensors (Table B) | Table B, Fire control and alarm assets | 10 years | 10.00% |
 
 ## Compare across industries
 
-Sensors: effective life by industry compares the 5 rows named ‘Sensors’, with the industry, effective life and rates of each.
+Sensors: effective life by industry compares the 5 rows named or headed ‘Sensors’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

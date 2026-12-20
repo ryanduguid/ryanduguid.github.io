@@ -48,7 +48,7 @@ Bench top autoclaves (Laboratory assets) | Human pharmaceutical and medicinal pr
 
 ## Compare across industries
 
-Autoclaves: effective life by industry compares the 4 rows named ‘Autoclaves’, with the industry, effective life and rates of each.
+Autoclaves: effective life by industry compares the 4 rows named or headed ‘Autoclaves’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

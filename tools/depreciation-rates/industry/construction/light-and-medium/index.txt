@@ -40,7 +40,7 @@ Tower and hoists | 10 years | 10.00% | 20.00%
 
 ## Compare across industries
 
-Cranes: effective life by industry compares the 20 rows named ‘Cranes’, with the industry, effective life and rates of each.
+Cranes: effective life by industry compares the 20 rows named or headed ‘Cranes’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

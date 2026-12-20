@@ -59,7 +59,7 @@ Chemical storage tanks (WHOLESALE TRADE) | WHOLESALE TRADE | 15 years | 6.67% | 
 
 ## Compare across industries
 
-Chemical storage tanks: effective life by industry compares the 7 rows named ‘Chemical storage tanks’, with the industry, effective life and rates of each.
+Chemical storage tanks: effective life by industry compares the 7 rows named or headed ‘Chemical storage tanks’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

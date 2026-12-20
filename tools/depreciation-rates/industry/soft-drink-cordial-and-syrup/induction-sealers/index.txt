@@ -52,7 +52,7 @@ Induction sealers (Capping machines) | Fruit and vegetable processing | 5 years 
 
 ## Compare across industries
 
-Packaging assets: effective life by industry compares the 200 rows named ‘Packaging assets’, with the industry, effective life and rates of each.
+Packaging assets: effective life by industry compares the 200 rows named or headed ‘Packaging assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

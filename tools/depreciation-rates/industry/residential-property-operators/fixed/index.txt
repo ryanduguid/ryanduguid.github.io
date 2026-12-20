@@ -58,7 +58,7 @@ Fixed (Brake disc and drum grinding lathes) | Automotive repair and maintenance 
 
 ## Compare across industries
 
-Evaporative coolers: effective life by industry compares the 4 rows named ‘Evaporative coolers’, with the industry, effective life and rates of each.
+Evaporative coolers: effective life by industry compares the 4 rows named or headed ‘Evaporative coolers’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

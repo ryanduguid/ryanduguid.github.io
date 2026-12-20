@@ -61,7 +61,7 @@ Materials handling assets (including belt, chain and screw conveyors) (Reconstit
 
 ## Compare across industries
 
-Materials handling assets: effective life by industry compares the 88 rows named ‘Materials handling assets’, with the industry, effective life and rates of each.
+Materials handling assets: effective life by industry compares the 88 rows named or headed ‘Materials handling assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

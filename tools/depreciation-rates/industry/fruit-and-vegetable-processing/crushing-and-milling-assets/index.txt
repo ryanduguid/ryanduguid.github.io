@@ -50,7 +50,7 @@ Pulper-finishers (Extraction assets) | 15 years | 6.67% | 13.33%
 
 ## Compare across industries
 
-Extraction assets: effective life by industry compares the 14 rows named ‘Extraction assets’, with the industry, effective life and rates of each.
+Extraction assets: effective life by industry compares the 14 rows named or headed ‘Extraction assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

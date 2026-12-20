@@ -102,7 +102,7 @@ fn dates(
 /// The section `llms.txt`: the 2 index pages, every group page and the data file.
 fn llms(site: &Site, records: &[Record]) -> String {
     let mut out = format!(
-        "# Effective lives of depreciating assets\n\n> One page for each of the {} effective lives in Schedule 2 of the {} ({}), grouped by Table A industry and Table B asset. This file lists the index and group pages, and the pages that compare one asset name across industries; each group page links its rows.\n\n## Data\n\n- [Effective life tables JSON]({ORIGIN}{BASE_URL}effective-life.json): every row of Schedule 2 in the instrument's order.\n- [Sitemap of these pages]({ORIGIN}/{SITEMAP_REL}): every page, with the date it last changed.\n\n## Pages\n\n",
+        "# Effective lives of depreciating assets\n\n> One page for each of the {} effective lives in Schedule 2 of the {} ({}), grouped by Table A industry and Table B asset. This file lists the index and group pages, and the pages that compare one asset name across industries and tables; each group page links its rows.\n\n## Data\n\n- [Effective life tables JSON]({ORIGIN}{BASE_URL}effective-life.json): every row of Schedule 2 in the instrument's order.\n- [Sitemap of these pages]({ORIGIN}/{SITEMAP_REL}): every page, with the date it last changed.\n\n## Pages\n\n",
         super::figures::count(
             site.plan
                 .pages
@@ -133,7 +133,7 @@ fn llms(site: &Site, records: &[Record]) -> String {
 /// The include that lists each table's index page and its group pages, as links.
 fn include(site: &Site) -> String {
     let mut out = format!(
-        "<section id=\"every-life\">\n<h2>A page for every life</h2>\n<p>Each of the {} effective lives has its own page, linked from its industry in Table A or its asset in Table B. For the {} asset names that several industries share, <a href=\"{}\">compare effective lives by asset name</a>.</p>\n",
+        "<section id=\"every-life\">\n<h2>A page for every life</h2>\n<p>Each of the {} effective lives has its own page, linked from its industry in Table A or its asset in Table B. For the {} asset names used in more than one industry or table, <a href=\"{}\">compare effective lives by asset name</a>.</p>\n",
         super::figures::count(
             site.plan
                 .pages

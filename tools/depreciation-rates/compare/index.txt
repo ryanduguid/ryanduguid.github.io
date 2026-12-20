@@ -2,11 +2,11 @@
 
 Source: https://duguid.com.au/tools/depreciation-rates/compare/
 
-> 430 assets that the 2025 effective life determination lists in more than one industry, each linking to a comparison of its rows, lives and depreciation rates.
+> 429 asset names that the 2025 effective life determination uses in more than one industry or table, each linking to a comparison of its rows, lives and rates.
 
 # Effective lives by asset name
 
-430 asset names that the Commissioner’s 2025 effective life determination uses in more than one industry or table. Choose a name to compare its rows.
+429 asset names that the Commissioner’s 2025 effective life determination uses in more than one industry or table. Choose a name to compare its rows.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -518,7 +518,6 @@ Trolleys | 16 | 5 to 15 years
 Tunnel pasteurisers | 3 | 10 years
 Turning machines | 3 | 8 to 20 years
 Tyre pressure gauges | 2 | 5 years
-Tyre spreaders | 2 | 8 years
 
 ## U
 
@@ -978,7 +977,6 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Tunnel pasteurisers: https://duguid.com.au/tools/depreciation-rates/compare/tunnel-pasteurisers/
 - Turning machines: https://duguid.com.au/tools/depreciation-rates/compare/turning-machines/
 - Tyre pressure gauges: https://duguid.com.au/tools/depreciation-rates/compare/tyre-pressure-gauges/
-- Tyre spreaders: https://duguid.com.au/tools/depreciation-rates/compare/tyre-spreaders/
 - Ultrasound systems: https://duguid.com.au/tools/depreciation-rates/compare/ultrasound-systems/
 - Uninterruptible power supply systems: https://duguid.com.au/tools/depreciation-rates/compare/uninterruptible-power-supply-systems/
 - Vacuum cleaners: https://duguid.com.au/tools/depreciation-rates/compare/vacuum-cleaners/

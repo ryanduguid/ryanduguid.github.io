@@ -50,7 +50,7 @@ Permanent types (Yards, races, leadup systems and loading ramps) | Sheep farming
 
 ## Compare across industries
 
-Cattle yards: effective life by industry compares the 4 rows named ‘Cattle yards’, with the industry, effective life and rates of each.
+Cattle yards: effective life by industry compares the 4 rows named or headed ‘Cattle yards’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

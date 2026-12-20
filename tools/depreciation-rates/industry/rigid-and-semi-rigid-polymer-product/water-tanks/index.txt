@@ -56,7 +56,7 @@ Water tanks (Primary metal product casting assets / Water treatment assets / Tan
 
 ## Compare across industries
 
-Water tanks: effective life by industry compares the 7 rows named ‘Water tanks’, with the industry, effective life and rates of each.
+Water tanks: effective life by industry compares the 7 rows named or headed ‘Water tanks’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

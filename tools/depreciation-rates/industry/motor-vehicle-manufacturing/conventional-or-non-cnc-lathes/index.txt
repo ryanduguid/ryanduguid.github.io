@@ -41,7 +41,7 @@ Conventional or non-CNC lathes (this page) | 15 years | 6.67% | 13.33%
 
 ## Compare across industries
 
-Lathes: effective life by industry compares the 9 rows named ‘Lathes’, with the industry, effective life and rates of each.
+Lathes: effective life by industry compares the 9 rows named or headed ‘Lathes’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

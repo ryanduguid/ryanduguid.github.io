@@ -6,21 +6,21 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/water-pumps/
 
 # Water pumps: effective life by industry
 
-Rows named ‘Water pumps’ have an effective life of 5 to 20 years in the Commissioner’s 2025 effective life determination, which lists 8 of them across 5 industries.
+Rows named or headed ‘Water pumps’ have an effective life of 5 to 20 years in the Commissioner’s 2025 effective life determination, which lists 8 of them across 5 industries.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
-Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset.
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Water pumps
+## Rows named or headed ‘Water pumps’
 
 The lives differ from row to row.
 
-Rows named Water pumps. Effective lives and rates from the source determination.
+Rows named or headed ‘Water pumps’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Water pumps (Dairy product manufacturing) | Dairy product manufacturing | 15 years | 6.67% | 13.33%

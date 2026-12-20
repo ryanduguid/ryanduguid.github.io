@@ -59,7 +59,7 @@ CCTV systems (Communication, computer and passenger assets) | Rail freight and p
 
 ## Compare across industries
 
-CCTV systems: effective life by industry compares the 14 rows named ‘CCTV systems’, with the industry, effective life and rates of each.
+CCTV systems: effective life by industry compares the 14 rows named or headed ‘CCTV systems’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

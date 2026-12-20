@@ -58,7 +58,7 @@ Harvesters (including cane, carrot, onion, potato and tomato) | Vegetable growin
 
 ## Compare across industries
 
-Harvesters: effective life by industry compares the 12 rows named ‘Harvesters’, with the industry, effective life and rates of each.
+Harvesters: effective life by industry compares the 12 rows named or headed ‘Harvesters’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

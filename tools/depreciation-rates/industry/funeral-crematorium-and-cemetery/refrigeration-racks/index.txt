@@ -31,7 +31,7 @@ This life was last determined on 1 July 2020. An earlier determination may apply
 
 ## Compare across industries
 
-Refrigeration assets: effective life by industry compares the 19 rows named ‘Refrigeration assets’, with the industry, effective life and rates of each.
+Refrigeration assets: effective life by industry compares the 19 rows named or headed ‘Refrigeration assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

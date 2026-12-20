@@ -12,15 +12,15 @@ Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 No
 
 ## Which row applies
 
-Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset. The related rows below include 2 from Table B.
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Elevators
+## Rows named ‘Elevators’
 
 The lives differ from row to row.
 
-Rows named Elevators. Effective lives and rates from the source determination.
+Rows named ‘Elevators’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Elevators (almonds) | Fruit and tree nut growing | 12 years | 8.33% | 16.67%
@@ -46,6 +46,7 @@ Bucket elevators (MINING) | MINING | 25 years | 4.00% | 8.00%
 Bucket elevators (Coal mining) | Coal mining | 25 years | 4.00% | 8.00%
 Materials handling assets (including bins, bucket and conveying elevators, conveyors, feeders, hoppers, loading systems, paddle mixers and tailings stackers) | Mineral sand mining | 30 years | 3.33% | 6.67%
 Screw and bucket elevators | Meat processing | 10 years | 10.00% | 20.00%
+Overhead bleed, dressing and trim conveyors ((incorporating housings, handles, chains and motors) including elevators and lowerators) | Meat processing | 20 years | 5.00% | 10.00%
 Conveyors (including belt loaders, bucket elevators, vibratory feeders etc) | Cured meat and smallgoods manufacturing | 10 years | 10.00% | 20.00%
 Conveyors and elevators (Product and raw material handling assets) | Fruit and vegetable processing | 15 years | 6.67% | 13.33%
 Conveyors (including augers, belt conveyors and bucket elevators) | Fruit and vegetable processing | 15 years | 6.67% | 13.33%
@@ -112,6 +113,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Bucket elevators (Coal mining): https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/bucket-elevators/
 - Materials handling assets (including bins, bucket and conveying elevators, conveyors, feeders, hoppers, loading systems, paddle mixers and tailings stackers): https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/materials-handling-assets/
 - Screw and bucket elevators: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/screw-and-bucket-elevators/
+- Overhead bleed, dressing and trim conveyors ((incorporating housings, handles, chains and motors) including elevators and lowerators): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/overhead-bleed-dressing-and-trim-conveyors/
 - Conveyors (including belt loaders, bucket elevators, vibratory feeders etc): https://duguid.com.au/tools/depreciation-rates/industry/cured-meat-and-smallgoods-manufacturing/conveyors/
 - Conveyors and elevators (Product and raw material handling assets): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/dried-fruit-manufacturing-assets-conveyors-and-elevators/
 - Conveyors (including augers, belt conveyors and bucket elevators): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/fruit-juice-and-fruit-juice-conveyors/

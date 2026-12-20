@@ -56,7 +56,7 @@ Drill rigs (Construction material mining) | Construction material mining | 8 yea
 
 ## Compare across industries
 
-Drill rigs: effective life by industry compares the 9 rows named ‘Drill rigs’, with the industry, effective life and rates of each.
+Drill rigs: effective life by industry compares the 9 rows named or headed ‘Drill rigs’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

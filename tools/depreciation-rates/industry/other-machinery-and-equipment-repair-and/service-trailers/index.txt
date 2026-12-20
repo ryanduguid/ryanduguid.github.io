@@ -33,7 +33,7 @@ This life was last determined on 1 July 2015. An earlier determination may apply
 
 ## Compare across industries
 
-Trailers: effective life by industry compares the 9 rows named ‘Trailers’, with the industry, effective life and rates of each.
+Trailers: effective life by industry compares the 9 rows named or headed ‘Trailers’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

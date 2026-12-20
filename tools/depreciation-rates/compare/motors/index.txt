@@ -12,15 +12,15 @@ Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 No
 
 ## Which row applies
 
-Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset. The related rows below include 1 from Table B.
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Motors
+## Rows named ‘Motors’
 
 The lives differ: 7 of the 11 rows have an effective life of 10 years.
 
-Rows named Motors. Effective lives and rates from the source determination.
+Rows named ‘Motors’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Motors (Piston ring manufacturing plant) | Other motor vehicle parts manufacturing | 20 years | 5.00% | 10.00%
@@ -55,7 +55,6 @@ Drive and return station assets (including braking systems, drive systems, gear 
 Damper motors (including variable air volume box controller) | Residential property operators | 10 years | 10.00% | 20.00%
 Oral surgical motors | Dental services | 5 years | 20.00% | 40.00%
 Lighting plant, electric motors, moving parts | Amusement parks and centres operation and amusement and other recreational activities n.e.c. | 20 years | 5.00% | 10.00%
-Effluent treatment systems incorporating motors, electronic circuitry, pumps, and separators | Automotive repair and maintenance | 8 years | 12.50% | 25.00%
 Damper motors (including variable air volume box controllers) | Table B, Air-conditioning assets (excluding pipes, duct work and vents) | 10 years | 10.00% | 20.00%
 
 ## Work out a deduction
@@ -99,7 +98,6 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Damper motors (including variable air volume box controller): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/damper-motors/
 - Oral surgical motors: https://duguid.com.au/tools/depreciation-rates/industry/dental-services/oral-surgical-motors/
 - Lighting plant, electric motors, moving parts: https://duguid.com.au/tools/depreciation-rates/industry/amusement-parks-and-centres-operation/lighting-plant-electric-motors-moving-parts/
-- Effluent treatment systems incorporating motors, electronic circuitry, pumps, and separators: https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/effluent-treatment-systems-incorporating-motors-electronic/
 - Damper motors (including variable air volume box controllers): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/damper-motors/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text

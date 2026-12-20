@@ -48,7 +48,7 @@ Fresh water (Irrigators (including centre pivot, lateral and travelling guns)) |
 
 ## Compare across industries
 
-Pumps: effective life by industry compares the 91 rows named ‘Pumps’, with the industry, effective life and rates of each.
+Pumps: effective life by industry compares the 91 rows named or headed ‘Pumps’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

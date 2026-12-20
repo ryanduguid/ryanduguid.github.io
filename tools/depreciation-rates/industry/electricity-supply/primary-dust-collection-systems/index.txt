@@ -52,7 +52,7 @@ Steam turbine generators (Thermal) | 30 years | 3.33% | 6.67%
 
 ## Compare across industries
 
-Power generators: effective life by industry compares the 73 rows named ‘Power generators’, with the industry, effective life and rates of each.
+Power generators: effective life by industry compares the 73 rows named or headed ‘Power generators’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

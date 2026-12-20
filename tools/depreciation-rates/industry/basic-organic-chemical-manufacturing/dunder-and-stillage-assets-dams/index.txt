@@ -52,7 +52,7 @@ Dams (earthworks only) | Sugar manufacturing | 40 years | 2.50% | 5.00%
 
 ## Compare across industries
 
-Dams: effective life by industry compares the 6 rows named ‘Dams’, with the industry, effective life and rates of each.
+Dams: effective life by industry compares the 6 rows named or headed ‘Dams’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

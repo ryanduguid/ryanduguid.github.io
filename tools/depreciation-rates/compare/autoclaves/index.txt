@@ -6,21 +6,21 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/autoclaves/
 
 # Autoclaves: effective life by industry
 
-Rows named ‘Autoclaves’ have an effective life of 5 to 30 years in the Commissioner’s 2025 effective life determination, which lists 4 of them across 3 industries.
+Rows named or headed ‘Autoclaves’ have an effective life of 5 to 30 years in the Commissioner’s 2025 effective life determination, which lists 4 of them across 3 industries.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
-Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset. The related rows below include 1 from Table B.
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Autoclaves
+## Rows named or headed ‘Autoclaves’
 
 The lives differ: 2 of the 4 rows have an effective life of 10 years.
 
-Rows named Autoclaves. Effective lives and rates from the source determination.
+Rows named or headed ‘Autoclaves’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Autoclaves (for terminal sterilisation) | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%

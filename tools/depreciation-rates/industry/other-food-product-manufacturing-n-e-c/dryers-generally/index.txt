@@ -69,7 +69,7 @@ Generally (including classifying, desliming, and hydrocyclones) | MINING | 15 ye
 
 ## Compare across industries
 
-Dryers: effective life by industry compares the 23 rows named ‘Dryers’, with the industry, effective life and rates of each.
+Dryers: effective life by industry compares the 23 rows named or headed ‘Dryers’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

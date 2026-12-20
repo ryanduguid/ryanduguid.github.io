@@ -75,7 +75,7 @@ Conveyors (including belt, drag and screw conveyors, bucket and rake elevators a
 
 ## Compare across industries
 
-Conveyors: effective life by industry compares the 53 rows named ‘Conveyors’, with the industry, effective life and rates of each.
+Conveyors: effective life by industry compares the 53 rows named or headed ‘Conveyors’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

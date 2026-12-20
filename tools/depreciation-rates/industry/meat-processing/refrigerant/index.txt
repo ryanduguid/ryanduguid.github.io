@@ -39,7 +39,7 @@ Refrigerant (this page) | 15 years | 6.67% | 13.33%
 
 ## Compare across industries
 
-Dehumidifiers: effective life by industry compares the 4 rows named ‘Dehumidifiers’, with the industry, effective life and rates of each.
+Dehumidifiers: effective life by industry compares the 4 rows named or headed ‘Dehumidifiers’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

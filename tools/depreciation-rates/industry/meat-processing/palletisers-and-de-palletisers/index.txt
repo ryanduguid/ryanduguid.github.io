@@ -59,7 +59,7 @@ Palletisers and de-palletisers (Sugar manufacturing) | Sugar manufacturing | 15 
 
 ## Compare across industries
 
-Packaging assets: effective life by industry compares the 200 rows named ‘Packaging assets’, with the industry, effective life and rates of each.
+Packaging assets: effective life by industry compares the 200 rows named or headed ‘Packaging assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

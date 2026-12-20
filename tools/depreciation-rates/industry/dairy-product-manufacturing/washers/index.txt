@@ -62,7 +62,7 @@ Washers (Table B) | Table B, Warehouse and distribution centre equipment and mac
 
 ## Compare across industries
 
-Washers: effective life by industry compares the 6 rows named ‘Washers’, with the industry, effective life and rates of each.
+Washers: effective life by industry compares the 6 rows named or headed ‘Washers’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

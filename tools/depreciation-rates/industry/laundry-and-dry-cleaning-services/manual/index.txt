@@ -60,7 +60,7 @@ Manual (Engravers) | Funeral, crematorium and cemetery services | 20 years | 5.0
 
 ## Compare across industries
 
-Presses: effective life by industry compares the 16 rows named ‘Presses’, with the industry, effective life and rates of each.
+Presses: effective life by industry compares the 16 rows named or headed ‘Presses’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

@@ -4,7 +4,8 @@
 //! `site-tools build_effective_life_pages`: write and check a page for every effective
 //! life in `tools/depreciation-rates/effective-life.json`, a page for each Table A
 //! sub-industry and each top-level Table B row with rows under it, an index page for each
-//! table, a page for each asset name that several industries share and an index of those,
+//! table, a page for each asset name used in more than one industry or table and an index
+//! of those,
 //! a text mirror of each page, the family's sitemap, its section `llms.txt` and the
 //! address map, under `tools/depreciation-rates/`. The pages are committed, because GitHub
 //! Pages builds this site from the branch with no step of its own; `--check` rebuilds them

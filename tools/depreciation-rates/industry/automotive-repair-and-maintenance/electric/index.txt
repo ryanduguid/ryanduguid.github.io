@@ -65,7 +65,7 @@ Electric (Welders / Table B) | Table B, Welders | 5 years | 20.00% | 40.00%
 
 ## Compare across industries
 
-Welders: effective life by industry compares the 16 rows named ‘Welders’, with the industry, effective life and rates of each.
+Welders: effective life by industry compares the 16 rows named or headed ‘Welders’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

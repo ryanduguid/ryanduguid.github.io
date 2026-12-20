@@ -40,7 +40,7 @@ Dehumidifiers (Ancillary and support assets) | Dairy product manufacturing | 15 
 
 ## Compare across industries
 
-Dehumidifiers: effective life by industry compares the 4 rows named ‘Dehumidifiers’, with the industry, effective life and rates of each.
+Dehumidifiers: effective life by industry compares the 4 rows named or headed ‘Dehumidifiers’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

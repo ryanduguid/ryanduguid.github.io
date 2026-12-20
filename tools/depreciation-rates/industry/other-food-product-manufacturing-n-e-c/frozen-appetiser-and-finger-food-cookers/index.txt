@@ -57,7 +57,7 @@ Cookers (Ready-to-eat cereal manufacturing assets (including extruded, co-extrud
 
 ## Compare across industries
 
-Cookers: effective life by industry compares the 12 rows named ‘Cookers’, with the industry, effective life and rates of each.
+Cookers: effective life by industry compares the 12 rows named or headed ‘Cookers’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

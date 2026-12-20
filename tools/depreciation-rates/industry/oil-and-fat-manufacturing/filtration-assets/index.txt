@@ -62,7 +62,7 @@ Filtration assets (including pumps) (Table B) | Table B, Swimming pool assets | 
 
 ## Compare across industries
 
-Filtration assets: effective life by industry compares the 11 rows named ‘Filtration assets’, with the industry, effective life and rates of each.
+Filtration assets: effective life by industry compares the 11 rows named or headed ‘Filtration assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

@@ -6,21 +6,21 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/extruders/
 
 # Extruders: effective life by industry
 
-Rows named ‘Extruders’ have an effective life of 10 to 20 years in the Commissioner’s 2025 effective life determination, which lists 11 of them across 7 industries.
+Rows named or headed ‘Extruders’ have an effective life of 10 to 20 years in the Commissioner’s 2025 effective life determination, which lists 11 of them across 7 industries.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
-Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so look for the closest description in Table B: effective lives by asset.
+Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). No Table B row has this name, so find the row that matches your asset in Table B: effective lives by asset.
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Extruders
+## Rows named or headed ‘Extruders’
 
 The lives differ: 7 of the 11 rows have an effective life of 15 years.
 
-Rows named Extruders. Effective lives and rates from the source determination.
+Rows named or headed ‘Extruders’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Extruders (Assets for cheese manufacturing) | Dairy product manufacturing | 15 years | 6.67% | 13.33%

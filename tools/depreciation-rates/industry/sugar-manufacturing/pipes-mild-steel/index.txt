@@ -49,7 +49,7 @@ Mild steel (Pipes and fittings) | Wine and other alcoholic beverage manufacturin
 
 ## Compare across industries
 
-Pipes: effective life by industry compares the 13 rows named ‘Pipes’, with the industry, effective life and rates of each.
+Pipes: effective life by industry compares the 13 rows named or headed ‘Pipes’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

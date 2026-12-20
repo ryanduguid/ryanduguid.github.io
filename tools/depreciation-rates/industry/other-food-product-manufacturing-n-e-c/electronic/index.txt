@@ -58,7 +58,7 @@ Electronic (Massage and treatments beds) | Hairdressing and beauty services | 7 
 
 ## Compare across industries
 
-Laboratory assets: effective life by industry compares the 35 rows named ‘Laboratory assets’, with the industry, effective life and rates of each.
+Laboratory assets: effective life by industry compares the 35 rows named or headed ‘Laboratory assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

@@ -329,8 +329,8 @@ determinations, rulings and law' names the current instrument):
 `effective-life.json` under `tools/depreciation-rates/industry/` and
 `tools/depreciation-rates/asset/`, a group page for each Table A sub-industry and
 each Table B asset with rows under it, the 2 index pages, a page under
-`tools/depreciation-rates/compare/` for each asset name that several industries
-share and an index of those pages, a text mirror of each page,
+`tools/depreciation-rates/compare/` for each asset name used in more than one
+industry or table and an index of those pages, a text mirror of each page,
 `tools/depreciation-rates/sitemap.xml`, `tools/depreciation-rates/llms.txt`
 and `_includes/effective-life-groups.html`, which the depreciation rates page
 includes to link every group page. A Table B asset with a life of its own has an
@@ -338,21 +338,23 @@ asset page; one that only points to another row has none. Never edit these files
 by hand. `--check` compares them with the data and writes
 nothing; `check_site` runs it before Jekyll.
 
-A name page compares one asset name across industries. A row's name is its
-wording without bracketed asides and with plurals folded, so 'Carpet' and
-'Carpets (excluding fixed carpet tiles)' are one name. A name gets a page when
-rows with a life carry it in 2 or more groups, it reads as an asset (its last
-word is plural, or it stands as a top-level row or heading somewhere) and the
-page would list 3 or more rows. The page lists the rows of that name, including
-rows under a heading of that name, then the related rows: those whose wording
-ends with the name, starts with it in the plural or lists it in an aside. Each
-row of that name links back to the page. `NOT_ASSETS` in
+A name page compares one asset name across industries and tables. A row's name
+is its wording without bracketed asides, without what follows its first colon
+and with plurals folded, so 'Carpet' and 'Carpets (excluding fixed carpet
+tiles)' are one name. A name gets a page when rows with a life carry it in 2 or
+more groups, it reads as an asset (its last word is plural, or it stands as a
+top-level row or heading somewhere) and the page would list 3 or more rows. The
+page lists the rows of that name, including rows under a heading of that name,
+then the related rows: those whose wording ends with the name, starts with it in
+the plural or lists it in an aside. What a row excludes or incorporates is not
+read. Each row of that name links back to the page. `NOT_ASSETS` in
 `scripts/src/effective_life_pages/name.rs` holds the plural names that mean
 nothing without their heading, such as 'Other assets'.
 
 `tools/depreciation-rates/effective-life-pages.json` is the address map: each
-page's key (its table, headings and wording, or `N` and a name's words), address, date published, date
-modified and content hash. It is the only source of addresses and dates. An
+page's key (its table, headings and wording, or `N` and a name's words),
+address, date published, date modified and content hash. It is the only source
+of addresses and dates. An
 address, once in the map, does not change; `published` never moves; `--write`
 moves `modified` to today only for a page whose content changed.
 

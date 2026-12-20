@@ -50,7 +50,7 @@ Pipes and fittings (LPG depot and terminal assets / LPG tank truck assets / Pump
 
 ## Compare across industries
 
-Pipes and fittings: effective life by industry compares the 7 rows named ‘Pipes and fittings’, with the industry, effective life and rates of each.
+Pipes and fittings: effective life by industry compares the 7 rows named or headed ‘Pipes and fittings’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

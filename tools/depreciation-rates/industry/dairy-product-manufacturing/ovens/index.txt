@@ -65,7 +65,7 @@ Ovens (Scientific, medical and pharmaceutical research assets) | Scientific rese
 
 ## Compare across industries
 
-Ovens: effective life by industry compares the 18 rows named ‘Ovens’, with the industry, effective life and rates of each.
+Ovens: effective life by industry compares the 18 rows named or headed ‘Ovens’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

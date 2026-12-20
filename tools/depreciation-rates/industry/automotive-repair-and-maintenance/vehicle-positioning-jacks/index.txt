@@ -31,7 +31,7 @@ This life was last determined on 1 July 2011. An earlier determination may apply
 
 ## Compare across industries
 
-Jacks: effective life by industry compares the 7 rows named ‘Jacks’, with the industry, effective life and rates of each.
+Jacks: effective life by industry compares the 7 rows named or headed ‘Jacks’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

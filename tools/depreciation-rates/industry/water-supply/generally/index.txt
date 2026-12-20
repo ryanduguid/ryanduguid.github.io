@@ -67,7 +67,7 @@ Generally (including classifying, desliming, and hydrocyclones) | MINING | 15 ye
 
 ## Compare across industries
 
-Valves: effective life by industry compares the 21 rows named ‘Valves’, with the industry, effective life and rates of each.
+Valves: effective life by industry compares the 21 rows named or headed ‘Valves’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

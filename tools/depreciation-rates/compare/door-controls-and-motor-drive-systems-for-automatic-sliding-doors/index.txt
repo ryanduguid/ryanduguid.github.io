@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Door controls and motor drive systems for automatic sliding doors
+## Rows named ‘Door controls and motor drive systems for automatic sliding doors’
 
 Every row of this name has an effective life of 15 years.
 
-Rows named Door controls and motor drive systems for automatic sliding doors. Effective lives and rates from the source determination.
+Rows named ‘Door controls and motor drive systems for automatic sliding doors’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Door controls and motor drive systems for automatic sliding doors (incorporating chains, controls, motors and sensors, but excluding doors) (RETAIL TRADE) | RETAIL TRADE | 15 years | 6.67% | 13.33%

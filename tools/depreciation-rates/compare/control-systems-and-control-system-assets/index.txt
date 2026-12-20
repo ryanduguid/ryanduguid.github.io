@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Control systems and control system assets
+## Rows named ‘Control systems and control system assets’
 
 Every row of this name has an effective life of 10 years.
 
-Rows named Control systems and control system assets. Effective lives and rates from the source determination.
+Rows named ‘Control systems and control system assets’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Control systems and control system assets (Postal delivery services) | Postal services | 10 years | 10.00% | 20.00%

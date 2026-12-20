@@ -52,7 +52,7 @@ Lighting (including dimmers, aisle and seat) | Motion picture exhibition | 10 ye
 
 ## Compare across industries
 
-Lighting: effective life by industry compares the 6 rows named ‘Lighting’, with the industry, effective life and rates of each.
+Lighting: effective life by industry compares the 6 rows named or headed ‘Lighting’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

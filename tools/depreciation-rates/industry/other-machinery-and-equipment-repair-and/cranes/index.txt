@@ -62,7 +62,7 @@ Cranes (gantry and overhead) (Table B) | Table B, Cranes (gantry and overhead) |
 
 ## Compare across industries
 
-Cranes: effective life by industry compares the 20 rows named ‘Cranes’, with the industry, effective life and rates of each.
+Cranes: effective life by industry compares the 20 rows named or headed ‘Cranes’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

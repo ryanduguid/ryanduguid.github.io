@@ -41,7 +41,7 @@ Vaults (demountable or portable) and demountable strongrooms (this page) | 100 y
 
 ## Compare across industries
 
-Safes: effective life by industry compares the 9 rows named ‘Safes’, with the industry, effective life and rates of each.
+Safes: effective life by industry compares the 9 rows named or headed ‘Safes’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

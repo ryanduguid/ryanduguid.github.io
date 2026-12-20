@@ -62,7 +62,7 @@ Centrifuges (Pathology assets) | Veterinary services | 5 years | 20.00% | 40.00%
 
 ## Compare across industries
 
-Centrifuges: effective life by industry compares the 11 rows named ‘Centrifuges’, with the industry, effective life and rates of each.
+Centrifuges: effective life by industry compares the 11 rows named or headed ‘Centrifuges’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

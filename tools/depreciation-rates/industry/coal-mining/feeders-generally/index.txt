@@ -69,7 +69,7 @@ Generally (including classifying, desliming, and hydrocyclones) | MINING | 15 ye
 
 ## Compare across industries
 
-Feeders: effective life by industry compares the 13 rows named ‘Feeders’, with the industry, effective life and rates of each.
+Feeders: effective life by industry compares the 13 rows named or headed ‘Feeders’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

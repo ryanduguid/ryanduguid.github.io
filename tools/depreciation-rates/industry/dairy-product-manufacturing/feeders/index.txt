@@ -60,7 +60,7 @@ Feeders (General) | Plaster product manufacturing | 15 years | 6.67% | 13.33%
 
 ## Compare across industries
 
-Feeders: effective life by industry compares the 13 rows named ‘Feeders’, with the industry, effective life and rates of each.
+Feeders: effective life by industry compares the 13 rows named or headed ‘Feeders’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

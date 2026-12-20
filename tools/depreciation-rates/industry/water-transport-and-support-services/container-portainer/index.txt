@@ -40,7 +40,7 @@ Mobile (over 15.24 tonnes lift) | 20 years | 5.00% | 10.00%
 
 ## Compare across industries
 
-Cranes: effective life by industry compares the 20 rows named ‘Cranes’, with the industry, effective life and rates of each.
+Cranes: effective life by industry compares the 20 rows named or headed ‘Cranes’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

@@ -40,7 +40,7 @@ Jaw crushers (Crushing assets) | 20 years | 5.00% | 10.00%
 
 ## Compare across industries
 
-Crushing assets: effective life by industry compares the 7 rows named ‘Crushing assets’, with the industry, effective life and rates of each.
+Crushing assets: effective life by industry compares the 7 rows named or headed ‘Crushing assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

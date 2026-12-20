@@ -39,7 +39,7 @@ General handling (this page) | 11 years | 9.09% | 18.18%
 
 ## Compare across industries
 
-Forklifts: effective life by industry compares the 10 rows named ‘Forklifts’, with the industry, effective life and rates of each.
+Forklifts: effective life by industry compares the 10 rows named or headed ‘Forklifts’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

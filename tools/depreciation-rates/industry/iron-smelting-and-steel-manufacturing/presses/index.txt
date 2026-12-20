@@ -65,7 +65,7 @@ Presses (including bearing mounting, bench, brake, hydraulic power and wheel pre
 
 ## Compare across industries
 
-Presses: effective life by industry compares the 16 rows named ‘Presses’, with the industry, effective life and rates of each.
+Presses: effective life by industry compares the 16 rows named or headed ‘Presses’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

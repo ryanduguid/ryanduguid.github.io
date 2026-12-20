@@ -40,7 +40,7 @@ X-ray units (this page) | 5 years | 20.00% | 40.00%
 
 ## Compare across industries
 
-Quality control assets: effective life by industry compares the 18 rows named ‘Quality control assets’, with the industry, effective life and rates of each.
+Quality control assets: effective life by industry compares the 18 rows named or headed ‘Quality control assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

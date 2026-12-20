@@ -39,7 +39,7 @@ Generally (including classifying, desliming, and hydrocyclones) | 15 years | 6.6
 
 ## Compare across industries
 
-Cyclones: effective life by industry compares the 9 rows named ‘Cyclones’, with the industry, effective life and rates of each.
+Cyclones: effective life by industry compares the 9 rows named or headed ‘Cyclones’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

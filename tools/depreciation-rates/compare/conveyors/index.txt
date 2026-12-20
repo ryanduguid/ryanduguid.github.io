@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/conveyors/
 
 # Conveyors: effective life by industry
 
-Rows named ‘Conveyors’ have an effective life of 1 to 30 years in the Commissioner’s 2025 effective life determination, which lists 53 of them across 34 industries and Table B.
+Rows named or headed ‘Conveyors’ have an effective life of 1 to 30 years in the Commissioner’s 2025 effective life determination, which lists 53 of them across 34 industries and Table B.
 
 Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
 
@@ -16,11 +16,11 @@ Use the Table A row for your industry if the asset matches it exactly or is of a
 
 Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See which determination applies to your asset.
 
-## Rows named Conveyors
+## Rows named or headed ‘Conveyors’
 
 The lives differ: 30 of the 53 rows have an effective life of 15 years.
 
-Rows named Conveyors. Effective lives and rates from the source determination.
+Rows named or headed ‘Conveyors’. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Conveyors (including elevators) (AGRICULTURE, FORESTRY AND FISHING) | AGRICULTURE, FORESTRY AND FISHING | 10 years | 10.00% | 20.00%

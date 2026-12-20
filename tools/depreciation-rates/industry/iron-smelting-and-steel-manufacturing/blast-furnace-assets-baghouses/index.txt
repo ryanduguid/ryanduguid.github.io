@@ -46,7 +46,7 @@ Scrubbers (incorporating support structure and spray systems) | 15 years | 6.67%
 
 ## Compare across industries
 
-Emissions control assets: effective life by industry compares the 45 rows named ‘Emissions control assets’, with the industry, effective life and rates of each.
+Emissions control assets: effective life by industry compares the 45 rows named or headed ‘Emissions control assets’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

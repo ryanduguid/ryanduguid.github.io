@@ -48,7 +48,7 @@ Mild steel (Pipes and fittings) | Wine and other alcoholic beverage manufacturin
 
 ## Compare across industries
 
-Vapour condensers: effective life by industry compares the 6 rows named ‘Vapour condensers’, with the industry, effective life and rates of each.
+Vapour condensers: effective life by industry compares the 6 rows named or headed ‘Vapour condensers’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

@@ -50,7 +50,7 @@ Air-cooled (Table B) | Table B, Air-conditioning assets (excluding pipes, duct w
 
 ## Compare across industries
 
-Chillers: effective life by industry compares the 17 rows named ‘Chillers’, with the industry, effective life and rates of each.
+Chillers: effective life by industry compares the 17 rows named or headed ‘Chillers’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

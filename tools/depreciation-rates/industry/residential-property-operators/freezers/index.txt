@@ -66,7 +66,7 @@ Freezers (Scientific, medical and pharmaceutical research assets) | Scientific r
 
 ## Compare across industries
 
-Freezers: effective life by industry compares the 11 rows named ‘Freezers’, with the industry, effective life and rates of each.
+Freezers: effective life by industry compares the 11 rows named or headed ‘Freezers’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 

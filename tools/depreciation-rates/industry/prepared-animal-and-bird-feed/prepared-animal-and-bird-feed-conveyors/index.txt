@@ -79,7 +79,7 @@ Conveyors (Distillers grain assets) | Basic organic chemical manufacturing | 15 
 
 ## Compare across industries
 
-Conveyors: effective life by industry compares the 53 rows named ‘Conveyors’, with the industry, effective life and rates of each.
+Conveyors: effective life by industry compares the 53 rows named or headed ‘Conveyors’, with the industry, effective life and rates of each.
 
 ## Work out a deduction
 
