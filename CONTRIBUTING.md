@@ -230,13 +230,14 @@ Last reviewed is this page's editorial check. `date_modified` is the day the
 content last changed; it sets `dateModified`, and the sitemap date matches it.
 
 A rate row may also quote its source. `source_quote` holds the words of the
-`source_url` page that state the figure, one sentence or table cell copied from
-the page as read, with each run of whitespace written as one space;
+`source_url` page that state the figure, one sentence, list item or run of table
+cells copied from the page as read, with each run of whitespace written as one space;
 `source_quote_sha256` holds the SHA-256 of the quote's UTF-8 bytes and
 `source_quote_read_at` the date it was copied. `check_rates_register` fails a
 quote whose digest differs, or which does not state the figure in the column
-that `QUOTED_FIGURES` in `scripts/src/rates_register.rs` names for its table; a
-quote in a table not listed there fails too. `check_ato_sources` lists for
+that `QUOTED_FIGURES` in `scripts/src/rates_register.rs` names for its table, with
+`%` after it where that entry says the source writes one; a quote in a table not
+listed there fails too. `check_ato_sources` lists for
 recheck each row whose read page no longer holds its quote, whitespace aside.
 After rechecking the figure, copy the new words, digest and date.
 

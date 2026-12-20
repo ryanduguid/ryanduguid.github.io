@@ -1,112 +1,112 @@
-quarter_start,quarter_end,annual_rate_percent,daily_rate_percent,source_url,checked_at
-2027-01-01,2027-03-31,11.93,0.03268493,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2026-10-01,2026-12-31,11.51,0.03153425,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2026-07-01,2026-09-30,11.43,0.03131507,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2026-04-01,2026-06-30,10.96,0.03002740,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2026-01-01,2026-03-31,10.65,0.02917808,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2025-10-01,2025-12-31,10.61,0.02906849,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2025-07-01,2025-09-30,10.78,0.02953425,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2025-04-01,2025-06-30,11.17,0.03060274,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2025-01-01,2025-03-31,11.42,0.03128767,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2024-10-01,2024-12-31,11.38,0.03109290,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2024-07-01,2024-09-30,11.36,0.03103825,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2024-04-01,2024-06-30,11.34,0.03098361,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2024-01-01,2024-03-31,11.38,0.03109290,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2023-10-01,2023-12-31,11.15,0.03054794,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2023-07-01,2023-09-30,10.90,0.02986301,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2023-04-01,2023-06-30,10.46,0.02865753,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2023-01-01,2023-03-31,10.06,0.02756164,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2022-10-01,2022-12-31,9.31,0.02550685,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2022-07-01,2022-09-30,8.00,0.02191781,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2022-04-01,2022-06-30,7.07,0.01936986,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2022-01-01,2022-03-31,7.04,0.01928767,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2021-10-01,2021-12-31,7.01,0.01920548,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2021-07-01,2021-09-30,7.04,0.01928767,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2021-04-01,2021-06-30,7.01,0.01920548,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2021-01-01,2021-03-31,7.02,0.01923288,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2020-10-01,2020-12-31,7.10,0.01939891,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2020-07-01,2020-09-30,7.10,0.01939891,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2020-04-01,2020-06-30,7.89,0.02155738,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2020-01-01,2020-03-31,7.91,0.02161202,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2019-10-01,2019-12-31,7.98,0.02186301,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2019-07-01,2019-09-30,8.54,0.02339726,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2019-04-01,2019-06-30,8.96,0.02454794,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2019-01-01,2019-03-31,8.94,0.02449315,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2018-10-01,2018-12-31,8.96,0.02454794,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2018-07-01,2018-09-30,8.96,0.02454794,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2018-04-01,2018-06-30,8.77,0.02402740,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2018-01-01,2018-03-31,8.72,0.02389041,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2017-10-01,2017-12-31,8.70,0.02383562,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2017-07-01,2017-09-30,8.73,0.02391781,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2017-04-01,2017-06-30,8.78,0.02405479,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2017-01-01,2017-03-31,8.76,0.02400000,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2016-10-01,2016-12-31,8.76,0.02393443,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2016-07-01,2016-09-30,9.01,0.02461749,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2016-04-01,2016-06-30,9.28,0.02535519,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2016-01-01,2016-03-31,9.22,0.02519126,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2015-10-01,2015-12-31,9.14,0.02504109,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2015-07-01,2015-09-30,9.15,0.02506849,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2015-04-01,2015-06-30,9.36,0.02564383,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2015-01-01,2015-03-31,9.75,0.02671233,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2014-10-01,2014-12-31,9.63,0.02638356,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2014-07-01,2014-09-30,9.69,0.02654794,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2014-04-01,2014-06-30,9.63,0.02638356,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2014-01-01,2014-03-31,9.59,0.02627397,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2013-10-01,2013-12-31,9.60,0.02630137,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2013-07-01,2013-09-30,9.82,0.02690411,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2013-04-01,2013-06-30,9.95,0.02726027,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2013-01-01,2013-03-31,10.24,0.02805479,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2012-10-01,2012-12-31,10.62,0.02901639,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2012-07-01,2012-09-30,10.66,0.02912568,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2012-04-01,2012-06-30,11.37,0.03106557,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2012-01-01,2012-03-31,11.62,0.03174863,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2011-10-01,2011-12-31,11.86,0.03249315,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2011-07-01,2011-09-30,12.00,0.03287671,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2011-04-01,2011-06-30,11.92,0.03265753,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2011-01-01,2011-03-31,12.02,0.03293151,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2010-10-01,2010-12-31,11.74,0.03216438,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2010-07-01,2010-09-30,11.80,0.03232877,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2010-04-01,2010-06-30,11.16,0.03057534,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2010-01-01,2010-03-31,10.95,0.03000000,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2009-10-01,2009-12-31,10.30,0.02821918,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2009-07-01,2009-09-30,10.13,0.02775342,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2009-04-01,2009-06-30,10.16,0.02783562,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2009-01-01,2009-03-31,11.76,0.03221918,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2008-10-01,2008-12-31,14.31,0.03909836,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2008-07-01,2008-09-30,14.75,0.04030054,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2008-04-01,2008-06-30,14.69,0.04013661,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2008-01-01,2008-03-31,14.15,0.03866120,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2007-10-01,2007-12-31,13.75,0.03767123,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2007-07-01,2007-09-30,13.37,0.03663014,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2007-04-01,2007-06-30,13.37,0.03663014,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2007-01-01,2007-03-31,13.37,0.03663014,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2006-10-01,2006-12-31,13.19,0.03613699,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2006-07-01,2006-09-30,12.87,0.03526027,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2006-04-01,2006-06-30,12.61,0.03454794,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2006-01-01,2006-03-31,12.63,0.03460274,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2005-10-01,2005-12-31,12.62,0.03457534,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2005-07-01,2005-09-30,12.68,0.03473973,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2005-04-01,2005-06-30,12.63,0.03460274,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2005-01-01,2005-03-31,12.43,0.03405479,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2004-10-01,2004-12-31,12.44,0.03398907,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2004-07-01,2004-09-30,12.51,0.03418033,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2004-04-01,2004-06-30,12.57,0.03434426,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2004-01-01,2004-03-31,12.31,0.03363388,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2003-10-01,2003-12-31,11.82,0.03238357,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2003-07-01,2003-09-30,11.78,0.03227397,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2003-04-01,2003-06-30,11.75,0.03219178,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2003-01-01,2003-03-31,11.84,0.03243835,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2002-10-01,2002-12-31,11.96,0.03276712,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2002-07-01,2002-09-30,11.84,0.03243835,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2002-04-01,2002-06-30,11.31,0.03098630,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2002-01-01,2002-03-31,11.28,0.03090411,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2001-10-01,2001-12-31,11.95,0.03273973,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2001-07-01,2001-09-30,11.89,0.03257534,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2001-04-01,2001-06-30,13.86,0.03797260,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2001-01-01,2001-03-31,13.86,0.03797260,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2000-10-01,2000-12-31,13.86,0.03786885,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2000-07-01,2000-09-30,14.00,0.03825137,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2000-04-01,2000-06-30,13.65,0.03729508,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-2000-01-01,2000-03-31,13.08,0.03573770,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-1999-10-01,1999-12-31,12.73,0.03487671,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
-1999-07-01,1999-09-30,12.72,0.03484931,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12
+quarter_start,quarter_end,annual_rate_percent,daily_rate_percent,source_url,checked_at,source_quote,source_quote_sha256,source_quote_read_at
+2027-01-01,2027-03-31,11.93,0.03268493,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2027 11.93% 0.03268493%,eb8d86f272f7df0eee2c406ca5884dbc70c63c076f371d68d5274ef372359c6a,2026-12-20
+2026-10-01,2026-12-31,11.51,0.03153425,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2026 11.51% 0.03153425%,c9ddad45b31b97f2543b10d6cb56c45b87f8671398f382d7e9b4757bd30d4a27,2026-12-20
+2026-07-01,2026-09-30,11.43,0.03131507,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2026 11.43% 0.03131507%,83d74c19da6de3edb05283385242ca245373a2450a5111f6719f44e0ebe0896f,2026-12-20
+2026-04-01,2026-06-30,10.96,0.03002740,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2026 10.96% 0.03002740%,9e4eeea79027fe3d90e694ef76147a1ca838779e48fe1310213638ca14b55df7,2026-12-20
+2026-01-01,2026-03-31,10.65,0.02917808,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2026 10.65% 0.02917808%,4abd5fa1354190eeb8f8328929b338edd4d4b0a30b52d145002d4c4277c920dd,2026-12-20
+2025-10-01,2025-12-31,10.61,0.02906849,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2025 10.61% 0.02906849%,9a920c953bb8e3e8474eb4aefb9d57825ca34c1522a3e5c6fc22dd8f8b8351e2,2026-12-20
+2025-07-01,2025-09-30,10.78,0.02953425,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2025 10.78% 0.02953425%,ff074cadf5a11389e19fab1f30f14aa9bc5333fb4d2c625311fa9bcce5158b9d,2026-12-20
+2025-04-01,2025-06-30,11.17,0.03060274,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2025 11.17% 0.03060274%,3902cdd817a20f1cf0d0405d1020f6ba95a34c0db5dccb4ac9366da5c142aa7c,2026-12-20
+2025-01-01,2025-03-31,11.42,0.03128767,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2025 11.42% 0.03128767%,e1fc0290104c2f50574a17018a8b68a1f6ed92360f60c16dc827b5c27010c83c,2026-12-20
+2024-10-01,2024-12-31,11.38,0.03109290,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2024 11.38% 0.03109290%,f8462355b793ab693c23c983c6e6445caca627b02e1867ceec6b6aafd7cfa5b7,2026-12-20
+2024-07-01,2024-09-30,11.36,0.03103825,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2024 11.36% 0.03103825%,774c82e90423c31d53b2e5a92e2981e2062d88901718845f58332bbf41eccb6c,2026-12-20
+2024-04-01,2024-06-30,11.34,0.03098361,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2024 11.34% 0.03098361%,4c9a71de0380f8142c2c027ec3066130b1a8532312791c5638185f7ab71b85d2,2026-12-20
+2024-01-01,2024-03-31,11.38,0.03109290,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2024 11.38% 0.03109290%,6c1e6f4b37b822f6ce1a01bdd0cd9385860b57bf568f2e35a324ed89ff934abc,2026-12-20
+2023-10-01,2023-12-31,11.15,0.03054794,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2023 11.15% 0.03054794%,ec7c7a47eb6c2d588e82ff714504fea312e43a28d3d6044b0e3e18ca35ed75d1,2026-12-20
+2023-07-01,2023-09-30,10.90,0.02986301,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2023 10.90% 0.02986301%,a4e48b3c80a5ff965421a29b41121126af29d661e58de9f179e6037285dc910b,2026-12-20
+2023-04-01,2023-06-30,10.46,0.02865753,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2023 10.46% 0.02865753%,d3ad3e1077da9b6b84f5d186895978af1bf1ec7817b7f1bffed6ab0693e3c33b,2026-12-20
+2023-01-01,2023-03-31,10.06,0.02756164,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2023 10.06% 0.02756164%,d41b74fa989421b369fde5a3cc0181d28fc9ca4a92ed37f3c231113afdb34830,2026-12-20
+2022-10-01,2022-12-31,9.31,0.02550685,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2022 9.31% 0.02550685%,251ef78785afc21e6c219f203115beb89265229ab4cb4954e85934eca59017aa,2026-12-20
+2022-07-01,2022-09-30,8.00,0.02191781,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2022 8.00% 0.02191781%,d7ea9c7a16d746bf4a9cc1c7ee250828e55b342cef6230e5e337df94222b898e,2026-12-20
+2022-04-01,2022-06-30,7.07,0.01936986,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2022 7.07% 0.01936986%,13e1f22767a6df5cc2e5584760c87845c591e5e7a00ebdd0c676ab6ccfea571e,2026-12-20
+2022-01-01,2022-03-31,7.04,0.01928767,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2022 7.04% 0.01928767%,a3826356cd91bc7f50614374fc72c131ec36f5f38121fb04ab40c26fad730c98,2026-12-20
+2021-10-01,2021-12-31,7.01,0.01920548,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2021 7.01% 0.01920548%,89d489e023dcfb52347c44eaad4df54502bedb996df37949554a3db95477facf,2026-12-20
+2021-07-01,2021-09-30,7.04,0.01928767,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2021 7.04% 0.01928767%,0cb7199203c5379a7d786958698a2c0bff633c29e4fe23dab9356adeed3c7458,2026-12-20
+2021-04-01,2021-06-30,7.01,0.01920548,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2021 7.01% 0.01920548%,b74fe74193c552089730830288f8ba5e57085d2a2db1bbec7cdeb042260ce409,2026-12-20
+2021-01-01,2021-03-31,7.02,0.01923288,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2021 7.02% 0.01923288%,cdf12dec7bc0d8d506059f0edf5472a7c4cb17f440fe5b33430ac70649a10fe1,2026-12-20
+2020-10-01,2020-12-31,7.10,0.01939891,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2020 7.10% 0.01939891%,2a5183c70e1c2137b0f4999b8e35ef2f556ac0c4cb24e5b6ba13d22f21df7062,2026-12-20
+2020-07-01,2020-09-30,7.10,0.01939891,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2020 7.10% 0.01939891%,d5a7221b86f692fb81edd403a5970832a7dce8cf0462fba36f27580dcd42fe54,2026-12-20
+2020-04-01,2020-06-30,7.89,0.02155738,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2020 7.89% 0.02155738%,d6fcd6f4bdb906b49a81391c84672db85ddf1aa374564851e3b7ee7348843414,2026-12-20
+2020-01-01,2020-03-31,7.91,0.02161202,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2020 7.91% 0.02161202%,3470952e7a0047172f9974559c3c2f9097615d3f1d83127d75313f1f5e39c91b,2026-12-20
+2019-10-01,2019-12-31,7.98,0.02186301,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2019 7.98% 0.02186301%,0f4ccf7c960ceea7d72f936607635f77847ac25d888fb113a3b02969c4f5910f,2026-12-20
+2019-07-01,2019-09-30,8.54,0.02339726,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2019 8.54% 0.02339726%,088558062d6c5f842938258b7ee09081c7feeca44bee19d33810ecddea547789,2026-12-20
+2019-04-01,2019-06-30,8.96,0.02454794,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2019 8.96% 0.02454794%,c6877f0008d337a3fb6010a0ca371c4c755f24874fa6e27279f99c43aa4bb57f,2026-12-20
+2019-01-01,2019-03-31,8.94,0.02449315,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2019 8.94% 0.02449315%,da306e7f7a5e6f80d7cb42883423d302c4eb6fbda26f148a6ee00c9fb0b304be,2026-12-20
+2018-10-01,2018-12-31,8.96,0.02454794,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2018 8.96% 0.02454794%,a45db4127f70410a0a2fd2dc2bb756f0660c6b290dcb019991ad2a16078aa231,2026-12-20
+2018-07-01,2018-09-30,8.96,0.02454794,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2018 8.96% 0.02454794%,3565e71882a64b0332e14fc04059843ea54fac1a88ac1f1cdc0f817427da08f8,2026-12-20
+2018-04-01,2018-06-30,8.77,0.02402740,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2018 8.77% 0.02402740%,840bb819e0a769ae5599d5728465bde212154a3f729e23d5474e44b6fdf2edfe,2026-12-20
+2018-01-01,2018-03-31,8.72,0.02389041,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2018 8.72% 0.02389041%,ae6f1e8daf24d7935d76000814af4e513fa19f28fb4d7c5ff7a1dcf57aff0239,2026-12-20
+2017-10-01,2017-12-31,8.70,0.02383562,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2017 8.70% 0.02383562%,a39f689e82162e4df9747612a6d62df8801fc1bcae8c82e3db6f3f2261744463,2026-12-20
+2017-07-01,2017-09-30,8.73,0.02391781,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2017 8.73% 0.02391781%,8a3f2d4081ab738cc4e4b921e1b391671f34804e9e88d907dbf66b62b6ed37b6,2026-12-20
+2017-04-01,2017-06-30,8.78,0.02405479,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2017 8.78% 0.02405479%,e7cc2507e9e1b4d1a2c5d2db63bedc54d91c868d4a74452973d7cef5e48ab8df,2026-12-20
+2017-01-01,2017-03-31,8.76,0.02400000,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2017 8.76% 0.024%,1a0d3b1403d28fe057cc8130aa2ef0042e0b508ef9648cdcbb9aa71036cfc61d,2026-12-20
+2016-10-01,2016-12-31,8.76,0.02393443,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2016 8.76% 0.02393443%,ef2a337ed89abf257dcd15d258bb61643bb1e997da7d7b62313e61b81ce5b621,2026-12-20
+2016-07-01,2016-09-30,9.01,0.02461749,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2016 9.01% 0.02461749%,8faf998788cfc53baf0b0bbe2ab6b73a07aeff638bd2714b949706fe84104e95,2026-12-20
+2016-04-01,2016-06-30,9.28,0.02535519,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2016 9.28% 0.02535519%,8720297e4f11fa07117f935cbccb31c01b7fb616ab85f4e00722847c87ea868a,2026-12-20
+2016-01-01,2016-03-31,9.22,0.02519126,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2016 9.22% 0.02519126%,dd51ecad8073a0dbcd23e6a2ddae5afa4de3b759a226ae648c1d3281a3fba49f,2026-12-20
+2015-10-01,2015-12-31,9.14,0.02504109,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2015 9.14% 0.02504109%,a2d5956b837edece01720da7b9d25952572abda861303296aa1d60492f6f305f,2026-12-20
+2015-07-01,2015-09-30,9.15,0.02506849,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2015 9.15% 0.02506849%,6d790730bce12e0de9d7006413bb37ed2b90d2f86c47e1339d686c6580735c8c,2026-12-20
+2015-04-01,2015-06-30,9.36,0.02564383,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2015 9.36% 0.02564383%,a25df73d735b012dd1d16bb348a09ca203e4916ce98c68b4d100174c33326e1f,2026-12-20
+2015-01-01,2015-03-31,9.75,0.02671233,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2015 9.75% 0.02671233%,d03707742f4c0d46dee13d8aa65da173e74357f7927cde047db9cbbe2a3aa7b9,2026-12-20
+2014-10-01,2014-12-31,9.63,0.02638356,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2014 9.63% 0.02638356%,120850310dc7f7373b96215aa110a13a6d26e345bea1086016d5eefd83623629,2026-12-20
+2014-07-01,2014-09-30,9.69,0.02654794,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2014 9.69% 0.02654794%,322a7b7a6831bd3f95bc5360ef220d4f74d66f8eac96e3c7d4490461a7dd8347,2026-12-20
+2014-04-01,2014-06-30,9.63,0.02638356,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2014 9.63% 0.02638356%,827461640a2f4967d35bdf16407d74db659dafd12d9cae5fbde58b2623d52f26,2026-12-20
+2014-01-01,2014-03-31,9.59,0.02627397,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2014 9.59% 0.02627397%,f2045df2467a60c4d9c79868a227b0a0de53071f26a0a3ede2f25f2729adf939,2026-12-20
+2013-10-01,2013-12-31,9.60,0.02630137,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,,,
+2013-07-01,2013-09-30,9.82,0.02690411,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2013 9.82% 0.02690411%,5abd57eb85dee79f8e73a7cb947a37f4cdeff01038f5403c77ab11259ac6c4ef,2026-12-20
+2013-04-01,2013-06-30,9.95,0.02726027,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2013 9.95% 0.02726027%,f4e7ddc7fa4fccbd28d7f21d63b140f044dae5ba769d4837955de2afffea8163,2026-12-20
+2013-01-01,2013-03-31,10.24,0.02805479,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2013 10.24% 0.02805479%,4259b12009aa11ef745c3aa32ec8919c28bd90656656b1fa4d3639a07a4d5c04,2026-12-20
+2012-10-01,2012-12-31,10.62,0.02901639,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,,,
+2012-07-01,2012-09-30,10.66,0.02912568,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,,,
+2012-04-01,2012-06-30,11.37,0.03106557,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2012 11.37% 0.03106557%,ef119984af42525d784593de39a6a497c3a5baa8dbd41f1ce3bd05834517d66e,2026-12-20
+2012-01-01,2012-03-31,11.62,0.03174863,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2012 11.62% 0.03174863%,8cf3b625e99bf8c6639abd514d1929a8842dcd48fa8b49b9cd87caf7305a620e,2026-12-20
+2011-10-01,2011-12-31,11.86,0.03249315,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2011 11.86% 0.03249315%,cc532b8e6f21d7a2715bcd3935a232a61f82aaab6902fcf5727a86acd18d6349,2026-12-20
+2011-07-01,2011-09-30,12.00,0.03287671,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2011 12.00% 0.03287671%,4c68a4b1efb04a7c70adc654e0b21ed8144bbb107355d505dec77010c1013a18,2026-12-20
+2011-04-01,2011-06-30,11.92,0.03265753,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2011 11.92% 0.03265753%,c3fdc149a0fd6c51e185ef7ca8495f841791cb8d33570eeffa49089e81f9042e,2026-12-20
+2011-01-01,2011-03-31,12.02,0.03293151,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2011 12.02% 0.03293151%,178cff297992da637682983684bf8442d41b933183b1345d831832d08bcea72f,2026-12-20
+2010-10-01,2010-12-31,11.74,0.03216438,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2010 11.74% 0.03216438%,6146347d96486f9b3f5c5e82eb133802418299ecea6d58ac2d963ce44643c55e,2026-12-20
+2010-07-01,2010-09-30,11.80,0.03232877,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2010 11.80% 0.03232877%,532415db0f3c719be19d9e0f153b92c8383e434003b3486cba06164815f41b61,2026-12-20
+2010-04-01,2010-06-30,11.16,0.03057534,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2010 11.16% 0.03057534%,6f309305e4213e7092bccace53d188065bd159d239ac1c768446eff2eedaaf98,2026-12-20
+2010-01-01,2010-03-31,10.95,0.03000000,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2010 10.95% 0.03%,212cb1299904c548516d2d6528af5e19d0e346070f1d69f8d9aab2ba04373ce1,2026-12-20
+2009-10-01,2009-12-31,10.30,0.02821918,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2009 10.30% 0.02821918%,e611343ef1b92066ddc6a7d4cecfe5ff1cdb497ed06dacdd5f0995876728836d,2026-12-20
+2009-07-01,2009-09-30,10.13,0.02775342,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2009 10.13% 0.02775342%,283b32685fed760f2a9c4b14b08e0a46fadc060864e283f8ac8202b24a2cfe20,2026-12-20
+2009-04-01,2009-06-30,10.16,0.02783562,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2009 10.16% 0.02783562%,4c7c3f116fcead246599f6ceaee66f5844e6c5d334d36f6801ca6240e6d804e6,2026-12-20
+2009-01-01,2009-03-31,11.76,0.03221918,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2009 11.76% 0.03221918%,a8e2d7cfc1aef3e32b1148c15b339cd87e9749409ebf380955269da8220f4044,2026-12-20
+2008-10-01,2008-12-31,14.31,0.03909836,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2008 14.31% 0.03909836%,2c449819df9111e52b4ca475b1061181a201b8ab829a2099ddd3aadb263a23ee,2026-12-20
+2008-07-01,2008-09-30,14.75,0.04030054,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2008 14.75% 0.04030054%,f6be17b4e85a559680cd642bef78415210d62242708acad869edbcbc56df3eba,2026-12-20
+2008-04-01,2008-06-30,14.69,0.04013661,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2008 14.69% 0.04013661%,8fad087f9211059f556ceab1b136840374316c082d5b9cb6737905fa2c717df3,2026-12-20
+2008-01-01,2008-03-31,14.15,0.03866120,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2008 14.15% 0.03866120%,f85d662c7fb136edf278a94ee61bbd046edfb095f896cca62501a47897b1c75f,2026-12-20
+2007-10-01,2007-12-31,13.75,0.03767123,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2007 13.75% 0.03767123%,4c6660678dfb59297fac09cb4ba0f1bc5e007191f24ccb2a73a6a451e316c89b,2026-12-20
+2007-07-01,2007-09-30,13.37,0.03663014,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2007 13.37% 0.03663014%,0b18672690c91cb6bd0648a8f95fb8b338cdfbfa6ed753f20b7430cf555887a9,2026-12-20
+2007-04-01,2007-06-30,13.37,0.03663014,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2007 13.37% 0.03663014%,9c89a4aae77ee47443a70c8495849d1c82aa8e6558e891523cd28ff20471875e,2026-12-20
+2007-01-01,2007-03-31,13.37,0.03663014,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2007 13.37% 0.03663014%,4e5e33a268060796e56f0d46e63e9b496ec674938835a21dc136bce73f744346,2026-12-20
+2006-10-01,2006-12-31,13.19,0.03613699,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2006 13.19% 0.03613699%,52eeab0757b4fab30caf112b572bd17a549ac25c91e9ad350c9f225f269d496c,2026-12-20
+2006-07-01,2006-09-30,12.87,0.03526027,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2006 12.87% 0.03526027%,09709a59b719925934655ecfc683b5705cc9445802dc2c1e70b9df5e2a172d75,2026-12-20
+2006-04-01,2006-06-30,12.61,0.03454794,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2006 12.61% 0.03454794%,6350297b35987d8b447a63521f33762fb6bcf63f09cc28606bad5b579be17e1a,2026-12-20
+2006-01-01,2006-03-31,12.63,0.03460274,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2006 12.63% 0.03460274%,4c7ce174cdf39a8a29162cef587ff9d62dadd11f3fefabb46376161b7e4a54b4,2026-12-20
+2005-10-01,2005-12-31,12.62,0.03457534,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2005 12.62% 0.03457534%,4ee73c0b652573b1e54f36e7b086a72ea652abf3bcd8ed5b1b5f94f09bb93fb0,2026-12-20
+2005-07-01,2005-09-30,12.68,0.03473973,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2005 12.68% 0.03473973%,2d648d860599453ca52bbc2dc808cac0c2c060122d03fd990d8b3ba9c542524a,2026-12-20
+2005-04-01,2005-06-30,12.63,0.03460274,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2005 12.63% 0.03460274%,a22de87b9702886765680f88edced45bf20d979bbf564312dc8679cb50943e6e,2026-12-20
+2005-01-01,2005-03-31,12.43,0.03405479,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2005 12.43% 0.03405479%,57c7d0111a4c6e1c051b1149bc5799d61c88d74d3af084997ba5c5ee75f39378,2026-12-20
+2004-10-01,2004-12-31,12.44,0.03398907,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2004 12.44% 0.03398907%,75eb2c640db49493a2a53c3318634b13e6e63eeb782a03c9a2f1e377f2874675,2026-12-20
+2004-07-01,2004-09-30,12.51,0.03418033,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2004 12.51% 0.03418033%,9743a26125560d87fe2cbec313f28730e6ccbe8bb0c2eeb33f88090d194090ca,2026-12-20
+2004-04-01,2004-06-30,12.57,0.03434426,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2004 12.57% 0.03434426%,7feacc9858d242085e6b63009b9ccabe69a404478e0568639d6d2b87ddb4034e,2026-12-20
+2004-01-01,2004-03-31,12.31,0.03363388,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2004 12.31% 0.03363388%,39313155372d29e04e17819d365e6ad189fa68ee61749f74ae9d89d7cf56a0f3,2026-12-20
+2003-10-01,2003-12-31,11.82,0.03238357,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2003 11.82% 0.03238357%,a7f0c5da47ba2bfa50bf9291782633c9e825d115651e91530c6505121cdecf03,2026-12-20
+2003-07-01,2003-09-30,11.78,0.03227397,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2003 11.78% 0.03227397%,cbc017248b17b6ee78e2b71cdd0fd0965690de2a9bef601a8b4cec7f6a6a47a3,2026-12-20
+2003-04-01,2003-06-30,11.75,0.03219178,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2003 11.75% 0.03219178%,532a2ff184454c39c5e8101fdda01593d73c8325edd693e6b08159d591409b84,2026-12-20
+2003-01-01,2003-03-31,11.84,0.03243835,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2003 11.84% 0.03243835%,f12066c6d0b2dddb6e097638102844fd0f3285f09d145367acd5f439fb1e2795,2026-12-20
+2002-10-01,2002-12-31,11.96,0.03276712,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2002 11.96% 0.03276712%,07dd702db801bd9770cced9e663a160258a7ce7f8d7ae9391b1089f716f2b7af,2026-12-20
+2002-07-01,2002-09-30,11.84,0.03243835,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2002 11.84% 0.03243835%,dd0b1e68571bc1871fb64df1f3648b4fcafbe81253dd01c8c9d31bdf4be96cde,2026-12-20
+2002-04-01,2002-06-30,11.31,0.03098630,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2002 11.31% 0.0309863%,e5f8f9a4d6a2dc0afcb1cd04cb9bb390ca4e60b739df21137d3f3326e60f65ae,2026-12-20
+2002-01-01,2002-03-31,11.28,0.03090411,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2002 11.28% 0.03090411%,567c0186851cac8fe37d0c13c8ade718d2582394066e103f0ab480cc6e4c0326,2026-12-20
+2001-10-01,2001-12-31,11.95,0.03273973,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2001 11.95% 0.03273973%,fd911fcadb19fbfa90cd0813e5df0744e6d6ccc0f2bd85f3525b23111ddf1779,2026-12-20
+2001-07-01,2001-09-30,11.89,0.03257534,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2001 11.89% 0.03257534%,cd214ae5bc12ef079f138d97749f8f4065571f83108d333a43e5ec0bbd63d692,2026-12-20
+2001-04-01,2001-06-30,13.86,0.03797260,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2001 13.86% 0.0379726%,2266d9902a9af128e306f5c9374960aecf626366cabd86978f26216256c47e60,2026-12-20
+2001-01-01,2001-03-31,13.86,0.03797260,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2001 13.86% 0.0379726%,145da13a897982f46dbb452dc1ba6d7451e51882d9f353bb668e2e7046afb9e1,2026-12-20
+2000-10-01,2000-12-31,13.86,0.03786885,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 2000 13.86% 0.03786885%,2d15bc04fc4878b376ad4334eeb04025d62232bb18d7388c39ecf9ab06e004c3,2026-12-20
+2000-07-01,2000-09-30,14.00,0.03825137,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 2000 14.00% 0.03825137%,05eefb537a9844d97301029b0e4cf3755f36218b537106337e3645ffaaac46bb,2026-12-20
+2000-04-01,2000-06-30,13.65,0.03729508,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,April – June 2000 13.65% 0.03729508%,c89c3d93102be48d792e40ececedcd3382d333730e70ebffdd789d6f6b8dee51,2026-12-20
+2000-01-01,2000-03-31,13.08,0.03573770,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,January – March 2000 13.08% 0.0357377%,bdd34fde2989c9c9ee1c13f4609ca870fdde08f3a512fd23cb0953f324b94c67,2026-12-20
+1999-10-01,1999-12-31,12.73,0.03487671,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,October – December 1999 12.73% 0.03487671%,18c2d5d2c502c88605558280b3c7b470b461723257cb80ee377b00cacdb68de7,2026-12-20
+1999-07-01,1999-09-30,12.72,0.03484931,https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates,2026-12-12,July – September 1999 12.72% 0.03484931%,c46e8ddbacca04163d07d0aede4768a7947f95c9638718080eeb8e107aeb0774,2026-12-20

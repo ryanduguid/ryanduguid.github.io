@@ -55,8 +55,21 @@ const JURISDICTIONS: [&str; 9] = [
 ];
 const STATUSES: [&str; 3] = ["superseded", "unverified", "verified"];
 const REVIEWS: [&str; 2] = ["automated-retrieval", "professional-review"];
-/// The column whose figure a quoted row's `source_quote` must state, by rate table.
-const QUOTED_FIGURES: [(&str, &str); 1] = [("fbt-rate", "fbt_rate_percent")];
+/// The column whose figure a quoted row's `source_quote` must state, by rate table, and
+/// whether the source writes `%` after that figure (a table cell under a '(%)' heading
+/// does not).
+const QUOTED_FIGURES: [(&str, &str, bool); 6] = [
+    ("car-limit", "car_limit", false),
+    ("fbt-rate", "fbt_rate_percent", true),
+    ("general-interest-charge", "annual_rate_percent", true),
+    (
+        "maximum-contribution-base",
+        "maximum_contribution_base",
+        false,
+    ),
+    ("payg-withholding", "coefficient_a", false),
+    ("super-guarantee", "general_sg_rate_percent", false),
+];
 const SLUG: &str = "^[a-z0-9]+(-[a-z0-9]+)*$";
 const DECIMAL: &str = r"^-?[0-9]+(\.[0-9]+)?$";
 const ROW_REQUIRED: [&str; 9] = [
@@ -879,20 +892,20 @@ pub fn check_tables(rates: &Path, today: Date) -> Result<Vec<String>> {
                     ));
                 }
                 let table = name.split('/').next().unwrap_or_default();
-                match QUOTED_FIGURES.iter().find(|(t, _)| *t == table) {
+                match QUOTED_FIGURES.iter().find(|(t, _, _)| *t == table) {
                     None => failures.push(format!(
                         "{at} source_quote: no figure column is named for quotes in {table}"
                     )),
-                    Some((_, column)) => {
+                    Some((_, column, percent)) => {
                         let figure = cell(column);
                         // Each run of digits, points and commas, without a closing point or
-                        // comma or its thousands separators, is one stated figure; a
-                        // `_percent` figure counts only when `%` follows it at once.
+                        // comma or its thousands separators, is one stated figure; where
+                        // the source writes `%`, a figure counts only when `%` follows it.
                         let stated = quote
                             .split_inclusive(|c: char| {
                                 !(c.is_ascii_digit() || c == '.' || c == ',')
                             })
-                            .filter(|t| !column.ends_with("_percent") || t.ends_with('%'))
+                            .filter(|t| !percent || t.ends_with('%'))
                             .any(|t| {
                                 t.trim_end_matches(|c: char| !c.is_ascii_digit())
                                     .replace(',', "")

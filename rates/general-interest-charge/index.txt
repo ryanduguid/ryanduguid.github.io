@@ -139,7 +139,7 @@ July to September 1999 | 12.72% | 0.03484931%
 
 Each quarter runs from its first day to its last: January to March, April to June, July to September and October to December. The ATO generally announces the next quarter’s rate 2 weeks before it starts.
 
-Download the table as CSV. Each row of the CSV gives the quarter’s first and last days, the annual and daily rates, the ATO page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 12 December 2026. Cite as Duguid, R. (2026). General interest charge rates by quarter [Data set]. https://duguid.com.au/rates/general-interest-charge/. Verify against current ATO guidance before relying on a figure.
+Download the table as CSV. Each row of the CSV gives the quarter’s first and last days, the annual and daily rates, the ATO page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 12 December 2026. Every row also quotes the ATO page, except those for July to December 2012 and October to December 2013, which have no quote yet. source_quote holds the words on that page that state the figure, copied exactly as read, with each run of spaces and line breaks written as one space; source_quote_sha256 is the SHA-256 digest of those words and source_quote_read_at the date they were read. To verify a figure, open the source_url page, find the quoted words and check that they state the figure in the row. Cite as Duguid, R. (2026). General interest charge rates by quarter [Data set]. https://duguid.com.au/rates/general-interest-charge/. Verify against current ATO guidance before relying on a figure.
 
 ## How GIC is worked out
 

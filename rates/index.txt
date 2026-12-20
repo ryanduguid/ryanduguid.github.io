@@ -229,7 +229,10 @@ let
         {"general_sg_rate_percent", type number},
         {"notes", type text},
         {"source_url", type text},
-        {"checked_at", type date}
+        {"checked_at", type date},
+        {"source_quote", type text},
+        {"source_quote_sha256", type text},
+        {"source_quote_read_at", type date}
     }, "en-AU")
 in
     Rates
@@ -302,7 +305,10 @@ let
         {"maximum_sg_per_period", type number},
         {"notes", type text},
         {"source_url", type text},
-        {"checked_at", type date}
+        {"checked_at", type date},
+        {"source_quote", type text},
+        {"source_quote_sha256", type text},
+        {"source_quote_read_at", type date}
     }, "en-AU")
 in
     Rates
@@ -322,7 +328,10 @@ let
         {"car_limit", Int64.Type},
         {"source", type text},
         {"source_url", type text},
-        {"checked_at", type date}
+        {"checked_at", type date},
+        {"source_quote", type text},
+        {"source_quote_sha256", type text},
+        {"source_quote_read_at", type date}
     }, "en-AU")
 in
     Rates
@@ -416,7 +425,10 @@ let
         {"coefficient_a", type number},
         {"coefficient_b", type number},
         {"source_url", type text},
-        {"checked_at", type date}
+        {"checked_at", type date},
+        {"source_quote", type text},
+        {"source_quote_sha256", type text},
+        {"source_quote_read_at", type date}
     }, "en-AU")
 in
     Rates
@@ -437,7 +449,10 @@ let
         {"annual_rate_percent", type number},
         {"daily_rate_percent", type number},
         {"source_url", type text},
-        {"checked_at", type date}
+        {"checked_at", type date},
+        {"source_quote", type text},
+        {"source_quote_sha256", type text},
+        {"source_quote_read_at", type date}
     }, "en-AU")
 in
     Rates

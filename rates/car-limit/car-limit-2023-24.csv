@@ -1,2 +1,2 @@
-income_year,car_limit,source,source_url,checked_at
-2023-24,68108,ATO Tradies car limit list (27 May 2026),https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tradies-be-certain-about-what-you-can-claim,2026-11-13
+income_year,car_limit,source,source_url,checked_at,source_quote,source_quote_sha256,source_quote_read_at
+2023-24,68108,ATO Tradies car limit list (27 May 2026),https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tradies-be-certain-about-what-you-can-claim,2026-11-13,"$68,108 for the 2023–24 income year",92073acf185593fdda89461d973ba11fd6da3d48372f66570bc4073c92e54027,2026-12-20
