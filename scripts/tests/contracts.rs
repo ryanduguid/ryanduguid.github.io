@@ -2590,17 +2590,23 @@ fn only_money_calculators_state_how_amounts_round() {
             }
         }
     }
-    for name in [
-        "abn-acn-check",
-        "business-days",
-        "objection-deadline",
-        "residency-days",
-    ] {
-        assert!(
-            own_note.iter().any(|n| n == name),
-            "{name} works out no money amounts"
-        );
-    }
+    own_note.sort_unstable();
+    assert_eq!(
+        own_note,
+        [
+            "abn-acn-check",
+            "business-days",
+            "endorsement-review",
+            "gst-corrections",
+            "lodgment-required",
+            "objection-deadline",
+            "pcg-2021-4",
+            "psi-determination",
+            "residency-days",
+            "scholarship-exemption",
+            "trust-loss-tests",
+        ]
+    );
     for name in ["gst", "income-tax", "payg-instalments"] {
         assert!(
             money.iter().any(|n| n == name),

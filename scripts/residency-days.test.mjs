@@ -101,9 +101,9 @@ test('the form fills a blank arrival or departure from the year and shows only t
 });
 
 test('the day count sets its own field note without the AUD rounding line', () => {
-  const html = readFileSync('tools/individual-tax/residency-days/index.html', 'utf8');
+  const pageText = readFileSync('tools/individual-tax/residency-days/index.html', 'utf8');
   // The source sets field_note; check_site's checked tree holds the rendered page instead.
-  const note = html.match(/^field_note: "([^"]*)"$/m) ?? html.match(/<p class="field-note">([^<]*)<\/p>\s*<\/div><\/article><\/main>/);
+  const note = pageText.match(/^field_note: "([^"]*)"$/m) ?? pageText.match(/<p class="field-note">([^<]*)<\/p>\s*<\/div><\/article><\/main>/);
   assert.ok(note, 'the residency-days page sets its own field note');
   assert.equal(note[1], 'Planning estimate. Confirm residency and the dates you count separately.');
   assert.doesNotMatch(note[1], /AUD|cent/);

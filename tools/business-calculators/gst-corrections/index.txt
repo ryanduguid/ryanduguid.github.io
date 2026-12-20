@@ -88,7 +88,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - GST adjustments calculator
 - GST calculator
 
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+Confirm the dates and any debit error limit separately.
 
 ## Links
 
