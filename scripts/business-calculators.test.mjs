@@ -2706,7 +2706,7 @@ const gicCsv = readFileSync(new URL('../rates/general-interest-charge/general-in
   .trim().split(/\r?\n/);
 const gicRows = gicCsv.slice(1).map((line) => Object.fromEntries(line.split(',').map((cell, i) => [gicCsv[0].split(',')[i], cell])));
 test('GIC rate CSV: contiguous quarters from July 1999, each daily rate from its annual rate, each with its source', () => {
-  assert.equal(gicCsv[0], 'quarter_start,quarter_end,annual_rate_percent,daily_rate_percent,source_url,checked_at');
+  assert.equal(gicCsv[0], 'quarter_start,quarter_end,annual_rate_percent,daily_rate_percent,source_url,checked_at,source_quote,source_quote_sha256,source_quote_read_at');
   const oldest = [...gicRows].reverse();
   assert.equal(oldest[0].quarter_start, '1999-07-01');
   oldest.forEach((row, i) => {

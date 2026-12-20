@@ -6,7 +6,7 @@ heading: "General interest charge rate"
 headline: "11.93%"
 date_published: 2026-11-15
 last_reviewed: 2026-12-12
-date_modified: 2026-12-12
+date_modified: 2026-12-20
 source_checked:
   - date: 2026-12-12
 csv: general-interest-charge-rates.csv
@@ -174,6 +174,7 @@ faq:
     </p>
     <p>
       <a href="/rates/general-interest-charge/general-interest-charge-rates.csv">Download the table as CSV</a>. Each row of the CSV gives the quarter’s first and last days, the annual and daily rates, the ATO page it was read from (<code>source_url</code>) and the date it was last checked against it (<code>checked_at</code>); every row was rechecked on 12 December 2026.
+      Every row also quotes the ATO page, except those for July to December 2012 and October to December 2013, which have no quote yet. <code>source_quote</code> holds the words on that page that state the figure, copied exactly as read, with each run of whitespace, including tabs and no-break spaces, written as one space; <code>source_quote_sha256</code> is the SHA-256 digest of those words and <code>source_quote_read_at</code> the date they were read. To verify a figure, open the <code>source_url</code> page, find the quoted words and check that they state the figure in the row. Where the source is a table, the quote is the cells of one row or more, read left to right; find the row by its first cell.
       Cite as Duguid, R. (2026). <em>General interest charge rates by quarter</em> [Data set].
       https://duguid.com.au/rates/general-interest-charge/. Verify against current ATO guidance before relying on a figure.
     </p>

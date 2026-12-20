@@ -131,12 +131,12 @@ fn a_source_quote_must_match_its_digest_and_state_the_figure() {
             "is not the SHA-256 of source_quote",
         ),
         (
-            "car-limit",
+            "transfer-duty",
             "47",
             quote,
             &digest,
             "2026-11-03",
-            "no figure column is named for quotes in car-limit",
+            "no figure column is named for quotes in transfer-duty",
         ),
         (
             "fbt-rate",
@@ -191,6 +191,136 @@ fn a_percent_figure_is_stated_only_by_a_number_followed_by_a_percent_sign() {
             "2026-11-03",
         );
         assert!(any(&failures, "does not state"), "{quote}: {failures:?}");
+    }
+}
+
+/// A table whose source prints its percentages under a '(%)' heading states them without
+/// a `%` sign, so there the bare number counts; a wrong digest or a figure missing from the
+/// quote still fails.
+#[test]
+fn a_figure_from_a_percent_column_heading_is_stated_without_a_percent_sign() {
+    let rates = tempfile::tempdir().unwrap();
+    std::fs::create_dir(rates.path().join("super-guarantee")).unwrap();
+    let row = |figure: &str, quote: &str, digest: &str| {
+        std::fs::write(
+            rates.path().join("super-guarantee/super-guarantee-rates.csv"),
+            format!(
+                "period_start,general_sg_rate_percent,source_url,checked_at,source_quote,source_quote_sha256,source_quote_read_at\n\
+                 2024-07-01,{figure},https://www.ato.gov.au/x,2026-11-03,{quote},{digest},2026-11-03\n"
+            ),
+        )
+        .unwrap();
+        check_tables(rates.path(), Date::fromisoformat("2026-11-03").unwrap()).unwrap()
+    };
+    let quote = "1 July 2024 – 30 June 2025 11.50";
+    let digest = site_tools::sha256(quote);
+    assert_eq!(row("11.50", quote, &digest), Vec::<String>::new());
+    let failures = row("11.5", quote, &digest);
+    assert!(
+        any(
+            &failures,
+            "does not state the general_sg_rate_percent figure \"11.5\""
+        ),
+        "{failures:?}"
+    );
+    let failures = row(
+        "11.50",
+        quote,
+        &site_tools::sha256("1 July 2024 – 30 June 2025 11.5"),
+    );
+    assert!(
+        any(&failures, "is not the SHA-256 of source_quote"),
+        "{failures:?}"
+    );
+}
+
+/// One `table` row with `columns` set to `figures`, quoting `quote` with its digest.
+fn quoted_row_failures(table: &str, columns: &str, figures: &str, quote: &str) -> Vec<String> {
+    let rates = tempfile::tempdir().unwrap();
+    std::fs::create_dir(rates.path().join(table)).unwrap();
+    std::fs::write(
+        rates.path().join(format!("{table}/{table}.csv")),
+        format!(
+            "{columns},source_url,checked_at,source_quote,source_quote_sha256,source_quote_read_at\n\
+             {figures},https://www.ato.gov.au/x,2026-11-03,{quote},{},2026-11-03\n",
+            site_tools::sha256(quote)
+        ),
+    )
+    .unwrap();
+    check_tables(rates.path(), Date::fromisoformat("2026-11-03").unwrap()).unwrap()
+}
+
+/// The ATO writes the general interest charge's annual rate with `%`, so a bare 11.93 does
+/// not state it.
+#[test]
+fn a_general_interest_charge_annual_rate_is_stated_only_with_a_percent_sign() {
+    let gic = |quote| {
+        quoted_row_failures(
+            "general-interest-charge",
+            "annual_rate_percent,daily_rate_percent",
+            "11.93,0.03268493",
+            quote,
+        )
+    };
+    assert_eq!(
+        gic("January – March 2027 11.93% 0.03268493%"),
+        Vec::<String>::new()
+    );
+    let failures = gic("January – March 2027 11.93 0.03268493%");
+    assert_eq!(
+        failures,
+        [
+            "general-interest-charge/general-interest-charge.csv row 1 source_quote: does not state the annual_rate_percent figure \"11.93\""
+        ],
+    );
+}
+
+/// A table that names several columns needs every one of their figures in the quote.
+#[test]
+fn a_quote_must_state_the_figure_of_every_named_column() {
+    let payg = |quote| {
+        quoted_row_failures(
+            "payg-withholding",
+            "weekly_earnings_less_than,coefficient_a,coefficient_b",
+            "371,0.2084,11.0185",
+            quote,
+        )
+    };
+    assert_eq!(payg("Less than $371 0.2084 11.0185"), Vec::<String>::new());
+    assert_eq!(
+        payg("Less than $371 0.2084"),
+        [
+            "payg-withholding/payg-withholding.csv row 1 source_quote: does not state the coefficient_b figure \"11.0185\""
+        ],
+    );
+    let gic = |quote| {
+        quoted_row_failures(
+            "general-interest-charge",
+            "annual_rate_percent,daily_rate_percent",
+            "8.76,0.02400000",
+            quote,
+        )
+    };
+    // The daily rate is compared by value, as the ATO drops its trailing zeros, but it
+    // still needs its `%` sign.
+    for quote in [
+        "January – March 2017 8.76% 0.024%",
+        "January – March 2017 8.76% 0.02400000%",
+    ] {
+        assert_eq!(gic(quote), Vec::<String>::new(), "{quote}");
+    }
+    for quote in [
+        "January – March 2017 8.76%",
+        "January – March 2017 8.76% 0.025%",
+        "January – March 2017 8.76% 0.024",
+    ] {
+        assert_eq!(
+            gic(quote),
+            [
+                "general-interest-charge/general-interest-charge.csv row 1 source_quote: does not state the daily_rate_percent figure \"0.02400000\""
+            ],
+            "{quote}"
+        );
     }
 }
 

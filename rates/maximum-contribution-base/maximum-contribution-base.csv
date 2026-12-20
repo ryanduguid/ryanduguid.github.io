@@ -1,7 +1,7 @@
-income_year,basis,maximum_contribution_base,maximum_sg_per_period,notes,source_url,checked_at
-2026-27,annual,270830,32499.60,Payday Super; qualifying earnings; SG at 12% derived,https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee,2026-11-13
-2025-26,quarter,62500,7500.00,ATO Table 24,https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee,2026-11-13
-2024-25,quarter,65070,7483.05,ATO Table 24,https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee,2026-11-13
-2023-24,quarter,62270,6849.70,ATO Table 24,https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee,2026-11-13
-2022-23,quarter,60220,6323.10,ATO Table 24,https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee,2026-11-13
-2021-22,quarter,58920,5892.00,ATO Table 24,https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee,2026-11-13
+income_year,basis,maximum_contribution_base,maximum_sg_per_period,notes,source_url,checked_at,source_quote,source_quote_sha256,source_quote_read_at
+2026-27,annual,270830,32499.60,Payday Super; qualifying earnings; SG at 12% derived,https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee,2026-11-13,"2026–27 $270,830",1b778d9aa11c8598cb9698b54a5b673d75ef082ee37a156f7ab8a54c9417e636,2026-12-20
+2025-26,quarter,62500,7500.00,ATO Table 24,https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee,2026-11-13,"2025–26 $62,500 $7,500.00",bca77c193c50e9f86b69b62f7dd0e7654417424fcc896cda4ce31241ec0b4cef,2026-12-20
+2024-25,quarter,65070,7483.05,ATO Table 24,https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee,2026-11-13,"2024–25 $65,070 $7,483.05",344873b46264792f1819385272dba84addfbc2f05c96b11bcda5606dba97f3c2,2026-12-20
+2023-24,quarter,62270,6849.70,ATO Table 24,https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee,2026-11-13,"2023–24 $62,270 $6,849.70",9e8f9a509a7407f4224f38a0706be2e6eaa34d0f20fb52b839391f123d93b94d,2026-12-20
+2022-23,quarter,60220,6323.10,ATO Table 24,https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee,2026-11-13,"2022–23 $60,220 $6,323.10",fd33b87d80cabd72d22c02b55d13cf12df98b1ced4f7a991b7c568fe61a9e0c8,2026-12-20
+2021-22,quarter,58920,5892.00,ATO Table 24,https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee,2026-11-13,"2021–22 $58,920 $5,892.00",9133d821a7ee08e24b0aa2763106cb3340b96d8653aaaad7cdf1e11d05e47d9f,2026-12-20

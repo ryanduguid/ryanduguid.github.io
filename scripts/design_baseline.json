@@ -54,7 +54,7 @@
       "a66f573acd664456a922096d5df607aeb0a31028b115651e1e237f6a9d87623b"
     ],
     "rates/car-limit/index.html": [
-      "d666a49ed0073a72b3cd9f3e8941473eaa3f6b9fa334894fde1c7dd32eb53437"
+      "27a49cd55948aca57cb23795bd71c671ea85856ad37fd4e7777660a5a3ba0665"
     ],
     "rates/cents-per-kilometre/index.html": [
       "8b22dbb513134443d5bfe93b0e82877afe568483a68f06ce6e9acc08dcf5a99f"
@@ -66,10 +66,10 @@
       "19bb1b684b5600eeb6eac7811cad1f16736d8b213297eee8f8aafc59d0283e71"
     ],
     "rates/fbt-rate/index.html": [
-      "9fe8084133466570662ac62a22e83048a331aa928b2d84ec9fe9b8a8997a326b"
+      "62d86f114262598aeb60637382eff4221bbb9f49830fb2244b76d890a867a819"
     ],
     "rates/general-interest-charge/index.html": [
-      "05b66ef8bbd4354b1f3f3354f4545748508fbfa474917eebd2d4b7b7c2063518"
+      "3dd525c0fe4bfdf9746173566601405a860515755a0b3198d6d9bf6b39384d4c"
     ],
     "rates/index.html": [
       "27913139a7167e4482f19a2ad3de2829c6a3d9f328cc71509fc90d97a77b8fb2"
@@ -78,16 +78,16 @@
       "72361cb063c5880602bf966b42d89e2f21505d21a15e1575c81024b7a694c417"
     ],
     "rates/maximum-contribution-base/index.html": [
-      "ca82f09a78ccdf5f82add41178b77bef86fa92ed104a2e8bb9342086ffad93d5"
+      "8905bba2d7864fc86b38ed337a045e1e6feebe2d139ddb48e6f831b8e9b06afa"
     ],
     "rates/payg-withholding/index.html": [
-      "fe2f09a23feb3283e73959d17298d39bf4965b0f91a8129a3585a850bffe1a6e"
+      "d2da18f21c34c8ce13a8e4c0b17ed5667ad1ef4ff13c6a92f12e7f419829c049"
     ],
     "rates/study-loan-repayment/index.html": [
       "4abc0af9f02f04a12a194334a7c0650bad319a3d3dc539bd9036a8b52498a9b0"
     ],
     "rates/super-guarantee/index.html": [
-      "c2d63b40c942e2275679e42340512c90821d20c061e0783ed7f47ecf83192de8"
+      "5c5f2d2be21ad7c7809117bcf21d76973869bc12c1e0f6c6ad8dd41721179df4"
     ],
     "rates/transfer-duty/index.html": [
       "8fd211ab8ae23beb0bc328fc6a6345e225ef58f37a3c2d4fc4479add1ff30c8a"
@@ -626,7 +626,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "f848ae41e64bb32d097bcaa583e88f2eece3fd23c64d365239f65f8aa0e67dcb"
+    "sitemap.xml": "7c7d75c1d046c42329457ce44c29dcc52f965751ad9b567e85ecf4b950eaeff4"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
@@ -693,7 +693,7 @@
   "protected_main_text": {
     "rates/cents-per-kilometre/index.html": "d3f218f7bd7fa4d190f9c429209d9fce1828f4197069d6b0616d8a0abe58805e",
     "rates/div7a-benchmark-rate/index.html": "349b1197a516da7c28e8aec1b43817d2eb7166e6606891e8b03750f4c5b6ccb1",
-    "rates/super-guarantee/index.html": "62906ac078c232726529b62e2fb7ebf66bd672fd06eb7be1d91680135b7944b5"
+    "rates/super-guarantee/index.html": "0cbdba5eb572c4af581f5505530c22b9f3b2d423b40eed889487ca5486ea2df4"
   },
   "protected_text": {
     "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7878,

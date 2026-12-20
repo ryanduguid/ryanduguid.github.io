@@ -83,6 +83,9 @@
           "source": "ATO Car thresholds from 1 July (QC107449; 9 June 2026)",
           "source_url": "https://www.ato.gov.au/businesses-and-organisations/small-business-newsroom/car-thresholds-from-1-july",
           "checked_at": "2026-11-13",
+          "source_quote": "The car limit threshold for 2026–27 is $69,883.",
+          "source_quote_sha256": "0eb8dca03ffea967dde50152f54a596dd60376716141d373ee08682517078ad2",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -91,6 +94,9 @@
           "source": "ATO Tradies car limit list (27 May 2026)",
           "source_url": "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tradies-be-certain-about-what-you-can-claim",
           "checked_at": "2026-11-13",
+          "source_quote": "$69,674 for the 2025–26 income year",
+          "source_quote_sha256": "2d7a4c9ada5c2951d76e76cf0d63a59ef817804f2bfed12369b51baadfca7352",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -99,6 +105,9 @@
           "source": "ATO Tradies car limit list (27 May 2026)",
           "source_url": "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tradies-be-certain-about-what-you-can-claim",
           "checked_at": "2026-11-13",
+          "source_quote": "$69,674 for the 2024–25 income year",
+          "source_quote_sha256": "74e05b1b1a2ac22b8f2a4bce461ebea2d8b8a47aff94fcee5d75bf82797bda01",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -107,6 +116,9 @@
           "source": "ATO Tradies car limit list (27 May 2026)",
           "source_url": "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tradies-be-certain-about-what-you-can-claim",
           "checked_at": "2026-11-13",
+          "source_quote": "$68,108 for the 2023–24 income year",
+          "source_quote_sha256": "92073acf185593fdda89461d973ba11fd6da3d48372f66570bc4073c92e54027",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -115,6 +127,9 @@
           "source": "ATO Tradies car limit list (27 May 2026)",
           "source_url": "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tradies-be-certain-about-what-you-can-claim",
           "checked_at": "2026-11-13",
+          "source_quote": "$64,741 for the 2022–23 income year",
+          "source_quote_sha256": "e4cc8a0be5c6421dd8648aac2ef9c73c7d182bfa10bdb2972af454e3ea919f0e",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -123,6 +138,9 @@
           "source": "ATO Tradies car limit list (27 May 2026)",
           "source_url": "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tradies-be-certain-about-what-you-can-claim",
           "checked_at": "2026-11-13",
+          "source_quote": "$60,733 for the 2021–22 income year.",
+          "source_quote_sha256": "18b8f6226707e57fba57f67dfcfd157e7c00ae067316a2836a80e04781e41af9",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -131,6 +149,9 @@
           "source": "ATO Backing business investment page (27 June 2025)",
           "source_url": "https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/depreciation-and-capital-expenses-and-allowances/backing-business-investment-accelerated-depreciation",
           "checked_at": "2026-11-13",
+          "source_quote": "$59,136 for the 2020–21 income year",
+          "source_quote_sha256": "6101b21a421d958524680f93fa83bda28563fc879f9690a0f7e31c7a7bf1b7eb",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -139,6 +160,9 @@
           "source": "ATO Backing business investment page (27 June 2025)",
           "source_url": "https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/depreciation-and-capital-expenses-and-allowances/backing-business-investment-accelerated-depreciation",
           "checked_at": "2026-11-13",
+          "source_quote": "$57,581 for the 2019–20 income year",
+          "source_quote_sha256": "f449b807eee8940d5b0f9838a80e29bed721b6a2fee1bda749c88e65eb14ee47",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         }
       ]
@@ -408,6 +432,9 @@
           "daily_rate_percent": "0.03268493",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2027 11.93% 0.03268493%",
+          "source_quote_sha256": "eb8d86f272f7df0eee2c406ca5884dbc70c63c076f371d68d5274ef372359c6a",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -417,6 +444,9 @@
           "daily_rate_percent": "0.03153425",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2026 11.51% 0.03153425%",
+          "source_quote_sha256": "c9ddad45b31b97f2543b10d6cb56c45b87f8671398f382d7e9b4757bd30d4a27",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -426,6 +456,9 @@
           "daily_rate_percent": "0.03131507",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2026 11.43% 0.03131507%",
+          "source_quote_sha256": "83d74c19da6de3edb05283385242ca245373a2450a5111f6719f44e0ebe0896f",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -435,6 +468,9 @@
           "daily_rate_percent": "0.03002740",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2026 10.96% 0.03002740%",
+          "source_quote_sha256": "9e4eeea79027fe3d90e694ef76147a1ca838779e48fe1310213638ca14b55df7",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -444,6 +480,9 @@
           "daily_rate_percent": "0.02917808",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2026 10.65% 0.02917808%",
+          "source_quote_sha256": "4abd5fa1354190eeb8f8328929b338edd4d4b0a30b52d145002d4c4277c920dd",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -453,6 +492,9 @@
           "daily_rate_percent": "0.02906849",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2025 10.61% 0.02906849%",
+          "source_quote_sha256": "9a920c953bb8e3e8474eb4aefb9d57825ca34c1522a3e5c6fc22dd8f8b8351e2",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -462,6 +504,9 @@
           "daily_rate_percent": "0.02953425",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2025 10.78% 0.02953425%",
+          "source_quote_sha256": "ff074cadf5a11389e19fab1f30f14aa9bc5333fb4d2c625311fa9bcce5158b9d",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -471,6 +516,9 @@
           "daily_rate_percent": "0.03060274",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2025 11.17% 0.03060274%",
+          "source_quote_sha256": "3902cdd817a20f1cf0d0405d1020f6ba95a34c0db5dccb4ac9366da5c142aa7c",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -480,6 +528,9 @@
           "daily_rate_percent": "0.03128767",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2025 11.42% 0.03128767%",
+          "source_quote_sha256": "e1fc0290104c2f50574a17018a8b68a1f6ed92360f60c16dc827b5c27010c83c",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -489,6 +540,9 @@
           "daily_rate_percent": "0.03109290",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2024 11.38% 0.03109290%",
+          "source_quote_sha256": "f8462355b793ab693c23c983c6e6445caca627b02e1867ceec6b6aafd7cfa5b7",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -498,6 +552,9 @@
           "daily_rate_percent": "0.03103825",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2024 11.36% 0.03103825%",
+          "source_quote_sha256": "774c82e90423c31d53b2e5a92e2981e2062d88901718845f58332bbf41eccb6c",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -507,6 +564,9 @@
           "daily_rate_percent": "0.03098361",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2024 11.34% 0.03098361%",
+          "source_quote_sha256": "4c9a71de0380f8142c2c027ec3066130b1a8532312791c5638185f7ab71b85d2",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -516,6 +576,9 @@
           "daily_rate_percent": "0.03109290",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2024 11.38% 0.03109290%",
+          "source_quote_sha256": "6c1e6f4b37b822f6ce1a01bdd0cd9385860b57bf568f2e35a324ed89ff934abc",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -525,6 +588,9 @@
           "daily_rate_percent": "0.03054794",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2023 11.15% 0.03054794%",
+          "source_quote_sha256": "ec7c7a47eb6c2d588e82ff714504fea312e43a28d3d6044b0e3e18ca35ed75d1",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -534,6 +600,9 @@
           "daily_rate_percent": "0.02986301",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2023 10.90% 0.02986301%",
+          "source_quote_sha256": "a4e48b3c80a5ff965421a29b41121126af29d661e58de9f179e6037285dc910b",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -543,6 +612,9 @@
           "daily_rate_percent": "0.02865753",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2023 10.46% 0.02865753%",
+          "source_quote_sha256": "d3ad3e1077da9b6b84f5d186895978af1bf1ec7817b7f1bffed6ab0693e3c33b",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -552,6 +624,9 @@
           "daily_rate_percent": "0.02756164",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2023 10.06% 0.02756164%",
+          "source_quote_sha256": "d41b74fa989421b369fde5a3cc0181d28fc9ca4a92ed37f3c231113afdb34830",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -561,6 +636,9 @@
           "daily_rate_percent": "0.02550685",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2022 9.31% 0.02550685%",
+          "source_quote_sha256": "251ef78785afc21e6c219f203115beb89265229ab4cb4954e85934eca59017aa",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -570,6 +648,9 @@
           "daily_rate_percent": "0.02191781",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2022 8.00% 0.02191781%",
+          "source_quote_sha256": "d7ea9c7a16d746bf4a9cc1c7ee250828e55b342cef6230e5e337df94222b898e",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -579,6 +660,9 @@
           "daily_rate_percent": "0.01936986",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2022 7.07% 0.01936986%",
+          "source_quote_sha256": "13e1f22767a6df5cc2e5584760c87845c591e5e7a00ebdd0c676ab6ccfea571e",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -588,6 +672,9 @@
           "daily_rate_percent": "0.01928767",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2022 7.04% 0.01928767%",
+          "source_quote_sha256": "a3826356cd91bc7f50614374fc72c131ec36f5f38121fb04ab40c26fad730c98",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -597,6 +684,9 @@
           "daily_rate_percent": "0.01920548",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2021 7.01% 0.01920548%",
+          "source_quote_sha256": "89d489e023dcfb52347c44eaad4df54502bedb996df37949554a3db95477facf",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -606,6 +696,9 @@
           "daily_rate_percent": "0.01928767",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2021 7.04% 0.01928767%",
+          "source_quote_sha256": "0cb7199203c5379a7d786958698a2c0bff633c29e4fe23dab9356adeed3c7458",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -615,6 +708,9 @@
           "daily_rate_percent": "0.01920548",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2021 7.01% 0.01920548%",
+          "source_quote_sha256": "b74fe74193c552089730830288f8ba5e57085d2a2db1bbec7cdeb042260ce409",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -624,6 +720,9 @@
           "daily_rate_percent": "0.01923288",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2021 7.02% 0.01923288%",
+          "source_quote_sha256": "cdf12dec7bc0d8d506059f0edf5472a7c4cb17f440fe5b33430ac70649a10fe1",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -633,6 +732,9 @@
           "daily_rate_percent": "0.01939891",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2020 7.10% 0.01939891%",
+          "source_quote_sha256": "2a5183c70e1c2137b0f4999b8e35ef2f556ac0c4cb24e5b6ba13d22f21df7062",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -642,6 +744,9 @@
           "daily_rate_percent": "0.01939891",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2020 7.10% 0.01939891%",
+          "source_quote_sha256": "d5a7221b86f692fb81edd403a5970832a7dce8cf0462fba36f27580dcd42fe54",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -651,6 +756,9 @@
           "daily_rate_percent": "0.02155738",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2020 7.89% 0.02155738%",
+          "source_quote_sha256": "d6fcd6f4bdb906b49a81391c84672db85ddf1aa374564851e3b7ee7348843414",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -660,6 +768,9 @@
           "daily_rate_percent": "0.02161202",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2020 7.91% 0.02161202%",
+          "source_quote_sha256": "3470952e7a0047172f9974559c3c2f9097615d3f1d83127d75313f1f5e39c91b",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -669,6 +780,9 @@
           "daily_rate_percent": "0.02186301",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2019 7.98% 0.02186301%",
+          "source_quote_sha256": "0f4ccf7c960ceea7d72f936607635f77847ac25d888fb113a3b02969c4f5910f",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -678,6 +792,9 @@
           "daily_rate_percent": "0.02339726",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2019 8.54% 0.02339726%",
+          "source_quote_sha256": "088558062d6c5f842938258b7ee09081c7feeca44bee19d33810ecddea547789",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -687,6 +804,9 @@
           "daily_rate_percent": "0.02454794",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2019 8.96% 0.02454794%",
+          "source_quote_sha256": "c6877f0008d337a3fb6010a0ca371c4c755f24874fa6e27279f99c43aa4bb57f",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -696,6 +816,9 @@
           "daily_rate_percent": "0.02449315",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2019 8.94% 0.02449315%",
+          "source_quote_sha256": "da306e7f7a5e6f80d7cb42883423d302c4eb6fbda26f148a6ee00c9fb0b304be",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -705,6 +828,9 @@
           "daily_rate_percent": "0.02454794",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2018 8.96% 0.02454794%",
+          "source_quote_sha256": "a45db4127f70410a0a2fd2dc2bb756f0660c6b290dcb019991ad2a16078aa231",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -714,6 +840,9 @@
           "daily_rate_percent": "0.02454794",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2018 8.96% 0.02454794%",
+          "source_quote_sha256": "3565e71882a64b0332e14fc04059843ea54fac1a88ac1f1cdc0f817427da08f8",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -723,6 +852,9 @@
           "daily_rate_percent": "0.02402740",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2018 8.77% 0.02402740%",
+          "source_quote_sha256": "840bb819e0a769ae5599d5728465bde212154a3f729e23d5474e44b6fdf2edfe",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -732,6 +864,9 @@
           "daily_rate_percent": "0.02389041",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2018 8.72% 0.02389041%",
+          "source_quote_sha256": "ae6f1e8daf24d7935d76000814af4e513fa19f28fb4d7c5ff7a1dcf57aff0239",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -741,6 +876,9 @@
           "daily_rate_percent": "0.02383562",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2017 8.70% 0.02383562%",
+          "source_quote_sha256": "a39f689e82162e4df9747612a6d62df8801fc1bcae8c82e3db6f3f2261744463",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -750,6 +888,9 @@
           "daily_rate_percent": "0.02391781",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2017 8.73% 0.02391781%",
+          "source_quote_sha256": "8a3f2d4081ab738cc4e4b921e1b391671f34804e9e88d907dbf66b62b6ed37b6",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -759,6 +900,9 @@
           "daily_rate_percent": "0.02405479",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2017 8.78% 0.02405479%",
+          "source_quote_sha256": "e7cc2507e9e1b4d1a2c5d2db63bedc54d91c868d4a74452973d7cef5e48ab8df",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -768,6 +912,9 @@
           "daily_rate_percent": "0.02400000",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2017 8.76% 0.024%",
+          "source_quote_sha256": "1a0d3b1403d28fe057cc8130aa2ef0042e0b508ef9648cdcbb9aa71036cfc61d",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -777,6 +924,9 @@
           "daily_rate_percent": "0.02393443",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2016 8.76% 0.02393443%",
+          "source_quote_sha256": "ef2a337ed89abf257dcd15d258bb61643bb1e997da7d7b62313e61b81ce5b621",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -786,6 +936,9 @@
           "daily_rate_percent": "0.02461749",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2016 9.01% 0.02461749%",
+          "source_quote_sha256": "8faf998788cfc53baf0b0bbe2ab6b73a07aeff638bd2714b949706fe84104e95",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -795,6 +948,9 @@
           "daily_rate_percent": "0.02535519",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2016 9.28% 0.02535519%",
+          "source_quote_sha256": "8720297e4f11fa07117f935cbccb31c01b7fb616ab85f4e00722847c87ea868a",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -804,6 +960,9 @@
           "daily_rate_percent": "0.02519126",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2016 9.22% 0.02519126%",
+          "source_quote_sha256": "dd51ecad8073a0dbcd23e6a2ddae5afa4de3b759a226ae648c1d3281a3fba49f",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -813,6 +972,9 @@
           "daily_rate_percent": "0.02504109",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2015 9.14% 0.02504109%",
+          "source_quote_sha256": "a2d5956b837edece01720da7b9d25952572abda861303296aa1d60492f6f305f",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -822,6 +984,9 @@
           "daily_rate_percent": "0.02506849",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2015 9.15% 0.02506849%",
+          "source_quote_sha256": "6d790730bce12e0de9d7006413bb37ed2b90d2f86c47e1339d686c6580735c8c",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -831,6 +996,9 @@
           "daily_rate_percent": "0.02564383",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2015 9.36% 0.02564383%",
+          "source_quote_sha256": "a25df73d735b012dd1d16bb348a09ca203e4916ce98c68b4d100174c33326e1f",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -840,6 +1008,9 @@
           "daily_rate_percent": "0.02671233",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2015 9.75% 0.02671233%",
+          "source_quote_sha256": "d03707742f4c0d46dee13d8aa65da173e74357f7927cde047db9cbbe2a3aa7b9",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -849,6 +1020,9 @@
           "daily_rate_percent": "0.02638356",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2014 9.63% 0.02638356%",
+          "source_quote_sha256": "120850310dc7f7373b96215aa110a13a6d26e345bea1086016d5eefd83623629",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -858,6 +1032,9 @@
           "daily_rate_percent": "0.02654794",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2014 9.69% 0.02654794%",
+          "source_quote_sha256": "322a7b7a6831bd3f95bc5360ef220d4f74d66f8eac96e3c7d4490461a7dd8347",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -867,6 +1044,9 @@
           "daily_rate_percent": "0.02638356",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2014 9.63% 0.02638356%",
+          "source_quote_sha256": "827461640a2f4967d35bdf16407d74db659dafd12d9cae5fbde58b2623d52f26",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -876,6 +1056,9 @@
           "daily_rate_percent": "0.02627397",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2014 9.59% 0.02627397%",
+          "source_quote_sha256": "f2045df2467a60c4d9c79868a227b0a0de53071f26a0a3ede2f25f2729adf939",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -885,6 +1068,9 @@
           "daily_rate_percent": "0.02630137",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "",
+          "source_quote_sha256": "",
+          "source_quote_read_at": "",
           "status": "legislated"
         },
         {
@@ -894,6 +1080,9 @@
           "daily_rate_percent": "0.02690411",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2013 9.82% 0.02690411%",
+          "source_quote_sha256": "5abd57eb85dee79f8e73a7cb947a37f4cdeff01038f5403c77ab11259ac6c4ef",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -903,6 +1092,9 @@
           "daily_rate_percent": "0.02726027",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2013 9.95% 0.02726027%",
+          "source_quote_sha256": "f4e7ddc7fa4fccbd28d7f21d63b140f044dae5ba769d4837955de2afffea8163",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -912,6 +1104,9 @@
           "daily_rate_percent": "0.02805479",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2013 10.24% 0.02805479%",
+          "source_quote_sha256": "4259b12009aa11ef745c3aa32ec8919c28bd90656656b1fa4d3639a07a4d5c04",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -921,6 +1116,9 @@
           "daily_rate_percent": "0.02901639",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "",
+          "source_quote_sha256": "",
+          "source_quote_read_at": "",
           "status": "legislated"
         },
         {
@@ -930,6 +1128,9 @@
           "daily_rate_percent": "0.02912568",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "",
+          "source_quote_sha256": "",
+          "source_quote_read_at": "",
           "status": "legislated"
         },
         {
@@ -939,6 +1140,9 @@
           "daily_rate_percent": "0.03106557",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2012 11.37% 0.03106557%",
+          "source_quote_sha256": "ef119984af42525d784593de39a6a497c3a5baa8dbd41f1ce3bd05834517d66e",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -948,6 +1152,9 @@
           "daily_rate_percent": "0.03174863",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2012 11.62% 0.03174863%",
+          "source_quote_sha256": "8cf3b625e99bf8c6639abd514d1929a8842dcd48fa8b49b9cd87caf7305a620e",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -957,6 +1164,9 @@
           "daily_rate_percent": "0.03249315",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2011 11.86% 0.03249315%",
+          "source_quote_sha256": "cc532b8e6f21d7a2715bcd3935a232a61f82aaab6902fcf5727a86acd18d6349",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -966,6 +1176,9 @@
           "daily_rate_percent": "0.03287671",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2011 12.00% 0.03287671%",
+          "source_quote_sha256": "4c68a4b1efb04a7c70adc654e0b21ed8144bbb107355d505dec77010c1013a18",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -975,6 +1188,9 @@
           "daily_rate_percent": "0.03265753",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2011 11.92% 0.03265753%",
+          "source_quote_sha256": "c3fdc149a0fd6c51e185ef7ca8495f841791cb8d33570eeffa49089e81f9042e",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -984,6 +1200,9 @@
           "daily_rate_percent": "0.03293151",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2011 12.02% 0.03293151%",
+          "source_quote_sha256": "178cff297992da637682983684bf8442d41b933183b1345d831832d08bcea72f",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -993,6 +1212,9 @@
           "daily_rate_percent": "0.03216438",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2010 11.74% 0.03216438%",
+          "source_quote_sha256": "6146347d96486f9b3f5c5e82eb133802418299ecea6d58ac2d963ce44643c55e",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1002,6 +1224,9 @@
           "daily_rate_percent": "0.03232877",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2010 11.80% 0.03232877%",
+          "source_quote_sha256": "532415db0f3c719be19d9e0f153b92c8383e434003b3486cba06164815f41b61",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1011,6 +1236,9 @@
           "daily_rate_percent": "0.03057534",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2010 11.16% 0.03057534%",
+          "source_quote_sha256": "6f309305e4213e7092bccace53d188065bd159d239ac1c768446eff2eedaaf98",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1020,6 +1248,9 @@
           "daily_rate_percent": "0.03000000",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2010 10.95% 0.03%",
+          "source_quote_sha256": "212cb1299904c548516d2d6528af5e19d0e346070f1d69f8d9aab2ba04373ce1",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1029,6 +1260,9 @@
           "daily_rate_percent": "0.02821918",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2009 10.30% 0.02821918%",
+          "source_quote_sha256": "e611343ef1b92066ddc6a7d4cecfe5ff1cdb497ed06dacdd5f0995876728836d",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1038,6 +1272,9 @@
           "daily_rate_percent": "0.02775342",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2009 10.13% 0.02775342%",
+          "source_quote_sha256": "283b32685fed760f2a9c4b14b08e0a46fadc060864e283f8ac8202b24a2cfe20",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1047,6 +1284,9 @@
           "daily_rate_percent": "0.02783562",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2009 10.16% 0.02783562%",
+          "source_quote_sha256": "4c7c3f116fcead246599f6ceaee66f5844e6c5d334d36f6801ca6240e6d804e6",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1056,6 +1296,9 @@
           "daily_rate_percent": "0.03221918",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2009 11.76% 0.03221918%",
+          "source_quote_sha256": "a8e2d7cfc1aef3e32b1148c15b339cd87e9749409ebf380955269da8220f4044",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1065,6 +1308,9 @@
           "daily_rate_percent": "0.03909836",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2008 14.31% 0.03909836%",
+          "source_quote_sha256": "2c449819df9111e52b4ca475b1061181a201b8ab829a2099ddd3aadb263a23ee",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1074,6 +1320,9 @@
           "daily_rate_percent": "0.04030054",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2008 14.75% 0.04030054%",
+          "source_quote_sha256": "f6be17b4e85a559680cd642bef78415210d62242708acad869edbcbc56df3eba",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1083,6 +1332,9 @@
           "daily_rate_percent": "0.04013661",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2008 14.69% 0.04013661%",
+          "source_quote_sha256": "8fad087f9211059f556ceab1b136840374316c082d5b9cb6737905fa2c717df3",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1092,6 +1344,9 @@
           "daily_rate_percent": "0.03866120",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2008 14.15% 0.03866120%",
+          "source_quote_sha256": "f85d662c7fb136edf278a94ee61bbd046edfb095f896cca62501a47897b1c75f",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1101,6 +1356,9 @@
           "daily_rate_percent": "0.03767123",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2007 13.75% 0.03767123%",
+          "source_quote_sha256": "4c6660678dfb59297fac09cb4ba0f1bc5e007191f24ccb2a73a6a451e316c89b",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1110,6 +1368,9 @@
           "daily_rate_percent": "0.03663014",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2007 13.37% 0.03663014%",
+          "source_quote_sha256": "0b18672690c91cb6bd0648a8f95fb8b338cdfbfa6ed753f20b7430cf555887a9",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1119,6 +1380,9 @@
           "daily_rate_percent": "0.03663014",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2007 13.37% 0.03663014%",
+          "source_quote_sha256": "9c89a4aae77ee47443a70c8495849d1c82aa8e6558e891523cd28ff20471875e",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1128,6 +1392,9 @@
           "daily_rate_percent": "0.03663014",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2007 13.37% 0.03663014%",
+          "source_quote_sha256": "4e5e33a268060796e56f0d46e63e9b496ec674938835a21dc136bce73f744346",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1137,6 +1404,9 @@
           "daily_rate_percent": "0.03613699",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2006 13.19% 0.03613699%",
+          "source_quote_sha256": "52eeab0757b4fab30caf112b572bd17a549ac25c91e9ad350c9f225f269d496c",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1146,6 +1416,9 @@
           "daily_rate_percent": "0.03526027",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2006 12.87% 0.03526027%",
+          "source_quote_sha256": "09709a59b719925934655ecfc683b5705cc9445802dc2c1e70b9df5e2a172d75",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1155,6 +1428,9 @@
           "daily_rate_percent": "0.03454794",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2006 12.61% 0.03454794%",
+          "source_quote_sha256": "6350297b35987d8b447a63521f33762fb6bcf63f09cc28606bad5b579be17e1a",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1164,6 +1440,9 @@
           "daily_rate_percent": "0.03460274",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2006 12.63% 0.03460274%",
+          "source_quote_sha256": "4c7ce174cdf39a8a29162cef587ff9d62dadd11f3fefabb46376161b7e4a54b4",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1173,6 +1452,9 @@
           "daily_rate_percent": "0.03457534",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2005 12.62% 0.03457534%",
+          "source_quote_sha256": "4ee73c0b652573b1e54f36e7b086a72ea652abf3bcd8ed5b1b5f94f09bb93fb0",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1182,6 +1464,9 @@
           "daily_rate_percent": "0.03473973",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2005 12.68% 0.03473973%",
+          "source_quote_sha256": "2d648d860599453ca52bbc2dc808cac0c2c060122d03fd990d8b3ba9c542524a",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1191,6 +1476,9 @@
           "daily_rate_percent": "0.03460274",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2005 12.63% 0.03460274%",
+          "source_quote_sha256": "a22de87b9702886765680f88edced45bf20d979bbf564312dc8679cb50943e6e",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1200,6 +1488,9 @@
           "daily_rate_percent": "0.03405479",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2005 12.43% 0.03405479%",
+          "source_quote_sha256": "57c7d0111a4c6e1c051b1149bc5799d61c88d74d3af084997ba5c5ee75f39378",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1209,6 +1500,9 @@
           "daily_rate_percent": "0.03398907",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2004 12.44% 0.03398907%",
+          "source_quote_sha256": "75eb2c640db49493a2a53c3318634b13e6e63eeb782a03c9a2f1e377f2874675",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1218,6 +1512,9 @@
           "daily_rate_percent": "0.03418033",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2004 12.51% 0.03418033%",
+          "source_quote_sha256": "9743a26125560d87fe2cbec313f28730e6ccbe8bb0c2eeb33f88090d194090ca",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1227,6 +1524,9 @@
           "daily_rate_percent": "0.03434426",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2004 12.57% 0.03434426%",
+          "source_quote_sha256": "7feacc9858d242085e6b63009b9ccabe69a404478e0568639d6d2b87ddb4034e",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1236,6 +1536,9 @@
           "daily_rate_percent": "0.03363388",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2004 12.31% 0.03363388%",
+          "source_quote_sha256": "39313155372d29e04e17819d365e6ad189fa68ee61749f74ae9d89d7cf56a0f3",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1245,6 +1548,9 @@
           "daily_rate_percent": "0.03238357",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2003 11.82% 0.03238357%",
+          "source_quote_sha256": "a7f0c5da47ba2bfa50bf9291782633c9e825d115651e91530c6505121cdecf03",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1254,6 +1560,9 @@
           "daily_rate_percent": "0.03227397",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2003 11.78% 0.03227397%",
+          "source_quote_sha256": "cbc017248b17b6ee78e2b71cdd0fd0965690de2a9bef601a8b4cec7f6a6a47a3",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1263,6 +1572,9 @@
           "daily_rate_percent": "0.03219178",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2003 11.75% 0.03219178%",
+          "source_quote_sha256": "532a2ff184454c39c5e8101fdda01593d73c8325edd693e6b08159d591409b84",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1272,6 +1584,9 @@
           "daily_rate_percent": "0.03243835",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2003 11.84% 0.03243835%",
+          "source_quote_sha256": "f12066c6d0b2dddb6e097638102844fd0f3285f09d145367acd5f439fb1e2795",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1281,6 +1596,9 @@
           "daily_rate_percent": "0.03276712",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2002 11.96% 0.03276712%",
+          "source_quote_sha256": "07dd702db801bd9770cced9e663a160258a7ce7f8d7ae9391b1089f716f2b7af",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1290,6 +1608,9 @@
           "daily_rate_percent": "0.03243835",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2002 11.84% 0.03243835%",
+          "source_quote_sha256": "dd0b1e68571bc1871fb64df1f3648b4fcafbe81253dd01c8c9d31bdf4be96cde",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1299,6 +1620,9 @@
           "daily_rate_percent": "0.03098630",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2002 11.31% 0.0309863%",
+          "source_quote_sha256": "e5f8f9a4d6a2dc0afcb1cd04cb9bb390ca4e60b739df21137d3f3326e60f65ae",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1308,6 +1632,9 @@
           "daily_rate_percent": "0.03090411",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2002 11.28% 0.03090411%",
+          "source_quote_sha256": "567c0186851cac8fe37d0c13c8ade718d2582394066e103f0ab480cc6e4c0326",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1317,6 +1644,9 @@
           "daily_rate_percent": "0.03273973",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2001 11.95% 0.03273973%",
+          "source_quote_sha256": "fd911fcadb19fbfa90cd0813e5df0744e6d6ccc0f2bd85f3525b23111ddf1779",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1326,6 +1656,9 @@
           "daily_rate_percent": "0.03257534",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2001 11.89% 0.03257534%",
+          "source_quote_sha256": "cd214ae5bc12ef079f138d97749f8f4065571f83108d333a43e5ec0bbd63d692",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1335,6 +1668,9 @@
           "daily_rate_percent": "0.03797260",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2001 13.86% 0.0379726%",
+          "source_quote_sha256": "2266d9902a9af128e306f5c9374960aecf626366cabd86978f26216256c47e60",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1344,6 +1680,9 @@
           "daily_rate_percent": "0.03797260",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2001 13.86% 0.0379726%",
+          "source_quote_sha256": "145da13a897982f46dbb452dc1ba6d7451e51882d9f353bb668e2e7046afb9e1",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1353,6 +1692,9 @@
           "daily_rate_percent": "0.03786885",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 2000 13.86% 0.03786885%",
+          "source_quote_sha256": "2d15bc04fc4878b376ad4334eeb04025d62232bb18d7388c39ecf9ab06e004c3",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1362,6 +1704,9 @@
           "daily_rate_percent": "0.03825137",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 2000 14.00% 0.03825137%",
+          "source_quote_sha256": "05eefb537a9844d97301029b0e4cf3755f36218b537106337e3645ffaaac46bb",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1371,6 +1716,9 @@
           "daily_rate_percent": "0.03729508",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "April – June 2000 13.65% 0.03729508%",
+          "source_quote_sha256": "c89c3d93102be48d792e40ececedcd3382d333730e70ebffdd789d6f6b8dee51",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1380,6 +1728,9 @@
           "daily_rate_percent": "0.03573770",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "January – March 2000 13.08% 0.0357377%",
+          "source_quote_sha256": "bdd34fde2989c9c9ee1c13f4609ca870fdde08f3a512fd23cb0953f324b94c67",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1389,6 +1740,9 @@
           "daily_rate_percent": "0.03487671",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "October – December 1999 12.73% 0.03487671%",
+          "source_quote_sha256": "18c2d5d2c502c88605558280b3c7b470b461723257cb80ee377b00cacdb68de7",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -1398,6 +1752,9 @@
           "daily_rate_percent": "0.03484931",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
           "checked_at": "2026-12-12",
+          "source_quote": "July – September 1999 12.72% 0.03484931%",
+          "source_quote_sha256": "c46e8ddbacca04163d07d0aede4768a7947f95c9638718080eeb8e107aeb0774",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         }
       ]
@@ -2058,6 +2415,9 @@
           "notes": "Payday Super; qualifying earnings; SG at 12% derived",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
           "checked_at": "2026-11-13",
+          "source_quote": "2026–27 $270,830",
+          "source_quote_sha256": "1b778d9aa11c8598cb9698b54a5b673d75ef082ee37a156f7ab8a54c9417e636",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -2068,6 +2428,9 @@
           "notes": "ATO Table 24",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
           "checked_at": "2026-11-13",
+          "source_quote": "2025–26 $62,500 $7,500.00",
+          "source_quote_sha256": "bca77c193c50e9f86b69b62f7dd0e7654417424fcc896cda4ce31241ec0b4cef",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -2078,6 +2441,9 @@
           "notes": "ATO Table 24",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
           "checked_at": "2026-11-13",
+          "source_quote": "2024–25 $65,070 $7,483.05",
+          "source_quote_sha256": "344873b46264792f1819385272dba84addfbc2f05c96b11bcda5606dba97f3c2",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -2088,6 +2454,9 @@
           "notes": "ATO Table 24",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
           "checked_at": "2026-11-13",
+          "source_quote": "2023–24 $62,270 $6,849.70",
+          "source_quote_sha256": "9e8f9a509a7407f4224f38a0706be2e6eaa34d0f20fb52b839391f123d93b94d",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -2098,6 +2467,9 @@
           "notes": "ATO Table 24",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
           "checked_at": "2026-11-13",
+          "source_quote": "2022–23 $60,220 $6,323.10",
+          "source_quote_sha256": "fd33b87d80cabd72d22c02b55d13cf12df98b1ced4f7a991b7c568fe61a9e0c8",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -2108,6 +2480,9 @@
           "notes": "ATO Table 24",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
           "checked_at": "2026-11-13",
+          "source_quote": "2021–22 $58,920 $5,892.00",
+          "source_quote_sha256": "9133d821a7ee08e24b0aa2763106cb3340b96d8653aaaad7cdf1e11d05e47d9f",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         }
       ]
@@ -2125,6 +2500,9 @@
           "coefficient_b": "0.1500",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
           "checked_at": "2026-11-14",
+          "source_quote": "Less than $188 0.1500 0.1500",
+          "source_quote_sha256": "5433d763be415f58cb7e1c6be4d8136c0e0bade066ebd6130f03720240913d1d",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -2135,6 +2513,9 @@
           "coefficient_b": "11.0185",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
           "checked_at": "2026-11-14",
+          "source_quote": "Less than $371 0.2084 11.0185",
+          "source_quote_sha256": "4479b6599e60f16dcde6cf2ee4ed160e9243b34c041dad3f05d56d8e85fb20fe",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -2145,6 +2526,9 @@
           "coefficient_b": "0.1066",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
           "checked_at": "2026-11-14",
+          "source_quote": "Less than $515 0.1790 0.1066",
+          "source_quote_sha256": "16b2db8359ca5d3fc373080f99b4cbce96abf123eed5c403783db7fc3cea14f7",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -2155,6 +2539,9 @@
           "coefficient_b": "74.1674",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
           "checked_at": "2026-11-14",
+          "source_quote": "Less than $932 0.3227 74.1674",
+          "source_quote_sha256": "576eda0991bb5318b3b1f927994c1a0ef5d332157912a7dbd1024df330fb38f4",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -2165,6 +2552,9 @@
           "coefficient_b": "71.6508",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
           "checked_at": "2026-11-14",
+          "source_quote": "Less than $2,246 0.3200 71.6508",
+          "source_quote_sha256": "dd51606a7dfb0b51badd446009fa5ed557e42694942ce24d05b1a29fa7001eb0",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -2175,6 +2565,9 @@
           "coefficient_b": "228.8816",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
           "checked_at": "2026-11-14",
+          "source_quote": "Less than $3,303 0.3900 228.8816",
+          "source_quote_sha256": "27680a07e1491213ae98471e963c9a423502d241f60c7b654a3cc363a4bdad86",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -2185,6 +2578,9 @@
           "coefficient_b": "493.1893",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
           "checked_at": "2026-11-14",
+          "source_quote": "$3,303 & over 0.4700 493.1893",
+          "source_quote_sha256": "93576ec0ec7ee85b1c409c04416c2d476ee2cd50e515a6519a0b7023e4f8b6c5",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -2195,6 +2591,9 @@
           "coefficient_b": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
           "checked_at": "2026-11-14",
+          "source_quote": "",
+          "source_quote_sha256": "",
+          "source_quote_read_at": "",
           "status": "legislated"
         },
         {
@@ -2205,6 +2604,9 @@
           "coefficient_b": "54.3462",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
           "checked_at": "2026-11-14",
+          "source_quote": "Less than $538 0.1500 54.3462",
+          "source_quote_sha256": "02f28e28a320e75851057a4eb80ad521781e5a890ad0c52e05d851f2e930ffa6",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -2215,6 +2617,9 @@
           "coefficient_b": "108.2135",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
           "checked_at": "2026-11-14",
+          "source_quote": "Less than $673 0.2500 108.2135",
+          "source_quote_sha256": "711c4fc68294818a9a150acd4034098c5abb03fd346f4cab490d25908fef5434",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -2225,6 +2630,9 @@
           "coefficient_b": "54.3473",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
           "checked_at": "2026-11-14",
+          "source_quote": "Less than $721 0.1700 54.3473",
+          "source_quote_sha256": "e704b423baf085e84375c0f298b2dfe9923a6931a59b9f93420895a31dfda06a",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -2235,6 +2643,9 @@
           "coefficient_b": "60.8377",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
           "checked_at": "2026-11-14",
+          "source_quote": "Less than $865 0.1790 60.8377",
+          "source_quote_sha256": "9b7dedc79ecc3b8308e53a953fec75f4f62ebe907b0708f95c5d1a5ddf80e525",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -2245,6 +2656,9 @@
           "coefficient_b": "185.1935",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
           "checked_at": "2026-11-14",
+          "source_quote": "Less than $1,282 0.3227 185.1935",
+          "source_quote_sha256": "794ae8854cb5ebe5abab53321f5f06dc38f22616dd1ba23badd338cef361349d",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -2255,6 +2669,9 @@
           "coefficient_b": "181.7319",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
           "checked_at": "2026-11-14",
+          "source_quote": "Less than $2,596 0.3200 181.7319",
+          "source_quote_sha256": "13c02fe47b0847589fb6631bc507121b0ff1ec27762a03db299f85faf5ebc418",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -2265,6 +2682,9 @@
           "coefficient_b": "363.4627",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
           "checked_at": "2026-11-14",
+          "source_quote": "Less than $3,653 0.3900 363.4627",
+          "source_quote_sha256": "3163924461eac72a137572987031cd71c0551e49826e069bba1e72190f188f72",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -2275,6 +2695,9 @@
           "coefficient_b": "655.7704",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
           "checked_at": "2026-11-14",
+          "source_quote": "$3,653 & over 0.4700 655.7704",
+          "source_quote_sha256": "c562a632479733c6d534f116b0c6bd2986a47babba9a9c89025a33b7f031db39",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -2285,6 +2708,9 @@
           "coefficient_b": "0.3000",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
           "checked_at": "2026-11-14",
+          "source_quote": "Less than $2,596 0.3000 0.3000",
+          "source_quote_sha256": "81517500990676e7014b474c6103be8a9de464f0ed085612ea4edb4f92604794",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -2295,6 +2721,9 @@
           "coefficient_b": "181.7308",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
           "checked_at": "2026-11-14",
+          "source_quote": "Less than $3,653 0.3700 181.7308",
+          "source_quote_sha256": "64b80bcb7b2957f12cf7f7ee987fd9d4b12bb58de76b26328a13b1c0bfb01ed3",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -2305,6 +2734,9 @@
           "coefficient_b": "474.0385",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
           "checked_at": "2026-11-14",
+          "source_quote": "$3,653 & over 0.4500 474.0385",
+          "source_quote_sha256": "1a74764be63c6f106297904d17d23ead6408ab912c9612b0a0d2a211c10df924",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         }
       ]
@@ -3461,6 +3893,9 @@
           "notes": "Former ss 20 and 21 SGAA 1992 cover earlier years",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
           "checked_at": "2026-11-13",
+          "source_quote": "1 July 2002 – 30 June 2013 9.00",
+          "source_quote_sha256": "b80d1bf02d4a9eeaef7f3ef913d9e9728f8d1765cf4f2c5774b2ea56209395be",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -3470,6 +3905,9 @@
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
           "checked_at": "2026-11-13",
+          "source_quote": "1 July 2013 – 30 June 2014 9.25",
+          "source_quote_sha256": "8b2d02816cbd351fe3e9493dfed6c13474881b39a163de48772250b78e413500",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -3479,6 +3917,9 @@
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
           "checked_at": "2026-11-13",
+          "source_quote": "1 July 2020 – 30 June 2021 9.50 5 1 July 2019 – 30 June 2020 9.50 4 1 July 2018 – 30 June 2019 9.50 3 1 July 2017 – 30 June 2018 9.50 2 1 July 2016 – 30 June 2017 9.50 1 1 July 2015 – 30 June 2016 9.50 0 1 July 2014 – 30 June 2015 9.50",
+          "source_quote_sha256": "0e691d986526a307c2689e396e79ff8346af8c998d9cdd03e20a84e43a209986",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -3488,6 +3929,9 @@
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
           "checked_at": "2026-11-13",
+          "source_quote": "1 July 2021 – 30 June 2022 10.00",
+          "source_quote_sha256": "d8d68e0102e5c13c3c5f76f05ad4c8de324e2d166be10da8aac37f21cfea8af4",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -3497,6 +3941,9 @@
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
           "checked_at": "2026-11-13",
+          "source_quote": "1 July 2022 – 30 June 2023 10.50",
+          "source_quote_sha256": "c1fc7ed4e1d3c0c9e04258dc7c88afd2105b3416b770e0027ef4d59320c9257b",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -3506,6 +3953,9 @@
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
           "checked_at": "2026-11-13",
+          "source_quote": "1 July 2023 – 30 June 2024 11.00",
+          "source_quote_sha256": "84fee1f7ac2dca4e86da73f7fad1996f00c0fe01e7898280cd26f55fdcb330b2",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -3515,6 +3965,9 @@
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
           "checked_at": "2026-11-13",
+          "source_quote": "1 July 2024 – 30 June 2025 11.50",
+          "source_quote_sha256": "26c7f76234b2ece07348d9a202797b0ca2f812de0aacbc55a30d378b92699a9c",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         },
         {
@@ -3524,6 +3977,9 @@
           "notes": "Final scheduled step; payday super from 2026-07-01 changed timing not the rate",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
           "checked_at": "2026-11-13",
+          "source_quote": "1 July 2027 onwards 12.00 12 1 July 2026 – 30 June 2027 12.00 11 1 July 2025 – 30 June 2026 12.00",
+          "source_quote_sha256": "5a2c7afc5ca85a0ddcb78a5d18ac565abd69075bfd8f29c48b56ddb507551330",
+          "source_quote_read_at": "2026-12-20",
           "status": "legislated"
         }
       ]

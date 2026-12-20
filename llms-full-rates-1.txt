@@ -237,7 +237,10 @@ let
         {"general_sg_rate_percent", type number},
         {"notes", type text},
         {"source_url", type text},
-        {"checked_at", type date}
+        {"checked_at", type date},
+        {"source_quote", type text},
+        {"source_quote_sha256", type text},
+        {"source_quote_read_at", type date}
     }, "en-AU")
 in
     Rates
@@ -310,7 +313,10 @@ let
         {"maximum_sg_per_period", type number},
         {"notes", type text},
         {"source_url", type text},
-        {"checked_at", type date}
+        {"checked_at", type date},
+        {"source_quote", type text},
+        {"source_quote_sha256", type text},
+        {"source_quote_read_at", type date}
     }, "en-AU")
 in
     Rates
@@ -330,7 +336,10 @@ let
         {"car_limit", Int64.Type},
         {"source", type text},
         {"source_url", type text},
-        {"checked_at", type date}
+        {"checked_at", type date},
+        {"source_quote", type text},
+        {"source_quote_sha256", type text},
+        {"source_quote_read_at", type date}
     }, "en-AU")
 in
     Rates
@@ -424,7 +433,10 @@ let
         {"coefficient_a", type number},
         {"coefficient_b", type number},
         {"source_url", type text},
-        {"checked_at", type date}
+        {"checked_at", type date},
+        {"source_quote", type text},
+        {"source_quote_sha256", type text},
+        {"source_quote_read_at", type date}
     }, "en-AU")
 in
     Rates
@@ -445,7 +457,10 @@ let
         {"annual_rate_percent", type number},
         {"daily_rate_percent", type number},
         {"source_url", type text},
-        {"checked_at", type date}
+        {"checked_at", type date},
+        {"source_quote", type text},
+        {"source_quote_sha256", type text},
+        {"source_quote_read_at", type date}
     }, "en-AU")
 in
     Rates
@@ -971,7 +986,7 @@ For periods before 2002-03, see former sections 20 and 21 of the Superannuation 
 
 These are the general rates. Norfolk Island has a separate transitional rate that has been stepping up since 1 July 2016 and reaches 12% on 1 July 2027; the ATO publishes it in a second column of the same table.
 
-Download the table as CSV. Each row of the CSV gives the ATO page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 13 November 2026. Cite as Duguid, R. (2026). Super guarantee rate history (2002-03 to today) [Data set]. https://duguid.com.au/rates/super-guarantee/. Verify against current ATO guidance before relying on a figure.
+Download the table as CSV. Each row of the CSV gives the ATO page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 13 November 2026. Every row also quotes the ATO page; where a row spans several of the ATO’s periods, the quote runs through all of them, including the Norfolk Island column. source_quote holds the words on that page that state the figure, copied exactly as read, with each run of whitespace, including tabs and no-break spaces, written as one space; source_quote_sha256 is the SHA-256 digest of those words and source_quote_read_at the date they were read. To verify a figure, open the source_url page, find the quoted words and check that they state the figure in the row. Where the source is a table, the quote is the cells of one row or more, read left to right; find the row by its first cell. Cite as Duguid, R. (2026). Super guarantee rate history (2002-03 to today) [Data set]. https://duguid.com.au/rates/super-guarantee/. Verify against current ATO guidance before relying on a figure.
 
 ## Worked example
 
@@ -1294,7 +1309,7 @@ Income year | Base per quarter | Maximum SG per quarter
 
 The base is indexed to average weekly ordinary time earnings. Earlier years are on the ATO page and are not listed here because they were not read from it.
 
-Download the table as CSV. Each row of the CSV gives the ATO page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 13 November 2026. Cite as Duguid, R. (2026). Maximum super contribution base by year [Data set]. https://duguid.com.au/rates/maximum-contribution-base/. Verify against current ATO guidance before relying on a figure.
+Download the table as CSV. Each row of the CSV gives the ATO page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 13 November 2026. Every row also quotes the ATO page. source_quote holds the words on that page that state the figure, copied exactly as read, with each run of whitespace, including tabs and no-break spaces, written as one space; source_quote_sha256 is the SHA-256 digest of those words and source_quote_read_at the date they were read. To verify a figure, open the source_url page, find the quoted words and check that they state the figure in the row. Where the source is a table, the quote is the cells of one row or more, read left to right; find the row by its first cell. Cite as Duguid, R. (2026). Maximum super contribution base by year [Data set]. https://duguid.com.au/rates/maximum-contribution-base/. Verify against current ATO guidance before relying on a figure.
 
 ## Worked example
 
