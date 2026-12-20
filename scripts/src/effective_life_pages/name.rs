@@ -453,6 +453,31 @@ fn rows_section(site: &Site, id: &str, heading: &str, note: &str, rows: &[RowRef
     )
 }
 
+/// What a name page says of Table B: that its rows show it, or where a matching row is.
+fn table_b_note(site: &Site, name: &Name) -> String {
+    if name.named.iter().any(|row| in_table_b(site, row)) {
+        return "The rows below show which of them are in Table B.".to_owned();
+    }
+    let related = name
+        .related
+        .iter()
+        .filter(|row| in_table_b(site, row))
+        .count();
+    let related = if related == 0 {
+        String::new()
+    } else {
+        format!(
+            " The related rows below include {} from Table B.",
+            count(related)
+        )
+    };
+    format!(
+        "No Table B row has this name, so find the row that matches your asset in <a href=\"{}\">{}</a>.{related}",
+        site_index_url(Table::B),
+        index_name(Table::B)
+    )
+}
+
 /// The page for one name: which row applies, the rows of that name and the related rows.
 pub fn render(site: &Site, index: usize) -> String {
     let name = &site.plan.names[index];
@@ -467,28 +492,7 @@ pub fn render(site: &Site, index: usize) -> String {
         &head.description,
         &lead(site, name),
     );
-    let table_b = if name.named.iter().any(|row| in_table_b(site, row)) {
-        "The rows below show which of them are in Table B.".to_owned()
-    } else {
-        let related = name
-            .related
-            .iter()
-            .filter(|row| in_table_b(site, row))
-            .count();
-        let related = if related == 0 {
-            String::new()
-        } else {
-            format!(
-                " The related rows below include {} from Table B.",
-                count(related)
-            )
-        };
-        format!(
-            "No Table B row has this name, so find the row that matches your asset in <a href=\"{}\">{}</a>.{related}",
-            site_index_url(Table::B),
-            index_name(Table::B)
-        )
-    };
+    let table_b = table_b_note(site, name);
     out.push_str(&format!(
         "        <section id=\"reading\">\n        <h2>Which row applies</h2>\n        <p>Use the Table A row for your industry if the asset matches it exactly or is of a kind that falls within or broadly satisfies the function described (subsection 6(2)). If your industry has no such row, use the matching Table B row (subsection 6(3)). {table_b}</p>\n        <p>Similar names can cover different equipment, so read each row’s full description and the headings above it before choosing. See <a href=\"{BASE_URL}#which-determination\">which determination applies</a> to your asset.</p>\n        </section>\n"
     ));
