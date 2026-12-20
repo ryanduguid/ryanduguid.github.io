@@ -58,8 +58,8 @@
         <div class="article-intro">
           <h1>Ozzit Financial functions</h1>
           <p class="lead-note">The 99 Financial formulas cover amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.</p>
-          <p class="release-meta">Release v3.15.1. Read from the released <a href="https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Financial.txt">Financial formula source</a>, which the workbook compiles.</p>
-          <p class="page-meta">By <a href="/about/">Ryan Duguid</a>. Published 20 October 2026. Last reviewed 19 December 2026.</p>
+          <p class="release-meta">Release v3.16.0. Read from the released <a href="https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Financial.txt">Financial formula source</a>, which the workbook compiles.</p>
+          <p class="page-meta">By <a href="/about/">Ryan Duguid</a>. Published 20 October 2026. Last reviewed 20 December 2026.</p>
         </div>
       </header>
       <div class="article-layout site-shell">
@@ -74,7 +74,7 @@
           <section id="use">
             <h2>Using these functions</h2>
             <p>Each named formula is a native Excel <code>LAMBDA</code> in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.</p>
-            <p>The text below is the help each function carries in the v3.15.1 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. <a href="/tools/ozzit/#download">Download the workbook and check its hash</a>.</p>
+            <p>The text below is the help each function carries in the v3.16.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. <a href="/tools/ozzit/#download">Download the workbook and check its hash</a>.</p>
           </section>
 
           <section id="functions">
@@ -419,13 +419,13 @@
   <section id="oz-individualtaxtotal" aria-labelledby="oz-individualtaxtotal-name">
     <h3 id="oz-individualtaxtotal-name"><code>oz.IndividualTaxTotal<span class="function-symbol">λ</span></code></h3>
     <p><code>oz.IndividualTaxTotal<span class="function-symbol">λ</span>(TaxableIncome, IncomeYear, [Resident], [PrivateCover], [HasHELP], [SurchargeIncome], [MLSBase], [Family], [Dependants], [RepaymentIncome])</code></p>
-    <p>Combined individual income tax, 2% Medicare levy, Medicare levy surcharge and compulsory study and training loan repayment for 2024-25 to 2026-27, unrounded</p>
-    <p>Combined income tax, 2% Medicare levy, MLS and HELP repayment, 2024-25 to 2026-27.</p>
-    <p class="field-note">Note: Wraps IncomeTax<span class="function-symbol">λ</span> with the 2% Medicare levy (Medicare Levy Act s 6), MLS (ATO QC49961) and HELP repayment (ATO QC16176: 2024-25 whole-of- income; 2025-26 and 2026-27 marginal). Returns named components plus Total, unrounded. Foreign residents pay 0 Medicare levy and 0 MLS. Excludes low-income reductions (2026-27 not legislated), exemptions, part-year rules, offsets and HELP balance caps.</p>
+    <p>Combined individual income tax, 2% Medicare levy, Medicare levy surcharge and compulsory study and training loan repayment for 2024-25 to 2026-27, and income tax and Medicare levy for 2027-28, unrounded</p>
+    <p>Income tax and 2% Medicare levy, 2024-25 to 2027-28; MLS and HELP to 2026-27.</p>
+    <p class="field-note">Note: Wraps IncomeTax<span class="function-symbol">λ</span> with the 2% Medicare levy (Medicare Levy Act s 6), MLS (ATO QC49961) and HELP repayment (ATO QC16176: 2024-25 whole-of- income; 2025-26 and 2026-27 marginal). Returns named components plus Total, unrounded. Foreign residents pay 0 Medicare levy and 0 MLS. Excludes low-income reductions, exemptions, part-year rules, offsets (such as the working Australians tax offset), capital gains minimum tax and HELP balance caps. No 2027-28 MLS or HELP (unpublished).</p>
     <p>Parameters:</p>
     <dl aria-label="Parameters of oz.IndividualTaxTotalλ">
       <div><dt><code>TaxableIncome</code> (required)</dt><dd>Taxable income, 0 to under 10,000,000,000,000.</dd></div>
-      <div><dt><code>IncomeYear</code> (required)</dt><dd>Year ending 30 June: 2025, 2026 or 2027.</dd></div>
+      <div><dt><code>IncomeYear</code> (required)</dt><dd>Year ending 30 June: 2025 to 2028.</dd></div>
       <div><dt><code>Resident</code> (optional, Default = TRUE)</dt><dd>TRUE/1 resident, FALSE/0 foreign resident.</dd></div>
       <div><dt><code>PrivateCover</code> (optional, Default = TRUE)</dt><dd>TRUE if full-year hospital cover held; FALSE tests MLS.</dd></div>
       <div><dt><code>HasHELP</code> (optional, Default = FALSE)</dt><dd>TRUE if liable for study and training loan repayment.</dd></div>
@@ -1384,7 +1384,7 @@ Result (the tax for 2026-27 and 2027-28)
     <p>The workbook help shows <code>50000</code>.</p>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example 3: oz.RedundancyTaxFreeλ"><code>=oz.RedundancyTaxFree<span class="function-symbol">λ</span>(10000, 0, 2025, 10000)</code></pre>
     <p>The workbook help shows <code>2524</code>.</p>
-    <p class="field-note">Part of this function’s help text is not reproduced here. <a href="https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Financial.txt">Read it in the released source<span class="visually-hidden">, oz.RedundancyTaxFree<span class="function-symbol">λ</span></span></a>.</p>
+    <p class="field-note">Part of this function’s help text is not reproduced here. <a href="https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Financial.txt">Read it in the released source<span class="visually-hidden">, oz.RedundancyTaxFree<span class="function-symbol">λ</span></span></a>.</p>
   </section>
   <section id="oz-etptax" aria-labelledby="oz-etptax-name">
     <h3 id="oz-etptax-name"><code>oz.ETPTax<span class="function-symbol">λ</span></code></h3>
@@ -1404,7 +1404,7 @@ Result (the tax for 2026-27 and 2027-28)
     <p>The workbook help shows <code>95000; 5000; 30750</code>.</p>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example 2: oz.ETPTaxλ"><code>=oz.ETPTax<span class="function-symbol">λ</span>(300000, 2026, TRUE, 0, TRUE)</code></pre>
     <p>The workbook help shows <code>260000; 40000; 57000</code>.</p>
-    <p class="field-note">Part of this function’s help text is not reproduced here. <a href="https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Financial.txt">Read it in the released source<span class="visually-hidden">, oz.ETPTax<span class="function-symbol">λ</span></span></a>.</p>
+    <p class="field-note">Part of this function’s help text is not reproduced here. <a href="https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Financial.txt">Read it in the released source<span class="visually-hidden">, oz.ETPTax<span class="function-symbol">λ</span></span></a>.</p>
   </section>
   <section id="oz-fbtmealsplit" aria-labelledby="oz-fbtmealsplit-name">
     <h3 id="oz-fbtmealsplit-name"><code>oz.FBTMealSplit<span class="function-symbol">λ</span></code></h3>
@@ -1492,13 +1492,13 @@ Result (columns 1, 6, 8 and 11)
   <section id="oz-incometax" aria-labelledby="oz-incometax-name">
     <h3 id="oz-incometax-name"><code>oz.IncomeTax<span class="function-symbol">λ</span></code></h3>
     <p><code>oz.IncomeTax<span class="function-symbol">λ</span>(TaxableIncome, IncomeYear, [Resident])</code></p>
-    <p>Tax on taxable income at the general rates for a full-year resident or foreign resident individual, 2024-25 to 2026-27, before the Medicare levy and offsets</p>
+    <p>Tax on taxable income at the general rates for a full-year resident or foreign resident individual, 2024-25 to 2027-28, before the Medicare levy and offsets</p>
     <p>Tax on taxable income at the general rates, before the Medicare levy and offsets.</p>
-    <p class="field-note">Note: Tax on taxable income at the general rates of the Income Tax Rates Act 1986, Schedule 7, for an individual who was a resident (Part I) or a foreign resident (Part II) for the whole income year: the ATO's 'tax on this income'. For 2024-25, 2025-26 and 2026-27 only: 2027-28 is refused, although the Act sets its rates, because the ATO has not published them and extra tax on capital gains begins then. The result is not rounded. Arithmetic only: it leaves out the Medicare levy and surcharge, tax offsets, the pro-rated tax-free threshold of a part-year resident, working holiday makers' rates, minors' unearned income, superannuation and employment termination remainders and special income components such as averaging.</p>
+    <p class="field-note">Note: Tax on taxable income at the general rates of the Income Tax Rates Act 1986, Schedule 7, for an individual who was a resident (Part I) or a foreign resident (Part II) for the whole income year: the ATO's 'tax on this income'. For 2024-25 to 2027-28: 2027-28 uses the Act's 14% resident rate, which the ATO has not yet published. The result is not rounded. Arithmetic only: it leaves out the Medicare levy and surcharge, tax offsets (including the working Australians tax offset from 2027-28), the extra tax on capital gains from 1 July 2027 (ITAA 1997 Division 119), the pro-rated tax-free threshold of a part-year resident, working holiday makers' rates, minors' unearned income, superannuation and employment termination remainders and special income components such as averaging.</p>
     <p>Parameters:</p>
     <dl aria-label="Parameters of oz.IncomeTaxλ">
       <div><dt><code>TaxableIncome</code> (required)</dt><dd>One or more taxable incomes, each 0 or more and under 10,000,000,000,000. A blank stays blank.</dd></div>
-      <div><dt><code>IncomeYear</code> (required)</dt><dd>The year the income year ends: 2025, 2026 or 2027 for 2024-25 to 2026-27.</dd></div>
+      <div><dt><code>IncomeYear</code> (required)</dt><dd>The year the income year ends: 2025, 2026, 2027 or 2028 for 2024-25 to 2027-28.</dd></div>
       <div><dt><code>Resident</code> (optional, Default = TRUE)</dt><dd>TRUE or 1 for a resident, FALSE or 0 for a foreign resident, for the whole year.</dd></div>
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.IncomeTaxλ"><code>=oz.IncomeTax<span class="function-symbol">λ</span>({31130;39000}, 2026)</code></pre>
@@ -1746,7 +1746,7 @@ Result (the 3 scores and the aggregate)
         "description": "Parameters and worked examples for 99 Ozzit Financial Excel LAMBDA functions: amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases.",
         "inLanguage": "en-AU",
         "datePublished": "2026-10-20",
-        "dateModified": "2026-12-19",
+        "dateModified": "2026-12-20",
         "license": "https://duguid.com.au/privacy/#licences",
         "isPartOf": { "@id": "https://duguid.com.au/#website" },
         "author": { "@type": "Person", "@id": "https://duguid.com.au/about/#person", "name": "Ryan Duguid" },
@@ -1761,7 +1761,7 @@ Result (the 3 scores and the aggregate)
         "description": "Parameters and worked examples for 99 Ozzit Financial Excel LAMBDA functions: amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases.",
         "inLanguage": "en-AU",
         "datePublished": "2026-10-20",
-        "dateModified": "2026-12-19",
+        "dateModified": "2026-12-20",
         "license": "https://duguid.com.au/privacy/#licences",
         "isPartOf": { "@id": "https://duguid.com.au/#website" },
         "author": { "@id": "https://duguid.com.au/about/#person" },
@@ -1781,7 +1781,7 @@ Result (the 3 scores and the aggregate)
     ]
   }
   </script>
-  <script type="module" src="/assets/ozzit-tools.mjs" data-ozzit-reference="/assets/ozzit-function-reference-v3.15.1.json"></script>
+  <script type="module" src="/assets/ozzit-tools.mjs" data-ozzit-reference="/assets/ozzit-function-reference-v3.16.0.json"></script>
   <script type="module" src="/assets/copy-commands.mjs"></script>
 </body>
 </html>

@@ -73,11 +73,11 @@ Result (columns 1, 6, 8 and 11)
 
 oz.IncomeTaxλ(TaxableIncome, IncomeYear, [Resident])
 
-Tax on taxable income at the general rates for a full-year resident or foreign resident individual, 2024-25 to 2026-27, before the Medicare levy and offsets
+Tax on taxable income at the general rates for a full-year resident or foreign resident individual, 2024-25 to 2027-28, before the Medicare levy and offsets
 
 Tax on taxable income at the general rates, before the Medicare levy and offsets.
 
-Note: Tax on taxable income at the general rates of the Income Tax Rates Act 1986, Schedule 7, for an individual who was a resident (Part I) or a foreign resident (Part II) for the whole income year: the ATO's 'tax on this income'. For 2024-25, 2025-26 and 2026-27 only: 2027-28 is refused, although the Act sets its rates, because the ATO has not published them and extra tax on capital gains begins then. The result is not rounded. Arithmetic only: it leaves out the Medicare levy and surcharge, tax offsets, the pro-rated tax-free threshold of a part-year resident, working holiday makers' rates, minors' unearned income, superannuation and employment termination remainders and special income components such as averaging.
+Note: Tax on taxable income at the general rates of the Income Tax Rates Act 1986, Schedule 7, for an individual who was a resident (Part I) or a foreign resident (Part II) for the whole income year: the ATO's 'tax on this income'. For 2024-25 to 2027-28: 2027-28 uses the Act's 14% resident rate, which the ATO has not yet published. The result is not rounded. Arithmetic only: it leaves out the Medicare levy and surcharge, tax offsets (including the working Australians tax offset from 2027-28), the extra tax on capital gains from 1 July 2027 (ITAA 1997 Division 119), the pro-rated tax-free threshold of a part-year resident, working holiday makers' rates, minors' unearned income, superannuation and employment termination remainders and special income components such as averaging.
 
 Parameters:
 
@@ -87,7 +87,7 @@ One or more taxable incomes, each 0 or more and under 10,000,000,000,000. A blan
 
 IncomeYear (required)
 
-The year the income year ends: 2025, 2026 or 2027 for 2024-25 to 2026-27.
+The year the income year ends: 2025, 2026, 2027 or 2028 for 2024-25 to 2027-28.
 
 Resident (optional, Default = TRUE)
 
@@ -541,7 +541,7 @@ The workbook help shows 0.0062, 0.0062, 0.0060.
 
 ## Links
 
-- Financial formula source: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Financial.txt
+- Financial formula source: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Financial.txt
 - Ryan Duguid: https://duguid.com.au/about/
 - Download the workbook and check its hash: https://duguid.com.au/tools/ozzit/#download
 - oz.AboutFinancial λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-aboutfinancial
@@ -662,15 +662,15 @@ Source: https://duguid.com.au/tools/ozzit/functions/ratios/
 
 The 48 Ratios formulas cover liquidity, gearing, margin, return, market and working capital ratios. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
 
-Release v3.15.1. Read from the released Ratios formula source, which the workbook compiles.
+Release v3.16.0. Read from the released Ratios formula source, which the workbook compiles.
 
-By Ryan Duguid. Published 20 October 2026. Last reviewed 19 December 2026.
+By Ryan Duguid. Published 20 October 2026. Last reviewed 20 December 2026.
 
 ## Using these functions
 
 Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
 
-The text below is the help each function carries in the v3.15.1 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
+The text below is the help each function carries in the v3.16.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
 
 ## All 48 functions
 
@@ -2087,7 +2087,7 @@ The workbook help shows 48.967.
 
 ## Links
 
-- Ratios formula source: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Ratios.txt
+- Ratios formula source: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Ratios.txt
 - Ryan Duguid: https://duguid.com.au/about/
 - Download the workbook and check its hash: https://duguid.com.au/tools/ozzit/#download
 - oz.AboutRatios λ: https://duguid.com.au/tools/ozzit/functions/ratios/#oz-aboutratios
@@ -2157,15 +2157,15 @@ Source: https://duguid.com.au/tools/ozzit/functions/utilities/
 
 The 18 Utilities formulas cover standalone copies of the Essentials functions, each with a U suffix. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
 
-Release v3.15.1. Read from the released Utilities formula source, which the workbook compiles.
+Release v3.16.0. Read from the released Utilities formula source, which the workbook compiles.
 
-By Ryan Duguid. Published 20 October 2026. Last reviewed 19 December 2026.
+By Ryan Duguid. Published 20 October 2026. Last reviewed 20 December 2026.
 
 ## Using these functions
 
 Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
 
-The text below is the help each function carries in the v3.15.1 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
+The text below is the help each function carries in the v3.16.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
 
 ## All 18 functions
 
@@ -2601,7 +2601,7 @@ Previous name: nabla.u.RangeToDAλ.
 
 ## Links
 
-- Utilities formula source: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Utilities.txt
+- Utilities formula source: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Utilities.txt
 - Ryan Duguid: https://duguid.com.au/about/
 - Download the workbook and check its hash: https://duguid.com.au/tools/ozzit/#download
 - oz.AboutUtilities λ: https://duguid.com.au/tools/ozzit/functions/utilities/#oz-aboututilities

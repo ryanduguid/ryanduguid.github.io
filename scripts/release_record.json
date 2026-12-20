@@ -20,10 +20,10 @@
       "application_path": "apps/aus-accounting-mcp",
       "registry_identity": "io.github.ryanduguid/aus-accounting",
       "published": {
-        "version": "0.15.1",
-        "released_utc": "2026-12-16T06:35:07Z",
-        "verified": "2026-12-17",
-        "release_url": "https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.1",
+        "version": "0.16.0",
+        "released_utc": "2026-12-19T20:12:42Z",
+        "verified": "2026-12-20",
+        "release_url": "https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.16.0",
         "pypi_url": "https://pypi.org/project/aus-accounting-mcp/",
         "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.ryanduguid%2Faus-accounting/versions/latest",
         "registry_status": "active, latest"
@@ -31,8 +31,8 @@
       "documented": {
         "page": "tools/australian-tax-ai-agents/index.html",
         "version": "0.9.0",
-        "visible_label": "Current release aus-accounting-mcp v0.15.1",
-        "software_version": "0.15.1",
+        "visible_label": "Current release aus-accounting-mcp v0.16.0",
+        "software_version": "0.16.0",
         "pinned_engines": {
           "payday-super-checker": "0.2.3",
           "ato-benchmark-compare": "0.2.2",
@@ -46,7 +46,7 @@
         "payday-super-checker": "0.2.3",
         "ato-benchmark-compare": "0.2.2",
         "div7a-loan-review": "0.3.2",
-        "australian-tax-calculators": "2.1.3",
+        "australian-tax-calculators": "2.2.0",
         "gst-review": "0.1.0",
         "lodgment-calendar": "0.2.0"
       },
@@ -64,9 +64,9 @@
         }
       ],
       "notes": [
-        "GitHub, PyPI and the official MCP Registry list 0.15.1. The current server requires Python 3.14 or later. Release 0.3.0 remains available for Python 3.11 to 3.13 and 0.2.12 for Python 3.10.",
+        "GitHub, PyPI and the official MCP Registry list 0.16.0. The current server requires Python 3.14 or later. Release 0.3.0 remains available for Python 3.11 to 3.13 and 0.2.12 for Python 3.10.",
         "0.6.0 adds GST coding review and BAS reconciliation through gst-review 0.1.0 and pins the Apache-2.0 releases of the payday, benchmark and Division 7A engines, which change no check, comparison or review.",
-        "The guide retains the 0.9.0 release history and the demonstration pinned to 0.2.8. The published 0.15.1 overview records the separately verified calculator requirements.",
+        "The guide retains the 0.9.0 release history and the demonstration pinned to 0.2.8. The published 0.16.0 overview records the separately verified calculator requirements.",
         "0.7.0 adds lodgment due-date lookup through lodgment-calendar 0.1.0 and a bundled-data freshness report. Missing facts or recorded periods remain UNKNOWN.",
         "0.7.1 pins payday-super-checker 0.2.3, whose only change is to its Employment Hero export profile. The server imports no vendor export, so no tool output changes except engine_version, now 0.2.3 for the payday tools.",
         "0.8.0 moves to the Ryan Duguid Public Attribution Licence 1.0 and lists 25 tools, up from 22, adding get_reviewed_rate, validate_abn and validate_acn. Its searches match whole words only and search_tax_rates leaves out superseded rows by default, both breaking changes. Engine pins are unchanged.",
@@ -78,7 +78,8 @@
         "0.14.0 advertises 179 worksheet kinds with calculators 2.0.0, including the franking account rollover correction. Other engine pins are unchanged.",
         "0.14.2 advertises 179 worksheet kinds with calculators 2.0.0 and adds optional PII-free JSONL audit logging, raw-TFN and BSB leak guards, and prompt safety tags. Other engine pins are unchanged.",
         "0.15.0 advertises 179 worksheet kinds with calculators 2.1.1. The other engine versions are unchanged.",
-        "0.15.1 advertises 179 worksheet kinds with calculators 2.1.3. The other engine versions are unchanged."
+        "0.15.1 advertises 179 worksheet kinds with calculators 2.1.3. The other engine versions are unchanged.",
+        "0.16.0 advertises 181 worksheet kinds with calculators 2.2.0, adding CPI indexation and lease remeasurement."
       ]
     },
     "ozzit": {
@@ -86,27 +87,27 @@
       "distribution": "ozzit.xlsx",
       "repository": "https://github.com/ryanduguid/Ozzit",
       "published": {
-        "version": "3.15.1",
-        "released_utc": "2026-12-18T16:02:59Z",
-        "verified": "2026-12-19",
-        "release_url": "https://github.com/ryanduguid/Ozzit/releases/tag/v3.15.1",
-        "download_url": "https://github.com/ryanduguid/Ozzit/releases/download/v3.15.1/ozzit.xlsx",
-        "asset_sha256": "534164677e7ec24189a745b856b4e9a1d8d150508c0e8c23dbd764d8fd6bbcea",
-        "asset_bytes": 706240
+        "version": "3.16.0",
+        "released_utc": "2026-12-19T17:20:45Z",
+        "verified": "2026-12-20",
+        "release_url": "https://github.com/ryanduguid/Ozzit/releases/tag/v3.16.0",
+        "download_url": "https://github.com/ryanduguid/Ozzit/releases/download/v3.16.0/ozzit.xlsx",
+        "asset_sha256": "34d2d345cdae06d5b9fcbc96f30c7dac949636835ca823d172efbe248a95d8c7",
+        "asset_bytes": 707364
       },
       "documented": {
         "page": "tools/ozzit/index.html",
-        "version": "3.15.1",
-        "visible_label": "Current release Ozzit v3.15.1",
-        "software_version": "3.15.1",
-        "tag": "v3.15.1",
+        "version": "3.16.0",
+        "visible_label": "Current release Ozzit v3.16.0",
+        "software_version": "3.16.0",
+        "tag": "v3.16.0",
         "supporting_files": [
           "CITATION.cff",
           "functions.csv",
           "docs/workbook-use.md"
         ],
-        "asset_sha256": "534164677e7ec24189a745b856b4e9a1d8d150508c0e8c23dbd764d8fd6bbcea",
-        "asset_bytes": 706240
+        "asset_sha256": "34d2d345cdae06d5b9fcbc96f30c7dac949636835ca823d172efbe248a95d8c7",
+        "asset_bytes": 707364
       }
     },
     "au-fpa-pack": {
@@ -114,10 +115,10 @@
       "distribution": "au-fpa-pack",
       "repository": "https://github.com/ryanduguid/OzFPA",
       "published": {
-        "version": "0.14.0",
-        "released_utc": "2026-12-18T16:34:06Z",
-        "verified": "2026-12-19",
-        "release_url": "https://github.com/ryanduguid/OzFPA/releases/tag/v0.14.0",
+        "version": "0.16.0",
+        "released_utc": "2026-12-20T02:53:36Z",
+        "verified": "2026-12-20",
+        "release_url": "https://github.com/ryanduguid/OzFPA/releases/tag/v0.16.0",
         "pypi_url": "https://pypi.org/project/au-fpa-pack/"
       },
       "documented": {

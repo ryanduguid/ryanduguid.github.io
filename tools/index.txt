@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/
 
 Browse collections or find a business calculator. Each tool links to its version’s licence.
 
-Last reviewed 19 December 2026.
+Last reviewed 20 December 2026.
 
 ## Try a worked example
 
@@ -38,7 +38,7 @@ Writes a tidy CSV only after month movement and year-to-date debits and credits 
 
 Delivery
 
-Python
+Rust
 
 Boundary
 

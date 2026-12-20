@@ -131,9 +131,9 @@ Browse reproducible evaluations Set up AI tools
 
 ### Latest tool releases
 
-- Subcontractor ledger skills for construction and mining v0.15.0 19 December 2026
-- Ozzit v3.15.1 19 December 2026
-- Aus Accounting MCP v0.15.1 16 December 2026
+- Xero trial balance CSV export tool v1.0.1 20 December 2026
+- Ozzit v3.16.0 20 December 2026
+- Monthly Close Controls v1.7.0 20 December 2026
 
 ### Four-step adoption ladder
 
@@ -171,6 +171,7 @@ Browse reproducible evaluations Set up AI tools
 - guide’s approval record: https://www.openaccountants.com/skills/au-capital-gains-2
 - Browse reproducible evaluations: https://duguid.com.au/evaluate/
 - Set up AI tools: https://duguid.com.au/tools/australian-tax-ai-agents/#install
+- Xero trial balance CSV export tool v1.0.1: https://duguid.com.au/tools/xero-trial-balance/
 
 ---
 
@@ -192,13 +193,13 @@ I hold a Bachelor of Commerce (Accounting) from the University of Newcastle, am 
 
 To send feedback on a tool or example, use the Contact page.
 
-Last reviewed 19 December 2026.
+Last reviewed 20 December 2026.
 
 ## The short facts
 
 Name | Ryan Duguid
 Based in | Newcastle, NSW, Australia
-Flagship projects | 137 Australian tax and business calculators, 7,430 ATO depreciation effective lives, Ozzit (v3.15.1: 199 Excel LAMBDA functions and 7 help tables), Aus Accounting MCP, Workpaper Review Gate and Monthly Close Controls
+Flagship projects | 137 Australian tax and business calculators, 7,430 ATO depreciation effective lives, Ozzit (v3.16.0: 199 Excel LAMBDA functions and 7 help tables), Aus Accounting MCP, Workpaper Review Gate and Monthly Close Controls
 Field | Accounting, Australian taxation, payroll and statutory compliance
 Professional body | I am a Provisional CA ANZ Member.
 
@@ -280,7 +281,7 @@ I write and maintain this site in my own time and on my own equipment.
 - 137 Australian tax and business calculators: https://duguid.com.au/tools/#tools-spotlight-title
 - 7,430 ATO depreciation effective lives: https://duguid.com.au/tools/depreciation-rates/
 - Ozzit: https://duguid.com.au/tools/ozzit/
-- v3.15.1: https://github.com/ryanduguid/Ozzit/releases/tag/v3.15.1
+- v3.16.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.16.0
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
 - Workpaper Review Gate: https://duguid.com.au/tools/workpaper-review-gate/
 - Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
@@ -780,7 +781,7 @@ Source: https://duguid.com.au/works-with/
 
 Find a tool for the software you already use. Start with a read-only Xero export or accounting tools and workflows for Claude.
 
-Published 25 October 2026. Last reviewed 25 October 2026.
+Published 25 October 2026. Last reviewed 20 December 2026.
 
 ## Xero
 
@@ -792,7 +793,7 @@ Xero trial balance CSV export
 
 Needs
 
-Python, a Xero developer app and consent for the selected organisation.
+The native exporter, a Xero developer app and consent for the selected organisation.
 
 Try first
 
@@ -850,19 +851,19 @@ Source: https://duguid.com.au/works-with/xero/
 
 Export a Xero trial balance to a local CSV for review in Excel, Power BI or pandas. Both monthly movement and year-to-date totals must balance before the exporter writes the file.
 
-Published 25 October 2026. Last reviewed 4 November 2026.
+Published 25 October 2026. Last reviewed 20 December 2026.
 
 ## Export a trial balance
 
 Xero trial balance CSV export reads Xero’s Trial Balance reporting API and produces consistent account, debit, credit and year-to-date columns. A balanced file is an input for review; it does not establish that the accounts are complete or correctly classified.
 
-Use the released Python exporter, v0.1.15. The tool guide keeps the pinned installation commands and first export together. The repository’s default branch contains an unreleased Rust implementation with a different installation path.
+Use the released native exporter, v1.0.1. The tool guide keeps the pinned installation commands and first export together. Use xero-tb-auth for consent and export-tb for the CSV.
 
 Open the Xero installation and first run guide
 
 ## What you need
 
-1. Python 3.11 or later, Git and a local working directory for the released exporter.
+1. Rust 1.99 or later, Git and a local working directory for the released exporter.
 2. A Xero developer app with the local callback configured as the installation guide specifies. Keep its client secret and token files on your own machine. Xero’s free Starter plan lets an app have up to 5 connections, at 1,000 API calls a day per organisation. Core allows up to 50 for A$35 a month excluding tax, including 10 GB of API data egress, then A$2.40 a GB. An integration an accountant or bookkeeper builds solely for their own practice or a single client is exempt from this pricing, as Xero determines.
 3. A Xero user able to grant the requested access to the organisation. Start with the Demo Company before using a live organisation.
 4. An as-at date, the intended organisation and a decision about accrual or cash basis. Check those choices against the report you expect.
@@ -907,7 +908,7 @@ Return to Works with for the other supported software route.
 ## Links
 
 - Xero trial balance CSV export: https://duguid.com.au/tools/xero-trial-balance/
-- released Python exporter, v0.1.15: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v0.1.15
+- released native exporter, v1.0.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.1
 - Open the Xero installation and first run guide: https://duguid.com.au/tools/xero-trial-balance/#get-it
 - Starter plan: https://developer.xero.com/pricing
 - exempt from this pricing: https://developer.xero.com/faq/pricing-and-policy-updates
@@ -931,15 +932,15 @@ Source: https://duguid.com.au/works-with/claude/
 
 Use https://duguid.com.au/mcp for public stateless checks, local aus-accounting-mcp stdio to run the engine on your machine (subject to your Claude client’s cloud model and data-handling policies) and released accounting skills in Claude Code.
 
-Published 25 October 2026. Last reviewed 17 December 2026.
+Published 25 October 2026. Last reviewed 20 December 2026.
 
 ## Choose a route
 
 ### Calculations through Aus Accounting MCP
 
-Aus Accounting MCP gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing and tax worksheets. GitHub, PyPI and the official MCP Registry list v0.15.1.
+Aus Accounting MCP gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing and tax worksheets. GitHub, PyPI and the official MCP Registry list v0.16.0.
 
-For quick checks in Claude’s web app, the hosted connector v0.2.0 offers 8 stateless tools at https://duguid.com.au/mcp. It runs without an API key until 31 March 2027 00:00 UTC (11 am AEDT). For the full tool set, run the local stdio server in Claude Code or Claude Desktop. The v0.15.1 client integration guide covers manual setup with calculators 2.1.3.
+For quick checks in Claude’s web app, the hosted connector v0.2.0 offers 8 stateless tools at https://duguid.com.au/mcp. It runs without an API key until 31 March 2027 00:00 UTC (11 am AEDT). For the full tool set, run the local stdio server in Claude Code or Claude Desktop. The v0.16.0 client integration guide covers manual setup with calculators 2.2.0.
 
 ### Preparation through accounting skills
 
@@ -959,7 +960,7 @@ Verify the live hosted connector with a fictional, non-confidential GST check be
 ## Set up and try
 
 1. For MCP in Claude Code: install Python 3.14 or later and uv, then open the installation guide and choose the Claude Code tab. Check the installed version; the unpinned command may reuse a cached package.
-2. For MCP in Claude Desktop: open the v0.15.1 bundle after checking its SHA256SUMS. It includes the calculators executable for x86-64 Linux and Windows. For manual pinned stdio setup, use the v0.15.1 guide. The hosted connector download is a Worker archive, not an MCPB bundle.
+2. For MCP in Claude Desktop: open the v0.16.0 bundle after checking its SHA256SUMS. It includes the calculators executable for x86-64 Linux and Windows. For manual pinned stdio setup, use the v0.16.0 guide. The hosted connector download is a Worker archive, not an MCPB bundle.
 3. For skills in Claude Code: use Git, Node and a working Claude Code installation. Choose Skills in the installation guide to copy the tagged release into a project. This route does not start the MCP server.
 
 Try the fictional MCP demonstration before supplying your own figures. It runs a pinned historical release outside Claude, so you can inspect the expected tool output separately from an assistant’s explanation. Retain the version and caveats with the result.
@@ -1003,13 +1004,13 @@ For Xero report access, use the separate Xero exporter guide. Return to Works wi
 ## Links
 
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
-- v0.15.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.1
+- v0.16.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.16.0
 - hosted connector v0.2.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.2.0
-- v0.15.1 client integration guide: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.15.1/apps/aus-accounting-mcp/README.md#client-integration
+- v0.16.0 client integration guide: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.16.0/apps/aus-accounting-mcp/README.md#client-integration
 - Australian Accounting Skills v0.15.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.15.0
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
 - installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
-- v0.15.1 bundle: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle/v0.15.1
+- v0.16.0 bundle: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle/v0.16.0
 - fictional MCP demonstration: https://duguid.com.au/tools/australian-tax-ai-agents/#try-example
 - released BAS preparation example: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.4.0/docs/bas-walkthrough.md
 - MCP limits: https://duguid.com.au/tools/australian-tax-ai-agents/#limits
@@ -1032,7 +1033,7 @@ Check the records behind each tool, from its published release to the tests you 
 
 Verify a release Inspect a source Reproduce a result
 
-Last reviewed 19 December 2026.
+Last reviewed 20 December 2026.
 
 ## Results you can check
 
@@ -1040,7 +1041,7 @@ Australian Accounting’s Division 7A, Payday Super and MCP results below each c
 
 - Division 7A. On 7 October 2026 the minimum yearly repayment function of the ATO’s Division 7A calculator and decision tool and the div7a-loan-review Python 0.2.0 source agreed to the cent on 12,800 fictional cases with no repayments, for 2019-20 to 2026-27. Its repayment code and rate table are unchanged to the published 0.3.2, but the comparison was not rerun on later releases or the unreleased Rust port. It covers the repayment figure only, not the calculator’s interest or closing balance (record and limits).
 - Payday Super. For wages paid on 30 July 2026, payday-super-check 0.2.3 gives a due date of 11 August 2026, because NT Picnic Day on 3 August is not a business day. The ATO’s worked example gives the same date on the usual 7 business day path. Run and read 5 November 2026.
-- MCP tools. Aus Accounting MCP 0.15.1, the published release, lists 29 tools and serves 179 worksheet kinds with the 2.1.3 calculators executable. Release 0.13.0 served 148 kinds with calculators 1.4.0 and added find_citing_provisions and itr_label. Release 0.12.0 served 102 worksheet kinds with calculators 1.2.0 and 0.11.0 served 66 with calculators 1.1.0. Release 0.10.0 added validate_bsb_format and validate_account_number_format. 0.9.0 added no tool to 0.8.0, which listed 25 local tools on 13 November 2026, including get_reviewed_rate, validate_abn and validate_acn.
+- MCP tools. Aus Accounting MCP 0.16.0, the published release, lists 29 tools and serves 181 worksheet kinds with the 2.2.0 calculators executable. Release 0.13.0 served 148 kinds with calculators 1.4.0 and added find_citing_provisions and itr_label. Release 0.12.0 served 102 worksheet kinds with calculators 1.2.0 and 0.11.0 served 66 with calculators 1.1.0. Release 0.10.0 added validate_bsb_format and validate_account_number_format. 0.9.0 added no tool to 0.8.0, which listed 25 local tools on 13 November 2026, including get_reviewed_rate, validate_abn and validate_acn.
 
 ### Worked-example verification matrix
 
@@ -1158,11 +1159,11 @@ View certificate (PDF) Xero trial balance export and review workflow
 
 Install commands are under Adopt. The package, release, compatibility and licence links below point to maintained records.
 
-- Aus Accounting MCP: MCP Registry, PyPI, repository, releases, engine compatibility source and GNU Affero General Public License v3.0 or later (v0.15.1).
+- Aus Accounting MCP: MCP Registry, PyPI, repository, releases, engine compatibility source and GNU Affero General Public License v3.0 or later (v0.16.0).
 - payday-super-checker: PyPI, repository, releases, release records and Apache License 2.0 (v0.2.3).
 - ATO benchmarks, trust distributions and company tax: ato-benchmark-compare repository, releases and Apache License 2.0 (v0.2.2); Solomon’s Sword repository, releases and GNU Affero General Public License v3.0 or later (v1.0.0); The Exchequer Tally repository, releases and GNU Affero General Public License v3.0 or later (v1.0.0).
 - Agent skills and construction WIP: Australian Accounting Skills, releases and Apache License 2.0 (v0.15.0); Hardhat Ledger, releases and Apache License 2.0 (v0.15.0); TheWIPTally repository and Apache License 2.0 (v0.2.0).
-- Xero export and Workpaper Review Gate: xero-trial-balance-export repository, releases, release and compatibility record and MIT License (v0.1.15); Workpaper Review Gate repository, release record and GNU Affero General Public License v3.0 or later (v1.1.0).
+- Xero export and Workpaper Review Gate: xero-trial-balance-export repository, releases, release and compatibility record and GNU Affero General Public License v3.0 or later (v1.0.1); Workpaper Review Gate repository, release record and GNU Affero General Public License v3.0 or later (v1.1.0).
 - Coal LSL calculator: site repository and Apache License 2.0 (be0f154).
 
 ## Sources and review dates
@@ -1246,7 +1247,7 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - Division 7A calculator and decision tool: https://www.ato.gov.au/calculators-and-tools/division-7a-calculator-and-decision-tool
 - record and limits: https://github.com/ryanduguid/australian-accounting/blob/main/packages/div7a-loan-review/docs/ato-calculator-comparison-2026-10-07.md
 - ATO’s worked example: https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/payment-deadlines-for-payday-super
-- 2.1.3 calculators executable: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.15.1/apps/aus-accounting-mcp/README.md
+- 2.2.0 calculators executable: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.16.0/apps/aus-accounting-mcp/README.md
 - scripts/business-calculators.test.mjs: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - scripts/depreciation-rates.test.mjs: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/depreciation-rates.test.mjs
 - scripts/work-expenses.test.mjs: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/work-expenses.test.mjs
@@ -1280,7 +1281,7 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - repository: https://github.com/ryanduguid/australian-accounting
 - releases: https://github.com/ryanduguid/australian-accounting/releases
 - engine compatibility source: https://github.com/ryanduguid/australian-accounting/blob/main/apps/aus-accounting-mcp/pyproject.toml
-- GNU Affero General Public License v3.0 or later (v0.15.1): https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.15.1/apps/aus-accounting-mcp/LICENSE
+- GNU Affero General Public License v3.0 or later (v0.16.0): https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.16.0/apps/aus-accounting-mcp/LICENSE
 - PyPI: https://pypi.org/project/payday-super-checker/
 - repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker
 - release records: https://github.com/ryanduguid/australian-accounting/blob/main/packages/payday-super-checker/RELEASE_NOTES.md
@@ -1299,7 +1300,7 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - xero-trial-balance-export repository: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export
 - releases: https://github.com/ryanduguid/accounting-review-pipeline/releases
 - release and compatibility record: https://github.com/ryanduguid/accounting-review-pipeline/blob/main/packages/xero-trial-balance-export/RELEASE_NOTES.md
-- MIT License (v0.1.15): https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v0.1.15/packages/xero-trial-balance-export/LICENSE
+- GNU Affero General Public License v3.0 or later (v1.0.1): https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.1/packages/xero-trial-balance-export/LICENSE
 - Workpaper Review Gate repository: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/review-ready-gate
 - release record: https://github.com/ryanduguid/accounting-review-pipeline/blob/main/packages/review-ready-gate/RELEASE_NOTES.md
 - GNU Affero General Public License v3.0 or later (v1.1.0): https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.1.0/packages/review-ready-gate/LICENSE
@@ -4179,7 +4180,7 @@ Source: https://duguid.com.au/tools/
 
 Browse collections or find a business calculator. Each tool links to its version’s licence.
 
-Last reviewed 19 December 2026.
+Last reviewed 20 December 2026.
 
 ## Try a worked example
 
@@ -4209,7 +4210,7 @@ Writes a tidy CSV only after month movement and year-to-date debits and credits 
 
 Delivery
 
-Python
+Rust
 
 Boundary
 
@@ -4736,7 +4737,7 @@ A refusal is a question handed back. A limitation is an answer you should not re
 
 Each entry names the trigger, what it affects, what stays correct and the step that settles it.
 
-Published 16 September 2026. Last reviewed 17 December 2026. The 22 September review qualifies PSC-1 and PSC-2 and records the published workbook difference; the other entries retain their review scope.
+Published 16 September 2026. Last reviewed 20 December 2026. The 22 September review qualifies PSC-1 and PSC-2 and records the published workbook difference; the other entries retain their review scope.
 
 ## What belongs here
 
@@ -4754,7 +4755,7 @@ Every entry below is declared at runtime by the tool that carries it, so a reade
 Recorded as PSC-1 against release payday-super-checker/v0.1.4. Release payday-super-checker/v0.1.6 (20 September 2026) makes the extrapolation an opt-in: a default run withholds the estimate for the row instead.
 
 Field | Detail
-Trigger | Any day in the notional earnings period falls after the last quarter recorded in the tool’s general interest charge table, and the run was started with --allow-stale-gic. Without that flag the row keeps its verdict, its days late and its shortfall and carries no SG charge estimate at all, with a caveat naming the day, the last quarter on record and the file to update. The MCP server has no equivalent option. The published server, aus-accounting-mcp 0.15.1, pins checker 0.2.3, so a result it returns never carries an extrapolated figure. The tagged 0.1.6 Excel workbook differs: it extrapolates after 31 December 2026. The workbook version note records the 0.1.7 correction and verification scope.
+Trigger | Any day in the notional earnings period falls after the last quarter recorded in the tool’s general interest charge table, and the run was started with --allow-stale-gic. Without that flag the row keeps its verdict, its days late and its shortfall and carries no SG charge estimate at all, with a caveat naming the day, the last quarter on record and the file to update. The MCP server has no equivalent option. The published server, aus-accounting-mcp 0.16.0, pins checker 0.2.3, so a result it returns never carries an extrapolated figure. The tagged 0.1.6 Excel workbook differs: it extrapolates after 31 December 2026. The workbook version note records the 0.1.7 correction and verification scope.
 Effect | With the flag, the last known quarterly rate is carried forward, so the notional earnings component under SGAA 1992 s 19A compounds at a rate the ATO has not published for that quarter. The administrative uplift under s 19B(1) is a percentage of shortfalls plus notional earnings, so every scenario with a non-zero uplift moves with the extrapolated figure. The percentage is not fixed: it spans 0% for the low estimate (clean 24-month history with a voluntary disclosure inside 30 days) to 60% for the high estimate (prior history, no disclosure). Both exposure totals move, including the low one: the notional earnings are added into each total before the uplift, so only the low estimate’s uplift component is unmoved, because 0% of a larger base is still nil. Do not read the low estimate as a rate-independent floor.
 Unaffected by this rate issue | The verdict calculation does not use the GIC table. All 6 verdicts, ON_TIME, AT_RISK, LATE, UNPAID, UNKNOWN and SKIPPED, are decided by the deadline and fund receipt tests, which never read the rate table. Deadlines, business-day arithmetic, matched and remitted amounts, and the SG shortfall itself are unaffected. The exposure estimate is the only consumer of the rate. Separately, the receipt amount limitation and the matching limitations below can affect a verdict. A sound verdict does not make the row’s figures sound: a LATE or UNPAID row carries the exposure estimate this entry qualifies when the run asked for it, and shows none on a default run past the table; a SKIPPED row has no estimate to qualify.
 Declared at runtime | Asking for the estimate is the first signal. A caveat on the result then names the table’s end date, the rate carried forward and the file to update. On a default run the caveat instead says the notional earnings and the SG charge estimate were not assessed for that row, and the five charge columns of report.csv are empty rather than nil.
@@ -6264,15 +6265,15 @@ Source: https://duguid.com.au/tools/xero-trial-balance/
 
 The Xero trial balance export pulls the trial balance from Xero’s own reporting API and refuses to write the CSV unless both the month’s movement and the year-to-date figures balance.
 
-Current release xero-trial-balance-export v0.1.15, 12 October 2026, from the accounting-review-pipeline repository. Release licence: MIT License. Published 24 August 2026. Last reviewed 23 November 2026.
+Current release xero-trial-balance-export v1.0.1, 20 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 20 December 2026.
 
 Delivery
 
-Python
+Rust
 
 Needs
 
-Python 3.11 or later and a Xero developer app (free Starter plan: up to 5 connections, 1,000 API calls a day per organisation)
+A native executable and a Xero developer app (free Starter plan: up to 5 connections, 1,000 API calls a day per organisation)
 
 Boundary
 
@@ -6283,7 +6284,7 @@ Install the exporter Read the worked example
 ## Export a dated trial balance
 
 ```
-python export_tb.py --date 2026-06-30
+export-tb --date 2026-06-30
 ```
 
 CSV written only when movement and YTD balance
@@ -6307,29 +6308,29 @@ Related work: XeroAPI accepted my correction to its command-line report flags. I
 
 Read-only (accounting.reports.trialbalance.read); this tool cannot write to any ledger.
 
-MIT-licensed utility code, no warranty; outputs feed professional review like any other workpaper input.
+The exporter comes without a warranty. Review the CSV before you use it as a workpaper input.
 
 ## Get it
 
-The commands install v0.1.15 under the MIT License. Setup needs Python 3.11 or later and a Xero developer app, about 5 minutes of one-off setup. Xero’s free Starter plan lets an app have up to 5 connections, at 1,000 API calls a day per organisation; Works with Xero covers the paid plans and Xero’s exemption for an integration built solely for your own practice or a single client. It works with Xero’s free Demo Company, so nothing has to touch a live ledger. A command-line tool for whoever runs Python at your firm.
+The commands install v1.0.1 under the GNU Affero General Public License v3.0 or later. Setup needs Git, Rust 1.99 or later and a Xero developer app, about 5 minutes of one-off setup. Xero’s free Starter plan lets an app have up to 5 connections, at 1,000 API calls a day per organisation; Works with Xero covers the paid plans and Xero’s exemption for an integration built solely for your own practice or a single client. It works with Xero’s free Demo Company, so nothing has to touch a live ledger.
 
 ```
 git clone https://github.com/ryanduguid/accounting-review-pipeline.git
-git -C accounting-review-pipeline checkout xero-trial-balance-export/v0.1.15
+git -C accounting-review-pipeline checkout xero-trial-balance-export/v1.0.1
 cd accounting-review-pipeline/packages/xero-trial-balance-export
-python -m pip install --require-hashes -r requirements.lock
+cargo install --locked --path .
 # copy .env.example to .env and add the app's client ID and secret, then:
-python auth.py
+xero-tb-auth
 ```
 
 First success takes one command. After the one-off consent step above, export a dated trial balance:
 
 ```
-python export_tb.py --date 2026-06-30
+export-tb --date 2026-06-30
 # writes a CSV such as demo-company-au-...-tb-2026-06-30-accrual.csv, only when both balance checks pass
 ```
 
-The commands below install the current release, v0.1.15 (its source). The default branch below is newer, unreleased work. The fictional worked example stays pinned to v0.1.6, the release its evaluation tests.
+The commands above install the current release, v1.0.1 (its source). The native commands replace the Python scripts. The CSV columns and token cache carry over. The fictional worked example stays pinned to v0.1.6, the release its evaluation tests.
 
 Source on GitHub
 
@@ -6375,16 +6376,16 @@ No file is written. The balance check runs before anything reaches disk, and bot
 
 ## Links
 
-- v0.1.15: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v0.1.15
+- v1.0.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.1
 - accounting-review-pipeline: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export
-- MIT License: https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v0.1.15/packages/xero-trial-balance-export/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.1/packages/xero-trial-balance-export/LICENSE
 - Install the exporter: https://duguid.com.au/tools/xero-trial-balance/#get-it
 - Read the worked example: https://duguid.com.au/tools/xero-trial-balance/#synthetic-worked-example
 - XeroAPI accepted my correction to its command-line report flags: https://github.com/XeroAPI/xero-command-line/pull/44
 - Read the accepted-work record: https://duguid.com.au/evidence/#accepted-upstream-work
 - Starter plan: https://developer.xero.com/pricing
 - Works with Xero: https://duguid.com.au/works-with/xero/
-- its source: https://github.com/ryanduguid/accounting-review-pipeline/tree/xero-trial-balance-export/v0.1.15/packages/xero-trial-balance-export
+- its source: https://github.com/ryanduguid/accounting-review-pipeline/tree/xero-trial-balance-export/v1.0.1/packages/xero-trial-balance-export
 - Open an issue: https://github.com/ryanduguid/accounting-review-pipeline/issues
 - contact page: https://duguid.com.au/contact/
 - Report a correction: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml
@@ -6404,17 +6405,17 @@ No file is written. The balance check runs before anything reaches disk, and bot
 
 Source: https://duguid.com.au/tools/australian-tax-ai-agents/
 
-> Aus Accounting MCP v0.15.1: a local MCP server for ATO benchmarks, Payday Super timing, GST review and tax worksheets from the calculators executable.
+> Aus Accounting MCP v0.16.0: a local MCP server for ATO benchmarks, Payday Super timing, GST review and tax worksheets from the calculators executable.
 
 # Aus Accounting MCP
 
-Aus Accounting MCP v0.15.1 is a local Model Context Protocol server for Australian accounting checks: ATO small business benchmarks, Payday Super timing, limited Division 7A review, GST coding and BAS reconciliation review, and tax and super worksheets from the calculators executable.
+Aus Accounting MCP v0.16.0 is a local Model Context Protocol server for Australian accounting checks: ATO small business benchmarks, Payday Super timing, limited Division 7A review, GST coding and BAS reconciliation review, and tax and super worksheets from the calculators executable.
 
 Inspect 2 sample calls Install Aus Accounting MCP
 
 The server runs on your machine, but a cloud-backed AI host may send tool inputs and results to its model provider; see the limits.
 
-Current release aus-accounting-mcp v0.15.1, 16 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 19 December 2026.
+Current release aus-accounting-mcp v0.16.0, 20 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 20 December 2026.
 
 Delivery
 
@@ -6492,12 +6493,12 @@ The transcript’s first line shows the source-checkout command, uv run --locked
 
 ## Adopt
 
-The current published release is aus-accounting-mcp/v0.15.1, published on GitHub and PyPI on 16 December 2026. The official MCP Registry lists the same version. With calculator release 2.1.3, the server exposes 179 worksheet kinds. Read aus-accounting://scope for each worksheet’s periods, scope and required inputs. The v0.12.0 release served 102 worksheet kinds with calculators 1.2.0 and v0.11.0 served 66 with calculators 1.1.0. The v0.9.0 release history and v0.2.8 demonstration are preserved below.
+The current published release is aus-accounting-mcp/v0.16.0, published on GitHub and PyPI on 20 December 2026. The official MCP Registry lists the same version. With calculator release 2.2.0, the server exposes 181 worksheet kinds. The 2 new worksheets cover CPI indexation and lease remeasurement. Read aus-accounting://scope for each worksheet’s periods, scope and required inputs. The v0.12.0 release served 102 worksheet kinds with calculators 1.2.0 and v0.11.0 served 66 with calculators 1.1.0. The v0.9.0 release history and v0.2.8 demonstration are preserved below.
 
 Each route runs its own server and calculators versions:
 
-- Standalone. The Claude Code and Codex commands below start the server from PyPI, 0.15.1 when this page was reviewed. Install calculators 2.1.3 separately and put it on PATH or set AUS_TAX_CALCULATORS_BIN to its absolute path. The server verifies the exact version and the executable’s SHA-256. It recognises the released x86-64 Linux and Windows digests. For a source build, set AUS_TAX_CALCULATORS_SHA256 to its verified digest. The server needs permission to run the verified copy from its temporary directory.
-- Claude Desktop bundle. aus-accounting-mcp-bundle/v0.15.1 installs server 0.15.1 from PyPI on first launch and includes the calculators executable for x86-64 Linux and Windows. On other platforms, the server release notes describe a source build.
+- Standalone. The Claude Code and Codex commands below start the server from PyPI, 0.16.0 when this page was reviewed. Install calculators 2.2.0 separately and put it on PATH or set AUS_TAX_CALCULATORS_BIN to its absolute path. The server verifies the exact version and the executable’s SHA-256. It recognises the released x86-64 Linux and Windows digests. For a source build, set AUS_TAX_CALCULATORS_SHA256 to its verified digest. The server needs permission to run the verified copy from its temporary directory.
+- Claude Desktop bundle. aus-accounting-mcp-bundle/v0.16.0 installs server 0.16.0 from PyPI on first launch and includes the calculators executable for x86-64 Linux and Windows. On other platforms, the server release notes describe a source build.
 - Tagged Claude Code Skills plugin. The Claude Code plugin in Skills v0.15.0 (commit ec4c1fb4) starts server 0.15.0 from its release commit and uses calculators 2.1.1. Install calculators 2.1.1 separately for it. The Codex plugin in the same release and the copy-only Skills install route below carry the skills only and start no MCP server; add the server with the Codex or Claude Code command below.
 
 ### Release v0.10.0
@@ -6522,7 +6523,7 @@ Open the fictional Excel forecast in desktop Excel, or send a reproducible evalu
 
 Claude Code
 
-Needs Python 3.14 or later and uv. Release v0.15.1 uses the GNU Affero General Public License v3.0 or later. Check the version uvx installs.
+Needs Python 3.14 or later and uv. Release v0.16.0 uses the GNU Affero General Public License v3.0 or later. Check the version uvx installs.
 
 ```
 # Australian Accounting & Tax MCP server for Claude Code
@@ -6531,7 +6532,7 @@ claude mcp add aus-accounting -- uvx aus-accounting-mcp
 
 Codex
 
-Needs Python 3.14 or later and uv. Release v0.15.1 uses the GNU Affero General Public License v3.0 or later. Check the version uvx installs.
+Needs Python 3.14 or later and uv. Release v0.16.0 uses the GNU Affero General Public License v3.0 or later. Check the version uvx installs.
 
 ```
 # Australian Accounting & Tax MCP server for Codex
@@ -6585,7 +6586,7 @@ The tools calculate and refuse. Professional judgement and lodgement stay human.
 
 ### What is aus-accounting-mcp?
 
-A local Model Context Protocol server for ATO benchmark comparison, Payday Super timing, limited Division 7A review and optional search of a configured Markdown library. The reference example uses v0.2.8 and its 7 worksheets. Published v0.15.1 runs the tax and super worksheets of the calculators 2.1.3 executable, alongside GST coding and BAS reconciliation review. Outputs need human review.
+A local Model Context Protocol server for ATO benchmark comparison, Payday Super timing, limited Division 7A review and optional search of a configured Markdown library. The reference example uses v0.2.8 and its 7 worksheets. Published v0.16.0 runs the tax and super worksheets of the calculators 2.2.0 executable, alongside GST coding and BAS reconciliation review. Outputs need human review.
 
 ### Is aus-accounting-mcp a hosted ATO document library?
 
@@ -6631,9 +6632,9 @@ Yes. The listing name is io.github.ryanduguid/aus-accounting. The install comman
 - Inspect 2 sample calls: https://duguid.com.au/tools/australian-tax-ai-agents/#try-example
 - Install Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - limits: https://duguid.com.au/tools/australian-tax-ai-agents/#limits
-- v0.15.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.1
+- v0.16.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.16.0
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/apps/aus-accounting-mcp
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.15.1/apps/aus-accounting-mcp/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.16.0/apps/aus-accounting-mcp/LICENSE
 - current README: https://github.com/ryanduguid/australian-accounting/tree/main/apps/aus-accounting-mcp/README.md
 - australian-accounting-skills: https://github.com/ryanduguid/australian-accounting-skills
 - australian-tax-calculators: https://github.com/ryanduguid/australian-accounting/blob/australian-tax-calculators/v0.1.5/packages/australian-tax-calculators/README.md
@@ -6649,8 +6650,8 @@ Yes. The listing name is io.github.ryanduguid/aus-accounting. The install comman
 - Income Tax Assessment Act 1936: https://www.legislation.gov.au/C1936A00027/latest/text
 - uv installed: https://docs.astral.sh/uv/
 - MIT License: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.2.8/apps/aus-accounting-mcp/LICENSE
-- calculator release 2.1.3: https://github.com/ryanduguid/australian-accounting/releases/tag/australian-tax-calculators/v2.1.3
-- aus-accounting-mcp-bundle/v0.15.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle/v0.15.1
+- calculator release 2.2.0: https://github.com/ryanduguid/australian-accounting/releases/tag/australian-tax-calculators/v2.2.0
+- aus-accounting-mcp-bundle/v0.16.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle/v0.16.0
 - Skills v0.15.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.15.0/README.md#install
 - v0.10.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.10.0
 - v0.9.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.9.0
@@ -7097,6 +7098,10 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+20 December 2026 | Xero trial balance CSV export tool | xero-trial-balance-export/v1.0.1
+20 December 2026 | Ozzit | v3.16.0
+20 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.7.0
+20 December 2026 | Aus Accounting MCP | aus-accounting-mcp/v0.16.0
 19 December 2026 | Subcontractor ledger skills for construction and mining | v0.15.0
 19 December 2026 | Ozzit | v3.15.1
 18 December 2026 | Subcontract ledger skills | v0.14.0
@@ -7302,6 +7307,10 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - site licence notice: https://duguid.com.au/privacy/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- xero-trial-balance-export/v1.0.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.1
+- v3.16.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.16.0
+- monthly-close-control-plane/v1.7.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.7.0
+- aus-accounting-mcp/v0.16.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.16.0
 - v0.25.1: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.1
 - aus-accounting-mcp/v0.15.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.1
 - v0.24.0: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.24.0
@@ -7411,13 +7420,13 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 
 Source: https://duguid.com.au/tools/monthly-close-controls/
 
-> Current release monthly-close-control-plane v1.6.1. Compare Xero trial balance CSVs locally and flag exceptions for human review.
+> Current release monthly-close-control-plane v1.7.0. Compare Xero trial balance CSVs locally and flag exceptions for human review.
 
 # Monthly Close Controls
 
 Monthly Close Controls compares current and prior Xero-shaped trial balance CSVs and writes an exception report for a human reviewer.
 
-Current release monthly-close-control-plane v1.6.1, 12 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 11 September 2026. Last reviewed 13 December 2026.
+Current release monthly-close-control-plane v1.7.0, 20 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 11 September 2026. Last reviewed 20 December 2026.
 
 Delivery
 
@@ -7522,7 +7531,7 @@ cargo run --locked --release --bin close-control -- review --current examples/cu
 
 After Cargo’s build messages, expect exit code 2 and close-control: REVIEW; 8 exception(s); 6 client query(ies) drafted, followed by the absolute path of each of the 4 pack files. The output directory is beside the checkout. Keep review packs outside version control; the command refuses an output directory inside a checkout.
 
-The 12 December 2026 release (v1.6.1) adds checks for unusual balances and postings outside the close period. The close-control signoff command records review decisions locally and flags workpapers that have changed since review or approval. Use close-control clearing-tieout for quarterly and year-end clearing account checks. You can download close-control for Linux, macOS and Windows on x86_64 and aarch64. The executables include signed provenance and run without a Rust toolchain. The release uses the GNU Affero General Public License v3.0 or later. Its release guide shows how to verify a download.
+The 20 December 2026 release (v1.7.0) adds close-control bas --source-ledger to compare workpaper rows with an independent ledger by line ID. It flags missing, extra and changed rows without changing the draft. This option is available on the command line only. The close-control signoff command records review decisions locally and flags workpapers that have changed since review or approval. Use close-control clearing-tieout for quarterly and year-end clearing account checks. You can download close-control for Linux, macOS and Windows on x86_64 and aarch64. The executables include signed provenance and run without a Rust toolchain. The release uses the GNU Affero General Public License v3.0 or later. Its release guide shows how to verify a download.
 
 Source on GitHub
 
@@ -7570,9 +7579,9 @@ No. PASS means the configured checks passed on the supplied inputs. A human stil
 
 ## Links
 
-- v1.6.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.6.1
+- v1.7.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.7.0
 - accounting-review-pipeline: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/monthly-close-control-plane
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.6.1/packages/monthly-close-control-plane/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.7.0/packages/monthly-close-control-plane/LICENSE
 - Inspect the eight exceptions: https://duguid.com.au/tools/monthly-close-controls/#worked-example
 - Run the example: https://duguid.com.au/tools/monthly-close-controls/#get-it
 - Download the generated exceptions.csv: https://duguid.com.au/assets/examples/monthly-close/exceptions.csv
@@ -7582,7 +7591,7 @@ No. PASS means the configured checks passed on the supplied inputs. A human stil
 - Xero trial balance exporter: https://duguid.com.au/tools/xero-trial-balance/
 - pinned source documentation: https://github.com/ryanduguid/accounting-review-pipeline/blob/1ce98d50f1c81d9f9873d47986a33a42f40f4e96/packages/monthly-close-control-plane/README.md
 - FSL-1.1-ALv2: https://github.com/ryanduguid/accounting-review-pipeline/blob/1ce98d50f1c81d9f9873d47986a33a42f40f4e96/packages/monthly-close-control-plane/LICENSE
-- release guide: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.6.1/packages/monthly-close-control-plane/RELEASING.md
+- release guide: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.7.0/packages/monthly-close-control-plane/RELEASING.md
 - Open an issue: https://github.com/ryanduguid/accounting-review-pipeline/issues
 - Report a correction: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml
 - Check a workpaper pack before manager review: https://duguid.com.au/tools/workpaper-review-gate/
@@ -25436,7 +25445,7 @@ XLSX, 23,506 bytes. Source revision 386c7ff, MIT License. Needs desktop Excel wi
 
 Lumbridge Services is fictional. Every business, customer, invoice, balance and date here is fictional, and all amounts are Australian dollars (AUD). No client outcome is described.
 
-Published 18 September 2026. Last reviewed 19 December 2026.
+Published 18 September 2026. Last reviewed 20 December 2026.
 
 Quarterly profit before tax
 
@@ -25559,7 +25568,7 @@ To reproduce the additional sensitivity rows, run the same command with --delay-
 
 ## Provenance and verification
 
-- Source. OzFPA at commit 386c7ff. That captured commit identifies the example and its assumptions. The current GitHub release is OzFPA v0.14.0.
+- Source. OzFPA at commit 386c7ff. That captured commit identifies the example and its assumptions. The current GitHub release is OzFPA v0.16.0.
 - Distributed workbook. SHA-256 e68682c349d2a28d4664da57639a86149056dd9cc12f7278afe2b794cef47a4f, 23,552 bytes. Its model and all 6 input files match the captured source after normalising line endings.
 - Formula check. A fresh check on 11 September 2026 passed all 21 monthly workbook lines against the Python model, and the repository’s offline suite passed.
 - Native Excel record. The file distributed here is the exact workbook from the original native check, dated 11 September 2026, which exercised 116 cells and 13 chart values per case at 0, 45 and 100-day delays, plus invalid input bounds, formula errors and save-and-reopen behaviour. That record covers this artefact and that scenario control only.
@@ -25618,7 +25627,7 @@ Cite as Duguid, R. (2026). Lumbridge Services fictional cash flow case [Data set
 - Jeff Brines / Guiderail’s openfpa: https://github.com/JeffBrines/openfpa
 - uv: https://docs.astral.sh/uv/
 - Read the source and assumptions at the captured commit: https://github.com/ryanduguid/OzFPA/tree/386c7ff31f7989b86445ef37d83a912fcb02bb47/examples/lumbridge-services
-- OzFPA v0.14.0: https://github.com/ryanduguid/OzFPA/releases/tag/v0.14.0
+- OzFPA v0.16.0: https://github.com/ryanduguid/OzFPA/releases/tag/v0.16.0
 - Payday Super timing: https://duguid.com.au/tools/payday-super/
 - Ozzit: Excel LAMBDA functions for Australian modelling: https://duguid.com.au/tools/ozzit/
 - Browser cash flow and planning calculators: https://duguid.com.au/tools/business-calculators/
@@ -25638,11 +25647,11 @@ Source: https://duguid.com.au/tools/ozzit/
 
 The Ozzit workbook holds 199 functions and 7 help tables for GST, financial years, depreciation, loans and leases, and every definition is visible in Excel.
 
-Download Ozzit v3.15.1 Browse worked formulas
+Download Ozzit v3.16.0 Browse worked formulas
 
-XLSX, 706,240 bytes. Needs Microsoft 365 or Excel 2024 or later. No add-in or macro.
+XLSX, 707,364 bytes. Needs Microsoft 365 or Excel 2024 or later. No add-in or macro.
 
-Current release Ozzit v3.15.1, 19 December 2026, from the Ozzit repository. Release licence: Apache License 2.0. Published 18 September 2026. Last reviewed 19 December 2026.
+Current release Ozzit v3.16.0, 20 December 2026, from the Ozzit repository. Release licence: Apache License 2.0. Published 18 September 2026. Last reviewed 20 December 2026.
 
 Delivery
 
@@ -25670,11 +25679,11 @@ Assumes a wholly taxable, GST-inclusive amount at 10%. Read the workings, the Ex
 
 An Excel workbook, not a program. Open it, copy a function into your own model, and the formula travels with the file. Every definition is a native LAMBDA stored as a defined name, so the arithmetic stays inside the workbook where a reviewer can read it.
 
-The v3.15.1 workbook carries 206 named formulas: 199 LAMBDA functions and 7 help tables that document them inside the workbook. Each module also ships an editable demonstration worksheet, and the formula source is published as plain text in the repository’s src/ folder and indexed in functions.csv.
+The v3.16.0 workbook carries 206 named formulas: 199 LAMBDA functions and 7 help tables that document them inside the workbook. Each module also ships an editable demonstration worksheet, and the formula source is published as plain text in the repository’s src/ folder and indexed in functions.csv.
 
 The Australian helpers cover GST addition and extraction with a 10% default rate, 1 July financial year labels, 5 ATO small business benchmark ratio helpers, modelling depreciation schedules and pools, AASB 16 lessee schedules and journals, PAYG withholding on salary and bonuses, hire purchase, CGT parcels, general income tax rates with the Medicare levy and study loan repayments, superannuation carry-forward concessional caps, Division 7A minimum repayments, margin scheme GST, FBT taxable values and gross-up, salary packaging, novated leases and CPI indexation. The rest of the library is general financial modelling.
 
-Release v3.15.1 adds 10 functions. oz.CPIFactorλ returns the CPI indexation factor under ITAA 1997 Subdivision 960-M, rounded to 3 decimal places. oz.RealRateλ, oz.NominalRateλ and oz.RealValueλ convert between nominal and real rates and deflate a row of amounts to constant dollars. oz.LeaseEscalationλ builds an escalated lease payment row with an optional cap, collar and ratchet. oz.FBTLoanλ, oz.FBTExpenseλ and oz.FBTDebtWaiverλ give the taxable value of loan, expense payment and debt waiver fringe benefits. oz.SalaryPackageλ and oz.NovatedLeaseλ compare annual salary packaging and novated car lease outcomes.
+Release v3.16.0 extends oz.IncomeTaxλ to 2027-28. For that year, oz.IndividualTaxTotalλ refuses a resident without full-year hospital cover or a calculation requiring a study loan repayment. Release v3.15.1 added 10 functions. oz.CPIFactorλ returns the CPI indexation factor under ITAA 1997 Subdivision 960-M, rounded to 3 decimal places. oz.RealRateλ, oz.NominalRateλ and oz.RealValueλ convert between nominal and real rates and deflate a row of amounts to constant dollars. oz.LeaseEscalationλ builds an escalated lease payment row with an optional cap, collar and ratchet. oz.FBTLoanλ, oz.FBTExpenseλ and oz.FBTDebtWaiverλ give the taxable value of loan, expense payment and debt waiver fringe benefits. oz.SalaryPackageλ and oz.NovatedLeaseλ compare annual salary packaging and novated car lease outcomes.
 
 Release v3.14.0 added 4 functions, plus a seventh help table. oz.BonusWithholdingλ applies PAYG withholding to a bonus, commission or back payment under the ATO’s Schedule 5, oz.BonusPoolλ allocates a bonus pool so the cents add to the pool, oz.IndividualTaxTotalλ adds the Medicare levy, Medicare levy surcharge and study loan repayment to income tax for 2024-25 to 2026-27, and oz.SuperCatchUpλ applies the 5-year carry-forward concessional contributions cap. Release v3.13.0 improved the workbook audit and kept the same formulas, and releases v3.10.0 to v3.12.0 added car fringe benefit, termination payment and meal entertainment functions.
 
@@ -25687,7 +25696,7 @@ What the workbook needs. Scroll sideways on small screens.
 Requires | Microsoft 365 or Excel 2024 or later, with LAMBDA and dynamic arrays
 Does not run in | LibreOffice and Excel versions before 2024, which cannot evaluate the functions
 Contains | No VBA, no macros, no add-in and no external link
-Licence | Apache License 2.0 for v3.15.1, v3.14.0, v3.13.0, v3.12.0, v3.11.0, v3.10.0, v3.9.0, v3.8.0 and v3.5.0. Releases v3.6.0 and v3.7.0 use the Ryan Duguid Public Attribution Licence 1.0. The workbooks in v3.2.0 to v3.4.2 use the MIT License.
+Licence | Apache License 2.0 for v3.16.0, v3.15.1, v3.14.0, v3.13.0, v3.12.0, v3.11.0, v3.10.0, v3.9.0, v3.8.0 and v3.5.0. Releases v3.6.0 and v3.7.0 use the Ryan Duguid Public Attribution Licence 1.0. The workbooks in v3.2.0 to v3.4.2 use the MIT License.
 Author | Ryan Duguid. Built from scratch, with provenance recorded in the repository
 
 ## Ten worked formulas
@@ -25858,9 +25867,9 @@ Link to this example · Released formula source
 
 ## All 206 named formulas
 
-Each module below lists the names its source file defines in the v3.15.1 workbook, with the released signature of each. Square brackets mark optional arguments. Each name links to its entry on a module page with its parameters, notes and worked examples: Dates, Essentials, Financial, Ratios, Utilities and Debt.
+Each module below lists the names its source file defines in the v3.16.0 workbook, with the released signature of each. Square brackets mark optional arguments. Each name links to its entry on a module page with its parameters, notes and worked examples: Dates, Essentials, Financial, Ratios, Utilities and Debt.
 
-Download the full v3.15.1 function index (CSV) for a one-line description of each, or read it on GitHub.
+Download the full v3.16.0 function index (CSV) for a one-line description of each, or read it on GitHub.
 
 ### Financial, 99 named formulas
 
@@ -26121,26 +26130,26 @@ The 15 November 2026 native Excel record evaluates this formula against the exac
 
 ## Download and use it
 
-For an older workbook, check the licence at its tag. The v3.15.1 changelog records v3.4.2 and earlier releases as MIT. The v3.1.0 grant covers the tooling and documentation and excludes the workbook and formula sources. The v3.2.0 grant explicitly includes them.
+For an older workbook, check the licence at its tag. The v3.16.0 changelog records v3.4.2 and earlier releases as MIT. The v3.1.0 grant covers the tooling and documentation and excludes the workbook and formula sources. The v3.2.0 grant explicitly includes them.
 
 Needs Microsoft 365 or Excel 2024 or later. Nothing is installed for the workbook alone, or install the workbook and CLI via Homebrew.
 
-- Download the v3.15.1 workbook under the Apache License 2.0. The release page also publishes SHA256SUMS, a provenance record and a Sigstore attestation bundle.
+- Download the v3.16.0 workbook under the Apache License 2.0. The release page also publishes SHA256SUMS, a provenance record and a Sigstore attestation bundle.
 - Or install via the Homebrew tap: brew tap ryanduguid/tap && brew install ozzit (installs the ozzit CLI and places ozzit.xlsx, oz.txt and functions.csv under $(brew --prefix)/share/ozzit).
-- Check the file before you trust it: the v3.15.1 asset is 706,240 bytes with SHA-256 534164677e7ec24189a745b856b4e9a1d8d150508c0e8c23dbd764d8fd6bbcea.
+- Check the file before you trust it: the v3.16.0 asset is 707,364 bytes with SHA-256 34d2d345cdae06d5b9fcbc96f30c7dac949636835ca823d172efbe248a95d8c7.
 - Read the source, guides and changelog, or start with the guide to opening the workbook and copying functions.
 
-To use a function in your own file, copy the cell that calls it, or copy the definition from the workbook’s name manager into your model. The copied definition travels with your workbook under the licence for the Ozzit release you copied. Cite the library with the metadata in the v3.15.1 CITATION.cff, which names the release this page documents. The default branch may already carry a later version.
+To use a function in your own file, copy the cell that calls it, or copy the definition from the workbook’s name manager into your model. The copied definition travels with your workbook under the licence for the Ozzit release you copied. Cite the library with the metadata in the v3.16.0 CITATION.cff, which names the release this page documents. The default branch may already carry a later version.
 
 ## Release verification
 
-Release v3.15.1 was built from a signed tag. Its provenance record lists the static gates it passed:
+Release v3.16.0 was built from a signed tag. Its provenance record lists the static gates it passed:
 
 - The published formula source reproduced all 206 named formulas in the workbook.
 - All 206 rows of the function index matched the workbook and the source modules.
 - All 196 signatures, parameter tables and example blocks described their own function.
 
-The repository’s release process requires a native Excel run before publication to recalculate formulas, run assertions and check cached values. The published provenance records the static checks. The v3.15.1 release notes report that the native gates passed in Excel 16.0 build 20625 on 19 December 2026: 1,129 formulas with none in error and 4,155 self-test assertions with none failed. On 15 November 2026 the ten worked formulas above returned the same results against the v3.6.0 workbook as against v3.5.0. Release v3.15.1 leaves the source of those ten functions unchanged from v3.13.0.
+The repository’s release process requires a native Excel run before publication to recalculate formulas, run assertions and check cached values. The published provenance records the static checks. The v3.16.0 release notes report that the native gates passed in Excel 16.0 build 20625 on 20 December 2026: 1,129 formulas with none in error and 4,181 self-test assertions with none failed. On 15 November 2026 the ten worked formulas above returned the same results against the v3.6.0 workbook as against v3.5.0. Release v3.16.0 leaves the source of those ten functions unchanged from v3.13.0.
 
 Those checks establish that the workbook calculates what its definitions say. They do not establish that a given accounting treatment is correct.
 
@@ -26173,7 +26182,7 @@ Ozzit includes GST, PAYG withholding on salary and bonuses, general-rate income 
 
 ### Where do I get the current release?
 
-Download Ozzit v3.15.1 from the GitHub release page or the Homebrew tap (published 19 December 2026). The release includes ozzit.xlsx, SHA256SUMS, a provenance record and a Sigstore attestation bundle. Compare the downloaded workbook’s SHA-256 with the published value before use.
+Download Ozzit v3.16.0 from the GitHub release page dated 20 December 2026. The release includes ozzit.xlsx, SHA256SUMS, a provenance record and a Sigstore attestation bundle. Compare the downloaded workbook’s SHA-256 with the published value before use.
 
 ## Related
 
@@ -26185,20 +26194,20 @@ Download Ozzit v3.15.1 from the GitHub release page or the Homebrew tap (publish
 
 ## Links
 
-- Download Ozzit v3.15.1: https://github.com/ryanduguid/Ozzit/releases/download/v3.15.1/ozzit.xlsx
+- Download Ozzit v3.16.0: https://github.com/ryanduguid/Ozzit/releases/download/v3.16.0/ozzit.xlsx
 - Browse worked formulas: https://duguid.com.au/tools/ozzit/#functions
-- v3.15.1: https://github.com/ryanduguid/Ozzit/releases/tag/v3.15.1
+- v3.16.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.16.0
 - Ozzit: https://github.com/ryanduguid/Ozzit/tree/main
-- Apache License 2.0: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/LICENSE
+- Apache License 2.0: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/LICENSE
 - Read the workings, the Excel check and the limits: https://duguid.com.au/tools/ozzit/#worked-example
 - Ryan Duguid Public Attribution Licence 1.0: https://github.com/ryanduguid/Ozzit/blob/v3.7.0/LICENSE
 - MIT License: https://github.com/ryanduguid/Ozzit/blob/v3.4.2/LICENCE
 - Read the inputs and raw results: https://duguid.com.au/assets/ozzit-reference-v3.6.0.json
 - Link to this example: https://duguid.com.au/tools/ozzit/#fn-gstextract
-- Released formula source: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Financial.txt
+- Released formula source: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Financial.txt
 - Link to this example: https://duguid.com.au/tools/ozzit/#fn-gstadd
 - Link to this example: https://duguid.com.au/tools/ozzit/#fn-financialyear
-- Released formula source: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Dates.txt
+- Released formula source: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Dates.txt
 - Link to this example: https://duguid.com.au/tools/ozzit/#fn-primecost
 - Link to this example: https://duguid.com.au/tools/ozzit/#fn-diminishingvalue
 - Link to this example: https://duguid.com.au/tools/ozzit/#fn-amortise
@@ -26212,8 +26221,8 @@ Download Ozzit v3.15.1 from the GitHub release page or the Homebrew tap (publish
 - Ratios: https://duguid.com.au/tools/ozzit/functions/ratios/
 - Utilities: https://duguid.com.au/tools/ozzit/functions/utilities/
 - Debt: https://duguid.com.au/tools/ozzit/functions/debt/
-- Download the full v3.15.1 function index (CSV): https://duguid.com.au/assets/ozzit-functions-v3.15.1.csv
-- read it on GitHub: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/functions.csv
+- Download the full v3.16.0 function index (CSV): https://duguid.com.au/assets/ozzit-functions-v3.16.0.csv
+- read it on GitHub: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/functions.csv
 - oz.AboutFinancialMore λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-aboutfinancialmore
 - oz.AboutFinancial λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-aboutfinancial
 - oz.AgeDebtors λ (Amounts, DueDates, AsAt, [Debtors], [Days]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-agedebtors
@@ -26361,7 +26370,7 @@ Download Ozzit v3.15.1 from the GitHub release page or the Homebrew tap (publish
 - oz.RetentionRatio λ ( RetainedEarnings, NetIncome ): https://duguid.com.au/tools/ozzit/functions/ratios/#oz-retentionratio
 - oz.WIPDays λ (WIP, RelatedFlow, [Days]): https://duguid.com.au/tools/ozzit/functions/ratios/#oz-wipdays
 - oz.WorkingCapitalTurnoverRatio λ ( NetAnnualSales, WorkingCapital): https://duguid.com.au/tools/ozzit/functions/ratios/#oz-workingcapitalturnoverratio
-- Released Ratios source: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Ratios.txt
+- Released Ratios source: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Ratios.txt
 - oz.AboutEssentials λ: https://duguid.com.au/tools/ozzit/functions/essentials/#oz-aboutessentials
 - oz.AvgCols λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-avgcols
 - oz.AvgRows λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-avgrows
@@ -26380,7 +26389,7 @@ Download Ozzit v3.15.1 from the GitHub release page or the Homebrew tap (publish
 - oz.RangeToDAE λ (Range, [Rows], [Columns]): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-rangetodae
 - oz.SumCols λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-sumcols
 - oz.SumRows λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-sumrows
-- Released Essentials source: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Essentials.txt
+- Released Essentials source: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Essentials.txt
 - oz.AboutUtilities λ: https://duguid.com.au/tools/ozzit/functions/utilities/#oz-aboututilities
 - oz.AvgColsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-avgcolsu
 - oz.AvgRowsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-avgrowsu
@@ -26399,7 +26408,7 @@ Download Ozzit v3.15.1 from the GitHub release page or the Homebrew tap (publish
 - oz.RangeToDAU λ (Range, [Rows], [Columns]): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-rangetodau
 - oz.SumColsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-sumcolsu
 - oz.SumRowsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-sumrowsu
-- Released Utilities source: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Utilities.txt
+- Released Utilities source: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Utilities.txt
 - oz.AboutDates λ: https://duguid.com.au/tools/ozzit/functions/dates/#oz-aboutdates
 - oz.CountDOW λ (Starts, Ends, DayOfWeek): https://duguid.com.au/tools/ozzit/functions/dates/#oz-countdow
 - oz.DateDif λ (StartDate, EndDate, [Unit]): https://duguid.com.au/tools/ozzit/functions/dates/#oz-datedif
@@ -26423,17 +26432,17 @@ Download Ozzit v3.15.1 from the GitHub release page or the Homebrew tap (publish
 - oz.DebtSculptVariableLRV λ ([OpeningBalance], Debt, CFADS, DSCR, APR, [MonthsPerPeriod], [PeriodRates]): https://duguid.com.au/tools/ozzit/functions/debt/#oz-debtsculptvariablelrv
 - oz.DebtSculptVariable λ ([OpeningBalance], Debt, CFADS, DSCR, APR, [MonthsPerPeriod], [PeriodRates]): https://duguid.com.au/tools/ozzit/functions/debt/#oz-debtsculptvariable
 - oz.InterestLRV λ (CFADS, DSCR, Principal, InterestRate): https://duguid.com.au/tools/ozzit/functions/debt/#oz-interestlrv
-- Released Debt source: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Debt.txt
+- Released Debt source: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Debt.txt
 - historical v3.2.0 screenshot record: https://github.com/ryanduguid/Ozzit/blob/v3.6.0/docs/native-gst-capture.md
-- v3.15.1 changelog: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/CHANGELOG.md
+- v3.16.0 changelog: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/CHANGELOG.md
 - v3.1.0 grant: https://github.com/ryanduguid/Ozzit/blob/v3.1.0/ATTRIBUTION.md
 - v3.2.0 grant: https://github.com/ryanduguid/Ozzit/blob/v3.2.0/ATTRIBUTION.md
 - Homebrew tap: https://github.com/ryanduguid/homebrew-tap
 - Read the source, guides and changelog: https://github.com/ryanduguid/Ozzit
-- guide to opening the workbook and copying functions: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/docs/workbook-use.md
-- the v3.15.1 CITATION.cff: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/CITATION.cff
-- provenance record: https://github.com/ryanduguid/Ozzit/releases/download/v3.15.1/provenance.json
-- release process: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/RELEASING.md
+- guide to opening the workbook and copying functions: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/docs/workbook-use.md
+- the v3.16.0 CITATION.cff: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/CITATION.cff
+- provenance record: https://github.com/ryanduguid/Ozzit/releases/download/v3.16.0/provenance.json
+- release process: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/RELEASING.md
 - Profit vs cash flow: an Australian Excel worked example: https://duguid.com.au/examples/profit-vs-cash-flow/
 - Browser calculators, nothing to install: https://duguid.com.au/tools/business-calculators/
 - Construction WIP schedule: https://duguid.com.au/tools/wip-schedule/
@@ -26452,15 +26461,15 @@ Source: https://duguid.com.au/tools/ozzit/functions/dates/
 
 The 17 Dates formulas cover periods, timelines, schedules, overlaps and Australian financial year labels. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
 
-Release v3.15.1. Read from the released Dates formula source, which the workbook compiles.
+Release v3.16.0. Read from the released Dates formula source, which the workbook compiles.
 
-By Ryan Duguid. Published 20 October 2026. Last reviewed 19 December 2026.
+By Ryan Duguid. Published 20 October 2026. Last reviewed 20 December 2026.
 
 ## Using these functions
 
 Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
 
-The text below is the help each function carries in the v3.15.1 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
+The text below is the help each function carries in the v3.16.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
 
 ## All 17 functions
 
@@ -27085,7 +27094,7 @@ The workbook help shows 1.
 
 ## Links
 
-- Dates formula source: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Dates.txt
+- Dates formula source: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Dates.txt
 - Ryan Duguid: https://duguid.com.au/about/
 - Download the workbook and check its hash: https://duguid.com.au/tools/ozzit/#download
 - oz.AboutDates λ: https://duguid.com.au/tools/ozzit/functions/dates/#oz-aboutdates
@@ -27124,15 +27133,15 @@ Source: https://duguid.com.au/tools/ozzit/functions/essentials/
 
 The 18 Essentials formulas cover row and column totals, averages, counts and range conversion for dynamic arrays. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
 
-Release v3.15.1. Read from the released Essentials formula source, which the workbook compiles.
+Release v3.16.0. Read from the released Essentials formula source, which the workbook compiles.
 
-By Ryan Duguid. Published 20 October 2026. Last reviewed 19 December 2026.
+By Ryan Duguid. Published 20 October 2026. Last reviewed 20 December 2026.
 
 ## Using these functions
 
 Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
 
-The text below is the help each function carries in the v3.15.1 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
+The text below is the help each function carries in the v3.16.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
 
 ## All 18 functions
 
@@ -27568,7 +27577,7 @@ Previous name: nabla.e.RangeToDAλ.
 
 ## Links
 
-- Essentials formula source: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Essentials.txt
+- Essentials formula source: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Essentials.txt
 - Ryan Duguid: https://duguid.com.au/about/
 - Download the workbook and check its hash: https://duguid.com.au/tools/ozzit/#download
 - oz.AboutEssentials λ: https://duguid.com.au/tools/ozzit/functions/essentials/#oz-aboutessentials
@@ -27608,15 +27617,15 @@ Source: https://duguid.com.au/tools/ozzit/functions/financial/
 
 The 99 Financial formulas cover amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
 
-Release v3.15.1. Read from the released Financial formula source, which the workbook compiles.
+Release v3.16.0. Read from the released Financial formula source, which the workbook compiles.
 
-By Ryan Duguid. Published 20 October 2026. Last reviewed 19 December 2026.
+By Ryan Duguid. Published 20 October 2026. Last reviewed 20 December 2026.
 
 ## Using these functions
 
 Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
 
-The text below is the help each function carries in the v3.15.1 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
+The text below is the help each function carries in the v3.16.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
 
 ## All 99 functions
 
@@ -28246,11 +28255,11 @@ The workbook help shows 2857.14; 1785.72; 5357.14.
 
 oz.IndividualTaxTotalλ(TaxableIncome, IncomeYear, [Resident], [PrivateCover], [HasHELP], [SurchargeIncome], [MLSBase], [Family], [Dependants], [RepaymentIncome])
 
-Combined individual income tax, 2% Medicare levy, Medicare levy surcharge and compulsory study and training loan repayment for 2024-25 to 2026-27, unrounded
+Combined individual income tax, 2% Medicare levy, Medicare levy surcharge and compulsory study and training loan repayment for 2024-25 to 2026-27, and income tax and Medicare levy for 2027-28, unrounded
 
-Combined income tax, 2% Medicare levy, MLS and HELP repayment, 2024-25 to 2026-27.
+Income tax and 2% Medicare levy, 2024-25 to 2027-28; MLS and HELP to 2026-27.
 
-Note: Wraps IncomeTaxλ with the 2% Medicare levy (Medicare Levy Act s 6), MLS (ATO QC49961) and HELP repayment (ATO QC16176: 2024-25 whole-of- income; 2025-26 and 2026-27 marginal). Returns named components plus Total, unrounded. Foreign residents pay 0 Medicare levy and 0 MLS. Excludes low-income reductions (2026-27 not legislated), exemptions, part-year rules, offsets and HELP balance caps.
+Note: Wraps IncomeTaxλ with the 2% Medicare levy (Medicare Levy Act s 6), MLS (ATO QC49961) and HELP repayment (ATO QC16176: 2024-25 whole-of- income; 2025-26 and 2026-27 marginal). Returns named components plus Total, unrounded. Foreign residents pay 0 Medicare levy and 0 MLS. Excludes low-income reductions, exemptions, part-year rules, offsets (such as the working Australians tax offset), capital gains minimum tax and HELP balance caps. No 2027-28 MLS or HELP (unpublished).
 
 Parameters:
 
@@ -28260,7 +28269,7 @@ Taxable income, 0 to under 10,000,000,000,000.
 
 IncomeYear (required)
 
-Year ending 30 June: 2025, 2026 or 2027.
+Year ending 30 June: 2025 to 2028.
 
 Resident (optional, Default = TRUE)
 
@@ -30470,11 +30479,11 @@ Result (columns 1, 6, 8 and 11)
 
 oz.IncomeTaxλ(TaxableIncome, IncomeYear, [Resident])
 
-Tax on taxable income at the general rates for a full-year resident or foreign resident individual, 2024-25 to 2026-27, before the Medicare levy and offsets
+Tax on taxable income at the general rates for a full-year resident or foreign resident individual, 2024-25 to 2027-28, before the Medicare levy and offsets
 
 Tax on taxable income at the general rates, before the Medicare levy and offsets.
 
-Note: Tax on taxable income at the general rates of the Income Tax Rates Act 1986, Schedule 7, for an individual who was a resident (Part I) or a foreign resident (Part II) for the whole income year: the ATO's 'tax on this income'. For 2024-25, 2025-26 and 2026-27 only: 2027-28 is refused, although the Act sets its rates, because the ATO has not published them and extra tax on capital gains begins then. The result is not rounded. Arithmetic only: it leaves out the Medicare levy and surcharge, tax offsets, the pro-rated tax-free threshold of a part-year resident, working holiday makers' rates, minors' unearned income, superannuation and employment termination remainders and special income components such as averaging.
+Note: Tax on taxable income at the general rates of the Income Tax Rates Act 1986, Schedule 7, for an individual who was a resident (Part I) or a foreign resident (Part II) for the whole income year: the ATO's 'tax on this income'. For 2024-25 to 2027-28: 2027-28 uses the Act's 14% resident rate, which the ATO has not yet published. The result is not rounded. Arithmetic only: it leaves out the Medicare levy and surcharge, tax offsets (including the working Australians tax offset from 2027-28), the extra tax on capital gains from 1 July 2027 (ITAA 1997 Division 119), the pro-rated tax-free threshold of a part-year resident, working holiday makers' rates, minors' unearned income, superannuation and employment termination remainders and special income components such as averaging.
 
 Parameters:
 
@@ -30484,7 +30493,7 @@ One or more taxable incomes, each 0 or more and under 10,000,000,000,000. A blan
 
 IncomeYear (required)
 
-The year the income year ends: 2025, 2026 or 2027 for 2024-25 to 2026-27.
+The year the income year ends: 2025, 2026, 2027 or 2028 for 2024-25 to 2027-28.
 
 Resident (optional, Default = TRUE)
 
@@ -30938,7 +30947,7 @@ The workbook help shows 0.0062, 0.0062, 0.0060.
 
 ## Links
 
-- Financial formula source: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Financial.txt
+- Financial formula source: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Financial.txt
 - Ryan Duguid: https://duguid.com.au/about/
 - Download the workbook and check its hash: https://duguid.com.au/tools/ozzit/#download
 - oz.AboutFinancial λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-aboutfinancial
@@ -31059,15 +31068,15 @@ Source: https://duguid.com.au/tools/ozzit/functions/ratios/
 
 The 48 Ratios formulas cover liquidity, gearing, margin, return, market and working capital ratios. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
 
-Release v3.15.1. Read from the released Ratios formula source, which the workbook compiles.
+Release v3.16.0. Read from the released Ratios formula source, which the workbook compiles.
 
-By Ryan Duguid. Published 20 October 2026. Last reviewed 19 December 2026.
+By Ryan Duguid. Published 20 October 2026. Last reviewed 20 December 2026.
 
 ## Using these functions
 
 Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
 
-The text below is the help each function carries in the v3.15.1 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
+The text below is the help each function carries in the v3.16.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
 
 ## All 48 functions
 
@@ -32484,7 +32493,7 @@ The workbook help shows 48.967.
 
 ## Links
 
-- Ratios formula source: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Ratios.txt
+- Ratios formula source: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Ratios.txt
 - Ryan Duguid: https://duguid.com.au/about/
 - Download the workbook and check its hash: https://duguid.com.au/tools/ozzit/#download
 - oz.AboutRatios λ: https://duguid.com.au/tools/ozzit/functions/ratios/#oz-aboutratios
@@ -32554,15 +32563,15 @@ Source: https://duguid.com.au/tools/ozzit/functions/utilities/
 
 The 18 Utilities formulas cover standalone copies of the Essentials functions, each with a U suffix. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
 
-Release v3.15.1. Read from the released Utilities formula source, which the workbook compiles.
+Release v3.16.0. Read from the released Utilities formula source, which the workbook compiles.
 
-By Ryan Duguid. Published 20 October 2026. Last reviewed 19 December 2026.
+By Ryan Duguid. Published 20 October 2026. Last reviewed 20 December 2026.
 
 ## Using these functions
 
 Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
 
-The text below is the help each function carries in the v3.15.1 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
+The text below is the help each function carries in the v3.16.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
 
 ## All 18 functions
 
@@ -32998,7 +33007,7 @@ Previous name: nabla.u.RangeToDAλ.
 
 ## Links
 
-- Utilities formula source: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Utilities.txt
+- Utilities formula source: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Utilities.txt
 - Ryan Duguid: https://duguid.com.au/about/
 - Download the workbook and check its hash: https://duguid.com.au/tools/ozzit/#download
 - oz.AboutUtilities λ: https://duguid.com.au/tools/ozzit/functions/utilities/#oz-aboututilities
@@ -33038,15 +33047,15 @@ Source: https://duguid.com.au/tools/ozzit/functions/debt/
 
 The 6 Debt formulas cover debt amortisation and fixed or variable DSCR debt sculpting. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
 
-Release v3.15.1. Read from the released Debt formula source, which the workbook compiles.
+Release v3.16.0. Read from the released Debt formula source, which the workbook compiles.
 
-By Ryan Duguid. Published 20 October 2026. Last reviewed 19 December 2026.
+By Ryan Duguid. Published 20 October 2026. Last reviewed 20 December 2026.
 
 ## Using these functions
 
 Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
 
-The text below is the help each function carries in the v3.15.1 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
+The text below is the help each function carries in the v3.16.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
 
 ## All 6 functions
 
@@ -33311,7 +33320,7 @@ Previous name: nabla.debt.InterestLRVλ.
 
 ## Links
 
-- Debt formula source: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Debt.txt
+- Debt formula source: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Debt.txt
 - Ryan Duguid: https://duguid.com.au/about/
 - Download the workbook and check its hash: https://duguid.com.au/tools/ozzit/#download
 - oz.AboutDebt λ: https://duguid.com.au/tools/ozzit/functions/debt/#oz-aboutdebt

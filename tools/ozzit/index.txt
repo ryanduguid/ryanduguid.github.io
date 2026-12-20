@@ -8,11 +8,11 @@ Source: https://duguid.com.au/tools/ozzit/
 
 The Ozzit workbook holds 199 functions and 7 help tables for GST, financial years, depreciation, loans and leases, and every definition is visible in Excel.
 
-Download Ozzit v3.15.1 Browse worked formulas
+Download Ozzit v3.16.0 Browse worked formulas
 
-XLSX, 706,240 bytes. Needs Microsoft 365 or Excel 2024 or later. No add-in or macro.
+XLSX, 707,364 bytes. Needs Microsoft 365 or Excel 2024 or later. No add-in or macro.
 
-Current release Ozzit v3.15.1, 19 December 2026, from the Ozzit repository. Release licence: Apache License 2.0. Published 18 September 2026. Last reviewed 19 December 2026.
+Current release Ozzit v3.16.0, 20 December 2026, from the Ozzit repository. Release licence: Apache License 2.0. Published 18 September 2026. Last reviewed 20 December 2026.
 
 Delivery
 
@@ -40,11 +40,11 @@ Assumes a wholly taxable, GST-inclusive amount at 10%. Read the workings, the Ex
 
 An Excel workbook, not a program. Open it, copy a function into your own model, and the formula travels with the file. Every definition is a native LAMBDA stored as a defined name, so the arithmetic stays inside the workbook where a reviewer can read it.
 
-The v3.15.1 workbook carries 206 named formulas: 199 LAMBDA functions and 7 help tables that document them inside the workbook. Each module also ships an editable demonstration worksheet, and the formula source is published as plain text in the repository’s src/ folder and indexed in functions.csv.
+The v3.16.0 workbook carries 206 named formulas: 199 LAMBDA functions and 7 help tables that document them inside the workbook. Each module also ships an editable demonstration worksheet, and the formula source is published as plain text in the repository’s src/ folder and indexed in functions.csv.
 
 The Australian helpers cover GST addition and extraction with a 10% default rate, 1 July financial year labels, 5 ATO small business benchmark ratio helpers, modelling depreciation schedules and pools, AASB 16 lessee schedules and journals, PAYG withholding on salary and bonuses, hire purchase, CGT parcels, general income tax rates with the Medicare levy and study loan repayments, superannuation carry-forward concessional caps, Division 7A minimum repayments, margin scheme GST, FBT taxable values and gross-up, salary packaging, novated leases and CPI indexation. The rest of the library is general financial modelling.
 
-Release v3.15.1 adds 10 functions. oz.CPIFactorλ returns the CPI indexation factor under ITAA 1997 Subdivision 960-M, rounded to 3 decimal places. oz.RealRateλ, oz.NominalRateλ and oz.RealValueλ convert between nominal and real rates and deflate a row of amounts to constant dollars. oz.LeaseEscalationλ builds an escalated lease payment row with an optional cap, collar and ratchet. oz.FBTLoanλ, oz.FBTExpenseλ and oz.FBTDebtWaiverλ give the taxable value of loan, expense payment and debt waiver fringe benefits. oz.SalaryPackageλ and oz.NovatedLeaseλ compare annual salary packaging and novated car lease outcomes.
+Release v3.16.0 extends oz.IncomeTaxλ to 2027-28. For that year, oz.IndividualTaxTotalλ refuses a resident without full-year hospital cover or a calculation requiring a study loan repayment. Release v3.15.1 added 10 functions. oz.CPIFactorλ returns the CPI indexation factor under ITAA 1997 Subdivision 960-M, rounded to 3 decimal places. oz.RealRateλ, oz.NominalRateλ and oz.RealValueλ convert between nominal and real rates and deflate a row of amounts to constant dollars. oz.LeaseEscalationλ builds an escalated lease payment row with an optional cap, collar and ratchet. oz.FBTLoanλ, oz.FBTExpenseλ and oz.FBTDebtWaiverλ give the taxable value of loan, expense payment and debt waiver fringe benefits. oz.SalaryPackageλ and oz.NovatedLeaseλ compare annual salary packaging and novated car lease outcomes.
 
 Release v3.14.0 added 4 functions, plus a seventh help table. oz.BonusWithholdingλ applies PAYG withholding to a bonus, commission or back payment under the ATO’s Schedule 5, oz.BonusPoolλ allocates a bonus pool so the cents add to the pool, oz.IndividualTaxTotalλ adds the Medicare levy, Medicare levy surcharge and study loan repayment to income tax for 2024-25 to 2026-27, and oz.SuperCatchUpλ applies the 5-year carry-forward concessional contributions cap. Release v3.13.0 improved the workbook audit and kept the same formulas, and releases v3.10.0 to v3.12.0 added car fringe benefit, termination payment and meal entertainment functions.
 
@@ -57,7 +57,7 @@ What the workbook needs. Scroll sideways on small screens.
 Requires | Microsoft 365 or Excel 2024 or later, with LAMBDA and dynamic arrays
 Does not run in | LibreOffice and Excel versions before 2024, which cannot evaluate the functions
 Contains | No VBA, no macros, no add-in and no external link
-Licence | Apache License 2.0 for v3.15.1, v3.14.0, v3.13.0, v3.12.0, v3.11.0, v3.10.0, v3.9.0, v3.8.0 and v3.5.0. Releases v3.6.0 and v3.7.0 use the Ryan Duguid Public Attribution Licence 1.0. The workbooks in v3.2.0 to v3.4.2 use the MIT License.
+Licence | Apache License 2.0 for v3.16.0, v3.15.1, v3.14.0, v3.13.0, v3.12.0, v3.11.0, v3.10.0, v3.9.0, v3.8.0 and v3.5.0. Releases v3.6.0 and v3.7.0 use the Ryan Duguid Public Attribution Licence 1.0. The workbooks in v3.2.0 to v3.4.2 use the MIT License.
 Author | Ryan Duguid. Built from scratch, with provenance recorded in the repository
 
 ## Ten worked formulas
@@ -228,9 +228,9 @@ Link to this example · Released formula source
 
 ## All 206 named formulas
 
-Each module below lists the names its source file defines in the v3.15.1 workbook, with the released signature of each. Square brackets mark optional arguments. Each name links to its entry on a module page with its parameters, notes and worked examples: Dates, Essentials, Financial, Ratios, Utilities and Debt.
+Each module below lists the names its source file defines in the v3.16.0 workbook, with the released signature of each. Square brackets mark optional arguments. Each name links to its entry on a module page with its parameters, notes and worked examples: Dates, Essentials, Financial, Ratios, Utilities and Debt.
 
-Download the full v3.15.1 function index (CSV) for a one-line description of each, or read it on GitHub.
+Download the full v3.16.0 function index (CSV) for a one-line description of each, or read it on GitHub.
 
 ### Financial, 99 named formulas
 
@@ -491,26 +491,26 @@ The 15 November 2026 native Excel record evaluates this formula against the exac
 
 ## Download and use it
 
-For an older workbook, check the licence at its tag. The v3.15.1 changelog records v3.4.2 and earlier releases as MIT. The v3.1.0 grant covers the tooling and documentation and excludes the workbook and formula sources. The v3.2.0 grant explicitly includes them.
+For an older workbook, check the licence at its tag. The v3.16.0 changelog records v3.4.2 and earlier releases as MIT. The v3.1.0 grant covers the tooling and documentation and excludes the workbook and formula sources. The v3.2.0 grant explicitly includes them.
 
 Needs Microsoft 365 or Excel 2024 or later. Nothing is installed for the workbook alone, or install the workbook and CLI via Homebrew.
 
-- Download the v3.15.1 workbook under the Apache License 2.0. The release page also publishes SHA256SUMS, a provenance record and a Sigstore attestation bundle.
+- Download the v3.16.0 workbook under the Apache License 2.0. The release page also publishes SHA256SUMS, a provenance record and a Sigstore attestation bundle.
 - Or install via the Homebrew tap: brew tap ryanduguid/tap && brew install ozzit (installs the ozzit CLI and places ozzit.xlsx, oz.txt and functions.csv under $(brew --prefix)/share/ozzit).
-- Check the file before you trust it: the v3.15.1 asset is 706,240 bytes with SHA-256 534164677e7ec24189a745b856b4e9a1d8d150508c0e8c23dbd764d8fd6bbcea.
+- Check the file before you trust it: the v3.16.0 asset is 707,364 bytes with SHA-256 34d2d345cdae06d5b9fcbc96f30c7dac949636835ca823d172efbe248a95d8c7.
 - Read the source, guides and changelog, or start with the guide to opening the workbook and copying functions.
 
-To use a function in your own file, copy the cell that calls it, or copy the definition from the workbook’s name manager into your model. The copied definition travels with your workbook under the licence for the Ozzit release you copied. Cite the library with the metadata in the v3.15.1 CITATION.cff, which names the release this page documents. The default branch may already carry a later version.
+To use a function in your own file, copy the cell that calls it, or copy the definition from the workbook’s name manager into your model. The copied definition travels with your workbook under the licence for the Ozzit release you copied. Cite the library with the metadata in the v3.16.0 CITATION.cff, which names the release this page documents. The default branch may already carry a later version.
 
 ## Release verification
 
-Release v3.15.1 was built from a signed tag. Its provenance record lists the static gates it passed:
+Release v3.16.0 was built from a signed tag. Its provenance record lists the static gates it passed:
 
 - The published formula source reproduced all 206 named formulas in the workbook.
 - All 206 rows of the function index matched the workbook and the source modules.
 - All 196 signatures, parameter tables and example blocks described their own function.
 
-The repository’s release process requires a native Excel run before publication to recalculate formulas, run assertions and check cached values. The published provenance records the static checks. The v3.15.1 release notes report that the native gates passed in Excel 16.0 build 20625 on 19 December 2026: 1,129 formulas with none in error and 4,155 self-test assertions with none failed. On 15 November 2026 the ten worked formulas above returned the same results against the v3.6.0 workbook as against v3.5.0. Release v3.15.1 leaves the source of those ten functions unchanged from v3.13.0.
+The repository’s release process requires a native Excel run before publication to recalculate formulas, run assertions and check cached values. The published provenance records the static checks. The v3.16.0 release notes report that the native gates passed in Excel 16.0 build 20625 on 20 December 2026: 1,129 formulas with none in error and 4,181 self-test assertions with none failed. On 15 November 2026 the ten worked formulas above returned the same results against the v3.6.0 workbook as against v3.5.0. Release v3.16.0 leaves the source of those ten functions unchanged from v3.13.0.
 
 Those checks establish that the workbook calculates what its definitions say. They do not establish that a given accounting treatment is correct.
 
@@ -543,7 +543,7 @@ Ozzit includes GST, PAYG withholding on salary and bonuses, general-rate income 
 
 ### Where do I get the current release?
 
-Download Ozzit v3.15.1 from the GitHub release page or the Homebrew tap (published 19 December 2026). The release includes ozzit.xlsx, SHA256SUMS, a provenance record and a Sigstore attestation bundle. Compare the downloaded workbook’s SHA-256 with the published value before use.
+Download Ozzit v3.16.0 from the GitHub release page dated 20 December 2026. The release includes ozzit.xlsx, SHA256SUMS, a provenance record and a Sigstore attestation bundle. Compare the downloaded workbook’s SHA-256 with the published value before use.
 
 ## Related
 
@@ -555,20 +555,20 @@ Download Ozzit v3.15.1 from the GitHub release page or the Homebrew tap (publish
 
 ## Links
 
-- Download Ozzit v3.15.1: https://github.com/ryanduguid/Ozzit/releases/download/v3.15.1/ozzit.xlsx
+- Download Ozzit v3.16.0: https://github.com/ryanduguid/Ozzit/releases/download/v3.16.0/ozzit.xlsx
 - Browse worked formulas: https://duguid.com.au/tools/ozzit/#functions
-- v3.15.1: https://github.com/ryanduguid/Ozzit/releases/tag/v3.15.1
+- v3.16.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.16.0
 - Ozzit: https://github.com/ryanduguid/Ozzit/tree/main
-- Apache License 2.0: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/LICENSE
+- Apache License 2.0: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/LICENSE
 - Read the workings, the Excel check and the limits: https://duguid.com.au/tools/ozzit/#worked-example
 - Ryan Duguid Public Attribution Licence 1.0: https://github.com/ryanduguid/Ozzit/blob/v3.7.0/LICENSE
 - MIT License: https://github.com/ryanduguid/Ozzit/blob/v3.4.2/LICENCE
 - Read the inputs and raw results: https://duguid.com.au/assets/ozzit-reference-v3.6.0.json
 - Link to this example: https://duguid.com.au/tools/ozzit/#fn-gstextract
-- Released formula source: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Financial.txt
+- Released formula source: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Financial.txt
 - Link to this example: https://duguid.com.au/tools/ozzit/#fn-gstadd
 - Link to this example: https://duguid.com.au/tools/ozzit/#fn-financialyear
-- Released formula source: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Dates.txt
+- Released formula source: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Dates.txt
 - Link to this example: https://duguid.com.au/tools/ozzit/#fn-primecost
 - Link to this example: https://duguid.com.au/tools/ozzit/#fn-diminishingvalue
 - Link to this example: https://duguid.com.au/tools/ozzit/#fn-amortise
@@ -582,8 +582,8 @@ Download Ozzit v3.15.1 from the GitHub release page or the Homebrew tap (publish
 - Ratios: https://duguid.com.au/tools/ozzit/functions/ratios/
 - Utilities: https://duguid.com.au/tools/ozzit/functions/utilities/
 - Debt: https://duguid.com.au/tools/ozzit/functions/debt/
-- Download the full v3.15.1 function index (CSV): https://duguid.com.au/assets/ozzit-functions-v3.15.1.csv
-- read it on GitHub: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/functions.csv
+- Download the full v3.16.0 function index (CSV): https://duguid.com.au/assets/ozzit-functions-v3.16.0.csv
+- read it on GitHub: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/functions.csv
 - oz.AboutFinancialMore λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-aboutfinancialmore
 - oz.AboutFinancial λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-aboutfinancial
 - oz.AgeDebtors λ (Amounts, DueDates, AsAt, [Debtors], [Days]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-agedebtors
@@ -731,7 +731,7 @@ Download Ozzit v3.15.1 from the GitHub release page or the Homebrew tap (publish
 - oz.RetentionRatio λ ( RetainedEarnings, NetIncome ): https://duguid.com.au/tools/ozzit/functions/ratios/#oz-retentionratio
 - oz.WIPDays λ (WIP, RelatedFlow, [Days]): https://duguid.com.au/tools/ozzit/functions/ratios/#oz-wipdays
 - oz.WorkingCapitalTurnoverRatio λ ( NetAnnualSales, WorkingCapital): https://duguid.com.au/tools/ozzit/functions/ratios/#oz-workingcapitalturnoverratio
-- Released Ratios source: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Ratios.txt
+- Released Ratios source: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Ratios.txt
 - oz.AboutEssentials λ: https://duguid.com.au/tools/ozzit/functions/essentials/#oz-aboutessentials
 - oz.AvgCols λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-avgcols
 - oz.AvgRows λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-avgrows
@@ -750,7 +750,7 @@ Download Ozzit v3.15.1 from the GitHub release page or the Homebrew tap (publish
 - oz.RangeToDAE λ (Range, [Rows], [Columns]): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-rangetodae
 - oz.SumCols λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-sumcols
 - oz.SumRows λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-sumrows
-- Released Essentials source: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Essentials.txt
+- Released Essentials source: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Essentials.txt
 - oz.AboutUtilities λ: https://duguid.com.au/tools/ozzit/functions/utilities/#oz-aboututilities
 - oz.AvgColsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-avgcolsu
 - oz.AvgRowsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-avgrowsu
@@ -769,7 +769,7 @@ Download Ozzit v3.15.1 from the GitHub release page or the Homebrew tap (publish
 - oz.RangeToDAU λ (Range, [Rows], [Columns]): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-rangetodau
 - oz.SumColsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-sumcolsu
 - oz.SumRowsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-sumrowsu
-- Released Utilities source: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Utilities.txt
+- Released Utilities source: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Utilities.txt
 - oz.AboutDates λ: https://duguid.com.au/tools/ozzit/functions/dates/#oz-aboutdates
 - oz.CountDOW λ (Starts, Ends, DayOfWeek): https://duguid.com.au/tools/ozzit/functions/dates/#oz-countdow
 - oz.DateDif λ (StartDate, EndDate, [Unit]): https://duguid.com.au/tools/ozzit/functions/dates/#oz-datedif
@@ -793,17 +793,17 @@ Download Ozzit v3.15.1 from the GitHub release page or the Homebrew tap (publish
 - oz.DebtSculptVariableLRV λ ([OpeningBalance], Debt, CFADS, DSCR, APR, [MonthsPerPeriod], [PeriodRates]): https://duguid.com.au/tools/ozzit/functions/debt/#oz-debtsculptvariablelrv
 - oz.DebtSculptVariable λ ([OpeningBalance], Debt, CFADS, DSCR, APR, [MonthsPerPeriod], [PeriodRates]): https://duguid.com.au/tools/ozzit/functions/debt/#oz-debtsculptvariable
 - oz.InterestLRV λ (CFADS, DSCR, Principal, InterestRate): https://duguid.com.au/tools/ozzit/functions/debt/#oz-interestlrv
-- Released Debt source: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/src/Debt.txt
+- Released Debt source: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Debt.txt
 - historical v3.2.0 screenshot record: https://github.com/ryanduguid/Ozzit/blob/v3.6.0/docs/native-gst-capture.md
-- v3.15.1 changelog: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/CHANGELOG.md
+- v3.16.0 changelog: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/CHANGELOG.md
 - v3.1.0 grant: https://github.com/ryanduguid/Ozzit/blob/v3.1.0/ATTRIBUTION.md
 - v3.2.0 grant: https://github.com/ryanduguid/Ozzit/blob/v3.2.0/ATTRIBUTION.md
 - Homebrew tap: https://github.com/ryanduguid/homebrew-tap
 - Read the source, guides and changelog: https://github.com/ryanduguid/Ozzit
-- guide to opening the workbook and copying functions: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/docs/workbook-use.md
-- the v3.15.1 CITATION.cff: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/CITATION.cff
-- provenance record: https://github.com/ryanduguid/Ozzit/releases/download/v3.15.1/provenance.json
-- release process: https://github.com/ryanduguid/Ozzit/blob/v3.15.1/RELEASING.md
+- guide to opening the workbook and copying functions: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/docs/workbook-use.md
+- the v3.16.0 CITATION.cff: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/CITATION.cff
+- provenance record: https://github.com/ryanduguid/Ozzit/releases/download/v3.16.0/provenance.json
+- release process: https://github.com/ryanduguid/Ozzit/blob/v3.16.0/RELEASING.md
 - Profit vs cash flow: an Australian Excel worked example: https://duguid.com.au/examples/profit-vs-cash-flow/
 - Browser calculators, nothing to install: https://duguid.com.au/tools/business-calculators/
 - Construction WIP schedule: https://duguid.com.au/tools/wip-schedule/

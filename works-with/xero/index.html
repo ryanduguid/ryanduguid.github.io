@@ -58,7 +58,7 @@
         </nav>
         <h1>Works with Xero</h1>
         <p class="short-answer">Export a Xero trial balance to a local CSV for review in Excel, Power BI or pandas. Both monthly movement and year-to-date totals must balance before the exporter writes the file.</p>
-        <p class="page-meta">Published 25 October 2026. Last reviewed 4 November 2026.</p>
+        <p class="page-meta">Published 25 October 2026. Last reviewed 20 December 2026.</p>
       </header>
       <div class="article-layout site-shell">
         <nav class="article-toc" aria-label="On this page">
@@ -73,13 +73,13 @@
           <section id="tool">
             <h2>Export a trial balance</h2>
             <p><a href="/tools/xero-trial-balance/">Xero trial balance CSV export</a> reads Xero’s Trial Balance reporting API and produces consistent account, debit, credit and year-to-date columns. A balanced file is an input for review; it does not establish that the accounts are complete or correctly classified.</p>
-            <p>Use the <a href="{{ release.url }}">released Python exporter, v{{ release.version }}</a>. The tool guide keeps the pinned installation commands and first export together. The repository’s default branch contains an unreleased Rust implementation with a different installation path.</p>
+            <p>Use the <a href="{{ release.url }}">released native exporter, v{{ release.version }}</a>. The tool guide keeps the pinned installation commands and first export together. Use <code>xero-tb-auth</code> for consent and <code>export-tb</code> for the CSV.</p>
             <p><a href="/tools/xero-trial-balance/#get-it">Open the Xero installation and first run guide</a></p>
           </section>
           <section id="setup">
             <h2>What you need</h2>
             <ol>
-              <li>Python 3.11 or later, Git and a local working directory for the released exporter.</li>
+              <li>Rust 1.99 or later, Git and a local working directory for the released exporter.</li>
               <li>A Xero developer app with the local callback configured as the installation guide specifies. Keep its client secret and token files on your own machine. Xero’s free <a href="https://developer.xero.com/pricing">Starter plan</a> lets an app have up to 5 connections, at 1,000 API calls a day per organisation. Core allows up to 50 for A$35 a month excluding tax, including 10 GB of API data egress, then A$2.40 a GB. An integration an accountant or bookkeeper builds solely for their own practice or a single client is <a href="https://developer.xero.com/faq/pricing-and-policy-updates">exempt from this pricing</a>, as Xero determines.</li>
               <li>A Xero user able to grant the requested access to the organisation. Start with the Demo Company before using a live organisation.</li>
               <li>An as-at date, the intended organisation and a decision about accrual or cash basis. Check those choices against the report you expect.</li>
@@ -134,7 +134,7 @@
       "description": "Export a Xero trial balance to a checked CSV. See prerequisites, read-only report scope, local file output, a credential-free evaluation and limits.",
       "inLanguage": "en-AU",
       "datePublished": "2026-10-25",
-      "dateModified": "2026-11-04",
+      "dateModified": "2026-12-20",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"
