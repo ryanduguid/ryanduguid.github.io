@@ -74,7 +74,7 @@ faq:
     </p>
     <p>
       <a href="/rates/fbt-rate/fbt-rates.csv">Download the table as CSV</a>. Each row of the CSV gives the ATO page it was read from (<code>source_url</code>) and the date it was last checked against it (<code>checked_at</code>); every row was rechecked on 13 November 2026.
-      The rows for the FBT years ending 31 March 2023 to 2027 also quote the ATO page. <code>source_quote</code> holds the words on that page that state the figure, copied exactly as read, with each run of spaces and line breaks written as one space; <code>source_quote_sha256</code> is the SHA-256 digest of those words and <code>source_quote_read_at</code> the date they were read. To verify a figure, open the <code>source_url</code> page, find the quoted words and check that they state the figure in the row.
+      The rows for the FBT years ending 31 March 2023 to 2027 also quote the ATO page. <code>source_quote</code> holds the words on that page that state the figure, copied exactly as read, with each run of whitespace, including tabs and no-break spaces, written as one space; <code>source_quote_sha256</code> is the SHA-256 digest of those words and <code>source_quote_read_at</code> the date they were read. To verify a figure, open the <code>source_url</code> page, find the quoted words and check that they state the figure in the row.
       Cite as Duguid, R. (2026). <em>FBT rate and gross-up rates by FBT year</em> [Data set].
       https://duguid.com.au/rates/fbt-rate/. Verify against current ATO guidance before relying on a figure.
     </p>

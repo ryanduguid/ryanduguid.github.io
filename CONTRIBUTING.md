@@ -231,14 +231,21 @@ content last changed; it sets `dateModified`, and the sitemap date matches it.
 
 A rate row may also quote its source. `source_quote` holds the words of the
 `source_url` page that state the figure, one sentence, list item or run of table
-cells copied from the page as read, with each run of whitespace written as one space;
+cells copied from the page as read, with each run of whitespace, including tabs
+and no-break spaces, written as one space;
 `source_quote_sha256` holds the SHA-256 of the quote's UTF-8 bytes and
 `source_quote_read_at` the date it was copied. `check_rates_register` fails a
-quote whose digest differs, or which does not state the figure in the column
-that `QUOTED_FIGURES` in `scripts/src/rates_register.rs` names for its table, with
+quote whose digest differs, or which lacks the figure of any column that
+`QUOTED_FIGURES` in `scripts/src/rates_register.rs` names for its table, with
 `%` after it where that entry says the source writes one; a quote in a table not
-listed there fails too. `check_ato_sources` lists for
-recheck each row whose read page no longer holds its quote, whitespace aside.
+listed there fails too. A figure must appear as the CSV writes it, except the
+general interest charge daily rate, which the ATO sometimes writes without its
+trailing zeros and which therefore need only equal it in value. The check proves
+only that the named figures are present in the quoted words, not that each is in
+the right cell or period of the source: the reviewer of a new or rechecked row
+confirms that, and the weekly sweep flags the row for recheck when its source
+changes: `check_ato_sources` lists each row whose read page no longer holds its
+quote, whitespace aside.
 After rechecking the figure, copy the new words, digest and date.
 
 `scripts/design_baseline.json` pins digests of `robots.txt`, `sitemap.xml`, the

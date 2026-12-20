@@ -55,20 +55,41 @@ const JURISDICTIONS: [&str; 9] = [
 ];
 const STATUSES: [&str; 3] = ["superseded", "unverified", "verified"];
 const REVIEWS: [&str; 2] = ["automated-retrieval", "professional-review"];
-/// The column whose figure a quoted row's `source_quote` must state, by rate table, and
-/// whether the source writes `%` after that figure (a table cell under a '(%)' heading
-/// does not).
-const QUOTED_FIGURES: [(&str, &str, bool); 6] = [
-    ("car-limit", "car_limit", false),
-    ("fbt-rate", "fbt_rate_percent", true),
-    ("general-interest-charge", "annual_rate_percent", true),
+/// How a quote states a column's figure.
+enum Stated {
+    /// As the CSV writes it (a table cell under a '(%)' heading has no `%`).
+    Text,
+    /// As the CSV writes it, with `%` after it.
+    TextPercent,
+    /// As any number of equal value, with `%` after it: the source drops trailing zeros.
+    ValuePercent,
+}
+/// The columns whose figures a quoted row's `source_quote` must all state, by rate table.
+const QUOTED_FIGURES: [(&str, &[(&str, Stated)]); 6] = [
+    ("car-limit", &[("car_limit", Stated::Text)]),
+    ("fbt-rate", &[("fbt_rate_percent", Stated::TextPercent)]),
+    (
+        "general-interest-charge",
+        &[
+            ("annual_rate_percent", Stated::TextPercent),
+            ("daily_rate_percent", Stated::ValuePercent),
+        ],
+    ),
     (
         "maximum-contribution-base",
-        "maximum_contribution_base",
-        false,
+        &[("maximum_contribution_base", Stated::Text)],
     ),
-    ("payg-withholding", "coefficient_a", false),
-    ("super-guarantee", "general_sg_rate_percent", false),
+    (
+        "payg-withholding",
+        &[
+            ("coefficient_a", Stated::Text),
+            ("coefficient_b", Stated::Text),
+        ],
+    ),
+    (
+        "super-guarantee",
+        &[("general_sg_rate_percent", Stated::Text)],
+    ),
 ];
 const SLUG: &str = "^[a-z0-9]+(-[a-z0-9]+)*$";
 const DECIMAL: &str = r"^-?[0-9]+(\.[0-9]+)?$";
@@ -892,29 +913,38 @@ pub fn check_tables(rates: &Path, today: Date) -> Result<Vec<String>> {
                     ));
                 }
                 let table = name.split('/').next().unwrap_or_default();
-                match QUOTED_FIGURES.iter().find(|(t, _, _)| *t == table) {
+                match QUOTED_FIGURES.iter().find(|(t, _)| *t == table) {
                     None => failures.push(format!(
                         "{at} source_quote: no figure column is named for quotes in {table}"
                     )),
-                    Some((_, column, percent)) => {
-                        let figure = cell(column);
-                        // Each run of digits, points and commas, without a closing point or
-                        // comma or its thousands separators, is one stated figure; where
-                        // the source writes `%`, a figure counts only when `%` follows it.
-                        let stated = quote
-                            .split_inclusive(|c: char| {
-                                !(c.is_ascii_digit() || c == '.' || c == ',')
-                            })
-                            .filter(|t| !percent || t.ends_with('%'))
-                            .any(|t| {
-                                t.trim_end_matches(|c: char| !c.is_ascii_digit())
-                                    .replace(',', "")
-                                    == figure
-                            });
-                        if figure.is_empty() || !stated {
-                            failures.push(format!(
-                                "{at} source_quote: does not state the {column} figure {figure:?}"
-                            ));
+                    Some((_, columns)) => {
+                        for (column, how) in columns.iter() {
+                            let figure = cell(column);
+                            let value = |s: &str| s.parse::<f64>().ok();
+                            // Each run of digits, points and commas, without a closing point
+                            // or comma or its thousands separators, is one stated figure;
+                            // where the source writes `%`, it counts only when `%` follows.
+                            let stated = quote
+                                .split_inclusive(|c: char| {
+                                    !(c.is_ascii_digit() || c == '.' || c == ',')
+                                })
+                                .filter(|t| matches!(how, Stated::Text) || t.ends_with('%'))
+                                .any(|t| {
+                                    let t = t
+                                        .trim_end_matches(|c: char| !c.is_ascii_digit())
+                                        .replace(',', "");
+                                    match how {
+                                        Stated::ValuePercent => {
+                                            value(&t).is_some_and(|v| Some(v) == value(&figure))
+                                        }
+                                        _ => t == figure,
+                                    }
+                                });
+                            if figure.is_empty() || !stated {
+                                failures.push(format!(
+                                    "{at} source_quote: does not state the {column} figure {figure:?}"
+                                ));
+                            }
                         }
                     }
                 }
