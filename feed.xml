@@ -5,8 +5,22 @@
   <link href="https://duguid.com.au/feed.xml" rel="self" />
   <link href="https://duguid.com.au/changelog/" />
   <id>https://duguid.com.au/changelog/</id>
-  <updated>2026-12-20T00:00:00Z</updated>
+  <updated>2026-12-21T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
+  <entry>
+    <title>Monthly Close Controls monthly-close-control-plane/v1.7.1</title>
+    <link href="https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.7.1" />
+    <id>https://duguid.com.au/changelog/#entry-84c0b0b171f30412</id>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <summary>Monthly Close Controls: release monthly-close-control-plane/v1.7.1.</summary>
+  </entry>
+  <entry>
+    <title>Workpaper Review Gate review-ready-gate/v1.3.2</title>
+    <link href="https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.3.2" />
+    <id>https://duguid.com.au/changelog/#entry-5d041b270a3469da</id>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <summary>Workpaper Review Gate: release review-ready-gate/v1.3.2.</summary>
+  </entry>
   <entry>
     <title>Added 427 pages that each compare one asset name across industries and tables…</title>
     <link href="https://duguid.com.au/changelog/#entry-c23c3ff5758a52f3" />

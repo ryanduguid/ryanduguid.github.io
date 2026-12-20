@@ -567,7 +567,7 @@
       "f2cf9df6691f825c3babc971a9eea53bc6fbaa2f57f257963b80c75887d38552"
     ],
     "tools/monthly-close-controls/index.html": [
-      "23dc5647319eb61b1f593f6e49912f8ba0b72b3bcdace8182813478188df1b17"
+      "68672293a48563a6fece14a32cca32faccce6f256d0a9595862084832566c6cf"
     ],
     "tools/ozzit/functions/dates/index.html": [
       "05378ea3093a83cd3c37ad9d3d05d2fc8c23c179caa21f891bd9f2dda282aeeb"
@@ -609,7 +609,7 @@
       "41503c666e06b658cb23cf9bee82d9b570549de5be2c35fc4627f6797e06d303"
     ],
     "tools/workpaper-review-gate/index.html": [
-      "335bb302198a625c65edc986a7d9861d5b024ab0ccc718afc071efd239a3f56a"
+      "6d81c627ea0396c6c6de9df2bbdf3976094c4f9df423e6d05abbd5ce601cb8d0"
     ],
     "tools/xero-trial-balance/index.html": [
       "52383898200cff45e1a1cd95826aaea8cd5b94217de03cd2a95c8a7902595a25"
@@ -626,7 +626,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "c2c915d4b871bde09a7821b075cf5d9df05971354e556101dd145a39e36d25f3"
+    "sitemap.xml": "1a884635a662e6e129c79fe629393a56ef9ee3f79dc630c60186349bd3cd9bb2"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
