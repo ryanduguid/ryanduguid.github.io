@@ -500,6 +500,30 @@ fn the_embedded_table_carries_every_entry() {
     for path in table.shared.iter().chain(&table.test_files) {
         assert!(root.join(path).exists(), "missing mutation fixture: {path}");
     }
+    // A listed test file that imports an unlisted one fails the hosted check
+    // before any mutation runs.
+    let listed: HashSet<&str> = table.test_files.iter().map(String::as_str).collect();
+    for path in &table.test_files {
+        let text = std::fs::read_to_string(root.join(path)).unwrap();
+        for line in text.lines().map(str::trim_start) {
+            let Some(spec) = line
+                .strip_prefix("import './")
+                .or_else(|| line.split_once(" from './").map(|(_, rest)| rest))
+            else {
+                continue;
+            };
+            let Some(name) = spec.strip_suffix("';") else {
+                continue;
+            };
+            if name.ends_with(".test.mjs") {
+                let imported = format!("scripts/{name}");
+                assert!(
+                    listed.contains(imported.as_str()),
+                    "{path} imports {imported}, which test_files must list"
+                );
+            }
+        }
+    }
     let sources = read_sources(&root, &table).unwrap();
     for m in table.controls.iter().chain(&table.mutations) {
         assert!(
