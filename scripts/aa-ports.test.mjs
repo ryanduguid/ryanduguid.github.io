@@ -258,6 +258,13 @@ test('foreign resident capital gains withholding refuses what the command refuse
   for (const rate of [5, 'inf', '-0.1', '1.01']) {
     assert.equal(code({ vendors: [{ interest: '1', document: 'variation', rate, maximum_price: '1' }] }), 'foreign_resident_withholding.vendors_invalid', String(rate));
   }
+  // The limit is 32 UTF-8 bytes: each no-break space is 2.
+  const spaced = (text, n) => text + '\u00a0'.repeat(n);
+  assert.equal(code({ vendors: [{ interest: spaced('100', 15), document: 'none' }] }), 'input.amount_invalid');
+  assert.equal(code({ vendors: [{ interest: spaced('100', 14) + ' ', document: 'none' }] }), 'computed');
+  const varied = (rate) => code({ vendors: [{ interest: '1', document: 'variation', rate, maximum_price: '1300000' }] });
+  assert.equal(varied(spaced('0.1', 15)), 'foreign_resident_withholding.vendors_invalid');
+  assert.equal(varied(spaced('0.1', 14) + ' '), 'computed');
   assert.equal(code({ vendors: [{ interest: '1', document: 'variation', rate: '-0', maximum_price: '1300000' }] }), 'computed');
 });
 

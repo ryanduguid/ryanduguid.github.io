@@ -76,11 +76,11 @@ function money(x) {
   return v;
 }
 
-/** A vendor's amount: a decimal string of at most 32 characters. @param {Record<string, unknown>} fields @param {string} name @param {string} key */
+/** A vendor's amount: a decimal string of at most 32 UTF-8 bytes. @param {Record<string, unknown>} fields @param {string} name @param {string} key */
 function statedAmount(fields, name, key) {
   if (!(key in fields)) throw refuse('input.missing_field', `${name}: ${key} is required`);
   const given = fields[key]; // eslint-disable-line security/detect-object-injection -- the command's own key
-  const parsed = typeof given === 'string' && given.length <= 32 ? parseInput(given) : null;
+  const parsed = typeof given === 'string' && new TextEncoder().encode(given).length <= 32 ? parseInput(given) : null;
   try {
     if (parsed) return money(parsed);
   } catch { /* refused below as the command refuses it */ }
@@ -102,7 +102,7 @@ function vendor(item, name) {
   if (unknown !== undefined) throw refuse('input.field_unknown', `${name}: ${unknown} is not an input of a vendor`);
   if (kind === 'none' || kind === 'clearance_certificate') return { interest, kind, rate: null, maximum: null };
   if (kind === 'variation') {
-    const parsed = typeof fields.rate === 'string' && fields.rate.length <= 32 ? parseInput(fields.rate) : null;
+    const parsed = typeof fields.rate === 'string' && new TextEncoder().encode(fields.rate).length <= 32 ? parseInput(fields.rate) : null;
     if (!parsed || !isFiniteDec(parsed) || (parsed.neg && !isZero(parsed)) || cmp(parsed, d('1')) > 0) {
       throw vendorsInvalid(`${name}: rate must be a decimal string from 0 to 1, the varied rate on the notice of variation.`);
     }

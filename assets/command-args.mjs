@@ -143,9 +143,9 @@ export function money(value) {
   return exact(commandCents(value), 100n);
 }
 
-/** A decimal string of at most 32 characters above nil, or null. @param {unknown} value */
+/** A decimal string of at most 32 UTF-8 bytes above nil, or null. @param {unknown} value */
 export function positiveDecimal(value) {
-  if (typeof value !== 'string' || value.length > 32) return null;
+  if (typeof value !== 'string' || new TextEncoder().encode(value).length > 32) return null;
   const parsed = decimalOf(value);
   return parsed && parsed.n > 0n ? parsed : null;
 }

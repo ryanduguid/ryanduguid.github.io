@@ -36,7 +36,7 @@ const KIND_RULES = new Map(Object.entries(KINDS));
 function decimal(fields, name, key, places, positive) {
   if (!fields.has(key)) refuse('input.missing_field', `${name}: ${key} is required`);
   const given = fields.get(key);
-  const text = typeof given === 'string' && given.length <= 32 ? given.trim() : null;
+  const text = typeof given === 'string' && new TextEncoder().encode(given).length <= 32 ? given.trim() : null;
   // The command's comparisons raise on a NaN.
   if (text !== null && /^[+-]?s?nan\d*$/i.test(text)) refuse('decimal.invalid_operation', `${name}: ${key} is not a number`);
   const parts = text === null ? null : decimalParts(text);
