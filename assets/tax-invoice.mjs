@@ -118,8 +118,8 @@ function checkParties(x, supplier, recipient, hasTaxable, pricedTaxable, totalPr
     // s 29-70(1)(c)(ii) asks for the recipient's identity or ABN; the ATO's page asks an RCTI for both parties' ABNs.
     if (!recipient.name) problems.push('the recipient’s name, as the recipient issues an RCTI');
     if (!recipientAbn) problems.push('the recipient’s ABN, which the ATO requires on an RCTI');
-    // A supply made for no consideration is not taxable (s 9-5(a)), so a nil-priced line does not count.
-    if (!pricedTaxable) problems.push('at least one taxable line priced above nil, as an RCTI is for a taxable supply');
+    // This generator uses monetary line amounts. It cannot value unpriced supplies to associates under Division 72.
+    if (!pricedTaxable) problems.push('at least one taxable line worth one cent or more after rounding');
     if (x.rcti_conditions_met !== true) problems.push('confirmation that the Recipient Created Tax Invoice Determination 2023 allows this RCTI');
   } else if (recipientRequired && !recipient.name && !recipientAbn) {
     problems.push('the recipient’s name or ABN, as the total price is $1,000 or more');

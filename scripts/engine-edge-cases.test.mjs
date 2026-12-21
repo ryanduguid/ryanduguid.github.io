@@ -183,7 +183,7 @@ test('the tax invoice refuses an unknown issuer, an overlong name, a missing or 
 });
 
 test('an RCTI whose GST rounds to nil says no GST is payable by the supplier', () => {
-  // One-eleventh of a GST-inclusive cent rounds to nil; a nil price is refused, as a supply for no consideration is not taxable.
+  // One-eleventh of a GST-inclusive cent rounds to nil even though the line has a positive amount.
   const r = invoice({ issuer: 'recipient', recipient_name: 'Example Buyer Pty Ltd', recipient_business_number: '53 004 085 616',
     rcti_conditions_met: true, lines: [{ description: 'Sample', quantity: '1', unit_price: '0.01', treatment: 'taxable' }] });
   assert.equal(r.gst, 0);
