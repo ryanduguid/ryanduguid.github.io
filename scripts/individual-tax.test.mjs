@@ -1960,6 +1960,51 @@ test('the zone offset counts the invalid carer offset and both come off the tax 
   assert.match(ineligible.note, /No invalid and invalid carer tax offset: income of \$120,008 is more than the FTB Part B limit of \$120,007/);
 });
 
+test('zone and overseas forces dependant notional offsets require Australian residence (ITAA 1997 s 961-5(1)(b))', () => {
+  // Common fictional fixture: FY 2025-26, $40,000 taxable income, 183 qualifying days, no spouse,
+  // no study loan, no withholding, 0 uncovered days and 0 remote area allowance.
+  const base = { ...NO_TAX, income: '40000', 'zone-days': '183' };
+  for (const [area, label] of [['zone_a', 'Zone tax offset'], ['overseas_forces', 'Overseas forces tax offset']]) {
+    // Full-year foreign resident without dependants keeps the $338 fixed offset ($12,000 - $338 = $11,662 owing).
+    const foreignBlank = incomeTaxPage({ ...base, residency: 'foreign', zone: area });
+    assert.equal(pageRow(foreignBlank, label), '$338.00', area);
+    assert.equal(pageRow(foreignBlank, 'Amount owing estimate'), '$11,662.00', area);
+    // Direct taxEstimate with an empty dependants list keeps parity with Rust personal-tax-estimate.
+    const foreignEmpty = taxEstimate({ year: '2025-26', residency: 'foreign', taxable: '40000', fringe: '0',
+      super: '0', losses: '0', foreign: '0', studyLoan: false, uncoveredDays: '0', spouse: null, children: '0',
+      withheld: '0', offsets: { zone: { area, days: 183, dependants: [] } } });
+    assert.equal(foreignEmpty.zoneOffset, 338, area);
+    assert.equal(foreignEmpty.assessed, 11662, area);
+    // Full-year foreign resident with any dependant claim (positive or zero uplift) is refused, matching Rust PR #1182.
+    assert.equal(pageCode({ ...base, residency: 'foreign', zone: area, 'zone-dependants': 'child 0' }),
+      'estimate.residency_unsupported', `${area} foreign child 0`);
+    assert.equal(pageCode({ ...base, residency: 'foreign', zone: area, 'zone-dependants': 'child 100000' }),
+      'estimate.residency_unsupported', `${area} foreign child 100000`);
+    // Malformed dependant input still fails zoneOffset validation inside taxEstimate before the residency check.
+    assert.equal(pageCode({ ...base, residency: 'foreign', zone: area, 'zone-dependants': 'child 0 366' }),
+      'zone_tax_offset.dependants_invalid', `${area} foreign invalid dependant days`);
+    // Eligible Australian resident keeps the $188 dependant addition ($338 + $188 = $526; $3,187 owing).
+    const residentChild = incomeTaxPage({ ...base, residency: 'resident', zone: area, 'zone-dependants': 'child 0' });
+    assert.equal(pageRow(residentChild, label), '$526.00', area);
+    assert.equal(pageRow(residentChild, 'Amount owing estimate'), '$3,187.00', area);
+    // Part-year Australian resident keeps both fixed offset and dependant notional offset for qualifying days.
+    const partYearBase = { ...base, residency: 'part-year', 'part-year-months': '6', 'non-resident-days': '182', zone: area };
+    assert.equal(pageRow(incomeTaxPage(partYearBase), label), '$338.00', `${area} part-year blank`);
+    assert.equal(pageRow(incomeTaxPage({ ...partYearBase, 'zone-dependants': 'child 0 183' }), label),
+      '$432.00', `${area} part-year child 0 183`);
+    // Working holiday maker (modelled as a foreign resident) keeps the fixed offset without dependants and refuses dependants.
+    assert.equal(pageRow(incomeTaxPage({ ...base, residency: 'working-holiday', zone: area }), label),
+      '$338.00', `${area} whm blank`);
+    assert.equal(pageCode({ ...base, residency: 'working-holiday', zone: area, 'zone-dependants': 'child 0' }),
+      'estimate.residency_unsupported', `${area} whm child 0`);
+    assert.equal(pageCode({ ...base, residency: 'working-holiday', zone: area, 'zone-dependants': 'child 100000' }),
+      'estimate.residency_unsupported', `${area} whm child 100000`);
+  }
+  // Standalone zoneOffset keeps its own contract unchanged.
+  assert.equal(zoneOffset({ year: '2025-26', area: 'zone_a', days: 183,
+    dependants: [{ kind: 'child', adjusted_taxable_income: '0' }] }).offset, 526);
+});
+
 // The commands this page ports, run on the same cases: see the fixture's engine line.
 const OFFSET_COMMANDS = {
   'private-health-insurance-rebate': (call) => {

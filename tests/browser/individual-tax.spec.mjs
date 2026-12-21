@@ -194,6 +194,33 @@ test('a foreign resident pays no Medicare levy or surcharge and gets no offset',
     'A foreign resident gets no low income tax offset and pays no Medicare levy or surcharge.');
 });
 
+test('a foreign resident keeps the fixed zone offset and is refused zone dependants on both main and embed routes', async ({ page }) => {
+  for (const route of ['/tools/individual-tax/income-tax/', '/tools/individual-tax/income-tax/embed/']) {
+    await page.goto(route);
+    const form = page.locator('#income-tax form');
+    await waitForCalculator(form);
+    await form.locator('input[name="year"][value="2025-26"]').check();
+    await form.locator('input[name="residency"][value="foreign"]').check();
+    await form.locator('#income-tax-income').fill('40000');
+    await form.locator('#income-tax-fringe').fill('0');
+    await form.locator('#income-tax-uncovered').fill('0');
+    await form.locator('#income-tax-withheld').fill('0');
+    await form.locator('details.calc-refinements summary').click();
+    await form.locator('input[name="zone"][value="zone_a"]').check();
+    await form.locator('#income-tax-zone-days').fill('183');
+    await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+    await expect(row(form, 'Zone tax offset'), route).toHaveText('$338.00');
+    await expect(row(form, 'Amount owing estimate'), route).toHaveText('$11,662.00');
+    await form.locator('#income-tax-zone-dependants').fill('child 0');
+    await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+    await expect(form.locator('output'), route).toContainText('ITAA 1997 s 961-5(1)(b)');
+    await form.locator('input[name="residency"][value="resident"]').check();
+    await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+    await expect(row(form, 'Zone tax offset'), route).toHaveText('$526.00');
+    await expect(row(form, 'Amount owing estimate'), route).toHaveText('$3,187.00');
+  }
+});
+
 test('a part-year resident gets the pro-rated threshold and a reduced Medicare levy', async ({ page }) => {
   await page.goto('/tools/individual-tax/income-tax/');
   const form = page.locator('#income-tax form');
