@@ -9391,6 +9391,8 @@ test('an RCTI needs both ABNs, the recipient, a taxable line and the Determinati
   assert.throws(() => invoice({ ...rcti, recipient_name: '' }), /recipient’s name, as the recipient issues an RCTI/);
   assert.throws(() => invoice({ ...rcti, rcti_conditions_met: false }), /Determination 2023 allows this RCTI/);
   assert.throws(() => invoice({ ...rcti, lines: [invoiceLine('10.00', 'gst-free')] }), /at least one taxable line/);
+  assert.throws(() => invoice({ ...rcti, lines: [invoiceLine('0.00'), invoiceLine('10.00', 'gst-free')] }), /taxable line priced above nil/);
+  assert.equal(invoice({ ...rcti, lines: [invoiceLine('0.00'), invoiceLine('0.01')] }).heading, 'Recipient created tax invoice');
   assert.throws(() => invoice({ ...rcti, issued: '2023-06-14' }), /in force from 15 June 2023/);
   assert.equal(invoice({ ...rcti, issued: '2023-06-15' }).heading, 'Recipient created tax invoice');
 });
