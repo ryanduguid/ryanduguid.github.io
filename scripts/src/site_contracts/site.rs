@@ -1933,18 +1933,43 @@ fn webpage_date_modified(html: &str, rel: &str, failures: &mut Vec<String>) -> O
 const COUNTED_TOTAL: &str =
     r"(\d+) (?:AU |browser |(?:browser |Australian )?tax and business )calculators";
 const COUNTED_PAGES: &str = r"on the (\d+) business calculator pages";
+const COUNTED_LLMS_BUSINESS: &str =
+    r"/tools/business-calculators/\): (\d+) free browser calculators";
 
 /// Sentences that state a calculator count: file, pattern with the number as group 1, and
 /// whether it is the total of every calculator rather than the business pages.
-const STATED_COUNTS: [(&str, &str, bool); 8] = [
+const STATED_COUNTS: [(&str, &str, bool); 15] = [
     (
         "tools/index.html",
         r"(\d+) business planning calculators",
         false,
     ),
+    (
+        "tools/business-calculators/index.html",
+        r"Search (\d+) calculators",
+        false,
+    ),
+    (
+        "tools/business-calculators/index.html",
+        r"Showing all (\d+) calculators\.",
+        false,
+    ),
+    (
+        "tools/individual-tax/index.html",
+        r#"href="/tools/business-calculators/">(\d+) business calculators"#,
+        false,
+    ),
+    ("index.html", r"The (\d+) calculators include", true),
+    (
+        "index.html",
+        r"Run (\d+) business and \d+ individual calculators",
+        false,
+    ),
     ("docs/agent-tooling.md", COUNTED_PAGES, false),
     ("llms.txt", COUNTED_PAGES, false),
     (".well-known/llms.txt", COUNTED_PAGES, false),
+    ("llms.txt", COUNTED_LLMS_BUSINESS, false),
+    (".well-known/llms.txt", COUNTED_LLMS_BUSINESS, false),
     ("README.md", r"indexes (\d+) business calculators", false),
     ("about/index.html", COUNTED_TOTAL, true),
     ("llms.txt", COUNTED_TOTAL, true),
