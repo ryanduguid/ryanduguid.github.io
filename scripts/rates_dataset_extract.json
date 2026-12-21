@@ -1,7 +1,7 @@
 {
   "source": "ryanduguid/australian-accounting",
   "path": "packages/au-tax-rates-data",
-  "commit": "a3842ddf69fb0c0c66a816e504696295a6731df7",
+  "commit": "ef4b96bf9bead23a53a2f3725a0f6d2e532c65a5",
   "records": {
     "car-limit-2026-27": {
       "sha256": "acc5a0502031e907bb6f0cacbb9a4fdb867fbdb086608daa9740bfd7132315c6",
@@ -12,23 +12,27 @@
       "value": 91
     },
     "div7a-benchmark-rate-2026-27": {
-      "sha256": "8e796e62b3a4bf498d47fd2913020e0ffaff00bd1f1131f0d7edfea87c093673",
+      "sha256": "98ce5d04dd134526f6f0ec16341a28d563afa8fed1745ee34615a7903e7e01bd",
       "value": 8.77
     },
     "fbt-rate": {
-      "sha256": "959613f34ce8030911ed572468d7f2e9d609bc77fe5e3a877df470a32e551805",
+      "sha256": "a7d594a582e26b4b5f0dc222b9744e1faae4f0e8f29ac6df91794e25d0750074",
       "value": 47
     },
     "gst-registration-threshold": {
-      "sha256": "f837986b9db2bbdcc6442ed8588f5e98856e586b31d9a5abf1c6bbaf14f2c0c5",
+      "sha256": "98714fa2130f4681df1a2ee2811db726c4bbacfbc2161a52bbc01b9dd07c138f",
       "value": 75000
     },
     "instant-asset-write-off-threshold": {
-      "sha256": "d6d11d41798f0860b3fce1a2be2f0eae54c160493286bc0bee4fafc922e3249d",
+      "sha256": "c3c82ec61b00514ea0a5f975bee8bd7c78e857fbabb057aeb6fe15533f3db729",
+      "value": 20000
+    },
+    "instant-asset-write-off-threshold-from-2026-07-01": {
+      "sha256": "6dae89dbd3cad36a76c16dd8215917c03c6a5dd5decc7e0dcc50af94a60f8288",
       "value": 20000
     },
     "medicare-levy-rate": {
-      "sha256": "cea63763f98f80fd20cfd04102df4ffd2770fd94611bfdc0523da262a73d32d0",
+      "sha256": "c482d8f7fa2e5690b7e8f0f040f40a17b2c285e7a41477e081256c319601a7f1",
       "value": 2
     },
     "resident-tax-rates-2026-27": {
@@ -67,7 +71,7 @@
       ]
     },
     "super-guarantee-rate-2026-27": {
-      "sha256": "945278052be92edd52c525bf2f5335a4cf0dcfa425ce4f7d7de6148c495cb263",
+      "sha256": "9b4fc8b156309db6f8e4406720c9e60041f857caf94c9f2ac10ca3e76c54d292",
       "value": 12
     }
   }

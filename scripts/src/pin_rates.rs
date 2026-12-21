@@ -15,13 +15,14 @@ use std::process::Command;
 
 const OUTPUT: &str = "scripts/rates_dataset_extract.json";
 const DATASET_PATH: &str = "packages/au-tax-rates-data";
-const RECORDS: [&str; 9] = [
+const RECORDS: [&str; 10] = [
     "car-limit-2026-27",
     "cents-per-km-2026-27",
     "div7a-benchmark-rate-2026-27",
     "fbt-rate",
     "gst-registration-threshold",
     "instant-asset-write-off-threshold",
+    "instant-asset-write-off-threshold-from-2026-07-01",
     "medicare-levy-rate",
     "resident-tax-rates-2026-27",
     "super-guarantee-rate-2026-27",
