@@ -241,10 +241,11 @@ test('at nil interest a percentage balloon is a share of the amount the payments
     { message: 'The amount financed this gives is over $1,000,000,000. Use a smaller payment or fewer payments.' });
 });
 
-test('a balloon a period after the last payment in advance can grow past what the page shows to the cent, and is refused', () => {
-  // At 100% a year over 600 months the last payment must cover the balloon's value a period later, about $4.9 x 10^17.
+test('compounding payment and interest rounding past what the page shows to the cent is refused with a rounding message', () => {
+  // At 100% a year over 600 months the rounded level payment falls slightly short each period and compounds past Number.MAX_SAFE_INTEGER cents.
+  const msg = 'Rounding the payment and each period’s interest to the cent at this rate and term pushes the total payments past what this page can show to the cent. Use fewer payments or a lower rate.';
   assert.throws(() => financeSchedule(financeTerms({ solve: 'payment', amount: '72356.37', rate: '100', payments: '600', balloon: '72356.37',
-    timing: 'advance' })), { message: 'The payments total more than this page can show to the cent. Use smaller amounts.' });
+    timing: 'advance' })), { message: msg });
 });
 
 test('a payment worth exactly the amount financed at 100% a year solves to that rate, with a note on how it was found', () => {
