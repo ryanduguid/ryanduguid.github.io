@@ -96,9 +96,9 @@ function invoiceLines(x) {
  * The ABNs checked, and whether the recipient must be shown. Every detail section 29-70(1) needs and the
  * input lacks is refused, named at once.
  * @param {TaxInvoiceInput} x @param {{name: string}} supplier @param {{name: string}} recipient
- * @param {boolean} hasTaxable @param {bigint} totalPrice
+ * @param {boolean} hasTaxable @param {boolean} pricedTaxable @param {bigint} totalPrice
  */
-function checkParties(x, supplier, recipient, hasTaxable, totalPrice) {
+function checkParties(x, supplier, recipient, hasTaxable, pricedTaxable, totalPrice) {
   const rcti = x.issuer === 'recipient';
   const problems = [];
   const supplierAbn = abnCheck(x.supplier_business_number ?? '');
@@ -118,7 +118,8 @@ function checkParties(x, supplier, recipient, hasTaxable, totalPrice) {
     // s 29-70(1)(c)(ii) asks for the recipient's identity or ABN; the ATO's page asks an RCTI for both parties' ABNs.
     if (!recipient.name) problems.push('the recipient’s name, as the recipient issues an RCTI');
     if (!recipientAbn) problems.push('the recipient’s ABN, which the ATO requires on an RCTI');
-    if (!hasTaxable) problems.push('at least one taxable line, as an RCTI is for a taxable supply');
+    // This generator uses monetary line amounts. It cannot value unpriced supplies to associates under Division 72.
+    if (!pricedTaxable) problems.push('at least one taxable line worth one cent or more after rounding');
     if (x.rcti_conditions_met !== true) problems.push('confirmation that the Recipient Created Tax Invoice Determination 2023 allows this RCTI');
   } else if (recipientRequired && !recipient.name && !recipientAbn) {
     problems.push('the recipient’s name or ABN, as the total price is $1,000 or more');
@@ -197,7 +198,7 @@ export function taxInvoice(x) {
   const mixed = taxable.length > 0 && taxable.length < lines.length;
   const showLineGst = x.rounding === 'supply' || taxable.length < 2;
 
-  const { supplierAbn, recipientAbn, recipientRequired } = checkParties(x, supplier, recipient, taxable.length > 0, totalPrice);
+  const { supplierAbn, recipientAbn, recipientRequired } = checkParties(x, supplier, recipient, taxable.length > 0, taxable.some((line) => line.amount > 0n), totalPrice);
   const heading = rcti ? 'Recipient created tax invoice' : taxable.length ? 'Tax invoice' : 'Invoice';
   const statements = invoiceStatements(rcti, inclusive, taxable.length > 0, mixed, gst);
 
