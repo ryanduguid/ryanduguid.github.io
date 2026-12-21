@@ -281,7 +281,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
         /** @type {HTMLFormElement & { __duguidChartDirty?: boolean }} */ (form).__duguidChartDirty = true;
         form.dispatchEvent(new CustomEvent('duguid:calculator-dirty'));
       }
-    }
+    };
     const emitChart = (type, detail) => {
       const cachedForm = /** @type {HTMLFormElement & { __duguidLastChartDetail?: unknown, __duguidChartDirty?: boolean }} */ (form);
       cachedForm.__duguidLastChartDetail = detail;
