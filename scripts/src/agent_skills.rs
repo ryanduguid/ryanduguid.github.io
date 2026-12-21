@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/build_agent_skills_manifest.py: build and check .well-known/agent-skills/index.json.
+//! Build and check `.well-known/agent-skills/index.json`.
 //!
 //! The manifest lists every SKILL.md in one pinned release of
 //! ryanduguid/australian-accounting-skills with its name, description, a URL that serves

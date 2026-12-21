@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/test_build_site.py: the rendered site and preview against a small Jekyll fixture.
+//! Build and preview tests: the rendered site and preview against a small Jekyll fixture.
 mod common;
 
 use common::{CONFIG, is_site_source, repository, site_selection};

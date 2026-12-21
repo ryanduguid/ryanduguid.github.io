@@ -1,6 +1,6 @@
-// Derived from CPython 3.15.0 (Unicode 17.0.0). The original gen_pyunicode.py
-// generator is not distributed here. Do not edit these tables by hand.
-// Tables reproduce the str predicates and mappings the original Python builder used.
+// Derived from CPython 3.15.0 (Unicode 17.0.0) by
+// ryanduguid/australian-accounting's packages/au-tax-rates-data/tools/gen_pyunicode.py.
+// Do not edit these tables by hand; they reproduce CPython str predicates and mappings.
 
 pub static NOT_PRINTABLE: &[(u32, u32)] = &[
     (0x0000, 0x001F),

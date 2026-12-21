@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/site_contracts.py: Ryan Duguid site-specific SEO and content contracts.
+//! Ryan Duguid site-specific SEO and content contracts.
 //!
 //! Each check keeps the Python function's name, order of findings and
 //! messages. A function that read a file Python would have failed to read

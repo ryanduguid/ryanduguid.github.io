@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/check_site.py: run every repository-defined site check through one command.
+//! Run every repository-defined site check through one command.
 //!
 //! The Python checks it ran are now `site-tools` commands and the Rust suites in
 //! `scripts/tests`, run with `cargo test`; the Node tests keep their own runtime.

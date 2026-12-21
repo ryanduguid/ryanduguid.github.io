@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/favicon_render.py: render the register seal into the site's raster favicons.
+//! Render the register seal into the site's raster favicons.
 //!
 //! The seal is read from assets/favicon.svg at whole-pixel coordinates; the 180px
 //! touch icon rounds the grid coordinates. PNG IDAT streams are compressed with

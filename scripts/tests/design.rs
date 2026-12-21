@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! The check_design, favicon_render and extract_xero_badge parts of scripts/test_contracts.py.
+//! Integration tests for `check_design`, `favicon_render` and `extract_xero_badge`.
 //!
 //! The Python suite also counted re.search and ord calls to prove that clean text is
 //! screened by one combined pattern and that repeated text is reduced to a set of

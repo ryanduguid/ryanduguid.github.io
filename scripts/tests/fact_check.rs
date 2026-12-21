@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/test_fact_check.py: offline checks for source attribution, evidence
+//! Fact-check tests: offline checks for source attribution, evidence
 //! qualifications and the rates dataset values, against the rendered checked tree.
 mod common;
 

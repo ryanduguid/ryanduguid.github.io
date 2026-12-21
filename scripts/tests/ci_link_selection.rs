@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/test_ci_link_selection.py: when CI may omit live requests without omitting
+//! CI link-selection tests: when CI may omit live requests without omitting
 //! link-change validation.
 mod common;
 

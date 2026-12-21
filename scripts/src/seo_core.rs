@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/seo_core.py: reusable HTML, metadata, structured-data and sitemap checks.
+//! Reusable HTML, metadata, structured-data and sitemap checks.
 //!
 //! Site policy belongs in site_contracts. Messages, `repr` renderings and
 //! orderings follow the Python module at base c8a8239.

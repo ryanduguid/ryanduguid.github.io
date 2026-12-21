@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! The site policy tables of scripts/site_contracts.py at base c8a8239.
+//! Site policy tables (pinned at base c8a8239).
 use std::sync::LazyLock;
 
 pub const SITE: &str = "https://duguid.com.au";
