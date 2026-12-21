@@ -1,14 +1,14 @@
-# Hydro-electric: Miscellaneous assets, effective life: 40 years
+# Miscellaneous assets (Electricity), effective life: 40 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/hydro-electric-miscellaneous-assets/
 
-> Hydro-electric: Miscellaneous assets: life 40 years, prime cost 2.50%, diminishing value 5.00% if first held from 10 May 2006. Updated 1 January 2002.
+> Power: Miscellaneous assets (Electricity): life 40 years, prime cost 2.50%, diminishing value 5.00% if first held from 10 May 2006. Updated 1 January 2002.
 
 # Hydro-electric: Miscellaneous assets
 
 ‘Hydro-electric: Miscellaneous assets’, for an asset used in Electricity supply, has an effective life of 40 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 January 2002.
 
-Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 21 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 

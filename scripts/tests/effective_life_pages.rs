@@ -1417,8 +1417,8 @@ fn titles_and_descriptions_keep_the_row_or_mark_the_cut() {
         ),
         (
             "industry/iron-smelting-and-steel-manufacturing/accumulators-and-loopers",
-            "Accumulators and loopers, effective life:",
-            "Accumulators and loopers, ANZSIC 21100:",
+            "Iron smelting: Accumulators and loopers, effective life:",
+            "Accumulators and loopers (Iron smelting):",
         ),
         (
             "asset/accommodation-units-in-caravan-tourist/other-accommodation-units",
@@ -1452,6 +1452,40 @@ fn titles_and_descriptions_keep_the_row_or_mark_the_cut() {
         );
         assert!(!title.contains('\u{2026}'), "{rel}: {title}");
     }
+}
+
+#[test]
+fn table_a_asset_pages_name_their_industry_in_title_and_description() {
+    let data = load(&committed()).unwrap();
+    let plan = plan(&data).unwrap();
+    let (mut total, mut both) = (0usize, 0usize);
+    for page in &plan.pages {
+        let Kind::Asset(_) = page.kind else { continue };
+        let group = &data.groups[page.group];
+        if group.table != Table::A {
+            continue;
+        }
+        let html = &built().files[&format!("{}index.html", page.url.trim_start_matches('/'))];
+        let title = site_tools::html::unescape(between(html, "<title>", "</title>"));
+        let description = site_tools::html::unescape(between(
+            html,
+            "<meta name=\"description\" content=\"",
+            "\"",
+        ));
+        let industry = address::words(&address::core(&group.heading));
+        let first = &industry[0];
+        total += 1;
+        if address::words(&title).contains(first) && address::words(&description).contains(first) {
+            both += 1;
+        }
+    }
+    assert!(
+        both * 100 >= total * 95,
+        "only {both}/{total} Table A asset pages name their industry in both title and description"
+    );
+    let nursery = &built().files["tools/depreciation-rates/industry/nursery-and-floriculture-production/general-assets-trailers/index.html"];
+    assert!(between(nursery, "<title>", "</title>").contains("Nursery"));
+    assert!(between(nursery, "<meta name=\"description\" content=\"", "\"").contains("Nursery"));
 }
 
 #[test]

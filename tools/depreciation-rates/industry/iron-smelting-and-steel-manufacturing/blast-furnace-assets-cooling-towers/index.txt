@@ -1,14 +1,14 @@
-# Blast furnace assets: Cooling towers, effective life: 20 years
+# Blast: Cooling towers (Iron smelting), effective life: 20 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/blast-furnace-assets-cooling-towers/
 
-> Blast furnace assets: Cooling towers, effective life: 20 years. Prime cost 5.00%, diminishing value 10.00% if first held from 10 May 2006. Updated 1 July 2010.
+> Blast furnace assets: Cooling towers (Iron): life 20 years, prime cost 5.00%, diminishing value 10.00% if first held from 10 May 2006. Updated 1 July 2010.
 
 # Blast furnace assets / Water treatment assets: Cooling towers (incorporating fans, motors, access platforms and stairs) (Iron smelting and steel manufacturing)
 
 ‘Water treatment assets: Cooling towers …’, for an asset used in Iron smelting and steel manufacturing, has an effective life of 20 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2010.
 
-Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 21 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 

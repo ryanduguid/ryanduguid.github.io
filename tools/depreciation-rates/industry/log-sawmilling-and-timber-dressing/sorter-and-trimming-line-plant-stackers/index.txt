@@ -1,14 +1,14 @@
-# Sorter and trimming line: Stackers, effective life: 15 years
+# Sorter and trimming: Stackers (Log), effective life: 15 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/log-sawmilling-and-timber-dressing/sorter-and-trimming-line-plant-stackers/
 
-> Sorter and trimming line plant: Stackers: life 15 years, prime cost 6.67%, diminishing value 13.33% if first held from 10 May 2006. Updated 1 January 2001.
+> Log: Sorter and trimming line plant: Stackers: life 15 years, prime cost 6.67%, diminishing value 13.33% if first held from 10 May 2006. Updated 1 January 2001.
 
 # Sorter and trimming line plant: Stackers
 
 ‘Sorter and trimming line plant: Stackers’, for an asset used in Log sawmilling and timber dressing, has an effective life of 15 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 January 2001.
 
-Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 21 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
