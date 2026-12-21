@@ -78,4 +78,4 @@ export function bootCompareLinks(env) {
   return null;
 }
 
-bootCompareLinks(globalThis);
+await bootCompareLinks(globalThis);
