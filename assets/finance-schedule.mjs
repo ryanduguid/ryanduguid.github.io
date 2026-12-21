@@ -217,7 +217,7 @@ export function financeSchedule(terms) {
   const { rows, balloonRow } = scheduleCents(amount, balloon, payment, count, rate, advance, most);
   count = rows.length;
   const totalPaid = rows.reduce((sum, row) => sum + row.payment, 0n) + balloon;
-  if (totalPaid > BigInt(Number.MAX_SAFE_INTEGER)) throw new Error('The payments total more than this page can show to the cent. Use smaller amounts.');
+  if (totalPaid > BigInt(Number.MAX_SAFE_INTEGER)) throw new Error('Rounding the payment and each period’s interest to the cent at this rate and term pushes the total payments past what this page can show to the cent. Use fewer payments or a lower rate.');
   const dollars = (/** @type {bigint} */ value) => Number(value) / 100;
   /** @param {{opening: bigint, payment: bigint, interest: bigint, closing: bigint}} row @param {number} period @param {number} time */
   const shown = (row, period, time) => ({ period, date: isoDay(periodsAfter(start, time, frequency)), opening: dollars(row.opening),

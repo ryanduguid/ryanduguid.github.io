@@ -713,8 +713,7 @@ const ABOVE_100: &str =
 const BALLOON_OVER: &str = "The balloon cannot be more than the amount financed.";
 const AMOUNT_OVER: &str = "The amount financed this gives is over $1,000,000,000. Use a smaller payment or fewer payments.";
 const AMOUNT_NIL: &str = "The amount financed this gives rounds to nil. Use a larger payment.";
-const TOO_LARGE: &str =
-    "The payments total more than this page can show to the cent. Use smaller amounts.";
+const TOO_LARGE: &str = "Rounding the payment and each period’s interest to the cent at this rate and term pushes the total payments past what this page can show to the cent. Use fewer payments or a lower rate.";
 const NIL_FULL_BALLOON: &str =
     "At nil interest a 100% balloon leaves the payments nothing to repay, so no amount fits.";
 
