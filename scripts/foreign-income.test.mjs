@@ -142,3 +142,11 @@ test('the foreign income options agree with the australian-accounting commands o
     assert.deepEqual(got, JSON.parse(JSON.stringify(amounts).replaceAll('"-0.00"', '"0.00"')), source);
   }
 });
+
+test('the foreign income conversion refuses an amount over 32 UTF-8 bytes', () => {
+  const convert = (amount) => foreignIncomeConversion({ year: '2025-26', items: [{ kind: 'cgt_event', currency: 'USD', amount, rate: '0.6785',
+    rate_source: 'ATO', basis: 'average', average_from: '2025-07-01', average_to: '2026-06-30', event: '2026-01-15' }] });
+  // Each no-break space is 2 bytes.
+  assert.throws(() => convert('100' + '\u00a0'.repeat(15)), { code: 'input.amount_invalid' });
+  assert.deepEqual(convert('100' + '\u00a0'.repeat(14)).totals, convert('100').totals);
+});

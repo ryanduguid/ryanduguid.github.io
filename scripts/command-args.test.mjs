@@ -66,4 +66,7 @@ test('a decimal field over 8192 bytes is refused as too long; a signed infinity 
   for (const special of ['+Infinity', '+inf', '-sNaN12']) assert.equal(call(special)().get('a'), special);
   for (const unreadable of ['+5', '.5', '5.', '1e3', '+abc']) assert.throws(call(unreadable), { code: 'input.decimal_unreadable' });
   assert.equal(positiveDecimal('+inf'), null);
+  // The limit is 32 UTF-8 bytes: each no-break space is 2.
+  assert.equal(positiveDecimal('100' + '\u00a0'.repeat(15)), null);
+  assert.ok(positiveDecimal('100' + '\u00a0'.repeat(14)));
 });

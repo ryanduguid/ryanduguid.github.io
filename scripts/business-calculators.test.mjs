@@ -9808,6 +9808,9 @@ test('the alcohol excise page classifies beer by strength and container and caps
   assert.equal(s5Code(() => duty({ product: 'wine' })), 'alcohol_excise.not_excisable');
   assert.equal(s5Code(() => duty({ container_litres: '1', date: '2027-02-01' })), 'alcohol_excise.rate_unpublished');
   assert.equal(s5Code(() => duty({ container_litres: '1' }, { duty_paid: true })), 'input.field_unknown');
+  // The limit is 32 UTF-8 bytes: each no-break space is 2.
+  assert.equal(s5Code(() => duty({ container_litres: '1', volume_litres: '100' + '\u00a0'.repeat(15) })), 'alcohol_excise.quantity_invalid');
+  assert.deepEqual(duty({ container_litres: '1', volume_litres: '100' + '\u00a0'.repeat(14) }).amounts, duty({ container_litres: '1', volume_litres: '100' }).amounts);
 });
 
 // The 4 pages' results as accounting-pages.mjs shows them: every differential case the form can enter (the form
@@ -9953,6 +9956,9 @@ test('the shared command reader reads decimals, fields, amounts and dates as the
   assert.equal(code(() => aaCommand.itemMoney(5, 'm')), 'input.amount_invalid');
   assert.equal(code(() => aaCommand.itemMoney('1'.repeat(33), 'm')), 'input.amount_invalid');
   assert.equal(aaCommand.itemMoney('12.5', 'm'), 1250n);
+  // The limit is 32 UTF-8 bytes: each no-break space is 2.
+  assert.equal(code(() => aaCommand.itemMoney('100' + '\u00a0'.repeat(15), 'm')), 'input.amount_invalid');
+  assert.equal(aaCommand.itemMoney('100' + '\u00a0'.repeat(14), 'm'), 10000n);
   for (const text of [20260101, '2026/01/01', '2026-02-29', '1899-12-31']) assert.equal(aaCommand.parseDate(text), null, String(text));
   const day = (text) => aaCommand.formatDay(text);
   assert.equal(day(aaCommand.monthsEnd(aaCommand.parseDate('2026-01-15'), 1)), '2026-02-14');

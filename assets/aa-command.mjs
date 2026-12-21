@@ -93,7 +93,7 @@ export function money(dec, message = 'Amounts must be finite non-negative Decima
 }
 
 /** An amount inside a list's object, a decimal string of at most 32 characters. @param {unknown} value @param {string} message */
-export const itemMoney = (value, message) => money(typeof value === 'string' && value.length <= 32 ? parseDecimal(value) : null, message);
+export const itemMoney = (value, message) => money(typeof value === 'string' && new TextEncoder().encode(value).length <= 32 ? parseDecimal(value) : null, message);
 
 /** A yes or no answer. @param {unknown} value @param {string} name @returns {boolean} */
 export function flag(value, name) {

@@ -55,7 +55,7 @@ const BEER = ['container_litres', 'pressurised_system', 'brew_on_premises'];
 function quantity(line, n, key, max, places) {
   if (!line.has(key)) return null;
   const value = line.get(key);
-  const dec = typeof value === 'string' && value.length <= 32 ? parseDecimal(value) : null;
+  const dec = typeof value === 'string' && new TextEncoder().encode(value).length <= 32 ? parseDecimal(value) : null;
   const scaled = dec?.finite && -dec.exponent <= places ? dec.coefficient * 10n ** BigInt(places + dec.exponent) : null;
   if (scaled === null || (dec?.finite && dec.negative) || scaled <= 0n || scaled > max * 10n ** BigInt(places)) {
     refuse('alcohol_excise.quantity_invalid', `line ${n}: ${key} must be a decimal string above 0, at most ${max} and ${places} decimal places.`);
