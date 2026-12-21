@@ -64,7 +64,10 @@ export function taxEstimate(r) {
  * 15), then the low income and low and middle income tax offsets, the invalid and invalid carer
  * tax offset and the zone or overseas forces tax offset (item 20), after the working Australians tax offset (item 3). None reduces the Medicare levy
  * or the surcharge. The zone offset's relevant rebate amount includes the invalid carer offset
- * (ITAA 1936 s 79A(4)). The private health insurance tax offset is refundable (s 67-23 item 5) and
+ * (ITAA 1936 s 79A(4)). Dependant notional tax offsets for zone or overseas forces offsets need an
+ * Australian resident claimant (ITAA 1997 s 961-5(1)(b)), so they are refused for a full-year
+ * foreign resident and for a working holiday maker (whom this calculator models as a foreign
+ * resident). The private health insurance tax offset is refundable (s 67-23 item 5) and
  * comes off the total, which it can take below nil; an excess premium reduction is added to it
  * (Private Health Insurance Act 2007 s 282-18(6)). A foreign resident gets no private health
  * insurance offset here: the estimate does not test that every person insured is an eligible
@@ -83,6 +86,17 @@ function withOffsets(base, r, o) {
   const carer = o.carer ? invalidCarerOffset({ ...o.carer, year: r.year }) : null;
   const zone = o.zone ? zoneOffset({ ...o.zone, year: r.year,
     invalid_carer_tax_offset: carer ? carer.offset.toFixed(2) : undefined }) : null;
+  if (zone && Array.isArray(o.zone?.dependants) && o.zone.dependants.length > 0) {
+    if (r.residency === 'foreign') {
+      refuse('estimate.residency_unsupported', 'A full-year foreign resident cannot claim dependant notional tax offsets '
+        + 'for the zone or overseas forces tax offset (ITAA 1997 s 961-5(1)(b)).');
+    }
+    if (r.residency === 'working-holiday') {
+      refuse('estimate.residency_unsupported', 'This calculator takes a working holiday maker as a foreign resident and '
+        + 'does not test Australian residence for the zone or overseas forces dependant notional tax offset '
+        + '(ITAA 1997 s 961-5(1)(b)).');
+    }
+  }
   let privateHealth = null;
   if (o.privateHealth) {
     if (r.residency !== 'resident') {
