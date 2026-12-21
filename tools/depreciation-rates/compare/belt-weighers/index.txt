@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/belt-weighers/
 
 Rows named ‘Belt weighers’ most often have an effective life of 15 years: 2 of the 3 that the Commissioner’s 2025 effective life determination lists across 3 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -38,6 +38,14 @@ Conveyor belt weighers (Support assets) | Sugar manufacturing | 15 years | 6.67%
 Conveyor belt weighers (Grain assets) | Basic organic chemical manufacturing | 15 years | 6.67% | 13.33%
 Conveyor belt weighers (Distribution, handling and storage assets) | Basic inorganic chemical manufacturing | 15 years | 6.67% | 13.33%
 
+## Related asset names
+
+Related asset-name pages cover broader or narrower kinds of ‘Belt weighers’ across industries.
+
+Broader: Weighers.
+
+Narrower: Conveyor belt weighers.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -61,6 +69,8 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Conveyor belt weighers (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/conveyor-belt-weighers/
 - Conveyor belt weighers (Grain assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/conveyor-belt-weighers/
 - Conveyor belt weighers (Distribution, handling and storage assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/conveyor-belt-weighers/
+- Weighers: https://duguid.com.au/tools/depreciation-rates/compare/weighers/
+- Conveyor belt weighers: https://duguid.com.au/tools/depreciation-rates/compare/conveyor-belt-weighers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/rotary-valves/
 
 Rows named ‘Rotary valves’ have an effective life of 15 years in the Commissioner’s 2025 effective life determination, which lists 3 of them across 3 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -37,6 +37,12 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Kiln contact coolers (including agitator, agitator hydraulic system and rotary valves) | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
 Dust collection systems, dust drop out boxes and dust disposal rotary valves (incorporating motors and gearboxes) | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Rotary valves’ across industries.
+
+Broader: Valves.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -59,6 +65,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Rotary valves (General): https://duguid.com.au/tools/depreciation-rates/industry/plaster-product-manufacturing/rotary-valves/
 - Kiln contact coolers (including agitator, agitator hydraulic system and rotary valves): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/kiln-contact-coolers/
 - Dust collection systems, dust drop out boxes and dust disposal rotary valves (incorporating motors and gearboxes): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/dust-collection-systems-dust-drop-out-boxes-and-dust/
+- Valves: https://duguid.com.au/tools/depreciation-rates/compare/valves/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/bins/
 
 Rows named or headed ‘Bins’ have an effective life of 5 to 30 years in the Commissioner’s 2025 effective life determination, which lists 37 of them across 16 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -125,6 +125,12 @@ Trolleys, freight barrows, cages and bins | Courier pick-up and delivery service
 Garbage bins | Residential property operators | 10 years | 10.00% | 20.00%
 Waste storage and disposal bins (including crane bins, hooklift bins, skip bins and other industrial use bins) | Table B, Waste storage and disposal bins (including crane bins, hooklift bins, skip bins and other industrial use bins) | 10 years | 10.00% | 20.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Bins’ across industries.
+
+Narrower: Chaser bins, Compactor bins and Mobile bins.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -235,6 +241,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Trolleys, freight barrows, cages and bins: https://duguid.com.au/tools/depreciation-rates/industry/courier-pick-up-and-delivery-services/trolleys-freight-barrows-cages-and-bins/
 - Garbage bins: https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/garbage-bins/
 - Waste storage and disposal bins (including crane bins, hooklift bins, skip bins and other industrial use bins): https://duguid.com.au/tools/depreciation-rates/asset/waste-storage-and-disposal-bins/
+- Chaser bins: https://duguid.com.au/tools/depreciation-rates/compare/chaser-bins/
+- Compactor bins: https://duguid.com.au/tools/depreciation-rates/compare/compactor-bins/
+- Mobile bins: https://duguid.com.au/tools/depreciation-rates/compare/mobile-bins/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

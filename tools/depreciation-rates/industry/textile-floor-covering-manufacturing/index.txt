@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/textile-floor-co
 
 18 effective lives in Table A of the Commissioner’s 2025 effective life determination for Textile floor covering manufacturing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -34,6 +34,13 @@ Carpet manufacturing assets: / Sample cutting assets (including stamping presses
 Shearers (Carpet manufacturing assets) | 20 years | 5.00% | 10.00% | 1 July 2017
 Carpet manufacturing assets: / Stretchers (including pre-tenters) | 15 years | 6.67% | 13.33% | 1 July 2017
 Tufters (Carpet manufacturing assets) | 15 years | 6.67% | 13.33% | 1 July 2017
+
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Accumulators
+- Compare Ovens
 
 ## Source
 
@@ -64,6 +71,8 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Shearers (Carpet manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/textile-floor-covering-manufacturing/shearers/
 - Stretchers (including pre-tenters): https://duguid.com.au/tools/depreciation-rates/industry/textile-floor-covering-manufacturing/stretchers/
 - Tufters (Carpet manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/textile-floor-covering-manufacturing/tufters/
+- Compare Accumulators: https://duguid.com.au/tools/depreciation-rates/compare/accumulators/
+- Compare Ovens: https://duguid.com.au/tools/depreciation-rates/compare/ovens/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

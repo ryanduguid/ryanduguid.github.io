@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/scrubbers/
 
 Rows named ‘Scrubbers’ most often have an effective life of 20 years: 3 of the 6 that the Commissioner’s 2025 effective life determination lists across 5 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -61,6 +61,12 @@ Air purifiers, deodorising and mould remediation assets (including air filtering
 Carpet cleaning assets, portable (including rotary scrubbers and encapsulation machines) | Laundry and dry cleaning services | 5 years | 20.00% | 40.00%
 Floor sweepers/scrubbers (Table B) | Table B, Warehouse and distribution centre equipment and machines | 10 years | 10.00% | 20.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Scrubbers’ across industries.
+
+Narrower: Floor sweepers/scrubbers.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -107,6 +113,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Air purifiers, deodorising and mould remediation assets (including air filtering machines, air scrubbers and ozone generators) (Carpet, upholstery and rug cleaning services assets): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/air-purifiers-deodorising-and-mould-remediation-assets/
 - Carpet cleaning assets, portable (including rotary scrubbers and encapsulation machines): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/carpet-cleaning-assets-portable/
 - Floor sweepers/scrubbers (Table B): https://duguid.com.au/tools/depreciation-rates/asset/warehouse-and-distribution-centre/floor-sweepers-scrubbers/
+- Floor sweepers/scrubbers: https://duguid.com.au/tools/depreciation-rates/compare/floor-sweepers-scrubbers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

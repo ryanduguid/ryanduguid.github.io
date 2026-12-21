@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/television-broad
 
 51 effective lives in Table A of the Commissioner’s 2025 effective life determination for Television broadcasting.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -75,6 +75,20 @@ Under monitor and tally display systems | 10 years | 10.00% | 20.00% | 1 July 20
 Videocassette recorders | 5 years | 20.00% | 40.00% | 1 July 2005
 Videotape players and recorders (Television broadcasting) | 8 years | 12.50% | 25.00% | 1 July 2005
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Cameras
+- Compare Camera lenses
+- Compare Digital audio players and recorders
+- Compare Lighting
+- Compare Lighting control systems
+- Compare Monitors
+- Compare Racks
+- Compare Servers
+- Compare Transmitters
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -139,6 +153,15 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Under monitor and tally display systems: https://duguid.com.au/tools/depreciation-rates/industry/television-broadcasting/under-monitor-and-tally-display-systems/
 - Videocassette recorders: https://duguid.com.au/tools/depreciation-rates/industry/television-broadcasting/videocassette-recorders/
 - Videotape players and recorders (Television broadcasting): https://duguid.com.au/tools/depreciation-rates/industry/television-broadcasting/videotape-players-and-recorders/
+- Compare Cameras: https://duguid.com.au/tools/depreciation-rates/compare/cameras/
+- Compare Camera lenses: https://duguid.com.au/tools/depreciation-rates/compare/camera-lenses/
+- Compare Digital audio players and recorders: https://duguid.com.au/tools/depreciation-rates/compare/digital-audio-players-and-recorders/
+- Compare Lighting: https://duguid.com.au/tools/depreciation-rates/compare/lighting/
+- Compare Lighting control systems: https://duguid.com.au/tools/depreciation-rates/compare/lighting-control-systems/
+- Compare Monitors: https://duguid.com.au/tools/depreciation-rates/compare/monitors/
+- Compare Racks: https://duguid.com.au/tools/depreciation-rates/compare/racks/
+- Compare Servers: https://duguid.com.au/tools/depreciation-rates/compare/servers/
+- Compare Transmitters: https://duguid.com.au/tools/depreciation-rates/compare/transmitters/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/tables/
 
 Rows named or headed ‘Tables’ most often have an effective life of 15 years: 2 of the 4 that the Commissioner’s 2025 effective life determination lists across 2 industries and Table B.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -109,6 +109,12 @@ Embalming/morgue tables | Funeral, crematorium and cemetery services | 15 years 
 Reception assets (including lobby chairs, desks, lounges, sofas and tables) | Table B, Office furniture, freestanding | 10 years | 10.00% | 20.00%
 Lift tables (Table B) | Table B, Warehouse and distribution centre equipment and machines | 10 years | 10.00% | 20.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Tables’ across industries.
+
+Narrower: Benches and tables, Lift tables and Shaking tables.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -202,6 +208,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Embalming/morgue tables: https://duguid.com.au/tools/depreciation-rates/industry/funeral-crematorium-and-cemetery/embalming-morgue-tables/
 - Reception assets (including lobby chairs, desks, lounges, sofas and tables): https://duguid.com.au/tools/depreciation-rates/asset/office-furniture-freestanding/reception-assets/
 - Lift tables (Table B): https://duguid.com.au/tools/depreciation-rates/asset/warehouse-and-distribution-centre/lift-tables/
+- Benches and tables: https://duguid.com.au/tools/depreciation-rates/compare/benches-and-tables/
+- Lift tables: https://duguid.com.au/tools/depreciation-rates/compare/lift-tables/
+- Shaking tables: https://duguid.com.au/tools/depreciation-rates/compare/shaking-tables/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

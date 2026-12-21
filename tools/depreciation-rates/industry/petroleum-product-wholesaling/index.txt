@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/petroleum-produc
 
 67 effective lives in Table A of the Commissioner’s 2025 effective life determination for Petroleum product wholesaling.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -96,6 +96,30 @@ Stillages (LPG depot and terminal assets) | 5 years | 20.00% | 40.00% | 1 July 2
 LPG depot and terminal assets: / Vapour recovery units and vapour compressors | 7 years | 14.29% | 28.57% | 1 July 2010
 Weighbridges (LPG depot and terminal assets) | 25 years | 4.00% | 8.00% | 1 July 2010
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Automatic tank gauges
+- Compare Dispensers
+- Compare Effluent treatment systems
+- Compare Electronic scales
+- Compare Filters
+- Compare Fire protection systems
+- Compare Hoses
+- Compare Hose reels
+- Compare Meters
+- Compare Metering systems
+- Compare Overfill protection systems
+- Compare Pipes
+- Compare Pipes and fittings
+- Compare Pumps
+- Compare Pump sets
+- Compare Stillages
+- Compare Storage tanks
+- Compare Valves
+- Compare Weighbridges
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -174,6 +198,25 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Stillages (LPG depot and terminal assets): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/stillages/
 - Vapour recovery units and vapour compressors: https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/vapour-recovery-units-and-vapour-compressors/
 - Weighbridges (LPG depot and terminal assets): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/weighbridges/
+- Compare Automatic tank gauges: https://duguid.com.au/tools/depreciation-rates/compare/automatic-tank-gauges/
+- Compare Dispensers: https://duguid.com.au/tools/depreciation-rates/compare/dispensers/
+- Compare Effluent treatment systems: https://duguid.com.au/tools/depreciation-rates/compare/effluent-treatment-systems/
+- Compare Electronic scales: https://duguid.com.au/tools/depreciation-rates/compare/electronic-scales/
+- Compare Filters: https://duguid.com.au/tools/depreciation-rates/compare/filters/
+- Compare Fire protection systems: https://duguid.com.au/tools/depreciation-rates/compare/fire-protection-systems/
+- Compare Hoses: https://duguid.com.au/tools/depreciation-rates/compare/hoses/
+- Compare Hose reels: https://duguid.com.au/tools/depreciation-rates/compare/hose-reels/
+- Compare Meters: https://duguid.com.au/tools/depreciation-rates/compare/meters/
+- Compare Metering systems: https://duguid.com.au/tools/depreciation-rates/compare/metering-systems/
+- Compare Overfill protection systems: https://duguid.com.au/tools/depreciation-rates/compare/overfill-protection-systems/
+- Compare Pipes: https://duguid.com.au/tools/depreciation-rates/compare/pipes/
+- Compare Pipes and fittings: https://duguid.com.au/tools/depreciation-rates/compare/pipes-and-fittings/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Pump sets: https://duguid.com.au/tools/depreciation-rates/compare/pump-sets/
+- Compare Stillages: https://duguid.com.au/tools/depreciation-rates/compare/stillages/
+- Compare Storage tanks: https://duguid.com.au/tools/depreciation-rates/compare/storage-tanks/
+- Compare Valves: https://duguid.com.au/tools/depreciation-rates/compare/valves/
+- Compare Weighbridges: https://duguid.com.au/tools/depreciation-rates/compare/weighbridges/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-as
 
 14 effective lives in Table B of the Commissioner’s 2025 effective life determination under Air-conditioning assets (excluding pipes, duct work and vents).
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -31,6 +31,16 @@ Mini split systems up to 20 KW (including ceiling, floor and high wall split sys
 Packaged air conditioning units (Air-conditioning assets (excluding pipes, duct work and vents)) | 15 years | 6.67% | 13.33% | 1 July 2003
 Pumps (Air-conditioning assets (excluding pipes, duct work and vents)) | 20 years | 5.00% | 10.00% | 1 July 2003
 Room units (Air-conditioning assets (excluding pipes, duct work and vents)) | 10 years | 10.00% | 20.00% | 1 July 2003
+
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Chillers
+- Compare Condensing sets
+- Compare Cooling towers
+- Compare Pumps
+- Compare Room units
 
 ## Source
 
@@ -57,6 +67,11 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Packaged air conditioning units (Air-conditioning assets (excluding pipes, duct work and vents)): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/packaged-air-conditioning-units/
 - Pumps (Air-conditioning assets (excluding pipes, duct work and vents)): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/pumps/
 - Room units (Air-conditioning assets (excluding pipes, duct work and vents)): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/room-units/
+- Compare Chillers: https://duguid.com.au/tools/depreciation-rates/compare/chillers/
+- Compare Condensing sets: https://duguid.com.au/tools/depreciation-rates/compare/condensing-sets/
+- Compare Cooling towers: https://duguid.com.au/tools/depreciation-rates/compare/cooling-towers/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Room units: https://duguid.com.au/tools/depreciation-rates/compare/room-units/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

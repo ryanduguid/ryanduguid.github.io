@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/elevators/
 
 Rows named ‘Elevators’ have an effective life of 12 to 20 years in the Commissioner’s 2025 effective life determination, which lists 3 of them across 3 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -81,6 +81,12 @@ Conveyors (including elevators) (Packaging services) | Packaging services | 10 y
 Block and brick elevators, portable | Table B, Block and brick elevators, portable | 10 years | 10.00% | 20.00%
 Ancillary mechanical assets (including augers, bucket elevators, conveyors etc) | Table B, Silos | 15 years | 6.67% | 13.33%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Elevators’ across industries.
+
+Narrower: Augers, conveyors and elevators, Bucket elevators and Conveyors and elevators.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -147,6 +153,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Conveyors (including elevators) (Packaging services): https://duguid.com.au/tools/depreciation-rates/industry/packaging-services/conveyors/
 - Block and brick elevators, portable: https://duguid.com.au/tools/depreciation-rates/asset/block-and-brick-elevators-portable/
 - Ancillary mechanical assets (including augers, bucket elevators, conveyors etc): https://duguid.com.au/tools/depreciation-rates/asset/silos/ancillary-mechanical-assets/
+- Augers, conveyors and elevators: https://duguid.com.au/tools/depreciation-rates/compare/augers-conveyors-and-elevators/
+- Bucket elevators: https://duguid.com.au/tools/depreciation-rates/compare/bucket-elevators/
+- Conveyors and elevators: https://duguid.com.au/tools/depreciation-rates/compare/conveyors-and-elevators/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

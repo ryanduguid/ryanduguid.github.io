@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/outer-date-coders
 
 Rows named ‘Outer date coders’ have an effective life of 5 to 7 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 2 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -36,6 +36,12 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Coding machines (including container coders and outer date coders) (Fruit and vegetable processing) | Fruit and vegetable processing | 7 years | 14.29% | 28.57%
 Coding machines (including container coders and outer date coders) (Soft drink, cordial and syrup manufacturing) | Soft drink, cordial and syrup manufacturing | 7 years | 14.29% | 28.57%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Outer date coders’ across industries.
+
+Broader: Date coders.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -57,6 +63,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Outer date coders (Handling and packing assets): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/outer-date-coders/
 - Coding machines (including container coders and outer date coders) (Fruit and vegetable processing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/coding-machines/
 - Coding machines (including container coders and outer date coders) (Soft drink, cordial and syrup manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/coding-machines/
+- Date coders: https://duguid.com.au/tools/depreciation-rates/compare/date-coders/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

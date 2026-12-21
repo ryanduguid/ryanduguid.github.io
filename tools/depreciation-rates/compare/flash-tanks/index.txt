@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/flash-tanks/
 
 Rows named ‘Flash tanks’ have an effective life of 20 years in the Commissioner’s 2025 effective life determination, which lists 3 of them across 3 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -37,6 +37,12 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Clarification of liquor stream assets (including counter current washing tanks, flash tanks, lime burning assets, lime handling assets, lime slaking assets, settling tanks and other tanks and vessels) | Alumina production | 30 years | 3.33% | 6.67%
 Digestion assets (including desilication tanks, digester vessels, flash tanks, heat exchangers, heaters, mills and trihydrate bauxite treatment assets) | Alumina production | 30 years | 3.33% | 6.67%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Flash tanks’ across industries.
+
+Broader: Tanks.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -59,6 +65,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Flash tanks (Cooking assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/flash-tanks/
 - Clarification of liquor stream assets (including counter current washing tanks, flash tanks, lime burning assets, lime handling assets, lime slaking assets, settling tanks and other tanks and vessels): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/clarification-of-liquor-stream-assets/
 - Digestion assets (including desilication tanks, digester vessels, flash tanks, heat exchangers, heaters, mills and trihydrate bauxite treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/digestion-assets/
+- Tanks: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

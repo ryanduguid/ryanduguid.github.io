@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/fermentation-tank
 
 Rows named ‘Fermentation tanks’ have an effective life of 10 to 30 years in the Commissioner’s 2025 effective life determination, which lists 3 of them across 3 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -26,6 +26,12 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Fermentation tanks (Coffee assets) | AGRICULTURE, FORESTRY AND FISHING | 10 years | 10.00% | 20.00%
 Fermentation tanks (Assets for yoghurt manufacturing) | Dairy product manufacturing | 20 years | 5.00% | 10.00%
 Fermentation tanks (Fermentation assets) | Basic organic chemical manufacturing | 30 years | 3.33% | 6.67%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Fermentation tanks’ across industries.
+
+Broader: Tanks.
 
 ## Work out a deduction
 
@@ -47,6 +53,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Fermentation tanks (Coffee assets): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/fermentation-tanks/
 - Fermentation tanks (Assets for yoghurt manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/fermentation-tanks/
 - Fermentation tanks (Fermentation assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/fermentation-tanks/
+- Tanks: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

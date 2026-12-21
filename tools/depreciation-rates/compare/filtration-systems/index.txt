@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/filtration-system
 
 Rows named ‘Filtration systems’ have an effective life of 15 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 2 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -37,6 +37,12 @@ Dispensing booths and associated air filtration systems | Human pharmaceutical a
 Air filtration systems (Services) | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
 Air filtration systems (Sewage treatment assets) | Sewerage and drainage services | 20 years | 5.00% | 10.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Filtration systems’ across industries.
+
+Narrower: Air filtration systems.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -59,6 +65,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Dispensing booths and associated air filtration systems: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/dispensing-booths-and-associated-air-filtration-systems/
 - Air filtration systems (Services): https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/air-filtration-systems/
 - Air filtration systems (Sewage treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/air-filtration-systems/
+- Air filtration systems: https://duguid.com.au/tools/depreciation-rates/compare/air-filtration-systems/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

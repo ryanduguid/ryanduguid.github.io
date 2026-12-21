@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-a
 
 80 effective lives in Table A of the Commissioner’s 2025 effective life determination for Wine and other alcoholic beverage manufacturing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -114,6 +114,44 @@ Asset group · Tank accessories: | | | |
 Tank accessories: / Micro oxygenation systems | 5 years | 20.00% | 40.00% | 1 July 2008
 Tank accessories: / Tank plungers | 10 years | 10.00% | 20.00% | 1 July 2008
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Aerators
+- Compare Air compressors
+- Compare Air receivers
+- Compare Blowers
+- Compare Boilers
+- Compare Cappers
+- Compare Centrifuges
+- Compare Clarifiers
+- Compare Conveyors
+- Compare Conveyors and elevators
+- Compare Cooling towers
+- Compare Date coders
+- Compare Depalletisers
+- Compare Electronic scales
+- Compare Flow meters
+- Compare Heat exchangers
+- Compare Hoses
+- Compare Hot water systems
+- Compare Inspection machines
+- Compare Labellers
+- Compare Outer date coders
+- Compare Packaging assets
+- Compare Palletisers
+- Compare Pipes and fittings
+- Compare Presses
+- Compare Pumps
+- Compare Refrigeration assets
+- Compare Shrink wrappers
+- Compare Tanks
+- Compare Transformers
+- Compare Valves
+- Compare Waste water treatment assets
+- Compare Water storage tanks
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -205,6 +243,39 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Wine storage tanks: https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/wine-storage-tanks/
 - Micro oxygenation systems: https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/micro-oxygenation-systems/
 - Tank plungers: https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/tank-plungers/
+- Compare Aerators: https://duguid.com.au/tools/depreciation-rates/compare/aerators/
+- Compare Air compressors: https://duguid.com.au/tools/depreciation-rates/compare/air-compressors/
+- Compare Air receivers: https://duguid.com.au/tools/depreciation-rates/compare/air-receivers/
+- Compare Blowers: https://duguid.com.au/tools/depreciation-rates/compare/blowers/
+- Compare Boilers: https://duguid.com.au/tools/depreciation-rates/compare/boilers/
+- Compare Cappers: https://duguid.com.au/tools/depreciation-rates/compare/cappers/
+- Compare Centrifuges: https://duguid.com.au/tools/depreciation-rates/compare/centrifuges/
+- Compare Clarifiers: https://duguid.com.au/tools/depreciation-rates/compare/clarifiers/
+- Compare Conveyors: https://duguid.com.au/tools/depreciation-rates/compare/conveyors/
+- Compare Conveyors and elevators: https://duguid.com.au/tools/depreciation-rates/compare/conveyors-and-elevators/
+- Compare Cooling towers: https://duguid.com.au/tools/depreciation-rates/compare/cooling-towers/
+- Compare Date coders: https://duguid.com.au/tools/depreciation-rates/compare/date-coders/
+- Compare Depalletisers: https://duguid.com.au/tools/depreciation-rates/compare/depalletisers/
+- Compare Electronic scales: https://duguid.com.au/tools/depreciation-rates/compare/electronic-scales/
+- Compare Flow meters: https://duguid.com.au/tools/depreciation-rates/compare/flow-meters/
+- Compare Heat exchangers: https://duguid.com.au/tools/depreciation-rates/compare/heat-exchangers/
+- Compare Hoses: https://duguid.com.au/tools/depreciation-rates/compare/hoses/
+- Compare Hot water systems: https://duguid.com.au/tools/depreciation-rates/compare/hot-water-systems/
+- Compare Inspection machines: https://duguid.com.au/tools/depreciation-rates/compare/inspection-machines/
+- Compare Labellers: https://duguid.com.au/tools/depreciation-rates/compare/labellers/
+- Compare Outer date coders: https://duguid.com.au/tools/depreciation-rates/compare/outer-date-coders/
+- Compare Packaging assets: https://duguid.com.au/tools/depreciation-rates/compare/packaging-assets/
+- Compare Palletisers: https://duguid.com.au/tools/depreciation-rates/compare/palletisers/
+- Compare Pipes and fittings: https://duguid.com.au/tools/depreciation-rates/compare/pipes-and-fittings/
+- Compare Presses: https://duguid.com.au/tools/depreciation-rates/compare/presses/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Refrigeration assets: https://duguid.com.au/tools/depreciation-rates/compare/refrigeration-assets/
+- Compare Shrink wrappers: https://duguid.com.au/tools/depreciation-rates/compare/shrink-wrappers/
+- Compare Tanks: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
+- Compare Transformers: https://duguid.com.au/tools/depreciation-rates/compare/transformers/
+- Compare Valves: https://duguid.com.au/tools/depreciation-rates/compare/valves/
+- Compare Waste water treatment assets: https://duguid.com.au/tools/depreciation-rates/compare/waste-water-treatment-assets/
+- Compare Water storage tanks: https://duguid.com.au/tools/depreciation-rates/compare/water-storage-tanks/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

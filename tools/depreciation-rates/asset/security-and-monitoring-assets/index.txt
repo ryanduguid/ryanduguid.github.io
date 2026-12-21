@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/asset/security-and-monito
 
 15 effective lives in Table B of the Commissioner’s 2025 effective life determination under Security and monitoring assets.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -36,6 +36,18 @@ Security systems: / Detectors (including glass, passive infrared and vibration) 
 Security systems: / Global system for mobiles (GSM) units (Table B) | 5 years | 20.00% | 40.00% | 1 July 2004
 Security systems: / Noise maker (including alarms and bells) | 5 years | 20.00% | 40.00% | 1 July 2004
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Cameras
+- Compare CCTV systems
+- Compare Code pads
+- Compare Control panels
+- Compare Detectors
+- Compare Monitors
+- Compare Switching units
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -62,6 +74,13 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Detectors (including glass, passive infrared and vibration): https://duguid.com.au/tools/depreciation-rates/asset/security-and-monitoring-assets/detectors/
 - Global system for mobiles (GSM) units (Table B): https://duguid.com.au/tools/depreciation-rates/asset/security-and-monitoring-assets/global-system-for-mobiles-units/
 - Noise maker (including alarms and bells): https://duguid.com.au/tools/depreciation-rates/asset/security-and-monitoring-assets/noise-maker/
+- Compare Cameras: https://duguid.com.au/tools/depreciation-rates/compare/cameras/
+- Compare CCTV systems: https://duguid.com.au/tools/depreciation-rates/compare/cctv-systems/
+- Compare Code pads: https://duguid.com.au/tools/depreciation-rates/compare/code-pads/
+- Compare Control panels: https://duguid.com.au/tools/depreciation-rates/compare/control-panels/
+- Compare Detectors: https://duguid.com.au/tools/depreciation-rates/compare/detectors/
+- Compare Monitors: https://duguid.com.au/tools/depreciation-rates/compare/monitors/
+- Compare Switching units: https://duguid.com.au/tools/depreciation-rates/compare/switching-units/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

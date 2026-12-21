@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/retail-trade/
 
 21 effective lives in Table A of the Commissioner’s 2025 effective life determination for assets used across the RETAIL TRADE division.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -44,6 +44,21 @@ Register note · Signage used for business identification (including lighting fo
 Trolleys, customer shopping type (RETAIL TRADE) | 7 years | 14.29% | 28.57% | 1 July 2005
 Trolleys, stock type | 10 years | 10.00% | 20.00% | 1 July 2005
 Visual display assets (including body forms, head displayers, mannequins and seasonal decorations) | 7 years | 14.29% | 28.57% | 1 July 2005
+
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Carpets
+- Compare Door controls and motor drive systems for automatic sliding doors
+- Compare Furniture, freestanding
+- Compare Hot food display assets
+- Compare Ice making machines
+- Compare Insulation panels used in cool or freezer rooms
+- Compare Plastic safety screens
+- Compare Refrigeration assets
+- Compare Shelving
+- Compare Uninterruptible power supply systems
 
 ## Source
 
@@ -81,6 +96,16 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Trolleys, customer shopping type (RETAIL TRADE): https://duguid.com.au/tools/depreciation-rates/industry/retail-trade/trolleys-customer-shopping-type/
 - Trolleys, stock type: https://duguid.com.au/tools/depreciation-rates/industry/retail-trade/trolleys-stock-type/
 - Visual display assets (including body forms, head displayers, mannequins and seasonal decorations): https://duguid.com.au/tools/depreciation-rates/industry/retail-trade/visual-display-assets/
+- Compare Carpets: https://duguid.com.au/tools/depreciation-rates/compare/carpets/
+- Compare Door controls and motor drive systems for automatic sliding doors: https://duguid.com.au/tools/depreciation-rates/compare/door-controls-and-motor-drive-systems-for-automatic-sliding-doors/
+- Compare Furniture, freestanding: https://duguid.com.au/tools/depreciation-rates/compare/furniture-freestanding/
+- Compare Hot food display assets: https://duguid.com.au/tools/depreciation-rates/compare/hot-food-display-assets/
+- Compare Ice making machines: https://duguid.com.au/tools/depreciation-rates/compare/ice-making-machines/
+- Compare Insulation panels used in cool or freezer rooms: https://duguid.com.au/tools/depreciation-rates/compare/insulation-panels-used-in-cool-or-freezer-rooms/
+- Compare Plastic safety screens: https://duguid.com.au/tools/depreciation-rates/compare/plastic-safety-screens/
+- Compare Refrigeration assets: https://duguid.com.au/tools/depreciation-rates/compare/refrigeration-assets/
+- Compare Shelving: https://duguid.com.au/tools/depreciation-rates/compare/shelving/
+- Compare Uninterruptible power supply systems: https://duguid.com.au/tools/depreciation-rates/compare/uninterruptible-power-supply-systems/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

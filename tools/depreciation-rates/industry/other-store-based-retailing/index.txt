@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/other-store-base
 
 2 effective lives in Table A of the Commissioner’s 2025 effective life determination for Other store-based retailing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -17,6 +17,12 @@ Rows of Other store-based retailing. Effective lives and rates from the source d
 Row | Life | Prime cost | Diminishing value | Last updated
 Newspaper wrapping machines | 10 years | 10.00% | 20.00% | 1 January 2001
 Paint tinting and colour blending machines (manual and automatic) (Other store-based retailing) | 7 years | 14.29% | 28.57% | 1 July 2014
+
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Paint tinting and colour blending machines
 
 ## Source
 
@@ -31,6 +37,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - source determination: https://duguid.com.au/tools/depreciation-rates/industry/other-store-based-retailing/#source
 - Newspaper wrapping machines: https://duguid.com.au/tools/depreciation-rates/industry/other-store-based-retailing/newspaper-wrapping-machines/
 - Paint tinting and colour blending machines (manual and automatic) (Other store-based retailing): https://duguid.com.au/tools/depreciation-rates/industry/other-store-based-retailing/paint-tinting-and-colour-blending-machines/
+- Compare Paint tinting and colour blending machines: https://duguid.com.au/tools/depreciation-rates/compare/paint-tinting-and-colour-blending-machines/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/dryers/
 
 Rows named or headed ‘Dryers’ have an effective life of 5 to 30 years in the Commissioner’s 2025 effective life determination, which lists 23 of them across 16 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -102,6 +102,12 @@ Tunnel dryers and garment finishers (including steam cabinets) | Laundry and dry
 Air compression assets generally (including air compressors, air dryers and air receivers) | Table B, Air compression assets | 15 years | 6.67% | 13.33%
 Hand dryers (electrical) | Table B, Hand dryers (electrical) | 10 years | 10.00% | 20.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Dryers’ across industries.
+
+Narrower: Air dryers, Clothes dryers and Fluid bed dryers.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -189,6 +195,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Tunnel dryers and garment finishers (including steam cabinets): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/tunnel-dryers-and-garment-finishers/
 - Air compression assets generally (including air compressors, air dryers and air receivers): https://duguid.com.au/tools/depreciation-rates/asset/air-compression-assets/air-compression-assets-generally/
 - Hand dryers (electrical): https://duguid.com.au/tools/depreciation-rates/asset/hand-dryers/
+- Air dryers: https://duguid.com.au/tools/depreciation-rates/compare/air-dryers/
+- Clothes dryers: https://duguid.com.au/tools/depreciation-rates/compare/clothes-dryers/
+- Fluid bed dryers: https://duguid.com.au/tools/depreciation-rates/compare/fluid-bed-dryers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

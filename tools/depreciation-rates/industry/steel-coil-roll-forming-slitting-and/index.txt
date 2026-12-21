@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-
 
 107 effective lives in Table A of the Commissioner’s 2025 effective life determination for Steel coil roll forming, slitting and blanking and sheet metal forming.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -142,6 +142,32 @@ Folders (Steel sheet metal forming assets) | 10 years | 10.00% | 20.00% | 1 July
 Guillotines (Steel sheet metal forming assets) | 15 years | 6.67% | 13.33% | 1 July 2012
 Steel sheet metal forming assets: / Mini slitters | 15 years | 6.67% | 13.33% | 1 July 2012
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Air compressors
+- Compare Air receivers
+- Compare Band saws
+- Compare Coil cars
+- Compare Control systems
+- Compare Control system assets
+- Compare Conveyors
+- Compare Drilling machines
+- Compare Folders
+- Compare Guillotines
+- Compare Levellers
+- Compare Measuring assets
+- Compare Overhead cranes and gantries
+- Compare Programmable logic controllers
+- Compare Racking
+- Compare Re-coilers
+- Compare Scissor lifts
+- Compare Stackers
+- Compare Stretch wrappers
+- Compare Variable speed drives
+- Compare Weighing scales
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -264,6 +290,27 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Folders (Steel sheet metal forming assets): https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/folders/
 - Guillotines (Steel sheet metal forming assets): https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/guillotines/
 - Mini slitters: https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/mini-slitters/
+- Compare Air compressors: https://duguid.com.au/tools/depreciation-rates/compare/air-compressors/
+- Compare Air receivers: https://duguid.com.au/tools/depreciation-rates/compare/air-receivers/
+- Compare Band saws: https://duguid.com.au/tools/depreciation-rates/compare/band-saws/
+- Compare Coil cars: https://duguid.com.au/tools/depreciation-rates/compare/coil-cars/
+- Compare Control systems: https://duguid.com.au/tools/depreciation-rates/compare/control-systems/
+- Compare Control system assets: https://duguid.com.au/tools/depreciation-rates/compare/control-system-assets/
+- Compare Conveyors: https://duguid.com.au/tools/depreciation-rates/compare/conveyors/
+- Compare Drilling machines: https://duguid.com.au/tools/depreciation-rates/compare/drilling-machines/
+- Compare Folders: https://duguid.com.au/tools/depreciation-rates/compare/folders/
+- Compare Guillotines: https://duguid.com.au/tools/depreciation-rates/compare/guillotines/
+- Compare Levellers: https://duguid.com.au/tools/depreciation-rates/compare/levellers/
+- Compare Measuring assets: https://duguid.com.au/tools/depreciation-rates/compare/measuring-assets/
+- Compare Overhead cranes and gantries: https://duguid.com.au/tools/depreciation-rates/compare/overhead-cranes-and-gantries/
+- Compare Programmable logic controllers: https://duguid.com.au/tools/depreciation-rates/compare/programmable-logic-controllers/
+- Compare Racking: https://duguid.com.au/tools/depreciation-rates/compare/racking/
+- Compare Re-coilers: https://duguid.com.au/tools/depreciation-rates/compare/re-coilers/
+- Compare Scissor lifts: https://duguid.com.au/tools/depreciation-rates/compare/scissor-lifts/
+- Compare Stackers: https://duguid.com.au/tools/depreciation-rates/compare/stackers/
+- Compare Stretch wrappers: https://duguid.com.au/tools/depreciation-rates/compare/stretch-wrappers/
+- Compare Variable speed drives: https://duguid.com.au/tools/depreciation-rates/compare/variable-speed-drives/
+- Compare Weighing scales: https://duguid.com.au/tools/depreciation-rates/compare/weighing-scales/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

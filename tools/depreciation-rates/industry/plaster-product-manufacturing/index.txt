@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/plaster-product-
 
 35 effective lives in Table A of the Commissioner’s 2025 effective life determination for Plaster product manufacturing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -56,6 +56,27 @@ Plasterboard and cornice manufacturing assets: / Printers (Plasterboard/cornice 
 Plasterboard and cornice manufacturing assets: / Plasterboard/cornice plant assets: / Start-up pullers (used for cornice) | 20 years | 5.00% | 10.00% | 1 July 2011
 Plasterboard and cornice manufacturing assets: / Plasterboard/cornice plant assets: / Wet-end-transfer assets (including conveyors, dryer in-feeds, turners) | 20 years | 5.00% | 10.00% | 1 July 2011
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Bins
+- Compare Blowers
+- Compare Chillers
+- Compare Control systems
+- Compare Conveyors
+- Compare Dryers
+- Compare Dust collection assets
+- Compare Feeders
+- Compare Flow meters
+- Compare Hoppers
+- Compare Lump breakers
+- Compare Printers
+- Compare Pumps
+- Compare Rotary valves
+- Compare Silos
+- Compare Tanks
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -102,6 +123,22 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Printers (Plasterboard/cornice plant assets): https://duguid.com.au/tools/depreciation-rates/industry/plaster-product-manufacturing/printers/
 - Start-up pullers (used for cornice): https://duguid.com.au/tools/depreciation-rates/industry/plaster-product-manufacturing/start-up-pullers/
 - Wet-end-transfer assets (including conveyors, dryer in-feeds, turners): https://duguid.com.au/tools/depreciation-rates/industry/plaster-product-manufacturing/wet-end-transfer-assets/
+- Compare Bins: https://duguid.com.au/tools/depreciation-rates/compare/bins/
+- Compare Blowers: https://duguid.com.au/tools/depreciation-rates/compare/blowers/
+- Compare Chillers: https://duguid.com.au/tools/depreciation-rates/compare/chillers/
+- Compare Control systems: https://duguid.com.au/tools/depreciation-rates/compare/control-systems/
+- Compare Conveyors: https://duguid.com.au/tools/depreciation-rates/compare/conveyors/
+- Compare Dryers: https://duguid.com.au/tools/depreciation-rates/compare/dryers/
+- Compare Dust collection assets: https://duguid.com.au/tools/depreciation-rates/compare/dust-collection-assets/
+- Compare Feeders: https://duguid.com.au/tools/depreciation-rates/compare/feeders/
+- Compare Flow meters: https://duguid.com.au/tools/depreciation-rates/compare/flow-meters/
+- Compare Hoppers: https://duguid.com.au/tools/depreciation-rates/compare/hoppers/
+- Compare Lump breakers: https://duguid.com.au/tools/depreciation-rates/compare/lump-breakers/
+- Compare Printers: https://duguid.com.au/tools/depreciation-rates/compare/printers/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Rotary valves: https://duguid.com.au/tools/depreciation-rates/compare/rotary-valves/
+- Compare Silos: https://duguid.com.au/tools/depreciation-rates/compare/silos/
+- Compare Tanks: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

@@ -5,8 +5,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  FIRST_START, SYNONYMS, below, flatten, formatCents, lifeFromMonths, parseCents,
-  parseLife, parseUse, rates, schedule, search,
+  FIRST_START, SYNONYMS, below, compareEntries, flatten, formatCents, lifeFromMonths, parseCents,
+  parseLife, parseUse, rates, schedule, search, searchCompare,
 } from '../assets/depreciation-rates.mjs';
 import {
   INSTRUMENTS, LINK_FIELDS, calculationQuery, citation, readCalculation, scheduleColumns, scheduleCsv,
@@ -492,4 +492,45 @@ test('the depreciation worked example and case file match the engine and ATO pho
   ]) {
     assert.ok(sentence.includes(figure), figure);
   }
+});
+
+test('compare-page search ranks exact matches first, expands synonyms and enforces the limit', () => {
+  const sample = compareEntries([
+    ['Air conditioners', '/tools/depreciation-rates/compare/air-conditioners/', 14],
+    ['Bins', '/tools/depreciation-rates/compare/bins/', 37],
+    ['Mobile bins', '/tools/depreciation-rates/compare/mobile-bins/', 5],
+    ['Refrigerators', '/tools/depreciation-rates/compare/refrigerators/', 19],
+    ['Storage tanks', '/tools/depreciation-rates/compare/storage-tanks/', 20],
+    ['Tanks', '/tools/depreciation-rates/compare/tanks/', 40],
+    ['Water storage tanks', '/tools/depreciation-rates/compare/water-storage-tanks/', 12],
+    ['Chemical storage tanks', '/tools/depreciation-rates/compare/chemical-storage-tanks/', 12],
+    ['Fuel storage tanks', '/tools/depreciation-rates/compare/fuel-storage-tanks/', 8],
+    ['Gas storage tanks', '/tools/depreciation-rates/compare/gas-storage-tanks/', 8],
+  ]);
+  assert.deepEqual(searchCompare(sample, ''), []);
+  assert.deepEqual(searchCompare(sample, '   '), []);
+  assert.deepEqual(searchCompare(sample, 'xyzzy'), []);
+  assert.deepEqual(searchCompare(sample, 'bin').map((x) => x.label), ['Bins', 'Mobile bins']);
+  assert.deepEqual(searchCompare(sample, 'fridge').map((x) => x.label), ['Refrigerators']);
+  assert.deepEqual(searchCompare(sample, 'aircon').map((x) => x.label), ['Air conditioners']);
+  // Prefix/substring matching and tie-breaking by row count then label, capped at 5.
+  const tanks = searchCompare(sample, 'tank');
+  assert.equal(tanks.length, 5);
+  assert.equal(tanks[0].label, 'Tanks');
+  assert.equal(tanks[1].label, 'Storage tanks');
+  assert.equal(tanks[2].label, 'Chemical storage tanks');
+  assert.equal(tanks[3].label, 'Water storage tanks');
+  assert.deepEqual(searchCompare(sample, 'stor').map((x) => x.label)[0], 'Storage tanks');
+  assert.deepEqual(searchCompare(sample, 'bin', 1).map((x) => x.label), ['Bins']);
+});
+
+test('committed effective-life-names.json indexes all 427 asset-name compare pages', () => {
+  const raw = JSON.parse(
+    readFileSync(new URL('../tools/depreciation-rates/effective-life-names.json', import.meta.url), 'utf8'),
+  );
+  const indexed = compareEntries(raw);
+  assert.equal(indexed.length, 427);
+  const hits = searchCompare(indexed, 'forklift');
+  assert.equal(hits[0].label, 'Forklifts');
+  assert.equal(hits[0].url, '/tools/depreciation-rates/compare/forklifts/');
 });

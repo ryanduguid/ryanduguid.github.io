@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/filtration-tanks/
 
 Rows named ‘Filtration tanks’ have an effective life of 80 years in the Commissioner’s 2025 effective life determination, which lists 3 of them across 2 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -26,6 +26,12 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Filtration tanks (Bore water treatment assets) | Water supply | 80 years | 1.25% | 2.50%
 Filtration tanks (incorporating scrapers) | Water supply | 80 years | 1.25% | 2.50%
 Filtration tanks (Tertiary treatment assets) | Sewerage and drainage services | 80 years | 1.25% | 2.50%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Filtration tanks’ across industries.
+
+Broader: Tanks.
 
 ## Work out a deduction
 
@@ -47,6 +53,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Filtration tanks (Bore water treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/bore-water-treatment-assets-filtration-tanks/
 - Filtration tanks (incorporating scrapers): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/water-treatment-assets-filtration-tanks/
 - Filtration tanks (Tertiary treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/filtration-tanks/
+- Tanks: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

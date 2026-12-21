@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/air-compressors/
 
 Rows named or headed ‘Air compressors’ most often have an effective life of 10 years: 20 of the 38 that the Commissioner’s 2025 effective life determination lists across 23 industries and Table B.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -87,6 +87,12 @@ Air compressors and receivers (Materials recovery facility (MRF) assets) | Waste
 Air compressors and air lines | Fuel retailing | 7 years | 14.29% | 28.57%
 Air compression assets generally (including air compressors, air dryers and air receivers) | Table B, Air compression assets | 15 years | 6.67% | 13.33%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Air compressors’ across industries.
+
+Broader: Compressors.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -158,6 +164,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Air compressors and receivers (Materials recovery facility (MRF) assets): https://duguid.com.au/tools/depreciation-rates/industry/waste-remediation-and-materials-recovery/air-compressors-and-receivers/
 - Air compressors and air lines: https://duguid.com.au/tools/depreciation-rates/industry/fuel-retailing/air-compressors-and-air-lines/
 - Air compression assets generally (including air compressors, air dryers and air receivers): https://duguid.com.au/tools/depreciation-rates/asset/air-compression-assets/air-compression-assets-generally/
+- Compressors: https://duguid.com.au/tools/depreciation-rates/compare/compressors/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

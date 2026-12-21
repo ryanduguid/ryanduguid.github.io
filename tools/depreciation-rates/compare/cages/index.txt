@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/cages/
 
 Rows named ‘Cages’ most often have an effective life of 10 years: 3 of the 4 that the Commissioner’s 2025 effective life determination lists across 3 industries and Table B.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -52,6 +52,12 @@ Animal cages and sheds | Nature reserves and conservation parks operation | 20 y
 Tyre inflation cages (Automotive and heavy vehicle repair and maintenance assets) | Automotive repair and maintenance | 10 years | 10.00% | 20.00%
 Roll cages (Table B) | Table B, Warehouse and distribution centre equipment and machines | 10 years | 10.00% | 20.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Cages’ across industries.
+
+Narrower: Roll cages.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -88,6 +94,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Animal cages and sheds: https://duguid.com.au/tools/depreciation-rates/industry/nature-reserves-and-conservation-parks/animal-cages-and-sheds/
 - Tyre inflation cages (Automotive and heavy vehicle repair and maintenance assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/tyre-inflation-cages/
 - Roll cages (Table B): https://duguid.com.au/tools/depreciation-rates/asset/warehouse-and-distribution-centre/roll-cages/
+- Roll cages: https://duguid.com.au/tools/depreciation-rates/compare/roll-cages/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

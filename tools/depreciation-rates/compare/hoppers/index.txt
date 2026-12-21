@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/hoppers/
 
 Rows named ‘Hoppers’ have an effective life of 7 to 25 years in the Commissioner’s 2025 effective life determination, which lists 21 of them across 13 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -94,6 +94,12 @@ Receival station assets (including belt feeder, hopper and tippler) | Water tran
 Receival hoppers (including water dumps) (Packaging services) | Packaging services | 10 years | 10.00% | 20.00%
 Abrasive recovery/recycling machines and associated equipment (including storage hoppers) | Other machinery and equipment repair and maintenance | 12 years | 8.33% | 16.67%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Hoppers’ across industries.
+
+Narrower: Receival hoppers.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -173,6 +179,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Receival station assets (including belt feeder, hopper and tippler): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/receival-station-assets/
 - Receival hoppers (including water dumps) (Packaging services): https://duguid.com.au/tools/depreciation-rates/industry/packaging-services/receival-hoppers/
 - Abrasive recovery/recycling machines and associated equipment (including storage hoppers): https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/abrasive-recovery-recycling-machines-and-associated/
+- Receival hoppers: https://duguid.com.au/tools/depreciation-rates/compare/receival-hoppers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

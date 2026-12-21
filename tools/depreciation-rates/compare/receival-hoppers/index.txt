@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/receival-hoppers/
 
 Rows named ‘Receival hoppers’ have an effective life of 10 to 15 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 2 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -36,6 +36,12 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Cane receival hoppers | Sugar manufacturing | 25 years | 4.00% | 8.00%
 Grape receival hoppers | Wine and other alcoholic beverage manufacturing | 20 years | 5.00% | 10.00%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Receival hoppers’ across industries.
+
+Broader: Hoppers.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -57,6 +63,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Receival hoppers (including water dumps) (Packaging services): https://duguid.com.au/tools/depreciation-rates/industry/packaging-services/receival-hoppers/
 - Cane receival hoppers: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/cane-receival-hoppers/
 - Grape receival hoppers: https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/grape-receival-hoppers/
+- Hoppers: https://duguid.com.au/tools/depreciation-rates/compare/hoppers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

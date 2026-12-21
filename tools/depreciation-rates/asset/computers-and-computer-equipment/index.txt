@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/asset/computers-and-compu
 
 8 effective lives in Table B of the Commissioner’s 2025 effective life determination under Computers and computer equipment.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -23,6 +23,12 @@ Mobile/portable computers (including laptops, tablets) | 2 years | 50.00% | 100.
 Network equipment (including hubs, modems routers, switches, etc) | 5 years | 20.00% | 40.00% | 1 July 2016
 Raised floors (Computers and computer equipment) | 25 years | 4.00% | 8.00% | 1 July 2017
 Servers (Computers and computer equipment) | 4 years | 25.00% | 50.00% | 1 July 2016
+
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Servers
 
 ## Source
 
@@ -43,6 +49,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Network equipment (including hubs, modems routers, switches, etc): https://duguid.com.au/tools/depreciation-rates/asset/computers-and-computer-equipment/network-equipment/
 - Raised floors (Computers and computer equipment): https://duguid.com.au/tools/depreciation-rates/asset/computers-and-computer-equipment/raised-floors/
 - Servers (Computers and computer equipment): https://duguid.com.au/tools/depreciation-rates/asset/computers-and-computer-equipment/servers/
+- Compare Servers: https://duguid.com.au/tools/depreciation-rates/compare/servers/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

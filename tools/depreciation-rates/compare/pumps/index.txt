@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
 
 Rows named or headed ‘Pumps’ have an effective life of 3 to 40 years in the Commissioner’s 2025 effective life determination, which lists 91 of them across 43 industries and Table B.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -224,6 +224,12 @@ Torque wrench pumps (pneumatic and electric driven) | Other machinery and equipm
 Flexible shaft pumps (Table B) | Table B, Concreting assets | 6 years | 16.67% | 33.33%
 Filtration assets (including pumps) (Table B) | Table B, Swimming pool assets | 12 years | 8.33% | 16.67%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Pumps’ across industries.
+
+Narrower: Bore pumps, Chemical dosing pumps, Chemical pumps, Flexible shaft pumps, Positive displacement pumps, Vacuum pumps and Water pumps.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -432,6 +438,13 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Torque wrench pumps (pneumatic and electric driven): https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/torque-wrench-pumps/
 - Flexible shaft pumps (Table B): https://duguid.com.au/tools/depreciation-rates/asset/concreting-assets/flexible-shaft-pumps/
 - Filtration assets (including pumps) (Table B): https://duguid.com.au/tools/depreciation-rates/asset/swimming-pool-assets/filtration-assets/
+- Bore pumps: https://duguid.com.au/tools/depreciation-rates/compare/bore-pumps/
+- Chemical dosing pumps: https://duguid.com.au/tools/depreciation-rates/compare/chemical-dosing-pumps/
+- Chemical pumps: https://duguid.com.au/tools/depreciation-rates/compare/chemical-pumps/
+- Flexible shaft pumps: https://duguid.com.au/tools/depreciation-rates/compare/flexible-shaft-pumps/
+- Positive displacement pumps: https://duguid.com.au/tools/depreciation-rates/compare/positive-displacement-pumps/
+- Vacuum pumps: https://duguid.com.au/tools/depreciation-rates/compare/vacuum-pumps/
+- Water pumps: https://duguid.com.au/tools/depreciation-rates/compare/water-pumps/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

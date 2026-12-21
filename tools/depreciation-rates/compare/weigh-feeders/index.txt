@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/weigh-feeders/
 
 Rows named or headed ‘Weigh feeders’ most often have an effective life of 10 years: 2 of the 4 that the Commissioner’s 2025 effective life determination lists across 2 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -27,6 +27,12 @@ Weigh feeders (Salt manufacturing and refining assets) | Basic inorganic chemica
 Weigh feeders (Materials handling assets) | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
 Coke (Weigh feeders) | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
 Ore (Weigh feeders) | Iron smelting and steel manufacturing | 23 years | 4.35% | 8.70%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Weigh feeders’ across industries.
+
+Broader: Feeders.
 
 ## Work out a deduction
 
@@ -49,6 +55,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Weigh feeders (Materials handling assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/weigh-feeders/
 - Coke (Weigh feeders): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/weigh-feeders-coke/
 - Ore (Weigh feeders): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/weigh-feeders-ore/
+- Feeders: https://duguid.com.au/tools/depreciation-rates/compare/feeders/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/steam-turbine-gen
 
 Rows named ‘Steam turbine generators’ most often have an effective life of 30 years: 3 of the 4 that the Commissioner’s 2025 effective life determination lists across 2 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -27,6 +27,12 @@ Steam turbine generators (Electricity supply assets) | Basic inorganic chemical 
 Steam turbine generators (Co-generation) | Electricity supply | 30 years | 3.33% | 6.67%
 Steam turbine generators (Combined cycle) | Electricity supply | 30 years | 3.33% | 6.67%
 Steam turbine generators (Thermal) | Electricity supply | 30 years | 3.33% | 6.67%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Steam turbine generators’ across industries.
+
+Broader: Generators.
 
 ## Work out a deduction
 
@@ -49,6 +55,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Steam turbine generators (Co-generation): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/co-generation-steam-turbine-generators/
 - Steam turbine generators (Combined cycle): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/combined-cycle-steam-turbine-generators/
 - Steam turbine generators (Thermal): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/thermal-steam-turbine-generators/
+- Generators: https://duguid.com.au/tools/depreciation-rates/compare/generators/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

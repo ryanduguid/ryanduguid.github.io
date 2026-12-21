@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/screens/
 
 Rows named ‘Screens’ have an effective life of 5 to 20 years in the Commissioner’s 2025 effective life determination, which lists 4 of them across 2 industries and Table B.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -74,6 +74,12 @@ LED advertising screens (used in office tower foyers etc) | Table B, Advertising
 Plastic safety screens (including sneeze guards) (Table B) | Table B, Plastic safety screens (including sneeze guards) | 2 years | 50.00% | 100.00%
 Ballistic and blast resistant screens and barriers (including fixed and rising types) not forming part of the building | Table B, Security and monitoring assets | 20 years | 5.00% | 10.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Screens’ across industries.
+
+Narrower: Plastic safety screens and Vibratory screens.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -132,6 +138,8 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - LED advertising screens (used in office tower foyers etc): https://duguid.com.au/tools/depreciation-rates/asset/advertising-signs/led-advertising-screens/
 - Plastic safety screens (including sneeze guards) (Table B): https://duguid.com.au/tools/depreciation-rates/asset/plastic-safety-screens/
 - Ballistic and blast resistant screens and barriers (including fixed and rising types) not forming part of the building: https://duguid.com.au/tools/depreciation-rates/asset/security-and-monitoring-assets/ballistic-and-blast-resistant-screens-and-barriers-not/
+- Plastic safety screens: https://duguid.com.au/tools/depreciation-rates/compare/plastic-safety-screens/
+- Vibratory screens: https://duguid.com.au/tools/depreciation-rates/compare/vibratory-screens/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

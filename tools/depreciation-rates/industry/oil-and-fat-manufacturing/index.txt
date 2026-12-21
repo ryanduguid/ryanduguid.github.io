@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manu
 
 62 effective lives in Table A of the Commissioner’s 2025 effective life determination for Oil and fat manufacturing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -104,6 +104,40 @@ Register note · Support assets: / Forklifts – see Table B Forklifts | | | |
 Register note · Support assets: / Generators – see Table B Power supply assets | | | |
 Register note · Support assets: / Weighbridges – see Table B Weighbridges | | | |
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Belt weighers
+- Compare Capping machines
+- Compare Cartoning assets
+- Compare Coding machines
+- Compare Cookers
+- Compare Cooling towers
+- Compare Drying assets
+- Compare Dust collection assets
+- Compare Emissions control assets
+- Compare Extruders
+- Compare Filling machines
+- Compare Filtration assets
+- Compare Flow meters
+- Compare Heat exchangers
+- Compare Labellers
+- Compare Laboratory assets
+- Compare Palletisers and depalletisers
+- Compare Pasteurisers
+- Compare Pipes and pipelines
+- Compare Pumps
+- Compare Quality control assets
+- Compare Refrigeration assets
+- Compare Robots
+- Compare Silos
+- Compare Spectrophotometers
+- Compare Stacks
+- Compare Tanks and vats
+- Compare Vibratory screens
+- Compare Wrapping machines
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -184,6 +218,35 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Forklifts – see Table B Forklifts: https://duguid.com.au/tools/depreciation-rates/asset/forklifts/
 - Generators – see Table B Power supply assets: https://duguid.com.au/tools/depreciation-rates/asset/power-supply-assets/
 - Weighbridges – see Table B Weighbridges: https://duguid.com.au/tools/depreciation-rates/asset/weighbridges/
+- Compare Belt weighers: https://duguid.com.au/tools/depreciation-rates/compare/belt-weighers/
+- Compare Capping machines: https://duguid.com.au/tools/depreciation-rates/compare/capping-machines/
+- Compare Cartoning assets: https://duguid.com.au/tools/depreciation-rates/compare/cartoning-assets/
+- Compare Coding machines: https://duguid.com.au/tools/depreciation-rates/compare/coding-machines/
+- Compare Cookers: https://duguid.com.au/tools/depreciation-rates/compare/cookers/
+- Compare Cooling towers: https://duguid.com.au/tools/depreciation-rates/compare/cooling-towers/
+- Compare Drying assets: https://duguid.com.au/tools/depreciation-rates/compare/drying-assets/
+- Compare Dust collection assets: https://duguid.com.au/tools/depreciation-rates/compare/dust-collection-assets/
+- Compare Emissions control assets: https://duguid.com.au/tools/depreciation-rates/compare/emissions-control-assets/
+- Compare Extruders: https://duguid.com.au/tools/depreciation-rates/compare/extruders/
+- Compare Filling machines: https://duguid.com.au/tools/depreciation-rates/compare/filling-machines/
+- Compare Filtration assets: https://duguid.com.au/tools/depreciation-rates/compare/filtration-assets/
+- Compare Flow meters: https://duguid.com.au/tools/depreciation-rates/compare/flow-meters/
+- Compare Heat exchangers: https://duguid.com.au/tools/depreciation-rates/compare/heat-exchangers/
+- Compare Labellers: https://duguid.com.au/tools/depreciation-rates/compare/labellers/
+- Compare Laboratory assets: https://duguid.com.au/tools/depreciation-rates/compare/laboratory-assets/
+- Compare Palletisers and depalletisers: https://duguid.com.au/tools/depreciation-rates/compare/palletisers-and-depalletisers/
+- Compare Pasteurisers: https://duguid.com.au/tools/depreciation-rates/compare/pasteurisers/
+- Compare Pipes and pipelines: https://duguid.com.au/tools/depreciation-rates/compare/pipes-and-pipelines/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Quality control assets: https://duguid.com.au/tools/depreciation-rates/compare/quality-control-assets/
+- Compare Refrigeration assets: https://duguid.com.au/tools/depreciation-rates/compare/refrigeration-assets/
+- Compare Robots: https://duguid.com.au/tools/depreciation-rates/compare/robots/
+- Compare Silos: https://duguid.com.au/tools/depreciation-rates/compare/silos/
+- Compare Spectrophotometers: https://duguid.com.au/tools/depreciation-rates/compare/spectrophotometers/
+- Compare Stacks: https://duguid.com.au/tools/depreciation-rates/compare/stacks/
+- Compare Tanks and vats: https://duguid.com.au/tools/depreciation-rates/compare/tanks-and-vats/
+- Compare Vibratory screens: https://duguid.com.au/tools/depreciation-rates/compare/vibratory-screens/
+- Compare Wrapping machines: https://duguid.com.au/tools/depreciation-rates/compare/wrapping-machines/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

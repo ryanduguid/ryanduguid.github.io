@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/wool-scouring/
 
 11 effective lives in Table A of the Commissioner’s 2025 effective life determination for Wool scouring.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -28,6 +28,13 @@ Wool and fleece scouring and carbonising assets: / Grease separators | 15 years 
 Wool and fleece scouring and carbonising assets: / High density press | 15 years | 6.67% | 13.33% | 1 July 2017
 Wool and fleece scouring and carbonising assets: / Scour machine | 15 years | 6.67% | 13.33% | 1 July 2017
 Wool and fleece scouring and carbonising assets: / Waste treatment system | 10 years | 10.00% | 20.00% | 1 July 2017
+
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Crushers
+- Compare Dryers
 
 ## Source
 
@@ -51,6 +58,8 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - High density press: https://duguid.com.au/tools/depreciation-rates/industry/wool-scouring/high-density-press/
 - Scour machine: https://duguid.com.au/tools/depreciation-rates/industry/wool-scouring/scour-machine/
 - Waste treatment system: https://duguid.com.au/tools/depreciation-rates/industry/wool-scouring/waste-treatment-system/
+- Compare Crushers: https://duguid.com.au/tools/depreciation-rates/compare/crushers/
+- Compare Dryers: https://duguid.com.au/tools/depreciation-rates/compare/dryers/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

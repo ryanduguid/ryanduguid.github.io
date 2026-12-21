@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/spreaders/
 
 Rows named or headed ‘Spreaders’ most often have an effective life of 5 years: 2 of the 4 that the Commissioner’s 2025 effective life determination lists across 3 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -45,6 +45,12 @@ Roller/spreaders (Extraction assets) | Fruit and vegetable processing | 20 years
 Tyre spreaders (Motor vehicle tyre or tube retailing) | Motor vehicle tyre or tube retailing | 8 years | 12.50% | 25.00%
 Tyre spreaders (Automotive and heavy vehicle repair and maintenance assets) | Automotive repair and maintenance | 8 years | 12.50% | 25.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Spreaders’ across industries.
+
+Narrower: Fertiliser spreaders.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -75,6 +81,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Roller/spreaders (Extraction assets): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/roller-spreaders/
 - Tyre spreaders (Motor vehicle tyre or tube retailing): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-tyre-or-tube-retailing/tyre-spreaders/
 - Tyre spreaders (Automotive and heavy vehicle repair and maintenance assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/tyre-spreaders/
+- Fertiliser spreaders: https://duguid.com.au/tools/depreciation-rates/compare/fertiliser-spreaders/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

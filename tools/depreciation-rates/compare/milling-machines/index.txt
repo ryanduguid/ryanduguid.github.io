@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/milling-machines/
 
 Rows named ‘Milling machines’ most often have an effective life of 20 years: 3 of the 5 that the Commissioner’s 2025 effective life determination lists across 4 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -46,6 +46,12 @@ Metal working precision machines (including automatic lathes, milling machines, 
 CNC milling machines (Optical lens grinding and contact lens manufacturing) | Photographic, optical and ophthalmic equipment manufacturing | 7 years | 14.29% | 28.57%
 Tooling for lathes, machining centres, milling machines and other machine tools | Other machinery and equipment repair and maintenance | 7 years | 14.29% | 28.57%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Milling machines’ across industries.
+
+Narrower: CNC milling machines.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -77,6 +83,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Metal working precision machines (including automatic lathes, milling machines, jig borers): https://duguid.com.au/tools/depreciation-rates/industry/aircraft-manufacturing-and-repair/metal-working-precision-machines/
 - CNC milling machines (Optical lens grinding and contact lens manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/photographic-optical-and-ophthalmic/cnc-milling-machines/
 - Tooling for lathes, machining centres, milling machines and other machine tools: https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/tooling-for-lathes-machining-centres-milling-machines-and/
+- CNC milling machines: https://duguid.com.au/tools/depreciation-rates/compare/cnc-milling-machines/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

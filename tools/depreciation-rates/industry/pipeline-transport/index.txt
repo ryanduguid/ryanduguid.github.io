@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/pipeline-transpo
 
 4 effective lives in Table A of the Commissioner’s 2025 effective life determination for Pipeline transport.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -21,6 +21,14 @@ Pipes and pipelines (including valves and fittings): / Slurry pipework within pr
 Asset group · Pumps: | | | |
 Pumps: / Generally (Pumps / Pipeline transport) | 20 years | 5.00% | 10.00% | 1 July 2003
 Pumps: / Positive displacement pumps (Pipeline transport) | 15 years | 6.67% | 13.33% | 1 July 2003
+
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Pipes and pipelines
+- Compare Positive displacement pumps
+- Compare Pumps
 
 ## Source
 
@@ -37,6 +45,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Slurry pipework within processing facility (including slurry pipe to thickener) (Pipeline transport): https://duguid.com.au/tools/depreciation-rates/industry/pipeline-transport/slurry-pipework-within-processing-facility/
 - Generally (Pumps / Pipeline transport): https://duguid.com.au/tools/depreciation-rates/industry/pipeline-transport/pumps-generally/
 - Positive displacement pumps (Pipeline transport): https://duguid.com.au/tools/depreciation-rates/industry/pipeline-transport/positive-displacement-pumps/
+- Compare Pipes and pipelines: https://duguid.com.au/tools/depreciation-rates/compare/pipes-and-pipelines/
+- Compare Positive displacement pumps: https://duguid.com.au/tools/depreciation-rates/compare/positive-displacement-pumps/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

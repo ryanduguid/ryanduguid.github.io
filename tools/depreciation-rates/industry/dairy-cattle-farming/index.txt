@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/dairy-cattle-far
 
 57 effective lives in Table A of the Commissioner’s 2025 effective life determination for Dairy cattle farming.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -86,6 +86,21 @@ Robotic milking system assets: / Cow traffic systems | 7 years | 14.29% | 28.57%
 Robotic milking system assets: / Milk chillers/plate coolers/energy recovery systems | 10 years | 10.00% | 20.00% | 1 July 2016
 Vacuum pumps (Robotic milking system assets) | 7 years | 14.29% | 28.57% | 1 July 2016
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Air compressors
+- Compare Augers
+- Compare Cattle crushes
+- Compare Cattle yards
+- Compare Conveyors and elevators
+- Compare Feed mixers
+- Compare Filters
+- Compare Refrigeration compressors
+- Compare Silos
+- Compare Vacuum pumps
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -155,6 +170,16 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Cow traffic systems: https://duguid.com.au/tools/depreciation-rates/industry/dairy-cattle-farming/cow-traffic-systems/
 - Milk chillers/plate coolers/energy recovery systems: https://duguid.com.au/tools/depreciation-rates/industry/dairy-cattle-farming/milk-chillers-plate-coolers-energy-recovery-systems/
 - Vacuum pumps (Robotic milking system assets): https://duguid.com.au/tools/depreciation-rates/industry/dairy-cattle-farming/vacuum-pumps/
+- Compare Air compressors: https://duguid.com.au/tools/depreciation-rates/compare/air-compressors/
+- Compare Augers: https://duguid.com.au/tools/depreciation-rates/compare/augers/
+- Compare Cattle crushes: https://duguid.com.au/tools/depreciation-rates/compare/cattle-crushes/
+- Compare Cattle yards: https://duguid.com.au/tools/depreciation-rates/compare/cattle-yards/
+- Compare Conveyors and elevators: https://duguid.com.au/tools/depreciation-rates/compare/conveyors-and-elevators/
+- Compare Feed mixers: https://duguid.com.au/tools/depreciation-rates/compare/feed-mixers/
+- Compare Filters: https://duguid.com.au/tools/depreciation-rates/compare/filters/
+- Compare Refrigeration compressors: https://duguid.com.au/tools/depreciation-rates/compare/refrigeration-compressors/
+- Compare Silos: https://duguid.com.au/tools/depreciation-rates/compare/silos/
+- Compare Vacuum pumps: https://duguid.com.au/tools/depreciation-rates/compare/vacuum-pumps/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

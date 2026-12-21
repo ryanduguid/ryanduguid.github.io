@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/tunnel-pasteurise
 
 Rows named ‘Tunnel pasteurisers’ have an effective life of 10 years in the Commissioner’s 2025 effective life determination, which lists 3 of them across 3 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -26,6 +26,12 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Tunnel pasteurisers (Pasteurisation assets) | Fruit and vegetable processing | 10 years | 10.00% | 20.00%
 Tunnel pasteurisers (Packing assets) | Soft drink, cordial and syrup manufacturing | 10 years | 10.00% | 20.00%
 Tunnel pasteurisers (Bottle and can packing assets) | Beer manufacturing (except non-alcoholic beer) | 10 years | 10.00% | 20.00%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Tunnel pasteurisers’ across industries.
+
+Broader: Pasteurisers.
 
 ## Work out a deduction
 
@@ -47,6 +53,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Tunnel pasteurisers (Pasteurisation assets): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/tunnel-pasteurisers/
 - Tunnel pasteurisers (Packing assets): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/tunnel-pasteurisers/
 - Tunnel pasteurisers (Bottle and can packing assets): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/tunnel-pasteurisers/
+- Pasteurisers: https://duguid.com.au/tools/depreciation-rates/compare/pasteurisers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
