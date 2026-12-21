@@ -26,7 +26,7 @@ pub(super) fn mentions_phrase(text: &str, phrase: &str) -> bool {
     have.windows(want.len()).any(|window| window == want)
 }
 
-fn core_name(text: &str) -> String {
+pub(super) fn core_name(text: &str) -> String {
     let stripped = address::core(text);
     let trimmed = stripped.trim();
     if trimmed.is_empty() {
@@ -72,10 +72,8 @@ fn push_both_fitted(out: &mut Vec<String>, text: &str, industry: &str, room: usi
         full_len.min((room / 3).max(first_len)),
         full_len.min((room / 2).max(first_len)),
     ] {
-        let Some(ind) = fit_whole_words(industry, cap) else {
-            continue;
-        };
-        if let Some(text_room) = room.checked_sub(ind.chars().count() + 3)
+        if let Some(ind) = fit_whole_words(industry, cap)
+            && let Some(text_room) = room.checked_sub(ind.chars().count() + 3)
             && let Some(leaf) = fit_whole_words(text, text_room)
             && (!multi_word || leaf.contains(' ') || leaf.chars().count() >= 6)
             && !mentions_phrase(&leaf, &ind)
@@ -107,11 +105,9 @@ fn push_parent_row_with_industry(
         .chars()
         .count()
         .min((room / 3).max(first_ind.chars().count()));
-    let Some(ind) = fit_whole_words(industry, ind_cap) else {
-        return;
-    };
     // Keep the full row when it fits alongside a fitted parent and industry.
-    if let Some(parent_room) = room.checked_sub(row.chars().count() + ind.chars().count() + 5)
+    if let Some(ind) = fit_whole_words(industry, ind_cap)
+        && let Some(parent_room) = room.checked_sub(row.chars().count() + ind.chars().count() + 5)
         && let Some(p_fit) = fit_whole_words(&parent_core, parent_room)
     {
         let label = format!("{p_fit}: {row}");
@@ -173,4 +169,19 @@ pub(super) fn table_a_labels(ctx: &Context<'_>) -> Vec<String> {
         push_both_fitted(&mut out, ctx.row_full, industry, ctx.room);
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn empty_phrases_and_parenthetical_only_names_fall_back_cleanly() {
+        assert!(!mentions_phrase("Mining", ""));
+        assert_eq!(core_name("(only parens)"), "(only parens)");
+        let mut out = Vec::new();
+        push_both_fitted(&mut out, "Pump", "", 30);
+        push_parent_row_with_industry(&mut out, "Pumps", "Centrifugal", "", 30);
+        assert!(out.iter().all(|s| s.contains("Centrifugal")));
+    }
 }
