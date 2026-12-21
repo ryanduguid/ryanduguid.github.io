@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-produ
 
 79 effective lives in Table A of the Commissioner’s 2025 effective life determination for Grain mill product manufacturing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -131,6 +131,40 @@ Asset group · Rice milling assets: / Support assets: | | | |
 Register note · Rice milling assets: / Support assets: / Air compressors – see Table B Air compression assets generally (including air compressors, air dryers and air receivers) | | | |
 Rice milling assets: / Support assets: / Fumigation systems | 15 years | 6.67% | 13.33% | 1 July 2017
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Aerators
+- Compare Augers, conveyors and elevators
+- Compare Blowers
+- Compare Carton erecting, packing and closing machines
+- Compare Clarifiers
+- Compare Clean-in-place system assets
+- Compare Colour sorters
+- Compare Control systems
+- Compare Conveyors
+- Compare Digester/aeration tanks
+- Compare Elevators
+- Compare Extraction and evaporation assets
+- Compare Fans
+- Compare Hammer mills
+- Compare Hoists
+- Compare Hullers
+- Compare Kilns
+- Compare Label applicators
+- Compare Magnets
+- Compare Packaging assets
+- Compare Palletisers and depalletisers
+- Compare Quality control assets
+- Compare Refrigeration assets
+- Compare Reverse osmosis system assets
+- Compare Roller mills
+- Compare Rotary sieves
+- Compare Silos
+- Compare Slurry tanks
+- Compare Weighers
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -227,6 +261,35 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Laboratory equipment (including moisture testing machines): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/laboratory-equipment/
 - Magnets (Grain mill product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/magnets/
 - Fumigation systems: https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/fumigation-systems/
+- Compare Aerators: https://duguid.com.au/tools/depreciation-rates/compare/aerators/
+- Compare Augers, conveyors and elevators: https://duguid.com.au/tools/depreciation-rates/compare/augers-conveyors-and-elevators/
+- Compare Blowers: https://duguid.com.au/tools/depreciation-rates/compare/blowers/
+- Compare Carton erecting, packing and closing machines: https://duguid.com.au/tools/depreciation-rates/compare/carton-erecting-packing-and-closing-machines/
+- Compare Clarifiers: https://duguid.com.au/tools/depreciation-rates/compare/clarifiers/
+- Compare Clean-in-place system assets: https://duguid.com.au/tools/depreciation-rates/compare/clean-in-place-system-assets/
+- Compare Colour sorters: https://duguid.com.au/tools/depreciation-rates/compare/colour-sorters/
+- Compare Control systems: https://duguid.com.au/tools/depreciation-rates/compare/control-systems/
+- Compare Conveyors: https://duguid.com.au/tools/depreciation-rates/compare/conveyors/
+- Compare Digester/aeration tanks: https://duguid.com.au/tools/depreciation-rates/compare/digester-aeration-tanks/
+- Compare Elevators: https://duguid.com.au/tools/depreciation-rates/compare/elevators/
+- Compare Extraction and evaporation assets: https://duguid.com.au/tools/depreciation-rates/compare/extraction-and-evaporation-assets/
+- Compare Fans: https://duguid.com.au/tools/depreciation-rates/compare/fans/
+- Compare Hammer mills: https://duguid.com.au/tools/depreciation-rates/compare/hammer-mills/
+- Compare Hoists: https://duguid.com.au/tools/depreciation-rates/compare/hoists/
+- Compare Hullers: https://duguid.com.au/tools/depreciation-rates/compare/hullers/
+- Compare Kilns: https://duguid.com.au/tools/depreciation-rates/compare/kilns/
+- Compare Label applicators: https://duguid.com.au/tools/depreciation-rates/compare/label-applicators/
+- Compare Magnets: https://duguid.com.au/tools/depreciation-rates/compare/magnets/
+- Compare Packaging assets: https://duguid.com.au/tools/depreciation-rates/compare/packaging-assets/
+- Compare Palletisers and depalletisers: https://duguid.com.au/tools/depreciation-rates/compare/palletisers-and-depalletisers/
+- Compare Quality control assets: https://duguid.com.au/tools/depreciation-rates/compare/quality-control-assets/
+- Compare Refrigeration assets: https://duguid.com.au/tools/depreciation-rates/compare/refrigeration-assets/
+- Compare Reverse osmosis system assets: https://duguid.com.au/tools/depreciation-rates/compare/reverse-osmosis-system-assets/
+- Compare Roller mills: https://duguid.com.au/tools/depreciation-rates/compare/roller-mills/
+- Compare Rotary sieves: https://duguid.com.au/tools/depreciation-rates/compare/rotary-sieves/
+- Compare Silos: https://duguid.com.au/tools/depreciation-rates/compare/silos/
+- Compare Slurry tanks: https://duguid.com.au/tools/depreciation-rates/compare/slurry-tanks/
+- Compare Weighers: https://duguid.com.au/tools/depreciation-rates/compare/weighers/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

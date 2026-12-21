@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/cooling-towers/
 
 Rows named or headed ‘Cooling towers’ have an effective life of 10 to 30 years in the Commissioner’s 2025 effective life determination, which lists 24 of them across 15 industries and Table B.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -64,6 +64,12 @@ Refrigeration assets (including compressors, cooling towers, condensers, evapora
 Precipitation assets (including classification assets, cooling towers, crystallisation assets, heat exchangers, tanks and vessels) | Alumina production | 30 years | 3.33% | 6.67%
 Cooling water supply assets (including cooling towers, storage tanks and water conditioning/dosing assets) | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Cooling towers’ across industries.
+
+Broader: Towers.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -112,6 +118,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Refrigeration assets (including compressors, cooling towers, condensers, evaporators and pumps): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/refrigeration-assets/
 - Precipitation assets (including classification assets, cooling towers, crystallisation assets, heat exchangers, tanks and vessels): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/precipitation-assets/
 - Cooling water supply assets (including cooling towers, storage tanks and water conditioning/dosing assets): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/cooling-water-supply-assets/
+- Towers: https://duguid.com.au/tools/depreciation-rates/compare/towers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

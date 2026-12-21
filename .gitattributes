@@ -13,6 +13,7 @@ llms-full-*.txt linguist-generated
 scripts/*-engine-differential.json linguist-generated
 scripts/*-engine-differential.jsonl linguist-generated
 tools/depreciation-rates/effective-life-pages.json linguist-generated
+tools/depreciation-rates/effective-life-names.json linguist-generated
 tools/depreciation-rates/sitemap.xml linguist-generated
 _includes/effective-life-groups.html linguist-generated
 _data/calculator_examples.json linguist-generated

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/presses/
 
 Rows named or headed ‘Presses’ have an effective life of 10 to 25 years in the Commissioner’s 2025 effective life determination, which lists 16 of them across 11 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -103,6 +103,12 @@ Drilling machines (including drill presses, magnetic drills, pedestal drills and
 Garment finishers (including collar and cuff presses, form finishers, pant toppers and puff irons) | Laundry and dry cleaning services | 10 years | 10.00% | 20.00%
 Digital presses | Photographic film processing | 5 years | 20.00% | 40.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Presses’ across industries.
+
+Narrower: Hydraulic presses.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -191,6 +197,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Drilling machines (including drill presses, magnetic drills, pedestal drills and radial arm drills): https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/drilling-machines/
 - Garment finishers (including collar and cuff presses, form finishers, pant toppers and puff irons): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/garment-finishers/
 - Digital presses: https://duguid.com.au/tools/depreciation-rates/industry/photographic-film-processing/digital-presses/
+- Hydraulic presses: https://duguid.com.au/tools/depreciation-rates/compare/hydraulic-presses/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

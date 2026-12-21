@@ -1813,6 +1813,80 @@ fn a_name_page_lists_each_row_and_life_and_its_rows_link_back() {
     ));
     assert!(llms.contains("- [Forklifts: effective life by industry](https://duguid.com.au/tools/depreciation-rates/compare/forklifts/)"));
     assert!(build.files["_includes/effective-life-groups.html"].contains("For the 6 asset names used in more than one industry or table, <a href=\"/tools/depreciation-rates/compare/\">compare effective lives by asset name</a>."));
+    // Table indexes and group pages link into the compare pages, and effective-life-names.json lists them.
+    assert!(page("industry").contains("<section id=\"by-name\">"));
+    assert!(page("industry").contains("href=\"/tools/depreciation-rates/compare/\""));
+    assert!(page("asset").contains("<section id=\"by-name\">"));
+    assert!(page("asset").contains("href=\"/tools/depreciation-rates/compare/\""));
+    let grain = between(
+        page("industry/grain-growing"),
+        "<section id=\"by-name\">",
+        "</section>",
+    );
+    for target in [
+        "/tools/depreciation-rates/compare/forklifts/",
+        "/tools/depreciation-rates/compare/hot-water-systems/",
+        "/tools/depreciation-rates/compare/pipes-fittings/",
+        "/tools/depreciation-rates/compare/trailers/",
+    ] {
+        assert!(grain.contains(target), "grain-growing missing {target}");
+    }
+    let names_json: Value =
+        serde_json::from_str(&build.files[site_tools::effective_life_pages::NAMES_REL]).unwrap();
+    assert_eq!(names_json.as_array().unwrap().len(), 6);
     // A second build is the same, whatever order the names were found in.
     assert!(files(&shared(), None, Some(DAY)).unwrap().files == build.files);
+}
+
+#[test]
+fn related_name_links_and_names_index_cover_the_committed_data() {
+    let build = built();
+    let page = |rel: &str| &build.files[&format!("tools/depreciation-rates/{rel}/index.html")];
+    // Narrower-only: Bins links to Mobile bins.
+    let bins = between(
+        page("compare/bins"),
+        "<section id=\"related-names\">",
+        "</section>",
+    );
+    assert!(bins.contains("Narrower asset-name pages"));
+    assert!(bins.contains(
+        "Narrower: <a href=\"/tools/depreciation-rates/compare/chaser-bins/\">Chaser bins</a>, <a href=\"/tools/depreciation-rates/compare/compactor-bins/\">Compactor bins</a> and <a href=\"/tools/depreciation-rates/compare/mobile-bins/\">Mobile bins</a>."
+    ));
+    assert!(!bins.contains("Broader:"));
+    // Broader-only: Mobile bins links back to Bins.
+    let mobile = between(
+        page("compare/mobile-bins"),
+        "<section id=\"related-names\">",
+        "</section>",
+    );
+    assert!(mobile.contains("Broader asset-name pages"));
+    assert!(
+        mobile.contains("Broader: <a href=\"/tools/depreciation-rates/compare/bins/\">Bins</a>.")
+    );
+    assert!(!mobile.contains("Narrower:"));
+    // Both broader and narrower: Storage tanks links to Tanks (broader) and 4 narrower tank kinds.
+    let storage = between(
+        page("compare/storage-tanks"),
+        "<section id=\"related-names\">",
+        "</section>",
+    );
+    assert!(storage.contains("Related asset-name pages"));
+    assert!(
+        storage
+            .contains("Broader: <a href=\"/tools/depreciation-rates/compare/tanks/\">Tanks</a>.")
+    );
+    assert!(storage.contains("/tools/depreciation-rates/compare/water-storage-tanks/"));
+    // Multi-broader: Water storage tanks links to Storage tanks and Tanks (longest first, no serial comma).
+    let water = between(
+        page("compare/water-storage-tanks"),
+        "<section id=\"related-names\">",
+        "</section>",
+    );
+    assert!(water.contains("Broader: <a href=\"/tools/depreciation-rates/compare/storage-tanks/\">Storage tanks</a> and <a href=\"/tools/depreciation-rates/compare/tanks/\">Tanks</a>."));
+    // Unrelated name has no related-names section.
+    assert!(!page("compare/carpets").contains("<section id=\"related-names\">"));
+    // Compact compare index JSON matches all 427 asset-name pages.
+    let names_json: Value =
+        serde_json::from_str(&build.files[site_tools::effective_life_pages::NAMES_REL]).unwrap();
+    assert_eq!(names_json.as_array().unwrap().len(), 427);
 }

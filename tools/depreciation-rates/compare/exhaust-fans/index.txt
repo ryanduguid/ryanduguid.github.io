@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/exhaust-fans/
 
 Rows named ‘Exhaust fans’ most often have an effective life of 10 years: 2 of the 3 that the Commissioner’s 2025 effective life determination lists across 3 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -42,6 +42,12 @@ Steam exhaust fans | Iron smelting and steel manufacturing | 10 years | 10.00% |
 Range hood exhaust fans | Supermarket and grocery stores | 12 years | 8.33% | 16.67%
 Kitchen exhaust fans | Cafes, restaurants, takeaway food services, pubs, taverns, bars and clubs (hospitality) | 5 years | 20.00% | 40.00%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Exhaust fans’ across industries.
+
+Broader: Fans.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -69,6 +75,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Steam exhaust fans: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/steam-exhaust-fans/
 - Range hood exhaust fans: https://duguid.com.au/tools/depreciation-rates/industry/supermarket-and-grocery-stores/range-hood-exhaust-fans/
 - Kitchen exhaust fans: https://duguid.com.au/tools/depreciation-rates/industry/cafes-restaurants-takeaway-food-services/kitchen-exhaust-fans/
+- Fans: https://duguid.com.au/tools/depreciation-rates/compare/fans/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

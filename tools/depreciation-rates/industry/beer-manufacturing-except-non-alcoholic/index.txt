@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturi
 
 68 effective lives in Table A of the Commissioner’s 2025 effective life determination for Beer manufacturing (except non-alcoholic beer).
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -98,6 +98,47 @@ Tanks: / Liquid carbon dioxide (CO2) storage (Beer manufacturing (except non-alc
 Trub (Tanks) | 25 years | 4.00% | 8.00% | 1 July 2008
 Tanks: / Yeast storage | 25 years | 4.00% | 8.00% | 1 July 2008
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Aerators
+- Compare Air compressors and receivers
+- Compare Blowers
+- Compare Boilers
+- Compare Capping machines
+- Compare Centrifuges
+- Compare Clarifiers
+- Compare Clean-in-place system assets
+- Compare Coding machines
+- Compare Control system assets
+- Compare Conveyers
+- Compare Date coders
+- Compare Depalletisers
+- Compare Digester/aeration tanks
+- Compare Dust extractors
+- Compare Filling machines
+- Compare Heat exchangers
+- Compare Inspection machines
+- Compare Labellers
+- Compare Multipack machines
+- Compare Outer date coders
+- Compare Packaging assets
+- Compare Palletisers
+- Compare Pasteurisers
+- Compare Pipes
+- Compare Pumps
+- Compare Refrigeration assets
+- Compare Reverse osmosis system assets
+- Compare Shrink wrappers
+- Compare Silos
+- Compare Tanks
+- Compare Tunnel pasteurisers
+- Compare Valves
+- Compare Vapour condensers
+- Compare Waste water treatment assets
+- Compare Weighers
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -177,6 +218,42 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Liquid carbon dioxide (CO2) storage (Beer manufacturing (except non-alcoholic beer)): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/liquid-carbon-dioxide-storage/
 - Trub (Tanks): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/trub/
 - Yeast storage: https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/yeast-storage/
+- Compare Aerators: https://duguid.com.au/tools/depreciation-rates/compare/aerators/
+- Compare Air compressors and receivers: https://duguid.com.au/tools/depreciation-rates/compare/air-compressors-and-receivers/
+- Compare Blowers: https://duguid.com.au/tools/depreciation-rates/compare/blowers/
+- Compare Boilers: https://duguid.com.au/tools/depreciation-rates/compare/boilers/
+- Compare Capping machines: https://duguid.com.au/tools/depreciation-rates/compare/capping-machines/
+- Compare Centrifuges: https://duguid.com.au/tools/depreciation-rates/compare/centrifuges/
+- Compare Clarifiers: https://duguid.com.au/tools/depreciation-rates/compare/clarifiers/
+- Compare Clean-in-place system assets: https://duguid.com.au/tools/depreciation-rates/compare/clean-in-place-system-assets/
+- Compare Coding machines: https://duguid.com.au/tools/depreciation-rates/compare/coding-machines/
+- Compare Control system assets: https://duguid.com.au/tools/depreciation-rates/compare/control-system-assets/
+- Compare Conveyers: https://duguid.com.au/tools/depreciation-rates/compare/conveyers/
+- Compare Date coders: https://duguid.com.au/tools/depreciation-rates/compare/date-coders/
+- Compare Depalletisers: https://duguid.com.au/tools/depreciation-rates/compare/depalletisers/
+- Compare Digester/aeration tanks: https://duguid.com.au/tools/depreciation-rates/compare/digester-aeration-tanks/
+- Compare Dust extractors: https://duguid.com.au/tools/depreciation-rates/compare/dust-extractors/
+- Compare Filling machines: https://duguid.com.au/tools/depreciation-rates/compare/filling-machines/
+- Compare Heat exchangers: https://duguid.com.au/tools/depreciation-rates/compare/heat-exchangers/
+- Compare Inspection machines: https://duguid.com.au/tools/depreciation-rates/compare/inspection-machines/
+- Compare Labellers: https://duguid.com.au/tools/depreciation-rates/compare/labellers/
+- Compare Multipack machines: https://duguid.com.au/tools/depreciation-rates/compare/multipack-machines/
+- Compare Outer date coders: https://duguid.com.au/tools/depreciation-rates/compare/outer-date-coders/
+- Compare Packaging assets: https://duguid.com.au/tools/depreciation-rates/compare/packaging-assets/
+- Compare Palletisers: https://duguid.com.au/tools/depreciation-rates/compare/palletisers/
+- Compare Pasteurisers: https://duguid.com.au/tools/depreciation-rates/compare/pasteurisers/
+- Compare Pipes: https://duguid.com.au/tools/depreciation-rates/compare/pipes/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Refrigeration assets: https://duguid.com.au/tools/depreciation-rates/compare/refrigeration-assets/
+- Compare Reverse osmosis system assets: https://duguid.com.au/tools/depreciation-rates/compare/reverse-osmosis-system-assets/
+- Compare Shrink wrappers: https://duguid.com.au/tools/depreciation-rates/compare/shrink-wrappers/
+- Compare Silos: https://duguid.com.au/tools/depreciation-rates/compare/silos/
+- Compare Tanks: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
+- Compare Tunnel pasteurisers: https://duguid.com.au/tools/depreciation-rates/compare/tunnel-pasteurisers/
+- Compare Valves: https://duguid.com.au/tools/depreciation-rates/compare/valves/
+- Compare Vapour condensers: https://duguid.com.au/tools/depreciation-rates/compare/vapour-condensers/
+- Compare Waste water treatment assets: https://duguid.com.au/tools/depreciation-rates/compare/waste-water-treatment-assets/
+- Compare Weighers: https://duguid.com.au/tools/depreciation-rates/compare/weighers/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

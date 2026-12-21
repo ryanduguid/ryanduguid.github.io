@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/stacks/
 
 Rows named or headed ‘Stacks’ have an effective life of 20 to 30 years in the Commissioner’s 2025 effective life determination, which lists 9 of them across 5 industries and Table B.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -46,6 +46,12 @@ Ammonia incinerators, ammonia stills, tanks, decanters, pumps, condensers (inclu
 Flare stacks – continuous use | Waste treatment and disposal services | 15 years | 6.67% | 13.33%
 Flare stacks – standby stacks | Waste treatment and disposal services | 7 1/2 years | 13.33% | 26.67%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Stacks’ across industries.
+
+Narrower: Flare stacks.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -76,6 +82,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Ammonia incinerators, ammonia stills, tanks, decanters, pumps, condensers (including support structures, stacks): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/ammonia-incinerators-ammonia-stills-tanks-decanters-pumps/
 - Flare stacks – continuous use: https://duguid.com.au/tools/depreciation-rates/industry/waste-treatment-and-disposal-services/flare-stacks-continuous-use/
 - Flare stacks – standby stacks: https://duguid.com.au/tools/depreciation-rates/industry/waste-treatment-and-disposal-services/flare-stacks-standby-stacks/
+- Flare stacks: https://duguid.com.au/tools/depreciation-rates/compare/flare-stacks/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

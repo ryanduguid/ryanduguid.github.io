@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/vacuum-cleaners/
 
 Rows named or headed ‘Vacuum cleaners’ have an effective life of 3 to 10 years in the Commissioner’s 2025 effective life determination, which lists 12 of them across 6 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -48,6 +48,12 @@ Vacuum cleaners, portable | Rental and hiring services (except real estate) | 5 
 Batteries, deep cycle (including those used in ride-on polishers, scrubbers, sweepers and vacuum cleaners) | Building and other industrial cleaning services | 2 years | 50.00% | 100.00%
 Vacuum cleaners, ride on | Retirement village and accommodation for the aged operation | 7 years | 14.29% | 28.57%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Vacuum cleaners’ across industries.
+
+Broader: Cleaners.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -81,6 +87,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Vacuum cleaners, portable: https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/vacuum-cleaners-portable/
 - Batteries, deep cycle (including those used in ride-on polishers, scrubbers, sweepers and vacuum cleaners): https://duguid.com.au/tools/depreciation-rates/industry/building-and-other-industrial-cleaning/batteries-deep-cycle/
 - Vacuum cleaners, ride on: https://duguid.com.au/tools/depreciation-rates/industry/retirement-village-and-accommodation-for/vacuum-cleaners-ride-on/
+- Cleaners: https://duguid.com.au/tools/depreciation-rates/compare/cleaners/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

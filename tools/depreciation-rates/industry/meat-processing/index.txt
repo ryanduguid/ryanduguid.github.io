@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/
 
 199 effective lives in Table A of the Commissioner’s 2025 effective life determination for Meat processing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -245,6 +245,52 @@ Water assets: / Water softeners | 10 years | 10.00% | 20.00% | 1 July 2013
 Water storage tanks (Water assets) | 20 years | 5.00% | 10.00% | 1 July 2013
 Water assets: / Water tank liners | 15 years | 6.67% | 13.33% | 1 July 2013
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Air compressors
+- Compare Air dryers
+- Compare Air receivers
+- Compare Bagging machines
+- Compare Band saws
+- Compare Bins
+- Compare Boilers
+- Compare Bores
+- Compare Bore pumps
+- Compare Cattle yards
+- Compare Chillers
+- Compare Clarifiers
+- Compare Control systems
+- Compare Control system assets
+- Compare Dehumidifiers
+- Compare Dissolved air flotation systems
+- Compare Door controls and motor drive systems for automatic opening doors
+- Compare Evaporators
+- Compare Fire protection systems
+- Compare Flow meters
+- Compare Flow wrappers
+- Compare Freezers
+- Compare Heat exchangers
+- Compare Hot water systems
+- Compare Labelling machines
+- Compare Laboratory assets
+- Compare Magnets
+- Compare Metal detectors
+- Compare Packaging assets
+- Compare Polishers
+- Compare Pond covers
+- Compare Pond liners
+- Compare Pressure vessels
+- Compare Refrigeration compressors
+- Compare Settling ponds
+- Compare Shrink wrappers
+- Compare Strapping machines
+- Compare Variable speed drives
+- Compare Water storage tanks
+- Compare Water troughs
+- Compare Weighing scales
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -465,6 +511,47 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Water softeners: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/water-softeners/
 - Water storage tanks (Water assets): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/water-storage-tanks/
 - Water tank liners: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/water-tank-liners/
+- Compare Air compressors: https://duguid.com.au/tools/depreciation-rates/compare/air-compressors/
+- Compare Air dryers: https://duguid.com.au/tools/depreciation-rates/compare/air-dryers/
+- Compare Air receivers: https://duguid.com.au/tools/depreciation-rates/compare/air-receivers/
+- Compare Bagging machines: https://duguid.com.au/tools/depreciation-rates/compare/bagging-machines/
+- Compare Band saws: https://duguid.com.au/tools/depreciation-rates/compare/band-saws/
+- Compare Bins: https://duguid.com.au/tools/depreciation-rates/compare/bins/
+- Compare Boilers: https://duguid.com.au/tools/depreciation-rates/compare/boilers/
+- Compare Bores: https://duguid.com.au/tools/depreciation-rates/compare/bores/
+- Compare Bore pumps: https://duguid.com.au/tools/depreciation-rates/compare/bore-pumps/
+- Compare Cattle yards: https://duguid.com.au/tools/depreciation-rates/compare/cattle-yards/
+- Compare Chillers: https://duguid.com.au/tools/depreciation-rates/compare/chillers/
+- Compare Clarifiers: https://duguid.com.au/tools/depreciation-rates/compare/clarifiers/
+- Compare Control systems: https://duguid.com.au/tools/depreciation-rates/compare/control-systems/
+- Compare Control system assets: https://duguid.com.au/tools/depreciation-rates/compare/control-system-assets/
+- Compare Dehumidifiers: https://duguid.com.au/tools/depreciation-rates/compare/dehumidifiers/
+- Compare Dissolved air flotation systems: https://duguid.com.au/tools/depreciation-rates/compare/dissolved-air-flotation-systems/
+- Compare Door controls and motor drive systems for automatic opening doors: https://duguid.com.au/tools/depreciation-rates/compare/door-controls-and-motor-drive-systems-for-automatic-opening-doors/
+- Compare Evaporators: https://duguid.com.au/tools/depreciation-rates/compare/evaporators/
+- Compare Fire protection systems: https://duguid.com.au/tools/depreciation-rates/compare/fire-protection-systems/
+- Compare Flow meters: https://duguid.com.au/tools/depreciation-rates/compare/flow-meters/
+- Compare Flow wrappers: https://duguid.com.au/tools/depreciation-rates/compare/flow-wrappers/
+- Compare Freezers: https://duguid.com.au/tools/depreciation-rates/compare/freezers/
+- Compare Heat exchangers: https://duguid.com.au/tools/depreciation-rates/compare/heat-exchangers/
+- Compare Hot water systems: https://duguid.com.au/tools/depreciation-rates/compare/hot-water-systems/
+- Compare Labelling machines: https://duguid.com.au/tools/depreciation-rates/compare/labelling-machines/
+- Compare Laboratory assets: https://duguid.com.au/tools/depreciation-rates/compare/laboratory-assets/
+- Compare Magnets: https://duguid.com.au/tools/depreciation-rates/compare/magnets/
+- Compare Metal detectors: https://duguid.com.au/tools/depreciation-rates/compare/metal-detectors/
+- Compare Packaging assets: https://duguid.com.au/tools/depreciation-rates/compare/packaging-assets/
+- Compare Polishers: https://duguid.com.au/tools/depreciation-rates/compare/polishers/
+- Compare Pond covers: https://duguid.com.au/tools/depreciation-rates/compare/pond-covers/
+- Compare Pond liners: https://duguid.com.au/tools/depreciation-rates/compare/pond-liners/
+- Compare Pressure vessels: https://duguid.com.au/tools/depreciation-rates/compare/pressure-vessels/
+- Compare Refrigeration compressors: https://duguid.com.au/tools/depreciation-rates/compare/refrigeration-compressors/
+- Compare Settling ponds: https://duguid.com.au/tools/depreciation-rates/compare/settling-ponds/
+- Compare Shrink wrappers: https://duguid.com.au/tools/depreciation-rates/compare/shrink-wrappers/
+- Compare Strapping machines: https://duguid.com.au/tools/depreciation-rates/compare/strapping-machines/
+- Compare Variable speed drives: https://duguid.com.au/tools/depreciation-rates/compare/variable-speed-drives/
+- Compare Water storage tanks: https://duguid.com.au/tools/depreciation-rates/compare/water-storage-tanks/
+- Compare Water troughs: https://duguid.com.au/tools/depreciation-rates/compare/water-troughs/
+- Compare Weighing scales: https://duguid.com.au/tools/depreciation-rates/compare/weighing-scales/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

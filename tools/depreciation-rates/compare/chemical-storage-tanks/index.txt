@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/chemical-storage-
 
 Rows named or headed ‘Chemical storage tanks’ have an effective life of 12 to 30 years in the Commissioner’s 2025 effective life determination, which lists 7 of them across 6 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -30,6 +30,12 @@ Chemical storage tanks (Water treatment assets) | Water supply | 30 years | 3.33
 Chemical storage tanks (Sewage treatment assets) | Sewerage and drainage services | 30 years | 3.33% | 6.67%
 Chemical storage tanks (WHOLESALE TRADE) | WHOLESALE TRADE | 15 years | 6.67% | 13.33%
 Chemical storage tanks (Motion picture film processing assets) | Motion picture and video activities | 15 years | 6.67% | 13.33%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Chemical storage tanks’ across industries.
+
+Broader: Storage tanks and Tanks.
 
 ## Work out a deduction
 
@@ -55,6 +61,8 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Chemical storage tanks (Sewage treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/chemical-storage-tanks/
 - Chemical storage tanks (WHOLESALE TRADE): https://duguid.com.au/tools/depreciation-rates/industry/wholesale-trade/chemical-storage-tanks/
 - Chemical storage tanks (Motion picture film processing assets): https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-and-video-activities/chemical-storage-tanks/
+- Storage tanks: https://duguid.com.au/tools/depreciation-rates/compare/storage-tanks/
+- Tanks: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

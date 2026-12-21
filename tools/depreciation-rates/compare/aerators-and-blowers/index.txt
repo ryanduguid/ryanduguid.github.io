@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/aerators-and-blow
 
 Rows named ‘Aerators and blowers’ have an effective life of 20 years in the Commissioner’s 2025 effective life determination, which lists 3 of them across 2 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -26,6 +26,12 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Aerators and blowers (Assets used in water supply) | Water supply | 20 years | 5.00% | 10.00%
 Aerators and blowers (Bore water treatment assets) | Water supply | 20 years | 5.00% | 10.00%
 Aerators and blowers (Biological nutrient removal (BNR) assets) | Sewerage and drainage services | 20 years | 5.00% | 10.00%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Aerators and blowers’ across industries.
+
+Broader: Blowers.
 
 ## Work out a deduction
 
@@ -47,6 +53,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Aerators and blowers (Assets used in water supply): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/aerators-and-blowers-7850cb/
 - Aerators and blowers (Bore water treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/bore-water-treatment-assets-aerators-and-blowers/
 - Aerators and blowers (Biological nutrient removal (BNR) assets): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/aerators-and-blowers/
+- Blowers: https://duguid.com.au/tools/depreciation-rates/compare/blowers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

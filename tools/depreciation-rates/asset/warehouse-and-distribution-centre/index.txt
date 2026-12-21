@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/asset/warehouse-and-distr
 
 29 effective lives in Table B of the Commissioner’s 2025 effective life determination under Warehouse and distribution centre equipment and machines.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -57,6 +57,25 @@ Asset group · Waste compactors (used for cardboard and plastic): | | | |
 Waste compactors (used for cardboard and plastic): / Electric (Warehouse and distribution centre equipment and machines / Waste compactors (used for cardboard and plastic) / Table B) | 15 years | 6.67% | 13.33% | 1 July 2011
 Waste compactors (used for cardboard and plastic): / Hydraulic (Table B) | 20 years | 5.00% | 10.00% | 1 July 2011
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Balers
+- Compare Batteries
+- Compare Battery chargers
+- Compare Cages
+- Compare Conveyors
+- Compare Dispensers
+- Compare Floor sweepers/scrubbers
+- Compare Headsets
+- Compare Lift tables
+- Compare Racks
+- Compare Roll cages
+- Compare Terminals
+- Compare Trolleys
+- Compare Washers
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -100,6 +119,20 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Terminals (on person) (Table B): https://duguid.com.au/tools/depreciation-rates/asset/warehouse-and-distribution-centre/terminals/
 - Electric (Warehouse and distribution centre equipment and machines / Waste compactors (used for cardboard and plastic) / Table B): https://duguid.com.au/tools/depreciation-rates/asset/warehouse-and-distribution-centre/electric/
 - Hydraulic (Table B): https://duguid.com.au/tools/depreciation-rates/asset/warehouse-and-distribution-centre/hydraulic/
+- Compare Balers: https://duguid.com.au/tools/depreciation-rates/compare/balers/
+- Compare Batteries: https://duguid.com.au/tools/depreciation-rates/compare/batteries/
+- Compare Battery chargers: https://duguid.com.au/tools/depreciation-rates/compare/battery-chargers/
+- Compare Cages: https://duguid.com.au/tools/depreciation-rates/compare/cages/
+- Compare Conveyors: https://duguid.com.au/tools/depreciation-rates/compare/conveyors/
+- Compare Dispensers: https://duguid.com.au/tools/depreciation-rates/compare/dispensers/
+- Compare Floor sweepers/scrubbers: https://duguid.com.au/tools/depreciation-rates/compare/floor-sweepers-scrubbers/
+- Compare Headsets: https://duguid.com.au/tools/depreciation-rates/compare/headsets/
+- Compare Lift tables: https://duguid.com.au/tools/depreciation-rates/compare/lift-tables/
+- Compare Racks: https://duguid.com.au/tools/depreciation-rates/compare/racks/
+- Compare Roll cages: https://duguid.com.au/tools/depreciation-rates/compare/roll-cages/
+- Compare Terminals: https://duguid.com.au/tools/depreciation-rates/compare/terminals/
+- Compare Trolleys: https://duguid.com.au/tools/depreciation-rates/compare/trolleys/
+- Compare Washers: https://duguid.com.au/tools/depreciation-rates/compare/washers/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

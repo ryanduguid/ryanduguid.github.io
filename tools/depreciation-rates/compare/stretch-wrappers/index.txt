@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/stretch-wrappers/
 
 Rows named ‘Stretch wrappers’ most often have an effective life of 15 years: 2 of the 3 that the Commissioner’s 2025 effective life determination lists across 3 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -46,6 +46,12 @@ Wrapping machines (including shrink and stretch wrappers) (Polymer film and shee
 Glass product handling and packaging assets (including case packers, flat glass lifters and stackers, palletisers, strapping machines, shrink wrappers, stretch wrappers and trolley shuttle cars) | Glass and glass product manufacturing | 12 years | 8.33% | 16.67%
 Wrapping machines (including pallet wrappers, shrink wrappers, stretch wrappers and strapping machines) | Table B, Packaging machines | 10 years | 10.00% | 20.00%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Stretch wrappers’ across industries.
+
+Broader: Wrappers.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -77,6 +83,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Wrapping machines (including shrink and stretch wrappers) (Polymer film and sheet packaging material manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/polymer-film-and-sheet-packaging/wrapping-machines/
 - Glass product handling and packaging assets (including case packers, flat glass lifters and stackers, palletisers, strapping machines, shrink wrappers, stretch wrappers and trolley shuttle cars): https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/glass-product-handling-and-packaging-assets/
 - Wrapping machines (including pallet wrappers, shrink wrappers, stretch wrappers and strapping machines): https://duguid.com.au/tools/depreciation-rates/asset/packaging-machines/wrapping-machines/
+- Wrappers: https://duguid.com.au/tools/depreciation-rates/compare/wrappers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

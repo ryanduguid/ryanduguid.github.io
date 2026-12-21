@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/valves/
 
 Rows named or headed ‘Valves’ most often have an effective life of 10 years: 12 of the 21 that the Commissioner’s 2025 effective life determination lists across 14 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -76,6 +76,12 @@ Dust collection systems, dust drop out boxes and dust disposal rotary valves (in
 Valves and other non-pipe fittings (Pipelines) | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
 Beer dispensing system assets (including, tanks, taps tubes and valves) | Cafes, restaurants, takeaway food services, pubs, taverns, bars and clubs (hospitality) | 15 years | 6.67% | 13.33%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Valves’ across industries.
+
+Narrower: Rotary valves.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -137,6 +143,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Dust collection systems, dust drop out boxes and dust disposal rotary valves (incorporating motors and gearboxes): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/dust-collection-systems-dust-drop-out-boxes-and-dust/
 - Valves and other non-pipe fittings (Pipelines): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/primary-metal-product-casting-valves-and-other-non-pipe-fittings/
 - Beer dispensing system assets (including, tanks, taps tubes and valves): https://duguid.com.au/tools/depreciation-rates/industry/cafes-restaurants-takeaway-food-services/beer-dispensing-system-assets/
+- Rotary valves: https://duguid.com.au/tools/depreciation-rates/compare/rotary-valves/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

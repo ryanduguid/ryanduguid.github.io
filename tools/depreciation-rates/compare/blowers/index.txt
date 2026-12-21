@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/blowers/
 
 Rows named ‘Blowers’ have an effective life of 3 to 20 years in the Commissioner’s 2025 effective life determination, which lists 10 of them across 10 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -79,6 +79,12 @@ Backwash air blowers | Sewerage and drainage services | 20 years | 5.00% | 10.00
 Flare skid assets generally (including blowers, monitoring systems and flame arresters, but excluding flare stacks) | Waste treatment and disposal services | 7 1/2 years | 13.33% | 26.67%
 Snow grooming assets (including free groomers, snow blowers and winches) | Other transport n.e.c. | 8 years | 12.50% | 25.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Blowers’ across industries.
+
+Narrower: Aerators and blowers.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -143,6 +149,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Backwash air blowers: https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/backwash-air-blowers/
 - Flare skid assets generally (including blowers, monitoring systems and flame arresters, but excluding flare stacks): https://duguid.com.au/tools/depreciation-rates/industry/waste-treatment-and-disposal-services/flare-skid-assets-generally/
 - Snow grooming assets (including free groomers, snow blowers and winches): https://duguid.com.au/tools/depreciation-rates/industry/other-transport-n-e-c/snow-grooming-assets/
+- Aerators and blowers: https://duguid.com.au/tools/depreciation-rates/compare/aerators-and-blowers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

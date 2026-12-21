@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/cameras/
 
 Rows named or headed ‘Cameras’ have an effective life of 4 to 10 years in the Commissioner’s 2025 effective life determination, which lists 8 of them across 4 industries and Table B.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -51,6 +51,12 @@ Still cameras | Hospitals | 7 years | 14.29% | 28.57%
 Video cameras | Podiatry services | 5 years | 20.00% | 40.00%
 Licence plate recognition cameras and systems | Table B, Car park assets | 5 years | 20.00% | 40.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Cameras’ across industries.
+
+Narrower: Digital cameras.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -86,6 +92,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Still cameras: https://duguid.com.au/tools/depreciation-rates/industry/hospitals/still-cameras/
 - Video cameras: https://duguid.com.au/tools/depreciation-rates/industry/podiatry-services/video-cameras/
 - Licence plate recognition cameras and systems: https://duguid.com.au/tools/depreciation-rates/asset/car-park-assets/licence-plate-recognition-cameras-and-systems/
+- Digital cameras: https://duguid.com.au/tools/depreciation-rates/compare/digital-cameras/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

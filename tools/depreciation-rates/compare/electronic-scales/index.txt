@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/electronic-scales
 
 Rows named ‘Electronic scales’ have an effective life of 10 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 2 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -35,6 +35,12 @@ Related rows. Effective lives and rates from the source determination.
 Row | Industry or table | Life | Prime cost | Diminishing value
 Scales (electronic scales and load cells) | Cereal and pasta product manufacturing | 10 years | 10.00% | 20.00%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Electronic scales’ across industries.
+
+Broader: Scales.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -55,6 +61,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Electronic scales (mobile): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/electronic-scales/
 - Electronic scales: https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/electronic-scales/
 - Scales (electronic scales and load cells): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/scales/
+- Scales: https://duguid.com.au/tools/depreciation-rates/compare/scales/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

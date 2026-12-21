@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/shaking-tables/
 
 Rows named ‘Shaking tables’ have an effective life of 12 to 25 years in the Commissioner’s 2025 effective life determination, which lists 3 of them across 3 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -26,6 +26,12 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Shaking tables (Classification, gravity separation and dewatering assets) | MINING | 25 years | 4.00% | 8.00%
 Shaking tables (Gold ore processing assets) | Gold ore mining | 12 years | 8.33% | 16.67%
 Shaking tables (including wet tables) | Scientific testing and analysis services | 20 years | 5.00% | 10.00%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Shaking tables’ across industries.
+
+Broader: Tables.
 
 ## Work out a deduction
 
@@ -47,6 +53,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Shaking tables (Classification, gravity separation and dewatering assets): https://duguid.com.au/tools/depreciation-rates/industry/mining/shaking-tables/
 - Shaking tables (Gold ore processing assets): https://duguid.com.au/tools/depreciation-rates/industry/gold-ore-mining/shaking-tables/
 - Shaking tables (including wet tables): https://duguid.com.au/tools/depreciation-rates/industry/scientific-testing-and-analysis-services/shaking-tables/
+- Tables: https://duguid.com.au/tools/depreciation-rates/compare/tables/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

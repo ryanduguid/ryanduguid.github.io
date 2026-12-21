@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-min
 
 25 effective lives in Table A of the Commissioner’s 2025 effective life determination for Mineral sand mining.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -47,6 +47,22 @@ Cyclones (Waste gas handling assets) | 15 years | 6.67% | 13.33% | 1 January 200
 Electrostatic precipitators (Waste gas handling assets) | 30 years | 3.33% | 6.67% | 1 January 2003
 Waste gas handling assets: / Scrubbers and stacks | 20 years | 5.00% | 10.00% | 1 January 2003
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Control systems
+- Compare Crushing assets
+- Compare Cyclones
+- Compare Drying assets
+- Compare Electrostatic precipitators
+- Compare Magnetic separation assets
+- Compare Materials handling assets
+- Compare Pipes and pipelines
+- Compare Pumps
+- Compare Screening assets
+- Compare Tanks
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -83,6 +99,17 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Cyclones (Waste gas handling assets): https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/waste-gas-handling-assets-cyclones/
 - Electrostatic precipitators (Waste gas handling assets): https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/electrostatic-precipitators/
 - Scrubbers and stacks: https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/scrubbers-and-stacks/
+- Compare Control systems: https://duguid.com.au/tools/depreciation-rates/compare/control-systems/
+- Compare Crushing assets: https://duguid.com.au/tools/depreciation-rates/compare/crushing-assets/
+- Compare Cyclones: https://duguid.com.au/tools/depreciation-rates/compare/cyclones/
+- Compare Drying assets: https://duguid.com.au/tools/depreciation-rates/compare/drying-assets/
+- Compare Electrostatic precipitators: https://duguid.com.au/tools/depreciation-rates/compare/electrostatic-precipitators/
+- Compare Magnetic separation assets: https://duguid.com.au/tools/depreciation-rates/compare/magnetic-separation-assets/
+- Compare Materials handling assets: https://duguid.com.au/tools/depreciation-rates/compare/materials-handling-assets/
+- Compare Pipes and pipelines: https://duguid.com.au/tools/depreciation-rates/compare/pipes-and-pipelines/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Screening assets: https://duguid.com.au/tools/depreciation-rates/compare/screening-assets/
+- Compare Tanks: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/digester-aeration
 
 Rows named ‘Digester/aeration tanks’ have an effective life of 25 years in the Commissioner’s 2025 effective life determination, which lists 5 of them across 5 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -28,6 +28,12 @@ Digester/aeration tanks (Other food product manufacturing n.e.c.) | Other food p
 Digester/aeration tanks (Soft drink, cordial and syrup manufacturing) | Soft drink, cordial and syrup manufacturing | 25 years | 4.00% | 8.00%
 Digester/aeration tanks (Beer manufacturing (except non-alcoholic beer)) | Beer manufacturing (except non-alcoholic beer) | 25 years | 4.00% | 8.00%
 Digester/aeration tanks (Basic organic chemical manufacturing) | Basic organic chemical manufacturing | 25 years | 4.00% | 8.00%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Digester/aeration tanks’ across industries.
+
+Broader: Tanks.
 
 ## Work out a deduction
 
@@ -51,6 +57,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Digester/aeration tanks (Soft drink, cordial and syrup manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/digester-aeration-tanks/
 - Digester/aeration tanks (Beer manufacturing (except non-alcoholic beer)): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/digester-aeration-tanks/
 - Digester/aeration tanks (Basic organic chemical manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/digester-aeration-tanks/
+- Tanks: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

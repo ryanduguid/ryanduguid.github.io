@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/fluid-bed-dryers/
 
 Rows named ‘Fluid bed dryers’ most often have an effective life of 20 years: 2 of the 3 that the Commissioner’s 2025 effective life determination lists across 3 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -36,6 +36,12 @@ Related rows. Effective lives and rates from the source determination.
 Row | Industry or table | Life | Prime cost | Diminishing value
 Generally (including flash and fluid bed dryers and fluid bed heaters) | Mineral sand mining | 20 years | 5.00% | 10.00%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Fluid bed dryers’ across industries.
+
+Broader: Dryers.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -57,6 +63,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Fluid bed dryers (Production assets): https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/fluid-bed-dryers/
 - Fluid bed dryers (Drying assets): https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/fluid-bed-dryers/
 - Generally (including flash and fluid bed dryers and fluid bed heaters): https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/drying-assets-generally/
+- Dryers: https://duguid.com.au/tools/depreciation-rates/compare/dryers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

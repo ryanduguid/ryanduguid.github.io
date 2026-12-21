@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/blowers-and-fans/
 
 Rows named or headed ‘Blowers and fans’ most often have an effective life of 15 years: 5 of the 9 that the Commissioner’s 2025 effective life determination lists across 6 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -32,6 +32,12 @@ Blowers and fans (Other food product manufacturing n.e.c.) | Other food product 
 Blowers and fans (Support and other assets) | Basic organic chemical manufacturing | 20 years | 5.00% | 10.00%
 Blowers and fans (generally) | Basic inorganic chemical manufacturing | 20 years | 5.00% | 10.00%
 Blowers and fans (Ancillary assets) | Glass and glass product manufacturing | 25 years | 4.00% | 8.00%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Blowers and fans’ across industries.
+
+Broader: Fans.
 
 ## Work out a deduction
 
@@ -59,6 +65,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Blowers and fans (Support and other assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/blowers-and-fans/
 - Blowers and fans (generally): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/blowers-and-fans/
 - Blowers and fans (Ancillary assets): https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/blowers-and-fans/
+- Fans: https://duguid.com.au/tools/depreciation-rates/compare/fans/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

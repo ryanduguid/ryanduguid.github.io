@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/metal-detectors/
 
 Rows named ‘Metal detectors’ most often have an effective life of 10 years: 7 of the 8 that the Commissioner’s 2025 effective life determination lists across 7 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -54,6 +54,12 @@ Inspection equipment (including checkweighers, metal detectors, counting machine
 Instruments (including temperature probes, control panels, gas analysers, location sensors, carbon monoxide monitors, pressure controls, temperature controls, pyrometers, strip position sensors, gamma ray detectors, hot metal detectors, x-ray gauges, width gauges, thickness gauges) | Iron smelting and steel manufacturing | 7 years | 14.29% | 28.57%
 Inspection equipment (including checkweighers, metal detectors, counting machines etc) (Packaging machines) | Table B, Packaging machines | 10 years | 10.00% | 20.00%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Metal detectors’ across industries.
+
+Broader: Detectors.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -93,6 +99,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Inspection equipment (including checkweighers, metal detectors, counting machines etc) (Other food product manufacturing n.e.c.): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/inspection-equipment/
 - Instruments (including temperature probes, control panels, gas analysers, location sensors, carbon monoxide monitors, pressure controls, temperature controls, pyrometers, strip position sensors, gamma ray detectors, hot metal detectors, x-ray gauges, width gauges, thickness gauges): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/instruments/
 - Inspection equipment (including checkweighers, metal detectors, counting machines etc) (Packaging machines): https://duguid.com.au/tools/depreciation-rates/asset/packaging-machines/inspection-equipment/
+- Detectors: https://duguid.com.au/tools/depreciation-rates/compare/detectors/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

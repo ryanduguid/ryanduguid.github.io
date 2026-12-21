@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta
 
 51 effective lives in Table A of the Commissioner’s 2025 effective life determination for Cereal and pasta product manufacturing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -81,6 +81,37 @@ Asset group · Quality control assets: | | | |
 Quality control assets: / Metal detectors (Cereal and pasta product manufacturing) | 10 years | 10.00% | 20.00% | 1 July 2008
 X-ray detectors (Quality control assets) | 5 years | 20.00% | 40.00% | 1 July 2008
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Aspirators
+- Compare Blowers and fans
+- Compare Coating assets
+- Compare Control systems
+- Compare Conveyors
+- Compare Cookers
+- Compare Cooling assets
+- Compare Cooling tunnels
+- Compare Dryers
+- Compare Dust collection assets
+- Compare Enrobers
+- Compare Extruders
+- Compare Feeders
+- Compare Fluid bed dryers
+- Compare Guillotines
+- Compare Metal detectors
+- Compare Milling machines
+- Compare Mincers
+- Compare Ovens
+- Compare Packaging assets
+- Compare Pasteurisers
+- Compare Quality control assets
+- Compare Scales
+- Compare Silos
+- Compare Spreaders
+- Compare Storage tanks
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -144,6 +175,32 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Tipping stations (tote bin dumpers): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/tipping-stations/
 - Metal detectors (Cereal and pasta product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/metal-detectors/
 - X-ray detectors (Quality control assets): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/x-ray-detectors/
+- Compare Aspirators: https://duguid.com.au/tools/depreciation-rates/compare/aspirators/
+- Compare Blowers and fans: https://duguid.com.au/tools/depreciation-rates/compare/blowers-and-fans/
+- Compare Coating assets: https://duguid.com.au/tools/depreciation-rates/compare/coating-assets/
+- Compare Control systems: https://duguid.com.au/tools/depreciation-rates/compare/control-systems/
+- Compare Conveyors: https://duguid.com.au/tools/depreciation-rates/compare/conveyors/
+- Compare Cookers: https://duguid.com.au/tools/depreciation-rates/compare/cookers/
+- Compare Cooling assets: https://duguid.com.au/tools/depreciation-rates/compare/cooling-assets/
+- Compare Cooling tunnels: https://duguid.com.au/tools/depreciation-rates/compare/cooling-tunnels/
+- Compare Dryers: https://duguid.com.au/tools/depreciation-rates/compare/dryers/
+- Compare Dust collection assets: https://duguid.com.au/tools/depreciation-rates/compare/dust-collection-assets/
+- Compare Enrobers: https://duguid.com.au/tools/depreciation-rates/compare/enrobers/
+- Compare Extruders: https://duguid.com.au/tools/depreciation-rates/compare/extruders/
+- Compare Feeders: https://duguid.com.au/tools/depreciation-rates/compare/feeders/
+- Compare Fluid bed dryers: https://duguid.com.au/tools/depreciation-rates/compare/fluid-bed-dryers/
+- Compare Guillotines: https://duguid.com.au/tools/depreciation-rates/compare/guillotines/
+- Compare Metal detectors: https://duguid.com.au/tools/depreciation-rates/compare/metal-detectors/
+- Compare Milling machines: https://duguid.com.au/tools/depreciation-rates/compare/milling-machines/
+- Compare Mincers: https://duguid.com.au/tools/depreciation-rates/compare/mincers/
+- Compare Ovens: https://duguid.com.au/tools/depreciation-rates/compare/ovens/
+- Compare Packaging assets: https://duguid.com.au/tools/depreciation-rates/compare/packaging-assets/
+- Compare Pasteurisers: https://duguid.com.au/tools/depreciation-rates/compare/pasteurisers/
+- Compare Quality control assets: https://duguid.com.au/tools/depreciation-rates/compare/quality-control-assets/
+- Compare Scales: https://duguid.com.au/tools/depreciation-rates/compare/scales/
+- Compare Silos: https://duguid.com.au/tools/depreciation-rates/compare/silos/
+- Compare Spreaders: https://duguid.com.au/tools/depreciation-rates/compare/spreaders/
+- Compare Storage tanks: https://duguid.com.au/tools/depreciation-rates/compare/storage-tanks/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

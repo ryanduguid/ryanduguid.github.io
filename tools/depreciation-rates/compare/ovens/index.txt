@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/ovens/
 
 Rows named or headed ‘Ovens’ have an effective life of 6 to 20 years in the Commissioner’s 2025 effective life determination, which lists 18 of them across 12 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -87,6 +87,12 @@ Microwave ovens (Child care services) | Child care services | 5 years | 20.00% |
 Spray bake ovens | Automotive body, paint and interior repair n.e.c. | 12 years | 8.33% | 16.67%
 Other laboratory assets (including autoclaves, centrifuges, microscopes, ovens etc) | Table B, Laboratory assets used in quality control, sample checking etc | 10 years | 10.00% | 20.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Ovens’ across industries.
+
+Narrower: Microwave ovens.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -159,6 +165,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Microwave ovens (Child care services): https://duguid.com.au/tools/depreciation-rates/industry/child-care-services/microwave-ovens/
 - Spray bake ovens: https://duguid.com.au/tools/depreciation-rates/industry/automotive-body-paint-and-interior/spray-bake-ovens/
 - Other laboratory assets (including autoclaves, centrifuges, microscopes, ovens etc): https://duguid.com.au/tools/depreciation-rates/asset/laboratory-assets-used-in-quality/other-laboratory-assets/
+- Microwave ovens: https://duguid.com.au/tools/depreciation-rates/compare/microwave-ovens/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

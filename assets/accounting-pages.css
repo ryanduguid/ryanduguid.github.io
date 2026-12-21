@@ -59,23 +59,27 @@
 }
 
 :where(.accounting-page) .question-topics ul,
+:where(.accounting-page) .compare-list,
 :where(.accounting-page) .form-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   gap: var(--space-4);
 }
 
-:where(.accounting-page) .question-topics li + li {
+:where(.accounting-page) .question-topics li + li,
+:where(.accounting-page) .compare-list li + li {
   margin-top: 0;
 }
 
-:where(.accounting-page) .question-topics ul {
+:where(.accounting-page) .question-topics ul,
+:where(.accounting-page) .compare-list {
   list-style: none;
   padding: 0;
   gap: var(--space-2) var(--space-5);
 }
 
 :where(.accounting-page) .question-topics a,
+:where(.accounting-page) .compare-list a,
 :where(.accounting-page) .question-permalink,
 :where(.accounting-page) .question-select label,
 :where(.accounting-page) .check-field {

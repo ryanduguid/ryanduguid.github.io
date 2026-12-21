@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/fuel-retailing/
 
 37 effective lives in Table A of the Commissioner’s 2025 effective life determination for Fuel retailing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -59,6 +59,19 @@ LPG assets: / LPG pumps | 7 years | 14.29% | 28.57% | 1 July 2010
 LPG assets: / LPG storage tanks – above ground and underground | 30 years | 3.33% | 6.67% | 1 July 2010
 LPG assets: / Underground steel piping systems (incorporating pipes, fittings and manholes) | 20 years | 5.00% | 10.00% | 1 July 2010
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Automatic tank gauges
+- Compare Coffee making machines
+- Compare Door controls and motor drive systems for automatic opening doors
+- Compare Effluent treatment systems
+- Compare Hot food display assets
+- Compare Hot water systems
+- Compare Microwave ovens
+- Compare Safes
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -107,6 +120,14 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - LPG pumps: https://duguid.com.au/tools/depreciation-rates/industry/fuel-retailing/lpg-pumps/
 - LPG storage tanks – above ground and underground: https://duguid.com.au/tools/depreciation-rates/industry/fuel-retailing/lpg-storage-tanks-above-ground-and-underground/
 - Underground steel piping systems (incorporating pipes, fittings and manholes): https://duguid.com.au/tools/depreciation-rates/industry/fuel-retailing/underground-steel-piping-systems/
+- Compare Automatic tank gauges: https://duguid.com.au/tools/depreciation-rates/compare/automatic-tank-gauges/
+- Compare Coffee making machines: https://duguid.com.au/tools/depreciation-rates/compare/coffee-making-machines/
+- Compare Door controls and motor drive systems for automatic opening doors: https://duguid.com.au/tools/depreciation-rates/compare/door-controls-and-motor-drive-systems-for-automatic-opening-doors/
+- Compare Effluent treatment systems: https://duguid.com.au/tools/depreciation-rates/compare/effluent-treatment-systems/
+- Compare Hot food display assets: https://duguid.com.au/tools/depreciation-rates/compare/hot-food-display-assets/
+- Compare Hot water systems: https://duguid.com.au/tools/depreciation-rates/compare/hot-water-systems/
+- Compare Microwave ovens: https://duguid.com.au/tools/depreciation-rates/compare/microwave-ovens/
+- Compare Safes: https://duguid.com.au/tools/depreciation-rates/compare/safes/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

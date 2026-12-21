@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/air-dryers/
 
 Rows named ‘Air dryers’ most often have an effective life of 10 years: 4 of the 6 that the Commissioner’s 2025 effective life determination lists across 5 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -45,6 +45,12 @@ Generally (including air compressors, air dryers and air receivers) (excluding p
 Air compression assets (including air dryers, air receivers, compressors and packaged air compression systems) | Other machinery and equipment repair and maintenance | 10 years | 10.00% | 20.00%
 Air compression assets generally (including air compressors, air dryers and air receivers) | Table B, Air compression assets | 15 years | 6.67% | 13.33%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Air dryers’ across industries.
+
+Broader: Dryers.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -75,6 +81,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Generally (including air compressors, air dryers and air receivers) (excluding portable air compressors): https://duguid.com.au/tools/depreciation-rates/industry/aircraft-manufacturing-and-repair/air-compression-assets-generally/
 - Air compression assets (including air dryers, air receivers, compressors and packaged air compression systems): https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/air-compression-assets/
 - Air compression assets generally (including air compressors, air dryers and air receivers): https://duguid.com.au/tools/depreciation-rates/asset/air-compression-assets/air-compression-assets-generally/
+- Dryers: https://duguid.com.au/tools/depreciation-rates/compare/dryers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

@@ -24,6 +24,13 @@ class Element {
       else { node.parent?.children.splice(node.parent.children.indexOf(node), 1); node.parent = this; this.children.push(node); }
     }
   }
+  prepend(...nodes) {
+    for (const node of [...nodes].reverse()) {
+      node.parent = this;
+      this.children.unshift(node);
+    }
+  }
+  querySelector(selector) { return this.all.find((node) => node.matches(selector)) ?? null; }
   before(node) { this.parent.children.splice(this.parent.children.indexOf(this), 0, node); node.parent = this.parent; }
   insertAdjacentElement(where, node) {
     assert.equal(where, 'afterend');
@@ -188,4 +195,64 @@ test('no copy control without a scrolling region or a clipboard', async () => {
   assert.equal((await ratePage(() => import('../assets/rate-tables.mjs?no-region'), ['2000-01'], { region: false, clipboard: { writeText: async (text) => text } })).wrap, undefined);
   assert.equal((await ratePage(() => import('../assets/rate-tables.mjs?no-clipboard'), ['2000-01'], { clipboard: undefined })).wrap, undefined);
   assert.equal((await ratePage(() => import('../assets/rate-tables.mjs?no-write'), ['2000-01'], { clipboard: { writeText: 'no' } })).wrap, undefined);
+});
+
+test('depreciation-compare-links loads effective-life names, degrades cleanly and prepends matching nav', async () => {
+  const { bootCompareLinks, buildCompareNav, initCompareLinks, readCompareNames, syncCompareMatches } = await import(
+    '../assets/depreciation-compare-links.mjs'
+  );
+  assert.deepEqual(await readCompareNames(null), []);
+  assert.deepEqual(await readCompareNames({ ok: false }), []);
+  assert.deepEqual(await readCompareNames({ ok: true, json: async () => { throw new Error('bad'); } }), []);
+  assert.deepEqual(await readCompareNames({ ok: true, json: async () => ({ not: 'array' }) }), []);
+  const names = await readCompareNames({
+    ok: true,
+    json: async () => [['Forklifts', '/tools/depreciation-rates/compare/forklifts/', 5]],
+  });
+  assert.equal(names.length, 1);
+
+  const doc = new Document();
+  assert.equal(buildCompareNav(doc, []), null);
+  assert.equal(syncCompareMatches(doc, names), false);
+  const results = Object.assign(doc.createElement('div'), { id: 'finder-results' });
+  const query = Object.assign(doc.createElement('input'), { id: 'asset-query', value: 'forklift' });
+  const status = Object.assign(doc.createElement('p'), { id: 'finder-status', textContent: 'No row matches' });
+  doc.append(results, query, status);
+  assert.equal(syncCompareMatches(doc, []), false);
+  assert.equal(syncCompareMatches(doc, names), false);
+  status.textContent = '5 rows match ‘forklift’.';
+  assert.equal(syncCompareMatches(doc, names), true);
+  assert.equal(syncCompareMatches(doc, names), false);
+  const nav = results.querySelector('.compare-matches');
+  assert.equal(nav.getAttribute('aria-label'), 'Compare across industries');
+  assert.equal(nav.all.find((node) => node.tag === 'a').getAttribute('href'), '/tools/depreciation-rates/compare/forklifts/');
+  results.children = [];
+  query.value = 'unmatched';
+  assert.equal(syncCompareMatches(doc, names), false);
+
+  let onMutate = null;
+  class FakeObserver {
+    constructor(cb) { onMutate = cb; }
+    observe(target, opts) { assert.equal(target, results); assert.deepEqual(opts, { childList: true }); }
+  }
+  assert.deepEqual(await initCompareLinks(new Document(), async () => null, FakeObserver), []);
+  assert.deepEqual(await initCompareLinks(doc, async () => { throw new Error('offline'); }, FakeObserver), []);
+  query.value = 'forklift';
+  results.children = [];
+  const loaded = await initCompareLinks(
+    doc,
+    async () => ({ ok: true, json: async () => [['Forklifts', '/tools/depreciation-rates/compare/forklifts/', 5]] }),
+    FakeObserver,
+  );
+  assert.equal(loaded.length, 1);
+  assert.ok(results.querySelector('.compare-matches'));
+  results.children = [];
+  onMutate();
+  assert.ok(results.querySelector('.compare-matches'));
+
+  assert.equal(bootCompareLinks({}), null);
+  assert.deepEqual(
+    await bootCompareLinks({ document: doc, fetch: async () => ({ ok: false }), MutationObserver: FakeObserver }),
+    [],
+  );
 });

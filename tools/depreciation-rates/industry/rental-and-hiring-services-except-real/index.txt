@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hirin
 
 70 effective lives in Table A of the Commissioner’s 2025 effective life determination for Rental and hiring services (except real estate).
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 The determination notes for this heading: If the asset is hired or leased to and used predominantly by a particular industry and not listed below, see the entry under Table A for that industry
 
@@ -107,6 +107,34 @@ Asset group · Welders: | | | |
 Welders: / Diesel (Rental and hiring services (except real estate)) | 10 years | 10.00% | 20.00% | 1 July 2005
 Welders: / Electric (Rental and hiring services (except real estate)) | 5 years | 20.00% | 40.00% | 1 July 2005
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Air compressors
+- Compare Chainsaws
+- Compare Clothes dryers
+- Compare Concrete demolition saws
+- Compare Concrete kibble buckets
+- Compare Concrete mixers
+- Compare Concrete surface preparation assets
+- Compare Concrete wheeled saws
+- Compare Dishwashers
+- Compare Drive units
+- Compare DVD players
+- Compare Elevating work platforms
+- Compare Flexible shaft pumps
+- Compare Freezers
+- Compare Generators
+- Compare Microwave ovens
+- Compare Refrigerators
+- Compare Rental cars
+- Compare Scissor lifts
+- Compare Television sets
+- Compare Vibrating shafts
+- Compare Washing machines
+- Compare Welders
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -188,6 +216,29 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Video tapes and games hiring: https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/video-tapes-and-games-hiring/
 - Diesel (Rental and hiring services (except real estate)): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/welders-diesel/
 - Electric (Rental and hiring services (except real estate)): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/electric/
+- Compare Air compressors: https://duguid.com.au/tools/depreciation-rates/compare/air-compressors/
+- Compare Chainsaws: https://duguid.com.au/tools/depreciation-rates/compare/chainsaws/
+- Compare Clothes dryers: https://duguid.com.au/tools/depreciation-rates/compare/clothes-dryers/
+- Compare Concrete demolition saws: https://duguid.com.au/tools/depreciation-rates/compare/concrete-demolition-saws/
+- Compare Concrete kibble buckets: https://duguid.com.au/tools/depreciation-rates/compare/concrete-kibble-buckets/
+- Compare Concrete mixers: https://duguid.com.au/tools/depreciation-rates/compare/concrete-mixers/
+- Compare Concrete surface preparation assets: https://duguid.com.au/tools/depreciation-rates/compare/concrete-surface-preparation-assets/
+- Compare Concrete wheeled saws: https://duguid.com.au/tools/depreciation-rates/compare/concrete-wheeled-saws/
+- Compare Dishwashers: https://duguid.com.au/tools/depreciation-rates/compare/dishwashers/
+- Compare Drive units: https://duguid.com.au/tools/depreciation-rates/compare/drive-units/
+- Compare DVD players: https://duguid.com.au/tools/depreciation-rates/compare/dvd-players/
+- Compare Elevating work platforms: https://duguid.com.au/tools/depreciation-rates/compare/elevating-work-platforms/
+- Compare Flexible shaft pumps: https://duguid.com.au/tools/depreciation-rates/compare/flexible-shaft-pumps/
+- Compare Freezers: https://duguid.com.au/tools/depreciation-rates/compare/freezers/
+- Compare Generators: https://duguid.com.au/tools/depreciation-rates/compare/generators/
+- Compare Microwave ovens: https://duguid.com.au/tools/depreciation-rates/compare/microwave-ovens/
+- Compare Refrigerators: https://duguid.com.au/tools/depreciation-rates/compare/refrigerators/
+- Compare Rental cars: https://duguid.com.au/tools/depreciation-rates/compare/rental-cars/
+- Compare Scissor lifts: https://duguid.com.au/tools/depreciation-rates/compare/scissor-lifts/
+- Compare Television sets: https://duguid.com.au/tools/depreciation-rates/compare/television-sets/
+- Compare Vibrating shafts: https://duguid.com.au/tools/depreciation-rates/compare/vibrating-shafts/
+- Compare Washing machines: https://duguid.com.au/tools/depreciation-rates/compare/washing-machines/
+- Compare Welders: https://duguid.com.au/tools/depreciation-rates/compare/welders/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

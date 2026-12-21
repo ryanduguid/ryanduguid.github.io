@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/gas-storage-tanks
 
 Rows named ‘Gas storage tanks’ have an effective life of 20 to 30 years in the Commissioner’s 2025 effective life determination, which lists 3 of them across 3 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -36,6 +36,12 @@ Related rows. Effective lives and rates from the source determination.
 Row | Industry or table | Life | Prime cost | Diminishing value
 Gas storage tanks and spheres | MINING | 25 years | 4.00% | 8.00%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Gas storage tanks’ across industries.
+
+Broader: Storage tanks and Tanks.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -57,6 +63,8 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Gas storage tanks (Tank truck assets): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/gas-storage-tanks/
 - Gas storage tanks (including argon, compressed natural gas (CNG) and nitrogen gas storage tanks): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/gas-storage-tanks/
 - Gas storage tanks and spheres: https://duguid.com.au/tools/depreciation-rates/industry/mining/gas-storage-tanks-and-spheres/
+- Storage tanks: https://duguid.com.au/tools/depreciation-rates/compare/storage-tanks/
+- Tanks: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

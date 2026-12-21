@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/mobile-bins/
 
 Rows named ‘Mobile bins’ have an effective life of 5 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 2 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -35,6 +35,12 @@ Related rows. Effective lives and rates from the source determination.
 Row | Industry or table | Life | Prime cost | Diminishing value
 Domestic mobile bins (plastic) | Solid waste collection services | 10 years | 10.00% | 20.00%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Mobile bins’ across industries.
+
+Broader: Bins.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -55,6 +61,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Mobile bins (including rubbish bins) (Waste treatment and disposal services): https://duguid.com.au/tools/depreciation-rates/industry/waste-treatment-and-disposal-services/mobile-bins/
 - Mobile bins (including rubbish bins) (Waste remediation and materials recovery services): https://duguid.com.au/tools/depreciation-rates/industry/waste-remediation-and-materials-recovery/mobile-bins/
 - Domestic mobile bins (plastic): https://duguid.com.au/tools/depreciation-rates/industry/solid-waste-collection-services/domestic-mobile-bins/
+- Bins: https://duguid.com.au/tools/depreciation-rates/compare/bins/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

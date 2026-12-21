@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/dedusting-fans/
 
 Rows named ‘Dedusting fans’ most often have an effective life of 20 years: 2 of the 4 that the Commissioner’s 2025 effective life determination lists across 2 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -27,6 +27,12 @@ Dedusting fans (Emissions control assets) | Cement manufacturing | 20 years | 5.
 Dedusting fans (including extraction dusting incorporating gearboxes and drives) (Waste gas cleaning and dedusting assets) | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
 Dedusting fans (including extraction dusting incorporating gearboxes and drives) (Emissions control assets) | Iron smelting and steel manufacturing | 15 years | 6.67% | 13.33%
 Dedusting fans (Waste gas cleaning and dedusting assets) | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Dedusting fans’ across industries.
+
+Broader: Fans.
 
 ## Work out a deduction
 
@@ -49,6 +55,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Dedusting fans (including extraction dusting incorporating gearboxes and drives) (Waste gas cleaning and dedusting assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/coke-making-assets-dedusting-fans/
 - Dedusting fans (including extraction dusting incorporating gearboxes and drives) (Emissions control assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/primary-metal-product-casting-dedusting-fans/
 - Dedusting fans (Waste gas cleaning and dedusting assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/sinter-making-assets-dedusting-fans/
+- Fans: https://duguid.com.au/tools/depreciation-rates/compare/fans/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

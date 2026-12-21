@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-
 
 93 effective lives in Table A of the Commissioner’s 2025 effective life determination for Other machinery and equipment repair and maintenance.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -132,6 +132,45 @@ Agriculture, construction and mining heavy machinery and equipment repair and ma
 Agriculture, construction and mining heavy machinery and equipment repair and maintenance assets: / Workshop assets: / Wheel service assets: / Wheel play detectors | 10 years | 10.00% | 20.00% | 1 July 2015
 Agriculture, construction and mining heavy machinery and equipment repair and maintenance assets: / Work benches and tables (Workshop assets) | 15 years | 6.67% | 13.33% | 1 July 2015
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Air compression assets
+- Compare Air compressors
+- Compare Battery chargers
+- Compare Bending machines
+- Compare CNC lathes
+- Compare Cranes
+- Compare Cutting machines
+- Compare Diagnostic assets
+- Compare Drilling machines
+- Compare Folders
+- Compare Forklifts
+- Compare Hand tools
+- Compare Heat treatment assets
+- Compare Hoists
+- Compare Hydraulic presses
+- Compare Jacks
+- Compare Jib cranes
+- Compare Lathes
+- Compare Milling machines
+- Compare Moulds
+- Compare Overhead cranes
+- Compare Plasma cutters
+- Compare Power packs
+- Compare Press brakes
+- Compare Presses
+- Compare Pumps
+- Compare Scissor lifts
+- Compare Spray booths
+- Compare Storage assets
+- Compare Trailers
+- Compare Trolleys
+- Compare Turning machines
+- Compare Tyre pressure gauges
+- Compare Welders
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -237,6 +276,40 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Wheel handlers and lifters: https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/wheel-handlers-and-lifters/
 - Wheel play detectors: https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/wheel-play-detectors/
 - Work benches and tables (Workshop assets): https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/work-benches-and-tables/
+- Compare Air compression assets: https://duguid.com.au/tools/depreciation-rates/compare/air-compression-assets/
+- Compare Air compressors: https://duguid.com.au/tools/depreciation-rates/compare/air-compressors/
+- Compare Battery chargers: https://duguid.com.au/tools/depreciation-rates/compare/battery-chargers/
+- Compare Bending machines: https://duguid.com.au/tools/depreciation-rates/compare/bending-machines/
+- Compare CNC lathes: https://duguid.com.au/tools/depreciation-rates/compare/cnc-lathes/
+- Compare Cranes: https://duguid.com.au/tools/depreciation-rates/compare/cranes/
+- Compare Cutting machines: https://duguid.com.au/tools/depreciation-rates/compare/cutting-machines/
+- Compare Diagnostic assets: https://duguid.com.au/tools/depreciation-rates/compare/diagnostic-assets/
+- Compare Drilling machines: https://duguid.com.au/tools/depreciation-rates/compare/drilling-machines/
+- Compare Folders: https://duguid.com.au/tools/depreciation-rates/compare/folders/
+- Compare Forklifts: https://duguid.com.au/tools/depreciation-rates/compare/forklifts/
+- Compare Hand tools: https://duguid.com.au/tools/depreciation-rates/compare/hand-tools/
+- Compare Heat treatment assets: https://duguid.com.au/tools/depreciation-rates/compare/heat-treatment-assets/
+- Compare Hoists: https://duguid.com.au/tools/depreciation-rates/compare/hoists/
+- Compare Hydraulic presses: https://duguid.com.au/tools/depreciation-rates/compare/hydraulic-presses/
+- Compare Jacks: https://duguid.com.au/tools/depreciation-rates/compare/jacks/
+- Compare Jib cranes: https://duguid.com.au/tools/depreciation-rates/compare/jib-cranes/
+- Compare Lathes: https://duguid.com.au/tools/depreciation-rates/compare/lathes/
+- Compare Milling machines: https://duguid.com.au/tools/depreciation-rates/compare/milling-machines/
+- Compare Moulds: https://duguid.com.au/tools/depreciation-rates/compare/moulds/
+- Compare Overhead cranes: https://duguid.com.au/tools/depreciation-rates/compare/overhead-cranes/
+- Compare Plasma cutters: https://duguid.com.au/tools/depreciation-rates/compare/plasma-cutters/
+- Compare Power packs: https://duguid.com.au/tools/depreciation-rates/compare/power-packs/
+- Compare Press brakes: https://duguid.com.au/tools/depreciation-rates/compare/press-brakes/
+- Compare Presses: https://duguid.com.au/tools/depreciation-rates/compare/presses/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Scissor lifts: https://duguid.com.au/tools/depreciation-rates/compare/scissor-lifts/
+- Compare Spray booths: https://duguid.com.au/tools/depreciation-rates/compare/spray-booths/
+- Compare Storage assets: https://duguid.com.au/tools/depreciation-rates/compare/storage-assets/
+- Compare Trailers: https://duguid.com.au/tools/depreciation-rates/compare/trailers/
+- Compare Trolleys: https://duguid.com.au/tools/depreciation-rates/compare/trolleys/
+- Compare Turning machines: https://duguid.com.au/tools/depreciation-rates/compare/turning-machines/
+- Compare Tyre pressure gauges: https://duguid.com.au/tools/depreciation-rates/compare/tyre-pressure-gauges/
+- Compare Welders: https://duguid.com.au/tools/depreciation-rates/compare/welders/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/gantry-cranes/
 
 Rows named ‘Gantry cranes’ have an effective life of 25 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 2 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -37,6 +37,12 @@ Cranes (including gantry cranes, overhead cranes and turnover cranes) | Motor ve
 Cranes and hoists (including bridge cranes, gantry cranes, overhead cranes and turnover cranes) | Motor vehicle manufacturing | 20 years | 5.00% | 10.00%
 Cranes (including overhead gantry cranes) | Railway rolling stock manufacturing and repair services | 25 years | 4.00% | 8.00%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Gantry cranes’ across industries.
+
+Broader: Cranes.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -59,6 +65,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Cranes (including gantry cranes, overhead cranes and turnover cranes): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/cranes/
 - Cranes and hoists (including bridge cranes, gantry cranes, overhead cranes and turnover cranes): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/cranes-and-hoists/
 - Cranes (including overhead gantry cranes): https://duguid.com.au/tools/depreciation-rates/industry/railway-rolling-stock-manufacturing-and/cranes/
+- Cranes: https://duguid.com.au/tools/depreciation-rates/compare/cranes/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

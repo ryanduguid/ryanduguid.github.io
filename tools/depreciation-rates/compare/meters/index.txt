@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/meters/
 
 Rows named ‘Meters’ most often have an effective life of 10 years: 2 of the 4 that the Commissioner’s 2025 effective life determination lists across 4 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -75,6 +75,12 @@ Blood coagulation (INR) meters | General practice medical services | 5 years | 2
 Noise level meters | Automotive repair and maintenance | 5 years | 20.00% | 40.00%
 Generally (including co-ordinate measuring machines, dynamometers, electrical testers, flow meters, hardness testers, hydraulic testers and multimeters) | Other machinery and equipment repair and maintenance | 10 years | 10.00% | 20.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Meters’ across industries.
+
+Narrower: Flow meters and Moisture meters.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -135,6 +141,8 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Blood coagulation (INR) meters: https://duguid.com.au/tools/depreciation-rates/industry/general-practice-medical-services/blood-coagulation-meters/
 - Noise level meters: https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/noise-level-meters/
 - Generally (including co-ordinate measuring machines, dynamometers, electrical testers, flow meters, hardness testers, hydraulic testers and multimeters): https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/generally/
+- Flow meters: https://duguid.com.au/tools/depreciation-rates/compare/flow-meters/
+- Moisture meters: https://duguid.com.au/tools/depreciation-rates/compare/moisture-meters/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

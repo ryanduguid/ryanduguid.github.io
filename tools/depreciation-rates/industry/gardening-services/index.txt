@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/gardening-servic
 
 22 effective lives in Table A of the Commissioner’s 2025 effective life determination for Gardening services.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -41,6 +41,17 @@ Arboriculture and gardening services: / Tree climbing assets: / Friction lowerin
 Arboriculture and gardening services: / Harness (Tree climbing assets) | 3 years | 33.33% | 66.67% | 1 January 2004
 Arboriculture and gardening services: / Ropes (Tree climbing assets) | 1 year | 100.00% | 200.00% | 1 January 2004
 Arboriculture and gardening services: / Wood chippers | 8 years | 12.50% | 25.00% | 1 January 2004
+
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Blowers
+- Compare Chainsaws
+- Compare Elevating work platforms
+- Compare Hand tools
+- Compare Slashers
+- Compare Tractors
 
 ## Source
 
@@ -75,6 +86,12 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Harness (Tree climbing assets): https://duguid.com.au/tools/depreciation-rates/industry/gardening-services/harness/
 - Ropes (Tree climbing assets): https://duguid.com.au/tools/depreciation-rates/industry/gardening-services/ropes/
 - Wood chippers: https://duguid.com.au/tools/depreciation-rates/industry/gardening-services/wood-chippers/
+- Compare Blowers: https://duguid.com.au/tools/depreciation-rates/compare/blowers/
+- Compare Chainsaws: https://duguid.com.au/tools/depreciation-rates/compare/chainsaws/
+- Compare Elevating work platforms: https://duguid.com.au/tools/depreciation-rates/compare/elevating-work-platforms/
+- Compare Hand tools: https://duguid.com.au/tools/depreciation-rates/compare/hand-tools/
+- Compare Slashers: https://duguid.com.au/tools/depreciation-rates/compare/slashers/
+- Compare Tractors: https://duguid.com.au/tools/depreciation-rates/compare/tractors/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/mining/
 
 128 effective lives in Table A of the Commissioner’s 2025 effective life determination for assets used across the MINING division.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -169,6 +169,48 @@ Underground mobile mining machines: / Underground haulage trucks | 6 years | 16.
 Wheel loaders (Underground mobile mining machines) | 6 years | 16.67% | 33.33% | 1 July 2002
 Workshop plant | 20 years | 5.00% | 10.00% | 1 January 2001
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Bucket elevators
+- Compare Centrifuges
+- Compare Compressors
+- Compare Conveyors
+- Compare Cranes
+- Compare Crushers
+- Compare Cyclones
+- Compare Dozers
+- Compare Drill rigs
+- Compare Electrical infrastructure assets
+- Compare Feeders
+- Compare Filtration assets
+- Compare Fuel storage tanks
+- Compare Generators
+- Compare Graders
+- Compare Grinding mills
+- Compare Instruments
+- Compare Jigs
+- Compare Lighting systems
+- Compare Magnetic separation assets
+- Compare Materials handling assets
+- Compare Pipes and pipelines
+- Compare Positive displacement pumps
+- Compare Pressure vessels
+- Compare Pumps
+- Compare Rollers
+- Compare Scissor lifts
+- Compare Scrapers
+- Compare Screening assets
+- Compare Shaking tables
+- Compare Skid steer loaders
+- Compare Spirals
+- Compare Stacks
+- Compare Thickening assets
+- Compare Water storage tanks
+- Compare Weighing machines
+- Compare Wheel loaders
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -317,6 +359,43 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Underground haulage trucks: https://duguid.com.au/tools/depreciation-rates/industry/mining/underground-haulage-trucks/
 - Wheel loaders (Underground mobile mining machines): https://duguid.com.au/tools/depreciation-rates/industry/mining/underground-mobile-mining-wheel-loaders/
 - Workshop plant: https://duguid.com.au/tools/depreciation-rates/industry/mining/workshop-plant/
+- Compare Bucket elevators: https://duguid.com.au/tools/depreciation-rates/compare/bucket-elevators/
+- Compare Centrifuges: https://duguid.com.au/tools/depreciation-rates/compare/centrifuges/
+- Compare Compressors: https://duguid.com.au/tools/depreciation-rates/compare/compressors/
+- Compare Conveyors: https://duguid.com.au/tools/depreciation-rates/compare/conveyors/
+- Compare Cranes: https://duguid.com.au/tools/depreciation-rates/compare/cranes/
+- Compare Crushers: https://duguid.com.au/tools/depreciation-rates/compare/crushers/
+- Compare Cyclones: https://duguid.com.au/tools/depreciation-rates/compare/cyclones/
+- Compare Dozers: https://duguid.com.au/tools/depreciation-rates/compare/dozers/
+- Compare Drill rigs: https://duguid.com.au/tools/depreciation-rates/compare/drill-rigs/
+- Compare Electrical infrastructure assets: https://duguid.com.au/tools/depreciation-rates/compare/electrical-infrastructure-assets/
+- Compare Feeders: https://duguid.com.au/tools/depreciation-rates/compare/feeders/
+- Compare Filtration assets: https://duguid.com.au/tools/depreciation-rates/compare/filtration-assets/
+- Compare Fuel storage tanks: https://duguid.com.au/tools/depreciation-rates/compare/fuel-storage-tanks/
+- Compare Generators: https://duguid.com.au/tools/depreciation-rates/compare/generators/
+- Compare Graders: https://duguid.com.au/tools/depreciation-rates/compare/graders/
+- Compare Grinding mills: https://duguid.com.au/tools/depreciation-rates/compare/grinding-mills/
+- Compare Instruments: https://duguid.com.au/tools/depreciation-rates/compare/instruments/
+- Compare Jigs: https://duguid.com.au/tools/depreciation-rates/compare/jigs/
+- Compare Lighting systems: https://duguid.com.au/tools/depreciation-rates/compare/lighting-systems/
+- Compare Magnetic separation assets: https://duguid.com.au/tools/depreciation-rates/compare/magnetic-separation-assets/
+- Compare Materials handling assets: https://duguid.com.au/tools/depreciation-rates/compare/materials-handling-assets/
+- Compare Pipes and pipelines: https://duguid.com.au/tools/depreciation-rates/compare/pipes-and-pipelines/
+- Compare Positive displacement pumps: https://duguid.com.au/tools/depreciation-rates/compare/positive-displacement-pumps/
+- Compare Pressure vessels: https://duguid.com.au/tools/depreciation-rates/compare/pressure-vessels/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Rollers: https://duguid.com.au/tools/depreciation-rates/compare/rollers/
+- Compare Scissor lifts: https://duguid.com.au/tools/depreciation-rates/compare/scissor-lifts/
+- Compare Scrapers: https://duguid.com.au/tools/depreciation-rates/compare/scrapers/
+- Compare Screening assets: https://duguid.com.au/tools/depreciation-rates/compare/screening-assets/
+- Compare Shaking tables: https://duguid.com.au/tools/depreciation-rates/compare/shaking-tables/
+- Compare Skid steer loaders: https://duguid.com.au/tools/depreciation-rates/compare/skid-steer-loaders/
+- Compare Spirals: https://duguid.com.au/tools/depreciation-rates/compare/spirals/
+- Compare Stacks: https://duguid.com.au/tools/depreciation-rates/compare/stacks/
+- Compare Thickening assets: https://duguid.com.au/tools/depreciation-rates/compare/thickening-assets/
+- Compare Water storage tanks: https://duguid.com.au/tools/depreciation-rates/compare/water-storage-tanks/
+- Compare Weighing machines: https://duguid.com.au/tools/depreciation-rates/compare/weighing-machines/
+- Compare Wheel loaders: https://duguid.com.au/tools/depreciation-rates/compare/wheel-loaders/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

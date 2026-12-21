@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/depalletisers/
 
 Rows named ‘Depalletisers’ most often have an effective life of 20 years: 3 of the 4 that the Commissioner’s 2025 effective life determination lists across 4 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -43,6 +43,12 @@ Palletisers and depalletisers (Pet food manufacturing assets / Packaging assets 
 Palletisers and depalletisers (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 15 years | 6.67% | 13.33%
 Palletisers and depalletisers (Packaging machines) | Table B, Packaging machines | 12 years | 8.33% | 16.67%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Depalletisers’ across industries.
+
+Narrower: Palletisers and depalletisers.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -71,6 +77,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Palletisers and depalletisers (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-palletisers-and-depalletisers/
 - Palletisers and depalletisers (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-palletisers-and-depalletisers/
 - Palletisers and depalletisers (Packaging machines): https://duguid.com.au/tools/depreciation-rates/asset/packaging-machines/palletisers-and-depalletisers/
+- Palletisers and depalletisers: https://duguid.com.au/tools/depreciation-rates/compare/palletisers-and-depalletisers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

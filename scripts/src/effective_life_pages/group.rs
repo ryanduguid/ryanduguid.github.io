@@ -254,6 +254,7 @@ pub fn render(site: &Site, index: usize) -> String {
         ));
     }
     out.push_str(&rows(site, index));
+    out.push_str(&super::name::group_links(site, index));
     out.push_str(&ending(site, &trail, &head.description));
     out
 }
@@ -272,6 +273,7 @@ pub fn render_index(site: &Site, table: Table) -> String {
     };
     let head = site.head(&trail[trail.len() - 1].1);
     let mut out = opening(site, &trail, &head.title, &head.description, &lead);
+    out.push_str(&super::name::index_pointer(site));
     let mut parent: Option<&str> = None;
     let mut body = String::new();
     for (index, group) in site
