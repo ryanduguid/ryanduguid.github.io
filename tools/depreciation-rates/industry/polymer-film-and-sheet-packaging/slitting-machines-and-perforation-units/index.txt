@@ -1,14 +1,14 @@
-# Slitting machines and perforation units, effective life: 15 years
+# Slitting machines (Polymer film), effective life: 15 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/polymer-film-and-sheet-packaging/slitting-machines-and-perforation-units/
 
-> Slitting machines and perforation units: life 15 years, prime cost 6.67%, diminishing value 13.33% if first held from 10 May 2006. Updated 1 July 2014.
+> Polymer: Slitting machines and perforation units: life 15 years, prime cost 6.67%, diminishing value 13.33% if first held from 10 May 2006. Updated 1 July 2014.
 
 # Slitting machines and perforation units
 
 ‘Slitting machines and perforation units’, for an asset used in Polymer film and sheet packaging material manufacturing, has an effective life of 15 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2014.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 21 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 

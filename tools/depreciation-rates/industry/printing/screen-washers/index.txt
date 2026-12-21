@@ -1,14 +1,14 @@
-# Screen reclamation: Screen washers, effective life: 6 years
+# Screen: Screen washers (Printing), effective life: 6 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/printing/screen-washers/
 
-> Screen washers (automatic), Printing: life 6 years, prime cost 16.67%, diminishing value 33.33% if first held from 10 May 2006. Updated 1 January 2006.
+> Screen reclamation: Screen washers (Printing): life 6 years, prime cost 16.67%, diminishing value 33.33% if first held from 10 May 2006. Updated 1 January 2006.
 
 # Screen reclamation assets: Screen washers (automatic)
 
 ‘Screen reclamation assets: Screen washers (automatic)’, for an asset used in Printing, has an effective life of 6 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 January 2006.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 21 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 

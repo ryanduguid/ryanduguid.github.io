@@ -1,14 +1,14 @@
-# Grape: Grapevines, table, effective life: 15 years
+# Grape: Grapevines, table (Fruit), effective life: 15 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-tree-nut-growing/grapevines-table/
 
-> Grape: Grapevines, table: life 15 years, prime cost 6.67%, diminishing value 13.33% if first held from 10 May 2006. Updated 1 October 2004.
+> Grape: Grapevines, table (Fruit and tree nut): life 15 years, prime cost 6.67%, diminishing value 13.33% if first held from 10 May 2006. Updated 1 October 2004.
 
 # Grape: Grapevines, table
 
 ‘Grape: Grapevines, table’, for an asset used in Fruit and tree nut growing, has an effective life of 15 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 October 2004.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 21 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
