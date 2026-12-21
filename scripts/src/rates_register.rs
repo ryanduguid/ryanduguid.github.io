@@ -72,9 +72,11 @@ enum Stated {
     NonZeroText,
     /// As the CSV writes it when present and non-zero; empty or `0` needs no printed figure.
     OptionalNonZeroText,
+    /// As any number of equal value with a leading `$` or trailing `%` when non-zero; `0` needs none.
+    NonZeroDollarOrPercent,
 }
 /// The columns whose figures a quoted row's `source_quote` must all state, by rate table.
-const QUOTED_FIGURES: [(&str, &[(&str, Stated)]); 8] = [
+const QUOTED_FIGURES: [(&str, &[(&str, Stated)]); 9] = [
     ("car-limit", &[("car_limit", Stated::Text)]),
     ("fbt-rate", &[("fbt_rate_percent", Stated::TextPercent)]),
     (
@@ -114,6 +116,13 @@ const QUOTED_FIGURES: [(&str, &[(&str, Stated)]); 8] = [
     (
         "super-guarantee",
         &[("general_sg_rate_percent", Stated::Text)],
+    ),
+    (
+        "transfer-duty",
+        &[
+            ("base_amount", Stated::NonZeroText),
+            ("rate_percent", Stated::NonZeroDollarOrPercent),
+        ],
     ),
 ];
 const SLUG: &str = "^[a-z0-9]+(-[a-z0-9]+)*$";
@@ -896,6 +905,37 @@ pub(crate) fn rate_tables(rates: &Path, failures: &mut Vec<String>) -> Result<Ve
     Ok(tables)
 }
 
+/// Whether `quote` states `figure` with a leading `$` or trailing `%` (by numeric value).
+fn states_dollar_or_percent(quote: &str, figure: &str) -> bool {
+    let Some(expected) = figure.parse::<f64>().ok() else {
+        return false;
+    };
+    let bytes = quote.as_bytes();
+    let mut i = 0;
+    while i < bytes.len() {
+        if !bytes[i].is_ascii_digit() {
+            i += 1;
+            continue;
+        }
+        let start = i;
+        while i < bytes.len() && (bytes[i].is_ascii_digit() || matches!(bytes[i], b'.' | b',')) {
+            i += 1;
+        }
+        let mut end = i;
+        while end > start && !bytes[end - 1].is_ascii_digit() {
+            end -= 1;
+        }
+        let dollar = start > 0 && bytes[start - 1] == b'$';
+        let percent = end < bytes.len() && bytes[end] == b'%';
+        if (dollar || percent)
+            && quote[start..end].replace(',', "").parse::<f64>().ok() == Some(expected)
+        {
+            return true;
+        }
+    }
+    false
+}
+
 /// Whether `quote` states `figure` in the format `how` expects for its column.
 fn states_figure(quote: &str, figure: &str, how: Stated) -> bool {
     if matches!(how, Stated::OptionalNonZeroText) && (figure.is_empty() || figure == "0") {
@@ -906,6 +946,9 @@ fn states_figure(quote: &str, figure: &str, how: Stated) -> bool {
     }
     match how {
         Stated::NonZeroText if figure == "0" => return true,
+        Stated::NonZeroDollarOrPercent => {
+            return figure == "0" || states_dollar_or_percent(quote, figure);
+        }
         Stated::TextCentsOrNil | Stated::RateOrNil if figure == "0" => {
             return quote
                 .split(|c: char| !c.is_alphanumeric())
@@ -919,10 +962,10 @@ fn states_figure(quote: &str, figure: &str, how: Stated) -> bool {
     quote
         .split_inclusive(|c: char| !(c.is_ascii_digit() || c == '.' || c == ','))
         .filter(|t| match how {
-            Stated::Text | Stated::NonZeroText | Stated::OptionalNonZeroText => true,
             Stated::TextPercent | Stated::ValuePercent => t.ends_with('%'),
             Stated::TextCentsOrNil => t.ends_with('c'),
             Stated::RateOrNil => t.ends_with('%') || t.ends_with('c'),
+            _ => true,
         })
         .any(|t| {
             let t = t
