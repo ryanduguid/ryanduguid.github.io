@@ -237,8 +237,8 @@ and no-break spaces, written as one space;
 `source_quote_read_at` the date it was copied. `check_rates_register` fails a
 quote whose digest differs, or which lacks the figure of any column that
 `QUOTED_FIGURES` in `scripts/src/rates_register.rs` names for its table, with
-`%` after it where that entry says the source writes one; a quote in a table not
-listed there fails too. A figure must appear as the CSV writes it, except the
+`%` or `c` after it (or `Nil` for `0%`) where that entry says the source writes
+one; a quote in a table not listed there fails too. A figure must appear as the CSV writes it, except the
 general interest charge daily rate, which the ATO sometimes writes without its
 trailing zeros and which therefore need only equal it in value. The check proves
 only that the named figures are present in the quoted words, not that each is in
