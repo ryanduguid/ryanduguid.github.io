@@ -16,6 +16,7 @@ mod command;
 mod figures;
 mod group;
 mod head;
+mod industry_meta;
 mod json_ld;
 pub mod load;
 pub mod map;

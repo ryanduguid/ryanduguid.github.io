@@ -1,14 +1,14 @@
-# Steel railway clip: Quality control, effective life: 30 years
+# Quality control test rigs (Iron), effective life: 30 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/quality-control-test-rigs/
 
-> Quality control test rigs, ANZSIC 21100: life 30 years, prime cost 3.33%, diminishing value 6.67% if first held from 10 May 2006. Updated 1 July 2011.
+> Steel: Quality control test rigs (Iron smelting): life 30 years, prime cost 3.33%, diminishing value 6.67% if first held from 10 May 2006. Updated 1 July 2011.
 
 # Steel railway clip manufacturing assets: Quality control test rigs
 
 ‘Steel railway clip manufacturing assets: Quality control test rigs’, for an asset used in Iron smelting and steel manufacturing, has an effective life of 30 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2011.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 21 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 

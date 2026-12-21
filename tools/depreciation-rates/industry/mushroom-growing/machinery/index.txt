@@ -1,14 +1,14 @@
-# Compost phase 1 assets: Machinery, effective life: 4 years
+# Compost phase 1: Machinery (Mushroom), effective life: 4 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/mushroom-growing/machinery/
 
-> Compost phase 1 assets: Machinery, effective life: 4 years. Prime cost 25.00%, diminishing value 50.00% if first held from 10 May 2006. Updated 1 July 2008.
+> Compost phase 1 assets: Machinery (Mushroom): life 4 years, prime cost 25.00%, diminishing value 50.00% if first held from 10 May 2006. Updated 1 July 2008.
 
 # Compost phase 1 assets: Machinery (including forklifts, front end loaders, bunker fillers and pre-wet turners)
 
 ‘Compost phase 1 assets: Machinery …’, for an asset used in Mushroom growing, has an effective life of 4 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2008.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 21 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 

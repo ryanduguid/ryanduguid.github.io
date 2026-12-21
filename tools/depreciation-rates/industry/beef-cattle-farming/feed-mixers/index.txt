@@ -1,14 +1,14 @@
-# Feed handling assets: Feed mixers, effective life: 10 years
+# Beef: Feed handling assets: Feed mixers, effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/beef-cattle-farming/feed-mixers/
 
-> Feed handling assets: Feed mixers: life 10 years, prime cost 10.00%, diminishing value 20.00% if first held from 10 May 2006. Updated 1 January 2007.
+> Feed handling assets: Feed mixers (Beef): life 10 years, prime cost 10.00%, diminishing value 20.00% if first held from 10 May 2006. Updated 1 January 2007.
 
 # Feed handling assets: Feed mixers
 
 ‘Feed handling assets: Feed mixers’, for an asset used in Beef cattle farming, has an effective life of 10 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 January 2007.
 
-Published 14 November 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 21 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 

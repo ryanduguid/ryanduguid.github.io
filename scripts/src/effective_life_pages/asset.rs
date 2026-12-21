@@ -124,13 +124,6 @@ pub fn title_candidates(group: &Group, entry: &Entry, life: &Life) -> Vec<String
     } else {
         format!("{}: {}", all.join(" / "), entry.text())
     };
-    let mut out = vec![format!("{plain}{tail}"), format!("{plain}{tail} ({place})")];
-    if full != plain {
-        out.push(format!("{full}{tail} ({place})"));
-    }
-    if let Some(codes) = &group.anzsic {
-        out.push(format!("{full}{tail} ({place}, ANZSIC {codes})"));
-    }
     let room = TITLE_MAX - tail.chars().count();
     let core = super::address::core(entry.text());
     let row = if core.trim().is_empty() {
@@ -138,6 +131,31 @@ pub fn title_candidates(group: &Group, entry: &Entry, life: &Life) -> Vec<String
     } else {
         core.trim()
     };
+    let mut out = if group.table == Table::A {
+        super::industry_meta::table_a_labels(&super::industry_meta::Context {
+            group,
+            all: &all,
+            plain: &plain,
+            full: &full,
+            row_full: entry.text(),
+            row_core: row,
+            place: &place,
+            room,
+        })
+        .into_iter()
+        .map(|item| format!("{item}{tail}"))
+        .collect()
+    } else {
+        Vec::new()
+    };
+    out.push(format!("{plain}{tail}"));
+    out.push(format!("{plain}{tail} ({place})"));
+    if full != plain {
+        out.push(format!("{full}{tail} ({place})"));
+    }
+    if let Some(codes) = &group.anzsic {
+        out.push(format!("{full}{tail} ({place}, ANZSIC {codes})"));
+    }
     let short = fit(row, room);
     let mut labels = Vec::new();
     if all.is_empty() || redundant_heading(all.last().unwrap(), row) {
@@ -298,10 +316,40 @@ pub fn description_candidates(
     let compact = format!(": life {years}, prime cost {rates}. Updated {updated}.");
     let labels = h1_candidates(group, entry);
     let row_first = row_first(group, entry);
+    let preferred = if group.table == Table::A {
+        let plain = label(group, entry);
+        let place = place(group);
+        let all = headings(group, entry);
+        let full_label = if all.is_empty() {
+            entry.text().to_owned()
+        } else {
+            format!("{}: {}", all.join(" / "), entry.text())
+        };
+        let core = super::address::core(entry.text());
+        let row = if core.trim().is_empty() {
+            entry.text()
+        } else {
+            core.trim()
+        };
+        let room = DESCRIPTION_MAX.saturating_sub(compact.chars().count());
+        super::industry_meta::table_a_labels(&super::industry_meta::Context {
+            group,
+            all: &all,
+            plain: &plain,
+            full: &full_label,
+            row_full: entry.text(),
+            row_core: row,
+            place: &place,
+            room,
+        })
+    } else {
+        Vec::new()
+    };
     // Keep both rates and the row date in every candidate. Prefer a whole label and
     // spend the remaining space on the industry or group before cutting a long label.
-    let mut out: Vec<String> = labels
+    let mut out: Vec<String> = preferred
         .iter()
+        .chain(&labels)
         .chain(&row_first)
         .flat_map(|label| [format!("{label}{full}"), format!("{label}{compact}")])
         .filter(|text| text.chars().count() <= DESCRIPTION_MAX)
