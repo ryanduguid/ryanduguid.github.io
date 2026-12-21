@@ -525,9 +525,7 @@ test('compare-page search ranks exact matches first, expands synonyms and enforc
 });
 
 test('committed effective-life-names.json indexes all 427 asset-name compare pages', () => {
-  const raw = JSON.parse(
-    readFileSync(new URL('../tools/depreciation-rates/effective-life-names.json', import.meta.url), 'utf8'),
-  );
+  const raw = JSON.parse(readFileSync('tools/depreciation-rates/effective-life-names.json', 'utf8'));
   const indexed = compareEntries(raw);
   assert.equal(indexed.length, 427);
   const hits = searchCompare(indexed, 'forklift');
