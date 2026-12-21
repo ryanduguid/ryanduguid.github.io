@@ -290,3 +290,63 @@ fn homepage_counts_the_calculator_pages() {
         );
     }
 }
+
+const EXTRA_STATED_COUNT_CASES: [(&str, &str, &str); 7] = [
+    (
+        contracts::CALCULATOR_HUB_REL,
+        r#"<a href="/tools/business-calculators/gst/">GST</a>Search 999 calculators"#,
+        "tools/business-calculators/index.html: states 999 where the calculator pages number 1",
+    ),
+    (
+        contracts::CALCULATOR_HUB_REL,
+        r#"<a href="/tools/business-calculators/gst/">GST</a>Showing all 999 calculators."#,
+        "tools/business-calculators/index.html: states 999 where the calculator pages number 1",
+    ),
+    (
+        "tools/individual-tax/index.html",
+        r#"<a href="/tools/business-calculators/">999 business calculators</a>"#,
+        "tools/individual-tax/index.html: states 999 where the calculator pages number 1",
+    ),
+    (
+        "index.html",
+        r#"<a href="/tools/business-calculators/">1 business calculators</a><p>The 999 calculators include business tools.</p>"#,
+        "index.html: states 999 where the site's calculator total number",
+    ),
+    (
+        "index.html",
+        r#"<a href="/tools/business-calculators/">1 business calculators</a><span>Run 999 business and 25 individual calculators</span>"#,
+        "index.html: states 999 where the calculator pages number 1",
+    ),
+    (
+        "llms.txt",
+        "- [Business calculators](https://duguid.com.au/tools/business-calculators/): 999 free browser calculators",
+        "llms.txt: states 999 where the calculator pages number 1",
+    ),
+    (
+        ".well-known/llms.txt",
+        "- [Business calculators](https://duguid.com.au/tools/business-calculators/): 999 free browser calculators",
+        ".well-known/llms.txt: states 999 where the calculator pages number 1",
+    ),
+];
+
+#[test]
+fn stated_counts_cover_hub_homepage_individual_and_llms_places() {
+    for (rel, body, expected) in EXTRA_STATED_COUNT_CASES {
+        let tmp = tempfile::tempdir().unwrap();
+        let root = tmp.path();
+        write(
+            root,
+            contracts::CALCULATOR_HUB_REL,
+            r#"<a href="/tools/business-calculators/gst/">GST</a>"#,
+        );
+        write(root, "tools/business-calculators/gst/index.html", "");
+        write(
+            root,
+            "index.html",
+            r#"<a href="/tools/business-calculators/">1 business calculators</a>"#,
+        );
+        write(root, rel, body);
+        let failures = contracts::check_calculator_dates(root).unwrap();
+        assert!(has(&failures, expected), "{rel}: {failures:?}");
+    }
+}
