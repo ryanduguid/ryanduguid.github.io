@@ -1,6 +1,6 @@
-income_year,component,income_from,income_to,base_amount,rate_percent,notes,source_url,checked_at
-2019-20,resident_tax,0,18200,0,0,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
-2019-20,resident_tax,18201,37000,0,19,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
-2019-20,resident_tax,37001,90000,3572,32.5,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
-2019-20,resident_tax,90001,180000,20797,37,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
-2019-20,resident_tax,180001,,54097,45,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
+income_year,component,income_from,income_to,base_amount,rate_percent,notes,source_url,checked_at,source_quote,source_quote_sha256,source_quote_read_at
+2019-20,resident_tax,0,18200,0,0,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14,"0 – $18,200 Nil",103f30423862e73822c099120500c01371e7b26d5b2cef867b87185034301e86,2026-12-21
+2019-20,resident_tax,18201,37000,0,19,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14,"$18,201 – $37,000 19c for each $1 over $18,200",1e3a8ce6b136994605e2b65d2f05680da4823502484a29766ad3e51b47063654,2026-12-21
+2019-20,resident_tax,37001,90000,3572,32.5,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14,"$37,001 – $90,000 $3,572 plus 32.5c for each $1 over $37,000",44cd74effc1cf5092157389729552216d233df40d8e2b0b946d988b0428c05bf,2026-12-21
+2019-20,resident_tax,90001,180000,20797,37,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14,"$90,001 – $180,000 $20,797 plus 37c for each $1 over $90,000",389be075774ec4cfa9450a3301aa162b5fb8f6c7f6e20e711b8178f9219aada2,2026-12-21
+2019-20,resident_tax,180001,,54097,45,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14,"$180,001 and over $54,097 plus 45c for each $1 over $180,000",6251f0e0b7d738275f8ffc5c0c208175851a4f172071c5fdd678da6f292ced45,2026-12-21

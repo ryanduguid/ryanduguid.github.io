@@ -1,7 +1,7 @@
-income_year,component,income_from,income_to,base_amount,rate_percent,notes,source_url,checked_at
-2026-27,resident_tax,0,18200,0,0,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
-2026-27,resident_tax,18201,45000,0,15,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
-2026-27,resident_tax,45001,135000,4020,30,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
-2026-27,resident_tax,135001,190000,31020,37,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
-2026-27,resident_tax,190001,,51370,45,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
-2026-27,medicare_levy_low_income_single,28011,35013,,,"Single, all other taxpayers; Medicare Levy Act 1986 s 3(1), compilation 53, which Act No. 58 of 2026 applies to 2025-26 and later years",https://www.legislation.gov.au/C2004A03351/latest/text,2026-11-17
+income_year,component,income_from,income_to,base_amount,rate_percent,notes,source_url,checked_at,source_quote,source_quote_sha256,source_quote_read_at
+2026-27,resident_tax,0,18200,0,0,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14,"0 – $18,200 Nil",103f30423862e73822c099120500c01371e7b26d5b2cef867b87185034301e86,2026-12-21
+2026-27,resident_tax,18201,45000,0,15,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14,"$18,201 – $45,000 15c for each $1 over $18,200",abf72a39b920db51a16e0cc39d594257eea2e36ea68d4d1dc4dbc597b77ac6bf,2026-12-21
+2026-27,resident_tax,45001,135000,4020,30,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14,"$45,001 – $135,000 $4,020 plus 30c for each $1 over $45,000",59004a68baebeeec7bcc5bed41dc1203b253edaa5d503b5666ed62e828613aee,2026-12-21
+2026-27,resident_tax,135001,190000,31020,37,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14,"$135,001 – $190,000 $31,020 plus 37c for each $1 over $135,000",a88b60dd8b97d31381b07f726d12505e413ecf9d1b9de7eb492097b0beed2e9b,2026-12-21
+2026-27,resident_tax,190001,,51370,45,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14,"$190,001 and over $51,370 plus 45c for each $1 over $190,000",9a5b4b5797a2838d5a1f3437ebb1ffc04cb5df6ba7dfcbc2ac8a2c576c0f0832,2026-12-21
+2026-27,medicare_levy_low_income_single,28011,35013,,,"Single, all other taxpayers; Medicare Levy Act 1986 s 3(1), compilation 53, which Act No. 58 of 2026 applies to 2025-26 and later years",https://www.legislation.gov.au/C2004A03351/latest/text,2026-11-17,,,

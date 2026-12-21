@@ -56,6 +56,7 @@ const JURISDICTIONS: [&str; 9] = [
 const STATUSES: [&str; 3] = ["superseded", "unverified", "verified"];
 const REVIEWS: [&str; 2] = ["automated-retrieval", "professional-review"];
 /// How a quote states a column's figure.
+#[derive(Clone, Copy)]
 enum Stated {
     /// As the CSV writes it (a table cell under a '(%)' heading has no `%`).
     Text,
@@ -63,9 +64,13 @@ enum Stated {
     TextPercent,
     /// As any number of equal value, with `%` after it: the source drops trailing zeros.
     ValuePercent,
+    /// As the CSV writes it, with `c` after it (or whole-word `Nil` when the figure is `0`).
+    TextCentsOrNil,
+    /// As the CSV writes it when non-zero; `0` needs no printed base amount.
+    NonZeroText,
 }
 /// The columns whose figures a quoted row's `source_quote` must all state, by rate table.
-const QUOTED_FIGURES: [(&str, &[(&str, Stated)]); 6] = [
+const QUOTED_FIGURES: [(&str, &[(&str, Stated)]); 7] = [
     ("car-limit", &[("car_limit", Stated::Text)]),
     ("fbt-rate", &[("fbt_rate_percent", Stated::TextPercent)]),
     (
@@ -73,6 +78,14 @@ const QUOTED_FIGURES: [(&str, &[(&str, Stated)]); 6] = [
         &[
             ("annual_rate_percent", Stated::TextPercent),
             ("daily_rate_percent", Stated::ValuePercent),
+        ],
+    ),
+    (
+        "individual-income-tax",
+        &[
+            ("income_from", Stated::Text),
+            ("base_amount", Stated::NonZeroText),
+            ("rate_percent", Stated::TextCentsOrNil),
         ],
     ),
     (
@@ -871,6 +884,41 @@ pub(crate) fn rate_tables(rates: &Path, failures: &mut Vec<String>) -> Result<Ve
     Ok(tables)
 }
 
+/// Whether `quote` states `figure` in the format `how` expects for its column.
+fn states_figure(quote: &str, figure: &str, how: Stated) -> bool {
+    if figure.is_empty() {
+        return false;
+    }
+    match how {
+        Stated::NonZeroText if figure == "0" => return true,
+        Stated::TextCentsOrNil if figure == "0" => {
+            return quote
+                .split(|c: char| !c.is_alphanumeric())
+                .any(|word| word == "Nil");
+        }
+        _ => {}
+    }
+    let value = |s: &str| s.parse::<f64>().ok();
+    // Each run of digits, points and commas, without a closing point or comma or
+    // its thousands separators, is one stated figure; `%` and `c` require their suffix.
+    quote
+        .split_inclusive(|c: char| !(c.is_ascii_digit() || c == '.' || c == ','))
+        .filter(|t| match how {
+            Stated::Text | Stated::NonZeroText => true,
+            Stated::TextPercent | Stated::ValuePercent => t.ends_with('%'),
+            Stated::TextCentsOrNil => t.ends_with('c'),
+        })
+        .any(|t| {
+            let t = t
+                .trim_end_matches(|c: char| !c.is_ascii_digit())
+                .replace(',', "");
+            match how {
+                Stated::ValuePercent => value(&t).is_some_and(|v| Some(v) == value(figure)),
+                _ => t == figure,
+            }
+        })
+}
+
 /// Every failure in the rate CSVs under `rates`: each table has a row, and each row names
 /// an https `source_url` on a primary host and a real `checked_at` date that is not after
 /// `today`. An unreadable directory is an error, not a pass.
@@ -918,29 +966,9 @@ pub fn check_tables(rates: &Path, today: Date) -> Result<Vec<String>> {
                         "{at} source_quote: no figure column is named for quotes in {table}"
                     )),
                     Some((_, columns)) => {
-                        for (column, how) in columns.iter() {
+                        for &(column, how) in columns.iter() {
                             let figure = cell(column);
-                            let value = |s: &str| s.parse::<f64>().ok();
-                            // Each run of digits, points and commas, without a closing point
-                            // or comma or its thousands separators, is one stated figure;
-                            // where the source writes `%`, it counts only when `%` follows.
-                            let stated = quote
-                                .split_inclusive(|c: char| {
-                                    !(c.is_ascii_digit() || c == '.' || c == ',')
-                                })
-                                .filter(|t| matches!(how, Stated::Text) || t.ends_with('%'))
-                                .any(|t| {
-                                    let t = t
-                                        .trim_end_matches(|c: char| !c.is_ascii_digit())
-                                        .replace(',', "");
-                                    match how {
-                                        Stated::ValuePercent => {
-                                            value(&t).is_some_and(|v| Some(v) == value(&figure))
-                                        }
-                                        _ => t == figure,
-                                    }
-                                });
-                            if figure.is_empty() || !stated {
+                            if !states_figure(&quote, &figure, how) {
                                 failures.push(format!(
                                     "{at} source_quote: does not state the {column} figure {figure:?}"
                                 ));

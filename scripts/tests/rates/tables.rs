@@ -495,3 +495,83 @@ fn year_pinned_csvs_are_recognised_and_skipped_as_rolling_tables() {
         Vec::<String>::new()
     );
 }
+
+fn check_income_tax_quote(figures: &str, quote: &str, digest: &str) -> Vec<String> {
+    let rates = tempfile::tempdir().unwrap();
+    std::fs::create_dir(rates.path().join("individual-income-tax")).unwrap();
+    std::fs::write(
+        rates
+            .path()
+            .join("individual-income-tax/individual-income-tax-rates.csv"),
+        format!(
+            "income_year,component,income_from,income_to,base_amount,rate_percent,source_url,checked_at,source_quote,source_quote_sha256,source_quote_read_at\n             {figures},https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-12-21,\"{quote}\",{digest},2026-12-21\n"
+        ),
+    )
+    .unwrap();
+    check_tables(rates.path(), Date::fromisoformat("2026-12-21").unwrap()).unwrap()
+}
+
+#[test]
+fn an_income_tax_quote_verifies_brackets_and_rates() {
+    for (figures, quote) in [
+        ("2026-27,resident_tax,0,18200,0,0", "0 – $18,200 Nil"),
+        (
+            "2026-27,resident_tax,18201,45000,0,15",
+            "$18,201 – $45,000 15c for each $1 over $18,200",
+        ),
+        (
+            "2026-27,resident_tax,45001,135000,4020,30",
+            "$45,001 – $135,000 $4,020 plus 30c for each $1 over $45,000",
+        ),
+        (
+            "2023-24,resident_tax,45001,120000,5092,32.5",
+            "$45,001 – $120,000 $5,092 plus 32.5c for each $1 over $45,000",
+        ),
+    ] {
+        let digest = site_tools::sha256(quote);
+        assert_eq!(
+            check_income_tax_quote(figures, quote, &digest),
+            Vec::<String>::new(),
+            "{quote}"
+        );
+    }
+}
+
+#[test]
+fn a_changed_income_tax_quote_invalidates_its_digest_and_refuses_missing_figures() {
+    let original = "$45,001 – $135,000 $4,020 plus 30c for each $1 over $45,000";
+    let changed = "$45,001 – $135,000 $4,020 plus 32c for each $1 over $45,000";
+    let failures = check_income_tax_quote(
+        "2026-27,resident_tax,45001,135000,4020,30",
+        changed,
+        &site_tools::sha256(original),
+    );
+    assert!(
+        any(&failures, "is not the SHA-256 of source_quote"),
+        "{failures:?}"
+    );
+    assert!(
+        any(&failures, "does not state the rate_percent figure \"30\""),
+        "{failures:?}"
+    );
+    for (figures, quote, expected) in [
+        (
+            "2026-27,resident_tax,18201,45000,0,15",
+            "$18,201 – $45,000 15 for each $1 over $18,200",
+            "does not state the rate_percent figure \"15\"",
+        ),
+        (
+            "2026-27,resident_tax,45001,135000,4020,30",
+            "$45,001 – $135,000 $4,000 plus 30c for each $1 over $45,000",
+            "does not state the base_amount figure \"4020\"",
+        ),
+        (
+            "2026-27,resident_tax,0,18200,0,0",
+            "0 – $18,200 free",
+            "does not state the rate_percent figure \"0\"",
+        ),
+    ] {
+        let failures = check_income_tax_quote(figures, quote, &site_tools::sha256(quote));
+        assert!(any(&failures, expected), "{expected}: {failures:?}");
+    }
+}
