@@ -25,8 +25,7 @@ class Element {
     }
   }
   prepend(...nodes) {
-    for (let i = nodes.length - 1; i >= 0; i -= 1) {
-      const node = nodes[i];
+    for (const node of [...nodes].reverse()) {
       node.parent = this;
       this.children.unshift(node);
     }
