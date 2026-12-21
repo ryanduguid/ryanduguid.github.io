@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/test_contracts.py's llms-full tests: extraction, citations and the index copy.
+//! `llms-full` contract tests: extraction, citations and the index copy.
 mod common;
 
 use common::{copied_site, rendered};

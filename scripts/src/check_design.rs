@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/check_design.py: protect the site's factual surface and shipped design assets.
+//! Protect the site's factual surface and shipped design assets.
 use crate::favicon_render::{self, RenderError};
 use crate::html::unescape;
 use crate::htmlparser::{self, Event};

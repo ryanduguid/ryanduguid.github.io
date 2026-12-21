@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/test_site_server.py and the preview checks of scripts/test_build_site.py.
+//! Loopback site-server and preview checks.
 mod common;
 
 use common::http::{connect, get, gunzip, request, start};

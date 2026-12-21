@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/pin_rates_dataset.py: write scripts/rates_dataset_extract.json from a checkout
+//! Write scripts/rates_dataset_extract.json from a checkout
 //! of ryanduguid/australian-accounting.
 //!
 //! The dataset in that repository's packages/au-tax-rates-data is the single home for

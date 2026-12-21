@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/check_seo.py: discover pages, run SEO checks and report their results.
+//! Discover pages, run SEO checks and report their results.
 use crate::schema_vocab::Vocabulary;
 use crate::seo_core::{self as core, MetadataContext};
 use crate::site_contracts as contracts;

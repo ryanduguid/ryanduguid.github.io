@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/test_rates_register.py: the rates register check, against a private copy of
+//! Rates register check tests, against a private copy of
 //! the committed register.
 #[path = "rates/changelog.rs"]
 mod changelog;

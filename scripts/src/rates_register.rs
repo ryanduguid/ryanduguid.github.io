@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/check_rates_register.py: check the rates register's shape, provenance,
+//! Check the rates register's shape, provenance,
 //! ordering and integrity.
 //!
 //! Rules a schema cannot express: primary sources sit on primary hosts; row ids are

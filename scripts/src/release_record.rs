@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/release_record.py: check the site's release claims against one reviewed record.
+//! Check the site's release claims against one reviewed record.
 //!
 //! `scripts/release_record.json` states what a page can mean by a version: the release a
 //! reader can download (`published`), the release a page describes (`documented`) and
