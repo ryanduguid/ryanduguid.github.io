@@ -235,7 +235,7 @@ mod full_stdout {
     use site_tools::extract_xero_badge;
     use std::process::Output;
 
-    /// A git checkout holding the 9 records `pin_rates_dataset` pins.
+    /// A git checkout holding the 10 records `pin_rates_dataset` pins.
     fn rates_checkout() -> tempfile::TempDir {
         let dir = tempfile::tempdir().unwrap();
         for name in [
@@ -245,6 +245,7 @@ mod full_stdout {
             "fbt-rate",
             "gst-registration-threshold",
             "instant-asset-write-off-threshold",
+            "instant-asset-write-off-threshold-from-2026-07-01",
             "medicare-levy-rate",
             "resident-tax-rates-2026-27",
             "super-guarantee-rate-2026-27",

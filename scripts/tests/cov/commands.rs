@@ -231,7 +231,7 @@ fn pin_rates_covers_cli_errors_missing_records_type_errors_and_happy_path() {
         assert!(err.contains(expected), "body={body} err={err}");
     }
 
-    // All 9 valid records -> exit 0 and extract written
+    // All 10 valid records -> exit 0 and extract written
     let names = [
         "car-limit-2026-27.json",
         "cents-per-km-2026-27.json",
@@ -239,6 +239,7 @@ fn pin_rates_covers_cli_errors_missing_records_type_errors_and_happy_path() {
         "fbt-rate.json",
         "gst-registration-threshold.json",
         "instant-asset-write-off-threshold.json",
+        "instant-asset-write-off-threshold-from-2026-07-01.json",
         "medicare-levy-rate.json",
         "resident-tax-rates-2026-27.json",
         "super-guarantee-rate-2026-27.json",
