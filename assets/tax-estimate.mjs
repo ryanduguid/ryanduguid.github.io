@@ -86,7 +86,7 @@ function withOffsets(base, r, o) {
   const carer = o.carer ? invalidCarerOffset({ ...o.carer, year: r.year }) : null;
   const zone = o.zone ? zoneOffset({ ...o.zone, year: r.year,
     invalid_carer_tax_offset: carer ? carer.offset.toFixed(2) : undefined }) : null;
-  if (zone && Array.isArray(o.zone?.dependants) && o.zone.dependants.length > 0) {
+  if (o.zone && Array.isArray(o.zone.dependants) && o.zone.dependants.length > 0) {
     if (r.residency === 'foreign') {
       refuse('estimate.residency_unsupported', 'A full-year foreign resident cannot claim dependant notional tax offsets '
         + 'for the zone or overseas forces tax offset (ITAA 1997 s 961-5(1)(b)).');

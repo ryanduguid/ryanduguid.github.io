@@ -1980,9 +1980,9 @@ test('zone and overseas forces dependant notional offsets require Australian res
       'estimate.residency_unsupported', `${area} foreign child 0`);
     assert.equal(pageCode({ ...base, residency: 'foreign', zone: area, 'zone-dependants': 'child 100000' }),
       'estimate.residency_unsupported', `${area} foreign child 100000`);
-    // Malformed dependant input still fails zone validation before the residency check.
-    assert.equal(pageCode({ ...base, residency: 'foreign', zone: area, 'zone-dependants': 'niece 0' }),
-      'zone_tax_offset.dependants_invalid', `${area} foreign invalid dependant`);
+    // Malformed dependant input still fails zoneOffset validation inside taxEstimate before the residency check.
+    assert.equal(pageCode({ ...base, residency: 'foreign', zone: area, 'zone-dependants': 'child 0 366' }),
+      'zone_tax_offset.dependants_invalid', `${area} foreign invalid dependant days`);
     // Eligible Australian resident keeps the $188 dependant addition ($338 + $188 = $526; $3,187 owing).
     const residentChild = incomeTaxPage({ ...base, residency: 'resident', zone: area, 'zone-dependants': 'child 0' });
     assert.equal(pageRow(residentChild, label), '$526.00', area);
