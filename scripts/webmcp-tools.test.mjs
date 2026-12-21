@@ -809,6 +809,14 @@ test('llms.txt and the agent tooling notes name every calculator tool', () => {
   const llms = readFileSync(new URL('../llms.txt', import.meta.url), 'utf8');
   const notes = readFileSync(new URL('../docs/agent-tooling.md', import.meta.url), 'utf8').replace(/\s+/g, ' ');
   assert.ok(llms.includes(`${names.length} read-only calculator tools`), `llms.txt should count ${names.length} tools`);
+  const beyondGst = names.length - 1;
+  const addedMatch = notes.match(/the (\d+) tools beyond GST were added without it: ([^.]+\.)/);
+  assert.ok(addedMatch, 'docs/agent-tooling.md should record the dated tool additions beyond GST');
+  assert.equal(Number(addedMatch[1]), beyondGst, `docs/agent-tooling.md should count ${beyondGst} tools beyond GST`);
+  const datedCounts = [...addedMatch[2].matchAll(/\b(\d+|one)(?: more)? on \d+ [A-Z][a-z]+/g)]
+    .map((m) => (m[1] === 'one' ? 1 : Number(m[1])));
+  assert.equal(datedCounts.reduce((a, b) => a + b, 0), beyondGst,
+    `docs/agent-tooling.md dated additions (${datedCounts.join(' + ')}) should sum to ${beyondGst}`);
   for (const name of names) {
     assert.ok(llms.includes(`\`${name}\``), `llms.txt ${name}`);
     assert.ok(notes.includes(`\`${name}\``), `docs/agent-tooling.md ${name}`);
