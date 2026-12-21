@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/vacuum-pumps/
 
 Rows named or headed ‘Vacuum pumps’ have an effective life of 5 to 25 years in the Commissioner’s 2025 effective life determination, which lists 8 of them across 7 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -41,6 +41,12 @@ Related rows. Effective lives and rates from the source determination.
 Row | Industry or table | Life | Prime cost | Diminishing value
 Air conditioning service assets (including refrigerant management/charging stations, refrigerant recovery machines, refrigerant recovery and recycling machines and vacuum pumps) | Other machinery and equipment repair and maintenance | 5 years | 20.00% | 40.00%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Vacuum pumps’ across industries.
+
+Broader: Pumps.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -67,6 +73,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Vacuum pumps (WHOLESALE TRADE): https://duguid.com.au/tools/depreciation-rates/industry/wholesale-trade/vacuum-pumps/
 - Vacuum pumps (Air conditioning assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/vacuum-pumps/
 - Air conditioning service assets (including refrigerant management/charging stations, refrigerant recovery machines, refrigerant recovery and recycling machines and vacuum pumps): https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/air-conditioning-service-assets/
+- Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

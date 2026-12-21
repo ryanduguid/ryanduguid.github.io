@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/boiler-tank-and-
 
 21 effective lives in Table A of the Commissioner’s 2025 effective life determination for Boiler, tank and other heavy gauge metal container manufacturing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -39,6 +39,21 @@ Sheet metal tanks manufacturing assets: / Shears: / Guillotine type | 15 years |
 Spreader bars (Sheet metal tanks manufacturing assets) | 15 years | 6.67% | 13.33% | 1 July 2012
 Trolleys (Sheet metal tanks manufacturing assets) | 5 years | 20.00% | 40.00% | 1 July 2012
 Welders (Sheet metal tanks manufacturing assets) | 5 years | 20.00% | 40.00% | 1 July 2012
+
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Band saws
+- Compare Drilling machines
+- Compare Hand tools
+- Compare Hoists
+- Compare Jib cranes
+- Compare Overhead cranes and gantries
+- Compare Racking
+- Compare Shears
+- Compare Trolleys
+- Compare Welders
 
 ## Source
 
@@ -72,6 +87,16 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Spreader bars (Sheet metal tanks manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/boiler-tank-and-other-heavy-gauge-metal/spreader-bars/
 - Trolleys (Sheet metal tanks manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/boiler-tank-and-other-heavy-gauge-metal/trolleys/
 - Welders (Sheet metal tanks manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/boiler-tank-and-other-heavy-gauge-metal/welders/
+- Compare Band saws: https://duguid.com.au/tools/depreciation-rates/compare/band-saws/
+- Compare Drilling machines: https://duguid.com.au/tools/depreciation-rates/compare/drilling-machines/
+- Compare Hand tools: https://duguid.com.au/tools/depreciation-rates/compare/hand-tools/
+- Compare Hoists: https://duguid.com.au/tools/depreciation-rates/compare/hoists/
+- Compare Jib cranes: https://duguid.com.au/tools/depreciation-rates/compare/jib-cranes/
+- Compare Overhead cranes and gantries: https://duguid.com.au/tools/depreciation-rates/compare/overhead-cranes-and-gantries/
+- Compare Racking: https://duguid.com.au/tools/depreciation-rates/compare/racking/
+- Compare Shears: https://duguid.com.au/tools/depreciation-rates/compare/shears/
+- Compare Trolleys: https://duguid.com.au/tools/depreciation-rates/compare/trolleys/
+- Compare Welders: https://duguid.com.au/tools/depreciation-rates/compare/welders/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

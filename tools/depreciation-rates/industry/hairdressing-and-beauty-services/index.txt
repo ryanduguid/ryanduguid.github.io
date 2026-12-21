@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/hairdressing-and
 
 19 effective lives in Table A of the Commissioner’s 2025 effective life determination for Hairdressing and beauty services.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -40,6 +40,12 @@ Hairdressing industry assets: / Hairdryers and heat accelerator machines (exclud
 Hairdressing industry assets: / Reception furniture (including lobby chairs, desks, lounges, sofas and tables) | 10 years | 10.00% | 20.00% | 1 July 2010
 Hairdressing industry assets: / Shampoo units and wash lounges, freestanding | 10 years | 10.00% | 20.00% | 1 July 2010
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Coffee making machines
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -70,6 +76,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Hairdryers and heat accelerator machines (excluding handheld): https://duguid.com.au/tools/depreciation-rates/industry/hairdressing-and-beauty-services/hairdryers-and-heat-accelerator-machines/
 - Reception furniture (including lobby chairs, desks, lounges, sofas and tables): https://duguid.com.au/tools/depreciation-rates/industry/hairdressing-and-beauty-services/reception-furniture/
 - Shampoo units and wash lounges, freestanding: https://duguid.com.au/tools/depreciation-rates/industry/hairdressing-and-beauty-services/shampoo-units-and-wash-lounges-freestanding/
+- Compare Coffee making machines: https://duguid.com.au/tools/depreciation-rates/compare/coffee-making-machines/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

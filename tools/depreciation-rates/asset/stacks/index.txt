@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/asset/stacks/
 
 4 effective lives in Table B of the Commissioner’s 2025 effective life determination under Stacks (chimney stacks, exhaust stacks, flues etc).
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -19,6 +19,13 @@ Concrete stacks (including concrete reinforced stacks) | 30 years | 3.33% | 6.67
 Flare stacks (Stacks (chimney stacks, exhaust stacks, flues etc)) | 25 years | 4.00% | 8.00% | 1 July 2014
 Reinforced plastic stacks | 25 years | 4.00% | 8.00% | 1 July 2014
 Steel stacks (steel flues) | 20 years | 5.00% | 10.00% | 1 July 2014
+
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Flare stacks
+- Compare Stacks
 
 ## Source
 
@@ -35,6 +42,8 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Flare stacks (Stacks (chimney stacks, exhaust stacks, flues etc)): https://duguid.com.au/tools/depreciation-rates/asset/stacks/flare-stacks/
 - Reinforced plastic stacks: https://duguid.com.au/tools/depreciation-rates/asset/stacks/reinforced-plastic-stacks/
 - Steel stacks (steel flues): https://duguid.com.au/tools/depreciation-rates/asset/stacks/steel-stacks/
+- Compare Flare stacks: https://duguid.com.au/tools/depreciation-rates/compare/flare-stacks/
+- Compare Stacks: https://duguid.com.au/tools/depreciation-rates/compare/stacks/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

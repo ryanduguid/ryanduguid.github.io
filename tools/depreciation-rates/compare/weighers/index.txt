@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/weighers/
 
 Rows named or headed ‘Weighers’ most often have an effective life of 20 years: 5 of the 8 that the Commissioner’s 2025 effective life determination lists across 6 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -67,6 +67,12 @@ Belt weighers (Materials handling assets) | Iron smelting and steel manufacturin
 Coal handling assets (including conveyors, slot bunker, transfer towers, and weighers) | Electricity supply | 30 years | 3.33% | 6.67%
 Multihead and singlehead weighers (Packaging machines) | Table B, Packaging machines | 10 years | 10.00% | 20.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Weighers’ across industries.
+
+Narrower: Belt weighers, Conveyor belt weighers and Multihead and singlehead weighers.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -119,6 +125,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Belt weighers (Materials handling assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/belt-weighers/
 - Coal handling assets (including conveyors, slot bunker, transfer towers, and weighers): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/coal-handling-assets/
 - Multihead and singlehead weighers (Packaging machines): https://duguid.com.au/tools/depreciation-rates/asset/packaging-machines/multihead-and-singlehead-weighers/
+- Belt weighers: https://duguid.com.au/tools/depreciation-rates/compare/belt-weighers/
+- Conveyor belt weighers: https://duguid.com.au/tools/depreciation-rates/compare/conveyor-belt-weighers/
+- Multihead and singlehead weighers: https://duguid.com.au/tools/depreciation-rates/compare/multihead-and-singlehead-weighers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

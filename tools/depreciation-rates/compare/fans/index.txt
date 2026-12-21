@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/fans/
 
 Rows named or headed ‘Fans’ most often have an effective life of 10 years: 5 of the 9 that the Commissioner’s 2025 effective life determination lists across 8 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -96,6 +96,12 @@ Ceiling fans (Table B) | Table B, Ceiling fans | 10 years | 10.00% | 20.00%
 Pressurisation and extraction fans (Table B) | Table B, Fire control and alarm assets | 25 years | 4.00% | 8.00%
 Ventilation fans (excluding ducting, piping and vents) | Table B, Ventilation fans (excluding ducting, piping and vents) | 20 years | 5.00% | 10.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Fans’ across industries.
+
+Narrower: Blowers and fans, Dedusting fans, Exhaust fans and Ventilation fans.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -177,6 +183,10 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Ceiling fans (Table B): https://duguid.com.au/tools/depreciation-rates/asset/ceiling-fans/
 - Pressurisation and extraction fans (Table B): https://duguid.com.au/tools/depreciation-rates/asset/fire-control-and-alarm-assets/pressurisation-and-extraction-fans/
 - Ventilation fans (excluding ducting, piping and vents): https://duguid.com.au/tools/depreciation-rates/asset/ventilation-fans/
+- Blowers and fans: https://duguid.com.au/tools/depreciation-rates/compare/blowers-and-fans/
+- Dedusting fans: https://duguid.com.au/tools/depreciation-rates/compare/dedusting-fans/
+- Exhaust fans: https://duguid.com.au/tools/depreciation-rates/compare/exhaust-fans/
+- Ventilation fans: https://duguid.com.au/tools/depreciation-rates/compare/ventilation-fans/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

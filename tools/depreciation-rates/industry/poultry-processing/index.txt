@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/poultry-processi
 
 30 effective lives in Table A of the Commissioner’s 2025 effective life determination for Poultry processing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -55,6 +55,14 @@ Live bird handling systems (including live bird containers) | 12 years | 8.33% |
 Register note · Packaging machines generally (bagging machines, batchers, carton and case erecting and closing machines, inspection equipment (checkweighers, metal detectors etc), multihead and singlehead weighers, palletisers and depalletisers, product identification labellers, robotic pick and place machines and wrapping machines) – see Table B Packaging machines | | | |
 Shrink dip tanks and shrink wrap tunnels | 10 years | 10.00% | 20.00% | 1 July 2017
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Conveyors
+- Compare Filling machines
+- Compare Freezers
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -97,6 +105,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Live bird handling systems (including live bird containers): https://duguid.com.au/tools/depreciation-rates/industry/poultry-processing/live-bird-handling-systems/
 - Packaging machines generally (bagging machines, batchers, carton and case erecting and closing machines, inspection equipment (checkweighers, metal detectors etc), multihead and singlehead weighers, palletisers and depalletisers, product identification labellers, robotic pick and place machines and wrapping machines) – see Table B Packaging machines: https://duguid.com.au/tools/depreciation-rates/asset/packaging-machines/
 - Shrink dip tanks and shrink wrap tunnels: https://duguid.com.au/tools/depreciation-rates/industry/poultry-processing/shrink-dip-tanks-and-shrink-wrap-tunnels/
+- Compare Conveyors: https://duguid.com.au/tools/depreciation-rates/compare/conveyors/
+- Compare Filling machines: https://duguid.com.au/tools/depreciation-rates/compare/filling-machines/
+- Compare Freezers: https://duguid.com.au/tools/depreciation-rates/compare/freezers/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

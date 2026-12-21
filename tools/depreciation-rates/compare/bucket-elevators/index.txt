@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/bucket-elevators/
 
 Rows named ‘Bucket elevators’ have an effective life of 10 to 25 years in the Commissioner’s 2025 effective life determination, which lists 5 of them across 5 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -48,6 +48,12 @@ Conveyors generally (including bottle conveyors, bucket elevators, pallet transp
 Conveyors (including belt conveyors, belt stacker conveyors, bucket elevators and screw conveyors) | Plaster product manufacturing | 20 years | 5.00% | 10.00%
 Ancillary mechanical assets (including augers, bucket elevators, conveyors etc) | Table B, Silos | 15 years | 6.67% | 13.33%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Bucket elevators’ across industries.
+
+Broader: Elevators.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -81,6 +87,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Conveyors generally (including bottle conveyors, bucket elevators, pallet transport conveyors and pneumatic conveyors): https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/conveyors-generally/
 - Conveyors (including belt conveyors, belt stacker conveyors, bucket elevators and screw conveyors): https://duguid.com.au/tools/depreciation-rates/industry/plaster-product-manufacturing/conveyors/
 - Ancillary mechanical assets (including augers, bucket elevators, conveyors etc): https://duguid.com.au/tools/depreciation-rates/asset/silos/ancillary-mechanical-assets/
+- Elevators: https://duguid.com.au/tools/depreciation-rates/compare/elevators/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

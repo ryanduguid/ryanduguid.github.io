@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/multihead-and-sin
 
 Rows named ‘Multihead and singlehead weighers’ most often have an effective life of 10 years: 4 of the 5 that the Commissioner’s 2025 effective life determination lists across 3 industries and Table B.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -28,6 +28,12 @@ Multihead and singlehead weighers (Confectionery manufacturing) | Confectionery 
 Multihead and singlehead weighers (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
 Multihead and singlehead weighers (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing) | Prepared animal and bird feed manufacturing | 10 years | 10.00% | 20.00%
 Multihead and singlehead weighers (Packaging machines) | Table B, Packaging machines | 10 years | 10.00% | 20.00%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Multihead and singlehead weighers’ across industries.
+
+Broader: Weighers.
 
 ## Work out a deduction
 
@@ -50,6 +56,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Multihead and singlehead weighers (Pet food manufacturing assets / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-multihead-and-singlehead-weighers/
 - Multihead and singlehead weighers (Prepared animal and bird feed manufacturing assets generally / Packaging assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-multihead-and-singlehead-weighers/
 - Multihead and singlehead weighers (Packaging machines): https://duguid.com.au/tools/depreciation-rates/asset/packaging-machines/multihead-and-singlehead-weighers/
+- Weighers: https://duguid.com.au/tools/depreciation-rates/compare/weighers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

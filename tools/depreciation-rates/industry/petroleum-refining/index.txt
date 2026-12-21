@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/petroleum-refini
 
 44 effective lives in Table A of the Commissioner’s 2025 effective life determination for Petroleum refining.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -73,6 +73,22 @@ Oil refinery assets: / Control systems assets (excluding computers) | 10 years |
 Oil refinery assets: / Effluent separators (concrete) | 40 years | 2.50% | 5.00% | 1 January 2001
 Laboratory equipment (Oil refinery assets) | 20 years | 5.00% | 10.00% | 1 January 2001
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Air compressors
+- Compare Control system assets
+- Compare Distillation columns
+- Compare Flare stacks
+- Compare Flare tips
+- Compare Furnaces
+- Compare Heat exchangers
+- Compare Pumps
+- Compare Reactors
+- Compare Scrubbers
+- Compare Storage tanks
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -129,6 +145,17 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Control systems assets (excluding computers): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-refining/control-systems-assets/
 - Effluent separators (concrete): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-refining/effluent-separators/
 - Laboratory equipment (Oil refinery assets): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-refining/laboratory-equipment/
+- Compare Air compressors: https://duguid.com.au/tools/depreciation-rates/compare/air-compressors/
+- Compare Control system assets: https://duguid.com.au/tools/depreciation-rates/compare/control-system-assets/
+- Compare Distillation columns: https://duguid.com.au/tools/depreciation-rates/compare/distillation-columns/
+- Compare Flare stacks: https://duguid.com.au/tools/depreciation-rates/compare/flare-stacks/
+- Compare Flare tips: https://duguid.com.au/tools/depreciation-rates/compare/flare-tips/
+- Compare Furnaces: https://duguid.com.au/tools/depreciation-rates/compare/furnaces/
+- Compare Heat exchangers: https://duguid.com.au/tools/depreciation-rates/compare/heat-exchangers/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Reactors: https://duguid.com.au/tools/depreciation-rates/compare/reactors/
+- Compare Scrubbers: https://duguid.com.au/tools/depreciation-rates/compare/scrubbers/
+- Compare Storage tanks: https://duguid.com.au/tools/depreciation-rates/compare/storage-tanks/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/cnc-lathes/
 
 Rows named ‘CNC lathes’ have an effective life of 10 years in the Commissioner’s 2025 effective life determination, which lists 3 of them across 3 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -36,6 +36,12 @@ Related rows. Effective lives and rates from the source determination.
 Row | Industry or table | Life | Prime cost | Diminishing value
 Conventional or non-CNC lathes | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘CNC lathes’ across industries.
+
+Broader: Lathes.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -57,6 +63,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - CNC lathes (Motor vehicle manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/cnc-lathes/
 - CNC lathes (Other machinery and equipment repair and maintenance): https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/cnc-lathes/
 - Conventional or non-CNC lathes: https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/conventional-or-non-cnc-lathes/
+- Lathes: https://duguid.com.au/tools/depreciation-rates/compare/lathes/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

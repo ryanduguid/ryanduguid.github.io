@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/
 
 43 effective lives in Table A of the Commissioner’s 2025 effective life determination for Aquaculture.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -75,6 +75,24 @@ Water assets: / Pumps: / Salt water (Single phase transfer pumps) | 3 years | 33
 Water assets: / Water treatment assets (including filtration assets, foam fractionators, oxygen and ozone generators and UV sterilizers) | 10 years | 10.00% | 20.00% | 1 July 2007
 Weighing machines (Aquaculture) | 5 years | 20.00% | 40.00% | 1 July 2007
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Baskets
+- Compare Control systems
+- Compare Cookers
+- Compare Cooling assets
+- Compare Feeders
+- Compare Generators
+- Compare Graders
+- Compare Instruments
+- Compare Packaging assets
+- Compare Pipes and pipelines
+- Compare Pumps
+- Compare Refrigeration assets
+- Compare Weighing machines
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -130,6 +148,19 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Salt water (Single phase transfer pumps): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/single-phase-transfer-pumps-salt-water/
 - Water treatment assets (including filtration assets, foam fractionators, oxygen and ozone generators and UV sterilizers): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/water-treatment-assets/
 - Weighing machines (Aquaculture): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/weighing-machines/
+- Compare Baskets: https://duguid.com.au/tools/depreciation-rates/compare/baskets/
+- Compare Control systems: https://duguid.com.au/tools/depreciation-rates/compare/control-systems/
+- Compare Cookers: https://duguid.com.au/tools/depreciation-rates/compare/cookers/
+- Compare Cooling assets: https://duguid.com.au/tools/depreciation-rates/compare/cooling-assets/
+- Compare Feeders: https://duguid.com.au/tools/depreciation-rates/compare/feeders/
+- Compare Generators: https://duguid.com.au/tools/depreciation-rates/compare/generators/
+- Compare Graders: https://duguid.com.au/tools/depreciation-rates/compare/graders/
+- Compare Instruments: https://duguid.com.au/tools/depreciation-rates/compare/instruments/
+- Compare Packaging assets: https://duguid.com.au/tools/depreciation-rates/compare/packaging-assets/
+- Compare Pipes and pipelines: https://duguid.com.au/tools/depreciation-rates/compare/pipes-and-pipelines/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Refrigeration assets: https://duguid.com.au/tools/depreciation-rates/compare/refrigeration-assets/
+- Compare Weighing machines: https://duguid.com.au/tools/depreciation-rates/compare/weighing-machines/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

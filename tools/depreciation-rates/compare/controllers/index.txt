@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/controllers/
 
 Rows named ‘Controllers’ have an effective life of 4 to 10 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 2 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -62,6 +62,12 @@ Damper motors (including variable air volume box controllers) | Table B, Air-con
 Control systems and control system assets (including control cabinets and panels, instruments, programmable logic controllers (PLCs), sensors, switchgear telemetry and variable speed drives (VSDs)) | Table B, Control systems and control system assets (including control cabinets and panels, instruments, programmable logic controllers (PLCs), sensors, switchgear telemetry and variable speed drives (VSDs)) | 10 years | 10.00% | 20.00%
 Door controllers (Table B) | Table B, Security and monitoring assets | 5 years | 20.00% | 40.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Controllers’ across industries.
+
+Narrower: Programmable logic controllers.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -109,6 +115,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Damper motors (including variable air volume box controllers): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/damper-motors/
 - Control systems and control system assets (including control cabinets and panels, instruments, programmable logic controllers (PLCs), sensors, switchgear telemetry and variable speed drives (VSDs)): https://duguid.com.au/tools/depreciation-rates/asset/control-systems-and-control-system/
 - Door controllers (Table B): https://duguid.com.au/tools/depreciation-rates/asset/security-and-monitoring-assets/door-controllers/
+- Programmable logic controllers: https://duguid.com.au/tools/depreciation-rates/compare/programmable-logic-controllers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

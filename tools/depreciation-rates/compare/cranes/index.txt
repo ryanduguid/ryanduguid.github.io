@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/cranes/
 
 Rows named or headed ‘Cranes’ have an effective life of 10 to 40 years in the Commissioner’s 2025 effective life determination, which lists 20 of them across 11 industries and Table B.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -76,6 +76,12 @@ Camera cranes | Motion picture and video activities | 10 years | 10.00% | 20.00%
 Camera mounts (including cranes, jibs, pedestals and tripods) | Television broadcasting | 25 years | 4.00% | 8.00%
 Engine cranes | Automotive repair and maintenance | 10 years | 10.00% | 20.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Cranes’ across industries.
+
+Narrower: Gantry cranes, Jib cranes and Overhead cranes.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -136,6 +142,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Camera cranes: https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-and-video-activities/camera-cranes/
 - Camera mounts (including cranes, jibs, pedestals and tripods): https://duguid.com.au/tools/depreciation-rates/industry/television-broadcasting/camera-mounts/
 - Engine cranes: https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/engine-cranes/
+- Gantry cranes: https://duguid.com.au/tools/depreciation-rates/compare/gantry-cranes/
+- Jib cranes: https://duguid.com.au/tools/depreciation-rates/compare/jib-cranes/
+- Overhead cranes: https://duguid.com.au/tools/depreciation-rates/compare/overhead-cranes/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

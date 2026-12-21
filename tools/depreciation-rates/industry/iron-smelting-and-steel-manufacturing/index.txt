@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-an
 
 388 effective lives in Table A of the Commissioner’s 2025 effective life determination for Iron smelting and steel manufacturing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -490,6 +490,67 @@ Tin-plating mill assets: / Temper mills | 20 years | 5.00% | 10.00% | 1 July 201
 Tin-plating mill assets: / Tension control system (including steering) | 10 years | 10.00% | 20.00% | 1 July 2011
 Welders (Tin-plating mill assets) | 17 years | 5.88% | 11.76% | 1 July 2011
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Accumulators
+- Compare Automated guided vehicles
+- Compare Belt weighers
+- Compare Bins
+- Compare Bucket elevators
+- Compare CCTV systems
+- Compare Chemical dosing pumps
+- Compare Chutes
+- Compare Coil cars
+- Compare Compressors
+- Compare Control system assets
+- Compare Conveyor systems
+- Compare Coolers
+- Compare Cooling towers
+- Compare Crushers
+- Compare Cyclones
+- Compare Dedusting fans
+- Compare Dryers
+- Compare Dust collection systems
+- Compare Electrostatic precipitators
+- Compare Emissions control assets
+- Compare Extractors
+- Compare Feeders
+- Compare Furnaces
+- Compare Granulators
+- Compare Grinders
+- Compare Grinding mills
+- Compare Hammer mills
+- Compare Heat exchangers
+- Compare Hoppers
+- Compare Inspection assets
+- Compare Instruments
+- Compare Levellers
+- Compare Materials handling assets
+- Compare Mixers
+- Compare Pipes and pipelines
+- Compare Pipelines
+- Compare Presses
+- Compare Pumps
+- Compare Re-coilers
+- Compare Scrapers
+- Compare Scrubbers
+- Compare Settling ponds
+- Compare Shears
+- Compare Slurry tanks
+- Compare Stacks
+- Compare Stoves
+- Compare Strapping machines
+- Compare Tanks
+- Compare Transformers
+- Compare Valves and other non-pipe fittings
+- Compare Water pumps
+- Compare Water tanks
+- Compare Weigh feeders
+- Compare Weighbridges
+- Compare Welders
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -903,6 +964,62 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Temper mills: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/temper-mills/
 - Tension control system (including steering): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/tension-control-system/
 - Welders (Tin-plating mill assets): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/tin-plating-mill-assets-welders/
+- Compare Accumulators: https://duguid.com.au/tools/depreciation-rates/compare/accumulators/
+- Compare Automated guided vehicles: https://duguid.com.au/tools/depreciation-rates/compare/automated-guided-vehicles/
+- Compare Belt weighers: https://duguid.com.au/tools/depreciation-rates/compare/belt-weighers/
+- Compare Bins: https://duguid.com.au/tools/depreciation-rates/compare/bins/
+- Compare Bucket elevators: https://duguid.com.au/tools/depreciation-rates/compare/bucket-elevators/
+- Compare CCTV systems: https://duguid.com.au/tools/depreciation-rates/compare/cctv-systems/
+- Compare Chemical dosing pumps: https://duguid.com.au/tools/depreciation-rates/compare/chemical-dosing-pumps/
+- Compare Chutes: https://duguid.com.au/tools/depreciation-rates/compare/chutes/
+- Compare Coil cars: https://duguid.com.au/tools/depreciation-rates/compare/coil-cars/
+- Compare Compressors: https://duguid.com.au/tools/depreciation-rates/compare/compressors/
+- Compare Control system assets: https://duguid.com.au/tools/depreciation-rates/compare/control-system-assets/
+- Compare Conveyor systems: https://duguid.com.au/tools/depreciation-rates/compare/conveyor-systems/
+- Compare Coolers: https://duguid.com.au/tools/depreciation-rates/compare/coolers/
+- Compare Cooling towers: https://duguid.com.au/tools/depreciation-rates/compare/cooling-towers/
+- Compare Crushers: https://duguid.com.au/tools/depreciation-rates/compare/crushers/
+- Compare Cyclones: https://duguid.com.au/tools/depreciation-rates/compare/cyclones/
+- Compare Dedusting fans: https://duguid.com.au/tools/depreciation-rates/compare/dedusting-fans/
+- Compare Dryers: https://duguid.com.au/tools/depreciation-rates/compare/dryers/
+- Compare Dust collection systems: https://duguid.com.au/tools/depreciation-rates/compare/dust-collection-systems/
+- Compare Electrostatic precipitators: https://duguid.com.au/tools/depreciation-rates/compare/electrostatic-precipitators/
+- Compare Emissions control assets: https://duguid.com.au/tools/depreciation-rates/compare/emissions-control-assets/
+- Compare Extractors: https://duguid.com.au/tools/depreciation-rates/compare/extractors/
+- Compare Feeders: https://duguid.com.au/tools/depreciation-rates/compare/feeders/
+- Compare Furnaces: https://duguid.com.au/tools/depreciation-rates/compare/furnaces/
+- Compare Granulators: https://duguid.com.au/tools/depreciation-rates/compare/granulators/
+- Compare Grinders: https://duguid.com.au/tools/depreciation-rates/compare/grinders/
+- Compare Grinding mills: https://duguid.com.au/tools/depreciation-rates/compare/grinding-mills/
+- Compare Hammer mills: https://duguid.com.au/tools/depreciation-rates/compare/hammer-mills/
+- Compare Heat exchangers: https://duguid.com.au/tools/depreciation-rates/compare/heat-exchangers/
+- Compare Hoppers: https://duguid.com.au/tools/depreciation-rates/compare/hoppers/
+- Compare Inspection assets: https://duguid.com.au/tools/depreciation-rates/compare/inspection-assets/
+- Compare Instruments: https://duguid.com.au/tools/depreciation-rates/compare/instruments/
+- Compare Levellers: https://duguid.com.au/tools/depreciation-rates/compare/levellers/
+- Compare Materials handling assets: https://duguid.com.au/tools/depreciation-rates/compare/materials-handling-assets/
+- Compare Mixers: https://duguid.com.au/tools/depreciation-rates/compare/mixers/
+- Compare Pipes and pipelines: https://duguid.com.au/tools/depreciation-rates/compare/pipes-and-pipelines/
+- Compare Pipelines: https://duguid.com.au/tools/depreciation-rates/compare/pipelines/
+- Compare Presses: https://duguid.com.au/tools/depreciation-rates/compare/presses/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Re-coilers: https://duguid.com.au/tools/depreciation-rates/compare/re-coilers/
+- Compare Scrapers: https://duguid.com.au/tools/depreciation-rates/compare/scrapers/
+- Compare Scrubbers: https://duguid.com.au/tools/depreciation-rates/compare/scrubbers/
+- Compare Settling ponds: https://duguid.com.au/tools/depreciation-rates/compare/settling-ponds/
+- Compare Shears: https://duguid.com.au/tools/depreciation-rates/compare/shears/
+- Compare Slurry tanks: https://duguid.com.au/tools/depreciation-rates/compare/slurry-tanks/
+- Compare Stacks: https://duguid.com.au/tools/depreciation-rates/compare/stacks/
+- Compare Stoves: https://duguid.com.au/tools/depreciation-rates/compare/stoves/
+- Compare Strapping machines: https://duguid.com.au/tools/depreciation-rates/compare/strapping-machines/
+- Compare Tanks: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
+- Compare Transformers: https://duguid.com.au/tools/depreciation-rates/compare/transformers/
+- Compare Valves and other non-pipe fittings: https://duguid.com.au/tools/depreciation-rates/compare/valves-and-other-non-pipe-fittings/
+- Compare Water pumps: https://duguid.com.au/tools/depreciation-rates/compare/water-pumps/
+- Compare Water tanks: https://duguid.com.au/tools/depreciation-rates/compare/water-tanks/
+- Compare Weigh feeders: https://duguid.com.au/tools/depreciation-rates/compare/weigh-feeders/
+- Compare Weighbridges: https://duguid.com.au/tools/depreciation-rates/compare/weighbridges/
+- Compare Welders: https://duguid.com.au/tools/depreciation-rates/compare/welders/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

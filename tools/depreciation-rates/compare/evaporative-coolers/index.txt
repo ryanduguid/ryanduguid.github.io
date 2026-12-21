@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/evaporative-coole
 
 Rows named or headed ‘Evaporative coolers’ most often have an effective life of 10 years: 3 of the 4 that the Commissioner’s 2025 effective life determination lists across 3 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -40,6 +40,12 @@ Refrigeration assets (including chillers, compressors, condensers, evaporative c
 Evaporative coolers (nitrogen cooled) and spray coolers | Industrial gas manufacturing | 20 years | 5.00% | 10.00%
 Evaporative coolers, portable | Rental and hiring services (except real estate) | 5 years | 20.00% | 40.00%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Evaporative coolers’ across industries.
+
+Broader: Coolers.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -65,6 +71,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Refrigeration assets (including chillers, compressors, condensers, evaporative coolers and pumps): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/refrigeration-assets/
 - Evaporative coolers (nitrogen cooled) and spray coolers: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/evaporative-coolers-and-spray-coolers/
 - Evaporative coolers, portable: https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/evaporative-coolers-portable/
+- Coolers: https://duguid.com.au/tools/depreciation-rates/compare/coolers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

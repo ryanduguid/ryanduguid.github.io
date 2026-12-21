@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/polymer-film-and
 
 20 effective lives in Table A of the Commissioner’s 2025 effective life determination for Polymer film and sheet packaging material manufacturing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -40,6 +40,22 @@ Support assets: / Laboratory assets: / Generally (Polymer film and sheet packagi
 Support assets: / Laboratory assets: / Laboratory analysers (Polymer film and sheet packaging material manufacturing) | 10 years | 10.00% | 20.00% | 1 July 2014
 Silos (Support assets) | 25 years | 4.00% | 8.00% | 1 July 2014
 Vacuum transfer system assets (incorporating blowers, ductwork, fans and pumps) | 10 years | 10.00% | 20.00% | 1 July 2014
+
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Air compressors and receivers
+- Compare Boilers
+- Compare Control system assets
+- Compare Heat exchangers
+- Compare Jib cranes
+- Compare Labelling machines
+- Compare Laboratory analysers
+- Compare Laboratory assets
+- Compare Palletisers
+- Compare Silos
+- Compare Wrapping machines
 
 ## Source
 
@@ -73,6 +89,17 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Laboratory analysers (Polymer film and sheet packaging material manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/polymer-film-and-sheet-packaging/laboratory-analysers/
 - Silos (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/polymer-film-and-sheet-packaging/silos/
 - Vacuum transfer system assets (incorporating blowers, ductwork, fans and pumps): https://duguid.com.au/tools/depreciation-rates/industry/polymer-film-and-sheet-packaging/vacuum-transfer-system-assets/
+- Compare Air compressors and receivers: https://duguid.com.au/tools/depreciation-rates/compare/air-compressors-and-receivers/
+- Compare Boilers: https://duguid.com.au/tools/depreciation-rates/compare/boilers/
+- Compare Control system assets: https://duguid.com.au/tools/depreciation-rates/compare/control-system-assets/
+- Compare Heat exchangers: https://duguid.com.au/tools/depreciation-rates/compare/heat-exchangers/
+- Compare Jib cranes: https://duguid.com.au/tools/depreciation-rates/compare/jib-cranes/
+- Compare Labelling machines: https://duguid.com.au/tools/depreciation-rates/compare/labelling-machines/
+- Compare Laboratory analysers: https://duguid.com.au/tools/depreciation-rates/compare/laboratory-analysers/
+- Compare Laboratory assets: https://duguid.com.au/tools/depreciation-rates/compare/laboratory-assets/
+- Compare Palletisers: https://duguid.com.au/tools/depreciation-rates/compare/palletisers/
+- Compare Silos: https://duguid.com.au/tools/depreciation-rates/compare/silos/
+- Compare Wrapping machines: https://duguid.com.au/tools/depreciation-rates/compare/wrapping-machines/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

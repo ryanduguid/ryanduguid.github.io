@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/wrappers/
 
 Rows named ‘Wrappers’ have an effective life of 10 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 2 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -72,6 +72,12 @@ Benchtop heat wrappers | Supermarket and grocery stores | 10 years | 10.00% | 20
 Bagging machines (including flow wrappers, form fill and seal machines, and roll wrapping machines) (Packaging machines) | Table B, Packaging machines | 10 years | 10.00% | 20.00%
 Wrapping machines (including pallet wrappers, shrink wrappers, stretch wrappers and strapping machines) | Table B, Packaging machines | 10 years | 10.00% | 20.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Wrappers’ across industries.
+
+Narrower: Flow wrappers, Shrink wrappers and Stretch wrappers.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -129,6 +135,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Benchtop heat wrappers: https://duguid.com.au/tools/depreciation-rates/industry/supermarket-and-grocery-stores/benchtop-heat-wrappers/
 - Bagging machines (including flow wrappers, form fill and seal machines, and roll wrapping machines) (Packaging machines): https://duguid.com.au/tools/depreciation-rates/asset/packaging-machines/bagging-machines/
 - Wrapping machines (including pallet wrappers, shrink wrappers, stretch wrappers and strapping machines): https://duguid.com.au/tools/depreciation-rates/asset/packaging-machines/wrapping-machines/
+- Flow wrappers: https://duguid.com.au/tools/depreciation-rates/compare/flow-wrappers/
+- Shrink wrappers: https://duguid.com.au/tools/depreciation-rates/compare/shrink-wrappers/
+- Stretch wrappers: https://duguid.com.au/tools/depreciation-rates/compare/stretch-wrappers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

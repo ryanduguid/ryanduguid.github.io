@@ -12,7 +12,9 @@ use super::site::{RowRef, Site};
 use std::collections::{HashMap, HashSet};
 
 mod page;
-pub use page::{candidates_for, index_candidates, pointer, render, render_index};
+pub use page::{
+    candidates_for, group_links, index_candidates, index_pointer, pointer, render, render_index,
+};
 
 /// The folder the name pages live in, below the family's address.
 pub const FOLDER: &str = "compare";
@@ -313,4 +315,39 @@ fn of(site: &Site, (group, entry): RowRef) -> Option<usize> {
         .iter()
         .rev()
         .find_map(|part| site.names.get(&key(part)).copied())
+}
+
+/// The distinct name pages referenced by rows with a life in a group, in plan order.
+pub fn for_group(site: &Site, group: usize) -> Vec<usize> {
+    let mut out: Vec<usize> = site
+        .group(group)
+        .entries
+        .iter()
+        .enumerate()
+        .filter(|(_, entry)| entry.life.is_some())
+        .filter_map(|(at, _)| of(site, (group, Some(at))))
+        .collect();
+    out.sort_unstable();
+    out.dedup();
+    out
+}
+
+/// Broader and narrower asset-name pages related by trailing word suffix (e.g. 'Mobile bins'
+/// and 'Bins'). Broader names come longest-first; narrower names stay in alphabetical order.
+pub fn related_names(names: &[Name], index: usize) -> (Vec<usize>, Vec<usize>) {
+    let current = &names[index].key;
+    let mut broader: Vec<usize> = (0..names.len())
+        .filter(|&other| {
+            let candidate = &names[other].key;
+            current.len() > candidate.len() && current.ends_with(candidate)
+        })
+        .collect();
+    broader.sort_by_key(|&other| (std::cmp::Reverse(names[other].key.len()), other));
+    let narrower: Vec<usize> = (0..names.len())
+        .filter(|&other| {
+            let candidate = &names[other].key;
+            candidate.len() > current.len() && candidate.ends_with(current)
+        })
+        .collect();
+    (broader, narrower)
 }

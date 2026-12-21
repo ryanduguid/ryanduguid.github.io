@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/mushroom-growing
 
 21 effective lives in Table A of the Commissioner’s 2025 effective life determination for Mushroom growing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -42,6 +42,18 @@ Tunnels/rooms (incorporating doors, floors, drains, frames, insulation, lighting
 Vacuum coolers | 10 years | 10.00% | 20.00% | 1 July 2008
 Weighing machines (Mushroom growing) | 10 years | 10.00% | 20.00% | 1 July 2008
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Boilers
+- Compare Bunkers
+- Compare Control systems
+- Compare Protective structures
+- Compare Pumps
+- Compare Trolleys
+- Compare Weighing machines
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -74,6 +86,13 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Peak heat and spawn running: https://duguid.com.au/tools/depreciation-rates/industry/mushroom-growing/peak-heat-and-spawn-running/
 - Vacuum coolers: https://duguid.com.au/tools/depreciation-rates/industry/mushroom-growing/vacuum-coolers/
 - Weighing machines (Mushroom growing): https://duguid.com.au/tools/depreciation-rates/industry/mushroom-growing/weighing-machines/
+- Compare Boilers: https://duguid.com.au/tools/depreciation-rates/compare/boilers/
+- Compare Bunkers: https://duguid.com.au/tools/depreciation-rates/compare/bunkers/
+- Compare Control systems: https://duguid.com.au/tools/depreciation-rates/compare/control-systems/
+- Compare Protective structures: https://duguid.com.au/tools/depreciation-rates/compare/protective-structures/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Trolleys: https://duguid.com.au/tools/depreciation-rates/compare/trolleys/
+- Compare Weighing machines: https://duguid.com.au/tools/depreciation-rates/compare/weighing-machines/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

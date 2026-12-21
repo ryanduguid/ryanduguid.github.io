@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/heaters/
 
 Rows named or headed ‘Heaters’ most often have an effective life of 15 years: 9 of the 15 that the Commissioner’s 2025 effective life determination lists across 4 industries and Table B.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -69,6 +69,12 @@ Induction heaters (Support assets) | Railway rolling stock manufacturing and rep
 Water heaters | Residential property operators | 15 years | 6.67% | 13.33%
 Space heaters | Other machinery and equipment repair and maintenance | 10 years | 10.00% | 20.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Heaters’ across industries.
+
+Narrower: Pre-heaters.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -122,6 +128,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Induction heaters (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/railway-rolling-stock-manufacturing-and/induction-heaters/
 - Water heaters: https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/water-heaters/
 - Space heaters: https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/space-heaters/
+- Pre-heaters: https://duguid.com.au/tools/depreciation-rates/compare/pre-heaters/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

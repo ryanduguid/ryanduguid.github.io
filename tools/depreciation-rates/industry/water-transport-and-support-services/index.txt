@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/water-transport-
 
 81 effective lives in Table A of the Commissioner’s 2025 effective life determination for Water transport and support services.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 The determination notes for this heading: From the 2012-13 income year, a capped life of 10 years is available for the decline in value of eligible shipping vessels but only if certain conditions are met (see table item 10 of subsection 40-102(4) and subsection 40-102(4A))
 
@@ -131,6 +131,23 @@ Asset group · Salvage machinery: / Pumps: | | | |
 Salvage machinery: / Pumps: / Centrifugal, direct acting, and connections | 40 years | 2.50% | 5.00% | 1 January 2001
 Salvage machinery: / Pumps: / Duplex boiler feed | 40 years | 2.50% | 5.00% | 1 January 2001
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Batteries
+- Compare Containers, transportable
+- Compare Control systems
+- Compare Conveyor systems
+- Compare Cranes
+- Compare Dozers
+- Compare Forklifts
+- Compare Generators
+- Compare Pumps
+- Compare Spreaders
+- Compare Trailers
+- Compare Wheel loaders
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -228,6 +245,18 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Engine hoisting: https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/engine-hoisting/
 - Centrifugal, direct acting, and connections: https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/centrifugal-direct-acting-and-connections/
 - Duplex boiler feed: https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/duplex-boiler-feed/
+- Compare Batteries: https://duguid.com.au/tools/depreciation-rates/compare/batteries/
+- Compare Containers, transportable: https://duguid.com.au/tools/depreciation-rates/compare/containers-transportable/
+- Compare Control systems: https://duguid.com.au/tools/depreciation-rates/compare/control-systems/
+- Compare Conveyor systems: https://duguid.com.au/tools/depreciation-rates/compare/conveyor-systems/
+- Compare Cranes: https://duguid.com.au/tools/depreciation-rates/compare/cranes/
+- Compare Dozers: https://duguid.com.au/tools/depreciation-rates/compare/dozers/
+- Compare Forklifts: https://duguid.com.au/tools/depreciation-rates/compare/forklifts/
+- Compare Generators: https://duguid.com.au/tools/depreciation-rates/compare/generators/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Spreaders: https://duguid.com.au/tools/depreciation-rates/compare/spreaders/
+- Compare Trailers: https://duguid.com.au/tools/depreciation-rates/compare/trailers/
+- Compare Wheel loaders: https://duguid.com.au/tools/depreciation-rates/compare/wheel-loaders/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

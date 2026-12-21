@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/scissor-lifts/
 
 Rows named ‘Scissor lifts’ have an effective life of 6 to 15 years in the Commissioner’s 2025 effective life determination, which lists 9 of them across 8 industries and Table B.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -42,6 +42,12 @@ Related rows. Effective lives and rates from the source determination.
 Row | Industry or table | Life | Prime cost | Diminishing value
 Lifting platforms (including scissor lifts) | Rigid and semi-rigid polymer product manufacturing | 15 years | 6.67% | 13.33%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Scissor lifts’ across industries.
+
+Broader: Lifts.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -68,6 +74,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Scissor lifts (Lifting assets): https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/scissor-lifts/
 - Scissor lifts (Loading bay assets): https://duguid.com.au/tools/depreciation-rates/asset/loading-bay-assets/scissor-lifts/
 - Lifting platforms (including scissor lifts): https://duguid.com.au/tools/depreciation-rates/industry/rigid-and-semi-rigid-polymer-product/lifting-platforms/
+- Lifts: https://duguid.com.au/tools/depreciation-rates/compare/lifts/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

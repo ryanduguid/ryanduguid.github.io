@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/cleaners/
 
 Rows named ‘Cleaners’ have an effective life of 3 to 10 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 2 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -70,6 +70,12 @@ Water pressure cleaners (Smash repair assets) | Automotive body, paint and inter
 Pressure cleaners/washers | Other machinery and equipment repair and maintenance | 4 years | 25.00% | 50.00%
 Other portable cleaners (including upright machines) | Laundry and dry cleaning services | 5 years | 20.00% | 40.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Cleaners’ across industries.
+
+Narrower: Steam cleaners, Vacuum cleaners and Water pressure cleaners.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -125,6 +131,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Water pressure cleaners (Smash repair assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-body-paint-and-interior/water-pressure-cleaners/
 - Pressure cleaners/washers: https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/pressure-cleaners-washers/
 - Other portable cleaners (including upright machines): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/other-portable-cleaners/
+- Steam cleaners: https://duguid.com.au/tools/depreciation-rates/compare/steam-cleaners/
+- Vacuum cleaners: https://duguid.com.au/tools/depreciation-rates/compare/vacuum-cleaners/
+- Water pressure cleaners: https://duguid.com.au/tools/depreciation-rates/compare/water-pressure-cleaners/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/road-transport/
 
 15 effective lives in Table A of the Commissioner’s 2025 effective life determination for Road transport.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -36,6 +36,13 @@ Motor vehicles and trailers: / Trailers having a gross vehicle mass of 4.5 tonne
 Motor vehicles and trailers: / Trailers having a gross vehicle mass of 4.5 tonnes or less: / Mild steel trailers (painted and unpainted) (Road transport) | 5 years | 20.00% | 40.00% | 1 July 2015
 Motor vehicles and trailers: / Trucks having a gross vehicle mass greater than 3.5 tonnes (excluding off highway trucks used in mining operations) (Road transport) | 15 years | 6.67% | 13.33% | 1 January 2005
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Containers, transportable
+- Compare Rental cars
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -62,6 +69,8 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Aluminium, galvanised steel, galvanised hot dipped steel and powder coated trailers (Road transport): https://duguid.com.au/tools/depreciation-rates/industry/road-transport/aluminium-galvanised-steel-galvanised-hot-dipped-steel-and/
 - Mild steel trailers (painted and unpainted) (Road transport): https://duguid.com.au/tools/depreciation-rates/industry/road-transport/mild-steel-trailers/
 - Trucks having a gross vehicle mass greater than 3.5 tonnes (excluding off highway trucks used in mining operations) (Road transport): https://duguid.com.au/tools/depreciation-rates/industry/road-transport/trucks-having-a-gross-vehicle-mass-greater-than-3-5-tonnes/
+- Compare Containers, transportable: https://duguid.com.au/tools/depreciation-rates/compare/containers-transportable/
+- Compare Rental cars: https://duguid.com.au/tools/depreciation-rates/compare/rental-cars/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

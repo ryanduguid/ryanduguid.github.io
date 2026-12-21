@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-ma
 
 118 effective lives in Table A of the Commissioner’s 2025 effective life determination for Dairy product manufacturing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -164,6 +164,64 @@ Packaging assets: / Product identification labellers (including coding machines 
 Packaging assets: / Shrink tunnels | 10 years | 10.00% | 20.00% | 1 July 2017
 Packaging assets: / Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Dairy product manufacturing) | 12 years | 8.33% | 16.67% | 1 July 2016
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Aerators
+- Compare Automated guided vehicles
+- Compare Benches and tables
+- Compare Blowers
+- Compare Cages
+- Compare Cartoning assets
+- Compare Checkweighers
+- Compare Chemical pumps
+- Compare Chemical storage tanks
+- Compare Chillers
+- Compare Clean-in-place system assets
+- Compare Conveyors
+- Compare Cooling towers
+- Compare Crystallisers
+- Compare Dehumidifiers
+- Compare Dosing systems
+- Compare Dryers
+- Compare Enrobers
+- Compare Evaporators
+- Compare Extruders
+- Compare Fans
+- Compare Feeders
+- Compare Fermentation tanks
+- Compare Flow wrappers
+- Compare Heat exchangers
+- Compare Heaters
+- Compare Hoists
+- Compare Homogenisers
+- Compare Hoppers
+- Compare Moulds
+- Compare Ovens
+- Compare Packaging assets
+- Compare Palletisers and depalletisers
+- Compare Power transformers
+- Compare Presses
+- Compare Product identification labellers
+- Compare Pumps
+- Compare Racking
+- Compare Scales
+- Compare Scissor lifts
+- Compare Shelving
+- Compare Silos
+- Compare Steelwork structures
+- Compare Tanks
+- Compare Trolleys
+- Compare Vacuum pumps
+- Compare Valves
+- Compare Washers
+- Compare Waste water treatment assets
+- Compare Water pumps
+- Compare Water storage tanks
+- Compare Weighbridges
+- Compare Wrapping machines
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -308,6 +366,59 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Product identification labellers (including coding machines and label applicators): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/product-identification-labellers/
 - Shrink tunnels: https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/shrink-tunnels/
 - Wrapping machines (including shrink wrappers, stretch wrappers and strapping machines) (Dairy product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/wrapping-machines/
+- Compare Aerators: https://duguid.com.au/tools/depreciation-rates/compare/aerators/
+- Compare Automated guided vehicles: https://duguid.com.au/tools/depreciation-rates/compare/automated-guided-vehicles/
+- Compare Benches and tables: https://duguid.com.au/tools/depreciation-rates/compare/benches-and-tables/
+- Compare Blowers: https://duguid.com.au/tools/depreciation-rates/compare/blowers/
+- Compare Cages: https://duguid.com.au/tools/depreciation-rates/compare/cages/
+- Compare Cartoning assets: https://duguid.com.au/tools/depreciation-rates/compare/cartoning-assets/
+- Compare Checkweighers: https://duguid.com.au/tools/depreciation-rates/compare/checkweighers/
+- Compare Chemical pumps: https://duguid.com.au/tools/depreciation-rates/compare/chemical-pumps/
+- Compare Chemical storage tanks: https://duguid.com.au/tools/depreciation-rates/compare/chemical-storage-tanks/
+- Compare Chillers: https://duguid.com.au/tools/depreciation-rates/compare/chillers/
+- Compare Clean-in-place system assets: https://duguid.com.au/tools/depreciation-rates/compare/clean-in-place-system-assets/
+- Compare Conveyors: https://duguid.com.au/tools/depreciation-rates/compare/conveyors/
+- Compare Cooling towers: https://duguid.com.au/tools/depreciation-rates/compare/cooling-towers/
+- Compare Crystallisers: https://duguid.com.au/tools/depreciation-rates/compare/crystallisers/
+- Compare Dehumidifiers: https://duguid.com.au/tools/depreciation-rates/compare/dehumidifiers/
+- Compare Dosing systems: https://duguid.com.au/tools/depreciation-rates/compare/dosing-systems/
+- Compare Dryers: https://duguid.com.au/tools/depreciation-rates/compare/dryers/
+- Compare Enrobers: https://duguid.com.au/tools/depreciation-rates/compare/enrobers/
+- Compare Evaporators: https://duguid.com.au/tools/depreciation-rates/compare/evaporators/
+- Compare Extruders: https://duguid.com.au/tools/depreciation-rates/compare/extruders/
+- Compare Fans: https://duguid.com.au/tools/depreciation-rates/compare/fans/
+- Compare Feeders: https://duguid.com.au/tools/depreciation-rates/compare/feeders/
+- Compare Fermentation tanks: https://duguid.com.au/tools/depreciation-rates/compare/fermentation-tanks/
+- Compare Flow wrappers: https://duguid.com.au/tools/depreciation-rates/compare/flow-wrappers/
+- Compare Heat exchangers: https://duguid.com.au/tools/depreciation-rates/compare/heat-exchangers/
+- Compare Heaters: https://duguid.com.au/tools/depreciation-rates/compare/heaters/
+- Compare Hoists: https://duguid.com.au/tools/depreciation-rates/compare/hoists/
+- Compare Homogenisers: https://duguid.com.au/tools/depreciation-rates/compare/homogenisers/
+- Compare Hoppers: https://duguid.com.au/tools/depreciation-rates/compare/hoppers/
+- Compare Moulds: https://duguid.com.au/tools/depreciation-rates/compare/moulds/
+- Compare Ovens: https://duguid.com.au/tools/depreciation-rates/compare/ovens/
+- Compare Packaging assets: https://duguid.com.au/tools/depreciation-rates/compare/packaging-assets/
+- Compare Palletisers and depalletisers: https://duguid.com.au/tools/depreciation-rates/compare/palletisers-and-depalletisers/
+- Compare Power transformers: https://duguid.com.au/tools/depreciation-rates/compare/power-transformers/
+- Compare Presses: https://duguid.com.au/tools/depreciation-rates/compare/presses/
+- Compare Product identification labellers: https://duguid.com.au/tools/depreciation-rates/compare/product-identification-labellers/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Racking: https://duguid.com.au/tools/depreciation-rates/compare/racking/
+- Compare Scales: https://duguid.com.au/tools/depreciation-rates/compare/scales/
+- Compare Scissor lifts: https://duguid.com.au/tools/depreciation-rates/compare/scissor-lifts/
+- Compare Shelving: https://duguid.com.au/tools/depreciation-rates/compare/shelving/
+- Compare Silos: https://duguid.com.au/tools/depreciation-rates/compare/silos/
+- Compare Steelwork structures: https://duguid.com.au/tools/depreciation-rates/compare/steelwork-structures/
+- Compare Tanks: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
+- Compare Trolleys: https://duguid.com.au/tools/depreciation-rates/compare/trolleys/
+- Compare Vacuum pumps: https://duguid.com.au/tools/depreciation-rates/compare/vacuum-pumps/
+- Compare Valves: https://duguid.com.au/tools/depreciation-rates/compare/valves/
+- Compare Washers: https://duguid.com.au/tools/depreciation-rates/compare/washers/
+- Compare Waste water treatment assets: https://duguid.com.au/tools/depreciation-rates/compare/waste-water-treatment-assets/
+- Compare Water pumps: https://duguid.com.au/tools/depreciation-rates/compare/water-pumps/
+- Compare Water storage tanks: https://duguid.com.au/tools/depreciation-rates/compare/water-storage-tanks/
+- Compare Weighbridges: https://duguid.com.au/tools/depreciation-rates/compare/weighbridges/
+- Compare Wrapping machines: https://duguid.com.au/tools/depreciation-rates/compare/wrapping-machines/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

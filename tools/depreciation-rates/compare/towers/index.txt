@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/towers/
 
 Rows named or headed ‘Towers’ have an effective life of 15 to 30 years in the Commissioner’s 2025 effective life determination, which lists 5 of them across 3 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -78,6 +78,12 @@ Cooling towers (Data centre cooling assets) | Electronic information storage ser
 Cooling towers (Air conditioning assets (excluding ducting, pipes and vents)) | Residential property operators | 15 years | 6.67% | 13.33%
 Cooling towers (Air-conditioning assets (excluding pipes, duct work and vents)) | Table B, Air-conditioning assets (excluding pipes, duct work and vents) | 15 years | 6.67% | 13.33%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Towers’ across industries.
+
+Narrower: Cooling towers.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -141,6 +147,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Cooling towers (Data centre cooling assets): https://duguid.com.au/tools/depreciation-rates/industry/electronic-information-storage-services/cooling-towers/
 - Cooling towers (Air conditioning assets (excluding ducting, pipes and vents)): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/cooling-towers/
 - Cooling towers (Air-conditioning assets (excluding pipes, duct work and vents)): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/cooling-towers/
+- Cooling towers: https://duguid.com.au/tools/depreciation-rates/compare/cooling-towers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/surveying-and-ma
 
 35 effective lives in Table A of the Commissioner’s 2025 effective life determination for Surveying and mapping services.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -54,6 +54,12 @@ Utility locator (underground service locator) assets: / Magnetic locators | 5 ye
 Utility locator (underground service locator) assets: / Service locators | 5 years | 20.00% | 40.00% | 1 July 2015
 Utility locator (underground service locator) assets: / Signal generators | 5 years | 20.00% | 40.00% | 1 July 2015
 Utility locator (underground service locator) assets: / Signal tracer for locators | 4 years | 25.00% | 50.00% | 1 July 2015
+
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Controllers
 
 ## Source
 
@@ -101,6 +107,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Service locators: https://duguid.com.au/tools/depreciation-rates/industry/surveying-and-mapping-services/service-locators/
 - Signal generators: https://duguid.com.au/tools/depreciation-rates/industry/surveying-and-mapping-services/signal-generators/
 - Signal tracer for locators: https://duguid.com.au/tools/depreciation-rates/industry/surveying-and-mapping-services/signal-tracer-for-locators/
+- Compare Controllers: https://duguid.com.au/tools/depreciation-rates/compare/controllers/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

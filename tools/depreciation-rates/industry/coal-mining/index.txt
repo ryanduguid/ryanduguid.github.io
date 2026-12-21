@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/
 
 40 effective lives in Table A of the Commissioner’s 2025 effective life determination for Coal mining.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -65,6 +65,32 @@ Materials handling assets: / Stockpile stackers, reclaimers and stacker reclaime
 Materials handling assets: / Reclaim tunnels (Stockpile stackers, reclaimers and stacker reclaimers) | 25 years | 4.00% | 8.00% | 1 July 2003
 Materials handling assets: / Trippers/stackers (Stockpile stackers, reclaimers and stacker reclaimers) | 25 years | 4.00% | 8.00% | 1 July 2003
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Bucket elevators
+- Compare Centrifuges
+- Compare Compressors
+- Compare Conveyors
+- Compare Crushing assets
+- Compare Cyclones
+- Compare Electrical infrastructure assets
+- Compare Feeders
+- Compare Filtration assets
+- Compare Fuel storage tanks
+- Compare Gas storage tanks
+- Compare Instruments
+- Compare Magnetic separators
+- Compare Materials handling assets
+- Compare Pipes and pipelines
+- Compare Positive displacement pumps
+- Compare Pumps
+- Compare Spirals
+- Compare Thickening assets
+- Compare Valves and other non-pipe fittings
+- Compare Water storage tanks
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -116,6 +142,27 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Generally (including all machinery): https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/stockpile-stackers-reclaimers-generally/
 - Reclaim tunnels (Stockpile stackers, reclaimers and stacker reclaimers): https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/reclaim-tunnels/
 - Trippers/stackers (Stockpile stackers, reclaimers and stacker reclaimers): https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/trippers-stackers/
+- Compare Bucket elevators: https://duguid.com.au/tools/depreciation-rates/compare/bucket-elevators/
+- Compare Centrifuges: https://duguid.com.au/tools/depreciation-rates/compare/centrifuges/
+- Compare Compressors: https://duguid.com.au/tools/depreciation-rates/compare/compressors/
+- Compare Conveyors: https://duguid.com.au/tools/depreciation-rates/compare/conveyors/
+- Compare Crushing assets: https://duguid.com.au/tools/depreciation-rates/compare/crushing-assets/
+- Compare Cyclones: https://duguid.com.au/tools/depreciation-rates/compare/cyclones/
+- Compare Electrical infrastructure assets: https://duguid.com.au/tools/depreciation-rates/compare/electrical-infrastructure-assets/
+- Compare Feeders: https://duguid.com.au/tools/depreciation-rates/compare/feeders/
+- Compare Filtration assets: https://duguid.com.au/tools/depreciation-rates/compare/filtration-assets/
+- Compare Fuel storage tanks: https://duguid.com.au/tools/depreciation-rates/compare/fuel-storage-tanks/
+- Compare Gas storage tanks: https://duguid.com.au/tools/depreciation-rates/compare/gas-storage-tanks/
+- Compare Instruments: https://duguid.com.au/tools/depreciation-rates/compare/instruments/
+- Compare Magnetic separators: https://duguid.com.au/tools/depreciation-rates/compare/magnetic-separators/
+- Compare Materials handling assets: https://duguid.com.au/tools/depreciation-rates/compare/materials-handling-assets/
+- Compare Pipes and pipelines: https://duguid.com.au/tools/depreciation-rates/compare/pipes-and-pipelines/
+- Compare Positive displacement pumps: https://duguid.com.au/tools/depreciation-rates/compare/positive-displacement-pumps/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Spirals: https://duguid.com.au/tools/depreciation-rates/compare/spirals/
+- Compare Thickening assets: https://duguid.com.au/tools/depreciation-rates/compare/thickening-assets/
+- Compare Valves and other non-pipe fittings: https://duguid.com.au/tools/depreciation-rates/compare/valves-and-other-non-pipe-fittings/
+- Compare Water storage tanks: https://duguid.com.au/tools/depreciation-rates/compare/water-storage-tanks/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

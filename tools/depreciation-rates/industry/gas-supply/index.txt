@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/gas-supply/
 
 16 effective lives in Table A of the Commissioner’s 2025 effective life determination for Gas supply.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -34,6 +34,13 @@ Pigging devices (Gas transmission) | 5 years | 20.00% | 40.00% | 1 July 2002
 Gas transmission: / Pipelines – transmission, spur or lateral | 50 years | 2.00% | 4.00% | 1 July 2002
 Regulators (including gate stations, subgate stations, block valve stations, pressure regulating stations and district regulating stations) (Gas transmission) | 40 years | 2.50% | 5.00% | 1 July 2002
 Gas transmission: / Underground gas storage asset | 40 years | 2.50% | 5.00% | 1 July 2002
+
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Control systems
+- Compare Pipelines
 
 ## Source
 
@@ -62,6 +69,8 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Pipelines – transmission, spur or lateral: https://duguid.com.au/tools/depreciation-rates/industry/gas-supply/pipelines-transmission-spur-or-lateral/
 - Regulators (including gate stations, subgate stations, block valve stations, pressure regulating stations and district regulating stations) (Gas transmission): https://duguid.com.au/tools/depreciation-rates/industry/gas-supply/gas-transmission-regulators/
 - Underground gas storage asset: https://duguid.com.au/tools/depreciation-rates/industry/gas-supply/underground-gas-storage-asset/
+- Compare Control systems: https://duguid.com.au/tools/depreciation-rates/compare/control-systems/
+- Compare Pipelines: https://duguid.com.au/tools/depreciation-rates/compare/pipelines/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

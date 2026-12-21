@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/sheep-farming/
 
 18 effective lives in Table A of the Commissioner’s 2025 effective life determination for Sheep farming.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -36,6 +36,12 @@ Woolshed assets: / Wool bale movers | 10 years | 10.00% | 20.00% | 1 January 200
 Wool presses (Woolshed assets) | 20 years | 5.00% | 10.00% | 1 January 2007
 Woolshed assets: / Wool tables, steel types | 20 years | 5.00% | 10.00% | 1 January 2007
 Woolshed assets: / Woolsheds and shearing sheds | 50 years | 2.00% | 4.00% | 1 January 2007
+
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Feeders
 
 ## Source
 
@@ -66,6 +72,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Wool presses (Woolshed assets): https://duguid.com.au/tools/depreciation-rates/industry/sheep-farming/wool-presses/
 - Wool tables, steel types: https://duguid.com.au/tools/depreciation-rates/industry/sheep-farming/wool-tables-steel-types/
 - Woolsheds and shearing sheds: https://duguid.com.au/tools/depreciation-rates/industry/sheep-farming/woolsheds-and-shearing-sheds/
+- Compare Feeders: https://duguid.com.au/tools/depreciation-rates/compare/feeders/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

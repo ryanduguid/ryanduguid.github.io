@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/microwave-ovens/
 
 Rows named ‘Microwave ovens’ most often have an effective life of 5 years: 5 of the 7 that the Commissioner’s 2025 effective life determination lists across 7 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -30,6 +30,12 @@ Microwave ovens (Food preparation and service assets) | Cafes, restaurants, take
 Microwave ovens (Household assets) | Rental and hiring services (except real estate) | 6 years | 16.67% | 33.33%
 Microwave ovens (Residential property operators) | Residential property operators | 8 years | 12.50% | 25.00%
 Microwave ovens (Child care services) | Child care services | 5 years | 20.00% | 40.00%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Microwave ovens’ across industries.
+
+Broader: Ovens.
 
 ## Work out a deduction
 
@@ -55,6 +61,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Microwave ovens (Household assets): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/microwave-ovens/
 - Microwave ovens (Residential property operators): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/microwave-ovens/
 - Microwave ovens (Child care services): https://duguid.com.au/tools/depreciation-rates/industry/child-care-services/microwave-ovens/
+- Ovens: https://duguid.com.au/tools/depreciation-rates/compare/ovens/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

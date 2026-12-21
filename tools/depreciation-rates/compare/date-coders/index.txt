@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/date-coders/
 
 Rows named ‘Date coders’ have an effective life of 7 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 2 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -38,6 +38,12 @@ Coding machines (including container coders and outer date coders) (Soft drink, 
 Outer date coders (Bottle and can packing assets) | Beer manufacturing (except non-alcoholic beer) | 7 years | 14.29% | 28.57%
 Outer date coders (Handling and packing assets) | Wine and other alcoholic beverage manufacturing | 5 years | 20.00% | 40.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Date coders’ across industries.
+
+Narrower: Outer date coders.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -61,6 +67,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Coding machines (including container coders and outer date coders) (Soft drink, cordial and syrup manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/coding-machines/
 - Outer date coders (Bottle and can packing assets): https://duguid.com.au/tools/depreciation-rates/industry/beer-manufacturing-except-non-alcoholic/outer-date-coders/
 - Outer date coders (Handling and packing assets): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/outer-date-coders/
+- Outer date coders: https://duguid.com.au/tools/depreciation-rates/compare/outer-date-coders/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

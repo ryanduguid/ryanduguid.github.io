@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/supermarket-and-
 
 62 effective lives in Table A of the Commissioner’s 2025 effective life determination for Supermarket and grocery stores.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -92,6 +92,29 @@ Trolleys, customer shopping type (Support and other assets) | 7 years | 14.29% |
 Support and other assets: / Trolleys, stock type (including roll cages, platform trolleys, etc) | 10 years | 10.00% | 20.00% | 1 July 2020
 Support and other assets: / UV insect exterminators | 7 years | 14.29% | 28.57% | 1 July 2020
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Bandsaws
+- Compare Coffee making machines
+- Compare Dishwashers
+- Compare Hot food display assets
+- Compare Hot water systems
+- Compare Insulation panels used in cool or freezer rooms
+- Compare Labelling guns
+- Compare Microwave ovens
+- Compare Mincers
+- Compare Mixers
+- Compare Moulders
+- Compare Ovens
+- Compare Packaging assets
+- Compare Power generators
+- Compare Racking
+- Compare Safes
+- Compare Scales
+- Compare Shelving
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -168,6 +191,24 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Trolleys, customer shopping type (Support and other assets): https://duguid.com.au/tools/depreciation-rates/industry/supermarket-and-grocery-stores/trolleys-customer-shopping-type/
 - Trolleys, stock type (including roll cages, platform trolleys, etc): https://duguid.com.au/tools/depreciation-rates/industry/supermarket-and-grocery-stores/trolleys-stock-type/
 - UV insect exterminators: https://duguid.com.au/tools/depreciation-rates/industry/supermarket-and-grocery-stores/uv-insect-exterminators/
+- Compare Bandsaws: https://duguid.com.au/tools/depreciation-rates/compare/bandsaws/
+- Compare Coffee making machines: https://duguid.com.au/tools/depreciation-rates/compare/coffee-making-machines/
+- Compare Dishwashers: https://duguid.com.au/tools/depreciation-rates/compare/dishwashers/
+- Compare Hot food display assets: https://duguid.com.au/tools/depreciation-rates/compare/hot-food-display-assets/
+- Compare Hot water systems: https://duguid.com.au/tools/depreciation-rates/compare/hot-water-systems/
+- Compare Insulation panels used in cool or freezer rooms: https://duguid.com.au/tools/depreciation-rates/compare/insulation-panels-used-in-cool-or-freezer-rooms/
+- Compare Labelling guns: https://duguid.com.au/tools/depreciation-rates/compare/labelling-guns/
+- Compare Microwave ovens: https://duguid.com.au/tools/depreciation-rates/compare/microwave-ovens/
+- Compare Mincers: https://duguid.com.au/tools/depreciation-rates/compare/mincers/
+- Compare Mixers: https://duguid.com.au/tools/depreciation-rates/compare/mixers/
+- Compare Moulders: https://duguid.com.au/tools/depreciation-rates/compare/moulders/
+- Compare Ovens: https://duguid.com.au/tools/depreciation-rates/compare/ovens/
+- Compare Packaging assets: https://duguid.com.au/tools/depreciation-rates/compare/packaging-assets/
+- Compare Power generators: https://duguid.com.au/tools/depreciation-rates/compare/power-generators/
+- Compare Racking: https://duguid.com.au/tools/depreciation-rates/compare/racking/
+- Compare Safes: https://duguid.com.au/tools/depreciation-rates/compare/safes/
+- Compare Scales: https://duguid.com.au/tools/depreciation-rates/compare/scales/
+- Compare Shelving: https://duguid.com.au/tools/depreciation-rates/compare/shelving/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

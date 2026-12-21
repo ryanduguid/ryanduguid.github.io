@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/label-applicators
 
 Rows named ‘Label applicators’ most often have an effective life of 7 years: 2 of the 3 that the Commissioner’s 2025 effective life determination lists across 3 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -39,6 +39,12 @@ Packaging assets (including cartoners, casepackers, case palletisers, checkweigh
 Tea packaging assets generally (including cartoners, casepackers, case palletisers, checkweighers, fillers, label applicators, shrink wrappers and stretch wrappers etc) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
 Labellers (including laser coders and label applicators) | Paint and coatings manufacturing | 7 years | 14.29% | 28.57%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Label applicators’ across industries.
+
+Broader: Applicators.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -63,6 +69,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Packaging assets (including cartoners, casepackers, case palletisers, checkweighers, fillers, label applicators, robotic pick and place packaging machines, shrink wrappers and stretch wrappers etc): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/packaging-assets/
 - Tea packaging assets generally (including cartoners, casepackers, case palletisers, checkweighers, fillers, label applicators, shrink wrappers and stretch wrappers etc): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/tea-packaging-assets-generally/
 - Labellers (including laser coders and label applicators): https://duguid.com.au/tools/depreciation-rates/industry/paint-and-coatings-manufacturing/labellers/
+- Applicators: https://duguid.com.au/tools/depreciation-rates/compare/applicators/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

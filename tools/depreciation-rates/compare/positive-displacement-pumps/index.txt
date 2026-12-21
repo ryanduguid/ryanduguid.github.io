@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/positive-displace
 
 Rows named ‘Positive displacement pumps’ have an effective life of 15 years in the Commissioner’s 2025 effective life determination, which lists 3 of them across 3 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -26,6 +26,12 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Positive displacement pumps (MINING) | MINING | 15 years | 6.67% | 13.33%
 Positive displacement pumps (Coal mining) | Coal mining | 15 years | 6.67% | 13.33%
 Positive displacement pumps (Pipeline transport) | Pipeline transport | 15 years | 6.67% | 13.33%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Positive displacement pumps’ across industries.
+
+Broader: Pumps.
 
 ## Work out a deduction
 
@@ -47,6 +53,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Positive displacement pumps (MINING): https://duguid.com.au/tools/depreciation-rates/industry/mining/positive-displacement-pumps/
 - Positive displacement pumps (Coal mining): https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/positive-displacement-pumps/
 - Positive displacement pumps (Pipeline transport): https://duguid.com.au/tools/depreciation-rates/industry/pipeline-transport/positive-displacement-pumps/
+- Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

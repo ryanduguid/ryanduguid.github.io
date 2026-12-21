@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/generators/
 
 Rows named or headed ‘Generators’ have an effective life of 5 to 25 years in the Commissioner’s 2025 effective life determination, which lists 15 of them across 10 industries and Table B.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -83,6 +83,12 @@ Air purifiers, deodorising and mould remediation assets (including air filtering
 Ozone generators and UV sterilisers | Laundry and dry cleaning services | 7 years | 14.29% | 28.57%
 Humidifiers (steam generator) | Table B, Air-conditioning assets (excluding pipes, duct work and vents) | 10 years | 10.00% | 20.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Generators’ across industries.
+
+Narrower: Power generators and Steam turbine generators.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -150,6 +156,8 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Air purifiers, deodorising and mould remediation assets (including air filtering machines, air scrubbers and ozone generators) (Carpet, upholstery and rug cleaning services assets): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/air-purifiers-deodorising-and-mould-remediation-assets/
 - Ozone generators and UV sterilisers: https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/ozone-generators-and-uv-sterilisers/
 - Humidifiers (steam generator): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/humidifiers/
+- Power generators: https://duguid.com.au/tools/depreciation-rates/compare/power-generators/
+- Steam turbine generators: https://duguid.com.au/tools/depreciation-rates/compare/steam-turbine-generators/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

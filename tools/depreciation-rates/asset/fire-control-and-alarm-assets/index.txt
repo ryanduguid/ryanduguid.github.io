@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/asset/fire-control-and-al
 
 20 effective lives in Table B of the Commissioner’s 2025 effective life determination under Fire control and alarm assets.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -41,6 +41,16 @@ Stair pressurisation assets: / AC variable speed drives (VSDs) (Table B) | 10 ye
 Stair pressurisation assets: / Pressurisation and extraction fans (Table B) | 25 years | 4.00% | 8.00% | 1 July 2004
 Stair pressurisation assets: / Sensors (Table B) | 10 years | 10.00% | 20.00% | 1 July 2004
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Detectors
+- Compare Pumps
+- Compare Sensors
+- Compare Speakers
+- Compare Strobe lights
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -72,6 +82,11 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - AC variable speed drives (VSDs) (Table B): https://duguid.com.au/tools/depreciation-rates/asset/fire-control-and-alarm-assets/ac-variable-speed-drives/
 - Pressurisation and extraction fans (Table B): https://duguid.com.au/tools/depreciation-rates/asset/fire-control-and-alarm-assets/pressurisation-and-extraction-fans/
 - Sensors (Table B): https://duguid.com.au/tools/depreciation-rates/asset/fire-control-and-alarm-assets/sensors/
+- Compare Detectors: https://duguid.com.au/tools/depreciation-rates/compare/detectors/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Sensors: https://duguid.com.au/tools/depreciation-rates/compare/sensors/
+- Compare Speakers: https://duguid.com.au/tools/depreciation-rates/compare/speakers/
+- Compare Strobe lights: https://duguid.com.au/tools/depreciation-rates/compare/strobe-lights/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

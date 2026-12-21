@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/solid-waste-coll
 
 17 effective lives in Table A of the Commissioner’s 2025 effective life determination for Solid waste collection services.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -33,6 +33,17 @@ Hook lifts on truck body | 10 years | 10.00% | 20.00% | 1 July 2015
 Truck hoists | 20 years | 5.00% | 10.00% | 1 July 2015
 Washing assets (including pressure washers) | 4 years | 25.00% | 50.00% | 1 July 2015
 Waste water treatment systems | 10 years | 10.00% | 20.00% | 1 July 2015
+
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Air compressors and receivers
+- Compare Balers
+- Compare Bins
+- Compare Fans
+- Compare Forklifts
+- Compare Washing assets
 
 ## Source
 
@@ -62,6 +73,12 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Truck hoists: https://duguid.com.au/tools/depreciation-rates/industry/solid-waste-collection-services/truck-hoists/
 - Washing assets (including pressure washers): https://duguid.com.au/tools/depreciation-rates/industry/solid-waste-collection-services/washing-assets/
 - Waste water treatment systems: https://duguid.com.au/tools/depreciation-rates/industry/solid-waste-collection-services/waste-water-treatment-systems/
+- Compare Air compressors and receivers: https://duguid.com.au/tools/depreciation-rates/compare/air-compressors-and-receivers/
+- Compare Balers: https://duguid.com.au/tools/depreciation-rates/compare/balers/
+- Compare Bins: https://duguid.com.au/tools/depreciation-rates/compare/bins/
+- Compare Fans: https://duguid.com.au/tools/depreciation-rates/compare/fans/
+- Compare Forklifts: https://duguid.com.au/tools/depreciation-rates/compare/forklifts/
+- Compare Washing assets: https://duguid.com.au/tools/depreciation-rates/compare/washing-assets/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/plastic-safety-sc
 
 Rows named ‘Plastic safety screens’ have an effective life of 2 years in the Commissioner’s 2025 effective life determination, which lists 3 of them across 2 industries and Table B.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -26,6 +26,12 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Plastic safety screens (including sneeze guards) (RETAIL TRADE) | RETAIL TRADE | 2 years | 50.00% | 100.00%
 Plastic safety screens (including sneeze guards) (Cafes, restaurants, takeaway food services, pubs, taverns, bars and clubs (hospitality)) | Cafes, restaurants, takeaway food services, pubs, taverns, bars and clubs (hospitality) | 2 years | 50.00% | 100.00%
 Plastic safety screens (including sneeze guards) (Table B) | Table B, Plastic safety screens (including sneeze guards) | 2 years | 50.00% | 100.00%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Plastic safety screens’ across industries.
+
+Broader: Screens.
 
 ## Work out a deduction
 
@@ -46,6 +52,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Plastic safety screens (including sneeze guards) (RETAIL TRADE): https://duguid.com.au/tools/depreciation-rates/industry/retail-trade/plastic-safety-screens/
 - Plastic safety screens (including sneeze guards) (Cafes, restaurants, takeaway food services, pubs, taverns, bars and clubs (hospitality)): https://duguid.com.au/tools/depreciation-rates/industry/cafes-restaurants-takeaway-food-services/plastic-safety-screens/
 - Plastic safety screens (including sneeze guards) (Table B): https://duguid.com.au/tools/depreciation-rates/asset/plastic-safety-screens/
+- Screens: https://duguid.com.au/tools/depreciation-rates/compare/screens/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

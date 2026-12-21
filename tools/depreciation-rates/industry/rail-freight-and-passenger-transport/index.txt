@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/rail-freight-and
 
 49 effective lives in Table A of the Commissioner’s 2025 effective life determination for Rail freight and passenger transport services.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -82,6 +82,20 @@ Railway rolling stock: / Wagons – bulk freight: / Other: / Used on tram lines 
 Railway rolling stock: / Wagons – bulk freight: / Tank cars | 20 years | 5.00% | 10.00% | 1 January 2002
 Railway rolling stock: / Wagons – non bulk freight (including all wagons used for general and inter-modal freight) | 30 years | 3.33% | 6.67% | 1 January 2002
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare CCTV systems
+- Compare Containers, transportable
+- Compare Control systems
+- Compare Lighting
+- Compare Passenger ticketing machines
+- Compare Power transformers
+- Compare Signalling assets
+- Compare Substations
+- Compare Uninterruptible power supply systems
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -142,6 +156,15 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Used on tram lines: https://duguid.com.au/tools/depreciation-rates/industry/rail-freight-and-passenger-transport/used-on-tram-lines/
 - Tank cars: https://duguid.com.au/tools/depreciation-rates/industry/rail-freight-and-passenger-transport/tank-cars/
 - Wagons – non bulk freight (including all wagons used for general and inter-modal freight): https://duguid.com.au/tools/depreciation-rates/industry/rail-freight-and-passenger-transport/wagons-non-bulk-freight/
+- Compare CCTV systems: https://duguid.com.au/tools/depreciation-rates/compare/cctv-systems/
+- Compare Containers, transportable: https://duguid.com.au/tools/depreciation-rates/compare/containers-transportable/
+- Compare Control systems: https://duguid.com.au/tools/depreciation-rates/compare/control-systems/
+- Compare Lighting: https://duguid.com.au/tools/depreciation-rates/compare/lighting/
+- Compare Passenger ticketing machines: https://duguid.com.au/tools/depreciation-rates/compare/passenger-ticketing-machines/
+- Compare Power transformers: https://duguid.com.au/tools/depreciation-rates/compare/power-transformers/
+- Compare Signalling assets: https://duguid.com.au/tools/depreciation-rates/compare/signalling-assets/
+- Compare Substations: https://duguid.com.au/tools/depreciation-rates/compare/substations/
+- Compare Uninterruptible power supply systems: https://duguid.com.au/tools/depreciation-rates/compare/uninterruptible-power-supply-systems/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

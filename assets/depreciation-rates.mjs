@@ -20,6 +20,9 @@
  *   size: number
  * }} Entry `own` is the description's words, `above` the headings over it, `around` the
  *   names of its industry and `size` the count of its words outside brackets
+ * @typedef {[string, string, number]} SourceCompare
+ *   asset name label, compare page URL, row count
+ * @typedef {{label: string, url: string, rows: number, own: Term[], size: number}} CompareName
  * @typedef {{numerator: bigint, denominator: bigint}} Life a positive number of years
  * @typedef {'prime-cost' | 'diminishing-value'} Method
  * @typedef {{yearEnd: number, days: number, opening: bigint, decline: bigint, deduction: bigint, closing: bigint}} YearLine
@@ -153,6 +156,20 @@ function termScore(query, list) {
 }
 
 /**
+ * Parses a typed query into unique terms, expanding each plain synonym.
+ * @param {string} query
+ * @returns {Term[][][]}
+ */
+function queryTerms(query) {
+  return terms(words(query).join(' '))
+    .filter((term, index, all) => all.findIndex((t) => t.one === term.one) === index)
+    .map((term) => {
+      const key = [term.word, term.word.replace(/s$/, '')].find((word) => Object.hasOwn(SYNONYMS, word));
+      return key ? [terms(key), terms(SYNONYMS[key])] : [[term]];
+    });
+}
+
+/**
  * The entries that hold every word of the query, best first. A word found in the asset's
  * own description counts for more than one found in the headings above it, and that for
  * more than one found in the name of its industry. A description that starts with a query
@@ -162,14 +179,7 @@ function termScore(query, list) {
  * @returns {Entry[]}
  */
 export function search(entries, query) {
-  // Each typed word, once, with the ways a row may hold it: the word itself or, for an
-  // everyday word, every word of the instrument's term for it.
-  const wanted = terms(words(query).join(' '))
-    .filter((term, index, all) => all.findIndex((t) => t.one === term.one) === index)
-    .map((term) => {
-      const key = [term.word, term.word.replace(/s$/, '')].find((word) => Object.hasOwn(SYNONYMS, word));
-      return key ? [terms(key), terms(SYNONYMS[key])] : [[term]];
-    });
+  const wanted = queryTerms(query);
   if (!wanted.length) return [];
   const sought = wanted.flat(2);
   /** @type {{entry: Entry, score: number}[]} */
@@ -198,6 +208,83 @@ export function search(entries, query) {
     found.push({ entry, score: score * 100 - Math.min(entry.size, 99) });
   }
   return found.sort((a, b) => b.score - a.score || a.entry.id - b.entry.id).map(({ entry }) => entry);
+}
+
+/**
+ * Indexes the compact `[label, url, rows]` compare-page list for fast on-page matching.
+ * @param {SourceCompare[]} rows
+ * @returns {CompareName[]}
+ */
+export function compareEntries(rows) {
+  return rows.map(([label, url, count]) => ({
+    label, url, rows: count, own: terms(label), size: words(label).length,
+  }));
+}
+
+/**
+ * Scores one synonym path against a compare name's terms.
+ * @param {Term[]} way @param {Term[]} list
+ * @returns {{score: number, exact: boolean}}
+ */
+function scoreCompareWay(way, list) {
+  let sum = 0;
+  let exact = true;
+  for (const term of way) {
+    const part = termScore(term, list);
+    if (!part) return { score: -1, exact: false };
+    if (part < 4) exact = false;
+    sum += part;
+  }
+  return { score: sum, exact };
+}
+
+/**
+ * Scores one compare page against parsed query terms, or returns -1 if any word misses.
+ * @param {CompareName} item @param {Term[][][]} wanted @param {Term[]} sought
+ * @returns {number}
+ */
+function scoreCompare(item, wanted, sought) {
+  let score = 0;
+  let exact = true;
+  for (const ways of wanted) {
+    let best = 0;
+    let wayExact = false;
+    for (const way of ways) {
+      const hit = scoreCompareWay(way, item.own);
+      if (hit.score > best) {
+        best = hit.score;
+        wayExact = hit.exact;
+      }
+    }
+    if (best <= 0) return -1;
+    if (!wayExact) exact = false;
+    score += best;
+  }
+  if (exact && item.own.length === wanted.length) score += 20;
+  if (sought.some((term) => term.one === item.own[0]?.one)) score += 2;
+  return score * 100 - Math.min(item.size, 99);
+}
+
+/**
+ * Compare-across-industries pages whose asset name holds every word of the query, best first.
+ * Exact matches lead, then shorter labels and higher row counts.
+ * @param {CompareName[]} names @param {string} query @param {number} [limit]
+ * @returns {CompareName[]}
+ */
+export function searchCompare(names, query, limit = 5) {
+  const wanted = queryTerms(query);
+  if (!wanted.length) return [];
+  const sought = wanted.flat(2);
+  /** @type {{item: CompareName, score: number}[]} */
+  const found = [];
+  for (const item of names) {
+    const score = scoreCompare(item, wanted, sought);
+    if (score >= 0) found.push({ item, score });
+  }
+  return found
+    .sort((a, b) => b.score - a.score || b.item.rows - a.item.rows || a.item.label.localeCompare(b.item.label))
+    .slice(0, limit)
+    .map(({ item }) => item);
 }
 
 /** @param {bigint} a @param {bigint} b @returns {bigint} */

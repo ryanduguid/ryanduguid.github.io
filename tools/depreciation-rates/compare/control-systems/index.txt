@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/control-systems/
 
 Rows named or headed ‘Control systems’ most often have an effective life of 10 years: 42 of the 44 that the Commissioner’s 2025 effective life determination lists across 32 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -98,6 +98,12 @@ pH control systems | Scientific testing and analysis services | 15 years | 6.67%
 Control systems and control system assets (including control cabinets and panels, instruments, programmable logic controllers (PLCs), sensors, switchgear telemetry and variable speed drives (VSDs)) | Table B, Control systems and control system assets (including control cabinets and panels, instruments, programmable logic controllers (PLCs), sensors, switchgear telemetry and variable speed drives (VSDs)) | 10 years | 10.00% | 20.00%
 Lighting control systems (microprocessor based) (Table B) | Table B, Lighting control systems (microprocessor based) | 5 years | 20.00% | 40.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Control systems’ across industries.
+
+Narrower: Lighting control systems.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -181,6 +187,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - pH control systems: https://duguid.com.au/tools/depreciation-rates/industry/scientific-testing-and-analysis-services/ph-control-systems/
 - Control systems and control system assets (including control cabinets and panels, instruments, programmable logic controllers (PLCs), sensors, switchgear telemetry and variable speed drives (VSDs)): https://duguid.com.au/tools/depreciation-rates/asset/control-systems-and-control-system/
 - Lighting control systems (microprocessor based) (Table B): https://duguid.com.au/tools/depreciation-rates/asset/lighting-control-systems/
+- Lighting control systems: https://duguid.com.au/tools/depreciation-rates/compare/lighting-control-systems/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

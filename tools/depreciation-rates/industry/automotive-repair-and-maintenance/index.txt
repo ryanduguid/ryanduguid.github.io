@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/automotive-repai
 
 107 effective lives in Table A of the Commissioner’s 2025 effective life determination for Automotive repair and maintenance.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -144,6 +144,28 @@ Wheel lifters (Automotive and heavy vehicle repair and maintenance assets) | 5 y
 Automotive and heavy vehicle repair and maintenance assets: / Wheel lifter incorporating tyre spreaders | 8 years | 12.50% | 25.00% | 1 July 2011
 Automotive and heavy vehicle repair and maintenance assets: / Work platform ladders | 10 years | 10.00% | 20.00% | 1 July 2011
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Air compressors
+- Compare Air receivers
+- Compare Battery chargers
+- Compare Diagnostic assets
+- Compare Hand tools
+- Compare Hose reels
+- Compare Hydraulic presses
+- Compare Jacks
+- Compare Lathes
+- Compare Measuring assets
+- Compare Stillages
+- Compare Tanks
+- Compare Trolleys
+- Compare Tyre pressure gauges
+- Compare Vacuum pumps
+- Compare Welders
+- Compare Wheel lifters
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -262,6 +284,23 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Wheel lifters (Automotive and heavy vehicle repair and maintenance assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/wheel-lifters/
 - Wheel lifter incorporating tyre spreaders: https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/wheel-lifter-incorporating-tyre-spreaders/
 - Work platform ladders: https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/work-platform-ladders/
+- Compare Air compressors: https://duguid.com.au/tools/depreciation-rates/compare/air-compressors/
+- Compare Air receivers: https://duguid.com.au/tools/depreciation-rates/compare/air-receivers/
+- Compare Battery chargers: https://duguid.com.au/tools/depreciation-rates/compare/battery-chargers/
+- Compare Diagnostic assets: https://duguid.com.au/tools/depreciation-rates/compare/diagnostic-assets/
+- Compare Hand tools: https://duguid.com.au/tools/depreciation-rates/compare/hand-tools/
+- Compare Hose reels: https://duguid.com.au/tools/depreciation-rates/compare/hose-reels/
+- Compare Hydraulic presses: https://duguid.com.au/tools/depreciation-rates/compare/hydraulic-presses/
+- Compare Jacks: https://duguid.com.au/tools/depreciation-rates/compare/jacks/
+- Compare Lathes: https://duguid.com.au/tools/depreciation-rates/compare/lathes/
+- Compare Measuring assets: https://duguid.com.au/tools/depreciation-rates/compare/measuring-assets/
+- Compare Stillages: https://duguid.com.au/tools/depreciation-rates/compare/stillages/
+- Compare Tanks: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
+- Compare Trolleys: https://duguid.com.au/tools/depreciation-rates/compare/trolleys/
+- Compare Tyre pressure gauges: https://duguid.com.au/tools/depreciation-rates/compare/tyre-pressure-gauges/
+- Compare Vacuum pumps: https://duguid.com.au/tools/depreciation-rates/compare/vacuum-pumps/
+- Compare Welders: https://duguid.com.au/tools/depreciation-rates/compare/welders/
+- Compare Wheel lifters: https://duguid.com.au/tools/depreciation-rates/compare/wheel-lifters/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-
 
 62 effective lives in Table A of the Commissioner’s 2025 effective life determination for Glass and glass product manufacturing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -99,6 +99,25 @@ Glass product manufacturing assets: / Support assets: / Air compressors (Glass a
 Glass product manufacturing assets: / Support assets: / Boilers (Glass and glass product manufacturing) | 20 years | 5.00% | 10.00% | 1 July 2014
 Waterjet cutting machines (Glass product manufacturing assets) | 10 years | 10.00% | 20.00% | 1 July 2009
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Air compressors
+- Compare Blowers and fans
+- Compare Boilers
+- Compare Coating assets
+- Compare Control systems
+- Compare Cranes
+- Compare Dryers
+- Compare Inspection assets
+- Compare Moulds
+- Compare Racks
+- Compare Silos
+- Compare Steelwork structures
+- Compare Trolleys
+- Compare Vacuum pumps
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -174,6 +193,20 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Air compressors (Glass and glass product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/air-compressors/
 - Boilers (Glass and glass product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/boilers/
 - Waterjet cutting machines (Glass product manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/waterjet-cutting-machines/
+- Compare Air compressors: https://duguid.com.au/tools/depreciation-rates/compare/air-compressors/
+- Compare Blowers and fans: https://duguid.com.au/tools/depreciation-rates/compare/blowers-and-fans/
+- Compare Boilers: https://duguid.com.au/tools/depreciation-rates/compare/boilers/
+- Compare Coating assets: https://duguid.com.au/tools/depreciation-rates/compare/coating-assets/
+- Compare Control systems: https://duguid.com.au/tools/depreciation-rates/compare/control-systems/
+- Compare Cranes: https://duguid.com.au/tools/depreciation-rates/compare/cranes/
+- Compare Dryers: https://duguid.com.au/tools/depreciation-rates/compare/dryers/
+- Compare Inspection assets: https://duguid.com.au/tools/depreciation-rates/compare/inspection-assets/
+- Compare Moulds: https://duguid.com.au/tools/depreciation-rates/compare/moulds/
+- Compare Racks: https://duguid.com.au/tools/depreciation-rates/compare/racks/
+- Compare Silos: https://duguid.com.au/tools/depreciation-rates/compare/silos/
+- Compare Steelwork structures: https://duguid.com.au/tools/depreciation-rates/compare/steelwork-structures/
+- Compare Trolleys: https://duguid.com.au/tools/depreciation-rates/compare/trolleys/
+- Compare Vacuum pumps: https://duguid.com.au/tools/depreciation-rates/compare/vacuum-pumps/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

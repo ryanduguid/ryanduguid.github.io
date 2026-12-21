@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/agriculture-fore
 
 73 effective lives in Table A of the Commissioner’s 2025 effective life determination for assets used across the AGRICULTURE, FORESTRY AND FISHING division.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -108,6 +108,37 @@ Water assets: / Polyethylene (PE) (Water troughs) | 10 years | 10.00% | 20.00% |
 Windmills (Water assets) | 30 years | 3.33% | 6.67% | 1 July 2008
 Water pressure cleaners (AGRICULTURE, FORESTRY AND FISHING) | 5 years | 20.00% | 40.00% | 1 July 2008
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Bin tippers
+- Compare Bores
+- Compare Control systems
+- Compare Conveyors
+- Compare Dams
+- Compare Dryers
+- Compare Drying tunnels
+- Compare Fermentation tanks
+- Compare Filtration systems
+- Compare Graders
+- Compare Hullers
+- Compare Labelling guns
+- Compare Packing assets
+- Compare Protective structures
+- Compare Pumps
+- Compare Rails
+- Compare Receival hoppers
+- Compare Scales
+- Compare Tables
+- Compare Tanks
+- Compare Tractors
+- Compare Variable speed drives
+- Compare Washing assets
+- Compare Water pressure cleaners
+- Compare Water tanks
+- Compare Water troughs
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -193,6 +224,32 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Polyethylene (PE) (Water troughs): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/water-troughs-polyethylene/
 - Windmills (Water assets): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/windmills/
 - Water pressure cleaners (AGRICULTURE, FORESTRY AND FISHING): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/water-pressure-cleaners/
+- Compare Bin tippers: https://duguid.com.au/tools/depreciation-rates/compare/bin-tippers/
+- Compare Bores: https://duguid.com.au/tools/depreciation-rates/compare/bores/
+- Compare Control systems: https://duguid.com.au/tools/depreciation-rates/compare/control-systems/
+- Compare Conveyors: https://duguid.com.au/tools/depreciation-rates/compare/conveyors/
+- Compare Dams: https://duguid.com.au/tools/depreciation-rates/compare/dams/
+- Compare Dryers: https://duguid.com.au/tools/depreciation-rates/compare/dryers/
+- Compare Drying tunnels: https://duguid.com.au/tools/depreciation-rates/compare/drying-tunnels/
+- Compare Fermentation tanks: https://duguid.com.au/tools/depreciation-rates/compare/fermentation-tanks/
+- Compare Filtration systems: https://duguid.com.au/tools/depreciation-rates/compare/filtration-systems/
+- Compare Graders: https://duguid.com.au/tools/depreciation-rates/compare/graders/
+- Compare Hullers: https://duguid.com.au/tools/depreciation-rates/compare/hullers/
+- Compare Labelling guns: https://duguid.com.au/tools/depreciation-rates/compare/labelling-guns/
+- Compare Packing assets: https://duguid.com.au/tools/depreciation-rates/compare/packing-assets/
+- Compare Protective structures: https://duguid.com.au/tools/depreciation-rates/compare/protective-structures/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Rails: https://duguid.com.au/tools/depreciation-rates/compare/rails/
+- Compare Receival hoppers: https://duguid.com.au/tools/depreciation-rates/compare/receival-hoppers/
+- Compare Scales: https://duguid.com.au/tools/depreciation-rates/compare/scales/
+- Compare Tables: https://duguid.com.au/tools/depreciation-rates/compare/tables/
+- Compare Tanks: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
+- Compare Tractors: https://duguid.com.au/tools/depreciation-rates/compare/tractors/
+- Compare Variable speed drives: https://duguid.com.au/tools/depreciation-rates/compare/variable-speed-drives/
+- Compare Washing assets: https://duguid.com.au/tools/depreciation-rates/compare/washing-assets/
+- Compare Water pressure cleaners: https://duguid.com.au/tools/depreciation-rates/compare/water-pressure-cleaners/
+- Compare Water tanks: https://duguid.com.au/tools/depreciation-rates/compare/water-tanks/
+- Compare Water troughs: https://duguid.com.au/tools/depreciation-rates/compare/water-troughs/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
