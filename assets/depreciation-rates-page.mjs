@@ -7,15 +7,13 @@
 // textContent, so the instrument's text is never parsed as markup.
 
 import { byId, el, setSource, useLife } from './depreciation-calculator-page.mjs';
-import { below, compareEntries, lifeFromMonths, rates, search, searchCompare, tableEntries } from './depreciation-rates.mjs';
+import { below, lifeFromMonths, rates, search, tableEntries } from './depreciation-rates.mjs';
 import { longDate, place, sentence, years } from './depreciation-working.mjs';
 
-/** @typedef {import('./depreciation-rates.mjs').CompareName} CompareName */
 /** @typedef {import('./depreciation-rates.mjs').Entry} Entry */
 /** @typedef {import('./depreciation-rates.mjs').SourceSection} SourceSection */
 
 const DATA_URL = '/tools/depreciation-rates/effective-life.json';
-const NAMES_URL = '/tools/depreciation-rates/effective-life-names.json';
 /** Rows drawn in a group of results before 'Show more' is needed. */
 const SHOWN = 40;
 const COLUMNS = ['Asset', 'Effective life', 'Prime cost rate', 'Diminishing value rate', 'Last updated', 'Calculator'];
@@ -29,8 +27,6 @@ const browse = byId('browse-tables', HTMLElement);
 
 /** @type {Entry[]} */
 const entries = [];
-/** @type {CompareName[]} */
-let compareNames = [];
 let lifeCount = 0;
 /** False until the tables arrive: a search of no rows must not read as 'No row matches'. */
 let loaded = false;
@@ -163,13 +159,6 @@ function drawResults() {
     : `No row matches ‘${query}’${where}. Try fewer or different words, or browse the tables below.`;
   const groupA = inA.length ? group(division ? `${sentence(division)} (Table A)` : 'Listed for an industry (Table A)', inA) : null;
   const groupB = inB.length ? group('Used across industries (Table B)', inB) : null;
-  const matchedNames = found.length ? searchCompare(compareNames, query) : [];
-  if (matchedNames.length) {
-    const links = matchedNames.map((item) => el('li', {}, el('a', { href: item.url }, `${item.label} (${item.rows} rows)`)));
-    results.append(el('nav', { class: 'compare-matches', 'aria-label': 'Compare across industries' },
-      el('span', { class: 'compare-matches__label' }, 'Compare across industries:'),
-      el('ul', {}, ...links)));
-  }
   // Section 6 of the determination: the industry's own rows first, then Table B. With no
   // industry chosen Table B leads, so the reader is told which table takes priority.
   if (!division && groupA && groupB) {
@@ -270,15 +259,9 @@ const asked = new URLSearchParams(location.search);
 if (!queryInput.value) queryInput.value = (asked.get('q') ?? '').slice(0, 100);
 statusLine.textContent = 'Loading the effective life tables.';
 try {
-  const [response, namesResponse] = await Promise.all([
-    fetch(DATA_URL),
-    fetch(NAMES_URL).catch(() => null),
-  ]);
+  const response = await fetch(DATA_URL);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const data = await response.json();
-  if (namesResponse?.ok) {
-    compareNames = compareEntries(await namesResponse.json());
-  }
   for (const entry of tableEntries(data)) {
     entries.push(entry);
     if (entry.life !== null) lifeCount += 1;
