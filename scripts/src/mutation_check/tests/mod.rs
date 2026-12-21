@@ -3,6 +3,9 @@
 
 use super::targeting::tokenize;
 use super::*;
+use oxc_allocator::Allocator;
+use oxc_parser::Parser;
+use oxc_span::SourceType;
 use std::collections::HashSet;
 use std::time::{Duration, Instant};
 
@@ -482,6 +485,38 @@ fn replace_first_follows_javascript_replacement_patterns() {
     assert_eq!(replace_first(source, "absent", "x"), source);
 }
 
+fn unlisted_test_import(path: &str, text: &str, listed: &HashSet<&str>) -> Option<String> {
+    let allocator = Allocator::default();
+    let parsed = Parser::new(&allocator, text, SourceType::mjs()).parse();
+    if let Some(error) = parsed.diagnostics.errors().next() {
+        panic!("{path}: {error}");
+    }
+    parsed
+        .module_record
+        .requested_modules
+        .keys()
+        .filter_map(|specifier| specifier.strip_prefix("./"))
+        .filter(|name| name.ends_with(".test.mjs"))
+        .map(|name| format!("scripts/{name}"))
+        .find(|imported| !listed.contains(imported.as_str()))
+}
+
+#[test]
+fn test_imports_follow_module_syntax() {
+    let listed = HashSet::from([CALC_TEST]);
+    let check = |text| unlisted_test_import("scripts/suite.test.mjs", text, &listed);
+    let valid = "// import x from './missing.test.mjs';\n\
+                 import './calc.test.mjs';\n\
+                 import './helper.mjs';";
+    assert_eq!(check(valid), None);
+    for text in [
+        "import './missing.test.mjs';",
+        "import {\n    x\n} from \"./missing.test.mjs\" // required",
+    ] {
+        assert_eq!(check(text).as_deref(), Some("scripts/missing.test.mjs"));
+    }
+}
+
 #[test]
 fn the_embedded_table_carries_every_entry() {
     let table = Table::embedded();
@@ -499,6 +534,15 @@ fn the_embedded_table_carries_every_entry() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
     for path in table.shared.iter().chain(&table.test_files) {
         assert!(root.join(path).exists(), "missing mutation fixture: {path}");
+    }
+    // A listed test file that imports an unlisted one fails the hosted check
+    // before any mutation runs.
+    let listed: HashSet<&str> = table.test_files.iter().map(String::as_str).collect();
+    for path in &table.test_files {
+        let text = std::fs::read_to_string(root.join(path)).unwrap();
+        if let Some(imported) = unlisted_test_import(path, &text, &listed) {
+            panic!("{path} imports {imported}, which test_files must list");
+        }
     }
     let sources = read_sources(&root, &table).unwrap();
     for m in table.controls.iter().chain(&table.mutations) {
