@@ -111,7 +111,7 @@ test('the take-home page offers each schedule and works it beside the take-home 
     const r = scheduleResult(form({ ...base, residency: key === 'sch15' ? 'working-holiday' : 'resident', 'withholding-schedule': key,
       'ws-supply': '2000' }), aud);
     assert.ok(r && r.rows.length, `${key}: ${r?.note}`);
-    for (const row of r.rows) assert.ok(typeof row[0] === 'string' && row[0] !== '', `${key}: a row has no label`);
+    for (const row of r.rows) assert.ok(typeof row[0] === 'string' && row[0].trim() !== '', `${key}: a row has no label`);
   }
 });
 

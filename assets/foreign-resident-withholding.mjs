@@ -76,7 +76,7 @@ function money(x) {
   return v;
 }
 
-/** A vendor's amount: a decimal string of at most 32 characters. @param {Record<string, unknown>} fields @param {string} name @param {string} key */
+/** A vendor's amount: a decimal string of at most 32 UTF-8 bytes. @param {Record<string, unknown>} fields @param {string} name @param {string} key */
 function statedAmount(fields, name, key) {
   if (!(key in fields)) throw refuse('input.missing_field', `${name}: ${key} is required`);
   const given = fields[key]; // eslint-disable-line security/detect-object-injection -- the command's own key
