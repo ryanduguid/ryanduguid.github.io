@@ -249,7 +249,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
     example.textContent = 'Example inputs';
     example.hidden = form.dataset.edited === 'true';
     let focusResult = true;
-    const invalidate = (event) => {
+    function invalidate(event) { // eslint-disable-line no-inner-declarations -- event handlers share this form's current state
       if (event?.target.type === 'file') return;
       if (event) {
         example.hidden = true;
@@ -281,7 +281,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
         /** @type {HTMLFormElement & { __duguidChartDirty?: boolean }} */ (form).__duguidChartDirty = true;
         form.dispatchEvent(new CustomEvent('duguid:calculator-dirty'));
       }
-    };
+    }
     const emitChart = (type, detail) => {
       const cachedForm = /** @type {HTMLFormElement & { __duguidLastChartDetail?: unknown, __duguidChartDirty?: boolean }} */ (form);
       cachedForm.__duguidLastChartDetail = detail;
