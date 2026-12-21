@@ -905,11 +905,19 @@ pub(crate) fn rate_tables(rates: &Path, failures: &mut Vec<String>) -> Result<Ve
     Ok(tables)
 }
 
+/// Normalise a non-negative decimal token (`"4.50"` -> `("4", "5")`, `"1,250.00"` -> `("1250", "")`).
+fn decimal_key(token: &str) -> (String, String) {
+    let clean = token.replace(',', "");
+    let (whole, frac) = clean.split_once('.').unwrap_or((&clean, ""));
+    (
+        whole.trim_start_matches('0').to_owned(),
+        frac.trim_end_matches('0').to_owned(),
+    )
+}
+
 /// Whether `quote` states `figure` with a leading `$` or trailing `%` (by numeric value).
 fn states_dollar_or_percent(quote: &str, figure: &str) -> bool {
-    let Some(expected) = figure.parse::<f64>().ok() else {
-        return false;
-    };
+    let expected = decimal_key(figure);
     let bytes = quote.as_bytes();
     let mut i = 0;
     while i < bytes.len() {
@@ -921,15 +929,10 @@ fn states_dollar_or_percent(quote: &str, figure: &str) -> bool {
         while i < bytes.len() && (bytes[i].is_ascii_digit() || matches!(bytes[i], b'.' | b',')) {
             i += 1;
         }
-        let mut end = i;
-        while end > start && !bytes[end - 1].is_ascii_digit() {
-            end -= 1;
-        }
+        let end = start + quote[start..i].trim_end_matches(['.', ',']).len();
         let dollar = start > 0 && bytes[start - 1] == b'$';
         let percent = end < bytes.len() && bytes[end] == b'%';
-        if (dollar || percent)
-            && quote[start..end].replace(',', "").parse::<f64>().ok() == Some(expected)
-        {
+        if (dollar || percent) && decimal_key(&quote[start..end]) == expected {
             return true;
         }
     }
