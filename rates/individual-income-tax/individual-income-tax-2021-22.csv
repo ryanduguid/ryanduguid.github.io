@@ -1,7 +1,7 @@
-income_year,component,income_from,income_to,base_amount,rate_percent,notes,source_url,checked_at
-2021-22,resident_tax,0,18200,0,0,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
-2021-22,resident_tax,18201,45000,0,19,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
-2021-22,resident_tax,45001,120000,5092,32.5,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
-2021-22,resident_tax,120001,180000,29467,37,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
-2021-22,resident_tax,180001,,51667,45,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
-2021-22,medicare_levy_low_income_single,23365,29206,,,"Single, all other taxpayers",https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/mytax-instructions/2022/medicare-and-private-health-insurance/medicare-levy-reduction-or-exemption,2026-11-14
+income_year,component,income_from,income_to,base_amount,rate_percent,notes,source_url,checked_at,source_quote,source_quote_sha256,source_quote_read_at
+2021-22,resident_tax,0,18200,0,0,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14,"0 – $18,200 Nil",103f30423862e73822c099120500c01371e7b26d5b2cef867b87185034301e86,2026-12-21
+2021-22,resident_tax,18201,45000,0,19,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14,"$18,201 – $45,000 19c for each $1 over $18,200",faa15666073c3d907fd3a38b6812f6a10afaaa9c159576c102b573eca80777e6,2026-12-21
+2021-22,resident_tax,45001,120000,5092,32.5,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14,"$45,001 – $120,000 $5,092 plus 32.5c for each $1 over $45,000",24c20866f2898f7cf6be8aded300f58e8f28c193dfc4d62f50a1e3dec0f39b63,2026-12-21
+2021-22,resident_tax,120001,180000,29467,37,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14,"$120,001 – $180,000 $29,467 plus 37c for each $1 over $120,000",3751f6b661d35b5fb1e3910d28aa4a7f6720bd8b6d0b6914ab3113bd07c1f6ff,2026-12-21
+2021-22,resident_tax,180001,,51667,45,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14,"$180,001 and over $51,667 plus 45c for each $1 over $180,000",973381cbbcc4ace91ade01ef66059943bbeb76019dd9cc884a85b71c7d0ab0fc,2026-12-21
+2021-22,medicare_levy_low_income_single,23365,29206,,,"Single, all other taxpayers",https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/mytax-instructions/2022/medicare-and-private-health-insurance/medicare-levy-reduction-or-exemption,2026-11-14,,,
