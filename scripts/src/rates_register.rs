@@ -66,11 +66,15 @@ enum Stated {
     ValuePercent,
     /// As the CSV writes it, with `c` after it (or whole-word `Nil` when the figure is `0`).
     TextCentsOrNil,
+    /// As the CSV writes it, with `%` or `c` after it (or whole-word `Nil` when the figure is `0`).
+    RateOrNil,
     /// As the CSV writes it when non-zero; `0` needs no printed base amount.
     NonZeroText,
+    /// As the CSV writes it when present and non-zero; empty or `0` needs no printed figure.
+    OptionalNonZeroText,
 }
 /// The columns whose figures a quoted row's `source_quote` must all state, by rate table.
-const QUOTED_FIGURES: [(&str, &[(&str, Stated)]); 7] = [
+const QUOTED_FIGURES: [(&str, &[(&str, Stated)]); 8] = [
     ("car-limit", &[("car_limit", Stated::Text)]),
     ("fbt-rate", &[("fbt_rate_percent", Stated::TextPercent)]),
     (
@@ -97,6 +101,14 @@ const QUOTED_FIGURES: [(&str, &[(&str, Stated)]); 7] = [
         &[
             ("coefficient_a", Stated::Text),
             ("coefficient_b", Stated::Text),
+        ],
+    ),
+    (
+        "study-loan-repayment",
+        &[
+            ("repayment_income_from", Stated::NonZeroText),
+            ("base_repayment", Stated::OptionalNonZeroText),
+            ("rate_percent", Stated::RateOrNil),
         ],
     ),
     (
@@ -886,12 +898,15 @@ pub(crate) fn rate_tables(rates: &Path, failures: &mut Vec<String>) -> Result<Ve
 
 /// Whether `quote` states `figure` in the format `how` expects for its column.
 fn states_figure(quote: &str, figure: &str, how: Stated) -> bool {
+    if matches!(how, Stated::OptionalNonZeroText) && (figure.is_empty() || figure == "0") {
+        return true;
+    }
     if figure.is_empty() {
         return false;
     }
     match how {
         Stated::NonZeroText if figure == "0" => return true,
-        Stated::TextCentsOrNil if figure == "0" => {
+        Stated::TextCentsOrNil | Stated::RateOrNil if figure == "0" => {
             return quote
                 .split(|c: char| !c.is_alphanumeric())
                 .any(|word| word == "Nil");
@@ -904,9 +919,10 @@ fn states_figure(quote: &str, figure: &str, how: Stated) -> bool {
     quote
         .split_inclusive(|c: char| !(c.is_ascii_digit() || c == '.' || c == ','))
         .filter(|t| match how {
-            Stated::Text | Stated::NonZeroText => true,
+            Stated::Text | Stated::NonZeroText | Stated::OptionalNonZeroText => true,
             Stated::TextPercent | Stated::ValuePercent => t.ends_with('%'),
             Stated::TextCentsOrNil => t.ends_with('c'),
+            Stated::RateOrNil => t.ends_with('%') || t.ends_with('c'),
         })
         .any(|t| {
             let t = t

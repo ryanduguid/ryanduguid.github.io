@@ -575,3 +575,75 @@ fn a_changed_income_tax_quote_invalidates_its_digest_and_refuses_missing_figures
         assert!(any(&failures, expected), "{expected}: {failures:?}");
     }
 }
+
+fn check_study_loan_quote(figures: &str, quote: &str, digest: &str) -> Vec<String> {
+    let rates = tempfile::tempdir().unwrap();
+    std::fs::create_dir(rates.path().join("study-loan-repayment")).unwrap();
+    std::fs::write(
+        rates
+            .path()
+            .join("study-loan-repayment/study-loan-repayment-thresholds.csv"),
+        format!(
+            "income_year,basis,repayment_income_from,repayment_income_to,base_repayment,rate_percent,source_url,checked_at,source_quote,source_quote_sha256,source_quote_read_at\n             {figures},https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates,2026-11-14,\"{quote}\",{digest},2026-12-22\n"
+        ),
+    )
+    .unwrap();
+    check_tables(rates.path(), Date::fromisoformat("2026-12-22").unwrap()).unwrap()
+}
+
+#[test]
+fn a_study_loan_quote_verifies_marginal_and_whole_income_rows() {
+    for (figures, quote) in [
+        ("2026-27,nil,0,69528,,0", "$0 – $69,528 Nil"),
+        (
+            "2026-27,marginal,69529,129717,0,15",
+            "$69,529 – $129,717 15c for each $1 over $69,528",
+        ),
+        (
+            "2026-27,marginal,129718,186050,9028,17",
+            "$129,718 – $186,050 $9,028 plus 17c for each $1 over $129,717",
+        ),
+        (
+            "2026-27,total,186051,,,10",
+            "$186,051 and over 10% of your total repayment income",
+        ),
+        ("2024-25,nil,0,54434,,0", "Below $54,435 Nil"),
+        ("2024-25,total,54435,62850,,1.0", "$54,435 – $62,850 1.0%"),
+    ] {
+        let digest = site_tools::sha256(quote);
+        assert_eq!(
+            check_study_loan_quote(figures, quote, &digest),
+            Vec::<String>::new(),
+            "{quote}"
+        );
+    }
+}
+
+#[test]
+fn a_changed_study_loan_quote_refuses_missing_figures() {
+    for (figures, quote, expected) in [
+        (
+            "2026-27,marginal,129718,186050,9028,17",
+            "$129,718 – $186,050 $9,000 plus 17c for each $1 over $129,717",
+            "does not state the base_repayment figure \"9028\"",
+        ),
+        (
+            "2026-27,marginal,69529,129717,0,15",
+            "$69,529 – $129,717 15 for each $1 over $69,528",
+            "does not state the rate_percent figure \"15\"",
+        ),
+        (
+            "2024-25,total,54435,62850,,1.0",
+            "$54,435 – $62,850 1.0",
+            "does not state the rate_percent figure \"1.0\"",
+        ),
+        (
+            "2024-25,nil,0,54434,,0",
+            "Below $54,435 none",
+            "does not state the rate_percent figure \"0\"",
+        ),
+    ] {
+        let failures = check_study_loan_quote(figures, quote, &site_tools::sha256(quote));
+        assert!(any(&failures, expected), "{expected}: {failures:?}");
+    }
+}

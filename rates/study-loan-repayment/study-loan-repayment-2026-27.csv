@@ -1,5 +1,5 @@
-income_year,basis,repayment_income_from,repayment_income_to,base_repayment,rate_percent,source_url,checked_at
-2026-27,nil,0,69528,,0,https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates,2026-11-14
-2026-27,marginal,69529,129717,0,15,https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates,2026-11-14
-2026-27,marginal,129718,186050,9028,17,https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates,2026-11-14
-2026-27,total,186051,,,10,https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates,2026-11-14
+income_year,basis,repayment_income_from,repayment_income_to,base_repayment,rate_percent,source_url,checked_at,source_quote,source_quote_sha256,source_quote_read_at
+2026-27,nil,0,69528,,0,https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates,2026-11-14,"$0 – $69,528 Nil",e687ba4b3762ef30bca0244ca3105ef036417fdec2f30aea505ea83fa8bb1356,2026-12-22
+2026-27,marginal,69529,129717,0,15,https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates,2026-11-14,"$69,529 – $129,717 15c for each $1 over $69,528",ae9ae8acf9b777f9624f9e787357dac39eae58c07f53498b32d6a14d0b8ee42c,2026-12-22
+2026-27,marginal,129718,186050,9028,17,https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates,2026-11-14,"$129,718 – $186,050 $9,028 plus 17c for each $1 over $129,717",a87d17006bb4bc1d4b3a33847ac3558e7de9169c623ab580fa2b1468e623b132,2026-12-22
+2026-27,total,186051,,,10,https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates,2026-11-14,"$186,051 and over 10% of your total repayment income",1ee79c34cf03eaedbb6ba661eb32d22bdd543f6335749d63511af1bdf02ee03b,2026-12-22
