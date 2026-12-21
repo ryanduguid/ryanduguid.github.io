@@ -249,7 +249,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
     example.textContent = 'Example inputs';
     example.hidden = form.dataset.edited === 'true';
     let focusResult = true;
-    function invalidate(event) { // eslint-disable-line no-inner-declarations -- event handlers share this form's current state
+    const invalidate = (event) => {
       if (event?.target.type === 'file') return;
       if (event) {
         example.hidden = true;
