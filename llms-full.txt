@@ -11032,7 +11032,7 @@ Source: https://duguid.com.au/tools/accounting-questions/company-compliance/
 
 Practical steps, records and official guidance on companies and trusts.
 
-10 of 10 answers checked between 27 September 2026 and 16 December 2026. Other guidance reviewed 11 September 2026. Page updated 16 December 2026.
+10 of 10 answers checked between 27 September 2026 and 21 December 2026. Other guidance reviewed 11 September 2026. Page updated 21 December 2026.
 
 Search or build a checklist
 
@@ -11175,7 +11175,7 @@ Link to question 87
 
 ### Does providing a company car or paying an employee’s private expenses create FBT?
 
-FBT applies if a company car is used or available for an employee’s private use, and reimbursing or paying for an expense an employee incurs can be an expense payment fringe benefit. FBT is 47% of the grossed-up taxable value for FBT years ending 31 March. Identify the benefit, recipient, private use and FBT year before valuing anything.
+A company car used or available for private use by an employee or their associate can attract FBT unless an exemption applies. Paying or reimbursing an employee’s expense can create an expense payment fringe benefit. For the year ending 31 March 2027, FBT is 47% of the grossed-up taxable value. Identify the benefit, recipient, private use and FBT year before valuing anything.
 
 1. Gather vehicle records or expense invoices, employee contributions and any claimed exemption evidence.
 2. Apply the appropriate valuation method and reconcile the resulting taxable value to the FBT workpaper.
@@ -11184,7 +11184,7 @@ The existing worksheet grosses up supplied taxable values; it does not decide wh
 
 Fringe benefits tax (FBT) · FBT rate and gross-up rates on this site · How FBT applies to cars · Expense payment fringe benefits · Experimental tax worksheets and supported years
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 21 December 2026.
 
 Link to question 88
 
@@ -11298,7 +11298,7 @@ Source: https://duguid.com.au/tools/accounting-questions/investments-local/
 
 Practical steps, records and official guidance on investments and NSW matters.
 
-10 of 10 answers checked between 27 September 2026 and 16 December 2026. Other guidance reviewed 11 September 2026. Page updated 16 December 2026.
+10 of 10 answers checked between 27 September 2026 and 21 December 2026. Other guidance reviewed 11 September 2026. Page updated 21 December 2026.
 
 Search or build a checklist
 
@@ -11365,7 +11365,7 @@ A sale price minus purchase price calculation can omit material tax adjustments.
 
 Capital gains tax · How to calculate your CGT · Capital gains tax reform · Experimental tax worksheets and supported years
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 21 December 2026.
 
 Link to question 93
 
@@ -11382,7 +11382,7 @@ The bounded worksheet assumes the gains, losses and discount eligibility have al
 
 Capital gains tax · How to calculate your CGT · Capital gains tax reform · Experimental tax worksheets and supported years
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 21 December 2026.
 
 Link to question 94
 
