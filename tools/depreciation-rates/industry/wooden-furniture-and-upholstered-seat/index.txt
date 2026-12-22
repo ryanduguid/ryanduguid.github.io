@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/wooden-furniture
 
 27 effective lives in Table A of the Commissioner’s 2025 effective life determination for Wooden furniture and upholstered seat manufacturing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -55,6 +55,18 @@ Upholstery assets: / CNC fabric cutters | 10 years | 10.00% | 20.00% | 1 July 20
 Upholstery assets: / Hand fabric cutters | 5 years | 20.00% | 40.00% | 1 July 2022
 Sewing machines (Upholstery assets) | 10 years | 10.00% | 20.00% | 1 July 2022
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Band saws
+- Compare Racks
+- Compare Sewing machines
+- Compare Spray booths
+- Compare Spray guns
+- Compare Trolleys
+- Compare Vacuum lifters
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -96,6 +108,13 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - CNC fabric cutters: https://duguid.com.au/tools/depreciation-rates/industry/wooden-furniture-and-upholstered-seat/cnc-fabric-cutters/
 - Hand fabric cutters: https://duguid.com.au/tools/depreciation-rates/industry/wooden-furniture-and-upholstered-seat/hand-fabric-cutters/
 - Sewing machines (Upholstery assets): https://duguid.com.au/tools/depreciation-rates/industry/wooden-furniture-and-upholstered-seat/sewing-machines/
+- Compare Band saws: https://duguid.com.au/tools/depreciation-rates/compare/band-saws/
+- Compare Racks: https://duguid.com.au/tools/depreciation-rates/compare/racks/
+- Compare Sewing machines: https://duguid.com.au/tools/depreciation-rates/compare/sewing-machines/
+- Compare Spray booths: https://duguid.com.au/tools/depreciation-rates/compare/spray-booths/
+- Compare Spray guns: https://duguid.com.au/tools/depreciation-rates/compare/spray-guns/
+- Compare Trolleys: https://duguid.com.au/tools/depreciation-rates/compare/trolleys/
+- Compare Vacuum lifters: https://duguid.com.au/tools/depreciation-rates/compare/vacuum-lifters/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

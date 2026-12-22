@@ -131,12 +131,12 @@ fn a_source_quote_must_match_its_digest_and_state_the_figure() {
             "is not the SHA-256 of source_quote",
         ),
         (
-            "transfer-duty",
+            "unknown-table",
             "47",
             quote,
             &digest,
             "2026-11-03",
-            "no figure column is named for quotes in transfer-duty",
+            "no figure column is named for quotes in unknown-table",
         ),
         (
             "fbt-rate",
@@ -572,6 +572,154 @@ fn a_changed_income_tax_quote_invalidates_its_digest_and_refuses_missing_figures
         ),
     ] {
         let failures = check_income_tax_quote(figures, quote, &site_tools::sha256(quote));
+        assert!(any(&failures, expected), "{expected}: {failures:?}");
+    }
+}
+
+fn check_study_loan_quote(figures: &str, quote: &str, digest: &str) -> Vec<String> {
+    let rates = tempfile::tempdir().unwrap();
+    std::fs::create_dir(rates.path().join("study-loan-repayment")).unwrap();
+    std::fs::write(
+        rates
+            .path()
+            .join("study-loan-repayment/study-loan-repayment-thresholds.csv"),
+        format!(
+            "income_year,basis,repayment_income_from,repayment_income_to,base_repayment,rate_percent,source_url,checked_at,source_quote,source_quote_sha256,source_quote_read_at\n             {figures},https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates,2026-11-14,\"{quote}\",{digest},2026-12-22\n"
+        ),
+    )
+    .unwrap();
+    check_tables(rates.path(), Date::fromisoformat("2026-12-22").unwrap()).unwrap()
+}
+
+#[test]
+fn a_study_loan_quote_verifies_marginal_and_whole_income_rows() {
+    for (figures, quote) in [
+        ("2026-27,nil,0,69528,,0", "$0 – $69,528 Nil"),
+        (
+            "2026-27,marginal,69529,129717,0,15",
+            "$69,529 – $129,717 15c for each $1 over $69,528",
+        ),
+        (
+            "2026-27,marginal,129718,186050,9028,17",
+            "$129,718 – $186,050 $9,028 plus 17c for each $1 over $129,717",
+        ),
+        (
+            "2026-27,total,186051,,,10",
+            "$186,051 and over 10% of your total repayment income",
+        ),
+        ("2024-25,nil,0,54434,,0", "Below $54,435 Nil"),
+        ("2024-25,total,54435,62850,,1.0", "$54,435 – $62,850 1.0%"),
+    ] {
+        let digest = site_tools::sha256(quote);
+        assert_eq!(
+            check_study_loan_quote(figures, quote, &digest),
+            Vec::<String>::new(),
+            "{quote}"
+        );
+    }
+}
+
+#[test]
+fn a_changed_study_loan_quote_refuses_missing_figures() {
+    for (figures, quote, expected) in [
+        (
+            "2026-27,marginal,129718,186050,9028,17",
+            "$129,718 – $186,050 $9,000 plus 17c for each $1 over $129,717",
+            "does not state the base_repayment figure \"9028\"",
+        ),
+        (
+            "2026-27,marginal,69529,129717,0,15",
+            "$69,529 – $129,717 15 for each $1 over $69,528",
+            "does not state the rate_percent figure \"15\"",
+        ),
+        (
+            "2024-25,total,54435,62850,,1.0",
+            "$54,435 – $62,850 1.0",
+            "does not state the rate_percent figure \"1.0\"",
+        ),
+        (
+            "2024-25,nil,0,54434,,0",
+            "Below $54,435 none",
+            "does not state the rate_percent figure \"0\"",
+        ),
+    ] {
+        let failures = check_study_loan_quote(figures, quote, &site_tools::sha256(quote));
+        assert!(any(&failures, expected), "{expected}: {failures:?}");
+    }
+}
+
+fn check_transfer_duty_quote(figures: &str, quote: &str, digest: &str) -> Vec<String> {
+    let rates = tempfile::tempdir().unwrap();
+    std::fs::create_dir(rates.path().join("transfer-duty")).unwrap();
+    std::fs::write(
+        rates.path().join("transfer-duty/transfer-duty-rates.csv"),
+        format!(
+            "jurisdiction,in_force_from,value_over,value_to,base_amount,rate_percent,rule,notes,source_url,checked_at,source_quote,source_quote_sha256,source_quote_read_at\n\
+             {figures},https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty,2026-11-15,\"{quote}\",{digest},2026-12-22\n"
+        ),
+    )
+    .unwrap();
+    check_tables(rates.path(), Date::fromisoformat("2026-12-22").unwrap()).unwrap()
+}
+
+#[test]
+fn a_transfer_duty_quote_verifies_state_scale_rows() {
+    for (figures, quote) in [
+        (
+            "AU-NSW,2026-07-01,0,1600,20,0,excess-rounded-up-to-100,",
+            "$0 to $18,000 $1.25 for every $100 (minimum $20)",
+        ),
+        (
+            "AU-NSW,2026-07-01,18000,38000,225,1.5,excess-rounded-up-to-100,",
+            "$18,001 to $38,000 $225 plus $1.50 for every $100 over $18,000",
+        ),
+        (
+            "AU-NSW,2026-07-01,3870000,,194137,7,excess-rounded-up-to-100,",
+            "$3,870,000 $194,137 plus $7.00 for every $100 over $3,870,000.",
+        ),
+        (
+            "AU-VIC,2021-07-01,130000,960000,2870,6,excess-to-dollar,",
+            ">$130,000 - $960,000 $2870 plus 6% of the dutiable value in excess of $130,000",
+        ),
+        (
+            "AU-QLD,2012-09-21,0,5000,0,0,excess-rounded-up-to-100,",
+            "Not more than $5,000 Nil",
+        ),
+    ] {
+        let digest = site_tools::sha256(quote);
+        assert_eq!(
+            check_transfer_duty_quote(figures, quote, &digest),
+            Vec::<String>::new(),
+            "{quote}"
+        );
+    }
+}
+
+#[test]
+fn a_changed_transfer_duty_quote_refuses_missing_figures() {
+    for (figures, quote, expected) in [
+        (
+            "AU-NSW,2026-07-01,18000,38000,225,1.5,excess-rounded-up-to-100,",
+            "$18,001 to $38,000 $200 plus $1.50 for every $100 over $18,000",
+            "does not state the base_amount figure \"225\"",
+        ),
+        (
+            "AU-NSW,2026-07-01,18000,38000,225,1.5,excess-rounded-up-to-100,",
+            "$18,001 to $38,000 $225 plus 1.50 for every $100 over $18,000",
+            "does not state the rate_percent figure \"1.5\"",
+        ),
+        (
+            "AU-VIC,2021-07-01,130000,960000,2870,6,excess-to-dollar,",
+            ">$130,000 - $960,000 $2870 plus 5.5% of the dutiable value in excess of $130,000",
+            "does not state the rate_percent figure \"6\"",
+        ),
+        (
+            "AU-NSW,2026-07-01,18000,38000,225,bad,excess-rounded-up-to-100,",
+            "$18,001 to $38,000 $225 plus $1.50 for every $100 over $18,000",
+            "does not state the rate_percent figure \"bad\"",
+        ),
+    ] {
+        let failures = check_transfer_duty_quote(figures, quote, &site_tools::sha256(quote));
         assert!(any(&failures, expected), "{expected}: {failures:?}");
     }
 }

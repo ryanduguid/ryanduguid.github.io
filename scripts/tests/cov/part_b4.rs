@@ -64,6 +64,7 @@ fn a_pinned_extract_that_cannot_be_written_names_the_file() {
         "fbt-rate",
         "gst-registration-threshold",
         "instant-asset-write-off-threshold",
+        "instant-asset-write-off-threshold-from-2026-07-01",
         "medicare-levy-rate",
         "resident-tax-rates-2026-27",
         "super-guarantee-rate-2026-27",

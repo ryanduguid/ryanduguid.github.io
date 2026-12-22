@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/fertiliser-spread
 
 Rows named or headed ‘Fertiliser spreaders’ most often have an effective life of 10 years: 4 of the 5 that the Commissioner’s 2025 effective life determination lists across 3 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -38,6 +38,12 @@ Related rows. Effective lives and rates from the source determination.
 Row | Industry or table | Life | Prime cost | Diminishing value
 Manure and fertiliser spreaders | Beef cattle farming | 10 years | 10.00% | 20.00%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Fertiliser spreaders’ across industries.
+
+Broader: Spreaders.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -61,6 +67,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Spinner (Fertiliser spreaders): https://duguid.com.au/tools/depreciation-rates/industry/vegetable-growing-outdoors-and-sugar/spinner/
 - Fertiliser spreaders (Coffee, olive and tree nut growing assets): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-tree-nut-growing/fertiliser-spreaders/
 - Manure and fertiliser spreaders: https://duguid.com.au/tools/depreciation-rates/industry/beef-cattle-farming/manure-and-fertiliser-spreaders/
+- Spreaders: https://duguid.com.au/tools/depreciation-rates/compare/spreaders/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

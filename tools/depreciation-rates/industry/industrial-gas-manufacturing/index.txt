@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-m
 
 91 effective lives in Table A of the Commissioner’s 2025 effective life determination for Industrial gas manufacturing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -147,6 +147,34 @@ Asset group · Support and other assets: / Safety assets: / Gas leakage monitors
 Support and other assets: / Safety assets: / Fixed (Gas leakage monitors) | 10 years | 10.00% | 20.00% | 1 July 2011
 Support and other assets: / Safety assets: / Portable (Gas leakage monitors) | 4 years | 25.00% | 50.00% | 1 July 2011
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Adsorption systems
+- Compare Air receivers
+- Compare Boilers
+- Compare Compressors
+- Compare Control system assets
+- Compare Cooling towers
+- Compare Dust collection systems
+- Compare Flow meters
+- Compare Freezers
+- Compare Gas storage tanks
+- Compare Heat exchangers
+- Compare Hoses
+- Compare Metering systems
+- Compare Pipes
+- Compare Pipelines
+- Compare Platform scales
+- Compare Pumps
+- Compare Reactors
+- Compare Refrigeration units
+- Compare System monitoring assets
+- Compare Tanks
+- Compare Valves
+- Compare Weighbridges
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -254,6 +282,29 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Other pumps: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/other-pumps/
 - Fixed (Gas leakage monitors): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/fixed/
 - Portable (Gas leakage monitors): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/portable/
+- Compare Adsorption systems: https://duguid.com.au/tools/depreciation-rates/compare/adsorption-systems/
+- Compare Air receivers: https://duguid.com.au/tools/depreciation-rates/compare/air-receivers/
+- Compare Boilers: https://duguid.com.au/tools/depreciation-rates/compare/boilers/
+- Compare Compressors: https://duguid.com.au/tools/depreciation-rates/compare/compressors/
+- Compare Control system assets: https://duguid.com.au/tools/depreciation-rates/compare/control-system-assets/
+- Compare Cooling towers: https://duguid.com.au/tools/depreciation-rates/compare/cooling-towers/
+- Compare Dust collection systems: https://duguid.com.au/tools/depreciation-rates/compare/dust-collection-systems/
+- Compare Flow meters: https://duguid.com.au/tools/depreciation-rates/compare/flow-meters/
+- Compare Freezers: https://duguid.com.au/tools/depreciation-rates/compare/freezers/
+- Compare Gas storage tanks: https://duguid.com.au/tools/depreciation-rates/compare/gas-storage-tanks/
+- Compare Heat exchangers: https://duguid.com.au/tools/depreciation-rates/compare/heat-exchangers/
+- Compare Hoses: https://duguid.com.au/tools/depreciation-rates/compare/hoses/
+- Compare Metering systems: https://duguid.com.au/tools/depreciation-rates/compare/metering-systems/
+- Compare Pipes: https://duguid.com.au/tools/depreciation-rates/compare/pipes/
+- Compare Pipelines: https://duguid.com.au/tools/depreciation-rates/compare/pipelines/
+- Compare Platform scales: https://duguid.com.au/tools/depreciation-rates/compare/platform-scales/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Reactors: https://duguid.com.au/tools/depreciation-rates/compare/reactors/
+- Compare Refrigeration units: https://duguid.com.au/tools/depreciation-rates/compare/refrigeration-units/
+- Compare System monitoring assets: https://duguid.com.au/tools/depreciation-rates/compare/system-monitoring-assets/
+- Compare Tanks: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
+- Compare Valves: https://duguid.com.au/tools/depreciation-rates/compare/valves/
+- Compare Weighbridges: https://duguid.com.au/tools/depreciation-rates/compare/weighbridges/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

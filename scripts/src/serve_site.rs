@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/serve_site.py: serve the built site over loopback with stable JavaScript MIME
+//! Serve the built site over loopback with stable JavaScript MIME
 //! types and GitHub Pages' text compression.
 //!
 //! A port of CPython 3.15's `http.server.SimpleHTTPRequestHandler` on a threading server,

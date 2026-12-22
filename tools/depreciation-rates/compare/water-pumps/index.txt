@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/water-pumps/
 
 Rows named or headed ‘Water pumps’ have an effective life of 5 to 20 years in the Commissioner’s 2025 effective life determination, which lists 8 of them across 5 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -45,6 +45,12 @@ Boiler feedwater and cooling water pumps | Basic inorganic chemical manufacturin
 Water pumps used to deliver water to residences above ground level | Accommodation | 10 years | 10.00% | 20.00%
 Water play area filtration assets and water pumps | Child care services | 7 years | 14.29% | 28.57%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Water pumps’ across industries.
+
+Broader: Pumps.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -75,6 +81,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Boiler feedwater and cooling water pumps: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/boiler-feedwater-and-cooling-water-pumps/
 - Water pumps used to deliver water to residences above ground level: https://duguid.com.au/tools/depreciation-rates/industry/accommodation/water-pumps-used-to-deliver-water-to-residences-above-ground/
 - Water play area filtration assets and water pumps: https://duguid.com.au/tools/depreciation-rates/industry/child-care-services/water-play-area-filtration-assets-and-water-pumps/
+- Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

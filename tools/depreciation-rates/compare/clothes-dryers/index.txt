@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/clothes-dryers/
 
 Rows named ‘Clothes dryers’ most often have an effective life of 7 years: 2 of the 3 that the Commissioner’s 2025 effective life determination lists across 3 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -26,6 +26,12 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Clothes dryers (Laundry assets in guestrooms) | Accommodation | 7 years | 14.29% | 28.57%
 Clothes dryers (Household assets) | Rental and hiring services (except real estate) | 5 years | 20.00% | 40.00%
 Clothes dryers (Laundry assets) | Residential property operators | 7 years | 14.29% | 28.57%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Clothes dryers’ across industries.
+
+Broader: Dryers.
 
 ## Work out a deduction
 
@@ -47,6 +53,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Clothes dryers (Laundry assets in guestrooms): https://duguid.com.au/tools/depreciation-rates/industry/accommodation/clothes-dryers/
 - Clothes dryers (Household assets): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/clothes-dryers/
 - Clothes dryers (Laundry assets): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/clothes-dryers/
+- Dryers: https://duguid.com.au/tools/depreciation-rates/compare/dryers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

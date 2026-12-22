@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/water-pressure-cl
 
 Rows named ‘Water pressure cleaners’ most often have an effective life of 5 years: 2 of the 3 that the Commissioner’s 2025 effective life determination lists across 3 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -26,6 +26,12 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Water pressure cleaners (AGRICULTURE, FORESTRY AND FISHING) | AGRICULTURE, FORESTRY AND FISHING | 5 years | 20.00% | 40.00%
 Water pressure cleaners (General assets) | Fruit and tree nut growing | 5 years | 20.00% | 40.00%
 Water pressure cleaners (Smash repair assets) | Automotive body, paint and interior repair n.e.c. | 3 years | 33.33% | 66.67%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Water pressure cleaners’ across industries.
+
+Broader: Cleaners.
 
 ## Work out a deduction
 
@@ -47,6 +53,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Water pressure cleaners (AGRICULTURE, FORESTRY AND FISHING): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/water-pressure-cleaners/
 - Water pressure cleaners (General assets): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-tree-nut-growing/water-pressure-cleaners/
 - Water pressure cleaners (Smash repair assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-body-paint-and-interior/water-pressure-cleaners/
+- Cleaners: https://duguid.com.au/tools/depreciation-rates/compare/cleaners/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/test_check_publication.py: publication refusals using fabricated GitHub results.
+//! Publication refusal tests using fabricated GitHub results.
 use site_tools::check_publication::{
     AUDIT_JOB, AUDIT_WORKFLOW, CODEQL_WORKFLOW, Clock, Refusal, evaluate, items, main_with,
     stable_items,

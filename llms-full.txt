@@ -2279,7 +2279,10 @@ let
         {"base_repayment", Int64.Type},
         {"rate_percent", type number},
         {"source_url", type text},
-        {"checked_at", type date}
+        {"checked_at", type date},
+        {"source_quote", type text},
+        {"source_quote_sha256", type text},
+        {"source_quote_read_at", type date}
     }, "en-AU")
 in
     Rates
@@ -2382,7 +2385,10 @@ let
         {"rule", type text},
         {"notes", type text},
         {"source_url", type text},
-        {"checked_at", type date}
+        {"checked_at", type date},
+        {"source_quote", type text},
+        {"source_quote_sha256", type text},
+        {"source_quote_read_at", type date}
     }, "en-AU")
 in
     Rates
@@ -3366,7 +3372,7 @@ FBT year ending | FBT rate | Type 1 gross-up | Type 2 gross-up
 
 Type 1 applies where the provider is entitled to a GST credit for providing the benefit; Type 2 applies where it is not. Reportable fringe benefits on an employee’s income statement are always grossed up at the Type 2 rate. For the years ending 31 March 2023 to 2027 the reporting threshold is a taxable value above $2,000, a grossed-up minimum of $3,773.
 
-Download the table as CSV. Each row of the CSV gives the ATO page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 13 November 2026. The rows for the FBT years ending 31 March 2023 to 2027 also quote the ATO page. source_quote holds the words on that page that state the figure, copied exactly as read, with each run of whitespace, including tabs and no-break spaces, written as one space; source_quote_sha256 is the SHA-256 digest of those words and source_quote_read_at the date they were read. To verify a figure, open the source_url page, find the quoted words and check that they state the figure in the row. Cite as Duguid, R. (2026). FBT rate and gross-up rates by FBT year [Data set]. https://duguid.com.au/rates/fbt-rate/. Verify against current ATO guidance before relying on a figure.
+Download the table as CSV. Each row of the CSV gives the ATO page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 13 November 2026. Every row also quotes the ATO page. source_quote holds the words on that page that state the figure, copied exactly as read, with each run of whitespace, including tabs and no-break spaces, written as one space; source_quote_sha256 is the SHA-256 digest of those words and source_quote_read_at the date they were read. To verify a figure, open the source_url page, find the quoted words and check that they state the figure in the row. Cite as Duguid, R. (2026). FBT rate and gross-up rates by FBT year [Data set]. https://duguid.com.au/rates/fbt-rate/. Verify against current ATO guidance before relying on a figure.
 
 ## How the rate and the gross-up fit together
 
@@ -3640,7 +3646,7 @@ Nil | Below $54,435 | Below $51,550 | Below $48,361 | Below $47,014 | Below $46,
 
 The ATO page lists thresholds from 2020-21. Earlier years are not listed here.
 
-Download the table as CSV. Each row of the CSV gives the ATO page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 14 November 2026. The basis column says how a band’s rate applies: nil, marginal (on each dollar from repayment_income_from, which is the dollar after the threshold, plus base_repayment) or total (on the whole repayment income). Cite as Duguid, R. (2026). Study and training loan repayment thresholds by year [Data set]. https://duguid.com.au/rates/study-loan-repayment/. Verify against current ATO guidance before relying on a figure.
+Download the table as CSV. Each row of the CSV gives the ATO page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 14 November 2026. Every row also quotes the ATO page. source_quote holds the words on that page that state the figure, copied exactly as read, with each run of whitespace, including tabs and no-break spaces, written as one space; source_quote_sha256 is the SHA-256 digest of those words and source_quote_read_at the date they were read. To verify a figure, open the source_url page, find the quoted words and check that they state the figure in the row. The basis column says how a band’s rate applies: nil, marginal (on each dollar from repayment_income_from, which is the dollar after the threshold, plus base_repayment) or total (on the whole repayment income). Cite as Duguid, R. (2026). Study and training loan repayment thresholds by year [Data set]. https://duguid.com.au/rates/study-loan-repayment/. Verify against current ATO guidance before relying on a figure.
 
 ## Worked example
 
@@ -4412,7 +4418,7 @@ Tax prompt guide and refusal examples: documented scenarios from the external Dr
 
 Fictional cash flow example: a worked forecast using au-fpa-pack, built on openfpa.
 
-Third-party libraries, official guidance and primary sources this work depends on or sits beside. None is maintained here; each link goes to its own home.
+These projects and agencies maintain the libraries, guidance and primary sources listed here. The 5 GitHub links were checked on 22 December 2026.
 
 OpenAccountants tax guides for coding agents Xero Python SDK (official) Xero Node SDK (official) tap-xero Singer tap for the Xero API Excel Labs Advanced Formula Environment STP employer reporting guidelines Federal Register of Legislation ATO Legal Database ATO dataset catalogue on data.gov.au (archived 19 April 2026) Standard Business Reporting developer resources SuperStream technical standards
 
@@ -15405,6 +15411,8 @@ Opening bank balance (AUD) Minimum cash buffer (AUD) Original receipt week Recei
 
 Enter bank receipts and payments for each week, including GST where cash includes it. Include BAS, payroll, super, loan payments, capital purchases and drawings in their expected payment weeks. A delayed receipt must already be included in the original week’s total.
 
+Fictional Payday Super example. A business pays $600 in super per pay run. If 2 payments leave its bank in week 3, add $1,200 to that week’s payments. Leave it out if the payroll total already includes it. Use the expected bank debit dates for this forecast and check fund receipt separately.
+
 Week | Receipts (AUD) | Payments (AUD)
 1 | |
 2 | |
@@ -25132,7 +25140,7 @@ Source: https://duguid.com.au/privacy/
 
 The duguid.com.au privacy notice explains how the site handles browser calculations, hosting and feedback.
 
-Published 12 September 2026. Last reviewed 11 December 2026.
+Published 12 September 2026. Last reviewed 22 December 2026.
 
 ## Browser calculations
 
@@ -25141,6 +25149,12 @@ The calculators work in your browser. The site does not automatically save your 
 Share links put inputs after the # in the address. The browser leaves that part out of its request to the site. Anyone with the link, your browser history or a saved scenario file may see the figures. Older depreciation links put figures before the #. Opening one sends them to the host on the first request. Create a fresh link before sharing it.
 
 The accounting questions and depreciation searches put terms and filters in the page address. They appear in browser history and can reach the host if you submit a form, open a saved link or reload. Keep confidential information out of searches. The calculator directories remember filters for the current history entry.
+
+## Local tools and AI apps
+
+The Excel workbook, file review commands and local accounting server can run on your computer without a model provider. The Xero exporter contacts Xero to read the report you authorise and saves a CSV on your computer.
+
+If you connect a local tool to a cloud AI app, the app may send your prompt, tool inputs, results and excerpts from files to its model provider. Check the app’s sharing and retention settings before connecting it. Use fictional data for trials. See the data and privacy boundary for details.
 
 ## Hosted accounting connector
 
@@ -25198,6 +25212,8 @@ Automated checks find only some barriers. I have not tested the site with screen
 
 ## Links
 
+- Xero exporter: https://duguid.com.au/tools/xero-trial-balance/
+- data and privacy boundary: https://duguid.com.au/evidence/#data-and-privacy-boundary
 - hosted connector: https://duguid.com.au/works-with/claude/
 - v0.2.0 Worker: https://github.com/ryanduguid/australian-accounting/tree/4569d3865540332522b6376dab25af999badd968/tools/aus-accounting-connector
 - contact page: https://duguid.com.au/contact/

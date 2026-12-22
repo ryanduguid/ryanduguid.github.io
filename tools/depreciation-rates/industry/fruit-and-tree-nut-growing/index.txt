@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-tree-n
 
 106 effective lives in Table A of the Commissioner’s 2025 effective life determination for Fruit and tree nut growing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -156,6 +156,31 @@ Asset group · Horticultural plants: / Tropical: | | | |
 Horticultural plants: / Avocados (Tropical) | 20 years | 5.00% | 10.00% | 1 January 2001
 Horticultural plants: / Mangoes (Tropical) | 30 years | 3.33% | 6.67% | 1 January 2001
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Applicators
+- Compare Bins
+- Compare Blowers
+- Compare Chainsaws
+- Compare Compressors
+- Compare Elevating work platforms
+- Compare Elevators
+- Compare Fertiliser spreaders
+- Compare Hand tools
+- Compare Harvesters
+- Compare Mowers
+- Compare Mulchers
+- Compare Planters
+- Compare Pumps
+- Compare Refractometers
+- Compare Slashers
+- Compare Spreaders
+- Compare Tanks
+- Compare Trailers
+- Compare Water pressure cleaners
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -276,6 +301,26 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Prunes (Stone fruit): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-tree-nut-growing/prunes/
 - Avocados (Tropical): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-tree-nut-growing/avocados/
 - Mangoes (Tropical): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-tree-nut-growing/mangoes/
+- Compare Applicators: https://duguid.com.au/tools/depreciation-rates/compare/applicators/
+- Compare Bins: https://duguid.com.au/tools/depreciation-rates/compare/bins/
+- Compare Blowers: https://duguid.com.au/tools/depreciation-rates/compare/blowers/
+- Compare Chainsaws: https://duguid.com.au/tools/depreciation-rates/compare/chainsaws/
+- Compare Compressors: https://duguid.com.au/tools/depreciation-rates/compare/compressors/
+- Compare Elevating work platforms: https://duguid.com.au/tools/depreciation-rates/compare/elevating-work-platforms/
+- Compare Elevators: https://duguid.com.au/tools/depreciation-rates/compare/elevators/
+- Compare Fertiliser spreaders: https://duguid.com.au/tools/depreciation-rates/compare/fertiliser-spreaders/
+- Compare Hand tools: https://duguid.com.au/tools/depreciation-rates/compare/hand-tools/
+- Compare Harvesters: https://duguid.com.au/tools/depreciation-rates/compare/harvesters/
+- Compare Mowers: https://duguid.com.au/tools/depreciation-rates/compare/mowers/
+- Compare Mulchers: https://duguid.com.au/tools/depreciation-rates/compare/mulchers/
+- Compare Planters: https://duguid.com.au/tools/depreciation-rates/compare/planters/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Refractometers: https://duguid.com.au/tools/depreciation-rates/compare/refractometers/
+- Compare Slashers: https://duguid.com.au/tools/depreciation-rates/compare/slashers/
+- Compare Spreaders: https://duguid.com.au/tools/depreciation-rates/compare/spreaders/
+- Compare Tanks: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
+- Compare Trailers: https://duguid.com.au/tools/depreciation-rates/compare/trailers/
+- Compare Water pressure cleaners: https://duguid.com.au/tools/depreciation-rates/compare/water-pressure-cleaners/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

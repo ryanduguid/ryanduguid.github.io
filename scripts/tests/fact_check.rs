@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/test_fact_check.py: offline checks for source attribution, evidence
+//! Fact-check tests: offline checks for source attribution, evidence
 //! qualifications and the rates dataset values, against the rendered checked tree.
 mod common;
 
@@ -1574,11 +1574,30 @@ fn rates_dataset_values() {
     let expected = [
         ((1, "general-tax"), scale),
         (
-            (20, "deductions"),
+            (10, "general-tax"),
             vec![format!(
                 "${}",
-                fmt(",", value(&values, "instant-asset-write-off-threshold"))
+                fmt(
+                    ",",
+                    value(&values, "instant-asset-write-off-threshold-from-2026-07-01")
+                )
             )],
+        ),
+        (
+            (20, "deductions"),
+            vec![
+                format!(
+                    "${}",
+                    fmt(",", value(&values, "instant-asset-write-off-threshold"))
+                ),
+                format!(
+                    "${}",
+                    fmt(
+                        ",",
+                        value(&values, "instant-asset-write-off-threshold-from-2026-07-01")
+                    )
+                ),
+            ],
         ),
         (
             (32, "gst-bas"),
@@ -1604,6 +1623,65 @@ fn rates_dataset_values() {
             );
         }
     }
+    let write_off_fact = fact(20, "deductions");
+    assert!(
+        write_off_fact.contains("2025-26") && write_off_fact.contains("1 July 2026"),
+        "question 20 must state both instant asset write-off periods: {write_off_fact}"
+    );
+}
+
+#[test]
+fn instant_asset_write_off_extract_pins_both_periods() {
+    let repo = std::path::Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/.."));
+    let load = |rel: &str| pyjson::loads(&site_tools::read(&repo.join(rel)).unwrap()).unwrap();
+    let extract = load("scripts/rates_dataset_extract.json");
+    assert!(site_tools::pyre::fullmatch(
+        "[0-9a-f]{40}",
+        0,
+        &text_of(get(&extract, "commit"))
+    ));
+    let Json::Object(records) = get(&extract, "records") else {
+        panic!()
+    };
+    let values: Vec<(String, Json)> = records
+        .iter()
+        .map(|(name, record)| {
+            assert!(site_tools::pyre::fullmatch(
+                "[0-9a-f]{64}",
+                0,
+                &text_of(get(record, "sha256"))
+            ));
+            (name.clone(), get(record, "value").clone())
+        })
+        .collect();
+    let temporary = value(&values, "instant-asset-write-off-threshold");
+    let permanent = value(&values, "instant-asset-write-off-threshold-from-2026-07-01");
+    let questions = load("_data/accounting_questions.json");
+    let Json::Array(items) = get(&questions, "questions") else {
+        panic!()
+    };
+    let q_fact = |id: i64| -> String {
+        let item = items
+            .iter()
+            .find(|q| get(q, "id") == &Json::Int(id.into()))
+            .unwrap_or_else(|| panic!("question {id}"));
+        text_of(get(item, "fact"))
+    };
+    let q10 = q_fact(10);
+    let q20 = q_fact(20);
+    let temp_fig = format!("${}", fmt(",", temporary));
+    let perm_fig = format!("${}", fmt(",", permanent));
+    assert!(
+        q10.contains(&perm_fig) && q10.contains("1 July 2026"),
+        "{q10}"
+    );
+    assert!(
+        q20.contains(&temp_fig)
+            && q20.contains(&perm_fig)
+            && q20.contains("2025-26")
+            && q20.contains("1 July 2026"),
+        "{q20}"
+    );
 }
 
 #[test]

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/dust-extractors/
 
 Rows named ‘Dust extractors’ have an effective life of 10 to 20 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 2 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -37,6 +37,12 @@ Dust extractors and collectors | Dairy product manufacturing | 20 years | 5.00% 
 Barley and malt cleaning assets (including deculmers, dust extractors, indented cylinders, magnetic cleaners, malt shakers, screeners) | Grain mill product manufacturing | 15 years | 6.67% | 13.33%
 Portable dust extractors | Wooden furniture and upholstered seat manufacturing | 5 years | 20.00% | 40.00%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Dust extractors’ across industries.
+
+Broader: Extractors.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -59,6 +65,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Dust extractors and collectors: https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/dust-extractors-and-collectors/
 - Barley and malt cleaning assets (including deculmers, dust extractors, indented cylinders, magnetic cleaners, malt shakers, screeners): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/barley-and-malt-cleaning-assets/
 - Portable dust extractors: https://duguid.com.au/tools/depreciation-rates/industry/wooden-furniture-and-upholstered-seat/portable-dust-extractors/
+- Extractors: https://duguid.com.au/tools/depreciation-rates/compare/extractors/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

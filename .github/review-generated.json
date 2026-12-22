@@ -208,6 +208,7 @@
     "tools/company-tax-franking/index.txt",
     "tools/depreciation-rates/asset/**",
     "tools/depreciation-rates/compare/**",
+    "tools/depreciation-rates/effective-life-names.json",
     "tools/depreciation-rates/index.txt",
     "tools/depreciation-rates/industry/**",
     "tools/depreciation-rates/llms.txt",

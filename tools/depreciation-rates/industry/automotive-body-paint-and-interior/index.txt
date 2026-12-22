@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/automotive-body-
 
 39 effective lives in Table A of the Commissioner’s 2025 effective life determination for Automotive body, paint and interior repair n.e.c..
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -71,6 +71,25 @@ Smash repair assets: / Tanks (Waste water filtering system assets) | 15 years | 
 Water pressure cleaners (Smash repair assets) | 3 years | 33.33% | 66.67% | 1 July 2009
 Welders (Smash repair assets) | 5 years | 20.00% | 40.00% | 1 July 2009
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Air compressors
+- Compare Boilers
+- Compare Control systems
+- Compare Door controls and motor drive systems for rapid roller doors
+- Compare Dust extraction systems
+- Compare Hoists
+- Compare Pumps
+- Compare Spectrophotometers
+- Compare Spray guns
+- Compare Steam cleaners
+- Compare Tanks
+- Compare Vacuum cleaners
+- Compare Water pressure cleaners
+- Compare Welders
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -121,6 +140,20 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Tanks (Waste water filtering system assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-body-paint-and-interior/smash-repair-assets-tanks/
 - Water pressure cleaners (Smash repair assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-body-paint-and-interior/water-pressure-cleaners/
 - Welders (Smash repair assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-body-paint-and-interior/welders/
+- Compare Air compressors: https://duguid.com.au/tools/depreciation-rates/compare/air-compressors/
+- Compare Boilers: https://duguid.com.au/tools/depreciation-rates/compare/boilers/
+- Compare Control systems: https://duguid.com.au/tools/depreciation-rates/compare/control-systems/
+- Compare Door controls and motor drive systems for rapid roller doors: https://duguid.com.au/tools/depreciation-rates/compare/door-controls-and-motor-drive-systems-for-rapid-roller-doors/
+- Compare Dust extraction systems: https://duguid.com.au/tools/depreciation-rates/compare/dust-extraction-systems/
+- Compare Hoists: https://duguid.com.au/tools/depreciation-rates/compare/hoists/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Spectrophotometers: https://duguid.com.au/tools/depreciation-rates/compare/spectrophotometers/
+- Compare Spray guns: https://duguid.com.au/tools/depreciation-rates/compare/spray-guns/
+- Compare Steam cleaners: https://duguid.com.au/tools/depreciation-rates/compare/steam-cleaners/
+- Compare Tanks: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
+- Compare Vacuum cleaners: https://duguid.com.au/tools/depreciation-rates/compare/vacuum-cleaners/
+- Compare Water pressure cleaners: https://duguid.com.au/tools/depreciation-rates/compare/water-pressure-cleaners/
+- Compare Welders: https://duguid.com.au/tools/depreciation-rates/compare/welders/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

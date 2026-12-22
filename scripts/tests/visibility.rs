@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/test_visibility_benchmark.py: the validator, summariser and command line.
+//! Visibility benchmark tests: the validator, summariser and command line.
 mod common;
 
 use common::json;

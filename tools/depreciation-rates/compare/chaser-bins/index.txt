@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/chaser-bins/
 
 Rows named ‘Chaser bins’ have an effective life of 15 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 2 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -35,6 +35,12 @@ Related rows. Effective lives and rates from the source determination.
 Row | Industry or table | Life | Prime cost | Diminishing value
 Trailers (including grape chaser bins) | Fruit and tree nut growing | 15 years | 6.67% | 13.33%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Chaser bins’ across industries.
+
+Broader: Bins.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -55,6 +61,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Chaser bins (Harvesting assets): https://duguid.com.au/tools/depreciation-rates/industry/agriculture/chaser-bins/
 - Chaser bins (Product and raw material handling and receiving assets): https://duguid.com.au/tools/depreciation-rates/industry/other-agriculture-and-fishing-support/chaser-bins/
 - Trailers (including grape chaser bins): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-tree-nut-growing/fruit-growing-assets-trailers/
+- Bins: https://duguid.com.au/tools/depreciation-rates/compare/bins/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

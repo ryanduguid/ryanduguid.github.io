@@ -48,7 +48,7 @@
       "a9ed4143a3bae1350fa384ce68cb3494c112d8bf8d4675fd3a584128b3a760fb"
     ],
     "privacy/index.html": [
-      "626baf218cb99eba03b164a2880930b899d3e944bec0bb34bc24f0f95b65badd"
+      "8d3179aca68cc400def211b70cd44a2e5c10d32f3fe80369f49b15e5a80d2087"
     ],
     "rates/announced-not-yet-law/index.html": [
       "a66f573acd664456a922096d5df607aeb0a31028b115651e1e237f6a9d87623b"
@@ -66,13 +66,13 @@
       "19bb1b684b5600eeb6eac7811cad1f16736d8b213297eee8f8aafc59d0283e71"
     ],
     "rates/fbt-rate/index.html": [
-      "62d86f114262598aeb60637382eff4221bbb9f49830fb2244b76d890a867a819"
+      "8281b5a3bb22ed4867c94c99b9677795ea9186aa4bce90066ee8c54056e202a5"
     ],
     "rates/general-interest-charge/index.html": [
       "3dd525c0fe4bfdf9746173566601405a860515755a0b3198d6d9bf6b39384d4c"
     ],
     "rates/index.html": [
-      "87fa0b4d072b5cb0f15376b9d6b5e24ea3df4ed422db8123afb096760d6fc966"
+      "9c96061ca69c37aa6c874b31b6c98949272dbefeecc4d3a20df67643aba6a894"
     ],
     "rates/individual-income-tax/index.html": [
       "8bcff9fc5b7c7fe1eb05099c9b54a6a6b20b521beef1fe8e7335bdebb3e38440"
@@ -84,7 +84,7 @@
       "d2da18f21c34c8ce13a8e4c0b17ed5667ad1ef4ff13c6a92f12e7f419829c049"
     ],
     "rates/study-loan-repayment/index.html": [
-      "4abc0af9f02f04a12a194334a7c0650bad319a3d3dc539bd9036a8b52498a9b0"
+      "0232c2aec4172ef006785869058613207656a51b109f2a30b28e866c9cf52c05"
     ],
     "rates/super-guarantee/index.html": [
       "5c5f2d2be21ad7c7809117bcf21d76973869bc12c1e0f6c6ad8dd41721179df4"
@@ -626,7 +626,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "547f62b6f29193496c1fb5ac8919438d81bd6eb17f25068e886bfe682bbd4542"
+    "sitemap.xml": "db7becb9f1c423a4a7a8f37a231e0777e7f5e2dc408c7569faa5ab22701846be"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

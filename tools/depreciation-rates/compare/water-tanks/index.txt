@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/water-tanks/
 
 Rows named or headed ‘Water tanks’ most often have an effective life of 25 years: 4 of the 7 that the Commissioner’s 2025 effective life determination lists across 4 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -45,6 +45,12 @@ Tanks (including washing and water tanks) | Railway rolling stock manufacturing 
 Clear water tanks (Bore water treatment assets) | Water supply | 80 years | 1.25% | 2.50%
 Clear water tanks (Water treatment assets) | Water supply | 80 years | 1.25% | 2.50%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Water tanks’ across industries.
+
+Broader: Tanks.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -75,6 +81,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Tanks (including washing and water tanks): https://duguid.com.au/tools/depreciation-rates/industry/railway-rolling-stock-manufacturing-and/tanks/
 - Clear water tanks (Bore water treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/bore-water-treatment-assets-clear-water-tanks/
 - Clear water tanks (Water treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/water-treatment-assets-clear-water-tanks/
+- Tanks: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

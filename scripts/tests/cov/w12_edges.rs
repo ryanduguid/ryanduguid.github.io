@@ -271,6 +271,20 @@ fn check_seo_run_logs_description_length_warning() {
     write(root, "llms.txt", "# Site\n");
     write(root, "sitemap.xml", "<urlset></urlset>");
     assert_eq!(check_seo::run(root).unwrap(), 1);
+    let output = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
+        .arg("check_seo")
+        .env("SITE_ROOT", root)
+        .output()
+        .unwrap();
+    let stdout = String::from_utf8(output.stdout).unwrap();
+    assert_eq!(output.status.code(), Some(1), "{stdout}");
+    assert!(
+        stdout.contains(&format!(
+            "  WARN index.html: meta description is {} characters, likely truncated in results",
+            seo_core::DESC_WARN + 5
+        )),
+        "{stdout}"
+    );
 }
 
 struct ScriptedGit(Vec<Result<String, GitError>>);
@@ -372,7 +386,10 @@ fn effective_life_render_joins_multiple_table_a_divisions() {
         read: jiff::civil::date(2026, 11, 13),
     };
     let rendered = effective_life::render(&det, &"0".repeat(64), &src);
-    assert!(rendered.contains("    ]},\n"));
+    let one = rendered.find("\"heading\": \"ONE\"").unwrap();
+    let sep = rendered.find("    ]},\n").unwrap();
+    let two = rendered.find("\"heading\": \"TWO\"").unwrap();
+    assert!(one < sep && sep < two, "{rendered}");
 }
 
 #[test]

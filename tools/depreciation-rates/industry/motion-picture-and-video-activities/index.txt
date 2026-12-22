@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-a
 
 91 effective lives in Table A of the Commissioner’s 2025 effective life determination for Motion picture and video activities.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -124,6 +124,24 @@ Speakers (Sound recording assets) | 5 years | 20.00% | 40.00% | 1 January 2006
 Sound recording assets: / Vision switchers | 5 years | 20.00% | 40.00% | 1 January 2006
 Video monitors | 5 years | 20.00% | 40.00% | 1 January 2006
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Amplifiers and pre-amplifiers
+- Compare Cameras
+- Compare Camera lenses
+- Compare Chemical storage tanks
+- Compare Digital audio players and recorders
+- Compare Digital cameras
+- Compare Dollies
+- Compare DVD players
+- Compare Lighting control systems
+- Compare Monitors
+- Compare Screens
+- Compare Speakers
+- Compare Waste water treatment assets
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -237,6 +255,19 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Speakers (Sound recording assets): https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-and-video-activities/sound-recording-assets-speakers/
 - Vision switchers: https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-and-video-activities/vision-switchers/
 - Video monitors: https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-and-video-activities/video-monitors/
+- Compare Amplifiers and pre-amplifiers: https://duguid.com.au/tools/depreciation-rates/compare/amplifiers-and-pre-amplifiers/
+- Compare Cameras: https://duguid.com.au/tools/depreciation-rates/compare/cameras/
+- Compare Camera lenses: https://duguid.com.au/tools/depreciation-rates/compare/camera-lenses/
+- Compare Chemical storage tanks: https://duguid.com.au/tools/depreciation-rates/compare/chemical-storage-tanks/
+- Compare Digital audio players and recorders: https://duguid.com.au/tools/depreciation-rates/compare/digital-audio-players-and-recorders/
+- Compare Digital cameras: https://duguid.com.au/tools/depreciation-rates/compare/digital-cameras/
+- Compare Dollies: https://duguid.com.au/tools/depreciation-rates/compare/dollies/
+- Compare DVD players: https://duguid.com.au/tools/depreciation-rates/compare/dvd-players/
+- Compare Lighting control systems: https://duguid.com.au/tools/depreciation-rates/compare/lighting-control-systems/
+- Compare Monitors: https://duguid.com.au/tools/depreciation-rates/compare/monitors/
+- Compare Screens: https://duguid.com.au/tools/depreciation-rates/compare/screens/
+- Compare Speakers: https://duguid.com.au/tools/depreciation-rates/compare/speakers/
+- Compare Waste water treatment assets: https://duguid.com.au/tools/depreciation-rates/compare/waste-water-treatment-assets/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

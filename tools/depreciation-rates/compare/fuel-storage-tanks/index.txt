@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/fuel-storage-tank
 
 Rows named ‘Fuel storage tanks’ most often have an effective life of 30 years: 2 of the 3 that the Commissioner’s 2025 effective life determination lists across 3 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -36,6 +36,12 @@ Related rows. Effective lives and rates from the source determination.
 Row | Industry or table | Life | Prime cost | Diminishing value
 Underground fuel storage tanks – steel and fibreglass | Fuel retailing | 20 years | 5.00% | 10.00%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Fuel storage tanks’ across industries.
+
+Broader: Storage tanks and Tanks.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -57,6 +63,8 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Fuel storage tanks (Infrastructure support assets): https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/fuel-storage-tanks/
 - Fuel storage tanks (Storage tanks): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/fuel-storage-tanks/
 - Underground fuel storage tanks – steel and fibreglass: https://duguid.com.au/tools/depreciation-rates/industry/fuel-retailing/underground-fuel-storage-tanks-steel-and-fibreglass/
+- Storage tanks: https://duguid.com.au/tools/depreciation-rates/compare/storage-tanks/
+- Tanks: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

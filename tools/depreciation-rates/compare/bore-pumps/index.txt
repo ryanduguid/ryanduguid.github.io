@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/bore-pumps/
 
 Rows named ‘Bore pumps’ have an effective life of 7 to 10 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 2 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -35,6 +35,12 @@ Related rows. Effective lives and rates from the source determination.
 Row | Industry or table | Life | Prime cost | Diminishing value
 Bore pumps, effluent and manure pumps | AGRICULTURE, FORESTRY AND FISHING | 7 years | 14.29% | 28.57%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Bore pumps’ across industries.
+
+Broader: Pumps.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -55,6 +61,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Bore pumps (Pumps): https://duguid.com.au/tools/depreciation-rates/industry/other-non-metallic-mineral-mining-and/bore-pumps/
 - Bore pumps (Water assets): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/bore-pumps/
 - Bore pumps, effluent and manure pumps: https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/bore-pumps-effluent-and-manure-pumps/
+- Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

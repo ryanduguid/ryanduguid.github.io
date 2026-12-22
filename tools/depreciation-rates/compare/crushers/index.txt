@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/crushers/
 
 Rows named or headed ‘Crushers’ have an effective life of 13 to 25 years in the Commissioner’s 2025 effective life determination, which lists 13 of them across 6 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -62,6 +62,12 @@ Cone crushers | Scientific testing and analysis services | 20 years | 5.00% | 10
 Jaw crushers (Mineral processing and metallurgical laboratory assets / Sample preparation assets / Scientific testing and analysis services) | Scientific testing and analysis services | 10 years | 10.00% | 20.00%
 Oil filter crushers | Automotive repair and maintenance | 10 years | 10.00% | 20.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Crushers’ across industries.
+
+Narrower: Jaw crushers.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -109,6 +115,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Cone crushers: https://duguid.com.au/tools/depreciation-rates/industry/scientific-testing-and-analysis-services/cone-crushers/
 - Jaw crushers (Mineral processing and metallurgical laboratory assets / Sample preparation assets / Scientific testing and analysis services): https://duguid.com.au/tools/depreciation-rates/industry/scientific-testing-and-analysis-services/mineral-processing-and-jaw-crushers/
 - Oil filter crushers: https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/oil-filter-crushers/
+- Jaw crushers: https://duguid.com.au/tools/depreciation-rates/compare/jaw-crushers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

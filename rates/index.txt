@@ -406,7 +406,10 @@ let
         {"base_repayment", Int64.Type},
         {"rate_percent", type number},
         {"source_url", type text},
-        {"checked_at", type date}
+        {"checked_at", type date},
+        {"source_quote", type text},
+        {"source_quote_sha256", type text},
+        {"source_quote_read_at", type date}
     }, "en-AU")
 in
     Rates
@@ -509,7 +512,10 @@ let
         {"rule", type text},
         {"notes", type text},
         {"source_url", type text},
-        {"checked_at", type date}
+        {"checked_at", type date},
+        {"source_quote", type text},
+        {"source_quote_sha256", type text},
+        {"source_quote_read_at", type date}
     }, "en-AU")
 in
     Rates

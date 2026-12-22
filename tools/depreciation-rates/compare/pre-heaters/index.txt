@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/pre-heaters/
 
 Rows named ‘Pre-heaters’ have an effective life of 15 to 25 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 2 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -38,6 +38,12 @@ Distillation columns, dephlegorators, pumps, tanks, coolers, condensers and pre 
 Sludge tanks, pre heaters, distillation columns, tanks, decanters, condensers, and pumps | Iron smelting and steel manufacturing | 35 years | 2.86% | 5.71%
 Ingot pre-heaters | Non-ferrous metal casting | 20 years | 5.00% | 10.00%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Pre-heaters’ across industries.
+
+Broader: Heaters.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -61,6 +67,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Distillation columns, dephlegorators, pumps, tanks, coolers, condensers and pre heaters: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/distillation-columns-dephlegorators-pumps-tanks-coolers/
 - Sludge tanks, pre heaters, distillation columns, tanks, decanters, condensers, and pumps: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/sludge-tanks-pre-heaters-distillation-columns-tanks/
 - Ingot pre-heaters: https://duguid.com.au/tools/depreciation-rates/industry/non-ferrous-metal-casting/ingot-pre-heaters/
+- Heaters: https://duguid.com.au/tools/depreciation-rates/compare/heaters/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

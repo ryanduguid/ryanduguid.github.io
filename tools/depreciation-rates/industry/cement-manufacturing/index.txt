@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/cement-manufactu
 
 55 effective lives in Table A of the Commissioner’s 2025 effective life determination for Cement manufacturing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -93,6 +93,40 @@ Support assets: / Testing equipment: / Generally (including spectrometers, gas c
 Support assets: / Testing equipment: / Raw material analysers | 5 years | 20.00% | 40.00% | 1 July 2011
 Support assets: / Testing equipment: / XRF/XRD analysers | 5 years | 20.00% | 40.00% | 1 July 2011
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Air compression assets
+- Compare Ball mills
+- Compare Bucket elevators
+- Compare Control systems
+- Compare Conveyor systems
+- Compare Cooling assets
+- Compare Cranes
+- Compare Dedusting fans
+- Compare Drying assets
+- Compare Electrostatic precipitators
+- Compare Emissions control assets
+- Compare Fluid bed dryers
+- Compare Hammer mills
+- Compare Hoists
+- Compare Kilns
+- Compare Packaging assets
+- Compare Palletisers
+- Compare Power generators
+- Compare Pressure vessels
+- Compare Pumps
+- Compare Roller mills
+- Compare Scrapers
+- Compare Silos
+- Compare Stacks
+- Compare Stackers
+- Compare Switchboards
+- Compare Transformers
+- Compare Weighbridges
+- Compare Wrappers
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -161,6 +195,35 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Generally (including spectrometers, gas chromatographs, titrators, calorimeters, laser granulometers, photometers, moisture analysers, drying ovens): https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/generally/
 - Raw material analysers: https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/raw-material-analysers/
 - XRF/XRD analysers: https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/xrf-xrd-analysers/
+- Compare Air compression assets: https://duguid.com.au/tools/depreciation-rates/compare/air-compression-assets/
+- Compare Ball mills: https://duguid.com.au/tools/depreciation-rates/compare/ball-mills/
+- Compare Bucket elevators: https://duguid.com.au/tools/depreciation-rates/compare/bucket-elevators/
+- Compare Control systems: https://duguid.com.au/tools/depreciation-rates/compare/control-systems/
+- Compare Conveyor systems: https://duguid.com.au/tools/depreciation-rates/compare/conveyor-systems/
+- Compare Cooling assets: https://duguid.com.au/tools/depreciation-rates/compare/cooling-assets/
+- Compare Cranes: https://duguid.com.au/tools/depreciation-rates/compare/cranes/
+- Compare Dedusting fans: https://duguid.com.au/tools/depreciation-rates/compare/dedusting-fans/
+- Compare Drying assets: https://duguid.com.au/tools/depreciation-rates/compare/drying-assets/
+- Compare Electrostatic precipitators: https://duguid.com.au/tools/depreciation-rates/compare/electrostatic-precipitators/
+- Compare Emissions control assets: https://duguid.com.au/tools/depreciation-rates/compare/emissions-control-assets/
+- Compare Fluid bed dryers: https://duguid.com.au/tools/depreciation-rates/compare/fluid-bed-dryers/
+- Compare Hammer mills: https://duguid.com.au/tools/depreciation-rates/compare/hammer-mills/
+- Compare Hoists: https://duguid.com.au/tools/depreciation-rates/compare/hoists/
+- Compare Kilns: https://duguid.com.au/tools/depreciation-rates/compare/kilns/
+- Compare Packaging assets: https://duguid.com.au/tools/depreciation-rates/compare/packaging-assets/
+- Compare Palletisers: https://duguid.com.au/tools/depreciation-rates/compare/palletisers/
+- Compare Power generators: https://duguid.com.au/tools/depreciation-rates/compare/power-generators/
+- Compare Pressure vessels: https://duguid.com.au/tools/depreciation-rates/compare/pressure-vessels/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Roller mills: https://duguid.com.au/tools/depreciation-rates/compare/roller-mills/
+- Compare Scrapers: https://duguid.com.au/tools/depreciation-rates/compare/scrapers/
+- Compare Silos: https://duguid.com.au/tools/depreciation-rates/compare/silos/
+- Compare Stacks: https://duguid.com.au/tools/depreciation-rates/compare/stacks/
+- Compare Stackers: https://duguid.com.au/tools/depreciation-rates/compare/stackers/
+- Compare Switchboards: https://duguid.com.au/tools/depreciation-rates/compare/switchboards/
+- Compare Transformers: https://duguid.com.au/tools/depreciation-rates/compare/transformers/
+- Compare Weighbridges: https://duguid.com.au/tools/depreciation-rates/compare/weighbridges/
+- Compare Wrappers: https://duguid.com.au/tools/depreciation-rates/compare/wrappers/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

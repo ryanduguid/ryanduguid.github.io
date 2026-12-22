@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/digital-cameras/
 
 Rows named or headed ‘Digital cameras’ most often have an effective life of 3 years: 5 of the 9 that the Commissioner’s 2025 effective life determination lists across 3 industries and Table B.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -32,6 +32,12 @@ SLR cameras (including full-frame SLR cameras) | Professional photographic servi
 Camera lenses (Digital cameras) | Table B, Digital cameras | 5 years | 20.00% | 40.00%
 Medium format single lens reflex (SLR) system (including camera bodies and digital backs) | Table B, Digital cameras | 4 years | 25.00% | 50.00%
 Others (Digital cameras) | Table B, Digital cameras | 3 years | 33.33% | 66.67%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Digital cameras’ across industries.
+
+Broader: Cameras.
 
 ## Work out a deduction
 
@@ -58,6 +64,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Camera lenses (Digital cameras): https://duguid.com.au/tools/depreciation-rates/asset/digital-cameras/camera-lenses/
 - Medium format single lens reflex (SLR) system (including camera bodies and digital backs): https://duguid.com.au/tools/depreciation-rates/asset/digital-cameras/medium-format-single-lens-reflex-system/
 - Others (Digital cameras): https://duguid.com.au/tools/depreciation-rates/asset/digital-cameras/others/
+- Cameras: https://duguid.com.au/tools/depreciation-rates/compare/cameras/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

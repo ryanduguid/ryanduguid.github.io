@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/jaw-crushers/
 
 Rows named ‘Jaw crushers’ most often have an effective life of 10 years: 2 of the 3 that the Commissioner’s 2025 effective life determination lists across 2 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -26,6 +26,12 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Jaw crushers (Crushing assets) | Gold ore mining | 20 years | 5.00% | 10.00%
 Jaw crushers (Coal laboratory assets / Sample preparation assets / Scientific testing and analysis services) | Scientific testing and analysis services | 10 years | 10.00% | 20.00%
 Jaw crushers (Mineral processing and metallurgical laboratory assets / Sample preparation assets / Scientific testing and analysis services) | Scientific testing and analysis services | 10 years | 10.00% | 20.00%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Jaw crushers’ across industries.
+
+Broader: Crushers.
 
 ## Work out a deduction
 
@@ -47,6 +53,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Jaw crushers (Crushing assets): https://duguid.com.au/tools/depreciation-rates/industry/gold-ore-mining/jaw-crushers/
 - Jaw crushers (Coal laboratory assets / Sample preparation assets / Scientific testing and analysis services): https://duguid.com.au/tools/depreciation-rates/industry/scientific-testing-and-analysis-services/coal-laboratory-assets-jaw-crushers/
 - Jaw crushers (Mineral processing and metallurgical laboratory assets / Sample preparation assets / Scientific testing and analysis services): https://duguid.com.au/tools/depreciation-rates/industry/scientific-testing-and-analysis-services/mineral-processing-and-jaw-crushers/
+- Crushers: https://duguid.com.au/tools/depreciation-rates/compare/crushers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/residential-prop
 
 167 effective lives in Table A of the Commissioner’s 2025 effective life determination for Residential property operators.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 The determination notes for this heading: where the terms ‘freestanding’ and ‘fixed’ are used in entries for residential property operators, they have the following meaning. Freestanding – items designed to be portable or movable. Any attachment to the premises is only for the item’s temporary stability. Fixed – annexed or attached by any means, for example screws, nails, bolts, glue, adhesive, grout or cement, but not merely for temporary stability.
 
@@ -240,6 +240,56 @@ Security and monitoring assets: / Security systems: / Detectors (including passi
 Security and monitoring assets: / Security systems: / Global System for Mobiles (GSM) units (Residential property operators) | 5 years | 20.00% | 40.00% | 1 July 2004
 Security and monitoring assets: / Security systems: / Noise makers (including bells and sirens) | 5 years | 20.00% | 40.00% | 1 July 2004
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Cameras
+- Compare Carpets
+- Compare CCTV systems
+- Compare Chillers
+- Compare Chlorinators
+- Compare Cleaners
+- Compare Cleaning assets
+- Compare Clothes dryers
+- Compare Code pads
+- Compare Condensing sets
+- Compare Control panels
+- Compare Cooling towers
+- Compare Covers
+- Compare Detectors
+- Compare Dishwashers
+- Compare DVD players
+- Compare Evaporative coolers
+- Compare Exhaust fans
+- Compare Filtration assets
+- Compare Freezers
+- Compare Furniture, freestanding
+- Compare Generators
+- Compare Heaters
+- Compare Hoses
+- Compare Hot water systems
+- Compare Lifts
+- Compare Microwave ovens
+- Compare Monitors
+- Compare Motors
+- Compare Ovens
+- Compare Pumps
+- Compare Radios
+- Compare Refrigerators
+- Compare Rollers
+- Compare Room units
+- Compare Sensors
+- Compare Speakers
+- Compare Stoves
+- Compare Strobe lights
+- Compare Switching units
+- Compare Television sets
+- Compare Vacuum cleaners
+- Compare Ventilation fans
+- Compare Washing machines
+- Compare Water pumps
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -426,6 +476,51 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Detectors (including passive infrared, photo sensors and vibration): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/security-and-monitoring-assets-detectors/
 - Global System for Mobiles (GSM) units (Residential property operators): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/global-system-for-mobiles-units/
 - Noise makers (including bells and sirens): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/noise-makers/
+- Compare Cameras: https://duguid.com.au/tools/depreciation-rates/compare/cameras/
+- Compare Carpets: https://duguid.com.au/tools/depreciation-rates/compare/carpets/
+- Compare CCTV systems: https://duguid.com.au/tools/depreciation-rates/compare/cctv-systems/
+- Compare Chillers: https://duguid.com.au/tools/depreciation-rates/compare/chillers/
+- Compare Chlorinators: https://duguid.com.au/tools/depreciation-rates/compare/chlorinators/
+- Compare Cleaners: https://duguid.com.au/tools/depreciation-rates/compare/cleaners/
+- Compare Cleaning assets: https://duguid.com.au/tools/depreciation-rates/compare/cleaning-assets/
+- Compare Clothes dryers: https://duguid.com.au/tools/depreciation-rates/compare/clothes-dryers/
+- Compare Code pads: https://duguid.com.au/tools/depreciation-rates/compare/code-pads/
+- Compare Condensing sets: https://duguid.com.au/tools/depreciation-rates/compare/condensing-sets/
+- Compare Control panels: https://duguid.com.au/tools/depreciation-rates/compare/control-panels/
+- Compare Cooling towers: https://duguid.com.au/tools/depreciation-rates/compare/cooling-towers/
+- Compare Covers: https://duguid.com.au/tools/depreciation-rates/compare/covers/
+- Compare Detectors: https://duguid.com.au/tools/depreciation-rates/compare/detectors/
+- Compare Dishwashers: https://duguid.com.au/tools/depreciation-rates/compare/dishwashers/
+- Compare DVD players: https://duguid.com.au/tools/depreciation-rates/compare/dvd-players/
+- Compare Evaporative coolers: https://duguid.com.au/tools/depreciation-rates/compare/evaporative-coolers/
+- Compare Exhaust fans: https://duguid.com.au/tools/depreciation-rates/compare/exhaust-fans/
+- Compare Filtration assets: https://duguid.com.au/tools/depreciation-rates/compare/filtration-assets/
+- Compare Freezers: https://duguid.com.au/tools/depreciation-rates/compare/freezers/
+- Compare Furniture, freestanding: https://duguid.com.au/tools/depreciation-rates/compare/furniture-freestanding/
+- Compare Generators: https://duguid.com.au/tools/depreciation-rates/compare/generators/
+- Compare Heaters: https://duguid.com.au/tools/depreciation-rates/compare/heaters/
+- Compare Hoses: https://duguid.com.au/tools/depreciation-rates/compare/hoses/
+- Compare Hot water systems: https://duguid.com.au/tools/depreciation-rates/compare/hot-water-systems/
+- Compare Lifts: https://duguid.com.au/tools/depreciation-rates/compare/lifts/
+- Compare Microwave ovens: https://duguid.com.au/tools/depreciation-rates/compare/microwave-ovens/
+- Compare Monitors: https://duguid.com.au/tools/depreciation-rates/compare/monitors/
+- Compare Motors: https://duguid.com.au/tools/depreciation-rates/compare/motors/
+- Compare Ovens: https://duguid.com.au/tools/depreciation-rates/compare/ovens/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Radios: https://duguid.com.au/tools/depreciation-rates/compare/radios/
+- Compare Refrigerators: https://duguid.com.au/tools/depreciation-rates/compare/refrigerators/
+- Compare Rollers: https://duguid.com.au/tools/depreciation-rates/compare/rollers/
+- Compare Room units: https://duguid.com.au/tools/depreciation-rates/compare/room-units/
+- Compare Sensors: https://duguid.com.au/tools/depreciation-rates/compare/sensors/
+- Compare Speakers: https://duguid.com.au/tools/depreciation-rates/compare/speakers/
+- Compare Stoves: https://duguid.com.au/tools/depreciation-rates/compare/stoves/
+- Compare Strobe lights: https://duguid.com.au/tools/depreciation-rates/compare/strobe-lights/
+- Compare Switching units: https://duguid.com.au/tools/depreciation-rates/compare/switching-units/
+- Compare Television sets: https://duguid.com.au/tools/depreciation-rates/compare/television-sets/
+- Compare Vacuum cleaners: https://duguid.com.au/tools/depreciation-rates/compare/vacuum-cleaners/
+- Compare Ventilation fans: https://duguid.com.au/tools/depreciation-rates/compare/ventilation-fans/
+- Compare Washing machines: https://duguid.com.au/tools/depreciation-rates/compare/washing-machines/
+- Compare Water pumps: https://duguid.com.au/tools/depreciation-rates/compare/water-pumps/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

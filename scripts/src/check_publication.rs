@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/check_publication.py: require current main and successful external producers
+//! Require current main and successful external producers
 //! before Pages publication.
 use crate::py;
 use crate::pyjson::{self, Json};

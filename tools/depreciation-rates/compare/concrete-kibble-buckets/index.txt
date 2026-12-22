@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/concrete-kibble-b
 
 Rows named ‘Concrete kibble buckets’ have an effective life of 15 years in the Commissioner’s 2025 effective life determination, which lists 3 of them across 2 industries and Table B.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -26,6 +26,12 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Concrete kibble buckets (CONSTRUCTION) | CONSTRUCTION | 15 years | 6.67% | 13.33%
 Concrete kibble buckets (Rental and hiring services (except real estate)) | Rental and hiring services (except real estate) | 15 years | 6.67% | 13.33%
 Concrete kibble buckets (Table B) | Table B, Concreting assets | 15 years | 6.67% | 13.33%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Concrete kibble buckets’ across industries.
+
+Broader: Buckets.
 
 ## Work out a deduction
 
@@ -46,6 +52,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Concrete kibble buckets (CONSTRUCTION): https://duguid.com.au/tools/depreciation-rates/industry/construction/concrete-kibble-buckets/
 - Concrete kibble buckets (Rental and hiring services (except real estate)): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/concrete-kibble-buckets/
 - Concrete kibble buckets (Table B): https://duguid.com.au/tools/depreciation-rates/asset/concreting-assets/concrete-kibble-buckets/
+- Buckets: https://duguid.com.au/tools/depreciation-rates/compare/buckets/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

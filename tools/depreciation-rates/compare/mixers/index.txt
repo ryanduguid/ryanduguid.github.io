@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/mixers/
 
 Rows named ‘Mixers’ most often have an effective life of 15 years: 9 of the 18 that the Commissioner’s 2025 effective life determination lists across 12 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -101,6 +101,12 @@ Concrete mixers (Table B) | Table B, Concreting assets | 4 years | 25.00% | 50.0
 Associated portable equipment (including amplifiers, microphones, speakers, mixers and music stands) | Table B, Musical instruments and associated equipment | 6 2/3 years | 15.00% | 30.00%
 Tapware (including taps, mixers and shower heads and assemblies) | Table B, Plumbing fixtures and fittings (including wall and floor tiles) provided mainly for employees and/or children of employees of an entity carrying on a business for the purpose of producing assessable income | 15 years | 6.67% | 13.33%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Mixers’ across industries.
+
+Narrower: Concrete mixers and Feed mixers.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -187,6 +193,8 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Concrete mixers (Table B): https://duguid.com.au/tools/depreciation-rates/asset/concreting-assets/concrete-mixers/
 - Associated portable equipment (including amplifiers, microphones, speakers, mixers and music stands): https://duguid.com.au/tools/depreciation-rates/asset/musical-instruments-and-associated/associated-portable-equipment/
 - Tapware (including taps, mixers and shower heads and assemblies): https://duguid.com.au/tools/depreciation-rates/asset/plumbing-fixtures-and-fittings-provided/tapware/
+- Concrete mixers: https://duguid.com.au/tools/depreciation-rates/compare/concrete-mixers/
+- Feed mixers: https://duguid.com.au/tools/depreciation-rates/compare/feed-mixers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

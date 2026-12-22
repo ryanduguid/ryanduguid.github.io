@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/cnc-milling-machi
 
 Rows named ‘CNC milling machines’ most often have an effective life of 10 years: 2 of the 3 that the Commissioner’s 2025 effective life determination lists across 3 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -26,6 +26,12 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 CNC milling machines (Machining/finishing assets) | Non-ferrous metal casting | 10 years | 10.00% | 20.00%
 CNC milling machines (Press shop assets) | Motor vehicle manufacturing | 10 years | 10.00% | 20.00%
 CNC milling machines (Optical lens grinding and contact lens manufacturing) | Photographic, optical and ophthalmic equipment manufacturing | 7 years | 14.29% | 28.57%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘CNC milling machines’ across industries.
+
+Broader: Milling machines.
 
 ## Work out a deduction
 
@@ -47,6 +53,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - CNC milling machines (Machining/finishing assets): https://duguid.com.au/tools/depreciation-rates/industry/non-ferrous-metal-casting/cnc-milling-machines/
 - CNC milling machines (Press shop assets): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/cnc-milling-machines/
 - CNC milling machines (Optical lens grinding and contact lens manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/photographic-optical-and-ophthalmic/cnc-milling-machines/
+- Milling machines: https://duguid.com.au/tools/depreciation-rates/compare/milling-machines/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

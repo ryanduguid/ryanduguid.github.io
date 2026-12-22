@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/flare-stacks/
 
 Rows named ‘Flare stacks’ have an effective life of 25 years in the Commissioner’s 2025 effective life determination, which lists 2 of them in 1 industry and Table B.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -36,6 +36,12 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Flare stacks – continuous use | Waste treatment and disposal services | 15 years | 6.67% | 13.33%
 Flare stacks – standby stacks | Waste treatment and disposal services | 7 1/2 years | 13.33% | 26.67%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Flare stacks’ across industries.
+
+Broader: Stacks.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -56,6 +62,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Flare stacks (Stacks (chimney stacks, exhaust stacks, flues etc)): https://duguid.com.au/tools/depreciation-rates/asset/stacks/flare-stacks/
 - Flare stacks – continuous use: https://duguid.com.au/tools/depreciation-rates/industry/waste-treatment-and-disposal-services/flare-stacks-continuous-use/
 - Flare stacks – standby stacks: https://duguid.com.au/tools/depreciation-rates/industry/waste-treatment-and-disposal-services/flare-stacks-standby-stacks/
+- Stacks: https://duguid.com.au/tools/depreciation-rates/compare/stacks/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

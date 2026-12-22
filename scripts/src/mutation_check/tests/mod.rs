@@ -4,7 +4,7 @@
 use super::targeting::tokenize;
 use super::*;
 use oxc_allocator::Allocator;
-use oxc_parser::Parser;
+use oxc_parser::{ParseOptions, Parser};
 use oxc_span::SourceType;
 use std::collections::HashSet;
 use std::time::{Duration, Instant};
@@ -487,12 +487,18 @@ fn replace_first_follows_javascript_replacement_patterns() {
 
 fn unlisted_test_import(path: &str, text: &str, listed: &HashSet<&str>) -> Option<String> {
     let allocator = Allocator::default();
-    let parsed = Parser::new(&allocator, text, SourceType::mjs()).parse();
+    let parsed = Parser::new(&allocator, text, SourceType::mjs())
+        .with_options(ParseOptions {
+            build_module_record: true,
+            ..ParseOptions::default()
+        })
+        .parse();
     if let Some(error) = parsed.diagnostics.errors().next() {
         panic!("{path}: {error}");
     }
     parsed
         .module_record
+        .expect("module record requested for the test import check")
         .requested_modules
         .keys()
         .filter_map(|specifier| specifier.strip_prefix("./"))

@@ -26,6 +26,8 @@ pub const LLMS_REL: &str = "tools/depreciation-rates/llms.txt";
 /// The links from the depreciation rates page to the index and group pages, which that
 /// page includes, so readers and crawlers without JavaScript reach every page.
 pub const INCLUDE_REL: &str = "_includes/effective-life-groups.html";
+/// The compact index of asset-name compare pages read by on-page search.
+pub const NAMES_REL: &str = "tools/depreciation-rates/effective-life-names.json";
 /// The site's IndexNow key, which `/<key>.txt` holds. IndexNow reads the key from that
 /// public file, so the key is no secret; it only proves the site sent the list.
 pub const INDEXNOW_KEY: &str = "d8fee9bfe727ec519b462f3401e7a0ae";
@@ -208,6 +210,18 @@ fn group_lists(site: &Site, table: Table) -> (String, usize) {
     (lists, parents.iter().map(|(_, links)| links.len()).sum())
 }
 
+/// The compact JSON array of `[label, url, named_count]` for on-page search compare links.
+fn names_json(site: &Site) -> String {
+    let entries: Vec<(&str, &str, usize)> = site
+        .plan
+        .names
+        .iter()
+        .zip(&site.plan.name_urls)
+        .map(|(name, url)| (name.label.as_str(), url.as_str(), name.named.len()))
+        .collect();
+    format!("{}\n", serde_json::json!(entries))
+}
+
 /// Every file of the family, from the data file's text and the address map's, if any.
 /// `today` dates new and changed pages; without it they are listed in `undated`.
 pub fn files(data_text: &str, map_text: Option<&str>, today: Option<&str>) -> Result<Build> {
@@ -251,6 +265,7 @@ pub fn files(data_text: &str, map_text: Option<&str>, today: Option<&str>) -> Re
         .files
         .insert(LLMS_REL.to_owned(), llms(&site, &records));
     build.files.insert(INCLUDE_REL.to_owned(), include(&site));
+    build.files.insert(NAMES_REL.to_owned(), names_json(&site));
     build
         .files
         .insert(MAP_REL.to_owned(), AddressMap::new(records)?.to_text());
@@ -301,7 +316,7 @@ fn committed(root: &Path) -> Result<Vec<String>> {
         }
     }
     out.extend(
-        [SITEMAP_REL, LLMS_REL, MAP_REL, INCLUDE_REL]
+        [SITEMAP_REL, LLMS_REL, MAP_REL, INCLUDE_REL, NAMES_REL]
             .iter()
             .filter(|rel| root.join(rel).is_file())
             .map(|rel| (*rel).to_owned()),
@@ -449,6 +464,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
         LLMS_REL,
         MAP_REL,
         INCLUDE_REL,
+        NAMES_REL,
     ] {
         reject_link(&root.join(rel))?;
     }

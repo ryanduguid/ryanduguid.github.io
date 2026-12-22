@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/programmable-logi
 
 Rows named ‘Programmable logic controllers’ have an effective life of 10 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 2 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -43,6 +43,12 @@ Programmable logic controllers (PLCs) and distributed control systems (DCS) | Ir
 Control system assets – programmable logic controllers (PLCs) and hardware | Water transport and support services | 10 years | 10.00% | 20.00%
 Control systems and control system assets (including control cabinets and panels, instruments, programmable logic controllers (PLCs), sensors, switchgear telemetry and variable speed drives (VSDs)) | Table B, Control systems and control system assets (including control cabinets and panels, instruments, programmable logic controllers (PLCs), sensors, switchgear telemetry and variable speed drives (VSDs)) | 10 years | 10.00% | 20.00%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Programmable logic controllers’ across industries.
+
+Broader: Controllers.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -71,6 +77,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Programmable logic controllers (PLCs) and distributed control systems (DCS): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/programmable-logic-controllers-and-distributed-control/
 - Control system assets – programmable logic controllers (PLCs) and hardware: https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/control-system-assets-programmable-logic-controllers-and/
 - Control systems and control system assets (including control cabinets and panels, instruments, programmable logic controllers (PLCs), sensors, switchgear telemetry and variable speed drives (VSDs)): https://duguid.com.au/tools/depreciation-rates/asset/control-systems-and-control-system/
+- Controllers: https://duguid.com.au/tools/depreciation-rates/compare/controllers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

@@ -3,7 +3,7 @@
 
 //! The page for each asset name, the page that lists the names and a row page's link to
 //! its name page.
-use super::{INDEX_NAME, Name, index_url, of, tally};
+use super::{INDEX_NAME, Name, for_group, index_url, of, related_names, tally};
 use crate::effective_life::Life;
 use crate::effective_life_pages::asset::{DESCRIPTION_MAX, rows_table};
 use crate::effective_life_pages::figures::{count, years};
@@ -237,6 +237,7 @@ pub fn render(site: &Site, index: usize) -> String {
             &name.related,
         ));
     }
+    out.push_str(&related_section(site, index));
     out.push_str(&format!(
         "        <section id=\"work-it-out\">\n        <h2>Work out a deduction</h2>\n        <p>The <a href=\"{BASE_URL}#deduction\">depreciation calculator</a> uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.</p>\n        </section>\n"
     ));
@@ -294,5 +295,90 @@ pub fn pointer(site: &Site, row: RowRef) -> String {
         count(name.named.len()),
         named(name),
         esc(&name.label)
+    )
+}
+
+fn name_link(site: &Site, index: usize) -> String {
+    format!(
+        "<a href=\"{}\">{}</a>",
+        site.plan.name_urls[index],
+        esc(&site.plan.names[index].label)
+    )
+}
+
+fn join_links(links: &[String]) -> String {
+    let (last, head) = links.split_last().expect("links is non-empty");
+    if head.is_empty() {
+        return last.clone();
+    }
+    format!("{} and {last}", head.join(", "))
+}
+
+/// Broader and narrower asset-name pages sharing a trailing word suffix with this name.
+fn related_section(site: &Site, index: usize) -> String {
+    let (broader, narrower) = related_names(&site.plan.names, index);
+    if broader.is_empty() && narrower.is_empty() {
+        return String::new();
+    }
+    let label = esc(&site.plan.names[index].label);
+    let intro = if !broader.is_empty() && !narrower.is_empty() {
+        format!(
+            "Related asset-name pages cover broader or narrower kinds of ‘{label}’ across industries."
+        )
+    } else if !broader.is_empty() {
+        format!(
+            "Broader asset-name pages compare wider categories that include ‘{label}’ across industries."
+        )
+    } else {
+        format!("Narrower asset-name pages compare specific kinds of ‘{label}’ across industries.")
+    };
+    let mut body = format!(
+        "        <section id=\"related-names\">\n        <h2>Related asset names</h2>\n        <p>{intro}</p>\n"
+    );
+    if !broader.is_empty() {
+        let links: Vec<String> = broader.iter().map(|&i| name_link(site, i)).collect();
+        body.push_str(&format!(
+            "        <p>Broader: {}.</p>\n",
+            join_links(&links)
+        ));
+    }
+    if !narrower.is_empty() {
+        let links: Vec<String> = narrower.iter().map(|&i| name_link(site, i)).collect();
+        body.push_str(&format!(
+            "        <p>Narrower: {}.</p>\n",
+            join_links(&links)
+        ));
+    }
+    body.push_str("        </section>\n");
+    body
+}
+
+/// A group page's links to the asset-name compare pages shared by its rows.
+pub fn group_links(site: &Site, group: usize) -> String {
+    let indices = for_group(site, group);
+    if indices.is_empty() {
+        return String::new();
+    }
+    let items: String = indices
+        .iter()
+        .map(|&i| {
+            format!(
+                "          <li><a href=\"{}\">Compare {}</a></li>\n",
+                site.plan.name_urls[i],
+                esc(&site.plan.names[i].label)
+            )
+        })
+        .collect();
+    format!(
+        "        <section id=\"by-name\">\n        <h2>Compare across industries</h2>\n        <p>Rows in this group share an asset name with other industries or Table B.</p>\n        <ul class=\"compare-list\">\n{items}        </ul>\n        </section>\n"
+    )
+}
+
+/// A table index page's pointer to the asset-name comparison index.
+pub fn index_pointer(site: &Site) -> String {
+    format!(
+        "        <section id=\"by-name\">\n        <h2>Compare across industries</h2>\n        <p>The <a href=\"{}\">asset-name index</a> compares {} asset names used in more than one industry or table.</p>\n        </section>\n",
+        index_url(),
+        count(site.plan.names.len()),
     )
 }

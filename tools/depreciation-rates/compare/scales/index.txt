@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/scales/
 
 Rows named or headed ‘Scales’ have an effective life of 3 to 20 years in the Commissioner’s 2025 effective life determination, which lists 17 of them across 14 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -81,6 +81,12 @@ Weight scales (corner weight) | Other machinery and equipment repair and mainten
 Platform scales (Table B) | Table B, Platform scales | 15 years | 6.67% | 13.33%
 Weighing machines and scales (including weigh labelling machines) | Table B, Point of sale assets | 10 years | 10.00% | 20.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Scales’ across industries.
+
+Narrower: Electronic scales, Platform scales and Weighing scales.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -147,6 +153,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Weight scales (corner weight): https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/weight-scales/
 - Platform scales (Table B): https://duguid.com.au/tools/depreciation-rates/asset/platform-scales/
 - Weighing machines and scales (including weigh labelling machines): https://duguid.com.au/tools/depreciation-rates/asset/point-of-sale-assets/weighing-machines-and-scales/
+- Electronic scales: https://duguid.com.au/tools/depreciation-rates/compare/electronic-scales/
+- Platform scales: https://duguid.com.au/tools/depreciation-rates/compare/platform-scales/
+- Weighing scales: https://duguid.com.au/tools/depreciation-rates/compare/weighing-scales/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

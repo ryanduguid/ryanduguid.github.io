@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-ch
 
 86 effective lives in Table A of the Commissioner’s 2025 effective life determination for Basic organic chemical manufacturing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -132,6 +132,56 @@ Ethanol manufacturing assets: / Support and other assets: / Pond liners (Waste w
 Ethanol manufacturing assets: / Support and other assets: / Water filtration assets (including ion exchange assets and reverse osmosis assets) | 15 years | 6.67% | 13.33% | 1 July 2012
 Ethanol manufacturing assets: / Weighbridges (Support and other assets) | 20 years | 5.00% | 10.00% | 1 July 2012
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Aerators
+- Compare Air compression assets
+- Compare Air compressors
+- Compare Air receivers
+- Compare Analysers
+- Compare Automatic tank gauges
+- Compare Blowers and fans
+- Compare Boilers
+- Compare Chillers
+- Compare Cleaning assets
+- Compare Control system assets
+- Compare Conveyors
+- Compare Conveyor belt weighers
+- Compare Cooling towers
+- Compare Dams
+- Compare Dam covers
+- Compare Digester/aeration tanks
+- Compare Distillation columns
+- Compare Dust collection systems
+- Compare Evaporators
+- Compare Fermentation tanks
+- Compare Fire protection systems
+- Compare Flash tanks
+- Compare Flow meters
+- Compare Heat exchangers
+- Compare Hoppers
+- Compare Hoses
+- Compare Laboratory assets
+- Compare Milling machines
+- Compare Mixers
+- Compare Overfill protection systems
+- Compare Pipes
+- Compare Pipelines
+- Compare Pond covers
+- Compare Pond liners
+- Compare Pumps
+- Compare Scrubbers
+- Compare Silos
+- Compare System monitoring assets
+- Compare Tanks
+- Compare Valves
+- Compare Vapour condensers
+- Compare Waste water treatment assets
+- Compare Water tanks
+- Compare Weighbridges
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -231,6 +281,51 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Pond liners (Waste water treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/pond-liners/
 - Water filtration assets (including ion exchange assets and reverse osmosis assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/water-filtration-assets/
 - Weighbridges (Support and other assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/weighbridges/
+- Compare Aerators: https://duguid.com.au/tools/depreciation-rates/compare/aerators/
+- Compare Air compression assets: https://duguid.com.au/tools/depreciation-rates/compare/air-compression-assets/
+- Compare Air compressors: https://duguid.com.au/tools/depreciation-rates/compare/air-compressors/
+- Compare Air receivers: https://duguid.com.au/tools/depreciation-rates/compare/air-receivers/
+- Compare Analysers: https://duguid.com.au/tools/depreciation-rates/compare/analysers/
+- Compare Automatic tank gauges: https://duguid.com.au/tools/depreciation-rates/compare/automatic-tank-gauges/
+- Compare Blowers and fans: https://duguid.com.au/tools/depreciation-rates/compare/blowers-and-fans/
+- Compare Boilers: https://duguid.com.au/tools/depreciation-rates/compare/boilers/
+- Compare Chillers: https://duguid.com.au/tools/depreciation-rates/compare/chillers/
+- Compare Cleaning assets: https://duguid.com.au/tools/depreciation-rates/compare/cleaning-assets/
+- Compare Control system assets: https://duguid.com.au/tools/depreciation-rates/compare/control-system-assets/
+- Compare Conveyors: https://duguid.com.au/tools/depreciation-rates/compare/conveyors/
+- Compare Conveyor belt weighers: https://duguid.com.au/tools/depreciation-rates/compare/conveyor-belt-weighers/
+- Compare Cooling towers: https://duguid.com.au/tools/depreciation-rates/compare/cooling-towers/
+- Compare Dams: https://duguid.com.au/tools/depreciation-rates/compare/dams/
+- Compare Dam covers: https://duguid.com.au/tools/depreciation-rates/compare/dam-covers/
+- Compare Digester/aeration tanks: https://duguid.com.au/tools/depreciation-rates/compare/digester-aeration-tanks/
+- Compare Distillation columns: https://duguid.com.au/tools/depreciation-rates/compare/distillation-columns/
+- Compare Dust collection systems: https://duguid.com.au/tools/depreciation-rates/compare/dust-collection-systems/
+- Compare Evaporators: https://duguid.com.au/tools/depreciation-rates/compare/evaporators/
+- Compare Fermentation tanks: https://duguid.com.au/tools/depreciation-rates/compare/fermentation-tanks/
+- Compare Fire protection systems: https://duguid.com.au/tools/depreciation-rates/compare/fire-protection-systems/
+- Compare Flash tanks: https://duguid.com.au/tools/depreciation-rates/compare/flash-tanks/
+- Compare Flow meters: https://duguid.com.au/tools/depreciation-rates/compare/flow-meters/
+- Compare Heat exchangers: https://duguid.com.au/tools/depreciation-rates/compare/heat-exchangers/
+- Compare Hoppers: https://duguid.com.au/tools/depreciation-rates/compare/hoppers/
+- Compare Hoses: https://duguid.com.au/tools/depreciation-rates/compare/hoses/
+- Compare Laboratory assets: https://duguid.com.au/tools/depreciation-rates/compare/laboratory-assets/
+- Compare Milling machines: https://duguid.com.au/tools/depreciation-rates/compare/milling-machines/
+- Compare Mixers: https://duguid.com.au/tools/depreciation-rates/compare/mixers/
+- Compare Overfill protection systems: https://duguid.com.au/tools/depreciation-rates/compare/overfill-protection-systems/
+- Compare Pipes: https://duguid.com.au/tools/depreciation-rates/compare/pipes/
+- Compare Pipelines: https://duguid.com.au/tools/depreciation-rates/compare/pipelines/
+- Compare Pond covers: https://duguid.com.au/tools/depreciation-rates/compare/pond-covers/
+- Compare Pond liners: https://duguid.com.au/tools/depreciation-rates/compare/pond-liners/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Scrubbers: https://duguid.com.au/tools/depreciation-rates/compare/scrubbers/
+- Compare Silos: https://duguid.com.au/tools/depreciation-rates/compare/silos/
+- Compare System monitoring assets: https://duguid.com.au/tools/depreciation-rates/compare/system-monitoring-assets/
+- Compare Tanks: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
+- Compare Valves: https://duguid.com.au/tools/depreciation-rates/compare/valves/
+- Compare Vapour condensers: https://duguid.com.au/tools/depreciation-rates/compare/vapour-condensers/
+- Compare Waste water treatment assets: https://duguid.com.au/tools/depreciation-rates/compare/waste-water-treatment-assets/
+- Compare Water tanks: https://duguid.com.au/tools/depreciation-rates/compare/water-tanks/
+- Compare Weighbridges: https://duguid.com.au/tools/depreciation-rates/compare/weighbridges/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

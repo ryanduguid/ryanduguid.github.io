@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/storage-tanks/
 
 Rows named or headed ‘Storage tanks’ most often have an effective life of 20 years: 6 of the 12 that the Commissioner’s 2025 effective life determination lists across 7 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -85,6 +85,14 @@ Underground fuel storage tanks – steel and fibreglass | Fuel retailing | 20 ye
 LPG storage tanks – above ground and underground | Fuel retailing | 30 years | 3.33% | 6.67%
 Chemical storage tanks (Motion picture film processing assets) | Motion picture and video activities | 15 years | 6.67% | 13.33%
 
+## Related asset names
+
+Related asset-name pages cover broader or narrower kinds of ‘Storage tanks’ across industries.
+
+Broader: Tanks.
+
+Narrower: Chemical storage tanks, Fuel storage tanks, Gas storage tanks and Water storage tanks.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -155,6 +163,11 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Underground fuel storage tanks – steel and fibreglass: https://duguid.com.au/tools/depreciation-rates/industry/fuel-retailing/underground-fuel-storage-tanks-steel-and-fibreglass/
 - LPG storage tanks – above ground and underground: https://duguid.com.au/tools/depreciation-rates/industry/fuel-retailing/lpg-storage-tanks-above-ground-and-underground/
 - Chemical storage tanks (Motion picture film processing assets): https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-and-video-activities/chemical-storage-tanks/
+- Tanks: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
+- Chemical storage tanks: https://duguid.com.au/tools/depreciation-rates/compare/chemical-storage-tanks/
+- Fuel storage tanks: https://duguid.com.au/tools/depreciation-rates/compare/fuel-storage-tanks/
+- Gas storage tanks: https://duguid.com.au/tools/depreciation-rates/compare/gas-storage-tanks/
+- Water storage tanks: https://duguid.com.au/tools/depreciation-rates/compare/water-storage-tanks/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

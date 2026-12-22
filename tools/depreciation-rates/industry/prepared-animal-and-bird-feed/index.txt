@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-
 
 151 effective lives in Table A of the Commissioner’s 2025 effective life determination for Prepared animal and bird feed manufacturing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -187,6 +187,56 @@ Prepared animal and bird feed manufacturing assets generally: / Support assets: 
 Prepared animal and bird feed manufacturing assets generally: / Support assets: / Waste water treatment assets (Prepared animal and bird feed manufacturing assets generally / Support assets / Prepared animal and bird feed manufacturing) | 20 years | 5.00% | 10.00% | 1 July 2012
 Prepared animal and bird feed manufacturing assets generally: / Support assets: / Weighbridges (Prepared animal and bird feed manufacturing) | 25 years | 4.00% | 8.00% | 1 July 2012
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Air compressors
+- Compare Air compressors and receivers
+- Compare Augers
+- Compare Augers, conveyors and elevators
+- Compare Bagging machines
+- Compare Bins
+- Compare Blowers
+- Compare Boilers
+- Compare Case erecting, packing and closing machines
+- Compare Chillers
+- Compare Chutes
+- Compare Coating assets
+- Compare Control systems
+- Compare Conveyors
+- Compare Coolers
+- Compare Cooling towers
+- Compare Cutting assets
+- Compare Dosing systems
+- Compare Dryers
+- Compare Drying assets
+- Compare Evaporative coolers
+- Compare Extruders
+- Compare Fire prevention systems
+- Compare Freezers
+- Compare Grinders
+- Compare Hammer mills
+- Compare Hoppers
+- Compare Laboratory assets
+- Compare Meters
+- Compare Mixers
+- Compare Multihead and singlehead weighers
+- Compare Ovens
+- Compare Packaging assets
+- Compare Palletisers and depalletisers
+- Compare Pumps
+- Compare Racking
+- Compare Refrigeration compressors
+- Compare Rotary valves
+- Compare Shears
+- Compare Silos
+- Compare Storage tanks
+- Compare Tanks
+- Compare Waste water treatment assets
+- Compare Weighbridges
+- Compare Wrapping machines
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -352,6 +402,51 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Racking (Prepared animal and bird feed manufacturing assets generally / Support assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-racking/
 - Waste water treatment assets (Prepared animal and bird feed manufacturing assets generally / Support assets / Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-waste-water-treatment-assets/
 - Weighbridges (Prepared animal and bird feed manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/weighbridges/
+- Compare Air compressors: https://duguid.com.au/tools/depreciation-rates/compare/air-compressors/
+- Compare Air compressors and receivers: https://duguid.com.au/tools/depreciation-rates/compare/air-compressors-and-receivers/
+- Compare Augers: https://duguid.com.au/tools/depreciation-rates/compare/augers/
+- Compare Augers, conveyors and elevators: https://duguid.com.au/tools/depreciation-rates/compare/augers-conveyors-and-elevators/
+- Compare Bagging machines: https://duguid.com.au/tools/depreciation-rates/compare/bagging-machines/
+- Compare Bins: https://duguid.com.au/tools/depreciation-rates/compare/bins/
+- Compare Blowers: https://duguid.com.au/tools/depreciation-rates/compare/blowers/
+- Compare Boilers: https://duguid.com.au/tools/depreciation-rates/compare/boilers/
+- Compare Case erecting, packing and closing machines: https://duguid.com.au/tools/depreciation-rates/compare/case-erecting-packing-and-closing-machines/
+- Compare Chillers: https://duguid.com.au/tools/depreciation-rates/compare/chillers/
+- Compare Chutes: https://duguid.com.au/tools/depreciation-rates/compare/chutes/
+- Compare Coating assets: https://duguid.com.au/tools/depreciation-rates/compare/coating-assets/
+- Compare Control systems: https://duguid.com.au/tools/depreciation-rates/compare/control-systems/
+- Compare Conveyors: https://duguid.com.au/tools/depreciation-rates/compare/conveyors/
+- Compare Coolers: https://duguid.com.au/tools/depreciation-rates/compare/coolers/
+- Compare Cooling towers: https://duguid.com.au/tools/depreciation-rates/compare/cooling-towers/
+- Compare Cutting assets: https://duguid.com.au/tools/depreciation-rates/compare/cutting-assets/
+- Compare Dosing systems: https://duguid.com.au/tools/depreciation-rates/compare/dosing-systems/
+- Compare Dryers: https://duguid.com.au/tools/depreciation-rates/compare/dryers/
+- Compare Drying assets: https://duguid.com.au/tools/depreciation-rates/compare/drying-assets/
+- Compare Evaporative coolers: https://duguid.com.au/tools/depreciation-rates/compare/evaporative-coolers/
+- Compare Extruders: https://duguid.com.au/tools/depreciation-rates/compare/extruders/
+- Compare Fire prevention systems: https://duguid.com.au/tools/depreciation-rates/compare/fire-prevention-systems/
+- Compare Freezers: https://duguid.com.au/tools/depreciation-rates/compare/freezers/
+- Compare Grinders: https://duguid.com.au/tools/depreciation-rates/compare/grinders/
+- Compare Hammer mills: https://duguid.com.au/tools/depreciation-rates/compare/hammer-mills/
+- Compare Hoppers: https://duguid.com.au/tools/depreciation-rates/compare/hoppers/
+- Compare Laboratory assets: https://duguid.com.au/tools/depreciation-rates/compare/laboratory-assets/
+- Compare Meters: https://duguid.com.au/tools/depreciation-rates/compare/meters/
+- Compare Mixers: https://duguid.com.au/tools/depreciation-rates/compare/mixers/
+- Compare Multihead and singlehead weighers: https://duguid.com.au/tools/depreciation-rates/compare/multihead-and-singlehead-weighers/
+- Compare Ovens: https://duguid.com.au/tools/depreciation-rates/compare/ovens/
+- Compare Packaging assets: https://duguid.com.au/tools/depreciation-rates/compare/packaging-assets/
+- Compare Palletisers and depalletisers: https://duguid.com.au/tools/depreciation-rates/compare/palletisers-and-depalletisers/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Racking: https://duguid.com.au/tools/depreciation-rates/compare/racking/
+- Compare Refrigeration compressors: https://duguid.com.au/tools/depreciation-rates/compare/refrigeration-compressors/
+- Compare Rotary valves: https://duguid.com.au/tools/depreciation-rates/compare/rotary-valves/
+- Compare Shears: https://duguid.com.au/tools/depreciation-rates/compare/shears/
+- Compare Silos: https://duguid.com.au/tools/depreciation-rates/compare/silos/
+- Compare Storage tanks: https://duguid.com.au/tools/depreciation-rates/compare/storage-tanks/
+- Compare Tanks: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
+- Compare Waste water treatment assets: https://duguid.com.au/tools/depreciation-rates/compare/waste-water-treatment-assets/
+- Compare Weighbridges: https://duguid.com.au/tools/depreciation-rates/compare/weighbridges/
+- Compare Wrapping machines: https://duguid.com.au/tools/depreciation-rates/compare/wrapping-machines/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

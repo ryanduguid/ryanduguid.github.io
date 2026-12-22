@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/poultry-farming-
 
 35 effective lives in Table A of the Commissioner’s 2025 effective life determination for Poultry farming for breeding, eggs and meat.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -59,6 +59,22 @@ Asset group · Water assets: | | | |
 Water assets: / Drinking systems (including tubing, nipple drinkers, drinking cups, pressure regulators and filter units) | 10 years | 10.00% | 20.00% | 1 January 2007
 Winches (Poultry farming for breeding, eggs and meat) | 10 years | 10.00% | 20.00% | 1 January 2007
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Augers
+- Compare Cages
+- Compare Control systems
+- Compare Conveyors and elevators
+- Compare Exhaust fans
+- Compare Generators
+- Compare Heaters
+- Compare Palletisers
+- Compare Sensors
+- Compare Ventilation fans
+- Compare Winches
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -105,6 +121,17 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Conveyors and elevators (Ancillary equipment): https://duguid.com.au/tools/depreciation-rates/industry/poultry-farming-for-breeding-eggs-and/conveyors-and-elevators/
 - Drinking systems (including tubing, nipple drinkers, drinking cups, pressure regulators and filter units): https://duguid.com.au/tools/depreciation-rates/industry/poultry-farming-for-breeding-eggs-and/drinking-systems/
 - Winches (Poultry farming for breeding, eggs and meat): https://duguid.com.au/tools/depreciation-rates/industry/poultry-farming-for-breeding-eggs-and/winches/
+- Compare Augers: https://duguid.com.au/tools/depreciation-rates/compare/augers/
+- Compare Cages: https://duguid.com.au/tools/depreciation-rates/compare/cages/
+- Compare Control systems: https://duguid.com.au/tools/depreciation-rates/compare/control-systems/
+- Compare Conveyors and elevators: https://duguid.com.au/tools/depreciation-rates/compare/conveyors-and-elevators/
+- Compare Exhaust fans: https://duguid.com.au/tools/depreciation-rates/compare/exhaust-fans/
+- Compare Generators: https://duguid.com.au/tools/depreciation-rates/compare/generators/
+- Compare Heaters: https://duguid.com.au/tools/depreciation-rates/compare/heaters/
+- Compare Palletisers: https://duguid.com.au/tools/depreciation-rates/compare/palletisers/
+- Compare Sensors: https://duguid.com.au/tools/depreciation-rates/compare/sensors/
+- Compare Ventilation fans: https://duguid.com.au/tools/depreciation-rates/compare/ventilation-fans/
+- Compare Winches: https://duguid.com.au/tools/depreciation-rates/compare/winches/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

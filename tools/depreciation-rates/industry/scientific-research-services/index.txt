@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/scientific-resea
 
 44 effective lives in Table A of the Commissioner’s 2025 effective life determination for Scientific research services.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -62,6 +62,24 @@ Scientific, medical and pharmaceutical research assets: / Surface plasmon resona
 Scientific, medical and pharmaceutical research assets: / Vacuum concentrators | 7 years | 14.29% | 28.57% | 1 July 2014
 Scientific, medical and pharmaceutical research assets: / Water baths (including refrigerated and shaking water baths) | 7 years | 14.29% | 28.57% | 1 July 2014
 Water purification systems (Scientific, medical and pharmaceutical research assets) | 8 years | 12.50% | 25.00% | 1 July 2014
+
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Autoclaves
+- Compare Centrifuges
+- Compare Digital cameras
+- Compare Fermenters
+- Compare Freezers
+- Compare Homogenisers
+- Compare Incubators
+- Compare Microscopes
+- Compare Mixers
+- Compare Ovens
+- Compare Refrigerators
+- Compare Spectrophotometers
+- Compare Water baths
 
 ## Source
 
@@ -118,6 +136,19 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Vacuum concentrators: https://duguid.com.au/tools/depreciation-rates/industry/scientific-research-services/vacuum-concentrators/
 - Water baths (including refrigerated and shaking water baths): https://duguid.com.au/tools/depreciation-rates/industry/scientific-research-services/water-baths/
 - Water purification systems (Scientific, medical and pharmaceutical research assets): https://duguid.com.au/tools/depreciation-rates/industry/scientific-research-services/water-purification-systems/
+- Compare Autoclaves: https://duguid.com.au/tools/depreciation-rates/compare/autoclaves/
+- Compare Centrifuges: https://duguid.com.au/tools/depreciation-rates/compare/centrifuges/
+- Compare Digital cameras: https://duguid.com.au/tools/depreciation-rates/compare/digital-cameras/
+- Compare Fermenters: https://duguid.com.au/tools/depreciation-rates/compare/fermenters/
+- Compare Freezers: https://duguid.com.au/tools/depreciation-rates/compare/freezers/
+- Compare Homogenisers: https://duguid.com.au/tools/depreciation-rates/compare/homogenisers/
+- Compare Incubators: https://duguid.com.au/tools/depreciation-rates/compare/incubators/
+- Compare Microscopes: https://duguid.com.au/tools/depreciation-rates/compare/microscopes/
+- Compare Mixers: https://duguid.com.au/tools/depreciation-rates/compare/mixers/
+- Compare Ovens: https://duguid.com.au/tools/depreciation-rates/compare/ovens/
+- Compare Refrigerators: https://duguid.com.au/tools/depreciation-rates/compare/refrigerators/
+- Compare Spectrophotometers: https://duguid.com.au/tools/depreciation-rates/compare/spectrophotometers/
+- Compare Water baths: https://duguid.com.au/tools/depreciation-rates/compare/water-baths/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

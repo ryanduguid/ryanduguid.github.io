@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/power-generators/
 
 Rows named or headed ‘Power generators’ most often have an effective life of 30 years: 41 of the 73 that the Commissioner’s 2025 effective life determination lists across 3 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -96,6 +96,12 @@ Generator transformers and unit transformers in sub-tropical areas (Wind) | Elec
 Generator transformers and unit transformers in tropical areas (Wind) | Electricity supply | 25 years | 4.00% | 8.00%
 Wind turbines | Electricity supply | 20 years | 5.00% | 10.00%
 Power generators (emergency or standby) | Supermarket and grocery stores | 20 years | 5.00% | 10.00%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Power generators’ across industries.
+
+Broader: Generators.
 
 ## Work out a deduction
 
@@ -187,6 +193,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Generator transformers and unit transformers in tropical areas (Wind): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/wind-generator-transformers-and-unit-transformers-in-tropical/
 - Wind turbines: https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/wind-turbines/
 - Power generators (emergency or standby): https://duguid.com.au/tools/depreciation-rates/industry/supermarket-and-grocery-stores/power-generators/
+- Generators: https://duguid.com.au/tools/depreciation-rates/compare/generators/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

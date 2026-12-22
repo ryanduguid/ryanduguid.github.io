@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/pipes-and-pipelin
 
 Rows named or headed ‘Pipes and pipelines’ have an effective life of 10 to 30 years in the Commissioner’s 2025 effective life determination, which lists 16 of them across 8 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -39,6 +39,12 @@ Water pipes | Iron smelting and steel manufacturing | 20 years | 5.00% | 10.00%
 Valves and other non-pipe fittings (Pipes and pipelines) | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
 Generally (Pipes and pipelines (including valves and fittings) / Pipeline transport) | Pipeline transport | 25 years | 4.00% | 8.00%
 Slurry pipework within processing facility (including slurry pipe to thickener) (Pipeline transport) | Pipeline transport | 10 years | 10.00% | 20.00%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Pipes and pipelines’ across industries.
+
+Broader: Pipelines.
 
 ## Work out a deduction
 
@@ -73,6 +79,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Valves and other non-pipe fittings (Pipes and pipelines): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/basic-oxygen-steelmaking-and-valves-and-other-non-pipe-fittings/
 - Generally (Pipes and pipelines (including valves and fittings) / Pipeline transport): https://duguid.com.au/tools/depreciation-rates/industry/pipeline-transport/pipes-and-pipelines-generally/
 - Slurry pipework within processing facility (including slurry pipe to thickener) (Pipeline transport): https://duguid.com.au/tools/depreciation-rates/industry/pipeline-transport/slurry-pipework-within-processing-facility/
+- Pipelines: https://duguid.com.au/tools/depreciation-rates/compare/pipelines/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

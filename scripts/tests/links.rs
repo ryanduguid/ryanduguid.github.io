@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/test_check_links.py: deterministic transport tests for the link checker.
+//! Deterministic transport tests for the link checker.
 use site_tools::check_links::{
     Checker, Clock, NetError, Opened, Opener, github_blob_raw_url, is_release_asset_redirect,
     is_sign_in_redirect, own_repository, refused_the_runner,

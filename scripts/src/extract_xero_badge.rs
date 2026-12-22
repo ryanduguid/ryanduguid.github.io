@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/extract_xero_badge.py: rebuild the Xero Level 3 badge from its certificate PDF.
+//! Rebuild the Xero Level 3 badge from its certificate PDF.
 //!
 //! The certificate stores the badge as an RGB image XObject with a separate soft mask;
 //! this recombines the two into one RGBA PNG. An existing file with the same PNG content

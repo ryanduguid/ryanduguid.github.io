@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/flow-wrappers/
 
 Rows named ‘Flow wrappers’ most often have an effective life of 10 years: 2 of the 3 that the Commissioner’s 2025 effective life determination lists across 3 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -43,6 +43,12 @@ Bagging machines (including flow wrappers and roll wrapping machines) | Other fo
 Flow wrappers and shrink wrappers | Human pharmaceutical and medicinal product manufacturing | 10 years | 10.00% | 20.00%
 Bagging machines (including flow wrappers, form fill and seal machines, and roll wrapping machines) (Packaging machines) | Table B, Packaging machines | 10 years | 10.00% | 20.00%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Flow wrappers’ across industries.
+
+Broader: Wrappers.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -71,6 +77,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Bagging machines (including flow wrappers and roll wrapping machines): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/bagging-machines/
 - Flow wrappers and shrink wrappers: https://duguid.com.au/tools/depreciation-rates/industry/human-pharmaceutical-and-medicinal/flow-wrappers-and-shrink-wrappers/
 - Bagging machines (including flow wrappers, form fill and seal machines, and roll wrapping machines) (Packaging machines): https://duguid.com.au/tools/depreciation-rates/asset/packaging-machines/bagging-machines/
+- Wrappers: https://duguid.com.au/tools/depreciation-rates/compare/wrappers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

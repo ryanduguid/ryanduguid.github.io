@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/
 
 26 effective lives in Table A of the Commissioner’s 2025 effective life determination for Pig farming.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -47,6 +47,16 @@ Water assets: / Drinking systems (incorporating tubing, nipple drinkers, drinkin
 Water assets: / Effluent tanks (concrete) | 20 years | 5.00% | 10.00% | 1 July 2008
 Weigh bars, weigh indicators and weigh platforms (Pig farming) | 5 years | 20.00% | 40.00% | 1 July 2008
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Control systems
+- Compare Fans
+- Compare Generators
+- Compare Mixing assets
+- Compare Silos
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -84,6 +94,11 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Drinking systems (incorporating tubing, nipple drinkers, drinking cups, pressure regulators and filter units): https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/drinking-systems/
 - Effluent tanks (concrete): https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/effluent-tanks/
 - Weigh bars, weigh indicators and weigh platforms (Pig farming): https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/weigh-bars-weigh-indicators-and-weigh-platforms/
+- Compare Control systems: https://duguid.com.au/tools/depreciation-rates/compare/control-systems/
+- Compare Fans: https://duguid.com.au/tools/depreciation-rates/compare/fans/
+- Compare Generators: https://duguid.com.au/tools/depreciation-rates/compare/generators/
+- Compare Mixing assets: https://duguid.com.au/tools/depreciation-rates/compare/mixing-assets/
+- Compare Silos: https://duguid.com.au/tools/depreciation-rates/compare/silos/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

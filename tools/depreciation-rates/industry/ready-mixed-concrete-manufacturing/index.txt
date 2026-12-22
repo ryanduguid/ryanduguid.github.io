@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/ready-mixed-conc
 
 25 effective lives in Table A of the Commissioner’s 2025 effective life determination for Ready-mixed concrete manufacturing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -49,6 +49,28 @@ Waste water treatment assets: / Concrete slurry pumps | 3 years | 33.33% | 66.67
 Waste water treatment assets: / Polyethylene (PE) water tanks | 8 years | 12.50% | 25.00% | 1 July 2014
 Water pumps (Ready-mixed concrete manufacturing) | 5 years | 20.00% | 40.00% | 1 July 2014
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Air compressors
+- Compare Air dryers
+- Compare Bins
+- Compare CCTV systems
+- Compare Chillers
+- Compare Control systems
+- Compare Conveyors
+- Compare Dispensers
+- Compare Dust extraction systems
+- Compare Hoppers
+- Compare Mixers
+- Compare Ovens
+- Compare Pumps
+- Compare Silos
+- Compare Tanks
+- Compare Waste water treatment assets
+- Compare Water pumps
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -86,6 +108,23 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Concrete slurry pumps: https://duguid.com.au/tools/depreciation-rates/industry/ready-mixed-concrete-manufacturing/concrete-slurry-pumps/
 - Polyethylene (PE) water tanks: https://duguid.com.au/tools/depreciation-rates/industry/ready-mixed-concrete-manufacturing/polyethylene-water-tanks/
 - Water pumps (Ready-mixed concrete manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/ready-mixed-concrete-manufacturing/water-pumps/
+- Compare Air compressors: https://duguid.com.au/tools/depreciation-rates/compare/air-compressors/
+- Compare Air dryers: https://duguid.com.au/tools/depreciation-rates/compare/air-dryers/
+- Compare Bins: https://duguid.com.au/tools/depreciation-rates/compare/bins/
+- Compare CCTV systems: https://duguid.com.au/tools/depreciation-rates/compare/cctv-systems/
+- Compare Chillers: https://duguid.com.au/tools/depreciation-rates/compare/chillers/
+- Compare Control systems: https://duguid.com.au/tools/depreciation-rates/compare/control-systems/
+- Compare Conveyors: https://duguid.com.au/tools/depreciation-rates/compare/conveyors/
+- Compare Dispensers: https://duguid.com.au/tools/depreciation-rates/compare/dispensers/
+- Compare Dust extraction systems: https://duguid.com.au/tools/depreciation-rates/compare/dust-extraction-systems/
+- Compare Hoppers: https://duguid.com.au/tools/depreciation-rates/compare/hoppers/
+- Compare Mixers: https://duguid.com.au/tools/depreciation-rates/compare/mixers/
+- Compare Ovens: https://duguid.com.au/tools/depreciation-rates/compare/ovens/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Silos: https://duguid.com.au/tools/depreciation-rates/compare/silos/
+- Compare Tanks: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
+- Compare Waste water treatment assets: https://duguid.com.au/tools/depreciation-rates/compare/waste-water-treatment-assets/
+- Compare Water pumps: https://duguid.com.au/tools/depreciation-rates/compare/water-pumps/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

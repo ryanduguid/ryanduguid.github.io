@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/ceramic-product-
 
 17 effective lives in Table A of the Commissioner’s 2025 effective life determination for Ceramic product manufacturing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 The determination notes for this heading: Determinations for assets used in mining clay are shown under the Construction material mining (09110 to 09190) sub-category
 
@@ -35,6 +35,18 @@ Clay brick and paver manufacturing assets: / Transfer cars | 15 years | 6.67% | 
 Wrapping and strapping machines (Clay brick and paver manufacturing assets) | 10 years | 10.00% | 20.00% | 1 July 2011
 Pottery plant | 20 years | 5.00% | 10.00% | 1 January 2001
 Rapid fire shuttle kilns (used in the manufacture of ceramic tiles) | 13 1/3 years | 7.50% | 15.00% | 1 January 2001
+
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Control systems
+- Compare Conveyors
+- Compare Dryers
+- Compare Extruders
+- Compare Kilns
+- Compare Robots
+- Compare Transfer cars
 
 ## Source
 
@@ -64,6 +76,13 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Wrapping and strapping machines (Clay brick and paver manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/ceramic-product-manufacturing/wrapping-and-strapping-machines/
 - Pottery plant: https://duguid.com.au/tools/depreciation-rates/industry/ceramic-product-manufacturing/pottery-plant/
 - Rapid fire shuttle kilns (used in the manufacture of ceramic tiles): https://duguid.com.au/tools/depreciation-rates/industry/ceramic-product-manufacturing/rapid-fire-shuttle-kilns/
+- Compare Control systems: https://duguid.com.au/tools/depreciation-rates/compare/control-systems/
+- Compare Conveyors: https://duguid.com.au/tools/depreciation-rates/compare/conveyors/
+- Compare Dryers: https://duguid.com.au/tools/depreciation-rates/compare/dryers/
+- Compare Extruders: https://duguid.com.au/tools/depreciation-rates/compare/extruders/
+- Compare Kilns: https://duguid.com.au/tools/depreciation-rates/compare/kilns/
+- Compare Robots: https://duguid.com.au/tools/depreciation-rates/compare/robots/
+- Compare Transfer cars: https://duguid.com.au/tools/depreciation-rates/compare/transfer-cars/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

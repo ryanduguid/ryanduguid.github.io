@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/platform-scales/
 
 Rows named ‘Platform scales’ have an effective life of 5 to 20 years in the Commissioner’s 2025 effective life determination, which lists 6 of them across 5 industries and Table B.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -40,6 +40,12 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Floor scales (platform scales) (Raw material preparation and receiving assets) | Cured meat and smallgoods manufacturing | 10 years | 10.00% | 20.00%
 Floor scales (platform scales) (Support assets) | Spirit manufacturing | 10 years | 10.00% | 20.00%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Platform scales’ across industries.
+
+Broader: Scales.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -64,6 +70,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Platform scales (Table B): https://duguid.com.au/tools/depreciation-rates/asset/platform-scales/
 - Floor scales (platform scales) (Raw material preparation and receiving assets): https://duguid.com.au/tools/depreciation-rates/industry/cured-meat-and-smallgoods-manufacturing/floor-scales/
 - Floor scales (platform scales) (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/spirit-manufacturing/floor-scales/
+- Scales: https://duguid.com.au/tools/depreciation-rates/compare/scales/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

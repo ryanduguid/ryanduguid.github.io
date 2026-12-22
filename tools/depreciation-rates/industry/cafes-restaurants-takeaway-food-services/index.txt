@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/cafes-restaurant
 
 31 effective lives in Table A of the Commissioner’s 2025 effective life determination for Cafes, restaurants, takeaway food services, pubs, taverns, bars and clubs (hospitality).
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -53,6 +53,21 @@ Refrigeration assets: / Generally (including blast chillers, condensers, evapora
 Refrigeration assets: / Ice making machines (Cafes, restaurants, takeaway food services, pubs, taverns, bars and clubs (hospitality)) | 8 years | 12.50% | 25.00% | 1 July 2014
 Refrigeration assets: / Insulation panels used in cool or freezer rooms (Cafes, restaurants, takeaway food services, pubs, taverns, bars and clubs (hospitality)) | 40 years | 2.50% | 5.00% | 1 July 2014
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Audio visual entertainment assets
+- Compare Carpets
+- Compare Coffee making machines
+- Compare Glassware
+- Compare Hot food display assets
+- Compare Ice making machines
+- Compare Insulation panels used in cool or freezer rooms
+- Compare Microwave ovens
+- Compare Plastic safety screens
+- Compare Refrigeration assets
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -96,6 +111,16 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Generally (including blast chillers, condensers, evaporators, refrigeration cabinets, standalone freezers and standalone refrigerators) (Cafes, restaurants, takeaway food services, pubs, taverns, bars and clubs (hospitality)): https://duguid.com.au/tools/depreciation-rates/industry/cafes-restaurants-takeaway-food-services/generally/
 - Ice making machines (Cafes, restaurants, takeaway food services, pubs, taverns, bars and clubs (hospitality)): https://duguid.com.au/tools/depreciation-rates/industry/cafes-restaurants-takeaway-food-services/ice-making-machines/
 - Insulation panels used in cool or freezer rooms (Cafes, restaurants, takeaway food services, pubs, taverns, bars and clubs (hospitality)): https://duguid.com.au/tools/depreciation-rates/industry/cafes-restaurants-takeaway-food-services/insulation-panels-used-in-cool-or-freezer-rooms/
+- Compare Audio visual entertainment assets: https://duguid.com.au/tools/depreciation-rates/compare/audio-visual-entertainment-assets/
+- Compare Carpets: https://duguid.com.au/tools/depreciation-rates/compare/carpets/
+- Compare Coffee making machines: https://duguid.com.au/tools/depreciation-rates/compare/coffee-making-machines/
+- Compare Glassware: https://duguid.com.au/tools/depreciation-rates/compare/glassware/
+- Compare Hot food display assets: https://duguid.com.au/tools/depreciation-rates/compare/hot-food-display-assets/
+- Compare Ice making machines: https://duguid.com.au/tools/depreciation-rates/compare/ice-making-machines/
+- Compare Insulation panels used in cool or freezer rooms: https://duguid.com.au/tools/depreciation-rates/compare/insulation-panels-used-in-cool-or-freezer-rooms/
+- Compare Microwave ovens: https://duguid.com.au/tools/depreciation-rates/compare/microwave-ovens/
+- Compare Plastic safety screens: https://duguid.com.au/tools/depreciation-rates/compare/plastic-safety-screens/
+- Compare Refrigeration assets: https://duguid.com.au/tools/depreciation-rates/compare/refrigeration-assets/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

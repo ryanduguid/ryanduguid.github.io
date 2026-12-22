@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/paint-and-coatin
 
 34 effective lives in Table A of the Commissioner’s 2025 effective life determination for Paint and coatings manufacturing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -55,6 +55,32 @@ Paint and coatings manufacturing assets: / Testing assets: / Spectrometers (Pain
 Paint and coatings manufacturing assets: / Viscometers (Testing assets) | 10 years | 10.00% | 20.00% | 1 July 2013
 Vacuum lifters (Paint and coatings manufacturing assets) | 10 years | 10.00% | 20.00% | 1 July 2013
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Air compressors
+- Compare Control system assets
+- Compare Conveyors
+- Compare Denesters
+- Compare Filling machines
+- Compare Filtration assets
+- Compare Gantry cranes
+- Compare Hoists
+- Compare Labellers
+- Compare Meters
+- Compare Mixers
+- Compare Ovens
+- Compare Paint tinting and colour blending machines
+- Compare Printers
+- Compare Pumps
+- Compare Racking
+- Compare Scales
+- Compare Spectrometers
+- Compare Spray booths
+- Compare Vacuum lifters
+- Compare Wrappers
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -100,6 +126,27 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Spectrometers (Paint and coatings manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/paint-and-coatings-manufacturing/spectrometers/
 - Viscometers (Testing assets): https://duguid.com.au/tools/depreciation-rates/industry/paint-and-coatings-manufacturing/viscometers/
 - Vacuum lifters (Paint and coatings manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/paint-and-coatings-manufacturing/vacuum-lifters/
+- Compare Air compressors: https://duguid.com.au/tools/depreciation-rates/compare/air-compressors/
+- Compare Control system assets: https://duguid.com.au/tools/depreciation-rates/compare/control-system-assets/
+- Compare Conveyors: https://duguid.com.au/tools/depreciation-rates/compare/conveyors/
+- Compare Denesters: https://duguid.com.au/tools/depreciation-rates/compare/denesters/
+- Compare Filling machines: https://duguid.com.au/tools/depreciation-rates/compare/filling-machines/
+- Compare Filtration assets: https://duguid.com.au/tools/depreciation-rates/compare/filtration-assets/
+- Compare Gantry cranes: https://duguid.com.au/tools/depreciation-rates/compare/gantry-cranes/
+- Compare Hoists: https://duguid.com.au/tools/depreciation-rates/compare/hoists/
+- Compare Labellers: https://duguid.com.au/tools/depreciation-rates/compare/labellers/
+- Compare Meters: https://duguid.com.au/tools/depreciation-rates/compare/meters/
+- Compare Mixers: https://duguid.com.au/tools/depreciation-rates/compare/mixers/
+- Compare Ovens: https://duguid.com.au/tools/depreciation-rates/compare/ovens/
+- Compare Paint tinting and colour blending machines: https://duguid.com.au/tools/depreciation-rates/compare/paint-tinting-and-colour-blending-machines/
+- Compare Printers: https://duguid.com.au/tools/depreciation-rates/compare/printers/
+- Compare Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
+- Compare Racking: https://duguid.com.au/tools/depreciation-rates/compare/racking/
+- Compare Scales: https://duguid.com.au/tools/depreciation-rates/compare/scales/
+- Compare Spectrometers: https://duguid.com.au/tools/depreciation-rates/compare/spectrometers/
+- Compare Spray booths: https://duguid.com.au/tools/depreciation-rates/compare/spray-booths/
+- Compare Vacuum lifters: https://duguid.com.au/tools/depreciation-rates/compare/vacuum-lifters/
+- Compare Wrappers: https://duguid.com.au/tools/depreciation-rates/compare/wrappers/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

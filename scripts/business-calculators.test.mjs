@@ -557,13 +557,31 @@ const landTaxRadios = [...landTaxHtml.matchAll(/<input type="radio" name="jurisd
 const landTaxPlaces = Object.fromEntries(landTaxRadios.map((radio) => [radio.code, radio]));
 const landTaxArgs = ([value, place, choices]) => [value, landTaxPlaces[place].data, choices];
 // Each jurisdiction's transfer duty scale as rates/transfer-duty/transfer-duty-rates.csv holds it:
-// over, to, base, rate, rule for each bracket. No cell in that table is quoted.
+// over, to, base, rate, rule for each bracket. The trailing source_quote cell may be CSV-quoted.
 const PLACES = { 'AU-NSW': 'New South Wales', 'AU-VIC': 'Victoria', 'AU-QLD': 'Queensland',
   'AU-WA': 'Western Australia', 'AU-SA': 'South Australia', 'AU-TAS': 'Tasmania',
   'AU-ACT': 'Australian Capital Territory', 'AU-NT': 'Northern Territory' };
+const csvCells = (line) => {
+  const cells = [];
+  let cell = '';
+  let quoted = false;
+  for (let i = 0; i < line.length; i += 1) {
+    const ch = line[i];
+    if (quoted) {
+      if (ch === '"' && line[i + 1] === '"') { cell += '"'; i += 1; }
+      else if (ch === '"') quoted = false;
+      else cell += ch;
+    } else if (ch === ',') { cells.push(cell); cell = ''; }
+    else if (ch === '"' && cell === '') quoted = true;
+    else cell += ch;
+  }
+  assert.ok(!quoted, `unclosed CSV quote: ${line}`);
+  cells.push(cell);
+  return cells;
+};
 const transferDutyScales = (() => {
   const [header, ...lines] = readFileSync(new URL('../rates/transfer-duty/transfer-duty-rates.csv', import.meta.url), 'utf8')
-    .trim().split(/\r?\n/).map((line) => (assert.ok(!line.includes('"')), line.split(',')));
+    .trim().split(/\r?\n/).map(csvCells);
   const column = (name) => header.indexOf(name);
   const scales = {};
   for (const cells of lines) {
@@ -7883,8 +7901,8 @@ test('the first home owner grant asks for the facts a home built, Western Austra
   assert.match(fhogHtml, /Tasmania: none owned a residential property before 1 July 2000, or owned and lived in one for more than 6 months after 1 July 2000\./);
   // G2: duty shows only from a date the transfer duty calculator's general scale and first home buyer rules both cover.
   const scaleFrom = {};
-  for (const line of readFileSync(new URL('../rates/transfer-duty/transfer-duty-rates.csv', import.meta.url), 'utf8').trim().split('\n').slice(1)) {
-    const [place, from] = line.split(',');
+  for (const line of readFileSync(new URL('../rates/transfer-duty/transfer-duty-rates.csv', import.meta.url), 'utf8').trim().split(/\r?\n/).slice(1)) {
+    const [place, from] = csvCells(line);
     if (!(scaleFrom[place] >= from)) scaleFrom[place] = from;
   }
   const concessionFrom = { 'AU-QLD': '2025-05-01', 'AU-WA': '2026-05-07', 'AU-SA': '2025-02-13', 'AU-TAS': '2026-07-01', 'AU-ACT': '2026-07-01' };

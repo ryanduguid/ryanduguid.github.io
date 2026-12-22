@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/photographic-fil
 
 45 effective lives in Table A of the Commissioner’s 2025 effective life determination for Photographic film processing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -71,6 +71,15 @@ Printing assets: / Wide format printers: / Dye sublimation (including desktop) |
 Printing assets: / Solvent (Wide format printers) | 4 years | 25.00% | 50.00% | 1 July 2017
 Printing assets: / Wide format printers: / Specialist photo | 6 years | 16.67% | 33.33% | 1 July 2017
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Cutting machines
+- Compare Dust extractors
+- Compare Sewing machines
+- Compare Trimmers
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -127,6 +136,10 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Dye sublimation (including desktop): https://duguid.com.au/tools/depreciation-rates/industry/photographic-film-processing/dye-sublimation/
 - Solvent (Wide format printers): https://duguid.com.au/tools/depreciation-rates/industry/photographic-film-processing/solvent/
 - Specialist photo: https://duguid.com.au/tools/depreciation-rates/industry/photographic-film-processing/specialist-photo/
+- Compare Cutting machines: https://duguid.com.au/tools/depreciation-rates/compare/cutting-machines/
+- Compare Dust extractors: https://duguid.com.au/tools/depreciation-rates/compare/dust-extractors/
+- Compare Sewing machines: https://duguid.com.au/tools/depreciation-rates/compare/sewing-machines/
+- Compare Trimmers: https://duguid.com.au/tools/depreciation-rates/compare/trimmers/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

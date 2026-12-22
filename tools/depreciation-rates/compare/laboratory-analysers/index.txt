@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/laboratory-analys
 
 Rows named or headed ‘Laboratory analysers’ most often have an effective life of 5 years: 4 of the 8 that the Commissioner’s 2025 effective life determination lists across 6 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -31,6 +31,12 @@ Laboratory analysers (Rigid and semi-rigid polymer product manufacturing) | Rigi
 Electrolyte analysers | Veterinary services | 4 years | 25.00% | 50.00%
 Generally (Laboratory analysers) | Veterinary services | 5 years | 20.00% | 40.00%
 Laboratory analysers (Pathologists’ assets) | Pathology and diagnostic imaging services | 5 years | 20.00% | 40.00%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Laboratory analysers’ across industries.
+
+Broader: Analysers.
 
 ## Work out a deduction
 
@@ -57,6 +63,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Electrolyte analysers: https://duguid.com.au/tools/depreciation-rates/industry/veterinary-services/electrolyte-analysers/
 - Generally (Laboratory analysers): https://duguid.com.au/tools/depreciation-rates/industry/veterinary-services/generally/
 - Laboratory analysers (Pathologists’ assets): https://duguid.com.au/tools/depreciation-rates/industry/pathology-and-diagnostic-imaging/laboratory-analysers/
+- Analysers: https://duguid.com.au/tools/depreciation-rates/compare/analysers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

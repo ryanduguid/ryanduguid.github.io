@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/flexible-shaft-pu
 
 Rows named ‘Flexible shaft pumps’ have an effective life of 6 years in the Commissioner’s 2025 effective life determination, which lists 3 of them across 2 industries and Table B.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -26,6 +26,12 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Flexible shaft pumps (CONSTRUCTION) | CONSTRUCTION | 6 years | 16.67% | 33.33%
 Flexible shaft pumps (Rental and hiring services (except real estate)) | Rental and hiring services (except real estate) | 6 years | 16.67% | 33.33%
 Flexible shaft pumps (Table B) | Table B, Concreting assets | 6 years | 16.67% | 33.33%
+
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Flexible shaft pumps’ across industries.
+
+Broader: Pumps.
 
 ## Work out a deduction
 
@@ -46,6 +52,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Flexible shaft pumps (CONSTRUCTION): https://duguid.com.au/tools/depreciation-rates/industry/construction/flexible-shaft-pumps/
 - Flexible shaft pumps (Rental and hiring services (except real estate)): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/flexible-shaft-pumps/
 - Flexible shaft pumps (Table B): https://duguid.com.au/tools/depreciation-rates/asset/concreting-assets/flexible-shaft-pumps/
+- Pumps: https://duguid.com.au/tools/depreciation-rates/compare/pumps/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

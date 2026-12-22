@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/ventilation-fans/
 
 Rows named or headed ‘Ventilation fans’ most often have an effective life of 20 years: 3 of the 6 that the Commissioner’s 2025 effective life determination lists across 4 industries and Table B.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -39,6 +39,12 @@ Related rows. Effective lives and rates from the source determination.
 Row | Industry or table | Life | Prime cost | Diminishing value
 Cooling tunnel ventilation fans | Iron smelting and steel manufacturing | 10 years | 10.00% | 20.00%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Ventilation fans’ across industries.
+
+Broader: Fans.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -62,6 +68,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Ventilation fans (Assets generally): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/ventilation-fans/
 - Ventilation fans (excluding ducting, piping and vents): https://duguid.com.au/tools/depreciation-rates/asset/ventilation-fans/
 - Cooling tunnel ventilation fans: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/cooling-tunnel-ventilation-fans/
+- Fans: https://duguid.com.au/tools/depreciation-rates/compare/fans/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

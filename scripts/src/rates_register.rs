@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/check_rates_register.py: check the rates register's shape, provenance,
+//! Check the rates register's shape, provenance,
 //! ordering and integrity.
 //!
 //! Rules a schema cannot express: primary sources sit on primary hosts; row ids are
@@ -66,11 +66,17 @@ enum Stated {
     ValuePercent,
     /// As the CSV writes it, with `c` after it (or whole-word `Nil` when the figure is `0`).
     TextCentsOrNil,
+    /// As the CSV writes it, with `%` or `c` after it (or whole-word `Nil` when the figure is `0`).
+    RateOrNil,
     /// As the CSV writes it when non-zero; `0` needs no printed base amount.
     NonZeroText,
+    /// As the CSV writes it when present and non-zero; empty or `0` needs no printed figure.
+    OptionalNonZeroText,
+    /// As any number of equal value with a leading `$` or trailing `%` when non-zero; `0` needs none.
+    NonZeroDollarOrPercent,
 }
 /// The columns whose figures a quoted row's `source_quote` must all state, by rate table.
-const QUOTED_FIGURES: [(&str, &[(&str, Stated)]); 7] = [
+const QUOTED_FIGURES: [(&str, &[(&str, Stated)]); 9] = [
     ("car-limit", &[("car_limit", Stated::Text)]),
     ("fbt-rate", &[("fbt_rate_percent", Stated::TextPercent)]),
     (
@@ -100,8 +106,23 @@ const QUOTED_FIGURES: [(&str, &[(&str, Stated)]); 7] = [
         ],
     ),
     (
+        "study-loan-repayment",
+        &[
+            ("repayment_income_from", Stated::NonZeroText),
+            ("base_repayment", Stated::OptionalNonZeroText),
+            ("rate_percent", Stated::RateOrNil),
+        ],
+    ),
+    (
         "super-guarantee",
         &[("general_sg_rate_percent", Stated::Text)],
+    ),
+    (
+        "transfer-duty",
+        &[
+            ("base_amount", Stated::NonZeroText),
+            ("rate_percent", Stated::NonZeroDollarOrPercent),
+        ],
     ),
 ];
 const SLUG: &str = "^[a-z0-9]+(-[a-z0-9]+)*$";
@@ -884,14 +905,54 @@ pub(crate) fn rate_tables(rates: &Path, failures: &mut Vec<String>) -> Result<Ve
     Ok(tables)
 }
 
+/// Normalise a non-negative decimal token (`"4.50"` -> `("4", "5")`, `"1,250.00"` -> `("1250", "")`).
+fn decimal_key(token: &str) -> (String, String) {
+    let clean = token.replace(',', "");
+    let (whole, frac) = clean.split_once('.').unwrap_or((&clean, ""));
+    (
+        whole.trim_start_matches('0').to_owned(),
+        frac.trim_end_matches('0').to_owned(),
+    )
+}
+
+/// Whether `quote` states `figure` with a leading `$` or trailing `%` (by numeric value).
+fn states_dollar_or_percent(quote: &str, figure: &str) -> bool {
+    let expected = decimal_key(figure);
+    let bytes = quote.as_bytes();
+    let mut i = 0;
+    while i < bytes.len() {
+        if !bytes[i].is_ascii_digit() {
+            i += 1;
+            continue;
+        }
+        let start = i;
+        while i < bytes.len() && (bytes[i].is_ascii_digit() || matches!(bytes[i], b'.' | b',')) {
+            i += 1;
+        }
+        let end = start + quote[start..i].trim_end_matches(['.', ',']).len();
+        let dollar = start > 0 && bytes[start - 1] == b'$';
+        let percent = end < bytes.len() && bytes[end] == b'%';
+        if (dollar || percent) && decimal_key(&quote[start..end]) == expected {
+            return true;
+        }
+    }
+    false
+}
+
 /// Whether `quote` states `figure` in the format `how` expects for its column.
 fn states_figure(quote: &str, figure: &str, how: Stated) -> bool {
+    if matches!(how, Stated::OptionalNonZeroText) && (figure.is_empty() || figure == "0") {
+        return true;
+    }
     if figure.is_empty() {
         return false;
     }
     match how {
         Stated::NonZeroText if figure == "0" => return true,
-        Stated::TextCentsOrNil if figure == "0" => {
+        Stated::NonZeroDollarOrPercent => {
+            return figure == "0" || states_dollar_or_percent(quote, figure);
+        }
+        Stated::TextCentsOrNil | Stated::RateOrNil if figure == "0" => {
             return quote
                 .split(|c: char| !c.is_alphanumeric())
                 .any(|word| word == "Nil");
@@ -904,9 +965,10 @@ fn states_figure(quote: &str, figure: &str, how: Stated) -> bool {
     quote
         .split_inclusive(|c: char| !(c.is_ascii_digit() || c == '.' || c == ','))
         .filter(|t| match how {
-            Stated::Text | Stated::NonZeroText => true,
             Stated::TextPercent | Stated::ValuePercent => t.ends_with('%'),
             Stated::TextCentsOrNil => t.ends_with('c'),
+            Stated::RateOrNil => t.ends_with('%') || t.ends_with('c'),
+            _ => true,
         })
         .any(|t| {
             let t = t

@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/check_links.py: link and content checks for every HTML file in the site.
+//! Link and content checks for every HTML file in the site.
 //!
 //! Per file: own-repository links must resolve to that exact repository (a rename
 //! redirect fails); same-origin links must resolve to a file on disk, fragments

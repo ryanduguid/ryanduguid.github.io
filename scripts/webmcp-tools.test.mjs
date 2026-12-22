@@ -809,6 +809,14 @@ test('llms.txt and the agent tooling notes name every calculator tool', () => {
   const llms = readFileSync(new URL('../llms.txt', import.meta.url), 'utf8');
   const notes = readFileSync(new URL('../docs/agent-tooling.md', import.meta.url), 'utf8').replace(/\s+/g, ' ');
   assert.ok(llms.includes(`${names.length} read-only calculator tools`), `llms.txt should count ${names.length} tools`);
+  const beyondGst = names.length - 1;
+  const addedMatch = notes.match(/the (\d+) tools beyond GST were added without it: ([^.]+\.)/);
+  assert.ok(addedMatch, 'docs/agent-tooling.md should record the dated tool additions beyond GST');
+  assert.equal(Number(addedMatch[1]), beyondGst, `docs/agent-tooling.md should count ${beyondGst} tools beyond GST`);
+  const datedCounts = [...addedMatch[2].matchAll(/\b(\d+|one)(?: more)? on \d+ [A-Z][a-z]+/g)]
+    .map((m) => (m[1] === 'one' ? 1 : Number(m[1])));
+  assert.equal(datedCounts.reduce((a, b) => a + b, 0), beyondGst,
+    `docs/agent-tooling.md dated additions (${datedCounts.join(' + ')}) should sum to ${beyondGst}`);
   for (const name of names) {
     assert.ok(llms.includes(`\`${name}\``), `llms.txt ${name}`);
     assert.ok(notes.includes(`\`${name}\``), `docs/agent-tooling.md ${name}`);
@@ -1914,7 +1922,8 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered.filter((key) => !HOSTED_FORMS.has(key) && key !== 'cgt-parcels'), slugs);
-  assert.equal(registered.length + 2, 139);
+  assert.equal(registered.length, slugs.length + HOSTED_FORMS.size + 1);
+  assert.ok(readFileSync('llms.txt', 'utf8').includes(`${registered.length + 2} read-only calculator tools`));
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the

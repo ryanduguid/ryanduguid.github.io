@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! scripts/visibility_benchmark.py: validate and summarise assistant-visibility captures.
+//! Validate and summarise assistant-visibility captures.
 //!
 //! Visibility (did an assistant mention or cite the site) and accuracy (were its facts
 //! right) are reported apart. Unrun and blocked observations leave every denominator,

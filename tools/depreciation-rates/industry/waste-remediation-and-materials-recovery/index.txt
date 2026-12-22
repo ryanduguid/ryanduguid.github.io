@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/waste-remediatio
 
 36 effective lives in Table A of the Commissioner’s 2025 effective life determination for Waste remediation and materials recovery services.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -55,6 +55,24 @@ Materials recovery facility (MRF) assets: / Vacuum extraction and cleaning asset
 Materials recovery facility (MRF) assets: / Vibrating screen separators | 10 years | 10.00% | 20.00% | 1 July 2014
 Materials recovery facility (MRF) assets: / Waste compactors | 9 years | 11.11% | 22.22% | 1 July 2014
 Weighbridges (Materials recovery facility (MRF) assets) | 15 years | 6.67% | 13.33% | 1 July 2014
+
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Air compressors and receivers
+- Compare Balers
+- Compare Bins
+- Compare Bunkers
+- Compare Compactor bins
+- Compare Control systems
+- Compare Door controls and motor drive systems for automatic opening doors
+- Compare Dust collectors
+- Compare Fans
+- Compare Forklifts
+- Compare Hoppers
+- Compare Mobile bins
+- Compare Weighbridges
 
 ## Source
 
@@ -103,6 +121,19 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Vibrating screen separators: https://duguid.com.au/tools/depreciation-rates/industry/waste-remediation-and-materials-recovery/vibrating-screen-separators/
 - Waste compactors: https://duguid.com.au/tools/depreciation-rates/industry/waste-remediation-and-materials-recovery/waste-compactors/
 - Weighbridges (Materials recovery facility (MRF) assets): https://duguid.com.au/tools/depreciation-rates/industry/waste-remediation-and-materials-recovery/weighbridges/
+- Compare Air compressors and receivers: https://duguid.com.au/tools/depreciation-rates/compare/air-compressors-and-receivers/
+- Compare Balers: https://duguid.com.au/tools/depreciation-rates/compare/balers/
+- Compare Bins: https://duguid.com.au/tools/depreciation-rates/compare/bins/
+- Compare Bunkers: https://duguid.com.au/tools/depreciation-rates/compare/bunkers/
+- Compare Compactor bins: https://duguid.com.au/tools/depreciation-rates/compare/compactor-bins/
+- Compare Control systems: https://duguid.com.au/tools/depreciation-rates/compare/control-systems/
+- Compare Door controls and motor drive systems for automatic opening doors: https://duguid.com.au/tools/depreciation-rates/compare/door-controls-and-motor-drive-systems-for-automatic-opening-doors/
+- Compare Dust collectors: https://duguid.com.au/tools/depreciation-rates/compare/dust-collectors/
+- Compare Fans: https://duguid.com.au/tools/depreciation-rates/compare/fans/
+- Compare Forklifts: https://duguid.com.au/tools/depreciation-rates/compare/forklifts/
+- Compare Hoppers: https://duguid.com.au/tools/depreciation-rates/compare/hoppers/
+- Compare Mobile bins: https://duguid.com.au/tools/depreciation-rates/compare/mobile-bins/
+- Compare Weighbridges: https://duguid.com.au/tools/depreciation-rates/compare/weighbridges/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/log-sawmilling-a
 
 22 effective lives in Table A of the Commissioner’s 2025 effective life determination for Log sawmilling and timber dressing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -46,6 +46,13 @@ Asset group · Saw milling equipment: / Green mill plant: / Waste processing equ
 Saw milling equipment: / Green mill plant: / Waste processing equipment: / Bins – waste, chip and fuel | 15 years | 6.67% | 13.33% | 1 January 2001
 Saw milling equipment: / Green mill plant: / Waste processing equipment: / Chippers, shakers/screens and hoggers | 10 years | 10.00% | 20.00% | 1 January 2001
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Moisture meters
+- Compare Stackers
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -79,6 +86,8 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Vertical bin sorters: https://duguid.com.au/tools/depreciation-rates/industry/log-sawmilling-and-timber-dressing/vertical-bin-sorters/
 - Bins – waste, chip and fuel: https://duguid.com.au/tools/depreciation-rates/industry/log-sawmilling-and-timber-dressing/bins-waste-chip-and-fuel/
 - Chippers, shakers/screens and hoggers: https://duguid.com.au/tools/depreciation-rates/industry/log-sawmilling-and-timber-dressing/chippers-shakers-screens-and-hoggers/
+- Compare Moisture meters: https://duguid.com.au/tools/depreciation-rates/compare/moisture-meters/
+- Compare Stackers: https://duguid.com.au/tools/depreciation-rates/compare/stackers/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/slurry-tanks/
 
 Rows named ‘Slurry tanks’ have an effective life of 15 to 25 years in the Commissioner’s 2025 effective life determination, which lists 2 of them across 2 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -35,6 +35,12 @@ Related rows. Effective lives and rates from the source determination.
 Row | Industry or table | Life | Prime cost | Diminishing value
 Liquefaction tanks (including cook tubes and slurry tanks) | Basic organic chemical manufacturing | 20 years | 5.00% | 10.00%
 
+## Related asset names
+
+Broader asset-name pages compare wider categories that include ‘Slurry tanks’ across industries.
+
+Broader: Tanks.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -55,6 +61,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Slurry tanks: https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/slurry-tanks/
 - Slurry tanks (incorporating agitators): https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/slurry-tanks/
 - Liquefaction tanks (including cook tubes and slurry tanks): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/liquefaction-tanks/
+- Tanks: https://duguid.com.au/tools/depreciation-rates/compare/tanks/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

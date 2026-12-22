@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/pipelines/
 
 Rows named or headed ‘Pipelines’ have an effective life of 10 to 50 years in the Commissioner’s 2025 effective life determination, which lists 7 of them across 4 industries.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -50,6 +50,12 @@ Slurry disposal pipelines | Iron smelting and steel manufacturing | 15 years | 6
 Pipelines – transmission, spur or lateral | Gas supply | 50 years | 2.00% | 4.00%
 Automatic welding machines (used at sea in construction of submarine pipelines) | Other heavy and civil engineering construction | 10 years | 10.00% | 20.00%
 
+## Related asset names
+
+Narrower asset-name pages compare specific kinds of ‘Pipelines’ across industries.
+
+Narrower: Pipes and pipelines.
+
 ## Work out a deduction
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
@@ -85,6 +91,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Slurry disposal pipelines: https://duguid.com.au/tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/slurry-disposal-pipelines/
 - Pipelines – transmission, spur or lateral: https://duguid.com.au/tools/depreciation-rates/industry/gas-supply/pipelines-transmission-spur-or-lateral/
 - Automatic welding machines (used at sea in construction of submarine pipelines): https://duguid.com.au/tools/depreciation-rates/industry/other-heavy-and-civil-engineering/automatic-welding-machines/
+- Pipes and pipelines: https://duguid.com.au/tools/depreciation-rates/compare/pipes-and-pipelines/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

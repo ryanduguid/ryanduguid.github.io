@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/concrete-product
 
 123 effective lives in Table A of the Commissioner’s 2025 effective life determination for Concrete product manufacturing.
 
-Published 14 November 2026. Page updated 16 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 22 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -168,6 +168,44 @@ Asset group · Tile manufacturing plant (cement and concrete, but excluding conc
 General plant (Tile manufacturing plant (cement and concrete, but excluding concrete roof tiles)) | 10 years | 10.00% | 20.00% | 1 January 2001
 Tile manufacturing plant (cement and concrete, but excluding concrete roof tiles): / Pallets (aluminium used in extrusion process) | 5 years | 20.00% | 40.00% | 1 January 2001
 
+## Compare across industries
+
+Rows in this group share an asset name with other industries or Table B.
+
+- Compare Air compressors
+- Compare Applicators
+- Compare Autoclaves
+- Compare Ball mills
+- Compare Bins
+- Compare Boilers
+- Compare Buckets
+- Compare Control systems
+- Compare Control system assets
+- Compare Conveyors
+- Compare Cranes
+- Compare Drying tunnels
+- Compare Dust collection assets
+- Compare Extruders
+- Compare Gantry cranes
+- Compare Guillotines
+- Compare Hoppers
+- Compare Mixers
+- Compare Moulds
+- Compare Packaging assets
+- Compare Pallets
+- Compare Presses
+- Compare Printers
+- Compare Racks
+- Compare Refiners
+- Compare Robots
+- Compare Shrink wrappers
+- Compare Silos
+- Compare Splitters
+- Compare Storage tanks
+- Compare Transfer cars
+- Compare Trimmers
+- Compare Turning machines
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -307,6 +345,39 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Silos (Concrete product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/silos/
 - General plant (Tile manufacturing plant (cement and concrete, but excluding concrete roof tiles)): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/general-plant/
 - Pallets (aluminium used in extrusion process): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/tile-manufacturing-plant-pallets/
+- Compare Air compressors: https://duguid.com.au/tools/depreciation-rates/compare/air-compressors/
+- Compare Applicators: https://duguid.com.au/tools/depreciation-rates/compare/applicators/
+- Compare Autoclaves: https://duguid.com.au/tools/depreciation-rates/compare/autoclaves/
+- Compare Ball mills: https://duguid.com.au/tools/depreciation-rates/compare/ball-mills/
+- Compare Bins: https://duguid.com.au/tools/depreciation-rates/compare/bins/
+- Compare Boilers: https://duguid.com.au/tools/depreciation-rates/compare/boilers/
+- Compare Buckets: https://duguid.com.au/tools/depreciation-rates/compare/buckets/
+- Compare Control systems: https://duguid.com.au/tools/depreciation-rates/compare/control-systems/
+- Compare Control system assets: https://duguid.com.au/tools/depreciation-rates/compare/control-system-assets/
+- Compare Conveyors: https://duguid.com.au/tools/depreciation-rates/compare/conveyors/
+- Compare Cranes: https://duguid.com.au/tools/depreciation-rates/compare/cranes/
+- Compare Drying tunnels: https://duguid.com.au/tools/depreciation-rates/compare/drying-tunnels/
+- Compare Dust collection assets: https://duguid.com.au/tools/depreciation-rates/compare/dust-collection-assets/
+- Compare Extruders: https://duguid.com.au/tools/depreciation-rates/compare/extruders/
+- Compare Gantry cranes: https://duguid.com.au/tools/depreciation-rates/compare/gantry-cranes/
+- Compare Guillotines: https://duguid.com.au/tools/depreciation-rates/compare/guillotines/
+- Compare Hoppers: https://duguid.com.au/tools/depreciation-rates/compare/hoppers/
+- Compare Mixers: https://duguid.com.au/tools/depreciation-rates/compare/mixers/
+- Compare Moulds: https://duguid.com.au/tools/depreciation-rates/compare/moulds/
+- Compare Packaging assets: https://duguid.com.au/tools/depreciation-rates/compare/packaging-assets/
+- Compare Pallets: https://duguid.com.au/tools/depreciation-rates/compare/pallets/
+- Compare Presses: https://duguid.com.au/tools/depreciation-rates/compare/presses/
+- Compare Printers: https://duguid.com.au/tools/depreciation-rates/compare/printers/
+- Compare Racks: https://duguid.com.au/tools/depreciation-rates/compare/racks/
+- Compare Refiners: https://duguid.com.au/tools/depreciation-rates/compare/refiners/
+- Compare Robots: https://duguid.com.au/tools/depreciation-rates/compare/robots/
+- Compare Shrink wrappers: https://duguid.com.au/tools/depreciation-rates/compare/shrink-wrappers/
+- Compare Silos: https://duguid.com.au/tools/depreciation-rates/compare/silos/
+- Compare Splitters: https://duguid.com.au/tools/depreciation-rates/compare/splitters/
+- Compare Storage tanks: https://duguid.com.au/tools/depreciation-rates/compare/storage-tanks/
+- Compare Transfer cars: https://duguid.com.au/tools/depreciation-rates/compare/transfer-cars/
+- Compare Trimmers: https://duguid.com.au/tools/depreciation-rates/compare/trimmers/
+- Compare Turning machines: https://duguid.com.au/tools/depreciation-rates/compare/turning-machines/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
