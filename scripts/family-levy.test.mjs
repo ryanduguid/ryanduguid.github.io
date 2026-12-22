@@ -214,14 +214,14 @@ test('the income tax page asks a non-resident nothing about the family levy', ()
 });
 
 test('the form asks for the spouse’s taxable income only with a spouse and for sole care only without one', () => {
-  const block = (name) => markup.slice(0, markup.indexOf(`name="${name}"`)).split('<fieldset data-show-field=').at(-1);
+  const block = (name) => markup.slice(0, markup.indexOf(`name="${name}"`)).split('fieldset data-show-field=').at(-1);
   assert.match(block('spouse-taxable'), /^"spouse" data-show-values="yes" hidden disabled>/);
   assert.match(block('sole-care'), /^"spouse" data-show-values="no" hidden disabled>/);
   assert.match(block('ftb-children'), /^"sole-care" data-show-values="yes" hidden disabled>/);
   const counts = markup.match(/data-show-field="children" data-show-values="([^"]*)" hidden disabled/)[1].split(' ').map(Number);
   assert.deepEqual(counts, Array.from({ length: 20 }, (_, i) => i + 1));
   // One fieldset, shown only to someone who can pay the levy, holds every question about the family reduction.
-  const family = markup.slice(markup.indexOf('<fieldset data-show-field="residency" data-show-values="resident part-year" '), markup.indexOf('name="withheld"'));
+  const family = markup.slice(markup.indexOf('fieldset data-show-field="residency" data-show-values="resident part-year" '), markup.indexOf('name="withheld"'));
   assert.equal(family.match(/<fieldset/g).length, family.match(/<\/fieldset>/g).length);
   assert.deepEqual([...new Set([...family.matchAll(/ name="([^"]+)"/g)].map(([, name]) => name))], ['spouse-taxable', 'sole-care', 'ftb-children']);
 });
