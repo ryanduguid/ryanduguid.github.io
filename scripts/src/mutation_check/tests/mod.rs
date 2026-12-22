@@ -533,7 +533,7 @@ fn the_embedded_table_carries_every_entry() {
             table.shared.len(),
             table.test_files.len()
         ),
-        (1881, 1, 113, 27)
+        (1887, 1, 113, 27)
     );
     let names: HashSet<&str> = table.mutations.iter().map(|m| m.name.as_str()).collect();
     assert_eq!(names.len(), table.mutations.len());
