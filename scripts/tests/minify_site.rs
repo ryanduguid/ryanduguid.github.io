@@ -266,13 +266,20 @@ fn the_site_stylesheets_parse_the_same_after_minifying() {
 #[test]
 fn the_site_modules_keep_their_imports_and_exports() {
     use oxc_allocator::Allocator;
-    use oxc_parser::Parser;
+    use oxc_parser::{ParseOptions, Parser};
     use oxc_span::SourceType;
     let interface = |text: &str| {
         let allocator = Allocator::default();
-        let parsed = Parser::new(&allocator, text, SourceType::mjs()).parse();
+        let parsed = Parser::new(&allocator, text, SourceType::mjs())
+            .with_options(ParseOptions {
+                build_module_record: true,
+                ..ParseOptions::default()
+            })
+            .parse();
         assert!(!parsed.diagnostics.has_errors());
-        let record = parsed.module_record;
+        let record = parsed
+            .module_record
+            .expect("module record requested for the import and export check");
         let mut names: Vec<String> = record
             .exported_bindings
             .keys()
