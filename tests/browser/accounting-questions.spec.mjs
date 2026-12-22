@@ -1052,7 +1052,7 @@ test('SGC page works a Payday Super charge, an old-law quarter and a refusal off
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   // The due date turns on the Christmas Eve and New Year's Eve evening holidays: the earliest date leads, with no charge.
   await expect(form.locator('output .result-row--principal')).toHaveText(
-    'Safe date, on time on every reading listed here (7 business days after payday): Monday 4 January 2027.');
+    'Fund must receive it by, to be on time on every possible due date (7 business days after payday): Monday 4 January 2027.');
   await expect(form.locator('output')).toContainText('Later possible due dates: Tuesday 5 January 2027 and Wednesday 6 January 2027.');
   await expect(form.locator('output')).toContainText('The charge is not worked out, because it is not the same on every possible due date.');
   await form.getByLabel('Payday', { exact: true }).fill('2026-08-06');

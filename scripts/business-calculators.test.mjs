@@ -4885,6 +4885,9 @@ test('a real late receipt or assessment date too early for the due date withhold
       { message: 'Enter the day the approved voluntary disclosure statement was lodged from 14 December 2026 to 30 June 2031.' }, date);
   }
   assert.match(lodged('2026-12-14').withheld, /^To work out the charge, /);
+  // An assessment date that can stand still limits it, though the receipt date has to change.
+  assert.throws(() => charge({ received: '2026-12-23', disclosure: 'lodged', lodged: '2027-02-01' }),
+    { message: 'Enter the day the approved voluntary disclosure statement was lodged from 14 December 2026 to 31 January 2027.' });
   assert.throws(() => charge({ payday: '2026-12-22', assessment: '' }), { message: 'Enter the assessment date from 8 January 2027 to 30 June 2031.' });
   // A date that is missing, not real or outside the form's range is still refused.
   for (const assessment of ['', '2026-12-32', '2026-06-30', '2031-07-01']) {
@@ -4903,7 +4906,7 @@ test('changing only the payday on the SGC page’s example always gives the due 
     const { possible } = calculations.paydaySuperDue({ payday, timing: 'standard', nextPayday: '', determination: '' });
     const { rows, note, principal } = calculations.sgcPaydayResult((name) => (name === 'payday' ? payday : fields[name]), aud);
     assert.equal(rows[0][1], longDay(possible[0]), payday);
-    assert.match(rows[0][0], possible.length > 1 ? /^Safe date, on time on every reading listed here/ : /^Fund must receive it by/, payday);
+    assert.match(rows[0][0], possible.length > 1 ? /^Fund must receive it by, to be on time on every possible due date \(/ : /^Fund must receive it by \(/, payday);
     assert.equal(rows.find(([label]) => label === 'SG amount, 12%')[1], '$120.00', payday);
     // The example's 25 August 2026 receipt is late only for a due date before it.
     const shown = rows.some(([label]) => label.startsWith('SG charge'));
@@ -4922,7 +4925,7 @@ test('the SGC page leads with the safe date for a 22 December 2026 payday, then 
   const page = (changes) => calculations.sgcPaydayResult((name) => ({ ...fields, payday: '2026-12-22', ...changes })[name], aud);
   const reason = 'A later date applies only if 24 December 2026 or 31 December 2026 is not a business day. The super guarantee Act, section 6(1), '
     + 'does not settle whether an evening holiday, or a state holiday that a local one replaces in part of the state, stops the day being a business day. ';
-  const dates = [['Safe date, on time on every reading listed here (7 business days after payday)', 'Tuesday 5 January 2027'],
+  const dates = [['Fund must receive it by, to be on time on every possible due date (7 business days after payday)', 'Tuesday 5 January 2027'],
     ['Later possible due dates', 'Wednesday 6 January 2027 and Thursday 7 January 2027'], ['SG amount, 12%', '$120.00']];
   const paid = page({ 'on-time': '120', late: '0' });
   assert.deepEqual([paid.rows, paid.principal], [[...dates, ['Base shortfall', '$0.00']], 0]);

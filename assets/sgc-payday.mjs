@@ -251,7 +251,7 @@ export function paydaySuperCharge(inputs) {
   if (inputs.disclosure === 'lodged') {
     // An assessment date that has to change sets no limit on the disclosure.
     const lodged = dateField(inputs.lodged, 'the day the approved voluntary disclosure statement was lodged', inputs.payday,
-      advice ? LATEST : isoOf(assessment - 1));
+      advice && assessment <= latest + 1 ? LATEST : isoOf(assessment - 1));
     // DISCLOSURE ends at Infinity, so a band always matches.
     upliftPercent -= /** @type {number[]} */ (DISCLOSURE.find(([upTo]) => lodged - qe <= upTo))[1];
   } else if (inputs.disclosure !== 'none') {
@@ -403,7 +403,7 @@ export function sgcPaydayResult(value, aud) {
   const all = `${stated}, late ${money('late')}, assessment ${plainDay(dayOf(inputs.assessment))}, `
     + `${inputs.assessed === 'no' ? 'no' : 'a'} disqualifying ATO assessment or estimate, ${lodged}`;
   const later = r.possible.slice(1);
-  const rows = later.length ? [[`Safe date, on time on every reading listed here (${r.rule})`, longDay(dayOf(r.due))],
+  const rows = later.length ? [[`Fund must receive it by, to be on time on every possible due date (${r.rule})`, longDay(dayOf(r.due))],
     [`Later possible due date${later.length === 1 ? '' : 's'}`, new Intl.ListFormat('en-AU').format(later.map((day) => longDay(dayOf(day))))]]
     : [[`Fund must receive it by (${r.rule})`, longDay(dayOf(r.due))]];
   rows.push(['SG amount, 12%', aud(r.sgAmount)]);
