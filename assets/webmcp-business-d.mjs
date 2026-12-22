@@ -242,7 +242,7 @@ export function terminationPaymentTool(kit, terminationPayment) {
  * @param {ToolKit} kit
  * @param {Pick<BusinessCalculators, 'businessDays' | 'businessDaysResult' | 'division296' | 'fbtCar' | 'fbtEvExemption'
  *   | 'fbtCarParking' | 'fbtDebtWaiver' | 'fbtExpensePayment' | 'fbtHousing' | 'fbtLafha' | 'fbtLoan' | 'fbtMealEntertainment'
- *   | 'fbtProperty' | 'fbtResidual' | 'landTaxYear' | 'terminationPayment' | 'transferDuty' | 'firstHomeDuty'>} calculate
+ *   | 'fbtProperty' | 'fbtResidual' | 'landTaxYear' | 'terminationPayment' | 'landTransferDuty' | 'firstHomeDuty'>} calculate
  */
 export function businessCohortDTools(kit, calculate) {
   return {

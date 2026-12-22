@@ -13,7 +13,7 @@ import * as aa from '../assets/aa-port.mjs';
 import { DIVISION_296_LIABILITY } from '../assets/division-296.mjs';
 import { PAYROLL_TAX_2026_27 } from '../assets/payroll-tax.mjs';
 import { gst, businessUse, margin, breakEven, hourlyRate, variance, financeSchedule, interestByIncomeYear,
-  staffCost, cashForecast, div7aMinimumRepayment, transferDuty, firstHomeDuty } from '../assets/business-calculators.mjs';
+  staffCost, cashForecast, div7aMinimumRepayment, transferDuty, landTransferDuty, firstHomeDuty } from '../assets/business-calculators.mjs';
 import { EV_EXEMPT_NOTE, fbtBenefitResult, fbtEvResult } from '../assets/fbt-benefit-forms.mjs';
 import { FUEL_EFFICIENT_THRESHOLDS } from '../assets/fbt-ev-exemption.mjs';
 import { COMPANY_TAX_LAW } from '../assets/company-tax.mjs';
@@ -593,6 +593,7 @@ const transferDutyScales = (() => {
 // A boundary case names its jurisdiction; the engine takes that jurisdiction's scale.
 const engineArgs = (name, call) => (name === 'identifierCheck' ? [call[1], call[0]] : name === 'transferDuty' ? [call[0], transferDutyScales[call[1]]]
   : name === 'firstHomeDuty' ? [call[0], transferDutyScales[call[1]], call[1], call[2]]
+  : name === 'landTransferDuty' ? [call[0], transferDutyScales[call[1]], call[1], call[2], 'general']
   : name === 'landTaxYear' ? landTaxArgs(call)
   : name === 'businessDays' ? [call[0], businessDayHolidays]
   : name === 'pcgAllocation' ? [call[0], pcgYears[call[1]]] : call);
@@ -700,6 +701,7 @@ const INPUTS = {
   div7aMinimumRepayment: (balance, rate, term) => `${dollars(balance)} at ${rate}% over ${term} ${term === '1' ? 'year' : 'years'}`,
   transferDuty: (value, place) => `${PLACES[place]}, ${dollars(value)}`,
   firstHomeDuty: (value, place, home) => `${PLACES[place]}, ${dollars(value)}, first home buyer, ${home} home`,
+  landTransferDuty: (value, place, use) => `${PLACES[place]}, ${dollars(value)}, ${{ primary: 'primary production', other: 'commercial or other' }[use]} land`,
   fbtCar: (car, year) => `${car.method === 'operating' ? `Operating cost ${dollars(car.costs)} at ${car.businessUse}% business use; `
     : 'Statutory formula; '}cost price ${dollars(car.cost)}${car.accessories === '0' ? '' : ` plus ${dollars(car.accessories)} accessories`}`
     + `${car.reduced ? ', held 4 years' : ''}, ${car.days} of ${year.days} days, contributions ${dollars(car.contribution)}, Type ${year.type} gross-up`,
@@ -1275,7 +1277,7 @@ test('whole-property comparisons keep first home relief separate from each inves
     ['AU-QLD', '730000', 'new', 0, 25875, 58400, 84275],
   ]) {
     const f = firstHomeDuty(value, transferDutyScales[place], place, home);
-    const rows = calculations.buyerDutyRows({ place, value, general: f.general, individual: f.duty },
+    const rows = calculations.buyerDutyRows({ place, value, use: 'residential', general: f.general, individual: f.duty },
       name => name !== 'foreign-trust', aud);
     assert.deepEqual(rows, [
       ['Individual', aud(individual), aud(0), aud(individual)],
@@ -1293,7 +1295,7 @@ test('the buyer comparison charges the selected investor only, including cents a
   })) {
     const value = '450050';
     const { duty } = transferDuty(value, transferDutyScales[place]);
-    const rows = calculations.buyerDutyRows({ place, value, general: duty, individual: duty },
+    const rows = calculations.buyerDutyRows({ place, value, use: 'residential', general: duty, individual: duty },
       name => name === 'foreign-trust', aud);
     assert.deepEqual(rows.map(row => row[2]), [aud(0), aud(0), aud(extra), aud(0)]);
     assert.equal(rows[2][3], aud(duty + extra));
@@ -1302,9 +1304,98 @@ test('the buyer comparison charges the selected investor only, including cents a
 });
 
 test('buyer comparisons reject unsupported jurisdictions and fractional dollar property values', () => {
-  const compare = (place, value) => calculations.buyerDutyRows({ place, value, general: 20, individual: 20 }, () => false, aud);
+  const compare = (place, value) => calculations.buyerDutyRows({ place, value, use: 'residential', general: 20, individual: 20 }, () => false, aud);
   assert.throws(() => compare('toString', '1'), /Choose a state or territory/);
   assert.throws(() => compare('AU-NSW', '450050.50'), /whole number/);
+});
+
+// Duties Act 2001 (Tas) s 30E(2): 1.5% on primary production property. No other surcharge reaches land that is not residential.
+test('the buyer comparison adds a foreign surcharge only where it applies to the land’s use', () => {
+  const surcharge = (place, use) => calculations.buyerDutyRows({ place, value: '1000000', use, general: 0, individual: 0 },
+    () => true, aud)[1][2];
+  assert.deepEqual(Object.keys(PLACES).map((place) => [surcharge(place, 'primary'), surcharge(place, 'other')]),
+    Object.keys(PLACES).map((place) => [aud(place === 'AU-TAS' ? 15000 : 0), aud(0)]));
+  assert.equal(surcharge('AU-TAS', 'residential'), aud(80000));
+});
+
+// Typed from Stamp Duties Act 1923 (SA) s 105A, DI2026-155 (ACT) s 7 Table 3 and Revenue NSW's general scale, read 22 December 2026.
+test('duty on commercial and primary production land follows each jurisdiction’s own rule', () => {
+  const duty = (value, place, use) => landTransferDuty(value, transferDutyScales[place], place, use, 'general');
+  for (const [value, place, use, expected] of [
+    ['1000000', 'AU-SA', 'other', 0], ['2500000', 'AU-SA', 'other', 0], ['1000000', 'AU-SA', 'primary', 48830],
+    ['1000000', 'AU-ACT', 'other', 0], ['2100000', 'AU-ACT', 'other', 0], ['2100001', 'AU-ACT', 'other', 105000.05],
+    ['3000000', 'AU-ACT', 'other', 150000], ['1000000', 'AU-ACT', 'primary', 36950], ['3000000', 'AU-ACT', 'primary', 136200],
+    ['3870000', 'AU-NSW', 'other', 194137], ['3870000', 'AU-NSW', 'primary', 194137],
+  ]) {
+    assert.equal(duty(value, place, use).duty, expected, `${place} ${use} ${value}`);
+  }
+  // One general rate, whatever the land is used for, at every band edge and $1 past it.
+  for (const place of ['AU-VIC', 'AU-QLD', 'AU-WA', 'AU-TAS', 'AU-NT']) {
+    const scale = transferDutyScales[place];
+    for (const value of scale.slice(0, -1).flatMap(([, to]) => [to, String(Number(to) + 1)])) {
+      for (const use of ['primary', 'other']) {
+        const { duty: amount, bracket } = duty(value, place, use);
+        assert.deepEqual({ duty: amount, bracket }, transferDuty(value, scale), `${place} ${use} ${value}`);
+      }
+    }
+  }
+});
+
+test('each duty result names its land use and says where the rule differs', () => {
+  const result = (place, use, value = '1000000') => landTransferDuty(value, transferDutyScales[place], place, use, 'general');
+  assert.deepEqual(['residential', 'primary', 'other'].map((use) => result('AU-QLD', use).label), ['General transfer duty, residential land',
+    'General transfer duty, primary production land', 'General transfer duty, commercial or other land']);
+  const noted = Object.keys(PLACES).flatMap((place) => ['residential', 'primary', 'other'].filter((use) => result(place, use).note)
+    .map((use) => `${place} ${use}`));
+  assert.deepEqual(noted, ['AU-VIC primary', 'AU-VIC other', 'AU-SA primary', 'AU-SA other', 'AU-ACT primary', 'AU-ACT other']);
+  assert.match(result('AU-SA', 'other').note, /^No duty arises on qualifying land.*on or after 1 July 2018, unless the contract was made before that date/);
+  assert.match(result('AU-SA', 'primary').note, /^The general rates apply.*primary production land is not qualifying land/);
+  assert.match(result('AU-ACT', 'other').note, /nil up to \$2,100,000 and \$5\.00 per \$100 of the whole value/);
+  assert.match(result('AU-ACT', 'primary').note, /only if no part of the land/);
+  assert.match(result('AU-VIC', 'primary').note, /young farmer’s first farmland may be exempt if it is worth up to \$600,000, and may pay less if it is worth up to \$750,000.*ss 69AD to 69AF.*family farm to a relative may also be exempt \(s 56\)$/);
+  // The page names each scheme among what it leaves out.
+  assert.match(calculatorInclude('transfer-duty'), /<li>Victoria: the principal place of residence concession,[^<]* the young farmer exemption and concession, the family farm exemption,/);
+  assert.match(result('AU-VIC', 'other').note, /commercial and industrial property tax reform may be exempt/);
+  assert.equal(result('AU-NSW', 'residential', '3870000').note, undefined);
+  assert.equal(result('AU-NSW', 'residential', '3870001').note,
+    'Premium duty applies to residential land only; other land continues at $5.50 for every $100 over $1,290,000');
+});
+
+test('residential duty is the published scale’s, for every buyer and jurisdiction', () => {
+  for (const [place, scale] of Object.entries(transferDutyScales)) {
+    for (const value of ['1', ...scale.slice(0, -1).flatMap(([, to]) => [to, String(Number(to) + 1)]), '1000000000']) {
+      for (const buyer of ['general', 'established', 'new']) {
+        const r = landTransferDuty(value, scale, place, 'residential', buyer);
+        assert.deepEqual({ duty: r.duty, bracket: r.bracket }, transferDuty(value, scale), `${place} ${value} ${buyer}`);
+        assert.equal(r.scale, scale);
+      }
+    }
+  }
+});
+
+test('NSW land over the premium threshold that is not residential is refused, naming the sections', () => {
+  for (const use of ['primary', 'other']) {
+    assert.throws(() => landTransferDuty('3870001', transferDutyScales['AU-NSW'], 'AU-NSW', use, 'general'),
+      { message: 'Not computed: NSW land worth more than $3,870,000 may pay premium duty on a residential part, or on 2 hectares of a larger '
+        + 'residential parcel (Duties Act 1997 (NSW) ss 32A, 32B and 32C). If no part is residential land under section 32A, duty is '
+        + '$52,237 plus $5.50 for every $100, or part of $100, over $1,290,000.' }, use);
+  }
+});
+
+test('a first home buyer with other land gets a message on the buyer option chosen', () => {
+  const html = calculatorInclude('transfer-duty');
+  for (const use of ['primary', 'other']) {
+    for (const buyer of ['established', 'new']) {
+      assert.throws(() => landTransferDuty('500000', transferDutyScales['AU-SA'], 'AU-SA', use, buyer),
+        { message: 'First home buyer duty is for a home. Choose general rates for this land, or choose residential land.',
+          field: `transfer-duty-buyer-${buyer}` });
+      assert.match(html, new RegExp(`name="buyer" value="${buyer}" id="transfer-duty-buyer-${buyer}" />`));
+    }
+  }
+  assert.throws(() => landTransferDuty('500000', transferDutyScales['AU-SA'], 'AU-SA', 'toString', 'general'),
+    { message: 'Choose what the land is used for.' });
+  assert.deepEqual([...html.matchAll(/name="use" value="([a-z]+)"( checked)? \/>/g)].map(([, use, checked]) => [use, Boolean(checked)]),
+    [['residential', true], ['primary', false], ['other', false]]);
 });
 
 // Worked by hand from the scales read on 15 November 2026: at the top of a band the lower band

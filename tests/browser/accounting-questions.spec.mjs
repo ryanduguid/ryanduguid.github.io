@@ -1872,6 +1872,40 @@ test('vehicle classifier works LCTD 2023/1’s dual cab and the 2025-26 car limi
     + 'without them this page cannot classify it.');
 });
 
+test('transfer duty follows the land use and refuses a home concession or a NSW premium it cannot settle', async ({ page }) => {
+  await page.goto('/tools/business-calculators/transfer-duty/');
+  const form = page.locator('#transfer-duty form');
+  await waitForCalculator(form);
+  const output = form.locator('output');
+  const calculate = async (place, value) => {
+    await form.getByLabel(place).check();
+    await form.getByLabel('Dutiable value (whole dollars)').fill(value);
+    await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  };
+  await expect(form.getByLabel('Residential, vacant residential land included')).toBeChecked();
+  await form.getByLabel('Commercial, industrial or other').check();
+  await form.getByRole('checkbox', { name: 'Company' }).check();
+  await calculate('South Australia', '1000000');
+  await expect(output.locator('.result-row--principal')).toHaveText('General transfer duty, commercial or other land: $0.00.');
+  await expect(output.locator('.result-note')).toContainText('No duty arises on qualifying land');
+  await expect(form.getByRole('region', { name: 'Duty by buyer' }).getByRole('row', { name: 'Company' }).getByRole('cell'))
+    .toHaveText(['$0.00', '$0.00', '$0.00']);
+  await calculate('Australian Capital Territory', '3000000');
+  await expect(output.locator('.result-row strong')).toHaveText(['$150,000.00', '5% of the whole value']);
+  await calculate('New South Wales', '5000000');
+  await expect(output).toContainText('ss 32A, 32B and 32C');
+  await expect(output.locator('.result-row')).toHaveCount(0);
+  const home = form.getByLabel('Eligible first home buyer, new home');
+  await home.check();
+  await calculate('South Australia', '500000');
+  await expect(home).toBeFocused();
+  await expect(home).toHaveAccessibleDescription('First home buyer duty is for a home. Choose general rates for this land, or choose residential land.');
+  await form.getByLabel('Residential, vacant residential land included').check();
+  await calculate('South Australia', '500000');
+  await expect(home).not.toHaveAttribute('aria-invalid');
+  await expect(output.locator('.result-row--principal')).toHaveText('Duty for an eligible first home buyer: $0.00.');
+});
+
 test('transfer duty compares sole buyers and clears results on a change of buyer, jurisdiction or value', async ({ page }) => {
   await page.goto('/tools/business-calculators/transfer-duty/');
   const form = page.locator('#transfer-duty form');
@@ -1928,7 +1962,7 @@ test('transfer duty takes a first home buyer chosen by keyboard and says where t
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   expect(await form.locator('output').evaluate((element) => element.textContent)).toBe(
     'Inputs: Queensland, dutiable value $730,000.00, eligible first home buyer, established home. '
-    + 'Duty for an eligible first home buyer: $6,555.00. General transfer duty: $25,875.00. '
+    + 'Duty for an eligible first home buyer: $6,555.00. General transfer duty, residential land: $25,875.00. '
     + 'Rate applied: $17,325 plus $4.50 for every $100, or part of $100, over $540,000.');
   await form.getByLabel('Tasmania').check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();

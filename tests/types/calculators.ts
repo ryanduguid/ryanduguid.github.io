@@ -59,6 +59,7 @@ const funding: number = calculate.div7aSchedule(div7aLoan).years[0].funding;
 const duty: number = calculate.transferDuty('1350000', [['0', '', '0', '1', 'excess']]).duty;
 // @ts-expect-error A dutiable value is a decimal string, as the form field gives it.
 calculate.transferDuty(1350000, [['0', '', '0', '1', 'excess']]);
+const landDuty: { duty: number, label: string, note?: string } = calculate.landTransferDuty('1350000', [['0', '', '0', '1', 'excess']], 'AU-SA', 'other', 'general');
 const arrangement = { gateway1: true, gateway2: true, entitlement: '600000', returned: '330000', tax: '189367',
   factor3: false, remuneration: '0', benchmark: '0' };
 const zone: string = calculate.pcgRisk(arrangement).zone;
