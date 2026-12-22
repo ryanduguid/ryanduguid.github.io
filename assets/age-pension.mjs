@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // The age pension rate a fortnight under Pension Rate Calculator A (Social Security Act 1991 s 1064, compilation 234
-// of 20 September 2026): the `age-pension` command of ryanduguid/australian-accounting (main at ENGINE_REVISION,
+// of 20 September 2026): the `age-pension` command of ryanduguid/australian-accounting (main at 415d87b,
 // packages/australian-tax-calculators/src/engine/age_pension.rs) ported line for line, with its inputs, refusal codes
 // and the order it checks them, in the command's 40-digit decimal context (withholding-decimal.mjs). The amounts are
 // the DSS Social Security Guide's (5.1.8.10, 5.2.2.10, 5.2.8.10, 5.1.9.10, 4.4.1.10 and 4.10.3) and Services Australia's, reread on 30

@@ -428,7 +428,7 @@
     ]
   },
   "transfer-duty": {
-    "checked": "2026-11-16",
+    "checked": "2026-12-23",
     "function": "transferDuty",
     "example": "As at {checked}, general transfer duty on a {call.0} residential purchase in New South Wales is {result.duty}.",
     "rows": [

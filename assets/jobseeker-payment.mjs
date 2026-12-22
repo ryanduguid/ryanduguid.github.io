@@ -3,7 +3,7 @@
 
 // JobSeeker payment rate a fortnight under Benefit Rate Calculator B (Social Security Act 1991 s 1068,
 // compilation 234 of 20 September 2026): the `jobseeker-payment` command of ryanduguid/australian-accounting
-// (main at ENGINE_REVISION, packages/australian-tax-calculators/src/engine/jobseeker_payment.rs) ported line for line,
+// (main at 415d87b, packages/australian-tax-calculators/src/engine/jobseeker_payment.rs) ported line for line,
 // with its inputs, refusal codes and the order it checks them, in the command's 40-digit decimal context
 // (withholding-decimal.mjs). The indexed rates are the DSS Social Security Guide's (5.1.8.20 and 5.1.10.20)
 // and Services Australia's guides and JobSeeker pages, read on 2 December 2026, for days from 1 July 2026

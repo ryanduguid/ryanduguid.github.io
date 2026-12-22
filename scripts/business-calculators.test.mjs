@@ -11444,7 +11444,7 @@ test('the age pension page opens on its example and dates its rates and sources'
 
 test('the age pension agrees with the australian-accounting command on every differential case', () => {
   const { engine, cases } = JSON.parse(readFileSync(new URL('./age-pension-engine-differential.json', import.meta.url), 'utf8'));
-  assert.match(engine, /australian-accounting at ENGINE_REVISION/);
+  assert.match(engine, /australian-accounting at 415d87b/);
   assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 183);
   assert.equal(cases.length, 456);
   let refused = 0;
@@ -11626,7 +11626,7 @@ test('the age pension form derives the year from the day and states only the cir
   assert.throws(() => result({ 'advance-deduction': 'yes' }), { code: 'age_pension.case_not_built' });
 });
 
-// ryanduguid/australian-accounting packages/australian-tax-calculators/tests/centrelink.rs at ENGINE_REVISION, DSS Social Security Guide
+// ryanduguid/australian-accounting packages/australian-tax-calculators/tests/centrelink.rs at 415d87b, DSS Social Security Guide
 // and Services Australia JobSeeker payment pages, read 2 December 2026.
 const jsHtml = readFileSync(new URL('../_includes/calculators/jobseeker-payment.html', import.meta.url), 'utf8');
 const jsAud = aud;
@@ -11649,7 +11649,7 @@ test('the JobSeeker payment page opens on its example and dates its rates and so
 
 test('the JobSeeker payment agrees with the australian-accounting command on every differential case', () => {
   const { engine, cases } = JSON.parse(readFileSync(new URL('./jobseeker-payment-engine-differential.json', import.meta.url), 'utf8'));
-  assert.match(engine, /australian-accounting at ENGINE_REVISION/);
+  assert.match(engine, /australian-accounting at 415d87b/);
   assert.equal(cases.length, 683);
   let refused = 0;
   for (const { source, call, refused: code, ...want } of cases) {
