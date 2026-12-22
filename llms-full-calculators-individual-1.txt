@@ -270,6 +270,7 @@ A family on a low income pays less Medicare levy, or none. With a spouse, the te
 Do not rely on the tax, levy or loan repayment shown if you or your spouse are entitled to the seniors and pensioners tax offset. The calculator works out neither that offset nor its higher Medicare levy thresholds, for one person or a family. For the levy it also leaves out:
 
 - a Medicare levy exemption, yours or your spouse’s, or a spouse who was not an Australian resident;
+- a part-year resident whose spouse or dependent child was an Australian resident on days you were not: the levy is not reduced for those days, so yours may be higher than shown;
 - the family reduction for a person whose spouse was with them on 30 June but not all year, whose spouse died in the year, or who has no spouse or sole care and claims the invalid carer offset for their own child;
 - a dependent child who counts for the surcharge but not for the levy reduction because of the child’s own income.
 
@@ -508,7 +509,7 @@ The tax and PAYG estimates assume one employer, a salary paid evenly over the fu
 - work-related deductions you claim, which reduce the standard deduction dollar for dollar except those section 25-130(3) disregards, such as professional association fees;
 - salary sacrifice of anything but super, reportable fringe benefits, excess concessional contributions or Division 293 tax;
 - the Medicare levy reduction for families, which the income tax calculator works out, or anything that calculator leaves out, such as the seniors and pensioners tax offset;
-- a family’s surcharge: this calculator works out the surcharge for a single person with no dependants, and the income tax calculator works out a family’s;
+- a family’s surcharge, which the income tax calculator works out: the surcharge here is for a single person with no dependants;
 - a study loan debt smaller than the repayment, which section 154-20(1)(c) of the Higher Education Support Act 2003 caps at what is still owed;
 - whether an employee is entitled to super guarantee, the lower transitional rate for employees on Norfolk Island (11% for 2026-27), or a second employer’s separate maximum contribution base;
 - actual PAYG withholding from the optional dated earnings. Those entries calculate super only. Without dates, super is estimated on the year’s earnings and rounded once. For example, $260,000 from 26 fortnightly $10,000 pays beginning 8 July 2025 gives $29,400 using the quarterly caps, compared with the $30,000 annual estimate.

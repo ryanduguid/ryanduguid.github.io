@@ -675,7 +675,7 @@ Source: https://duguid.com.au/tools/business-calculators/transfer-duty/
 
 Calculate transfer duty on residential, farm or commercial land in any Australian state or territory. Compare an individual, a company, a trust and an SMSF buying the same property.
 
-Published 15 November 2026. Last checked 16 November 2026.
+Published 15 November 2026. Last checked 23 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -762,7 +762,7 @@ The calculator covers a trustee buying the property directly. It excludes acquis
 
 ## Worked example
 
-As at 16 November 2026, general transfer duty on a $1,350,000 residential purchase in New South Wales is $55,537. The calculator above opens on this case.
+As at 23 December 2026, general transfer duty on a $1,350,000 residential purchase in New South Wales is $55,537. The calculator above opens on this case.
 
 ## Boundary cases
 

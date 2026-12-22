@@ -6904,9 +6904,9 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 
 Date | Change
 23 December 2026 | The age pension calculator now applies the minimum pension rate, so a part pension near the cut-off is at least $61.60 a fortnight for a single person or $46.40 for each member of a couple from 20 September 2026. A minimum pension supplement election now takes the energy supplement out of the fortnightly rate too. The JobSeeker payment calculator no longer shows less than the pharmaceutical allowance where the rate includes it and some payment is due.
-23 December 2026 | The income tax calculator now works out the Medicare levy reduction for families for 2020-21 to 2027-28 from your spouse’s taxable income and your dependent children, and shows no study or training loan repayment for a year in which that reduction applies. A saved link with a spouse now asks for the spouse’s taxable income.
+23 December 2026 | The income tax calculator now works out the Medicare levy reduction for families for 2020-21 to 2027-28 from your spouse’s taxable income and your dependent children, and shows no study or training loan repayment for a year in which that reduction applies. A saved link with a spouse now asks for the spouse’s taxable income, and one with children and no spouse asks about sole care.
 23 December 2026 | The transfer duty calculator now asks how the land is used and names it in the result. South Australia shows no duty on qualifying commercial land, the Australian Capital Territory uses its commercial rate and New South Wales land over $3,870,000 that is not residential is refused, because premium duty may apply to part of it. Residential figures are unchanged.
-23 December 2026 | Each business and individual tax calculator now names any example amounts a result still uses after you change part of the example, and offers to set the dollar amounts to 0.
+23 December 2026 | Each business and individual tax calculator now names any example values still in the form after you change part of the example, and offers to set the dollar amounts to 0.
 23 December 2026 | The SGC and Payday Super calculator now gives a due date for every 2026-27 payday. It used to refuse paydays such as 22 December 2026, where an unresolved holiday leaves more than 1 possible due date. It now leads with the earliest date, which is on time on every reading listed, then lists the later dates, and shows the charge only if it is the same on every date.
 20 December 2026 | Added 427 pages that each compare one asset name across industries and tables, such as forklifts, carpets and hot water systems. Each lists every row of that name in the 2025 effective life determination with its industry, effective life, prime cost rate and diminishing value rate, then the related rows. Each row page of a shared name links to its comparison.
 19 December 2026 | Updated the Ozzit reference, its module pages and machine indexes for Ozzit v3.15.1 (199 LAMBDA functions and 7 help tables, 206 named formulas, Apache License 2.0). It adds CPI indexation, real and nominal rates, lease escalation, loan, expense payment and debt waiver fringe benefits, salary packaging and novated lease functions, and includes v3.14.0, which added bonus withholding and allocation, an individual tax total with the Medicare levy and study loan repayment, and superannuation carry-forward caps. The ten worked formulas keep their v3.6.0 Excel evidence; their source is unchanged from v3.13.0. Updated the AI tools installation guide, subcontract ledger guide, AI governance guide, evidence register, agent skills manifest and machine indexes for Australian Accounting Skills v0.15.0 (130 workflows, 276 validation cards, 182 routing prompts, Apache License 2.0, adding Centrelink entitlements, Federal Budget impact and visa worker employment workflows; the Claude Code plugin keeps the Aus Accounting MCP 0.15.0 and calculators 2.1.1 pin), and updated the profit vs cash flow case and release record for au-fpa-pack v0.14.0 (keeping the worked example pinned to source commit 386c7ff).
@@ -7942,7 +7942,7 @@ GST & BAS Pricing & loans FBT Div 7A & GIC Company tax Accounts & structures Tru
 
 Checks and publication dates
 
-Published 11 September 2026. Last checked 22 December 2026, the newest of the calculators’ source checks.
+Published 11 September 2026. Last checked 23 December 2026, the newest of the calculators’ source checks.
 
 ## GST and BAS
 
@@ -16259,7 +16259,7 @@ Source: https://duguid.com.au/tools/business-calculators/transfer-duty/
 
 Calculate transfer duty on residential, farm or commercial land in any Australian state or territory. Compare an individual, a company, a trust and an SMSF buying the same property.
 
-Published 15 November 2026. Last checked 16 November 2026.
+Published 15 November 2026. Last checked 23 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -16346,7 +16346,7 @@ The calculator covers a trustee buying the property directly. It excludes acquis
 
 ## Worked example
 
-As at 16 November 2026, general transfer duty on a $1,350,000 residential purchase in New South Wales is $55,537. The calculator above opens on this case.
+As at 23 December 2026, general transfer duty on a $1,350,000 residential purchase in New South Wales is $55,537. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -17053,6 +17053,7 @@ A family on a low income pays less Medicare levy, or none. With a spouse, the te
 Do not rely on the tax, levy or loan repayment shown if you or your spouse are entitled to the seniors and pensioners tax offset. The calculator works out neither that offset nor its higher Medicare levy thresholds, for one person or a family. For the levy it also leaves out:
 
 - a Medicare levy exemption, yours or your spouse’s, or a spouse who was not an Australian resident;
+- a part-year resident whose spouse or dependent child was an Australian resident on days you were not: the levy is not reduced for those days, so yours may be higher than shown;
 - the family reduction for a person whose spouse was with them on 30 June but not all year, whose spouse died in the year, or who has no spouse or sole care and claims the invalid carer offset for their own child;
 - a dependent child who counts for the surcharge but not for the levy reduction because of the child’s own income.
 
@@ -17291,7 +17292,7 @@ The tax and PAYG estimates assume one employer, a salary paid evenly over the fu
 - work-related deductions you claim, which reduce the standard deduction dollar for dollar except those section 25-130(3) disregards, such as professional association fees;
 - salary sacrifice of anything but super, reportable fringe benefits, excess concessional contributions or Division 293 tax;
 - the Medicare levy reduction for families, which the income tax calculator works out, or anything that calculator leaves out, such as the seniors and pensioners tax offset;
-- a family’s surcharge: this calculator works out the surcharge for a single person with no dependants, and the income tax calculator works out a family’s;
+- a family’s surcharge, which the income tax calculator works out: the surcharge here is for a single person with no dependants;
 - a study loan debt smaller than the repayment, which section 154-20(1)(c) of the Higher Education Support Act 2003 caps at what is still owed;
 - whether an employee is entitled to super guarantee, the lower transitional rate for employees on Norfolk Island (11% for 2026-27), or a second employer’s separate maximum contribution base;
 - actual PAYG withholding from the optional dated earnings. Those entries calculate super only. Without dates, super is estimated on the year’s earnings and rounded once. For example, $260,000 from 26 fortnightly $10,000 pays beginning 8 July 2025 gives $29,400 using the quarterly caps, compared with the $30,000 annual estimate.
@@ -19926,11 +19927,17 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 Super guarantee charge inputs for one employee
 
-Law Payday Super, 2026-27 Quarterly, 2022-23 to 2025-26 Is any of the pay Norfolk Island salary or wages? No Yes: a Norfolk Island resident working there or overseas, or a Norfolk Island employer’s Australian resident employee working there Payday Time the fund has 7 business days 20 business days: first contribution to this fund Out of cycle ATO determination First contribution, out of cycle Out of cycle, ATO determination Next scheduled payday (only if regular qualifying earnings were paid that day) Determination date Qualifying earnings (AUD) Earlier earnings in 2026-27 (AUD) Received on time (AUD) Received late (AUD) Late receipt date Assessment date Disqualifying ATO assessment or estimate No Yes
+Law Payday Super, 2026-27 Quarterly, 2022-23 to 2025-26 Is any of the pay Norfolk Island salary or wages? No Yes: a Norfolk Island resident working there or overseas, or a Norfolk Island employer’s Australian resident employee working there
+
+Payday Super: one payday
+
+Payday Time the fund has 7 business days 20 business days: first contribution to this fund Out of cycle ATO determination First contribution, out of cycle Out of cycle, ATO determination Next scheduled payday (only if regular qualifying earnings were paid that day) Determination date Qualifying earnings (AUD) Earlier earnings in 2026-27 (AUD) Received on time (AUD) Received late (AUD) Late receipt date Assessment date Disqualifying ATO assessment or estimate No Yes
 
 Choose Yes for an ATO action from 1 July 2026 through payday. Count a positive, unrevoked SGC estimate or a positive assessment still in force on payday, initiated by the ATO or prompted by an invalid section 33 disclosure.
 
-Approved voluntary disclosure before the assessment day None Lodged in the approved form Disclosure date GIC rate after March 2027 (%) Income year 2022-23 (10.5%) 2023-24 (11%) 2024-25 (11.5%) 2025-26 (12%) Quarter July to September October to December January to March April to June Salary or wages (AUD) Ordinary time earnings (AUD) Contributions within 28 days (AUD) SGC statement lodged
+Approved voluntary disclosure before the assessment day None Lodged in the approved form
+
+GIC rate after March 2027 (%)
 
 Business days are from the Payday Super calendar; GIC rates from the GIC table. The rate after March 2027 starts at the latest one in that table.
 

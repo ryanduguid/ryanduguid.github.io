@@ -65,6 +65,7 @@ A family on a low income pays less Medicare levy, or none. With a spouse, the te
 Do not rely on the tax, levy or loan repayment shown if you or your spouse are entitled to the seniors and pensioners tax offset. The calculator works out neither that offset nor its higher Medicare levy thresholds, for one person or a family. For the levy it also leaves out:
 
 - a Medicare levy exemption, yours or your spouse’s, or a spouse who was not an Australian resident;
+- a part-year resident whose spouse or dependent child was an Australian resident on days you were not: the levy is not reduced for those days, so yours may be higher than shown;
 - the family reduction for a person whose spouse was with them on 30 June but not all year, whose spouse died in the year, or who has no spouse or sole care and claims the invalid carer offset for their own child;
 - a dependent child who counts for the surcharge but not for the levy reduction because of the child’s own income.
 

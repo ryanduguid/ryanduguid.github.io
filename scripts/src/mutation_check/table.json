@@ -28,11 +28,14 @@
     "scripts/minors-income.test.mjs",
     "scripts/non-commercial-losses.test.mjs",
     "scripts/withholding-schedules.test.mjs",
-    "scripts/example-values.test.mjs"
+    "scripts/example-values.test.mjs",
+    "scripts/calculator-state.test.mjs",
+    "scripts/engine-edge-cases.test.mjs"
   ],
   "shared": [
     "rates/register/series",
     "_data/calculator_cases.json",
+    "scripts/income-year-review.mjs",
     "tools/business-calculators",
     "_includes/calculators",
     "rates/div7a-benchmark-rate",

@@ -19,7 +19,7 @@
     <link href="https://duguid.com.au/changelog/#entry-a31361f4473e8dc1" />
     <id>https://duguid.com.au/changelog/#entry-a31361f4473e8dc1</id>
     <updated>2026-12-23T00:00:00Z</updated>
-    <summary>The income tax calculator now works out the Medicare levy reduction for families for 2020-21 to 2027-28 from your spouse’s taxable income and your dependent children, and shows no study or training loan repayment for a year in which that reduction applies. A saved link with a spouse now asks for the spouse’s taxable income.</summary>
+    <summary>The income tax calculator now works out the Medicare levy reduction for families for 2020-21 to 2027-28 from your spouse’s taxable income and your dependent children, and shows no study or training loan repayment for a year in which that reduction applies. A saved link with a spouse now asks for the spouse’s taxable income, and one with children and no spouse asks about sole care.</summary>
   </entry>
   <entry>
     <title>The transfer duty calculator now asks how the land is used and names it in the…</title>
@@ -29,11 +29,11 @@
     <summary>The transfer duty calculator now asks how the land is used and names it in the result. South Australia shows no duty on qualifying commercial land, the Australian Capital Territory uses its commercial rate and New South Wales land over $3,870,000 that is not residential is refused, because premium duty may apply to part of it. Residential figures are unchanged.</summary>
   </entry>
   <entry>
-    <title>Each business and individual tax calculator now names any example amounts a…</title>
+    <title>Each business and individual tax calculator now names any example values still…</title>
     <link href="https://duguid.com.au/changelog/#entry-278447e65df8946f" />
     <id>https://duguid.com.au/changelog/#entry-278447e65df8946f</id>
     <updated>2026-12-23T00:00:00Z</updated>
-    <summary>Each business and individual tax calculator now names any example amounts a result still uses after you change part of the example, and offers to set the dollar amounts to 0.</summary>
+    <summary>Each business and individual tax calculator now names any example values still in the form after you change part of the example, and offers to set the dollar amounts to 0.</summary>
   </entry>
   <entry>
     <title>The SGC and Payday Super calculator now gives a due date for every 2026-27…</title>
