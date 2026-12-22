@@ -2535,6 +2535,22 @@ test('transfer duty tool returns worked examples, matches duty-jurisdictions.htm
   assert.deepEqual([premium.generalDuty, premium.nswResidentialPremiumBracket], ['203237.00', true]);
   const tas = await tool.execute({ place: 'AU-TAS', dutiableValue: 500000, buyer: 'established' });
   assert.deepEqual([tas.firstHomeConcessionApplies, tas.firstHomeBuyerDuty], [false, '18247.50']);
+  assert.deepEqual([nsw.landUse, nsw.note], ['residential', null]);
+  assert.match(tool.description, /published scales assume residential land.*no duty in SA, and in the ACT no duty up to \$2,100,000 then 5%/);
+  // The tool gives what the page's engine gives for each land use.
+  for (const [place, scale] of DUTY_SCALES) {
+    for (const landUse of ['residential', 'primary', 'other']) {
+      const r = await tool.execute({ place, dutiableValue: 3000000, landUse });
+      const page = calculate.landTransferDuty('3000000', scale, place, landUse, 'general');
+      assert.deepEqual([r.landUse, r.generalDuty, r.note], [landUse, page.duty.toFixed(2), page.note ?? null], `${place} ${landUse}`);
+    }
+  }
+  const act = await tool.execute({ place: 'AU-ACT', dutiableValue: 3000000, landUse: 'other' });
+  assert.deepEqual([act.generalDuty, act.bracket], ['150000.00', { over: '2100000', to: null, base: '0', rate: '5', rule: 'whole-value' }]);
+  const sa = await tool.execute({ place: 'AU-SA', dutiableValue: 1000000, landUse: 'other' });
+  assert.deepEqual([sa.generalDuty, sa.nswResidentialPremiumBracket], ['0.00', false]);
+  await assert.rejects(tool.execute({ place: 'AU-NSW', dutiableValue: 5000000, landUse: 'other' }), /ss 32A, 32B and 32C/);
+  await assert.rejects(tool.execute({ place: 'AU-SA', dutiableValue: 500000, landUse: 'other', buyer: 'new' }), /First home buyer duty is for a home/);
   await assert.rejects(tool.execute({ place: 'AU-NSW', dutiableValue: 0 }), /dutiableValue must be a whole number/);
   await assert.rejects(tool.execute({ place: 'AU-NSW', dutiableValue: 1350000, extra: 1 }), /extra is not an input of this tool/);
 });

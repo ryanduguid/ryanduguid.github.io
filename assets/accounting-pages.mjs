@@ -731,8 +731,13 @@ function transferDutyHandler({ form, calculate, value, money, showTables }) {
   // over,to,base,rate,rule for each bracket, separated by semicolons.
   const place = form.querySelector('input[name="jurisdiction"]:checked');
   const scale = place.dataset.scale.split(';').map(row => row.split(','));
-  const r = calculate.transferDuty(value('value'), scale);
-  const [over, , base, rate, named] = scale.at(r.bracket);
+  const use = value('use');
+  const buyer = form.querySelector('input[name="buyer"]:checked');
+  const home = buyer.value;
+  // A new land use can settle the message on this option, so clear it as an edit does.
+  if (buyer.hasAttribute('aria-invalid')) buyer.dispatchEvent(new Event('input', { bubbles: true }));
+  const r = calculate.landTransferDuty(value('value'), scale, place.value, use, home);
+  const [over, , base, rate, named] = r.scale.at(r.bracket);
   const toDollar = named.endsWith('-to-dollar');
   const rule = toDollar ? named.slice(0, -'-to-dollar'.length) : named;
   const whole = text => `$${Number(text).toLocaleString('en-AU')}`;
@@ -741,12 +746,7 @@ function transferDutyHandler({ form, calculate, value, money, showTables }) {
   if (rule !== 'nt-formula' && Number(rate) === 0) ruleText = Number(base) ? `a fixed ${whole(base)}` : 'nil';
   if (toDollar) ruleText += ', to the nearest whole dollar (50 cents down)';
   const result = { inputs: `${place.dataset.name}, dutiable value ${money('value')}`, principal: 0,
-    rows: [['General transfer duty', aud(r.duty)], ['Rate applied', ruleText]] };
-  // NSW premium duty, the scale's last bracket, applies to residential land only.
-  if (place.value === 'AU-NSW' && r.bracket === scale.length - 1) {
-    result.note = 'Premium duty applies to residential land only; other land continues at $5.50 for every $100 over $1,290,000';
-  }
-  const home = form.querySelector('input[name="buyer"]:checked').value;
+    rows: [[r.label, aud(r.duty)], ['Rate applied', ruleText]], note: r.note };
   let individual = r.duty;
   if (home !== 'general') {
     const f = calculate.firstHomeDuty(value('value'), scale, place.value, home);
@@ -755,7 +755,7 @@ function transferDutyHandler({ form, calculate, value, money, showTables }) {
     result.rows.unshift(['Duty for an eligible first home buyer',
       f.concession ? aud(f.duty) : 'none for this home, so general duty applies']);
   }
-  showTables({ buyers: calculate.buyerDutyRows({ place: place.value, value: value('value'), general: r.duty, individual },
+  showTables({ buyers: calculate.buyerDutyRows({ place: place.value, value: value('value'), use, general: r.duty, individual },
     name => form.elements.namedItem(name).checked, aud) });
   return { result };
 }
