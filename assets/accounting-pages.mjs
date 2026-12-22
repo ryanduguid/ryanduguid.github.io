@@ -20,6 +20,7 @@ import {
   readFormValues,
   readStoredIncomeYear,
   resolveIncomeYear,
+  showsFor,
   writeStoredIncomeYear,
 } from './calculator-state.mjs';
 
@@ -185,13 +186,15 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
     const conditionalFields = form.querySelectorAll('fieldset[data-show-field]');
     const showFields = () => {
       for (const fields of conditionalFields) {
-        const visible = fields.dataset.showValues.split(' ').includes(value(fields.dataset.showField));
+        const visible = showsFor(fields.dataset.showValues, value(fields.dataset.showField));
         fields.hidden = !visible;
         fields.disabled = !visible;
       }
     };
     if (conditionalFields.length) {
       showFields();
+      // As a number is typed, so that leaving it to press Calculate does not move the button.
+      form.addEventListener('input', showFields);
       form.addEventListener('change', showFields);
     }
     // A finance schedule leaves out the field it works out, so that field cannot block a calculation.
