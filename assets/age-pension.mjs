@@ -185,8 +185,8 @@ export function agePension(call) {
   }
   const mbr = dec(indexed[1][i]);
   const supplement = dec(indexed[2][i]);
-  const minimum = dec(indexed[3][i]);
-  const energy = dec(ENERGY[i]);
+  const minimum = dec(indexed[3][i]); // eslint-disable-line security/detect-object-injection -- the index is this module's own rate period
+  const energy = dec(ENERGY[i]); // eslint-disable-line security/detect-object-injection -- the index is this module's own rate period
   const threshold = dec(yearly[3][i]);
   const [lower, upper] = indexed[4].map(dec);
   const freeArea = div(dec(yearly[1][i]), FORTNIGHTS);
@@ -215,10 +215,10 @@ export function agePension(call) {
   const pension = max(sub(maximum, reduction), NIL);
   const steps = rateSteps({ maximum, deemed, incomeReduction, assetsReduction, pension, reduction, remote, rateLimit, unreduced: c.election ? unelected : maximum, floor });
   /** @type {Record<string, string>} */
-  const rates = { mbr: indexed[1][i], pension_supplement: indexed[2][i], deeming_threshold: yearly[3][i], lower_deeming_rate: indexed[4][0],
+  const rates = { mbr: indexed[1][i], pension_supplement: indexed[2][i], deeming_threshold: yearly[3][i], lower_deeming_rate: indexed[4][0], // eslint-disable-line security/detect-object-injection -- the index is this module's own rate period
     upper_deeming_rate: indexed[4][1], income_free_area: cents(freeArea), assets_value_limit: cents(limit) };
-  if (fortnightlyEnergy) rates.energy_supplement = ENERGY[i];
-  if (c.election || steps.some(([id]) => id === 'minimum_rate')) rates.minimum_pension_supplement = indexed[3][i];
+  if (fortnightlyEnergy) rates.energy_supplement = ENERGY[i]; // eslint-disable-line security/detect-object-injection -- the index is this module's own rate period
+  if (c.election || steps.some(([id]) => id === 'minimum_rate')) rates.minimum_pension_supplement = indexed[3][i]; // eslint-disable-line security/detect-object-injection -- the index is this module's own rate period
   if (remote) rates.remote_area_allowance = REMOTE_AREA[i];
   if (rateLimit) rates.rate_limit = RATE_LIMIT;
   return /** @type {AgePensionResult} */ ({ period: year, date: day, relationship, homeowner, rates_from: indexed[0], rates,

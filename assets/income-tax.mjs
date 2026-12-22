@@ -174,7 +174,7 @@ function medicareLevy(income, year) {
 function familyLevy(income, year, family) {
   const levy = medicareLevy(income, year);
   if (!family) return { levy, scale: 1 };
-  const [base, perChild] = FAMILY_THRESHOLDS[year];
+  const [base, perChild] = FAMILY_THRESHOLDS[year]; // eslint-disable-line security/detect-object-injection -- the caller has checked the year
   const spouse = family.spouse ?? 0;
   const tested = { income: income + spouse, threshold: base + family.children * perChild };
   if (tested.income <= tested.threshold) return { levy: 0, scale: 1, tested };

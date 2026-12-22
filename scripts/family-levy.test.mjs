@@ -28,7 +28,7 @@ const YEARS = [
 test('each year’s family levy is nil to its threshold, phases in and ends at the ATO’s upper threshold', () => {
   assert.deepEqual(YEARS.map(([year]) => year), INCOME_TAX_YEARS);
   for (const [year, base, perChild, upper, upperChild] of YEARS) {
-    assert.deepEqual(FAMILY_THRESHOLDS[year], [base, perChild], year);
+    assert.deepEqual(FAMILY_THRESHOLDS[year], [base, perChild], year); // eslint-disable-line security/detect-object-injection -- the year is from this test's own list
     for (const children of [0, 1, 2, 3, 4]) {
       const threshold = base + children * perChild;
       // The s 8(2) reduction reaches nil where family income is 1.25 times the threshold: 2% of T = 8% of the excess.
@@ -52,7 +52,7 @@ test('each year’s family levy is nil to its threshold, phases in and ends at t
  * worked side by side as whole numbers over family income, and s 8(4) then moves each excess across.
  * @returns {[number, number]} */
 function coupleByTheAct(incomes, year, children) {
-  const [single] = MEDICARE_THRESHOLDS[year];
+  const [single] = MEDICARE_THRESHOLDS[year]; // eslint-disable-line security/detect-object-injection -- the year is from this test's own list
   const [, base, perChild] = YEARS.find(([name]) => name === year);
   const family = BigInt(incomes[0] + incomes[1]);
   const threshold = BigInt(base + children * perChild);
@@ -60,10 +60,10 @@ function coupleByTheAct(incomes, year, children) {
   if (family <= threshold) return [0, 0];
   const amount = 2n * threshold > 8n * (family - threshold) ? 2n * threshold - 8n * (family - threshold) : 0n;
   const shared = own[0] > 0n && own[1] > 0n;
-  const parts = incomes.map((income, i) => (own[i] === 0n ? 0n : amount * (shared ? BigInt(income) : family)));
-  const over = parts.map((part, i) => (part > own[i] * family ? part - own[i] * family : 0n));
+  const parts = incomes.map((income, i) => (own[i] === 0n ? 0n : amount * (shared ? BigInt(income) : family))); // eslint-disable-line security/detect-object-injection -- the index is 0 or 1
+  const over = parts.map((part, i) => (part > own[i] * family ? part - own[i] * family : 0n)); // eslint-disable-line security/detect-object-injection -- the index is 0 or 1
   return incomes.map((_, i) => {
-    const left = own[i] * family - parts[i] - (shared ? over[1 - i] : 0n);
+    const left = own[i] * family - parts[i] - (shared ? over[1 - i] : 0n); // eslint-disable-line security/detect-object-injection -- the index is 0 or 1
     return Number((2n * (left > 0n ? left : 0n) + family) / (2n * family));
   });
 }
@@ -72,7 +72,7 @@ test('the family levy agrees with s 8 worked independently for both spouses in e
   let shared = 0;
   let cases = 0;
   for (const year of INCOME_TAX_YEARS) {
-    const [single, limit] = MEDICARE_THRESHOLDS[year];
+    const [single, limit] = MEDICARE_THRESHOLDS[year]; // eslint-disable-line security/detect-object-injection -- the year is from this test's own list
     const incomes = [0, single - 1, single, single + 1, single + 13, single + 989, single + 1989, limit, limit + 1, 39999, 45001, 52003, 90000];
     for (const children of [0, 1, 3, 7]) {
       for (const a of incomes) {
@@ -146,7 +146,7 @@ test('the estimate asks for the family facts it needs', () => {
   // The page marks and focuses the field the error names.
   assert.throws(() => taxEstimate({ ...ESTIMATE, children: '1', soleCare: '2' }),
     { message: 'Enter no more children with Family Tax Benefit than dependent children.', field: 'ftb-children' });
-  assert.match(html, /name="ftb-children"/);
+  assert.match(markup, /name="ftb-children"/);
   assert.throws(() => taxEstimate({ ...ESTIMATE, children: '1', soleCare: '' }), /digits only/);
 });
 
@@ -177,8 +177,8 @@ test('the foreign income tax offset’s worked limit and use follow the reduced 
   assert.equal(family.privateHealth.offset, single.privateHealth.offset);
 });
 
-const html = readCalculatorInclude('income-tax', (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')); // eslint-disable-line security/detect-non-literal-fs-filename -- a fixed calculator include
-const page = (fields) => individualResult('income-tax', formReader(html, { year: '2025-26', fringe: '0', uncovered: '0', withheld: '0',
+const markup = readCalculatorInclude('income-tax', (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')); // eslint-disable-line security/detect-non-literal-fs-filename -- a fixed calculator include
+const page = (fields) => individualResult('income-tax', formReader(markup, { year: '2025-26', fringe: '0', uncovered: '0', withheld: '0',
   income: '45000', ...fields }), aud);
 const row = (r, label) => r.rows.find(([name]) => name === label)?.[1];
 
@@ -214,34 +214,34 @@ test('the income tax page asks a non-resident nothing about the family levy', ()
 });
 
 test('the form asks for the spouse’s taxable income only with a spouse and for sole care only without one', () => {
-  const block = (name) => html.slice(0, html.indexOf(`name="${name}"`)).split('<fieldset data-show-field=').at(-1);
+  const block = (name) => markup.slice(0, markup.indexOf(`name="${name}"`)).split('<fieldset data-show-field=').at(-1);
   assert.match(block('spouse-taxable'), /^"spouse" data-show-values="yes" hidden disabled>/);
   assert.match(block('sole-care'), /^"spouse" data-show-values="no" hidden disabled>/);
   assert.match(block('ftb-children'), /^"sole-care" data-show-values="yes" hidden disabled>/);
-  const counts = html.match(/data-show-field="children" data-show-values="([^"]*)" hidden disabled/)[1].split(' ').map(Number);
+  const counts = markup.match(/data-show-field="children" data-show-values="([^"]*)" hidden disabled/)[1].split(' ').map(Number);
   assert.deepEqual(counts, Array.from({ length: 20 }, (_, i) => i + 1));
   // One fieldset, shown only to someone who can pay the levy, holds every question about the family reduction.
-  const family = html.slice(html.indexOf('<fieldset data-show-field="residency" data-show-values="resident part-year" '), html.indexOf('name="withheld"'));
+  const family = markup.slice(markup.indexOf('<fieldset data-show-field="residency" data-show-values="resident part-year" '), markup.indexOf('name="withheld"'));
   assert.equal(family.match(/<fieldset/g).length, family.match(/<\/fieldset>/g).length);
   assert.deepEqual([...new Set([...family.matchAll(/ name="([^"]+)"/g)].map(([, name]) => name))], ['spouse-taxable', 'sole-care', 'ftb-children']);
 });
 
 test('the spouse’s taxable income has no served value, so a result never assumes it', () => {
-  const [input] = html.match(/<input[^>]*name="spouse-taxable"[^>]*>/);
+  const [input] = markup.match(/<input[^>]*name="spouse-taxable"[^>]*>/);
   assert.match(input, / required /);
   assert.doesNotMatch(input, / value=/);
-  assert.match(html, /id="income-tax-spouse-taxable-help">[^<]*Enter 0 if your spouse had no taxable income\./);
+  assert.match(markup, /id="income-tax-spouse-taxable-help">[^<]*Enter 0 if your spouse had no taxable income\./);
   assert.throws(() => page({ spouse: 'yes', children: '2' }), /digits only/);
 });
 
 test('the page and the tool say a spouse who does not pay the levy is not covered', () => {
-  assert.match(html, /<li>a Medicare levy exemption, yours or your spouse’s, or a spouse who was not an Australian resident;<\/li>/);
+  assert.match(markup, /<li>a Medicare levy exemption, yours or your spouse’s, or a spouse who was not an Australian resident;<\/li>/);
   assert.match(incomeTaxTool(taxEstimate, INCOME_TAX_YEARS).description,
     /does not compute .*a Medicare levy exemption, the person's or their spouse's, a spouse who was not an Australian resident,/);
 });
 
 test('the page and the tool warn a part-year resident whose family stayed resident', () => {
-  assert.match(html, /<li>a part-year resident whose spouse or dependent child was an Australian resident on days you were not: the levy is not reduced for those days, so yours may be higher than shown;<\/li>/);
+  assert.match(markup, /<li>a part-year resident whose spouse or dependent child was an Australian resident on days you were not: the levy is not reduced for those days, so yours may be higher than shown;<\/li>/);
   assert.match(incomeTaxTool(taxEstimate, INCOME_TAX_YEARS).description,
     /The law does not reduce the levy for a non-resident day on which their spouse or dependent child was an Australian resident, so the levy may then be higher than returned\./);
 });
@@ -260,7 +260,8 @@ test('the income tax tool takes the family facts and returns the reduction', asy
   await assert.rejects(tool.execute({ ...base, spouseTaxableIncome: 0 }), /Give spouseIncome with spouseTaxableIncome/);
   await assert.rejects(tool.execute({ ...base, soleCare: true }), /Give familyTaxBenefitChildren with soleCare true only/);
   await assert.rejects(tool.execute({ ...base, soleCare: false, familyTaxBenefitChildren: 1 }), /Give familyTaxBenefitChildren/);
-  const { dependentChildren: _, ...childless } = base;
+  const childless = { ...base };
+  delete childless.dependentChildren;
   for (const children of [{}, { dependentChildren: 0 }]) {
     await assert.rejects(tool.execute({ ...childless, ...children, soleCare: true, familyTaxBenefitChildren: 2 }),
       { message: 'Give dependentChildren of 1 or more with soleCare true.' });

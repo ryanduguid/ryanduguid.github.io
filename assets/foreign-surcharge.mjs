@@ -212,7 +212,7 @@ const noLand = (law) => (!law.land ? `${theName(law)} charges no foreign owner l
 const purchaseSurcharge = (share, rate) => ratioCents(BigInt(share) * hundredths(rate), 100n);
 
 /** The foreign purchaser duty rate for a property's use, where one applies. @param {SurchargeLaw} law @param {PropertyUse} use */
-const surchargeRate = (law, use) => ({ residential: law.duty, primary: law.primary, other: undefined }[use]);
+const surchargeRate = (law, use) => (use === 'residential' ? law.duty : use === 'primary' ? law.primary : undefined);
 
 /** Alternative sole buyers of the same property. The individual uses the selected duty scale. Each
  * investor pays general duty, plus a surcharge for the property's use only when the user selects it.
