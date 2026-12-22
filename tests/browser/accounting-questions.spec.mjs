@@ -1050,16 +1050,26 @@ test('SGC page works a Payday Super charge, an old-law quarter and a refusal off
   await form.getByLabel('Assessment date').fill('2027-02-01');
   await form.getByLabel('Disclosure date').fill('2027-01-10');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  await expect(form.locator('output')).toHaveText('This Payday Super deadline depends on unresolved holidays: it is not settled whether an evening part-day holiday '
-    + 'is ‘a day which is a public holiday’, or whether a statewide holiday replaced by a local holiday in part of a state is a '
-    + 'public holiday ‘for the whole of’ that state. '
-    + 'Possible dates are 4 January 2027, 5 January 2027 and 6 January 2027.');
-  await expect(form.locator('output .result-row--principal')).toHaveCount(0);
+  // The due date turns on the Christmas Eve and New Year's Eve evening holidays: the earliest date leads, with no charge.
+  await expect(form.locator('output .result-row--principal')).toHaveText(
+    'Fund must receive it by, to be on time on every possible due date (7 business days after payday): Monday 4 January 2027.');
+  await expect(form.locator('output')).toContainText('Later possible due dates: Tuesday 5 January 2027 and Wednesday 6 January 2027.');
+  await expect(form.locator('output')).toContainText('The charge is not worked out, because it is not the same on every possible due date.');
   await form.getByLabel('Payday', { exact: true }).fill('2026-08-06');
-  // A contribution received on the due date is refused, not counted as late.
+  // A contribution received on the due date is not counted as late: the due date shows, without a charge.
   await form.getByLabel('Late receipt date').fill('2026-08-17');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  await expect(form.locator('output')).toHaveText('A contribution the fund received by the due date is on time: add it to the on-time amount.');
+  await expect(form.locator('output .result-row--principal')).toHaveText('Fund must receive it by (7 business days after payday): Monday 17 August 2026.');
+  await expect(form.locator('output')).toContainText('a receipt on 17 August 2026 is on time, or enter a late receipt date from 18 August 2026');
+  // Changing only the payday on the example still gives the due date; an empty payday marks its field.
+  await form.getByRole('button', { name: 'Reload the example' }).click();
+  await form.getByLabel('Payday', { exact: true }).fill('2026-12-22');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output .result-row--principal')).toContainText('Tuesday 5 January 2027');
+  await form.getByLabel('Payday', { exact: true }).fill('');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('[name="payday"]')).toHaveAttribute('aria-invalid', 'true');
+  await form.getByLabel('Payday', { exact: true }).fill('2026-08-06');
   // The old law: one of Imogen's 30 employees in quarter 1 of 2025-26.
   await form.getByLabel('Quarterly, 2022-23 to 2025-26').check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();

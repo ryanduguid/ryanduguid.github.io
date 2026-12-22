@@ -52,7 +52,7 @@ Boundary
 
 Read-only Xero scope; no ledger writes.
 
-Try an example Source code Last commit 17 December 2026
+Try an example Source code Last commit 22 December 2026
 
 ### Subcontractor ledger skills for construction and mining
 
@@ -66,7 +66,7 @@ Boundary
 
 Requires human review of contracts, classifications and source records.
 
-Evaluation procedure Source code Last commit 19 December 2026
+Evaluation procedure Source code Last commit 21 December 2026
 
 ### TheWIPTally construction WIP schedule
 
@@ -80,7 +80,7 @@ Boundary
 
 Review aid under AASB 15, not an accounting determination.
 
-Try an example Source code Last commit 16 December 2026
+Try an example Source code Last commit 21 December 2026
 
 Calculate
 
@@ -98,7 +98,7 @@ Boundary
 
 Missing receipt evidence stays at risk; the tool does not infer payment.
 
-Try an example Source code Reproduce the evaluation Last commit 17 December 2026
+Try an example Source code Reproduce the evaluation Last commit 22 December 2026
 
 ### ATO small business benchmark comparison tool
 
@@ -112,7 +112,7 @@ Boundary
 
 A comparison is not an audit finding or compliance conclusion.
 
-Try an example Source code Last commit 16 December 2026
+Try an example Source code Last commit 21 December 2026
 
 ### Coal LSL levy calculator
 
@@ -170,7 +170,7 @@ Boundary
 
 Calculates only. The reviewer decides the accounting treatment and the tax position.
 
-Try an example Source code Last commit 19 December 2026
+Try an example Source code Last commit 21 December 2026
 
 Control
 
@@ -188,7 +188,7 @@ Boundary
 
 READY means ready for human review, not approved or signed off.
 
-Try an example Source code Last commit 16 December 2026
+Try an example Source code Last commit 21 December 2026
 
 ### Monthly Close Controls
 
@@ -202,7 +202,7 @@ Boundary
 
 PASS applies to the configured checks. A human approves the close.
 
-Try an example Source code Last commit 19 December 2026
+Try an example Source code Last commit 21 December 2026
 
 Inspect
 
@@ -220,7 +220,7 @@ Boundary
 
 Human review required. Optional local library excerpts enter the assistant’s context; Division 7A scope stays limited.
 
-Try an example Source code Last commit 19 December 2026
+Try an example Source code Last commit 22 December 2026
 
 ## Contributions to other projects
 
@@ -993,7 +993,7 @@ Source: https://duguid.com.au/tools/payday-super/
 
 The checker keeps each super contribution at risk until its fund receipt evidence proves it arrived on time.
 
-Current release payday-super-checker v0.2.3, 30 October 2026, from the australian-accounting repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 23 November 2026.
+Current release payday-super-checker v0.2.3, 30 October 2026, from the australian-accounting repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 23 December 2026.
 
 ## Fictional worked example
 
@@ -1013,7 +1013,7 @@ The fixed evaluation stays pinned to v0.1.3; the command below stays pinned to v
 
 ## Receipt dates and amounts
 
-Since 1 July 2026, super must generally reach the fund within 7 business days of payday; the business-day calendar lists the weekday public holidays that do not count. Proof of sending does not prove timely receipt. Check the applicable timing pathway.
+Since 1 July 2026, super must generally reach the fund within 7 business days of payday; the business-day calendar lists the weekday public holidays that do not count, and the SGC and Payday Super calculator works out the due date for a payday. Proof of sending does not prove timely receipt. Check the applicable timing pathway.
 
 The current checker requires amount evidence for a timely receipt. A $120 obligation with a timely receipt date but neither matched_amount nor remitted_amount returns UNKNOWN and exit 2. A late receipt without an amount remains LATE, but cannot reduce the shortfall and uses the as-at date for the maximum estimate.
 
@@ -1098,6 +1098,7 @@ Reproduction record
 - Read the version-specific receipt rules: https://duguid.com.au/tools/payday-super/#receipt-amount
 - super guarantee rate: https://duguid.com.au/rates/super-guarantee/
 - business-day calendar: https://duguid.com.au/tools/payday-super/business-days/
+- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - current source workbook: https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker/workbooks
 - 22 September verification record: https://github.com/ryanduguid/australian-accounting/blob/9cc29537e8675478d400b64863b01fcae2704887/packages/payday-super-checker/docs/release-parity-review-2026-09-22.md
 - uv installed: https://docs.astral.sh/uv/
