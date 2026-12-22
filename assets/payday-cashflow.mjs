@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { cents, ratioCents } from './money.mjs';
-import { NON_BUSINESS_WEEKDAYS, UNRESOLVED_DAYS, paydaySuperDue } from './sgc-payday.mjs';
-import { businessDays } from './business-days.mjs';
+import { paydaySuperDue } from './sgc-payday.mjs';
 
 // The cash timing of super guarantee for one quarter of 2026-27 under Payday Super, against the
 // quarterly rule it replaced, read 26 November 2026:
@@ -17,7 +16,8 @@ import { businessDays } from './business-days.mjs';
 
 /** @typedef {'weekly' | 'fortnightly' | 'monthly'} PayCycle */
 /** @typedef {{quarter: string, cycle: PayCycle, firstPayday: string, earnings: string}} CashflowInputs */
-/** @typedef {{payday: string, sg: number, due: string, partDay: boolean, daysEarlier: number, ahead: number}} CashflowPayday */
+/** `unresolved` holds the holidays that decide the due date, which is then the earliest possible one.
+ * @typedef {{payday: string, sg: number, due: string, partDay: boolean, unresolved: string[], daysEarlier: number, ahead: number}} CashflowPayday */
 /** @typedef {{paydays: CashflowPayday[], quarterlyDue: string, total: number, peak: number, peakFrom: string,
  *   peakDays: number, averageDaysEarlier: number}} CashflowResult */
 
@@ -41,10 +41,6 @@ const CYCLES = new Map([['weekly', { step: 7, span: '7 days' }], ['fortnightly',
   ['monthly', { step: 0, span: 'month' }]]);
 /** @param {string} key */
 const quarterOf = (key) => new Map(Object.entries(CASHFLOW_QUARTERS)).get(key);
-// The site's calendar as business-days.mjs reads a holiday table: every listed weekday is skipped.
-// business-calculators.mjs re-exports this module and sgc-payday.mjs imports it back, so on a
-// retried load sgc-payday.mjs may not have run yet: read its list inside the function only.
-const calendar = () => NON_BUSINESS_WEEKDAYS.map((date) => ({ date, name: 'public holiday', jurisdictions: [] }));
 
 /** The same date `months` later, or that month's last day where the month is shorter.
  * @param {string} first @param {number} months */
@@ -86,20 +82,12 @@ export function paydayCashflow(inputs) {
   let ahead = 0;
   let weighted = 0;
   const paydays = paydaysIn(quarter, inputs.cycle, inputs.firstPayday).map((payday) => {
-    let due;
-    let partDay = false;
-    try {
-      due = paydaySuperDue({ payday, timing: 'standard', nextPayday: '', determination: '' }).due;
-    } catch (error) {
-      if (!String(/** @type {Error} */ (error).message).startsWith('This Payday Super deadline depends on unresolved holidays')) throw error;
-      // Counting every unresolved holiday as a business day gives the earliest of the possible dates.
-      due = /** @type {string} */ (businessDays({ mode: 'add', place: 'any', start: payday, end: '', count: '7' }, calendar()).date);
-      partDay = true;
-    }
+    const { due, unresolved } = paydaySuperDue({ payday, timing: 'standard', nextPayday: '', determination: '' });
+    const partDay = unresolved.length > 0;
     const daysEarlier = quarterlyDue - dayOf(due);
     ahead += sg;
     weighted += sg * daysEarlier;
-    return { payday, sg: sg / 100, due, partDay, daysEarlier, ahead: ahead / 100 };
+    return { payday, sg: sg / 100, due, partDay, unresolved, daysEarlier, ahead: ahead / 100 };
   });
   const last = paydays[paydays.length - 1];
   return { paydays, quarterlyDue: quarter.due, total: ahead / 100, peak: ahead / 100, peakFrom: last.due,
@@ -140,12 +128,7 @@ export function paydayCashflowResult(value, aud) {
     ['Peak held', `${plainDay(dayOf(r.peakFrom))}${peakUnresolved ? ' (earliest possible)' : ''} to ${plainDay(quarterlyDue - 1)}, ${peakUnresolved ? 'at most ' : ''}${count(r.peakDays, 'day')}`],
     ['Peak extra working capital', aud(r.peak)]);
   const partDays = r.paydays.filter((p) => p.partDay).map((p) => plainDay(dayOf(p.payday)));
-  // The unresolved days between each such payday and its latest possible date, when all of them are holidays.
-  const holidays = [...calendar(), ...UNRESOLVED_DAYS.map((date) => ({ date, name: 'unresolved', jurisdictions: [] }))];
-  const undecided = [...new Set(r.paydays.filter((p) => p.partDay).flatMap(({ payday }) => {
-    const latest = /** @type {string} */ (businessDays({ mode: 'add', place: 'any', start: payday, end: '', count: '7' }, holidays).date);
-    return UNRESOLVED_DAYS.filter((day) => payday < day && day <= latest);
-  }))].map((day) => plainDay(dayOf(day)));
+  const undecided = [...new Set(r.paydays.flatMap((p) => p.unresolved))].map((day) => plainDay(dayOf(day)));
   return { inputs: cashflowInputsText(inputs, aud), rows, principal: rows.length - 1,
     note: partDays.length ? `Earliest possible date${partDays.length === 1 ? '' : 's'} for the ${new Intl.ListFormat('en-AU').format(partDays)} `
       + `payday${partDays.length === 1 ? '' : 's'}: ${new Intl.ListFormat('en-AU').format(undecided)} ${undecided.length === 1 ? 'has' : 'have'} unresolved status`

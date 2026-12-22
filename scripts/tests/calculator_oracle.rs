@@ -79,7 +79,8 @@
 //! price exceeds the limit. Both round each 1/11 half up to the cent.
 //!
 //! A further 240 seeded Payday Super paydays and 120 quarters to June 2026, from their own seed,
-//! read the business days and GIC rates from the published CSVs. A due date is the nth entry
+//! read the business days and GIC rates from the published CSVs. Where the 4 unresolved holidays leave
+//! more than one due date, each is worked and only the figures they share are expected. A due date is the nth entry
 //! after the payday in the list of business days, where the engine steps a day at a time;
 //! notional earnings add each day's interest on the base and the earnings so far, where the
 //! engine multiplies the daily growth factors; and the quarterly shortfall and interest are
@@ -6195,29 +6196,41 @@ fn sgc_payday_oracle(scenarios: &[Vec<i64>], quarters: &[(i64, i64, u64)], p: &P
     else {
         return json!({"refused": "That due date falls after 31 August 2027, where the business day calendar ends."});
     };
-    if dates.len() > 1 {
-        let mut shown: Vec<_> = dates
-            .iter()
-            .map(|day| {
-                iso_day(*day)
-                    .parse::<jiff::civil::Date>()
-                    .unwrap()
-                    .strftime("%-d %B %Y")
-                    .to_string()
-            })
-            .collect();
-        let last = shown.pop().unwrap();
-        return json!({"refused": format!(
-            "This Payday Super deadline depends on unresolved holidays: it is not settled whether an evening part-day holiday \
-             is ‘a day which is a public holiday’, or whether a statewide holiday replaced by a local holiday in part of a state is a \
-             public holiday ‘for the whole of’ that state. Possible dates are {} and {last}.",
-            shown.join(", ")
-        )});
-    }
-    let due = *dates.first().unwrap();
     let counted = p.earnings.min(SGC_MAXIMUM_BASE.saturating_sub(p.earlier));
     let sg = half_up(&BigUint::from(counted * 12), &BigUint::from(100_u8));
     let base = sg.saturating_sub(p.on_time);
+    let readings: Vec<_> = dates
+        .iter()
+        .map(|due| sgc_payday_reading(*due, quarters, p, sg, base))
+        .collect();
+    // The engine leads with the earliest date and gives a charge only if every date gives the same
+    // one, from an assessment after the latest date; a figure that differs between the dates is null.
+    let mut expected = readings[0].clone();
+    let withheld = base > 0
+        && (p.assessment <= *dates.last().unwrap()
+            || readings.iter().any(|r| r["charge"] != expected["charge"]));
+    for (name, value) in expected.as_object_mut().unwrap() {
+        if withheld || readings.iter().any(|r| r[name] != *value) {
+            *value = json!("null");
+        }
+    }
+    expected["due"] = json!(iso_day(*dates.first().unwrap()));
+    expected["sgAmount"] = json!(shown(sg));
+    expected["base"] = json!(shown(base));
+    expected
+}
+
+/// The figures if `due` is the due date: a contribution received by then is on time.
+fn sgc_payday_reading(
+    due: i64,
+    quarters: &[(i64, i64, u64)],
+    p: &Payday,
+    sg: u64,
+    entered_base: u64,
+) -> Value {
+    let in_time = p.late > 0 && p.received <= due;
+    let base = entered_base.saturating_sub(if in_time { p.late } else { 0 });
+    let late = if in_time { 0 } else { p.late };
     let shown_all = |base: u64,
                      last: u64,
                      days: i64,
@@ -6237,8 +6250,8 @@ fn sgc_payday_oracle(scenarios: &[Vec<i64>], quarters: &[(i64, i64, u64)], p: &P
     if base == 0 {
         return shown_all(0, 0, 0, 0, 0, 0);
     }
-    let last = base - p.late.min(base);
-    let to = if last == 0 && p.late > 0 {
+    let last = base - late.min(base);
+    let to = if last == 0 && late > 0 {
         p.received
     } else {
         p.assessment - 1

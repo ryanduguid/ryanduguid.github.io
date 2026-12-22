@@ -154,7 +154,8 @@ test('a quarterly SGC is nil when contributions meet the charge percentage, and 
 test('a Payday Super due date reached by 2 periods across the part-day scenarios names the latest period', () => {
   // Counting Christmas Eve, the next regular payday's period ends later; not counting it, the
   // first-contribution period moves to the same day, so the day is fixed and either period gives it.
-  assert.deepEqual(paydaySuperDue({ payday: '2026-12-08', timing: 'first-out-of-cycle', nextPayday: '2026-12-31', determination: '' }),
+  const { due, rule } = paydaySuperDue({ payday: '2026-12-08', timing: 'first-out-of-cycle', nextPayday: '2026-12-31', determination: '' });
+  assert.deepEqual({ due, rule },
     { due: '2027-01-12', rule: 'the latest applicable period, subsection 18C(2)' });
 });
 

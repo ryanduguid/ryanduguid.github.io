@@ -253,26 +253,30 @@ function runSgcPayday(input, paydaySuperCharge, dollars, source) {
     lodged: input.voluntaryDisclosureDate ?? '',
     assumedRate: input.assumedGicRate ?? '11.93',
   });
-  if (r.assumedDays > 0 && input.assumedGicRate === undefined) {
+  if (Number(r.assumedDays) > 0 && input.assumedGicRate === undefined) {
     throw new Error('assumedGicRate is required when notional earnings accrue after 2027-03-31.');
   }
+  const figure = (/** @type {number | null} */ value) => (value === null ? null : dollars(value));
   return {
     regime: 'payday',
     dueDate: r.due,
+    possibleDueDates: r.possible,
+    dueDateNote: r.reason || null,
     dueRule: r.rule,
     sgAmount: dollars(r.sgAmount),
     baseShortfall: dollars(r.base),
-    lateContributionsApplied: dollars(r.applied),
-    finalShortfall: dollars(r.final),
+    lateContributionsApplied: figure(r.applied),
+    finalShortfall: figure(r.final),
     businessDaysToReceipt: r.businessDays,
     daysLate: r.daysLate,
     earningsTo: r.earningsTo,
     earningsDays: r.days,
     assumedGicDays: r.assumedDays,
-    notionalEarnings: dollars(r.notional),
+    notionalEarnings: figure(r.notional),
     upliftPercent: r.upliftPercent,
-    administrativeUplift: dollars(r.uplift),
-    sgCharge: dollars(r.charge),
+    administrativeUplift: figure(r.uplift),
+    sgCharge: figure(r.charge),
+    chargeNotWorkedOut: r.withheld,
     currency: 'AUD',
     source,
   };
@@ -322,7 +326,10 @@ export function sgcPaydayTool(kit, calculate) {
     description: 'Superannuation guarantee due date and charge in AUD for one employee under 2026-27 Payday Super '
       + '(SGAA 1992 ss 16B, 17A, 18C, 18D, 19A and 19B; 12% on qualifying earnings up to $270,830, notional earnings '
       + 'compounding at daily GIC and administrative uplift under regs 13C-13D) or under the 2022-23 to 2025-26 quarterly '
-      + 'law (shortfall, 10% nominal interest and $20 administration component). Refuses Norfolk Island wages and fields '
+      + 'law (shortfall, 10% nominal interest and $20 administration component). Where an unresolved 2026 holiday leaves more '
+      + 'than 1 possible due date, dueDate is the earliest, on time on every reading listed, possibleDueDates lists them all '
+      + 'and sgCharge is given only if every date gives the same charge. Where sgCharge is null, chargeNotWorkedOut says why '
+      + 'and which date to change. Refuses Norfolk Island wages and fields '
       + 'from the other regime. Does not cover choice loading or late payment offsets.',
     inputSchema: record({
       regime: choice(['payday', 'quarter'], '"payday" for 2026-27 Payday Super, or "quarter" for 2022-23 to 2025-26 quarterly super.'),
@@ -336,7 +343,7 @@ export function sgcPaydayTool(kit, calculate) {
       receivedOnTime: text('cost', 'Payday regime: contributions received by the fund on time in AUD; "0" when omitted.'),
       receivedLate: text('cost', 'Payday regime: late contributions received before the assessment day in AUD; "0" when omitted.'),
       lateReceiptDate: text('date', 'Payday regime with receivedLate > 0: date the fund received late contributions, YYYY-MM-DD.'),
-      assessmentDate: text('date', 'Payday regime with a base shortfall: assessment date as YYYY-MM-DD (after due date, to 2031-06-30).'),
+      assessmentDate: text('date', 'Payday regime with a base shortfall: assessment date as YYYY-MM-DD (after every possible due date, to 2031-06-30).'),
       disqualifyingAssessment: { type: 'boolean', description: 'Payday regime: true if a disqualifying ATO assessment or estimate applies (removes 20-point uplift reduction); false when omitted.' },
       voluntaryDisclosureDate: text('date', 'Payday regime: date an approved voluntary disclosure statement was lodged before assessmentDate, YYYY-MM-DD; omit when none.'),
       assumedGicRate: text('percent', 'Payday regime: assumed annual GIC rate in per cent (0.01 to 100) for days after 2027-03-31; required when notional earnings accrue after 2027-03-31.'),

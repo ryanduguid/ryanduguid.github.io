@@ -57,7 +57,7 @@ source_commit: 701b3d4425b62c1e2e707d46b754aee68470626e
         </ol></nav>
         <h1>Payday Super business days</h1>
         <p class="lead-note">Payday Super contributions must generally reach the fund within 7 business days after payday. The weekdays below, from 1 July 2026 to 31 August 2027, are not business days for any employer: each is a public holiday for the whole of a state or territory.</p>
-        <p class="page-meta">Published 14 November 2026. Last reviewed 7 December 2026. Calendar sources checked 14 November 2026.</p>
+        <p class="page-meta">Published 14 November 2026. Last reviewed 23 December 2026. Calendar sources checked 14 November 2026.</p>
       </header>
       <div class="article-layout site-shell">
         <nav class="article-toc" aria-label="On this page">
@@ -115,7 +115,7 @@ source_commit: 701b3d4425b62c1e2e707d46b754aee68470626e
               <li><time datetime="{{ day.date }}">{{ day.date | date: "%-d %B %Y" }}</time> ({{ day.name }}, {{ day.jurisdictions | join: ", " }})</li>
               {%- endfor %}
             </ul>
-            <p>For ordinary qualifying earnings paid on 22 September 2026, the 7-business-day deadline would be 2 October 2026 if 28 September is a business day or 6 October if it is not. For earnings paid on 21 December 2026, it would be 4 January 2027 if both December days are business days, 5 January if exactly one is or 6 January if neither is. The <a href="/tools/business-calculators/sgc-payday/">SGC and Payday Super calculator</a> tries every combination of the 4 days and withholds the deadline and charge when they give different dates.</p>
+            <p>For ordinary qualifying earnings paid on 22 September 2026, the 7-business-day deadline would be 2 October 2026 if 28 September is a business day or 6 October if it is not. For earnings paid on 21 December 2026, it would be 4 January 2027 if both December days are business days, 5 January if exactly one is or 6 January if neither is. The <a href="/tools/business-calculators/sgc-payday/">SGC and Payday Super calculator</a> tries every combination of the 4 days. When they give different dates it leads with the earliest, which is on time on every combination, lists the later ones and gives the charge only if it is the same on every date.</p>
             <p>Sources for these readings:</p>
             <ul>
               {%- for source in calendar.unresolved_sources %}
@@ -178,7 +178,7 @@ source_commit: 701b3d4425b62c1e2e707d46b754aee68470626e
       "description": "Weekday public holidays that are not Payday Super business days, 1 July 2026 to 31 August 2027, with sources checked 14 November 2026 and a CSV.",
       "inLanguage": "en-AU",
       "datePublished": "2026-11-14",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-23",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": { "@id": "https://duguid.com.au/#website" },
       "author": { "@id": "https://duguid.com.au/about/#person" },
