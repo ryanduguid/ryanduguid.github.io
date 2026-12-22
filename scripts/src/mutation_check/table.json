@@ -27,7 +27,8 @@
     "scripts/family-levy.test.mjs",
     "scripts/minors-income.test.mjs",
     "scripts/non-commercial-losses.test.mjs",
-    "scripts/withholding-schedules.test.mjs"
+    "scripts/withholding-schedules.test.mjs",
+    "scripts/example-values.test.mjs"
   ],
   "shared": [
     "rates/register/series",
@@ -2052,6 +2053,17 @@
     {"name":"ESS cents rounded half down","file":"assets/ess-core.mjs","test":"scripts/ess-discount.test.mjs","find":"rounding === 'half_up' && (v.c % p) * 2n >= p","replace":"rounding === 'half_up' && (v.c % p) * 2n > p"},
     {"name":"ESS division tie rounded to odd","file":"assets/ess-core.mjs","test":"scripts/ess-discount.test.mjs","find":"q % 2n === 1n","replace":"q % 2n === 0n"},
     {"name":"ESS 3 decimal places taken","file":"assets/ess-input.mjs","test":"scripts/ess-discount.test.mjs","find":"v.e < -2 ||","replace":"v.e < -3 ||"},
-    {"name":"ESS acquisitions before 1 July 2015 taken","file":"assets/ess-input.mjs","test":"scripts/ess-discount.test.mjs","find":"if (acquired < on('2015-07-01')) {","replace":"if (false) {"}
+    {"name":"ESS acquisitions before 1 July 2015 taken","file":"assets/ess-input.mjs","test":"scripts/ess-discount.test.mjs","find":"if (acquired < on('2015-07-01')) {","replace":"if (false) {"},
+    {"name":"example notice shown whilst nothing has changed","file":"assets/example-values.mjs","test":"scripts/example-values.test.mjs","find":"if (!edited) return [];","replace":"if (false) return [];"},
+    {"name":"example notice counts the saved income year as an edit","file":"assets/example-values.mjs","test":"scripts/example-values.test.mjs","find":"!(yearFromStorage && control.name === schema.yearField)","replace":"!(false && control.name === schema.yearField)"},
+    {"name":"example notice names zero amounts","file":"assets/example-values.mjs","test":"scripts/example-values.test.mjs","find":"&& Number(control.value) !== 0","replace":"&& true"},
+    {"name":"example notice names fields the form is not using","file":"assets/example-values.mjs","test":"scripts/example-values.test.mjs","find":"&& !control.matches(':disabled') && !control.closest('[hidden]')","replace":"&& !control.closest('[hidden]')"},
+    {"name":"example notice sets an amount with a minimum above 0 to 0","file":"assets/example-values.mjs","test":"scripts/example-values.test.mjs","find":"kind === 'number' && min <= 0","replace":"kind === 'number'"},
+    {"name":"example notice sets a percentage or an age to 0","file":"assets/example-values.mjs","test":"scripts/example-values.test.mjs","find":"min <= 0 && isMoney(control, label)","replace":"min <= 0"},
+    {"name":"example notice names a stated default","file":"assets/example-values.mjs","test":"scripts/example-values.test.mjs","find":"!isDefault(form, control)","replace":"true"},
+    {"name":"example notice omits a default on a line in use","file":"assets/example-values.mjs","test":"scripts/example-values.test.mjs","find":"&& !(dataset.default && Number(form.elements.namedItem(dataset.default).value))","replace":"&& true"},
+    {"name":"example notice gives 2 fields in a group the same name","file":"assets/example-values.mjs","test":"scripts/example-values.test.mjs","find":"names: [short, long, group + short, group + long]","replace":"names: [short, long, group + short, group + short]"},
+    {"name":"example notice ignores the money marker","file":"assets/example-values.mjs","test":"scripts/example-values.test.mjs","find":"control.dataset.money !== undefined ||","replace":"false ||"},
+    {"name":"example notice shows cents as whole dollars","file":"assets/example-values.mjs","test":"scripts/example-values.test.mjs","find":"replace(/\\.00$/, '')","replace":"replace(/\\.\\d\\d$/, '')"}
   ]
 }

@@ -23,6 +23,7 @@ import {
   showsFor,
   writeStoredIncomeYear,
 } from './calculator-state.mjs';
+import { exampleValues } from './example-values.mjs';
 
 /** Saves text as a file. @param {string} text @param {string} name @param {string} type */
 export function download(text, name, type) {
@@ -55,7 +56,7 @@ const count = (text, noun) => `${Number(text).toLocaleString('en-AU', { maximumF
 // sentence ("Inputs: ... Label: value. ...") for the live region and the page's
 // text tests. The colon and stop that only the sentence needs stay in the
 // accessibility tree, hidden visually.
-function renderResult(output, result) {
+function renderResult(output, result, exampleNotice) {
   const span = (className, text) => {
     const element = document.createElement('span');
     element.className = className;
@@ -75,6 +76,8 @@ function renderResult(output, result) {
   const parts = [span('result-inputs', `Inputs: ${result.inputs}.`), rows];
   if (result.callout) parts.push(' ', span('result-callout', `${result.callout}.`));
   if (result.note) parts.push(' ', span('result-note', `${result.note}.`));
+  // Placed with the result in one step, so a screen reader hears the figures and then this, once.
+  if (exampleNotice) parts.push(' ', exampleNotice);
   output.replaceChildren(...parts);
 }
 
@@ -240,6 +243,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
             form.elements.namedItem(`payments-${i + 1}`).value = row.payments;
           });
           example.hidden = true;
+          exampleCleared = false;
           invalidate();
           fileStatus.textContent = 'Inputs loaded. Calculate to refresh the results.';
         } catch (error) { fileStatus.textContent = inputMessage(error); }
@@ -252,6 +256,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
     example.textContent = 'Example inputs';
     example.hidden = form.dataset.edited === 'true';
     let focusResult = true;
+    // After Clear all inputs, every figure is the visitor's own, even one that matches the example.
+    let exampleCleared = false;
+    let yearFromStorage = false;
+    let zeroRefused = false;
     function invalidate(event) { // eslint-disable-line no-inner-declarations -- event handlers share this form's current state
       if (event?.target.type === 'file') return;
       if (event) {
@@ -358,6 +366,60 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
         fallback?.();
       }
     };
+    const examplesLeft = () => exampleCleared ? [] : exampleValues(form, schema, { yearFromStorage, aud, calendarDate });
+    // Names the example figures behind a result the visitor has made partly their own.
+    const exampleNotice = () => {
+      const left = examplesLeft();
+      if (!left.length) return null;
+      const texts = left.map(({ text }) => text);
+      // A long list names its first 6 and keeps the rest one press away.
+      const rest = texts.length > 8 ? texts.splice(6) : [];
+      const notice = document.createElement('span');
+      notice.className = 'example-values';
+      const heading = document.createElement('strong');
+      heading.textContent = 'Still using example values:';
+      notice.append(heading, ` ${texts.join(', ')}${rest.length ? ` and ${rest.length} more` : ''}.`);
+      if (rest.length) {
+        const drawer = document.createElement('details');
+        // Opening the list must not announce the whole result again.
+        drawer.setAttribute('aria-live', 'off');
+        const summary = document.createElement('summary');
+        summary.textContent = `Show the other ${rest.length}`;
+        drawer.append(summary, `${rest.join(', ')}.`);
+        notice.append(drawer);
+      }
+      const zeroable = left.filter(({ canBeZero }) => canBeZero);
+      if (zeroable.length && (zeroRefused || zeroable.length < left.length)) {
+        const note = document.createElement('span');
+        note.textContent = zeroRefused
+          ? ' This calculator cannot use 0 for all of the dollar amounts, so none changed.'
+          : ' Only dollar amounts that can be 0 will change.';
+        notice.append(note);
+      }
+      if (zeroable.length && !zeroRefused) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'calc-utility-btn';
+        button.textContent = 'Set these to 0';
+        button.addEventListener('click', () => {
+          // Read the form again: a figure edited since this result is no longer an example.
+          const amounts = examplesLeft().filter(({ canBeZero }) => canBeZero).map(({ control }) => control);
+          for (const control of amounts) control.value = '0';
+          // Focus moves from this button, which the new result replaces, to that result.
+          if (recalculate()) {
+            focusOutput();
+            return;
+          }
+          // Each amount was still its example value, so a refused 0 goes back to that.
+          for (const control of amounts) control.value = control.defaultValue;
+          zeroRefused = true;
+          form.requestSubmit();
+          zeroRefused = false;
+        });
+        notice.append(button);
+      }
+      return notice;
+    };
     form.addEventListener('submit', event => {
       event.preventDefault();
       invalidate();
@@ -376,7 +438,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           csv = out.csv;
           (out.cashCsv ? cashDownload : csvDownload).disabled = false;
         }
-        renderResult(output, out.result);
+        renderResult(output, out.result, exampleNotice());
         form.dataset.calculated = 'true';
         if (CHARTED_CALCULATORS.has(form.dataset.calculator ?? '')) {
           const kind = form.dataset.calculator;
@@ -420,6 +482,8 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       markSolved();
       invalidate();
       example.hidden = true;
+      exampleCleared = false;
+      yearFromStorage = false;
       return staged.size === schema.fields.size && recalculate();
     };
     const sampleActions = document.createElement('div');
@@ -455,6 +519,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
         invalidate();
         output.textContent = 'Enter the inputs and calculate.';
         example.hidden = clear;
+        exampleCleared = clear;
         if (schema.yearField) syncYearButtons(value(schema.yearField));
         for (const status of form.querySelectorAll('.calc-utility-status, #cash-file-status')) status.textContent = '';
         form.querySelector('.calc-share-fallback')?.remove();
@@ -480,6 +545,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           return;
         }
         applyFormValues(form, schema, new Map([[schema.yearField, newYear]]));
+        yearFromStorage = fromStorage;
         if (conditionalFields.length) showFields();
         syncYearButtons(newYear);
         if (persist) {
@@ -522,6 +588,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
 
         form.addEventListener('change', event => {
           if (event.target?.name !== schema.yearField) return;
+          yearFromStorage = false;
           const chosen = String(readFormValues(form, schema).get(schema.yearField) ?? '');
           syncYearButtons(chosen);
           if (schema.supportedGlobalYears.includes(chosen)) {
@@ -687,6 +754,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
         });
         if (resolved.source === 'storage' && resolved.year !== defaultYear) {
           if (!statusEl.textContent) statusEl.textContent = `Using the income year saved on this device (${resolved.year}).`;
+          yearFromStorage = form.dataset.edited !== 'true';
           applyFormValues(form, schema, new Map([[schema.yearField, resolved.year]]));
           if (conditionalFields.length) showFields();
           invalidate();
