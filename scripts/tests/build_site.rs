@@ -36,8 +36,7 @@ fn site_selection_rules() {
     }
 }
 
-/// No Sass reaches the build, so the unsupported Ruby Sass in the Jekyll 3 chain never runs:
-/// no `.scss` or `.sass` source and no stylesheet with front matter.
+/// Keep stylesheets out of Jekyll's converter by using plain CSS without front matter.
 #[test]
 fn no_sass_sources() {
     let root = repository();
