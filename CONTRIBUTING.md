@@ -422,23 +422,13 @@ check refuses is left out, with a link to the released source. For a new release
 that command on the tagged `src/` and `functions.csv` and save its output under the
 tag's name beside the index.
 
-## Ruby Sass in the locked chain
+## Jekyll and plain CSS
 
-`Gemfile.lock` resolves Jekyll 3.10.0 to jekyll-sass-converter 1.5.2 and Ruby
-Sass 3.7.4. Ruby Sass reached end of life on 26 March 2019 and its maintainers
-direct users to Dart Sass. As at 18 September 2026 GitHub's advisory database
-lists no advisory against the `sass` or `jekyll-sass-converter` gems, and the
-one Jekyll advisory, GHSA-4xjh-m3qx-49wc, stops at 3.8.4 and does not reach
-3.10.0. So this is unmaintained software in the dependency graph, not a known
-vulnerability.
+Jekyll 4 uses `jekyll-sass-converter` with `sass-embedded`. Keep the site’s
+stylesheets as plain CSS under `assets/`. The test in `scripts/tests/build_site.rs`
+rejects `.scss` and `.sass` sources and stylesheets with front matter.
 
-It is also unreached. The site is written in plain CSS under `assets/`, so the
-converter is installed but never given an input. `scripts/tests/build_site.rs`
-enforces that: it fails on any `.scss` or `.sass` source, and on any stylesheet
-carrying front matter, because Jekyll 3 hands those to the converter. Keep
-writing plain CSS and the unsupported code stays off the build path.
-
-Jekyll 3.10.0 pulls in the converter. Actions builds the validated Pages
+Actions builds the validated Pages
 artefact, so we can test Jekyll upgrades independently of the Pages builder.
 Compare the rendered output and run the full offline check, browser suite
 and Lighthouse before changing the pin. Keep committing the feed and text
