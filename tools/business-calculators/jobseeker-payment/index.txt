@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
 
 One fortnight’s JobSeeker payment under Benefit Rate Calculator B, at the rates in force on the day.
 
-Published 2 December 2026. Last checked 4 December 2026.
+Published 2 December 2026. Last checked 22 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -48,7 +48,7 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 ## How the JobSeeker payment calculator works
 
-The JobSeeker payment calculator works one fortnight’s JobSeeker payment under Benefit Rate Calculator B. Starting from the maximum payment rate in force on the day entered, the calculator adds the maximum basic rate, the annual energy supplement divided by 26, and pharmaceutical allowance where eligible. Ordinary income up to $150 a fortnight reduces the rate by nothing. Above $150 a fortnight, a standard claimant’s rate falls by 50 cents for each dollar up to $256 and 60 cents for each dollar over $256, whilst a single principal carer’s rate falls by 40 cents for each dollar over $150. When partnered, a partner aged 22 or over and under Age Pension age, receiving no payment, has 60 cents of each dollar over the partner income free area added as a reduction, whereas a pensioner partner halves combined ordinary income instead.
+The JobSeeker payment calculator works one fortnight’s JobSeeker payment under Benefit Rate Calculator B. Starting from the maximum payment rate in force on the day entered, the calculator adds the maximum basic rate, the annual energy supplement divided by 26, and pharmaceutical allowance where eligible. Ordinary income up to $150 a fortnight reduces the rate by nothing. Above $150 a fortnight, a standard claimant’s rate falls by 50 cents for each dollar up to $256 and 60 cents for each dollar over $256, whilst a single principal carer’s rate falls by 40 cents for each dollar over $150. When partnered, a partner aged 22 or over and under Age Pension age, receiving no payment, has 60 cents of each dollar over the partner income free area added as a reduction, whereas a pensioner partner halves combined ordinary income instead. Where pharmaceutical allowance is in the rate, a rate still above nil is raised to at least that allowance: $7.00 a fortnight single and $3.50 partnered.
 
 ## What the JobSeeker payment calculator does not cover
 
@@ -73,6 +73,10 @@ Partnered with partner aged 22 or over not receiving a payment and $1,540 income
 Partnered with a pensioner partner: combined ordinary income is halved | Partnered, 1 October 2026; own ordinary income $300.00 a fortnight, partner receiving a pension with income $500.00 a fortnight | Rate $623.60, maximum $763.00, halved combined income $400.00, ordinary income reduction $139.40
 On 19 September 2026, before indexation on 20 September 2026 | Single, no dependent children, 19 September 2026; own ordinary income $0.00 a fortnight | Rate $817.50, maximum $817.50, ordinary income reduction $0.00
 Pharmaceutical allowance on 1 January 2027 is refused after 31 December 2026 | Single, no dependent children, pharmaceutical allowance, 1 January 2027; own ordinary income $0.00 a fortnight | Refused: not computed: pharmaceutical allowance is indexed on 1 January and its rate was read for days to 31 December 2026 only
+The minimum rate with pharmaceutical allowance: $4.40 is raised to the $7.00 allowance | Single, 55 or over after 9 months on payment, pharmaceutical allowance, 1 October 2026; own ordinary income $1,660.00 a fortnight | Rate $7.00, before the minimum $4.40
+A nil rate stays nil, with pharmaceutical allowance or without | Single, 55 or over after 9 months on payment, pharmaceutical allowance, 1 October 2026; own ordinary income $1,667.34 a fortnight | Rate $0.00
+The minimum rate for a partnered person with pharmaceutical allowance: $3.50 | Partnered, pharmaceutical allowance, 1 October 2026; own ordinary income $1,440.00 a fortnight, partner not receiving a payment with income $0.00 a fortnight | Rate $3.50, before the minimum $3.10
+Without pharmaceutical allowance that minimum does not apply: $1.40 is not raised | Partnered, 1 October 2026; own ordinary income $1,437.00 a fortnight, partner not receiving a payment with income $0.00 a fortnight | Rate $1.40
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 

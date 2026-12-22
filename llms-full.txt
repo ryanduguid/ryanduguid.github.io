@@ -4015,7 +4015,7 @@ Source: https://duguid.com.au/rates/transfer-duty/
 
 7% is the top general transfer duty rate for 2026-27: New South Wales premium duty on residential land, on each $100 of value over $3,870,000.
 
-These are the general scales only, before any concession, exemption, first home buyer scheme or foreign purchaser surcharge. Each revenue office decides what is dutiable and the dutiable value.
+These are the general scales for residential land, before any concession, exemption, first home buyer scheme or foreign purchaser surcharge. Each revenue office decides what is dutiable and the dutiable value.
 
 Published 15 November 2026. Last reviewed 23 November 2026. Source checked 15 November 2026.
 
@@ -4025,7 +4025,7 @@ Read on 15 November 2026 from Revenue NSW, the State Revenue Office Victoria, th
 
 ## Scales by state and territory
 
-7% on the value over $3,870,000 in New South Wales. In each scale the base amount is the duty on the value up to the band’s lower limit. The transfer duty calculator applies these scales to a dutiable value.
+7% on the value over $3,870,000 in New South Wales. In each scale the base amount is the duty on the value up to the band’s lower limit. The scales assume residential land; South Australia and the Australian Capital Territory treat commercial land differently. The transfer duty calculator applies these scales to a dutiable value.
 
 ### New South Wales, from 1 July 2026
 
@@ -4130,6 +4130,8 @@ Download the table as CSV. Each row of the CSV gives the page it was read from (
 
 Concessions, exemptions, first home buyer schemes and the surcharges on foreign purchasers and trusts change the duty payable and are not in these tables. The transfer duty calculator names each jurisdiction’s schemes. The Australian Capital Territory charges lower rates on an eligible owner occupier transaction, and Victoria on a principal place of residence; neither is listed.
 
+The scales assume residential land. In South Australia no duty arises on qualifying land, which is neither residential nor primary production land, transferred on or after 1 July 2018 unless the contract was made before then (RevenueSA, Information Circular 103). In the Australian Capital Territory, land used partly or wholly for a commercial purpose pays nothing up to $2,100,000 and $5.00 per $100 of the whole value above it (DI2026-155, Table 3). Both were read on 22 December 2026.
+
 ## Worked example
 
 $55,537.00 general transfer duty on a $1,350,000.00 NSW home. In a fictional example matching Revenue NSW’s own example, the $60,000.00 excess over $1,290,000 is 600 steps of $100 at $5.50 ($3,300.00) added to the $52,237.00 base amount, giving $55,537.00 before concessions or surcharges.
@@ -4145,6 +4147,10 @@ $55,537 before any concession or surcharge: $52,237 plus $5.50 for every $100, o
 ### Do these rates include first home buyer concessions?
 
 No. They are the general scales. First home buyer schemes, principal place of residence concessions and foreign purchaser surcharges change the duty payable and are not included.
+
+### Do these rates apply to commercial land?
+
+Not in South Australia or the Australian Capital Territory. South Australia charges no duty on land that is neither residential nor primary production land. The Australian Capital Territory charges commercial land nothing up to $2,100,000, then $5.00 per $100 of the whole value. New South Wales charges its premium rate on residential land only.
 
 ### Which states round the value up to the next $100?
 
@@ -4163,6 +4169,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- South Australia and the Australian Capital Territory: https://duguid.com.au/rates/transfer-duty/#not-included
 - transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - Revenue NSW, How to calculate transfer duty: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty
 - State Revenue Office Victoria, non-principal place of residence current rates: https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-non-principal-place-residence-current-rates
@@ -4173,6 +4180,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - ACT duty determination DI2026-155: https://www.legislation.act.gov.au/View/di/2026-155/current/html/2026-155.html
 - Stamp Duty Act 1978: https://legislation.nt.gov.au/en/Legislation/STAMP-DUTY-ACT-1978
 - Download the table as CSV: https://duguid.com.au/rates/transfer-duty/transfer-duty-rates.csv
+- RevenueSA, Information Circular 103: https://www.revenuesa.sa.gov.au/resources/publications/information-circulars/information-circulars/ic_103
 - Source and contact: https://github.com/ryanduguid
 - Individual income tax rates for residents: https://duguid.com.au/rates/individual-income-tax/
 - About Ryan Duguid: https://duguid.com.au/about/
@@ -6895,6 +6903,10 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+23 December 2026 | The age pension calculator now applies the minimum pension rate, so a part pension near the cut-off is at least $61.60 a fortnight for a single person or $46.40 for each member of a couple from 20 September 2026. A minimum pension supplement election now takes the energy supplement out of the fortnightly rate too. The JobSeeker payment calculator no longer shows less than the pharmaceutical allowance where the rate includes it and some payment is due.
+23 December 2026 | The income tax calculator now works out the Medicare levy reduction for families for 2020-21 to 2027-28 from your spouse’s taxable income and your dependent children, and shows no study or training loan repayment for a year in which that reduction applies. A saved link with a spouse now asks for the spouse’s taxable income.
+23 December 2026 | The transfer duty calculator now asks how the land is used and names it in the result. South Australia shows no duty on qualifying commercial land, the Australian Capital Territory uses its commercial rate and New South Wales land over $3,870,000 that is not residential is refused, because premium duty may apply to part of it. Residential figures are unchanged.
+23 December 2026 | Each business and individual tax calculator now names any example amounts a result still uses after you change part of the example, and offers to set the dollar amounts to 0.
 23 December 2026 | The SGC and Payday Super calculator now gives a due date for every 2026-27 payday. It used to refuse paydays such as 22 December 2026, where an unresolved holiday leaves more than 1 possible due date. It now leads with the earliest date, which is on time on every reading listed, then lists the later dates, and shows the charge only if it is the same on every date.
 20 December 2026 | Added 427 pages that each compare one asset name across industries and tables, such as forklifts, carpets and hot water systems. Each lists every row of that name in the 2025 effective life determination with its industry, effective life, prime cost rate and diminishing value rate, then the related rows. Each row page of a shared name links to its comparison.
 19 December 2026 | Updated the Ozzit reference, its module pages and machine indexes for Ozzit v3.15.1 (199 LAMBDA functions and 7 help tables, 206 named formulas, Apache License 2.0). It adds CPI indexation, real and nominal rates, lease escalation, loan, expense payment and debt waiver fringe benefits, salary packaging and novated lease functions, and includes v3.14.0, which added bonus withholding and allocation, an individual tax total with the Medicare levy and study loan repayment, and superannuation carry-forward caps. The ten worked formulas keep their v3.6.0 Excel evidence; their source is unchanged from v3.13.0. Updated the AI tools installation guide, subcontract ledger guide, AI governance guide, evidence register, agent skills manifest and machine indexes for Australian Accounting Skills v0.15.0 (130 workflows, 276 validation cards, 182 routing prompts, Apache License 2.0, adding Centrelink entitlements, Federal Budget impact and visa worker employment workflows; the Claude Code plugin keeps the Aus Accounting MCP 0.15.0 and calculators 2.1.1 pin), and updated the profit vs cash flow case and release record for au-fpa-pack v0.14.0 (keeping the worked example pinned to source commit 386c7ff).
@@ -7232,6 +7244,12 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
+- JobSeeker payment calculator: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
+- income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
+- transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
+- business: https://duguid.com.au/tools/business-calculators/
+- individual tax: https://duguid.com.au/tools/individual-tax/
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - 427 pages that each compare one asset name across industries and tables: https://duguid.com.au/tools/depreciation-rates/compare/
 - forklifts: https://duguid.com.au/tools/depreciation-rates/compare/forklifts/
@@ -7264,10 +7282,8 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - General tax question 6: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Home Guarantee Scheme: https://duguid.com.au/tools/business-calculators/home-guarantee/
 - thin capitalisation for financial entities and ADIs: https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/
-- JobSeeker payment: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
 - rent assistance: https://duguid.com.au/tools/business-calculators/rent-assistance/
 - Family Tax Benefit Part B: https://duguid.com.au/tools/business-calculators/ftb-part-b/
-- age pension: https://duguid.com.au/tools/business-calculators/age-pension/
 - crypto CGT: https://duguid.com.au/tools/business-calculators/crypto-cgt/
 - Help to Buy: https://duguid.com.au/tools/business-calculators/help-to-buy/
 - FBT return: https://duguid.com.au/tools/business-calculators/fbt-return/
@@ -7295,7 +7311,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - casual and overtime pay: https://duguid.com.au/tools/business-calculators/casual-overtime/
 - tax invoice generator: https://duguid.com.au/tools/business-calculators/tax-invoice/
 - trust streaming: https://duguid.com.au/tools/business-calculators/trust-streaming/
-- income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - Do I need to lodge a tax return?: https://duguid.com.au/tools/individual-tax/lodgment-required/
 - aus-accounting-mcp v0.13.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.13.0
 - contractor against employee: https://duguid.com.au/tools/business-calculators/contractor-employee/
@@ -7927,7 +7942,7 @@ GST & BAS Pricing & loans FBT Div 7A & GIC Company tax Accounts & structures Tru
 
 Checks and publication dates
 
-Published 11 September 2026. Last checked 21 December 2026, the newest of the calculators’ source checks.
+Published 11 September 2026. Last checked 22 December 2026, the newest of the calculators’ source checks.
 
 ## GST and BAS
 
@@ -8045,7 +8060,7 @@ Published 11 September 2026. Last checked 21 December 2026, the newest of the ca
 
 ## State taxes, property and first home buyers
 
-- Transfer duty calculator General transfer (stamp) duty on a residential purchase in each of the 8 states and territories, and the duty for an eligible first home buyer of a home.
+- Transfer duty calculator General transfer (stamp) duty on residential, farm or commercial land in each of the 8 states and territories, and the duty for an eligible first home buyer of a home.
 - First home owner grant calculator The grant in each of the 8 states and territories for a new home, by contract date and value cap, beside the first home buyer transfer duty.
 - Help to Buy calculator The Commonwealth’s Help to Buy contribution and each entry condition: the price cap, the share limits, the deposit tests and the income threshold.
 - Home Guarantee Scheme calculator First Home Guarantee and Family Home Guarantee price caps (including the 1 July 2026 Northern Territory split), loan-to-value ratio band, deposit and borrower count limits under Part 5A.
@@ -14188,7 +14203,7 @@ GIC payment plan inputs
 
 Tax debt on the plan’s first day (AUD) Date of the first instalment Number of equal instalments How often the instalments fall Weekly Fortnightly Monthly, on the same day of the month Annual GIC rate to assume after March 2027 (%)
 
-The rate for each day up to 31 March 2027 comes from the quarterly GIC rate table. The ATO has not yet published a rate for any later day, so a plan running past March 2027 uses the rate you assume for those days.
+The rate for each day up to 31 March 2027 comes from the quarterly GIC rate table. The ATO has not yet published a rate for any later day, so a plan running past March 2027 uses the rate you assume for those days. That rate starts at the latest one the ATO has published.
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: debt $1,000.00, first instalment 1 Oct 2026, 3 monthly instalments, 11.93% a year assumed after March 2027. Paid in full now $1,000.00 Each instalment but the last $336.56 Final instalment, 1 Dec 2026 $336.56 Total paid on the plan $1,009.68 GIC on the plan, over paying now $9.68
 
@@ -14428,7 +14443,7 @@ Division 7A loan schedule inputs
 
 Date the company made the loan Amalgamated loan not repaid at 30 June of the year it was made: the loans made that year with this term, less repayments by 30 June (AUD) Term in the written loan agreement, which must be the maximum under subsection 109N(3) 7 years: unsecured, or any other loan 25 years: 100% secured by a registered mortgage over real property worth at least 110% of the loan, after debts secured ahead of it, when first made Benchmark interest rate to assume for each year after 2026-27 (%) Repayment for each year from the first, made on 30 June, separated by semicolons; a blank entry or field means the minimum (AUD) Optional: the borrower’s marginal tax rate, to show the dividend that would leave each repayment after tax (%) Franking of that dividend Unfranked Fully franked at 30% Fully franked at 25% Was any of the loan repaid after 30 June and before the company’s lodgment day for the year it was made? No Yes Does the loan refinance another, or was its term extended because it became secured by a mortgage? No Yes Was the loan made through an interposed entity? No Yes
 
-Rates to 2026-27 are the ATO’s, also in the Division 7A benchmark rate table. The ATO publishes each year’s rate as that year starts, so every figure from 2027-28 on is a projection on the rate you assume.
+Rates to 2026-27 are the ATO’s, also in the Division 7A benchmark rate table. The ATO publishes each year’s rate as that year starts, so every figure from 2027-28 on is a projection on the rate you assume, which starts at the latest one the ATO has published.
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: loan made 1 October 2022, in 2022-23, $100,000.00 not repaid at 30 June 2023, 7-year unsecured term, benchmark rate after 2026-27 assumed at 8.77%, repayments: the minimum each year, no funding dividend worked. Minimum yearly repayment for 2023-24 $19,384.96 Repaid from 2023-24 to 2029-30 $137,086.99 Interest at the benchmark rates $37,086.99 Not repaid at 30 June 2030 $0.00 Shortfall taken to be a dividend $0.00 Figures from 2027-28 on are a projection on your assumed benchmark rate of 8.77%, as the ATO has published rates only to 2026-27.
 
@@ -14529,7 +14544,7 @@ CGT small business entity: aggregated turnover, with affiliates and connected en
 
 A business carried on in the income year of the sale? Yes Winding up a business, as a CGT small business entity in the income year it stopped (subsection 328-110(5)) No A business carried on in the previous income year? Yes No Aggregated turnover, previous income year (AUD) A business carried on in the income year before that? Yes No Aggregated turnover, the income year before that (AUD) Likely aggregated turnover for the year of the sale, as at its first day or the day the business started (AUD) Aggregated turnover for the year of the sale, at its end (AUD)
 
-Net value of the CGT assets of yours, connected entities, affiliates and entities connected with them just before the sale (AUD; 0 if nil or less) Passively held: used in another entity’s business, with you carrying on none yourself (subsections 152-10(1A) and (1B))? No Yes: an affiliate or connected entity that is a CGT small business entity carries on that business Yes: a partnership you are a partner in, a CGT small business entity, carries on that business Days the asset was an active asset, from purchase to sale or to the end of the business (both days counted) Day the business ceased, if it did before the sale Ceased more than 12 months before the sale: did the Commissioner allow a longer period? No Yes
+Net value of the CGT assets just before the sale, yours and those of connected entities, affiliates and entities connected with them (AUD; 0 if nil or less) Passively held: used in another entity’s business, with you carrying on none yourself (subsections 152-10(1A) and (1B))? No Yes: an affiliate or connected entity that is a CGT small business entity carries on that business Yes: a partnership you are a partner in, a CGT small business entity, carries on that business Days the asset was an active asset, from purchase to sale or to the end of the business (both days counted) Day the business ceased, if it did before the sale Ceased more than 12 months before the sale: did the Commissioner allow a longer period? No Yes
 
 ## Age and retirement
 
@@ -16238,11 +16253,11 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 Source: https://duguid.com.au/tools/business-calculators/transfer-duty/
 
-> Residential transfer (stamp) duty across all 8 Australian states and territories at general rates or with first home buyer concessions, primary sourced.
+> Transfer (stamp) duty on homes, farms and commercial land in all 8 Australian states and territories, with first home buyer concessions, primary sourced.
 
 # Transfer duty calculator
 
-Calculate residential transfer duty in any Australian state or territory. Compare an individual, a company, a trust and an SMSF buying the same property.
+Calculate transfer duty on residential, farm or commercial land in any Australian state or territory. Compare an individual, a company, a trust and an SMSF buying the same property.
 
 Published 15 November 2026. Last checked 16 November 2026.
 
@@ -16251,6 +16266,12 @@ JavaScript runs the calculator; formulas and sources follow below.
 Transfer duty inputs
 
 State or territory New South Wales Victoria Queensland Western Australia South Australia Tasmania Australian Capital Territory Northern Territory
+
+What the land is used for
+
+For land with more than one use, check which option applies.
+
+Residential, vacant residential land included Primary production Commercial, industrial or other
 
 Individual buyer General rates Eligible first home buyer, established home Eligible first home buyer, new home
 
@@ -16264,13 +16285,25 @@ Tick each buyer to include a foreign purchaser surcharge on the whole value wher
 
 Company Trustee of a trust SMSF trustee
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, dutiable value $1,350,000.00. General transfer duty $55,537.00 Rate applied $52,237 plus $5.50 for every $100, or part of $100, over $1,290,000
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, dutiable value $1,350,000.00. General transfer duty, residential land $55,537.00 Rate applied $52,237 plus $5.50 for every $100, or part of $100, over $1,290,000
 
 ## How the transfer duty calculator works
 
 The transfer duty calculator applies one state or territory’s general rates to a dutiable value. Most scales charge a base amount plus a rate for every $100, or part of $100, over a threshold, so the excess is rounded up to the next $100. Victoria takes a percentage of the excess without rounding it, and 5.5% of the whole value from $960,000 to $2 million. The Australian Capital Territory takes $4.54 per $100 of the whole value above $1,455,000. The Northern Territory uses a formula up to $525,000 and a single percentage of the whole value above it.
 
 Where a revenue office publishes worked figures, the calculator gives the same amount. Revenue NSW’s worked examples give $55,537 on $1,350,000, $14,437 on $450,000 and $203,237 on $4,000,000; its Transfer of Land or Business Calculator gave $14,441.50 on $450,050 when tried on 15 November 2026. The Victorian State Revenue Office gives $28,070 at the standard rate on $550,000 and $19,070 on $400,000. The Queensland Revenue Office gives $31,275 on $850,000. RevenueSA’s foreign ownership surcharge example gives stamp duty of $26,830 on $600,000. The Tasmanian duty calculator gave $18,247.50 on $500,000 on 15 November 2026. For Western Australia, the Australian Capital Territory and the Northern Territory the tests work examples by hand from the published rates: $32,315.50 on $800,000 in Western Australia, $17,880 on $650,000 in the Australian Capital Territory and $23,928.60 on $500,000 in the Northern Territory.
+
+## Which land use to choose
+
+The published rates assume residential land. For other land:
+
+- South Australia: no duty arises on qualifying land, which is neither residential nor primary production land, transferred on or after 1 July 2018, unless the contract was made before that date. Primary production land pays the general rate. Land that could be lived in, such as a shop with a flat, counts as residential, with exceptions such as hotels. So does vacant land in a zone that allows homes or other accommodation.
+- Australian Capital Territory: from 1 July 2026, land used partly or wholly for a commercial purpose pays no duty up to $2,100,000 and $5.00 per $100 of the whole value above it, so $150,000 on $3,000,000. A home business does not make a home commercial. Land used wholly for primary production pays the same rate as a home that is not owner occupied.
+- New South Wales: the same rates apply up to $3,870,000. Above that, premium duty can apply to the residential part of land with more than one use, or to 2 hectares of a larger residential parcel. These answers cannot settle that, so the calculator gives no figure for other land.
+- Victoria: the general rate applies, but a sale of land that has already entered the commercial and industrial property tax reform may be exempt. A young farmer’s first farmland may be exempt if it is worth up to $600,000, and may pay less if it is worth up to $750,000.
+- Queensland, Western Australia, Tasmania and the Northern Territory: the general rate applies whatever the land is used for.
+
+First home buyer duty applies to residential land only. Some jurisdictions, such as Victoria, Tasmania and the Northern Territory, exempt certain transfers of a family farm. The calculator does not work those out.
 
 ## Duty for a first home buyer
 
@@ -16290,9 +16323,9 @@ First home owner grants are payments to the buyer, not duty concessions; the fir
 
 ## How to compare buyers
 
-Each row assumes a separate purchase of the whole residential property. The individual pays the duty for the buyer you chose, with no foreign surcharge. The company buys for itself. The other 2 investors buy as trustees for a trust or a self-managed super fund (SMSF). All 3 investors pay general duty in this comparison. None claims a home concession.
+Each row assumes a separate purchase of the whole property. The individual pays the duty for the buyer you chose, with no foreign surcharge. The company buys for itself. The other 2 investors buy as trustees for a trust or a self-managed super fund (SMSF). All 3 investors pay general duty in this comparison. None claims a home concession.
 
-Tick a buyer to model a foreign purchaser surcharge on the full value. An unticked box assumes no surcharge. Check the buyer’s status again when you change jurisdiction. A company’s ownership and control or a trust’s terms can change the result. For a part interest or a foreign individual, use the foreign purchaser surcharge calculator.
+Tick a buyer to model a foreign purchaser surcharge on the full value. An unticked box assumes no surcharge. The surcharge applies to residential land and, at 1.5% in Tasmania, to primary production land. The table adds none on other land. Check the buyer’s status again when you change jurisdiction. A company’s ownership and control or a trust’s terms can change the result. For a part interest or a foreign individual, use the foreign purchaser surcharge calculator.
 
 The comparison excludes grants, refunds, other relief, land tax and federal application fees. It cannot tell you whether a purchase is permitted or whether a buyer qualifies for a concession.
 
@@ -16300,13 +16333,13 @@ The comparison excludes grants, refunds, other relief, land tax and federal appl
 
 The revenue office determines whether a transaction is dutiable and what value to use. Beyond first home buyer duty and each surcharge you tick, the calculator applies no concession, exemption or surcharge, and it does not test whether a buyer is eligible. It leaves out the following items.
 
-- New South Wales: duty on land other than residential land over $3,870,000, which the premium rate does not reach (the calculator applies it and says so in its result), the First Home Buyers Assistance Scheme on vacant land and landholder duty.
-- Victoria: the principal place of residence concession, the first home buyer concession on vacant land, the off-the-plan concession, the City of Melbourne new residential property concession and exemption and the pensioner exemption and concession.
+- New South Wales: duty on land worth more than $3,870,000 that is not residential, premium duty on part of a property (sections 32B and 32C), the First Home Buyers Assistance Scheme on vacant land and landholder duty.
+- Victoria: the principal place of residence concession, the first home buyer concession on vacant land, the off-the-plan concession, the exemption for land in the commercial and industrial property tax reform, the regional commercial, industrial and extractive industries concession, the young farmer exemption and concession, the family farm exemption, the City of Melbourne new residential property concession and exemption and the pensioner exemption and concession.
 - Queensland: the home concession for a buyer who is not a first home buyer and the first home vacant land concession.
 - Western Australia: the concessional rate for a principal place of residence or WA business asset up to $200,000, the first home owner rate on vacant land and the off-the-plan concession or rebate.
-- South Australia: stamp duty relief for eligible first home buyers on vacant land, seniors downsizing stamp duty relief and home buyer ex gratia relief for victim-survivors of family, domestic or sexual violence.
+- South Australia: land that is partly qualifying land, the exemption and refund for vacant land to be developed as qualifying land, stamp duty relief for eligible first home buyers on vacant land, seniors downsizing stamp duty relief and home buyer ex gratia relief for victim-survivors of family, domestic or sexual violence.
 - Tasmania: concessions and exemptions.
-- Australian Capital Territory: the lower rate for an eligible owner occupier transaction (Table 1 of the determination), the Home Buyer Concession Scheme on vacant land, and the rates for commercial property.
+- Australian Capital Territory: the lower rate for an eligible owner occupier transaction (Table 1 of the determination), and the Home Buyer Concession Scheme on vacant land.
 - Northern Territory: the house and land package exemption and the home incentive schemes in Part 5 of the Act.
 
 The calculator covers a trustee buying the property directly. It excludes acquisitions of interests in trusts, landholders or corporate trustees, lease premiums and business sales. Confirm the figure with the revenue office or a conveyancer before relying on it.
@@ -16344,6 +16377,11 @@ Western Australia’s first home owner rate, worked by hand | Western Australia,
 South Australia’s relief on a new home | South Australia, $600,000.00, first home buyer, new home | Duty $0.00, general duty $26,830.00
 No first home buyer concession in Tasmania | Tasmania, $500,000.00, first home buyer, established home | Duty $18,247.50, general duty $18,247.50
 The ACT Home Buyer Concession Scheme has no value limit | Australian Capital Territory, $1,500,000.00, first home buyer, established home | Duty $0.00, general duty $68,100.00
+South Australia charges no duty on qualifying land (s 105A) | South Australia, $1,000,000.00, commercial or other land | Duty $0.00
+South Australia’s general rate on primary production land, worked by hand | South Australia, $1,000,000.00, primary production land | Duty $48,830.00
+The top of the ACT’s nil band for commercial land (DI2026-155, Table 3) | Australian Capital Territory, $2,100,000.00, commercial or other land | Duty $0.00
+The ACT’s 5% on the whole value of commercial land, worked by hand | Australian Capital Territory, $3,000,000.00, commercial or other land | Duty $150,000.00
+NSW land over the premium threshold that is not residential is refused | New South Wales, $5,000,000.00, commercial or other land | Refused: not computed: NSW land worth more than $3,870,000 may pay premium duty on a residential part, or on 2 hectares of a larger residential parcel (Duties Act 1997 (NSW) ss 32A, 32B and 32C). If no part is residential land under section 32A, duty is $52,237 plus $5.50 for every $100, or part of $100, over $1,290,000
 Cents are refused | New South Wales, $1,350,000.50 | Refused: enter a whole number between 1 and 1000000000
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
@@ -16357,6 +16395,10 @@ Yes. It covers NSW, Victoria, Queensland, Western Australia, South Australia, Ta
 ### Are foreign purchaser surcharges included in the general stamp duty result?
 
 No. The comparison table adds the surcharge separately for each investment buyer you tick. Check foreign status with the revenue office. A company or trust does not automatically pay a surcharge.
+
+### Is stamp duty payable on commercial property?
+
+Yes, in most places. South Australia charges none on land that is neither residential nor primary production land. The ACT charges none up to $2,100,000, then 5% of the whole value. The other states and the Northern Territory charge their general rates, but Victoria may exempt land already in its commercial and industrial property tax reform.
 
 ### How much duty would different buyers pay on a $730,000 new home in Queensland?
 
@@ -16372,6 +16414,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- check which option applies: https://duguid.com.au/tools/business-calculators/transfer-duty/#land-use
 - transfer duty rate table: https://duguid.com.au/rates/transfer-duty/
 - Check the assumptions: https://duguid.com.au/tools/business-calculators/transfer-duty/#compare-buyers
 - first home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
@@ -16967,7 +17010,11 @@ Taxable income (whole dollars) Reportable fringe benefits total (whole dollars) 
 
 Days without private patient hospital cover, for you or, in a family, your spouse or a dependant Did you have a spouse all year? No Yes
 
-Spouse’s income for surcharge purposes, if you had one (whole dollars) Dependent children Tax withheld, from your income statements (dollars and cents)
+Spouse’s income for surcharge purposes, if you had one (whole dollars) Dependent children Medicare levy for a family
+
+A family on a low income pays less Medicare levy, or none. If you had a spouse or a dependent child, more questions show here.
+
+Tax withheld, from your income statements (dollars and cents)
 
 ## Offsets and other refinements (optional)
 
@@ -16979,7 +17026,7 @@ Zone or overseas forces tax offset None Zone A Zone B Special area in Zone A or 
 
 Claim the foreign income tax offset? No Yes
 
-Taxable income is assessable income less deductions; from 2026-27 those include the standard deduction of up to $1,000 for work-related expenses that the ATO applies. For a person who is not entitled to the seniors and pensioners tax offset. Enter 0 for any amount you do not have.
+Taxable income is assessable income less deductions; from 2026-27 those include the standard deduction of up to $1,000 for work-related expenses that the ATO applies. If you or your spouse are entitled to the seniors and pensioners tax offset, do not rely on this result: that offset and its higher Medicare levy thresholds are not worked out. Enter 0 for any amount you do not have.
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27, Australian resident, taxable income $90,000.00, reportable fringe benefits $27,000.00, reportable super contributions $0.00, total net investment loss $0.00, no study or training loan, 365 days without private hospital cover, no spouse and no dependent children, tax withheld $21,000.00. Tax on taxable income $17,520.00 Low income tax offset $0.00 Medicare levy $1,800.00 Medicare levy surcharge $1,170.00 Total tax, levies and repayment $20,490.00 Tax withheld $21,000.00 Refund estimate $510.00 MLS break-even: private hospital cover under $97.50 a month ($1,170.00 a year) costs less than this surcharge before any rebate or excess. Income for surcharge purposes $117,000 against a singles threshold of $105,000: 1% for the days without cover.
 
@@ -16997,12 +17044,23 @@ A part-year resident’s threshold is $13,464 plus $4,736 for each month of resi
 
 For 2026-27 and 2027-28 the Medicare levy thresholds are those the Act held on 17 November 2026, the same as 2025-26. If Parliament raises them, a person just above $28,011 will pay less than shown here.
 
+## How the Medicare levy falls for a family on a low income
+
+A family on a low income pays less Medicare levy, or none. With a spouse, the test is your taxable income and your spouse’s together; with sole care of a child and no spouse, it is your own. For 2025-26 there is no levy up to $47,238, plus $4,338 for each dependent child, and the levy then phases in. Two parents with 2 children, $45,000 of taxable income and none for the spouse pay no levy. A year in which this reduction applies also has no study or training loan repayment.
+
+## Who should not rely on the Medicare levy shown
+
+Do not rely on the tax, levy or loan repayment shown if you or your spouse are entitled to the seniors and pensioners tax offset. The calculator works out neither that offset nor its higher Medicare levy thresholds, for one person or a family. For the levy it also leaves out:
+
+- a Medicare levy exemption, yours or your spouse’s, or a spouse who was not an Australian resident;
+- the family reduction for a person whose spouse was with them on 30 June but not all year, whose spouse died in the year, or who has no spouse or sole care and claims the invalid carer offset for their own child;
+- a dependent child who counts for the surcharge but not for the levy reduction because of the child’s own income.
+
 ## What the income tax calculator does not compute
 
 The calculator gives the tax of one person who was a resident, a foreign resident or a working holiday maker for the whole year, or a resident for part of the year. It does not compute:
 
-- the Medicare levy reduction for families, which depends on family taxable income and dependants, or a Medicare levy exemption;
-- the seniors and pensioners tax offset and its higher Medicare levy thresholds, the net medical expenses tax offset, worked out below for 2016-17 to 2018-19, or any other offset;
+- the net medical expenses tax offset, worked out below for 2016-17 to 2018-19, or any other offset;
 - for the rebate, a lifetime health cover loading, a policy for dependants only, a claim of a spouse’s share, or dependent children for a person with no spouse who maintained no dependant; for the invalid carer offset, shared maintenance, Family Tax Benefit Part B shared care or successive spouses; for the zone offset, shared maintenance or more than one area;
 - a change of family or cover status during the year beyond the days without cover, a spouse’s trust income that the surcharge test adds, the net amount on which family trust distribution tax has been paid, which counts in income for surcharge purposes and in the amount the surcharge is levied on, or exempt foreign employment income, which the ATO’s surcharge page adds to income for surcharge purposes when taxable income is $1 or more;
 - a first home super saver released amount, which is taxed with a 30% offset but left out of repayment income and income for surcharge purposes, or, for 2023-24 and earlier, the taxed element of a super lump sum up to the low rate cap, which a person from preservation age to under 60 could leave out of income for surcharge purposes;
@@ -17104,9 +17162,15 @@ At $126,000, 2021-22: nil under s 61-107(1A), where the ATO table shows $420 | 2
 Surcharge counts super and losses but levies on taxable income | 2026-27, Australian resident, taxable income $95,000, net investment loss $5,000, super contributions $10,000, 365 days without hospital cover, withheld $0.00 | Tax $19,020.00, offset $0.00, Medicare levy $1,900.00, surcharge $950.00, total $21,870.00, owing $21,870.00
 Tier 2 for 73 days | 2026-27, Australian resident, taxable income $130,000, 73 days without hospital cover, withheld $0.00 | Tax $29,520.00, offset $0.00, Medicare levy $2,600.00, surcharge $325.00, total $32,445.00, owing $32,445.00
 Leap year: 183 of 366 days, 2023-24 | 2023-24, Australian resident, taxable income $100,000, 183 days without hospital cover, withheld $0.00 | Tax $22,967.00, offset $0.00, Medicare levy $2,000.00, surcharge $500.00, total $25,467.00, owing $25,467.00
-Family with 3 children at the threshold: nil | 2026-27, Australian resident, taxable income $113,000, 365 days without hospital cover, spouse $100,000, 3 children, withheld $0.00 | Tax $24,420.00, offset $0.00, Medicare levy $2,260.00, surcharge $0.00, total $26,680.00, owing $26,680.00
-A dollar above it: 1% | 2026-27, Australian resident, taxable income $113,001, 365 days without hospital cover, spouse $100,000, 3 children, withheld $0.00 | Tax $24,420.30, offset $0.00, Medicare levy $2,260.02, surcharge $1,130.01, total $27,810.33, owing $27,810.33
-Own income at the Medicare threshold amount: nil whatever the spouse earns | 2026-27, Australian resident, taxable income $28,011, 365 days without hospital cover, spouse $300,000, withheld $0.00 | Tax $1,471.65, offset $700.00, Medicare levy $0.00, surcharge $0.00, total $771.65, owing $771.65
+Family with 3 children at the threshold: nil | 2026-27, Australian resident, taxable income $113,000, 365 days without hospital cover, spouse $100,000 for surcharge purposes and $100,000 of taxable income, 3 children, withheld $0.00 | Tax $24,420.00, offset $0.00, Medicare levy $2,260.00, surcharge $0.00, total $26,680.00, owing $26,680.00
+A dollar above it: 1% | 2026-27, Australian resident, taxable income $113,001, 365 days without hospital cover, spouse $100,000 for surcharge purposes and $100,000 of taxable income, 3 children, withheld $0.00 | Tax $24,420.30, offset $0.00, Medicare levy $2,260.02, surcharge $1,130.01, total $27,810.33, owing $27,810.33
+Own income at the Medicare threshold amount: nil whatever the spouse earns | 2026-27, Australian resident, taxable income $28,011, 365 days without hospital cover, spouse $300,000 for surcharge purposes and $300,000 of taxable income, withheld $0.00 | Tax $1,471.65, offset $700.00, Medicare levy $0.00, surcharge $0.00, total $771.65, owing $771.65
+Family with 2 children under the family threshold of $55,914: no Medicare levy | 2025-26, Australian resident, taxable income $45,000, spouse $0 for surcharge purposes and $0 of taxable income, 2 children, withheld $0.00 | Tax $4,288.00, offset $325.00, Medicare levy $0.00, surcharge $0.00, total $3,963.00, owing $3,963.00
+A dollar above the family threshold: a levy of 10 cents | 2025-26, Australian resident, taxable income $55,915, spouse $0 for surcharge purposes and $0 of taxable income, 2 children, withheld $0.00 | Tax $7,562.50, offset $161.28, Medicare levy $0.10, surcharge $0.00, total $7,401.32, owing $7,401.32
+Study loan with the levy reduced for the family: no repayment | 2025-26, Australian resident, taxable income $68,000, study loan, spouse $0 for surcharge purposes and $0 of taxable income, 2 children, withheld $0.00 | Tax $11,188.00, offset $0.00, Medicare levy $1,208.60, surcharge $0.00, study loan $0.00, total $12,396.60, owing $12,396.60
+A spouse who also pays the levy shares the family reduction | 2025-26, Australian resident, taxable income $40,000, spouse $30,000 for surcharge purposes and $30,000 of taxable income, 3 children, withheld $0.00 | Tax $3,488.00, offset $575.00, Medicare levy $557.03, surcharge $0.00, total $3,470.03, owing $3,470.03
+Sole parent of 2 children with Family Tax Benefit: no Medicare levy | 2025-26, Australian resident, taxable income $50,000, 2 children, sole care with Family Tax Benefit for 2, withheld $0.00 | Tax $5,788.00, offset $250.00, Medicare levy $0.00, surcharge $0.00, total $5,538.00, owing $5,538.00
+2020-21 at the top of the family range | 2020-21, Australian resident, taxable income $48,958, spouse $0 for surcharge purposes and $0 of taxable income, withheld $0.00 | Tax $6,378.35, offset $265.63, LMITO $1,080.00, Medicare levy $979.10, surcharge $0.00, total $6,011.82, owing $6,011.82
 Foreign resident: no surcharge | 2026-27, foreign resident, taxable income $200,000, 365 days without hospital cover, withheld $0.00 | Tax $65,350.00, offset $0.00, Medicare levy $0.00, surcharge $0.00, total $65,350.00, owing $65,350.00
 Study loan with withholding short: an amount owing | 2026-27, Australian resident, taxable income $90,000, study loan, withheld $19,500.50 | Tax $17,520.00, offset $0.00, Medicare levy $1,800.00, surcharge $0.00, study loan $3,070.80, total $22,390.80, owing $2,890.30
 2027-28: the working Australians tax offset of $250, before the low income tax offset | 2027-28, Australian resident, taxable income $84,300, net labour income $84,000, withheld $17,000.00 | Tax $15,542.00, WATO $250.00, offset $0.00, Medicare levy $1,686.00, surcharge $0.00, total $16,978.00, refund $22.00
@@ -17226,7 +17290,7 @@ The tax and PAYG estimates assume one employer, a salary paid evenly over the fu
 - 2025-26 withholding with a study loan that mixes the 2 Schedule 8s: the year’s withholding and refund take the one from 24 September 2025 for every pay, and the component before that date is shown beside it;
 - work-related deductions you claim, which reduce the standard deduction dollar for dollar except those section 25-130(3) disregards, such as professional association fees;
 - salary sacrifice of anything but super, reportable fringe benefits, excess concessional contributions or Division 293 tax;
-- everything the income tax calculator leaves out, such as the Medicare levy reduction for families and the seniors and pensioners tax offset;
+- the Medicare levy reduction for families, which the income tax calculator works out, or anything that calculator leaves out, such as the seniors and pensioners tax offset;
 - a family’s surcharge: this calculator works out the surcharge for a single person with no dependants, and the income tax calculator works out a family’s;
 - a study loan debt smaller than the repayment, which section 154-20(1)(c) of the Higher Education Support Act 2003 caps at what is still owed;
 - whether an employee is entitled to super guarantee, the lower transitional rate for employees on Norfolk Island (11% for 2026-27), or a second employer’s separate maximum contribution base;
@@ -19868,7 +19932,7 @@ Choose Yes for an ATO action from 1 July 2026 through payday. Count a positive, 
 
 Approved voluntary disclosure before the assessment day None Lodged in the approved form Disclosure date GIC rate after March 2027 (%) Income year 2022-23 (10.5%) 2023-24 (11%) 2024-25 (11.5%) 2025-26 (12%) Quarter July to September October to December January to March April to June Salary or wages (AUD) Ordinary time earnings (AUD) Contributions within 28 days (AUD) SGC statement lodged
 
-Business days are from the Payday Super calendar; GIC rates from the GIC table.
+Business days are from the Payday Super calendar; GIC rates from the GIC table. The rate after March 2027 starts at the latest one in that table.
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: payday 30 July 2026, the usual 7 business days, qualifying earnings $1,000.00, on time $0.00, late $120.00, assessment 1 December 2026, no disqualifying ATO assessment or estimate, no approved voluntary disclosure. Fund must receive it by (7 business days after payday) Tuesday 11 August 2026 SG amount, 12% $120.00 Late contributions received Tuesday 25 August 2026, 14 days late Business days from payday to receipt 17 Base shortfall $120.00 Late contributions applied $120.00 Final shortfall $0.00 Notional earnings, 14 days to 25 August 2026 $0.53 Administrative uplift, 40% $0.21 SG charge for the payday, before any choice loading $0.74
 
@@ -24249,7 +24313,7 @@ Source: https://duguid.com.au/tools/business-calculators/age-pension/
 
 One fortnight’s age pension under the income and assets tests, at the rates in force on the day.
 
-Published 30 November 2026. Last checked 30 November 2026.
+Published 30 November 2026. Last checked 22 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -24301,11 +24365,11 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 ## How the age pension calculator works
 
-The calculator works one fortnight’s age pension under Pension Rate Calculator A. It starts from the maximum rate: the maximum basic rate, the pension supplement and the energy supplement, each a year, divided by 26. Financial assets are deemed to earn the lower deeming rate up to the threshold and the upper rate above it. The income test reduces the rate by 50 cents for each dollar of ordinary and deemed income over the free area, or for a couple 25 cents of each member’s rate for each dollar of their combined income over the combined free area. The assets test reduces it by $19.50 a year for each whole $250 of assets over the assets value limit for a homeowner or a non-homeowner, a couple’s assets halved against each member’s half of the limit. The rate is the maximum less the larger reduction, not below nil. Where stated, a minimum pension supplement election takes that amount out of the maximum, quarterly energy supplement leaves the energy supplement out, the remote area allowance is added and the armed services limit of $3,247.40 a year applies. The rates are those in force on the day entered: from 20 September 2026 they are $1,237.70 single and $933.00 each for a couple at most.
+The calculator works one fortnight’s age pension under Pension Rate Calculator A. It starts from the maximum rate: the maximum basic rate, the pension supplement and the energy supplement, each a year, divided by 26. Financial assets are deemed to earn the lower deeming rate up to the threshold and the upper rate above it. The income test reduces the rate by 50 cents for each dollar of ordinary and deemed income over the free area, or for a couple 25 cents of each member’s rate for each dollar of their combined income over the combined free area. The assets test reduces it by $19.50 a year for each whole $250 of assets over the assets value limit for a homeowner or a non-homeowner, a couple’s assets halved against each member’s half of the limit. The rate is the maximum less the larger reduction, not below nil. Where stated, a minimum pension supplement election takes that amount and the energy supplement, which it makes quarterly as well, out of the maximum, quarterly energy supplement on its own leaves the energy supplement out, the remote area allowance is added and the armed services limit of $3,247.40 a year applies. A pensioner paid the full pension supplement takes the energy supplement quarterly only through that election, so answer Yes to it as well. A rate still above nil is raised to at least the minimum rate: the minimum pension supplement and the energy supplement, $61.60 a fortnight single and $46.40 for each member of a couple from 20 September 2026 ($60.70 and $45.70 from 20 March 2026, $59.70 and $45.00 from 20 September 2025). Any remote area allowance counts towards that minimum, and the minimum does not apply whilst an election to take a supplement quarterly is in force. The rates are those in force on the day entered: from 20 September 2026 they are $1,237.70 single and $933.00 each for a couple at most.
 
 ## What the age pension calculator does not cover
 
-The calculator does not decide whether someone qualifies for the age pension: age, residence and the claim are for Services Australia. It takes days from 20 September 2025 to 19 March 2027; the rates indexed on 20 March 2027 are not yet known. It does not work rent assistance, the work bonus (enter income after it), transitional rates, the blind, illness separated or respite care couples, a couple with one pensioner, advance deductions, the additional remote area allowance for children, compensation, gifting and deprivation, income streams’ own rules or hardship. Section 1064 also sets the rates of other payments, such as the disability support pension and carer payment, each with its own qualifications; this page works only the age pension. It does not work the home sale proceeds rule of sections 1076(3B) and 1077(3B). This is general information, not financial advice: check a rate with Services Australia.
+The calculator does not decide whether someone qualifies for the age pension: age, residence and the claim are for Services Australia. It takes days from 20 September 2025 to 19 March 2027; the rates indexed on 20 March 2027 are not yet known. It does not work rent assistance, the work bonus (enter income after it), transitional rates, the blind, illness separated or respite care couples, a couple with one pensioner, advance deductions, the additional remote area allowance for children, compensation, gifting and deprivation, income streams’ own rules or hardship. Where a supplement is taken quarterly, it works the fortnightly pension only, not the quarterly payments. Section 1064 also sets the rates of other payments, such as the disability support pension and carer payment, each with its own qualifications; this page works only the age pension. It does not work the home sale proceeds rule of sections 1076(3B) and 1077(3B). This is general information, not financial advice: check a rate with Services Australia.
 
 ## Worked example
 
@@ -24324,10 +24388,18 @@ The opening example: a single homeowner whose assets test reduction is the large
 A single homeowner with no income or assets: the maximum $1,237.70 | Single, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $0.00 | Rate $1,237.70
 Each member of a couple with no income or assets: the maximum $933.00 | Each member of a couple, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $0.00 | Rate $933.00
 A single non-homeowner on 1 October 2025, at the rates of 20 September 2025 and the 2025-26 limits | Single, non-homeowner, 1 October 2025; ordinary income $500.00 a fortnight, financial assets $250,000.00, assets $700,000.00 | Rate $817.20
+The minimum rate: $16.70 left by the assets test is raised to $61.60 | Single, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $740,000.00 | Rate $61.60, before the minimum $16.70
+The last $250 of assets before the pension stops still gives the minimum rate | Single, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $745,500.00 | Rate $61.60, before the minimum $0.20
+A nil rate stays nil: the minimum applies only to a rate above nil | Single, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $745,750.00 | Rate $0.00
+The minimum rate for each member of a couple: $46.40 | Each member of a couple, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $1,120,500.00 | Rate $46.40, before the minimum $0.75
+A couple’s nil rate stays nil | Each member of a couple, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $1,121,000.00 | Rate $0.00
+The minimum rate from 20 September 2025: $59.70 | Single, homeowner, 20 September 2025; ordinary income $0.00 a fortnight, financial assets $0.00, assets $714,250.00 | Rate $59.70, before the minimum $0.45
+The minimum rate from 20 March 2026 for each member of a couple: $45.70 | Each member of a couple, homeowner, 20 March 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $1,084,500.00 | Rate $45.70, before the minimum $0.70
 Remote area allowance added to the full rate | Single, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $0.00; with remote area allowance | Rate $1,255.90
-Remote area allowance added to a part rate of $37.70 | Single, homeowner, 1 October 2026; ordinary income $2,626.00 a fortnight, financial assets $0.00, assets $0.00; with remote area allowance | Rate $55.90
-A minimum pension supplement election takes $1,235.00 a year out of the maximum | Single, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $0.00; with the minimum pension supplement election | Rate $1,190.20
-An election with $2,606.30 of income leaves 5 cents | Single, homeowner, 1 October 2026; ordinary income $2,606.30 a fortnight, financial assets $0.00, assets $0.00; with the minimum pension supplement election | Rate $0.05
+Remote area allowance counts towards the minimum rate: $37.70 and $18.20 are raised to $61.60 | Single, homeowner, 1 October 2026; ordinary income $2,626.00 a fortnight, financial assets $0.00, assets $0.00; with remote area allowance | Rate $61.60, before the minimum $55.90
+A minimum pension supplement election takes $1,235.00 a year and the $366.60 energy supplement out of the maximum | Single, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $0.00; with the minimum pension supplement election | Rate $1,176.10
+An election with $2,578.10 of income leaves 5 cents | Single, homeowner, 1 October 2026; ordinary income $2,578.10 a fortnight, financial assets $0.00, assets $0.00; with the minimum pension supplement election | Rate $0.05
+An election before 20 September 2026 takes out that period’s minimum, $1,211.60 a year, and the energy supplement | Single, homeowner, 1 July 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $0.00; with the minimum pension supplement election | Rate $1,140.20
 Quarterly energy supplement leaves the energy supplement out | Single, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $0.00; with quarterly energy supplement | Rate $1,223.60
 The armed services limit holds a couple member to $3,247.40 a year | Each member of a couple, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $0.00; with the armed services rate limit | Rate $124.90
 An advance deduction is refused with its provision | Single, homeowner, 1 October 2026; ordinary income $300.00 a fortnight, financial assets $100,000.00, assets $400,000.00; with an advance deduction | Refused: not computed: s 1064-A1 step 12(a) and (b) subtract the advance deductions, whose amounts Services Australia sets; this calculator does not work that case
@@ -24362,7 +24434,7 @@ Source: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
 
 One fortnight’s JobSeeker payment under Benefit Rate Calculator B, at the rates in force on the day.
 
-Published 2 December 2026. Last checked 4 December 2026.
+Published 2 December 2026. Last checked 22 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -24402,7 +24474,7 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 ## How the JobSeeker payment calculator works
 
-The JobSeeker payment calculator works one fortnight’s JobSeeker payment under Benefit Rate Calculator B. Starting from the maximum payment rate in force on the day entered, the calculator adds the maximum basic rate, the annual energy supplement divided by 26, and pharmaceutical allowance where eligible. Ordinary income up to $150 a fortnight reduces the rate by nothing. Above $150 a fortnight, a standard claimant’s rate falls by 50 cents for each dollar up to $256 and 60 cents for each dollar over $256, whilst a single principal carer’s rate falls by 40 cents for each dollar over $150. When partnered, a partner aged 22 or over and under Age Pension age, receiving no payment, has 60 cents of each dollar over the partner income free area added as a reduction, whereas a pensioner partner halves combined ordinary income instead.
+The JobSeeker payment calculator works one fortnight’s JobSeeker payment under Benefit Rate Calculator B. Starting from the maximum payment rate in force on the day entered, the calculator adds the maximum basic rate, the annual energy supplement divided by 26, and pharmaceutical allowance where eligible. Ordinary income up to $150 a fortnight reduces the rate by nothing. Above $150 a fortnight, a standard claimant’s rate falls by 50 cents for each dollar up to $256 and 60 cents for each dollar over $256, whilst a single principal carer’s rate falls by 40 cents for each dollar over $150. When partnered, a partner aged 22 or over and under Age Pension age, receiving no payment, has 60 cents of each dollar over the partner income free area added as a reduction, whereas a pensioner partner halves combined ordinary income instead. Where pharmaceutical allowance is in the rate, a rate still above nil is raised to at least that allowance: $7.00 a fortnight single and $3.50 partnered.
 
 ## What the JobSeeker payment calculator does not cover
 
@@ -24427,6 +24499,10 @@ Partnered with partner aged 22 or over not receiving a payment and $1,540 income
 Partnered with a pensioner partner: combined ordinary income is halved | Partnered, 1 October 2026; own ordinary income $300.00 a fortnight, partner receiving a pension with income $500.00 a fortnight | Rate $623.60, maximum $763.00, halved combined income $400.00, ordinary income reduction $139.40
 On 19 September 2026, before indexation on 20 September 2026 | Single, no dependent children, 19 September 2026; own ordinary income $0.00 a fortnight | Rate $817.50, maximum $817.50, ordinary income reduction $0.00
 Pharmaceutical allowance on 1 January 2027 is refused after 31 December 2026 | Single, no dependent children, pharmaceutical allowance, 1 January 2027; own ordinary income $0.00 a fortnight | Refused: not computed: pharmaceutical allowance is indexed on 1 January and its rate was read for days to 31 December 2026 only
+The minimum rate with pharmaceutical allowance: $4.40 is raised to the $7.00 allowance | Single, 55 or over after 9 months on payment, pharmaceutical allowance, 1 October 2026; own ordinary income $1,660.00 a fortnight | Rate $7.00, before the minimum $4.40
+A nil rate stays nil, with pharmaceutical allowance or without | Single, 55 or over after 9 months on payment, pharmaceutical allowance, 1 October 2026; own ordinary income $1,667.34 a fortnight | Rate $0.00
+The minimum rate for a partnered person with pharmaceutical allowance: $3.50 | Partnered, pharmaceutical allowance, 1 October 2026; own ordinary income $1,440.00 a fortnight, partner not receiving a payment with income $0.00 a fortnight | Rate $3.50, before the minimum $3.10
+Without pharmaceutical allowance that minimum does not apply: $1.40 is not raised | Partnered, 1 October 2026; own ordinary income $1,437.00 a fortnight, partner not receiving a payment with income $0.00 a fortnight | Rate $1.40
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 

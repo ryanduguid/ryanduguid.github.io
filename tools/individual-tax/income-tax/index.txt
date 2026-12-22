@@ -22,7 +22,11 @@ Taxable income (whole dollars) Reportable fringe benefits total (whole dollars) 
 
 Days without private patient hospital cover, for you or, in a family, your spouse or a dependant Did you have a spouse all year? No Yes
 
-Spouse’s income for surcharge purposes, if you had one (whole dollars) Dependent children Tax withheld, from your income statements (dollars and cents)
+Spouse’s income for surcharge purposes, if you had one (whole dollars) Dependent children Medicare levy for a family
+
+A family on a low income pays less Medicare levy, or none. If you had a spouse or a dependent child, more questions show here.
+
+Tax withheld, from your income statements (dollars and cents)
 
 ## Offsets and other refinements (optional)
 
@@ -34,7 +38,7 @@ Zone or overseas forces tax offset None Zone A Zone B Special area in Zone A or 
 
 Claim the foreign income tax offset? No Yes
 
-Taxable income is assessable income less deductions; from 2026-27 those include the standard deduction of up to $1,000 for work-related expenses that the ATO applies. For a person who is not entitled to the seniors and pensioners tax offset. Enter 0 for any amount you do not have.
+Taxable income is assessable income less deductions; from 2026-27 those include the standard deduction of up to $1,000 for work-related expenses that the ATO applies. If you or your spouse are entitled to the seniors and pensioners tax offset, do not rely on this result: that offset and its higher Medicare levy thresholds are not worked out. Enter 0 for any amount you do not have.
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27, Australian resident, taxable income $90,000.00, reportable fringe benefits $27,000.00, reportable super contributions $0.00, total net investment loss $0.00, no study or training loan, 365 days without private hospital cover, no spouse and no dependent children, tax withheld $21,000.00. Tax on taxable income $17,520.00 Low income tax offset $0.00 Medicare levy $1,800.00 Medicare levy surcharge $1,170.00 Total tax, levies and repayment $20,490.00 Tax withheld $21,000.00 Refund estimate $510.00 MLS break-even: private hospital cover under $97.50 a month ($1,170.00 a year) costs less than this surcharge before any rebate or excess. Income for surcharge purposes $117,000 against a singles threshold of $105,000: 1% for the days without cover.
 
@@ -52,12 +56,23 @@ A part-year resident’s threshold is $13,464 plus $4,736 for each month of resi
 
 For 2026-27 and 2027-28 the Medicare levy thresholds are those the Act held on 17 November 2026, the same as 2025-26. If Parliament raises them, a person just above $28,011 will pay less than shown here.
 
+## How the Medicare levy falls for a family on a low income
+
+A family on a low income pays less Medicare levy, or none. With a spouse, the test is your taxable income and your spouse’s together; with sole care of a child and no spouse, it is your own. For 2025-26 there is no levy up to $47,238, plus $4,338 for each dependent child, and the levy then phases in. Two parents with 2 children, $45,000 of taxable income and none for the spouse pay no levy. A year in which this reduction applies also has no study or training loan repayment.
+
+## Who should not rely on the Medicare levy shown
+
+Do not rely on the tax, levy or loan repayment shown if you or your spouse are entitled to the seniors and pensioners tax offset. The calculator works out neither that offset nor its higher Medicare levy thresholds, for one person or a family. For the levy it also leaves out:
+
+- a Medicare levy exemption, yours or your spouse’s, or a spouse who was not an Australian resident;
+- the family reduction for a person whose spouse was with them on 30 June but not all year, whose spouse died in the year, or who has no spouse or sole care and claims the invalid carer offset for their own child;
+- a dependent child who counts for the surcharge but not for the levy reduction because of the child’s own income.
+
 ## What the income tax calculator does not compute
 
 The calculator gives the tax of one person who was a resident, a foreign resident or a working holiday maker for the whole year, or a resident for part of the year. It does not compute:
 
-- the Medicare levy reduction for families, which depends on family taxable income and dependants, or a Medicare levy exemption;
-- the seniors and pensioners tax offset and its higher Medicare levy thresholds, the net medical expenses tax offset, worked out below for 2016-17 to 2018-19, or any other offset;
+- the net medical expenses tax offset, worked out below for 2016-17 to 2018-19, or any other offset;
 - for the rebate, a lifetime health cover loading, a policy for dependants only, a claim of a spouse’s share, or dependent children for a person with no spouse who maintained no dependant; for the invalid carer offset, shared maintenance, Family Tax Benefit Part B shared care or successive spouses; for the zone offset, shared maintenance or more than one area;
 - a change of family or cover status during the year beyond the days without cover, a spouse’s trust income that the surcharge test adds, the net amount on which family trust distribution tax has been paid, which counts in income for surcharge purposes and in the amount the surcharge is levied on, or exempt foreign employment income, which the ATO’s surcharge page adds to income for surcharge purposes when taxable income is $1 or more;
 - a first home super saver released amount, which is taxed with a 30% offset but left out of repayment income and income for surcharge purposes, or, for 2023-24 and earlier, the taxed element of a super lump sum up to the low rate cap, which a person from preservation age to under 60 could leave out of income for surcharge purposes;
@@ -159,9 +174,15 @@ At $126,000, 2021-22: nil under s 61-107(1A), where the ATO table shows $420 | 2
 Surcharge counts super and losses but levies on taxable income | 2026-27, Australian resident, taxable income $95,000, net investment loss $5,000, super contributions $10,000, 365 days without hospital cover, withheld $0.00 | Tax $19,020.00, offset $0.00, Medicare levy $1,900.00, surcharge $950.00, total $21,870.00, owing $21,870.00
 Tier 2 for 73 days | 2026-27, Australian resident, taxable income $130,000, 73 days without hospital cover, withheld $0.00 | Tax $29,520.00, offset $0.00, Medicare levy $2,600.00, surcharge $325.00, total $32,445.00, owing $32,445.00
 Leap year: 183 of 366 days, 2023-24 | 2023-24, Australian resident, taxable income $100,000, 183 days without hospital cover, withheld $0.00 | Tax $22,967.00, offset $0.00, Medicare levy $2,000.00, surcharge $500.00, total $25,467.00, owing $25,467.00
-Family with 3 children at the threshold: nil | 2026-27, Australian resident, taxable income $113,000, 365 days without hospital cover, spouse $100,000, 3 children, withheld $0.00 | Tax $24,420.00, offset $0.00, Medicare levy $2,260.00, surcharge $0.00, total $26,680.00, owing $26,680.00
-A dollar above it: 1% | 2026-27, Australian resident, taxable income $113,001, 365 days without hospital cover, spouse $100,000, 3 children, withheld $0.00 | Tax $24,420.30, offset $0.00, Medicare levy $2,260.02, surcharge $1,130.01, total $27,810.33, owing $27,810.33
-Own income at the Medicare threshold amount: nil whatever the spouse earns | 2026-27, Australian resident, taxable income $28,011, 365 days without hospital cover, spouse $300,000, withheld $0.00 | Tax $1,471.65, offset $700.00, Medicare levy $0.00, surcharge $0.00, total $771.65, owing $771.65
+Family with 3 children at the threshold: nil | 2026-27, Australian resident, taxable income $113,000, 365 days without hospital cover, spouse $100,000 for surcharge purposes and $100,000 of taxable income, 3 children, withheld $0.00 | Tax $24,420.00, offset $0.00, Medicare levy $2,260.00, surcharge $0.00, total $26,680.00, owing $26,680.00
+A dollar above it: 1% | 2026-27, Australian resident, taxable income $113,001, 365 days without hospital cover, spouse $100,000 for surcharge purposes and $100,000 of taxable income, 3 children, withheld $0.00 | Tax $24,420.30, offset $0.00, Medicare levy $2,260.02, surcharge $1,130.01, total $27,810.33, owing $27,810.33
+Own income at the Medicare threshold amount: nil whatever the spouse earns | 2026-27, Australian resident, taxable income $28,011, 365 days without hospital cover, spouse $300,000 for surcharge purposes and $300,000 of taxable income, withheld $0.00 | Tax $1,471.65, offset $700.00, Medicare levy $0.00, surcharge $0.00, total $771.65, owing $771.65
+Family with 2 children under the family threshold of $55,914: no Medicare levy | 2025-26, Australian resident, taxable income $45,000, spouse $0 for surcharge purposes and $0 of taxable income, 2 children, withheld $0.00 | Tax $4,288.00, offset $325.00, Medicare levy $0.00, surcharge $0.00, total $3,963.00, owing $3,963.00
+A dollar above the family threshold: a levy of 10 cents | 2025-26, Australian resident, taxable income $55,915, spouse $0 for surcharge purposes and $0 of taxable income, 2 children, withheld $0.00 | Tax $7,562.50, offset $161.28, Medicare levy $0.10, surcharge $0.00, total $7,401.32, owing $7,401.32
+Study loan with the levy reduced for the family: no repayment | 2025-26, Australian resident, taxable income $68,000, study loan, spouse $0 for surcharge purposes and $0 of taxable income, 2 children, withheld $0.00 | Tax $11,188.00, offset $0.00, Medicare levy $1,208.60, surcharge $0.00, study loan $0.00, total $12,396.60, owing $12,396.60
+A spouse who also pays the levy shares the family reduction | 2025-26, Australian resident, taxable income $40,000, spouse $30,000 for surcharge purposes and $30,000 of taxable income, 3 children, withheld $0.00 | Tax $3,488.00, offset $575.00, Medicare levy $557.03, surcharge $0.00, total $3,470.03, owing $3,470.03
+Sole parent of 2 children with Family Tax Benefit: no Medicare levy | 2025-26, Australian resident, taxable income $50,000, 2 children, sole care with Family Tax Benefit for 2, withheld $0.00 | Tax $5,788.00, offset $250.00, Medicare levy $0.00, surcharge $0.00, total $5,538.00, owing $5,538.00
+2020-21 at the top of the family range | 2020-21, Australian resident, taxable income $48,958, spouse $0 for surcharge purposes and $0 of taxable income, withheld $0.00 | Tax $6,378.35, offset $265.63, LMITO $1,080.00, Medicare levy $979.10, surcharge $0.00, total $6,011.82, owing $6,011.82
 Foreign resident: no surcharge | 2026-27, foreign resident, taxable income $200,000, 365 days without hospital cover, withheld $0.00 | Tax $65,350.00, offset $0.00, Medicare levy $0.00, surcharge $0.00, total $65,350.00, owing $65,350.00
 Study loan with withholding short: an amount owing | 2026-27, Australian resident, taxable income $90,000, study loan, withheld $19,500.50 | Tax $17,520.00, offset $0.00, Medicare levy $1,800.00, surcharge $0.00, study loan $3,070.80, total $22,390.80, owing $2,890.30
 2027-28: the working Australians tax offset of $250, before the low income tax offset | 2027-28, Australian resident, taxable income $84,300, net labour income $84,000, withheld $17,000.00 | Tax $15,542.00, WATO $250.00, offset $0.00, Medicare levy $1,686.00, surcharge $0.00, total $16,978.00, refund $22.00

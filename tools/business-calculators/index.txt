@@ -18,7 +18,7 @@ GST & BAS Pricing & loans FBT Div 7A & GIC Company tax Accounts & structures Tru
 
 Checks and publication dates
 
-Published 11 September 2026. Last checked 21 December 2026, the newest of the calculators’ source checks.
+Published 11 September 2026. Last checked 22 December 2026, the newest of the calculators’ source checks.
 
 ## GST and BAS
 
@@ -136,7 +136,7 @@ Published 11 September 2026. Last checked 21 December 2026, the newest of the ca
 
 ## State taxes, property and first home buyers
 
-- Transfer duty calculator General transfer (stamp) duty on a residential purchase in each of the 8 states and territories, and the duty for an eligible first home buyer of a home.
+- Transfer duty calculator General transfer (stamp) duty on residential, farm or commercial land in each of the 8 states and territories, and the duty for an eligible first home buyer of a home.
 - First home owner grant calculator The grant in each of the 8 states and territories for a new home, by contract date and value cap, beside the first home buyer transfer duty.
 - Help to Buy calculator The Commonwealth’s Help to Buy contribution and each entry condition: the price cap, the share limits, the deposit tests and the income threshold.
 - Home Guarantee Scheme calculator First Home Guarantee and Family Home Guarantee price caps (including the 1 July 2026 Northern Territory split), loan-to-value ratio band, deposit and borrower count limits under Part 5A.

@@ -65,7 +65,7 @@ The tax and PAYG estimates assume one employer, a salary paid evenly over the fu
 - 2025-26 withholding with a study loan that mixes the 2 Schedule 8s: the year’s withholding and refund take the one from 24 September 2025 for every pay, and the component before that date is shown beside it;
 - work-related deductions you claim, which reduce the standard deduction dollar for dollar except those section 25-130(3) disregards, such as professional association fees;
 - salary sacrifice of anything but super, reportable fringe benefits, excess concessional contributions or Division 293 tax;
-- everything the income tax calculator leaves out, such as the Medicare levy reduction for families and the seniors and pensioners tax offset;
+- the Medicare levy reduction for families, which the income tax calculator works out, or anything that calculator leaves out, such as the seniors and pensioners tax offset;
 - a family’s surcharge: this calculator works out the surcharge for a single person with no dependants, and the income tax calculator works out a family’s;
 - a study loan debt smaller than the repayment, which section 154-20(1)(c) of the Higher Education Support Act 2003 caps at what is still owed;
 - whether an employee is entitled to super guarantee, the lower transitional rate for employees on Norfolk Island (11% for 2026-27), or a second employer’s separate maximum contribution base;

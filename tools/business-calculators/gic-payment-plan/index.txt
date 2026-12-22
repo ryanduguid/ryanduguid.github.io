@@ -16,7 +16,7 @@ GIC payment plan inputs
 
 Tax debt on the plan’s first day (AUD) Date of the first instalment Number of equal instalments How often the instalments fall Weekly Fortnightly Monthly, on the same day of the month Annual GIC rate to assume after March 2027 (%)
 
-The rate for each day up to 31 March 2027 comes from the quarterly GIC rate table. The ATO has not yet published a rate for any later day, so a plan running past March 2027 uses the rate you assume for those days.
+The rate for each day up to 31 March 2027 comes from the quarterly GIC rate table. The ATO has not yet published a rate for any later day, so a plan running past March 2027 uses the rate you assume for those days. That rate starts at the latest one the ATO has published.
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: debt $1,000.00, first instalment 1 Oct 2026, 3 monthly instalments, 11.93% a year assumed after March 2027. Paid in full now $1,000.00 Each instalment but the last $336.56 Final instalment, 1 Dec 2026 $336.56 Total paid on the plan $1,009.68 GIC on the plan, over paying now $9.68
 
