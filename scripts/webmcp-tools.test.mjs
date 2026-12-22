@@ -4120,8 +4120,15 @@ test('the age pension tool works the rate from every argument it takes', async (
   await assert.rejects(tool.execute({ ...base, relationship: 'couple' }), /not stated: the partner also receives age pension/);
   assert.equal((await tool.execute({ ...base, ordinaryIncome: '0', financialAssets: '0', assets: '0', remoteArea: true })).rate, '1255.90');
   assert.equal((await tool.execute({ ...base, ordinaryIncome: '0', financialAssets: '0', assets: '0', quarterlyEnergySupplement: true })).rate, '1223.60');
-  assert.equal((await tool.execute({ ...base, ordinaryIncome: '0', financialAssets: '0', assets: '0', pensionSupplementElection: true })).rate, '1190.20');
+  assert.equal((await tool.execute({ ...base, ordinaryIncome: '0', financialAssets: '0', assets: '0', pensionSupplementElection: true })).rate, '1176.10');
   assert.equal((await tool.execute({ ...base, ordinaryIncome: '0', financialAssets: '0', assets: '0', armedServicesPayment: true })).rate, '124.90');
+  // The minimum rate (Social Security (Administration) Act 1999 s 43(5AA)): above nil only, and not under an election.
+  const none = { ...base, ordinaryIncome: '0', financialAssets: '0' };
+  const raised = await tool.execute({ ...none, assets: '740000' });
+  assert.deepEqual([raised.rate_before_minimum, raised.minimum_rate, raised.rate], ['16.70', '61.60', '61.60']);
+  assert.equal((await tool.execute({ ...none, assets: '745750' })).rate, '0.00');
+  assert.equal((await tool.execute({ ...none, relationship: 'couple', partnerPensioner: true, assets: '1120500' })).rate, '46.40');
+  assert.match(tool.description, /s 43\(5AA\), unless an election for a quarterly supplement is in force.*the minimum \$61\.60 and \$46\.40\./);
   await assert.rejects(tool.execute({ ...base, armedServicesPayment: true, rateBeforeNovember1986: true }), /s 1064\(5\)\(c\) limits the rate/);
   await assert.rejects(tool.execute({ ...base, remoteArea: true, remoteAreaChild: true }), /additional remote area allowance/);
   await assert.rejects(tool.execute({ ...base, remoteAreaChild: false }), /remote_area_child is an input only where remote_area is true/);
@@ -4169,6 +4176,8 @@ test('the JobSeeker payment tool works the rate from every argument it takes and
   assert.equal((await tool.execute({ ...base, situation: 'single_principal_carer', pharmaceuticalAllowance: true })).rate, '799.80');
   assert.equal((await tool.execute({ ...base, situation: 'partnered', partner: 'not_receiving', ordinaryIncome: '0', partnerIncome: '1540' })).rate, '703.00');
   assert.equal((await tool.execute({ ...base, situation: 'partnered', partner: 'pension', ordinaryIncome: '300', partnerIncome: '500' })).rate, '623.60');
+  assert.equal((await tool.execute({ ...base, situation: 'single_55_after_9_months', pharmaceuticalAllowance: true, ordinaryIncome: '1660' })).rate, '7.00');
+  assert.match(tool.description, /at least that allowance \(Social Security \(Administration\) Act 1999 s 43\(4\)\)/);
   await assert.rejects(tool.execute({ ...base, date: '2027-01-01', pharmaceuticalAllowance: true }), /pharmaceutical allowance is indexed on 1 January/);
   await assert.rejects(tool.execute({ ...base, scopeConfirmed: false }), /scope/);
   await assert.rejects(tool.execute(Object.fromEntries(Object.entries(base).filter(([k]) => k !== 'scopeConfirmed'))), /scopeConfirmed is required/);
