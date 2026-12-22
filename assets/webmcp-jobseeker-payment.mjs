@@ -17,7 +17,8 @@ export function jobseekerPaymentTool(kit, calculate) {
     description: 'One fortnight\'s JobSeeker payment on a day from 1 July 2026 to 19 March 2027 under Benefit Rate Calculator B '
       + '(Social Security Act 1991 s 1068): maximum basic rate, energy supplement and optional pharmaceutical allowance (read to '
       + '31 December 2026), less the ordinary income reduction (50% from $150 to $256 and 60% above, or 40% over $150 for a single '
-      + 'principal carer) and partner income test where partnered. From 20 September 2026 maximum typical rates including energy '
+      + 'principal carer) and partner income test where partnered. A rate above nil that includes pharmaceutical allowance is at '
+      + 'least that allowance (Social Security (Administration) Act 1999 s 43(4)). From 20 September 2026 maximum typical rates including energy '
       + 'supplement are $833.70 single and $763.00 partnered. Every fact must be true or the call is refused. Amounts in AUD with '
       + 'at most 2 decimal places.',
     inputSchema: record({
