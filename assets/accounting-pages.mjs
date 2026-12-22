@@ -20,8 +20,10 @@ import {
   readFormValues,
   readStoredIncomeYear,
   resolveIncomeYear,
+  showsFor,
   writeStoredIncomeYear,
 } from './calculator-state.mjs';
+import { exampleValues } from './example-values.mjs';
 
 /** Saves text as a file. @param {string} text @param {string} name @param {string} type */
 export function download(text, name, type) {
@@ -54,7 +56,7 @@ const count = (text, noun) => `${Number(text).toLocaleString('en-AU', { maximumF
 // sentence ("Inputs: ... Label: value. ...") for the live region and the page's
 // text tests. The colon and stop that only the sentence needs stay in the
 // accessibility tree, hidden visually.
-function renderResult(output, result) {
+function renderResult(output, result, exampleNotice) {
   const span = (className, text) => {
     const element = document.createElement('span');
     element.className = className;
@@ -74,6 +76,8 @@ function renderResult(output, result) {
   const parts = [span('result-inputs', `Inputs: ${result.inputs}.`), rows];
   if (result.callout) parts.push(' ', span('result-callout', `${result.callout}.`));
   if (result.note) parts.push(' ', span('result-note', `${result.note}.`));
+  // Placed with the result in one step, so a screen reader hears the figures and then this, once.
+  if (exampleNotice) parts.push(' ', exampleNotice);
   output.replaceChildren(...parts);
 }
 
@@ -149,7 +153,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       if (event.target.matches('input, select, textarea')) fieldErrors.clearFieldError(event.target);
       if (event.target.type === 'radio') {
         for (const radio of form.elements) {
-          if (radio.name === event.target.name && radio.hasAttribute('aria-invalid')) fieldErrors.clearFieldError(radio);
+          // A new land use can settle the error on the transfer duty buyer option.
+          const settled = radio.name === event.target.name
+            || (form.dataset.calculator === 'transfer-duty' && event.target.name === 'use' && radio.name === 'buyer');
+          if (settled && radio.hasAttribute('aria-invalid')) fieldErrors.clearFieldError(radio);
         }
       }
     });
@@ -185,13 +192,15 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
     const conditionalFields = form.querySelectorAll('fieldset[data-show-field]');
     const showFields = () => {
       for (const fields of conditionalFields) {
-        const visible = fields.dataset.showValues.split(' ').includes(value(fields.dataset.showField));
+        const visible = showsFor(fields.dataset.showValues, value(fields.dataset.showField));
         fields.hidden = !visible;
         fields.disabled = !visible;
       }
     };
     if (conditionalFields.length) {
       showFields();
+      // As a number is typed, so that leaving it to press Calculate does not move the button.
+      form.addEventListener('input', showFields);
       form.addEventListener('change', showFields);
     }
     // A finance schedule leaves out the field it works out, so that field cannot block a calculation.
@@ -237,6 +246,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
             form.elements.namedItem(`payments-${i + 1}`).value = row.payments;
           });
           example.hidden = true;
+          exampleCleared = false;
           invalidate();
           fileStatus.textContent = 'Inputs loaded. Calculate to refresh the results.';
         } catch (error) { fileStatus.textContent = inputMessage(error); }
@@ -249,6 +259,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
     example.textContent = 'Example inputs';
     example.hidden = form.dataset.edited === 'true';
     let focusResult = true;
+    // After Clear all inputs, every figure is the visitor's own, even one that matches the example.
+    let exampleCleared = false;
+    let yearFromStorage = false;
+    let zeroRefused = false;
     function invalidate(event) { // eslint-disable-line no-inner-declarations -- event handlers share this form's current state
       if (event?.target.type === 'file') return;
       if (event) {
@@ -355,6 +369,60 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
         fallback?.();
       }
     };
+    const examplesLeft = () => exampleCleared ? [] : exampleValues(form, schema, { yearFromStorage, aud, calendarDate });
+    // Names the example figures still in a form the visitor has made partly their own.
+    const exampleNotice = () => {
+      const left = examplesLeft();
+      if (!left.length) return null;
+      const texts = left.map(({ text }) => text);
+      // A long list names its first 6 and keeps the rest one press away.
+      const rest = texts.length > 8 ? texts.splice(6) : [];
+      const notice = document.createElement('span');
+      notice.className = 'example-values';
+      const heading = document.createElement('strong');
+      heading.textContent = 'Example values still in the form:';
+      notice.append(heading, ` ${texts.join(', ')}${rest.length ? ` and ${rest.length} more` : ''}.`);
+      if (rest.length) {
+        const drawer = document.createElement('details');
+        // Opening the list must not announce the whole result again.
+        drawer.setAttribute('aria-live', 'off');
+        const summary = document.createElement('summary');
+        summary.textContent = `Show the other ${rest.length}`;
+        drawer.append(summary, `${rest.join(', ')}.`);
+        notice.append(drawer);
+      }
+      const zeroable = left.filter(({ canBeZero }) => canBeZero);
+      if (zeroable.length && (zeroRefused || zeroable.length < left.length)) {
+        const note = document.createElement('span');
+        note.textContent = zeroRefused
+          ? ' This calculator cannot use 0 for all of the dollar amounts, so none changed.'
+          : ' Only dollar amounts that can be 0 will change.';
+        notice.append(note);
+      }
+      if (zeroable.length && !zeroRefused) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'calc-utility-btn';
+        button.textContent = 'Set these to 0';
+        button.addEventListener('click', () => {
+          // Read the form again: a figure edited since this result is no longer an example.
+          const amounts = examplesLeft().filter(({ canBeZero }) => canBeZero).map(({ control }) => control);
+          for (const control of amounts) control.value = '0';
+          // Focus moves from this button, which the new result replaces, to that result.
+          if (recalculate()) {
+            focusOutput();
+            return;
+          }
+          // Each amount was still its example value, so a refused 0 goes back to that.
+          for (const control of amounts) control.value = control.defaultValue;
+          zeroRefused = true;
+          form.requestSubmit();
+          zeroRefused = false;
+        });
+        notice.append(button);
+      }
+      return notice;
+    };
     form.addEventListener('submit', event => {
       event.preventDefault();
       invalidate();
@@ -373,7 +441,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           csv = out.csv;
           (out.cashCsv ? cashDownload : csvDownload).disabled = false;
         }
-        renderResult(output, out.result);
+        renderResult(output, out.result, exampleNotice());
         form.dataset.calculated = 'true';
         if (CHARTED_CALCULATORS.has(form.dataset.calculator ?? '')) {
           const kind = form.dataset.calculator;
@@ -417,6 +485,8 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       markSolved();
       invalidate();
       example.hidden = true;
+      exampleCleared = false;
+      yearFromStorage = false;
       return staged.size === schema.fields.size && recalculate();
     };
     const sampleActions = document.createElement('div');
@@ -452,6 +522,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
         invalidate();
         output.textContent = 'Enter the inputs and calculate.';
         example.hidden = clear;
+        exampleCleared = clear;
         if (schema.yearField) syncYearButtons(value(schema.yearField));
         for (const status of form.querySelectorAll('.calc-utility-status, #cash-file-status')) status.textContent = '';
         form.querySelector('.calc-share-fallback')?.remove();
@@ -477,6 +548,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           return;
         }
         applyFormValues(form, schema, new Map([[schema.yearField, newYear]]));
+        yearFromStorage = fromStorage;
         if (conditionalFields.length) showFields();
         syncYearButtons(newYear);
         if (persist) {
@@ -519,6 +591,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
 
         form.addEventListener('change', event => {
           if (event.target?.name !== schema.yearField) return;
+          yearFromStorage = false;
           const chosen = String(readFormValues(form, schema).get(schema.yearField) ?? '');
           syncYearButtons(chosen);
           if (schema.supportedGlobalYears.includes(chosen)) {
@@ -623,11 +696,15 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           if (!file) return;
           try {
             if (file.size > MAX_JSON_BYTES) throw new Error('Choose a scenario file under 64 KB.');
-            const staged = parseScenarioJson(schema, await file.text(), readFormValues(form, schema));
+            const staged = parseScenarioJson(schema, await file.text());
+            // A field the file leaves out, such as one added since it was saved, goes back to how the page opens.
+            form.reset();
+            form.querySelector('.calc-share-fallback')?.remove();
+            delete form.dataset.scenarioYearLocked;
             const calculated = restoreScenario(staged);
-            if (schema.yearField && staged.has(schema.yearField)) {
-              form.dataset.scenarioYearLocked = 'true';
-              syncYearButtons(String(staged.get(schema.yearField)));
+            if (schema.yearField) {
+              if (staged.has(schema.yearField)) form.dataset.scenarioYearLocked = 'true';
+              syncYearButtons(value(schema.yearField));
             }
             statusEl.textContent = calculated ? 'Scenario loaded and calculated.' : `Scenario loaded. Check the inputs and calculate.${note}`;
           } catch (error) {
@@ -684,6 +761,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
         });
         if (resolved.source === 'storage' && resolved.year !== defaultYear) {
           if (!statusEl.textContent) statusEl.textContent = `Using the income year saved on this device (${resolved.year}).`;
+          yearFromStorage = form.dataset.edited !== 'true';
           applyFormValues(form, schema, new Map([[schema.yearField, resolved.year]]));
           if (conditionalFields.length) showFields();
           invalidate();
@@ -731,8 +809,10 @@ function transferDutyHandler({ form, calculate, value, money, showTables }) {
   // over,to,base,rate,rule for each bracket, separated by semicolons.
   const place = form.querySelector('input[name="jurisdiction"]:checked');
   const scale = place.dataset.scale.split(';').map(row => row.split(','));
-  const r = calculate.transferDuty(value('value'), scale);
-  const [over, , base, rate, named] = scale.at(r.bracket);
+  const use = value('use');
+  const home = value('buyer');
+  const r = calculate.landTransferDuty(value('value'), scale, place.value, use, home);
+  const [over, , base, rate, named] = r.scale.at(r.bracket);
   const toDollar = named.endsWith('-to-dollar');
   const rule = toDollar ? named.slice(0, -'-to-dollar'.length) : named;
   const whole = text => `$${Number(text).toLocaleString('en-AU')}`;
@@ -741,12 +821,7 @@ function transferDutyHandler({ form, calculate, value, money, showTables }) {
   if (rule !== 'nt-formula' && Number(rate) === 0) ruleText = Number(base) ? `a fixed ${whole(base)}` : 'nil';
   if (toDollar) ruleText += ', to the nearest whole dollar (50 cents down)';
   const result = { inputs: `${place.dataset.name}, dutiable value ${money('value')}`, principal: 0,
-    rows: [['General transfer duty', aud(r.duty)], ['Rate applied', ruleText]] };
-  // NSW premium duty, the scale's last bracket, applies to residential land only.
-  if (place.value === 'AU-NSW' && r.bracket === scale.length - 1) {
-    result.note = 'Premium duty applies to residential land only; other land continues at $5.50 for every $100 over $1,290,000';
-  }
-  const home = form.querySelector('input[name="buyer"]:checked').value;
+    rows: [[r.label, aud(r.duty)], ['Rate applied', ruleText]], note: r.note };
   let individual = r.duty;
   if (home !== 'general') {
     const f = calculate.firstHomeDuty(value('value'), scale, place.value, home);
@@ -755,7 +830,7 @@ function transferDutyHandler({ form, calculate, value, money, showTables }) {
     result.rows.unshift(['Duty for an eligible first home buyer',
       f.concession ? aud(f.duty) : 'none for this home, so general duty applies']);
   }
-  showTables({ buyers: calculate.buyerDutyRows({ place: place.value, value: value('value'), general: r.duty, individual },
+  showTables({ buyers: calculate.buyerDutyRows({ place: place.value, value: value('value'), use, general: r.duty, individual },
     name => form.elements.namedItem(name).checked, aud) });
   return { result };
 }

@@ -23,6 +23,7 @@ import { superProjection, superProjectionSchedule } from '../assets/super-projec
 import { fhss } from '../assets/fhss.mjs';
 import { fhssFormFacts, fhssResult } from '../assets/fhss-result.mjs';
 import './fhss.test.mjs';
+import './family-levy.test.mjs';
 import { workExpenses } from '../assets/work-expenses.mjs';
 import { workExpensesFormFacts, workExpensesResult } from '../assets/work-expenses-result.mjs';
 import './work-expenses.test.mjs';
@@ -172,7 +173,9 @@ const INPUTS = {
   taxEstimate: (r) => `${r.year}, ${RESIDENCY[r.residency]}, ${parts(r)}${r.netLabour === undefined ? '' : `, net labour income ${signed(r.netLabour)}`}`
     + `${r.studyLoan ? ', study loan' : ''}`
     + `${r.uncoveredDays === '0' ? '' : `, ${r.uncoveredDays} days without hospital cover`}`
-    + `${r.spouse === null ? '' : `, spouse ${whole(r.spouse)}`}${r.children === '0' ? '' : `, ${r.children} children`}`
+    + `${r.spouse === null ? '' : `, spouse ${whole(r.spouse)} for surcharge purposes and ${whole(r.spouseTaxable)} of taxable income`}`
+    + `${r.children === '0' ? '' : `, ${r.children} children`}`
+    + `${r.soleCare === undefined ? '' : `, sole care with Family Tax Benefit for ${r.soleCare}`}`
     + `, withheld ${dollars(r.withheld)}`,
   takeHomePay: (p) => `${p.year}, ${RESIDENCY[p.residency]}, ${whole(p.salary)} ${PERIOD[p.period]} `
     + `${p.includesSuper ? 'including' : 'plus'} super${p.sacrifice === '0' ? '' : `, ${whole(p.sacrifice)} sacrificed`}`
@@ -1905,9 +1908,10 @@ test('the private health insurance offset is refundable and an excess is repaid 
 test('the private health insurance rebate tests the family on the surcharge’s facts', () => {
   const line = { ...NO_TAX, income: '150000', phi: 'yes', 'phi-lines': '30 1000 0' };
   assert.match(incomeTaxPage(line).note, /tier 2, .* singles thresholds/);
-  assert.equal(pageCode({ ...line, children: '2' }), 'input.field_unknown');
-  assert.match(incomeTaxPage({ ...line, children: '2', 'phi-maintained': 'yes' }).note, /the base tier, .* family thresholds of \$203,500/);
-  assert.match(incomeTaxPage({ ...line, spouse: 'yes', 'spouse-income': '60000' }).note,
+  const sole = { children: '2', 'sole-care': 'no' };
+  assert.equal(pageCode({ ...line, ...sole }), 'input.field_unknown');
+  assert.match(incomeTaxPage({ ...line, ...sole, 'phi-maintained': 'yes' }).note, /the base tier, .* family thresholds of \$203,500/);
+  assert.match(incomeTaxPage({ ...line, spouse: 'yes', 'spouse-income': '60000', 'spouse-taxable': '60000' }).note,
     /tier 1, on income .* with the spouse’s against family thresholds of \$202,000/);
 });
 

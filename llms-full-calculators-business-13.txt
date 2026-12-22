@@ -528,7 +528,7 @@ Source: https://duguid.com.au/tools/business-calculators/age-pension/
 
 One fortnight’s age pension under the income and assets tests, at the rates in force on the day.
 
-Published 30 November 2026. Last checked 30 November 2026.
+Published 30 November 2026. Last checked 22 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -580,11 +580,11 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 ## How the age pension calculator works
 
-The calculator works one fortnight’s age pension under Pension Rate Calculator A. It starts from the maximum rate: the maximum basic rate, the pension supplement and the energy supplement, each a year, divided by 26. Financial assets are deemed to earn the lower deeming rate up to the threshold and the upper rate above it. The income test reduces the rate by 50 cents for each dollar of ordinary and deemed income over the free area, or for a couple 25 cents of each member’s rate for each dollar of their combined income over the combined free area. The assets test reduces it by $19.50 a year for each whole $250 of assets over the assets value limit for a homeowner or a non-homeowner, a couple’s assets halved against each member’s half of the limit. The rate is the maximum less the larger reduction, not below nil. Where stated, a minimum pension supplement election takes that amount out of the maximum, quarterly energy supplement leaves the energy supplement out, the remote area allowance is added and the armed services limit of $3,247.40 a year applies. The rates are those in force on the day entered: from 20 September 2026 they are $1,237.70 single and $933.00 each for a couple at most.
+The calculator works one fortnight’s age pension under Pension Rate Calculator A. It starts from the maximum rate: the maximum basic rate, the pension supplement and the energy supplement, each a year, divided by 26. Financial assets are deemed to earn the lower deeming rate up to the threshold and the upper rate above it. The income test reduces the rate by 50 cents for each dollar of ordinary and deemed income over the free area, or for a couple 25 cents of each member’s rate for each dollar of their combined income over the combined free area. The assets test reduces it by $19.50 a year for each whole $250 of assets over the assets value limit for a homeowner or a non-homeowner, a couple’s assets halved against each member’s half of the limit. The rate is the maximum less the larger reduction, not below nil. Where stated, a minimum pension supplement election takes that amount and the energy supplement, which it makes quarterly as well, out of the maximum, quarterly energy supplement on its own leaves the energy supplement out, the remote area allowance is added and the armed services limit of $3,247.40 a year applies. A pensioner paid the full pension supplement takes the energy supplement quarterly only through that election, so answer Yes to it as well. A rate still above nil is raised to at least the minimum rate: the minimum pension supplement and the energy supplement, $61.60 a fortnight single and $46.40 for each member of a couple from 20 September 2026 ($60.70 and $45.70 from 20 March 2026, $59.70 and $45.00 from 20 September 2025). Any remote area allowance counts towards that minimum, and the minimum does not apply whilst an election to take a supplement quarterly is in force. The rates are those in force on the day entered: from 20 September 2026 they are $1,237.70 single and $933.00 each for a couple at most.
 
 ## What the age pension calculator does not cover
 
-The calculator does not decide whether someone qualifies for the age pension: age, residence and the claim are for Services Australia. It takes days from 20 September 2025 to 19 March 2027; the rates indexed on 20 March 2027 are not yet known. It does not work rent assistance, the work bonus (enter income after it), transitional rates, the blind, illness separated or respite care couples, a couple with one pensioner, advance deductions, the additional remote area allowance for children, compensation, gifting and deprivation, income streams’ own rules or hardship. Section 1064 also sets the rates of other payments, such as the disability support pension and carer payment, each with its own qualifications; this page works only the age pension. It does not work the home sale proceeds rule of sections 1076(3B) and 1077(3B). This is general information, not financial advice: check a rate with Services Australia.
+The calculator does not decide whether someone qualifies for the age pension: age, residence and the claim are for Services Australia. It takes days from 20 September 2025 to 19 March 2027; the rates indexed on 20 March 2027 are not yet known. It does not work rent assistance, the work bonus (enter income after it), transitional rates, the blind, illness separated or respite care couples, a couple with one pensioner, advance deductions, the additional remote area allowance for children, compensation, gifting and deprivation, income streams’ own rules or hardship. Where a supplement is taken quarterly, it works the fortnightly pension only, not the quarterly payments. Section 1064 also sets the rates of other payments, such as the disability support pension and carer payment, each with its own qualifications; this page works only the age pension. It does not work the home sale proceeds rule of sections 1076(3B) and 1077(3B). This is general information, not financial advice: check a rate with Services Australia.
 
 ## Worked example
 
@@ -603,10 +603,18 @@ The opening example: a single homeowner whose assets test reduction is the large
 A single homeowner with no income or assets: the maximum $1,237.70 | Single, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $0.00 | Rate $1,237.70
 Each member of a couple with no income or assets: the maximum $933.00 | Each member of a couple, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $0.00 | Rate $933.00
 A single non-homeowner on 1 October 2025, at the rates of 20 September 2025 and the 2025-26 limits | Single, non-homeowner, 1 October 2025; ordinary income $500.00 a fortnight, financial assets $250,000.00, assets $700,000.00 | Rate $817.20
+The minimum rate: $16.70 left by the assets test is raised to $61.60 | Single, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $740,000.00 | Rate $61.60, before the minimum $16.70
+The last $250 of assets before the pension stops still gives the minimum rate | Single, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $745,500.00 | Rate $61.60, before the minimum $0.20
+A nil rate stays nil: the minimum applies only to a rate above nil | Single, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $745,750.00 | Rate $0.00
+The minimum rate for each member of a couple: $46.40 | Each member of a couple, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $1,120,500.00 | Rate $46.40, before the minimum $0.75
+A couple’s nil rate stays nil | Each member of a couple, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $1,121,000.00 | Rate $0.00
+The minimum rate from 20 September 2025: $59.70 | Single, homeowner, 20 September 2025; ordinary income $0.00 a fortnight, financial assets $0.00, assets $714,250.00 | Rate $59.70, before the minimum $0.45
+The minimum rate from 20 March 2026 for each member of a couple: $45.70 | Each member of a couple, homeowner, 20 March 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $1,084,500.00 | Rate $45.70, before the minimum $0.70
 Remote area allowance added to the full rate | Single, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $0.00; with remote area allowance | Rate $1,255.90
-Remote area allowance added to a part rate of $37.70 | Single, homeowner, 1 October 2026; ordinary income $2,626.00 a fortnight, financial assets $0.00, assets $0.00; with remote area allowance | Rate $55.90
-A minimum pension supplement election takes $1,235.00 a year out of the maximum | Single, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $0.00; with the minimum pension supplement election | Rate $1,190.20
-An election with $2,606.30 of income leaves 5 cents | Single, homeowner, 1 October 2026; ordinary income $2,606.30 a fortnight, financial assets $0.00, assets $0.00; with the minimum pension supplement election | Rate $0.05
+Remote area allowance counts towards the minimum rate: $37.70 and $18.20 are raised to $61.60 | Single, homeowner, 1 October 2026; ordinary income $2,626.00 a fortnight, financial assets $0.00, assets $0.00; with remote area allowance | Rate $61.60, before the minimum $55.90
+A minimum pension supplement election takes $1,235.00 a year and the $366.60 energy supplement out of the maximum | Single, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $0.00; with the minimum pension supplement election | Rate $1,176.10
+An election with $2,578.10 of income leaves 5 cents | Single, homeowner, 1 October 2026; ordinary income $2,578.10 a fortnight, financial assets $0.00, assets $0.00; with the minimum pension supplement election | Rate $0.05
+An election before 20 September 2026 takes out that period’s minimum, $1,211.60 a year, and the energy supplement | Single, homeowner, 1 July 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $0.00; with the minimum pension supplement election | Rate $1,140.20
 Quarterly energy supplement leaves the energy supplement out | Single, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $0.00; with quarterly energy supplement | Rate $1,223.60
 The armed services limit holds a couple member to $3,247.40 a year | Each member of a couple, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $0.00; with the armed services rate limit | Rate $124.90
 An advance deduction is refused with its provision | Single, homeowner, 1 October 2026; ordinary income $300.00 a fortnight, financial assets $100,000.00, assets $400,000.00; with an advance deduction | Refused: not computed: s 1064-A1 step 12(a) and (b) subtract the advance deductions, whose amounts Services Australia sets; this calculator does not work that case
@@ -641,7 +649,7 @@ Source: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
 
 One fortnight’s JobSeeker payment under Benefit Rate Calculator B, at the rates in force on the day.
 
-Published 2 December 2026. Last checked 4 December 2026.
+Published 2 December 2026. Last checked 22 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -681,7 +689,7 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 ## How the JobSeeker payment calculator works
 
-The JobSeeker payment calculator works one fortnight’s JobSeeker payment under Benefit Rate Calculator B. Starting from the maximum payment rate in force on the day entered, the calculator adds the maximum basic rate, the annual energy supplement divided by 26, and pharmaceutical allowance where eligible. Ordinary income up to $150 a fortnight reduces the rate by nothing. Above $150 a fortnight, a standard claimant’s rate falls by 50 cents for each dollar up to $256 and 60 cents for each dollar over $256, whilst a single principal carer’s rate falls by 40 cents for each dollar over $150. When partnered, a partner aged 22 or over and under Age Pension age, receiving no payment, has 60 cents of each dollar over the partner income free area added as a reduction, whereas a pensioner partner halves combined ordinary income instead.
+The JobSeeker payment calculator works one fortnight’s JobSeeker payment under Benefit Rate Calculator B. Starting from the maximum payment rate in force on the day entered, the calculator adds the maximum basic rate, the annual energy supplement divided by 26, and pharmaceutical allowance where eligible. Ordinary income up to $150 a fortnight reduces the rate by nothing. Above $150 a fortnight, a standard claimant’s rate falls by 50 cents for each dollar up to $256 and 60 cents for each dollar over $256, whilst a single principal carer’s rate falls by 40 cents for each dollar over $150. When partnered, a partner aged 22 or over and under Age Pension age, receiving no payment, has 60 cents of each dollar over the partner income free area added as a reduction, whereas a pensioner partner halves combined ordinary income instead. Where pharmaceutical allowance is in the rate, a rate still above nil is raised to at least that allowance: $7.00 a fortnight single and $3.50 partnered.
 
 ## What the JobSeeker payment calculator does not cover
 
@@ -706,6 +714,10 @@ Partnered with partner aged 22 or over not receiving a payment and $1,540 income
 Partnered with a pensioner partner: combined ordinary income is halved | Partnered, 1 October 2026; own ordinary income $300.00 a fortnight, partner receiving a pension with income $500.00 a fortnight | Rate $623.60, maximum $763.00, halved combined income $400.00, ordinary income reduction $139.40
 On 19 September 2026, before indexation on 20 September 2026 | Single, no dependent children, 19 September 2026; own ordinary income $0.00 a fortnight | Rate $817.50, maximum $817.50, ordinary income reduction $0.00
 Pharmaceutical allowance on 1 January 2027 is refused after 31 December 2026 | Single, no dependent children, pharmaceutical allowance, 1 January 2027; own ordinary income $0.00 a fortnight | Refused: not computed: pharmaceutical allowance is indexed on 1 January and its rate was read for days to 31 December 2026 only
+The minimum rate with pharmaceutical allowance: $4.40 is raised to the $7.00 allowance | Single, 55 or over after 9 months on payment, pharmaceutical allowance, 1 October 2026; own ordinary income $1,660.00 a fortnight | Rate $7.00, before the minimum $4.40
+A nil rate stays nil, with pharmaceutical allowance or without | Single, 55 or over after 9 months on payment, pharmaceutical allowance, 1 October 2026; own ordinary income $1,667.34 a fortnight | Rate $0.00
+The minimum rate for a partnered person with pharmaceutical allowance: $3.50 | Partnered, pharmaceutical allowance, 1 October 2026; own ordinary income $1,440.00 a fortnight, partner not receiving a payment with income $0.00 a fortnight | Rate $3.50, before the minimum $3.10
+Without pharmaceutical allowance that minimum does not apply: $1.40 is not raised | Partnered, 1 October 2026; own ordinary income $1,437.00 a fortnight, partner not receiving a payment with income $0.00 a fortnight | Rate $1.40
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
@@ -815,100 +827,3 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
 - JobSeeker payment calculator: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
-
----
-
-# Family Tax Benefit Part B calculator: rates and income test
-
-Source: https://duguid.com.au/tools/business-calculators/ftb-part-b/
-
-> Calculate annual Family Tax Benefit Part B for 2025-26 and 2026-27 from age, income limits, couple taper and supplements under Schedule 1 Part 4.
-
-# Family Tax Benefit Part B calculator
-
-Estimate an annual Family Tax Benefit Part B rate for 2025-26 or 2026-27 under Schedule 1 Part 4, with each threshold, supplement and source cited.
-
-Published 2 December 2026. Last checked 2 December 2026.
-
-JavaScript runs the calculator; formulas and sources follow below.
-
-Family details
-
-Youngest FTB child’s age on the last day of the income year (years)
-
-Income year 2026-27 2025-26
-
-Single or a couple Single Couple
-
-Your adjusted taxable income (AUD)
-
-You or your partner received an income support payment for every day of the year No Yes
-
-Grandparent or great-grandparent carer No Yes
-
-Energy supplement (entitled to FTB on 19 September 2016 and continuously since; clause 29AA) No Yes
-
-The age band must hold on every day of the income year.
-
-Stated conditions
-
-Every FTB child was in full-time care all year (no shared care) Yes No
-
-No parental leave pay was payable for any day of the year Yes No
-
-Worked out under the general method (clause 29, not clause 29A) Yes No
-
-If youngest child is 16 to 18: senior secondary school child (age 18 only if the child turned 18 between 1 January and 30 June and is in full-time secondary study, s 22B(1)(a)(i)) Yes No
-
-Calculate
-
-Annual figures in AUD. Partner income applies when relationship is couple.
-
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27; youngest FTB child age 4; single, adjusted taxable income $80,000.00; no income support, not grandparent. Annual FTB Part B rate $5,701.30 Maximum rate (with supplement) $5,701.30 Standard rate $5,223.15 FTB Part B supplement $478.15 Energy supplement $0.00 Services Australia reconciles family tax benefit after the year on lodged incomes; the FTB Part B supplement is paid only after reconciliation.
-
-## How the Family Tax Benefit Part B calculator works
-
-The calculator works the annual Family Tax Benefit Part B rate for 2025-26 or 2026-27 under Schedule 1 Part 4 of the A New Tax System (Family Assistance) Act 1999. For 2026-27 the maximum rate combines a standard rate of $5,223.15 when the youngest FTB child is under 5 or $3,646.35 when aged 5 to 18 (clause 30), the FTB Part B supplement of $478.15 (clause 31A) and, where the individual was entitled to FTB on 19 September 2016 and has been since (clause 29AA), energy supplement Part B of $73.00 under 5 or $51.10 from 5 (clause 31B); for 2025-26 the corresponding amounts are $5,040.65, $3,518.60 and $459.90 with the same energy supplement. Where neither member receives an income support payment (the limit is lifted only while one is received, clause 28B(2), so the calculator treats receipt as every day of the year or none) and the higher adjusted taxable income exceeds $124,327 in 2026-27 or $120,007 in 2025-26, the rate is nil (clause 28B and Schedule 3 clause 3(2)(a)). For a couple whose youngest child is 13 or over and who is not the child’s grandparent or great-grandparent, the rate is also nil (clause 28D). Otherwise a single individual receives the maximum rate, and a couple’s maximum rate is reduced by 20 cents for each dollar of the lower earner’s adjusted taxable income over $7,154 in 2026-27 or $6,935 in 2025-26 (clauses 29(2), 32 and 33), rounded to the nearest cent with half cents up and floored at nil.
-
-## What the Family Tax Benefit Part B calculator does not cover
-
-The calculator does not work shared care percentages, days overlapping parental leave pay (clause 28C), the secondary earner return-to-work method (clause 29A), part-year claims, changes in relationship status, Family Tax Benefit Part A or maintenance income rules. It does not work part-year receipt of an income support payment, a youngest child who turns 5 or 13 during the year (the age band must hold on every day) or a child aged 18 other than one who turned 18 between 1 January and 30 June of the income year, because a senior secondary school child aged 18 counts only until the end of that calendar year (Family Assistance Act s 22B(1)(a)(i)). It does not establish eligibility (Australian residence, FTB child status or care), which Services Australia decides. Services Australia reconciles FTB after the income year from lodged tax returns and pays the FTB Part B supplement only after reconciliation. This is general information, not advice.
-
-## Worked example
-
-For a single individual in 2026-27 whose youngest FTB child is 4, with an adjusted taxable income of $80,000.00, no income support, not a grandparent and no energy supplement, the annual FTB Part B rate is $5,701.30. The maximum rate is $5,701.30 (standard rate $5,223.15 plus $478.15 supplement), assuming full-time care all year with no shared care, no parental leave pay and the general method. The calculator above opens on this case.
-
-## Boundary cases
-
-Sources & method
-
-The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
-
-Boundary cases: Family Tax Benefit Part B calculator
-
-Case | Inputs | Result
-The opening example: a single parent with a child under 5 in 2026-27 on $80,000.00 | 2026-27; youngest FTB child age 4; single, adjusted taxable income $80,000.00; no income support, not grandparent | Part B rate $5,701.30, maximum $5,701.30, standard rate $5,223.15, supplement $478.15
-Single on the exact 2026-27 primary income limit ($124,327.00): full rate | 2026-27; youngest FTB child age 4; single, adjusted taxable income $124,327.00; no income support, not grandparent | Part B rate $5,701.30, maximum $5,701.30
-Single $1 over the 2026-27 primary limit ($124,328.00) without income support: nil | 2026-27; youngest FTB child age 4; single, adjusted taxable income $124,328.00; no income support, not grandparent | Part B rate $0.00, maximum $5,701.30
-Couple with youngest under 5 and secondary earner at $20,000.00: 20% taper over $7,154.00 | 2026-27; youngest FTB child age 3; couple, adjusted taxable income $80,000.00 and partner $20,000.00; no income support, not grandparent | Part B rate $3,132.10, maximum $5,701.30, lower income $20,000.00
-Couple with youngest aged 13, non-grandparent: nil under clause 28D | 2026-27; youngest FTB child age 13; couple, adjusted taxable income $50,000.00 and partner $0.00; no income support, not grandparent | Part B rate $0.00, maximum $4,124.50
-Couple grandparent with youngest aged 16 (senior secondary) and energy supplement | 2026-27; youngest FTB child age 16; couple, adjusted taxable income $50,000.00 and partner $0.00; no income support, grandparent, energy supplement | Part B rate $4,175.60, maximum $4,175.60, lower income $0.00
-2025-26 rates on exact limit ($120,007.00), age 5 with energy supplement | 2025-26; youngest FTB child age 5; single, adjusted taxable income $120,007.00; no income support, not grandparent, energy supplement | Part B rate $4,029.60, maximum $4,029.60
-Aged 16 without senior secondary school confirmation: refused | 2026-27; youngest FTB child age 16; single, adjusted taxable income $0.00; no income support, not grandparent | Refused: not computed: the worksheet covers only the stated case; not stated: the youngest FTB child, aged 16 or over, is a senior secondary school child (clause 29(3))
-
-One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
-
-## Related
-
-- Rent assistance calculator
-- Income tests calculator
-
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
-
-## Links
-
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 110 business calculators: https://duguid.com.au/tools/business-calculators/
-- Rent assistance calculator: https://duguid.com.au/tools/business-calculators/rent-assistance/
-- Income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/

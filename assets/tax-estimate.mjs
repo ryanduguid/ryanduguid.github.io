@@ -13,15 +13,42 @@ import { foreignTaxOffset } from './foreign-income-tax-offset.mjs';
 
 /**
  * @typedef {{year: string, residency: string, taxable: string, fringe: string, super: string, losses: string,
- *   foreign: string, studyLoan: boolean, uncoveredDays: string, spouse: string | null, children: string,
- *   withheld: string, offsets?: Offsets, partYear?: import('./income-tax.mjs').PartYear, netLabour?: string}} Return
+ *   foreign: string, studyLoan: boolean, uncoveredDays: string, spouse: string | null, spouseTaxable?: string, children: string,
+ *   soleCare?: string | null, withheld: string, offsets?: Offsets, partYear?: import('./income-tax.mjs').PartYear, netLabour?: string}} Return
  */
 
+/** The family that a resident's Medicare levy is tested on (Medicare Levy Act 1986 s 8, Compilation No. 53, 1 July 2026,
+ * read 22 December 2026), or undefined for none. A married person's is the spouse and every dependent child. A person
+ * with no spouse needs 'the sole care of another individual' (ITAA 1997 s 961-55(1), for s 8(1)(c)), and a child raises
+ * their threshold only where 'family tax benefit ... was payable' to them for that child (s 8(6)). `soleCare` is the
+ * number of those children, or null without sole care.
+ * @param {Return} r @param {number} children @returns {import('./income-tax.mjs').LevyFamily | undefined} */
+function levyFamily(r, children) {
+  if (!['resident', 'part-year'].includes(r.residency)) return undefined;
+  if (r.spouse !== null) {
+    if (r.spouseTaxable === undefined) throw new Error('Enter your spouse’s taxable income: the Medicare levy family reduction is worked out on it.');
+    return { spouse: wholeDollars(r.spouseTaxable), children };
+  }
+  if (children === 0 || r.soleCare === null) return undefined;
+  if (r.soleCare === undefined) {
+    throw new Error('Say whether you had sole care of a dependent child: the Medicare levy family reduction depends on it.');
+  }
+  const benefit = number(r.soleCare, { max: 20, integer: true });
+  if (benefit > children) {
+    // The field is the name of the input on the income tax page.
+    throw Object.assign(new Error('Enter no more children with Family Tax Benefit than dependent children.'), { field: 'ftb-children' });
+  }
+  return { spouse: null, children: benefit };
+}
+
 /** Taxable income and the other parts of income, each in whole dollars; `spouse` is the spouse's
- * income for surcharge purposes, or null with no spouse all year. Only a resident pays the levy
+ * income for surcharge purposes, or null with no spouse all year, and `spouseTaxable` the spouse's taxable income. Only a resident pays the levy
  * surcharge, as the levy (Medicare Levy Act 1986 ss 8B(1)(d), 8C(1)(d) and 8D(1)(c): a prescribed
  * person, which includes a foreign resident, pays none). Repayment income adds exempt foreign
- * employment income to the parts of income for surcharge purposes (HESA s 154-5(1)). The result is
+ * employment income to the parts of income for surcharge purposes (HESA s 154-5(1)). Where the family reduction leaves no
+ * levy payable or reduces it, there is no repayment: HESA s 154-1(2), read 22 December 2026, says a person 'is not liable
+ * under this section to pay an amount' for such a year, and the ATO's 'Compulsory repayments' (last updated 3 June 2026)
+ * says the same of every study and training support loan. The result is
  * the tax withheld less the total, rounded to the cent: positive is a refund, negative an amount
  * owing. A part-year resident (`partYear`) pays no surcharge here and gets no study loan repayment,
  * as australian-accounting's personal-tax-estimate composes neither for one: the surcharge and the
@@ -38,17 +65,18 @@ export function taxEstimate(r) {
     throw new Error('The study loan repayment is worked out for a full-year resident only: for a part-year resident, '
       + 'answer No and see the study and training loan repayment calculator.');
   }
-  const tax = incomeTax(r.taxable, r.year, r.residency, r.partYear, r.netLabour);
+  const tax = incomeTax(r.taxable, r.year, r.residency, r.partYear, r.netLabour, levyFamily(r, children));
   const taxable = wholeDollars(r.taxable);
   const surcharge = medicareLevySurcharge({ year: r.year, taxable, fringe, super: contributions, losses, spouse,
     children, uncoveredDays: r.residency === 'resident' ? days : 0 });
   const loan = r.studyLoan ? studyLoanRepayment({ taxable: r.taxable, fringe: r.fringe, losses: r.losses,
     super: r.super, foreign: r.foreign }, r.year) : null;
+  const repayment = tax.familyReduction ? 0 : loan?.repayment ?? 0;
   const cents = (/** @type {number} */ value) => Math.round(value * 100);
-  const total = cents(tax.total) + cents(surcharge.surcharge) + cents(loan?.repayment ?? 0);
+  const total = cents(tax.total) + cents(surcharge.surcharge) + cents(repayment);
   const result = { ...tax, surchargeIncome: surcharge.income, surchargeThreshold: surcharge.threshold,
     surchargeRate: surcharge.rate, surcharge: surcharge.surcharge, repaymentIncome: loan?.repaymentIncome ?? 0,
-    studyLoan: loan?.repayment ?? 0, assessed: total / 100, withheld: withheld / 100, refund: (withheld - total) / 100 };
+    studyLoan: repayment, assessed: total / 100, withheld: withheld / 100, refund: (withheld - total) / 100 };
   return r.offsets ? withOffsets(result, r, r.offsets) : result;
 }
 

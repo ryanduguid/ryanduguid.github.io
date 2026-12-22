@@ -387,7 +387,8 @@ export function sgcPaydayResult(value, aud) {
       + `${plainDay(dayOf(inputs.lodged))}`, rows, principal: rows.length - 1,
     note: r.shortfall > 0 ? `The charge is payable on ${longDay(dayOf(r.payable))}, the later of the lodgment day `
       + `${plainDay(dayOf(r.lodgmentDay))} and the day the statement is lodged. No late payment offset is applied`
-      : 'Contributions counted for the quarter bring the charge percentage to nil, so there is no SG charge' };
+      : r.chargePercent === 0 ? 'Contributions counted for the quarter bring the charge percentage to nil, so there is no SG charge'
+        : `Salary or wages of ${money('wages')} give no individual SG shortfall, so there is no SG charge` };
   }
   const inputs = /** @type {PaydayCharge} */ ({ payday: value('payday'), timing: value('timing'), nextPayday: value('next-payday'),
     determination: value('determination'), earnings: value('earnings'), earlier: value('earlier'), onTime: value('on-time'),

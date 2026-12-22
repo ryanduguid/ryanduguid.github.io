@@ -3,11 +3,13 @@
 
 // JobSeeker payment rate a fortnight under Benefit Rate Calculator B (Social Security Act 1991 s 1068,
 // compilation 234 of 20 September 2026): the `jobseeker-payment` command of ryanduguid/australian-accounting
-// (main at d6c0f7b, packages/australian-tax-calculators/src/engine/jobseeker_payment.rs) ported line for line,
+// (main at 415d87b, packages/australian-tax-calculators/src/engine/jobseeker_payment.rs) ported line for line,
 // with its inputs, refusal codes and the order it checks them, in the command's 40-digit decimal context
 // (withholding-decimal.mjs). The indexed rates are the DSS Social Security Guide's (5.1.8.20 and 5.1.10.20)
 // and Services Australia's guides and JobSeeker pages, read on 2 December 2026, for days from 1 July 2026
-// to 19 March 2027 (pharmaceutical allowance to 31 December 2026).
+// to 19 March 2027 (pharmaceutical allowance to 31 December 2026). A rate above nil that includes pharmaceutical
+// allowance is at least that allowance: s 43(4) and (5) of the Social Security (Administration) Act 1999
+// (compilation 164 of 19 September 2026, read 22 December 2026).
 
 import { field, flag, longDay as jobseekerDay, money, parseDate, readFields, refuse, scope } from './aa-command.mjs';
 import { add, cents, cmp, dec, div, int, max, mul, q, sub } from './withholding-decimal.mjs';
@@ -108,7 +110,8 @@ function partnerFreeAreaAmount(partnerMbr, partnerEnergy) {
  * @typedef {{period: string, date: string, situation: (typeof JOBSEEKER_SITUATIONS)[number][0],
  *   partner: 'none' | 'not_receiving' | 'pension', rates_from: string, rates: Record<string, string>,
  *   max_rate: string, ordinary_income?: string, partner_income_free_area?: string,
- *   partner_income_reduction?: string, ordinary_income_reduction: string, rate: string}} JobseekerResult
+ *   partner_income_reduction?: string, ordinary_income_reduction: string, rate_before_minimum?: string,
+ *   rate: string}} JobseekerResult
  */
 
 /** Reads and checks one JobSeeker Payment call.
@@ -179,6 +182,10 @@ export function jobseekerPayment(call) {
       mul(max(sub(income, UPPER_THRESHOLD), NIL), dec('0.6')),
     );
   const paid = max(sub(maxRate, add(ordinaryReduction, partnerReduction)), NIL);
+  // Social Security (Administration) Act 1999 s 43(4): with pharmaceutical allowance in the rate, a day's portion 'less than
+  // the person's minimum daily rate, but more than a nil amount' is increased to that rate, 1/14 of the allowance
+  // (s 43(5)(a)(i)). The facts keep out a pension supplement, the other added amount.
+  const raised = cmp(paid, NIL) > 0 && cmp(paid, pharma) < 0;
 
   return {
     period: c.year,
@@ -201,7 +208,8 @@ export function jobseekerPayment(call) {
       ? { partner_income_free_area: cents(freeArea), partner_income_reduction: cents(partnerReduction) }
       : {}),
     ordinary_income_reduction: cents(ordinaryReduction),
-    rate: cents(paid),
+    ...(raised ? { rate_before_minimum: cents(paid) } : {}),
+    rate: cents(raised ? pharma : paid),
   };
 }
 
@@ -263,6 +271,7 @@ export function jobseekerResult(value, aud) {
     rows.push(['Partner income reduction', fmt(r.partner_income_reduction)]);
   }
   rows.push(['Ordinary income reduction', fmt(r.ordinary_income_reduction)]);
+  if (r.rate_before_minimum !== undefined) rows.push(['Rate before the minimum', fmt(r.rate_before_minimum)]);
   rows.push(['Rates applied', `indexed ${jobseekerDay(r.rates_from)}, for ${r.period}`]);
   /** @type {string[][]} */
   const working = [
@@ -273,6 +282,9 @@ export function jobseekerResult(value, aud) {
   ];
   if (r.partner_income_free_area !== undefined) {
     working.push(['Partner income free area a fortnight', 's 1068-G9(b) and G9B', fmt(r.partner_income_free_area)]);
+  }
+  if (r.rate_before_minimum !== undefined) {
+    working.push(['Minimum rate a fortnight', 'Social Security (Administration) Act 1999 s 43(4) and (5)', fmt(r.rate)]);
   }
   return {
     inputs: jobseekerInputsText(input, aud),

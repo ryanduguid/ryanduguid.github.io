@@ -4,7 +4,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFile } from 'node:fs/promises';
-import { waitForCalculator } from './calculator-ready.mjs';
+import { resultText, waitForCalculator } from './calculator-ready.mjs';
 
 // Retry the GST engine and its dependencies separately.
 for (const module of ['business-core', 'field-errors', 'money']) {
@@ -508,7 +508,7 @@ test('loan takes a balloon and payments in advance from the form and lists every
   await form.getByLabel('Balloon or residual due at the end of the term').fill('18000');
   await form.getByRole('radio', { name: 'At the start of its period (in advance)', exact: true }).check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  expect(await form.locator('output').evaluate((element) => element.textContent)).toBe(
+  expect(await resultText(form.locator('output'))).toBe(
     'Inputs: amount financed $60,000.00, 7.5% annual nominal rate, 60 monthly payments in advance, balloon $18,000.00, '
     + 'starting 1 July 2026; working out the payment. Monthly payment: $948.17. Last payment, 1 June 2031: $948.00. '
     + 'Number of payments: 60. Amount financed: $60,000.00. Annual nominal rate: 7.5%. Balloon, due 1 July 2031: $18,000.00. '
@@ -704,7 +704,7 @@ test('FBT car works the operating cost method at the Type 2 gross-up offline', a
   await form.getByLabel('Employee contributions for the year (AUD)').fill('2000');
   await form.getByLabel('No: Type 2 gross-up, 1.8868').check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  expect(await form.locator('output').evaluate((element) => element.textContent)).toBe(
+  expect(await resultText(form.locator('output'))).toBe(
     'Inputs: operating cost method, cost price $50,000.00, later non-business accessories $0.00, first held on or after 1 April 2022, '
     + '365 days of 365 available for private use, operating costs $19,580.00 at 75% business use, employee contributions $2,000.00, '
     + 'Type 2 gross-up. Base value: $50,000.00. Statutory formula taxable value: $8,000.00. Operating cost taxable value: $2,895.00. '
@@ -905,7 +905,7 @@ test('FBT expense payment refuses the otherwise deductible rule in-house, then w
   await form.getByLabel('External only: share of the expenditure').fill('0');
   await form.getByLabel('External only: employee’s deduction').fill('0');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  expect(await form.locator('output').evaluate((element) => element.textContent)).toBe(
+  expect(await resultText(form.locator('output'))).toBe(
     'Inputs: in-house bought for the business, the lesser of the arm’s length purchase price and the notional value, '
     + 'arm’s length purchase price $800.00, notional value $1,000.00, expenditure $1,000.00, '
     + 'paid or reimbursed $250.00, employee contribution $0.00, in-house reduction left $0.00. In-house value: $800.00. '
@@ -920,7 +920,7 @@ test('FBT car exempts an eligible electric car and keeps its value reportable of
   await form.getByLabel('Electric cars only: first day held and used').fill('2026-07-01');
   await form.getByLabel('Electric cars only: first retail sale').fill('2026-07-01');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  expect(await form.locator('output').evaluate((element) => element.textContent)).toBe(
+  expect(await resultText(form.locator('output'))).toBe(
     'Inputs: statutory formula, cost price $60,000.00, later non-business accessories $0.00, first held on or after 1 April 2022, '
     + '182 days of 365 available for private use, employee contributions $1,000.00, Type 1 gross-up, battery electric car for a '
     + 'current employee, first held and used 1 July 2026, first sold at retail 1 July 2026 at a luxury car tax value of $60,000.00 against '
@@ -960,7 +960,7 @@ test('fixed fee takes its rounding step from a radio and shows one payment for o
   await form.getByRole('radio', { name: 'The cent', exact: true }).check();
   await form.getByLabel('Add GST at 10%').uncheck();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  expect(await form.locator('output').evaluate((element) => element.textContent)).toBe(
+  expect(await resultText(form.locator('output'))).toBe(
     'Inputs: 1 hour at $120.00 an hour, 45% margin, fee rounded up to the cent, no GST, 1 monthly instalment. '
     + 'Fee before GST: $218.19. GST: $0.00. Fee including GST: $218.19. Paid at once: $218.19. Effective hourly rate before GST: $218.19.');
 });
@@ -978,7 +978,7 @@ test('PCG 2021/4 refuses a failed gateway and scores case study 7 on all 3 facto
   await form.getByLabel('Remuneration the IPP returns, all 3 factors only (AUD)').fill('360000');
   await form.getByLabel('Commercial benchmark for the IPP’s services, all 3 factors only (AUD)').fill('350000');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  expect(await form.locator('output').evaluate((element) => element.textContent)).toBe(
+  expect(await resultText(form.locator('output'))).toBe(
     'Inputs: gateways 1 and 2 passed, profit entitlement $600,000.00, returned by the IPP $360,000.00, tax on that firm income $199,934.00, '
     + 'remuneration $360,000.00 against a commercial benchmark of $350,000.00, all 3 factors. '
     + 'Factor 1: profit entitlement returned by the IPP: 60.00%, score 4. Factor 2: total effective tax rate: 33.32%, score 3. '
@@ -1014,7 +1014,7 @@ test('GIC payment plan works a weekly plan and one past the published rates offl
   await form.getByLabel('Number of equal instalments').fill('2');
   await form.getByLabel('Weekly').check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  expect(await form.locator('output').evaluate((element) => element.textContent)).toBe(
+  expect(await resultText(form.locator('output'))).toBe(
     'Inputs: debt $1,000,000.00, first instalment 30 Sept 2026, 2 weekly instalments, 11.93% a year assumed after March 2027. '
     + 'Paid in full now: $1,000,000.00. Each instalment but the last: $500,551.21. Final instalment, 7 Oct 2026: $500,551.22. '
     + 'Total paid on the plan: $1,001,102.43. GIC on the plan, over paying now: $1,102.43.');
@@ -1882,6 +1882,42 @@ test('vehicle classifier works LCTD 2023/1’s dual cab and the 2025-26 car limi
     + 'without them this page cannot classify it.');
 });
 
+test('transfer duty follows the land use and refuses a home concession or a NSW premium it cannot settle', async ({ page }) => {
+  await page.goto('/tools/business-calculators/transfer-duty/');
+  const form = page.locator('#transfer-duty form');
+  await waitForCalculator(form);
+  const output = form.locator('output');
+  const calculate = async (place, value) => {
+    await form.getByLabel(place).check();
+    await form.getByLabel('Dutiable value (whole dollars)').fill(value);
+    await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  };
+  await expect(form.getByLabel('Residential, vacant residential land included')).toBeChecked();
+  await form.getByLabel('Commercial, industrial or other').check();
+  await form.getByRole('checkbox', { name: 'Company' }).check();
+  await calculate('South Australia', '1000000');
+  await expect(output.locator('.result-row--principal')).toHaveText('General transfer duty, commercial or other land: $0.00.');
+  await expect(output.locator('.result-note')).toContainText('No duty arises on qualifying land');
+  await expect(form.getByRole('region', { name: 'Duty by buyer' }).getByRole('row', { name: 'Company' }).getByRole('cell'))
+    .toHaveText(['$0.00', '$0.00', '$0.00']);
+  await calculate('Australian Capital Territory', '3000000');
+  await expect(output.locator('.result-row strong')).toHaveText(['$150,000.00', '5% of the whole value']);
+  await calculate('New South Wales', '5000000');
+  await expect(output).toContainText('ss 32A, 32B and 32C');
+  await expect(output.locator('.result-row')).toHaveCount(0);
+  const home = form.getByLabel('Eligible first home buyer, new home');
+  await home.check();
+  await calculate('South Australia', '500000');
+  await expect(home).toBeFocused();
+  await expect(home).toHaveAccessibleDescription('First home buyer duty is for a home. Choose general rates for this land, or choose residential land.');
+  // The new land use settles the message at once, before the next calculation.
+  await form.getByLabel('Residential, vacant residential land included').check();
+  await expect(home).not.toHaveAttribute('aria-invalid');
+  await expect(form.locator('.field-error')).toHaveCount(0);
+  await calculate('South Australia', '500000');
+  await expect(output.locator('.result-row--principal')).toHaveText('Duty for an eligible first home buyer: $0.00.');
+});
+
 test('transfer duty compares sole buyers and clears results on a change of buyer, jurisdiction or value', async ({ page }) => {
   await page.goto('/tools/business-calculators/transfer-duty/');
   const form = page.locator('#transfer-duty form');
@@ -1938,7 +1974,7 @@ test('transfer duty takes a first home buyer chosen by keyboard and says where t
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   expect(await form.locator('output').evaluate((element) => element.textContent)).toBe(
     'Inputs: Queensland, dutiable value $730,000.00, eligible first home buyer, established home. '
-    + 'Duty for an eligible first home buyer: $6,555.00. General transfer duty: $25,875.00. '
+    + 'Duty for an eligible first home buyer: $6,555.00. General transfer duty, residential land: $25,875.00. '
     + 'Rate applied: $17,325 plus $4.50 for every $100, or part of $100, over $540,000.');
   await form.getByLabel('Tasmania').check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
@@ -2235,7 +2271,7 @@ for (const id of CALCULATORS) {
     await form.getByRole('button', { name: /^(Calculate|Review|Check)$/ }).click();
     await expect(output.locator('.result-example')).toHaveCount(0);
     // The cash result also names week 1's first day, which the page sets to today.
-    const calculated = await output.evaluate((element) => element.textContent);
+    const calculated = await resultText(output);
     expect(calculated.replace(/^Inputs: week 1 from [^,]+, /, 'Inputs: ')).toBe(example);
     await page.reload();
     await waitForCalculator(form);

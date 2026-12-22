@@ -13,7 +13,7 @@ import * as aa from '../assets/aa-port.mjs';
 import { DIVISION_296_LIABILITY } from '../assets/division-296.mjs';
 import { PAYROLL_TAX_2026_27 } from '../assets/payroll-tax.mjs';
 import { gst, businessUse, margin, breakEven, hourlyRate, variance, financeSchedule, interestByIncomeYear,
-  staffCost, cashForecast, div7aMinimumRepayment, transferDuty, firstHomeDuty } from '../assets/business-calculators.mjs';
+  staffCost, cashForecast, div7aMinimumRepayment, transferDuty, landTransferDuty, firstHomeDuty } from '../assets/business-calculators.mjs';
 import { EV_EXEMPT_NOTE, fbtBenefitResult, fbtEvResult } from '../assets/fbt-benefit-forms.mjs';
 import { FUEL_EFFICIENT_THRESHOLDS } from '../assets/fbt-ev-exemption.mjs';
 import { COMPANY_TAX_LAW } from '../assets/company-tax.mjs';
@@ -593,6 +593,7 @@ const transferDutyScales = (() => {
 // A boundary case names its jurisdiction; the engine takes that jurisdiction's scale.
 const engineArgs = (name, call) => (name === 'identifierCheck' ? [call[1], call[0]] : name === 'transferDuty' ? [call[0], transferDutyScales[call[1]]]
   : name === 'firstHomeDuty' ? [call[0], transferDutyScales[call[1]], call[1], call[2]]
+  : name === 'landTransferDuty' ? [call[0], transferDutyScales[call[1]], call[1], call[2], 'general']
   : name === 'landTaxYear' ? landTaxArgs(call)
   : name === 'businessDays' ? [call[0], businessDayHolidays]
   : name === 'pcgAllocation' ? [call[0], pcgYears[call[1]]] : call);
@@ -700,6 +701,7 @@ const INPUTS = {
   div7aMinimumRepayment: (balance, rate, term) => `${dollars(balance)} at ${rate}% over ${term} ${term === '1' ? 'year' : 'years'}`,
   transferDuty: (value, place) => `${PLACES[place]}, ${dollars(value)}`,
   firstHomeDuty: (value, place, home) => `${PLACES[place]}, ${dollars(value)}, first home buyer, ${home} home`,
+  landTransferDuty: (value, place, use) => `${PLACES[place]}, ${dollars(value)}, ${{ primary: 'primary production', other: 'commercial or other' }[use]} land`,
   fbtCar: (car, year) => `${car.method === 'operating' ? `Operating cost ${dollars(car.costs)} at ${car.businessUse}% business use; `
     : 'Statutory formula; '}cost price ${dollars(car.cost)}${car.accessories === '0' ? '' : ` plus ${dollars(car.accessories)} accessories`}`
     + `${car.reduced ? ', held 4 years' : ''}, ${car.days} of ${year.days} days, contributions ${dollars(car.contribution)}, Type ${year.type} gross-up`,
@@ -971,7 +973,8 @@ Object.assign(INPUTS, { gstAdjustment: (worksheet, x) => calculations.gstInputsT
 Object.assign(ENGINE_LABELS, { gstAdjustment: { outcome: (v) => v, amount: (v) => dollars(v) } });
 Object.assign(INPUTS, { agePension: (x) => calculations.agePensionInputsText(x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
-Object.assign(ENGINE_LABELS, { agePension: { rate: (v) => `rate ${dollars(Number(v))}`, max_rate: (v) => `maximum ${dollars(Number(v))}`,
+Object.assign(ENGINE_LABELS, { agePension: { rate: (v) => `rate ${dollars(Number(v))}`, rate_before_minimum: (v) => `before the minimum ${dollars(Number(v))}`,
+  max_rate: (v) => `maximum ${dollars(Number(v))}`,
   income_reduction: (v) => `income test reduction ${dollars(Number(v))}`, assets_reduction: (v) => `assets test reduction ${dollars(Number(v))}` } });
 Object.assign(INPUTS, { ftbPartBAmounts: (x) => calculations.ftbPartBInputsText(x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
@@ -988,7 +991,8 @@ Object.assign(ENGINE_LABELS, { rentAssistance: { rent_assistance: (v) => `rent a
   rate_a: (v) => `Rate A ${dollars(Number(v))}`, maximum_rate: (v) => `maximum ${dollars(Number(v))}` } });
 Object.assign(INPUTS, { jobseekerPayment: (x) => calculations.jobseekerInputsText(x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
-Object.assign(ENGINE_LABELS, { jobseekerPayment: { rate: (v) => `rate ${dollars(Number(v))}`, max_rate: (v) => `maximum ${dollars(Number(v))}`,
+Object.assign(ENGINE_LABELS, { jobseekerPayment: { rate: (v) => `rate ${dollars(Number(v))}`, rate_before_minimum: (v) => `before the minimum ${dollars(Number(v))}`,
+  max_rate: (v) => `maximum ${dollars(Number(v))}`,
   ordinary_income: (v) => `halved combined income ${dollars(Number(v))}`, partner_income_free_area: (v) => `partner free area ${dollars(Number(v))}`,
   partner_income_reduction: (v) => `partner reduction ${dollars(Number(v))}`, ordinary_income_reduction: (v) => `ordinary income reduction ${dollars(Number(v))}` } });
 Object.assign(INPUTS, { helpToBuy: (x) => calculations.helpToBuyInputsText(x,
@@ -1275,7 +1279,7 @@ test('whole-property comparisons keep first home relief separate from each inves
     ['AU-QLD', '730000', 'new', 0, 25875, 58400, 84275],
   ]) {
     const f = firstHomeDuty(value, transferDutyScales[place], place, home);
-    const rows = calculations.buyerDutyRows({ place, value, general: f.general, individual: f.duty },
+    const rows = calculations.buyerDutyRows({ place, value, use: 'residential', general: f.general, individual: f.duty },
       name => name !== 'foreign-trust', aud);
     assert.deepEqual(rows, [
       ['Individual', aud(individual), aud(0), aud(individual)],
@@ -1293,7 +1297,7 @@ test('the buyer comparison charges the selected investor only, including cents a
   })) {
     const value = '450050';
     const { duty } = transferDuty(value, transferDutyScales[place]);
-    const rows = calculations.buyerDutyRows({ place, value, general: duty, individual: duty },
+    const rows = calculations.buyerDutyRows({ place, value, use: 'residential', general: duty, individual: duty },
       name => name === 'foreign-trust', aud);
     assert.deepEqual(rows.map(row => row[2]), [aud(0), aud(0), aud(extra), aud(0)]);
     assert.equal(rows[2][3], aud(duty + extra));
@@ -1302,9 +1306,98 @@ test('the buyer comparison charges the selected investor only, including cents a
 });
 
 test('buyer comparisons reject unsupported jurisdictions and fractional dollar property values', () => {
-  const compare = (place, value) => calculations.buyerDutyRows({ place, value, general: 20, individual: 20 }, () => false, aud);
+  const compare = (place, value) => calculations.buyerDutyRows({ place, value, use: 'residential', general: 20, individual: 20 }, () => false, aud);
   assert.throws(() => compare('toString', '1'), /Choose a state or territory/);
   assert.throws(() => compare('AU-NSW', '450050.50'), /whole number/);
+});
+
+// Duties Act 2001 (Tas) s 30E(2): 1.5% on primary production property. No other surcharge reaches land that is not residential.
+test('the buyer comparison adds a foreign surcharge only where it applies to the land’s use', () => {
+  const surcharge = (place, use) => calculations.buyerDutyRows({ place, value: '1000000', use, general: 0, individual: 0 },
+    () => true, aud)[1][2];
+  assert.deepEqual(Object.keys(PLACES).map((place) => [surcharge(place, 'primary'), surcharge(place, 'other')]),
+    Object.keys(PLACES).map((place) => [aud(place === 'AU-TAS' ? 15000 : 0), aud(0)]));
+  assert.equal(surcharge('AU-TAS', 'residential'), aud(80000));
+});
+
+// Typed from Stamp Duties Act 1923 (SA) s 105A, DI2026-155 (ACT) s 7 Table 3 and Revenue NSW's general scale, read 22 December 2026.
+test('duty on commercial and primary production land follows each jurisdiction’s own rule', () => {
+  const duty = (value, place, use) => landTransferDuty(value, transferDutyScales[place], place, use, 'general');
+  for (const [value, place, use, expected] of [
+    ['1000000', 'AU-SA', 'other', 0], ['2500000', 'AU-SA', 'other', 0], ['1000000', 'AU-SA', 'primary', 48830],
+    ['1000000', 'AU-ACT', 'other', 0], ['2100000', 'AU-ACT', 'other', 0], ['2100001', 'AU-ACT', 'other', 105000.05],
+    ['3000000', 'AU-ACT', 'other', 150000], ['1000000', 'AU-ACT', 'primary', 36950], ['3000000', 'AU-ACT', 'primary', 136200],
+    ['3870000', 'AU-NSW', 'other', 194137], ['3870000', 'AU-NSW', 'primary', 194137],
+  ]) {
+    assert.equal(duty(value, place, use).duty, expected, `${place} ${use} ${value}`);
+  }
+  // One general rate, whatever the land is used for, at every band edge and $1 past it.
+  for (const place of ['AU-VIC', 'AU-QLD', 'AU-WA', 'AU-TAS', 'AU-NT']) {
+    const scale = transferDutyScales[place];
+    for (const value of scale.slice(0, -1).flatMap(([, to]) => [to, String(Number(to) + 1)])) {
+      for (const use of ['primary', 'other']) {
+        const { duty: amount, bracket } = duty(value, place, use);
+        assert.deepEqual({ duty: amount, bracket }, transferDuty(value, scale), `${place} ${use} ${value}`);
+      }
+    }
+  }
+});
+
+test('each duty result names its land use and says where the rule differs', () => {
+  const result = (place, use, value = '1000000') => landTransferDuty(value, transferDutyScales[place], place, use, 'general');
+  assert.deepEqual(['residential', 'primary', 'other'].map((use) => result('AU-QLD', use).label), ['General transfer duty, residential land',
+    'General transfer duty, primary production land', 'General transfer duty, commercial or other land']);
+  const noted = Object.keys(PLACES).flatMap((place) => ['residential', 'primary', 'other'].filter((use) => result(place, use).note)
+    .map((use) => `${place} ${use}`));
+  assert.deepEqual(noted, ['AU-VIC primary', 'AU-VIC other', 'AU-SA primary', 'AU-SA other', 'AU-ACT primary', 'AU-ACT other']);
+  assert.match(result('AU-SA', 'other').note, /^No duty arises on qualifying land.*on or after 1 July 2018, unless the contract was made before that date/);
+  assert.match(result('AU-SA', 'primary').note, /^The general rates apply.*primary production land is not qualifying land/);
+  assert.match(result('AU-ACT', 'other').note, /nil up to \$2,100,000 and \$5\.00 per \$100 of the whole value/);
+  assert.match(result('AU-ACT', 'primary').note, /only if no part of the land/);
+  assert.match(result('AU-VIC', 'primary').note, /young farmer’s first farmland may be exempt if it is worth up to \$600,000, and may pay less if it is worth up to \$750,000.*ss 69AD to 69AF.*family farm to a relative may also be exempt \(s 56\)$/);
+  // The page names each scheme among what it leaves out.
+  assert.match(calculatorInclude('transfer-duty'), /<li>Victoria: the principal place of residence concession,[^<]* the young farmer exemption and concession, the family farm exemption,/);
+  assert.match(result('AU-VIC', 'other').note, /commercial and industrial property tax reform may be exempt/);
+  assert.equal(result('AU-NSW', 'residential', '3870000').note, undefined);
+  assert.equal(result('AU-NSW', 'residential', '3870001').note,
+    'Premium duty applies to residential land only; other land continues at $5.50 for every $100 over $1,290,000');
+});
+
+test('residential duty is the published scale’s, for every buyer and jurisdiction', () => {
+  for (const [place, scale] of Object.entries(transferDutyScales)) {
+    for (const value of ['1', ...scale.slice(0, -1).flatMap(([, to]) => [to, String(Number(to) + 1)]), '1000000000']) {
+      for (const buyer of ['general', 'established', 'new']) {
+        const r = landTransferDuty(value, scale, place, 'residential', buyer);
+        assert.deepEqual({ duty: r.duty, bracket: r.bracket }, transferDuty(value, scale), `${place} ${value} ${buyer}`);
+        assert.equal(r.scale, scale);
+      }
+    }
+  }
+});
+
+test('NSW land over the premium threshold that is not residential is refused, naming the sections', () => {
+  for (const use of ['primary', 'other']) {
+    assert.throws(() => landTransferDuty('3870001', transferDutyScales['AU-NSW'], 'AU-NSW', use, 'general'),
+      { message: 'Not computed: NSW land worth more than $3,870,000 may pay premium duty on a residential part, or on 2 hectares of a larger '
+        + 'residential parcel (Duties Act 1997 (NSW) ss 32A, 32B and 32C). If no part is residential land under section 32A, duty is '
+        + '$52,237 plus $5.50 for every $100, or part of $100, over $1,290,000.' }, use);
+  }
+});
+
+test('a first home buyer with other land gets a message on the buyer option chosen', () => {
+  const html = calculatorInclude('transfer-duty');
+  for (const use of ['primary', 'other']) {
+    for (const buyer of ['established', 'new']) {
+      assert.throws(() => landTransferDuty('500000', transferDutyScales['AU-SA'], 'AU-SA', use, buyer),
+        { message: 'First home buyer duty is for a home. Choose general rates for this land, or choose residential land.',
+          field: `transfer-duty-buyer-${buyer}` });
+      assert.match(html, new RegExp(`name="buyer" value="${buyer}" id="transfer-duty-buyer-${buyer}" />`));
+    }
+  }
+  assert.throws(() => landTransferDuty('500000', transferDutyScales['AU-SA'], 'AU-SA', 'toString', 'general'),
+    { message: 'Choose what the land is used for.' });
+  assert.deepEqual([...html.matchAll(/name="use" value="([a-z]+)"( checked)? \/>/g)].map(([, use, checked]) => [use, Boolean(checked)]),
+    [['residential', true], ['primary', false], ['other', false]]);
 });
 
 // Worked by hand from the scales read on 15 November 2026: at the top of a band the lower band
@@ -4985,6 +5078,21 @@ test('the Payday Super form identifies the statutory facts needed for its inputs
   assert.match(html, /positive, unrevoked SGC estimate/);
   assert.match(html, /initiated by the ATO or prompted by an invalid section 33 disclosure/);
   assert.match(html, /Approved voluntary disclosure before the assessment day/);
+});
+
+test('the SGC form shows only the fields of the chosen law, and a disclosure date only for a disclosure', () => {
+  const html = calculatorInclude('sgc-payday');
+  const show = (name) => html.slice(0, html.indexOf(` name="${name}"`)).split('<fieldset data-show-field=').at(-1).split('>')[0];
+  for (const name of ['payday', 'timing', 'next-payday', 'determination', 'earnings', 'earlier', 'on-time', 'late', 'received', 'assessment', 'assessed', 'disclosure']) {
+    assert.equal(show(name), '"regime" data-show-values="payday"', name);
+  }
+  assert.equal(show('disclosed'), '"disclosure" data-show-values="lodged" hidden disabled');
+  for (const name of ['year', 'quarter', 'wages', 'ote', 'contributions', 'statement']) {
+    assert.equal(show(name), '"regime" data-show-values="quarter" hidden disabled', name);
+  }
+  // The assumed rate follows the closed disclosure fieldset, still inside the Payday Super one.
+  assert.ok(html.indexOf('name="assumed-rate"') < html.indexOf('data-show-values="quarter"'));
+  assert.equal(html.match(/<fieldset\b/g).length, html.match(/<\/fieldset>/g).length);
 });
 
 // Regulation 13D counts from the payday: the 30-day period starting on it ends on day 29. Earnings
@@ -11351,9 +11459,9 @@ test('the age pension page opens on its example and dates its rates and sources'
 
 test('the age pension agrees with the australian-accounting command on every differential case', () => {
   const { engine, cases } = JSON.parse(readFileSync(new URL('./age-pension-engine-differential.json', import.meta.url), 'utf8'));
-  assert.match(engine, /australian-accounting at 709311b/);
+  assert.match(engine, /australian-accounting at 415d87b/);
   assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 183);
-  assert.equal(cases.length, 193);
+  assert.equal(cases.length, 456);
   let refused = 0;
   for (const { source, call, refused: code, ...want } of cases) {
     if (code) {
@@ -11364,7 +11472,8 @@ test('the age pension agrees with the australian-accounting command on every dif
     const { date: _date, relationship: _relationship, homeowner: _homeowner, rates_from: _from, rates: _rates, ...got } = calculations.agePension(call);
     assert.deepEqual(got, want, source);
   }
-  assert.equal(refused, 33);
+  assert.equal(refused, 32);
+  assert.equal(cases.filter((c) => c.rate_before_minimum).length, 90);
 });
 
 test('the age pension works the rules’ vectors', () => {
@@ -11376,15 +11485,17 @@ test('the age pension works the rules’ vectors', () => {
   assert.equal(rate(apNil({ relationship: 'couple' })), '933.00');
   assert.equal(rate(apNil({}, remote)), '1255.90');
   assert.equal(rate(apNil({ relationship: 'couple' }, remote)), '948.60');
-  assert.equal(rate(apNil({ ordinary_income: '2626.00' }, remote)), '55.90');
-  assert.deepEqual([calculations.agePension(apNil({}, elected)).max_rate, rate(apNil({ relationship: 'couple' }, elected))], ['1190.20', '897.20']);
-  assert.equal(rate(apNil({ ordinary_income: '2606.30' }, elected)), '0.05');
-  assert.equal(rate(apNil({ ordinary_income: '2606.40' }, elected)), '0.00');
+  assert.equal(rate(apNil({ ordinary_income: '2626.00' }, remote)), '61.60');
+  assert.deepEqual([calculations.agePension(apNil({}, elected)).max_rate, rate(apNil({ relationship: 'couple' }, elected))], ['1176.10', '886.60']);
+  assert.equal(rate(apNil({ ordinary_income: '2578.10' }, elected)), '0.05');
+  assert.equal(rate(apNil({ ordinary_income: '2578.20' }, elected)), '0.00');
   assert.equal(rate(apNil({}, { quarterly_energy_supplement: true })), '1223.60');
   assert.equal(rate(apNil({ relationship: 'couple' }, { quarterly_energy_supplement: true })), '922.40');
   assert.equal(rate(apNil({}, { quarterly_energy_supplement: true, ...elected })), '1176.10');
-  // The election is worked from its first read day; a part block of $250 reduces nothing (s 1064-G7).
-  assert.equal(apCode(apNil({ date: '2026-09-20' }, elected)), 'computed');
+  // The election takes out each period's own minimum supplement and the energy supplement, quarterly under s 915: (28,072.20 +
+  // 2,207.40 - 1,185.60) / 26, (28,607.80 + 2,249.00 - 1,211.60) / 26 and (29,520.40 + 2,293.20 - 1,235.00) / 26. A part block of $250 reduces nothing (s 1064-G7).
+  assert.deepEqual([['2025-09-20', '2025-26'], ['2026-03-20', '2025-26'], ['2026-09-20', '2026-27']].map(([date, year]) => rate(apNil({ date, year }, elected))),
+    ['1119.00', '1140.20', '1176.10']);
   assert.deepEqual(['333249.99', '333250'].map((assets) => calculations.agePension(apNil({ assets })).assets_reduction), ['0.00', '0.75']);
   assert.equal(rate(apNil({ relationship: 'couple' }, limited)), '124.90');
   assert.equal(rate(apNil({ ordinary_income: '2501.40' }, limited)), '100.00');
@@ -11392,6 +11503,20 @@ test('the age pension works the rules’ vectors', () => {
   // The election's nil rate still earns the remote area allowance (s 1064-H1(aa)); income above the cut-off does not.
   const nilElected = calculations.agePension(apNil({ ordinary_income: '2626.40' }, { ...elected, ...remote }));
   assert.deepEqual([nilElected.provisional_rate, nilElected.remote_area_allowance, nilElected.rate], ['0.00', '18.20', '18.20']);
+  // Without the election the rate is $1,237.70, the energy supplement included, so it is nil 'merely because' of it up to $2,701.40.
+  for (const [ordinary_income, allowed] of [['2680.00', '18.20'], ['2701.30', '18.20'], ['2701.40', '0.00']]) {
+    assert.equal(rate(apNil({ ordinary_income }, { ...elected, ...remote })), allowed, ordinary_income);
+  }
+  // Stating quarterly energy supplement false changes nothing under an election (s 915).
+  for (const relationship of ['single', 'couple']) {
+    for (const ordinary_income of ['0', '2526.00', '2680.00', '4200.00']) {
+      for (const more of [{}, remote]) {
+        const [no, yes] = [false, true].map((quarterly_energy_supplement) => calculations.agePension(apNil({ relationship, ordinary_income },
+          { ...elected, ...more, quarterly_energy_supplement })));
+        assert.deepEqual(no, yes, `${relationship} ${ordinary_income}`);
+      }
+    }
+  }
   const nil = calculations.agePension(apNil({ ordinary_income: '5000' }, remote));
   assert.deepEqual([nil.provisional_rate, nil.remote_area_allowance, nil.rate], ['0.00', '0.00', '0.00']);
   // Each indexed period, a non-homeowner, a couple's halved assets and both deeming bands.
@@ -11402,6 +11527,42 @@ test('the age pension works the rules’ vectors', () => {
   const couple = calculations.agePension(apNil({ relationship: 'couple', date: '2027-03-19', financial_assets: '200000', assets: '600000' }));
   assert.deepEqual([couple.deemed_income, couple.assets_reduction, couple.rates.assets_value_limit, couple.rates.income_free_area],
     ['203.38', '151.50', '249500.00', '396.00']);
+});
+
+// Social Security (Administration) Act 1999 s 43(5AA) and (5AB), compilation 164 (read 22 December 2026): the minimum pension
+// supplement amount (DSS Social Security Guide 5.2.8.10) plus the energy supplement, a year, over 26.
+test('the age pension raises a rate above nil to the minimum daily rate of its period', () => {
+  const rate = (more, stated) => calculations.agePension(apNil(more, stated)).rate;
+  // [day, year, relationship, the last assets that leave a rate, the first that leave nil, (minimum supplement + energy) / 26].
+  for (const [date, year, relationship, last, nil, minimum] of [
+    ['2025-09-20', '2025-26', 'single', '714250', '714500', '59.70'], ['2025-09-20', '2025-26', 'couple', '1073500', '1074000', '45.00'],
+    ['2026-03-20', '2025-26', 'single', '721750', '722000', '60.70'], ['2026-03-20', '2025-26', 'couple', '1084500', '1085000', '45.70'],
+    ['2026-09-20', '2026-27', 'single', '745500', '745750', '61.60'], ['2026-09-20', '2026-27', 'couple', '1120500', '1121000', '46.40'],
+  ]) {
+    assert.deepEqual([last, nil].map((assets) => rate({ date, year, relationship, assets })), [minimum, '0.00'], `${date} ${relationship}`);
+  }
+  assert.equal(rate({ assets: '740000' }), '61.60');
+  const raised = calculations.agePension(apNil({ assets: '745500' }));
+  assert.deepEqual([raised.rate_before_minimum, raised.minimum_rate, raised.rate, raised.rates.minimum_pension_supplement], ['0.20', '61.60', '61.60', '1235.00']);
+  // A rate at or above the minimum is left alone and shows no extra step: 61.60 and 61.61 from income 2 cents apart.
+  for (const [ordinary_income, kept] of [['2578.20', '61.60'], ['2578.18', '61.61']]) {
+    const r = calculations.agePension(apNil({ ordinary_income }));
+    assert.deepEqual([r.rate, r.minimum_rate, r.rate_before_minimum, r.rates.minimum_pension_supplement], [kept, undefined, undefined, undefined]);
+  }
+  // Remote area allowance is part of the rate the minimum is compared with (s 1064-A1 step 12(c)).
+  const remote = calculations.agePension(apNil({ ordinary_income: '2626.00' }, { remote_area: true, remote_area_child: false }));
+  assert.deepEqual([remote.provisional_rate, remote.remote_area_allowance, remote.rate_before_minimum, remote.rate], ['37.70', '18.20', '55.90', '61.60']);
+  // None applies under an election (s 43(5AA)(c)), the only days quarterly energy supplement is payable (s 915).
+  assert.equal(rate({ ordinary_income: '2598.20' }, { quarterly_energy_supplement: true }), '37.50');
+  assert.equal(rate({ ordinary_income: '2598.20' }, { pension_supplement_election: true }), '0.00');
+  assert.equal(rate({ ordinary_income: '2566.00' }, { pension_supplement_election: true }), '6.10');
+  const form = formDefaults(apHtml);
+  const shown = calculations.agePensionResult((name) => ({ ...form, assets: '740000', financial: '0', income: '0' })[name] ?? '', apAud);
+  assert.deepEqual(shown.rows.slice(0, 1).concat(shown.rows.slice(5, 7)), [['Age pension a fortnight', '$61.60'], ['Rate before the minimum', '$16.70'],
+    ['Minimum rate a fortnight', '$61.60']]);
+  assert.deepEqual(shown.tables.working[3], ['Minimum pension supplement a year', 'Social Security (Administration) Act 1999 s 43(5AB)', '$1,235.00']);
+  for (const stated of ['C2004A00580/2026-09-19/text', 'section 43(5AA) and (5AB)', 'read 22 December 2026', '$61.60 a fortnight single and $46.40 for each member',
+    '$60.70 and $45.70 from 20 March 2026', '$59.70 and $45.00 from 20 September 2025', 'counts towards that minimum']) assert.ok(apHtml.includes(stated), stated);
 });
 
 test('the age pension refuses each case the command refuses, with its code', () => {
@@ -11436,7 +11597,7 @@ test('the age pension refuses each case the command refuses, with its code', () 
     [facts({ advance_deduction: true }), 'age_pension.case_not_built'],
     [facts({ armed_services_payment: true, rate_before_november_1986: true }), 'age_pension.case_not_built'],
     [facts({ remote_area: true, remote_area_child: true }), 'age_pension.case_not_built'],
-    [{ ...facts({ pension_supplement_election: true }), date: '2026-09-19' }, 'age_pension.case_not_built'],
+    [{ ...facts({ pension_supplement_election: true }), date: '2026-09-19' }, 'computed'],
     [facts({ pension_supplement_election: true, armed_services_payment: true, rate_before_november_1986: false }), 'age_pension.case_not_built'],
     [{ ...c(), ordinary_income: '-1' }, 'input.amount_invalid'],
     [{ ...c(), assets: '1.001' }, 'input.amount_invalid'],
@@ -11472,12 +11633,15 @@ test('the age pension form derives the year from the day and states only the cir
     'Deeming rates, below and above the threshold', 'Income free area a fortnight', 'Assets value limit, each member', 'Remote area allowance a year',
     'Rate limit a year']);
   const elected = result({ 'pension-supplement-election': 'yes' });
-  assert.equal(elected.tables.working[3][0], 'Minimum pension supplement taken out a year');
+  assert.deepEqual(elected.tables.working[2].slice(0, 2), ['Minimum pension supplement taken out a year', 's 1064-BA4']);
   assert.equal(elected.inputs.endsWith('; with the minimum pension supplement election'), true);
+  assert.equal(elected.tables.working.some(([label]) => label === 'Energy supplement a year'), false);
+  assert.match(elected.note, /election makes the energy supplement quarterly as well \(section 915\), so this fortnightly rate leaves both out$/);
+  assert.doesNotMatch(all.note, /section 915/);
   assert.throws(() => result({ 'advance-deduction': 'yes' }), { code: 'age_pension.case_not_built' });
 });
 
-// ryanduguid/australian-accounting packages/australian-tax-calculators/tests/centrelink.rs at d6c0f7b, DSS Social Security Guide
+// ryanduguid/australian-accounting packages/australian-tax-calculators/tests/centrelink.rs at 415d87b, DSS Social Security Guide
 // and Services Australia JobSeeker payment pages, read 2 December 2026.
 const jsHtml = readFileSync(new URL('../_includes/calculators/jobseeker-payment.html', import.meta.url), 'utf8');
 const jsAud = aud;
@@ -11500,8 +11664,8 @@ test('the JobSeeker payment page opens on its example and dates its rates and so
 
 test('the JobSeeker payment agrees with the australian-accounting command on every differential case', () => {
   const { engine, cases } = JSON.parse(readFileSync(new URL('./jobseeker-payment-engine-differential.json', import.meta.url), 'utf8'));
-  assert.match(engine, /australian-accounting at d6c0f7b/);
-  assert.equal(cases.length, 514);
+  assert.match(engine, /australian-accounting at 415d87b/);
+  assert.equal(cases.length, 683);
   let refused = 0;
   for (const { source, call, refused: code, ...want } of cases) {
     if (code) {
@@ -11513,6 +11677,7 @@ test('the JobSeeker payment agrees with the australian-accounting command on eve
     assert.deepEqual(got, want, source);
   }
   assert.equal(refused, 38);
+  assert.equal(cases.filter((c) => c.rate_before_minimum).length, 73);
 });
 
 test('the JobSeeker payment reproduces every published limit, taper and partner income rule', () => {
@@ -11520,9 +11685,9 @@ test('the JobSeeker payment reproduces every published limit, taper and partner 
   for (const [situation, pha, extra, total, below, left, limit] of [
     ['single', false, {}, '833.70', '1557.00', '0.10', '1557.17'],
     ['single_with_child', false, {}, '892.80', '1655.50', '0.10', '1655.67'],
-    ['single_principal_carer', true, {}, '899.80', '2399.00', '0.20', '2399.50'],
-    ['single_55_after_9_months', true, {}, '899.80', '1667.00', '0.20', '1667.34'],
-    ['single_partial_capacity', true, {}, '899.80', '1667.00', '0.20', '1667.34'],
+    ['single_principal_carer', true, {}, '899.80', '2399.00', '7.00', '2399.50'],
+    ['single_55_after_9_months', true, {}, '899.80', '1667.00', '7.00', '1667.34'],
+    ['single_partial_capacity', true, {}, '899.80', '1667.00', '7.00', '1667.34'],
     ['partnered', false, { partner: 'not_receiving', partner_income: '0.00' }, '763.00', '1439.00', '0.20', '1439.34'],
   ]) {
     assert.equal(paid({ situation, pharmaceutical_allowance: pha, ordinary_income: '150.00', ...extra }), total, situation);
@@ -11539,6 +11704,28 @@ test('the JobSeeker payment reproduces every published limit, taper and partner 
   assert.equal(paid({ situation: 'partnered', partner: 'pension', pharmaceutical_allowance: true, ordinary_income: '0.00', partner_income: '0.00' }), '766.50');
   assert.equal(paid({ date: '2026-12-31', pharmaceutical_allowance: true, ordinary_income: '0.00' }), '840.70');
   assert.equal(paid({ date: '2027-03-19', ordinary_income: '0.00' }), '833.70');
+});
+
+// Social Security (Administration) Act 1999 s 43(4) and (5)(a)(i), compilation 164 (read 22 December 2026).
+test('the JobSeeker payment raises a rate above nil that includes pharmaceutical allowance to the allowance', () => {
+  const work = (more) => { const r = calculations.jobseekerPayment({ ...jsBase(), pharmaceutical_allowance: true, ...more }); return [r.rate_before_minimum, r.rate]; };
+  const older = { situation: 'single_55_after_9_months' };
+  const partnered = { situation: 'partnered', partner: 'not_receiving' };
+  for (const [more, want] of [
+    [{ ...older, ordinary_income: '1660' }, ['4.40', '7.00']],
+    [{ ...older, ordinary_income: '1655.66' }, [undefined, '7.00']],
+    [{ ...older, ordinary_income: '1655.33' }, [undefined, '7.20']],
+    [{ ...older, ordinary_income: '1667.34' }, [undefined, '0.00']],
+    [{ ...older, ordinary_income: '1655.33', pharmaceutical_allowance: false }, [undefined, '0.20']],
+    [{ ...partnered, ordinary_income: '1440' }, ['3.10', '3.50']],
+    [{ ...partnered, ordinary_income: '1445.17' }, [undefined, '0.00']],
+  ]) assert.deepEqual(work(more), want, JSON.stringify(more));
+  const form = formDefaults(jsHtml);
+  const shown = calculations.jobseekerResult((name) => ({ ...form, situation: 'single_55_after_9_months', 'pharmaceutical-allowance': 'yes',
+    'ordinary-income': '1660' })[name] ?? '', jsAud);
+  assert.deepEqual([shown.rows[0], shown.rows[3]], [['JobSeeker payment a fortnight', '$7.00'], ['Rate before the minimum', '$4.40']]);
+  assert.deepEqual(shown.tables.working.at(-1), ['Minimum rate a fortnight', 'Social Security (Administration) Act 1999 s 43(4) and (5)', '$7.00']);
+  for (const stated of ['C2004A00580/2026-09-19/text', 'section 43(4) and (5)', '$7.00 a fortnight single and $3.50 partnered']) assert.ok(jsHtml.includes(stated), stated);
 });
 
 test('the JobSeeker payment refuses each case the command refuses and builds each form row', () => {

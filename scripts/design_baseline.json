@@ -90,7 +90,7 @@
       "5c5f2d2be21ad7c7809117bcf21d76973869bc12c1e0f6c6ad8dd41721179df4"
     ],
     "rates/transfer-duty/index.html": [
-      "8fd211ab8ae23beb0bc328fc6a6345e225ef58f37a3c2d4fc4479add1ff30c8a"
+      "ec375beb3a072b6c2bc515ab23d64ffcf0fe7108b604bcf807f1971edd63ea7f"
     ],
     "reformed-agent/index.html": [
       "2b28b691acaa1a91d742a624895ecb8e2958db69675c7f925010e285ea41cbe8"
@@ -144,7 +144,7 @@
       "4664d0a364d769812552ecec0762be59f0826c00dc6b0b91593df25b6ab6251c"
     ],
     "tools/business-calculators/age-pension/index.html": [
-      "cea951c3a40ee82a847b99bc377beb8833896a94e279bae37e9a4533f4b04403"
+      "a1103b2b19a5d7c76bb3d487534834db5144828598772818b49ca6999f939c9a"
     ],
     "tools/business-calculators/alcohol-excise/index.html": [
       "3db5fec87233945fe23e0aed138364a3dfc8da76bd9470e0aebccdda15e9e698"
@@ -180,7 +180,7 @@
       "c7da277a5b0ffde1ed1176684187e44ca59b7a88468ed4445bfbec4c696ba7a1"
     ],
     "tools/business-calculators/cgt-concessions/index.html": [
-      "ec639067667e6f56119264fb033dc4c9e15683696d89f7adc715d1778f250773"
+      "99031ca3e6163384b43a5b04a1334be2e316e1f5c9c09edb1e0d8407bf7b6f07"
     ],
     "tools/business-calculators/cgt-rollover/index.html": [
       "a65ca23e5e2d8376de8fd0f4d3d13ebfd540a8c4432902c903a93eb9336251b8"
@@ -213,7 +213,7 @@
       "e5037eba3039d5730d92e9ec6f1848e8537be915ac3693ef4ee57f341263ad14"
     ],
     "tools/business-calculators/div7a-schedule/index.html": [
-      "c9e9ad65b79fe716b96da735990ae5a1ba4adb6b27649aa35120cb4c3a1905b4"
+      "4c699a8c4be7b7e0524088f2511bfb50575ba149c26bac3b9c09dcb50ad0c347"
     ],
     "tools/business-calculators/div7a/index.html": [
       "213f49ae1905d4c7bb39f0c1393f0d9a29afbb291a4ad0ad633a97a9cc4408f3"
@@ -282,7 +282,7 @@
       "b4257e7a89847ff25b96ec5560a0f833658d95c1f7cc446d99893c943d709e25"
     ],
     "tools/business-calculators/gic-payment-plan/index.html": [
-      "8a549988369104314f7e95af17836a6be79dadc6fc81d80e7881107de30e20ed"
+      "8a9baed5a1e865aebbfae3eaecbb8ee619aaa8880713192cd4e59ffd92e0d91f"
     ],
     "tools/business-calculators/gst-adjustments/index.html": [
       "b2e447b651b47e0d70992137ebbc8d4be3b6ab3cbc514878c01ed53a126db4fa"
@@ -324,7 +324,7 @@
       "d99174b6126771198fe0117e3e68b21cca32999f7742b69a092eb7c903c0ab20"
     ],
     "tools/business-calculators/jobseeker-payment/index.html": [
-      "96aba6e74c62dda2391e08dab74754f76a2f71fbab70da466ee5f2a63c423491"
+      "3c4612d4bee36b1721d5737a662f0513ffac45d15e7cdbf42c46b93ea7c9ef20"
     ],
     "tools/business-calculators/land-tax/index.html": [
       "90b1d2897a81b87c05cb1a74bb0937f468ac5e1806fa0b19603b5fff589b9e09"
@@ -447,7 +447,7 @@
       "8f2bd4318a3504efe95bb25da56ba8fbe96ec773dfda1a70ef3a49a84566a634"
     ],
     "tools/business-calculators/transfer-duty/index.html": [
-      "2b91f7345f8bf2735f6b17f664004a60197ab3f595e443dd1d2c6dca6363f094"
+      "778926a98ae33cb8b2877a8ac705ee8f4b043b9026f0976f7ac1fe05bb34e40d"
     ],
     "tools/business-calculators/trust-loss-tests/index.html": [
       "69bde47a8c41db778d0261534575510d0bf1d84a83a5e88fb2ef5a6ce83d5892"
@@ -513,7 +513,7 @@
       "251da169c8971dfbc468574ae1579ea758b4ce95d27830b79d9d659baee29ccb"
     ],
     "tools/individual-tax/income-tax/index.html": [
-      "3d913b28a94e349ff8a0dd5b50a9a7e3c1f11261dca76e985ca7b3ac6db28d0f"
+      "97afd768b59056d5e32ff164e5b5426ddc77a6bd3738a317186ac523137d76ad"
     ],
     "tools/individual-tax/income-tests/index.html": [
       "059533df889c6b9692655ac27555927c1e20d392ad12b8b670235c930b8ffc41"
@@ -555,7 +555,7 @@
       "8512735fc9a9099b8c86203f9ce9bbc263c09534ac8f869c4d9a97b433c8e02a"
     ],
     "tools/individual-tax/take-home-pay/index.html": [
-      "3290d34f837a2f11b4f65c8a8a653406e849b8a62a54d720d5e98c6237ddef06"
+      "71df99b2ba5f1bdce9b168c4ca09cfd62412f64dadc4c1a53b27ee749f289b73"
     ],
     "tools/individual-tax/transfer-balance/index.html": [
       "01f654ac0756f085c7fead43ad0a2953488bba7eae6ec3ddfd8633896bcab7e8"
@@ -626,7 +626,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "29a2f340e14eb73e1f5088c3aff4609e0c4526cec848f9f9dea41f76c8321919"
+    "sitemap.xml": "d6fd1dc761d93b56965f728a18d53dc78cb4f1867b6213697353aefb1c7e63f2"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

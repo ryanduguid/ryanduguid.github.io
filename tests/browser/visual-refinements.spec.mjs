@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { expect, test } from '@playwright/test';
-import { waitForCalculator } from './calculator-ready.mjs';
+import { resultText, waitForCalculator } from './calculator-ready.mjs';
 import { projectKind } from './project-kind.mjs';
 
 // Guards for the 5 October 2026 visual refinement pass: result rows that still
@@ -47,7 +47,7 @@ test('calculator results show labelled rows and keep the exact sentence text', a
     await form.getByRole('button', { name: 'Calculate', exact: true }).click();
     const output = form.locator('output');
     await expect(output).toHaveAttribute('aria-atomic', 'true');
-    expect(await output.evaluate((element) => element.textContent), name).toBe(sentence);
+    expect(await resultText(output), name).toBe(sentence);
     const rows = output.locator('.result-row');
     const labels = [...sentence.matchAll(/(?:^|\. )([^.:]+): /g)].map(([, label]) => label).slice(1);
     await expect(rows.locator('.result-label')).toHaveText(labels);
@@ -71,7 +71,7 @@ async function calculateCashForecast(page) {
 
 test('the cash forecast result keeps its sentence and stays one column', async ({ page }) => {
   const form = await calculateCashForecast(page);
-  expect(await form.locator('output').evaluate((element) => element.textContent)).toBe(
+  expect(await resultText(form.locator('output'))).toBe(
     'Inputs: week 1 from 28 Sept 2026, opening cash $200.00, buffer $100.00, receipt of $100.00 in week 1 delayed 2 weeks. Closing cash: $9,300.00. Lowest opening or weekly closing balance: $200.00. Funding gap to the buffer: $0.00. Receipts deferred beyond week 13: $0.00.'
   );
   expect(await form.evaluate((element) => getComputedStyle(element).display)).not.toBe('grid');

@@ -3,6 +3,7 @@
 
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
@@ -25,6 +26,7 @@ import {
   parseShareFragment,
   readStoredIncomeYear,
   resolveIncomeYear,
+  showsFor,
   validateFieldValue,
   writeStoredIncomeYear,
 } from '../assets/calculator-state.mjs';
@@ -131,6 +133,15 @@ test('scenario state includes choices and structured lines and excludes personal
   elements[2].value = 'private marker';
   elements[2].closest = selector => selector.includes(':disabled') ? {} : null;
   assert.equal(readFormValues(form, schema).has('benefits'), false);
+  // An invalid amount blocks a link whilst its field shows, not once the field is hidden; a valid one is kept.
+  const amount = elements.namedItem('invoice-amount');
+  schema.fields.get('invoice-amount').min = 0;
+  amount.value = '-5';
+  assert.throws(() => buildShareFragment(schema, readFormValues(form, schema)), /below the allowed minimum/);
+  amount.closest = selector => selector.includes('[hidden]') ? {} : null;
+  assert.equal(readFormValues(form, schema).has('invoice-amount'), false);
+  amount.value = '40';
+  assert.equal(readFormValues(form, schema).get('invoice-amount'), '40');
 });
 
 test('structured rows reject private text before sharing, export or import', () => {
@@ -576,4 +587,14 @@ test('TO-3 storage helpers survive blocked storage and reject corrupted values',
     get() { throw new Error('SecurityError: access denied'); },
   });
   assert.equal(getSafeLocalStorage(throwingWin), null);
+});
+
+test('a typed number shows a conditional fieldset however it is written, and every served value still shows its own', () => {
+  assert.deepEqual(['2', '02', '2.0', '20', '0', '00', '', '21', '-1', 'x'].map((value) => showsFor('1 2 20', value)),
+    [true, true, true, true, false, false, false, false, false, false]);
+  const folder = new URL('../_includes/calculators/', import.meta.url);
+  const lists = readdirSync(folder).flatMap((file) => [...readFileSync(new URL(file, folder), 'utf8') // eslint-disable-line security/detect-non-literal-fs-filename -- the calculator includes this folder lists
+    .matchAll(/data-show-values="([^"]*)"/g)].map(([, values]) => values));
+  assert.ok(lists.length > 100, String(lists.length));
+  for (const values of lists) for (const value of values.split(' ')) assert.equal(showsFor(values, value), true, `${value} in ${values}`);
 });

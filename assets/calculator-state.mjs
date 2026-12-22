@@ -348,10 +348,9 @@ export function buildScenarioJson(schema, values) {
  * Atomic: returns a fresh Map only if every check passes; throws otherwise.
  * @param {FormSchema} schema
  * @param {string} text
- * @param {Map<string, string | boolean>} [existingValues]
  * @returns {Map<string, string | boolean>}
  */
-export function parseScenarioJson(schema, text, existingValues) {
+export function parseScenarioJson(schema, text) {
   assertRawJsonSafe(text);
   let parsed;
   try {
@@ -393,7 +392,7 @@ export function parseScenarioJson(schema, text, existingValues) {
     staged.set(fieldName, validateFieldValue(spec, rawValue));
   }
 
-  validateCrossFieldConstraints(schema.calculator, buildEffectiveValues(schema, staged, existingValues));
+  validateCrossFieldConstraints(schema.calculator, buildEffectiveValues(schema, staged));
   return staged;
 }
 
@@ -489,7 +488,26 @@ export function isEmbeddedContext(win = window) {
 }
 
 /**
- * Reads current field values from a calculator form into a Map.
+ * Whether a field's value is one of the space-separated values that show a conditional fieldset. A typed number is
+ * compared as the number it is, so 02 shows what 2 shows.
+ * @param {string} showValues @param {string} value
+ */
+export const showsFor = (showValues, value) => showValues.split(' ')
+  .includes(value !== '' && Number.isFinite(Number(value)) ? String(Number(value)) : value);
+
+/** @param {FieldSpec} spec @param {string} value */
+function isValidValue(spec, value) {
+  try {
+    validateFieldValue(spec, value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Reads current field values from a calculator form into a Map. A field out of use is left out if it holds pasted rows,
+ * or a value its limits refuse: neither the calculation nor the visitor sees it, so it must not stop a link or file.
  * @param {HTMLFormElement} form
  * @param {FormSchema} schema
  * @returns {Map<string, string | boolean>}
@@ -506,8 +524,9 @@ export function readFormValues(form, schema) {
       if (box instanceof HTMLInputElement) values.set(name, box.checked);
     } else {
       const el = form.elements.namedItem(name);
-      if (el instanceof HTMLTextAreaElement && el.closest(':disabled, [hidden]')) continue;
-      if (el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement) values.set(name, el.value);
+      if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement)) continue;
+      if (el.closest(':disabled, [hidden]') && (el instanceof HTMLTextAreaElement || !isValidValue(spec, el.value))) continue;
+      values.set(name, el.value);
     }
   }
   return values;
