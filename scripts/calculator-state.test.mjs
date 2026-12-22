@@ -142,6 +142,9 @@ test('scenario state includes choices and structured lines and excludes personal
   assert.equal(readFormValues(form, schema).has('invoice-amount'), false);
   amount.value = '40';
   assert.equal(readFormValues(form, schema).get('invoice-amount'), '40');
+  // A field the form does not hold is left out.
+  schema.fields.set('absent', schema.fields.get('invoice-amount'));
+  assert.equal(readFormValues(form, schema).has('absent'), false);
 });
 
 test('structured rows reject private text before sharing, export or import', () => {
