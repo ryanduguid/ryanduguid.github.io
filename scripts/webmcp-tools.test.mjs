@@ -541,7 +541,7 @@ test('income tax tool returns the page worked example: the ATO’s Tom with $21,
   assert.deepEqual([owing.lowIncomeTaxOffset, owing.lowAndMiddleIncomeTaxOffset, owing.refund, owing.amountOwing],
     ['325.00', '1275.00', '0.00', '4392.00']);
   const family = await individual['income-tax'].execute({ incomeYear: '2026-27', residency: 'resident', taxableIncome: 113001,
-    spouseIncome: 100000, dependentChildren: 3, daysWithoutHospitalCover: 365 });
+    spouseIncome: 100000, spouseTaxableIncome: 100000, dependentChildren: 3, daysWithoutHospitalCover: 365 });
   assert.equal(family.medicareLevySurcharge, '1130.01');
   assert.equal(family.workingAustraliansTaxOffset, undefined);
 });

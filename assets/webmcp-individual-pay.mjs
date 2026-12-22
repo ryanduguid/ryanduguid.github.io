@@ -12,11 +12,12 @@ const settled = (value) => ({ refund: dollars(Math.max(0, value)), amountOwing: 
 
 const INCOME_TAX_DESCRIPTION = 'One Australian individual\'s income tax for a full income year in AUD: tax on taxable income, the low '
   + 'income tax offset, the low and middle income tax offset for 2020-21 and 2021-22, the working Australians tax offset '
-  + 'from 2027-28 (on netLabourIncome, applied first), the Medicare levy, the Medicare '
+  + 'from 2027-28 (on netLabourIncome, applied first), the Medicare levy with its low-income and family reductions, the Medicare '
   + 'levy surcharge for the days without private patient hospital cover and any compulsory study loan repayment, '
   + 'less the tax withheld, as a refund or an amount owing, each rounded half up to the cent. Every rate is cited '
-  + `on ${INDIVIDUAL}income-tax/. It does not compute other offsets, deductions, the Medicare levy reduction `
-  + 'for families or a Medicare levy exemption, a working holiday maker who is an Australian resident or has other '
+  + `on ${INDIVIDUAL}income-tax/. A year in which the family reduction applies has no study loan repayment. `
+  + 'It does not compute the seniors and pensioners tax offset or the higher Medicare levy thresholds of a person or spouse '
+  + 'entitled to it, other offsets, deductions, a Medicare levy exemption, the person\'s or their spouse\'s, a spouse who was not an Australian resident, a family that changed during the year, a working holiday maker who is an Australian resident or has other '
   + 'income besides working holiday taxable income, a first home super saver released amount, '
   + 'an amount on which family trust '
   + 'distribution tax has been paid, or the 2023-24 and earlier reduction of income for surcharge purposes by a super '
@@ -126,17 +127,30 @@ export function incomeTaxTool(taxEstimate, incomeYears) {
       studyLoan: { type: 'boolean', description: 'true when the person has a HELP or other study or training loan.' },
       daysWithoutHospitalCover: whole(0, 366, 'Days in the year without private patient hospital cover; 0 when omitted.'),
       spouseIncome: whole(0, 1e9, 'A spouse all year: their income for surcharge purposes in whole AUD. Omit with no spouse.'),
+      spouseTaxableIncome: whole(0, 1e9, 'Required with spouseIncome for a resident or part-year resident: the spouse\'s taxable '
+        + 'income in whole AUD, for the Medicare levy family reduction.'),
       dependentChildren: whole(0, 20, 'Dependent children; 0 when omitted.'),
+      soleCare: { type: 'boolean', description: 'Required for a resident or part-year resident with dependentChildren and no spouse: '
+        + 'true when the person had sole care of any of them, and no spouse at any time in the year.' },
+      familyTaxBenefitChildren: whole(0, 20, 'Required with soleCare true: the dependent children for whom Family Tax Benefit was '
+        + 'payable to the person for any part of the year.'),
       taxWithheld: text('amount', 'Tax withheld over the year in AUD with at most 2 decimal places; "0" when omitted.'),
     }, ['incomeYear', 'residency', 'taxableIncome']),
     run({ incomeYear, residency, taxableIncome, reportableFringeBenefits = 0, reportableSuperContributions = 0,
       totalNetInvestmentLoss = 0, exemptForeignEmploymentIncome = 0, studyLoan = false, daysWithoutHospitalCover = 0,
-      spouseIncome, dependentChildren = 0, taxWithheld = '0', partYear, netLabourIncome }) {
+      spouseIncome, spouseTaxableIncome, dependentChildren = 0, soleCare, familyTaxBenefitChildren, taxWithheld = '0', partYear,
+      netLabourIncome }) {
       if ((residency === 'part-year') !== (partYear !== undefined)) throw new Error('Give partYear with residency part-year only.');
+      if (spouseTaxableIncome !== undefined && spouseIncome === undefined) throw new Error('Give spouseIncome with spouseTaxableIncome.');
+      if ((soleCare === true) !== (familyTaxBenefitChildren !== undefined)) {
+        throw new Error('Give familyTaxBenefitChildren with soleCare true only.');
+      }
       const r = taxEstimate({ year: incomeYear, residency, taxable: String(taxableIncome),
         fringe: String(reportableFringeBenefits), super: String(reportableSuperContributions),
         losses: String(totalNetInvestmentLoss), foreign: String(exemptForeignEmploymentIncome), studyLoan,
         uncoveredDays: String(daysWithoutHospitalCover), spouse: spouseIncome === undefined ? null : String(spouseIncome),
+        spouseTaxable: spouseTaxableIncome === undefined ? undefined : String(spouseTaxableIncome),
+        soleCare: soleCare === false ? null : soleCare && String(familyTaxBenefitChildren),
         children: String(dependentChildren), withheld: taxWithheld, partYear: partYear && { months: partYear.monthsResident,
           nonResidentDays: partYear.nonResidentDays, eligiblePensioner: partYear.eligiblePensioner },
         netLabour: netLabourIncome === undefined ? undefined : String(netLabourIncome) });
@@ -144,7 +158,10 @@ export function incomeTaxTool(taxEstimate, incomeYears) {
         ...(partYear ? { taxFreeThreshold: dollars(Number(r.threshold)) } : {}),
         taxOnTaxableIncome: dollars(r.tax), ...(r.wato === undefined ? {} : { workingAustraliansTaxOffset: dollars(r.wato) }),
         lowIncomeTaxOffset: dollars(r.offset), lowAndMiddleIncomeTaxOffset: dollars(r.lmito),
-        medicareLevy: dollars(r.medicare), medicareLevySurcharge: dollars(r.surcharge), studyLoanRepayment: dollars(r.studyLoan),
+        medicareLevy: dollars(r.medicare),
+        ...(r.familyReduction ? { medicareLevyFamilyReduction: { familyTaxableIncome: dollars(r.familyReduction.income),
+          familyThreshold: dollars(r.familyReduction.threshold), levyWithoutIt: dollars(r.familyReduction.before) } } : {}),
+        medicareLevySurcharge: dollars(r.surcharge), studyLoanRepayment: dollars(r.studyLoan),
         total: dollars(r.assessed), taxWithheld: dollars(r.withheld), ...settled(r.refund), currency: 'AUD',
         source: `${INDIVIDUAL}income-tax/`,
       };

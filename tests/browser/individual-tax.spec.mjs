@@ -194,6 +194,124 @@ test('a foreign resident pays no Medicare levy or surcharge and gets no offset',
     'A foreign resident gets no low income tax offset and pays no Medicare levy or surcharge.');
 });
 
+test('the income tax form asks about a family only where the Medicare levy depends on it', async ({ page }) => {
+  await page.goto('/tools/individual-tax/income-tax/');
+  const form = page.locator('#income-tax form');
+  await waitForCalculator(form);
+  const calculate = form.getByRole('button', { name: 'Calculate', exact: true });
+  const residency = (value) => form.locator(`input[name="residency"][value="${value}"]`);
+  const spouse = (value) => form.locator(`input[name="spouse"][value="${value}"]`);
+  const spouseTaxable = form.getByLabel('Spouse’s taxable income for the year (whole dollars)');
+  const soleCare = form.getByRole('group', { name: /^Did you have sole care of any of them/ });
+  const benefit = form.getByLabel(/^Children for whom Family Tax Benefit was payable/);
+  const children = form.getByLabel('Dependent children', { exact: true });
+  await form.locator('input[name="year"][value="2025-26"]').check();
+  await form.getByLabel('Taxable income (whole dollars)', { exact: true }).fill('45000');
+  await form.locator('#income-tax-fringe').fill('0');
+  await form.locator('#income-tax-uncovered').fill('0');
+  await form.locator('input[name="study-loan"][value="yes"]').check();
+  for (const question of [spouseTaxable, soleCare, benefit]) await expect(question).toBeHidden();
+
+  // The spouse's taxable income opens empty and must be answered.
+  await spouse('yes').check();
+  await expect(spouseTaxable).toHaveValue('');
+  await expect(spouseTaxable).toHaveAccessibleDescription(/Enter 0 if your spouse had no taxable income\.$/);
+  await children.fill('2');
+  await calculate.click();
+  await expect(spouseTaxable).toBeFocused();
+  await expect(spouseTaxable).toHaveAttribute('aria-invalid', 'true');
+  await expect(form.locator('output .result-row')).toHaveCount(0);
+  await spouseTaxable.fill('0');
+  await calculate.click();
+  await expect(row(form, 'Medicare levy')).toHaveText('$0.00');
+  await expect(row(form, 'Study and training loan repayment')).toHaveText('$0.00');
+  await expect(form.locator('output .result-note')).toContainText('No study or training loan repayment is due for a year in which that reduction applies');
+  await expect(soleCare).toBeHidden();
+
+  // No spouse: sole care, then Family Tax Benefit, however the number of children is typed.
+  await spouse('no').check();
+  await expect(spouseTaxable).toBeHidden();
+  for (const typed of ['0', '02']) {
+    await children.fill(typed);
+    await expect(soleCare).toBeVisible({ visible: typed !== '0' });
+  }
+  await soleCare.getByLabel('Yes').check();
+  await benefit.fill('3');
+  await calculate.click();
+  await expect(benefit).toBeFocused();
+  await expect(benefit).toHaveAccessibleDescription('Enter no more children with Family Tax Benefit than dependent children.');
+  const { violations } = await new AxeBuilder({ page }).include('#income-tax').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(violations).toEqual([]);
+  await benefit.fill('2');
+  await calculate.click();
+  await expect(row(form, 'Medicare levy')).toHaveText('$0.00');
+
+  // Nobody who pays no levy is asked, and an unanswered question does not stop them.
+  await soleCare.getByLabel('Yes').evaluate((radio) => { radio.checked = false; });
+  await benefit.fill('');
+  await form.locator('input[name="study-loan"][value="no"]').check();
+  for (const value of ['foreign', 'working-holiday']) {
+    await residency(value).check();
+    for (const answer of ['no', 'yes']) {
+      await spouse(answer).check();
+      for (const question of [spouseTaxable, soleCare, benefit]) await expect(question).toBeHidden();
+      await expect(form.getByRole('group', { name: 'Medicare levy for a family' })).toBeHidden();
+      await calculate.click();
+      await expect(row(form, 'Medicare levy')).toHaveText('$0.00');
+    }
+  }
+  await residency('part-year').check();
+  await expect(spouseTaxable).toBeVisible();
+});
+
+test('a saved scenario keeps the spouse’s taxable income, and one made before the question asks for it', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const url = '/tools/individual-tax/income-tax/';
+  await page.goto(url);
+  const form = page.locator('#income-tax form');
+  await waitForCalculator(form);
+  const calculate = form.getByRole('button', { name: 'Calculate', exact: true });
+  const spouseTaxable = form.locator('#income-tax-spouse-taxable');
+  await form.locator('input[name="spouse"][value="yes"]').check();
+  await spouseTaxable.fill('23000');
+  await form.getByRole('button', { name: 'Copy share link', exact: true }).click();
+  await expect(form.locator('.calc-utility-status')).toContainText('Share link copied');
+  const link = new URL(await page.evaluate(() => navigator.clipboard.readText()));
+  const saved = new URLSearchParams(link.hash.slice(1));
+  expect(saved.get('f.spouse-taxable')).toBe('23000');
+  await form.getByRole('button', { name: 'Clear all inputs', exact: true }).click();
+  await expect(spouseTaxable).toBeHidden();
+  await expect(spouseTaxable).toHaveValue('');
+
+  const inputs = Object.fromEntries([...saved].filter(([key]) => key.startsWith('f.')).map(([key, value]) => [key.slice(2), value]));
+  const load = (values) => form.locator('input[type="file"]').setInputFiles({ name: 'scenario.json', mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({ schemaVersion: 1, calculator: 'income-tax', inputs: values })) });
+  const { 'spouse-taxable': taxable, ...before } = inputs;
+  await load(before);
+  await expect(form.locator('.calc-utility-status')).toContainText('Scenario loaded');
+  await calculate.click();
+  await expect(spouseTaxable).toBeFocused();
+  await load(inputs);
+  await expect(spouseTaxable).toHaveValue(taxable);
+  await calculate.click();
+  await expect(form.locator('output .result-inputs')).toContainText('spouse’s taxable income $23,000.00');
+  await page.emulateMedia({ media: 'print' });
+  await expect(form.locator('output .result-inputs')).toBeVisible();
+  await page.emulateMedia({ media: null });
+
+  // A link made before the question existed.
+  saved.delete('f.spouse-taxable');
+  const recipient = await context.newPage();
+  await recipient.goto(`${url}#${saved}`);
+  const opened = recipient.locator('#income-tax form');
+  await waitForCalculator(opened);
+  await expect(opened.locator('#income-tax-spouse-taxable')).toHaveValue('');
+  await opened.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(opened.locator('#income-tax-spouse-taxable')).toBeFocused();
+  await expect(opened.locator('output .result-row')).toHaveCount(0);
+  await recipient.close();
+});
+
 test('a foreign resident keeps the fixed zone offset and is refused zone dependants on both main and embed routes', async ({ page }) => {
   for (const route of ['/tools/individual-tax/income-tax/', '/tools/individual-tax/income-tax/embed/']) {
     await page.goto(route);

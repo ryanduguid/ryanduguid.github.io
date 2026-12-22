@@ -489,6 +489,14 @@ export function isEmbeddedContext(win = window) {
 }
 
 /**
+ * Whether a field's value is one of the space-separated values that show a conditional fieldset. A typed number is
+ * compared as the number it is, so 02 shows what 2 shows.
+ * @param {string} showValues @param {string} value
+ */
+export const showsFor = (showValues, value) => showValues.split(' ')
+  .includes(value !== '' && Number.isFinite(Number(value)) ? String(Number(value)) : value);
+
+/**
  * Reads current field values from a calculator form into a Map.
  * @param {HTMLFormElement} form
  * @param {FormSchema} schema
