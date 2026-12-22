@@ -43,7 +43,8 @@
       "0.14.2": "GNU Affero General Public License v3.0 or later",
       "0.15.0": "GNU Affero General Public License v3.0 or later",
       "0.15.1": "GNU Affero General Public License v3.0 or later",
-      "0.16.0": "GNU Affero General Public License v3.0 or later"
+      "0.16.0": "GNU Affero General Public License v3.0 or later",
+      "0.17.0": "GNU Affero General Public License v3.0 or later"
     }
   },
   "coal-lsl-levy": {
@@ -117,7 +118,8 @@
       "1.5.1": "GNU Affero General Public License v3.0 or later",
       "1.6.1": "GNU Affero General Public License v3.0 or later",
       "1.7.0": "GNU Affero General Public License v3.0 or later",
-      "1.7.1": "GNU Affero General Public License v3.0 or later"
+      "1.7.1": "GNU Affero General Public License v3.0 or later",
+      "1.8.0": "GNU Affero General Public License v3.0 or later"
     }
   },
   "ozzit": {
@@ -191,7 +193,8 @@
       "0.12.0": "Apache License 2.0",
       "0.13.0": "Apache License 2.0",
       "0.14.0": "Apache License 2.0",
-      "0.15.0": "Apache License 2.0"
+      "0.15.0": "Apache License 2.0",
+      "0.17.0": "Apache License 2.0"
     }
   },
   "trust-distributions": {
@@ -259,7 +262,8 @@
       "1.1.0": "GNU Affero General Public License v3.0 or later",
       "1.2.1": "GNU Affero General Public License v3.0 or later",
       "1.3.1": "GNU Affero General Public License v3.0 or later",
-      "1.3.2": "GNU Affero General Public License v3.0 or later"
+      "1.3.2": "GNU Affero General Public License v3.0 or later",
+      "1.4.1": "GNU Affero General Public License v3.0 or later"
     }
   },
   "xero-trial-balance": {
@@ -281,7 +285,8 @@
     "boundary": "Read-only Xero scope; no ledger writes.",
     "licences": {
       "0.1.15": "MIT License",
-      "1.0.1": "GNU Affero General Public License v3.0 or later"
+      "1.0.1": "GNU Affero General Public License v3.0 or later",
+      "1.0.2": "GNU Affero General Public License v3.0 or later"
     }
   }
 }

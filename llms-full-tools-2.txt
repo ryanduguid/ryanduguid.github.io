@@ -726,7 +726,7 @@ Source: https://duguid.com.au/tools/subcontractor-ledgers/
 
 The subcontractor ledger skills for Claude Code cover progress claims, retention schedules, work in progress and overbilling and underbilling under AASB 15, fuel tax credits, the Coal LSL levy, payroll tax on contractors, and plant and equipment costing.
 
-Current release australian-accounting-skills v0.15.0, 19 December 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 19 December 2026.
+Current release australian-accounting-skills v0.17.0, 22 December 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 19 December 2026.
 
 Delivery
 
@@ -812,13 +812,15 @@ Not as working figures. Each skill encodes the workflow, the tie-outs and the ex
 
 ## Links
 
-- v0.15.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.15.0
+- v0.17.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.17.0
 - australian-accounting-skills: https://github.com/ryanduguid/australian-accounting-skills/tree/main
-- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.15.0/LICENSE
+- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.17.0/LICENSE
 - Get the skill pack: https://duguid.com.au/tools/subcontractor-ledgers/#get-it
 - Repeat the evaluation: https://duguid.com.au/tools/subcontractor-ledgers/#reproduce
 - TheWIPTally: https://duguid.com.au/tools/wip-schedule/
 - evaluation method: https://github.com/ryanduguid/australian-accounting-skills/blob/e152a3acf1b5daf59eecc52cbf8503b4d9fac31f/docs/EVAL.md
+- v0.15.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.15.0
+- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.15.0/LICENSE
 - Adopt: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - v0.4.0 installation guide: https://github.com/ryanduguid/australian-accounting-skills/blob/2e16e47016c6451c0fe8fc8af8a47cf7e7fc3034/docs/installation.md#tagged-65-workflow-release
 - Source on GitHub: https://github.com/ryanduguid/australian-accounting-skills
@@ -991,7 +993,7 @@ Source: https://duguid.com.au/tools/xero-trial-balance/
 
 The Xero trial balance export pulls the trial balance from Xero’s own reporting API and refuses to write the CSV unless both the month’s movement and the year-to-date figures balance.
 
-Current release xero-trial-balance-export v1.0.1, 20 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 20 December 2026.
+Current release xero-trial-balance-export v1.0.2, 22 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 20 December 2026.
 
 Delivery
 
@@ -1102,13 +1104,14 @@ No file is written. The balance check runs before anything reaches disk, and bot
 
 ## Links
 
-- v1.0.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.1
+- v1.0.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.2
 - accounting-review-pipeline: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.1/packages/xero-trial-balance-export/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.2/packages/xero-trial-balance-export/LICENSE
 - Install the exporter: https://duguid.com.au/tools/xero-trial-balance/#get-it
 - Read the worked example: https://duguid.com.au/tools/xero-trial-balance/#synthetic-worked-example
 - XeroAPI accepted my correction to its command-line report flags: https://github.com/XeroAPI/xero-command-line/pull/44
 - Read the accepted-work record: https://duguid.com.au/evidence/#accepted-upstream-work
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.1/packages/xero-trial-balance-export/LICENSE
 - Starter plan: https://developer.xero.com/pricing
 - Works with Xero: https://duguid.com.au/works-with/xero/
 - its source: https://github.com/ryanduguid/accounting-review-pipeline/tree/xero-trial-balance-export/v1.0.1/packages/xero-trial-balance-export

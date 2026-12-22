@@ -131,9 +131,9 @@ Browse reproducible evaluations Set up AI tools
 
 ### Latest tool releases
 
-- Workpaper Review Gate v1.3.2 21 December 2026
-- Monthly Close Controls v1.7.1 21 December 2026
-- Xero trial balance CSV export tool v1.0.1 20 December 2026
+- Xero trial balance CSV export tool v1.0.2 22 December 2026
+- Workpaper Review Gate v1.4.1 22 December 2026
+- Subcontractor ledger skills for construction and mining v0.17.0 22 December 2026
 
 ### Four-step adoption ladder
 
@@ -171,7 +171,7 @@ Browse reproducible evaluations Set up AI tools
 - guide’s approval record: https://www.openaccountants.com/skills/au-capital-gains-2
 - Browse reproducible evaluations: https://duguid.com.au/evaluate/
 - Set up AI tools: https://duguid.com.au/tools/australian-tax-ai-agents/#install
-- Xero trial balance CSV export tool v1.0.1: https://duguid.com.au/tools/xero-trial-balance/
+- Xero trial balance CSV export tool v1.0.2: https://duguid.com.au/tools/xero-trial-balance/
 
 ---
 
@@ -857,7 +857,7 @@ Published 25 October 2026. Last reviewed 20 December 2026.
 
 Xero trial balance CSV export reads Xero’s Trial Balance reporting API and produces consistent account, debit, credit and year-to-date columns. A balanced file is an input for review; it does not establish that the accounts are complete or correctly classified.
 
-Use the released native exporter, v1.0.1. The tool guide keeps the pinned installation commands and first export together. Use xero-tb-auth for consent and export-tb for the CSV.
+Use the released native exporter, v1.0.2. The tool guide keeps the pinned installation commands and first export together. Use xero-tb-auth for consent and export-tb for the CSV.
 
 Open the Xero installation and first run guide
 
@@ -908,7 +908,7 @@ Return to Works with for the other supported software route.
 ## Links
 
 - Xero trial balance CSV export: https://duguid.com.au/tools/xero-trial-balance/
-- released native exporter, v1.0.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.1
+- released native exporter, v1.0.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.2
 - Open the Xero installation and first run guide: https://duguid.com.au/tools/xero-trial-balance/#get-it
 - Starter plan: https://developer.xero.com/pricing
 - exempt from this pricing: https://developer.xero.com/faq/pricing-and-policy-updates
@@ -938,13 +938,13 @@ Published 25 October 2026. Last reviewed 20 December 2026.
 
 ### Calculations through Aus Accounting MCP
 
-Aus Accounting MCP gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing and tax worksheets. GitHub, PyPI and the official MCP Registry list v0.16.0.
+Aus Accounting MCP gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing and tax worksheets. GitHub, PyPI and the official MCP Registry list v0.17.0.
 
 For quick checks in Claude’s web app, the hosted connector v0.2.0 offers 8 stateless tools at https://duguid.com.au/mcp. It runs without an API key until 31 March 2027 00:00 UTC (11 am AEDT). For the full tool set, run the local stdio server in Claude Code or Claude Desktop. The v0.16.0 client integration guide covers manual setup with calculators 2.2.0.
 
 ### Preparation through accounting skills
 
-The released Australian Accounting Skills v0.15.0 gives Claude Code workflows for preparing and checking workpapers. The subcontract ledger guide covers progress claims, retentions and WIP preparation.
+The released Australian Accounting Skills v0.17.0 gives Claude Code workflows for preparing and checking workpapers. The subcontract ledger guide covers progress claims, retentions and WIP preparation.
 
 Skills are instructions used by the agent. They do not disable the agent’s other tools or enforce its permissions. Review the agent’s file, command and external-service access separately.
 
@@ -1004,10 +1004,10 @@ For Xero report access, use the separate Xero exporter guide. Return to Works wi
 ## Links
 
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
-- v0.16.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.16.0
+- v0.17.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.17.0
 - hosted connector v0.2.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.2.0
 - v0.16.0 client integration guide: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.16.0/apps/aus-accounting-mcp/README.md#client-integration
-- Australian Accounting Skills v0.15.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.15.0
+- Australian Accounting Skills v0.17.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.17.0
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
 - installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - v0.16.0 bundle: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle/v0.16.0
@@ -6009,7 +6009,7 @@ Source: https://duguid.com.au/tools/subcontractor-ledgers/
 
 The subcontractor ledger skills for Claude Code cover progress claims, retention schedules, work in progress and overbilling and underbilling under AASB 15, fuel tax credits, the Coal LSL levy, payroll tax on contractors, and plant and equipment costing.
 
-Current release australian-accounting-skills v0.15.0, 19 December 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 19 December 2026.
+Current release australian-accounting-skills v0.17.0, 22 December 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 19 December 2026.
 
 Delivery
 
@@ -6095,13 +6095,15 @@ Not as working figures. Each skill encodes the workflow, the tie-outs and the ex
 
 ## Links
 
-- v0.15.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.15.0
+- v0.17.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.17.0
 - australian-accounting-skills: https://github.com/ryanduguid/australian-accounting-skills/tree/main
-- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.15.0/LICENSE
+- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.17.0/LICENSE
 - Get the skill pack: https://duguid.com.au/tools/subcontractor-ledgers/#get-it
 - Repeat the evaluation: https://duguid.com.au/tools/subcontractor-ledgers/#reproduce
 - TheWIPTally: https://duguid.com.au/tools/wip-schedule/
 - evaluation method: https://github.com/ryanduguid/australian-accounting-skills/blob/e152a3acf1b5daf59eecc52cbf8503b4d9fac31f/docs/EVAL.md
+- v0.15.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.15.0
+- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.15.0/LICENSE
 - Adopt: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - v0.4.0 installation guide: https://github.com/ryanduguid/australian-accounting-skills/blob/2e16e47016c6451c0fe8fc8af8a47cf7e7fc3034/docs/installation.md#tagged-65-workflow-release
 - Source on GitHub: https://github.com/ryanduguid/australian-accounting-skills
@@ -6274,7 +6276,7 @@ Source: https://duguid.com.au/tools/xero-trial-balance/
 
 The Xero trial balance export pulls the trial balance from Xero’s own reporting API and refuses to write the CSV unless both the month’s movement and the year-to-date figures balance.
 
-Current release xero-trial-balance-export v1.0.1, 20 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 20 December 2026.
+Current release xero-trial-balance-export v1.0.2, 22 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 20 December 2026.
 
 Delivery
 
@@ -6385,13 +6387,14 @@ No file is written. The balance check runs before anything reaches disk, and bot
 
 ## Links
 
-- v1.0.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.1
+- v1.0.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.2
 - accounting-review-pipeline: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.1/packages/xero-trial-balance-export/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.2/packages/xero-trial-balance-export/LICENSE
 - Install the exporter: https://duguid.com.au/tools/xero-trial-balance/#get-it
 - Read the worked example: https://duguid.com.au/tools/xero-trial-balance/#synthetic-worked-example
 - XeroAPI accepted my correction to its command-line report flags: https://github.com/XeroAPI/xero-command-line/pull/44
 - Read the accepted-work record: https://duguid.com.au/evidence/#accepted-upstream-work
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.1/packages/xero-trial-balance-export/LICENSE
 - Starter plan: https://developer.xero.com/pricing
 - Works with Xero: https://duguid.com.au/works-with/xero/
 - its source: https://github.com/ryanduguid/accounting-review-pipeline/tree/xero-trial-balance-export/v1.0.1/packages/xero-trial-balance-export
@@ -6414,17 +6417,17 @@ No file is written. The balance check runs before anything reaches disk, and bot
 
 Source: https://duguid.com.au/tools/australian-tax-ai-agents/
 
-> Aus Accounting MCP v0.16.0: a local MCP server for ATO benchmarks, Payday Super timing, GST review and tax worksheets from the calculators executable.
+> Aus Accounting MCP v0.17.0: a local MCP server for ATO benchmarks, Payday Super timing, GST review and tax worksheets from the calculators executable.
 
 # Aus Accounting MCP
 
-Aus Accounting MCP v0.16.0 is a local Model Context Protocol server for Australian accounting checks: ATO small business benchmarks, Payday Super timing, limited Division 7A review, GST coding and BAS reconciliation review, and tax and super worksheets from the calculators executable.
+Aus Accounting MCP v0.17.0 is a local Model Context Protocol server for Australian accounting checks: ATO small business benchmarks, Payday Super timing, limited Division 7A review, GST coding and BAS reconciliation review, and tax and super worksheets from the calculators executable.
 
 Inspect 2 sample calls Install Aus Accounting MCP
 
 The server runs on your machine, but a cloud-backed AI host may send tool inputs and results to its model provider; see the limits.
 
-Current release aus-accounting-mcp v0.16.0, 20 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 20 December 2026.
+Current release aus-accounting-mcp v0.17.0, 22 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 20 December 2026.
 
 Delivery
 
@@ -6641,9 +6644,9 @@ Yes. The listing name is io.github.ryanduguid/aus-accounting. The install comman
 - Inspect 2 sample calls: https://duguid.com.au/tools/australian-tax-ai-agents/#try-example
 - Install Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - limits: https://duguid.com.au/tools/australian-tax-ai-agents/#limits
-- v0.16.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.16.0
+- v0.17.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.17.0
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/apps/aus-accounting-mcp
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.16.0/apps/aus-accounting-mcp/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.17.0/apps/aus-accounting-mcp/LICENSE
 - current README: https://github.com/ryanduguid/australian-accounting/tree/main/apps/aus-accounting-mcp/README.md
 - australian-accounting-skills: https://github.com/ryanduguid/australian-accounting-skills
 - australian-tax-calculators: https://github.com/ryanduguid/australian-accounting/blob/australian-tax-calculators/v0.1.5/packages/australian-tax-calculators/README.md
@@ -6659,6 +6662,7 @@ Yes. The listing name is io.github.ryanduguid/aus-accounting. The install comman
 - Income Tax Assessment Act 1936: https://www.legislation.gov.au/C1936A00027/latest/text
 - uv installed: https://docs.astral.sh/uv/
 - MIT License: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.2.8/apps/aus-accounting-mcp/LICENSE
+- aus-accounting-mcp/v0.16.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.16.0
 - calculator release 2.2.0: https://github.com/ryanduguid/australian-accounting/releases/tag/australian-tax-calculators/v2.2.0
 - aus-accounting-mcp-bundle/v0.16.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle/v0.16.0
 - Skills v0.15.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.15.0/README.md#install
@@ -6667,6 +6671,7 @@ Yes. The listing name is io.github.ryanduguid/aus-accounting. The install comman
 - Excel cash flow example: https://duguid.com.au/examples/profit-vs-cash-flow/
 - browser calculator: https://duguid.com.au/tools/coal-lsl-levy/
 - reproducible evaluation: https://duguid.com.au/evaluate/
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.16.0/apps/aus-accounting-mcp/LICENSE
 - Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.15.0/LICENSE
 - v0.15.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.15.0
 - PyPI: https://pypi.org/project/aus-accounting-mcp/
@@ -6693,7 +6698,7 @@ Yes. The listing name is io.github.ryanduguid/aus-accounting. The install comman
 
 Source: https://duguid.com.au/tools/workpaper-review-gate/
 
-> Current release review-ready-gate v1.3.2. Flags missing GST evidence, incomplete self-review or an unbalanced trial balance before manager review.
+> Current release review-ready-gate v1.4.1. Flags missing GST evidence, incomplete self-review or an unbalanced trial balance before manager review.
 
 # Workpaper Review Gate
 
@@ -6701,7 +6706,7 @@ The Workpaper Review Gate inspects a folder of workpapers and answers READY, NOT
 
 Inspect the fictional BAS pack Get the local review tool
 
-Current release review-ready-gate v1.3.2, 21 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 21 December 2026.
+Current release review-ready-gate v1.4.1, 22 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 21 December 2026.
 
 Delivery
 
@@ -6810,9 +6815,9 @@ No. It reads local files and writes a readiness pack. It cannot post, pay, lodge
 
 - Inspect the fictional BAS pack: https://duguid.com.au/tools/workpaper-review-gate/#worked-example
 - Get the local review tool: https://duguid.com.au/tools/workpaper-review-gate/#get-it
-- v1.3.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.3.2
+- v1.4.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.4.1
 - accounting-review-pipeline: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/review-ready-gate
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.3.2/packages/review-ready-gate/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.4.1/packages/review-ready-gate/LICENSE
 - Fixtures: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.3.2/packages/review-ready-gate/examples/bas-not-ready
 - findings.csv: https://duguid.com.au/assets/examples/review-gate/findings.csv
 - Fixtures: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.3.2/packages/review-ready-gate/examples/bas-ready
@@ -6820,6 +6825,8 @@ No. It reads local files and writes a readiness pack. It cannot post, pay, lodge
 - run record: https://duguid.com.au/assets/examples/review-gate/record.txt
 - Reproduce both at v1.3.2: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.3.2/packages/review-ready-gate/examples/README.md
 - historical v0.1.3 evaluation: https://duguid.com.au/evaluate/manager-review-gate/
+- review-ready-gate/v1.3.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.3.2
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.3.2/packages/review-ready-gate/LICENSE
 - release guide: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.3.2/packages/review-ready-gate/RELEASING.md
 - Open an issue: https://github.com/ryanduguid/accounting-review-pipeline/issues
 - contact page: https://duguid.com.au/contact/
@@ -7107,6 +7114,11 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+22 December 2026 | Xero trial balance CSV export tool | xero-trial-balance-export/v1.0.2
+22 December 2026 | Workpaper Review Gate | review-ready-gate/v1.4.1
+22 December 2026 | Subcontractor ledger skills for construction and mining | v0.17.0
+22 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.8.0
+22 December 2026 | Aus Accounting MCP | aus-accounting-mcp/v0.17.0
 21 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.7.1
 21 December 2026 | Workpaper Review Gate | review-ready-gate/v1.3.2
 20 December 2026 | Xero trial balance CSV export tool | xero-trial-balance-export/v1.0.1
@@ -7318,6 +7330,11 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - site licence notice: https://duguid.com.au/privacy/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- xero-trial-balance-export/v1.0.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.2
+- review-ready-gate/v1.4.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.4.1
+- v0.17.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.17.0
+- monthly-close-control-plane/v1.8.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.8.0
+- aus-accounting-mcp/v0.17.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.17.0
 - monthly-close-control-plane/v1.7.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.7.1
 - review-ready-gate/v1.3.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.3.2
 - xero-trial-balance-export/v1.0.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.1
@@ -7433,13 +7450,13 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 
 Source: https://duguid.com.au/tools/monthly-close-controls/
 
-> Current release monthly-close-control-plane v1.7.1. Compare Xero trial balance CSVs locally and flag exceptions for human review.
+> Current release monthly-close-control-plane v1.8.0. Compare Xero trial balance CSVs locally and flag exceptions for human review.
 
 # Monthly Close Controls
 
 Monthly Close Controls compares current and prior Xero-shaped trial balance CSVs and writes an exception report for a human reviewer.
 
-Current release monthly-close-control-plane v1.7.1, 21 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 11 September 2026. Last reviewed 21 December 2026.
+Current release monthly-close-control-plane v1.8.0, 22 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 11 September 2026. Last reviewed 21 December 2026.
 
 Delivery
 
@@ -7594,9 +7611,9 @@ No. PASS means the configured checks passed on the supplied inputs. A human stil
 
 ## Links
 
-- v1.7.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.7.1
+- v1.8.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.8.0
 - accounting-review-pipeline: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/monthly-close-control-plane
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.7.1/packages/monthly-close-control-plane/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.8.0/packages/monthly-close-control-plane/LICENSE
 - Inspect the eight exceptions: https://duguid.com.au/tools/monthly-close-controls/#worked-example
 - Run the example: https://duguid.com.au/tools/monthly-close-controls/#get-it
 - Download the generated exceptions.csv: https://duguid.com.au/assets/examples/monthly-close/exceptions.csv
@@ -7606,6 +7623,8 @@ No. PASS means the configured checks passed on the supplied inputs. A human stil
 - Xero trial balance exporter: https://duguid.com.au/tools/xero-trial-balance/
 - pinned source documentation: https://github.com/ryanduguid/accounting-review-pipeline/blob/1ce98d50f1c81d9f9873d47986a33a42f40f4e96/packages/monthly-close-control-plane/README.md
 - FSL-1.1-ALv2: https://github.com/ryanduguid/accounting-review-pipeline/blob/1ce98d50f1c81d9f9873d47986a33a42f40f4e96/packages/monthly-close-control-plane/LICENSE
+- 21 December 2026 release (v1.7.1): https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.7.1
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.7.1/packages/monthly-close-control-plane/LICENSE
 - release guide: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.7.1/packages/monthly-close-control-plane/RELEASING.md
 - Open an issue: https://github.com/ryanduguid/accounting-review-pipeline/issues
 - Report a correction: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml

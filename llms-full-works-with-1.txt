@@ -92,7 +92,7 @@ Published 25 October 2026. Last reviewed 20 December 2026.
 
 Xero trial balance CSV export reads Xero’s Trial Balance reporting API and produces consistent account, debit, credit and year-to-date columns. A balanced file is an input for review; it does not establish that the accounts are complete or correctly classified.
 
-Use the released native exporter, v1.0.1. The tool guide keeps the pinned installation commands and first export together. Use xero-tb-auth for consent and export-tb for the CSV.
+Use the released native exporter, v1.0.2. The tool guide keeps the pinned installation commands and first export together. Use xero-tb-auth for consent and export-tb for the CSV.
 
 Open the Xero installation and first run guide
 
@@ -143,7 +143,7 @@ Return to Works with for the other supported software route.
 ## Links
 
 - Xero trial balance CSV export: https://duguid.com.au/tools/xero-trial-balance/
-- released native exporter, v1.0.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.1
+- released native exporter, v1.0.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.2
 - Open the Xero installation and first run guide: https://duguid.com.au/tools/xero-trial-balance/#get-it
 - Starter plan: https://developer.xero.com/pricing
 - exempt from this pricing: https://developer.xero.com/faq/pricing-and-policy-updates
@@ -173,13 +173,13 @@ Published 25 October 2026. Last reviewed 20 December 2026.
 
 ### Calculations through Aus Accounting MCP
 
-Aus Accounting MCP gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing and tax worksheets. GitHub, PyPI and the official MCP Registry list v0.16.0.
+Aus Accounting MCP gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing and tax worksheets. GitHub, PyPI and the official MCP Registry list v0.17.0.
 
 For quick checks in Claude’s web app, the hosted connector v0.2.0 offers 8 stateless tools at https://duguid.com.au/mcp. It runs without an API key until 31 March 2027 00:00 UTC (11 am AEDT). For the full tool set, run the local stdio server in Claude Code or Claude Desktop. The v0.16.0 client integration guide covers manual setup with calculators 2.2.0.
 
 ### Preparation through accounting skills
 
-The released Australian Accounting Skills v0.15.0 gives Claude Code workflows for preparing and checking workpapers. The subcontract ledger guide covers progress claims, retentions and WIP preparation.
+The released Australian Accounting Skills v0.17.0 gives Claude Code workflows for preparing and checking workpapers. The subcontract ledger guide covers progress claims, retentions and WIP preparation.
 
 Skills are instructions used by the agent. They do not disable the agent’s other tools or enforce its permissions. Review the agent’s file, command and external-service access separately.
 
@@ -239,10 +239,10 @@ For Xero report access, use the separate Xero exporter guide. Return to Works wi
 ## Links
 
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
-- v0.16.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.16.0
+- v0.17.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.17.0
 - hosted connector v0.2.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.2.0
 - v0.16.0 client integration guide: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.16.0/apps/aus-accounting-mcp/README.md#client-integration
-- Australian Accounting Skills v0.15.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.15.0
+- Australian Accounting Skills v0.17.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.17.0
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
 - installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - v0.16.0 bundle: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle/v0.16.0

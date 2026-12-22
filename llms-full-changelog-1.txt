@@ -234,6 +234,11 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+22 December 2026 | Xero trial balance CSV export tool | xero-trial-balance-export/v1.0.2
+22 December 2026 | Workpaper Review Gate | review-ready-gate/v1.4.1
+22 December 2026 | Subcontractor ledger skills for construction and mining | v0.17.0
+22 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.8.0
+22 December 2026 | Aus Accounting MCP | aus-accounting-mcp/v0.17.0
 21 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.7.1
 21 December 2026 | Workpaper Review Gate | review-ready-gate/v1.3.2
 20 December 2026 | Xero trial balance CSV export tool | xero-trial-balance-export/v1.0.1
@@ -256,10 +261,3 @@ Date | Tool | Release
 10 December 2026 | Ozzit | v3.12.0
 10 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.5.1
 10 December 2026 | Subcontract ledger skills | v0.11.0
-9 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.4.0
-8 December 2026 | Subcontract ledger skills | v0.10.0
-8 December 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.14.2
-8 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.3.0
-8 December 2026 | Workpaper Review Gate | review-ready-gate/v1.2.1
-3 December 2026 | Subcontract ledger skills | v0.9.0
-5 December 2026 | Ozzit | v3.11.0
