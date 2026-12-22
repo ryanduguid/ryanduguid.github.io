@@ -48,7 +48,7 @@
       "a9ed4143a3bae1350fa384ce68cb3494c112d8bf8d4675fd3a584128b3a760fb"
     ],
     "privacy/index.html": [
-      "626baf218cb99eba03b164a2880930b899d3e944bec0bb34bc24f0f95b65badd"
+      "8d3179aca68cc400def211b70cd44a2e5c10d32f3fe80369f49b15e5a80d2087"
     ],
     "rates/announced-not-yet-law/index.html": [
       "a66f573acd664456a922096d5df607aeb0a31028b115651e1e237f6a9d87623b"
@@ -626,7 +626,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "b4fa30c75107ba21240a3ed071e7ae7732a2e0ed3b621f75fba2ea6819f84d20"
+    "sitemap.xml": "db7becb9f1c423a4a7a8f37a231e0777e7f5e2dc408c7569faa5ab22701846be"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

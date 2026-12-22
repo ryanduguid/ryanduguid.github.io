@@ -22,6 +22,8 @@ Opening bank balance (AUD) Minimum cash buffer (AUD) Original receipt week Recei
 
 Enter bank receipts and payments for each week, including GST where cash includes it. Include BAS, payroll, super, loan payments, capital purchases and drawings in their expected payment weeks. A delayed receipt must already be included in the original week’s total.
 
+Fictional Payday Super example. A business pays $600 in super per pay run. If 2 payments leave its bank in week 3, add $1,200 to that week’s payments. Leave it out if the payroll total already includes it. Use the expected bank debit dates for this forecast and check fund receipt separately.
+
 Week | Receipts (AUD) | Payments (AUD)
 1 | |
 2 | |
