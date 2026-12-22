@@ -63,10 +63,10 @@
 <label><input type="radio" name="employed" value="yes" checked /> Yes</label>
 <label><input type="radio" name="employed" value="no" /> No</label>
 </fieldset>
-<label class="field" for="work-expenses-category-a">Category A: fees, books, stationery, fares and log book car expenses other than decline in value<input enterkeyhint="next" id="work-expenses-category-a" name="category-a" type="number" inputmode="decimal" min="0" max="1000000000000" step="0.01" value="290" required /></label>
-<label class="field" for="work-expenses-category-b">Category B: decline in value<input enterkeyhint="next" id="work-expenses-category-b" name="category-b" type="number" inputmode="decimal" min="0" max="1000000000000" step="0.01" value="0" required /></label>
-<label class="field" for="work-expenses-category-c">Category C: repairs<input enterkeyhint="next" id="work-expenses-category-c" name="category-c" type="number" inputmode="decimal" min="0" max="1000000000000" step="0.01" value="0" required /></label>
-<label class="field" for="work-expenses-category-d">Category D: car expenses by cents per kilometre<input enterkeyhint="next" id="work-expenses-category-d" name="category-d" type="number" inputmode="decimal" min="0" max="1000000000000" step="0.01" value="0" required /></label>
+<label class="field" for="work-expenses-category-a">Category A: fees, books, stationery, fares and log book car expenses other than decline in value<input enterkeyhint="next" id="work-expenses-category-a" name="category-a" type="number" data-money inputmode="decimal" min="0" max="1000000000000" step="0.01" value="290" required /></label>
+<label class="field" for="work-expenses-category-b">Category B: decline in value<input enterkeyhint="next" id="work-expenses-category-b" name="category-b" type="number" data-money inputmode="decimal" min="0" max="1000000000000" step="0.01" value="0" required /></label>
+<label class="field" for="work-expenses-category-c">Category C: repairs<input enterkeyhint="next" id="work-expenses-category-c" name="category-c" type="number" data-money inputmode="decimal" min="0" max="1000000000000" step="0.01" value="0" required /></label>
+<label class="field" for="work-expenses-category-d">Category D: car expenses by cents per kilometre<input enterkeyhint="next" id="work-expenses-category-d" name="category-d" type="number" data-money inputmode="decimal" min="0" max="1000000000000" step="0.01" value="0" required /></label>
 <fieldset><legend>Category A includes log book car expenses</legend>
 <label><input type="radio" name="log-book-car" value="no" checked /> No</label>
 <label><input type="radio" name="log-book-car" value="yes" /> Yes</label>
@@ -76,7 +76,7 @@
 <label><input type="radio" name="prescribed" value="no" /> No, such as a seminar, conference or short refresher course</label>
 </fieldset>
 <fieldset data-show-field="year" data-show-values="2020-21 2021-22" hidden disabled><legend>Category E (2020-21 and 2021-22)</legend>
-<label class="field" for="work-expenses-category-e">Expenses incurred but not deductible, such as child care to attend<input enterkeyhint="done" id="work-expenses-category-e" name="category-e" type="number" inputmode="decimal" min="0" max="1000000000000" step="0.01" value="0" required /></label>
+<label class="field" for="work-expenses-category-e">Expenses incurred but not deductible, such as child care to attend<input enterkeyhint="done" id="work-expenses-category-e" name="category-e" type="number" data-money inputmode="decimal" min="0" max="1000000000000" step="0.01" value="0" required /></label>
 </fieldset>
 </fieldset>
 <fieldset data-show-field="year" data-show-values="2026-27" hidden disabled><legend>Standard deduction for work-related expenses (2026-27)</legend>

@@ -7,9 +7,9 @@
 <label><input type="radio" name="frequency" value="weekly" /> Weekly</label>
 <label><input type="radio" name="frequency" value="fortnightly" /> Fortnightly</label>
 <label><input type="radio" name="frequency" value="monthly" checked /> Monthly, on the same day of the month</label></fieldset>
-<label class="field" for="gic-payment-plan-assumed">Annual GIC rate to assume after March 2027 (%)<input enterkeyhint="done" id="gic-payment-plan-assumed" name="assumedRate" type="number" inputmode="decimal" min="0.01" max="100" step=".01" value="11.93" required /></label>
+<label class="field" for="gic-payment-plan-assumed">Annual GIC rate to assume after March 2027 (%)<input enterkeyhint="done" id="gic-payment-plan-assumed" name="assumedRate" type="number" data-default inputmode="decimal" min="0.01" max="100" step=".01" value="11.93" required /></label>
 </div>
-<p class="field-note" id="gic-payment-plan-input-help">The rate for each day up to 31 March 2027 comes from the <a href="/rates/general-interest-charge/">quarterly GIC rate table</a>. The ATO has not yet published a rate for any later day, so a plan running past March 2027 uses the rate you assume for those days.</p>
+<p class="field-note" id="gic-payment-plan-input-help">The rate for each day up to 31 March 2027 comes from the <a href="/rates/general-interest-charge/">quarterly GIC rate table</a>. The ATO has not yet published a rate for any later day, so a plan running past March 2027 uses the rate you assume for those days. That rate starts at the latest one the ATO has published.</p>
 <button type="submit" class="button">Calculate</button></fieldset>
 {% include calculator-example.html inputs="debt $1,000.00, first instalment 1 Oct 2026, 3 monthly instalments, 11.93% a year assumed after March 2027" rows="Paid in full now|$1,000.00;Each instalment but the last|$336.56;Final instalment, 1 Dec 2026|$336.56;Total paid on the plan|$1,009.68;GIC on the plan, over paying now|$9.68" principal="4" %}
 {% capture sources %}

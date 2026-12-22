@@ -3,7 +3,7 @@
 
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { waitForCalculator } from './calculator-ready.mjs';
+import { resultText, waitForCalculator } from './calculator-ready.mjs';
 import { observePageHealth } from './health.mjs';
 
 // The figure in a form's result row with this exact label.
@@ -54,7 +54,7 @@ for (const id of Object.keys(CALCULATORS)) {
     if (id === 'work-expenses') await form.locator('#work-expenses-scope').selectOption('yes');
     await form.getByRole('button', { name: id === 'scholarship-exemption' ? 'Check' : 'Calculate', exact: true }).click();
     await expect(output.locator('.result-example')).toHaveCount(0);
-    expect(await output.evaluate((element) => element.textContent)).toBe(example);
+    expect(await resultText(output)).toBe(example);
     await page.reload();
     await waitForCalculator(form);
     if (id === 'residency-days') await form.locator('input[type=date]').first().fill('2025-07-02');
