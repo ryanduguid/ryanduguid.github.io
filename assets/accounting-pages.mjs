@@ -153,7 +153,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       if (event.target.matches('input, select, textarea')) fieldErrors.clearFieldError(event.target);
       if (event.target.type === 'radio') {
         for (const radio of form.elements) {
-          if (radio.name === event.target.name && radio.hasAttribute('aria-invalid')) fieldErrors.clearFieldError(radio);
+          // A new land use can settle the error on the transfer duty buyer option.
+          const settled = radio.name === event.target.name
+            || (form.dataset.calculator === 'transfer-duty' && event.target.name === 'use' && radio.name === 'buyer');
+          if (settled && radio.hasAttribute('aria-invalid')) fieldErrors.clearFieldError(radio);
         }
       }
     });
@@ -367,7 +370,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       }
     };
     const examplesLeft = () => exampleCleared ? [] : exampleValues(form, schema, { yearFromStorage, aud, calendarDate });
-    // Names the example figures behind a result the visitor has made partly their own.
+    // Names the example figures still in a form the visitor has made partly their own.
     const exampleNotice = () => {
       const left = examplesLeft();
       if (!left.length) return null;
@@ -377,7 +380,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       const notice = document.createElement('span');
       notice.className = 'example-values';
       const heading = document.createElement('strong');
-      heading.textContent = 'Still using example values:';
+      heading.textContent = 'Example values still in the form:';
       notice.append(heading, ` ${texts.join(', ')}${rest.length ? ` and ${rest.length} more` : ''}.`);
       if (rest.length) {
         const drawer = document.createElement('details');
@@ -693,11 +696,15 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           if (!file) return;
           try {
             if (file.size > MAX_JSON_BYTES) throw new Error('Choose a scenario file under 64 KB.');
-            const staged = parseScenarioJson(schema, await file.text(), readFormValues(form, schema));
+            const staged = parseScenarioJson(schema, await file.text());
+            // A field the file leaves out, such as one added since it was saved, goes back to how the page opens.
+            form.reset();
+            form.querySelector('.calc-share-fallback')?.remove();
+            delete form.dataset.scenarioYearLocked;
             const calculated = restoreScenario(staged);
-            if (schema.yearField && staged.has(schema.yearField)) {
-              form.dataset.scenarioYearLocked = 'true';
-              syncYearButtons(String(staged.get(schema.yearField)));
+            if (schema.yearField) {
+              if (staged.has(schema.yearField)) form.dataset.scenarioYearLocked = 'true';
+              syncYearButtons(value(schema.yearField));
             }
             statusEl.textContent = calculated ? 'Scenario loaded and calculated.' : `Scenario loaded. Check the inputs and calculate.${note}`;
           } catch (error) {
@@ -803,10 +810,7 @@ function transferDutyHandler({ form, calculate, value, money, showTables }) {
   const place = form.querySelector('input[name="jurisdiction"]:checked');
   const scale = place.dataset.scale.split(';').map(row => row.split(','));
   const use = value('use');
-  const buyer = form.querySelector('input[name="buyer"]:checked');
-  const home = buyer.value;
-  // A new land use can settle the message on this option, so clear it as an edit does.
-  if (buyer.hasAttribute('aria-invalid')) buyer.dispatchEvent(new Event('input', { bubbles: true }));
+  const home = value('buyer');
   const r = calculate.landTransferDuty(value('value'), scale, place.value, use, home);
   const [over, , base, rate, named] = r.scale.at(r.bracket);
   const toDollar = named.endsWith('-to-dollar');

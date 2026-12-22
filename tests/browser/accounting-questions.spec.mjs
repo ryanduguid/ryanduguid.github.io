@@ -1910,9 +1910,11 @@ test('transfer duty follows the land use and refuses a home concession or a NSW 
   await calculate('South Australia', '500000');
   await expect(home).toBeFocused();
   await expect(home).toHaveAccessibleDescription('First home buyer duty is for a home. Choose general rates for this land, or choose residential land.');
+  // The new land use settles the message at once, before the next calculation.
   await form.getByLabel('Residential, vacant residential land included').check();
-  await calculate('South Australia', '500000');
   await expect(home).not.toHaveAttribute('aria-invalid');
+  await expect(form.locator('.field-error')).toHaveCount(0);
+  await calculate('South Australia', '500000');
   await expect(output.locator('.result-row--principal')).toHaveText('Duty for an eligible first home buyer: $0.00.');
 });
 

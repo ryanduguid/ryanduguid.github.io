@@ -5080,6 +5080,21 @@ test('the Payday Super form identifies the statutory facts needed for its inputs
   assert.match(html, /Approved voluntary disclosure before the assessment day/);
 });
 
+test('the SGC form shows only the fields of the chosen law, and a disclosure date only for a disclosure', () => {
+  const html = calculatorInclude('sgc-payday');
+  const show = (name) => html.slice(0, html.indexOf(` name="${name}"`)).split('<fieldset data-show-field=').at(-1).split('>')[0];
+  for (const name of ['payday', 'timing', 'next-payday', 'determination', 'earnings', 'earlier', 'on-time', 'late', 'received', 'assessment', 'assessed', 'disclosure']) {
+    assert.equal(show(name), '"regime" data-show-values="payday"', name);
+  }
+  assert.equal(show('disclosed'), '"disclosure" data-show-values="lodged" hidden disabled');
+  for (const name of ['year', 'quarter', 'wages', 'ote', 'contributions', 'statement']) {
+    assert.equal(show(name), '"regime" data-show-values="quarter" hidden disabled', name);
+  }
+  // The assumed rate follows the closed disclosure fieldset, still inside the Payday Super one.
+  assert.ok(html.indexOf('name="assumed-rate"') < html.indexOf('data-show-values="quarter"'));
+  assert.equal(html.match(/<fieldset\b/g).length, html.match(/<\/fieldset>/g).length);
+});
+
 // Regulation 13D counts from the payday: the 30-day period starting on it ends on day 29. Earnings
 // of $6,500 on 6 August 2026 give an SG amount of $780, due 17 August; $540 arrived on 2 September.
 test('the administrative uplift falls by the regulation 13C and 13D points, to nil at most', () => {

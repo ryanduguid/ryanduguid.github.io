@@ -133,6 +133,15 @@ test('scenario state includes choices and structured lines and excludes personal
   elements[2].value = 'private marker';
   elements[2].closest = selector => selector.includes(':disabled') ? {} : null;
   assert.equal(readFormValues(form, schema).has('benefits'), false);
+  // An invalid amount blocks a link whilst its field shows, not once the field is hidden; a valid one is kept.
+  const amount = elements.namedItem('invoice-amount');
+  schema.fields.get('invoice-amount').min = 0;
+  amount.value = '-5';
+  assert.throws(() => buildShareFragment(schema, readFormValues(form, schema)), /below the allowed minimum/);
+  amount.closest = selector => selector.includes('[hidden]') ? {} : null;
+  assert.equal(readFormValues(form, schema).has('invoice-amount'), false);
+  amount.value = '40';
+  assert.equal(readFormValues(form, schema).get('invoice-amount'), '40');
 });
 
 test('structured rows reject private text before sharing, export or import', () => {

@@ -24,7 +24,8 @@ const INCOME_TAX_DESCRIPTION = 'One Australian individual\'s income tax for a fu
   + 'lump sum, or the minimum tax on capital gains from CGT events on or after 1 July 2027 (ITAA 1997 Division 119), '
   + 'and it assumes the study loan debt is at least the repayment, which the debt still owed caps. A part-year '
   + 'resident (2024-25 to 2026-27) gets the pro-rated tax-free threshold, the full low income tax offset and the Medicare '
-  + 'levy less the non-resident days’ share, with no surcharge or study loan repayment. For 2027-28, whose surcharge and study '
+  + 'levy less the non-resident days’ share, with no surcharge or study loan repayment. The law does not reduce the levy for a '
+  + 'non-resident day on which their spouse or dependent child was an Australian resident, so the levy may then be higher than returned. For 2027-28, whose surcharge and study '
   + 'loan thresholds are not yet published, it refuses a study loan repayment and, for a resident, any day without hospital cover.';
 const INCOME_TAX_RESIDENCY = choice(['resident', 'foreign', 'working-holiday', 'part-year'], 'Residency for tax purposes: '
   + 'resident (Australian resident all year), foreign (foreign resident all year), working-holiday (working holiday maker, '
@@ -145,6 +146,7 @@ export function incomeTaxTool(taxEstimate, incomeYears) {
       if ((soleCare === true) !== (familyTaxBenefitChildren !== undefined)) {
         throw new Error('Give familyTaxBenefitChildren with soleCare true only.');
       }
+      if (soleCare === true && dependentChildren === 0) throw new Error('Give dependentChildren of 1 or more with soleCare true.');
       const r = taxEstimate({ year: incomeYear, residency, taxable: String(taxableIncome),
         fringe: String(reportableFringeBenefits), super: String(reportableSuperContributions),
         losses: String(totalNetInvestmentLoss), foreign: String(exemptForeignEmploymentIncome), studyLoan,

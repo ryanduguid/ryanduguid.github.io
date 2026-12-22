@@ -1,6 +1,8 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
+import { readFile } from 'node:fs/promises';
+
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { resultText, waitForCalculator } from './calculator-ready.mjs';
@@ -298,6 +300,31 @@ test('a saved scenario keeps the spouse’s taxable income, and one made before 
   await page.emulateMedia({ media: 'print' });
   await expect(form.locator('output .result-inputs')).toBeVisible();
   await page.emulateMedia({ media: null });
+
+  // A file made before the family questions existed keeps no answer from the person entered before it.
+  await spouseTaxable.fill('120000');
+  await load(before);
+  await expect(spouseTaxable).toHaveValue('');
+  await calculate.click();
+  await expect(spouseTaxable).toBeFocused();
+  await form.locator('input[name="spouse"][value="no"]').check();
+  await form.locator('#income-tax-children').fill('2');
+  await form.locator('input[name="sole-care"][value="yes"]').check();
+  await form.locator('#income-tax-ftb-children').fill('2');
+  await load({ ...before, spouse: 'no', children: '2' });
+  await expect(form.locator('input[name="sole-care"]:checked')).toHaveCount(0);
+  await expect(form.locator('#income-tax-ftb-children')).toHaveValue('');
+
+  // An invalid answer to a question that is now hidden does not stop the file.
+  await form.locator('input[name="spouse"][value="yes"]').check();
+  await spouseTaxable.fill('-5');
+  await form.locator('input[name="spouse"][value="no"]').check();
+  await form.locator('input[name="sole-care"][value="no"]').check();
+  const exported = page.waitForEvent('download');
+  await form.getByRole('button', { name: 'Export JSON', exact: true }).click();
+  const file = JSON.parse(await readFile(await (await exported).path(), 'utf8'));
+  expect(file.inputs).not.toHaveProperty('spouse-taxable');
+  await expect(form.locator('.calc-utility-status')).toContainText('Scenario exported as JSON.');
 
   // A link made before the question existed.
   saved.delete('f.spouse-taxable');

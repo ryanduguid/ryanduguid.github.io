@@ -664,19 +664,21 @@ the live region announces nothing on load. The first edit replaces it with
 'Enter the inputs and calculate.' The Help to Buy form leaves its eligibility
 facts unanswered for the visitor to establish before calculating.
 
-Example figures that stay in the form after an edit still count towards the
-result, so once a visitor has changed anything the result ends with 'Still
-using example values:' and names each one (22 December 2026). 'Set these to 0'
-clears the dollar amounts whose own limits allow 0 and recalculates; dates,
-ages, percentages, rates, hours and other values stay and stay named. Where
-the calculator cannot use 0 for all of those amounts, they go back, the result
-stays and the notice says so. An amount whose label has no unit carries
-`data-money`. `data-default` marks a value that is not an example: one the
-page says comes from a source, or one that changes nothing whilst the field it
-names is blank or 0. A list of more than 8 names the first 6 and opens the
-rest in place, and print shows them all. An income year this device had saved
-is not an edit, and nothing is named after Clear all inputs. The opening
-example itself does not change.
+Example figures that stay in the form after an edit can still count towards the
+result, so once a visitor has changed anything the result ends with 'Example
+values still in the form:' and names each one the form shows (23 December
+2026). It does not say that the result uses them all: a figure can stay on show
+where another answer means it changes nothing. A hidden conditional field is
+not named. 'Set these to 0' clears the dollar amounts whose own limits allow 0
+and recalculates; dates, ages, percentages, rates, hours and other values stay
+and stay named. Where the calculator cannot use 0 for all of those amounts,
+they go back, the result stays and the notice says so. An amount whose label
+has no unit carries `data-money`. `data-default` marks a value that is not an
+example: one the page says comes from a source, or one that changes nothing
+whilst the field it names is blank or 0. A list of more than 8 names the first
+6 and opens the rest in place, and print shows them all. An income year this
+device had saved is not an edit, and nothing is named after Clear all inputs.
+The opening example itself does not change.
 
 Tools uses smaller gaps around its introduction and supporting sections to
 keep the task chooser and delivery labels within the existing page-length

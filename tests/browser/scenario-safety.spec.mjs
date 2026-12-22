@@ -206,7 +206,7 @@ test('Set these to 0 clears the untouched dollar amounts, recalculates and keeps
   await form.locator('[name=income]').fill('85000');
   await calculate();
   await expect(form.locator('output')).toContainText('$2,160.00');
-  await expect(notice).toContainText('Still using example values: Reportable fringe benefits total $27,000, '
+  await expect(notice).toContainText('Example values still in the form: Reportable fringe benefits total $27,000, '
     + 'Days without private patient hospital cover 365, Tax withheld $21,000.');
   // The figures come first in the one live region, so they are read first.
   expect(await form.locator('output').evaluate((output) => output.lastElementChild.className)).toBe('example-values');
@@ -219,7 +219,7 @@ test('Set these to 0 clears the untouched dollar amounts, recalculates and keeps
   for (const name of ['fringe', 'withheld']) await expect(form.locator(`[name=${name}]`)).toHaveValue('0');
   // Days are not dollars, so they stay and stay named.
   await expect(form.locator('[name=uncovered]')).toHaveValue('365');
-  await expect(notice).toHaveText('Still using example values: Days without private patient hospital cover 365.');
+  await expect(notice).toHaveText('Example values still in the form: Days without private patient hospital cover 365.');
 
   await page.goto('/tools/individual-tax/study-loan/');
   const loan = page.locator('#study-loan form');
@@ -256,7 +256,7 @@ test('Set these to 0 leaves ages and percentages, and puts amounts back where 0 
   const before = await rows.allTextContents();
   await form.getByRole('button', { name: 'Set these to 0' }).click();
   const notice = form.locator('.example-values');
-  await expect(notice).toHaveText('Still using example values: Selling price per unit $30, Variable cost per unit $18. '
+  await expect(notice).toHaveText('Example values still in the form: Selling price per unit $30, Variable cost per unit $18. '
     + 'This calculator cannot use 0 for all of the dollar amounts, so none changed.');
   await expect(notice.getByRole('button')).toHaveCount(0);
   await expect(form.locator('output')).toBeFocused();
@@ -280,7 +280,7 @@ test('stated defaults and unused lines are not called example values, and no 2 n
   await waitForCalculator(projection);
   await projection.locator('[name=balance]').fill('60000');
   await projection.getByRole('button', { name: 'Calculate', exact: true }).click();
-  await expect(projection.locator('.example-values')).toContainText(/^Still using example values: Your age now \(whole years\) 30, Salary for 2026-27 before salary sacrifice: your qualifying earnings \$80,000\./);
+  await expect(projection.locator('.example-values')).toContainText(/^Example values still in the form: Your age now \(whole years\) 30, Salary for 2026-27 before salary sacrifice: your qualifying earnings \$80,000\./);
 
   await page.goto('/tools/business-calculators/casual-overtime/');
   const overtime = page.locator('#casual-overtime form');
@@ -342,6 +342,95 @@ test('the example notice follows year changes made by radio, in another tab and 
   await waitForCalculator(form);
   await calculate();
   await expect(notice).toContainText('Tax withheld $21,000');
+});
+
+test('the SGC notice names only the figures of the chosen law, and links and files keep both sides', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (text) => { window.copiedScenario = text; } } }));
+  const url = '/tools/business-calculators/sgc-payday/';
+  await page.goto(url);
+  const form = page.locator('#sgc-payday form');
+  await waitForCalculator(form);
+  const notice = form.locator('.example-values');
+  const principal = form.locator('output .result-row--principal');
+  const status = form.locator('.calc-utility-status');
+  const field = (name) => form.locator(`[name="${name}"]`);
+  const calculate = () => form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  const visibleGroups = () => form.locator('fieldset[data-show-field]:visible').evaluateAll((groups) => groups.map((group) => ({
+    legend: group.querySelector('legend').textContent, fields: [...group.querySelectorAll('input')].filter((input) => input.checkVisibility()).length })));
+
+  await expect(field('disclosed')).toBeHidden();
+  await expect(field('wages')).toBeHidden();
+  expect((await visibleGroups()).map(({ legend }) => legend)).toEqual(['Payday Super: one payday']);
+  await field('earnings').fill('1100');
+  await calculate();
+  await expect(notice).toContainText('Example values still in the form: Payday 30 July 2026');
+  for (const unused of ['Salary or wages', 'Ordinary time earnings', 'SGC statement lodged', 'Disclosure date']) await expect(notice).not.toContainText(unused);
+  await form.getByLabel('Lodged in the approved form', { exact: true }).check();
+  await expect(field('disclosed')).toBeVisible();
+  await calculate();
+  await expect(notice).toContainText('Disclosure date 30 July 2026');
+  for (const { legend, fields } of await visibleGroups()) expect(fields, legend).toBeGreaterThan(0);
+
+  await form.getByLabel('Quarterly, 2022-23 to 2025-26').check();
+  await expect(field('payday')).toBeHidden();
+  expect((await visibleGroups()).map(({ legend }) => legend)).toEqual(['Quarterly: one quarter']);
+  await calculate();
+  await expect(principal).toHaveText('SG charge for the quarter: $1,519.18.');
+  await expect(notice).toHaveText(/^Example values still in the form: Salary or wages \$12,000, Ordinary time earnings \$10,000, SGC statement lodged 20 Nov 2025\./);
+  const scan = await new AxeBuilder({ page }).include('#sgc-payday').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(scan.violations).toEqual([]);
+
+  // A link and a file hold both sides, so each reopens on the result it was saved from.
+  await form.getByRole('button', { name: 'Copy share link' }).click();
+  await expect(status).toContainText('Share link copied');
+  const link = await page.evaluate(() => window.copiedScenario);
+  const exported = page.waitForEvent('download');
+  await form.getByRole('button', { name: 'Export JSON' }).click();
+  const scenario = readFileSync(await (await exported).path());
+  const load = (buffer) => form.locator('.calc-utility-file input').setInputFiles({ name: 'scenario.json', mimeType: 'application/json', buffer });
+  await form.getByRole('button', { name: 'Set these to 0' }).click();
+  await expect(form.locator('output .result-note')).toHaveText('Salary or wages of $0.00 give no individual SG shortfall, so there is no SG charge.');
+  await form.getByRole('button', { name: 'Reload the example' }).click();
+  await expect(field('payday')).toBeVisible();
+  await expect(field('wages')).toBeHidden();
+  await load(scenario);
+  await expect(status).toHaveText('Scenario loaded and calculated.');
+  await expect(principal).toHaveText('SG charge for the quarter: $1,519.18.');
+  await page.goto('about:blank');
+  await page.goto(link);
+  await expect(principal).toHaveText('SG charge for the quarter: $1,519.18.');
+  await expect(field('payday')).toBeHidden();
+  await form.getByLabel('Payday Super, 2026-27').check();
+  await expect(field('earnings')).toHaveValue('1100');
+  await expect(field('disclosed')).toBeVisible();
+  await calculate();
+  await expect(principal).toContainText('SG charge for the payday');
+  const payday = JSON.parse(scenario);
+  payday.inputs.regime = 'payday';
+  await form.getByLabel('Quarterly, 2022-23 to 2025-26').check();
+  await load(Buffer.from(JSON.stringify(payday)));
+  await expect(status).toHaveText('Scenario loaded and calculated.');
+  await expect(principal).toContainText('SG charge for the payday');
+  await expect(field('wages')).toBeHidden();
+});
+
+test('a file saved before the land use question loads as residential over other land', async ({ page }) => {
+  await page.goto('/tools/business-calculators/transfer-duty/');
+  const form = page.locator('#transfer-duty form');
+  await waitForCalculator(form);
+  await form.getByLabel('South Australia').check();
+  await form.getByLabel('Dutiable value (whole dollars)').fill('1000000');
+  const exported = page.waitForEvent('download');
+  await form.getByRole('button', { name: 'Export JSON' }).click();
+  const before = JSON.parse(readFileSync(await (await exported).path()));
+  expect(before.inputs.use).toBe('residential');
+  delete before.inputs.use;
+  await form.getByLabel('Commercial, industrial or other').check();
+  await form.locator('.calc-utility-file input').setInputFiles({ name: 'scenario.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(before)) });
+  await expect(form.locator('.calc-utility-status')).toContainText('Scenario loaded. Check the inputs and calculate.');
+  await expect(form.getByLabel('Residential, vacant residential land included')).toBeChecked();
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output .result-row--principal')).toHaveText('General transfer duty, residential land: $48,830.00.');
 });
 
 test('a scenario or cash file loaded after Clear all inputs is compared with the example again', async ({ page }) => {
@@ -422,7 +511,7 @@ test('the example notice follows clearing, reloading, saved years, scenarios and
   await loanNotice.getByRole('button', { name: 'Set these to 0' }).click();
   await expect(loan.locator('[name=payments]')).toHaveValue('60');
   await expect(loan.locator('[name=balloon]')).toHaveValue('0');
-  await expect(loanNotice).toContainText('Still using example values: Annual nominal interest rate 7.5%, Number of payments 60, Start date');
+  await expect(loanNotice).toContainText('Example values still in the form: Annual nominal interest rate 7.5%, Number of payments 60, Start date');
   await expect(loanNotice.getByRole('button')).toHaveCount(0);
 });
 

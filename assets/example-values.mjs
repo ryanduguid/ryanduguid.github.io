@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Each calculator opens on a filled-in example. Once a visitor changes part of it, this lists the
-// example figures still in the form, so the result can name what it used that they did not enter.
+// example figures still in the form, so the result can name what they did not enter.
 
 const FIGURES = new Set(['number', 'date', 'rows']);
 

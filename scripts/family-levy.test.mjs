@@ -240,6 +240,12 @@ test('the page and the tool say a spouse who does not pay the levy is not covere
     /does not compute .*a Medicare levy exemption, the person's or their spouse's, a spouse who was not an Australian resident,/);
 });
 
+test('the page and the tool warn a part-year resident whose family stayed resident', () => {
+  assert.match(html, /<li>a part-year resident whose spouse or dependent child was an Australian resident on days you were not: the levy is not reduced for those days, so yours may be higher than shown;<\/li>/);
+  assert.match(incomeTaxTool(taxEstimate, INCOME_TAX_YEARS).description,
+    /The law does not reduce the levy for a non-resident day on which their spouse or dependent child was an Australian resident, so the levy may then be higher than returned\./);
+});
+
 test('the income tax tool takes the family facts and returns the reduction', async () => {
   const tool = incomeTaxTool(taxEstimate, INCOME_TAX_YEARS);
   const base = { incomeYear: '2025-26', residency: 'resident', taxableIncome: 45000, dependentChildren: 2 };
@@ -254,5 +260,11 @@ test('the income tax tool takes the family facts and returns the reduction', asy
   await assert.rejects(tool.execute({ ...base, spouseTaxableIncome: 0 }), /Give spouseIncome with spouseTaxableIncome/);
   await assert.rejects(tool.execute({ ...base, soleCare: true }), /Give familyTaxBenefitChildren with soleCare true only/);
   await assert.rejects(tool.execute({ ...base, soleCare: false, familyTaxBenefitChildren: 1 }), /Give familyTaxBenefitChildren/);
+  const { dependentChildren: _, ...childless } = base;
+  for (const children of [{}, { dependentChildren: 0 }]) {
+    await assert.rejects(tool.execute({ ...childless, ...children, soleCare: true, familyTaxBenefitChildren: 2 }),
+      { message: 'Give dependentChildren of 1 or more with soleCare true.' });
+    assert.equal((await tool.execute({ ...childless, ...children, soleCare: false })).medicareLevy, '900.00');
+  }
   assert.match(tool.description, /does not compute the seniors and pensioners tax offset or the higher Medicare levy thresholds/);
 });

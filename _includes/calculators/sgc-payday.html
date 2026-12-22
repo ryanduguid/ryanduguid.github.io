@@ -6,6 +6,8 @@
 <fieldset class="field"><legend>Is any of the pay Norfolk Island salary or wages?</legend>
 <label><input type="radio" name="norfolk-island" value="no" checked /> No</label>
 <label><input type="radio" name="norfolk-island" value="yes" /> Yes: a Norfolk Island resident working there or overseas, or a Norfolk Island employer’s Australian resident employee working there</label></fieldset>
+</div>
+<fieldset data-show-field="regime" data-show-values="payday"><legend>Payday Super: one payday</legend><div class="form-grid">
 <label class="field" for="sgc-payday-payday">Payday<input id="sgc-payday-payday" name="payday" type="date" min="2026-07-01" max="2027-06-30" value="2026-07-30" required /></label>
 <fieldset class="field"><legend>Time the fund has</legend>
 <label><input type="radio" name="timing" value="standard" checked /> 7 business days</label>
@@ -29,8 +31,12 @@
 <fieldset class="field"><legend>Approved voluntary disclosure before the assessment day</legend>
 <label><input type="radio" name="disclosure" value="none" checked /> None</label>
 <label><input type="radio" name="disclosure" value="lodged" /> Lodged in the approved form</label></fieldset>
+<fieldset data-show-field="disclosure" data-show-values="lodged" hidden disabled><legend class="visually-hidden">Approved voluntary disclosure lodged</legend>
 <label class="field" for="sgc-payday-disclosed">Disclosure date<input id="sgc-payday-disclosed" name="disclosed" type="date" min="2026-07-01" max="2031-06-30" value="2026-07-30" required /></label>
+</fieldset>
 <label class="field" for="sgc-payday-assumed">GIC rate after March 2027 (%)<input enterkeyhint="next" id="sgc-payday-assumed" name="assumed-rate" type="number" data-default inputmode="decimal" min="0.01" max="100" step=".01" value="11.93" required /></label>
+</div></fieldset>
+<fieldset data-show-field="regime" data-show-values="quarter" hidden disabled><legend>Quarterly: one quarter</legend><div class="form-grid">
 <fieldset class="field"><legend>Income year</legend>
 <label><input type="radio" name="year" value="2022-23" /> 2022-23 (10.5%)</label>
 <label><input type="radio" name="year" value="2023-24" /> 2023-24 (11%)</label>
@@ -45,7 +51,7 @@
 <label class="field" for="sgc-payday-ote">Ordinary time earnings (AUD)<input enterkeyhint="next" id="sgc-payday-ote" name="ote" type="number" inputmode="decimal" min="0" max="1000000000" step=".01" value="10000" required /></label>
 <label class="field" for="sgc-payday-contributions">Contributions within 28 days (AUD)<input enterkeyhint="done" id="sgc-payday-contributions" name="contributions" type="number" inputmode="decimal" min="0" max="1000000000" step=".01" value="0" required /></label>
 <label class="field" for="sgc-payday-statement">SGC statement lodged<input id="sgc-payday-statement" name="statement" type="date" min="2022-10-29" max="2031-06-30" value="2025-11-20" required /></label>
-</div>
+</div></fieldset>
 <p class="field-note" id="sgc-payday-input-help">Business days are from the <a href="/tools/payday-super/business-days/">Payday Super calendar</a>; GIC rates from the <a href="/rates/general-interest-charge/">GIC table</a>. The rate after March 2027 starts at the latest one in that table.</p>
 <button type="submit" class="button">Calculate</button></fieldset>
 {% include calculator-example.html inputs="payday 30 July 2026, the usual 7 business days, qualifying earnings $1,000.00, on time $0.00, late $120.00, assessment 1 December 2026, no disqualifying ATO assessment or estimate, no approved voluntary disclosure" rows="Fund must receive it by (7 business days after payday)|Tuesday 11 August 2026;SG amount, 12%|$120.00;Late contributions received|Tuesday 25 August 2026, 14 days late;Business days from payday to receipt|17;Base shortfall|$120.00;Late contributions applied|$120.00;Final shortfall|$0.00;Notional earnings, 14 days to 25 August 2026|$0.53;Administrative uplift, 40%|$0.21;SG charge for the payday, before any choice loading|$0.74" principal="9" %}
