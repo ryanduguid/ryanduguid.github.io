@@ -64,6 +64,23 @@ test('the first home owner grant tool says why it computes no duty for a buildin
   assert.match(early.transferDuty.reason, /^Transfer duty rates cover contracts from \d{4}-\d\d-\d\d\.$/);
 });
 
+test('the payday super tool leads with the earliest possible due date and withholds a charge the dates do not agree on, as the page does', async () => {
+  const sgc = tools['sgc-payday'];
+  const pay = { regime: 'payday', payday: '2026-12-22', qualifyingEarnings: '1000' };
+  const paid = await sgc.execute({ ...pay, receivedOnTime: '120' });
+  assert.deepEqual([paid.dueDate, paid.possibleDueDates, paid.sgCharge, paid.chargeNotWorkedOut],
+    ['2027-01-05', ['2027-01-05', '2027-01-06', '2027-01-07'], '0.00', null]);
+  assert.match(paid.dueDateNote, /^A later date applies only if 24 December 2026 or 31 December 2026 is not a business day/);
+  const held = await sgc.execute({ ...pay, receivedLate: '120', lateReceiptDate: '2027-01-06', assessmentDate: '2027-02-01' });
+  assert.deepEqual([held.dueDate, held.sgAmount, held.baseShortfall, held.finalShortfall, held.notionalEarnings, held.administrativeUplift, held.sgCharge],
+    ['2027-01-05', '120.00', '120.00', null, null, null, null]);
+  const page = calculate.sgcPaydayResult(formReader(readFileSync('_includes/calculators/sgc-payday.html', 'utf8'),
+    { payday: '2026-12-22', received: '2027-01-06', assessment: '2027-02-01' }), aud);
+  assert.equal(page.note, `${held.dueDateNote}. ${held.chargeNotWorkedOut}`);
+  const settled = await sgc.execute({ ...pay, payday: '2026-12-14', receivedOnTime: '120' });
+  assert.deepEqual([settled.dueDate, settled.possibleDueDates, settled.dueDateNote], ['2026-12-23', ['2026-12-23'], null]);
+});
+
 test('the payday super tool ties next payday, determination and late receipt dates to the timing that uses them', async () => {
   const pay = { regime: 'payday', payday: '2026-07-30', qualifyingEarnings: '1000' };
   const sgc = tools['sgc-payday'];

@@ -4656,7 +4656,7 @@ Object.assign(FORM_CALLS, { paydaySuperCharge: (f) => [{ payday: f.payday, timin
   assessment: f.assessment, assessed: f.assessed, disclosure: f.disclosure, lodged: f.disclosed, assumedRate: f['assumed-rate'] }] });
 Object.assign(ENGINE_LABELS, {
   paydaySuperCharge: { due: (v) => `due ${longDay(v)}`, rule: (v) => v, sgAmount: (v) => `SG amount ${dollars(v)}`,
-    base: (v) => `base shortfall ${dollars(v)}`, final: (v) => `final shortfall ${dollars(v)}`,
+    base: (v) => `base shortfall ${dollars(v)}`, final: (v) => `final shortfall ${dollars(v)}`, reason: (v) => v, withheld: (v) => v,
     days: (v) => `${v} days of notional earnings`, assumedDays: (v) => `${v} days at the assumed rate`,
     notional: (v) => `notional earnings ${dollars(v)}`, upliftPercent: (v) => `uplift ${v}%`, uplift: (v) => `uplift ${dollars(v)}`,
     charge: (v) => `SG charge ${dollars(v)}` },
@@ -4690,8 +4690,11 @@ test('Payday Super due dates count business days from the site’s calendar, to 
   // Where more than one longer period applies, the fund has to the end of the latest (ATO LCR 2026/2
   // Example 9). An out-of-cycle bonus on Friday 7 August 2026 under a determination made on 7 August:
   // item 3 runs to 4 September; with the next regular payday on 10 September, item 2 runs to 21 September.
-  const both = (next) => calculations.paydaySuperDue({ payday: '2026-08-07', timing: 'out-of-cycle-exceptional', nextPayday: next,
-    determination: '2026-08-07' });
+  const both = (next) => {
+    const { due: date, rule } = calculations.paydaySuperDue({ payday: '2026-08-07', timing: 'out-of-cycle-exceptional', nextPayday: next,
+      determination: '2026-08-07' });
+    return { due: date, rule };
+  };
   assert.deepEqual(both('2026-09-10'), { due: '2026-09-21',
     rule: '7 business days after the next regular payday, subsection 18C(2) item 2' });
   assert.deepEqual(both('2026-08-10'), { due: '2026-09-04',
@@ -4705,22 +4708,65 @@ test('Payday Super due dates count business days from the site’s calendar, to 
   }
 });
 
-test('Payday Super withholds deadlines that depend on unresolved holidays', () => {
-  const due = (payday, timing = 'standard', nextPayday = '', determination = '') =>
-    calculations.paydaySuperDue({ payday, timing, nextPayday, determination }).due;
-  assert.equal(due('2026-12-14'), '2026-12-23');
-  assert.throws(() => due('2026-12-15'), /part-day holiday.*24 December 2026.*29 December 2026/);
-  assert.throws(() => due('2026-12-21'), /part-day holiday.*4 January 2027.*5 January 2027.*6 January 2027/);
-  assert.throws(() => due('2026-12-24'), /part-day holiday.*7 January 2027.*8 January 2027/);
-  assert.equal(due('2026-12-31'), '2027-01-12');
-  assert.throws(() => due('2026-12-01', 'first'), /part-day holiday.*31 December 2026.*4 January 2027.*5 January 2027/);
-  assert.throws(() => due('2026-12-01', 'out-of-cycle', '2026-12-21'), /part-day holiday.*6 January 2027/);
-  assert.throws(() => due('2026-12-01', 'exceptional', '', '2026-12-09'), /part-day holiday/);
-  assert.equal(due('2026-12-21', 'out-of-cycle', '2027-01-08'), '2027-01-19');
+test('Payday Super lists every possible due date, earliest first, where unresolved holidays decide it', () => {
+  const due = (payday, timing = 'standard', nextPayday = '', determination = '') => {
+    const r = calculations.paydaySuperDue({ payday, timing, nextPayday, determination });
+    assert.equal(r.due, r.possible[0]);
+    return r.possible;
+  };
+  assert.deepEqual(due('2026-12-14'), ['2026-12-23']);
+  assert.deepEqual(due('2026-12-15'), ['2026-12-24', '2026-12-29']);
+  assert.deepEqual(due('2026-12-21'), ['2027-01-04', '2027-01-05', '2027-01-06']);
+  assert.deepEqual(due('2026-12-22'), ['2027-01-05', '2027-01-06', '2027-01-07']);
+  assert.deepEqual(due('2026-12-24'), ['2027-01-07', '2027-01-08']);
+  assert.deepEqual(due('2026-12-31'), ['2027-01-12']);
+  assert.deepEqual(due('2026-12-01', 'first'), ['2026-12-31', '2027-01-04', '2027-01-05']);
+  assert.deepEqual(due('2026-12-01', 'out-of-cycle', '2026-12-21'), ['2027-01-04', '2027-01-05', '2027-01-06']);
+  assert.equal(due('2026-12-01', 'exceptional', '', '2026-12-09').length, 3);
+  assert.deepEqual(due('2026-12-21', 'out-of-cycle', '2027-01-08'), ['2027-01-19']);
+  // The reason names only the holidays that decide the date.
+  const reason = (payday) => calculations.paydaySuperDue({ payday, timing: 'standard', nextPayday: '', determination: '' }).reason;
+  assert.equal(reason('2026-12-14'), '');
+  assert.match(reason('2026-12-15'), /^A later date applies only if 24 December 2026 is not a business day\. /);
+  assert.match(reason('2026-12-22'), /^A later date applies only if 24 December 2026 or 31 December 2026 is not a business day\. /);
+  assert.match(reason('2026-12-24'), /^A later date applies only if 31 December 2026 is not a business day\. /);
+  // Item 2 runs from 26 October, so 28 September lies after the payday but does not decide the end of the period.
+  assert.deepEqual(calculations.paydaySuperDue({ payday: '2026-09-17', timing: 'out-of-cycle', nextPayday: '2026-10-26', determination: '' }).unresolved,
+    ['2026-11-03']);
 });
 
-test('Payday Super withholds deadlines that turn on the 2026 WA King’s Birthday or Melbourne Cup Day', () => {
-  const due = (payday) => calculations.paydaySuperDue({ payday, timing: 'standard', nextPayday: '', determination: '' }).due;
+// Section 6(1), Compilation No. 78, read 22 December 2026: 'business day means a day other than: (a) a Saturday or a
+// Sunday; or (b) a day which is a public holiday for the whole of' any State, the ACT or the NT. Counting an unresolved
+// day as a holiday only moves the nth business day later, so the earliest date is on time on all 16 readings.
+test('Payday Super gives every payday and timing a due date that is on time on all 16 readings of the calendar', () => {
+  const rows = readFileSync(new URL('../tools/payday-super/business-days/payday-super-business-days-v2.csv', import.meta.url), 'utf8')
+    .trim().split(/\r?\n/).slice(1).map((line) => line.split(',', 3));
+  const unknown = rows.filter(([, , status]) => status === 'UNKNOWN').map(([day]) => day);
+  const readings = Array.from({ length: 16 }, (_, mask) => rows.filter(([day, , status]) => status === 'BUSINESS'
+    || (status === 'UNKNOWN' && !(mask & (1 << unknown.indexOf(day))))).map(([day]) => day));
+  const nth = (days, from, n) => days[days.findIndex((day) => day > from) + n - 1];
+  const date = (i) => new Date(Date.UTC(2026, 6, 1 + i)).toISOString().slice(0, 10);
+  const unsettled = {};
+  for (let i = 0; i < 365; i += 1) {
+    const [payday, other] = [date(i), date(i + 9)];
+    const first = (days) => nth(days, payday, 20);
+    const item2 = (days) => nth(days, other, 7);
+    const item3 = (days) => nth(days, other, 20);
+    for (const [timing, items] of [['standard', []], ['first', [first]], ['out-of-cycle', [item2]], ['exceptional', [item3]],
+      ['first-out-of-cycle', [first, item2]], ['out-of-cycle-exceptional', [item2, item3]]]) {
+      const expected = [...new Set(readings.map((days) => [nth(days, payday, 7), ...items.map((item) => item(days))].sort().at(-1)))].sort();
+      const r = calculations.paydaySuperDue({ payday, timing, nextPayday: other, determination: other });
+      assert.deepEqual(r.possible, expected, `${payday} ${timing}`);
+      assert.equal(r.due, expected[0]);
+      assert.equal(r.reason !== '', expected.length > 1);
+      if (expected.length > 1) unsettled[timing] = (unsettled[timing] ?? 0) + 1;
+    }
+  }
+  assert.deepEqual([unsettled.standard, unsettled.first], [39, 94]);
+});
+
+test('Payday Super gives both possible dates where the 2026 WA King’s Birthday or Melbourne Cup Day decides the deadline', () => {
+  const possible = (payday) => calculations.paydaySuperDue({ payday, timing: 'standard', nextPayday: '', determination: '' }).possible;
   // Each payday from 16 to 27 September and from 23 October to 2 November 2026, with the deadline
   // if 28 September or 3 November is a business day, then if it is not.
   for (const [payday, early, late] of [
@@ -4733,19 +4779,23 @@ test('Payday Super withholds deadlines that turn on the 2026 WA King’s Birthda
     ['2026-10-29', '2026-11-09', '2026-11-10'], ['2026-10-30', '2026-11-10', '2026-11-11'], ['2026-10-31', '2026-11-10', '2026-11-11'],
     ['2026-11-01', '2026-11-10', '2026-11-11'], ['2026-11-02', '2026-11-11', '2026-11-12'],
   ]) {
-    assert.throws(() => due(payday), { message: new RegExp(`^This Payday Super deadline depends on unresolved holidays: .*`
-      + `Possible dates are ${plainDate(early)} and ${plainDate(late)}\\.$`) }, payday);
+    assert.deepEqual(possible(payday), [early, late], payday);
   }
   // Just outside those windows the deadline is what it was.
-  assert.equal(due('2026-09-15'), '2026-09-24');
-  assert.equal(due('2026-09-28'), '2026-10-08');
-  assert.equal(due('2026-10-22'), '2026-11-02');
-  assert.equal(due('2026-11-03'), '2026-11-12');
+  assert.deepEqual(possible('2026-09-15'), ['2026-09-24']);
+  assert.deepEqual(possible('2026-09-28'), ['2026-10-08']);
+  assert.deepEqual(possible('2026-10-22'), ['2026-11-02']);
+  assert.deepEqual(possible('2026-11-03'), ['2026-11-12']);
 });
 
 test('Payday Super selects the latest period per scenario before comparing across scenarios for items 2 and 3', () => {
-  const due = (payday, nextPayday, determination) =>
+  const find = (payday, nextPayday, determination) =>
     calculations.paydaySuperDue({ payday, timing: 'out-of-cycle-exceptional', nextPayday, determination });
+  const due = (...dates) => {
+    const r = find(...dates);
+    assert.deepEqual([r.possible, r.unresolved, r.reason], [[r.due], [], '']);
+    return { due: r.due, rule: r.rule };
+  };
   // Unaffected later-fixed item 2 beats earlier periods that turn on 28 September or 3 November 2026.
   assert.deepEqual(due('2026-09-17', '2026-10-20', '2026-09-17'),
     { due: '2026-10-29', rule: '7 business days after the next regular payday, subsection 18C(2) item 2' });
@@ -4756,9 +4806,9 @@ test('Payday Super selects the latest period per scenario before comparing acros
     { due: '2026-10-28', rule: 'the later of 20 business days after payday and after the determination, subsection 18C(2) item 3' });
   assert.deepEqual(due('2026-10-23', '2026-11-04', '2026-11-04'),
     { due: '2026-12-02', rule: 'the later of 20 business days after payday and after the determination, subsection 18C(2) item 3' });
-  // Where the winning item 2 or item 3 period itself crosses an unresolved day, both possible dates are refused.
-  assert.throws(() => due('2026-09-17', '2026-10-26', '2026-09-17'), /Possible dates are 4 November 2026 and 5 November 2026\.$/);
-  assert.throws(() => due('2026-09-17', '2026-10-08', '2026-09-17'), /Possible dates are 19 October 2026 and 20 October 2026\.$/);
+  // Where the winning item 2 or item 3 period itself crosses an unresolved day, both possible dates are given.
+  assert.deepEqual(find('2026-09-17', '2026-10-26', '2026-09-17').possible, ['2026-11-04', '2026-11-05']);
+  assert.deepEqual(find('2026-09-17', '2026-10-08', '2026-09-17').possible, ['2026-10-19', '2026-10-20']);
 });
 
 test('Payday Super preserves an invariant charge and omits an ambiguous business-day count', () => {
@@ -4768,10 +4818,129 @@ test('Payday Super preserves an invariant charge and omits an ambiguous business
   const result = calculations.paydaySuperCharge(inputs);
   assert.deepEqual([result.due, result.businessDays, result.daysLate, result.days], ['2026-12-23', null, 1, 1]);
   assert.deepEqual([result.notional, result.charge], [0.04, 0.06]);
+  assert.deepEqual([result.possible, result.withheld], [['2026-12-23'], null]);
   for (const received of ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07']) {
-    assert.throws(() => calculations.paydaySuperCharge({ ...inputs, payday: '2026-12-21', received }),
-      /part-day holiday.*4 January 2027.*6 January 2027/);
+    const open = calculations.paydaySuperCharge({ ...inputs, payday: '2026-12-21', received });
+    assert.deepEqual([open.due, open.base, open.charge], ['2027-01-04', 120, null], received);
+    assert.match(open.withheld, received === '2027-01-04' ? /a receipt on 4 January 2027 is on time/ : /not the same on every possible due date$/);
   }
+});
+
+test('Payday Super gives a charge only where every possible due date gives the same one', () => {
+  const inputs = { payday: '2026-12-22', timing: 'standard', nextPayday: '', determination: '', earnings: '1000', earlier: '0', onTime: '0',
+    late: '120', received: '2027-01-06', assessment: '2027-02-01', assessed: 'no', disclosure: 'none', lodged: '', assumedRate: '11.51' };
+  const charge = (changes) => calculations.paydaySuperCharge({ ...inputs, ...changes });
+  const differs = 'The charge is not worked out, because it is not the same on every possible due date';
+  // Received in full by the earliest date, as the on-time amount: nil on every date.
+  const paid = charge({ onTime: '120', late: '0' });
+  assert.deepEqual([paid.due, paid.possible, paid.charge, paid.withheld], ['2027-01-05', ['2027-01-05', '2027-01-06', '2027-01-07'], 0, null]);
+  // 6 January is late against 5 January and on time against 7 January; 8 January is 1 to 3 days late.
+  const held = charge({});
+  assert.deepEqual([held.due, held.sgAmount, held.base, held.charge, held.notional, held.daysLate], ['2027-01-05', 120, 120, null, null, null]);
+  assert.equal(held.withheld, `An amount received on 6 January 2027 is late if the due date is 5 January 2027 and on time if it is 7 January 2027. ${differs}`);
+  assert.equal(charge({ received: '2027-01-07' }).withheld, held.withheld.replace('received on 6', 'received on 7'));
+  assert.equal(charge({ received: '2027-01-08' }).withheld, differs);
+  assert.equal(charge({ late: '0' }).withheld, differs);
+  // $1.20 unpaid at a 1 February assessment: 26, 25 or 24 days of GIC all round to 1 cent, and 40% of $1.21 is 48 cents.
+  const small = charge({ earnings: '10', late: '0' });
+  assert.deepEqual([small.final, small.notional, small.uplift, small.charge, small.days, small.upliftPercent, small.withheld],
+    [1.2, 0.01, 0.48, 1.69, null, 40, null]);
+  // $5 received a day late earns under half a cent, so the charge is nil whether 6 January is late or on time.
+  const nil = charge({ onTime: '115', late: '5' });
+  assert.deepEqual([nil.charge, nil.final, nil.applied, nil.daysLate, nil.withheld], [0, 0, null, null, null]);
+  // 20 cents of $1.20 received on 6 January leaves $1.00 unpaid on every date, late or on time: 1 cent of GIC and 40% of $1.01.
+  const part = charge({ earnings: '10', late: '0.20' });
+  assert.deepEqual([part.final, part.notional, part.uplift, part.charge, part.applied, part.withheld], [1, 0.01, 0.4, 1.41, null, null]);
+});
+
+test('a real late receipt or assessment date too early for the due date withholds the charge and names the date to enter', () => {
+  const inputs = { payday: '2026-12-14', timing: 'standard', nextPayday: '', determination: '', earnings: '1000', earlier: '0', onTime: '0',
+    late: '120', received: '2026-12-30', assessment: '2027-02-01', assessed: 'no', disclosure: 'none', lodged: '', assumedRate: '11.51' };
+  const charge = (changes) => calculations.paydaySuperCharge({ ...inputs, ...changes });
+  const early = charge({ assessment: '2026-12-23' });
+  assert.deepEqual([early.due, early.base, early.charge, early.withheld],
+    ['2026-12-23', 120, null, 'To work out the charge, enter an assessment date from 31 December 2026']);
+  assert.equal(charge({ assessment: '2026-12-31' }).withheld, null);
+  assert.equal(charge({ late: '0', assessment: '2026-12-23' }).withheld, 'To work out the charge, enter an assessment date from 24 December 2026');
+  assert.equal(charge({ late: '0', assessment: '2026-12-24' }).withheld, null);
+  const onTime = 'To work out the charge, add the late amount to the on-time amount, because a receipt on 23 December 2026 is on time, '
+    + 'or enter a late receipt date from 24 December 2026';
+  assert.equal(charge({ received: '2026-12-23' }).withheld, onTime);
+  assert.equal(charge({ received: '2026-12-23', assessment: '2026-12-01' }).withheld, `${onTime} and an assessment date from 25 December 2026`);
+  // An assessment date that fits both options is not asked for again.
+  assert.equal(charge({ received: '2026-12-23', assessment: '2026-12-25' }).withheld, onTime);
+  // Where the due date is open, the dates must fit the latest possible one.
+  assert.equal(charge({ payday: '2026-12-22', received: '2027-01-06', assessment: '2027-01-07' }).withheld, 'An amount received on 6 January 2027 is '
+    + 'late if the due date is 5 January 2027 and on time if it is 7 January 2027. To work out the charge, enter an assessment date from 8 January 2027. '
+    + 'The charge shows only if it is the same on every possible due date');
+  // Following that advice on an unsettled payday still shows no charge where the readings differ.
+  assert.match(charge({ payday: '2026-12-22', assessment: '2026-12-01' }).withheld,
+    /or enter a late receipt date from 8 January 2027 and an assessment date from 9 January 2027\. The charge shows only if/);
+  assert.equal(charge({ payday: '2026-12-22', received: '2027-01-08', assessment: '2027-01-09' }).withheld,
+    'The charge is not worked out, because it is not the same on every possible due date');
+  // The disclosure date is checked even when another date has to change first.
+  const lodged = (date) => charge({ assessment: '2026-12-01', disclosure: 'lodged', lodged: date });
+  for (const date of ['', '2026-02-30', '2026-12-13']) {
+    assert.throws(() => lodged(date),
+      { message: 'Enter the day the approved voluntary disclosure statement was lodged from 14 December 2026 to 30 June 2031.' }, date);
+  }
+  assert.match(lodged('2026-12-14').withheld, /^To work out the charge, /);
+  // An assessment date that can stand still limits it, though the receipt date has to change.
+  assert.throws(() => charge({ received: '2026-12-23', disclosure: 'lodged', lodged: '2027-02-01' }),
+    { message: 'Enter the day the approved voluntary disclosure statement was lodged from 14 December 2026 to 31 January 2027.' });
+  assert.throws(() => charge({ payday: '2026-12-22', assessment: '' }), { message: 'Enter the assessment date from 8 January 2027 to 30 June 2031.' });
+  // A date that is missing, not real or outside the form's range is still refused.
+  for (const assessment of ['', '2026-12-32', '2026-06-30', '2031-07-01']) {
+    assert.throws(() => charge({ assessment }), { message: 'Enter the assessment date from 24 December 2026 to 30 June 2031.' }, assessment);
+  }
+  for (const received of ['', '2026-02-30', '2026-06-30', '2031-07-01']) {
+    assert.throws(() => charge({ received }), { message: 'Enter the day the fund received the late contributions from 1 July 2026 to 30 June 2031.' }, received);
+  }
+});
+
+test('changing only the payday on the SGC page’s example always gives the due date and the SG amount', () => {
+  const fields = formDefaults(calculatorInclude('sgc-payday'));
+  let charges = 0;
+  for (let i = 0; i < 365; i += 1) {
+    const payday = new Date(Date.UTC(2026, 6, 1 + i)).toISOString().slice(0, 10);
+    const { possible } = calculations.paydaySuperDue({ payday, timing: 'standard', nextPayday: '', determination: '' });
+    const { rows, note, principal } = calculations.sgcPaydayResult((name) => (name === 'payday' ? payday : fields[name]), aud);
+    assert.equal(rows[0][1], longDay(possible[0]), payday);
+    assert.match(rows[0][0], possible.length > 1 ? /^Fund must receive it by, to be on time on every possible due date \(/ : /^Fund must receive it by \(/, payday);
+    assert.equal(rows.find(([label]) => label === 'SG amount, 12%')[1], '$120.00', payday);
+    // The example's 25 August 2026 receipt is late only for a due date before it.
+    const shown = rows.some(([label]) => label.startsWith('SG charge'));
+    assert.equal(shown, possible.at(-1) < '2026-08-25', payday);
+    if (shown) { charges += 1; continue; }
+    assert.equal(principal, 0);
+    assert.deepEqual(rows.at(-1), ['Base shortfall, from the on-time amount entered', '$120.00']);
+    assert.match(note, /To work out the charge, .* enter a late receipt date from \d/, payday);
+    assert.equal(/ and an assessment date from \d/.test(note), possible.at(-1) >= '2026-11-30', payday);
+  }
+  assert.ok(charges > 0 && charges < 365, String(charges));
+});
+
+test('the SGC page leads with the safe date for a 22 December 2026 payday, then the later dates and the reason', () => {
+  const fields = formDefaults(calculatorInclude('sgc-payday'));
+  const page = (changes) => calculations.sgcPaydayResult((name) => ({ ...fields, payday: '2026-12-22', ...changes })[name], aud);
+  const reason = 'A later date applies only if 24 December 2026 or 31 December 2026 is not a business day. The super guarantee Act, section 6(1), '
+    + 'does not settle whether an evening holiday, or a state holiday that a local one replaces in part of the state, stops the day being a business day. ';
+  const dates = [['Fund must receive it by, to be on time on every possible due date (7 business days after payday)', 'Tuesday 5 January 2027'],
+    ['Later possible due dates', 'Wednesday 6 January 2027 and Thursday 7 January 2027'], ['SG amount, 12%', '$120.00']];
+  const paid = page({ 'on-time': '120', late: '0' });
+  assert.deepEqual([paid.rows, paid.principal], [[...dates, ['Base shortfall', '$0.00']], 0]);
+  assert.equal(paid.note, `${reason}Contributions received by 5 January 2027 cover the SG amount, so there is no SG charge for this payday`);
+  const held = page({ received: '2027-01-06', assessment: '2027-02-01' });
+  assert.deepEqual([held.rows, held.principal], [[...dates, ['Base shortfall, from the on-time amount entered', '$120.00']], 0]);
+  assert.equal(held.note, `${reason}An amount received on 6 January 2027 is late if the due date is 5 January 2027 and on time if it is `
+    + '7 January 2027. The charge is not worked out, because it is not the same on every possible due date');
+  assert.deepEqual(page({ payday: '2026-12-15' }).rows[1], ['Later possible due date', 'Tuesday 29 December 2026']);
+  // Every date gives the same charge, so it shows, without the figures that depend on the date.
+  const same = page({ 'on-time': '115', late: '5', received: '2027-01-06', assessment: '2027-02-01' });
+  assert.deepEqual([same.rows, same.principal], [[...dates, ['Late contributions received', 'Wednesday 6 January 2027'],
+    ['Base shortfall, from the on-time amount entered', '$5.00'], ['Final shortfall', '$0.00'], ['Notional earnings', '$0.00'],
+    ['Administrative uplift', '$0.00'], ['SG charge for the payday, before any choice loading', '$0.00']], 8]);
+  assert.equal(same.note, `${reason}The charge is the same on every date listed`);
 });
 
 // ATO, 'Making a voluntary disclosure for Payday Super' (last updated 1 July 2026), read 18 November
@@ -4865,8 +5034,9 @@ test('Payday Super cashflow takes the earliest due date where an unresolved holi
   assert.deepEqual(r.paydays.filter((p) => p.partDay).map((p) => [p.payday, p.due]),
     [['2026-10-29', '2026-11-09'], ['2026-12-17', '2026-12-30'], ['2026-12-24', '2027-01-07']]);
   for (const p of r.paydays.filter((row) => row.partDay)) {
-    assert.throws(() => calculations.paydaySuperDue({ payday: p.payday, timing: 'standard', nextPayday: '', determination: '' }),
-      (error) => error.message.includes(`Possible dates are ${plainDate(p.due)} `) || error.message.includes(`Possible dates are ${plainDate(p.due)},`));
+    const { possible, unresolved } = calculations.paydaySuperDue({ payday: p.payday, timing: 'standard', nextPayday: '', determination: '' });
+    assert.ok(possible.length > 1);
+    assert.deepEqual([p.due, p.unresolved], [possible[0], unresolved]);
   }
 });
 
