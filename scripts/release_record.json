@@ -56,11 +56,19 @@
       "published_mentions": [
         {
           "page": "tools/australian-tax-ai-agents/index.html",
-          "text": "claude mcp add aus-accounting -- uvx --from aus-accounting-mcp=={version} aus-accounting-mcp"
+          "text": "start server {version} from PyPI"
         },
         {
           "page": "tools/australian-tax-ai-agents/index.html",
-          "text": "codex mcp add aus-accounting -- uvx --from aus-accounting-mcp=={version} aus-accounting-mcp"
+          "text": "commands above name release {version}"
+        },
+        {
+          "page": "tools/australian-tax-ai-agents/index.html",
+          "text": "claude mcp add aus-accounting -- uvx aus-accounting-mcp@{version}"
+        },
+        {
+          "page": "tools/australian-tax-ai-agents/index.html",
+          "text": "codex mcp add aus-accounting -- uvx aus-accounting-mcp@{version}"
         },
         {
           "page": "tools/limitations/index.html",

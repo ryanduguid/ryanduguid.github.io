@@ -282,10 +282,10 @@ fn release_claims() {
             site.path(),
             MCP_REL,
             &format!(
-                "codex mcp add aus-accounting -- uvx --from {MCP}=={}",
+                "codex mcp add aus-accounting -- uvx {MCP}@{}",
                 published(&record, "version")
             ),
-            &format!("codex mcp add aus-accounting -- uvx --from {MCP}==0.17.0"),
+            &format!("codex mcp add aus-accounting -- uvx {MCP}@0.17.0"),
         );
         expect_failure(
             "install command left on an older release",

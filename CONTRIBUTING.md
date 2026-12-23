@@ -566,9 +566,9 @@ a reader's machine, and two things follow.
 A package name nobody has published is claimable by anyone, who then serves their
 own code from a command printed in an official file. An unpinned third-party
 command runs whatever that registry serves at read time, so someone else's later
-release changes what this site tells an agent to do. Ryan's own names resolve to
-his own latest release, so those may stay unpinned; anything published by someone
-else names its version.
+release changes what this site tells an agent to do. Ryan's own names can
+only run one of his own releases, so those may stay unpinned; anything published
+by someone else names its version.
 
 `scripts/agent_file_policy.json` is the reviewed record of every package those
 files can install, and `site-tools check_agent_files` holds the pages to it
