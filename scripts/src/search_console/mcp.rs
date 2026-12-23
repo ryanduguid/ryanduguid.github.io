@@ -66,7 +66,7 @@ fn tool_definitions() -> Value {
         "tools": [
             {
                 "name": "compare_search_performance",
-                "description": "Compare adjacent finalised periods and rank click/impression changes.",
+                "description": "Compare adjacent finalised periods and rank click/impression changes, with average position where Google gives one.",
                 "inputSchema": {
                     "type": "object",
                     "properties": {
@@ -441,6 +441,8 @@ fn check_mcp_calls(store: &dyn CredentialStore, http: &SelfTestHttp) -> Result<(
     let bad_resp = handle_line(&bad_req, store, http).ok_or("missing error response")?;
     super::ensure(
         cmp_resp["result"]["isError"] == json!(false)
+            && cmp_resp["result"]["structuredContent"]["rows"][0]["delta"]["position"]
+                == json!(-3.5)
             && insp_resp["result"]["isError"] == json!(false)
             && sm_resp["result"]["isError"] == json!(false)
             && bad_resp["result"]["isError"] == json!(true)
@@ -456,11 +458,11 @@ pub fn self_test_mcp() -> Result<(), String> {
         posts: VecDeque::from([
             HttpResponse {
                 status: 200,
-                body: r#"{"rows":[{"keys":["https://duguid.com.au/","levy"],"clicks":3,"impressions":20}]}"#.into(),
+                body: r#"{"rows":[{"keys":["https://duguid.com.au/","levy"],"clicks":3,"impressions":20,"position":8.5}]}"#.into(),
             },
             HttpResponse {
                 status: 200,
-                body: r#"{"rows":[{"keys":["https://duguid.com.au/","levy"],"clicks":1,"impressions":10}]}"#.into(),
+                body: r#"{"rows":[{"keys":["https://duguid.com.au/","levy"],"clicks":1,"impressions":10,"position":12}]}"#.into(),
             },
             HttpResponse {
                 status: 200,

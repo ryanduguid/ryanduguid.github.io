@@ -2769,6 +2769,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 - Rates
 - Rates register and its review cadence
+- Rates changelog: each enacted change, before and after
 - Super guarantee rate history
 - Cents per kilometre rate for car expenses
 - Australian tax tools for AI agents
@@ -2810,6 +2811,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - rates register’s: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/rates/register/README.md
 - Source and contact: https://github.com/ryanduguid
 - Rates: https://duguid.com.au/rates/
+- Rates changelog: each enacted change, before and after: https://duguid.com.au/rates/changelog/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 - Cents per kilometre rate for car expenses: https://duguid.com.au/rates/cents-per-kilometre/
 - Australian tax tools for AI agents: https://duguid.com.au/tools/australian-tax-ai-agents/
@@ -3323,6 +3325,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 ## Related
 
 - Cents per kilometre rate for car expenses
+- Rates changelog: how the car limit and other rates changed
 - Business use share calculator
 - Deduction questions
 - Division 7A benchmark interest rate
@@ -3341,6 +3344,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - vehicle classifier: https://duguid.com.au/tools/business-calculators/vehicle-class/
 - Source and contact: https://github.com/ryanduguid
 - Cents per kilometre rate for car expenses: https://duguid.com.au/rates/cents-per-kilometre/
+- Rates changelog: how the car limit and other rates changed: https://duguid.com.au/rates/changelog/
 - Business use share calculator: https://duguid.com.au/tools/business-calculators/business-use/
 - Deduction questions: https://duguid.com.au/tools/accounting-questions/deductions/
 - Division 7A benchmark interest rate: https://duguid.com.au/rates/div7a-benchmark-rate/
@@ -6933,6 +6937,8 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+24 December 2026 | The first home owner grant calculator takes contracts to 30 June 2027, when Tasmania’s current grant ends, and shows the date its rules were read beside each result. For a home bought in New South Wales, Queensland or Western Australia, enter an unencumbered value above the price and the transfer duty is worked out on that value; a Queensland price below it can rule out the first home concession. A home built in Western Australia is tested against the cap with the land at the greater of its price and its unencumbered value, and the page gives the date to value that land and lists the prior ownership rules for Queensland, South Australia and the Northern Territory.
+24 December 2026 | The Victorian property taxes calculator covers 2027 as well as 2025 and 2026, and lists the vacant residential land tax exemptions and the 15 February 2027 notification date.
 24 December 2026 | Each asset page in depreciation rates now opens the calculator with that asset’s effective life filled in, says when a capped life may replace it, and links to the instant asset write-off and depreciation pools calculators.
 23 December 2026 | The Claude Code and Codex commands in the AI tools installation guide name release 0.17.2 of Aus Accounting MCP. Without a version, uvx can run an older copy that is already installed.
 23 December 2026 | The small business roll-over in CGT roll-overs shows the gain that comes back, and when, if no replacement asset is listed and nothing qualifies in time. The tool for a browser’s AI assistant now returns the roll-over’s warnings too.
@@ -7292,6 +7298,8 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- first home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
+- Victorian property taxes calculator: https://duguid.com.au/tools/business-calculators/vic-property-taxes/
 - depreciation rates: https://duguid.com.au/tools/depreciation-rates/
 - instant asset write-off: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 - depreciation pools: https://duguid.com.au/tools/business-calculators/depreciation-pools/
@@ -7375,7 +7383,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - Do I need to lodge a tax return?: https://duguid.com.au/tools/individual-tax/lodgment-required/
 - aus-accounting-mcp v0.13.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.13.0
 - contractor against employee: https://duguid.com.au/tools/business-calculators/contractor-employee/
-- first home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - Aus Accounting MCP guide: https://duguid.com.au/tools/australian-tax-ai-agents/
 - aus-accounting-mcp v0.12.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.12.0
 - Ozzit v3.8.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.8.0
@@ -8002,7 +8009,7 @@ GST & BAS Pricing & loans FBT Div 7A & GIC Company tax Accounts & structures Tru
 
 Checks and publication dates
 
-Published 11 September 2026. Last checked 23 December 2026, the newest of the calculators’ source checks.
+Published 11 September 2026. Last checked 24 December 2026, the newest of the calculators’ source checks.
 
 ## GST and BAS
 
@@ -8126,7 +8133,7 @@ Published 11 September 2026. Last checked 23 December 2026, the newest of the ca
 - Home Guarantee Scheme calculator First Home Guarantee and Family Home Guarantee price caps (including the 1 July 2026 Northern Territory split), loan-to-value ratio band, deposit and borrower count limits under Part 5A.
 - Land tax calculator Land tax for a full year in each of the 7 states and territories that levy it, at the general or trust rates, with a foreign or absentee owner surcharge and WA’s metropolitan region improvement tax where chosen, before any exemption.
 - Foreign purchaser surcharge calculator Foreign purchaser duty and the foreign owner land tax surcharge in each state and territory, with each one’s own test of who is foreign, the 2026-27 FIRB fee and the upfront total in all 8 side by side.
-- Victorian property taxes calculator One of 3 Victorian taxes on land for 2025 or 2026: vacant residential land tax at 1%, 2% or 3% of the capital improved value, the commercial and industrial property tax (nil in both years, with the earliest tax year the land can be liable) and windfall gains tax on a rezoning’s value uplift.
+- Victorian property taxes calculator One of 3 Victorian taxes on land for 2025, 2026 or 2027: vacant residential land tax at 1%, 2% or 3% of the capital improved value, the commercial and industrial property tax (nil in each year, with the earliest tax year the land can be liable) and windfall gains tax on a rezoning’s value uplift.
 - Residential vacancy fee calculator A foreign owner’s annual vacancy fee on a residential dwelling for vacancy years from 2020-21 to 2026-27: the 183-day test, exemptions, the application fee schedule, the doubling from 9 April 2024 and the return’s due date.
 
 ## Payroll tax, motor vehicle duty and insurance duty
@@ -11399,7 +11406,7 @@ Source: https://duguid.com.au/tools/accounting-questions/investments-local/
 
 Practical steps, records and official guidance on investments and NSW matters.
 
-10 of 10 answers checked between 27 September 2026 and 23 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
+10 of 10 answers checked between 27 September 2026 and 23 December 2026. Other guidance reviewed 11 September 2026. Page updated 24 December 2026.
 
 Search or build a checklist
 
@@ -11532,7 +11539,7 @@ Trustees must appoint an approved SMSF auditor each year, at least 45 days befor
 
 This checklist does not perform an SMSF audit or certify compliance.
 
-ATO self-managed super funds · Your SMSF auditor
+SMSF member allocation calculator for sharing earnings by balance · ATO self-managed super funds · Your SMSF auditor
 
 The bold answer was checked on 27 September 2026.
 
@@ -11630,6 +11637,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Exchange traded funds: https://www.ato.gov.au/individuals-and-families/investments-and-assets/shares-funds-and-trusts/exchange-traded-funds
 - Managed investment trusts: https://www.ato.gov.au/individuals-and-families/investments-and-assets/shares-funds-and-trusts/managed-investment-trusts
 - Link to question 96: https://duguid.com.au/tools/accounting-questions/investments-local/#q96
+- SMSF member allocation calculator for sharing earnings by balance: https://duguid.com.au/tools/business-calculators/smsf-member-allocation/
 - ATO self-managed super funds: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/self-managed-super-funds-smsf
 - Your SMSF auditor: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/self-managed-super-funds-smsf/smsf-administration-and-reporting/your-smsf-auditor
 - Link to question 97: https://duguid.com.au/tools/accounting-questions/investments-local/#q97
@@ -11715,6 +11723,8 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - GST and BAS questions
 - 2026-27 BAS due dates
 - GST margin scheme calculator
+- Food retailer calculator for estimating GST-free sales under a simplified method
+- GST corrections calculator for fixing an earlier error in a later BAS
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -11730,6 +11740,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - GST and BAS questions: https://duguid.com.au/tools/accounting-questions/gst-bas/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 - GST margin scheme calculator: https://duguid.com.au/tools/business-calculators/gst-margin-scheme/
+- Food retailer calculator for estimating GST-free sales under a simplified method: https://duguid.com.au/tools/business-calculators/gst-food-retailer/
+- GST corrections calculator for fixing an earlier error in a later BAS: https://duguid.com.au/tools/business-calculators/gst-corrections/
 
 ---
 
@@ -11865,6 +11877,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Break-even sales calculator
 - Budget variance calculator
 - Management reporting questions
+- Fixed fee pricing calculator for quoting from hours, cost and margin
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up; percentages round to two decimal places, with exact halves rounded away from zero.
 
@@ -11879,6 +11892,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Break-even sales calculator: https://duguid.com.au/tools/business-calculators/break-even/
 - Budget variance calculator: https://duguid.com.au/tools/business-calculators/variance/
 - Management reporting questions: https://duguid.com.au/tools/accounting-questions/management-reporting/
+- Fixed fee pricing calculator for quoting from hours, cost and margin: https://duguid.com.au/tools/business-calculators/fixed-fee/
 
 ---
 
@@ -12107,6 +12121,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Hourly pricing calculator
 - Margin and markup calculator
 - GST calculator
+- Deferred revenue calculator for fees billed before the work is done
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up; the fee rounds up to the step you choose, and instalments round down to the cent with the rest in the first.
 
@@ -12119,6 +12134,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Margin and markup calculator: https://duguid.com.au/tools/business-calculators/margin/
 - GST calculator: https://duguid.com.au/tools/business-calculators/gst/
+- Deferred revenue calculator for fees billed before the work is done: https://duguid.com.au/tools/business-calculators/deferred-revenue/
 
 ---
 
@@ -12369,6 +12385,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Loan repayment schedule calculator
 - AASB 16 lease calculator
 - Car limit for depreciation
+- Motor vehicle duty calculator for the duty to add to the car’s cost
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -12382,6 +12399,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/
 - AASB 16 lease calculator: https://duguid.com.au/tools/business-calculators/lease/
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
+- Motor vehicle duty calculator for the duty to add to the car’s cost: https://duguid.com.au/tools/business-calculators/motor-vehicle-duty/
 
 ---
 
@@ -12462,6 +12480,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Hire purchase and chattel mortgage schedule
 - Loan repayment schedule calculator
 - Borrowing expenses calculator
+- Impairment test calculator, a step the lease schedule leaves out
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -12475,6 +12494,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Hire purchase and chattel mortgage schedule: https://duguid.com.au/tools/business-calculators/hire-purchase/
 - Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/
 - Borrowing expenses calculator: https://duguid.com.au/tools/business-calculators/borrowing-expenses/
+- Impairment test calculator, a step the lease schedule leaves out: https://duguid.com.au/tools/business-calculators/impairment-test/
 
 ---
 
@@ -13608,6 +13628,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - FBT rate and gross-up rates
 - Division 7A loan calculator
 - FBT expense payment calculator
+- FBT debt waiver calculator for a loan you no longer require repaid
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -13621,6 +13642,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - Division 7A loan calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - FBT expense payment calculator: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- FBT debt waiver calculator for a loan you no longer require repaid: https://duguid.com.au/tools/business-calculators/fbt-debt-waiver/
 
 ---
 
@@ -13897,6 +13919,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - FBT car calculator
 - Meal entertainment calculator
+- FBT car parking calculator for the threshold test and taxable value
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -13908,6 +13931,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
 - Meal entertainment calculator: https://duguid.com.au/tools/business-calculators/fbt-meal-entertainment/
+- FBT car parking calculator for the threshold test and taxable value: https://duguid.com.au/tools/business-calculators/fbt-car-parking/
 
 ---
 
@@ -14503,6 +14527,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - General interest charge rate
 - GIC payment plan calculator
 - Objection deadline checker
+- GST corrections calculator for whether a later return can fix a GST error
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -14515,6 +14540,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - General interest charge rate: https://duguid.com.au/rates/general-interest-charge/
 - GIC payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
 - Objection deadline checker: https://duguid.com.au/tools/business-calculators/objection-deadline/
+- GST corrections calculator for whether a later return can fix a GST error: https://duguid.com.au/tools/business-calculators/gst-corrections/
 
 ---
 
@@ -14814,6 +14840,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Capital gains tax calculator
 - Companies and trusts questions
 - Investments and NSW questions
+- CGT roll-over calculator for the small business replacement asset
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -14826,6 +14853,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Capital gains tax calculator: https://duguid.com.au/tools/business-calculators/cgt/
 - Companies and trusts questions: https://duguid.com.au/tools/accounting-questions/company-compliance/
 - Investments and NSW questions: https://duguid.com.au/tools/accounting-questions/investments-local/
+- CGT roll-over calculator for the small business replacement asset: https://duguid.com.au/tools/business-calculators/cgt-rollover/
 
 ---
 
@@ -15292,6 +15320,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - 183-day residency day count
 - Foreign resident CGT withholding calculator
+- Thin capitalisation calculator for limits on the payer’s debt deductions
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. The payment and each withholding step drop their cents, and the section 12-300 cap rounds down to the cent.
 
@@ -15303,6 +15332,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - 183-day residency day count: https://duguid.com.au/tools/individual-tax/residency-days/
 - Foreign resident CGT withholding calculator: https://duguid.com.au/tools/business-calculators/foreign-resident-withholding/
+- Thin capitalisation calculator for limits on the payer’s debt deductions: https://duguid.com.au/tools/business-calculators/thin-capitalisation/
 
 ---
 
@@ -15871,6 +15901,8 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - 2026-27 BAS due dates
 - GST and BAS questions
 - Sole trader tax set-aside calculator
+- General interest charge rates for a varied instalment that proves too low
+- Fuel tax credit calculator for BAS label 7D
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. No step rounds: amounts show cut to the cent, toward nil, and the instalment and any credit drop their cents, as the activity statement takes them.
 
@@ -15883,6 +15915,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 - GST and BAS questions: https://duguid.com.au/tools/accounting-questions/gst-bas/
 - Sole trader tax set-aside calculator: https://duguid.com.au/tools/individual-tax/sole-trader/
+- General interest charge rates for a varied instalment that proves too low: https://duguid.com.au/rates/general-interest-charge/
+- Fuel tax credit calculator for BAS label 7D: https://duguid.com.au/tools/business-calculators/fuel-tax-credits/
 
 ---
 
@@ -15997,6 +16031,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Super projection calculator
 - Division 296 tax calculator
 - Redundancy and ETP withholding
+- Super crystallisation calculator for the tax free amount fixed at 30 June 2007
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -16010,6 +16045,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Super projection calculator: https://duguid.com.au/tools/individual-tax/super-projection/
 - Division 296 tax calculator: https://duguid.com.au/tools/business-calculators/division-296/
+- Super crystallisation calculator for the tax free amount fixed at 30 June 2007: https://duguid.com.au/tools/individual-tax/super-crystallisation/
 
 ---
 
@@ -16170,6 +16206,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Luxury car tax calculator
 - Vehicle classifier
+- Insurance duty calculator for the duty in a car insurance premium
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -16181,6 +16218,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Luxury car tax calculator: https://duguid.com.au/tools/business-calculators/luxury-car-tax/
 - Vehicle classifier: https://duguid.com.au/tools/business-calculators/vehicle-class/
+- Insurance duty calculator for the duty in a car insurance premium: https://duguid.com.au/tools/business-calculators/insurance-duty/
 
 ---
 
@@ -16267,13 +16305,13 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 Source: https://duguid.com.au/tools/business-calculators/vic-property-taxes/
 
-> Victoria’s vacant residential land tax at 1%, 2% or 3%, the commercial and industrial property tax and windfall gains tax on a rezoning, for 2025 and 2026.
+> Victoria’s vacant residential land tax at 1%, 2% or 3%, the commercial and industrial property tax and windfall gains tax on a rezoning, for 2025, 2026 and 2027.
 
 # Victorian property taxes calculator
 
-Vacant residential land tax, the commercial and industrial property tax and windfall gains tax, for 2025 and 2026.
+Vacant residential land tax, the commercial and industrial property tax and windfall gains tax, for 2025, 2026 and 2027.
 
-Published 27 November 2026. Last checked 24 November 2026.
+Published 27 November 2026. Last checked 24 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -16281,7 +16319,7 @@ One Victorian tax on land
 
 Tax Vacant residential land tax Commercial and industrial property tax Windfall gains tax
 
-Tax year (the calendar year) 2026 2025
+Tax year (the calendar year) 2027 2026 2025
 
 Vacant residential land tax: capital improved value (whole AUD)
 
@@ -16303,7 +16341,16 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 ## How the Victorian property taxes calculator works
 
-The calculator works out one of 3 Victorian taxes on land for the 2025 or 2026 tax year. Vacant residential land tax is 1% of the capital improved value in the first year the land is liable, 2% in the second and 3% from the third (section 35(3)), and 1% for undeveloped residential land from 2026 or land under the section 88EB concession. The commercial and industrial property tax is nil in both years: land is liable only once its 10-year transition period from its entry date has ended, and no land entered the scheme before 1 July 2024, so the calculator shows when the period ends and the earliest tax year the land can be liable. Windfall gains tax takes the value uplift on each rezoned title, ignores negative uplifts, and charges nothing to $100,000, 62.5% of the part over $100,000 below $500,000, and 50% of the whole uplift from $500,000. It is a port of the vic-property-taxes command in the australian-accounting repository, checked against that command case by case.
+The calculator works out one of 3 Victorian taxes on land for the 2025, 2026 or 2027 tax year. Vacant residential land tax is 1% of the capital improved value in the first year the land is liable, 2% in the second and 3% from the third (section 35(3)), and 1% for undeveloped residential land from 2026 or land under the section 88EB concession. The commercial and industrial property tax is nil in each year: land is liable only once its 10-year transition period from its entry date has ended, and no land entered the scheme before 1 July 2024, so the calculator shows when the period ends and the earliest tax year the land can be liable. Windfall gains tax takes the value uplift on each rezoned title, ignores negative uplifts, and charges nothing to $100,000, 62.5% of the part over $100,000 below $500,000, and 50% of the whole uplift from $500,000. It is a port of the vic-property-taxes command in the australian-accounting repository, checked against that command case by case.
+
+## Vacant residential land tax for 2027
+
+The 2027 rates are the same as for 2026: 1%, 2% or 3% of the capital improved value by the years the land has been liable. For a home, the 2027 tax depends on whether it was vacant for more than 6 months in 2026.
+
+- Notification: the State Revenue Office says owners must notify it by 15 February 2027 of land that was vacant in 2026, even if they believe it is exempt. An owner who has notified before need only do so again if their circumstances have changed. Section 34G(1) says before 15 February.
+- Exemptions: the office lists land exempt from land tax, including a principal place of residence; holiday homes used by the owner or relatives for at least 4 weeks in 2026, if the owner’s own home was also in Australia; property that changed ownership in the previous year; land that recently became residential; land incapable of residential development; work accommodation; and some homes under construction or renovation, or uninhabitable, in the previous year.
+- Bushfires: the office may waive the 2027 tax on a residential property that could not be used or accessed in 2026 because of the January 2026 Victorian bushfires; apply from 1 January to 31 December 2027.
+- From 1 January 2027, Part 11 of the Building Legislation and Treasury Legislation (Tax Relief) Amendment Act 2026 changes the land tax exemption for a principal place of residence. It does not change the vacant residential land tax rates.
 
 ## What the Victorian property taxes calculator does not cover
 
@@ -16327,6 +16374,14 @@ Case | Inputs | Result
 Vacant residential land tax in the first liable year: 1% | 2026 vacant residential land tax; capital improved value $800,000.00; vacant home; liable in the preceding tax year: no; the one before: no | Total $8,000.00
 Vacant residential land tax, liable in both earlier years: 3% | 2026 vacant residential land tax; capital improved value $800,000.00; vacant home; liable in the preceding tax year: yes; the one before: yes | Total $24,000.00
 Windfall gains tax on a $400,000 uplift: 62.5% over $100,000 | 2026 windfall gains tax; $1,000,000.00 to $1,400,000.00 | Total $187,500.00
+2027 vacant residential land tax in the first liable year: 1% | 2027 vacant residential land tax; capital improved value $800,000.00; vacant home; liable in the preceding tax year: no; the one before: no | Total $8,000.00
+2027 vacant residential land tax in the second liable year: 2% | 2027 vacant residential land tax; capital improved value $800,000.00; vacant home; liable in the preceding tax year: yes; the one before: no | Total $16,000.00
+2027 vacant residential land tax from the third liable year: 3% | 2027 vacant residential land tax; capital improved value $800,000.00; vacant home; liable in the preceding tax year: yes; the one before: yes | Total $24,000.00
+2027 vacant residential land tax on undeveloped residential land: 1% | 2027 vacant residential land tax; capital improved value $800,000.00; undeveloped; undeveloped land | Total $8,000.00
+2027 windfall gains tax on a $100,000 uplift: nil | 2027 windfall gains tax; $1,000,000.00 to $1,100,000.00 | Total $0.00
+2027 windfall gains tax on a $100,001 uplift: 62.5% of $1 | 2027 windfall gains tax; $1,000,000.00 to $1,100,001.00 | Total $0.63
+2027 windfall gains tax on a $499,999 uplift: 62.5% over $100,000 | 2027 windfall gains tax; $1,000,000.00 to $1,499,999.00 | Total $249,999.38
+2027 windfall gains tax on a $500,000 uplift: 50% of the whole uplift | 2027 windfall gains tax; $1,000,000.00 to $1,500,000.00 | Total $250,000.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
@@ -16538,17 +16593,17 @@ First home buyer duty applies to residential land only. Some jurisdictions, such
 
 ## Duty for a first home buyer
 
-For an eligible first home buyer, the calculator applies the state or territory’s first home buyer concession on a home, new or established, bought to live in. Each scheme’s conditions, such as citizenship or residency, never having owned a home, age and moving in within a set time, are in the sources listed and are not tested.
+For an eligible first home buyer, the calculator applies the state or territory’s first home buyer concession on a home, new or established, bought to live in. Each scheme’s conditions, such as citizenship or residency, never having owned a home, age and moving in within a set time, are in the sources listed and not tested.
 
 - New South Wales: no duty up to $800,000. Below $1 million, the duty on $800,000, scaled down evenly to nil at $1 million, comes off the general duty, with the $20 minimum.
 - Victoria: no duty up to $600,000. Up to $750,000, the general duty multiplied by the value over $600,000 and divided by $150,000.
 - Queensland: the home concession rate less the first home concession amount for the value’s $10,000 band, from $17,350 below $710,000 down to nil from $800,000, so no duty up to $700,000. No duty on a new home, whatever its value.
-- Western Australia: no duty up to $600,000. Up to $800,000, $16.15 for every $100, or part of $100, over $600,000.
+- Western Australia, for agreements from 7 May 2026: no duty up to $600,000. Up to $800,000, $16.15 for every $100, or part of $100, over $600,000.
 - South Australia: no duty on a new home, whatever its value. An established home pays the general rate.
-- Australian Capital Territory: no duty under the Home Buyer Concession Scheme, whatever the value. The scheme is open to buyers who have not owned property in the past 5 years, not only first home buyers.
-- Tasmania and the Northern Territory: no first home buyer duty concession on a home, so the general rate applies. Tasmania’s exemption for established homes ended with settlements on 30 June 2026.
+- Australian Capital Territory: no duty under the Home Buyer Concession Scheme, whatever the value. Buyers who have not owned property in the past 5 years can use it, not only first home buyers.
+- Tasmania and the Northern Territory: no first home buyer concession on a home, so the general rate applies. Tasmania’s exemption for established homes ended with settlements on 30 June 2026.
 
-The NSW Government’s 2026-27 table gives $9,796.75 on $850,000, $19,593.50 on $900,000, $29,390.25 on $950,000 and $37,227.65 on $990,000. Revenue NSW’s First Home Buyers Assistance calculator gave $38,991.06 on $999,000 and $20 on $800,001 when tried on 16 November 2026. The Queensland Revenue Office gives $6,555 on $730,000 and $24,100 on $850,000 for an established first home. For Victoria and Western Australia the tests work examples by hand: $24,713.33 on $700,000 in Victoria and $16,150 on $700,000 in Western Australia.
+The NSW Government’s 2026-27 table gives $9,796.75 on $850,000, $19,593.50 on $900,000, $29,390.25 on $950,000 and $37,227.65 on $990,000. Revenue NSW’s First Home Buyers Assistance calculator gave $38,991.06 on $999,000 and $20 on $800,001 on 16 November 2026. The Queensland Revenue Office gives $6,555 on $730,000 and $24,100 on $850,000 for an established first home. For Victoria and Western Australia the tests work examples by hand: $24,713.33 on $700,000 in Victoria and $16,150 on $700,000 in Western Australia.
 
 First home owner grants are payments to the buyer, not duty concessions; the first home owner grant calculator works them out beside this duty. The sources: New South Wales, Victoria, Queensland, Western Australia, South Australia, Tasmania, the Northern Territory’s HomeGrown Territory Grant, and the Australian Capital Territory’s First Home Owner Grant, which stopped on 1 July 2019.
 
@@ -16566,7 +16621,7 @@ The revenue office determines whether a transaction is dutiable and what value t
 
 - New South Wales: duty on land worth more than $3,870,000 that is not residential, premium duty on part of a property (sections 32B and 32C), the First Home Buyers Assistance Scheme on vacant land and landholder duty.
 - Victoria: the principal place of residence concession, the first home buyer concession on vacant land, the off-the-plan concession, the exemption for land in the commercial and industrial property tax reform, the regional commercial, industrial and extractive industries concession, the young farmer exemption and concession, the family farm exemption, the City of Melbourne new residential property concession and exemption and the pensioner exemption and concession.
-- Queensland: the home concession for a buyer who is not a first home buyer and the first home vacant land concession.
+- Queensland: the home concession for a buyer who is not a first home buyer, the first home vacant land concession, and the loss of the first home concession on a new home, or one worth $700,001 to $799,999, bought for less than its unencumbered value.
 - Western Australia: the concessional rate for a principal place of residence or WA business asset up to $200,000, the first home owner rate on vacant land and the off-the-plan concession or rebate.
 - South Australia: land that is partly qualifying land, the exemption and refund for vacant land to be developed as qualifying land, stamp duty relief for eligible first home buyers on vacant land, seniors downsizing stamp duty relief and home buyer ex gratia relief for victim-survivors of family, domestic or sexual violence.
 - Tasmania: concessions and exemptions.
@@ -16642,6 +16697,8 @@ An eligible first home buyer pays no duty. A company, trust or SMSF buying as an
 - Transfer duty rates by state
 - First home owner grant calculator
 - Foreign purchaser surcharge calculator
+- Home guarantee calculator for the price cap and loan test
+- Insurance duty calculator for the duty in a general insurance premium
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -16664,6 +16721,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
+- Home guarantee calculator for the price cap and loan test: https://duguid.com.au/tools/business-calculators/home-guarantee/
+- Insurance duty calculator for the duty in a general insurance premium: https://duguid.com.au/tools/business-calculators/insurance-duty/
 
 ---
 
@@ -16677,7 +16736,7 @@ Source: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 
 The first home owner grant in each Australian state and territory for a new home bought or built, by contract date and value cap, beside the transfer duty for an eligible first home buyer.
 
-Published 22 November 2026. Last checked 30 November 2026.
+Published 22 November 2026. Last checked 24 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -16687,24 +16746,24 @@ State or territory New South Wales Victoria Queensland Western Australia South A
 
 Home New home bought, including off the plan New home built under a comprehensive home building contract, including a house and land package Established home
 
-Contract date Total value of the home and land (whole dollars) Value the cap tests, if different (NSW, Qld and WA only) Building contract price, if known (home built only; NT: the amount actually paid) Western Australia: home location South of the 26th parallel (including Perth) North of the 26th parallel
+Contract date Total value of the home and land (whole dollars) Cap and duty value, if different (NSW, Qld and WA only) Building contract price, if known (home built only; NT: the amount actually paid) Western Australia: home location South of the 26th parallel (including Perth) North of the 26th parallel
 
 Facts you state (untick if false) Applicants are persons aged 18 or over, not companies or trusts At least one applicant is an Australian citizen or permanent resident No applicant or spouse excluded under prior ownership below Applicants will meet the residence requirement Built without contract price entered: building contract alone is at least the grant Northern Territory: does not replace a pre-1 October 2024 contract Tasmania only: meets the completion and replacement conditions below
 
-Contracts 1 July 2025 to 22 November 2026; owner-builders and substantially renovated homes excluded.
+Contracts 1 July 2025 to 30 June 2027, on rules read 24 December 2026; owner-builders and substantially renovated homes excluded.
 
-Bought: price (Victoria: off-the-plan contract price), which tests any value cap and limits the grant where lower; NSW, Qld and WA also test the unencumbered value: enter it where higher. Built: land plus building contract tests any value cap (Victoria: the contract alone); a building contract price, without land, below the grant limits the grant to that price.
+Bought: price (Victoria: off-the-plan contract price), which tests any value cap and limits the grant where lower; NSW, Qld and WA use any higher unencumbered value, for duty too: enter it. Built: land plus building contract tests any value cap (Victoria: the contract alone); a building contract price, without land, below the grant limits the grant to it.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, contract 1 August 2026, new home bought, total value $600,000.00, every eligibility fact stated. First home owner grant $10,000.00 Value cap up to $600,000, tested on the price alone: no grant if the unencumbered value is outside the cap Residence requirement you stated each applicant lives in the home for 12 continuous months, starting within 12 months Transfer duty for an eligible first home buyer $0.00 General transfer duty on the same value $21,187.00
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, contract 1 August 2026, new home bought, total value $600,000.00, every eligibility fact stated. First home owner grant $10,000.00 Value cap up to $600,000, tested on the price alone: no grant if the unencumbered value is outside the cap Residence requirement you stated each applicant lives in the home for 12 continuous months, starting within 12 months Transfer duty for an eligible first home buyer $0.00 General transfer duty on the same value $21,187.00 Grant rules read 24 December 2026
 
 ## How the first home owner grant calculator works
 
-The first home owner grant calculator gives the grant for a first home buyer who buys or builds a new home under a contract made from 1 July 2025 to 22 November 2026, beside the transfer duty the same buyer pays. It applies the contract-date grant and cap, paying nothing above the cap or for established homes except in the Northern Territory before 1 October 2025.
+The first home owner grant calculator gives the grant for a first home buyer who buys or builds a new home under a contract made from 1 July 2025 to 30 June 2027, beside the transfer duty the same buyer pays. It applies the contract-date grant and cap, paying nothing above the cap or for established homes except in the Northern Territory before 1 October 2025.
 
 - New South Wales: $10,000, or the consideration if less; cap $600,000 for a home bought, $750,000 for land and building contract. The cap tests the greater of the price and the unencumbered value; for a home built, the contract plus the land at the greater of its price and its unencumbered value (section 13B(2)). Enter that value where it differs; without it, the result says the cap tested the price or total value alone.
 - Victoria: $10,000, or consideration if less, up to $750,000. For a home built the cap tests the building contract alone, so totals over $750,000 need that price entered.
 - Queensland: $30,000, or the consideration if less, for a home worth under $750,000. The cap tests the greater of the price and the unencumbered value of the home and land, or for a home built the contract and the land’s value; enter that value where it differs.
-- Western Australia: $10,000, or consideration if less. Cap is $800,000 south of the 26th parallel from 7 May 2026 ($750,000 before) and $1,000,000 north; enter any different cap value.
+- Western Australia: $10,000, or consideration if less. Cap $800,000 south of the 26th parallel from 7 May 2026 ($750,000 before) and $1,000,000 north, tested as in New South Wales except the land date below; enter any different value.
 - South Australia: $15,000, or the consideration if less, with no value cap.
 - Tasmania: $30,000 for contracts from 1 July 2025 to 30 June 2026, then $20,000 to 30 June 2027, or the consideration if less, with no value cap. The transaction must be completed within 24 months, or a period the Commissioner extends, and not replace a transaction for the same property, between or benefiting substantially the same parties, entered before 1 July 2025 for a 2025-26 contract or 1 July 2026 for a 2026-27 contract.
 - Northern Territory: HomeGrown Territory Grant $50,000, or consideration if less, no cap. Established homes bought 1 July to 30 September 2025 get $10,000, or consideration if less. Must not replace a pre-1 October 2024 contract.
@@ -16714,15 +16773,21 @@ The first home owner grant calculator gives the grant for a first home buyer who
 
 Each grant needs 4 facts, which you state and the calculator does not test. Every applicant is a person aged 18 or over. At least one applicant is an Australian citizen or permanent resident. No applicant or spouse is excluded by the prior ownership rules below. The applicants meet the residence requirement: 12 continuous months starting within 12 months in New South Wales; 12 months for at least one applicant in Victoria; 6 continuous months starting within 12 months in Queensland, Western Australia, South Australia and Tasmania; and 12 months after taking possession or completion in the Northern Territory. Without the building contract price entered, a home built also needs you to state that the price, excluding land, is at least the grant; with it entered, every state and territory that pays a grant pays a lower contract price instead. A Northern Territory contract must not replace one signed before 1 October 2024. A Tasmanian transaction must be completed within 24 months, or a period the Commissioner extends, and not replace a transaction for the same property, between or benefiting substantially the same parties, entered before the 1 July starting its grant period. The calculator computes nothing until the facts a transaction needs are stated, and in Western Australia until you choose where the home is.
 
-For a home bought, the result adds the transfer duty calculator’s duty for an eligible first home buyer and its general duty on the same value, for contracts its rates cover: from 1 July 2025 in Victoria, Queensland, South Australia and the Northern Territory, from 7 May 2026 in Western Australia, and from 1 July 2026 in New South Wales, Tasmania and the Australian Capital Territory. Earlier contracts there get the grant without the duty.
+For a home bought, the result adds the transfer duty calculator’s duty for an eligible first home buyer and its general duty on the same value, for contracts its rates cover: from 1 July 2025 in Victoria, Queensland, South Australia and the Northern Territory, from 7 May 2026 in Western Australia, and from 1 July 2026 in New South Wales, Tasmania and the Australian Capital Territory. Earlier contracts there get the grant without the duty. In New South Wales, Queensland and Western Australia the duty is on the greater of the price and the unencumbered value you enter; without that value, it is on the price alone. Where a Queensland price is below the unencumbered value, no first home concession applies to a new home, or to an established home with an unencumbered value from $700,001 to $799,999, so the result gives the duty under the home concession instead.
 
 ## Prior ownership rules
 
-The sources read state these rules. New South Wales: no applicant or spouse owned a home or other residential property in Australia before 1 July 2000. Victoria: none owned one before 1 July 2000, or lived for a continuous 6 months or more in a home they owned on or after 1 July 2000. Western Australia: none owned residential property on or after 1 July 2000 and lived in it for a continuous 6 months or more beginning on or after 1 July 2004. Tasmania: none owned a residential property before 1 July 2000, or owned and lived in one for more than 6 months after 1 July 2000. For Queensland, South Australia and the Northern Territory the sources read do not set the rule out, so state the fact against the revenue office’s own eligibility rules.
+The sources read state these rules for the applicants and their spouses or partners. An earlier first home owner grant also excludes them.
+
+- New South Wales and Victoria: none owned a home or other residential property in Australia before 1 July 2000, or lived for a continuous 6 months or more in a home they owned on or after 1 July 2000.
+- Queensland and the Northern Territory: none owned residential property in Australia before 1 July 2000, or lived in one they owned on or after 1 July 2000.
+- Western Australia: none owned residential property before 1 July 2000, lived before 1 July 2004 in one they owned on or after 1 July 2000, or lived in one for a continuous 6 months or more beginning on or after 1 July 2004.
+- South Australia: none owns or has owned an Australian residential property, for contracts from 13 February 2025.
+- Tasmania: none owned a residential property before 1 July 2000, or owned and lived in one for more than 6 months after 1 July 2000.
 
 ## What the first home owner grant calculator does not compute
 
-The calculator refuses a contract dated before 1 July 2025 or after 22 November 2026. Without the building contract price, it refuses a Victorian home built whose land and building total is over $750,000, since Victoria caps the building contract alone, and a home built unless you state that the building contract price is at least the grant. With the price entered, a contract below the grant gets the contract price, as each Act read pays the lesser of the consideration and the grant. It does not cover owner-builders, substantially renovated homes, the ADF and family violence exemptions, the Commissioner’s discretion over the residence requirement, or schemes that are not first home owner grants, such as regional building grants, shared equity schemes and Commonwealth deposit schemes. For a home built, the duty falls on the land, and the first home buyer concessions on vacant land are not computed. The australian-accounting command first-home-owner-grant still refuses a New South Wales value the cap tests and a New South Wales consideration below the grant, where this calculator applies sections 13B and 18(4) of the Act. Confirm the grant with the revenue office or an approved agent before relying on it.
+The calculator refuses a contract dated before 1 July 2025 or after 30 June 2027, when Tasmania’s current grant ends. The rules were read on 24 December 2026, and the result shows that date: for a later contract, check with the revenue office for a change. The new Victorian Government’s election policy, as costed by the Parliamentary Budget Office, would remove Victoria’s grant from 1 July 2027; no law read makes that change. The transfer duty is at the transfer duty calculator’s current rates. Without the building contract price, it refuses a Victorian home built whose land and building total is over $750,000, since Victoria caps the building contract alone, and a home built unless you state that the building contract price is at least the grant. With the price entered, a contract below the grant gets the contract price, as each Act read pays the lesser of the consideration and the grant. The calculator does not check the date of a land value you enter. For a Western Australian building contract made from 22 October 2026 within 12 months after the land was acquired, use the land’s value on the day it was acquired (the day the contract of sale was made, if bought), not on the building contract date (section 14AC(3)). It does not cover owner-builders, substantially renovated homes, the ADF and family violence exemptions, the Commissioner’s discretion over the residence requirement, or schemes that are not first home owner grants, such as regional building grants, shared equity schemes and Commonwealth deposit schemes. For a home built, the duty falls on the land, and the first home buyer concessions on vacant land are not computed. Confirm the grant with the revenue office or an approved agent before relying on it.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
@@ -16764,8 +16829,10 @@ Tasmania pays the consideration if it is less (section 18(1)) | Tasmania, contra
 The Northern Territory’s HomeGrown Territory Grant has no cap | Northern Territory, contract 1 September 2026, new home bought, total value $1,200,000.00, every eligibility fact stated | Grant $50,000.00
 A Northern Territory contract must be stated not to replace an earlier one | Northern Territory, contract 1 September 2026, new home bought, total value $600,000.00, every eligibility fact stated | Refused: not computed: the Northern Territory grant for this home needs another fact stated: the contract replaces none signed before 1 October 2024
 The Australian Capital Territory has paid no grant since 1 July 2019 | Australian Capital Territory, contract 1 September 2026, new home bought, total value $600,000.00, every eligibility fact stated | Grant $0.00, the Australian Capital Territory has paid none since 1 July 2019
-A contract before 1 July 2025 is not covered | New South Wales, contract 30 June 2025, new home bought, total value $500,000.00, every eligibility fact stated | Refused: not computed: choose a contract date from 1 July 2025 to 22 November 2026, the day the grant rules were read
-A contract after the day the rules were read is not covered | New South Wales, contract 23 November 2026, new home bought, total value $500,000.00, every eligibility fact stated | Refused: not computed: choose a contract date from 1 July 2025 to 22 November 2026, the day the grant rules were read
+A contract before 1 July 2025 is not covered | New South Wales, contract 30 June 2025, new home bought, total value $500,000.00, every eligibility fact stated | Refused: not computed: choose a contract date from 1 July 2025 to 30 June 2027, when the first of these grant rules, read on 24 December 2026, ends
+Tasmania pays $20,000 on 30 June 2027, the last day of section 18M | Tasmania, contract 30 June 2027, new home bought, total value $500,000.00, every eligibility fact stated | Grant $20,000.00
+A contract after the first grant rule ends is not covered | Tasmania, contract 1 July 2027, new home bought, total value $500,000.00, every eligibility fact stated | Refused: not computed: choose a contract date from 1 July 2025 to 30 June 2027, when the first of these grant rules, read on 24 December 2026, ends
+Western Australia tests a home built with the land at the greater of its price and unencumbered value (section 14AC(5)) | Western Australia, contract 1 November 2026, new home built under a contract, south of the 26th parallel, total value $820,000.00, value the cap tests $800,000.00, every eligibility fact stated | Grant $0.00, the value is over the Western Australia cap
 New South Wales pays the consideration if it is less than $10,000 (section 18(4)) | New South Wales, contract 1 August 2026, new home bought, total value $5,000.00, every eligibility fact stated | Grant $5,000.00, the grant cannot be more than the consideration
 An eligibility fact not stated is refused | New South Wales, contract 1 August 2026, new home bought, total value $500,000.00, not stated: the residence requirement will be met | Refused: not computed: the grant and the first home buyer duty need every eligibility fact stated; not stated: the residence requirement will be met
 An NT established home bought from 1 July to 30 September 2025 gets $10,000 (sections 13(1)(a)(iii) and 18(3D)(b)) | Northern Territory, contract 30 September 2025, established home, total value $500,000.00, every eligibility fact stated | Grant $10,000.00
@@ -16791,7 +16858,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 ### Which contracts does this first home owner grant calculator cover?
 
-The first home owner grant calculator covers new homes bought or built under contracts made from 1 July 2025 across all 8 Australian states and territories, showing the grant amount, value cap and first home buyer transfer duty side by side.
+The first home owner grant calculator covers new homes bought or built under contracts made from 1 July 2025 to 30 June 2027 across all 8 Australian states and territories, showing the grant amount, value cap and first home buyer transfer duty side by side.
 
 ### Does the calculator decide whether an applicant is eligible for a grant?
 
@@ -16802,12 +16869,13 @@ No. It checks the stated contract date, home type and value cap against each rev
 - Transfer duty calculator
 - First home super saver calculator
 - Transfer duty rates by state
+- Help to Buy calculator for the Commonwealth’s share of the price
+- Home guarantee calculator for buying with a small deposit
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- australian-accounting: https://github.com/ryanduguid/australian-accounting
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
@@ -16815,6 +16883,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - First home super saver calculator: https://duguid.com.au/tools/individual-tax/fhss/
 - Transfer duty rates by state: https://duguid.com.au/rates/transfer-duty/
+- Help to Buy calculator for the Commonwealth’s share of the price: https://duguid.com.au/tools/business-calculators/help-to-buy/
+- Home guarantee calculator for buying with a small deposit: https://duguid.com.au/tools/business-calculators/home-guarantee/
 
 ---
 
@@ -16914,6 +16984,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Home Guarantee Scheme calculator
 - First home owner grant calculator
+- Transfer duty rates by state, a cost the calculator leaves out
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -16925,6 +16996,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Home Guarantee Scheme calculator: https://duguid.com.au/tools/business-calculators/home-guarantee/
 - First home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
+- Transfer duty rates by state, a cost the calculator leaves out: https://duguid.com.au/rates/transfer-duty/
 
 ---
 
@@ -17818,6 +17890,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 - Study loan repayment thresholds
 - Take-home pay calculator
 - Income tests calculator
+- Scholarship exemption check for whether a scholarship or bursary is exempt
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -17831,6 +17904,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Study loan repayment thresholds: https://duguid.com.au/rates/study-loan-repayment/
 - Income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/
+- Scholarship exemption check for whether a scholarship or bursary is exempt: https://duguid.com.au/tools/individual-tax/scholarship-exemption/
 
 ---
 
@@ -18241,6 +18315,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 - Super guarantee rate history
 - Concessional catch-up calculator
 - Super lump sum tax calculator
+- Age pension calculator for the fortnightly rate, which the projection leaves out
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -18253,6 +18328,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 - Concessional catch-up calculator: https://duguid.com.au/tools/individual-tax/concessional-catch-up/
 - Super lump sum tax calculator: https://duguid.com.au/tools/business-calculators/super-benefit-tax/
+- Age pension calculator for the fortnightly rate, which the projection leaves out: https://duguid.com.au/tools/business-calculators/age-pension/
 
 ---
 
@@ -18556,6 +18632,8 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 
 - Transfer balance calculator
 - Super projection calculator
+- Defined benefit income cap calculator for what is assessable over the cap
+- SMSF member allocation calculator for sharing fund earnings between members
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -18567,6 +18645,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Transfer balance calculator: https://duguid.com.au/tools/individual-tax/transfer-balance/
 - Super projection calculator: https://duguid.com.au/tools/individual-tax/super-projection/
+- Defined benefit income cap calculator for what is assessable over the cap: https://duguid.com.au/tools/individual-tax/defined-benefit-income-cap/
+- SMSF member allocation calculator for sharing fund earnings between members: https://duguid.com.au/tools/business-calculators/smsf-member-allocation/
 
 ---
 
@@ -18648,6 +18728,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 
 - Income tax calculator
 - Income tests calculator
+- Scholarship exemption check for student income that may be exempt
 
 Planning estimate. Confirm whether you must lodge and the due date separately.
 
@@ -18660,6 +18741,7 @@ Planning estimate. Confirm whether you must lodge and the due date separately.
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - Income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/
+- Scholarship exemption check for student income that may be exempt: https://duguid.com.au/tools/individual-tax/scholarship-exemption/
 
 ---
 
@@ -18736,6 +18818,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 
 - Do I need to lodge a tax return?
 - Income tax calculator
+- Foreign pension calculator for the part of an overseas pension excluded each year
 
 Planning estimate. Confirm residency and the dates you count separately.
 
@@ -18748,6 +18831,7 @@ Planning estimate. Confirm residency and the dates you count separately.
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Do I need to lodge a tax return?: https://duguid.com.au/tools/individual-tax/lodgment-required/
 - Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
+- Foreign pension calculator for the part of an overseas pension excluded each year: https://duguid.com.au/tools/individual-tax/foreign-pension-upp/
 
 ---
 
@@ -18819,6 +18903,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 
 - Transfer balance calculator
 - Income tax calculator
+- Foreign pension calculator for the yearly deductible amount on an overseas pension
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -18830,6 +18915,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Transfer balance calculator: https://duguid.com.au/tools/individual-tax/transfer-balance/
 - Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
+- Foreign pension calculator for the yearly deductible amount on an overseas pension: https://duguid.com.au/tools/individual-tax/foreign-pension-upp/
 
 ---
 
@@ -18913,6 +18999,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 
 - 183-day residency day count
 - Income tax calculator
+- Defined benefit income cap calculator for an Australian super pension
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -18924,6 +19011,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - 183-day residency day count: https://duguid.com.au/tools/individual-tax/residency-days/
 - Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
+- Defined benefit income cap calculator for an Australian super pension: https://duguid.com.au/tools/individual-tax/defined-benefit-income-cap/
 
 ---
 
@@ -19371,6 +19459,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 - Transfer duty calculator
 - Concessional catch-up calculator
 - NSW stamp duty calculator (HomeReady Australia)
+- Help to Buy calculator for the contribution and entry conditions
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -19389,6 +19478,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - First home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - Concessional catch-up calculator: https://duguid.com.au/tools/individual-tax/concessional-catch-up/
+- Help to Buy calculator for the contribution and entry conditions: https://duguid.com.au/tools/business-calculators/help-to-buy/
 
 ---
 
@@ -19703,6 +19793,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 - FBT rate and gross-up rates
 - Novated lease calculator
 - Meal entertainment calculator
+- FBT car parking calculator for parking outside the packaging cap
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -19715,6 +19806,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - Meal entertainment calculator: https://duguid.com.au/tools/business-calculators/fbt-meal-entertainment/
+- FBT car parking calculator for parking outside the packaging cap: https://duguid.com.au/tools/business-calculators/fbt-car-parking/
 
 ---
 
@@ -19920,6 +20012,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Staff cost calculator
 - Workers compensation premium calculator
 - Payroll and super questions
+- Payroll tax reconciliation for tax paid against the annual liability
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -19935,6 +20028,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Staff cost calculator: https://duguid.com.au/tools/business-calculators/staff/
 - Workers compensation premium calculator: https://duguid.com.au/tools/business-calculators/workers-compensation/
 - Payroll and super questions: https://duguid.com.au/tools/accounting-questions/payroll-super/
+- Payroll tax reconciliation for tax paid against the annual liability: https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/
 
 ---
 
@@ -20249,6 +20343,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Payroll tax calculator
 - Payroll tax grouping calculator
 - Payroll and super questions
+- Monthly payroll tax calculator for the tax on each periodic return
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -20261,6 +20356,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Payroll and super questions: https://duguid.com.au/tools/accounting-questions/payroll-super/
+- Monthly payroll tax calculator for the tax on each periodic return: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
 
 ---
 
@@ -20463,6 +20559,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - SGC and Payday Super calculator
 - 13-week cash forecast
+- Monthly payroll tax calculator for payroll tax due in the same months
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -20475,6 +20572,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - 13-week cash forecast: https://duguid.com.au/tools/business-calculators/cash/
+- Monthly payroll tax calculator for payroll tax due in the same months: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
 
 ---
 
@@ -20827,6 +20925,8 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - GST calculator
 - 2026-27 BAS due dates
 - GST and BAS questions
+- Alcohol excise calculator for beer and spirits rather than wine
+- Tourist refund calculator for tax back on wine a traveller takes overseas
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -20839,6 +20939,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - GST calculator: https://duguid.com.au/tools/business-calculators/gst/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 - GST and BAS questions: https://duguid.com.au/tools/accounting-questions/gst-bas/
+- Alcohol excise calculator for beer and spirits rather than wine: https://duguid.com.au/tools/business-calculators/alcohol-excise/
+- Tourist refund calculator for tax back on wine a traveller takes overseas: https://duguid.com.au/tools/business-calculators/tourist-refund/
 
 ---
 
@@ -21044,6 +21146,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Car limit for depreciation
 - Vehicle classifier
 - FBT car calculator
+- Motor vehicle duty calculator for registering the car in any state or territory
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -21057,6 +21160,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
 - FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
+- Motor vehicle duty calculator for registering the car in any state or territory: https://duguid.com.au/tools/business-calculators/motor-vehicle-duty/
 
 ---
 
@@ -21334,6 +21438,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Staff cost calculator
 - Payroll tax calculator
 - Payroll and super questions
+- Payroll tax reconciliation for the year’s wages and tax paid
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -21346,6 +21451,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Staff cost calculator: https://duguid.com.au/tools/business-calculators/staff/
 - Payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - Payroll and super questions: https://duguid.com.au/tools/accounting-questions/payroll-super/
+- Payroll tax reconciliation for the year’s wages and tax paid: https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/
 
 ---
 
@@ -21582,6 +21688,8 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Franking account calculator
 - Salary against dividends calculator
 - Division 7A loan calculator
+- Commercial debt forgiveness calculator for the losses and cost bases it reduces
+- Thin capitalisation calculator for debt deductions the rules disallow
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up; franking credits round down to the cent, so a credit never exceeds the maximum.
 
@@ -21595,6 +21703,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Franking account calculator: https://duguid.com.au/tools/business-calculators/franking-account/
 - Salary against dividends calculator: https://duguid.com.au/tools/business-calculators/salary-dividend/
 - Division 7A loan calculator: https://duguid.com.au/tools/business-calculators/div7a/
+- Commercial debt forgiveness calculator for the losses and cost bases it reduces: https://duguid.com.au/tools/business-calculators/debt-forgiveness/
+- Thin capitalisation calculator for debt deductions the rules disallow: https://duguid.com.au/tools/business-calculators/thin-capitalisation/
 
 ---
 
@@ -21905,6 +22015,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Thin capitalisation calculator
 - Book-to-tax calculator
+- TOFA accruals calculator for spreading a gain or loss under Division 230
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -21916,6 +22027,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Book-to-tax calculator: https://duguid.com.au/tools/business-calculators/book-to-tax/
+- TOFA accruals calculator for spreading a gain or loss under Division 230: https://duguid.com.au/tools/business-calculators/tofa-accruals/
 
 ---
 
@@ -22023,6 +22135,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Book-to-tax calculator
 - Deferred tax calculator
+- FBT debt waiver calculator for a debt an employee no longer owes
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -22034,6 +22147,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Book-to-tax calculator: https://duguid.com.au/tools/business-calculators/book-to-tax/
 - Deferred tax calculator: https://duguid.com.au/tools/business-calculators/deferred-tax/
+- FBT debt waiver calculator for a debt an employee no longer owes: https://duguid.com.au/tools/business-calculators/fbt-debt-waiver/
 
 ---
 
@@ -22220,6 +22334,8 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Deferred tax calculator
 - Company tax and franking calculator
+- TOFA accruals calculator for spreading a financial gain or loss
+- Trading stock calculator for the year’s change in stock value
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -22231,6 +22347,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Deferred tax calculator: https://duguid.com.au/tools/business-calculators/deferred-tax/
 - Company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
+- TOFA accruals calculator for spreading a financial gain or loss: https://duguid.com.au/tools/business-calculators/tofa-accruals/
+- Trading stock calculator for the year’s change in stock value: https://duguid.com.au/tools/business-calculators/trading-stock/
 
 ---
 
@@ -22788,6 +22906,8 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Book-to-tax calculator
 - Company tax and franking calculator
+- Consolidation eliminations calculator, with deferred tax on unrealised profit
+- Impairment test calculator for an asset’s recoverable amount
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -22799,6 +22919,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Book-to-tax calculator: https://duguid.com.au/tools/business-calculators/book-to-tax/
 - Company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
+- Consolidation eliminations calculator, with deferred tax on unrealised profit: https://duguid.com.au/tools/business-calculators/consolidation-eliminations/
+- Impairment test calculator for an asset’s recoverable amount: https://duguid.com.au/tools/business-calculators/impairment-test/
 
 ---
 
@@ -22956,6 +23078,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Sole trader tax set-aside calculator
 - Salary against dividends calculator
 - PSI rules checker
+- CGT roll-over calculator for moving an asset into your own company
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -22970,6 +23093,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Sole trader tax set-aside calculator: https://duguid.com.au/tools/individual-tax/sole-trader/
 - Salary against dividends calculator: https://duguid.com.au/tools/business-calculators/salary-dividend/
+- CGT roll-over calculator for moving an asset into your own company: https://duguid.com.au/tools/business-calculators/cgt-rollover/
 
 ---
 
@@ -23248,6 +23372,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - SMSF tax calculator
 - Pension minimum calculator
+- Super crystallisation calculator for a member’s tax free amount at 30 June 2007
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -23259,6 +23384,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - SMSF tax calculator: https://duguid.com.au/tools/business-calculators/smsf-tax/
 - Pension minimum calculator: https://duguid.com.au/tools/individual-tax/pension-minimum/
+- Super crystallisation calculator for a member’s tax free amount at 30 June 2007: https://duguid.com.au/tools/individual-tax/super-crystallisation/
 
 ---
 
@@ -23337,6 +23463,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Book-to-tax calculator
 - Margin and markup calculator
+- Crypto CGT calculator for crypto that is not trading stock
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -23348,6 +23475,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Book-to-tax calculator: https://duguid.com.au/tools/business-calculators/book-to-tax/
 - Margin and markup calculator: https://duguid.com.au/tools/business-calculators/margin/
+- Crypto CGT calculator for crypto that is not trading stock: https://duguid.com.au/tools/business-calculators/crypto-cgt/
 
 ---
 
@@ -23422,6 +23550,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Borrowing expenses calculator
 - Book-to-tax calculator
+- Deferred revenue calculator for payments your customers make in advance
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -23433,6 +23562,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Borrowing expenses calculator: https://duguid.com.au/tools/business-calculators/borrowing-expenses/
 - Book-to-tax calculator: https://duguid.com.au/tools/business-calculators/book-to-tax/
+- Deferred revenue calculator for payments your customers make in advance: https://duguid.com.au/tools/business-calculators/deferred-revenue/
 
 ---
 
@@ -23711,6 +23841,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Deferred tax calculator
 - Depreciation pools and capital works calculator
+- Consolidation eliminations calculator for a parent and subsidiary
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -23722,6 +23853,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Deferred tax calculator: https://duguid.com.au/tools/business-calculators/deferred-tax/
 - Depreciation pools and capital works calculator: https://duguid.com.au/tools/business-calculators/depreciation-pools/
+- Consolidation eliminations calculator for a parent and subsidiary: https://duguid.com.au/tools/business-calculators/consolidation-eliminations/
 
 ---
 
@@ -24125,6 +24257,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Trust streaming calculator
 - Book-to-tax calculator
+- Commercial debt forgiveness calculator for the tax losses it reduces
 
 Planning estimate. Confirm tax treatment and dates separately.
 
@@ -24136,6 +24269,7 @@ Planning estimate. Confirm tax treatment and dates separately.
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Trust streaming calculator: https://duguid.com.au/tools/business-calculators/trust-streaming/
 - Book-to-tax calculator: https://duguid.com.au/tools/business-calculators/book-to-tax/
+- Commercial debt forgiveness calculator for the tax losses it reduces: https://duguid.com.au/tools/business-calculators/debt-forgiveness/
 
 ---
 
@@ -25401,6 +25535,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - GST calculator
 - GST adjustments calculator
+- Trading stock calculator for the year-end change in stock value
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -25412,6 +25547,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - GST calculator: https://duguid.com.au/tools/business-calculators/gst/
 - GST adjustments calculator: https://duguid.com.au/tools/business-calculators/gst-adjustments/
+- Trading stock calculator for the year-end change in stock value: https://duguid.com.au/tools/business-calculators/trading-stock/
 
 ---
 
@@ -25537,6 +25673,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - GST calculator
 - ABN and ACN check digit checker
+- Fixed fee pricing calculator for the fee and its monthly instalments
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -25549,6 +25686,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - GST calculator: https://duguid.com.au/tools/business-calculators/gst/
 - ABN and ACN check digit checker: https://duguid.com.au/tools/business-calculators/abn-acn-check/
+- Fixed fee pricing calculator for the fee and its monthly instalments: https://duguid.com.au/tools/business-calculators/fixed-fee/
 
 ---
 

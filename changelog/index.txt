@@ -13,6 +13,8 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+24 December 2026 | The first home owner grant calculator takes contracts to 30 June 2027, when Tasmania’s current grant ends, and shows the date its rules were read beside each result. For a home bought in New South Wales, Queensland or Western Australia, enter an unencumbered value above the price and the transfer duty is worked out on that value; a Queensland price below it can rule out the first home concession. A home built in Western Australia is tested against the cap with the land at the greater of its price and its unencumbered value, and the page gives the date to value that land and lists the prior ownership rules for Queensland, South Australia and the Northern Territory.
+24 December 2026 | The Victorian property taxes calculator covers 2027 as well as 2025 and 2026, and lists the vacant residential land tax exemptions and the 15 February 2027 notification date.
 24 December 2026 | Each asset page in depreciation rates now opens the calculator with that asset’s effective life filled in, says when a capped life may replace it, and links to the instant asset write-off and depreciation pools calculators.
 23 December 2026 | The Claude Code and Codex commands in the AI tools installation guide name release 0.17.2 of Aus Accounting MCP. Without a version, uvx can run an older copy that is already installed.
 23 December 2026 | The small business roll-over in CGT roll-overs shows the gain that comes back, and when, if no replacement asset is listed and nothing qualifies in time. The tool for a browser’s AI assistant now returns the roll-over’s warnings too.
@@ -372,6 +374,8 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- first home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
+- Victorian property taxes calculator: https://duguid.com.au/tools/business-calculators/vic-property-taxes/
 - depreciation rates: https://duguid.com.au/tools/depreciation-rates/
 - instant asset write-off: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 - depreciation pools: https://duguid.com.au/tools/business-calculators/depreciation-pools/
@@ -455,7 +459,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - Do I need to lodge a tax return?: https://duguid.com.au/tools/individual-tax/lodgment-required/
 - aus-accounting-mcp v0.13.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.13.0
 - contractor against employee: https://duguid.com.au/tools/business-calculators/contractor-employee/
-- first home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - Aus Accounting MCP guide: https://duguid.com.au/tools/australian-tax-ai-agents/
 - aus-accounting-mcp v0.12.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.12.0
 - Ozzit v3.8.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.8.0

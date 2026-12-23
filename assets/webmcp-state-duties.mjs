@@ -84,13 +84,13 @@ export function vicPropertyTaxesTool(kit, vicPropertyTaxes) {
   return tool({
     name: 'calculate_vic_property_taxes',
     title: 'Victorian property taxes calculator',
-    description: 'One Victorian tax on land for the 2025 or 2026 tax year: vacant residential land tax at 1%, 2% or 3% of the capital improved '
+    description: 'One Victorian tax on land for the 2025, 2026 or 2027 tax year: vacant residential land tax at 1%, 2% or 3% of the capital improved '
       + 'value (Land Tax Act 2005 (Vic) s 35(3)), 1% for undeveloped land from 2026 or under s 88EB; the commercial and industrial property tax, '
-      + 'nil in both years, with the transition period\'s end and the earliest tax year the land can be liable; or windfall gains tax on a '
+      + 'nil in each year, with the transition period\'s end and the earliest tax year the land can be liable; or windfall gains tax on a '
       + 'rezoning (Windfall Gains Tax Act 2021 (Vic) s 9). Each tax\'s inputs are refused for the others. Amounts in AUD.',
     inputSchema: record({
       tax: choice(['vacant_residential_land', 'commercial_industrial', 'windfall_gains'], 'The tax.'),
-      taxYear: choice(['2025', '2026'], 'The tax year, a calendar year.'),
+      taxYear: choice(['2025', '2026', '2027'], 'The tax year, a calendar year.'),
       capitalImprovedValue: text('trillionCost', 'Vacant residential land tax: the capital improved value, whole AUD.'),
       residentialLand: choice(['vacant_home', 'construction', 'uninhabitable', 'undeveloped'], 'Vacant residential land tax: the land.'),
       newResidentialConcession: flag('Vacant residential land tax, other than undeveloped land: true when s 88EB applies.'),

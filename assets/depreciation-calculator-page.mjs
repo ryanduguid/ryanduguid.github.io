@@ -286,8 +286,7 @@ try {
     if (linked.method) methodSelect.value = linked.method;
     if ('cost' in linked && 'start' in linked) drawSchedule();
     else output.textContent = 'The link filled in the inputs it holds. Enter the rest and work out the deduction.';
-    // The tables load above the form, so a smooth scroll would stop short of it.
-    if (address.hash.startsWith(prefix)) form.scrollIntoView({ behavior: 'instant' });
+    if (address.hash.startsWith(prefix)) form.scrollIntoView();
   }
 } catch (error) {
   output.textContent = `${error instanceof Error ? error.message : 'The link could not be read.'} Enter the inputs and work out the deduction.`;

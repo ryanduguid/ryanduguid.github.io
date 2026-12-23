@@ -66,6 +66,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - 183-day residency day count
 - Foreign resident CGT withholding calculator
+- Thin capitalisation calculator for limits on the payer’s debt deductions
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. The payment and each withholding step drop their cents, and the section 12-300 cap rounds down to the cent.
 
@@ -77,3 +78,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - 183-day residency day count: https://duguid.com.au/tools/individual-tax/residency-days/
 - Foreign resident CGT withholding calculator: https://duguid.com.au/tools/business-calculators/foreign-resident-withholding/
+- Thin capitalisation calculator for limits on the payer’s debt deductions: https://duguid.com.au/tools/business-calculators/thin-capitalisation/

@@ -78,6 +78,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Deferred tax calculator
 - Depreciation pools and capital works calculator
+- Consolidation eliminations calculator for a parent and subsidiary
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -89,3 +90,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Deferred tax calculator: https://duguid.com.au/tools/business-calculators/deferred-tax/
 - Depreciation pools and capital works calculator: https://duguid.com.au/tools/business-calculators/depreciation-pools/
+- Consolidation eliminations calculator for a parent and subsidiary: https://duguid.com.au/tools/business-calculators/consolidation-eliminations/

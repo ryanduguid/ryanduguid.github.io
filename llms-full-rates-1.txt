@@ -941,6 +941,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 - Rates
 - Rates register and its review cadence
+- Rates changelog: each enacted change, before and after
 - Super guarantee rate history
 - Cents per kilometre rate for car expenses
 - Australian tax tools for AI agents
@@ -982,6 +983,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - rates register’s: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/rates/register/README.md
 - Source and contact: https://github.com/ryanduguid
 - Rates: https://duguid.com.au/rates/
+- Rates changelog: each enacted change, before and after: https://duguid.com.au/rates/changelog/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 - Cents per kilometre rate for car expenses: https://duguid.com.au/rates/cents-per-kilometre/
 - Australian tax tools for AI agents: https://duguid.com.au/tools/australian-tax-ai-agents/
