@@ -182,7 +182,7 @@ export function firstHomeOwnerGrant({ place, date, home, value, north, capValue,
   /** @type {'new' | 'established' | 'owner'} */
   const dutyHome = priceTooLow ? 'owner' : home === 'bought' ? 'new' : 'established';
   const dutyNote = priceTooLow ? `Queensland’s home concession, because its first home concession needs a price of at least the unencumbered value${home === 'bought' ? '' : ' where that value is from $700,001 to $799,999'}` : '';
-  const out = { residence: scheme.residence, dutyFrom: DUTY_FROM[place], dutyValue, dutyHome, dutyNote, capTested: 'none',
+  const out = { residence: scheme.residence, dutyFrom: DUTY_FROM[place], dutyValue, dutyHome, dutyNote, capTested: 'none', // eslint-disable-line security/detect-object-injection -- place is a checked choice
     rulesRead: longDate(FHOG_READ) + (date > FHOG_READ ? ': check with the revenue office for a later change' : '') };
   // Each place's rules cover every date contractDate accepts, which a test checks day by day.
   const rule = /** @type {GrantRule} */ (scheme.rules.find((r) => r.from <= date && date <= r.to));
