@@ -21,6 +21,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+23 December 2026 | Search on Tools now puts the closest page first, so BAS leads to BAS due dates and GST to the GST calculator. Everyday names such as net pay, tax brackets and negative gearing find a page. Share links for income tax, the first home owner grant, the franking account and CGT rollovers reopen with their result.
 23 December 2026 | Each business and individual tax calculator with one main answer now shows it first, in larger type, with the working under it. Choices are easier to scan and tap, fields line up, the sources open on request and a form that asks for an income year has one picker for it. No calculation changed.
 23 December 2026 | The age pension calculator now applies the minimum pension rate, so a part pension near the cut-off is at least $61.60 a fortnight for a single person or $46.40 for each member of a couple from 20 September 2026. A minimum pension supplement election now takes the energy supplement out of the fortnightly rate too. The JobSeeker payment calculator no longer shows less than the pharmaceutical allowance where the rate includes it and some payment is due.
 23 December 2026 | The income tax calculator now works out the Medicare levy reduction for families for 2020-21 to 2027-28 from your spouse’s taxable income and your dependent children, and shows no study or training loan repayment for a year in which that reduction applies. A saved link with a spouse now asks for the spouse’s taxable income, and one with children and no spouse asks about sole care.
@@ -230,6 +231,3 @@ Date | Change
 2 September 2026 | Copy edit across the tool, rate, and evaluation pages, About, Contact, and Evidence: duplicated paragraphs removed, stray adverbs and rhetorical contrasts cut, disclaimers and bylines put in the active voice, and the super guarantee page moved to the site’s per cent style.
 2 September 2026 | Font preloads and a Content Security Policy on every page, entry headings on the Rates and Evaluations hubs, a no-script notice on the Coal LSL calculator, a security.txt contact file, and repository tooling removed from the published origin.
 31 August 2026 | Engage parked. The site remains a personal open source tool index, not a practice, and is not accepting professional engagements through this site.
-30 August 2026 | Navigation, adoption, and accessibility refinements across the register, with contact and changelog pages added.
-30 August 2026 | Coal LSL calculator month validation and print recalculation fixes, and the split 2013-14 super guarantee history row.
-29 August 2026 | Adoption-first homepage, the Tools, Rates, and Evaluations hubs, contextual share cards, and calculator print and CSV improvements.

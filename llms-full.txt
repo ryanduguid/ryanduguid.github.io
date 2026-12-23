@@ -6903,6 +6903,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+23 December 2026 | Search on Tools now puts the closest page first, so BAS leads to BAS due dates and GST to the GST calculator. Everyday names such as net pay, tax brackets and negative gearing find a page. Share links for income tax, the first home owner grant, the franking account and CGT rollovers reopen with their result.
 23 December 2026 | Each business and individual tax calculator with one main answer now shows it first, in larger type, with the working under it. Choices are easier to scan and tap, fields line up, the sources open on request and a form that asks for an income year has one picker for it. No calculation changed.
 23 December 2026 | The age pension calculator now applies the minimum pension rate, so a part pension near the cut-off is at least $61.60 a fortnight for a single person or $46.40 for each member of a couple from 20 September 2026. A minimum pension supplement election now takes the energy supplement out of the fortnightly rate too. The JobSeeker payment calculator no longer shows less than the pharmaceutical allowance where the rate includes it and some payment is due.
 23 December 2026 | The income tax calculator now works out the Medicare levy reduction for families for 2020-21 to 2027-28 from your spouse’s taxable income and your dependent children, and shows no study or training loan repayment for a year in which that reduction applies. A saved link with a spouse now asks for the spouse’s taxable income, and one with children and no spouse asks about sole care.
@@ -7245,6 +7246,7 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- Tools: https://duguid.com.au/tools/
 - business: https://duguid.com.au/tools/business-calculators/
 - individual tax: https://duguid.com.au/tools/individual-tax/
 - age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
@@ -7328,7 +7330,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - GST adjustments: https://duguid.com.au/tools/business-calculators/gst-adjustments/
 - R&D tax offset: https://duguid.com.au/tools/business-calculators/rd-tax-offset/
 - company and trust question 86: https://duguid.com.au/tools/accounting-questions/company-compliance/
-- tool pages: https://duguid.com.au/tools/
 - super co-contribution, LISTO and spouse offset: https://duguid.com.au/tools/individual-tax/government-super/
 - ATO penalties and interest: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
 - work expenses: https://duguid.com.au/tools/individual-tax/work-expenses/
