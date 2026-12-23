@@ -7,7 +7,7 @@
 <label class="field" for="finance-rate">Annual nominal interest rate (%)<input id="finance-rate" name="rate" type="number" enterkeyhint="next" min="0" max="100" step=".0001" value="7.5" required data-solve="rate" /></label>
 <label class="field" for="finance-payments">Number of payments<input id="finance-payments" name="payments" type="number" enterkeyhint="next" min="1" max="2600" step="1" value="60" required data-solve="term" /></label>
 <label class="field" for="finance-payment">Regular payment (AUD)<input id="finance-payment" name="payment" type="number" enterkeyhint="next" inputmode="decimal" min="0.01" max="1000000000" step=".01" value="1000" required data-solve="payment" /></label>
-<label class="field" for="finance-balloon">Balloon or residual due at the end of the term<input id="finance-balloon" name="balloon" type="number" enterkeyhint="next" inputmode="decimal" min="0" max="1000000000" step=".01" value="18000" required /></label>
+<label class="field" for="finance-balloon">Balloon or residual due at the end of the term<input id="finance-balloon" name="balloon" type="number" data-money enterkeyhint="next" inputmode="decimal" min="0" max="1000000000" step=".01" value="18000" required /></label>
 <fieldset class="field"><legend>The balloon is</legend>
 <label><input type="radio" name="balloon-kind" value="amount" checked /> An amount in AUD</label>
 <label><input type="radio" name="balloon-kind" value="percent" /> A percentage of the amount financed</label></fieldset>

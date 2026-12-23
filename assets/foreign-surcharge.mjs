@@ -211,16 +211,20 @@ const noLand = (law) => (!law.land ? `${theName(law)} charges no foreign owner l
 /** @param {number} share whole dollars @param {string} rate per cent */
 const purchaseSurcharge = (share, rate) => ratioCents(BigInt(share) * hundredths(rate), 100n);
 
-/** Alternative sole buyers of the same residential property. The individual uses the selected
- * duty scale. Each investor pays general duty, plus a surcharge only when the user selects it.
- * @param {{place: string, value: string, general: number, individual: number}} purchase
+/** The foreign purchaser duty rate for a property's use, where one applies. @param {SurchargeLaw} law @param {PropertyUse} use */
+const surchargeRate = (law, use) => (use === 'residential' ? law.duty : use === 'primary' ? law.primary : undefined);
+
+/** Alternative sole buyers of the same property. The individual uses the selected duty scale. Each
+ * investor pays general duty, plus a surcharge for the property's use only when the user selects it.
+ * @param {{place: string, value: string, use: PropertyUse, general: number, individual: number}} purchase
  * @param {(name: string) => boolean} checked
  * @param {(amount: number) => string} aud */
-export function buyerDutyRows({ place, value, general, individual }, checked, aud) {
+export function buyerDutyRows({ place, value, use, general, individual }, checked, aud) {
   const law = new Map(Object.entries(FOREIGN_SURCHARGES)).get(place);
   if (!law) throw new Error('Choose a state or territory.');
   const whole = number(value, { min: 1, max: 1e9, integer: true, money: true });
-  const extra = law.duty ? purchaseSurcharge(whole, law.duty) : 0n;
+  const rate = surchargeRate(law, use);
+  const extra = rate ? purchaseSurcharge(whole, rate) : 0n;
   const base = BigInt(Math.round(general * 100));
   const investor = (/** @type {string} */ name, /** @type {string} */ field) => {
     const surcharge = checked(field) ? extra : 0n;
@@ -250,7 +254,7 @@ export function foreignSurcharge(buyer, purchase) {
   const land = number(purchase.land, { max: 1e9, integer: true, money: true });
   const tests = /** @type {{duty?: (b: ForeignBuyer) => Verdict, land?: (b: ForeignBuyer) => Verdict}} */ (
     TESTS[/** @type {keyof typeof TESTS} */ (purchase.place)]);
-  const rate = { residential: law.duty, primary: law.primary, other: undefined }[purchase.use];
+  const rate = surchargeRate(law, purchase.use);
   const dutyTest = rate && tests.duty ? tests.duty(buyer) : null;
   const duty = dutyTest?.foreign ? purchaseSurcharge(share, /** @type {string} */ (rate)) : 0n;
   const landTest = tests.land && (law.landOn === 'all' || purchase.use === 'residential') ? tests.land(buyer) : null;

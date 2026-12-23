@@ -541,7 +541,7 @@ test('income tax tool returns the page worked example: the ATO’s Tom with $21,
   assert.deepEqual([owing.lowIncomeTaxOffset, owing.lowAndMiddleIncomeTaxOffset, owing.refund, owing.amountOwing],
     ['325.00', '1275.00', '0.00', '4392.00']);
   const family = await individual['income-tax'].execute({ incomeYear: '2026-27', residency: 'resident', taxableIncome: 113001,
-    spouseIncome: 100000, dependentChildren: 3, daysWithoutHospitalCover: 365 });
+    spouseIncome: 100000, spouseTaxableIncome: 100000, dependentChildren: 3, daysWithoutHospitalCover: 365 });
   assert.equal(family.medicareLevySurcharge, '1130.01');
   assert.equal(family.workingAustraliansTaxOffset, undefined);
 });
@@ -2535,6 +2535,22 @@ test('transfer duty tool returns worked examples, matches duty-jurisdictions.htm
   assert.deepEqual([premium.generalDuty, premium.nswResidentialPremiumBracket], ['203237.00', true]);
   const tas = await tool.execute({ place: 'AU-TAS', dutiableValue: 500000, buyer: 'established' });
   assert.deepEqual([tas.firstHomeConcessionApplies, tas.firstHomeBuyerDuty], [false, '18247.50']);
+  assert.deepEqual([nsw.landUse, nsw.note], ['residential', null]);
+  assert.match(tool.description, /published scales assume residential land.*no duty in SA, and in the ACT no duty up to \$2,100,000 then 5%/);
+  // The tool gives what the page's engine gives for each land use.
+  for (const [place, scale] of DUTY_SCALES) {
+    for (const landUse of ['residential', 'primary', 'other']) {
+      const r = await tool.execute({ place, dutiableValue: 3000000, landUse });
+      const page = calculate.landTransferDuty('3000000', scale, place, landUse, 'general');
+      assert.deepEqual([r.landUse, r.generalDuty, r.note], [landUse, page.duty.toFixed(2), page.note ?? null], `${place} ${landUse}`);
+    }
+  }
+  const act = await tool.execute({ place: 'AU-ACT', dutiableValue: 3000000, landUse: 'other' });
+  assert.deepEqual([act.generalDuty, act.bracket], ['150000.00', { over: '2100000', to: null, base: '0', rate: '5', rule: 'whole-value' }]);
+  const sa = await tool.execute({ place: 'AU-SA', dutiableValue: 1000000, landUse: 'other' });
+  assert.deepEqual([sa.generalDuty, sa.nswResidentialPremiumBracket], ['0.00', false]);
+  await assert.rejects(tool.execute({ place: 'AU-NSW', dutiableValue: 5000000, landUse: 'other' }), /ss 32A, 32B and 32C/);
+  await assert.rejects(tool.execute({ place: 'AU-SA', dutiableValue: 500000, landUse: 'other', buyer: 'new' }), /First home buyer duty is for a home/);
   await assert.rejects(tool.execute({ place: 'AU-NSW', dutiableValue: 0 }), /dutiableValue must be a whole number/);
   await assert.rejects(tool.execute({ place: 'AU-NSW', dutiableValue: 1350000, extra: 1 }), /extra is not an input of this tool/);
 });
@@ -4104,8 +4120,15 @@ test('the age pension tool works the rate from every argument it takes', async (
   await assert.rejects(tool.execute({ ...base, relationship: 'couple' }), /not stated: the partner also receives age pension/);
   assert.equal((await tool.execute({ ...base, ordinaryIncome: '0', financialAssets: '0', assets: '0', remoteArea: true })).rate, '1255.90');
   assert.equal((await tool.execute({ ...base, ordinaryIncome: '0', financialAssets: '0', assets: '0', quarterlyEnergySupplement: true })).rate, '1223.60');
-  assert.equal((await tool.execute({ ...base, ordinaryIncome: '0', financialAssets: '0', assets: '0', pensionSupplementElection: true })).rate, '1190.20');
+  assert.equal((await tool.execute({ ...base, ordinaryIncome: '0', financialAssets: '0', assets: '0', pensionSupplementElection: true })).rate, '1176.10');
   assert.equal((await tool.execute({ ...base, ordinaryIncome: '0', financialAssets: '0', assets: '0', armedServicesPayment: true })).rate, '124.90');
+  // The minimum rate (Social Security (Administration) Act 1999 s 43(5AA)): above nil only, and not under an election.
+  const none = { ...base, ordinaryIncome: '0', financialAssets: '0' };
+  const raised = await tool.execute({ ...none, assets: '740000' });
+  assert.deepEqual([raised.rate_before_minimum, raised.minimum_rate, raised.rate], ['16.70', '61.60', '61.60']);
+  assert.equal((await tool.execute({ ...none, assets: '745750' })).rate, '0.00');
+  assert.equal((await tool.execute({ ...none, relationship: 'couple', partnerPensioner: true, assets: '1120500' })).rate, '46.40');
+  assert.match(tool.description, /s 43\(5AA\), unless an election for a quarterly supplement is in force.*the minimum \$61\.60 and \$46\.40\./);
   await assert.rejects(tool.execute({ ...base, armedServicesPayment: true, rateBeforeNovember1986: true }), /s 1064\(5\)\(c\) limits the rate/);
   await assert.rejects(tool.execute({ ...base, remoteArea: true, remoteAreaChild: true }), /additional remote area allowance/);
   await assert.rejects(tool.execute({ ...base, remoteAreaChild: false }), /remote_area_child is an input only where remote_area is true/);
@@ -4153,6 +4176,8 @@ test('the JobSeeker payment tool works the rate from every argument it takes and
   assert.equal((await tool.execute({ ...base, situation: 'single_principal_carer', pharmaceuticalAllowance: true })).rate, '799.80');
   assert.equal((await tool.execute({ ...base, situation: 'partnered', partner: 'not_receiving', ordinaryIncome: '0', partnerIncome: '1540' })).rate, '703.00');
   assert.equal((await tool.execute({ ...base, situation: 'partnered', partner: 'pension', ordinaryIncome: '300', partnerIncome: '500' })).rate, '623.60');
+  assert.equal((await tool.execute({ ...base, situation: 'single_55_after_9_months', pharmaceuticalAllowance: true, ordinaryIncome: '1660' })).rate, '7.00');
+  assert.match(tool.description, /at least that allowance \(Social Security \(Administration\) Act 1999 s 43\(4\)\)/);
   await assert.rejects(tool.execute({ ...base, date: '2027-01-01', pharmaceuticalAllowance: true }), /pharmaceutical allowance is indexed on 1 January/);
   await assert.rejects(tool.execute({ ...base, scopeConfirmed: false }), /scope/);
   await assert.rejects(tool.execute(Object.fromEntries(Object.entries(base).filter(([k]) => k !== 'scopeConfirmed'))), /scopeConfirmed is required/);

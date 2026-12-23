@@ -24,8 +24,8 @@
 <label class="field" for="fixed-fee-line-{{ n }}-entity">Line {{ n }} entity<input id="fixed-fee-line-{{ n }}-entity" name="line-{{ n }}-entity" type="text" maxlength="120" value="" /></label>
 <label class="field" for="fixed-fee-line-{{ n }}-service">Line {{ n }} service<input id="fixed-fee-line-{{ n }}-service" name="line-{{ n }}-service" type="text" maxlength="120" value="" /></label>
 <label class="field" for="fixed-fee-line-{{ n }}-hours">Line {{ n }} hours<input id="fixed-fee-line-{{ n }}-hours" name="line-{{ n }}-hours" type="number" min="0.01" max="8784" step=".01" value="" aria-describedby="fixed-fee-lines-help" /></label>
-<label class="field" for="fixed-fee-line-{{ n }}-complexity">Line {{ n }} complexity<input id="fixed-fee-line-{{ n }}-complexity" name="line-{{ n }}-complexity" type="number" min="0.5" max="3" step=".05" value="1" /></label>
-<label class="field" for="fixed-fee-line-{{ n }}-occurrences">Line {{ n }} times a year<input id="fixed-fee-line-{{ n }}-occurrences" name="line-{{ n }}-occurrences" type="number" min="1" max="52" step="1" value="1" /></label>
+<label class="field" for="fixed-fee-line-{{ n }}-complexity">Line {{ n }} complexity<input id="fixed-fee-line-{{ n }}-complexity" name="line-{{ n }}-complexity" type="number" data-default="line-{{ n }}-hours" min="0.5" max="3" step=".05" value="1" /></label>
+<label class="field" for="fixed-fee-line-{{ n }}-occurrences">Line {{ n }} times a year<input id="fixed-fee-line-{{ n }}-occurrences" name="line-{{ n }}-occurrences" type="number" data-default="line-{{ n }}-hours" min="1" max="52" step="1" value="1" /></label>
 {% endfor %}
 </div></details>
 <p class="field-note" id="fixed-fee-input-help">Enter a 0% margin when the rate already includes your profit. The <a href="/tools/business-calculators/hourly/">hourly pricing calculator</a> works out a rate from annual costs, target profit and billable hours; with a target profit of $0 it gives your cost per hour.</p>

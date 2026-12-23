@@ -7,6 +7,7 @@ export { FBT_HOUSING_INDEXATION, FBT_HOUSING_METHODS, FBT_HOUSING_STATES, FBT_HO
 export { FBT_LAFHA_METHODS, FBT_LAFHA_YEARS, FBT_LAFHA_YEAR, fbtLafha, lafhaReasonableFood } from './fbt-lafha.mjs';
 export { fbtEvExemption } from './fbt-ev-exemption.mjs';
 export { landTaxYear } from './land-tax.mjs';
+export { landTransferDuty } from './land-duty.mjs';
 export { motorVehicleDuty, motorVehicleDutyResult, motorVehicleDutyFormInput, motorVehicleDutyInputsText, MOTOR_VEHICLE_DUTY_YEARS } from './motor-vehicle-duty.mjs';
 export { insuranceDuty, insuranceDutyResult, insuranceDutyFormInput, insuranceDutyInputsText, INSURANCE_CLASSES } from './insurance-duty.mjs';
 export { vicPropertyTaxes, vicPropertyResult, vicPropertyFormInput, vicPropertyInputsText, VIC_PROPERTY_YEARS } from './vic-property-taxes.mjs';

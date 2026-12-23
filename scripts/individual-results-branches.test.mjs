@@ -147,14 +147,14 @@ test('a proposed catch-up contribution shows the contributions and excess with i
 
 test('a 2021-22 income tax estimate with a study loan shows LMITO and the 8.5% repayment', () => {
   // Repayment income $117,000 sits in 2021-22's $112,346 to $119,094 band, repaid at 8.5%.
-  const r = result('income-tax', { year: '2021-22', 'study-loan': 'yes', uncovered: '1', children: '1' });
+  const r = result('income-tax', { year: '2021-22', 'study-loan': 'yes', uncovered: '1', children: '1', 'sole-care': 'no' });
   assert.equal(row(r, 'Low and middle income tax offset'), '$1,500.00');
   assert.equal(row(r, 'Study and training loan repayment'), '$9,945.00');
   assert.match(r.inputs, /a study or training loan with exempt foreign employment income \$0\.00, 1 day without private hospital cover, no spouse and 1 dependent child,/);
 });
 
 test('a later income tax estimate has no LMITO or loan row and counts several children', () => {
-  const r = result('income-tax', { year: '2025-26', children: '2' });
+  const r = result('income-tax', { year: '2025-26', children: '2', 'sole-care': 'no' });
   assert.equal(row(r, 'Low and middle income tax offset'), undefined);
   assert.equal(row(r, 'Study and training loan repayment'), undefined);
   assert.match(r.inputs, /no study or training loan, 365 days without private hospital cover, no spouse and 2 dependent children,/);

@@ -146,6 +146,9 @@ test('a quarterly SGC is nil when contributions meet the charge percentage, and 
   const covered = sgcPage({ regime: 'quarter', contributions: '1200' });
   assert.deepEqual(covered.rows.slice(1), [['Charge percentage after contributions', '0.00%'], ['Individual SG shortfall', '$0.00']]);
   assert.equal(covered.note, 'Contributions counted for the quarter bring the charge percentage to nil, so there is no SG charge');
+  const unpaid = sgcPage({ regime: 'quarter', wages: '0', ote: '0' });
+  assert.deepEqual(unpaid.rows.slice(1), [['Charge percentage after contributions', '12.00%'], ['Individual SG shortfall', '$0.00']]);
+  assert.equal(unpaid.note, 'Salary or wages of $0.00 give no individual SG shortfall, so there is no SG charge');
   const noOte = new Map(sgcPage({ regime: 'quarter', ote: '0' }).rows);
   assert.equal(noOte.get('Charge percentage after contributions'), '12.00%');
   assert.equal(noOte.get('Individual SG shortfall'), '$1,440.00');

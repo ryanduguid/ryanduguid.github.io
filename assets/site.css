@@ -4545,7 +4545,8 @@ output.is-stale > strong:first-child {
   padding: 0 var(--space-4) var(--space-4);
 }
 
-.result-callout {
+.result-callout,
+.example-values {
   display: block;
   margin-block: var(--space-3);
   padding: var(--space-3) var(--space-4);
@@ -4557,7 +4558,25 @@ output.is-stale > strong:first-child {
   line-height: 1.5;
 }
 
+.example-values summary {
+  min-height: 44px;
+  padding-block: var(--space-3);
+  cursor: pointer;
+}
+
+.example-values > button {
+  display: flex;
+}
+
 @media print {
+  .example-values summary,
+  .example-values > span {
+    display: none;
+  }
+  .example-values details::details-content {
+    content-visibility: visible;
+    block-size: auto;
+  }
   .view-mode,
   .theme-mode,
   .site-nav-toggle,

@@ -106,7 +106,7 @@ const engines = new Map([
   ['tofa-accruals', ['tofa-accruals']],
   ['tourist-refund', ['tourist-refund']],
   ['trading-stock', ['trading-stock']],
-  ['transfer-duty', ['business-core', 'foreign-surcharge']],
+  ['transfer-duty', ['business-core', 'foreign-surcharge', 'land-duty']],
   ['trust-loss-tests', ['trust-loss-tests']],
   ['trust-streaming', ['trust-streaming']],
   ['unused-leave', ['unused-leave']],
