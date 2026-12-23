@@ -6,6 +6,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 import { resultText, waitForCalculator } from './calculator-ready.mjs';
 import { recordCopies } from './clipboard.mjs';
+import { waitForPendingFonts } from './visual.mjs';
 
 test('/tools/ renders the 5-collection spotlight without JS and passes axe', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
@@ -73,7 +74,7 @@ for (const hub of [
       await expect(page.locator('#calc-filter')).toBeVisible();
       await expect(page.locator('#calc-search')).toBeDisabled();
       await expect(page.locator('#calc-count')).toHaveText(`Showing all ${hub.count} calculators.`);
-      await page.evaluate(() => document.fonts.ready);
+      await waitForPendingFonts(page);
       initial = await headingTop();
     } finally {
       release();
