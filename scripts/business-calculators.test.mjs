@@ -7621,9 +7621,9 @@ test('rental property applies Division 43’s rates and limit and section 40-27'
   const may2017 = (first) => rental({ depreciating_assets: [rentalAsset('1000.00', '2017-05-08', first, true, true, { deductible_in_2016_17: false })] });
   assert.deepEqual([may2017('2017-07-01').amounts.decline_in_value, may2017('2017-05-10').amounts.decline_in_value], [1000, 0]);
   assert.equal(rental({ depreciating_assets: [rentalAsset('100.00', '2026-01-01', '2026-01-01', true, false)] }).amounts.decline_in_value, 100);
-  // Exactly half a cent through a recurring third: the command's 28-digit context lands just below it, as the command gives.
+  // Exactly half a cent through a recurring third rounds up, as the command gives since it divides last.
   const third = (interest, rentalPart, disposed) => rental({ disposed, days_available: 3, loans: [rentalLoan(interest, rentalPart, '3.00')] }).amounts.interest;
-  assert.deepEqual([third('0.17', '2.00', '2025-07-04'), third('0.04', '1.00', '2025-07-08')], [0.08, 0]);
+  assert.deepEqual([third('0.17', '2.00', '2025-07-04'), third('0.04', '1.00', '2025-07-08')], [0.09, 0.01]);
 });
 
 test('rental property refuses what the command refuses', () => {
@@ -10338,6 +10338,16 @@ test('the leave, write-off and SMSF engines show a negative zero and refuse 40-d
     [['-0.00', '-0.00'], ['-0.00', '0.00'], ['0.00', '0.00'], ['-0.00', '-0.00']]);
   const fund = calculations.smsfTax({ ...shownCases['smsf-tax'].rows[0].call[0], no_tfn_contributions: '-0' }).amounts;
   assert.deepEqual([fund.no_tfn_contributions_tax, fund.gross_tax], ['-0.00', '21300.00']);
+});
+
+test('a disallowed amount split over equal deductions puts each cent where the running total does', () => {
+  // The australian-accounting test cumulative_share_rounding_divides_cumulative_amount_once_per_row.
+  const r = calculations.thinCapitalisation({ test: 'fixed_ratio', entity_class: 'general_class_investor', plantation_forestry_entity: false,
+    special_purpose_entity: false, outward_investor_only: false, year: '2025-26', scope_confirmed: true, associate_inclusive_debt_deductions: '6000000.00',
+    interest_and_equivalent_income: '0.00', taxable_income: '10666666.63', division_40_43_deductions: '0.00',
+    debt_deductions: [1, 2, 3, 4, 5, 6].map((n) => ({ label: `Loan ${n}`, amount: '1000000.00' })) });
+  assert.equal(r.amounts.total_disallowed_amount, '1000000.01');
+  assert.deepEqual(r.debt_deductions.map((d) => d.disallowed), ['166666.67', '166666.67', '166666.67', '166666.66', '166666.67', '166666.67']);
 });
 
 test('the thin capitalisation engine agrees with the australian-accounting command on every differential case it works', () => {

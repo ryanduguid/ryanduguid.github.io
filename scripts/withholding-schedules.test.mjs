@@ -63,11 +63,11 @@ test('the schedules give the examples published in the withholding schedules ins
   assert.deepEqual([noAbn('75'), noAbn('75.01')], ['0.00', '38.00']);
 });
 
-test('the schedules round in the 40-digit context australian-accounting uses', () => {
-  // $17 a week over 6 performances, 3 on the day: 17 ÷ 6 is 2.8333… to 40 digits, so 3 times it is 8.4999…, not 8.5.
+test('Schedule 3 divides last, so an exact half dollar rounds up', () => {
+  // $17 a week over 6 performances, 3 on the day, is $8.50. Dividing first gave 8.4999…
   const r = withholdingSchedule('entertainer-withholding', { performances_per_week: 6, performances_per_day: 3, earnings: '22.51',
     tfn_quoted: true, foreign_resident: false, tax_free_threshold_claimed: false, working_holiday_maker: false, ...year('2024-25') });
-  assert.deepEqual([r.amounts.weekly_withholding, r.amounts.daily_withholding], ['17.00', '8.00']);
+  assert.deepEqual([r.amounts.weekly_withholding, r.amounts.daily_withholding], ['17.00', '9.00']);
 });
 
 /** The form's defaults, then `fields`. @param {Record<string, string>} fields */
