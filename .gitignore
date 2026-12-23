@@ -17,7 +17,7 @@ __pycache__/
 *.py[cod]
 node_modules/
 .lighthouseci/
-work/test-results/
+test-results/
 work/playwright-report/
 work/lighthouse/
 _site/

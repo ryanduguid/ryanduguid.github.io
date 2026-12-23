@@ -12884,12 +12884,18 @@ test('the monthly payroll tax engine agrees with australian-accounting on every 
   for (const code of PTM_CODES) assert.ok(codes.has(`payroll_tax_monthly.${code}`), code);
 });
 
-test('a Victorian or Queensland share of wages divides last, so an exact half cent rounds up', () => {
-  // $83,333 x 170,000 / 1,670,000 is $8,483 exactly; 4.85% of the $10 left is $0.485. The engine gives $0.49.
-  const call = { jurisdiction: 'vic', month: '2026-08', taxable_wages: '8493', interstate_wages: '50000', estimated_taxable_wages: '170000',
-    estimated_interstate_wages: '1500000', group_member: false, employed_all_year: true, year: '2026-27', scope_confirmed: true, regional_employer: false };
-  const { amounts } = calculations.payrollTaxMonthly(call);
-  assert.deepEqual([amounts.deduction, amounts.taxable_amount, amounts.payroll_tax], ['8483.00', '10.00', '0.49']);
+test('a share of monthly wages is an exact fraction, so an exact half cent rounds up in each state', () => {
+  // The first: $83,333 x 170,000 / 1,670,000 is $8,483 exactly, and 4.85% of the $10 left is $0.485. The second:
+  // $83,333 x 330,000 / 485,000 recurs, and 4.85% of what it leaves of $1,635,804 is $76,586.505 exactly.
+  for (const [jurisdiction, wages, taxable, interstate, tax] of [
+    ['vic', '8493', '170000', '1500000', '0.49'], ['vic', '1635804', '330000', '155000', '76586.51'],
+    ['qld', '151334', '84000', '24000', '2661.81'], ['qld', '1475390', '40000', '32000', '69650.63'],
+    ['sa', '1176910', '900000', '1800000', '57432.05'], ['act', '169942.69', '528000', '768000', '7460.72']]) {
+    const { amounts } = calculations.payrollTaxMonthly({ jurisdiction, month: '2026-08', taxable_wages: wages, interstate_wages: '50000',
+      estimated_taxable_wages: taxable, estimated_interstate_wages: interstate, group_member: false, employed_all_year: true, year: '2026-27',
+      scope_confirmed: true, ...(['vic', 'qld'].includes(jurisdiction) ? { regional_employer: false } : {}) });
+    assert.equal(amounts.payroll_tax, tax, `${jurisdiction} ${wages}`);
+  }
 });
 
 const ptmCall = (over = {}) => ({ ...structuredClone(shownCases['payroll-tax-monthly'].rows[0].call[0]), ...over });

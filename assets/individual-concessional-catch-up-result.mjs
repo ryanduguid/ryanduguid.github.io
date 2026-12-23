@@ -45,8 +45,12 @@ export function result(value, aud) {
   if (r.disregarded) {
     notes.push('Section 291-25 of the Income Tax (Transitional Provisions) Act 1997 leaves June 2026 quarter super out up to the amount '
       + 'above the general cap, before any unused cap applies');
-  } else if (year === '2026-27' && r.counted === undefined && Number(value('concessional')) + Number(proposed) > r.cap) {
-    notes.push('If an employer paid super for the June 2026 quarter in July 2026, enter it: some of it may not count towards the cap');
+  } else if (year === '2026-27' && juneQuarter === '' && Number(value('concessional')) + Number(proposed) > r.cap) {
+    notes.push('If an employer paid super for the June 2026 quarter between 1 and 28 July 2026, enter it: some of it may not count towards the cap');
+  }
+  if (proposed === '' && r.furtherBeforeExcess !== undefined && r.furtherBeforeExcess > r.remaining) {
+    notes.push(`More of the June 2026 quarter super can be left out if further contributions go over the general cap, so ${aud(r.furtherBeforeExcess)} `
+      + 'more could go in with no excess');
   }
   notes.push(...downsized.notes);
   return { inputs: `${year}, total super balance ${aud(Number(value('balance')))}, concessional contributions `

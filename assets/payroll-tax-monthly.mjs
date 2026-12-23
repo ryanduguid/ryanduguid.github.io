@@ -4,16 +4,17 @@
 // Monthly and periodic payroll tax return liability for 2026-27 across all 8 Australian states and
 // territories, for one non-grouped employer that pays or is liable to pay wages for the whole year:
 // the `payroll-tax-monthly` command of ryanduguid/australian-accounting (main at 1c62498c), ported to
-// run in the browser with 40-digit Decimal arithmetic, rounding half up to cents, and the command's
-// own validation and refusal order.
+// run in the browser with the command's own validation and refusal order. Amounts are exact fractions
+// rounded half up to cents, where the command's 40-digit decimals can take an exact half cent under it.
 
 import { field, flag, money, readFields, refuse, scope } from './aa-command.mjs';
 import { saPhased } from './payroll-tax-group.mjs';
-import { add, cents, cmp, dec, div, halfUp, int, max, mul, q, sub } from './withholding-decimal.mjs';
+import { cents, cmp, dec, exact, halfUp, int, max, q } from './withholding-decimal.mjs';
 
 /** @typedef {import('./withholding-decimal.mjs').Q} Q */
 /** @typedef {import('./aa-command.mjs').Field} Field */
 
+const { add, div, mul, sub } = exact;
 export const PAYROLL_MONTHLY_YEARS = ['2026-27'];
 export const PAYROLL_MONTHLY_PLACES = ['nsw', 'vic', 'qld', 'wa', 'sa', 'tas', 'act', 'nt'];
 export const PAYROLL_MONTHLY_MONTHS = [
@@ -160,7 +161,7 @@ function workTas(m) {
   };
 }
 
-/** An amount by the employer's share of estimated wages, multiplied before it divides so that an exact half cent stays one.
+/** An amount by the employer's share of estimated wages.
  * @param {ReturnType<typeof readMonth>} m @param {Q} amount */
 const shared = (m, amount) => div(mul(amount, m.etw), add(m.etw, m.eiw));
 

@@ -171,6 +171,9 @@ export function concessionalCatchUp(input, readFirst) {
     earlierApplied,
     applied,
     years,
-    ...(juneQuarter ? { disregarded: disregarded / 100, counted: counted / 100, countedWithProposal: hasProposal ? total / 100 : null } : {}),
+    // June 2026 quarter super not yet left out can still be, once a further contribution goes over the general cap.
+    ...(juneQuarter ? { furtherBeforeExcess: (Math.max(0, available - counted) + juneQuarter - disregarded) / 100,
+      disregarded: disregarded / 100, counted: counted / 100, countedWithProposal: hasProposal ? total / 100 : null,
+      disregardedWithProposal: hasProposal ? (concessional + proposed - total) / 100 : null } : {}),
   };
 }

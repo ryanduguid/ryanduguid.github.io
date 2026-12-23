@@ -25,9 +25,20 @@ test('the Act’s example: $7,500 of $10,000 is left out of $40,000, so nothing 
   assert.equal(catchUp({}).excess, 7500);
   const r = catchUp({ juneQuarter: '10000' });
   assert.deepEqual([r.disregarded, r.counted, r.excess, r.remaining, r.countedWithProposal], [7500, 32500, 0, 0, null]);
-  // $1 less than the excess leaves $1 of it; the relief never makes room under the cap.
+  // $1 less than the excess leaves $1 of it, and nothing is left out below the cap.
   assert.deepEqual([catchUp({ juneQuarter: '7499' }).excess, catchUp({ juneQuarter: '7500' }).excess, catchUp({ juneQuarter: '7501' }).disregarded], [1, 0, 7500]);
   assert.deepEqual([catchUp({ concessional: '32500', juneQuarter: '5000' }).disregarded, catchUp({ juneQuarter: '0' }).disregarded], [0, undefined]);
+});
+
+test('qualifying super not yet left out makes room for a further contribution, to the cent', () => {
+  const earlier = EARLIER.with(4, { year: '2025-26', contributions: '25000' }); // $5,000 unused
+  for (const [concessional, balance, room] of [['40000', '600000', 2500], ['30000', '600000', 12500], ['40000', '450000', 7500], ['45000', '600000', 0]]) {
+    const r = catchUp({ concessional, balance, earlier, juneQuarter: '10000' });
+    assert.equal(r.furtherBeforeExcess, room, concessional);
+    const more = (proposed) => catchUp({ concessional, balance, earlier, juneQuarter: '10000', proposed: proposed.toFixed(2) });
+    assert.deepEqual([more(room).excessWithProposal, more(room + 0.01).excessWithProposal], concessional === '45000' ? [2500, 2500.01] : [0, 0.01]);
+  }
+  assert.deepEqual([catchUp({ concessional: '30000' }).furtherBeforeExcess, catchUp({ concessional: '30000', juneQuarter: '10000', proposed: '12500' }).disregardedWithProposal], [undefined, 10000]);
 });
 
 test('Division 293 taxes the amount left out of the cap: 15% of $40,000 and not of $32,500', () => {
@@ -69,7 +80,7 @@ test('the catch-up form shows what is left out, and asks for it when 2026-27 is 
   const fields = { year: '2026-27', balance: '600000', concessional: '40000', 'contributions-2024-25': '30000', 'contributions-2025-26': '30000' };
   const without = show('concessional-catch-up', fields);
   assert.equal(row(without, 'Contributions that count towards the cap'), undefined);
-  assert.match(without.note, /paid super for the June 2026 quarter in July 2026, enter it/);
+  assert.match(without.note, /paid super for the June 2026 quarter between 1 and 28 July 2026, enter it/);
   const r = show('concessional-catch-up', { ...fields, 'june-quarter': '10000', proposed: '1000' });
   assert.deepEqual([r.rows.at(r.principal)[0], row(r, 'June 2026 quarter super left out of the cap'), row(r, 'Contributions that count towards the cap'),
     row(r, 'Excess concessional contributions'), row(r, 'Contributions with the proposed one'), row(r, 'Of those, contributions that count towards the cap')],
@@ -77,6 +88,10 @@ test('the catch-up form shows what is left out, and asks for it when 2026-27 is 
   assert.match(r.inputs, /contributions \$40,000\.00, June 2026 quarter super paid in July \$10,000\.00, proposed/);
   assert.match(r.note, /Section 291-25 .* before any unused cap applies/);
   assert.doesNotMatch(r.note, /enter it/);
+  assert.match(show('concessional-catch-up', { ...fields, 'june-quarter': '10000' }).note, /so \$2,500\.00 more could go in with no excess/);
+  // An answer of 0 is an answer.
+  assert.doesNotMatch(show('concessional-catch-up', { ...fields, 'june-quarter': '0' }).note, /enter it|more could go in/);
+  assert.doesNotMatch(show('division-293', { year: '2026-27', taxable: '300000', concessional: '40000', 'june-quarter': '0' }).note, /enter it/);
   // Under the cap there is nothing to leave out or to ask for, and another year ignores the hidden field.
   assert.doesNotMatch(show('concessional-catch-up', { ...fields, concessional: '32500' }).note, /June 2026/);
   assert.doesNotMatch(show('concessional-catch-up', { 'june-quarter': '10000' }).inputs, /June 2026/);
@@ -84,7 +99,7 @@ test('the catch-up form shows what is left out, and asks for it when 2026-27 is 
 
 test('the Division 293 form says the amount left out still counts, and asks for it when 2026-27 is over the cap', () => {
   const fields = { year: '2026-27', taxable: '300000', concessional: '40000' };
-  assert.match(show('division-293', fields).note, /paid super for the June 2026 quarter in July 2026, enter it/);
+  assert.match(show('division-293', fields).note, /paid super for the June 2026 quarter between 1 and 28 July 2026, enter it/);
   const r = show('division-293', { ...fields, 'june-quarter': '10000' });
   assert.deepEqual([row(r, 'June 2026 quarter super left out of the cap'), r.rows.at(r.principal)], ['$7,500.00', ['Division 293 tax at 15%', '$6,000.00']]);
   assert.match(r.inputs, /contributions \$40,000\.00, June 2026 quarter super paid in July \$10,000\.00, unused/);

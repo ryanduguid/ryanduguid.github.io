@@ -474,8 +474,8 @@ function division293Tool({ division293Tax, division293Years }) {
       assessableFhssReleasedAmount: dollarsOnly('Assessable first home super saver released amount in taxable income.'),
       zeroRateLumpSum: dollarsOnly('Taxable component of a super lump sum taxed at 0% (s 301-20(3)), received from preservation age to under 60: 2023-24 and earlier only.'),
       concessionalContributions: text('amount', 'Concessional contributions for the financial year in AUD with at most 2 decimal places.'),
-      juneQuarterSuperPaidInJuly2026: text('amount', 'Optional, 2026-27 only: the part of concessionalContributions that is super guarantee for the June 2026 '
-        + 'quarter paid in July 2026, or was required for that quarter by an industrial instrument between 1 and 28 July 2026, without salary sacrifice, in AUD.'),
+      juneQuarterSuperPaidInJuly2026: text('amount', 'Optional, 2026-27 only: the part of concessionalContributions that an employer made between 1 and '
+        + '28 July 2026 for the June 2026 quarter as super guarantee or because an industrial instrument required it, without salary sacrifice, in AUD.'),
       unusedCapCarriedForward: text('amount', 'Unapplied unused concessional cap from the previous 5 years in AUD; "0" when omitted.'),
       totalSuperBalanceUnder500k: { type: 'boolean', description: 'true when the total super balance just before the year was under $500,000; false when omitted.' },
     }, ['incomeYear', 'accumulationOnly', 'taxableIncome', 'concessionalContributions']),

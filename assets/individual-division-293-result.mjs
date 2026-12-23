@@ -24,8 +24,8 @@ export function result(value, aud) {
   if (r.excess) {
     notes.push(`The ${aud(r.excess)} excess is not taxed here: it is in your assessable income instead (section 291-15), `
       + 'so the taxable income entered should include it');
-    if (r.year === '2026-27' && r.disregarded === undefined) {
-      notes.push('If an employer paid super for the June 2026 quarter in July 2026, enter it: some of it may not be an excess');
+    if (r.year === '2026-27' && juneQuarter === '') {
+      notes.push('If an employer paid super for the June 2026 quarter between 1 and 28 July 2026, enter it: some of it may not be an excess');
     }
   }
   if (!balanceUnder && Number(value('unused')) > 0 && r.concessional > r.cap) {
