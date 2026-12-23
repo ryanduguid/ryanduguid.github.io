@@ -12,12 +12,14 @@ const settled = (value) => ({ refund: dollars(Math.max(0, value)), amountOwing: 
 
 const INCOME_TAX_DESCRIPTION = 'One Australian individual\'s income tax for a full income year in AUD: tax on taxable income, the low '
   + 'income tax offset, the low and middle income tax offset for 2020-21 and 2021-22, the working Australians tax offset '
-  + 'from 2027-28 (on netLabourIncome, applied first), the Medicare levy with its low-income and family reductions, the Medicare '
+  + 'from 2027-28 (on netLabourIncome, applied first), the seniors and pensioners tax offset for 2024-25 to 2027-28 with its '
+  + 'higher Medicare levy thresholds (with seniorsOffset), the Medicare levy with its low-income and family reductions, the Medicare '
   + 'levy surcharge for the days without private patient hospital cover and any compulsory study loan repayment, '
   + 'less the tax withheld, as a refund or an amount owing, each rounded half up to the cent. Every rate is cited '
   + `on ${INDIVIDUAL}income-tax/. A year in which the family reduction applies has no study loan repayment. `
-  + 'It does not compute the seniors and pensioners tax offset or the higher Medicare levy thresholds of a person or spouse '
-  + 'entitled to it, other offsets, deductions, a Medicare levy exemption, the person\'s or their spouse\'s, a spouse who was not an Australian resident, a family that changed during the year, a working holiday maker who is an Australian resident or has other '
+  + 'It refuses seniorsOffset for another year, for anyone but a full-year Australian resident and for a person with a spouse for '
+  + 'only part of the year. Without seniorsOffset it leaves out that offset and the higher Medicare levy thresholds of a person or '
+  + 'spouse entitled to it. It does not compute the part of the offset the person can pass to a spouse, the beneficiary tax offset, other offsets, deductions, a Medicare levy exemption, the person\'s or their spouse\'s, a spouse who was not an Australian resident, a family that changed during the year, a working holiday maker who is an Australian resident or has other '
   + 'income besides working holiday taxable income, a first home super saver released amount, '
   + 'an amount on which family trust '
   + 'distribution tax has been paid, or the 2023-24 and earlier reduction of income for surcharge purposes by a super '
@@ -135,18 +137,37 @@ export function incomeTaxTool(taxEstimate, incomeYears) {
         + 'true when the person had sole care of any of them, and no spouse at any time in the year.' },
       familyTaxBenefitChildren: whole(0, 20, 'Required with soleCare true: the dependent children for whom Family Tax Benefit was '
         + 'payable to the person for any part of the year.'),
+      seniorsOffset: { ...record({
+        status: choice(['single', 'couple', 'illness_separated'], 'single: no spouse at any time in the year. With spouseIncome: couple, '
+          + 'or illness_separated when at any time in the year the couple had to live apart because of illness.'),
+        section57aFringeBenefits: whole(0, 1e9, 'Required with reportableFringeBenefits above 0: how much of them came from an employer '
+          + 'exempt from fringe benefits tax under FBTAA s 57A, in whole AUD, of which 53% counts.'),
+        spouseRebateIncome: whole(0, 1e9, 'Required with a spouse: the spouse\'s rebate income in whole AUD (ITAA 1936 s 6(1)), at least their taxable income.'),
+        spouseEligible: { type: 'boolean', description: 'Required with a spouse: true when the spouse also meets the pension condition.' },
+        spouseExemptPensionIncome: whole(0, 1e9, 'Required with spouseEligible true: the exempt amount, in whole AUD, of the spouse\'s disability support pension, '
+          + 'youth disability supplement, carer payment, invalidity service pension or partner service pension. Other exempt payments do not count; 0 for none.'),
+      }, ['status']), description: 'Give only for a person who meets the pension condition of the seniors and pensioners tax offset '
+        + '(ITAA 1936 s 160AAAA(2)); the income test is worked out.' },
       taxWithheld: text('amount', 'Tax withheld over the year in AUD with at most 2 decimal places; "0" when omitted.'),
     }, ['incomeYear', 'residency', 'taxableIncome']),
     run({ incomeYear, residency, taxableIncome, reportableFringeBenefits = 0, reportableSuperContributions = 0,
       totalNetInvestmentLoss = 0, exemptForeignEmploymentIncome = 0, studyLoan = false, daysWithoutHospitalCover = 0,
       spouseIncome, spouseTaxableIncome, dependentChildren = 0, soleCare, familyTaxBenefitChildren, taxWithheld = '0', partYear,
-      netLabourIncome }) {
+      netLabourIncome, seniorsOffset }) {
       if ((residency === 'part-year') !== (partYear !== undefined)) throw new Error('Give partYear with residency part-year only.');
       if (spouseTaxableIncome !== undefined && spouseIncome === undefined) throw new Error('Give spouseIncome with spouseTaxableIncome.');
       if ((soleCare === true) !== (familyTaxBenefitChildren !== undefined)) {
         throw new Error('Give familyTaxBenefitChildren with soleCare true only.');
       }
       if (soleCare === true && dependentChildren === 0) throw new Error('Give dependentChildren of 1 or more with soleCare true.');
+      const whenGiven = (/** @type {number | undefined} */ amount) => (amount === undefined ? undefined : String(amount));
+      if (seniorsOffset?.status === 'single' && (seniorsOffset.spouseRebateIncome !== undefined || seniorsOffset.spouseEligible !== undefined
+        || seniorsOffset.spouseExemptPensionIncome !== undefined)) {
+        throw new Error('Leave out the spouse’s details in seniorsOffset with status single.');
+      }
+      if (seniorsOffset?.spouseExemptPensionIncome !== undefined && seniorsOffset.spouseEligible !== true) {
+        throw new Error('Give spouseExemptPensionIncome with spouseEligible true only.');
+      }
       const r = taxEstimate({ year: incomeYear, residency, taxable: String(taxableIncome),
         fringe: String(reportableFringeBenefits), super: String(reportableSuperContributions),
         losses: String(totalNetInvestmentLoss), foreign: String(exemptForeignEmploymentIncome), studyLoan,
@@ -155,10 +176,14 @@ export function incomeTaxTool(taxEstimate, incomeYears) {
         soleCare: soleCare === false ? null : soleCare && String(familyTaxBenefitChildren),
         children: String(dependentChildren), withheld: taxWithheld, partYear: partYear && { months: partYear.monthsResident,
           nonResidentDays: partYear.nonResidentDays, eligiblePensioner: partYear.eligiblePensioner },
-        netLabour: netLabourIncome === undefined ? undefined : String(netLabourIncome) });
+        netLabour: netLabourIncome === undefined ? undefined : String(netLabourIncome),
+        seniors: seniorsOffset && { status: seniorsOffset.status, fringe57a: whenGiven(seniorsOffset.section57aFringeBenefits),
+          spouseRebate: whenGiven(seniorsOffset.spouseRebateIncome), spouseEligible: seniorsOffset.spouseEligible,
+          spouseExemptPension: whenGiven(seniorsOffset.spouseExemptPensionIncome) } });
       return {
         ...(partYear ? { taxFreeThreshold: dollars(Number(r.threshold)) } : {}),
         taxOnTaxableIncome: dollars(r.tax), ...(r.wato === undefined ? {} : { workingAustraliansTaxOffset: dollars(r.wato) }),
+        ...(r.seniors === undefined ? {} : { seniorsAndPensionersTaxOffset: dollars(r.seniors) }),
         lowIncomeTaxOffset: dollars(r.offset), lowAndMiddleIncomeTaxOffset: dollars(r.lmito),
         medicareLevy: dollars(r.medicare),
         ...(r.familyReduction ? { medicareLevyFamilyReduction: { familyTaxableIncome: dollars(r.familyReduction.income),

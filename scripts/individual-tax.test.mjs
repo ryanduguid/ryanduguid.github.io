@@ -24,6 +24,7 @@ import { fhss } from '../assets/fhss.mjs';
 import { fhssFormFacts, fhssResult } from '../assets/fhss-result.mjs';
 import './fhss.test.mjs';
 import './family-levy.test.mjs';
+import './seniors-offset.test.mjs';
 import { workExpenses } from '../assets/work-expenses.mjs';
 import { workExpensesFormFacts, workExpensesResult } from '../assets/work-expenses-result.mjs';
 import './work-expenses.test.mjs';
