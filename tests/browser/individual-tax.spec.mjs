@@ -6,6 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { resultText, waitForCalculator } from './calculator-ready.mjs';
+import { recordCopies } from './clipboard.mjs';
 import { observePageHealth } from './health.mjs';
 
 // The figure in a form's result row with this exact label.
@@ -267,7 +268,7 @@ test('the income tax form asks about a family only where the Medicare levy depen
 });
 
 test('the seniors offset question shows its follow-ups, and a link made before it waits for Calculate', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const copiedText = await recordCopies(page);
   const url = '/tools/individual-tax/income-tax/';
   await page.goto(url);
   const form = page.locator('#income-tax form');
@@ -285,7 +286,7 @@ test('the seniors offset question shows its follow-ups, and a link made before i
   await expect(form.locator('output .result-inputs')).toContainText('eligible for the seniors and pensioners tax offset as a single person');
   await form.getByRole('button', { name: 'Copy share link', exact: true }).click();
   await expect(form.locator('.calc-utility-status')).toContainText('Share link copied');
-  const saved = new URLSearchParams(new URL(await page.evaluate(() => navigator.clipboard.readText())).hash.slice(1));
+  const saved = new URLSearchParams(new URL(await copiedText()).hash.slice(1));
   for (const name of ['f.seniors', 'f.seniors-past-spouse', 'f.seniors-fringe']) saved.delete(name);
   const recipient = await context.newPage();
   await recipient.goto(`${url}#${saved}`);
@@ -321,8 +322,8 @@ test('June 2026 quarter super is asked for in 2026-27 only, and a 2027-28 capita
   await expect(income.locator('input[name="capital-gain"][value="yes"]')).toBeFocused();
 });
 
-test('a link made before a question existed calculates on opening, unless its year asks that question', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+test('a link made before a question existed calculates on opening, unless its year asks that question', async ({ page }) => {
+  const copiedText = await recordCopies(page);
   for (const [slug, question, year, asking] of [['income-tax', 'capital-gain', '2025-26', '2027-28'],
     ['division-293', 'june-quarter', '2025-26', '2026-27'], ['concessional-catch-up', 'june-quarter', '2024-25', '2026-27']]) {
     const url = `/tools/individual-tax/${slug}/`;
@@ -331,7 +332,7 @@ test('a link made before a question existed calculates on opening, unless its ye
     await waitForCalculator(form);
     await form.getByRole('button', { name: 'Copy share link', exact: true }).click();
     await expect(form.locator('.calc-utility-status')).toContainText('Share link copied');
-    const saved = new URLSearchParams(new URL(await page.evaluate(() => navigator.clipboard.readText())).hash.slice(1));
+    const saved = new URLSearchParams(new URL(await copiedText()).hash.slice(1));
     saved.delete(`f.${question}`);
     for (const [asked, rows] of [[year, true], [asking, false]]) {
       saved.set('f.year', asked);
@@ -345,7 +346,7 @@ test('a link made before a question existed calculates on opening, unless its ye
 });
 
 test('a saved scenario keeps the spouse’s taxable income, and one made before the question asks for it', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const copiedText = await recordCopies(page);
   const url = '/tools/individual-tax/income-tax/';
   await page.goto(url);
   const form = page.locator('#income-tax form');
@@ -356,7 +357,7 @@ test('a saved scenario keeps the spouse’s taxable income, and one made before 
   await spouseTaxable.fill('23000');
   await form.getByRole('button', { name: 'Copy share link', exact: true }).click();
   await expect(form.locator('.calc-utility-status')).toContainText('Share link copied');
-  const link = new URL(await page.evaluate(() => navigator.clipboard.readText()));
+  const link = new URL(await copiedText());
   const saved = new URLSearchParams(link.hash.slice(1));
   expect(saved.get('f.spouse-taxable')).toBe('23000');
   await form.getByRole('button', { name: 'Clear all inputs', exact: true }).click();

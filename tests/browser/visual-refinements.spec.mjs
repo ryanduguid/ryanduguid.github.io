@@ -217,19 +217,20 @@ test('page edges and gaps that the visual evaluation found touching', async ({ p
     });
     return { results, moreLinkGaps, rowLinks };
   });
+  // Firefox places boxes on fractions of a pixel, so a 16px gap can measure 15.99998px.
   expect(headingRules.results.filter((r) => r.isMoreIndex)).toHaveLength(3);
   for (const rule of headingRules.results) {
     expect(rule.borderBottom, `${rule.label} border-bottom`).toBeGreaterThan(0);
     expect(rule.paddingBottom, `${rule.label} padding above rule`).toBeGreaterThanOrEqual(16);
-    expect(rule.gapToNextContent, `${rule.label} clearance below rule`).toBeGreaterThanOrEqual(16);
+    expect(rule.gapToNextContent, `${rule.label} clearance below rule`).toBeGreaterThanOrEqual(16 - 0.5);
     if (rule.isMoreIndex) {
-      expect(rule.gapToNextContent, `${rule.label} margin below rule`).toBeGreaterThanOrEqual(24);
-      expect(rule.gapToNextText, `${rule.label} text clearance below rule`).toBeGreaterThanOrEqual(24);
+      expect(rule.gapToNextContent, `${rule.label} margin below rule`).toBeGreaterThanOrEqual(24 - 0.5);
+      expect(rule.gapToNextText, `${rule.label} text clearance below rule`).toBeGreaterThanOrEqual(24 - 0.5);
     }
   }
   expect(headingRules.moreLinkGaps).toHaveLength(2);
   for (const item of headingRules.moreLinkGaps) {
-    expect(item.gap, `${item.label} paragraph-to-links gap`).toBeGreaterThanOrEqual(16);
+    expect(item.gap, `${item.label} paragraph-to-links gap`).toBeGreaterThanOrEqual(16 - 0.5);
   }
   expect(headingRules.rowLinks.length).toBeGreaterThan(0);
   for (const link of headingRules.rowLinks) {

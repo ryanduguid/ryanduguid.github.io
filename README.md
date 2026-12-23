@@ -155,14 +155,14 @@ npm run test:browser
 
 Playwright starts the site with `cargo run --release` and waits 6 minutes for it. A first release build can take longer. Set `SITE_TOOLS` to the path of an installed `site-tools` binary to skip that build, as CI does.
 
-Weekly CI checks navigation and calculator privacy in mobile WebKit and desktop Firefox. After a layout or form change, run the full WebKit suite in the iPhone-sized project. Desktop checks and Chromium screenshot comparisons skip.
+Weekly CI runs the whole suite in mobile WebKit and desktop Firefox. A failed weekly run, or a failed run after a merge to `main`, opens or updates a GitHub issue that names the jobs. After a layout or form change, also run the WebKit suite yourself in the iPhone-sized project. Desktop checks and Chromium screenshot comparisons skip.
 
 ```bash
 npx playwright install webkit
 npm run test:browser:webkit
 ```
 
-After a table or layout change, run the full Firefox suite. Its desktop project also checks phone widths.
+After a table or layout change, also run the Firefox suite. Its desktop project also checks phone widths.
 
 ```bash
 npx playwright install firefox
