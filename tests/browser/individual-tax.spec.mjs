@@ -266,6 +266,36 @@ test('the income tax form asks about a family only where the Medicare levy depen
   await expect(spouseTaxable).toBeVisible();
 });
 
+test('the seniors offset question shows its follow-ups, and a link made before it waits for Calculate', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const url = '/tools/individual-tax/income-tax/';
+  await page.goto(url);
+  const form = page.locator('#income-tax form');
+  await waitForCalculator(form);
+  await form.locator('input[name="year"][value="2025-26"]').check();
+  for (const [name, value] of [['income', '34000'], ['fringe', '0'], ['uncovered', '0'], ['withheld', '0']]) {
+    await form.locator(`#income-tax-${name}`).fill(value);
+  }
+  await expect(form.locator('input[name="seniors-past-spouse"]').first()).toBeHidden();
+  await form.locator('input[name="seniors"][value="yes"]').check();
+  await expect(form.locator('#income-tax-spouse-rebate')).toBeHidden();
+  await form.locator('input[name="seniors-past-spouse"][value="no"]').check();
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output')).toContainText('$2,230.00');
+  await expect(form.locator('output .result-inputs')).toContainText('eligible for the seniors and pensioners tax offset as a single person');
+  await form.getByRole('button', { name: 'Copy share link', exact: true }).click();
+  await expect(form.locator('.calc-utility-status')).toContainText('Share link copied');
+  const saved = new URLSearchParams(new URL(await page.evaluate(() => navigator.clipboard.readText())).hash.slice(1));
+  for (const name of ['f.seniors', 'f.seniors-past-spouse', 'f.seniors-fringe']) saved.delete(name);
+  const recipient = await context.newPage();
+  await recipient.goto(`${url}#${saved}`);
+  const opened = recipient.locator('#income-tax form');
+  await waitForCalculator(opened);
+  await expect(opened.locator('#income-tax-income')).toHaveValue('34000');
+  await expect(opened.locator('output .result-row')).toHaveCount(0);
+  await recipient.close();
+});
+
 test('a saved scenario keeps the spouse’s taxable income, and one made before the question asks for it', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const url = '/tools/individual-tax/income-tax/';

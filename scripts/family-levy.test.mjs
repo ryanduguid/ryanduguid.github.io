@@ -91,7 +91,7 @@ test('the family levy agrees with s 8 worked independently for both spouses in e
 });
 
 // australian-accounting's tests/medicare_family.rs, worked there by hand from the Act: [year, taxable income, the
-// spouse's or null, children, levy]. Its cases for a person entitled to the seniors offset are outside this page.
+// spouse's or null, children, levy]. Its cases for a person entitled to the seniors offset are in seniors-offset.test.mjs.
 test('the family levy gives australian-accounting’s medicare-levy results', () => {
   for (const [year, income, spouse, children, expected] of [
     ['2024-25', 57383, 0, 0, 1147.6], ['2024-25', 62653, null, 1, 1253], ['2025-26', 59047, 0, 0, 1180.9],
@@ -221,7 +221,7 @@ test('the form asks for the spouse’s taxable income only with a spouse and for
   const counts = markup.match(/data-show-field="children" data-show-values="([^"]*)" hidden disabled/)[1].split(' ').map(Number);
   assert.deepEqual(counts, Array.from({ length: 20 }, (_, i) => i + 1));
   // One fieldset, shown only to someone who can pay the levy, holds every question about the family reduction.
-  const family = markup.slice(markup.indexOf('fieldset data-show-field="residency" data-show-values="resident part-year" ') - 1, markup.indexOf('name="withheld"'));
+  const family = markup.slice(markup.indexOf('fieldset data-show-field="residency" data-show-values="resident part-year" ') - 1, markup.indexOf('fieldset aria-describedby="income-tax-seniors-help">') - 1);
   assert.equal(family.match(/<fieldset/g).length, family.match(/<\/fieldset>/g).length);
   assert.deepEqual([...new Set([...family.matchAll(/ name="([^"]+)"/g)].map(([, name]) => name))], ['spouse-taxable', 'sole-care', 'ftb-children']);
 });
@@ -267,5 +267,5 @@ test('the income tax tool takes the family facts and returns the reduction', asy
       { message: 'Give dependentChildren of 1 or more with soleCare true.' });
     assert.equal((await tool.execute({ ...childless, ...children, soleCare: false })).medicareLevy, '900.00');
   }
-  assert.match(tool.description, /does not compute the seniors and pensioners tax offset or the higher Medicare levy thresholds/);
+  assert.match(tool.description, /does not compute .*a family that changed during the year/);
 });

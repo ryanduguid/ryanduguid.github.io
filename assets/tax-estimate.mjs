@@ -7,14 +7,16 @@
 import { incomeTax, medicareLevySurcharge, wholeDollars } from './income-tax.mjs';
 import { number } from './money.mjs';
 import { studyLoanRepayment } from './study-loan.mjs';
-import { beneficiaryOffset, invalidCarerOffset, zoneOffset } from './individual-offsets.mjs';
+import { beneficiaryOffset, invalidCarerOffset, seniorsOffset, zoneOffset } from './individual-offsets.mjs';
 import { privateHealthRebate, refuse } from './private-health-rebate.mjs';
 import { foreignTaxOffset } from './foreign-income-tax-offset.mjs';
 
 /**
  * @typedef {{year: string, residency: string, taxable: string, fringe: string, super: string, losses: string,
  *   foreign: string, studyLoan: boolean, uncoveredDays: string, spouse: string | null, spouseTaxable?: string, children: string,
- *   soleCare?: string | null, withheld: string, offsets?: Offsets, partYear?: import('./income-tax.mjs').PartYear, netLabour?: string}} Return
+ *   soleCare?: string | null, withheld: string, offsets?: Offsets, partYear?: import('./income-tax.mjs').PartYear, netLabour?: string,
+ *   seniors?: Seniors}} Return
+ * @typedef {{status: string, fringe57a?: string, spouseRebate?: string, spouseEligible?: boolean, spouseExemptPension?: string}} Seniors
  */
 
 /** The family that a resident's Medicare levy is tested on (Medicare Levy Act 1986 s 8, Compilation No. 53, 1 July 2026,
@@ -41,6 +43,57 @@ function levyFamily(r, children) {
   return { spouse: null, children: benefit };
 }
 
+/** An error the income tax page ties to one of its fields. @param {string} field @param {string} message */
+const fieldError = (field, message) => Object.assign(new Error(message), { field });
+
+/** The seniors and pensioners tax offset of a person who meets its pension condition, or undefined for one who does not
+ * claim it. Rebate income (ITAA 1936 s 6(1)) is taxable income, reportable super contributions, total net investment loss
+ * and the adjusted fringe benefits total, which counts a section 57A employer's amounts at 53%, rounded down to the dollar,
+ * and other employers' in full, as the income tests calculator does. `spouseSenior` is whether the spouse has an offset of
+ * their own, for their levy thresholds. It leaves out what this person could transfer to them. Read literally, regulations
+ * s 12(1)(b) and (3)(a) then reduce this person's own base amount, which matters only where their rebate income is well above
+ * a low taxable income. The ATO's page does not describe that reduction and australian-accounting does not apply it, so the
+ * page discloses it instead.
+ * @param {Return} r @param {{taxable: number, fringe: number, contributions: number, losses: number}} income */
+function seniorsClaim(r, { taxable, fringe, contributions, losses }) {
+  const s = r.seniors;
+  if (!s) return undefined;
+  if (r.residency !== 'resident') {
+    throw fieldError('seniors', 'The seniors and pensioners tax offset is worked out for a full-year Australian resident only. Answer No to '
+      + 'see the result without it, or use the ATO’s calculator.');
+  }
+  if (r.offsets?.rebatableBenefit !== undefined) {
+    throw fieldError('rebatable-benefit', 'The beneficiary tax offset is not worked out beside the seniors and pensioners tax offset: a person '
+      + 'entitled to both gets only the greater (ITAA 1936 s 160AAA(4)), and this calculator does not compare them. The ATO’s beneficiary '
+      + 'tax offset and seniors and pensioners tax offset calculator does.');
+  }
+  if ((s.status === 'single') !== (r.spouse === null)) {
+    throw new Error('For the seniors and pensioners tax offset, a person with a spouse all year is one of a couple and a person '
+      + 'with no spouse is single.');
+  }
+  if (fringe > 0 && !s.fringe57a?.trim()) {
+    throw fieldError('seniors-fringe', 'Enter how much of your reportable fringe benefits came from an employer exempt from fringe benefits tax '
+      + 'under section 57A, or 0: only 53% of it counts for this offset.');
+  }
+  const exempt = wholeDollars(s.fringe57a?.trim() || '0');
+  if (exempt > fringe) throw fieldError('seniors-fringe', 'Enter no more than your reportable fringe benefits total.');
+  const rebateIncome = taxable + contributions + losses + fringe - exempt + Math.floor((exempt * 53) / 100);
+  if (r.spouse === null) return { ...seniorsOffset(r.year, s.status, rebateIncome, null), rebateIncome, spouseSenior: false };
+  if (s.spouseRebate === undefined) throw new Error('Enter your spouse’s rebate income: a couple is tested on half their joint rebate income.');
+  if (typeof s.spouseEligible !== 'boolean') throw new Error('Say whether your spouse is also eligible for the seniors and pensioners tax offset.');
+  if (s.spouseEligible && s.spouseExemptPension === undefined) {
+    throw new Error('Enter your spouse’s exempt pension income, or 0: it reduces the unused offset they can transfer to you.');
+  }
+  const spouse = { rebateIncome: wholeDollars(s.spouseRebate), taxableIncome: wholeDollars(String(r.spouseTaxable)), eligible: s.spouseEligible,
+    exemptPension: wholeDollars(s.spouseExemptPension ?? '0') };
+  if (spouse.rebateIncome < spouse.taxableIncome) {
+    throw fieldError('spouse-rebate', 'Enter at least your spouse’s taxable income: rebate income is that plus their reportable super, '
+      + 'investment losses and reportable fringe benefits.');
+  }
+  const theirs = seniorsOffset(r.year, s.status, spouse.rebateIncome, { rebateIncome, taxableIncome: 0, eligible: false, exemptPension: 0 });
+  return { ...seniorsOffset(r.year, s.status, rebateIncome, spouse), rebateIncome, spouseSenior: spouse.eligible && theirs.offset >= 1 };
+}
+
 /** Taxable income and the other parts of income, each in whole dollars; `spouse` is the spouse's
  * income for surcharge purposes, or null with no spouse all year, and `spouseTaxable` the spouse's taxable income. Only a resident pays the levy
  * surcharge, as the levy (Medicare Levy Act 1986 ss 8B(1)(d), 8C(1)(d) and 8D(1)(c): a prescribed
@@ -65,8 +118,11 @@ export function taxEstimate(r) {
     throw new Error('The study loan repayment is worked out for a full-year resident only: for a part-year resident, '
       + 'answer No and see the study and training loan repayment calculator.');
   }
-  const tax = incomeTax(r.taxable, r.year, r.residency, r.partYear, r.netLabour, levyFamily(r, children));
   const taxable = wholeDollars(r.taxable);
+  const family = levyFamily(r, children);
+  const claim = seniorsClaim(r, { taxable, fringe, contributions, losses });
+  const tax = incomeTax(r.taxable, r.year, r.residency, r.partYear, r.netLabour,
+    family && claim ? { ...family, spouseSenior: claim.spouseSenior } : family, claim?.offset);
   const surcharge = medicareLevySurcharge({ year: r.year, taxable, fringe, super: contributions, losses, spouse,
     children, uncoveredDays: r.residency === 'resident' ? days : 0 });
   const loan = r.studyLoan ? studyLoanRepayment({ taxable: r.taxable, fringe: r.fringe, losses: r.losses,
@@ -74,7 +130,7 @@ export function taxEstimate(r) {
   const repayment = tax.familyReduction ? 0 : loan?.repayment ?? 0;
   const cents = (/** @type {number} */ value) => Math.round(value * 100);
   const total = cents(tax.total) + cents(surcharge.surcharge) + cents(repayment);
-  const result = { ...tax, surchargeIncome: surcharge.income, surchargeThreshold: surcharge.threshold,
+  const result = { ...tax, ...(claim ? { seniorsClaim: claim } : {}), surchargeIncome: surcharge.income, surchargeThreshold: surcharge.threshold,
     surchargeRate: surcharge.rate, surcharge: surcharge.surcharge, repaymentIncome: loan?.repaymentIncome ?? 0,
     studyLoan: repayment, assessed: total / 100, withheld: withheld / 100, refund: (withheld - total) / 100 };
   return r.offsets ? withOffsets(result, r, r.offsets) : result;
@@ -88,8 +144,8 @@ export function taxEstimate(r) {
  */
 
 /** The estimate with the further offsets. The non-refundable ones come off the tax on taxable
- * income in the order of ITAA 1997 s 63-10(1), never below nil: the beneficiary tax offset (item
- * 15), then the low income and low and middle income tax offsets, the invalid and invalid carer
+ * income in the order of ITAA 1997 s 63-10(1), never below nil: the seniors and pensioners tax offset (item 5) or the
+ * beneficiary tax offset (item 15), which `seniorsClaim` refuses together, then the low income and low and middle income tax offsets, the invalid and invalid carer
  * tax offset and the zone or overseas forces tax offset (item 20), after the working Australians tax offset (item 3). None reduces the Medicare levy
  * or the surcharge. The zone offset's relevant rebate amount includes the invalid carer offset
  * (ITAA 1936 s 79A(4)). Dependant notional tax offsets for zone or overseas forces offsets need an
@@ -104,7 +160,7 @@ export function taxEstimate(r) {
  * never below nil (the ATO's Guide to foreign income tax offset rules 2026, 'About the FITO limit');
  * its worked limit takes this estimate's taxable income and its Medicare levy and surcharge as the
  * levy on that income (s 770-75(3)), and works only for a resident.
- * @template {{tax: number, wato?: number, offset: number, lmito: number, medicare: number, surcharge: number, studyLoan: number,
+ * @template {{tax: number, wato?: number, seniors?: number, offset: number, lmito: number, medicare: number, surcharge: number, studyLoan: number,
  *   withheld: number, surchargeIncome: number}} T
  * @param {T} base @param {Return} r @param {Offsets} o */
 function withOffsets(base, r, o) {
@@ -151,7 +207,8 @@ function withOffsets(base, r, o) {
     left -= applied;
     return applied / 100;
   };
-  const applied = { ...(base.wato === undefined ? {} : { wato: apply(base.wato) }), beneficiary: apply(benefit?.offset ?? 0),
+  const applied = { ...(base.wato === undefined ? {} : { wato: apply(base.wato) }),
+    ...(base.seniors === undefined ? {} : { seniors: apply(base.seniors) }), beneficiary: apply(benefit?.offset ?? 0),
     offset: apply(base.offset), lmito: apply(base.lmito),
     carerOffset: apply(carer?.offset ?? 0), zoneOffset: apply(zone?.offset ?? 0) };
   let unusedForeign = cents(foreign?.offset ?? 0);

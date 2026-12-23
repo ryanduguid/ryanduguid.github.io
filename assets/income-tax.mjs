@@ -63,6 +63,14 @@ export const FAMILY_THRESHOLDS = {
   '2022-23': [40939, 3760], '2021-22': [39402, 3619], '2020-21': [39167, 3597],
 };
 
+// The same Act's [threshold amount, family income threshold] for a person entitled to the seniors and pensioners offset:
+// ss 3(1) and 8(7), as australian-accounting's MEDICARE_SAPTO_THRESHOLDS and MEDICARE_FAMILY_THRESHOLDS hold them. A
+// dependent child raises the family threshold by the same amount as above.
+/** @type {Record<string, number[]>} */
+export const SENIORS_LEVY_THRESHOLDS = {
+  '2027-28': [44268, 61623], '2026-27': [44268, 61623], '2025-26': [44268, 61623], '2024-25': [43020, 59886],
+};
+
 // Private Health Insurance Act 2007 ss 22-35 and 22-45 (Compilation No. 42, 19 September 2026),
 // read 18 November 2026: the singles tier 1, 2 and 3 thresholds, indexed from 2023-24. Figures
 // from the ATO's 'Medicare levy surcharge income, thresholds and rates' (last updated 22 June
@@ -152,44 +160,57 @@ function workingAustraliansOffset(netLabour, scale, applies) {
 
 /** Medicare Levy Act 1986 ss 6(1) and 7: nil to the threshold amount, then the lesser of 2% of
  * taxable income and 10% of the excess over the threshold amount.
- * @param {number} income whole dollars @param {string} year @returns {number} cents */
-function medicareLevy(income, year) {
-  const [threshold] = MEDICARE_THRESHOLDS[year];
+ * @param {number} income whole dollars @param {string} year @param {boolean} [senior] entitled to at least $1 of the
+ *   seniors and pensioners offset @returns {number} cents */
+function medicareLevy(income, year, senior = false) {
+  const [threshold] = (senior ? SENIORS_LEVY_THRESHOLDS : MEDICARE_THRESHOLDS)[year]; // eslint-disable-line security/detect-object-injection -- the caller has checked the year
   return income <= threshold ? 0 : Math.min(income * 2, (income - threshold) * 10);
 }
 
 /** The family a person's levy is tested on: the spouse's taxable income in whole dollars, or null for a person with no
- * spouse who had sole care of a child, and the children who raise the threshold.
- * @typedef {{spouse: number | null, children: number}} LevyFamily */
+ * spouse who had sole care of a child, the children who raise the threshold and whether the spouse is entitled to the
+ * seniors and pensioners offset.
+ * @typedef {{spouse: number | null, children: number, spouseSenior?: boolean}} LevyFamily */
 
 /** Medicare Levy Act 1986 s 8, Compilation No. 53 (1 July 2026), read 22 December 2026. Family income is the person's
  * taxable income and, for a married person, the spouse's (s 8(5)). At or below the family income threshold 'no levy is
  * payable' (s 8(1)); above it the levy is reduced by 2% of the threshold less 0.08 of the excess (s 8(2)). Where the
  * spouse 'would be liable to pay levy' too, each takes the reduction in proportion to taxable income (s 8(3)), and what
  * the spouse's own levy cannot use reduces this one (s 8(4)). As australian-accounting's medicare-levy does, a shared
- * levy is kept as a product with family income and divided once, so a half cent stays exact.
- * @param {number} income whole dollars @param {string} year @param {LevyFamily | undefined} family
+ * levy is kept as a product with family income and divided once, so a half cent stays exact. Each person's reduction is
+ * worked on their own family threshold, which is higher for one entitled to the seniors and pensioners offset (s 8(7)).
+ * @param {number} income whole dollars @param {string} year @param {LevyFamily | undefined} family @param {boolean} senior
  * @returns {{levy: number, scale: number, tested?: {income: number, threshold: number}}} the levy in cents times
  *   `scale`, with the family test when s 8 leaves no levy payable or reduces it */
-function familyLevy(income, year, family) {
-  const levy = medicareLevy(income, year);
+function familyLevy(income, year, family, senior) {
+  const levy = medicareLevy(income, year, senior);
   if (!family) return { levy, scale: 1 };
-  const [base, perChild] = FAMILY_THRESHOLDS[year]; // eslint-disable-line security/detect-object-injection -- the caller has checked the year
+  const [ordinary, perChild] = FAMILY_THRESHOLDS[year]; // eslint-disable-line security/detect-object-injection -- the caller has checked the year
+  const thresholdFor = (/** @type {boolean | undefined} */ entitled) => {
+    const base = entitled ? SENIORS_LEVY_THRESHOLDS[year][1] : ordinary; // eslint-disable-line security/detect-object-injection -- the caller has checked the year
+    return base + family.children * perChild;
+  };
   const spouse = family.spouse ?? 0;
-  const tested = { income: income + spouse, threshold: base + family.children * perChild };
+  const tested = { income: income + spouse, threshold: thresholdFor(senior) };
   if (tested.income <= tested.threshold) return { levy: 0, scale: 1, tested };
   // 2% of a dollar is 2 cents and 0.08 of a dollar is 8.
-  const reduction = 2 * tested.threshold - 8 * (tested.income - tested.threshold);
-  if (levy === 0 || reduction <= 0) return { levy, scale: 1 };
-  const spouseLevy = medicareLevy(spouse, year);
-  if (spouseLevy === 0) return { levy: Math.max(0, levy - reduction), scale: 1, tested };
+  const reductionOn = (/** @type {number} */ threshold) => Math.max(0, 2 * threshold - 8 * (tested.income - threshold));
+  const reduction = reductionOn(tested.threshold);
+  if (levy === 0) return { levy, scale: 1 };
+  const spouseLevy = medicareLevy(spouse, year, family.spouseSenior);
+  if (spouseLevy === 0) return { levy: Math.max(0, levy - reduction), scale: 1, ...(reduction > 0 ? { tested } : {}) };
   const own = Math.max(0, levy * tested.income - reduction * income);
-  const spouseExcess = Math.max(0, reduction * spouse - spouseLevy * tested.income);
+  // At or below the spouse's own threshold s 8(1) leaves them no levy, so there is no s 8(2) reduction to pass on.
+  const spouseThreshold = thresholdFor(family.spouseSenior);
+  const spouseReduction = tested.income <= spouseThreshold ? 0 : reductionOn(spouseThreshold);
+  const spouseExcess = Math.max(0, spouseReduction * spouse - spouseLevy * tested.income);
+  if (reduction === 0 && spouseExcess === 0) return { levy, scale: 1 };
   return { levy: Math.max(0, own - spouseExcess), scale: tested.income, tested };
 }
 
 /** One full year's tax on `taxableIncome`. A resident pays the Part I rates, gets the working Australians tax
- * offset from 2027-28 (s 61-150, on `netLabour`, applied first: s 63-10(1) item 3), the low income
+ * offset from 2027-28 (s 61-150, on `netLabour`, applied first: s 63-10(1) item 3), the seniors and pensioners
+ * tax offset worked out for them (`seniors`, item 5: before the low income tax offset, item 20), the low income
  * tax offset (s 61-110(1)) and, for 2020-21 and 2021-22, the low and middle income tax offset
  * (s 61-105(1)), and pays the Medicare levy, less any family reduction (`familyLevy`); a foreign resident pays the Part II rates; a working
  * holiday maker, taken as a foreign resident with all of their taxable income working holiday
@@ -205,8 +226,9 @@ function familyLevy(income, year, family) {
  * @param {string} residency 'resident', 'foreign', 'working-holiday' or 'part-year'
  * @param {PartYear} [partYear] the part-year resident's facts, for 'part-year' only
  * @param {string} [netLabour] net labour income in whole dollars, for a resident from 2027-28 only
- * @param {LevyFamily} [family] the family the levy is tested on; none for a person it does not cover */
-export function incomeTax(taxableIncome, year, residency, partYear, netLabour, family) {
+ * @param {LevyFamily} [family] the family the levy is tested on; none for a person it does not cover
+ * @param {number} [seniors] the seniors and pensioners tax offset in whole dollars, for a full-year resident eligible for it */
+export function incomeTax(taxableIncome, year, residency, partYear, netLabour, family, seniors) {
   incomeYear(year);
   if (!RESIDENCY.includes(residency)) {
     throw new Error('Choose Australian resident, foreign resident or working holiday maker.');
@@ -221,19 +243,22 @@ export function incomeTax(taxableIncome, year, residency, partYear, netLabour, f
   const tax = part ? partYearTax(income, scale, part.threshold) : halfUp(scaleTax(income, scale));
   const watoApplies = residency === 'resident' && year >= '2027-28';
   const wato = Math.min(tax, workingAustraliansOffset(netLabour, scale, watoApplies));
-  const offset = resident ? Math.min(tax - wato, halfUp(lowIncomeOffset(income))) : 0;
-  const lmito = resident ? Math.min(tax - wato - offset, halfUp(lowAndMiddleIncomeOffset(income, year))) : 0;
+  const sapto = Math.min(tax - wato, (seniors ?? 0) * 100);
+  const offset = resident ? Math.min(tax - wato - sapto, halfUp(lowIncomeOffset(income))) : 0;
+  const lmito = resident ? Math.min(tax - wato - sapto - offset, halfUp(lowAndMiddleIncomeOffset(income, year))) : 0;
   // A full-year resident has no non-resident days, which leaves the levy whole.
-  const due = resident ? familyLevy(income, year, family) : { levy: 0, scale: 1 };
+  // The higher thresholds need at least $1 of the offset (ATO: Seniors and pensioners tax offset), used or not.
+  const senior = (seniors ?? 0) >= 1;
+  const due = resident ? familyLevy(income, year, family, senior) : { levy: 0, scale: 1 };
   const nonResident = part?.nonResidentDays ?? 0;
   const medicare = partYearLevy(due.levy, nonResident, daysInYear(year), due.scale);
-  const netTax = tax - wato - offset - lmito;
-  return { tax: tax / 100, ...(watoApplies ? { wato: wato / 100 } : {}), offset: offset / 100, lmito: lmito / 100,
+  const netTax = tax - wato - sapto - offset - lmito;
+  return { tax: tax / 100, ...(watoApplies ? { wato: wato / 100 } : {}), ...(seniors === undefined ? {} : { seniors: sapto / 100 }), offset: offset / 100, lmito: lmito / 100,
     netTax: netTax / 100, medicare: medicare / 100, total: (netTax + medicare) / 100,
     ...(part ? { threshold: part.threshold / 12 } : {}),
     // The family test and the levy but for it, only where s 8 leaves no levy payable or reduces it.
     ...(due.tested ? { familyReduction: { ...due.tested,
-      before: partYearLevy(medicareLevy(income, year), nonResident, daysInYear(year)) / 100 } } : {}) };
+      before: partYearLevy(medicareLevy(income, year, senior), nonResident, daysInYear(year)) / 100 } } : {}) };
 }
 
 /** The income years the part-year option covers: those of australian-accounting's resident-tax before
