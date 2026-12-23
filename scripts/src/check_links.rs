@@ -326,7 +326,7 @@ pub struct Checker<'a> {
     pub prefetched: Prefetched,
     /// Archived verdicts looked up ahead of the pass, replayed the same way.
     pub prefetched_verdicts: PrefetchedVerdicts,
-    fetched: HashMap<String, (u16, String)>,
+    fetched: HashMap<String, Fetched>,
     verdicts: HashMap<String, Verdict>,
     /// The ids and names each same-origin target declares, read once per file; `None`
     /// for a target any fragment passes (see [`fragment_targets`]).
@@ -345,6 +345,9 @@ pub type Transport<'a> = dyn Fn() -> (Box<dyn Opener>, Box<dyn Clock>) + Sync + 
 /// Requests in flight at once to one host, and overall.
 const PER_HOST: usize = 3;
 const WORKERS: usize = 8;
+
+/// Links in a row to one `.gov.au` host that time out before the rest are not asked for.
+const SILENT_AFTER: usize = 3;
 
 /// The external URLs the sequential pass fetches, in first-use order: every plainly
 /// written `http` or `https` link (scheme in any case) that is not same-origin and, on
@@ -445,10 +448,29 @@ fn is_self_origin(parts: &Split) -> Result<bool, String> {
 
 /// Fetch `urls` concurrently, at most [`PER_HOST`] at a time per host, recording what
 /// [`Checker::fetch_final_url`] would return and print for each. Replaying these in
-/// the sequential pass gives the same output with the waiting overlapped.
+/// the sequential pass gives the same output with the waiting overlapped. A `.gov.au`
+/// timeout is a warning, so once [`SILENT_AFTER`] links in a row to such a host have timed
+/// out, its other links get that warning unasked: an outage of the Federal Register of
+/// Legislation would otherwise take hours.
 pub fn prefetch(root: &Path, urls: Vec<String>, transport: &Transport<'_>) -> Prefetched {
+    let timeouts = std::sync::Mutex::new(HashMap::<String, usize>::new());
     prefetch_each(root, urls, transport, &|checker, url| {
-        checker.fetch_final_url(url)
+        let host = HostQueue::host(url);
+        let in_a_row = |update: &dyn Fn(usize) -> usize| {
+            let mut counts = timeouts.lock().unwrap_or_else(|e| e.into_inner());
+            let count = counts.entry(host.clone()).or_insert(0);
+            *count = update(*count);
+            *count
+        };
+        if in_a_row(&|count| count) >= SILENT_AFTER {
+            return Err(NetError::Timeout(format!(
+                "not asked: {host} did not answer the links before it"
+            )));
+        }
+        let outcome = checker.fetch_final_url(url);
+        let silent = outcome.as_ref().is_err_and(|e| gov_timeout(url, e));
+        in_a_row(&|count| if silent { count + 1 } else { 0 });
+        outcome
     })
 }
 
@@ -652,23 +674,29 @@ impl<'a> Checker<'a> {
     }
 
     /// `fetch_final_url`: the status and final URL, with retries and the GitHub file
-    /// fallback; successful results are cached.
+    /// fallback; a success or a `.gov.au` timeout is cached.
     pub fn fetch_final_url(&mut self, url: &str) -> Fetched {
         if let Some(hook) = self.fetch_hook.as_mut() {
             return hook(url);
         }
-        if let Some(found) = self.fetched.get(url) {
-            return Ok(found.clone());
+        if let Some(outcome) = self.fetched.get(url) {
+            return outcome.clone();
         }
-        if let Some((outcome, lines)) = self.prefetched.remove(url) {
+        let outcome = if let Some((outcome, lines)) = self.prefetched.remove(url) {
             for line in &lines {
                 self.say(line);
             }
-            if let Ok(found) = &outcome {
-                self.fetched.insert(url.to_owned(), found.clone());
-            }
-            return outcome;
+            outcome
+        } else {
+            self.fetch_with_retries(url)
+        };
+        if outcome.as_ref().err().is_none_or(|e| gov_timeout(url, e)) {
+            self.fetched.insert(url.to_owned(), outcome.clone());
         }
+        outcome
+    }
+
+    fn fetch_with_retries(&mut self, url: &str) -> Fetched {
         let headers = [("User-Agent", USER_AGENT.to_owned())];
         let mut target = url.to_owned();
         let mut waited = 0.0;
@@ -685,9 +713,7 @@ impl<'a> Checker<'a> {
                             "GitHub direct file did not resolve to the exact HTTPS target".into(),
                         ));
                     }
-                    let result = (response.status, response.url);
-                    self.fetched.insert(url.to_owned(), result.clone());
-                    return Ok(result);
+                    return Ok((response.status, response.url));
                 }
                 Err(error) => {
                     let server_error =

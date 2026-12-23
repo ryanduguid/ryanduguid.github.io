@@ -295,3 +295,71 @@ fn fetch_targets_skip_unsplittable_hrefs_and_join_the_rest() {
         strings(&["https://example.org/a", "https://example.net/b"])
     );
 }
+
+/// A government host that stops answering costs 3 links' retries, not every link's: the
+/// rest get the same warning unasked, and a link on a second page is not asked for again.
+#[test]
+fn a_silent_government_host_is_not_asked_for_every_link() {
+    use site_tools::check_links::{Clock, Opened, Opener, prefetch};
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::sync::{Arc, Mutex};
+
+    /// Answers the ATO and never the register, and counts what the register was asked.
+    struct Outage(Arc<AtomicUsize>, Arc<Mutex<Vec<String>>>);
+    impl Opener for Outage {
+        fn open(&mut self, url: &str, _: &[(&str, String)]) -> Result<Opened, NetError> {
+            if url.starts_with("https://www.ato.gov.au/") {
+                return ok(200, url, "");
+            }
+            self.0.fetch_add(1, Ordering::SeqCst);
+            self.1.lock().unwrap().push(url.to_owned());
+            Err(NetError::Timeout("timed out".into()))
+        }
+    }
+    let (asked, seen) = (
+        Arc::new(AtomicUsize::new(0)),
+        Arc::new(Mutex::new(Vec::new())),
+    );
+    let transport = || {
+        (
+            Box::new(Outage(asked.clone(), seen.clone())) as Box<dyn Opener>,
+            Box::new(NoWait) as Box<dyn Clock>,
+        )
+    };
+    let law = |n: usize| format!("https://www.legislation.gov.au/{n}");
+    let mut hrefs: Vec<String> = (0..40).map(law).collect();
+    hrefs.push("https://www.ato.gov.au/a".into());
+    let dir = tempfile::tempdir().unwrap();
+    let fetched = prefetch(dir.path(), hrefs.clone(), &transport);
+
+    // 3 links may be in flight when the third timeout is counted, so at most 5 are asked for.
+    let mut urls = seen.lock().unwrap().clone();
+    urls.sort();
+    urls.dedup();
+    assert!((3..=5).contains(&urls.len()), "{urls:?}");
+    assert!(fetched["https://www.ato.gov.au/a"].0.is_ok());
+
+    // Both pages report every silent link, and neither asks again.
+    let before = asked.load(Ordering::SeqCst);
+    let (mut opener, mut clock) = transport();
+    let mut out = |_: &str| {};
+    let mut checker = site_tools::check_links::Checker::new(
+        dir.path().to_path_buf(),
+        &mut *opener,
+        &mut *clock,
+        &mut out,
+    );
+    checker.prefetched = fetched;
+    for page in ["one.html", "two.html"] {
+        assert_eq!(
+            checker.check_hrefs(page, &hrefs, false).unwrap(),
+            Vec::<String>::new()
+        );
+    }
+    assert_eq!(checker.warnings.len(), 80);
+    assert!(checker.warnings.iter().any(|w| {
+        w.ends_with("-> not asked: www.legislation.gov.au did not answer the links before it")
+    }));
+    drop(checker);
+    assert_eq!(asked.load(Ordering::SeqCst), before);
+}
