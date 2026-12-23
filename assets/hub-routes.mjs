@@ -88,7 +88,7 @@ if (calcForm && calcInput && calcCount) {
     const foundLists = new Set(found.map(item => item.parentElement));
     // The best match leads its category and the best category leads the page. Moving a link takes focus
     // from it, so Back leaves an unchanged order alone.
-    if (found.length !== order.length || found.some((item, index) => item !== order[index])) {
+    if (found.length !== order.length || found.some((item, index) => item !== order.at(index))) {
       order = found;
       for (const item of found) item.parentElement.append(item);
       for (const list of new Set([...foundLists, ...lists])) end.before(...[headings.get(list), list].filter(Boolean));

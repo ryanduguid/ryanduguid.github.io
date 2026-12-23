@@ -372,10 +372,10 @@ async function hub(tree, address = {}) {
   const location = { hash: '', search: '', pathname: '/tools/business-calculators/', replace: (href) => went.push(href), ...address };
   Object.assign(globalThis, { document: page, location, history: { state: null, replaceState(state) { this.state = state; } },
     window: { location, scrollY: 0, addEventListener: (type, listener) => listeners.set(type, listener), scrollTo: (to) => went.push(to.top) } });
-  await import(`../assets/hub-routes.mjs?visit=${visits += 1}`);
+  await import(`../assets/hub-routes.mjs?visit=${visits += 1}`); // eslint-disable-line no-unsanitized/method -- a fixed module and a counter
   return { page, went, listeners, seen: () => page.all.filter((node) => node.matches('.calculator-list > li') && !node.hidden && !node.parent.hidden).map((node) => node.id) };
 }
-const leavePage = () => { for (const name of ['document', 'location', 'history', 'window']) delete globalThis[name]; };
+const leavePage = () => { for (const name of ['document', 'location', 'history', 'window']) Reflect.deleteProperty(globalThis, name); };
 
 test('an old answer or form address goes to its new page, and a saved topic search to its topic', async () => {
   try {
