@@ -51,7 +51,7 @@
       "8e89cd8a1570f82ea0045665d0d06b000e18ad3c4510e463213d089ee6cd5952"
     ],
     "rates/announced-not-yet-law/index.html": [
-      "a66f573acd664456a922096d5df607aeb0a31028b115651e1e237f6a9d87623b"
+      "e85a8232012b589203e2fe36cd73b42bba5339ad47349c9b060d3e82352f816f"
     ],
     "rates/car-limit/index.html": [
       "27a49cd55948aca57cb23795bd71c671ea85856ad37fd4e7777660a5a3ba0665"
@@ -120,7 +120,7 @@
       "c3bcce1fa6dc09a07ca7d266e1059579e8996c15074dbe535a1de5618974998d"
     ],
     "tools/accounting-questions/investments-local/index.html": [
-      "2a4ef0567e07cc5d73a82efa9e00c99046fef4452f5e378e9d3193c91536f47a"
+      "8e554717d212c640d1c16c21544fab68f8a5a2bf2b484c7dc88f8caac5f3d333"
     ],
     "tools/accounting-questions/management-reporting/index.html": [
       "166a9a9d6fb6332b7ca544674bf0bac7d08fd4bfe6a72cdcd24efba17d83a0a4"
@@ -626,7 +626,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "9b5fbc2d0b16224aea87062c2da7fe5b0056a621df6c5026e7946066c92afeaf"
+    "sitemap.xml": "d93c8d53026976b5c4474be8f7bdf5ae7764cd4cc03950e90739ca853b3a688e"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

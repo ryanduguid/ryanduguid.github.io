@@ -182,17 +182,17 @@ Primary source Download CSV
 
 ## Announced tax measures and enacted law
 
-8 TBD
+15 TBD
 
-The ATO summary lists 8 selected measures as TBD, one as Various and 4 with a bill. The page separates those source statuses and each bill’s stage from enacted measures, application dates and transition rules.
+The ATO summary lists 15 selected measures as TBD, one as Various and 5 with a bill, and leaves one blank. The page separates those source statuses and each bill’s stage from enacted measures, application dates and transition rules.
 
 Source checked
 
-20 November 2026 for pending measures and 15 December 2026 for legislated measures
+23 December 2026 for pending measures and 23 December 2026 for legislated measures
 
 Scope
 
-Tax and super measures on the ATO’s Budget 2026-27 and MYEFO 2025-26 lists, by status.
+Tax and super measures on the ATO’s Budget 2026-27, MYEFO 2026-27 and MYEFO 2025-26 lists, by status.
 
 Primary source Download CSV
 
@@ -796,58 +796,80 @@ Study and training loan repayment thresholds | study-loan-repayment-2026-27.csv,
 
 ---
 
-# Announced Australian tax measures for 2026-27? 8 TBD
+# Announced Australian tax measures for 2026-27? 15 TBD
 
 Source: https://duguid.com.au/rates/announced-not-yet-law/
 
-> ATO statuses, bill stages and enacted-law dates for 27 selected tax and super measures: 8 TBD. December 2026 enactments checked 15 December 2026.
+> ATO statuses, bill stages and enacted-law dates for 38 selected tax and super measures: 15 TBD. Includes MYEFO 2026-27. Checked 23 December 2026.
 
-8 TBD
+15 TBD
 
 # Announced tax measures and enacted law
 
-Of the 27 selected Budget and MYEFO measures below, the ATO summary shows 8 TBD and one as Various, and names a bill for 4. It names enacted legislation for the other 14: 5 with later application dates and 9 with earlier dates.
+Of the 38 selected Budget and MYEFO measures below, the ATO summary shows 15 TBD and one as Various, names a bill for 5 and leaves one blank. The other 16 are enacted: 5 with later application dates and 11 with earlier dates.
 
 TBD and Various are source-reported categories, not a finding that no draft, bill or instrument exists. Check application and transition rules before using a measure.
 
-Published 20 September 2026. Last reviewed 15 December 2026. Source checked 20 November 2026 for pending measures. Source checked 15 December 2026 for legislated measures. Reform provisions reviewed 15 December 2026.
+Published 20 September 2026. Last reviewed 15 December 2026. Source checked 23 December 2026 for pending measures. Source checked 23 December 2026 for legislated measures. Reform provisions reviewed 15 December 2026.
 
-Last verified 2026-12-15 Sources & method
+Last verified 2026-12-23 Sources & method
 
-The status column summarises the ATO’s latest news on tax and superannuation law and policy (QC43473). The 13 pending measures were checked against the ATO summary on 20 November 2026. The 11 legislated Budget 2026-27 measures were checked on 15 December 2026 against the ATO’s 11 December 2026 update. The 3 legislated MYEFO 2025-26 measures retain the ATO summary checked on 13 November 2026 because the ATO has since replaced that list. All 14 legislated measures were checked against the Federal Register of Legislation on 15 December 2026. The private health row uses the registered Act title. The ATO summary retains ‘[No. 2]’ from the bill. TBD alone does not establish whether a consultation draft, bill or instrument exists. Various identifies a package whose components may be at different stages.
+The status column summarises the ATO’s latest news on tax and superannuation law and policy (QC43473). The Budget 2026-27 and MYEFO 2026-27 measures were checked on 23 December 2026 against the ATO’s 11 December 2026 update. The 6 MYEFO 2025-26 measures retain the ATO summary checked in November 2026 because the ATO has since replaced that list. All 16 legislated measures were checked against the Federal Register of Legislation on 23 December 2026. MYEFO 2026-27 details come from Appendix A of the official document. The private health row uses the registered Act title. The ATO summary retains ‘[No. 2]’ from the bill. TBD alone does not establish whether a consultation draft, bill or instrument exists. Various identifies a package whose components may be at different stages.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Not yet legislated in the ATO summary
 
-An announcement does not amend the law. Do not automatically apply a proposal in a current-law calculation. Clearly labelled planning scenarios may model proposed changes. The ATO’s guidance on announced measures explains options and consequences for taxpayers who follow existing law or anticipate a change. The Treasury consultation index (archived 6 October 2026) is a historical reference. Check the measure’s current consultation material, parliamentary record and Federal Register entry before assigning a legal status; the archived index does not establish current law. Eight selected rows show TBD and 4 name a bill; the MYEFO philanthropy package shows Various and needs component-level checking.
+An announcement does not amend the law. Do not automatically apply a proposal in a current-law calculation. Clearly labelled planning scenarios may model proposed changes. The ATO’s guidance on announced measures explains options and consequences for taxpayers who follow existing law or anticipate a change. The Treasury consultation index (archived 6 October 2026) is a historical reference. Check the measure’s current consultation material, parliamentary record and Federal Register entry before assigning a legal status; the archived index does not establish current law. Fifteen rows show TBD, 5 name a bill and one shows no status. The MYEFO 2025-26 philanthropy package shows Various and needs component-level checking.
 
 Measures with TBD, Various or a bill in the ATO summary
 
 Measure | Announced in | ATO start date | ATO development status | Stage recorded
-Electric car discount: changes to the FBT treatment of electric cars | Budget 2026-27 | 1 April 2027 | Treasury Laws Amendment (Tax Reform No. 4) Bill 2026 | Second reading moved in the Senate 16 November 2026
-Global minimum tax (Pillar Two): side-by-side package | Budget 2026-27 | 1 January 2026 | TBD | No bill identified in the material checked
+Electric car discount: changes to the FBT treatment of electric cars | Budget 2026-27 | 1 April 2027 | Treasury Laws Amendment (Tax Reform No. 4) Bill 2026 | Referred to the Senate Economics Legislation Committee 26 November 2026
+Global minimum tax (Pillar Two): side-by-side package | Budget 2026-27 | 1 January 2026 | TBD | F2026L01703, registered 9 December 2026; F2026L01728, registered 11 December 2026
 Foreign resident CGT regime: transitional arrangements | Budget 2026-27 | First quarter after Royal Assent | TBD | Act No. 86 of 2026, Royal Assent 15 September 2026
 Foreign investment: extending the ban on foreign purchases of established dwellings | Budget 2026-27 | 1 April 2027 | TBD | No bill identified in the material checked
-Supporting philanthropy: deductible gift recipients | Budget 2026-27 | Various | TBD | No bill identified in the material checked
-Better targeting the R&D Tax Incentive | Budget 2026-27 | 1 July 2028 | Treasury Laws Amendment (Tax Reform No. 4) Bill 2026 | Second reading moved in the Senate 16 November 2026
-Expanding venture capital incentives | Budget 2026-27 | 1 July 2027 | Treasury Laws Amendment (Tax Reform No. 4) Bill 2026 | Second reading moved in the Senate 16 November 2026
+Supporting philanthropy: deductible gift recipients | Budget 2026-27 | Various | TBD | Second reading moved in the House of Representatives 26 November 2026
+Better targeting the R&D Tax Incentive | Budget 2026-27 | 1 July 2028 | Treasury Laws Amendment (Tax Reform No. 4) Bill 2026 | Referred to the Senate Economics Legislation Committee 26 November 2026
+Expanding venture capital incentives | Budget 2026-27 | 1 July 2027 | Treasury Laws Amendment (Tax Reform No. 4) Bill 2026 | Referred to the Senate Economics Legislation Committee 26 November 2026
 Loss refundability for small start-up companies (beyond the carry-back) | Budget 2026-27 | 1 July 2028 | TBD | No bill identified in the material checked
-Dynamic PAYG instalments | Budget 2026-27 | 1 July 2027 | Treasury Laws Amendment (Tax Reform No. 4) Bill 2026 | Second reading moved in the Senate 16 November 2026
-Law reform to tackle fraud against the tax system | Budget 2026-27 | Royal Assent | TBD | Treasury consultation on the design of the law opened 14 October 2026 (closes 27 November 2026)
-OECD Crypto Asset Reporting Framework and domestic reporting | MYEFO 2025-26 | 1 January 2027 | TBD | Exposure draft released for Treasury consultation 15 October 2026 (closed 28 October 2026)
+Dynamic PAYG instalments | Budget 2026-27 | 1 July 2027 | Treasury Laws Amendment (Tax Reform No. 4) Bill 2026 | Referred to the Senate Economics Legislation Committee 26 November 2026
+Law reform to tackle fraud against the tax system | Budget 2026-27 | Royal Assent | TBD | Treasury consultation on the design of the law opened 14 October 2026 (closed 27 November 2026)
+Income tax exemption: Brisbane 2032 Olympic and Paralympic Games | MYEFO 2026-27 | 1 July 2028 | TBD | No bill identified in the material checked
+Income tax exemption: 2028 T20 World Cup (men) | MYEFO 2026-27 | 1 July 2026 | TBD | No bill identified in the material checked
+Foreign resident CGT regime: further amendments | MYEFO 2026-27 | Royal Assent | No status shown | Enacted in part; draft instruments for the safe harbour and notification exemption released for Treasury consultation 30 November 2026 (closed 15 December 2026)
+Supporting philanthropy: 6 named deductible gift recipients | MYEFO 2026-27 | Various | TBD | No bill identified in the material checked
+Reforms to better protect consumers: self-managed super funds | MYEFO 2026-27 | TBA | TBD | No bill identified in the material checked
+Robodebt compensation payments: income tax exemption | MYEFO 2026-27 | 1 July 2027 | TBD | No bill identified in the material checked
+Innovative Business CGT Concession | MYEFO 2026-27 | 1 July 2027 | Treasury Laws Amendment (Tax Reform No. 4) Bill 2026 | Referred to the Senate Economics Legislation Committee 26 November 2026
+Treatment of short-term forex gains and losses | MYEFO 2026-27 | TBA | TBD | No bill identified in the material checked
+Tax reform: various legislation and implementation changes | MYEFO 2026-27 | Various | TBD | Spread across 3 Acts and the Tax Reform No. 4 Bill
+OECD Crypto Asset Reporting Framework and domestic reporting | MYEFO 2025-26 | 1 January 2027 | TBD | Second reading moved in the House of Representatives 26 November 2026
 Tax treaties with Ukraine and Croatia | MYEFO 2025-26 | To be determined | TBD | No bill identified in the material checked
 Supporting philanthropy | MYEFO 2025-26 | Various | Various | Components not identified; legislative stage not established
 
-The stage column was read on 14 November 2026 from each bill’s page on the Parliament website, the Federal Register and Treasury’s consultation pages; the CSV’s stage_source_url column links each source. On 20 November 2026, the parliamentary records were rechecked for the 4 measures in the Tax Reform No. 4 Bill and for both discretionary trust bills. ‘No bill identified in the material checked’ means none was found in the titles of the 127 bills before Parliament on 14 November 2026, the schedule headings of the Tax Reform No. 3 and No. 4 Bills or the titles of Acts made since 1 September 2026; it does not establish that no bill exists. A bill can still change or lapse; check its page before relying on a stage.
+The stage column was read on 23 December 2026 from each bill’s page on the Parliament website, the Federal Register and Treasury’s consultation pages; the CSV’s stage_source_url column links each source. ‘No bill identified in the material checked’ means none was found in the titles on the House of Representatives Daily Bills List of 4 December 2026 or the titles of 2026 Acts on the Federal Register; it does not establish that no bill exists. A bill can still change or lapse; check its page before relying on a stage.
 
-Later report for the foreign resident CGT row: the ATO measure page, updated 9 October 2026, says the Treasury Laws Amendment (Strengthening Accountability for Tax Adviser Misconduct and Other Measures) Act 2026 is law and the changes commenced on 1 October 2026. The Federal Register gives assent on 15 September 2026. The ATO summary still showed TBD when checked on 20 November 2026, so the row repeats it.
+### Pending rows that are already law in part
 
-Left out on purpose: the Budget and MYEFO rows that fund administration rather than change tax or super law (child support systems, the foreign investment framework, the Consumer Data Right, ABN authentication and lookup services, Digital ID, the counter-fraud and NDIS taskforces, director identification number linking and the wind-down of cheques).
+The ATO summary can trail the law, so a row marked TBD may be enacted in full or in part.
+
+- Foreign resident CGT, transitional arrangements: the ATO measure page, updated 9 October 2026, says the Treasury Laws Amendment (Strengthening Accountability for Tax Adviser Misconduct and Other Measures) Act 2026 is law and the changes commenced on 1 October 2026. The Federal Register gives assent on 15 September 2026.
+- Foreign resident CGT, further amendments: the same Act limits amended assessments and applies the renewable energy discount before 1 July 2040. Treasury consulted on draft instruments for a safe harbour for the principal asset test and a notification exemption from 30 November to 15 December 2026.
+- Pillar Two: rules registered on 9 December 2026 add the side-by-side safe harbour. The ATO says further amendments are planned.
+- Tax reform, various changes: Schedule 5 of the Treasury Laws Amendment (Tax Reform No. 1) Act 2026 limits new super fund borrowing for real property to business real property from 10 August 2026. Other changes are in the Tax Reform No. 2 and No. 3 Acts and the Tax Reform No. 4 Bill. Treasury is consulting until 8 January 2027 on further draft changes to the trust, negative gearing, CGT and innovative business rules; those drafts are not law.
+
+### MYEFO 2026-27: start dates and items left out
+
+MYEFO 2026-27 gives 1 January 2026 as the start of the T20 World Cup income tax exemption, whilst the ATO summary gives 1 July 2026; the row repeats the ATO’s date. For the News Bargaining Incentive, the ATO summary names only the 2 Acts that distribute the money; the charge is in the News Media Bargaining (Administration) Act 2026 and the News Media Bargaining Charge Act 2026.
+
+The ATO list does not show the Greater Sunrise fiscal arrangements, for which MYEFO says the Government will amend Australia’s tax laws. It also omits MYEFO’s changes to agricultural levies, 2 customs tariff concessions and indirect tax refunds for the diplomatic missions of the Federated States of Micronesia.
+
+Left out on purpose: the Budget and MYEFO rows that fund administration rather than change tax or super law (child support systems, the foreign investment framework, the Consumer Data Right, ABN authentication and lookup services, Digital ID, the counter-fraud and NDIS taskforces, the health system business case, the GST compliance program, small business support, director identification number linking and the wind-down of cheques).
 
 ## Legislated: later application
 
-The ATO summary names Acts for these 5 measures with application dates from 1 April 2027 onwards. The stage column in this table and the next was checked on 15 December 2026 against the Federal Register of Legislation; the CSV’s stage_source_url column links the first Act or instrument named, and the stage cites each by its Act number or Register ID. Commencement, income year application and transaction cut-offs are different. Earlier acquisitions can affect later treatment, as the reform provisions below show.
+The ATO summary names Acts for these 5 measures with application dates from 1 April 2027 onwards. The stage column in this table and the next was checked on 23 December 2026 against the Federal Register of Legislation; the CSV’s stage_source_url column links the first Act or instrument named, and the stage cites each by its Act number or Register ID. Commencement, income year application and transaction cut-offs are different. Earlier acquisitions can affect later treatment, as the reform provisions below show.
 
 ATO-reported legislation with later application
 
@@ -874,7 +896,7 @@ On 2 December 2026, the Treasury Laws Amendment (Tax Reform No. 3) Act 2026 (Act
 
 ## Legislated: earlier application
 
-For these 9 measures the ATO summary names an Act or instrument and an application date on or before 22 September 2026. This table reproduces that summary; it does not independently establish every eligibility condition, application rule or transitional exception. Read the measure and legislation for the period being calculated.
+For these 11 measures the ATO summary names an Act or instrument and an application date on or before 22 September 2026. This table reproduces that summary; it does not independently establish every eligibility condition, application rule or transitional exception. Read the measure and legislation for the period being calculated.
 
 ATO-reported legislation with earlier application
 
@@ -888,6 +910,8 @@ Temporary reduction of fuel excise and the heavy vehicle road user charge | Budg
 Enhancing Pacific engagement | Budget 2026-27 | 1 July 2025 | Treasury Laws Amendment (Tax Reform No. 2) Act 2026, Royal Assent 26 August 2026 | Act No. 71 of 2026, Royal Assent 26 August 2026
 Combatting illicit tobacco | Budget 2026-27 | Royal Assent | Combatting Illicit Tobacco Act 2026, Royal Assent 26 August 2026 | Act No. 82 of 2026, Royal Assent 26 August 2026
 Income tax exemption for international sporting events | MYEFO 2025-26 | 1 July 2025 | Income Tax Assessment (1997 Act) Amendment (Income Tax Exemption) Regulations 2026, registered 26 June 2026 | F2026L00831, registered 26 June 2026; automatically repealed 17 September 2026 under s 48A of the Legislation Act 2003
+Further temporary reduction of fuel excise and the heavy vehicle road user charge | MYEFO 2026-27 | 1 July 2026 | Treasury Laws Amendment (Fuel Excise Relief No. 2) Act 2026, Royal Assent 30 June 2026 | Act No. 59 of 2026, Royal Assent 30 June 2026
+News Bargaining Incentive: amendments | MYEFO 2026-27 | 27 August 2026 | News Journalism Payments Act 2026 and News Journalism Payments (Consequential Amendments) Act 2026, Royal Assent 26 August 2026 | Act No. 75 of 2026 and Act No. 76 of 2026 and Act No. 77 of 2026 and Act No. 78 of 2026, Royal Assent 26 August 2026
 
 Download the three tables as CSV. Cite as Duguid, R. (2026). Announced Australian tax measures and enacted law [Data set]. https://duguid.com.au/rates/announced-not-yet-law/. Verify a measure’s status against the ATO page before relying on it; the list changes every sitting.
 
@@ -926,6 +950,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - latest news on tax and superannuation law and policy: https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy
+- official document: https://budget.gov.au/content/myefo/download/myefo-2026-27.pdf
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/announced-not-yet-law/
 - guidance on announced measures: https://www.ato.gov.au/about-ato/new-legislation/guidance-on-tax-and-superannuation-measures
 - Treasury consultation index (archived 6 October 2026): https://web.archive.org/web/20261006045904/https://treasury.gov.au/consultation
@@ -939,7 +964,13 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Expanding venture capital incentives: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/tax-reform-expanding-venture-capital-incentives
 - Loss refundability for small start-up companies (beyond the carry-back): https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/tax-reform-loss-refundability-reforms-for-businesses-and-start-ups
 - Dynamic PAYG instalments: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/dynamic-pay-as-you-go-instalments-making-tax-simpler-for-businesses
+- Reforms to better protect consumers: self-managed super funds: https://www.ato.gov.au/about-ato/new-legislation/in-detail/superannuation/changes-to-self-managed-superannuation-funds
 - Federal Register: https://www.legislation.gov.au/C2026A00086/latest/text
+- consulted on draft instruments: https://consult.treasury.gov.au/c2026-825256
+- rules registered on 9 December 2026: https://www.legislation.gov.au/F2026L01703/latest/text
+- consulting until 8 January 2027: https://consult.treasury.gov.au/c2026-822536
+- News Media Bargaining (Administration) Act 2026: https://www.legislation.gov.au/C2026A00077/latest/text
+- News Media Bargaining Charge Act 2026: https://www.legislation.gov.au/C2026A00078/latest/text
 - Negative gearing and CGT discount reform: https://www.ato.gov.au/about-ato/new-legislation/in-detail/individuals/tax-reform-boosting-home-ownership-reforming-negative-gearing-and-capital-gains-tax
 - Minimum tax on discretionary trusts: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/tax-reform-introducing-a-minimum-tax-on-discretionary-trusts
 - Treasury Laws Amendment (Tax Reform No. 1) Act 2026: https://www.legislation.gov.au/C2026A00049/latest/text

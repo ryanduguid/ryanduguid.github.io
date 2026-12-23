@@ -969,7 +969,7 @@ Source: https://duguid.com.au/tools/accounting-questions/company-compliance/
 
 Practical steps, records and official guidance on companies and trusts.
 
-10 of 10 answers checked between 27 September 2026 and 21 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
+10 of 10 answers checked between 27 September 2026 and 23 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -1121,7 +1121,7 @@ The calculator values one car. Other benefits, such as a private expense you pay
 
 Car fringe benefit calculator · Fringe benefits tax (FBT) · FBT rate and gross-up rates on this site · How FBT applies to cars · Expense payment fringe benefits
 
-The bold answer was checked on 21 December 2026.
+The bold answer was checked on 23 December 2026.
 
 Link to question 88
 
@@ -1238,7 +1238,7 @@ Source: https://duguid.com.au/tools/accounting-questions/investments-local/
 
 Practical steps, records and official guidance on investments and NSW matters.
 
-10 of 10 answers checked between 27 September 2026 and 21 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
+10 of 10 answers checked between 27 September 2026 and 23 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -1292,7 +1292,7 @@ Link to question 92
 
 ### How do I work out the capital gain when I sell an investment property?
 
-The capital gain is the capital proceeds less the cost base. An Australian resident individual who owned the property for at least 12 months can usually reduce the gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the first enacted stage of reform treats gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date. An owner can choose to keep the current rules for an eligible new residential dwelling or affordable housing. Build the capital gains calculation from the relevant event, proceeds and adjusted cost base.
+The capital gain is the capital proceeds less the cost base. An Australian resident individual who owned the property for at least 12 months can usually reduce the gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the enacted reforms treat gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date. An owner can choose to keep the current rules for an eligible new residential dwelling or affordable housing. Build the capital gains calculation from the relevant event, proceeds and adjusted cost base.
 
 1. Gather purchase and sale contracts, costs, ownership and occupancy history, and capital works records, and for a property acquired before 1 July 2027 and sold on or after that date, its market value immediately before that date, where required.
 2. Review any exemptions, adjustments, residency and discount conditions before calculating the net result.
@@ -1305,7 +1305,7 @@ A sale price minus purchase price calculation can omit material tax adjustments.
 
 Capital gains tax calculator · Capital gains tax · How to calculate your CGT · Capital gains tax reform
 
-The bold answer was checked on 21 December 2026.
+The bold answer was checked on 23 December 2026.
 
 Link to question 93
 
@@ -1313,7 +1313,7 @@ Link to question 93
 
 ### How do capital losses and the CGT discount affect tax on shares I sell?
 
-Apply capital losses first. An Australian resident individual who owned the shares for at least 12 months can then reduce the remaining gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the first enacted stage of reform treats gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date. Calculate each gain or loss, apply eligible capital losses, then consider any available discount.
+Apply capital losses first. An Australian resident individual who owned the shares for at least 12 months can then reduce the remaining gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the enacted reforms treat gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date. Calculate each gain or loss, apply eligible capital losses, then consider any available discount.
 
 1. Retain trade records, cost base adjustments, holding periods and carried-forward loss balances, and for shares acquired before 1 July 2027 and sold on or after that date, each holding’s market value immediately before that date, where required.
 2. Reconcile the final calculation to the year’s CGT schedule and keep the remaining loss record.
@@ -1322,7 +1322,7 @@ The main form works out one sale. The share parcels form below it nets several s
 
 Capital gains tax calculator · Capital gains tax · How to calculate your CGT · Capital gains tax reform
 
-The bold answer was checked on 21 December 2026.
+The bold answer was checked on 23 December 2026.
 
 Link to question 94
 
