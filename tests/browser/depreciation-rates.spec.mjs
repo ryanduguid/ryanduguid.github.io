@@ -398,7 +398,7 @@ test('both methods side by side fit a phone and pass the accessibility scan', as
 });
 
 test('a citation and a link copy, and the link restores the calculation', async ({ page, context, browserName }) => {
-  test.skip(browserName === 'firefox', 'Firefox has no clipboard-read permission for Playwright to grant');
+  test.skip(browserName !== 'chromium', 'Playwright cannot grant clipboard-write in WebKit, or either clipboard permission in Firefox');
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto(`${PAGE}?q=photocopier`);
   await page.getByRole('button', { name: 'Use this life: 5 years, Photo copying machines' }).click();
