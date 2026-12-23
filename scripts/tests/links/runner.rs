@@ -176,6 +176,49 @@ fn site_runner_passes_link_modes_only_to_the_link_checker() {
 }
 
 #[test]
+fn the_3_parts_together_run_every_check_once() {
+    use site_tools::check_site::main_with;
+    let run = |arguments: &[&str]| {
+        let mut host = Recorder {
+            event: Some("pull_request"),
+            ..Recorder::default()
+        };
+        assert_eq!(
+            main_with(Path::new("."), &strings(arguments), &mut host),
+            Ok(0)
+        );
+        host.commands
+    };
+    let links = run(&["--ci", "--links"]);
+    assert_eq!(
+        links,
+        [strings(&[
+            "site-tools",
+            "check_links",
+            "--transient-warnings"
+        ])]
+    );
+    let mutations = run(&["--ci", "--mutations"]);
+    assert_eq!(mutations, [strings(&["site-tools", "mutation_check"])]);
+    let mut parts = [run(&["--ci", "--rest"]), links, mutations].concat();
+    let mut whole = run(&["--ci"]);
+    parts.sort();
+    whole.sort();
+    assert_eq!(parts, whole);
+    // 2 parts in one command would silently run only the first.
+    let mut host = Recorder::default();
+    assert_eq!(
+        main_with(
+            Path::new("."),
+            &strings(&["--links", "--mutations"]),
+            &mut host
+        ),
+        Ok(2)
+    );
+    assert!(host.commands.is_empty());
+}
+
+#[test]
 fn site_runner_keeps_the_tool_path_it_started_with() {
     use site_tools::check_site::{Host, main_with};
     let mut host = Recorder {

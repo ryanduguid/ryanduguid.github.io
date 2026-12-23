@@ -232,6 +232,10 @@ test, and the production check fails whilst it is on.
 `site-tools check_production` fetches the live pages and
 fails when a documented header or redirect is missing, a `mailto:` link no
 longer arrives intact or Rocket Loader rewrites the scripts; it runs weekly from `source-freshness.yml`.
+`.github/workflows/live-site.yml` opens the published site every day, runs 4 calculators and the
+depreciation finder with fictional figures, reads 20 depreciation pages and checks both certificates.
+It opens an issue when a check fails 3 times or the run does not finish, and closes it after a clean
+run. Run the same checks with `npm run test:live`.
 
 `Content-Security-Policy` is the exception. Browsers honour a policy delivered
 as `<meta http-equiv="Content-Security-Policy">`, minus `frame-ancestors`,

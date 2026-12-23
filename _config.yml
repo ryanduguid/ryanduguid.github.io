@@ -37,6 +37,7 @@ exclude:
   - tsconfig.json
   - playwright.capture.config.mjs
   - playwright.config.mjs
+  - playwright.live.config.mjs
   - playwright.webkit.config.mjs
   - playwright.firefox.config.mjs
   - SECURITY.md

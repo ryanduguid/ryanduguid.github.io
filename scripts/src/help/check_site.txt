@@ -1,4 +1,5 @@
-usage: site-tools check_site [-h] [--offline] [--ci] [--ci-metadata-only]
+usage: site-tools check_site [-h] [--offline] [--ci]
+                             [--ci-metadata-only | --links | --mutations | --rest]
 
 Run every repository-defined site check through one documented command.
 Checks after the build all run; failures are listed together at the end.
@@ -9,3 +10,6 @@ options:
   --ci                select live checks from the pull-request diff; live
                       pull-request checks warn on transient link failures
   --ci-metadata-only  print the browser CI selection only
+  --links             run the link check only
+  --mutations         run the mutation check only
+  --rest              run every other check
