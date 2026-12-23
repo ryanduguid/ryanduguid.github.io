@@ -8,6 +8,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { clearFieldError, ensureControlId, reportFirstInvalid, showFieldError } from '../assets/field-errors.mjs';
 import { toTabSeparated } from '../assets/rate-tables.mjs';
+import { directoryResults, directoryRows, ranked, words } from '../assets/directory-search.mjs';
 
 /** A stand-in element: attributes, children and the few methods the scripts call. */
 class Element {
@@ -15,6 +16,7 @@ class Element {
     Object.assign(this, { tag, document, attributes: new Map(), children: [], parent: null, id: '', className: '',
       textContent: '', listeners: new Map(), offsetHeight: 44, offsetTop: NaN });
   }
+  replaceChildren() { this.children = []; }
   get nextElementSibling() { return this.parent.children[this.parent.children.indexOf(this) + 1] ?? null; }
   getAttribute(name) { return this.attributes.has(name) ? this.attributes.get(name) : null; }
   setAttribute(name, value) { this.attributes.set(name, String(value)); }
@@ -270,4 +272,56 @@ test('depreciation-compare-links loads effective-life names, degrades cleanly an
     await bootCompareLinks({ document: doc, fetch: async () => ({ ok: false }), MutationObserver: FakeObserver }),
     [],
   );
+});
+
+const directory = [
+  ['/tools/business-calculators/luxury-car-tax/', 'Luxury car tax calculator', 'Calculator', 'LCT for one car, as a BAS reports it'],
+  ['/tools/accounting-questions/business/#q1', 'When is my BAS due?', 'Question', 'BAS'],
+  ['/tools/bas-due-dates/', 'BAS due dates', 'Calendar', 'business activity statement'],
+  ['/tools/business-calculators/gst-adjustments/', 'GST adjustments calculator', 'Calculator'],
+  ['/tools/business-calculators/gst/', 'GST calculator', 'Calculator', 'GST at 10%'],
+];
+
+test('search puts a page’s own name first, then names that hold every word, then descriptions', () => {
+  const found = (query) => ranked(directoryRows(directory), words(query)).map(({ title }) => title);
+  assert.deepEqual(found('bas'), ['BAS due dates', 'When is my BAS due?', 'Luxury car tax calculator']);
+  assert.deepEqual(found('GST calculator'), ['GST calculator', 'GST adjustments calculator']);
+  assert.deepEqual(found('gst 2026-27'), ['GST calculator', 'GST adjustments calculator'], 'a year on no page is left out');
+  assert.deepEqual(found('2026-27'), []);
+  assert.deepEqual(found('payroll'), []);
+  for (const href of ['https://example.com/', '//example.com/', '/\\example.com/']) {
+    assert.throws(() => directoryRows([[href, 'Elsewhere', 'Page']]), /Unexpected directory destination/);
+  }
+});
+
+test('search lists 8 results, folds the rest, keeps only the latest query and recovers from a failed load', async () => {
+  globalThis.document = new Document();
+  const list = document.createElement('ul');
+  const status = document.createElement('p');
+  const rows = Array.from({ length: 10 }, (_, index) => [`/tools/page-${index}/`, `Lease ${index}`, index ? 'Calculator' : 'Rate table']);
+  const load = globalThis.fetch;
+  const search = directoryResults(list, status);
+  try {
+    globalThis.fetch = async () => ({ ok: false });
+    await search(['lease']);
+    assert.equal(status.textContent, 'Search is unavailable. Browse the links below.');
+    globalThis.fetch = async () => ({ ok: true, json: async () => rows });
+    await Promise.all([search(['lease', '1']), search(['lease'])]);
+    assert.equal(status.textContent, '10 results.');
+    assert.equal(list.children.length, 9, '8 results and 1 fold');
+    const [summary, rest] = list.children[8].children[0].children;
+    assert.equal(summary.textContent, 'Show 2 more');
+    assert.equal(rest.children.length, 2);
+    await search(['lease'], ['Rate table']);
+    assert.equal(status.textContent, '1 result.');
+    assert.equal(list.children[0].children[0].href, '/tools/page-0/');
+    await search(['lease'], [], '/tools/');
+    assert.equal(status.textContent, 'No matches. Try fewer words or browse a collection.');
+    await search([]);
+    assert.equal(status.textContent, '');
+    assert.equal(directoryResults(null, status)(['lease']), undefined);
+  } finally {
+    globalThis.fetch = load;
+    delete globalThis.document;
+  }
 });

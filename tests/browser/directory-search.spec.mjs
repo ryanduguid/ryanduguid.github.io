@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { expect, test } from '@playwright/test';
+import { directoryRows, ranked, words } from '../../assets/directory-search.mjs';
 
 test('the published directory contains unique local destinations from each collection', async ({ request }) => {
   const response = await request.get('/assets/directory.json');
@@ -19,6 +20,30 @@ test('the published directory contains unique local destinations from each colle
     '/tools/depreciation-rates/',
     '/tools/coal-lsl-levy/',
   ]));
+});
+
+// Searches with 1 obvious page. A new page or description must not push that page down.
+test('an obvious search puts the obvious page first', async ({ request }) => {
+  const rows = directoryRows(await (await request.get('/assets/directory.json')).json());
+  const first = Object.fromEntries(Object.entries({
+    'bas': '/tools/bas-due-dates/',
+    'gst': '/tools/business-calculators/gst/',
+    'income tax': '/tools/individual-tax/income-tax/',
+    'tax rates 2026-27': '/rates/individual-income-tax/',
+    'take home pay': '/tools/individual-tax/take-home-pay/',
+    'super guarantee': '/rates/super-guarantee/',
+    'company tax': '/tools/business-calculators/company-tax/',
+    'div 7a': '/tools/business-calculators/div7a/',
+    'stamp duty': '/tools/business-calculators/transfer-duty/',
+    'land tax': '/tools/business-calculators/land-tax/',
+    'capital gains tax': '/tools/business-calculators/cgt/',
+    'depreciation': '/tools/depreciation-rates/',
+    'cents per km': '/rates/cents-per-kilometre/',
+    'hecs': '/tools/individual-tax/study-loan/',
+    'payroll tax': '/tools/business-calculators/payroll-tax/',
+  }).map(([query, href]) => [query, [ranked(rows, words(query))[0]?.href, href]]));
+  expect(Object.fromEntries(Object.entries(first).map(([query, [got]]) => [query, got])))
+    .toEqual(Object.fromEntries(Object.entries(first).map(([query, [, href]]) => [query, href])));
 });
 
 test('enabling search keeps the first tools in place', async ({ page }) => {

@@ -4,7 +4,7 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-import { waitForCalculator } from './calculator-ready.mjs';
+import { resultText, waitForCalculator } from './calculator-ready.mjs';
 
 test('/tools/ renders the 5-collection spotlight without JS and passes axe', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
@@ -319,6 +319,27 @@ test('TC-2: MLS break-even callout shows on surcharge and hides when covered', a
   await form.locator('#income-tax-uncovered').fill('0');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-callout')).toHaveCount(0);
+});
+
+test('TO-2: a share link recalculates when it holds every field in use', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  // Each has a field the form was not using, or a question it had not needed answered.
+  for (const url of ['/tools/individual-tax/income-tax/', '/tools/business-calculators/first-home-owner-grant/',
+    '/tools/business-calculators/franking-account/', '/tools/business-calculators/cgt-rollover/']) {
+    await page.goto(url);
+    const form = page.locator('form[data-calculator]').first();
+    await waitForCalculator(form);
+    await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+    await expect(form).toHaveAttribute('data-calculated', 'true');
+    const result = await resultText(form.locator('output'));
+    await form.getByRole('button', { name: 'Copy share link', exact: true }).click();
+    await expect(form.locator('.calc-utility-status')).toContainText('Share link copied');
+    const link = await page.evaluate(() => navigator.clipboard.readText());
+    await page.goto('about:blank');
+    await page.goto(link);
+    await expect(form.locator('.calc-utility-status')).toHaveText('Shared scenario loaded and calculated.');
+    expect(await resultText(form.locator('output'))).toBe(result);
+  }
 });
 
 test('TO-2: cash calculator excludes both Copy share link and generic JSON controls', async ({ page }) => {

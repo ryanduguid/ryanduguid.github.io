@@ -500,7 +500,8 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       example.hidden = true;
       exampleCleared = false;
       yearFromStorage = false;
-      return staged.size === schema.fields.size && recalculate();
+      // A field in use that the link or file does not hold needs the visitor's answer first.
+      return [...readFormValues(form, schema).keys()].every(name => staged.has(name)) && recalculate();
     };
     const sampleActions = document.createElement('div');
     sampleActions.className = 'calc-utility-actions calc-example-actions';
