@@ -24,5 +24,6 @@ test('an answer shows its tool before its sources', () => {
 test('every calculator and rate page offers 1 report link, which names the page and none of its inputs', () => {
   const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
   for (const layout of ['calculator', 'rate']) assert.equal(read(`_layouts/${layout}.html`).split('{% include report-link.html %}').length, 2, layout);
+  assert.ok(read('_includes/report-link.html').includes('href="https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&amp;location=https://duguid.com.au{{ page.url }}"'));
   assert.deepEqual(read('_includes/report-link.html').match(/{{.*?}}/g), ['{{ page.url }}']);
 });
