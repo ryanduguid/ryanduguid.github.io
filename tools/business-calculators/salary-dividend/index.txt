@@ -34,6 +34,8 @@ The calculator assumes the whole profit is paid out in the year. Profit kept in 
 
 It does not cover salary sacrifice, other concessional contributions, work-related deductions, reportable fringe benefits, net investment losses, family trust distribution tax income, a released first home super saver amount, a super lump sum taxed at 0%, the low income super tax offset, the Medicare levy surcharge, study loan repayments, a spouse or dependants, a non-resident owner, more than one owner, or income years before 2021-22. Super counts at its value after tax, though it stays in the fund until retirement. Have a registered tax agent review the arrangement before relying on a result.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 For 2026-27, a company with $200,000.00 of profit, a base rate entity this year and on last year's figures, pays its owner a $100,000.00 salary and $12,000.00 of super guarantee, pays $22,000.00 of company tax and pays out $66,000.00 as a fully franked dividend. The owner, an Australian resident with private patient hospital cover, no other income and no work-related deductions, takes the standard deduction under section 25-130 and adds the $22,000.00 franking credit under section 207-20, for a taxable income of $187,000.00. Income tax at the resident rates and the Medicare levy on that, less the franking credit as a tax offset, come to $32,000.00, so the owner keeps $134,000.00 in cash, and the super keeps $10,200.00 after the fund's contributions tax of $1,800.00: $144,200.00 in all. All salary would keep $146,463.02 and all dividends $140,130.00; a salary of $178,571.43 keeps the most, $146,463.02. The calculator above opens on this case.
@@ -75,6 +77,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Division 7A calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - PSI rules checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - payroll tax: https://duguid.com.au/tools/business-calculators/payroll-tax/
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/salary-dividend/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

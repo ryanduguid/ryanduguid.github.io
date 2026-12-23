@@ -44,6 +44,8 @@ New South Wales and Tasmania refuse employers with interstate wages in a monthly
 
 Exemptions, rebates, apprenticeships and years before or after 2026-27 are outside this periodic calculation.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 As at 2 December 2026, a New South Wales employer outside a group paying wages all of 2026-27 has $150,000.00 of taxable wages in August and $0.00 interstate. Annualised to $1,766,129.03, payroll tax is $2,620.48 on $566,129.03 above the threshold. The calculator above opens on this case.
@@ -90,6 +92,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

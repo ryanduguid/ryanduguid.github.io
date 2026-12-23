@@ -347,6 +347,8 @@ The 10% rate and the one-eleventh fraction come from ATO: How GST works and the 
 
 The GST calculator does not decide whether a supply is taxable, whether you must be registered for GST or what a BAS should report. Mixed, GST-free and input-taxed supplies need classification first.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A $110 price including GST holds $10 of GST, so the GST-exclusive amount is $100. The calculator above opens on this case.
@@ -380,6 +382,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - ATO: How GST works: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/how-gst-works
 - A New Tax System (Goods and Services Tax) Act 1999: https://www.legislation.gov.au/C2004A00446/latest/text
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/gst/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - Moneysmart GST calculator: https://moneysmart.gov.au/work-and-tax/gst-calculator
@@ -422,6 +425,8 @@ For car expenses under the cents per kilometre method, the rate by income year i
 
 Phone and internet record checklist
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 At 50% business use, the business share of a $20.15 expense is $10.08, with the half cent rounded up. The calculator above opens on this case.
@@ -453,6 +458,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - rate by income year: https://duguid.com.au/rates/cents-per-kilometre/
 - Phone and internet record checklist: https://duguid.com.au/tools/accounting-questions/deductions/#q15
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/business-use/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
@@ -491,6 +497,8 @@ No statutory rate or threshold is applied. Gross profit and margin follow Busine
 
 The margin and markup calculator does not set a price, test whether direct cost is complete or adjust for GST. Use a consistent GST basis and matching period for both figures.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 Selling for $100 something that cost $80 makes $20 of profit: a 20% margin on sales and a 25% markup on cost. The calculator above opens on this case.
@@ -524,6 +532,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - Business Queensland: break-even and profit: https://www.business.qld.gov.au/running-business/finance/essentials/break-even-profit
 - Business Queensland: pricing products and services: https://www.business.qld.gov.au/running-business/marketing-sales/marketing/strategy-planning/pricing-products-services
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/margin/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
@@ -563,6 +572,8 @@ No statutory rate or threshold is applied. The definitions follow Business Queen
 
 The break-even sales calculator does not forecast demand or say that the units can be sold. It uses one price and one variable cost, so use one product or a stable representative mix and a consistent GST basis.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 With $1,000 of fixed costs, a $30 price and $18 of variable cost a unit, each unit contributes $12, so the business breaks even at 84 units, or $2,520 of sales. The calculator above opens on this case.
@@ -594,6 +605,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Business Queensland: break-even and profit: https://www.business.qld.gov.au/running-business/finance/essentials/break-even-profit
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/break-even/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
@@ -633,6 +645,8 @@ No statutory rate or threshold is applied. The method follows the hourly rate pr
 
 The hourly pricing calculator does not test whether customers will pay the rate, compare it with an award or market rate, or add GST to it.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 Costs of $20.15 over 2 hours, with no profit added, need an hourly rate of $10.08, with the half cent rounded up. The calculator above opens on this case.
@@ -662,6 +676,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Business Queensland: pricing products and services: https://www.business.qld.gov.au/running-business/marketing-sales/marketing/strategy-planning/pricing-products-services
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/hourly/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
@@ -725,6 +740,8 @@ Each service fee is multiplied by its annual occurrences (for example 4 for quar
 
 The calculator does not suggest a market rate or decide whether your supply is taxable: add GST only if you are registered for GST and the supply is taxable. Out-of-scope events such as ATO audits, restructures or prior-year catch-ups should be quoted as separate variations rather than absorbed into the scope buffer.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A fixed fee for 18.5 hours at $95.00 an hour with a 40% margin, rounded up to the next $10.00, is $2,930.00 plus $293.00 of GST, $3,223.00 in all: 12 instalments of $268.62 first and $268.58 after that. The calculator above opens on this case.
@@ -756,6 +773,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - hourly pricing calculator: https://duguid.com.au/tools/business-calculators/hourly/
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/fixed-fee/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
@@ -800,6 +818,8 @@ Budget explanation checklist
 
 Monthly Close Controls compares trial balance CSVs and lists material movements for review.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 Actual income of $110 against a $100 budget is a $10 variance, 10% of the budget, rated Favourable. The calculator above opens on this case.
@@ -831,6 +851,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - Budget explanation checklist: https://duguid.com.au/tools/accounting-questions/management-reporting/#q75
 - Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/variance/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
@@ -888,6 +909,8 @@ The calculator assumes a rate that does not change, payments on the same day of 
 
 Loan reconciliation checklist
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A $60,000.00 loan at 7.5% a year, repaid by 60 monthly payments in arrears from 1 July 2026 with a balloon of $18,000.00, needs a $954.09 payment, a last payment of $954.35 and $15,245.66 of interest in all. The calculator above opens on this case.
@@ -930,6 +953,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - car limit: https://duguid.com.au/rates/car-limit/
 - hire purchase and chattel mortgage schedule: https://duguid.com.au/tools/business-calculators/hire-purchase/
 - Loan reconciliation checklist: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q57
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/loan/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - Moneysmart mortgage calculator: https://moneysmart.gov.au/home-loans/mortgage-calculator
@@ -977,6 +1001,8 @@ The schedule does not work out GST, the GST credit or the car limit: it starts f
 
 Leases are not covered: a lessee’s lease under AASB 16 is not worked here. Confirm the treatment with the agreement, the financier’s statements and a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A $60,000.00 hire purchase at 7.5% a year, repaid by 60 monthly payments in arrears from 1 July 2026 with a balloon of $18,000.00, needs a $954.09 payment, a last payment of $954.35 and $15,245.66 of interest in all. The calculator above opens on this case.
@@ -1009,6 +1035,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - australian-accounting: https://github.com/ryanduguid/australian-accounting
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/hire-purchase/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
@@ -1064,6 +1091,8 @@ The calculator does not decide whether a contract is or contains a lease, the le
 
 The comparison does not discount the cash flows, value the asset at the end of the term, apply the prepayment rules to a payment in advance, the luxury car lease rules (it refuses a car above the car limit), small business simplified depreciation or an instant asset write-off, or an asset first used after the commencement date. It takes GST credits on the payment dates rather than at the end of each tax period, and the tax saved at 30 June of each year. Confirm the treatment with the agreement, the financier’s statements and a registered tax agent or auditor.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A lease of 60 monthly payments of $1,000.00 in arrears from 1 July 2026, with no residual value guarantee or purchase option, nothing paid at commencement, no incentives and no restoration costs, is discounted at 7.5% a year compounded monthly. It gives a lease liability of $49,905.31 under paragraph 26 of the leases standard and a right-of-use asset of $50,405.31 once paragraph 24 adds $500.00 of initial direct costs; interest over the term totals $10,094.69. The calculator above opens on this case.
@@ -1099,6 +1128,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - depreciation rates page: https://duguid.com.au/tools/depreciation-rates/
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/lease/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

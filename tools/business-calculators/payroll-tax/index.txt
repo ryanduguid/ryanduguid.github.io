@@ -40,6 +40,8 @@ The payroll tax calculator gives one annual estimate and no advice. It does not 
 
 Confirm the figure with the revenue office or a registered tax agent before relying on it.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 As at 20 November 2026, a New South Wales employer outside a group, paying $1,500,000 of wages for the full year, all of them in New South Wales, deducts $1,200,000 and pays $16,350 of payroll tax on the $300,000 left. The calculator above opens on this case.
@@ -84,6 +86,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - data file: https://duguid.com.au/tools/business-calculators/payroll-tax/payroll-tax-rates.csv
 - payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 - monthly or other periodic returns: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/payroll-tax/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

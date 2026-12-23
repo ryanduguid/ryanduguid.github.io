@@ -75,6 +75,8 @@ The income requirement adds back the business losses and takes out the first hom
 
 Calculate Enter the inputs and calculate.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 An Australian resident sole trader claiming the small business income tax offset, not registered for GST, with no study loan and $20,000.00 of profit plus $60,000.00 of wages in 2026-27, has $5,939.00 a year of tax on that profit to set aside ($1,484.75 a quarter). That counts the $1,000.00 standard deduction on the wages and no other deductions or personal super contributions. The calculator above opens on this case.
@@ -110,6 +112,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - PSI rules checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - calculators and tools: https://www.ato.gov.au/calculators-and-tools
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/sole-trader/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/

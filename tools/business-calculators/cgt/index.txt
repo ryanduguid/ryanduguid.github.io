@@ -84,6 +84,8 @@ Calculate
 
 The form leaves out parcels bought at or before 21 September 1999. It also leaves out returns of capital, demergers, scrip for scrip and other cost base adjustments, roll-overs, the small business concessions, crypto assets, trading stock and sales from 1 July 2027. It also leaves out sales by foreign residents and temporary residents, whose CGT discount is reduced or nil for assets acquired after 8 May 2012. Confirm the figure with the ATO or a registered tax agent before relying on it.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A rental property bought on 1 July 1997 and sold on 1 February 2026 for $496,000.00, with a $206,245.00 cost base, gives a resident individual a $289,755.00 capital gain and, after the discount, a $144,877.50 net capital gain. The individual has no capital losses in the year or carried forward. The calculator above opens on this case.
@@ -156,6 +158,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/cgt/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

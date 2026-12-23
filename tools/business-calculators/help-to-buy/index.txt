@@ -60,6 +60,8 @@ Under the Help to Buy scheme the Commonwealth pays part of the purchase price of
 
 The calculator does not apply for the scheme or decide eligibility. Housing Australia decides the agreed share, financial capacity and any share increase, and a participating lender assesses the loan; you establish each eligibility fact. It does not work the 5-yearly income review or a repayment, the loan, stamp duty or other costs, places in the yearly allocation, or whether a State is a participating State. Nor does it test the other approval criteria of Directions s 14(4): dealing with the vendor at arm’s length, buying the whole property, the mortgage requirements of s 22, the new home contract and timeframe requirements of ss 23 and 24, and insurance. Applications opened on 5 December 2025, so no application could be made on an earlier day of 2025-26. Its price caps and thresholds are as at 29 November 2026, when they applied to the whole of 2026-27; an amendment of the Directions after that day is not reflected. This is general information, not financial advice: check results with Housing Australia and your lender.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A single applicant buying an existing home in a Victorian capital city or regional centre for $700,000 at an agreed share of 30 per cent can receive a $210,000 Commonwealth contribution. That assumes $95,000 of taxable income, an application on 3 August 2026, a lender’s valuation of $700,000 and a $14,000 deposit, and that every eligibility fact of the Help to Buy Program Directions holds. The calculator above opens on this case.
@@ -97,6 +99,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/help-to-buy/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

@@ -42,6 +42,8 @@ Its results match the instant-asset-write-off command of Ryan Duguid’s austral
 
 The calculator does not decide whether a business is a small business entity or medium sized business, whether it chose simplified depreciation, or the taxable use: you state those. It does not work out the small business pool, the car limit, second element costs added later, a balancing adjustment on disposal, backing business investment, or temporary full expensing for entities other than small business entities using simplified depreciation, which it refuses. It refuses an asset acquired on a budget day itself where the limit turns on acquisition after that budget. Results are planning estimates: check them against your records and the ATO’s guidance.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A small business entity using simplified depreciation that first used a $6,800 computer on 18 November 2025 writes off $5,440, its 80% taxable purpose share, in 2025-26. The calculator above opens on this case.
@@ -77,6 +79,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - australian-accounting: https://github.com/ryanduguid/australian-accounting
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

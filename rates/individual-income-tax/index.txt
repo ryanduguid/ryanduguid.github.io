@@ -18,6 +18,8 @@ Last verified 2026-12-18 Sources & method
 
 Read on 14 November 2026 from the ATO’s Tax rates: Australian resident page (last updated 13 August 2026), its Medicare levy reduction for low-income earners page (last updated 30 June 2026) and its myTax Medicare levy reduction or exemption instructions for 2020-21 to 2024-25. The 2026-27 Medicare levy thresholds were read from the Medicare Levy Act 1986 on 17 November 2026. The 2027-28 rates were read on 18 December 2026 from the Treasury Laws Amendment (More Cost of Living Relief) Act 2025 as made.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 The interactive chart needs JavaScript. The published table below gives all values.
 
 2027-28 resident marginal income tax rate steps across taxable income brackets.
@@ -136,6 +138,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Tax rates: Australian resident: https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents
 - Medicare levy reduction for low-income earners: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners
 - Treasury Laws Amendment (More Cost of Living Relief) Act 2025: https://www.legislation.gov.au/C2025A00028/asmade/text
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/individual-income-tax/
 - Medicare Levy Act 1986: https://www.legislation.gov.au/C2004A03351/latest/text
 - Download the table as CSV: https://duguid.com.au/rates/individual-income-tax/individual-income-tax-rates.csv
 - income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/

@@ -32,6 +32,8 @@ Part-day holidays, such as the evenings of Christmas Eve and New Year’s Eve in
 
 ATO tax lodgment and payment due dates follow a separate national rule from general business days: check the BAS due dates holiday table before relying on ‘Any state or territory’ or any state count around 28 September, 3 November, 24 December or 31 December 2026. The calculator covers dates through 31 December 2027. Check the applicable law for which days and which place count towards a deadline. The separate SGC and Payday Super calculator works out those due dates within its own coverage period.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 Counting from the day after 21 December 2026 up to and including 4 January 2027, New South Wales has 7 business days once weekends and its public holidays are left out. The calculator above opens on this case.
@@ -73,6 +75,7 @@ Planning estimate. Confirm the dates and public holidays you count separately.
 - Payday Super business days table: https://duguid.com.au/tools/payday-super/business-days/
 - BAS due dates page: https://duguid.com.au/tools/bas-due-dates/#holiday-table
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/business-days/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

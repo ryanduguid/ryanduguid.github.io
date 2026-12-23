@@ -18,6 +18,8 @@ Sources & method
 
 Read on 12 December 2026 from the ATO’s General interest charge (GIC) rates page (last updated 7 December 2026), which lists every quarter from July 1999. The method is in sections 8AAC and 8AAD of the Taxation Administration Act 1953 (Compilation No. 227, 1 October 2026).
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 The interactive chart needs JavaScript. The published table below gives all values.
 
 Quarterly ATO general interest charge annual rate since July 1999, plotted from the table below.
@@ -187,6 +189,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - General interest charge (GIC) rates: https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates
 - Taxation Administration Act 1953: https://www.legislation.gov.au/C1953A00001/latest/text
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/general-interest-charge/
 - Download the table as CSV: https://duguid.com.au/rates/general-interest-charge/general-interest-charge-rates.csv
 - GIC payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
 - ATO penalties and interest calculator: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/

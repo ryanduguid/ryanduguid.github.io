@@ -18,6 +18,8 @@ Sources & method
 
 Read on 20 September 2026 from the ATO’s FBT rates and thresholds page (last updated 20 May 2026) for the years ending 31 March 2023 to 2027, and its historical rates and thresholds page (last updated 1 April 2026) for the years ending 31 March 2018 to 2022. The 47% rate is set by section 6 of the Fringe Benefits Tax Act 1986, checked 22 September 2026. This citation check does not renew the historical table review. Current table rows were rechecked on 13 November 2026.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Rate and gross-up rates, by FBT year
 
 FBT year ending | FBT rate | Type 1 gross-up | Type 2 gross-up
@@ -82,6 +84,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - FBT rates and thresholds: https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds
 - historical rates and thresholds: https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-historical-rates-and-thresholds
 - Fringe Benefits Tax Act 1986: https://www.legislation.gov.au/C2004A03281/latest/text
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/fbt-rate/
 - Download the table as CSV: https://duguid.com.au/rates/fbt-rate/fbt-rates.csv
 - FBT return calculator: https://duguid.com.au/tools/business-calculators/fbt-return/
 - Source and contact: https://github.com/ryanduguid

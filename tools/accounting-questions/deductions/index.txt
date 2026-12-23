@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/accounting-questions/deductions/
 
 Practical steps, records and official guidance on deductions.
 
-10 of 10 answers checked between 27 September 2026 and 18 December 2026. Other guidance reviewed 11 September 2026. Page updated 18 December 2026.
+10 of 10 answers checked between 27 September 2026 and 18 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -39,7 +39,7 @@ Result: $280.00 working-from-home deduction. In a fictional 2025-26 example, 400
 
 Eligibility, rates and record requirements must be checked for the year; this site does not select the method for you.
 
-Deductions you can claim · Working from home fixed rate method · Business use apportionment calculator
+Work expenses calculator · Deductions you can claim · Working from home fixed rate method
 
 The bold answer was checked on 18 December 2026.
 
@@ -73,7 +73,7 @@ The cents per kilometre rate is 91 cents for 2026-27 (88 cents for 2024-25 and 2
 
 Vehicle type, ownership and entity structure can change which methods are available.
 
-Deductions you can claim · Cents per kilometre rates on this site · Logbook method · Cents-per-kilometre rate table and method
+Work expenses calculator · Deductions you can claim · Cents per kilometre rates on this site · Logbook method
 
 The bold answer was checked on 27 September 2026.
 
@@ -90,7 +90,7 @@ A logbook must cover at least 12 continuous weeks and be broadly representative 
 
 Check the ATO’s required recording period and validity conditions before relying on the logbook.
 
-Deductions you can claim · Logbook method · Cents-per-kilometre rate table and method
+Work expenses calculator · Deductions you can claim · Logbook method
 
 The bold answer was checked on 27 September 2026.
 
@@ -107,7 +107,7 @@ Work out your work use percentage on a reasonable basis over a continuous 4-week
 
 Do not separately claim costs already covered by your chosen working-from-home method.
 
-Deductions you can claim · Mobile phone, mobile internet and other devices · Business use apportionment calculator
+Business use apportionment calculator · Deductions you can claim · Mobile phone, mobile internet and other devices
 
 The bold answer was checked on 27 September 2026.
 
@@ -122,9 +122,9 @@ An employee can deduct the work-related share of an item costing $300 or less st
 1. Record cost, acquisition date, first use, work use share and whether the item forms part of a set.
 2. Check the applicable year’s asset rules and retain the calculation in an asset register.
 
-The depreciation worksheet covers a bounded ordinary first-year method; it does not decide immediate-deduction eligibility.
+The depreciation page gives an asset’s effective life and a year’s deduction; it does not decide whether you can deduct the item immediately.
 
-Deductions you can claim · Assets costing $300 or less · Instant asset write-off · Experimental tax worksheets and supported years
+Depreciation rates and deduction · Deductions you can claim · Assets costing $300 or less · Instant asset write-off
 
 The bold answer was checked on 27 September 2026.
 
@@ -158,7 +158,7 @@ Self-education is deductible when it maintains or improves the specific skills o
 
 A professional label or employer recommendation alone does not settle the tax treatment.
 
-Deductions you can claim · Self-education expenses
+Work expenses calculator · Deductions you can claim · Self-education expenses
 
 The bold answer was checked on 27 September 2026.
 
@@ -190,9 +190,9 @@ Yes, if your aggregated turnover is under $10 million and you use the simplified
 1. Record aggregated turnover, asset cost, acquisition and first use dates, and business use share.
 2. Check the current ATO small business depreciation rules, including exclusions and any applicable election.
 
-The ordinary depreciation worksheet does not determine instant asset write-off eligibility.
+The calculator tests one asset at a time from the dates and costs you enter. It does not decide whether your business is a small business entity or has chosen simplified depreciation.
 
-Starting, registering or closing a business · Instant asset write-off · $20,000 instant asset write-off, new legislation · Experimental tax worksheets and supported years
+Instant asset write-off calculator · Starting, registering or closing a business · Instant asset write-off · $20,000 instant asset write-off, new legislation
 
 The bold answer was checked on 27 September 2026.
 
@@ -216,20 +216,21 @@ The linked repositories have different scopes and supported periods. A preparati
 
 ## Links
 
+- Work expenses calculator: https://duguid.com.au/tools/individual-tax/work-expenses/
 - Deductions you can claim: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim
 - Working from home fixed rate method: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/working-from-home-expenses/fixed-rate-method
-- Business use apportionment calculator: https://duguid.com.au/tools/business-calculators/business-use/
 - Link to question 11: https://duguid.com.au/tools/accounting-questions/deductions/#q11
 - Link to question 12: https://duguid.com.au/tools/accounting-questions/deductions/#q12
 - Cents per kilometre rates on this site: https://duguid.com.au/rates/cents-per-kilometre/
 - Logbook method: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/cars-transport-and-travel/motor-vehicle-and-car-expenses/expenses-for-a-car-you-own-or-lease/logbook-method
 - Link to question 13: https://duguid.com.au/tools/accounting-questions/deductions/#q13
 - Link to question 14: https://duguid.com.au/tools/accounting-questions/deductions/#q14
+- Business use apportionment calculator: https://duguid.com.au/tools/business-calculators/business-use/
 - Mobile phone, mobile internet and other devices: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/tools-computers-and-items-you-use-for-work/mobile-phone-mobile-internet-and-other-devices
 - Link to question 15: https://duguid.com.au/tools/accounting-questions/deductions/#q15
+- Depreciation rates and deduction: https://duguid.com.au/tools/depreciation-rates/
 - Assets costing $300 or less: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/tools-computers-and-items-you-use-for-work/depreciating-assets-you-use-for-work/assets-costing-300-dollars-or-less
 - Instant asset write-off: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/depreciation-and-capital-expenses-and-allowances/simpler-depreciation-for-small-business/instant-asset-write-off
-- Experimental tax worksheets and supported years: https://github.com/ryanduguid/australian-accounting/tree/main/packages/australian-tax-calculators
 - Link to question 16: https://duguid.com.au/tools/accounting-questions/deductions/#q16
 - Clothing, laundry and dry-cleaning expenses: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/clothes-and-items-you-wear-at-work/clothing-laundry-and-dry-cleaning-expenses
 - Link to question 17: https://duguid.com.au/tools/accounting-questions/deductions/#q17
@@ -238,6 +239,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - ATO income, deductions and records: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records
 - Records you need to keep: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/records-you-need-to-keep
 - Link to question 19: https://duguid.com.au/tools/accounting-questions/deductions/#q19
+- Instant asset write-off calculator: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 - Starting, registering or closing a business: https://www.ato.gov.au/businesses-and-organisations/starting-registering-or-closing-a-business
 - $20,000 instant asset write-off, new legislation: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/20000-dollars-instant-asset-write-off
 - Link to question 20: https://duguid.com.au/tools/accounting-questions/deductions/#q20

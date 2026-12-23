@@ -52,6 +52,8 @@ Each service fee is multiplied by its annual occurrences (for example 4 for quar
 
 The calculator does not suggest a market rate or decide whether your supply is taxable: add GST only if you are registered for GST and the supply is taxable. Out-of-scope events such as ATO audits, restructures or prior-year catch-ups should be quoted as separate variations rather than absorbed into the scope buffer.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A fixed fee for 18.5 hours at $95.00 an hour with a 40% margin, rounded up to the next $10.00, is $2,930.00 plus $293.00 of GST, $3,223.00 in all: 12 instalments of $268.62 first and $268.58 after that. The calculator above opens on this case.
@@ -83,6 +85,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - hourly pricing calculator: https://duguid.com.au/tools/business-calculators/hourly/
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/fixed-fee/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

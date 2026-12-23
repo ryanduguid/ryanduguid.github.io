@@ -38,6 +38,8 @@ Before allocating fund income tax, the calculator reserves 15% of each account�
 
 The SMSF member allocation calculator accepts the fund’s net earnings and total income tax directly rather than verifying tax returns, actuarial percentages under section 295-390, non-arm’s length income, no-TFN contributions or fund expenses. It excludes mid-year pension commencements or commutations (assuming pension accounts stay positive all year), TRIS recipients aged 64 or over on 1 July under section 307-80(3), defined benefit pensions, reserves and negative fund tax refunds where an exempt pension holds a positive daily weighted balance.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 In 2025-26, a self-managed super fund opens with $400,000 in Member A (an account-based pension for a member aged 70) and $200,000 in Member B (accumulation). It pays $20,000 of pension payments, receives $20,000 of concessional contributions, earns $30,000 net earnings and pays $4,500 total income tax. Contributions tax takes $3,000, the pension stays exempt from earnings tax as the minimum standard is met, $1,500 of earnings tax falls on the accumulation account and $625,500 remains across both accounts. The calculator above opens on this case.
@@ -67,6 +69,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/smsf-member-allocation/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

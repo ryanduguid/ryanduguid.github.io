@@ -36,7 +36,7 @@
       "6a78072d3636169935318ccde794011b712d3d21503c0ecb2725510dd905197f"
     ],
     "evidence/index.html": [
-      "d23ce0f1fb0327b5d1a4fd271fcd057d8b8d54d42172c51a6ac868712ff07c03"
+      "dfa3157215ad807b26d12734eaf519d85753394a8d40d9963671a97072b4a3fe"
     ],
     "examples/profit-vs-cash-flow/index.html": [
       "19ef6b679623ecc764721c7d648b89c496a2b1fb36e4154112d6b5455758cd18"
@@ -96,37 +96,37 @@
       "2b28b691acaa1a91d742a624895ecb8e2958db69675c7f925010e285ea41cbe8"
     ],
     "tools/accounting-questions/bookkeeping-close/index.html": [
-      "9ef3f6fd8c7835a40a6718ccdbe6b4c660871288f68c3fcc4f0b3bcda630dd4c"
+      "a4b67b7b95ed88538540b8bdb6284269cbd56410ff57aae119e47f57f95bdf80"
     ],
     "tools/accounting-questions/business-setup/index.html": [
-      "a21cb05cd27930ea29f1b82bd4a2e228df93cd85fd67bf93bbc7ee9abafd32a8"
+      "97bd0828dedfe9d122300b7a1d27134e48a1453b8de219bb240b2d4d46d03ef0"
     ],
     "tools/accounting-questions/cash-flow/index.html": [
       "e68154f980e972d10212c9386446e5bc846e70e821293a14ffda0703d645f8d1"
     ],
     "tools/accounting-questions/company-compliance/index.html": [
-      "3ccd730db3a8eee7e311559a8e931b464ed333546521ced476adb94faf3830e2"
+      "383740c47fa0bbdc04b47485a2b229e5a99c9599bbb9e565f46f8fabcbf33d5d"
     ],
     "tools/accounting-questions/deductions/index.html": [
-      "012d17425a5ac72567c0b160712f5ef095c2a13e8d36f6c6f3926defa5c6f74e"
+      "ff823a88924e98daa506d55a6303b12ca6dd48b7168640530881f66fb4812578"
     ],
     "tools/accounting-questions/general-tax/index.html": [
-      "dc71540a51bc85166053455679c828ab57e0793eb1730685bfa6892de9b0c1de"
+      "190351de1451452520e0469dce5d06f3d9d01fde4536fa7b8bdad66588ac6a00"
     ],
     "tools/accounting-questions/gst-bas/index.html": [
-      "a6a3a7704fb5d4bb0396eafbbf34461f8b1ef0a3438d2c8b19a3468632df266b"
+      "ccf9f4f32a10b276c260b2743c1f6d226afaa087da2d72a8f78fe4ee7cebbd74"
     ],
     "tools/accounting-questions/index.html": [
       "c3bcce1fa6dc09a07ca7d266e1059579e8996c15074dbe535a1de5618974998d"
     ],
     "tools/accounting-questions/investments-local/index.html": [
-      "af5622fb73d65d03e799e73e2647028b7c843e3cd3ba6a851046c230c21f7e1f"
+      "2a4ef0567e07cc5d73a82efa9e00c99046fef4452f5e378e9d3193c91536f47a"
     ],
     "tools/accounting-questions/management-reporting/index.html": [
-      "1a45dfbfa9d47d2ca49a04edfe5ae31fd249ca9166bfec0781b765bf6a28e0f5"
+      "166a9a9d6fb6332b7ca544674bf0bac7d08fd4bfe6a72cdcd24efba17d83a0a4"
     ],
     "tools/accounting-questions/payroll-super/index.html": [
-      "302ec0c5c7cd038edc97b2577e014d6b517bcafd8d8f65754d089001924a1971"
+      "4c56b4f6b2ce65936cbe22eb52cfba40d7184f600b6ea10d96cd603db3f8cdc2"
     ],
     "tools/ai-governance-accounting-firms/index.html": [
       "c72e7394820d0181e927f9d37f7512c3f8e33404651bc730a98848e7a1deec87"
@@ -626,13 +626,14 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "3894b71ba063a0ce156111fd2ff14a9dc9c863b92cbfc1c603646aab330d2370"
+    "sitemap.xml": "9ff46e95842771cbe5bd0a5d7a6b6974ad250d5e7678dad54809079eab2cc1f9"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
       "/evidence/#sources-and-review-dates",
       "https://www.legislation.gov.au/F2026L00785/asmade",
       "https://www.legislation.gov.au/F2024L00697/asmade",
+      "https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/cents-per-kilometre/",
       "#rate-by-income-year",
       "#why-the-rate-changed",
       "#how-the-method-works",
@@ -652,6 +653,7 @@
       "https://www.legislation.gov.au/C1936A00027/latest/text",
       "https://www.rba.gov.au/statistics/tables/",
       "https://www.ato.gov.au/tax-rates-and-codes/division-7a-benchmark-interest-rate",
+      "https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/div7a-benchmark-rate/",
       "#rate-by-income-year",
       "#how-to-work-it-out",
       "#what-the-rate-is-for",
@@ -672,6 +674,7 @@
       "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
       "https://www.legislation.gov.au/C2025A00057/asmade",
       "https://www.legislation.gov.au/C2004A04402/latest/text",
+      "https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/super-guarantee/",
       "#current-rate",
       "#rate-history",
       "#worked-example",
@@ -691,9 +694,9 @@
     ]
   },
   "protected_main_text": {
-    "rates/cents-per-kilometre/index.html": "d3f218f7bd7fa4d190f9c429209d9fce1828f4197069d6b0616d8a0abe58805e",
-    "rates/div7a-benchmark-rate/index.html": "349b1197a516da7c28e8aec1b43817d2eb7166e6606891e8b03750f4c5b6ccb1",
-    "rates/super-guarantee/index.html": "0cbdba5eb572c4af581f5505530c22b9f3b2d423b40eed889487ca5486ea2df4"
+    "rates/cents-per-kilometre/index.html": "0a8dfaded00e6d71dc10c2c9f9146906938357957125bad2d8866634ea9ec30e",
+    "rates/div7a-benchmark-rate/index.html": "aaff7b0b28362f84f4777c4befc8b8d5561fc94269998542522068038df1d960",
+    "rates/super-guarantee/index.html": "7f956e2e5fc37145115e5353ee0c175ca1952c54669a65ffc572c1f955317733"
   },
   "protected_text": {
     "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 8306,

@@ -44,6 +44,8 @@ The calculator tests one asset or cash-generating unit under AASB 136. Value in 
 
 The calculator does not estimate cash flows, a terminal value, a discount rate or fair value, or identify the unit. It refuses an asset carried at a revalued amount, whose loss is a revaluation decrease (paragraph 60), a unit with goodwill and a non-controlling interest, which Appendix C tests with goodwill grossed up where the non-controlling interest is measured at its proportionate share, and allocates between the parent and that interest, goodwill on its own (paragraph 81) and a rate of nil or above 100%. It does not reverse an earlier impairment loss, allocate corporate assets or test a group of units. This is general information, not advice.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A cash-generating unit expected to earn $100 next year, discounted at a pre-tax 10%, with a fair value less costs of disposal of $700. It carries goodwill of $200, Plant of $600 that cannot go below $550 and Building of $400, all at cost with no non-controlling interest, in 2025-26. The recoverable amount is $700 and the impairment loss $500: $200 to goodwill and $300 to the other assets. The calculator above opens on this case.
@@ -81,6 +83,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/impairment-test/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

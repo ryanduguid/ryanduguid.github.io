@@ -72,6 +72,8 @@ Confirm eligibility, contribution classification, any transitional treatment and
 
 Estimate your upfront duty and any first home buyer concessions with HomeReady Australia’s NSW stamp duty calculator.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A first home super saver determination stating $8,500 of concessional contributions, $5,000 of non-concessional contributions and $850 of associated earnings allows a release of up to $14,350. Requesting $14,350 adds the concessional contributions and earnings, $9,350, to assessable income under section 313-20 and gives a tax offset of $2,805 under section 313-25. The calculator above opens on this case.
@@ -107,6 +109,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - First Home Super Saver Tax Act 2017: https://www.legislation.gov.au/C2017A00133/asmade
 - Treasury Laws Amendment (2023 Measures No. 3) Act 2023, Schedule 4, items 28 and 30: https://www.legislation.gov.au/C2023A00075
 - NSW stamp duty calculator: https://homereadyaustralia.com.au/stamp-duty-calculator-nsw.html
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/fhss/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/

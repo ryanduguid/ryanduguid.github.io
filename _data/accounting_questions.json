@@ -464,16 +464,12 @@
       "label": "Announced tax measures and enacted law",
       "url": "/rates/announced-not-yet-law/"
     },
-    "car": {
-      "label": "Cents-per-kilometre rate table and method",
-      "url": "/rates/cents-per-kilometre/"
-    },
     "cash": {
       "label": "13-week cash forecast",
       "url": "/tools/business-calculators/cash/"
     },
     "loan": {
-      "label": "Monthly loan payment calculator",
+      "label": "Loan repayment schedule calculator",
       "url": "/tools/business-calculators/loan/"
     },
     "staff": {
@@ -555,6 +551,10 @@
     "sole-trader": {
       "label": "Sole trader tax calculator",
       "url": "/tools/individual-tax/sole-trader/"
+    },
+    "business-loss": {
+      "label": "Non-commercial losses calculator",
+      "url": "/tools/individual-tax/sole-trader/#non-commercial-losses"
     },
     "psi": {
       "label": "Personal services income calculator",
@@ -800,7 +800,7 @@
       ],
       "boundary": "This website does not collect payments or supply bank details.",
       "source": "pay",
-      "tool": "payment-plan",
+      "tool": "",
       "fact": "You can pay the ATO by BPAY, direct deposit, debit card, Government EasyPay, in person at Australia Post or through an international money remitter. Credit card payments are accepted until 30 June 2027.",
       "fact_sources": [
         "how-to-pay",
@@ -947,7 +947,7 @@
       ],
       "boundary": "Check the ATO’s required recording period and validity conditions before relying on the logbook.",
       "source": "deductions",
-      "tool": "car",
+      "tool": "work-expenses",
       "fact": "A logbook must cover at least 12 continuous weeks and be broadly representative of your travel. It stays valid for 5 years, but you need a new 12-week logbook if your circumstances change.",
       "fact_sources": [
         "logbook"
@@ -1050,7 +1050,7 @@
         "Record aggregated turnover, asset cost, acquisition and first use dates, and business use share.",
         "Check the current ATO small business depreciation rules, including exclusions and any applicable election."
       ],
-      "boundary": "The calculator tests one asset at a time from the dates and costs you enter.",
+      "boundary": "The calculator tests one asset at a time from the dates and costs you enter. It does not decide whether your business is a small business entity or has chosen simplified depreciation.",
       "source": "business",
       "tool": "write-off",
       "fact": "Yes, if your aggregated turnover is under $10 million and you use the simplified depreciation rules. You can deduct the full cost of each eligible asset costing less than $20,000 that is first used or installed ready for use in the year. The $20,000 limit applied in 2025-26 and is permanent from 1 July 2026.",
@@ -1223,8 +1223,9 @@
       ],
       "boundary": "A loss in the accounts does not automatically offset salary in the tax return.",
       "source": "business",
-      "tool": "sole-trader",
-      "fact": "Only if you meet the non-commercial loss rules: your income for the income requirement must be under $250,000 and you must pass one of 4 tests, such as earning at least $20,000 of assessable income from the business. Otherwise the loss is deferred.",
+      "tool": "business-loss",
+      "fact": "Only if you meet the non-commercial loss rules. Usually your income for the income requirement must be under $250,000 and you must pass one of 4 tests, such as earning at least $20,000 of assessable income from the business. A primary production or professional arts business with under $40,000 of other income is excepted, and the ATO can use a discretion. Otherwise the loss is deferred.",
+      "fact_checked": "2026-12-23",
       "fact_sources": [
         "ncl"
       ]
@@ -1395,7 +1396,7 @@
         "Record the original period, error type, amount, discovery date and supporting transactions.",
         "Apply the ATO’s correction conditions and retain the approved amendment or later-period adjustment."
       ],
-      "boundary": "Do not choose a later-period correction without checking the period of review and the 4-year credit time limit.",
+      "boundary": "Do not choose a later-period correction without checking the period of review, the 4-year credit time limit and, if you underpaid, the time and value limits for debit errors.",
       "source": "gst",
       "tool": "gst-corrections",
       "fact": "You can generally correct a GST error on a later BAS lodged within the period of review for the period of the error, but not to claim GST credits after the 4-year time limit, and not more than once. Revising the earlier BAS instead can attract penalties or general interest charge.",
@@ -1432,7 +1433,7 @@
       "answer": "Test receipt at the employee’s fund against the applicable deadline.",
       "steps": [
         "Record payday, pathway, amount, remittance date and confirmed fund receipt date.",
-        "Use the existing timing example to distinguish timely remittance from evidence of timely receipt."
+        "Use the calculator for the last day the fund can receive the money, and keep evidence of receipt apart from the date you paid."
       ],
       "boundary": "The calculator works out one payday for one employee; it does not show that the fund received the money.",
       "source": "super",
@@ -1632,7 +1633,7 @@
         "Keep the receipt, purpose and repayment evidence, and separate any business portion.",
         "For a sole trader, review drawings; for a company, review the director or shareholder account and tax consequences."
       ],
-      "boundary": "A company payment cannot automatically be treated as sole-trader drawings.",
+      "boundary": "A company payment cannot automatically be treated as sole-trader drawings. The calculator gives the minimum yearly repayment on a company loan; it does not show how to record the purchase.",
       "source": "records",
       "tool": "div7a"
     },
@@ -1674,9 +1675,9 @@
       "answer": "Split each repayment using the loan statement and the agreement. Interest is a finance cost; principal reduces the loan balance.",
       "steps": [
         "Reconcile opening principal, advances, principal repayments and closing principal.",
-        "Use the loan calculator to sense-check a fixed-rate monthly schedule, then compare with the lender’s statement."
+        "Use the loan calculator to sense-check a fixed-rate schedule, then compare with the lender’s statement."
       ],
-      "boundary": "Fees, daily interest, variable rates and balloons need the actual lender schedule.",
+      "boundary": "Fees, daily interest and variable rates need the actual lender schedule.",
       "source": "cash",
       "tool": "loan"
     },
@@ -1801,7 +1802,7 @@
         "Put the purchase price into the relevant cash week for the outright option.",
         "For finance, schedule deposit, fees, repayments and any balloon; compare the cash minimum and total cost."
       ],
-      "boundary": "The loan calculator assumes fixed monthly payments with no fees or balloon. Tax and ownership effects require separate review.",
+      "boundary": "The loan calculator assumes a rate that does not change, regular payments and no fees, and it can include a balloon. Tax and ownership effects require separate review.",
       "source": "cash",
       "tool": "loan",
       "keywords": "cashflow"
@@ -2001,7 +2002,7 @@
       "answer": "Test the company’s income and aggregated turnover conditions for the relevant year.",
       "steps": [
         "Reconcile taxable income, passive income categories and connected entity information.",
-        "Use the existing company tax example only after the inputs and applicable conditions have been established."
+        "Use the calculator only after the inputs and applicable conditions have been established."
       ],
       "boundary": "The calculator applies the base rate entity test to the figures you enter; accounting profit alone does not settle it.",
       "source": "company",
@@ -2020,7 +2021,7 @@
         "Gather payroll records, dividend documents or loan terms and trace each payment.",
         "Review withholding, super, franking and Division 7A consequences before posting or reclassifying it."
       ],
-      "boundary": "Changing the ledger label does not change the underlying transaction.",
+      "boundary": "Changing the ledger label does not change the underlying transaction. The calculator compares the tax on salary and dividends; it does not show how to record a payment.",
       "source": "company",
       "tool": "salary-dividend",
       "fact": "Wages and director’s fees are assessable income to you, and the company must withhold PAYG from them. A loan to a shareholder or their associate can be treated as a dividend under Division 7A unless it is repaid, or put under a complying written agreement, before the company’s lodgment day.",
@@ -2037,7 +2038,7 @@
       "answer": "Review company payments, loans and debt forgiveness involving shareholders or associates under Division 7A.",
       "steps": [
         "Reconcile the person’s account and gather agreements, dates and repayment evidence.",
-        "Use the existing review case to organise the evidence and identify unresolved legal questions."
+        "Organise the evidence and list the legal questions still to be resolved."
       ],
       "boundary": "The calculator gives a minimum yearly repayment; it does not decide whether a loan is complying or whether a deemed dividend arises.",
       "source": "div7a-source",
@@ -2054,7 +2055,7 @@
       "answer": "Use the minimum yearly repayment calculation for an established complying loan and the correct year.",
       "steps": [
         "Gather the relevant opening balance, benchmark rate, remaining term and qualifying repayments.",
-        "Reproduce the existing Division 7A case, then retain the inputs and compare required with actual qualifying repayments."
+        "Work out the minimum repayment with the calculator, keep the inputs and compare the amount with the actual qualifying repayments."
       ],
       "boundary": "Eligibility, amalgamation and repayment classification must already have been reviewed.",
       "source": "div7a-source",
@@ -2089,7 +2090,7 @@
       "answer": "Build the distribution file from the deed, beneficiary position, income calculation and trustee decision.",
       "steps": [
         "Check the deed and timing requirements, prepare the relevant income and distribution schedules, and retain resolutions.",
-        "Use the existing trust example to separate arithmetic from missing documents and unresolved entitlement."
+        "Use the trust checks for the arithmetic only, and list missing documents and unresolved entitlements separately."
       ],
       "boundary": "The tool cannot validate a deed or cure a late or ineffective trustee decision.",
       "source": "trust-source",
@@ -2126,7 +2127,7 @@
         "Gather vehicle records or expense invoices, employee contributions and any claimed exemption evidence.",
         "Apply the appropriate valuation method and reconcile the resulting taxable value to the FBT workpaper."
       ],
-      "boundary": "The calculator values one car. Other benefits, such as a private expense you pay, need their own valuation, and it does not decide whether a benefit or exemption exists.",
+      "boundary": "The calculator values one car. Other benefits, such as a private expense you pay, need their own valuation, and it does not decide whether a benefit arises. It checks the electric cars exemption from the facts you enter, but no other exemption.",
       "source": "fbt-source",
       "tool": "fbt",
       "fact": "A company car used or available for private use by an employee or their associate can attract FBT unless an exemption applies. Paying or reimbursing an employee’s expense can create an expense payment fringe benefit. For the year ending 31 March 2027, FBT is 47% of the grossed-up taxable value.",
@@ -2220,7 +2221,7 @@
         "Gather purchase and sale contracts, costs, ownership and occupancy history, and capital works records, and for a property acquired before 1 July 2027 and sold on or after that date, its market value immediately before that date, where required.",
         "Review any exemptions, adjustments, residency and discount conditions before calculating the net result."
       ],
-      "boundary": "A sale price minus purchase price calculation can omit material tax adjustments.",
+      "boundary": "A sale price minus purchase price calculation can omit material tax adjustments. The calculator covers sale contracts from 1 July 2020 to 30 June 2027.",
       "source": "cgt",
       "tool": "cgt",
       "fact": "The capital gain is the capital proceeds less the cost base. An Australian resident individual who owned the property for at least 12 months can usually reduce the gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the first enacted stage of reform treats gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date. An owner can choose to keep the current rules for an eligible new residential dwelling or affordable housing.",
@@ -2240,7 +2241,7 @@
         "Retain trade records, cost base adjustments, holding periods and carried-forward loss balances, and for shares acquired before 1 July 2027 and sold on or after that date, each holding’s market value immediately before that date, where required.",
         "Reconcile the final calculation to the year’s CGT schedule and keep the remaining loss record."
       ],
-      "boundary": "The calculator works out one sale at a time, so gains and losses from several sales still need to be brought together.",
+      "boundary": "The main form works out one sale. The share parcels form below it nets several share sales in 2025-26 or 2026-27. Neither nets sales from 1 July 2027.",
       "source": "cgt",
       "tool": "cgt",
       "fact": "Apply capital losses first. An Australian resident individual who owned the shares for at least 12 months can then reduce the remaining gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the first enacted stage of reform treats gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date.",

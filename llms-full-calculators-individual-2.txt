@@ -51,6 +51,8 @@ The calculator covers 2021-22 to 2026-27, for contributions to accumulation inte
 
 Confirm the figures with your Division 293 notice from the ATO or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 In 2026-27, $240,000 of Division 293 income and $15,000 of low tax contributions go $5,000 over the threshold, so Division 293 tax is $750. The calculator above opens on this case.
@@ -91,6 +93,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/division-293/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
@@ -141,6 +144,8 @@ The calculator works the measures only. It does not decide whether an offset, th
 
 It does not add a spouse’s income, work out family tax benefit or child care subsidy income, which also count a partner’s, or the Commonwealth Seniors Health Card income test, which Services Australia applies. It takes each amount as you enter it: it does not decide what is a reportable fringe benefit, target foreign income or a tax-free pension, or work out excess concessional contributions. Confirm the figures with the ATO’s income tests calculator or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A person has $50,420 of taxable income and no first home super saver amount, $4,560 of reportable fringe benefits from an employer not exempt under section 57A, $15,000 of reportable employer super contributions and no deductible personal contributions. With a $1,250 net financial investment loss and no rental loss and $2,580 of exempt foreign employment income, their study and training support loan repayment income is $73,810. The calculator above opens on this case.
@@ -180,6 +185,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - When you must repay your loan: https://www.ato.gov.au/individuals-and-families/study-and-training-support-loans/when-must-you-repay-your-loan
 - income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/income-tests/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
@@ -245,6 +251,8 @@ The projection covers one accumulation account from 2026-27, with the rules of t
 
 Use your fund’s own retirement estimate or a financial adviser for a forecast you would act on.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A 30-year-old has $50,000.00 in super and earns $80,000.00 with employer contributions of 12% and no salary sacrifice or after-tax contributions. Assuming a 6.1% yearly return, fees of 0.11% of the balance plus $59.00 a year, insurance of $599.00 a year and wage growth of 3.7%, they are projected a year at a time from 2026-27, with the fund's contributions tax and its deduction for fees and premiums, to retire at 67 with $2,068,319.69, or $539,266.80 after deflating to today's dollars at 3.7% a year, the rate ASIC's calculator instrument assumes. The calculator above opens on this case.
@@ -284,6 +292,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/super-projection/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
@@ -355,6 +364,8 @@ The calculator refuses a person who held a temporary visa at any time in the yea
 
 It leaves out contributions your fund had not received by 30 June, LISTO the ATO estimates without a return, concessional contributions to constitutionally protected funds and other amounts LISTO disregards, a deceased person’s income, interest on late payments, and 2019-20 and earlier. It does not cover 2027-28, when the law changes LISTO and the co-contribution thresholds are not yet published. It takes each amount and answer as you enter them; confirm them with your fund, the ATO or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 For 2023-24, a resident has $35,000 of assessable income, no reportable fringe benefits, no reportable employer super contributions and no business deductions, so a total income under section 8 of the co-contribution Act of $35,000, all of it eligible income. They make $1,040 of personal super contributions without claiming a deduction, are under the age limit, have lodged a return, held no temporary visa, stayed within the non-concessional cap and had a total super balance below the cap, so they get a super co-contribution of $500: half the contributions is $520, capped at $500. The calculator above opens on this case.
@@ -396,6 +407,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/government-super/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
@@ -476,6 +488,8 @@ The calculator refuses reversionary income streams, a child recipient’s cap, c
 
 The charge ended for 2021-22 and later years; the release needs every base rate of the contributions year, so 2026-27 is not yet worked. A partial release, ENCC tax on amounts not released and the interest on unpaid amounts are not covered. Confirm the result with your fund, the ATO or a registered tax agent before relying on it.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A retirement phase income stream of $1,600,000.00 started on 2 August 2017, a commutation of $1,630,000.00 on 7 September 2019 and a new stream of $1,640,000.00 on 12 October 2019 leave a transfer balance of $1,610,176.42 at 31 December 2019. Excess transfer balance earnings are credited daily, and against a $1,600,000.00 cap the excess is $10,176.42. As a first excess, the tax on $178.65 of those earnings is $26.80. The calculator above opens on this case.
@@ -511,6 +525,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/transfer-balance/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
@@ -557,6 +572,8 @@ A transition to retirement income stream also has a maximum: no more than 10% of
 
 The calculator works 2024-25 to 2027-28 with the factors from 2023-24; it does not apply the halved factors of 2019-20 to 2022-23. It does not cover market-linked or other non-account-based pensions, whether a condition of release has ended a transition to retirement maximum, commutations, the year a member dies, or payments that fall short. It takes the balance, age and start day as you enter them; confirm them with your fund, the ATO or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 For 2026-27, a super income stream whose account balance at the start of the year is $600,000, paid to a member aged 67 on that day for the whole year, must pay at least $30,000 in the year. That is the percentage factor for that age, applied to the balance and rounded. The calculator above opens on this case.
@@ -590,6 +607,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/pension-minimum/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
@@ -646,6 +664,8 @@ The exceptions are a working holiday maker with no other assessable income and t
 
 The calculator covers one individual’s own return for 2020-21 to 2025-26. It does not cover a return as a trustee, partner, agent or ship’s master, a company or other full self-assessment taxpayer, or a substituted accounting period. No instrument for 2026-27 had been made when the calculator was built, so that year is refused. It does not decide your residency or test the conditions it takes as your answers, and it does not apply the separate instrument for parents liable for or entitled to child support: a parent the main instrument does not require to lodge is told to check that one. It does not say whether lodging would be worthwhile: you may still lodge, for example to get a refund of tax withheld, and the ATO may ask you to lodge. A registered tax agent’s lodgment program may allow a later date than 31 October.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 An Australian resident for the whole of 2025-26 with $15,000 of taxable income who had an amount withheld under PAYG withholding from payments other than those the paragraph excludes must lodge a return under paragraph 6(2)(a) of that year's lodgment instrument, by 31 October 2026. That holds as they were not a working holiday maker, whom paragraph 7(1)(f) can relieve. The calculator above opens on this case.
@@ -680,6 +700,7 @@ Planning estimate. Confirm whether you must lodge and the due date separately.
 ## Links
 
 - 183-day residency day count: https://duguid.com.au/tools/individual-tax/residency-days/
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/lodgment-required/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
@@ -732,6 +753,8 @@ The exception needs the Commissioner to be satisfied of both facts: your usual p
 
 The calculator does not decide whether you are an Australian resident. The 183-day test is one of 4. You are also a resident if you reside in Australia according to ordinary concepts, if your domicile is in Australia and your permanent place of abode is not outside Australia, or if you are a PSS member or a CSS eligible employee, or the spouse or child under 16 of one (the Commonwealth superannuation fund test). Those tests turn on facts and judgements this page does not ask for; read TR 2023/1 for each. Nor does it test your usual place of abode or intention, apply a tax treaty’s tie-breaker rules for a person resident in 2 countries, or work out part-year residency or the tax that follows. Confirm your residency with the ATO or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 In 2025-26, someone in Australia from 1 July 2025 to 30 September 2025 and from 15 November 2025 to 31 March 2026 counts 229 days, part days in full, against the 183 days the day-count test in the resident definition needs. So they are a resident under that test, as their usual place of abode is not outside Australia and the Commissioner's exception, which needs both an abode outside Australia and no intention to take up residence here, does not apply. The calculator above opens on this case.
@@ -765,6 +788,7 @@ Planning estimate. Confirm residency and the dates you count separately.
 ## Links
 
 - TR 2023/1: https://www.ato.gov.au/law/view/document?docid=TXR/TR20231/NAT/ATO/00001
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/residency-days/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
@@ -813,6 +837,8 @@ Half of the tax free and taxed amounts over the cap is assessable income, with n
 
 The calculator does not decide which of your income is defined benefit income or whether it is concessionally treated; it takes the amounts as you enter them. It does not work the tax on the assessable amount, the withholding a fund applies under Schedule 13, capped defined benefit income streams for the transfer balance account, or the 2017 transitional rules for death benefit dependants. Confirm the amounts with your fund, the ATO or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 In 2025-26, $140,000 of defined benefit income from tax-free and taxed elements exceeds the $125,000 defined benefit income cap by $15,000, and half of that, $7,500, is assessable income. The calculator above opens on this case.
@@ -844,6 +870,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/defined-benefit-income-cap/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
@@ -902,6 +929,8 @@ For 2025-26 the ATO’s instructions also give 2 shortcuts: 8% of a UK State Pen
 
 The calculator does not work out the purchase price, residual value or life expectation factor, convert foreign currency, or apply a tax treaty. It refuses an annuity partly commuted, one not paid for the whole year, and one whose relevant number the Commissioner must set: for those, ask the ATO for a determination of the deductible amount. It does not cover Australian super income streams. Confirm the figures with the ATO or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 In 2025-26, a foreign pension of $20,000.00 for the whole year has a deductible amount of $11,217.05 under section 27H(2), leaving $8,782.95 assessable. Its undeducted purchase price is $200,000.00, with no residual capital value, and its relevant number is 17.83 years from the life expectation factor. The calculator above opens on this case.
@@ -935,6 +964,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/foreign-pension-upp/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/

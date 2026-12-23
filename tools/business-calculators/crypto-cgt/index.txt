@@ -46,6 +46,8 @@ Selling crypto or swapping it for another crypto asset is CGT event A1 (section 
 
 On this page the calculator works one sale or swap by a resident individual from up to 3 parcels of one crypto asset, first in, first out. If your records identify the units sold, you may use those parcels instead (TD 33). Its tool also takes trusts, super funds and companies, selected parcels, several disposals, staking rewards and airdrops, chain splits, lost or stolen crypto and personal use assets. It does not decide whether crypto is a personal use asset, held as an investment or held in a business, or what a market value is: you establish those. It leaves out crypto held as trading stock or in a business, decentralised finance, wrapping and lending, gifts, fees paid in crypto, non-fungible tokens (NFTs), transfers between your own wallets, foreign and temporary residents, the small business concessions and crypto bought on or before 21 September 1999, which it refuses. It works 2025-26 and 2026-27. Results are planning estimates: check them against your records and the ATO’s guidance.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 An individual who bought 100 Coin A on 5 July 2025 for $15,000 and swapped 20 of them on 15 November 2025 for 100 Coin B worth $6,000 makes a $3,000 capital gain in 2025-26. There is no discount, as the coins were held for less than twelve months, and the Coin B received has a $6,000 cost base: the market value of the Coin A given, taken as equal to the value received. The calculator above opens on this case.
@@ -88,6 +90,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/crypto-cgt/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
