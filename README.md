@@ -25,7 +25,7 @@ The site publishes its pages as registers, each under one top-level path.
 - `/works-with/` lists existing tools by software, starting with Xero and Claude, with setup requirements and read and write boundaries.
 - `/evaluate/` holds 3 reproducible evaluations with fabricated inputs and expected results.
 - `/rates/` holds maintained Australian rate tables with primary sources and review dates, each rendered by `_layouts/rate.html` from its front matter, and `/rates/register/register.json` is a versioned machine-readable register, which so far carries one series, the Coal LSL levy percentage. `/rates/` itself lists every table with its current value and Source checked date.
-- `/tools/accounting-questions/` indexes 100 question guides; each of the 10 topic pages under it carries 10 answers with search and checklist downloads. The pages are stubs rendered by `_layouts/question-topic.html` from `_data/accounting_questions.json`.
+- `/tools/accounting-questions/` indexes 101 question guides; each of the 10 topic pages under it carries 10 answers, or 11 for companies and trusts, with search and checklist downloads. The pages are stubs rendered by `_layouts/question-topic.html` from `_data/accounting_questions.json`.
 - `/tools/business-calculators/` indexes 110 business calculators, one page each under it, rendered by `_layouts/calculator.html` from `_includes/calculators/`. The 13-week cash scenario, the loan schedule, the hire purchase schedule and the AASB 16 lease have CSV export.
 - `/tools/individual-tax/` indexes 25 individual tax calculators, rendered the same way. It covers income tax with a refund estimate, take-home pay with PAYG withholding from 2021-22, study and training loan repayment, and a sole trader's tax and GST set-aside from 2020-21 to 2026-27. It also covers salary packaging with an FBT-exempt employer from 2022-23, novated leases with the electric car exemption from 2023-24, Division 293 tax from 2021-22 to 2026-27, the lump sum in arrears tax offset, income tests and concessional contributions cap with carry-forward from 2024-25 to 2026-27, Schedule 5 withholding for a 2026-27 bonus or back payment and a super projection from 2026-27 on ASIC's default assumptions. The government super amounts calculator works the super co-contribution, LISTO and the spouse contribution tax offset for 2020-21 to 2026-27. The first home super saver calculator uses an ATO determination or estimates the maximum from a voluntary contribution ledger and SIC rates through 31 December 2026. The 183-day residency day count adds up the days in Australia in an income year from 2020-21 to 2026-27 and checks them against the 183-day test, without deciding residency. The employee share scheme discount calculator works out what Division 83A includes for shares and rights acquired from 1 July 2015, for 2020-21 to 2026-27, upfront or at the deferred taxing point. The HELP indexation calculator works out the HELP debt after indexation on 1 June from 2020 to 2026, with the 20% reduction of 2025 and what a voluntary repayment before 1 June saves. The published cases run in `scripts/individual-tax.test.mjs`. The independent tax table cases run in the `individual_tax_oracle` test.
 - `/tools/ozzit/` documents the Ozzit Excel function library, with one page per module under `functions/`, rendered by `site-tools build_ozzit_reference` from the function reference of the release `scripts/release_record.json` names.
@@ -155,14 +155,14 @@ npm run test:browser
 
 Playwright starts the site with `cargo run --release` and waits 6 minutes for it. A first release build can take longer. Set `SITE_TOOLS` to the path of an installed `site-tools` binary to skip that build, as CI does.
 
-Weekly CI checks navigation and calculator privacy in mobile WebKit and desktop Firefox. After a layout or form change, run the full WebKit suite in the iPhone-sized project. Desktop checks and Chromium screenshot comparisons skip.
+Weekly CI runs the whole suite in mobile WebKit and desktop Firefox. A failed weekly run, or a failed run after a merge to `main`, opens or updates a GitHub issue that names the jobs. After a layout or form change, also run the WebKit suite yourself in the iPhone-sized project. Desktop checks and Chromium screenshot comparisons skip.
 
 ```bash
 npx playwright install webkit
 npm run test:browser:webkit
 ```
 
-After a table or layout change, run the full Firefox suite. Its desktop project also checks phone widths.
+After a table or layout change, also run the Firefox suite. Its desktop project also checks phone widths.
 
 ```bash
 npx playwright install firefox
@@ -236,6 +236,8 @@ fails when a documented header or redirect is missing, a `mailto:` link no
 longer arrives intact or Rocket Loader rewrites the scripts; it runs weekly from `source-freshness.yml`.
 `.github/workflows/live-site.yml` opens the published site every day, runs 4 calculators and the
 depreciation finder with fictional figures, reads 20 depreciation pages and checks both certificates.
+It also runs the official tax examples in `scripts/official-examples-*.test.mjs` against the calculator
+files the site serves, using the examples from the published commit.
 It opens an issue when a check fails 3 times or the run does not finish, and closes it after a clean
 run. Run the same checks with `npm run test:live`.
 

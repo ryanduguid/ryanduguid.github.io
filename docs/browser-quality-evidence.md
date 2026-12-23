@@ -61,6 +61,9 @@ failure below. It was resolved on 5 October. Physical Safari remains untested.
    through fresh URLs, enable the form and return focus without clearing inputs.
    The regression tests cover either module failing, another failed retry and
    successful calculation after recovery. Both complete browser suites pass.
+   On 24 December 2026 a retry in WebKit still failed after a shared module such
+   as `money.mjs` was lost, because WebKit keeps a failed dependency. A retry now
+   imports each dependency by its own URL first.
 2. First-screen budgets: resolved. The 9 calculators, the Coal LSL example
    button, the Payday decision line and the first question of all 10 topic
    pages end inside 664 pixels at 390 pixels wide in both browsers. The topic

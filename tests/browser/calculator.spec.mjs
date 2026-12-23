@@ -176,7 +176,14 @@ test('calculator privacy blocks direct native submission after normal keyboard c
   await expect(page.locator('[data-result-kind="levy"] strong')).toHaveText('$270.00');
   await page.locator('#sacrificed').fill(FIGURE);
   await expectNativeSubmissionBlocked(page, () =>
-    page.locator('#calc-form').evaluate((form) => HTMLFormElement.prototype.submit.call(form)));
+    page.locator('#calc-form').evaluate((form) => {
+      try {
+        HTMLFormElement.prototype.submit.call(form);
+      } catch (error) {
+        // The standard makes this submission do nothing. Firefox refuses it with this exception.
+        if (error.name !== 'NS_ERROR_FAILURE') throw error;
+      }
+    }));
 });
 
 test('a negative amount gets the page wording, not the browser validation text', async ({ page }) => {

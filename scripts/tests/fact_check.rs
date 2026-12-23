@@ -902,6 +902,26 @@ const BAS_ONLINE_TERMS_ON_PAGE: [&str; 8] = [
     "any other statement whose original due date is not the 28th",
 ];
 
+/// The registered agent lodgment program 2026-27 as the ATO's individuals and trusts,
+/// companies and super funds and FBT return pages showed it on 24 December 2026: the
+/// lodgment and payment dates of each row of the page's tax return table, in order. An
+/// empty payment date is one the page gives by rule, not by day.
+const TAX_AGENT_RETURNS: [(&str, &str); 13] = [
+    ("2026-10-31", ""),
+    ("2027-01-31", ""),
+    ("2027-02-28", ""),
+    ("2027-03-31", ""),
+    ("2027-05-15", "2027-03-21,2027-04-21,2027-06-05"),
+    ("2027-06-05", "2027-06-05"),
+    ("2026-10-31", "2026-12-01"),
+    ("2027-01-31", "2026-12-01"),
+    ("2027-02-28", "2027-02-28"),
+    ("2027-03-31", "2027-03-31"),
+    ("2027-05-15", "2027-05-15"),
+    ("2027-06-05", "2027-06-05"),
+    ("2027-06-25,2027-05-21", ""),
+];
+
 fn bas_due_dates() -> Vec<[&'static str; 7]> {
     BAS_DUE_DATES
         .iter()
@@ -995,6 +1015,15 @@ fn bas_due_dates_csv_holds_the_ato_dates_and_sources() {
             "the page must state the online concession's terms: {term}"
         );
     }
+    for term in [
+        "The agent’s own ATO client list prevails.",
+        "only if the return is lodged and any payment required is also made by 5 June",
+        "Both the prior year and the current year are non-taxable or result in a refund.",
+        "the agent had to tell the ATO it acts for the client",
+        "every overdue return was lodged by 31 October 2026</a>, the normal program dates apply instead.",
+    ] {
+        assert!(page.contains(term), "the tax return table must say {term}");
+    }
     // Each date that is not a business day, with the statement it belongs to, the first
     // business day the rule gives and the holidays passed on the way.
     let holidays = bas_holidays(&source(BAS_HOLIDAYS));
@@ -1053,9 +1082,19 @@ fn bas_due_dates_csv_holds_the_ato_dates_and_sources() {
     let visible = measure_rows(&html);
     assert_eq!(
         visible.len(),
-        rows.len() + moved.len(),
-        "table rows against the ATO dates and the derived business days"
+        rows.len() + moved.len() + TAX_AGENT_RETURNS.len(),
+        "table rows against the ATO dates, the derived business days and the tax agent dates"
     );
+    for (cells, (lodged, paid)) in visible[rows.len() + moved.len()..]
+        .iter()
+        .zip(TAX_AGENT_RETURNS)
+    {
+        for (cell, dates) in [(&cells[1], lodged), (&cells[2], paid)] {
+            for date in dates.split(',').filter(|date| !date.is_empty()) {
+                assert!(cell.contains(&shown(date)), "{}: {date}", cells[0]);
+            }
+        }
+    }
     let (nominal, derived) = visible.split_at(rows.len());
     for (cells, (statement, date, next, skipped)) in derived.iter().zip(&moved) {
         let day = |d: &Day| d.strftime("%a %-d %b %Y").to_string();
@@ -1102,7 +1141,11 @@ fn bas_due_dates_csv_holds_the_ato_dates_and_sources() {
     // date and next business day.
     let tree = parse_structure(&html);
     let bodies = tree.descendants(Tree::ROOT, Some("tbody"), false);
-    assert_eq!(bodies.len(), 3, "2 ATO tables and the derived table");
+    assert_eq!(
+        bodies.len(),
+        4,
+        "2 ATO tables, the derived table and the tax agent table"
+    );
     let times: Vec<Vec<&str>> = bodies
         .into_iter()
         .map(|body| {
@@ -1765,7 +1808,7 @@ fn rates_hub_queries_type_every_csv_column() {
     assert_eq!(queried, csvs);
 }
 
-/// What a rate page must state, from the latest row of its CSV.
+/// What a rate page must state, from the row of its CSV in force today in Sydney.
 struct RateFact {
     year: String,
     value: String,
@@ -1803,19 +1846,40 @@ fn percent(value: &str) -> String {
     format!("{value}%")
 }
 
-fn latest<'a>(
+/// The day the period in `column` starts: 1 July for an income year, 1 April for an FBT
+/// year, which the CSV names by its last day, and otherwise the date in the column.
+fn period_start(column: &str, value: &str) -> String {
+    match column {
+        "income_year" => format!("{}-07-01", &value[..4]),
+        "fbt_year_ending" => {
+            let ends: u32 = value[..4].parse().unwrap();
+            format!("{}-04-01", ends - 1)
+        }
+        _ => value.to_owned(),
+    }
+}
+
+/// The newest row whose period has started by `today`. A rate published before its first
+/// day waits until that day, then takes over.
+fn in_force<'a>(
     rows: &'a [Vec<(String, Option<String>)>],
     column: &str,
+    today: &str,
 ) -> &'a [(String, Option<String>)] {
     rows.iter()
+        .filter(|r| period_start(column, field(r, column)).as_str() <= today)
         .max_by_key(|r| field(r, column).to_owned())
         .unwrap()
 }
 
 fn rate_fact(slug: &str) -> RateFact {
+    rate_fact_on(slug, &site_tools::rates_register::today().isoformat())
+}
+
+fn rate_fact_on(slug: &str, today: &str) -> RateFact {
     let by_income_year =
         |rows: &[Vec<(String, Option<String>)>], column: &str, shown: fn(&str) -> String| {
-            let row = latest(rows, "income_year");
+            let row = in_force(rows, "income_year", today);
             (
                 field(row, "income_year").to_owned(),
                 shown(field(row, column)),
@@ -1825,7 +1889,7 @@ fn rate_fact(slug: &str) -> RateFact {
     let (rows, (year, value)) = match slug {
         "super-guarantee" => {
             let rows = csv_rows("rates/super-guarantee/super-guarantee-rates.csv");
-            let row = latest(&rows, "period_start");
+            let row = in_force(&rows, "period_start", today);
             // An open-ended row reaches the year it was last checked in.
             let last = match field(row, "period_end") {
                 "" => field(row, "checked_at"),
@@ -1859,7 +1923,7 @@ fn rate_fact(slug: &str) -> RateFact {
         }
         "individual-income-tax" => {
             let rows = csv_rows("rates/individual-income-tax/individual-income-tax-rates.csv");
-            let year = field(latest(&rows, "income_year"), "income_year").to_owned();
+            let year = field(in_force(&rows, "income_year", today), "income_year").to_owned();
             // The headline is the first rate above the tax-free threshold.
             let first = rows
                 .iter()
@@ -1874,7 +1938,7 @@ fn rate_fact(slug: &str) -> RateFact {
         }
         "study-loan-repayment" => {
             let rows = csv_rows("rates/study-loan-repayment/study-loan-repayment-thresholds.csv");
-            let year = field(latest(&rows, "income_year"), "income_year").to_owned();
+            let year = field(in_force(&rows, "income_year", today), "income_year").to_owned();
             let nil = rows
                 .iter()
                 .find(|r| field(r, "income_year") == year && field(r, "basis") == "nil")
@@ -1884,7 +1948,7 @@ fn rate_fact(slug: &str) -> RateFact {
         }
         "payg-withholding" => {
             let rows = csv_rows("rates/payg-withholding/schedule-1-coefficients.csv");
-            let from = field(latest(&rows, "applies_from"), "applies_from").to_owned();
+            let from = field(in_force(&rows, "applies_from", today), "applies_from").to_owned();
             // Scale 2 starts where the ATO first gives coefficients.
             let none = rows
                 .iter()
@@ -1902,7 +1966,7 @@ fn rate_fact(slug: &str) -> RateFact {
         }
         "fbt-rate" => {
             let rows = csv_rows("rates/fbt-rate/fbt-rates.csv");
-            let row = latest(&rows, "fbt_year_ending");
+            let row = in_force(&rows, "fbt_year_ending", today);
             let fact = (
                 format_date(field(row, "fbt_year_ending")),
                 percent(field(row, "fbt_rate_percent")),
@@ -1911,7 +1975,7 @@ fn rate_fact(slug: &str) -> RateFact {
         }
         "general-interest-charge" => {
             let rows = csv_rows("rates/general-interest-charge/general-interest-charge-rates.csv");
-            let row = latest(&rows, "quarter_start");
+            let row = in_force(&rows, "quarter_start", today);
             let start = field(row, "quarter_start");
             let months = match &start[5..7] {
                 "01" => "January to March",
@@ -1946,7 +2010,7 @@ fn rate_fact(slug: &str) -> RateFact {
                     a.total_cmp(&b)
                 })
                 .unwrap();
-            let last = latest(&rows, "checked_at");
+            let last = in_force(&rows, "checked_at", today);
             let fact = (
                 income_year(field(last, "checked_at")),
                 percent(field(top, "rate_percent")),
@@ -2229,6 +2293,51 @@ fn rate_page_failures(slug: &str, html: &str, index: &str, fact: &RateFact) -> V
         ));
     }
     failures
+}
+
+#[test]
+fn a_rate_page_states_the_period_in_force_and_rolls_over_on_its_first_day() {
+    for (slug, day, year, value) in [
+        ("individual-income-tax", "2026-07-01", "2026-27", "15%"),
+        ("individual-income-tax", "2027-06-30", "2026-27", "15%"),
+        ("individual-income-tax", "2027-07-01", "2027-28", "14%"),
+        (
+            "general-interest-charge",
+            "2026-12-31",
+            "October to December 2026",
+            "11.51%",
+        ),
+        (
+            "general-interest-charge",
+            "2027-01-01",
+            "January to March 2027",
+            "11.93%",
+        ),
+        ("fbt-rate", "2026-04-01", "31 March 2027", "47%"),
+    ] {
+        let fact = rate_fact_on(slug, day);
+        assert_eq!(
+            (&*fact.year, &*fact.value),
+            (year, value),
+            "{slug} on {day}"
+        );
+    }
+}
+
+/// A note may name an Act in italics; any other markup in it stays text.
+#[test]
+fn rate_page_notes_show_italics_and_no_tags() {
+    let repository = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let layout = site_tools::read(&repository.join("_layouts/rate.html")).unwrap();
+    assert!(layout.contains(
+        r#"{{ page.lead_note | escape_once | replace: "&lt;em&gt;", "<em>" | replace: "&lt;/em&gt;", "</em>" }}"#
+    ));
+    if !rendered() {
+        return;
+    }
+    for rel in RATE_PAGES {
+        assert!(!read(rel).contains("&lt;em&gt;"), "{rel} shows a tag");
+    }
 }
 
 #[test]

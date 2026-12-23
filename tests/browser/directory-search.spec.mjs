@@ -3,6 +3,7 @@
 
 import { expect, test } from '@playwright/test';
 import { directoryRows, ranked, words } from '../../assets/directory-search.mjs';
+import { waitForPendingFonts } from './visual.mjs';
 
 test('the published directory contains unique local destinations from each collection', async ({ request }) => {
   const response = await request.get('/assets/directory.json');
@@ -63,7 +64,7 @@ test('enabling search keeps the first tools in place', async ({ page }) => {
   try {
     await navigation;
     await expect(links).toBeVisible();
-    await page.evaluate(() => document.fonts.ready);
+    await waitForPendingFonts(page);
     before = await top();
   } finally {
     release();

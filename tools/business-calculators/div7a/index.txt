@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/business-calculators/div7a/
 
 # Division 7A loan calculator
 
-Minimum yearly repayment, interest and principal on one amalgamated loan.
+Minimum yearly repayment, interest and principal on one amalgamated Division 7A (Div 7A) loan.
 
 Published 13 November 2026. Last checked 13 November 2026.
 
@@ -72,6 +72,7 @@ The Division 7A minimum repayment calculator works out one income year’s minim
 - Division 7A benchmark interest rate
 - Division 7A loan schedule calculator
 - Companies and trusts questions
+- Unpaid trust distributions to a company
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -86,3 +87,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Division 7A loan schedule calculator: https://duguid.com.au/tools/business-calculators/div7a-schedule/
 - Companies and trusts questions: https://duguid.com.au/tools/accounting-questions/company-compliance/
+- Unpaid trust distributions to a company: https://duguid.com.au/tools/accounting-questions/company-compliance/#q101

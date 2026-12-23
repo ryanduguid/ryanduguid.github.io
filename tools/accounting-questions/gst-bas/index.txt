@@ -200,7 +200,7 @@ Link to question 40
 
 Reviewed 11 September 2026. Use the BAS period, GST accounting basis and account due date being reviewed. Tax guidance must match your year and circumstances.
 
-One of 10 topics in the 100 Australian accounting questions.
+One of 10 topics in the 101 Australian accounting questions.
 
 - Tax returns
 - Deductions
@@ -246,7 +246,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - How to correct GST errors: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/completing-your-bas-for-gst/correcting-gst-errors/how-to-correct-gst-errors
 - GST errors that can’t be corrected on a later BAS: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/completing-your-bas-for-gst/correcting-gst-errors/gst-errors-that-cannot-be-corrected-on-a-later-bas
 - Link to question 40: https://duguid.com.au/tools/accounting-questions/gst-bas/#q40
-- 100 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
+- 101 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Tax returns: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Deductions: https://duguid.com.au/tools/accounting-questions/deductions/
 - Starting a business: https://duguid.com.au/tools/accounting-questions/business-setup/

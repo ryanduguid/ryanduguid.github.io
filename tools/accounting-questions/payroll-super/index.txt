@@ -200,7 +200,7 @@ Link to question 50
 
 Reviewed 11 September 2026. Use the pay date and applicable payroll rules. Super questions distinguish the regime from July 2026. Tax guidance must match your year and circumstances.
 
-One of 10 topics in the 100 Australian accounting questions.
+One of 10 topics in the 101 Australian accounting questions.
 
 - Tax returns
 - Deductions
@@ -248,7 +248,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 49: https://duguid.com.au/tools/accounting-questions/payroll-super/#q49
 - Staff cost calculator: https://duguid.com.au/tools/business-calculators/staff/
 - Link to question 50: https://duguid.com.au/tools/accounting-questions/payroll-super/#q50
-- 100 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
+- 101 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Tax returns: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Deductions: https://duguid.com.au/tools/accounting-questions/deductions/
 - Starting a business: https://duguid.com.au/tools/accounting-questions/business-setup/

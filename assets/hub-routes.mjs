@@ -28,7 +28,7 @@ if (link) {
     } else if (search || topic) {
       // Treat saved search text as text, never markup or a destination URL.
       notice.textContent = search
-        ? `Saved search: ${search}. Choose a topic below to search its ten questions.`
+        ? `Saved search: ${search}. Choose a topic below to search its questions.`
         : 'This saved topic is no longer available. Choose a topic below.';
       if (search && topic) notice.append(' The saved topic was not recognised.');
       notice.hidden = false;

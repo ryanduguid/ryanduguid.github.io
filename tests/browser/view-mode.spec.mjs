@@ -6,6 +6,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { waitForCalculators } from './calculator-ready.mjs';
 import { observePageHealth } from './health.mjs';
 import { projectKind } from './project-kind.mjs';
+import { waitForPendingFonts } from './visual.mjs';
 
 test('the published stylesheet and Markdown editions load from the served site', async ({ page, request }) => {
   await page.goto('/');
@@ -47,11 +48,6 @@ test('page content renders while the view script loads and then restores Machine
   await expect(page.getByRole('radio', { name: 'Machine', exact: true })).toBeChecked();
   await expect(page.getByRole('main', { name: 'Machine view' })).toContainText('Browser calculations');
 });
-
-// A blocked module can keep document.fonts.ready pending after the faces load.
-async function waitForPendingFonts(page) {
-  await page.waitForFunction(() => [...document.fonts].every(face => face.status !== 'loading'));
-}
 
 for (const mode of ['idle', 'keyboard']) {
   test(`the mobile question index keeps its height while the view script loads (${mode})`, async ({ page }) => {
@@ -1053,7 +1049,6 @@ test('IntersectionObserver scroll-spy tracks active sections deterministically w
 });
 
 test('TOC scroll-spy reaches every section including the second-last heading and honours TOC clicks', async ({ page }) => {
-  test.setTimeout(60_000);
   const routes = ['/about/', '/privacy/', '/evidence/'];
   const viewports = [
     { width: 1440, height: 900 },
@@ -1061,6 +1056,9 @@ test('TOC scroll-spy reaches every section including the second-last heading and
     { width: 1280, height: 800 },
     { width: 390, height: 844 },
   ];
+  // Mobile WebKit paints a desktop viewport at 3 device pixels per CSS pixel, so a sweep took up to
+  // 8 seconds and the 12 sweeps ran past a fixed 60. The limit grows with the sweeps instead.
+  test.setTimeout(10_000 * routes.length * viewports.length);
 
   for (const viewport of viewports) {
     await page.setViewportSize(viewport);
