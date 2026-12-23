@@ -96,13 +96,13 @@ pub const CHECKS: &[Check] = &[
 ];
 
 /// The steps before the checked tree exists, in order, around the Jekyll build.
-pub const BEFORE_BUILD: [Check; 5] = [
+pub const BEFORE_BUILD: [Check; 4] = [
     // The worked examples are Jekyll data, so the build must read current ones.
     Check::Tool(&["build_calculator_examples", "--check"]),
     Check::Tool(&["build_ozzit_reference", "--check"]),
-    // The effective life, licence and rates changelog pages are committed Jekyll source;
-    // check them before Jekyll expands Liquid into _site.
-    Check::Tool(&["build_effective_life_pages", "--check"]),
+    // The licence and rates changelog pages are committed Jekyll source; check them before
+    // Jekyll expands Liquid into _site. The build itself writes and checks the effective life
+    // pages, so each option has them.
     Check::Tool(&["build_licence_page", "--check"]),
     Check::Tool(&["build_rates_changelog", "--check"]),
 ];

@@ -194,10 +194,134 @@ fn effective_life_pages_check_and_indexnow_refusals() {
             sha256: "0".repeat(64),
         })
         .collect();
-    std::fs::write(&map_path, AddressMap::new(records).unwrap().to_text()).unwrap();
+    std::fs::write(&map_path, AddressMap::new(records).unwrap().to_text("")).unwrap();
     assert_eq!(
         pages("--indexnow").unwrap_err(),
         "10001 pages changed; IndexNow takes 10,000 a request"
+    );
+}
+
+/// Every file of the effective life family by its path below `root`.
+fn effective_life_family(root: &Path) -> std::collections::BTreeMap<String, String> {
+    let map = std::fs::read_to_string(root.join(effective_life_pages::map::MAP_REL)).unwrap();
+    let data = std::fs::read_to_string(root.join(effective_life::DATA_REL)).unwrap();
+    let build = effective_life_pages::files(&data, Some(&map), None).unwrap();
+    let read = |rel: &String| std::fs::read_to_string(root.join(rel)).unwrap_or_default();
+    build
+        .files
+        .keys()
+        .map(|rel| (rel.clone(), read(rel)))
+        .collect()
+}
+
+/// A checkout holds the data, the address map and the files beside the pages: `--generate`
+/// writes the same pages from them, with the map's dates, and changes nothing else.
+#[test]
+fn effective_life_pages_generate_restores_the_pages_and_only_them() {
+    use site_tools::effective_life_pages::{BASE, FOLDERS, SITEMAP_REL, map::MAP_REL};
+    let dir = effective_life_site();
+    let root = dir.path();
+    let pages = |flag: &str| effective_life_pages::run(root, &s(&[flag])).unwrap();
+    let index = root.join(BASE).join("asset/index.html");
+    assert_eq!(pages("--generate"), 1, "no page has a date");
+    assert!(!index.exists(), "an undated page is not written");
+    assert_eq!(pages("--write"), 0);
+    // Pages last written on another day, so a date taken from today would show.
+    let map = std::fs::read_to_string(root.join(MAP_REL)).unwrap();
+    let mut dated: serde_json::Value = serde_json::from_str(&map).unwrap();
+    for page in dated["pages"].as_array_mut().unwrap() {
+        page["published"] = "2026-01-02".into();
+        page["modified"] = "2026-01-03".into();
+    }
+    std::fs::write(root.join(MAP_REL), dated.to_string()).unwrap();
+    assert_eq!(pages("--write"), 0);
+    let written = effective_life_family(root);
+    assert!(written[SITEMAP_REL].contains("<lastmod>2026-01-03</lastmod>"));
+
+    for folder in FOLDERS {
+        std::fs::remove_dir_all(root.join(BASE).join(folder)).unwrap();
+    }
+    assert_ne!(effective_life_family(root), written);
+    assert_eq!(pages("--generate"), 0);
+    assert_eq!(effective_life_family(root), written);
+
+    // The map holds 1 digest of every page's text copy, so a change to the copies shows.
+    let map = std::fs::read_to_string(root.join(MAP_REL)).unwrap();
+    let held: serde_json::Value = serde_json::from_str(&map).unwrap();
+    let copies: String = held["pages"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|page| {
+            let url = page["url"].as_str().unwrap().trim_start_matches('/');
+            site_tools::sha256(&written[&format!("{url}index.txt")])
+        })
+        .collect();
+    let digest = held["mirrors_sha256"].as_str().unwrap();
+    assert_eq!(digest, site_tools::sha256(copies));
+    std::fs::write(root.join(MAP_REL), map.replace(digest, &"0".repeat(64))).unwrap();
+    assert_eq!(
+        pages("--generate"),
+        1,
+        "the text copies differ from the map"
+    );
+    std::fs::write(root.join(MAP_REL), &map).unwrap();
+
+    let stale = root.join(BASE).join("asset/left-by-another-branch.html");
+    std::fs::write(&stale, "stale").unwrap();
+    std::fs::write(&index, "edited").unwrap();
+    std::fs::write(root.join(SITEMAP_REL), "edited").unwrap();
+    assert_eq!(pages("--generate"), 1, "a committed file differs");
+    assert!(!stale.exists());
+    let after = effective_life_family(root);
+    assert_eq!(after[SITEMAP_REL], "edited");
+    for (rel, text) in written.iter().filter(|(rel, _)| *rel != SITEMAP_REL) {
+        assert_eq!(&after[rel], text, "{rel}");
+    }
+
+    let data = root.join(effective_life::DATA_REL);
+    let renamed = std::fs::read_to_string(&data)
+        .unwrap()
+        .replace("Signs", "Markers");
+    std::fs::write(&data, renamed).unwrap();
+    std::fs::remove_file(&index).unwrap();
+    assert_eq!(pages("--generate"), 1, "a published address would go");
+    assert!(!index.exists());
+}
+
+/// Every render writes the pages before Jekyll, and a site that cannot write them stops.
+#[test]
+fn build_site_generates_the_effective_life_pages_before_jekyll() {
+    use site_tools::effective_life_pages::{BASE, map::MAP_REL};
+    let bundle = super::fake_bundle(
+        "[ -f tools/depreciation-rates/asset/index.html ] && : > jekyll-ran",
+        "if not exist tools\\depreciation-rates\\asset\\index.html exit /b 3\r\necho 1> jekyll-ran",
+    );
+    super::run_in_isolated_child(
+        "cli_and_io::build_site_generates_the_effective_life_pages_before_jekyll",
+        &[("PATH", bundle.path().as_os_str())],
+        || {
+            let dir = effective_life_site();
+            let root = dir.path();
+            let ran = root.join("jekyll-ran");
+            assert_eq!(effective_life_pages::run(root, &s(&["--write"])), Ok(0));
+            std::fs::remove_dir_all(root.join(BASE).join("asset")).unwrap();
+            assert_eq!(site_tools::build_site::run(root), Ok(0));
+            assert!(ran.is_file());
+
+            std::fs::remove_file(&ran).unwrap();
+            let map = std::fs::read(root.join(MAP_REL)).unwrap();
+            std::fs::remove_file(root.join(MAP_REL)).unwrap();
+            assert_eq!(
+                site_tools::build_site::run(root).unwrap_err(),
+                "The effective life pages were not generated, so Jekyll did not run."
+            );
+            std::fs::write(root.join(MAP_REL), map).unwrap();
+            std::fs::remove_file(root.join(effective_life::DATA_REL)).unwrap();
+            let error = site_tools::build_site::run(root).unwrap_err();
+            assert!(error.contains("effective-life.json"), "{error}");
+            assert!(!ran.exists());
+        },
     );
 }
 

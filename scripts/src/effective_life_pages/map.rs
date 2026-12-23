@@ -9,7 +9,7 @@ use serde_json::{Value, json};
 use std::collections::{HashMap, HashSet};
 
 pub const MAP_REL: &str = "tools/depreciation-rates/effective-life-pages.json";
-const DESCRIPTION: &str = "The address, dates and content hash of every page under /tools/depreciation-rates/industry/, /tools/depreciation-rates/asset/ and /tools/depreciation-rates/compare/. key names the page: the table alone for an index page, the table and group heading for a group page, and for a row also its headings and wording as the determination prints them; N alone for the index of asset names, and N with the name's words, plurals folded, for a name page. site-tools build_effective_life_pages writes this file: an address, once here, does not change, published does not move, and modified moves only when the page's content, whose SHA-256 without its dates is sha256, changes.";
+const DESCRIPTION: &str = "The address, dates and content hash of every page under /tools/depreciation-rates/industry/, /tools/depreciation-rates/asset/ and /tools/depreciation-rates/compare/. key names the page: the table alone for an index page, the table and group heading for a group page, and for a row also its headings and wording as the determination prints them; N alone for the index of asset names, and N with the name's words, plurals folded, for a name page. site-tools build_effective_life_pages writes this file: an address, once here, does not change, published does not move, and modified moves only when the page's content, whose SHA-256 without its dates is sha256, changes. mirrors_sha256 covers every page's index.txt copy.";
 
 /// One page as the map records it.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -141,10 +141,12 @@ impl AddressMap {
     }
 
     /// The file's text: one page a line, so a refresh's diff shows each page that changed.
-    pub fn to_text(&self) -> String {
+    /// `mirrors` is the hash of every page's text copy, which no page's own hash covers.
+    pub fn to_text(&self, mirrors: &str) -> String {
         let mut out = format!(
-            "{{\n  \"schema_version\": 1,\n  \"description\": {},\n  \"pages\": [\n",
-            json!(DESCRIPTION)
+            "{{\n  \"schema_version\": 1,\n  \"description\": {},\n  \"mirrors_sha256\": {},\n  \"pages\": [\n",
+            json!(DESCRIPTION),
+            json!(mirrors)
         );
         for (at, record) in self.records.iter().enumerate() {
             let line = json!({

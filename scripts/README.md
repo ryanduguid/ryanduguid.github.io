@@ -25,14 +25,14 @@ directory holding `_config.yml` or `scripts/`, or `SITE_ROOT` when set.
 | `build_agent_skills_manifest --write \| --check` | `.well-known/agent-skills/index.json` from the pinned skills release |
 | `build_calculator_examples --write \| --check` | each calculator's worked example in `_data/calculator_examples.json` and its `llms.txt` entry |
 | `build_effective_life (--write \| --check) --source FILE` | effective lives from the determination. Supply `--register-id`, `--registered`, `--source-url` and `--read` when writing |
-| `build_effective_life_pages (--write \| --check \| --indexnow)` | depreciation pages, text mirrors, address map, sitemap and discovery files |
+| `build_effective_life_pages (--write \| --generate \| --check \| --indexnow)` | depreciation pages, text mirrors, address map, sitemap and discovery files. `--generate` writes only the pages, most of which Git ignores |
 | `build_feed [--write \| --check]` | `feed.xml` from the changelog tables |
 | `build_licence_page (--write \| --check)` | site and software licences on `licence/index.html` |
 | `build_llms_full [--write \| --check]` | `llms-full.txt`, each page's `index.txt` and `.well-known/llms.txt` |
 | `build_ozzit_reference [--write] [--check]` | the Ozzit page's worked examples and function index |
 | `build_rates_json (--write \| --check)` | `rates/rates.json` from the rate CSVs and announced measures |
 | `build_rates_changelog (--write \| --check)` | Rates changelog and annual CSV downloads from the rates register and rolling tables |
-| `build_site` | `_site/` with the locked Jekyll |
+| `build_site` | the depreciation pages, then `_site/` with the locked Jekyll |
 | `check_agent_files [--verify-live]` | install commands in the machine-readable files |
 | `check_ato_sources [--list] [--baseline DIR] [--out DIR] [--issue FILE] [directory ...]` | the weekly sweep of cited ATO and watched pages (CONTRIBUTING.md) |
 | `check_deployment FILE COMMIT` | Verify the revision in an extracted or live deployment marker |

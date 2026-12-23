@@ -7,9 +7,9 @@
 //! table, a page for each asset name used in more than one industry or table and an index
 //! of those,
 //! a text mirror of each page, the family's sitemap, its section `llms.txt` and the
-//! address map, under `tools/depreciation-rates/`. The pages are committed, because GitHub
-//! Pages builds this site from the branch with no step of its own; `--check` rebuilds them
-//! in memory and fails on any difference.
+//! address map, under `tools/depreciation-rates/`. Git holds 5 sample pages and ignores the
+//! rest: `build_site::build` runs `--generate`, which writes them from the data file and the
+//! address map before Jekyll. `--check` rebuilds them in memory and fails on any difference.
 pub mod address;
 mod asset;
 mod command;
