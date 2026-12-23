@@ -518,6 +518,7 @@ test('the copy button reports success and failure, and takes one press at a time
   assert.equal(status.textContent, 'Not copied');
 });
 
+/* eslint-disable security/detect-non-literal-fs-filename, xss/no-mixed-html -- the tests from here read this repository's own pages as text, and no HTML is parsed */
 test('a form that names its period serves an example that starts with it, and each source line names a real field', () => {
   const folder = new URL('../_includes/calculators/', import.meta.url);
   let periods = 0;

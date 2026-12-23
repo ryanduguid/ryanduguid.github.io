@@ -1697,8 +1697,8 @@ test('the FBT car form passes the electric car facts and says what an exempt car
 
 // Each question sits in a set the form shows only when it applies; the result reads no answer from a hidden set.
 test('the FBT car form asks each car and method only its own questions', () => {
-  const html = readFileSync(new URL('../_includes/calculators/fbt-car.html', import.meta.url), 'utf8');
-  const form = html.slice(html.indexOf('<form'), html.indexOf('<button type="submit"'));
+  const html = readFileSync(new URL('../_includes/calculators/fbt-car.html', import.meta.url), 'utf8'); // eslint-disable-line security/detect-non-literal-fs-filename, xss/no-mixed-html -- a page of this repository, read as text
+  const form = html.slice(html.indexOf('<form'), html.indexOf('<button type="submit"')); // eslint-disable-line xss/no-mixed-html -- a page of this repository, read as text
   assert.match(form, /^<form [^>]*data-share-shown /);
   // A set runs from its opening tag to the closing pair no question's own fieldset has.
   const sets = [...form.matchAll(/<fieldset data-show-field="([^"]+)" data-show-values="([^"]+)" hidden disabled>(.*?)<\/div><\/fieldset>/gs)];
@@ -5903,7 +5903,7 @@ test('the unused leave page opens on Norman’s result and cites each source wit
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' }).replace(/^-/, '−');
   const fields = formDefaults(leaveHtml);
   const result = calculations.unusedLeaveResult((name) => fields[name], aud);
-  assert.deepEqual(exampleFields(withPeriod(leaveHtml, result)), example.slice(1, 5));
+  assert.deepEqual(exampleFields(withPeriod(leaveHtml, result)), example.slice(1, 5)); // eslint-disable-line xss/no-mixed-html -- a page of this repository, read as text
   assert.equal(result.rows.at(-1).join('|'), 'Total to withhold from the leave|$6,786.00');
   for (const cited of ['read on the ATO Legal Database 19 November 2026', '(published 17 June 2026, for payments from 1 July 2026), read 19 November 2026',
     '(both last updated 1 May 2020), read 19 November 2026', '(last updated 23 October 2026), read 4 December 2026']) {
@@ -12186,7 +12186,7 @@ test('the payroll tax grouping page cites each Act’s own grouping sections and
   assert.match(html.slice(html.indexOf('does not cover')), /<li>in New South Wales, the grouping of a successor with a former entity[^<]+section 74A[^<]+section 79\(8\)\);/);
   // The NSW numbers come from the Parliament's bills, and South Australia's threshold is the one the page applies.
   assert.match(html, /read in the Parliament of New South Wales’s copies of the <a href="https:\/\/files\.parliament\.nsw\.gov\.au\/[^"]+%2F342%2F[^"]+">Payroll Tax Bill 2007<\/a> and, for section 79\(8\), the <a href="https:\/\/files\.parliament\.nsw\.gov\.au\/[^"]+%2F18471%2F[^"]+">Revenue, Fines and Other Legislation Amendment Bill 2023<\/a>, each as introduced\./);
-  assert.match(html, /RevenueSA<\/a>, \$600,000; threshold \$1,500,000, read/);
+  assert.match(html, /RevenueSA<\/a>, \$600,000; threshold \$1,500,000, read/); // eslint-disable-line xss/no-mixed-html -- a page of this repository, read as text
 });
 
 test('the payroll tax grouping page refuses what the command refuses', () => {
