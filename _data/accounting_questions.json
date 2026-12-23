@@ -449,6 +449,26 @@
     "fbt-expense": {
       "label": "Expense payment fringe benefits",
       "url": "https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/fringe-benefits-tax/types-of-fringe-benefits/expense-payment-fringe-benefits"
+    },
+    "rental-loss-reform": {
+      "label": "Negative gearing changes for rental properties",
+      "url": "https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/residential-rental-properties/negative-gearing-changes-for-rental-properties"
+    },
+    "bendel-statement": {
+      "label": "Decision impact statement on Bendel",
+      "url": "https://www.ato.gov.au/law/view/pdf/dis/dis_bendel3.pdf"
+    },
+    "upe-determination": {
+      "label": "Taxation Determination TD 2022/11",
+      "url": "https://www.ato.gov.au/law/view/document?docid=TXD/TD202211/NAT/ATO/00001"
+    },
+    "upe-consultation": {
+      "label": "Consultation on unpaid entitlements, 8 July 2026",
+      "url": "https://ministers.treasury.gov.au/ministers/jim-chalmers-2022/media-releases/consultation-discretionary-trusts-reform-implementation"
+    },
+    "upe-answer": {
+      "label": "Question 101: unpaid trust distributions to a company",
+      "url": "https://duguid.com.au/tools/accounting-questions/company-compliance/#q101"
     }
   },
   "tools": {
@@ -2051,7 +2071,8 @@
       "tool": "div7a",
       "fact": "A payment, loan or forgiven debt from a private company to a shareholder or their associate can be treated as a dividend under Division 7A, generally unfranked. A loan avoids this if it is fully repaid, or put under a complying written agreement, before the company’s lodgment day.",
       "fact_sources": [
-        "div7a-loans"
+        "div7a-loans",
+        "upe-answer"
       ]
     },
     {
@@ -2103,7 +2124,8 @@
       "tool": "trust",
       "fact": "A resolution making beneficiaries presently entitled to trust income is only effective for tax if it is made by 30 June, or earlier if the deed requires. If it isn’t effective, the trustee or other beneficiaries may be assessed instead, and a trustee may be taxed at the top rate.",
       "fact_sources": [
-        "trust-resolutions"
+        "trust-resolutions",
+        "upe-answer"
       ],
       "fact_checked": "2026-12-16"
     },
@@ -2180,6 +2202,26 @@
       ]
     },
     {
+      "id": 101,
+      "topic": "company-compliance",
+      "question": "Is an unpaid trust distribution to a company a Division 7A loan?",
+      "answer": "Subdivision EA can still apply if the trust pays, lends to or forgives a debt of a shareholder of the company or their associate. Section 100A can make the trustee liable to tax at the top marginal rate.",
+      "steps": [
+        "Gather the trust deed, the trustee’s resolutions, both sets of accounts and anything the company has agreed to or done about the amount.",
+        "List what the trust has paid, lent or forgiven to the company’s shareholders and their associates, and have a registered tax agent review it."
+      ],
+      "boundary": "The law may change. The government has consulted on bringing unpaid entitlements within Division 7A, but that was not law on 24 December 2026. The ATO has said it will withdraw TD 2022/11, its earlier view, which it still showed as under review that day.",
+      "source": "bendel-statement",
+      "tool": "div7a-schedule",
+      "fact": "No, as long as the company has taken no relevant action on the entitlement. After Commissioner of Taxation v Bendel [2026] HCA 18, the ATO will not treat such an entitlement as a loan under section 109D, whether or not the amount is held on a separate trust. If steps have replaced or satisfied the entitlement in a way that creates a loan, the ATO treats it as one. An entitlement already put on complying loan terms is a loan and stays one.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [
+        "upe-determination",
+        "upe-consultation"
+      ],
+      "keywords": "UPE unpaid present entitlement Div 7A bucket company Bendel sub-trust TD 2022/11 section 100A Subdivision EA"
+    },
+    {
       "id": 91,
       "topic": "investments-local",
       "question": "Which expenses can I claim for a rental property?",
@@ -2188,16 +2230,17 @@
         "Gather agent statements, invoices, loan interest, ownership details and rental availability records.",
         "Apportion costs where required and reconcile the deduction schedule to the supporting documents."
       ],
-      "boundary": "The treatment depends on the expense and property use; a rental label alone does not establish deductibility.",
+      "boundary": "The treatment depends on the expense and property use; a rental label alone does not establish deductibility. The ATO says some details of the 2027-28 changes are not yet law.",
       "source": "property",
       "tool": "rental",
-      "fact": "Loan interest, council rates and qualifying repairs and maintenance may be deductible for income-producing use. A depreciating asset costing $300 or less may qualify for an immediate deduction only if used predominantly to produce non-business assessable income and the set and identical or substantially identical asset cost tests are met. Check the second-hand residential asset restrictions before claiming. Other depreciating assets, eligible capital works and borrowing expenses have separate deduction rules. Apportion private use.",
+      "fact": "Loan interest, council rates and qualifying repairs and maintenance may be deductible for income-producing use. A depreciating asset costing $300 or less may qualify for an immediate deduction only if used predominantly to produce non-business assessable income and the set and identical or substantially identical asset cost tests are met. Check the second-hand residential asset restrictions before claiming. Other depreciating assets, eligible capital works and borrowing expenses have separate deduction rules. Apportion private use. From 2027-28, a net loss on an established residential rental property acquired, or contracted for, after 7:30 pm AEST on 12 May 2026 will generally reduce only net rent from residential rental properties and eligible gains from selling them, not your other income. Any unused loss carries forward for use against the same kinds of income and gain.",
       "fact_sources": [
         "rental-claim",
         "rental-immediate-assets",
-        "rental-second-hand-assets"
+        "rental-second-hand-assets",
+        "rental-loss-reform"
       ],
-      "fact_checked": "2026-11-04"
+      "fact_checked": "2026-12-24"
     },
     {
       "id": 92,
@@ -2224,14 +2267,14 @@
       "question": "How do I work out the capital gain when I sell an investment property?",
       "answer": "Build the capital gains calculation from the relevant event, proceeds and adjusted cost base.",
       "steps": [
-        "Gather purchase and sale contracts, costs, ownership and occupancy history, and capital works records, and for a property acquired before 1 July 2027 and sold on or after that date, its market value immediately before that date, where required.",
+        "Gather purchase and sale contracts, costs, ownership and occupancy history, and capital works records, and, if the property was held at 1 July 2027, its market value immediately before then, where required.",
         "Review any exemptions, adjustments, residency and discount conditions before calculating the net result."
       ],
       "boundary": "A sale price minus purchase price calculation can omit material tax adjustments. The calculator covers sale contracts from 1 July 2020 to 30 June 2027.",
       "source": "cgt",
       "tool": "cgt",
-      "fact": "The capital gain is the capital proceeds less the cost base. An Australian resident individual who owned the property for at least 12 months can usually reduce the gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the enacted reforms treat gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date. An owner can choose to keep the current rules for an eligible new residential dwelling or affordable housing.",
-      "fact_checked": "2026-12-23",
+      "fact": "The capital gain is the capital proceeds less the cost base. An Australian resident individual who owned the property for at least 12 months can usually reduce the gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the enacted reforms treat gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date. An owner can choose to keep the current rules for an eligible new residential dwelling or affordable housing. To split the gain on an asset that a trust or an Australian resident individual holds at 1 July 2027 and sells later, use its market value immediately before that date or an apportioning method set by a December 2026 determination.",
+      "fact_checked": "2026-12-24",
       "fact_sources": [
         "cgt-calc",
         "cgt-reform"
@@ -2250,8 +2293,8 @@
       "boundary": "The main form works out one sale. The share parcels form below it nets several share sales in 2025-26 or 2026-27. Neither nets sales from 1 July 2027.",
       "source": "cgt",
       "tool": "cgt",
-      "fact": "Apply capital losses first. An Australian resident individual who owned the shares for at least 12 months can then reduce the remaining gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the enacted reforms treat gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date.",
-      "fact_checked": "2026-12-23",
+      "fact": "Apply capital losses first. An Australian resident individual who owned the shares for at least 12 months can then reduce the remaining gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the enacted reforms treat gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date. To split the gain on an asset that a trust or an Australian resident individual holds at 1 July 2027 and sells later, use its market value immediately before that date or an apportioning method set by a December 2026 determination, on which the ATO says it will give more guidance.",
+      "fact_checked": "2026-12-24",
       "fact_sources": [
         "cgt-calc",
         "cgt-reform"

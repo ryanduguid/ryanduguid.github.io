@@ -104,9 +104,13 @@ div7a:
     url: /tools/business-calculators/div7a-schedule/
   - label: Companies and trusts questions
     url: /tools/accounting-questions/company-compliance/
+  - label: Unpaid trust distributions to a company
+    url: /tools/accounting-questions/company-compliance/#q101
 div7a-schedule:
   - label: Division 7A benchmark interest rate
     url: /rates/div7a-benchmark-rate/
+  - label: Unpaid trust distributions to a company
+    url: /tools/accounting-questions/company-compliance/#q101
   - label: Division 7A loan calculator
     url: /tools/business-calculators/div7a/
   - label: Company tax and franking calculator

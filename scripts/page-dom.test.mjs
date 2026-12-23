@@ -387,7 +387,7 @@ test('an old answer or form address goes to its new page, and a saved topic sear
     assert.deepEqual((await hub(topics(), { search: '?topic=gst-bas&q=due' })).went, ['https://duguid.com.au/tools/accounting-questions/gst-bas/?q=due']);
     assert.deepEqual((await hub(topics(), { search: '?topic=gst-bas' })).went, ['https://duguid.com.au/tools/accounting-questions/gst-bas/']);
     const notice = async (search) => { const { page } = await hub(topics(), { search }); return [page.getElementById('question-search-context').textContent, page.querySelector('a').href]; };
-    assert.deepEqual(await notice('?q=due&topic=old'), ['Saved search: due. Choose a topic below to search its ten questions. The saved topic was not recognised.',
+    assert.deepEqual(await notice('?q=due&topic=old'), ['Saved search: due. Choose a topic below to search its questions. The saved topic was not recognised.',
       'https://duguid.com.au/tools/accounting-questions/gst-bas/?q=due']);
     assert.deepEqual(await notice('?topic=old'), ['This saved topic is no longer available. Choose a topic below.', 'https://duguid.com.au/tools/accounting-questions/gst-bas/']);
     assert.equal((await notice(''))[0], '');

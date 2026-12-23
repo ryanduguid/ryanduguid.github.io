@@ -59,7 +59,7 @@
           <h1>{{ page.heading | escape_once }}</h1>
         </div>
         <p class="short-answer">{{ page.lead | escape_once }}</p>
-        {% if page.lead_note %}<p class="lead-note">{{ page.lead_note | escape_once }}</p>{% endif %}
+        {% if page.lead_note %}<p class="lead-note">{{ page.lead_note | escape_once | replace: "&lt;em&gt;", "<em>" | replace: "&lt;/em&gt;", "</em>" }}</p>{% endif %}
         <p class="page-meta">Published <time datetime="{{ page.date_published | date: "%Y-%m-%d" }}">{{ page.date_published | date: "%-d %B %Y" }}</time>. Last reviewed <time datetime="{{ page.last_reviewed | date: "%Y-%m-%d" }}">{{ page.last_reviewed | date: "%-d %B %Y" }}</time>.{% for check in page.source_checked %} Source checked <time datetime="{{ check.date | date: "%Y-%m-%d" }}">{{ check.date | date: "%-d %B %Y" }}</time>{% if check.scope %} for {{ check.scope }}{% endif %}.{% endfor %}{% if page.dates_note %} {{ page.dates_note }}{% endif %}</p>
         {% assign latest_verified = "" %}{% for check in page.source_checked %}{% assign check_iso = check.date | date: "%Y-%m-%d" %}{% if latest_verified == "" or check_iso > latest_verified %}{% assign latest_verified = check_iso %}{% endif %}{% endfor %}
         <div class="verified-meta" role="group" aria-label="Verification and sources">

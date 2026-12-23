@@ -63,7 +63,7 @@
           <div class="form-grid">
             <label class="field" for="question-search">Search questions in {{ topic.label | escape }}<input type="search" id="question-search" name="q" autocomplete="off" aria-describedby="question-search-help" /></label>
           </div>
-          <p class="field-note" id="question-search-help">Search these 10 questions by keyword. The search is kept in the page address, so a filtered view can be shared or reloaded. Your browser history keeps that address, and a referrer can carry it within this site; other sites receive only the domain. Do not enter names, taxpayer identifiers or client details.</p>
+          <p class="field-note" id="question-search-help">Search these {{ questions | size }} questions by keyword. The search is kept in the page address, so a filtered view can be shared or reloaded. Your browser history keeps that address, and a referrer can carry it within this site; other sites receive only the domain. Do not enter names, taxpayer identifiers or client details.</p>
           <div class="accounting-actions">
             <button type="button" id="clear-filters">Clear filters</button>
             <button type="button" id="download-checklist" class="button" disabled>Download selected checklist</button>
@@ -98,7 +98,7 @@
           <p class="topic-review field-note">Reviewed {{ topic.reviewed | date: "%e %B %Y" | strip }}. {{ topic.period | escape }} Tax guidance must match your year and circumstances.</p>
         </section>
         {% endcapture %}{{ question_sections | normalize_whitespace }}
-        <p>One of 10 topics in the <a href="/tools/accounting-questions/">100 Australian accounting questions</a>.</p>
+        <p>One of 10 topics in the <a href="/tools/accounting-questions/">{{ site.data.accounting_questions.questions | size }} Australian accounting questions</a>.</p>
         <nav class="question-topics" aria-label="Other topics"><ul>{% for other in site.data.accounting_questions.topics %}{% if other.id != topic.id %}
           <li><a href="/tools/accounting-questions/{{ other.id }}/">{{ other.label | escape }}</a></li>{% endif %}{% endfor %}
         </ul></nav>
