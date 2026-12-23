@@ -28,7 +28,7 @@ MCP
 
 Needs
 
-Python 3.14 or later and uv
+64-bit Python 3.14 or later and uv
 
 Boundary
 
@@ -98,11 +98,11 @@ The transcript’s first line shows the source-checkout command, uv run --locked
 
 ## Adopt
 
-The current published release is aus-accounting-mcp/v0.17.2, published on GitHub and PyPI on 23 December 2026. The official MCP Registry lists the same version. With calculator release 2.3.2, the server exposes 181 worksheet kinds. Its Payday Super tools give no firm due date where the law leaves it unsettled whether 28 September, 3 November, 24 December or 31 December 2026 is a business day. Read aus-accounting://scope for each worksheet’s periods, scope and required inputs. The v0.12.0 release served 102 worksheet kinds with calculators 1.2.0 and v0.11.0 served 66 with calculators 1.1.0. The v0.9.0 release history and v0.2.8 demonstration are preserved below.
+The current published release is aus-accounting-mcp/v0.17.2, published on GitHub and PyPI on 23 December 2026. The official MCP Registry lists the same version. With calculator release 2.3.2, the server exposes 181 worksheet kinds. Its Payday Super tools give no firm due date where the law leaves it unsettled whether 28 September, 3 November, 24 December or 31 December 2026 is a business day. Read aus-accounting://scope for each worksheet’s periods, scope and required inputs. The v0.9.0 release history and v0.2.8 demonstration are preserved below.
 
 Each route runs its own server and calculators versions:
 
-- Standalone. The Claude Code and Codex commands below start the server from PyPI, 0.17.2 when this page was reviewed. With 64-bit Python on x86-64 Windows or Linux, they also install the calculators that run the tax worksheets. On macOS or ARM the server starts without them, and those worksheets refuse. On a Mac, run brew install ryanduguid/tap/australian-tax-calculators ryanduguid/tap/aus-accounting-mcp, then set your MCP client to run aus-accounting-mcp. To use another copy of the calculators, put it on PATH or set AUS_TAX_CALCULATORS_BIN to its absolute path. The server checks its SHA-256 first; for one you built, set AUS_TAX_CALCULATORS_SHA256 to that value. The server needs permission to run the verified copy from its temporary directory.
+- Standalone. The Claude Code and Codex commands below start the server from PyPI, 0.17.2 when this page was reviewed. With 64-bit Python on x86-64 Windows or Linux, they also install the calculators that run the tax worksheets. On macOS or ARM the server starts without them, and those worksheets refuse. On a Mac, run brew install ryanduguid/tap/australian-tax-calculators ryanduguid/tap/aus-accounting-mcp, then set your MCP client to run aus-accounting-mcp. When this page was reviewed, Homebrew installed server 0.17.0 with calculators 2.3.0, which still gives firm Payday Super due dates around those 4 days. Homebrew no longer supports Intel Macs, so the install may fail there. To use another copy of the calculators, set AUS_TAX_CALCULATORS_BIN to its absolute path. The server recognises the released x86-64 Linux and Windows copies by SHA-256; for any other copy, set AUS_TAX_CALCULATORS_SHA256 to its SHA-256. The server needs permission to run the verified copy from its temporary directory.
 - Claude Desktop bundle. aus-accounting-mcp-bundle/v0.17.2 installs server 0.17.2 from PyPI on first launch and includes the calculators executable for x86-64 Linux and Windows. On other platforms, build the calculators from source.
 - Tagged Claude Code Skills plugin. The Claude Code plugin in Skills v0.15.0 (commit ec4c1fb4) starts server 0.15.0 from its release commit and uses calculators 2.1.1. Install calculators 2.1.1 separately for it. The Codex plugin in the same release and the copy-only Skills install route below carry the skills only and start no MCP server; add the server with the Codex or Claude Code command below.
 

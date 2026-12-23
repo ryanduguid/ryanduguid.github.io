@@ -59,7 +59,7 @@
         </nav>
         <h1>Works with Claude</h1>
         <p class="short-answer">Use <code>https://duguid.com.au/mcp</code> for public stateless checks, local <code>aus-accounting-mcp</code> stdio to run the engine on your machine (subject to your Claude client’s cloud model and data-handling policies) and released accounting skills in Claude Code.</p>
-        <p class="page-meta">Published 25 October 2026. Last reviewed 20 December 2026.</p>
+        <p class="page-meta">Published 25 October 2026. Last reviewed 23 December 2026.</p>
       </header>
       <div class="article-layout site-shell">
         <nav class="article-toc" aria-label="On this page">
@@ -76,7 +76,7 @@
             <h2>Choose a route</h2>
             <h3>Calculations through Aus Accounting MCP</h3>
             <p><a href="/tools/australian-tax-ai-agents/">Aus Accounting MCP</a> gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing and tax worksheets. GitHub, PyPI and the official MCP Registry list <a href="{{ mcp.url }}">v{{ mcp.version }}</a>.</p>
-            <p>For quick checks in Claude’s web app, the <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.2.0">hosted connector v0.2.0</a> offers 8 stateless tools at <code>https://duguid.com.au/mcp</code>. It runs without an API key until 31 March 2027 00:00 UTC (11 am AEDT). For the full tool set, run the local stdio server in Claude Code or Claude Desktop. The <a href="https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.16.0/apps/aus-accounting-mcp/README.md#client-integration">v0.16.0 client integration guide</a> covers manual setup with calculators 2.2.0.</p>
+            <p>For quick checks in Claude’s web app, the <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.2.0">hosted connector v0.2.0</a> offers 8 stateless tools at <code>https://duguid.com.au/mcp</code>. It runs without an API key until 31 March 2027 00:00 UTC (11 am AEDT). For the full tool set, run the local stdio server in Claude Code or Claude Desktop. The <a href="https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.17.2/apps/aus-accounting-mcp/README.md#client-integration">v0.17.2 client integration guide</a> covers manual setup.</p>
             <h3>Preparation through accounting skills</h3>
             <p>The released <a href="{{ skills.url }}">Australian Accounting Skills v{{ skills.version }}</a> gives Claude Code workflows for preparing and checking workpapers. The <a href="/tools/subcontractor-ledgers/">subcontract ledger guide</a> covers progress claims, retentions and WIP preparation.</p>
             <p>Skills are instructions used by the agent. They do not disable the agent’s other tools or enforce its permissions. Review the agent’s file, command and external-service access separately.</p>
@@ -95,7 +95,7 @@
             <h2>Set up and try</h2>
             <ol>
               <li><strong>For MCP in Claude Code:</strong> install Python 3.14 or later and uv, then open the <a href="/tools/australian-tax-ai-agents/#install">installation guide</a> and choose the Claude Code tab. Check the installed version; the unpinned command may reuse a cached package.</li>
-              <li><strong>For MCP in Claude Desktop:</strong> open the <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle/v0.16.0">v0.16.0 bundle</a> after checking its <code>SHA256SUMS</code>. It includes the calculators executable for x86-64 Linux and Windows. For manual pinned stdio setup, use the <a href="https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.16.0/apps/aus-accounting-mcp/README.md#client-integration">v0.16.0 guide</a>. The hosted connector download is a Worker archive, not an MCPB bundle.</li>
+              <li><strong>For MCP in Claude Desktop:</strong> open the <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle/v0.17.2">v0.17.2 bundle</a> after checking its <code>SHA256SUMS</code>. It includes the calculators executable for x86-64 Linux and Windows. For manual pinned stdio setup, use the <a href="https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.17.2/apps/aus-accounting-mcp/README.md#client-integration">v0.17.2 guide</a>. The hosted connector download is a Worker archive, not an MCPB bundle.</li>
               <li><strong>For skills in Claude Code:</strong> use Git, Node and a working Claude Code installation. Choose Skills in the <a href="/tools/australian-tax-ai-agents/#install">installation guide</a> to copy the tagged release into a project. This route does not start the MCP server.</li>
             </ol>
             <p>Try the <a href="/tools/australian-tax-ai-agents/#try-example">fictional MCP demonstration</a> before supplying your own figures. It runs a pinned historical release outside Claude, so you can inspect the expected tool output separately from an assistant’s explanation. Retain the version and caveats with the result.</p>
@@ -157,7 +157,7 @@
       "description": "Connect Claude to Australian accounting tools: keyless hosted MCP at duguid.com.au/mcp, local aus-accounting-mcp stdio server and skills, with trust boundaries.",
       "inLanguage": "en-AU",
       "datePublished": "2026-10-25",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-23",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"
