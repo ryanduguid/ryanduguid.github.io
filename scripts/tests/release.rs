@@ -424,13 +424,24 @@ fn release_claims() {
             &mut current,
             &["components", "aus-accounting-mcp", "pinned_engines"],
         ) = pins;
-        // The limitations page names the real published release; name the documented one.
-        rewrite(site.path(), "tools/limitations/index.html", |t| {
-            t.replace(
-                &format!("aus-accounting-mcp {mcp_version}, pins"),
-                "aus-accounting-mcp 0.9.0, pins",
-            )
-        });
+        // Both pages name the real published release; name the documented one.
+        for (page, before, after) in [
+            (
+                "tools/limitations/index.html",
+                "aus-accounting-mcp ",
+                ", pins",
+            ),
+            (MCP_REL, "start server ", " from PyPI"),
+            (MCP_REL, "commands above name release ", ""),
+            (MCP_REL, "uvx aus-accounting-mcp@", ""),
+        ] {
+            rewrite(site.path(), page, |t| {
+                t.replace(
+                    &format!("{before}{mcp_version}{after}"),
+                    &format!("{before}0.9.0{after}"),
+                )
+            });
+        }
         assert_clean("matching engine pins", &check(site.path(), &current));
         replace_file(
             site.path(),
