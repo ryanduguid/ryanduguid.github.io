@@ -8,7 +8,7 @@ use super::figures::{count, date, diminishing_value, prime_cost, years};
 use super::head::{Meta, TITLE_MAX, close, crumbs, cut, esc, fit, open};
 use super::load::{Entry, Group, Source, Table};
 use super::site::{Site, group_name, index_name, index_url};
-use super::{BASE_URL, Trail, is_cross_reference, json_ld, notes};
+use super::{BASE_URL, Trail, is_cross_reference, json_ld, notes, table};
 
 pub fn trail_to_index(table: Table) -> Trail {
     vec![
@@ -97,6 +97,15 @@ fn cell(site: &Site, index: usize, at: usize, entry: &Entry) -> String {
     place.join(" / ")
 }
 
+/// The columns of a group's rows.
+const COLUMNS: [&str; 5] = [
+    "Row",
+    "Life",
+    "Prime cost",
+    "Diminishing value",
+    "Last updated",
+];
+
 fn register_note(text: &str, entry: &Entry, heading: bool, id: &str) -> String {
     let kind = if heading {
         "Asset group"
@@ -105,10 +114,12 @@ fn register_note(text: &str, entry: &Entry, heading: bool, id: &str) -> String {
     };
     match &entry.last_updated {
         Some(day) => format!(
-            "              <tr{id}><th scope=\"row\" colspan=\"4\">{kind} · {text}</th><td>{}</td></tr>\n",
-            date(day)
+            "              <tr{id} role=\"row\"><th scope=\"row\" role=\"rowheader\" colspan=\"4\">{kind} · {text}</th>{}</tr>\n",
+            table::cell(COLUMNS[4], &date(day))
         ),
-        None => format!("              <tr{id}><td colspan=\"5\">{kind} · {text}</td></tr>\n"),
+        None => format!(
+            "              <tr{id} role=\"row\"><td role=\"cell\" colspan=\"5\">{kind} · {text}</td></tr>\n"
+        ),
     }
 }
 
@@ -130,12 +141,15 @@ fn rows(site: &Site, index: usize) -> String {
     for (at, entry) in group.entries.iter().enumerate() {
         let text = cell(site, index, at, entry);
         body.push_str(&match &entry.life {
-            Some(life) => format!(
-                "              <tr><th scope=\"row\">{text}</th><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>\n",
-                esc(&years(life)),
-                prime_cost(life),
-                diminishing_value(life),
-                entry.last_updated.as_deref().map_or_else(String::new, date)
+            Some(life) => table::row(
+                &COLUMNS,
+                &text,
+                &[
+                    esc(&years(life)),
+                    prime_cost(life),
+                    diminishing_value(life),
+                    entry.last_updated.as_deref().map_or_else(String::new, date),
+                ],
             ),
             None => {
                 let heading = group.entries.get(at + 1).is_some_and(|next| {
@@ -154,9 +168,9 @@ fn rows(site: &Site, index: usize) -> String {
     }
     let label = format!("Rows of {}", group_name(group));
     format!(
-        "        <section id=\"rows\">\n        <h2>The rows</h2>\n{jumps}        <div class=\"table-scroll\" role=\"region\" aria-label=\"{label}\" tabindex=\"0\">\n        <table class=\"facts facts--figures\">\n          <caption>{label}. Effective lives and rates from the <a href=\"#source\">source determination</a>.</caption>\n          <thead><tr><th scope=\"col\">Row</th><th scope=\"col\">Life</th><th scope=\"col\">Prime cost</th><th scope=\"col\">Diminishing value</th><th scope=\"col\">Last updated</th></tr></thead>\n          <tbody>\n{body}          </tbody>\n        </table>\n        </div>\n        </section>\n",
-        label = esc(&label),
-        jumps = section_links(&links)
+        "        <section id=\"rows\">\n        <h2>The rows</h2>\n{jumps}{table}        </section>\n",
+        jumps = section_links(&links),
+        table = table::table(&esc(&label), &COLUMNS, &body)
     )
 }
 

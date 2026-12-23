@@ -15,6 +15,7 @@ import { PAYROLL_TAX_2026_27 } from '../assets/payroll-tax.mjs';
 import { gst, businessUse, margin, breakEven, hourlyRate, variance, financeSchedule, interestByIncomeYear,
   staffCost, cashForecast, div7aMinimumRepayment, transferDuty, landTransferDuty, firstHomeDuty } from '../assets/business-calculators.mjs';
 import { EV_EXEMPT_NOTE, fbtBenefitResult, fbtEvResult } from '../assets/fbt-benefit-forms.mjs';
+import { showsFor } from '../assets/calculator-state.mjs';
 import { FUEL_EFFICIENT_THRESHOLDS } from '../assets/fbt-ev-exemption.mjs';
 import { COMPANY_TAX_LAW } from '../assets/company-tax.mjs';
 import { fbtMoney } from '../assets/fbt-return.mjs';
@@ -29,6 +30,8 @@ import * as thinCapDecimal from '../assets/thin-capitalisation.mjs';
 const exampleTag = /\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/;
 const exampleTagMaybeNote = /\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/;
 const exampleTagNoNote = /\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" %\}/;
+/** A result as the page shows it: the form's data-period, where it has one, goes before the inputs. */
+const withPeriod = (html, result) => ({ ...result, inputs: `${html.match(/<form [^>]*data-period="([^"]+)"/)[1]}, ${result.inputs}` });
 // A result's opening example fields, in the include's order.
 const exampleFields = (result) => [result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note];
 
@@ -1692,6 +1695,37 @@ test('the FBT car form passes the electric car facts and says what an exempt car
   for (const name of Object.keys(fields)) assert.match(html, new RegExp(`name="${name}"`), name);
 });
 
+// Each question sits in a set the form shows only when it applies; the result reads no answer from a hidden set.
+test('the FBT car form asks each car and method only its own questions', () => {
+  const html = readFileSync(new URL('../_includes/calculators/fbt-car.html', import.meta.url), 'utf8');
+  const form = html.slice(html.indexOf('<form'), html.indexOf('<button type="submit"'));
+  assert.match(form, /^<form [^>]*data-share-shown /);
+  // A set runs from its opening tag to the closing pair no question's own fieldset has.
+  const sets = [...form.matchAll(/<fieldset data-show-field="([^"]+)" data-show-values="([^"]+)" hidden disabled>(.*?)<\/div><\/fieldset>/gs)];
+  const names = (markup) => new Set([...markup.matchAll(/ name="([^"]+)"/g)].map(([, name]) => name));
+  assert.deepEqual(sets.map(([, field, values, markup]) => [field, values, [...names(markup)]]), [
+    ['method', 'operating', ['costs', 'business-use']],
+    ['kind', 'battery fuel-cell plug-in-hybrid', ['current-employee', 'first-used', 'first-sale', 'lct-value', 'other-supply']],
+    ['kind', 'plug-in-hybrid', ['hybrid-committed', 'hybrid-new', 'hybrid-exempt-before']],
+  ]);
+  const always = names(sets.reduce((rest, [set]) => rest.replace(set, ''), form));
+  assert.deepEqual([...always], ['method', 'cost', 'accessories', 'reduced', 'days', 'contribution', 'type', 'kind']);
+  const defaults = formDefaults(form);
+  for (const [kind, asked] of [['other', 8], ['battery', 13], ['other', 8], ['fuel-cell', 13], ['plug-in-hybrid', 16], ['battery', 13], ['other', 8]]) {
+    const values = { ...defaults, kind };
+    const shown = new Set([...always, ...sets.filter(([, field, list]) => showsFor(list, values[field])).flatMap(([, , , markup]) => [...names(markup)])]);
+    assert.equal(shown.size, asked, kind);
+    const value = (name) => {
+      assert.ok(shown.has(name), `${kind} reads the hidden ${name}`);
+      return values[name];
+    };
+    assert.equal(fbtEvResult({ dataset: { yearEnded: '2027' } }, calculations, { aud: String, value, money: value }) === null, kind === 'other');
+  }
+  // Under the statutory formula the hidden operating costs change nothing.
+  const statutory = (fields) => calculations.fbtCar(fbtInputs({ cost: '60000', days: '182', contribution: '1000', ...fields }), fbtYear[1]);
+  assert.deepEqual(statutory({ costs: '5555', businessUse: '33' }), statutory({}));
+});
+
 // The values each form opens with, read from its include: an input's value or
 // checked state, the checked radio's value, and a select's selected option (else its first).
 const formDefaults = (html) => {
@@ -3187,9 +3221,9 @@ test('the Division 7A schedule page opens on the result its calculation gives fo
 // Table 9, car parking threshold, '31 March 2027 $11.48'; Table 10, statutory or benchmark interest
 // rate, '31 March 2027 8.27%'. The FBT year from 1 April 2026 to 31 March 2027 has 365 days.
 test('FBT benefit forms carry the ATO’s rate and threshold for the year ending 31 March 2027', () => {
-  assert.deepEqual(fbtBenefitYear('fbt-car-parking'), { calculator: 'fbt-car-parking', threshold: '11.48', yearDays: '365', yearEnded: '2027' });
-  assert.deepEqual(fbtBenefitYear('fbt-loan'), { calculator: 'fbt-loan', yearDays: '365', statutoryRate: '8.27' });
-  assert.deepEqual(fbtBenefitYear('fbt-meal-entertainment'), { calculator: 'fbt-meal-entertainment', yearEnded: '2027' });
+  assert.deepEqual(fbtBenefitYear('fbt-car-parking'), { calculator: 'fbt-car-parking', period: 'FBT year ending 31 March 2027', threshold: '11.48', yearDays: '365', yearEnded: '2027' });
+  assert.deepEqual(fbtBenefitYear('fbt-loan'), { calculator: 'fbt-loan', period: 'FBT year ending 31 March 2027', yearDays: '365', statutoryRate: '8.27' });
+  assert.deepEqual(fbtBenefitYear('fbt-meal-entertainment'), { calculator: 'fbt-meal-entertainment', period: 'FBT year ending 31 March 2027', yearEnded: '2027' });
   assert.equal((Date.parse('2027-03-31') - Date.parse('2026-03-31')) / 86400000, 365);
   const include = (page) => readFileSync(new URL(`../_includes/calculators/${page}.html`, import.meta.url), 'utf8');
   assert.match(include('fbt-car-parking'), /threshold for the year ending 31 March 2027 is \$11\.48, from Table 9 of <a href="https:\/\/www\.ato\.gov\.au\/tax-rates-and-codes\/fringe-benefits-tax-rates-and-thresholds">/);
@@ -3460,7 +3494,7 @@ test('FBT residual engine and form cover all 11 regression cases, period rules a
 // Type 1/2 gross-up, RFBA $2,000 boundary, s 58ZC exemption, form rendering and every refusal.
 test('FBT housing rates and Table 11 indexation factors match the rate table and HTML form for 2026-27', () => {
   const html = readFileSync(new URL('../_includes/calculators/fbt-housing.html', import.meta.url), 'utf8');
-  assert.deepEqual(fbtBenefitYear('fbt-housing'), { calculator: 'fbt-housing', fbtRate: fbtRow[1], yearEnded: '2027', yearDays: '365' });
+  assert.deepEqual(fbtBenefitYear('fbt-housing'), { calculator: 'fbt-housing', period: 'FBT year ending 31 March 2027', fbtRate: fbtRow[1], yearEnded: '2027', yearDays: '365' });
   const types = [...html.matchAll(/<input type="radio" name="type" value="(\d)" data-gross-up="([^"]+)"/g)];
   assert.deepEqual(types.map(([, type, rate]) => [type, rate]), [['2', fbtRow[3]], ['1', fbtRow[2]]]);
   const factors = Object.fromEntries([...html.matchAll(/<option value="([A-Z]+)" data-factor="([^"]+)"/g)].map(([, s, f]) => [s, f]));
@@ -4053,7 +4087,9 @@ test('land tax radios carry a scale for each of the 7 jurisdictions that levy la
   assert.deepEqual(holding('surchargeBase'), ['AU-NSW', 'AU-TAS']);
   assert.deepEqual(holding('mrit'), ['AU-WA']);
   assert.deepEqual(landTaxRadios.flatMap(({ data }) => Object.keys(data)).filter((key, index, keys) => keys.indexOf(key) === index).sort(),
-    ['absenteeScale', 'absenteeTrust', 'fixed', 'mrit', 'name', 'payable', 'scale', 'surcharge', 'surchargeBase', 'trustScale']);
+    ['absenteeScale', 'absenteeTrust', 'fixed', 'mrit', 'name', 'payable', 'period', 'scale', 'surcharge', 'surchargeBase', 'trustScale']);
+  // The page puts the land tax year first in each result.
+  for (const { code, data } of landTaxRadios) assert.equal(data.period, ['AU-NSW', 'AU-VIC'].includes(code) ? '2026 land tax year' : '2026-27', code);
   assert.equal(landTaxPlaces['AU-ACT'].data.fixed, '1778');
   assert.match(landTaxHtml, /The Northern Territory has no land tax\./);
   // Each scale's land tax year, SA's s 6 rule and Tas's s 7 rounding are stated on the page.
@@ -4711,11 +4747,11 @@ test('the company tax, foreign surcharge, business days, loan and hire purchase 
   const example = (page) => calculatorInclude(page).match(exampleTag).slice(1);
   const shown = (result) => exampleFields(result);
   const opening = (page) => FORM_CALLS[shownCases[page].function](formDefaults(calculatorInclude(page)))[0];
-  assert.deepEqual(shown(calculations.companyTaxResult(opening('company-tax'), aud)), example('company-tax'));
+  assert.deepEqual(shown(withPeriod(calculatorInclude('company-tax'), calculations.companyTaxResult(opening('company-tax'), aud))), example('company-tax'));
   const fields = formDefaults(calculatorInclude('foreign-surcharge'));
   const [buyer, purchase] = FORM_CALLS.foreignSurcharge(fields);
-  assert.deepEqual(shown(calculations.foreignSurchargeResult(buyer, purchase, surchargeGenerals(purchase.value),
-    { kind: fields.firb, consideration: fields['firb-consideration'], ownership: fields['firb-ownership'] }, aud)), example('foreign-surcharge'));
+  assert.deepEqual(shown(withPeriod(calculatorInclude('foreign-surcharge'), calculations.foreignSurchargeResult(buyer, purchase, surchargeGenerals(purchase.value),
+    { kind: fields.firb, consideration: fields['firb-consideration'], ownership: fields['firb-ownership'] }, aud))), example('foreign-surcharge'));
   assert.deepEqual(shown(calculations.businessDaysResult(opening('business-days'), businessDayHolidays)), example('business-days'));
   assert.deepEqual(shown(calculations.financeResult(opening('loan'), aud)), example('loan'));
   assert.deepEqual(shown(calculations.financeResult(opening('hire-purchase'), aud, formDefaults(calculatorInclude('hire-purchase')).agreement)),
@@ -5867,7 +5903,7 @@ test('the unused leave page opens on Norman’s result and cites each source wit
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' }).replace(/^-/, '−');
   const fields = formDefaults(leaveHtml);
   const result = calculations.unusedLeaveResult((name) => fields[name], aud);
-  assert.deepEqual(exampleFields(result), example.slice(1, 5));
+  assert.deepEqual(exampleFields(withPeriod(leaveHtml, result)), example.slice(1, 5));
   assert.equal(result.rows.at(-1).join('|'), 'Total to withhold from the leave|$6,786.00');
   for (const cited of ['read on the ATO Legal Database 19 November 2026', '(published 17 June 2026, for payments from 1 July 2026), read 19 November 2026',
     '(both last updated 1 May 2020), read 19 November 2026', '(last updated 23 October 2026), read 4 December 2026']) {
@@ -6729,7 +6765,8 @@ test('the workers compensation page opens on the result its calculation gives, n
     '(updated 9 November 2026)', 'and the values WorkSafe set in Gazette S 284 of 2 June 2026, both read 19 November 2026',
     '(Queensland Government Gazette No. 43, 26 June 2026), read 19 November 2026', '(reprint current from 22 October 2026), read 19 November 2026',
     'Your premium explained</a>, read 19 November 2026', '(last updated 21 March 2025), read 19 November 2026',
-    'suggested reasonable premium rates for 2026/27, each read 19 November 2026']) {
+    'April 2026), read 19 November 2026, are a guide', '(an average of 2.18% of wages excluding GST), read 19 November 2026, are a guide',
+    'suggested reasonable premium rates for 2026/27</a>, read 19 November 2026, are a guide']) {
     assert.ok(wcHtml.includes(cited), cited);
   }
 });
@@ -12077,12 +12114,14 @@ test('the payroll tax grouping page cites each Act’s own grouping sections and
   // Sch 1 cl 8 (ACT s 1.8) frees a group under the threshold in 6 places, and the page says so for all 6.
   assert.deepEqual(Object.keys(ACTS).filter((place) => ACTS[place].nil), ['nsw', 'vic', 'sa', 'tas', 'act', 'nt']);
   assert.match(html, /Everywhere but Queensland, nothing is payable [^.]+: no member of a group with a designated group employer is liable, and in Western Australia the group’s tax is nil\./);
-  assert.match(html, /clauses 7A, 8, 9A\(3\)[^;]+\(Victoria\); clauses 7, 8 and 9\(2\)[^;]+\(South Australia\);[^;]+; sections 1\.7, 1\.8,/);
+  for (const [place, cited] of [['vic', 'clauses 7A, 8, 9A(3), 9B(3) and 12'], ['sa', 'clauses 7, 8 and 9(2) and (3)'], ['act', 'sections 1.7, 1.8, 1.9(2) and (3) and Part 1.4']]) {
+    assert.ok(html.split('\n').some((line) => line.startsWith(`<li data-applies-field="jurisdiction" data-applies-values="${place}">`) && line.includes(cited)), place);
+  }
   // NSW s 74A (illegal phoenix operators) is not worked, so it is listed as not covered.
   assert.match(html.slice(html.indexOf('does not cover')), /<li>in New South Wales, the grouping of a successor with a former entity[^<]+section 74A[^<]+section 79\(8\)\);/);
   // The NSW numbers come from the Parliament's bills, and South Australia's threshold is the one the page applies.
   assert.match(html, /read in the Parliament of New South Wales’s copies of the <a href="https:\/\/files\.parliament\.nsw\.gov\.au\/[^"]+%2F342%2F[^"]+">Payroll Tax Bill 2007<\/a> and, for section 79\(8\), the <a href="https:\/\/files\.parliament\.nsw\.gov\.au\/[^"]+%2F18471%2F[^"]+">Revenue, Fines and Other Legislation Amendment Bill 2023<\/a>, each as introduced\./);
-  assert.match(html, /RevenueSA<\/a> \(\$600,000; threshold \$1,500,000\)/);
+  assert.match(html, /RevenueSA<\/a>, \$600,000; threshold \$1,500,000, read/);
 });
 
 test('the payroll tax grouping page refuses what the command refuses', () => {

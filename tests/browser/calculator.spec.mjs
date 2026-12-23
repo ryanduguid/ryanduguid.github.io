@@ -990,6 +990,31 @@ test('editing during the GST engine download keeps the new amount', async ({ pag
   await expect(form.locator('output')).toContainText('GST: $20.00');
 });
 
+for (const calculator of ['gst', 'div7a']) for (const width of [390, 1280]) test(`the ${calculator} page does not move when its calculator loads at ${width} pixels`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 844 });
+  let release;
+  const held = new Promise(resolve => { release = resolve; });
+  await page.route('**/assets/field-errors.mjs', async route => {
+    await held;
+    await route.continue();
+  });
+  const form = page.locator(`form[data-calculator="${calculator}"]`);
+  const tops = () => page.evaluate(() => ['form[data-calculator] [type="submit"]', 'form[data-calculator] output', '.business-calculator > h2']
+    .map(selector => document.querySelector(selector).getBoundingClientRect().top + window.scrollY));
+  let before;
+  try {
+    await page.goto(`/tools/business-calculators/${calculator}/`, { waitUntil: 'commit' });
+    await expect(form.locator('output')).toContainText('Loading calculator');
+    await expect(page.locator('#boundary-cases')).toBeAttached();
+    before = await tops();
+  } finally {
+    release();
+  }
+  await waitForCalculator(form);
+  await expect(form.locator('.calc-utility-bar')).toBeVisible();
+  (await tops()).forEach((top, index) => expect(Math.abs(top - before[index])).toBeLessThan(3));
+});
+
 function stubModelContext(host = 'document') {
   window.registeredTools = [];
   Object.defineProperty(window[host], 'modelContext', {

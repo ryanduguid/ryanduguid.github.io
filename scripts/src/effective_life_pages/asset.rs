@@ -7,7 +7,7 @@ use super::group::{ending, opening, trail_to_group, trail_to_index};
 use super::head::{TITLE_MAX, cut, esc, fit, fit_end};
 use super::load::{Entry, Group, Source, Table};
 use super::site::{RowRef, Site, group_name, key};
-use super::{Trail, notes};
+use super::{Trail, notes, table};
 use crate::effective_life::Life;
 
 /// The longest description the site's checks allow without a warning, in characters.
@@ -556,37 +556,33 @@ pub(super) fn rows_table(
     current: Option<RowRef>,
     place: bool,
 ) -> String {
+    let columns: &[&str] = if place {
+        &[
+            "Row",
+            "Industry or table",
+            "Life",
+            "Prime cost",
+            "Diminishing value",
+        ]
+    } else {
+        &["Row", "Life", "Prime cost", "Diminishing value"]
+    };
     let mut body = String::new();
     for &row in rows {
         let entry = site.entry(row);
         let Some(life) = &entry.life else { continue };
-        let name = esc(entry.text());
-        let cell = if Some(row) == current {
-            format!("{name} (this page)")
+        let name = if Some(row) == current {
+            format!("{} (this page)", esc(entry.text()))
         } else {
             site.row_link(row)
         };
-        let where_ = if place {
-            format!("<td>{}</td>", esc(&where_cell(site.group(row.0))))
-        } else {
-            String::new()
-        };
-        body.push_str(&format!(
-            "              <tr><th scope=\"row\">{cell}</th>{where_}<td>{}</td><td>{}</td><td>{}</td></tr>\n",
-            esc(&years(life)),
-            prime_cost(life),
-            diminishing_value(life)
-        ));
+        let mut figures = vec![esc(&years(life)), prime_cost(life), diminishing_value(life)];
+        if place {
+            figures.insert(0, esc(&where_cell(site.group(row.0))));
+        }
+        body.push_str(&table::row(columns, &name, &figures));
     }
-    let head_place = if place {
-        "<th scope=\"col\">Industry or table</th>"
-    } else {
-        ""
-    };
-    format!(
-        "        <div class=\"table-scroll\" role=\"region\" aria-label=\"{label}\" tabindex=\"0\">\n        <table class=\"facts facts--figures\">\n          <caption>{label}. Effective lives and rates from the <a href=\"#source\">source determination</a>.</caption>\n          <thead><tr><th scope=\"col\">Row</th>{head_place}<th scope=\"col\">Life</th><th scope=\"col\">Prime cost</th><th scope=\"col\">Diminishing value</th></tr></thead>\n          <tbody>\n{body}          </tbody>\n        </table>\n        </div>\n",
-        label = esc(label)
-    )
+    table::table(&esc(label), columns, &body)
 }
 
 /// The rows with a life under the same heading, up to 6 either side of this one.

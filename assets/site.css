@@ -882,7 +882,8 @@ output,
 /* The calculator search needs JavaScript. Showing it from the first paint,
    rather than after the script runs, keeps the list below from shifting. */
 @media (scripting: none) {
-  #calc-filter {
+  #calc-filter,
+  .calc-year-note {
     display: none;
   }
 }
@@ -1148,12 +1149,14 @@ td {
 /* On phones a one-line date beside its change took half the table and left
    the change about 18 characters a line, and a wrapped date took 3 lines. Each
    row stacks there instead: the date on one line above the change, which keeps
-   the table's full width. The column headings stay for screen readers, and
-   explicit table roles in the page keep the rows a table where a browser drops
-   it for block cells. Every other table keeps its columns on phones and
-   scrolls in its labelled region. */
+   the table's full width. The tables of effective lives stack too, as their
+   columns left a reader scrolling sideways to reach the rates: the description,
+   then each figure beside the name of its column. The column headings stay for
+   screen readers, and explicit table roles in the page keep the rows a table
+   where a browser drops it for block cells. Every other table keeps its columns
+   on phones and scrolls in its labelled region. */
 @media (max-width: 40rem) {
-  .changelog-section thead {
+  :is(.changelog-section, .depreciation-page :is(.lives, .facts--stack)) thead {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -1172,6 +1175,43 @@ td {
 
   .changelog-section tbody td {
     padding-top: 0;
+  }
+
+  .depreciation-page :is(.lives, .facts--stack) tbody tr {
+    display: block;
+    padding-block: var(--space-3);
+    border-bottom: var(--rule-thin) solid var(--colour-rule);
+  }
+
+  .depreciation-page :is(.lives, .facts--stack) tbody :is(th, td) {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block: var(--space-1);
+    padding-inline-end: 0;
+    border: 0;
+    white-space: normal;
+    text-align: right;
+  }
+
+  .depreciation-page :is(.lives, .facts--stack) tbody :is(th[scope="row"], td[colspan]) {
+    display: block;
+    width: auto;
+    min-width: 0;
+    text-align: left;
+  }
+
+  .depreciation-page :is(.lives, .facts--stack) tbody td:empty {
+    display: none;
+  }
+
+  .depreciation-page :is(.lives, .facts--stack) td[data-label]::before {
+    content: attr(data-label);
+    color: var(--colour-ink-soft);
+    font-family: var(--font-body);
+    font-size: var(--text-small);
+    font-weight: 400;
+    text-align: left;
   }
 }
 
@@ -4439,7 +4479,7 @@ output.is-stale > strong:first-child {
   .example-values > span {
     display: none;
   }
-  .example-values details::details-content {
+  :is(.sources-applied, .example-values) details::details-content {
     content-visibility: visible;
     block-size: auto;
   }

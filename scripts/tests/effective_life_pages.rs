@@ -714,10 +714,10 @@ fn group_headings_keep_their_statutory_dates_in_the_last_column() {
         .unwrap();
     assert!(
         html.contains(
-            "<th scope=\"row\" colspan=\"4\">Asset group · Fertigation systems:</th><td>1 July 2020</td>"
+            "<th scope=\"row\" role=\"rowheader\" colspan=\"4\">Asset group · Fertigation systems:</th><td role=\"cell\" data-label=\"Last updated\">1 July 2020</td>"
         )
     );
-    assert!(html.contains("<td colspan=\"5\">Asset group · Irrigation assets:</td>"));
+    assert!(html.contains("<td role=\"cell\" colspan=\"5\">Asset group · Irrigation assets:</td>"));
     let plain = site_tools::llms_full::main_text(html, "https://duguid.com.au/").unwrap();
     assert!(plain.contains("Fertigation systems: | | | | 1 July 2020"));
 }
@@ -1747,6 +1747,17 @@ fn a_name_page_lists_each_row_and_life_and_its_rows_link_back() {
     assert!(forklifts.contains("The rows below show which of them are in Table B."));
     assert!(!forklifts.contains("<section id=\"related\">"));
     let rows = between(forklifts, "<section id=\"rows\">", "</section>");
+    // A phone stacks each row, so the table states its roles and each figure its column.
+    assert!(rows.contains("<table class=\"facts facts--figures facts--stack\" role=\"table\">"));
+    for column in [
+        "Industry or table",
+        "Life",
+        "Prime cost",
+        "Diminishing value",
+    ] {
+        assert!(rows.contains(&format!("role=\"columnheader\">{column}</th>")));
+        assert_eq!(rows.matches(&format!("data-label=\"{column}\"")).count(), 4);
+    }
     assert!(
         rows.contains(
             "<p>The lives range from 5 to 11 years: 2 of the 4 rows have an effective life of 11 years.</p>"
@@ -1764,7 +1775,7 @@ fn a_name_page_lists_each_row_and_life_and_its_rows_link_back() {
         let link = format!("<a href=\"/tools/depreciation-rates/{address}/\"");
         let row = between(rows, &link, "</tr>");
         assert!(
-            row.contains(&format!("<td>{life}</td>")),
+            row.contains(&format!("data-label=\"Life\">{life}</td>")),
             "{address}: {row}"
         );
         assert!(page(address).contains("<a href=\"/tools/depreciation-rates/compare/forklifts/\">Forklifts: effective life by industry</a> compares the 4 rows named or headed ‘Forklifts’"), "{address}");
@@ -1790,7 +1801,7 @@ fn a_name_page_lists_each_row_and_life_and_its_rows_link_back() {
     let related = between(trailers, "<section id=\"related\">", "</section>");
     assert!(
         related.contains("/industry/grain-growing/box-trailers/")
-            && related.contains("<td>15 years</td>")
+            && related.contains("data-label=\"Life\">15 years</td>")
     );
     assert!(!page("industry/grain-growing/box-trailers").contains("<section id=\"by-name\">"));
 

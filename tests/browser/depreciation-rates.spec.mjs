@@ -169,6 +169,69 @@ test('a search sent with Enter is not drawn again once typing pauses', async ({ 
   expect(await use.evaluate((node) => node.isConnected)).toBe(true);
 });
 
+for (const reducedMotion of ['no-preference', 'reduce']) {
+  test(`on a phone a search sent shows its count and first results, and typing moves nothing: ${reducedMotion}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion });
+    await page.goto(PAGE);
+    const status = page.locator('#finder-status');
+    await expect(status).toHaveText('7,430 effective lives to search.');
+    const query = page.getByLabel('Asset', { exact: true });
+    const search = page.locator('#finder').getByRole('button', { name: 'Search', exact: true });
+    const top = () => page.evaluate(() => window.scrollY);
+    await query.focus();
+    const before = await top();
+    await page.keyboard.type('forklift');
+    await expect(status).toHaveText('54 rows match ‘forklift’.');
+    expect(await top()).toBe(before);
+
+    // The move is over at once, so nothing animates.
+    await page.keyboard.press('Enter');
+    const after = await top();
+    expect(after).toBeGreaterThan(before);
+    await expect(status).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('#finder-results tbody tr').first()).toBeInViewport();
+    expect(await top()).toBe(after);
+    await expect(query).toBeFocused();
+
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await search.click();
+    await expect(status).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('#finder-results tbody tr').first()).toBeInViewport();
+    // An empty search has no results to show.
+    await query.fill('');
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await query.press('Enter');
+    await expect(status).toHaveText('7,430 effective lives to search.');
+    await expect(query).toBeInViewport();
+  });
+}
+
+test('industry, compare and row pages show both rates on a phone without scrolling sideways', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [path, columns] of [
+    ['industry/gold-ore-mining/', ['Row', 'Life', 'Prime cost', 'Diminishing value', 'Last updated']],
+    ['compare/grinders/', ['Row', 'Industry or table', 'Life', 'Prime cost', 'Diminishing value']],
+    ['industry/accommodation/carpets/', ['Row', 'Life', 'Prime cost', 'Diminishing value']],
+  ]) {
+    await page.goto(PAGE + path);
+    const table = page.locator('.facts--stack').first();
+    const widths = await table.locator('..').evaluate((node) => [node.scrollWidth, node.clientWidth]);
+    expect(widths[0], path).toBeLessThanOrEqual(widths[1]);
+    // It is still a table: its headings are there for a screen reader, and each rate names its column.
+    await expect(table).toHaveRole('table');
+    await expect(table.getByRole('columnheader')).toHaveText(columns);
+    for (const name of ['Prime cost', 'Diminishing value']) {
+      const rate = table.locator(`td[data-label="${name}"]`).first();
+      await expect(rate).toHaveRole('cell');
+      await expect(rate).toHaveText(/^\d+\.\d{2}%$/);
+      const box = await rate.boundingBox();
+      expect(box.x + box.width, path).toBeLessThanOrEqual(390);
+      expect(await rate.evaluate((node) => getComputedStyle(node, '::before').content)).toBe(`"${name}"`);
+    }
+  }
+});
+
 test('browsing opens an industry, then its rows in the determination order', async ({ page }) => {
   await page.goto(PAGE);
   const browse = page.locator('#browse-tables');
