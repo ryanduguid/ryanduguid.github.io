@@ -446,6 +446,7 @@ fn wrong_or_missing_counts_are_reported() {
     let page = std::fs::read_to_string(repository().join(COUNT_PAGES[0])).unwrap();
     let llms = std::fs::read_to_string(repository().join("llms.txt")).unwrap();
     let about = std::fs::read_to_string(repository().join("about/index.html")).unwrap();
+    let home = std::fs::read_to_string(repository().join("index.html")).unwrap();
     let release = tag();
     let help_tables = regex::Regex::new(r"\d+ help tables").unwrap();
     let cases = [
@@ -487,6 +488,15 @@ fn wrong_or_missing_counts_are_reported() {
                 "the 165-function Ozzit Excel library",
             ),
             &format!("about/index.html: states [165, {lambdas}] LAMBDA functions"),
+        ),
+        (
+            "homepage count in its own element",
+            "index.html",
+            home.replace(
+                &format!("<strong>{lambdas}</strong>"),
+                "<strong>185</strong>",
+            ),
+            &format!("index.html: states [185, {lambdas}] LAMBDA functions"),
         ),
         (
             "other release linked",

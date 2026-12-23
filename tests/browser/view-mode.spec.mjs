@@ -14,7 +14,7 @@ test('the published stylesheet and Markdown editions load from the served site',
   expect((await request.get('/assets/screen.css?v=old')).headers()['content-type']).toContain('text/css');
   expect((await request.get(bundle)).headers()['content-type']).toContain('text/css');
   for (const [route, content] of [
-    ['/', /\\?\$35,957\.55[\s\S]*\(?\\?\$25,160\)?[\s\S]*\[Source data\]\(https:\/\/duguid\.com\.au\/assets\/examples\/lumbridge\/sensitivity\.json\)/],
+    ['/', /\[Source data\]\(https:\/\/duguid\.com\.au\/assets\/examples\/lumbridge\/sensitivity\.json\)[\s\S]*\\?\$35,957\.55[\s\S]*\(?\\?\$25,160\)?/],
     ['/examples/profit-vs-cash-flow/', /\[Download the Excel example\]\(https:\/\/duguid\.com\.au\/assets\/examples\/lumbridge\/lumbridge\.xlsx\)/],
     ['/tools/business-calculators/margin/', /^\|\s*---\s*\|/m],
     ['/tools/depreciation-rates/', /Every row is in the \[data file\]\(https:\/\/duguid\.com\.au\/tools\/depreciation-rates\/effective-life\.json\)/],
@@ -157,7 +157,7 @@ test('Tab reaches both switches and all five links without doubling back through
       if (control === menu) await page.keyboard.press('Enter');
     }
     await page.keyboard.press('Tab');
-    await expect(page.locator('.home-hero__actions a').first()).toBeFocused();
+    await expect(page.locator('#tool-search')).toBeFocused();
   }
 });
 

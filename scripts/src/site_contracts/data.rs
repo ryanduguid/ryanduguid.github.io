@@ -33,8 +33,8 @@ pub const AUTHORITIES: [(&str, &str, &str, &str, &str); 2] = [
     (
         "verify",
         "Verify",
-        "Review my work",
-        "Read my background and credentials, then check the releases, source reviews and tests behind each tool.",
+        "See the evidence",
+        "Releases, source reviews and tests.",
         EVIDENCE_URL,
     ),
 ];
@@ -676,8 +676,7 @@ pub const HOMEPAGE_HEADING_MARKUP: &str =
 pub const HOMEPAGE_SUPPORT: &str = "Free calculators, ATO rate tables and open source review tools. No sign-up. Calculator inputs stay in your browser.";
 pub const HOMEPAGE_ACTIONS: [(&str, &str); 2] =
     [("/tools/", "Browse all tools"), ("/rates/", "View rates")];
-/// The five starting routes: the homepage hero opens the first, its first
-/// reader route lists the other four, and Tools and llms.txt list all five.
+/// The five starting routes, which the homepage, Tools and llms.txt all link.
 pub const TASK_ROUTE_ENTRIES: [(&str, &str); 5] = [
     (
         "Understand why profit and cash differ",
@@ -691,31 +690,26 @@ pub const TASK_ROUTE_ENTRIES: [(&str, &str); 5] = [
         "/tools/workpaper-review-gate/",
     ),
 ];
-/// The homepage router, one row per reader: its heading and the destinations
-/// it lists, in order. The first row opens search before the calculator hubs.
+/// The homepage router, one column per job: its heading and the destinations
+/// it lists, in order. The hero links the calculator hubs, so they are not here.
 pub const HOMEPAGE_ROUTES: [(&str, &[&str]); 3] = [
     (
-        "Check a pack or calculate",
+        "Prepare and check",
         &[
-            "/tools/#tool-search",
-            "/tools/business-calculators/",
-            "/tools/individual-tax/",
-            "/tools/depreciation-rates/",
-            "/tools/ozzit/",
-            "/tools/monthly-close-controls/",
-            "/tools/coal-lsl-levy/",
             "/tools/workpaper-review-gate/",
+            "/tools/monthly-close-controls/",
+            "/tools/subcontractor-ledgers/",
         ],
     ),
     (
-        "Answer a tax or payroll question",
+        "Look it up",
         &[
-            "/tools/accounting-questions/",
-            "/rates/",
             "/tools/bas-due-dates/",
+            "/tools/coal-lsl-levy/",
+            "/tools/ai-governance-accounting-firms/",
         ],
     ),
-    ("Review my work", &["/about/", "/evidence/"]),
+    ("See the evidence", &["/evidence/", "/evaluate/", "/about/"]),
 ];
 pub const HOMEPAGE_ANCHORS: [&str; 2] = ["adopt", "verify"];
 pub const ABOUT_OPENING: &str = "I\u{2019}m Ryan Duguid, a senior accountant in Newcastle, NSW, Australia. I build open source tools for Australian accountants.";

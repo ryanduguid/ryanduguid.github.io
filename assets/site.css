@@ -1948,7 +1948,13 @@ body:not(.page-home) .site-footer__motto {
   min-block-size: 1.5rem;
 }
 
-/* Homepage register */
+/* Homepage: search and a working calculator first, each page linked once.
+   Red marks what to press; links in running lists keep a quiet underline until hover. */
+
+.home :where(.home-tool-preview, .home-case, .home-register, .home-try) a:not(.button, :hover, :active),
+.home .home-hero__actions a:not(.button, :hover, :active) {
+  text-decoration-color: var(--colour-link-underline-neutral);
+}
 
 .home-hero {
   display: grid;
@@ -1965,10 +1971,6 @@ body:not(.page-home) .site-footer__motto {
 
 .home-hero__copy > p {
   margin-top: 0;
-}
-
-.home-hero__copy > .page-meta {
-  margin-top: calc(-1 * var(--space-4));
 }
 
 .nowrap {
@@ -2003,42 +2005,96 @@ body:not(.page-home) .site-footer__motto {
   font-weight: 600;
 }
 
-.home-shortcuts {
-  container-type: inline-size;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(10rem, 40%)), 1fr));
-  gap: 0 var(--space-4);
+.home .home-search {
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
-.home-shortcuts a {
+.home .home-try {
   display: grid;
-  grid-auto-flow: column;
-  align-items: center;
-  width: fit-content;
-  min-height: 2.75rem;
-  gap: var(--space-2);
+  gap: var(--space-4);
+  align-content: start;
+  padding: var(--space-5);
+  border: var(--rule-thin) solid var(--colour-rule-strong);
+  border-radius: var(--radius-control);
 }
 
-.home-shortcuts small {
+.home .home-try h2 {
+  margin: 0;
+  font-size: var(--text-lead);
+}
+
+.home .home-try form,
+.home .home-try fieldset {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.home .home-try fieldset {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+
+.home .home-try .field,
+.home .home-try .field-error {
+  grid-column: 1 / -1;
+}
+
+/* The full page keeps the share, export and example controls. The loading line
+   would move the page as it comes and goes. */
+.home .home-try output [data-loading],
+.home .home-try form > :not(fieldset, output, .field-error),
+.home .home-try fieldset > :not(legend, label, .button, .field-error) {
+  display: none;
+}
+
+.home .home-try output {
+  margin: 0;
+}
+
+.home .home-try .result-example,
+.home .home-try__more {
   color: var(--colour-ink-soft);
+  font-size: var(--text-small);
+}
+
+.home-counts {
+  display: grid;
+  border-top: var(--rule-thin) solid var(--colour-rule-strong);
+}
+
+.home-counts a {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: center;
+  min-height: 2.75rem;
+  padding-block: var(--space-2);
+  border-bottom: var(--rule-thin) solid var(--colour-rule);
+  text-decoration: none;
+}
+
+.home-counts strong {
   font-family: var(--font-mono);
-  font-size: var(--text-caption);
+  font-size: var(--text-lead);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
 }
 
-.home-shortcuts a:is(:hover, :active) small {
-  color: inherit;
-}
-
-/* The figures also appear below the chart. Keep the links compact on phones. */
-@container (max-width: 34rem) {
-  .home-shortcuts small {
-    display: none;
-  }
+.home-counts span {
+  text-decoration: underline var(--rule-thin) var(--colour-link-underline-neutral);
+  text-underline-offset: var(--link-underline-offset);
 }
 
 .home-case {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-5) var(--space-8);
+  padding-block: var(--space-7);
+  border-top: var(--rule-thin) solid var(--colour-rule-strong);
 }
 
 .home-case h2 {
@@ -2349,138 +2405,81 @@ body:not(.page-home) .site-footer__motto {
   grid-column: 1 / -1;
 }
 
-.home-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
-  gap: var(--space-3) var(--space-5);
-  margin: var(--space-4) 0 0;
-  padding-top: var(--space-4);
-  border-top: var(--rule-thin) solid var(--colour-rule);
-}
-
-.home-stats > div {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: var(--space-1);
-}
-
-.home-stats dt {
-  color: var(--colour-ink-soft);
-  font-size: var(--text-caption);
-  line-height: 1.35;
-}
-
-.home-stats dd {
-  margin: 0;
-  color: var(--colour-ink);
-  font-family: var(--font-mono);
-  font-size: var(--text-lead);
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.2;
-}
-
-/* The title spans the page. The introduction and case sit beside the chart. */
+/* The title spans the page. The search, actions and counts sit beside the calculator. */
 @media (min-width: 56.0625rem) {
   .home-hero {
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    grid-template-rows: repeat(4, auto) 1fr;
     gap: var(--space-5) var(--space-8);
-    padding-block: var(--space-7) var(--space-8);
+    padding-block: var(--space-7) var(--space-6);
   }
 
-  .home-hero__copy,
-  .home-case {
+  .home-hero__copy {
     display: contents;
   }
 
-  .home-hero h1,
-  .home-stats {
+  .home-hero h1 {
     grid-column: 1 / -1;
   }
 
-  .home-case > div {
-    margin-top: var(--space-4);
-    padding-top: var(--space-5);
-    border-top: var(--rule-thin) solid var(--colour-rule-strong);
-  }
-
-  .home-case > .case-preview {
+  .home .home-try {
     grid-column: 2;
-    grid-row: 2 / span 6;
+    grid-row: 2 / span 4;
   }
-}
 
-.home-hero__note {
-  max-width: 58ch;
-  color: var(--colour-ink-mid);
+  .home-hero__actions {
+    align-self: start;
+  }
+
+  .home-counts {
+    align-self: end;
+  }
+
+  .home-case,
+  .home-credits .related {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .home-tool-preview {
   display: grid;
-  gap: var(--space-6);
-  padding-block: var(--space-7);
+  gap: var(--space-5);
+  padding-block: var(--space-6) var(--space-7);
 }
 
-/* Section headings start on the shell edge with the hero heading and the
-   task titles, so the page reads as one grid. */
-.home-tool-preview > header {
-  padding-bottom: var(--space-5);
-  border-bottom: var(--rule-strong) solid var(--colour-ink);
+.home-tool-preview__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
 }
 
 .home-tool-preview__entry {
-  display: grid;
-  grid-template-columns: minmax(10rem, 0.55fr) minmax(13rem, 0.85fr) minmax(16rem, 1.15fr);
-  gap: var(--space-5);
-  align-items: baseline;
-  padding-block: var(--space-5);
-  border-bottom: var(--rule-thin) solid var(--colour-rule-strong);
+  padding-top: var(--space-4);
+  border-top: var(--rule-thin) solid var(--colour-rule-strong);
 }
 
-.home-tool-preview__entry p {
-  color: var(--colour-ink-soft);
+.home-tool-preview__entry h3 {
+  margin: 0;
+  font-size: var(--text-lead);
 }
 
 .home-tool-preview__entry ul {
   display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.home-tool-preview__entry li + li {
-  margin-top: 0;
-}
-
-.home-tool-preview > div:has(> .related) {
-  display: grid;
-  grid-template-columns: minmax(10rem, 0.55fr) minmax(0, 2fr);
-  gap: var(--space-5);
-  align-items: baseline;
-  padding-block: var(--space-5);
-  border-bottom: var(--rule-thin) solid var(--colour-rule-strong);
-}
-
-.home-tool-preview > div:has(> .related) > h2 {
-  font-size: var(--text-lead);
-}
-
-.home-tool-preview > div > .related {
-  display: grid;
   gap: var(--space-4);
-  margin: 0;
+  margin: var(--space-4) 0 0;
   padding: 0;
   list-style: none;
 }
 
-.home-tool-preview > div > .related li {
+.home-tool-preview__entry li + li,
+.home-credits .related > li + li {
   margin-top: 0;
 }
 
-.home-tool-preview > div > .related li + li {
-  padding-top: var(--space-4);
-  border-top: var(--rule-thin) solid var(--colour-rule);
+.home-tool-preview__entry span {
+  display: block;
+  color: var(--colour-ink-soft);
+  font-size: var(--text-small);
 }
 
 /* The release register: the statement and its 2 links on the leading edge,
@@ -2510,72 +2509,22 @@ body:not(.page-home) .site-footer__motto {
   gap: var(--space-3) var(--space-6);
 }
 
-/* Compact ruled editorial bands for friction, progressive start tiers and adoption ladder. */
-.home-band {
-  display: grid;
-  gap: var(--space-3);
-  padding-block: var(--space-4);
-  border-bottom: var(--rule-thin) solid var(--colour-rule-strong);
-}
-
-.home-ladder {
+.home-credits {
   grid-column: 1 / -1;
-  padding-block: var(--space-5) 0;
+  padding-top: var(--space-5);
   border-top: var(--rule-thin) solid var(--colour-rule-strong);
-  border-bottom: 0;
 }
 
-.home-band > h3 {
+.home-credits h2 {
   font-size: var(--text-lead);
 }
 
-.home-band__grid {
+.home-credits .related {
   display: grid;
-  gap: var(--space-3) var(--space-5);
-  margin: 0;
+  gap: var(--space-4) var(--space-8);
+  margin: var(--space-4) 0 0;
   padding: 0;
   list-style: none;
-}
-
-.home-band__grid--3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.home-band__grid--4 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.home-band__grid > li {
-  display: grid;
-  align-content: start;
-  gap: var(--space-1);
-  margin: 0;
-  padding-top: var(--space-2);
-  border-top: var(--rule-thin) solid var(--colour-rule);
-  font-size: var(--text-small);
-}
-
-.home-band__grid > li > strong {
-  color: var(--colour-ink);
-  font-weight: 600;
-}
-
-.home-band__grid > li > span:not(.home-band__step, .home-band__links) {
-  color: var(--colour-ink-soft);
-}
-
-.home-band__step {
-  color: var(--colour-ink-soft);
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-}
-
-.home-band__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-4);
 }
 
 .adoption-links > a {
@@ -2842,10 +2791,6 @@ body:not(.page-home) .site-footer__motto {
 .more-index__links::after {
   content: "";
   border-bottom: var(--rule-thin) solid var(--colour-rule);
-}
-
-.home > .page-meta {
-  padding-block: var(--space-5) var(--space-7);
 }
 
 /* Calculator */
@@ -3398,31 +3343,12 @@ button.bonus-remove {
     position: static;
   }
 
-  .home-tool-preview__entry {
-    /* Task labels run to four words, so the first column holds two words a
-       line at this width rather than breaking every heading into three. */
-    grid-template-columns: minmax(11rem, 0.7fr) minmax(0, 1.4fr);
-  }
-
-  .home-tool-preview__entry ul {
-    grid-column: 2;
-  }
-
-  .home-tool-preview > div:has(> .related) {
+  .home-tool-preview__list {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-3);
-    padding-block: var(--space-4);
+    gap: var(--space-5);
   }
 
   .home-register {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .home-band__grid--4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .home-band__grid--3 {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -3487,45 +3413,17 @@ button.bonus-remove {
     gap: var(--space-6);
   }
 
-  .home-case {
-    padding-top: var(--space-5);
-    border-top: var(--rule-thin) solid var(--colour-rule-strong);
-  }
-
   .home-hero__summary {
     font-size: 1.0625rem;
     line-height: 1.46;
-  }
-
-  .home-shortcuts {
-    font-size: 1rem;
   }
 
   .home-hero__copy {
     gap: var(--space-4);
   }
 
-  .home-hero__copy > .page-meta {
-    margin-top: calc(-1 * var(--space-2));
-  }
-
-  .home-tool-preview {
-    padding-block: var(--space-5);
-    gap: var(--space-4);
-  }
-
-  .home-tool-preview__entry {
-    gap: var(--space-3);
-    padding-block: var(--space-4);
-  }
-
   .home-register {
     padding-block: var(--space-6);
-  }
-
-  .home-band__grid--4,
-  .home-band__grid--3 {
-    grid-template-columns: 1fr;
   }
 
   .article-header {
@@ -3552,14 +3450,6 @@ button.bonus-remove {
   .collection-entry dl,
   .collection-entry__note,
   .collection-entry__links {
-    grid-column: 1;
-  }
-
-  .home-tool-preview__entry {
-    grid-template-columns: 1fr;
-  }
-
-  .home-tool-preview__entry ul {
     grid-column: 1;
   }
 
@@ -3617,7 +3507,6 @@ button.bonus-remove {
 @media (max-width: 40rem), (pointer: coarse) {
   .home-hero__actions a,
   .home-tool-preview__entry a,
-  .home-band a,
   .home-register a,
   .collection-entry__title,
   .collection-entry__links a,
@@ -4403,7 +4292,6 @@ a.tools-spotlight__card:is(:hover, :active, :focus-visible) > :is(span, strong) 
 @media (max-width: 40rem) {
   .tools-spotlight__card span:last-child,
   .tools-spotlight__more,
-  .home-band__grid > li,
   .calculator-related a,
   .calc-category-bar a,
   .accounting-content .field-note {

@@ -94,15 +94,20 @@ test('the eight compact calculators put the result beside the inputs on wide scr
 
 // Red #E7162F reaches 4.55:1 on black, above the 3:1 non-text minimum;
 // crimson #990024 reached 2.38:1 (Ryan, 4 November 2026).
-test('ordinary links carry a red underline at least 2px thick', async ({ page }) => {
-  await page.goto('/');
-  for (const selector of ['.case-preview figcaption a', '.home-tool-preview__entry li a']) {
+// On the homepage red marks what to press, so its links take the neutral rule, 3.34:1.
+test('ordinary links carry a red underline at least 2px thick, and homepage links a neutral one', async ({ page }) => {
+  for (const [path, selector, colour] of [
+    ['/about/', 'main p a', 'rgb(231, 22, 47)'],
+    ['/', '.case-key a', 'rgb(96, 96, 96)'],
+    ['/', '.home-tool-preview__entry li a', 'rgb(96, 96, 96)'],
+  ]) {
+    await page.goto(path);
     const underline = await page.locator(selector).first().evaluate((link) => {
       const style = getComputedStyle(link);
       return { colour: style.textDecorationColor, thickness: parseFloat(style.textDecorationThickness) };
     });
-    expect(underline.colour, selector).toBe('rgb(231, 22, 47)');
-    expect(underline.thickness, selector).toBeGreaterThanOrEqual(2);
+    expect(underline.colour, `${path} ${selector}`).toBe(colour);
+    expect(underline.thickness, `${path} ${selector}`).toBeGreaterThanOrEqual(2);
   }
 });
 
