@@ -452,6 +452,16 @@ test('a link with a life and no cost or date fills the form and waits for them',
   await expect(page.locator('#deduction-output .result-row').first()).toHaveText('Prime cost: decline in value for 2025-26$300.00');
 });
 
+test('an asset page opens the calculator with its own life', async ({ page }) => {
+  await page.goto(`${PAGE}asset/computers-and-computer-equipment/mobile-portable-computers/`);
+  await page.locator('#work-it-out').getByRole('link', { name: 'depreciation calculator' }).click();
+  await expect(page.getByLabel('Effective life (years)')).toHaveValue('2');
+  // A life in thirds arrives as the instrument prints it.
+  await page.goto('about:blank');
+  await page.goto(`${PAGE}#deduction&life=6+2/3`);
+  await expect(page.getByLabel('Effective life (years)')).toHaveValue('6 2/3');
+});
+
 test('a link the form cannot hold fills nothing and says why', async ({ page }) => {
   await page.goto(`${PAGE}?cost=10&method=straight-line#deduction`);
   await expect(page.locator('#deduction-output')).toHaveText(

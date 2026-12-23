@@ -152,9 +152,14 @@ pub fn reading(group: &Group, entry: &Entry) -> String {
     )
 }
 
+/// The rules that can replace a deduction worked out from an effective life.
+pub const POOLS_AND_WRITE_OFF: &str = "        <p>Another rule can apply instead. The <a href=\"/tools/business-calculators/instant-asset-write-off/\">instant asset write-off calculator</a> is for a small business using simplified depreciation. The <a href=\"/tools/business-calculators/depreciation-pools/\">depreciation pools calculator</a> covers low-value pools and the general small business pool.</p>\n";
+
 pub fn calculator(life: &Life) -> String {
     format!(
-        "        <section id=\"work-it-out\">\n        <h2>Work out a deduction</h2>\n        <p>The <a href=\"{BASE_URL}#deduction\">depreciation calculator</a> uses your cost, start date and this effective life of {} to work out each year’s decline in value.</p>\n        </section>\n",
+        "        <section id=\"work-it-out\">\n        <h2>Work out a deduction</h2>\n        <p>The <a href=\"{BASE_URL}#deduction&amp;life={}\">depreciation calculator</a> opens with this effective life of {} filled in. Enter your cost and start date to work out each year’s decline in value.</p>\n{POOLS_AND_WRITE_OFF}        </section>\n",
+        // The form reads its link as a query, where '+' is a space: '6 2/3' is 'life=6+2/3'.
+        esc(&life.years).replace(' ', "+"),
         esc(&years(life))
     )
 }
@@ -185,6 +190,23 @@ fn attribution(text: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_calculator_link_carries_the_life() {
+        let section = |years: &str| {
+            calculator(&Life {
+                years: years.to_owned(),
+                months: 0,
+            })
+        };
+        assert!(section("2").contains("#deduction&amp;life=2\">"));
+        let mixed = section("6 2/3");
+        assert!(mixed.contains("#deduction&amp;life=6+2/3\">"), "{mixed}");
+        assert!(mixed.contains("effective life of 6 2/3 years"), "{mixed}");
+        for slug in ["instant-asset-write-off", "depreciation-pools"] {
+            assert!(mixed.contains(&format!("/tools/business-calculators/{slug}/\"")));
+        }
+    }
 
     #[test]
     fn the_attribution_links_the_register_address_only_when_it_names_it() {
