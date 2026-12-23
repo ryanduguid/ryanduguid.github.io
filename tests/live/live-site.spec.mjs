@@ -31,7 +31,6 @@ test('the income tax calculator answers', async ({ page }) => {
 test('the Payday Super calculator answers', async ({ page }) => {
   await page.goto('/tools/business-calculators/sgc-payday/');
   await page.getByLabel('Payday', { exact: true }).fill('2026-08-06');
-  await page.getByLabel('Late receipt date').fill('2026-08-17');
   await calculate(page);
   await expect(result(page)).toContainText('Monday 17 August 2026');
 });
@@ -50,7 +49,7 @@ test('the depreciation finder answers', async ({ page }) => {
   await expect(page.locator('#finder-results').getByRole('rowheader', { name: /^Refrigerators/ }).first()).toBeVisible();
 });
 
-test('20 depreciation pages show their asset, life and rates', async ({ request }) => {
+test('20 depreciation pages show their asset, a life and the prime cost rate for it', async ({ request }) => {
   const read = (name) => JSON.parse(readFileSync(new URL(`../../tools/depreciation-rates/${name}`, import.meta.url), 'utf8'));
   // Pages for 1 row, whose key ends with the asset as the determination words it.
   const rows = read('effective-life-pages.json').pages.filter(({ key }) => key.length > 2 && key[0] !== 'N');
@@ -61,10 +60,11 @@ test('20 depreciation pages show their asset, life and rates', async ({ request 
     const { key, url } = rows[index * step + (day % step)];
     const response = await request.get(url);
     expect(response.status(), url).toBe(200);
-    const text = (await response.text()).replace(/<[^>]*>/g, ' ').replace(/&#39;|&rsquo;/g, '’').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+    const text = (await response.text()).replace(/<[^>]*>/g, ' ').replace(/&#39;|&rsquo;/g, '’').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+      .replace(/&amp;/g, '&').replace(/\s+/g, ' ');
     expect(text, url).toContain(key.at(-1).replace(/'/g, '’').split(/[\s(,]/)[0]);
-    // '5 years', or '12 1/2 years' as the determination prints a part year.
-    const [life, whole, top = 0, bottom = 1] = / has an effective life of (\d+)(?: (\d)\/(\d))? years? /.exec(text) ?? [];
+    // '5 years', or '12 1/2 years' and '1/2 years' as the determination prints a part year.
+    const [life, whole = 0, top = 0, bottom = 1] = / has an effective life of (?:(\d+) )?(?:(\d)\/(\d) )?years? /.exec(text) ?? [];
     expect(life, `${url} states a life`).toBeTruthy();
     expect(text, `${url} prime cost rate`).toContain(`Prime cost rate ${(100 / (Number(whole) + top / bottom)).toFixed(2)}%`);
   }

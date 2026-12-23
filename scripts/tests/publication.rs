@@ -570,6 +570,8 @@ fn the_aggregate_exempts_only_publication_uploads_and_scheduled_checks() {
     assert!(workflow.contains(
         "\"$RUNNER_TEMP/release-policy\" check-gates .github/workflows/checks.yml checks-gates --exempt deploy --exempt fuzzing --exempt publication --exempt codecov --exempt cross-browser\n"
     ));
+    // The runner tests hold these 3 parts of check_site to the whole list of checks.
+    assert!(workflow.contains("        part: [rest, links, mutations]\n"));
     assert!(workflow.contains("  cross-browser:\n    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'\n"));
 }
 
