@@ -10372,6 +10372,11 @@ test('the thin capitalisation engine agrees with the australian-accounting comma
       continue;
     }
     if (code) refused += 1;
+    // $49.995 disallowed of $1,000.00: the command rounds both parts up, 1 cent over the total and over its own row below.
+    if (source === 'AA test 21') {
+      assert.equal(want.amounts.allowed_debt_deductions, '950.01');
+      want.amounts.allowed_debt_deductions = '950.00';
+    }
     assert.deepEqual(got, code ? { refused: code } : { exemption: null, ...want }, source);
   }
   assert.deepEqual([refused, older], [294, 56]);
@@ -10388,6 +10393,11 @@ const tcFixed = (more = {}) => tcBase('fixed_ratio', [tcLine('Interest', '500000
   interest_and_equivalent_income: '1000000.00', taxable_income: '0.00', division_40_43_deductions: '2000000.00',
   excess_tax_ebitda_amount: '4000000.00', ...more });
 const tcRefusal = (call) => { try { calculations.thinCapitalisation(call); return null; } catch (e) { return e.code; } };
+
+test('thin capitalisation: 30% of an odd 5 cents leaves a half cent, and the parts still add to the total', () => {
+  const { amounts } = calculations.thinCapitalisation(tcFixed({ taxable_income: '0.05' }));
+  assert.deepEqual([amounts.debt_deductions, amounts.total_disallowed_amount, amounts.allowed_debt_deductions], ['5000000.00', '999999.99', '4000000.01']);
+});
 
 test('thin capitalisation: the fixed ratio test disallows net debt deductions above 30% of tax EBITDA', () => {
   const r = calculations.thinCapitalisation(tcFixed());
@@ -10442,7 +10452,8 @@ test('thin capitalisation: the group ratio earnings limit divides last, so an ex
     taxable_income: '19900.11', division_40_43_deductions: '0.00', gr_group_net_third_party_interest_expense: '1000000.00',
     gr_group_net_profit: '21999800.00', gr_group_adjusted_net_third_party_interest_expense: '100.00',
     gr_group_depreciation_and_amortisation: '100.00', gr_group_negative_member_ebitda: [] }));
-  assert.deepEqual([r.amounts.tax_ebitda, r.amounts.group_ratio_earnings_limit, r.amounts.total_disallowed_amount], ['20900.11', '950.01', '50.00']);
+  assert.deepEqual([r.amounts.tax_ebitda, r.amounts.group_ratio_earnings_limit, r.amounts.total_disallowed_amount, r.amounts.allowed_debt_deductions],
+    ['20900.11', '950.01', '50.00', '950.00']);
 });
 
 // The expected values are Python's decimal module at 40 digits, the arithmetic the command uses.
@@ -12884,6 +12895,20 @@ test('the monthly payroll tax engine agrees with australian-accounting on every 
   for (const code of PTM_CODES) assert.ok(codes.has(`payroll_tax_monthly.${code}`), code);
 });
 
+test('a share of monthly wages is an exact fraction, so an exact half cent rounds up in each state', () => {
+  // The first: $83,333 x 170,000 / 1,670,000 is $8,483 exactly, and 4.85% of the $10 left is $0.485. The second:
+  // $83,333 x 330,000 / 485,000 recurs, and 4.85% of what it leaves of $1,635,804 is $76,586.505 exactly.
+  for (const [jurisdiction, wages, taxable, interstate, tax] of [
+    ['vic', '8493', '170000', '1500000', '0.49'], ['vic', '1635804', '330000', '155000', '76586.51'],
+    ['qld', '151334', '84000', '24000', '2661.81'], ['qld', '1475390', '40000', '32000', '69650.63'],
+    ['sa', '1176910', '900000', '1800000', '57432.05'], ['act', '169942.69', '528000', '768000', '7460.72']]) {
+    const { amounts } = calculations.payrollTaxMonthly({ jurisdiction, month: '2026-08', taxable_wages: wages, interstate_wages: '50000',
+      estimated_taxable_wages: taxable, estimated_interstate_wages: interstate, group_member: false, employed_all_year: true, year: '2026-27',
+      scope_confirmed: true, ...(['vic', 'qld'].includes(jurisdiction) ? { regional_employer: false } : {}) });
+    assert.equal(amounts.payroll_tax, tax, `${jurisdiction} ${wages}`);
+  }
+});
+
 const ptmCall = (over = {}) => ({ ...structuredClone(shownCases['payroll-tax-monthly'].rows[0].call[0]), ...over });
 
 test('every monthly payroll tax refusal code is triggered explicitly with its statutory message', () => {
@@ -13526,6 +13551,14 @@ test('thin capitalisation financial and ADI works all 4 classes, edge cases and 
   assert.equal(calculations.thinCapitalisationFinancialAdi(tcBGlm({ average_debt_capital: '1000000.00' })).amounts.excess_debt, '0.00');
   assert.equal(calculations.thinCapitalisationFinancialAdi(tcBGlm({ average_borrowed_securities_amount: '1000000000.00' })).amounts.total_disallowed_amount, '8800000.00');
 
+  // $121,000,000.03 x 3 / 14 is $25,928,571.435, and $4,000,000 of zero capital amount: divided last, the half cent rounds up.
+  assert.equal(calculations.thinCapitalisationFinancialAdi(tcBGlm({ average_worldwide_debt: '3000000.00', average_worldwide_equity: '11000000.00',
+    average_assets: '160000000.03' })).amounts.worldwide_gearing_debt_amount, '29928571.44');
+  // $141,000,000 x 12 / 14 + $4,000,000 leaves $372,000,000 / 7 of excess: x $164.08 / $192,000,000 is $45.415 disallowed.
+  const gearedHalf = calculations.thinCapitalisationFinancialAdi(tcBGlm({ debt_deductions: [{ label: 'Loan', amount: '164.08' }],
+    associate_inclusive_debt_deductions: '2000000.01', average_debt_capital: '192000000.00', average_assets: '180000000.00',
+    average_worldwide_debt: '12000000.00', average_worldwide_equity: '2000000.00' })).amounts;
+  assert.deepEqual([gearedHalf.total_disallowed_amount, gearedHalf.allowed_debt_deductions], ['45.42', '118.66']);
   assert.equal(calculations.thinCapitalisationFinancialAdi(tcBTrr()).amounts.worldwide_gearing_debt_amount, '80000000.00');
   assert.equal(calculations.thinCapitalisationFinancialAdi(tcBTrr({ statement_average_australian_assets: '60000000.01' })).amounts.worldwide_gearing_debt_amount, undefined);
   assert.equal(calculations.thinCapitalisationFinancialAdi(tcBTrr({ audited_consolidated_statements: false })).amounts.worldwide_gearing_debt_amount, undefined);
@@ -13546,6 +13579,13 @@ test('thin capitalisation financial and ADI works all 4 classes, edge cases and 
   const scHalf = calculations.thinCapitalisationFinancialAdi(tcBAdiOut({ worldwide_capital_risk_weighted_assets: '20900.11',
     worldwide_capital_tier_1_prudential_capital_deductions: '0.00', group_average_tier_1_capital: '1000000.00', group_average_risk_weighted_assets: '22000000.00' }));
   assert.equal(scHalf.amounts.worldwide_capital_amount, '950.01');
+  // $203,000,000 x 0.8 / 130 is $3,240,000 / 13 above $1,000,000 of capital: x $991,185 / $680,000,000 is $363.285 disallowed.
+  const capitalHalf = calculations.thinCapitalisationFinancialAdi(tcBAdiOut({ debt_deductions: [{ label: 'Deposits', amount: '991185.00' }],
+    associate_inclusive_debt_deductions: '2000000.01', average_debt_capital: '680000000.00', average_adi_equity_capital: '1000000.00',
+    average_risk_weighted_assets: '1015000000.00', worldwide_capital_risk_weighted_assets: '203000000.00',
+    worldwide_capital_tier_1_prudential_capital_deductions: '0.00', group_average_tier_1_capital: '800000.00',
+    group_average_risk_weighted_assets: '130000000.00', arm_length_capital_amount: '900000000.00' })).amounts;
+  assert.deepEqual([capitalHalf.total_disallowed_amount, capitalHalf.allowed_debt_deductions], ['363.29', '990821.71']);
   const scLowerArm = calculations.thinCapitalisationFinancialAdi(tcBAdiOut({ arm_length_capital_amount: '9000000.00' }));
   assert.equal(scLowerArm.amounts.total_disallowed_amount, '0.00');
   const fcAdi = tcBAdiOut({ foreign_controlled_australian_entity: true });

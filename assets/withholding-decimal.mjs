@@ -59,14 +59,22 @@ export function context(a, reduce = true) {
   const denominator = shift >= 0 ? 10n ** BigInt(shift) : 1n;
   return reduce ? q(p, denominator) : { p, q: denominator };
 }
+/** The 4 operations with no 40-digit rounding, which can take a recurring share's exact half cent under it.
+ * @type {Record<'add' | 'sub' | 'mul' | 'div', (a: Q, b: Q) => Q>} */
+export const exact = {
+  add: (a, b) => q(a.p * b.q + b.p * a.q, a.q * b.q),
+  sub: (a, b) => q(a.p * b.q - b.p * a.q, a.q * b.q),
+  mul: (a, b) => q(a.p * b.p, a.q * b.q),
+  div: (a, b) => q(a.p * b.q, a.q * b.p),
+};
 /** @param {Q} a @param {Q} b */
-export const add = (a, b) => context(q(a.p * b.q + b.p * a.q, a.q * b.q));
+export const add = (a, b) => context(exact.add(a, b));
 /** @param {Q} a @param {Q} b */
-export const sub = (a, b) => context(q(a.p * b.q - b.p * a.q, a.q * b.q));
+export const sub = (a, b) => context(exact.sub(a, b));
 /** @param {Q} a @param {Q} b */
-export const mul = (a, b) => context(q(a.p * b.p, a.q * b.q));
+export const mul = (a, b) => context(exact.mul(a, b));
 /** @param {Q} a @param {Q} b */
-export const div = (a, b) => context(q(a.p * b.q, a.q * b.p));
+export const div = (a, b) => context(exact.div(a, b));
 /** @param {Q} a @param {Q} b @returns {number} */
 export const cmp = (a, b) => { const d = a.p * b.q - b.p * a.q; return d < 0n ? -1 : d > 0n ? 1 : 0; };
 /** Cents and more ignored: rounded toward nil to `places` decimal places. @param {Q} a @param {number} [places] */

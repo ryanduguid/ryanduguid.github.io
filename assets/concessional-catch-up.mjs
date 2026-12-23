@@ -7,7 +7,7 @@
 // (Compilation No. 268, 1 October 2026), read 19 November 2026 on the ATO Legal Database. The caps are
 // Table 1.1 of the ATO's 'Contributions caps' (last updated 11 September 2026), read 19 November 2026.
 import { cents, commandCents } from './money.mjs';
-import { CONCESSIONAL_CAP } from './take-home-pay.mjs';
+import { CONCESSIONAL_CAP, juneQuarterRelief } from './take-home-pay.mjs';
 
 /** The years this calculator works the cap for. */
 export const CATCH_UP_YEARS = ['2026-27', '2025-26', '2024-25'];
@@ -25,7 +25,7 @@ const YEARS_CARRIED = 5;
 const label = (start) => `${start}-${String((start + 1) % 100).padStart(2, '0')}`;
 
 /** @typedef {{year: string, contributions: string, balance?: string}} EarlierYear
- * @typedef {{year: string, balance: string, concessional: string, proposed?: string, definedBenefit: boolean,
+ * @typedef {{year: string, balance: string, concessional: string, juneQuarter?: string, proposed?: string, definedBenefit: boolean,
  *   earlier: EarlierYear[]}} CatchUpInput */
 
 /** An amount in cents, its error naming the field. @param {unknown} value @param {string} what */
@@ -84,8 +84,9 @@ function readable(value) {
   return true;
 }
 
-/** @param {CatchUpInput} input */
-const proposalGiven = (input) => input?.proposed !== undefined && String(input.proposed).trim() !== '';
+/** @param {unknown} value */
+const isGiven = (value) => value !== undefined && String(value).trim() !== '';
+const JUNE_QUARTER = 'Super for the June 2026 quarter paid in July 2026';
 
 /** The command reads this year's amounts, then the downsizer inputs, before it checks the year or any range:
  * an amount it cannot read refuses first, then `readFirst` runs. @param {CatchUpInput} input @param {(() => void) | undefined} readFirst */
@@ -93,9 +94,40 @@ function readAmounts(input, readFirst) {
   /** @type {[unknown, string][]} */
   const given = [[input?.balance, 'Total super balance on 30 June before the year'],
     [input?.concessional, `${input?.year} concessional contributions`]];
-  if (proposalGiven(input)) given.push([input.proposed, 'Proposed contribution']);
+  if (isGiven(input?.juneQuarter)) given.push([input.juneQuarter, JUNE_QUARTER]);
+  if (isGiven(input?.proposed)) given.push([input.proposed, 'Proposed contribution']);
   for (const [value, what] of given) if (!readable(value)) amount(value, what);
   readFirst?.();
+}
+
+/** The unused cap of each earlier year, after the increases that earlier excesses used.
+ * @param {CatchUpInput['earlier']} earlier @param {number} current the year's first calendar year */
+function unusedCaps(earlier, current) {
+  /** @type {Unused[]} */
+  const pool = [];
+  /** @type {Record<string, Record<string, number>>} */
+  const earlierApplied = {};
+  for (const year of earlierYears(earlier, current)) {
+    const yearCap = CAP[label(year.start)] * 100;
+    if (year.contributions > yearCap) {
+      const name = label(year.start);
+      if (year.balance === null) {
+        throw new Error(`${name}’s concessional contributions exceed its $${(yearCap / 100).toLocaleString('en-AU')} cap: `
+          + 'give its total super balance on the 30 June before it, which decides whether its cap was increased.');
+      }
+      if (year.balance < BALANCE_LIMIT) {
+        const from = Math.max(2018, year.start - YEARS_CARRIED);
+        if ((pool[0]?.start ?? year.start) > from) {
+          throw new Error(`${name}’s concessional contributions exceed its cap, so unused cap from ${label(from)} onwards `
+            + `increased it, earliest first: give each year from ${label(from)}.`);
+        }
+        const applied = apply(pool.filter((unused) => unused.start >= from), year.contributions - yearCap);
+        if (Object.keys(applied).length) earlierApplied[name] = applied;
+      }
+    }
+    pool.push({ start: year.start, amount: Math.max(0, yearCap - year.contributions), applied: 0 });
+  }
+  return { pool, earlierApplied };
 }
 
 /**
@@ -116,38 +148,18 @@ export function concessionalCatchUp(input, readFirst) {
   const current = Number(input.year.slice(0, 4));
   const balance = amount(input.balance, 'Total super balance on 30 June before the year');
   const concessional = amount(input.concessional, `${input.year} concessional contributions`);
-  const hasProposal = proposalGiven(input);
+  const juneQuarter = isGiven(input.juneQuarter) ? amount(input.juneQuarter, JUNE_QUARTER) : 0;
+  const disregarded = juneQuarterRelief(input.year, juneQuarter, concessional);
+  const counted = concessional - disregarded;
+  const hasProposal = isGiven(input.proposed);
   const proposed = hasProposal ? amount(input.proposed, 'Proposed contribution') : 0;
   const cap = CAP[input.year] * 100;
-  /** @type {Unused[]} */
-  const pool = [];
-  /** @type {Record<string, Record<string, number>>} */
-  const earlierApplied = {};
-  for (const year of earlierYears(input.earlier, current)) {
-    const yearCap = CAP[label(year.start)] * 100;
-    if (year.contributions > yearCap) {
-      const name = label(year.start);
-      if (year.balance === null) {
-        throw new Error(`${name}’s concessional contributions exceed its $${(yearCap / 100).toLocaleString('en-AU')} cap: `
-          + 'give its total super balance on the 30 June before it, which decides whether its cap was increased.');
-      }
-      if (year.balance < BALANCE_LIMIT) {
-        const from = Math.max(2018, year.start - YEARS_CARRIED);
-        if ((pool[0]?.start ?? year.start) > from) {
-          throw new Error(`${name}’s concessional contributions exceed its cap, so unused cap from ${label(from)} onwards `
-            + `increased it, earliest first: give each year from ${label(from)}.`);
-        }
-        const applied = apply(pool.filter((unused) => unused.start >= from), year.contributions - yearCap);
-        if (Object.keys(applied).length) earlierApplied[name] = applied;
-      }
-    }
-    pool.push({ start: year.start, amount: Math.max(0, yearCap - year.contributions), applied: 0 });
-  }
+  const { pool, earlierApplied } = unusedCaps(input.earlier, current);
   const window = pool.filter((unused) => unused.start >= current - YEARS_CARRIED);
   const carried = window.reduce((sum, unused) => sum + unused.amount - unused.applied, 0);
   const below = balance < BALANCE_LIMIT;
   const available = below ? cap + carried : cap;
-  const total = concessional + proposed;
+  const total = concessional + proposed - juneQuarterRelief(input.year, juneQuarter, concessional, proposed);
   const applied = below ? apply(window, Math.max(0, total - cap)) : {};
   const years = window.map((unused) => ({ year: label(unused.start), remaining: (unused.amount - unused.applied) / 100,
     expiresAtEndOf: label(unused.start + YEARS_CARRIED) }));
@@ -157,14 +169,18 @@ export function concessionalCatchUp(input, readFirst) {
     carriesForward: below,
     unusedCarried: carried / 100,
     available: available / 100,
-    carryForwardApplied: below ? Math.min(carried, Math.max(0, concessional - cap)) / 100 : 0,
-    remaining: Math.max(0, available - concessional) / 100,
-    excess: Math.max(0, concessional - available) / 100,
-    withProposal: hasProposal ? total / 100 : null,
+    carryForwardApplied: below ? Math.min(carried, Math.max(0, counted - cap)) / 100 : 0,
+    remaining: Math.max(0, available - counted) / 100,
+    excess: Math.max(0, counted - available) / 100,
+    withProposal: hasProposal ? (concessional + proposed) / 100 : null,
     excessWithProposal: hasProposal ? Math.max(0, total - available) / 100 : null,
     expiring: years[0].remaining,
     earlierApplied,
     applied,
     years,
+    // June 2026 quarter super not yet left out can still be, once a further contribution goes over the general cap.
+    ...(juneQuarter ? { furtherBeforeExcess: (Math.max(0, available - counted) + juneQuarter - disregarded) / 100,
+      disregarded: disregarded / 100, counted: counted / 100, countedWithProposal: hasProposal ? total / 100 : null,
+      disregardedWithProposal: hasProposal ? (concessional + proposed - total) / 100 : null } : {}),
   };
 }

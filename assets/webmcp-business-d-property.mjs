@@ -132,8 +132,8 @@ export function transferDutyTool(kit, calculate) {
     description: 'General transfer (stamp) duty in AUD across all 8 Australian states and territories on a dutiable '
       + 'value in whole dollars (scales in force on 15 November 2026), and eligible first home buyer transfer duty '
       + 'for a new or established home bought as a principal place of residence where a scheme applies (concession '
-      + 'rules as read 16 November 2026). The published scales assume residential land, and so does this tool unless '
-      + 'landUse says otherwise. Land that is neither residential nor primary production land (landUse "other") pays '
+      + 'rules as read 16 November 2026). The published scales assume residential land, so ask what the land is '
+      + 'used for. Land that is neither residential nor primary production land (landUse "other") pays '
       + 'no duty in SA, and in the ACT no duty up to $2,100,000 then 5% of the whole value. Notes when NSW '
       + 'residential premium duty applies above $3,870,000 and refuses other NSW land above it. Relay the note with '
       + 'the duty. Does not test first home buyer eligibility or compute vacant land, off-the-plan, pensioner, '
@@ -141,10 +141,10 @@ export function transferDutyTool(kit, calculate) {
     inputSchema: record({
       place: choice(DUTY_PLACE_CODES, 'State or territory, for example "AU-NSW".'),
       dutiableValue: whole(1, 1000000000, 'Dutiable value in whole AUD, from 1 to 1,000,000,000.'),
-      landUse: choice(['residential', 'primary', 'other'], '"residential" (or omitted; includes vacant residential land), "primary" (primary production land) or "other" (commercial, industrial and any other land).'),
+      landUse: choice(['residential', 'primary', 'other'], '"residential" (includes vacant residential land), "primary" (primary production land) or "other" (commercial, industrial and any other land).'),
       buyer: choice(['general', 'established', 'new'], '"general" (or omitted), "established" (eligible first home buyer, established home) or "new" (eligible first home buyer, new home). The last 2 need residential land.'),
-    }, ['place', 'dutiableValue']),
-    run({ place, dutiableValue, landUse = 'residential', buyer = 'general' }) {
+    }, ['place', 'dutiableValue', 'landUse']),
+    run({ place, dutiableValue, landUse, buyer = 'general' }) {
       const scale = /** @type {string[][]} */ (DUTY_SCALES.get(place));
       const general = calculate.landTransferDuty(String(dutiableValue), scale, place, landUse, buyer);
       const [over = '', to = '', base = '', rate = '', rule = ''] = /** @type {string[]} */ (general.scale.at(general.bracket));

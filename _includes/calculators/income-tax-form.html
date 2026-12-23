@@ -90,6 +90,11 @@
 </fieldset>
 </div>
 </fieldset>
+<fieldset data-show-field="year" data-show-values="2027-28" hidden disabled aria-describedby="income-tax-capital-gain-help"><legend>Does your taxable income include a capital gain?</legend>
+<p class="field-note" id="income-tax-capital-gain-help">A minimum tax can apply to an Australian resident’s capital gains from 1 July 2027. This calculator does not work it out, so it gives a result with a gain only to a foreign resident.</p>
+<label><input type="radio" name="capital-gain" value="no" checked /> No</label>
+<label><input type="radio" name="capital-gain" value="yes" /> Yes</label>
+</fieldset>
 <fieldset data-show-field="year" data-show-values="2027-28" hidden disabled><legend>Working Australians tax offset</legend>
 <p class="field-note" id="income-tax-net-labour-help">For an Australian resident from 2027-28: salary, wages, sole trader business income, personal services income, employee share scheme discounts and labour hire payments, less the deductions that relate to them (section 61-155(2)), including the standard deduction for work-related expenses. It can be below 0. Enter 0 days without hospital cover for 2027-28: its surcharge thresholds are not yet published.</p>
 <label class="field" for="income-tax-net-labour">Net labour income (whole dollars)<input enterkeyhint="next" id="income-tax-net-labour" name="net-labour" type="number" min="-1000000000" max="1000000000" step="1" value="90000" aria-describedby="income-tax-net-labour-help" /></label>

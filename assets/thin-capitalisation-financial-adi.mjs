@@ -2,13 +2,14 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Thin capitalisation for financial entities and ADIs: the `thin-capitalisation` command of
-// ryanduguid/australian-accounting (main at 1c62498) ported line for line for ITAA 1997 Subdivisions 820-B to 820-E,
+// ryanduguid/australian-accounting (main at 1c62498) ported for ITAA 1997 Subdivisions 820-B to 820-E, with each
+// recurring share divided last so that an exact half cent stays one,
 // read again on 2 December 2026 in compilation 268 (C2026C00471) as amended by Treasury Laws Amendment (Financial
 // Reporting System Reform) Act 2026 (C2026A00061, Sch 1 items 41-45). General class investors stay on thin-capitalisation.mjs.
 
 import { field, flag, readFields, refuse, scope } from './aa-command.mjs';
 import {
-  ZERO, lit, add, sub, mul, div, cmp, max0, shown, total, fact, notUsed, missing, OLDER, PARAMS, OPTIONAL,
+  ZERO, lit, add, sub, mul, div, cents, cmp, max0, shown, total, fact, notUsed, missing, OLDER, PARAMS, OPTIONAL,
   THIN_CAPITALISATION_YEARS, deductions, checkUnused, required, optionalAmount, exemption, shares, testAndClass,
   decText, DEDUCTION_ROWS,
 } from './thin-capitalisation.mjs';
@@ -78,7 +79,7 @@ function proportionate(steps, excessId, authority, dd, excess, avg) {
     const raw = div(mul(dd, excess), avg);
     disallowed = cmp(raw, dd) > 0 ? dd : raw;
   }
-  steps.push(['total_disallowed_amount', disallowed], ['allowed_debt_deductions', sub(dd, disallowed)]);
+  steps.push(['total_disallowed_amount', disallowed], ['allowed_debt_deductions', sub(dd, cents(disallowed))]);
 }
 
 /** The method statements the class and vehicle status select, and the fields they use.
@@ -134,12 +135,21 @@ function worldwideGearing(w, outwardOnly, audited, totalDebtBase, zero, excessAm
     }
     if (available) {
       const ratio = div(w[0], w[1]);
-      g = add(add(mul(div(ratio, add(ratio, lit('1'))), totalDebtBase), zero), excessAmount);
+      // ratio / (1 + ratio) is debt / (debt + equity), divided last so that an exact half cent stays one.
+      g = add(add(div(mul(totalDebtBase, w[0]), add(w[0], w[1])), zero), excessAmount);
       rates.worldwide_gearing_ratio = decText(ratio);
       steps.push(['worldwide_gearing_debt_amount', g]);
     }
   }
   return g;
+}
+
+/** The excess over the worldwide gearing debt amount and the average debt, both times worldwide debt plus equity, so that the
+ * gearing share is not rounded first. @param {D[]} w @param {D} debt the adjusted average debt less the amounts the gearing
+ * debt amount adds whole @param {D} base the total debt base @param {D} avg @returns {[D, D]} */
+function gearedExcess(w, debt, base, avg) {
+  const by = add(w[0], w[1]);
+  return [max0(sub(mul(debt, by), mul(base, w[0]))), mul(avg, by)];
 }
 
 /** Subdivisions 820-B and 820-C: financial entity (non-ADI) maximum allowable debt test.
@@ -194,10 +204,9 @@ function financialWork(fields, c, dd, steps) {
   }
   const avg = add(debtCapital, costFree);
   steps.push(['excess_debt', ex], ['average_debt', avg]);
-  const disAuth = outwardClass
-    ? 's 820-115(3): each debt deduction x excess debt / average debt'
-    : 's 820-220(3): each debt deduction x excess debt / average debt';
-  proportionate(steps, 'excess_debt', disAuth, dd, ex, avg);
+  const [excess, average] = w !== null && g !== null && mad === g
+    ? gearedExcess(w, sub(sub(aad, zero), excessAmount), totalDebtBase, avg) : [ex, avg];
+  proportionate(steps, 'excess_debt', `s 820-${outwardClass ? '115' : '220'}(3): each debt deduction x excess debt / average debt`, dd, excess, average);
   return rates;
 }
 
@@ -289,7 +298,13 @@ function adiWork(fields, c, dd, steps) {
   const disAuth = outward
     ? 's 820-325: each debt deduction x capital shortfall / average debt'
     : 's 820-415: each debt deduction (other than an allowable OB deduction) x capital shortfall / average debt';
-  proportionate(steps, 'capital_shortfall', disAuth, dd, shortfall, debtCapital);
+  if (w !== null && least === candidates[1]) {
+    // Both sides of the fraction times the group's risk-weighted assets, so that its capital ratio is not rounded first.
+    const under = add(mul(w[0], w[2]), mul(sub(w[1], eq), w[3]));
+    proportionate(steps, 'capital_shortfall', disAuth, dd, max0(under), mul(debtCapital, w[3]));
+  } else {
+    proportionate(steps, 'capital_shortfall', disAuth, dd, shortfall, debtCapital);
+  }
   return rates;
 }
 

@@ -13,6 +13,11 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+23 December 2026 | The concessional catch-up and Division 293 calculators take super for the June 2026 quarter paid in July 2026, which section 291-25 of the Income Tax (Transitional Provisions) Act 1997 can leave out of the 2026-27 cap. In the Act’s example the excess on $40,000 falls from $7,500 to nil.
+23 December 2026 | The income tax calculator asks whether 2027-28 income includes a capital gain. It gives an Australian resident no result if it does, because it does not work out the minimum tax that starts on 1 July 2027.
+23 December 2026 | The transfer duty tool that a browser’s AI assistant can call now asks what the land is used for, as the page does, instead of taking it as residential.
+23 December 2026 | The privacy page says that following a link on this site also sends any search text in the page address to the host.
+23 December 2026 | Monthly payroll tax, and the worldwide gearing and disallowed amounts in thin capitalisation for financial entities, now round an exact half cent up. There and in thin capitalisation, the deductions allowed and disallowed now always add to the total. Some results move by 1 cent.
 23 December 2026 | 70 of the 100 accounting answers now open the page of this site that does the job, up from 40, and that link comes first.
 23 December 2026 | Evidence explains how figures are checked, and every calculator and rate table has a link to report a wrong figure.
 23 December 2026 | The homepage opens with a search of the whole site and a working GST calculator, then links each collection with its size. It is shorter, and the cash example and the latest releases sit further down.
@@ -361,19 +366,24 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- concessional catch-up: https://duguid.com.au/tools/individual-tax/concessional-catch-up/
+- Division 293: https://duguid.com.au/tools/individual-tax/division-293/
+- income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
+- transfer duty: https://duguid.com.au/tools/business-calculators/transfer-duty/
+- privacy page: https://duguid.com.au/privacy/
+- Monthly payroll tax: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
+- thin capitalisation for financial entities: https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/
+- thin capitalisation: https://duguid.com.au/tools/business-calculators/thin-capitalisation/
 - accounting answers: https://duguid.com.au/tools/accounting-questions/
 - how figures are checked: https://duguid.com.au/evidence/#how-figures-are-checked
 - homepage: https://duguid.com.au/
-- income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - Business calculators: https://duguid.com.au/tools/business-calculators/
 - Individual tax: https://duguid.com.au/tools/individual-tax/
 - rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/
 - Schedule 3 withholding: https://duguid.com.au/tools/individual-tax/take-home-pay/
-- thin capitalisation calculator: https://duguid.com.au/tools/business-calculators/thin-capitalisation/
 - Tools: https://duguid.com.au/tools/
 - age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
 - JobSeeker payment calculator: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
-- transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - 427 pages that each compare one asset name across industries and tables: https://duguid.com.au/tools/depreciation-rates/compare/
 - forklifts: https://duguid.com.au/tools/depreciation-rates/compare/forklifts/
@@ -404,7 +414,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - Payday Super cashflow: https://duguid.com.au/tools/business-calculators/payday-cashflow/
 - General tax question 6: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Home Guarantee Scheme: https://duguid.com.au/tools/business-calculators/home-guarantee/
-- thin capitalisation for financial entities and ADIs: https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/
 - rent assistance: https://duguid.com.au/tools/business-calculators/rent-assistance/
 - Family Tax Benefit Part B: https://duguid.com.au/tools/business-calculators/ftb-part-b/
 - crypto CGT: https://duguid.com.au/tools/business-calculators/crypto-cgt/
@@ -453,7 +462,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - ATO penalties and interest: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
 - work expenses: https://duguid.com.au/tools/individual-tax/work-expenses/
 - ASIC fees: https://duguid.com.au/tools/business-calculators/asic-fees/
-- site licence notice: https://duguid.com.au/privacy/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
 - monthly-close-control-plane/v1.7.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.7.1

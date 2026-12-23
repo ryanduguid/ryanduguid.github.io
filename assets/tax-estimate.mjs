@@ -15,7 +15,7 @@ import { foreignTaxOffset } from './foreign-income-tax-offset.mjs';
  * @typedef {{year: string, residency: string, taxable: string, fringe: string, super: string, losses: string,
  *   foreign: string, studyLoan: boolean, uncoveredDays: string, spouse: string | null, spouseTaxable?: string, children: string,
  *   soleCare?: string | null, withheld: string, offsets?: Offsets, partYear?: import('./income-tax.mjs').PartYear, netLabour?: string,
- *   seniors?: Seniors}} Return
+ *   seniors?: Seniors, capitalGain?: boolean}} Return
  * @typedef {{status: string, fringe57a?: string, spouseRebate?: string, spouseEligible?: boolean, spouseExemptPension?: string}} Seniors
  */
 
@@ -108,6 +108,12 @@ function seniorsClaim(r, { taxable, fringe, contributions, losses }) {
  * repayment are worked out for a full-year resident.
  * @param {Return} r */
 export function taxEstimate(r) {
+  // ITAA 1997 Division 119 (Act No. 49 of 2026): a minimum tax on gains from CGT events from 1 July 2027, for a person
+  // who is an Australian resident at any time in the year (s 119-10(1)(b)).
+  if (r.capitalGain && r.year === '2027-28' && r.residency !== 'foreign') {
+    throw fieldError('capital-gain', 'From 1 July 2027 a minimum tax can apply to a capital gain (Division 119 of the Income Tax Assessment Act 1997), which can add '
+      + 'to the tax. This calculator does not work it out, so it gives no 2027-28 result with a capital gain.');
+  }
   if (typeof r.studyLoan !== 'boolean') throw new Error('Say whether you have a study or training loan.');
   const [fringe, contributions, losses] = [r.fringe, r.super, r.losses].map(wholeDollars);
   const days = number(r.uncoveredDays, { max: 366, integer: true });

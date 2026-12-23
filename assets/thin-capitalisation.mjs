@@ -435,12 +435,12 @@ function ratioTest(fields, t, year, dd, steps) {
   const disallowed = max0(sub(ndd, limit));
   if (group) return { rates, disallowed, carriedRows: undefined };
   const applied = applyCarried(limit, ndd, list);
-  steps.push(['total_disallowed_amount', disallowed], ['allowed_debt_deductions', sub(dd, disallowed)], ['special_deduction', applied.special]);
+  steps.push(['total_disallowed_amount', disallowed], ['allowed_debt_deductions', sub(dd, cents(disallowed))], ['special_deduction', applied.special]);
   return { rates, disallowed, carriedRows: applied.rows };
 }
 
 export {
-  ZERO, lit, add, sub, mul, div, cmp, max0, shown, total, fact, notUsed, missing, OLDER, PARAMS, OPTIONAL,
+  ZERO, lit, add, sub, mul, div, cents, cmp, max0, shown, total, fact, notUsed, missing, OLDER, PARAMS, OPTIONAL,
   deductions, checkUnused, required, optionalAmount, exemption, shares, testAndClass, DEDUCTION_ROWS,
 };
 
@@ -485,7 +485,7 @@ export function thinCapitalisation(call) {
     ({ rates, disallowed, carriedRows } = ratioTest(fields, t, year, dd, steps));
   }
   if (!steps.some(([id]) => id === 'total_disallowed_amount')) {
-    steps.push(['total_disallowed_amount', disallowed], ['allowed_debt_deductions', sub(dd, disallowed)]);
+    steps.push(['total_disallowed_amount', disallowed], ['allowed_debt_deductions', sub(dd, cents(disallowed))]);
   }
   return { year, amounts: Object.fromEntries(steps.map(([id, v]) => [id, shown(v)])), rates, test: t, exemption: reason,
     ...(ratio ? { australian_assets_ratio: decText(ratio) } : {}), debt_deductions: shares(items, disallowed, dd),

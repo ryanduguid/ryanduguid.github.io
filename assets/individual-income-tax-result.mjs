@@ -73,7 +73,7 @@ export function result(value, aud) {
     uncoveredDays: value('uncovered'), spouse: spouse ? value('spouse-income') : null, children: value('children'),
     spouseTaxable: spouse ? value('spouse-taxable') : undefined,
     soleCare: soleCare === 'yes' ? benefitChildren : soleCare === 'no' ? null : undefined,
-    withheld: value('withheld'), offsets, partYear, netLabour, seniors });
+    withheld: value('withheld'), offsets, partYear, netLabour, seniors, capitalGain: value('capital-gain') === 'yes' });
   const [before, after, refundable] = offsets ? optionRows(r, aud) : [[], [], []];
   const rows = [...(partYear ? [['Tax-free threshold', aud(Number(r.threshold))]] : []), ['Tax on taxable income', aud(r.tax)],
     ...(r.wato === undefined ? [] : [['Working Australians tax offset', aud(r.wato)]]),

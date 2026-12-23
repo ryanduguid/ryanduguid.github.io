@@ -372,7 +372,8 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
     };
     const markProblem = (error, fallback) => { // eslint-disable-line xss/no-mixed-html -- sets field text and focus only, never returns HTML
       const name = error?.field;
-      const control = typeof name === 'string' && (form.elements.namedItem(name) || form.elements.namedItem(name.replaceAll('_', '-')));
+      const found = typeof name === 'string' && (form.elements.namedItem(name) || form.elements.namedItem(name.replaceAll('_', '-')));
+      const control = found instanceof RadioNodeList ? [...found].find((radio) => radio.checked) ?? found[0] : found;
       if (control instanceof HTMLElement && !control.matches(':disabled')) {
         fieldErrors.showFieldError(control, inputMessage(error), false);
         const drawer = control.closest('details');
@@ -501,7 +502,8 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       exampleCleared = false;
       yearFromStorage = false;
       // A field in use that the link or file does not hold needs the visitor's answer first.
-      return [...readFormValues(form, schema).keys()].every(name => staged.has(name)) && recalculate();
+      return [...readFormValues(form, schema).keys()].every(name => staged.has(name)
+        || form.querySelector(`[name="${CSS.escape(name)}"]`).matches(':disabled')) && recalculate();
     };
     const sampleActions = document.createElement('div');
     sampleActions.className = 'calc-utility-actions calc-example-actions';
