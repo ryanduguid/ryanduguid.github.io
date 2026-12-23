@@ -330,7 +330,13 @@ jobs:
 
   checks:
     # Runs alongside lint rather than after it; checks-gates still requires both.
+    # The link check and the mutation check took 19 of this job's 30 minutes, so each has
+    # its own runner. checks-gates needs all 3 parts, and a test holds them to the whole list.
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [rest, links, mutations]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -350,7 +356,7 @@ jobs:
         with:
           node-version: "24"
       - name: Review security contact, signed canary and hosted connector expiry dates
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' && matrix.part == 'rest'
         env:
           CHECK_PUBLIC_EXPIRY: "1"
         run: node --test --test-name-pattern="scheduled review of public expiry dates" scripts/canary.test.mjs
@@ -366,6 +372,7 @@ jobs:
         working-directory: scripts
         run: cargo build --locked
       - name: Verify charts bundle
+        if: matrix.part == 'rest'
         shell: bash
         run: |
           npm --prefix charts-src ci --ignore-scripts
@@ -380,6 +387,7 @@ jobs:
       - name: Site checks
         env:
           CI_EVENT: ${{ github.event_name }}
+          PART: ${{ matrix.part }}
           # Lifts the unauthenticated GitHub API rate limit for the
           # archived-repository lookups in site-tools check_links.
           GITHUB_TOKEN: ${{ github.token }}
@@ -389,10 +397,10 @@ jobs:
         shell: bash
         run: |
           cp scripts/target/debug/site-tools "$RUNNER_TEMP/site-tools"
-          "$RUNNER_TEMP/site-tools" check_site --ci
+          "$RUNNER_TEMP/site-tools" check_site --ci "--$PART"
 
       - name: Package the validated Pages tree
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_VALIDATED_DEPLOYMENT == 'true' }}
+        if: ${{ matrix.part == 'rest' && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_VALIDATED_DEPLOYMENT == 'true' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -405,7 +413,7 @@ jobs:
           # Preserve .well-known, which upload-pages-artifact excludes.
           tar --dereference --hard-dereference --directory _site -cf "$RUNNER_TEMP/artifact.tar" .
       - name: Upload this run's validated Pages artifact
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_VALIDATED_DEPLOYMENT == 'true' }}
+        if: ${{ matrix.part == 'rest' && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_VALIDATED_DEPLOYMENT == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           # Named by SHA alone, so a rerun of only the failed deploy finds it; a rerun
@@ -683,9 +691,9 @@ jobs:
         if: ${{ !cancelled() && matrix.shard == 1 }}
         run: npm --prefix charts-src audit --audit-level=high
 
-  # Scheduled smoke tests reuse the same minified site as the Chromium gate.
+  # Safari's and Firefox's engines, weekly or on demand, on the same minified site as the Chromium gate.
   cross-browser:
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     needs: tools
     runs-on: ubuntu-24.04
     timeout-minutes: 15

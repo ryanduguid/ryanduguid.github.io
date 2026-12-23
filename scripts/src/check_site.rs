@@ -114,6 +114,16 @@ pub const AFTER_BUILD: [Check; 3] = [
 ];
 
 impl Check {
+    /// The option that runs this check: the 2 slowest have one each, so CI can run the 3 parts
+    /// side by side. Without an option every check runs.
+    pub fn part(&self) -> &'static str {
+        match self {
+            Check::Tool(["check_links"]) => "--links",
+            Check::Tool(["mutation_check"]) => "--mutations",
+            _ => "--rest",
+        }
+    }
+
     /// The command line, given the `site-tools` executable.
     pub fn argv(&self, exe: &str) -> Vec<String> {
         match self {
@@ -288,8 +298,15 @@ const PARSER: crate::pyargs::Parser = crate::pyargs::Parser {
     prog: "site-tools check_site",
     usage: USAGE,
     help: include_str!("help/check_site.txt"),
-    flags: &["--offline", "--ci", "--ci-metadata-only"],
-    exclusive: &[],
+    flags: &[
+        "--offline",
+        "--ci",
+        "--ci-metadata-only",
+        "--links",
+        "--mutations",
+        "--rest",
+    ],
+    exclusive: &["--ci-metadata-only", "--links", "--mutations", "--rest"],
     required: false,
 };
 
@@ -333,8 +350,16 @@ fn run_required(host: &mut dyn Host, step: &Check, exe: &str, root: &Path) -> Re
     Ok(())
 }
 
-fn prepare_site(host: &mut dyn Host, exe: &str, root: &Path) -> Result<PathBuf, String> {
-    for step in &BEFORE_BUILD {
+/// Builds the site and copies it for the checks. `part` skips the checks around the build unless
+/// it is the part that runs them.
+fn prepare_site(
+    host: &mut dyn Host,
+    exe: &str,
+    root: &Path,
+    part: Option<&str>,
+) -> Result<PathBuf, String> {
+    let runs = |step: &&Check| part.is_none_or(|part| part == step.part());
+    for step in BEFORE_BUILD.iter().filter(runs) {
         run_required(host, step, exe, root)?;
     }
     let started = Instant::now();
@@ -345,21 +370,31 @@ fn prepare_site(host: &mut dyn Host, exe: &str, root: &Path) -> Result<PathBuf, 
     ));
     let rendered = rendered?;
     check_metadata_excluded(&rendered)?;
-    for step in &AFTER_BUILD {
+    for step in AFTER_BUILD.iter().filter(runs) {
         run_required(host, step, exe, root)?;
     }
     host.checked(&rendered)
 }
 
-fn run_checks(root: &Path, host: &mut dyn Host, offline: bool, warn: bool) -> Result<u8, String> {
+fn run_checks(
+    root: &Path,
+    host: &mut dyn Host,
+    part: Option<&str>,
+    offline: bool,
+    warn: bool,
+) -> Result<u8, String> {
     // Resolved once: a `cargo test` step can replace the running binary, after which
     // Linux reports the executable as '<path> (deleted)'.
     let exe = host.exe();
-    let checked = prepare_site(host, &exe, root)?;
+    let checked = prepare_site(host, &exe, root, part)?;
     // The checks read the same checked tree and not each other's results, so each runs
     // even after another fails; one run then reports every stale file.
     let mut failed: Vec<(i32, String)> = Vec::new();
-    for step in CHECKS {
+    let steps: Vec<&Check> = CHECKS
+        .iter()
+        .filter(|step| part.is_none_or(|part| part == step.part()))
+        .collect();
+    for step in &steps {
         // A pull request warns on links still failing with HTTP 429, 5xx or a timeout
         // after their retries, and on unanswered web.archive.org snapshots; the weekly
         // schedule and manual runs keep them strict.
@@ -376,7 +411,7 @@ fn run_checks(root: &Path, host: &mut dyn Host, offline: bool, warn: bool) -> Re
         }
     }
     if let Some(&(code, _)) = failed.first() {
-        let mut summary = format!("site checks failed: {} of {}\n", failed.len(), CHECKS.len());
+        let mut summary = format!("site checks failed: {} of {}\n", failed.len(), steps.len());
         for (code, line) in &failed {
             summary.push_str(&format!("  exit {code}: {line}\n"));
         }
@@ -417,6 +452,9 @@ pub fn main_with(root: &Path, args: &[String], host: &mut dyn Host) -> Result<u8
     run_checks(
         root,
         host,
+        ["--links", "--mutations", "--rest"]
+            .into_iter()
+            .find(|part| flags.contains(part)),
         offline,
         ci && event.as_deref() == Some("pull_request"),
     )

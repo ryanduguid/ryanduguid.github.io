@@ -1,1 +1,2 @@
-usage: site-tools check_site [-h] [--offline] [--ci] [--ci-metadata-only]
+usage: site-tools check_site [-h] [--offline] [--ci]
+                             [--ci-metadata-only | --links | --mutations | --rest]

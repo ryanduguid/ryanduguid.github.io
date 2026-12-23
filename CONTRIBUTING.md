@@ -24,7 +24,9 @@ site-tools check_site
 ```
 
 Use `site-tools check_site --offline` to skip external requests while
-checking the built pages and local links. CI uses `site-tools check_site --ci`:
+checking the built pages and local links. CI runs the checks as 3 jobs side by
+side, `--links`, `--mutations` and `--rest`, which together cover the whole list.
+CI uses `site-tools check_site --ci`:
 pull requests whose changed files contain no links, templates or front matter
 use offline checks, as do HTML changes limited to plain paragraph text in pages
 whose only Liquid is the shared header, footer and stylesheet version. Potential link, template, script or configuration changes
