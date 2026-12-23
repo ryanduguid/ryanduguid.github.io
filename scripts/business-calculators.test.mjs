@@ -7924,7 +7924,7 @@ test('the first home owner grant page opens on the result its calculation gives,
   const example = fhogHtml.match(exampleTagNoNote);
   const result = fhogResult();
   assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal)], example.slice(1));
-  assert.equal((fhogHtml.match(/read 24 December 2026/gi) ?? []).length, 12);
+  assert.equal((fhogHtml.match(/read 24 December 2026/gi) ?? []).length, 13);
   const date = fhogHtml.match(/<input id="first-home-owner-grant-date"[^>]*>/)[0];
   assert.match(date, new RegExp(`min="${calculations.FHOG_FIRST}" max="${calculations.FHOG_LAST}"`));
   assert.deepEqual(Object.keys(calculations.FHOG).sort(), Object.keys(PLACES).sort());
@@ -7981,13 +7981,19 @@ test('the first home owner grant works out duty on an unencumbered value above t
   assert.deepEqual(rows({ value: '850000', 'cap-value': '780000' }), rows({ value: '850000' }));
   // Qld Duties Act 2001 s 11(7)(b)(iii) and Schedule 3: general duty on $730,000 is $17,325 + $4.50 x 1,900. A price below
   // the unencumbered value ends the first home concession for a new home (s 92A(1)(d)) and, over $700,000, for any other (s 92(1)(c)).
+  // The home concession is left (s 91): $10,150 + $4.50 x 1,900 on $730,000, and x 600 on $600,000. The Queensland Revenue
+  // Office gives $24,100 on an established first home at $850,000, where the first home concession is nil.
   const qld = (home, value, cap) => rows({ jurisdiction: 'AU-QLD', home, value, 'cap-value': cap });
-  const bar = 'not computed: Queensland’s first home concession needs a price of at least the unencumbered value';
-  assert.deepEqual(qld('bought', '690000', '730000'), [uses('$730,000.00'), `${bar}; its home concession may still apply`, '$25,875.00']);
+  const owner = 'Queensland’s home concession, because its first home concession needs a price of at least the unencumbered value';
+  assert.deepEqual(qld('bought', '690000', '730000'), [uses('$730,000.00'), `$18,700.00: ${owner}`, '$25,875.00']);
+  assert.deepEqual(qld('bought', '590000', '600000'), [uses('$600,000.00'), `$12,850.00: ${owner}`, '$20,025.00']);
   assert.deepEqual(qld('established', '690000', '730000'),
-    [uses('$730,000.00'), `${bar} where that value is over $700,000; its home concession may still apply`, '$25,875.00']);
+    [uses('$730,000.00'), `$18,700.00: ${owner} where that value is from $700,001 to $799,999`, '$25,875.00']);
   assert.deepEqual(qld('established', '690000', '700000'), [uses('$700,000.00'), '$0.00', '$24,525.00']);
-  assert.deepEqual(qld('established', '690000', '700001')[1], qld('established', '690000', '730000')[1]);
+  assert.match(qld('established', '690000', '700001')[1], /home concession, because/);
+  assert.match(qld('established', '690000', '799999')[1], /home concession, because/);
+  assert.deepEqual(qld('established', '690000', '800000')[1], qld('established', '800000', '')[0]);
+  assert.deepEqual(qld('established', '840000', '850000'), [uses('$850,000.00'), '$24,100.00', '$31,275.00']);
   assert.deepEqual(qld('bought', '730000', '690000'), ['$0.00', '$25,875.00']);
   // A home built still shows no duty.
   assert.match(rows({ home: 'built', value: '700000', 'cap-value': '740000' })[0], /^not computed: duty on a building contract/);
@@ -8235,7 +8241,7 @@ test('the first home owner grant says when its rules were read, and asks for a c
   assert.equal(read('2026-12-25'), '24 December 2026: check with the revenue office for a later change');
   assert.equal(read('2027-06-30'), '24 December 2026: check with the revenue office for a later change');
   assert.equal(calculations.FHOG_READ, shownCases['first-home-owner-grant'].checked);
-  assert.match(fhogHtml, /Contracts 1 July 2025 to 30 June 2027, on rules read on 24 December 2026;/);
+  assert.match(fhogHtml, /Contracts 1 July 2025 to 30 June 2027, on rules read 24 December 2026;/);
   assert.match(fhogHtml, /would remove Victoria’s grant from 1 July 2027; no law read makes that change\./);
   // WA s 14AC(3)(a), from 22 October 2026: land acquired in the 12 months before the building contract is valued at its acquisition.
   assert.match(fhogHtml, /made from 22 October 2026 within 12 months after the land was acquired, use the land’s value on the day it was acquired \(the day the contract of sale was made, if bought\)/);
