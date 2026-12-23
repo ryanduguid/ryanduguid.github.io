@@ -42,7 +42,7 @@ function unlisted(file, text, untils) {
 
 test('every dated limit in assets is read from the code or stated', () => {
   // Page and result modules show what an engine returns, and WebMCP modules describe it.
-  const files = readdirSync(new URL('../assets/', import.meta.url))
+  const files = readdirSync(new URL('../assets/', import.meta.url)) // eslint-disable-line security/detect-non-literal-fs-filename -- a fixed folder of this repository
     .filter(file => file.endsWith('.mjs') && !file.startsWith('webmcp-') && !/-(?:page|result)\.mjs$/.test(file));
   for (const file of files) {
     const untils = all.filter(limit => limit.file === `assets/${file}` && limit.until).map(limit => limit.until);
@@ -51,7 +51,7 @@ test('every dated limit in assets is read from the code or stated', () => {
 });
 
 test('every form with income years to choose has a dated limit', () => {
-  for (const file of readdirSync(new URL('../_includes/calculators/', import.meta.url))) {
+  for (const file of readdirSync(new URL('../_includes/calculators/', import.meta.url))) { // eslint-disable-line security/detect-non-literal-fs-filename -- a fixed folder of this repository
     if (!file.endsWith('.html') || !/<(?:option|input type="radio")[^>]* value="20\d\d/.test(read(`_includes/calculators/${file}`))) continue;
     const page = file === 'income-tax-form.html' ? 'income-tax' : file.slice(0, -5);
     assert.ok(all.some(limit => limit.page === page && limit.until), `${file}: add its last year to STATED in scripts/rate-limits.mjs`);
