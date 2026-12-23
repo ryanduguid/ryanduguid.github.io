@@ -148,6 +148,7 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- AI tools installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - CGT roll-overs: https://duguid.com.au/tools/business-calculators/cgt-rollover/
 - Announced tax measures: https://duguid.com.au/rates/announced-not-yet-law/
 - Lump sum in arrears: https://duguid.com.au/tools/individual-tax/lump-sum-arrears/
@@ -177,7 +178,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - hot water systems: https://duguid.com.au/tools/depreciation-rates/compare/hot-water-systems/
 - Ozzit reference: https://duguid.com.au/tools/ozzit/
 - Ozzit v3.15.1: https://github.com/ryanduguid/Ozzit/releases/tag/v3.15.1
-- AI tools installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
 - AI governance guide: https://duguid.com.au/tools/ai-governance-accounting-firms/
 - evidence register: https://duguid.com.au/evidence/

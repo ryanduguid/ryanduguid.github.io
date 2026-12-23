@@ -13,6 +13,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+23 December 2026 | The Claude Code and Codex commands in the AI tools installation guide name release 0.17.2 of Aus Accounting MCP. Without a version, uvx can run an older copy that is already installed.
 23 December 2026 | The small business roll-over in CGT roll-overs shows the gain that comes back, and when, if no replacement asset is listed and nothing qualifies in time. The tool for a browser’s AI assistant now returns the roll-over’s warnings too.
 23 December 2026 | Announced tax measures adds 11 measures from the mid-year update of December 2026 (MYEFO 2026-27), making 38, and updates the stage of 7 others, including Pillar Two and crypto-asset reporting.
 23 December 2026 | Lump sum in arrears, Payday Super charge and tax invoice now cite the ATO pages as updated in December 2026, and explain where the ATO’s arrears example rounds differently. No result changes.
@@ -370,6 +371,7 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- AI tools installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - CGT roll-overs: https://duguid.com.au/tools/business-calculators/cgt-rollover/
 - Announced tax measures: https://duguid.com.au/rates/announced-not-yet-law/
 - Lump sum in arrears: https://duguid.com.au/tools/individual-tax/lump-sum-arrears/
@@ -399,7 +401,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - hot water systems: https://duguid.com.au/tools/depreciation-rates/compare/hot-water-systems/
 - Ozzit reference: https://duguid.com.au/tools/ozzit/
 - Ozzit v3.15.1: https://github.com/ryanduguid/Ozzit/releases/tag/v3.15.1
-- AI tools installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
 - AI governance guide: https://duguid.com.au/tools/ai-governance-accounting-firms/
 - evidence register: https://duguid.com.au/evidence/
