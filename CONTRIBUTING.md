@@ -343,8 +343,16 @@ industry or table and an index of those pages, a text mirror of each page,
 and `_includes/effective-life-groups.html`, which the depreciation rates page
 includes to link every group page. A Table B asset with a life of its own has an
 asset page; one that only points to another row has none. Never edit these files
-by hand. `--check` compares them with the data and writes
-nothing; `check_site` runs it before Jekyll.
+by hand. `--check` compares them with the data and writes nothing.
+
+Git holds the files beside those 3 folders and, for review, the pages and mirrors of
+5 samples: `industry/`, `industry/accommodation/`, `industry/accommodation/bedding/`,
+`asset/computers-and-computer-equipment/` and `compare/forklifts/`. `.gitignore` leaves
+out the rest. `--generate` writes the pages with the dates the address map holds,
+removes any that another branch left behind and then runs `--check`. `build_site`,
+`serve_site`, `check_site` and every other command that builds the site do this before
+Jekyll. CI builds the pages twice, compares the 2 results, compares the committed
+files with Git and counts the pages and sitemap entries against the address map.
 
 A name page compares one asset name across industries and tables. A row's name
 is its wording without bracketed asides, without what follows its first colon
@@ -363,8 +371,9 @@ the rows that only say which kind of their heading's asset they are, such as
 
 `tools/depreciation-rates/effective-life-pages.json` is the address map: each
 page's key (its table, headings and wording, or `N` and a name's words),
-address, date published, date modified and content hash. It is the only source
-of addresses and dates. An
+address, date published, date modified and content hash. `mirrors_sha256` covers
+every page's `index.txt` copy, so a change to those copies alone also shows in
+review. The map is the only source of addresses and dates. An
 address, once in the map, does not change; `published` never moves; `--write`
 moves `modified` to today only for a page whose content changed.
 
@@ -379,10 +388,10 @@ After a new determination:
    and run `--write` again, which moves the page to its old address. A row removed
    outright has no successor: its address now returns 404, since GitHub Pages
    cannot send a 301. Record each such removal in the changelog row.
-4. Run `--check` and review the diff: the map shows each page that changed as a
-   moved `modified` date. `scripts/tests/effective_life_pages.rs` pins the page
-   counts and lists the pages whose opening sentence may run long (`LONG_LEADS`):
-   update both from the new determination after reading the pages they name.
+4. Run `--check` and review the diff: the samples show the new text, and the map shows
+   each page that changed as a moved `modified` date.
+   `scripts/tests/effective_life_pages.rs` pins the page counts and lists the pages
+   whose opening sentence may run long (`LONG_LEADS`): update both from the new determination after reading the pages they name.
    Read each new name page too, and add a name that is no asset to `NOT_ASSETS`.
 5. After the change is deployed, tell search engines once. `--indexnow` prints
    the IndexNow request body for the pages dated by the last `--write`; POST it to
@@ -390,7 +399,8 @@ After a new determination:
    means the key file at the site root does not match; 422 means a URL is on
    another host. Run `--indexnow` after the last `--write` and before the next:
    a second `--write` on another day dates only what it changed, so the first
-   batch is no longer listed.
+   batch is no longer listed. If the last `--write` moved no date, as when only
+   `mirrors_sha256` changed, skip this step: `--indexnow` would list an earlier batch.
 
 ## Ozzit reference examples
 
@@ -738,9 +748,11 @@ Merge the default branch with `git merge --no-commit origin/main`, resolve any
 conflict in a page source, then rebuild before committing: `site-tools build_feed
 --write`, `site-tools build_llms_full --write` and `site-tools check_design
 --update-baseline`, in that order. The driver also keeps the current side of
-`tools/depreciation-rates/llms.txt` and the effective life pages' `index.txt`
+`tools/depreciation-rates/llms.txt` and the 5 sample effective life pages' `index.txt`
 mirrors, so when both sides changed those pages, run `site-tools
-build_effective_life_pages --write` first. A generated file the merge kept from the
+build_effective_life_pages --write` first. The address map has no merge driver: if only
+its `mirrors_sha256` line conflicts, keep either side's line before that run. A generated
+file the merge kept from the
 current side is stale until then, and the `--check` runs fail on it. GitHub runs
 no merge driver, so a pull request page still reports these conflicts until the
 default branch is merged in locally. Git takes merge attributes from the

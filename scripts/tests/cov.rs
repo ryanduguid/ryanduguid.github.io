@@ -80,6 +80,24 @@ const PROXY_ENV_VARS: [&str; 8] = [
     "no_proxy",
 ];
 
+/// A folder holding a `bundle` command that runs one line, for a child's PATH.
+pub(crate) fn fake_bundle(unix: &str, windows: &str) -> tempfile::TempDir {
+    let folder = tempfile::tempdir().unwrap();
+    if cfg!(windows) {
+        let script = format!("@echo off\r\n{windows}\r\n");
+        std::fs::write(folder.path().join("bundle.cmd"), script).unwrap();
+    } else {
+        std::fs::write(folder.path().join("bundle"), format!("#!/bin/sh\n{unix}\n")).unwrap();
+    }
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let executable = std::fs::Permissions::from_mode(0o755);
+        std::fs::set_permissions(folder.path().join("bundle"), executable).unwrap();
+    }
+    folder
+}
+
 /// Runs a test body inside a fresh copy of this test binary with proxy environment
 /// variables removed and process-exit cleanup guaranteed for any detached resources.
 pub(crate) fn run_in_isolated_child(

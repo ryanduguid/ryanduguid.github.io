@@ -1389,13 +1389,24 @@ fn a_new_row_whose_rule_address_is_taken_gets_a_digest() {
 #[test]
 fn a_row_page_trail_must_name_its_group_as_the_group_page_does() {
     let rel = "tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/accumulators-and-loopers/index.html";
-    let html = std::fs::read_to_string(root().join(rel)).unwrap();
+    // The check reads the group page beside the row's.
+    let site = tempfile::tempdir().unwrap();
+    let group =
+        "tools/depreciation-rates/industry/iron-smelting-and-steel-manufacturing/index.html";
+    std::fs::create_dir_all(site.path().join(group).parent().unwrap()).unwrap();
+    std::fs::write(site.path().join(group), &built().files[group]).unwrap();
+    let html = &built().files[rel];
     let check = |html: &str| {
         let mut failures = Vec::new();
-        site_tools::site_contracts::check_collection_breadcrumb(html, rel, &root(), &mut failures);
+        site_tools::site_contracts::check_collection_breadcrumb(
+            html,
+            rel,
+            site.path(),
+            &mut failures,
+        );
         failures
     };
-    assert_eq!(check(&html), Vec::<String>::new());
+    assert_eq!(check(html), Vec::<String>::new());
     let renamed = html.replace(
         "Iron smelting and steel manufacturing",
         "Iron smelting and steel making",
@@ -1437,11 +1448,10 @@ fn titles_and_descriptions_keep_the_row_or_mark_the_cut() {
             "of the 2025 determination, by industry.",
         ),
     ] {
-        let path = root().join(format!("tools/depreciation-rates/{rel}/index.html"));
-        let html = std::fs::read_to_string(path).unwrap();
-        let title = site_tools::html::unescape(between(&html, "<title>", "</title>"));
+        let html = &built().files[&format!("tools/depreciation-rates/{rel}/index.html")];
+        let title = site_tools::html::unescape(between(html, "<title>", "</title>"));
         let description = site_tools::html::unescape(between(
-            &html,
+            html,
             "<meta name=\"description\" content=\"",
             "\"",
         ));

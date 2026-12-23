@@ -30,3 +30,26 @@ charts-src/coverage/
 *.swp
 .DS_Store
 Thumbs.db
+
+# Effective life pages, which site-tools writes before Jekyll. The 5 samples below stay in Git.
+tools/depreciation-rates/industry/*
+!tools/depreciation-rates/industry/index.html
+!tools/depreciation-rates/industry/index.txt
+!tools/depreciation-rates/industry/accommodation/
+tools/depreciation-rates/industry/accommodation/*
+!tools/depreciation-rates/industry/accommodation/index.html
+!tools/depreciation-rates/industry/accommodation/index.txt
+!tools/depreciation-rates/industry/accommodation/bedding/
+tools/depreciation-rates/industry/accommodation/bedding/*
+!tools/depreciation-rates/industry/accommodation/bedding/index.html
+!tools/depreciation-rates/industry/accommodation/bedding/index.txt
+tools/depreciation-rates/asset/*
+!tools/depreciation-rates/asset/computers-and-computer-equipment/
+tools/depreciation-rates/asset/computers-and-computer-equipment/*
+!tools/depreciation-rates/asset/computers-and-computer-equipment/index.html
+!tools/depreciation-rates/asset/computers-and-computer-equipment/index.txt
+tools/depreciation-rates/compare/*
+!tools/depreciation-rates/compare/forklifts/
+tools/depreciation-rates/compare/forklifts/*
+!tools/depreciation-rates/compare/forklifts/index.html
+!tools/depreciation-rates/compare/forklifts/index.txt

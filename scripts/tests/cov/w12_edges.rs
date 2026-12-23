@@ -156,25 +156,8 @@ fn ato_sources_batch_sets_windows_creation_flags() {
 
 #[test]
 fn build_site_run_returns_zero_when_bundle_succeeds() {
-    let fake_bin = tempfile::tempdir().unwrap();
+    let fake_bin = super::fake_bundle("exit 0", "exit /b 0");
     let site = tempfile::tempdir().unwrap();
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::PermissionsExt;
-        let bundle = fake_bin.path().join("bundle");
-        std::fs::write(&bundle, "#!/bin/sh\nexit 0\n").unwrap();
-        let mut perms = std::fs::metadata(&bundle).unwrap().permissions();
-        perms.set_mode(0o755);
-        std::fs::set_permissions(&bundle, perms).unwrap();
-    }
-    #[cfg(windows)]
-    {
-        std::fs::write(
-            fake_bin.path().join("bundle.cmd"),
-            "@echo off\r\nexit /b 0\r\n",
-        )
-        .unwrap();
-    }
     run_in_isolated_child(
         "w12_edges::build_site_run_returns_zero_when_bundle_succeeds",
         &[("PATH", fake_bin.path().as_os_str())],

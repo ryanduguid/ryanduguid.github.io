@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 //! The `build_effective_life_pages` command: every file the family holds, written or
-//! compared with what is committed.
+//! compared with what is there.
 use super::figures::date;
 use super::head::{ORIGIN, esc};
 use super::load::Table;
@@ -36,8 +36,8 @@ const PARSER: crate::pyargs::Parser = crate::pyargs::Parser {
     prog: "site-tools build_effective_life_pages",
     usage: USAGE,
     help: HELP,
-    flags: &["--write", "--check", "--indexnow"],
-    exclusive: &["--write", "--check", "--indexnow"],
+    flags: &["--write", "--generate", "--check", "--indexnow"],
+    exclusive: &["--write", "--generate", "--check", "--indexnow"],
     required: true,
 };
 
@@ -242,12 +242,14 @@ pub fn files(data_text: &str, map_text: Option<&str>, today: Option<&str>) -> Re
         undated: Vec::new(),
     };
     let mut records = Vec::with_capacity(plan.pages.len());
+    let mut mirrors = String::new();
     for page in &plan.pages {
         let html = render(&site, page);
         let hash = crate::sha256(&html);
         let (published, modified) = dates(&mut build, &map, page, &hash, today);
         let html = dated(&html, &published, &modified);
         let mirror = crate::llms_full::entry(&html, &format!("{ORIGIN}{}", page.url))?;
+        mirrors.push_str(&crate::sha256(&mirror));
         build.files.insert(file_rel(&page.url, "index.html"), html);
         build.files.insert(file_rel(&page.url, "index.txt"), mirror);
         records.push(Record {
@@ -266,9 +268,10 @@ pub fn files(data_text: &str, map_text: Option<&str>, today: Option<&str>) -> Re
         .insert(LLMS_REL.to_owned(), llms(&site, &records));
     build.files.insert(INCLUDE_REL.to_owned(), include(&site));
     build.files.insert(NAMES_REL.to_owned(), names_json(&site));
-    build
-        .files
-        .insert(MAP_REL.to_owned(), AddressMap::new(records)?.to_text());
+    build.files.insert(
+        MAP_REL.to_owned(),
+        AddressMap::new(records)?.to_text(&crate::sha256(&mirrors)),
+    );
     Ok(build)
 }
 
@@ -291,7 +294,7 @@ fn reject_link(path: &Path) -> Result<()> {
 
 /// The files under the family's folders now, and the files beside them, by path below
 /// the site root.
-fn committed(root: &Path) -> Result<Vec<String>> {
+fn present(root: &Path) -> Result<Vec<String>> {
     fn walk(root: &Path, directory: &Path, out: &mut Vec<String>) -> Result<()> {
         let entries =
             std::fs::read_dir(directory).map_err(|e| format!("{}: {e}", directory.display()))?;
@@ -346,15 +349,19 @@ fn refuse_gone(gone: &[Record]) -> Result<u8> {
     Ok(1)
 }
 
-fn write(root: &Path, build: &Build, present: &[String]) -> Result<u8> {
+/// Writes the files `owned` selects and removes the present ones of them no page has now.
+fn write(root: &Path, build: &Build, present: &[String], owned: fn(&str) -> bool) -> Result<u8> {
     if !build.gone.is_empty() {
         return refuse_gone(&build.gone);
     }
-    for rel in present.iter().filter(|rel| !build.files.contains_key(*rel)) {
+    for rel in present
+        .iter()
+        .filter(|rel| owned(rel) && !build.files.contains_key(*rel))
+    {
         std::fs::remove_file(root.join(rel)).map_err(|e| format!("{rel}: {e}"))?;
     }
     let mut changed = 0;
-    for (rel, text) in &build.files {
+    for (rel, text) in build.files.iter().filter(|(rel, _)| owned(rel)) {
         let path = root.join(rel);
         if path.is_file() && crate::read(&path)? == *text {
             continue;
@@ -369,6 +376,16 @@ fn write(root: &Path, build: &Build, present: &[String]) -> Result<u8> {
         build.files.len()
     ))?;
     Ok(0)
+}
+
+/// `--generate`: writes the pages, which Git ignores apart from 5 samples, then holds the
+/// committed files beside them to the same rebuild. A page the address map does not date
+/// is not written: its dates come only from the map, never from today.
+fn generate(root: &Path, build: &Build) -> Result<u8> {
+    if build.gone.is_empty() && build.undated.is_empty() {
+        write(root, build, &present(root)?, super::is_page)?;
+    }
+    check(root, build, &present(root)?)
 }
 
 fn check(root: &Path, build: &Build, present: &[String]) -> Result<u8> {
@@ -485,10 +502,11 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
     let data = crate::read(&root.join(DATA_REL))?;
     let today = jiff::ZonedDateTime::now().strftime("%Y-%m-%d").to_string();
     let build = files(&data, map.as_deref(), write_mode.then_some(today.as_str()))?;
-    let present = committed(&root)?;
     if write_mode {
-        write(&root, &build, &present)
+        write(&root, &build, &present(&root)?, |_| true)
+    } else if flags.contains(&"--generate") {
+        generate(&root, &build)
     } else {
-        check(&root, &build, &present)
+        check(&root, &build, &present(&root)?)
     }
 }

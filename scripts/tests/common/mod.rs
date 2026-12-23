@@ -25,11 +25,25 @@ pub static SITE: LazyLock<Option<PathBuf>> = LazyLock::new(|| {
     }
     let repository = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
     let renders = Path::new(env!("CARGO_TARGET_TMPDIR")).join("site-checked");
-    let kept = renders.join(fingerprint(&repository));
     // A CI cache can restore the kept directory with its files deleted, so a render counts
     // only with the mark written after it took its final name.
-    let complete = kept.with_extension("complete");
-    if kept.is_dir() && complete.is_file() {
+    let find = || {
+        let kept = renders.join(fingerprint(&repository));
+        let complete = kept.with_extension("complete");
+        let finished = kept.is_dir() && complete.is_file();
+        (kept, complete, finished)
+    };
+    let (kept, _, finished) = find();
+    if finished {
+        return Some(kept);
+    }
+    // Git ignores most effective life pages, so a checkout without them, or with another
+    // branch's, matches no render until they are written.
+    let arguments = ["--generate".to_owned()];
+    let code = site_tools::effective_life_pages::run(&repository, &arguments);
+    assert_eq!(code, Ok(0), "the effective life pages generate");
+    let (kept, complete, finished) = find();
+    if finished {
         return Some(kept);
     }
     render(&repository, &renders, &kept, &complete)
