@@ -13,6 +13,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+23 December 2026 | Each business and individual tax calculator with one main answer now shows it first, in larger type, with the working under it. Choices are easier to scan and tap, fields line up, the sources open on request and a form that asks for an income year has one picker for it. No calculation changed.
 23 December 2026 | The age pension calculator now applies the minimum pension rate, so a part pension near the cut-off is at least $61.60 a fortnight for a single person or $46.40 for each member of a couple from 20 September 2026. A minimum pension supplement election now takes the energy supplement out of the fortnightly rate too. The JobSeeker payment calculator no longer shows less than the pharmaceutical allowance where the rate includes it and some payment is due.
 23 December 2026 | The income tax calculator now works out the Medicare levy reduction for families for 2020-21 to 2027-28 from your spouse’s taxable income and your dependent children, and shows no study or training loan repayment for a year in which that reduction applies. A saved link with a spouse now asks for the spouse’s taxable income, and one with children and no spouse asks about sole care.
 23 December 2026 | The transfer duty calculator now asks how the land is used and names it in the result. South Australia shows no duty on qualifying commercial land, the Australian Capital Territory uses its commercial rate and New South Wales land over $3,870,000 that is not residential is refused, because premium duty may apply to part of it. Residential figures are unchanged.
@@ -354,12 +355,12 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- business: https://duguid.com.au/tools/business-calculators/
+- individual tax: https://duguid.com.au/tools/individual-tax/
 - age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
 - JobSeeker payment calculator: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
 - income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
-- business: https://duguid.com.au/tools/business-calculators/
-- individual tax: https://duguid.com.au/tools/individual-tax/
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - 427 pages that each compare one asset name across industries and tables: https://duguid.com.au/tools/depreciation-rates/compare/
 - forklifts: https://duguid.com.au/tools/depreciation-rates/compare/forklifts/
