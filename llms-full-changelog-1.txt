@@ -21,6 +21,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+24 December 2026 | Each asset page in depreciation rates now opens the calculator with that asset’s effective life filled in, says when a capped life may replace it, and links to the instant asset write-off and depreciation pools calculators.
 23 December 2026 | The Claude Code and Codex commands in the AI tools installation guide name release 0.17.2 of Aus Accounting MCP. Without a version, uvx can run an older copy that is already installed.
 23 December 2026 | The small business roll-over in CGT roll-overs shows the gain that comes back, and when, if no replacement asset is listed and nothing qualifies in time. The tool for a browser’s AI assistant now returns the roll-over’s warnings too.
 23 December 2026 | Announced tax measures adds 11 measures from the mid-year update of December 2026 (MYEFO 2026-27), making 38, and updates the stage of 7 others, including Pillar Two and crypto-asset reporting.
@@ -234,4 +235,3 @@ Date | Change
 24 September 2026 | The homepage drops a worked example that repeated a task row, lines its section headings up with the main heading, and shortens the note under the hero. The Human and Machine view switch moved into the header, so it no longer covers text while scrolling.
 24 September 2026 | The Australian tax tools for AI agents page now documents MCP release 0.2.7, which adds a Schedule 1 PAYG withholding worksheet for regular weekly, fortnightly and monthly pays from 1 July 2026, bringing the bounded tax worksheets to seven.
 22 September 2026 | The car limit page now explains which GST credits reduce the cost. Division 7A figures are qualified for companies with a 30 June year end, with guidance for substituted accounting periods. Workpaper Review Gate describes its released output safeguard. The machine index, tool source dates, financial year labels and Newcastle spelling were corrected, and generated text copies were refreshed.
-22 September 2026 | The homepage now leads with Open source tools for Australian accountants and gives clearer starting points for accounting tasks. Mobile links gained larger touch targets and layouts support enlarged text. Pure dark mode remains, with brighter homepage text, a smaller headline, sentence-case labels and simpler dividers. Unnecessary hyphens were removed across the site, stylesheet URLs were refreshed, and all five messaging preview cards were updated.

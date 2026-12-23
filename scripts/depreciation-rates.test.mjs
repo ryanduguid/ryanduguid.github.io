@@ -433,7 +433,7 @@ test('a citation names the row, the instrument by both numbers, the figures and 
     + ' acquired or started to be constructed before then, subsection 40-95(2) can fix the life in an earlier determination. Cost'));
   // A life typed in, or changed after a row filled it, is not credited to the instrument.
   const typed = citation({ entry: null, source: data.source, life: '4', cost: 150_000n, start: '2025-07-01', use: 10_000n, runs: runs.slice(1), link });
-  assert.ok(typed.startsWith('Effective life 4 years, entered for this working and not taken from a row of the determination. Cost'));
+  assert.ok(typed.startsWith('Effective life 4 years, entered for this working. Cost'));
   assert.ok(typed.includes('Diminishing value: decline in value for 2026-27 $360.00. Working:'));
   assert.ok(!typed.includes('Prime cost'));
 });

@@ -170,7 +170,7 @@ export function citation({ entry, source, life, cost, start, use, runs, link }) 
   const note = instrument ? ` ${instrumentNote(instrument, start)}` : '';
   const origin = entry && source
     ? `Effective life ${years(life)}${updated}: ‘${entry.asset}’ (${place(entry)}), Schedule 2 to the ${source.title} (${numbers}), read on ${longDate(source.read)}.${note}`
-    : `Effective life ${years(life)}, entered for this working and not taken from a row of the determination.`;
+    : `Effective life ${years(life)}, entered for this working.`;
   const figures = runs.map(({ method, lines }) => {
     const last = lines[lines.length - 1];
     const part = use < 10_000n ? `, deduction at ${formatUse(use)}% taxable use ${formatCents(last.deduction)}` : '';
