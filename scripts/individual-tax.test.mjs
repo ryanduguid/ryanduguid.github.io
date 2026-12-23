@@ -25,6 +25,7 @@ import { fhssFormFacts, fhssResult } from '../assets/fhss-result.mjs';
 import './fhss.test.mjs';
 import './family-levy.test.mjs';
 import './seniors-offset.test.mjs';
+import './june-quarter-super.test.mjs';
 import { workExpenses } from '../assets/work-expenses.mjs';
 import { workExpensesFormFacts, workExpensesResult } from '../assets/work-expenses-result.mjs';
 import './work-expenses.test.mjs';
@@ -67,7 +68,7 @@ import { NET_MEDICAL_DEFAULTS, netMedicalFixture } from './net-medical-expenses.
 import { bonusWithholding } from '../assets/bonus-withholding.mjs';
 import { salaryPackaging } from '../assets/salary-packaging.mjs';
 import { FUEL_EFFICIENT_THRESHOLD, novatedLease } from '../assets/novated-lease.mjs';
-import { readCalculatorInclude } from './form-fields.mjs';
+import { formReader, readCalculatorInclude } from './form-fields.mjs';
 const readInclude = (page) => readCalculatorInclude(page, (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 
 test('calculator controls expose entry instructions and allow the characters they request', () => {
@@ -1708,6 +1709,15 @@ test('an earlier year over its cap takes the unused cap of the 5 years before it
   const proposed = concessionalCatchUp({ year: '2025-26', balance: '400000', concessional: '40000', proposed: '20000',
     definedBenefit: false, earlier });
   assert.deepEqual([proposed.withProposal, proposed.excessWithProposal, proposed.remaining], [60000, 2500, 17500]);
+});
+
+test('the income tax page gives no 2027-28 result with a capital gain, and ignores a hidden answer in other years', () => {
+  const form = readInclude('income-tax-form');
+  const work = (changes) => individualResult('income-tax', formReader(form, changes), String);
+  assert.throws(() => work({ year: '2027-28', 'capital-gain': 'yes' }), (error) => error.field === 'capital-gain'
+    && /minimum tax can apply to a capital gain \(Division 119/.test(error.message));
+  assert.doesNotThrow(() => work({ year: '2027-28', uncovered: '0' }));
+  assert.deepEqual(work({ year: '2026-27', 'capital-gain': 'yes' }), work({ year: '2026-27' }));
 });
 
 test('catch-up refuses what it cannot work', () => {

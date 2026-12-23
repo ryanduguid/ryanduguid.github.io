@@ -24,7 +24,8 @@ const CATCH_UP_DESCRIPTION = 'Carry-forward unused concessional super contributi
   + 'to carry forward unused cap. Refuses defined benefit interests (Subdivision 291-C), gaps or missing years from the '
   + 'previous 5 years. An optional downsizer input tests one downsizer contribution under s 292-102: age 55 or more, a '
   + 'contract from 1 July 2018, within 90 days of the change of ownership unless allowed longer, covered to the lesser of '
-  + '$300,000 less amounts already covered and the capital proceeds less amounts already covered from them. Sources on ';
+  + '$300,000 less amounts already covered and the capital proceeds less amounts already covered from them. For 2026-27, '
+  + 'juneQuarterSuperPaidInJuly2026 is left out up to the excess over the general cap (IT(TP)A 1997 s 291-25). Sources on ';
 
 const ARREARS_DESCRIPTION = 'Lump sum payment in arrears tax offset in AUD for a 2024-25, 2025-26 or 2026-27 year of receipt '
   + 'under ITAA 1936 Part III Division 17 Subdivision AB (ss 159ZR to 159ZRD), for an Australian resident for the whole of the '
@@ -132,6 +133,8 @@ export function concessionalCatchUpTool(kit, concessionalCatchUp, catchUpYears, 
       incomeYear: choice(catchUpYears, `Income year, ${catchUpYears.at(-1)} to ${catchUpYears[0]}.`),
       totalSuperBalance: text('amount', 'Total super balance on 30 June before the income year, in AUD with at most 2 decimal places.'),
       concessionalContributions: text('amount', 'Concessional contributions for the income year so far, in AUD with at most 2 decimal places.'),
+      juneQuarterSuperPaidInJuly2026: text('amount', 'Optional, 2026-27 only: the part of concessionalContributions that is super guarantee for the June 2026 '
+        + 'quarter paid in July 2026, or was required for that quarter by an industrial instrument between 1 and 28 July 2026, without salary sacrifice, in AUD.'),
       proposedContribution: text('amount', 'Optional further concessional contribution being considered, in AUD with at most 2 decimal places.'),
       definedBenefit: { type: 'boolean', description: 'true when the person has a defined benefit interest in any fund (refused); false when omitted.' },
       earlierYears: {
@@ -157,13 +160,14 @@ export function concessionalCatchUpTool(kit, concessionalCatchUp, catchUpYears, 
       }, ['contribution', 'contributionDate', 'age', 'contractDate', 'settlementDate', 'longerPeriodAllowed', 'capitalProceeds',
         'earlierOwn', 'earlierFromProceeds', 'conditionsMet']),
     }, ['incomeYear', 'totalSuperBalance', 'concessionalContributions', 'earlierYears']),
-    run({ incomeYear, totalSuperBalance, concessionalContributions, proposedContribution, definedBenefit = false, earlierYears,
+    run({ incomeYear, totalSuperBalance, concessionalContributions, juneQuarterSuperPaidInJuly2026, proposedContribution, definedBenefit = false, earlierYears,
       downsizer: given }) {
       const earlier = earlierYears.map((/** @type {{year: string, contributions: string, totalSuperBalance?: string}} */ e) => ({
         year: e.year, contributions: e.contributions, ...(e.totalSuperBalance === undefined ? {} : { balance: e.totalSuperBalance }),
       }));
       const r = concessionalCatchUp({
         year: incomeYear, balance: totalSuperBalance, concessional: concessionalContributions,
+        ...(juneQuarterSuperPaidInJuly2026 === undefined ? {} : { juneQuarter: juneQuarterSuperPaidInJuly2026 }),
         ...(proposedContribution === undefined ? {} : { proposed: proposedContribution }), definedBenefit, earlier,
       });
       /** @param {Record<string, number>} map */
@@ -174,7 +178,7 @@ export function concessionalCatchUpTool(kit, concessionalCatchUp, catchUpYears, 
         remainingCap: dollars(r.remaining), excessConcessionalContributions: dollars(r.excess),
         withProposal: r.withProposal === null ? null : dollars(r.withProposal),
         excessWithProposal: r.excessWithProposal === null ? null : dollars(r.excessWithProposal),
-        expiringUnusedCap: dollars(r.expiring),
+        juneQuarterSuperLeftOut: dollars(r.disregarded ?? 0), expiringUnusedCap: dollars(r.expiring),
         earlierApplied: Object.fromEntries(Object.entries(r.earlierApplied).map(([k, v]) => [k, moneyMap(v)])),
         applied: moneyMap(r.applied),
         years: r.years.map((y) => ({ year: y.year, remaining: dollars(y.remaining), expiresAtEndOf: y.expiresAtEndOf })),

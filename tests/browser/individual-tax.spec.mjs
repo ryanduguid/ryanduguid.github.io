@@ -296,6 +296,30 @@ test('the seniors offset question shows its follow-ups, and a link made before i
   await recipient.close();
 });
 
+test('June 2026 quarter super is asked for in 2026-27 only, and a 2027-28 capital gain gives no result', async ({ page }) => {
+  await page.goto('/tools/individual-tax/division-293/');
+  const form = page.locator('#division-293 form');
+  await waitForCalculator(form);
+  const june = form.locator('#division-293-june-quarter');
+  await form.locator('input[name="year"][value="2025-26"]').check();
+  await expect(june).toBeHidden();
+  await form.locator('input[name="year"][value="2026-27"]').check();
+  await june.fill('10000');
+  await form.locator('#division-293-taxable').fill('300000');
+  await form.locator('#division-293-concessional').fill('40000');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output')).toContainText('$6,000.00');
+  await page.goto('/tools/individual-tax/income-tax/');
+  const income = page.locator('#income-tax form');
+  await waitForCalculator(income);
+  await expect(income.locator('input[name="capital-gain"]').first()).toBeHidden();
+  await income.locator('input[name="year"][value="2027-28"]').check();
+  await income.locator('input[name="capital-gain"][value="yes"]').check();
+  await income.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(income).toContainText('it gives no 2027-28 result with a capital gain');
+  await expect(income.locator('output .result-row')).toHaveCount(0);
+});
+
 test('a saved scenario keeps the spouse’s taxable income, and one made before the question asks for it', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const url = '/tools/individual-tax/income-tax/';

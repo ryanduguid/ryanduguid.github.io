@@ -148,12 +148,14 @@ export function incomeTaxTool(taxEstimate, incomeYears) {
           + 'youth disability supplement, carer payment, invalidity service pension or partner service pension. Other exempt payments do not count; 0 for none.'),
       }, ['status']), description: 'Give only for a person who meets the pension condition of the seniors and pensioners tax offset '
         + '(ITAA 1936 s 160AAAA(2)); the income test is worked out.' },
+      includesCapitalGain: { type: 'boolean', description: 'Required for 2027-28: whether taxableIncome includes a capital gain. true refuses, as the minimum tax of ITAA 1997 Division 119 is not worked out.' },
       taxWithheld: text('amount', 'Tax withheld over the year in AUD with at most 2 decimal places; "0" when omitted.'),
     }, ['incomeYear', 'residency', 'taxableIncome']),
     run({ incomeYear, residency, taxableIncome, reportableFringeBenefits = 0, reportableSuperContributions = 0,
       totalNetInvestmentLoss = 0, exemptForeignEmploymentIncome = 0, studyLoan = false, daysWithoutHospitalCover = 0,
       spouseIncome, spouseTaxableIncome, dependentChildren = 0, soleCare, familyTaxBenefitChildren, taxWithheld = '0', partYear,
-      netLabourIncome, seniorsOffset }) {
+      netLabourIncome, seniorsOffset, includesCapitalGain }) {
+      if (incomeYear === '2027-28' && includesCapitalGain === undefined) throw new Error('Give includesCapitalGain for 2027-28: a minimum tax can apply to a capital gain.');
       if ((residency === 'part-year') !== (partYear !== undefined)) throw new Error('Give partYear with residency part-year only.');
       if (spouseTaxableIncome !== undefined && spouseIncome === undefined) throw new Error('Give spouseIncome with spouseTaxableIncome.');
       if ((soleCare === true) !== (familyTaxBenefitChildren !== undefined)) {
@@ -176,7 +178,7 @@ export function incomeTaxTool(taxEstimate, incomeYears) {
         soleCare: soleCare === false ? null : soleCare && String(familyTaxBenefitChildren),
         children: String(dependentChildren), withheld: taxWithheld, partYear: partYear && { months: partYear.monthsResident,
           nonResidentDays: partYear.nonResidentDays, eligiblePensioner: partYear.eligiblePensioner },
-        netLabour: netLabourIncome === undefined ? undefined : String(netLabourIncome),
+        netLabour: netLabourIncome === undefined ? undefined : String(netLabourIncome), capitalGain: includesCapitalGain,
         seniors: seniorsOffset && { status: seniorsOffset.status, fringe57a: whenGiven(seniorsOffset.section57aFringeBenefits),
           spouseRebate: whenGiven(seniorsOffset.spouseRebateIncome), spouseEligible: seniorsOffset.spouseEligible,
           spouseExemptPension: whenGiven(seniorsOffset.spouseExemptPensionIncome) } });

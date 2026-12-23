@@ -8,7 +8,7 @@
 // No. 81, 2016, for 2017-18, so the same rules cover every year here.
 import { cents } from './money.mjs';
 import { wholeDollars } from './income-tax.mjs';
-import { CONCESSIONAL_CAP, division293 } from './take-home-pay.mjs';
+import { CONCESSIONAL_CAP, division293, juneQuarterRelief } from './take-home-pay.mjs';
 
 /** The income years this module covers: those with a concessional contributions cap here. */
 export const DIVISION_293_YEARS = Object.keys(CONCESSIONAL_CAP);
@@ -18,7 +18,7 @@ const THRESHOLD = 25000000;
 
 /**
  * @typedef {{year: string, interests: string, taxable: string, fringe: string, losses: string, trust: string,
- *   fhss: string, lumpSum: string, concessional: string, unused: string, balanceUnder: boolean}} Division293
+ *   fhss: string, lumpSum: string, concessional: string, juneQuarter?: string, unused: string, balanceUnder: boolean}} Division293
  */
 
 /** Division 293 income (s 293-20(1)(a)) in whole dollars: income for surcharge purposes (s 995-1)
@@ -52,7 +52,9 @@ const income = (d) => {
  * tax contributions are the concessional contributions less excess concessional contributions (ss
  * 293-25 and 293-30); the excess is what exceeds the year's cap (s 291-20(1)), raised by unused cap
  * from the previous 5 years when the total superannuation balance just before the year was under
- * $500,000, but not beyond the contributions (s 291-20(3) and (4)). Taxable contributions are the
+ * $500,000, but not beyond the contributions (s 291-20(3) and (4)). Super for the June 2026 quarter
+ * paid in July 2026 is left out of that excess (IT(TP)A 1997 s 291-25) and is still a low tax
+ * contribution: s 293-30(2) takes what the fund is assessed on. Taxable contributions are the
  * lesser of the low tax contributions and the excess of them plus Division 293 income over $250,000,
  * none when they are nil (s 293-20). The tax is 15% of them, rounded to the nearest cent: neither
  * Act prescribes rounding.
@@ -68,7 +70,9 @@ export function division293Tax(d) {
   const concessional = cents(d.concessional);
   const cap = CONCESSIONAL_CAP[d.year] * 100;
   const unused = cents(d.unused);
-  const overCap = Math.max(0, concessional - cap);
+  const juneQuarter = d.juneQuarter ? cents(d.juneQuarter) : 0;
+  const disregarded = juneQuarterRelief(d.year, juneQuarter, concessional);
+  const overCap = Math.max(0, concessional - disregarded - cap);
   const carried = d.balanceUnder ? Math.min(unused, overCap) : 0;
   const excess = overCap - carried;
   const low = concessional - excess;
@@ -77,5 +81,5 @@ export function division293Tax(d) {
   return { year: d.year, income: division293Income / 100, concessional: concessional / 100, cap: cap / 100,
     carried: carried / 100, excess: excess / 100, low: low / 100, combined: combined / 100,
     over: Math.max(0, combined - THRESHOLD) / 100, taxable: taxable / 100, tax: Math.round((taxable * 15) / 100) / 100,
-    room: Math.max(0, THRESHOLD - combined) / 100 };
+    room: Math.max(0, THRESHOLD - combined) / 100, ...(juneQuarter ? { disregarded: disregarded / 100 } : {}) };
 }

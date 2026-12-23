@@ -12884,6 +12884,14 @@ test('the monthly payroll tax engine agrees with australian-accounting on every 
   for (const code of PTM_CODES) assert.ok(codes.has(`payroll_tax_monthly.${code}`), code);
 });
 
+test('a Victorian or Queensland share of wages divides last, so an exact half cent rounds up', () => {
+  // $83,333 x 170,000 / 1,670,000 is $8,483 exactly; 4.85% of the $10 left is $0.485. The engine gives $0.49.
+  const call = { jurisdiction: 'vic', month: '2026-08', taxable_wages: '8493', interstate_wages: '50000', estimated_taxable_wages: '170000',
+    estimated_interstate_wages: '1500000', group_member: false, employed_all_year: true, year: '2026-27', scope_confirmed: true, regional_employer: false };
+  const { amounts } = calculations.payrollTaxMonthly(call);
+  assert.deepEqual([amounts.deduction, amounts.taxable_amount, amounts.payroll_tax], ['8483.00', '10.00', '0.49']);
+});
+
 const ptmCall = (over = {}) => ({ ...structuredClone(shownCases['payroll-tax-monthly'].rows[0].call[0]), ...over });
 
 test('every monthly payroll tax refusal code is triggered explicitly with its statutory message', () => {
@@ -13526,6 +13534,9 @@ test('thin capitalisation financial and ADI works all 4 classes, edge cases and 
   assert.equal(calculations.thinCapitalisationFinancialAdi(tcBGlm({ average_debt_capital: '1000000.00' })).amounts.excess_debt, '0.00');
   assert.equal(calculations.thinCapitalisationFinancialAdi(tcBGlm({ average_borrowed_securities_amount: '1000000000.00' })).amounts.total_disallowed_amount, '8800000.00');
 
+  // $121,000,000.03 x 3 / 14 is $25,928,571.435, and $4,000,000 of zero capital amount: divided last, the half cent rounds up.
+  assert.equal(calculations.thinCapitalisationFinancialAdi(tcBGlm({ average_worldwide_debt: '3000000.00', average_worldwide_equity: '11000000.00',
+    average_assets: '160000000.03' })).amounts.worldwide_gearing_debt_amount, '29928571.44');
   assert.equal(calculations.thinCapitalisationFinancialAdi(tcBTrr()).amounts.worldwide_gearing_debt_amount, '80000000.00');
   assert.equal(calculations.thinCapitalisationFinancialAdi(tcBTrr({ statement_average_australian_assets: '60000000.01' })).amounts.worldwide_gearing_debt_amount, undefined);
   assert.equal(calculations.thinCapitalisationFinancialAdi(tcBTrr({ audited_consolidated_statements: false })).amounts.worldwide_gearing_debt_amount, undefined);

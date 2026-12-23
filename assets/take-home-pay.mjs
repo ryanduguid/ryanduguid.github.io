@@ -33,6 +33,23 @@ export const SUPER_GUARANTEE = {
 export const CONCESSIONAL_CAP = { '2026-27': 32500, '2025-26': 30000, '2024-25': 30000, '2023-24': 27500,
   '2022-23': 27500, '2021-22': 27500 };
 
+/** What of the super for the June 2026 quarter paid in July 2026 does not count towards the 2026-27 concessional cap, in
+ * cents: no more than the contributions exceed the basic cap by, before any unused cap carries forward (Income Tax
+ * (Transitional Provisions) Act 1997 s 291-25(2), inserted by Act No. 112 of 2026 Schedule 6, read 23 December 2026).
+ * @param {string} year @param {number} qualifying @param {number} contributions the year's, with the qualifying ones
+ * @param {number} [proposed] a further contribution */
+export function juneQuarterRelief(year, qualifying, contributions, proposed = 0) {
+  if (qualifying === 0) return 0;
+  if (year !== '2026-27') {
+    throw new Error('Super for the June 2026 quarter paid in July 2026 is left out of the cap for 2026-27 only (section 291-25 of the '
+      + 'Income Tax (Transitional Provisions) Act 1997).');
+  }
+  if (qualifying > contributions) {
+    throw new Error('Super for the June 2026 quarter paid in July 2026 is part of the concessional contributions, so it cannot be more than them.');
+  }
+  return Math.min(qualifying, Math.max(0, contributions + proposed - CONCESSIONAL_CAP[year] * 100));
+}
+
 /** Division 293 taxable contributions in cents (ITAA 1997 s 293-20): the lesser of the low tax
  * contributions and the amount by which income for surcharge purposes, less reportable super
  * contributions, plus those contributions exceeds $250,000. Here the low tax contributions are the

@@ -283,7 +283,8 @@ const DIVISION_293_DESCRIPTION = 'Division 293 tax in AUD for one individual and
   + 'home super saver released amount, plus income on which family trust distribution tax was paid, the reportable '
   + 'fringe benefits total and total net investment loss, less a super lump sum taxed element at the zero rate. Low tax '
   + 'contributions are the concessional contributions less excess concessional contributions over the year\'s cap, '
-  + 'raised by unused cap carried forward when the total super balance just before the year was under $500,000. '
+  + 'raised by unused cap carried forward when the total super balance just before the year was under $500,000. For 2026-27, '
+  + 'juneQuarterSuperPaidInJuly2026 is left out of that excess (IT(TP)A 1997 s 291-25) and still counts as a low tax contribution. '
   + 'Taxable contributions are the lesser of the low tax contributions and the amount by which they plus Division 293 '
   + 'income exceed $250,000; the tax is 15% of them. It does not compute defined benefit interests, constitutionally '
   + 'protected funds, Commonwealth judges\' pensions, contributions the Commissioner disregarded or reallocated, or '
@@ -473,19 +474,21 @@ function division293Tool({ division293Tax, division293Years }) {
       assessableFhssReleasedAmount: dollarsOnly('Assessable first home super saver released amount in taxable income.'),
       zeroRateLumpSum: dollarsOnly('Taxable component of a super lump sum taxed at 0% (s 301-20(3)), received from preservation age to under 60: 2023-24 and earlier only.'),
       concessionalContributions: text('amount', 'Concessional contributions for the financial year in AUD with at most 2 decimal places.'),
+      juneQuarterSuperPaidInJuly2026: text('amount', 'Optional, 2026-27 only: the part of concessionalContributions that is super guarantee for the June 2026 '
+        + 'quarter paid in July 2026, or was required for that quarter by an industrial instrument between 1 and 28 July 2026, without salary sacrifice, in AUD.'),
       unusedCapCarriedForward: text('amount', 'Unapplied unused concessional cap from the previous 5 years in AUD; "0" when omitted.'),
       totalSuperBalanceUnder500k: { type: 'boolean', description: 'true when the total super balance just before the year was under $500,000; false when omitted.' },
     }, ['incomeYear', 'accumulationOnly', 'taxableIncome', 'concessionalContributions']),
     run({ incomeYear, accumulationOnly, taxableIncome, reportableFringeBenefits = 0, totalNetInvestmentLoss = 0,
       familyTrustDistributionIncome = 0, assessableFhssReleasedAmount = 0, zeroRateLumpSum = 0, concessionalContributions,
-      unusedCapCarriedForward = '0', totalSuperBalanceUnder500k = false }) {
+      juneQuarterSuperPaidInJuly2026, unusedCapCarriedForward = '0', totalSuperBalanceUnder500k = false }) {
       const r = division293Tax({ year: incomeYear, interests: accumulationOnly ? 'accumulation' : 'other',
         taxable: String(taxableIncome), fringe: String(reportableFringeBenefits), losses: String(totalNetInvestmentLoss),
         trust: String(familyTrustDistributionIncome), fhss: String(assessableFhssReleasedAmount), lumpSum: String(zeroRateLumpSum),
-        concessional: concessionalContributions, unused: unusedCapCarriedForward, balanceUnder: totalSuperBalanceUnder500k });
+        concessional: concessionalContributions, juneQuarter: juneQuarterSuperPaidInJuly2026, unused: unusedCapCarriedForward, balanceUnder: totalSuperBalanceUnder500k });
       return {
         division293Income: dollars(r.income), concessionalContributionsCap: dollars(r.cap), unusedCapApplied: dollars(r.carried),
-        excessConcessionalContributions: dollars(r.excess), lowTaxContributions: dollars(r.low), overThreshold: dollars(r.over),
+        juneQuarterSuperLeftOut: dollars(r.disregarded ?? 0), excessConcessionalContributions: dollars(r.excess), lowTaxContributions: dollars(r.low), overThreshold: dollars(r.over),
         taxableContributions: dollars(r.taxable), division293Tax: dollars(r.tax), roomUnderThreshold: dollars(r.room),
         currency: 'AUD', source: `${INDIVIDUAL}division-293/`,
       };

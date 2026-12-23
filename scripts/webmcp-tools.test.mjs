@@ -549,12 +549,15 @@ test('income tax tool returns the page worked example: the ATO’s Tom with $21,
 // australian-accounting's tests/year_2027_28.rs: $84,300 taxable and $84,000 net labour income in 2027-28.
 test('income tax tool applies the 2027-28 working Australians tax offset on net labour income', async () => {
   const tool = individual['income-tax'];
-  const r = await tool.execute({ incomeYear: '2027-28', residency: 'resident', taxableIncome: 84300, netLabourIncome: 84000,
+  const noGain = { incomeYear: '2027-28', includesCapitalGain: false };
+  const r = await tool.execute({ ...noGain, residency: 'resident', taxableIncome: 84300, netLabourIncome: 84000,
     taxWithheld: '17000' });
   assert.deepEqual([r.taxOnTaxableIncome, r.workingAustraliansTaxOffset, r.lowIncomeTaxOffset, r.medicareLevy,
     r.medicareLevySurcharge, r.total, r.refund], ['15542.00', '250.00', '0.00', '1686.00', '0.00', '16978.00', '22.00']);
-  await assert.rejects(tool.execute({ incomeYear: '2027-28', residency: 'resident', taxableIncome: 84300 }), /Enter your net labour income/);
-  await assert.rejects(tool.execute({ incomeYear: '2027-28', residency: 'resident', taxableIncome: 84300, netLabourIncome: 84000,
+  await assert.rejects(tool.execute({ ...noGain, residency: 'resident', taxableIncome: 84300 }), /Enter your net labour income/);
+  await assert.rejects(tool.execute({ incomeYear: '2027-28', residency: 'foreign', taxableIncome: 84300 }), /Give includesCapitalGain for 2027-28/);
+  await assert.rejects(tool.execute({ ...noGain, includesCapitalGain: true, residency: 'foreign', taxableIncome: 84300 }), /a minimum tax can apply to a capital gain \(Division 119/);
+  await assert.rejects(tool.execute({ ...noGain, residency: 'resident', taxableIncome: 84300, netLabourIncome: 84000,
     daysWithoutHospitalCover: 1 }), /supported only with 0 days without hospital cover/);
   assert.match(tool.description, /working Australians tax offset from 2027-28/);
   assert.match(tool.description, /minimum tax on capital gains from CGT events on or after 1 July 2027 \(ITAA 1997 Division 119\)/);

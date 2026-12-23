@@ -134,7 +134,8 @@ function worldwideGearing(w, outwardOnly, audited, totalDebtBase, zero, excessAm
     }
     if (available) {
       const ratio = div(w[0], w[1]);
-      g = add(add(mul(div(ratio, add(ratio, lit('1'))), totalDebtBase), zero), excessAmount);
+      // ratio / (1 + ratio) is debt / (debt + equity), divided last so that an exact half cent stays one.
+      g = add(add(div(mul(totalDebtBase, w[0]), add(w[0], w[1])), zero), excessAmount);
       rates.worldwide_gearing_ratio = decText(ratio);
       steps.push(['worldwide_gearing_debt_amount', g]);
     }

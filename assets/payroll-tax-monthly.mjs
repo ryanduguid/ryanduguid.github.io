@@ -160,10 +160,13 @@ function workTas(m) {
   };
 }
 
+/** An amount by the employer's share of estimated wages, multiplied before it divides so that an exact half cent stays one.
+ * @param {ReturnType<typeof readMonth>} m @param {Q} amount */
+const shared = (m, amount) => div(mul(amount, m.etw), add(m.etw, m.eiw));
+
 /** @param {ReturnType<typeof readMonth>} m @returns {Worked} */
 function workVic(m) {
   const est = add(m.etw, m.eiw);
-  const share = div(m.etw, est);
   const clause5 = min(int(83333), aboveNil(sub(int(83333), mul(div(sub(m.etw, int(3000000)), int(12)), dec('0.5')))));
   /** @type {[string, Q][]} */
   const steps = m.local ? [] : [['clause_5_amount', clause5]];
@@ -175,15 +178,15 @@ function workVic(m) {
       }
       deduction = m.stated;
     } else {
-      const cap = mul(int(83333), share);
-      const tapered = aboveNil(sub(cap, mul(div(sub(m.etw, mul(int(3000000), share)), int(12)), dec('0.5'))));
+      const cap = shared(m, int(83333));
+      const tapered = aboveNil(sub(cap, mul(div(sub(m.etw, shared(m, int(3000000))), int(12)), dec('0.5'))));
       deduction = min(clause5, min(tapered, cap));
     }
   }
   const taxable = aboveNil(sub(m.tw, deduction));
   const rate = m.regional ? '0.012125' : '0.0485';
   const tax = mul(taxable, dec(rate));
-  const surcharge = vicSurcharge(m, est, share);
+  const surcharge = vicSurcharge(m, est);
   return {
     steps: [...steps, ['deduction', deduction], ['taxable_amount', taxable], ['payroll_tax', tax],
       ['mental_health_and_wellbeing_surcharge', surcharge], ['covid_19_debt_temporary_surcharge', surcharge]],
@@ -192,18 +195,16 @@ function workVic(m) {
   };
 }
 
-/** @param {ReturnType<typeof readMonth>} m @param {Q} est @param {Q} share */
-function vicSurcharge(m, est, share) {
+/** @param {ReturnType<typeof readMonth>} m @param {Q} est */
+function vicSurcharge(m, est) {
   let surcharge = NIL;
   if (m.local) {
     if (cmp(m.tw, int(8333333)) > 0) surcharge = sub(mul(m.tw, dec('0.01')), int(45833));
     else if (cmp(m.tw, int(833333)) > 0) surcharge = mul(sub(m.tw, int(833333)), dec('0.005'));
   } else if (cmp(est, int(100000000)) > 0) {
-    const t1 = mul(int(833333), share);
-    const t2 = mul(int(8333333), share);
-    surcharge = sub(mul(m.tw, dec('0.01')), mul(add(t1, t2), dec('0.005')));
+    surcharge = sub(mul(m.tw, dec('0.01')), mul(add(shared(m, int(833333)), shared(m, int(8333333))), dec('0.005')));
   } else if (cmp(est, int(10000000)) > 0) {
-    surcharge = mul(sub(m.tw, mul(int(833333), share)), dec('0.005'));
+    surcharge = mul(sub(m.tw, shared(m, int(833333))), dec('0.005'));
   }
   if (surcharge.p < 0n) {
     refuse('payroll_tax_monthly.surcharge_negative', 'The month\'s taxable wages are below the employer\'s share of the surcharge threshold, so Payroll Tax Act 2007 (Vic) Sch 2 cl 4(4)\'s formula gives less than nil, and the clause does not say how a negative surcharge is treated.');
@@ -216,11 +217,10 @@ function workQld(m) {
   if (m.regional) {
     refuse('payroll_tax_monthly.regional_discount', 'A Queensland regional employer is not worked: the 1% discount on the rate (Payroll Tax Act 1971 (Qld) s 10A) turns on where its principal place of employment and employees are, which this worksheet does not take.');
   }
-  const share = div(m.etw, add(m.etw, m.eiw));
-  const ppt = m.thresholds[0] ?? div(mul(int(10000000), share), int(12));
-  const apt = m.thresholds[1] ?? div(mul(int(100000000), share), int(12));
+  const ppt = m.thresholds[0] ?? div(shared(m, int(10000000)), int(12));
+  const apt = m.thresholds[1] ?? div(shared(m, int(100000000)), int(12));
   const rate = cmp(add(m.tw, m.iw), int(541666)) > 0 ? '0.0495' : '0.0475';
-  const deduction = qldDeduction(m, share);
+  const deduction = qldDeduction(m);
   const taxable = aboveNil(sub(m.tw, deduction));
   const tax = mul(taxable, dec(rate));
   const levy1 = mul(aboveNil(sub(m.tw, ppt)), dec('0.0025'));
@@ -233,14 +233,14 @@ function workQld(m) {
   };
 }
 
-/** @param {ReturnType<typeof readMonth>} m @param {Q} share */
-function qldDeduction(m, share) {
+/** @param {ReturnType<typeof readMonth>} m */
+function qldDeduction(m) {
   if (m.stated !== null) return m.stated;
   if (m.local && !m.previous) {
     return aboveNil(sub(int(108333), div(sub(m.tw, int(108333)), int(7))));
   }
   const est = add(m.etw, m.eiw);
-  return aboveNil(mul(sub(int(108333), div(sub(div(est, int(12)), int(108333)), int(7))), share));
+  return aboveNil(shared(m, sub(int(108333), div(sub(div(est, int(12)), int(108333)), int(7)))));
 }
 
 /** @param {ReturnType<typeof readMonth>} m @returns {Worked} */
@@ -273,7 +273,7 @@ function workSa(m) {
     }
     deduction = m.stated;
   } else {
-    deduction = div(mul(int(50000), m.etw), add(m.etw, m.eiw));
+    deduction = shared(m, int(50000));
   }
   const tarw = add(m.etw, m.eiw);
   let rateText = '0';
@@ -306,7 +306,7 @@ function workAct(m) {
       }
       deduction = m.stated;
     } else {
-      deduction = div(mul(monthly, m.etw), add(m.etw, m.eiw));
+      deduction = shared(m, monthly);
     }
   }
   const taxable = aboveNil(sub(m.tw, deduction));

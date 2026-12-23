@@ -17,16 +17,21 @@ export function result(value, aud) {
   }
   const proposed = value('proposed').trim();
   const year = value('year');
+  const juneQuarter = year === '2026-27' ? value('june-quarter').trim() : '';
   const given = downsizerFormArgs(value);
   // The command reads the downsizer inputs before it checks the catch-up, and works the downsizer after it.
   const r = concessionalCatchUp({ year, balance: value('balance'), concessional: value('concessional'),
-    ...(proposed === '' ? {} : { proposed }), definedBenefit: value('defined-benefit') === 'yes', earlier },
+    ...(juneQuarter === '' ? {} : { juneQuarter }), ...(proposed === '' ? {} : { proposed }), definedBenefit: value('defined-benefit') === 'yes', earlier },
   () => given && readDownsizerForm(given, year));
   const rows = [['General concessional cap', aud(r.cap)], ['Unused cap from the previous 5 years', aud(r.unusedCarried)],
     ['Concessional cap available', aud(r.available)], ['Carried-forward cap applied', aud(r.carryForwardApplied)],
     ['Cap left after this year’s contributions', aud(r.remaining)], ['Excess concessional contributions', aud(r.excess)]];
+  if (r.counted !== undefined) {
+    rows.splice(3, 0, ['June 2026 quarter super left out of the cap', aud(/** @type {number} */ (r.disregarded))], ['Contributions that count towards the cap', aud(r.counted)]);
+  }
   if (r.withProposal !== null) {
     rows.push(['Contributions with the proposed one', aud(r.withProposal)],
+      ...(typeof r.countedWithProposal === 'number' ? [['Of those, contributions that count towards the cap', aud(r.countedWithProposal)]] : []),
       ['Excess with the proposed contribution', aud(/** @type {number} */ (r.excessWithProposal))]);
   }
   for (const row of r.years) rows.push([`${row.year} unused cap left, lapses after ${row.expiresAtEndOf}`, aud(row.remaining)]);
@@ -37,9 +42,15 @@ export function result(value, aud) {
   notes.push(r.carriesForward ? 'Unused cap applies earliest year first, and only to contributions above the general cap'
     : 'With a total super balance of $500,000 or more on 30 June before the year, no unused cap increases this year’s; '
       + 'the unused amounts still lapse after 5 years');
+  if (r.disregarded) {
+    notes.push('Section 291-25 of the Income Tax (Transitional Provisions) Act 1997 leaves June 2026 quarter super out up to the amount '
+      + 'above the general cap, before any unused cap applies');
+  } else if (year === '2026-27' && r.counted === undefined && Number(value('concessional')) + Number(proposed) > r.cap) {
+    notes.push('If an employer paid super for the June 2026 quarter in July 2026, enter it: some of it may not count towards the cap');
+  }
   notes.push(...downsized.notes);
   return { inputs: `${year}, total super balance ${aud(Number(value('balance')))}, concessional contributions `
-    + `${aud(Number(value('concessional')))}${proposed === '' ? '' : `, proposed ${aud(Number(proposed))}`}, earlier years `
+    + `${aud(Number(value('concessional')))}${juneQuarter === '' ? '' : `, June 2026 quarter super paid in July ${aud(Number(juneQuarter))}`}${proposed === '' ? '' : `, proposed ${aud(Number(proposed))}`}, earlier years `
     + earlier.map((e) => `${e.year} ${aud(Number(e.contributions))}`).join(', ') + downsized.inputs, principal: 2, rows,
   note: notes.join('. ') };
 }

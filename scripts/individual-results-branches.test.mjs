@@ -134,8 +134,8 @@ test('Division 293 notes an excess, an unused cap that cannot carry forward and 
   const r = result('division-293', { taxable: '300000', concessional: '40000', unused: '20000', 'balance-under': 'no' });
   assert.equal(row(r, 'Division 293 tax at 15%'), '$4,875.00');
   assert.equal(r.note, 'The $7,500.00 excess is not taxed here: it is in your assessable income instead (section 291-15), so the '
-    + 'taxable income entered should include it. Unused cap does not carry forward with a total super balance of $500,000 or '
-    + 'more just before the year. The ATO assesses it on a separate notice, payable 21 days after it is given (section 293-65)');
+    + 'taxable income entered should include it. If an employer paid super for the June 2026 quarter in July 2026, enter it: some of it may '
+    + 'not be an excess. Unused cap does not carry forward with a total super balance of $500,000 or more just before the year. The ATO assesses it on a separate notice, payable 21 days after it is given (section 293-65)');
 });
 
 test('a proposed catch-up contribution shows the contributions and excess with it', () => {
