@@ -2685,7 +2685,7 @@ The ATO summary can trail the law, so a row marked TBD may be enacted in full or
 - Foreign resident CGT, transitional arrangements: the ATO measure page, updated 9 October 2026, says the Treasury Laws Amendment (Strengthening Accountability for Tax Adviser Misconduct and Other Measures) Act 2026 is law and the changes commenced on 1 October 2026. The Federal Register gives assent on 15 September 2026.
 - Foreign resident CGT, further amendments: the same Act limits amended assessments and applies the renewable energy discount before 1 July 2040. Treasury consulted on draft instruments for a safe harbour for the principal asset test and a notification exemption from 30 November to 15 December 2026.
 - Pillar Two: rules registered on 9 December 2026 add the side-by-side safe harbour. The ATO says further amendments are planned.
-- Tax reform, various changes: Schedule 5 of the Treasury Laws Amendment (Tax Reform No. 1) Act 2026 limits new super fund borrowing for real property to business real property from 10 August 2026. Other changes are in the Tax Reform No. 2 and No. 3 Acts and the Tax Reform No. 4 Bill. Treasury is consulting until 8 January 2027 on further draft changes to the trust, negative gearing, CGT and innovative business rules; those drafts are not law.
+- Tax reform, various changes: Schedule 5 of the Treasury Laws Amendment (Tax Reform No. 1) Act 2026 limits new super fund borrowing for real property to business real property from 10 August 2026. Other changes are in the Tax Reform No. 2 and No. 3 Acts and the Tax Reform No. 4 Bill. Treasury is consulting until 8 January 2027 on further draft changes to the trust, negative gearing and CGT rules and the Innovative Business CGT Concession; those drafts are not law.
 
 ### MYEFO 2026-27: start dates and items left out
 
@@ -6933,6 +6933,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+23 December 2026 | The small business roll-over in CGT roll-overs shows the gain that comes back, and when, if no replacement asset is listed and nothing qualifies in time. The tool for a browser’s AI assistant now returns the roll-over’s warnings too.
 23 December 2026 | Announced tax measures adds 11 measures from the mid-year update of December 2026 (MYEFO 2026-27), making 38, and updates the stage of 7 others, including Pillar Two and crypto-asset reporting.
 23 December 2026 | Lump sum in arrears, Payday Super charge and tax invoice now cite the ATO pages as updated in December 2026, and explain where the ATO’s arrears example rounds differently. No result changes.
 23 December 2026 | The concessional catch-up and Division 293 calculators take super for the June 2026 quarter paid in July 2026, which section 291-25 of the Income Tax (Transitional Provisions) Act 1997 can leave out of the 2026-27 cap. In the Act’s example the excess on $40,000 falls from $7,500 to nil.
@@ -7289,6 +7290,7 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- CGT roll-overs: https://duguid.com.au/tools/business-calculators/cgt-rollover/
 - Announced tax measures: https://duguid.com.au/rates/announced-not-yet-law/
 - Lump sum in arrears: https://duguid.com.au/tools/individual-tax/lump-sum-arrears/
 - Payday Super charge: https://duguid.com.au/tools/business-calculators/sgc-payday/
@@ -13023,7 +13025,7 @@ Source: https://duguid.com.au/tools/business-calculators/fbt-car/
 
 Taxable value and FBT on one car for the FBT year ending 31 March 2027, by the statutory formula or the operating cost method.
 
-Published 15 November 2026. Last checked 19 November 2026.
+Published 15 November 2026. Last checked 23 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -13059,7 +13061,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-A $60,000.00 car, not an exempt electric car, with its base value not yet reduced by a third for age, available for private use on 182 of 365 days, with $1,000.00 of employee contributions and no accessories, has a $4,983.56 statutory formula taxable value. At the type 1 gross-up rate and 47% FBT rate as at 19 November 2026, it carries $4,872.43 of FBT. The calculator above opens on this case.
+A $60,000.00 car, not an exempt electric car, with its base value not yet reduced by a third for age, available for private use on 182 of 365 days, with $1,000.00 of employee contributions and no accessories, has a $4,983.56 statutory formula taxable value. At the type 1 gross-up rate and 47% FBT rate as at 23 December 2026, it carries $4,872.43 of FBT. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -20269,7 +20271,7 @@ Source: https://duguid.com.au/tools/business-calculators/sgc-payday/
 
 Payday Super due dates in business days, and the super guarantee charge for one employee, each step cited.
 
-Published 18 November 2026. Last checked 19 November 2026.
+Published 18 November 2026. Last checked 23 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -22080,7 +22082,7 @@ The CGT roll-overs calculator works out the cost bases, disregarded capital gain
 
 For marriage or relationship breakdown under Subdivision 126-A, disposal events A1 and B1 carry the transferor’s cost base and reduced cost base to the transferee and keep the original acquisition date for the CGT discount under section 115-30(1) item 1, whilst preserving collectable and personal use status. Creation events D1, D2, D3 and F1 set both first elements to the transferor’s expenditure.
 
-For the small business roll-over under Subdivision 152-E, the calculator tracks the disregarded gain, the replacement asset period under section 104-190(1A) and any period-end gain under CGT event J5 or J6. Use the small business CGT concessions checker first when you still need to test Division 152 basic conditions.
+For the small business roll-over under Subdivision 152-E, the calculator tracks the disregarded gain, the replacement asset period under section 104-190(1A) and any period-end gain under CGT event J5 or J6. If you list no replacement assets or expenditure, it shows the gain that comes back if nothing qualifies by the end of that period. Use the small business CGT concessions checker first when you still need to test Division 152 basic conditions.
 
 For a disposal to a wholly-owned company under Subdivision 122-A, the calculator sums asset cost bases (and precluded asset market values for a whole business), deducts liabilities undertaken up to the section 122-35 limit, divides across the shares received and carries non-precluded asset cost bases to the company.
 
@@ -24144,7 +24146,7 @@ Source: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
 
 Foreign purchaser duty and land tax surcharges in each state and territory, with its own test of who is foreign.
 
-Published 18 November 2026. Last checked 30 November 2026.
+Published 18 November 2026. Last checked 23 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -24202,7 +24204,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-As at 30 November 2026, a foreign individual holding a temporary visa, or none, who buys $1,000,000 of residential property in New South Wales pays $90,000 of surcharge purchaser duty at 9%. Holding $1,200,000 of residential land, they pay $60,000 of surcharge land tax a year. The calculator above opens on this case.
+As at 23 December 2026, a foreign individual holding a temporary visa, or none, who buys $1,000,000 of residential property in New South Wales pays $90,000 of surcharge purchaser duty at 9%. Holding $1,200,000 of residential land, they pay $60,000 of surcharge land tax a year. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -25420,7 +25422,7 @@ Source: https://duguid.com.au/tools/business-calculators/tax-invoice/
 
 A printable tax invoice, checked against the GST Act, made in your browser.
 
-Published 26 November 2026. Last checked 26 November 2026.
+Published 26 November 2026. Last checked 23 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 

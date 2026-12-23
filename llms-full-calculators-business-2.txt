@@ -556,7 +556,7 @@ Source: https://duguid.com.au/tools/business-calculators/fbt-car/
 
 Taxable value and FBT on one car for the FBT year ending 31 March 2027, by the statutory formula or the operating cost method.
 
-Published 15 November 2026. Last checked 19 November 2026.
+Published 15 November 2026. Last checked 23 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -592,7 +592,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-A $60,000.00 car, not an exempt electric car, with its base value not yet reduced by a third for age, available for private use on 182 of 365 days, with $1,000.00 of employee contributions and no accessories, has a $4,983.56 statutory formula taxable value. At the type 1 gross-up rate and 47% FBT rate as at 19 November 2026, it carries $4,872.43 of FBT. The calculator above opens on this case.
+A $60,000.00 car, not an exempt electric car, with its base value not yet reduced by a third for age, available for private use on 182 of 365 days, with $1,000.00 of employee contributions and no accessories, has a $4,983.56 statutory formula taxable value. At the type 1 gross-up rate and 47% FBT rate as at 23 December 2026, it carries $4,872.43 of FBT. The calculator above opens on this case.
 
 ## Boundary cases
 

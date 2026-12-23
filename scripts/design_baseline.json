@@ -231,7 +231,7 @@
       "4d0c2ea02f477db67b64837efa1187a793fed96b49f925403982bb0de0c3b0d3"
     ],
     "tools/business-calculators/fbt-car/index.html": [
-      "40386a86480fb32eada91dc4832d12e974875115d340aeab3515ee9a024d9d15"
+      "7597d1ef3d581629bd32cd0d7b06f404c92b3affc9870ce0d42041da31933603"
     ],
     "tools/business-calculators/fbt-debt-waiver/index.html": [
       "574d8100a45680849efb0d5106d13c6e253f5a85c91e3d7fe76fb4a1a592c0cb"
@@ -270,7 +270,7 @@
       "80042b466a3ace3990cd9470eb22d5295c381fdb85de4016e1dc63507ae03bb6"
     ],
     "tools/business-calculators/foreign-surcharge/index.html": [
-      "564794868beb757f3c644199fcc5751a2ee6e1ca113d68d7029423edac6b45b8"
+      "718f9ec75e58f332d55b43e7aadaf8192f09c53b504f8492c71c8a37512e289c"
     ],
     "tools/business-calculators/franking-account/index.html": [
       "e3972170c071272ba1384a38cf13db424ce6659aa9f71735f7a6d445fe8c4198"
@@ -426,7 +426,7 @@
       "b1b60fb0d0e8f178c430612915cb7f3f37a9f22c8e06d87be27a7bf6a8f1d8e2"
     ],
     "tools/business-calculators/tax-invoice/index.html": [
-      "613bc525c8be0bb0ee5505fb0ed0ec4dac3e2330d6f1b2b7ae7d1ec51d7acb81"
+      "cf04165e77e7ebfa20f4399ec5504e7c7b3736f4aec0289b1c033faba48e806c"
     ],
     "tools/business-calculators/termination-payment/index.html": [
       "b055a3fecec1e12e11404b465cc1031bccc9254058bbd4566e22509430287508"
@@ -525,10 +525,10 @@
       "15b5c457fd293da62bf918cef7a29c9dae7b7bfe355ee3ee070401821ccfbbd7"
     ],
     "tools/individual-tax/lump-sum-arrears/index.html": [
-      "e48ebf6f7c2c40451845c76eacef0036080e9ca73f6c39b9a565e4c92a16357f"
+      "c9574e34cff0b0cfb40a8a9611d09a8897d208e0871eae2f525729be009df926"
     ],
     "tools/individual-tax/novated-lease/index.html": [
-      "7886659bc910ffc82968d9a6d58cedfeeea1e70a9e13da98a75dc46e86c4c964"
+      "4b076cf919e7e28b4125216f637c18df2c5ce1c28d821ac895acc84178f1980b"
     ],
     "tools/individual-tax/pension-minimum/index.html": [
       "2204fec9ac107ce8425667b667e794a3cf90c5dda651de79f3c8e3fb9a20867f"
@@ -626,7 +626,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "d93c8d53026976b5c4474be8f7bdf5ae7764cd4cc03950e90739ca853b3a688e"
+    "sitemap.xml": "f6d2d1d6846a4af60f45f85e84d974e54d7be8ebe10a14260a9ecdd68dc4851b"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
