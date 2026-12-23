@@ -69,6 +69,8 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - 2026-27 BAS due dates
 - GST and BAS questions
 - Sole trader tax set-aside calculator
+- General interest charge rates for a varied instalment that proves too low
+- Fuel tax credit calculator for BAS label 7D
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. No step rounds: amounts show cut to the cent, toward nil, and the instalment and any credit drop their cents, as the activity statement takes them.
 
@@ -81,3 +83,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 - GST and BAS questions: https://duguid.com.au/tools/accounting-questions/gst-bas/
 - Sole trader tax set-aside calculator: https://duguid.com.au/tools/individual-tax/sole-trader/
+- General interest charge rates for a varied instalment that proves too low: https://duguid.com.au/rates/general-interest-charge/
+- Fuel tax credit calculator for BAS label 7D: https://duguid.com.au/tools/business-calculators/fuel-tax-credits/

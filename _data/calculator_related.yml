@@ -6,6 +6,10 @@ gst:
     url: /tools/bas-due-dates/
   - label: GST margin scheme calculator
     url: /tools/business-calculators/gst-margin-scheme/
+  - label: Food retailer calculator for estimating GST-free sales under a simplified method
+    url: /tools/business-calculators/gst-food-retailer/
+  - label: GST corrections calculator for fixing an earlier error in a later BAS
+    url: /tools/business-calculators/gst-corrections/
 gst-margin-scheme:
   - label: GST calculator
     url: /tools/business-calculators/gst/
@@ -27,6 +31,8 @@ margin:
     url: /tools/business-calculators/variance/
   - label: Management reporting questions
     url: /tools/accounting-questions/management-reporting/
+  - label: Fixed fee pricing calculator for quoting from hours, cost and margin
+    url: /tools/business-calculators/fixed-fee/
 break-even:
   - label: Margin and markup calculator
     url: /tools/business-calculators/margin/
@@ -48,6 +54,8 @@ fixed-fee:
     url: /tools/business-calculators/margin/
   - label: GST calculator
     url: /tools/business-calculators/gst/
+  - label: Deferred revenue calculator for fees billed before the work is done
+    url: /tools/business-calculators/deferred-revenue/
 variance:
   - label: Margin and markup calculator
     url: /tools/business-calculators/margin/
@@ -69,6 +77,8 @@ hire-purchase:
     url: /tools/business-calculators/lease/
   - label: Car limit for depreciation
     url: /rates/car-limit/
+  - label: Motor vehicle duty calculator for the duty to add to the car’s cost
+    url: /tools/business-calculators/motor-vehicle-duty/
 lease:
   - label: Hire purchase and chattel mortgage schedule
     url: /tools/business-calculators/hire-purchase/
@@ -76,6 +86,8 @@ lease:
     url: /tools/business-calculators/loan/
   - label: Borrowing expenses calculator
     url: /tools/business-calculators/borrowing-expenses/
+  - label: Impairment test calculator, a step the lease schedule leaves out
+    url: /tools/business-calculators/impairment-test/
 borrowing-expenses:
   - label: Rental property calculator
     url: /tools/business-calculators/rental-property/
@@ -160,6 +172,8 @@ fbt-loan:
     url: /tools/business-calculators/div7a/
   - label: FBT expense payment calculator
     url: /tools/business-calculators/fbt-expense-payment/
+  - label: FBT debt waiver calculator for a loan you no longer require repaid
+    url: /tools/business-calculators/fbt-debt-waiver/
 fbt-meal-entertainment:
   - label: FBT rate and gross-up rates
     url: /rates/fbt-rate/
@@ -216,6 +230,8 @@ ato-penalties-interest:
     url: /tools/business-calculators/gic-payment-plan/
   - label: Objection deadline checker
     url: /tools/business-calculators/objection-deadline/
+  - label: GST corrections calculator for whether a later return can fix a GST error
+    url: /tools/business-calculators/gst-corrections/
 division-296:
   - label: Announced tax measures and enacted law
     url: /rates/announced-not-yet-law/
@@ -244,6 +260,10 @@ company-tax:
     url: /tools/business-calculators/salary-dividend/
   - label: Division 7A loan calculator
     url: /tools/business-calculators/div7a/
+  - label: Commercial debt forgiveness calculator for the losses and cost bases it reduces
+    url: /tools/business-calculators/debt-forgiveness/
+  - label: Thin capitalisation calculator for debt deductions the rules disallow
+    url: /tools/business-calculators/thin-capitalisation/
 salary-dividend:
   - label: Company tax and franking calculator
     url: /tools/business-calculators/company-tax/
@@ -258,6 +278,8 @@ sole-trader-company:
     url: /tools/business-calculators/salary-dividend/
   - label: PSI rules checker
     url: /tools/business-calculators/psi-determination/
+  - label: CGT roll-over calculator for moving an asset into your own company
+    url: /tools/business-calculators/cgt-rollover/
 cgt:
   - label: Crypto CGT calculator
     url: /tools/business-calculators/crypto-cgt/
@@ -279,6 +301,8 @@ cgt-concessions:
     url: /tools/accounting-questions/company-compliance/
   - label: Investments and NSW questions
     url: /tools/accounting-questions/investments-local/
+  - label: CGT roll-over calculator for the small business replacement asset
+    url: /tools/business-calculators/cgt-rollover/
 cgt-rollover:
   - label: Small business CGT concessions checker
     url: /tools/business-calculators/cgt-concessions/
@@ -323,6 +347,8 @@ workers-compensation:
     url: /tools/business-calculators/payroll-tax/
   - label: Payroll and super questions
     url: /tools/accounting-questions/payroll-super/
+  - label: Payroll tax reconciliation for the year’s wages and tax paid
+    url: /tools/business-calculators/payroll-tax-reconcile/
 super-benefit-tax:
   - label: Super projection calculator
     url: /tools/individual-tax/super-projection/
@@ -330,6 +356,8 @@ super-benefit-tax:
     url: /tools/business-calculators/division-296/
   - label: Redundancy and ETP withholding
     url: /tools/business-calculators/termination-payment/
+  - label: Super crystallisation calculator for the tax free amount fixed at 30 June 2007
+    url: /tools/individual-tax/super-crystallisation/
 termination-payment:
   - label: Unused leave on termination
     url: /tools/business-calculators/unused-leave/
@@ -358,6 +386,10 @@ payg-instalments:
     url: /tools/accounting-questions/gst-bas/
   - label: Sole trader tax set-aside calculator
     url: /tools/individual-tax/sole-trader/
+  - label: General interest charge rates for a varied instalment that proves too low
+    url: /rates/general-interest-charge/
+  - label: Fuel tax credit calculator for BAS label 7D
+    url: /tools/business-calculators/fuel-tax-credits/
 fuel-tax-credits:
   - label: 2026-27 BAS due dates
     url: /tools/bas-due-dates/
@@ -372,6 +404,8 @@ luxury-car-tax:
     url: /tools/business-calculators/vehicle-class/
   - label: FBT car calculator
     url: /tools/business-calculators/fbt-car/
+  - label: Motor vehicle duty calculator for registering the car in any state or territory
+    url: /tools/business-calculators/motor-vehicle-duty/
 wine-equalisation-tax:
   - label: GST calculator
     url: /tools/business-calculators/gst/
@@ -379,6 +413,10 @@ wine-equalisation-tax:
     url: /tools/bas-due-dates/
   - label: GST and BAS questions
     url: /tools/accounting-questions/gst-bas/
+  - label: Alcohol excise calculator for beer and spirits rather than wine
+    url: /tools/business-calculators/alcohol-excise/
+  - label: Tourist refund calculator for tax back on wine a traveller takes overseas
+    url: /tools/business-calculators/tourist-refund/
 land-tax:
   - label: Transfer duty calculator
     url: /tools/business-calculators/transfer-duty/
@@ -393,6 +431,10 @@ transfer-duty:
     url: /tools/business-calculators/first-home-owner-grant/
   - label: Foreign purchaser surcharge calculator
     url: /tools/business-calculators/foreign-surcharge/
+  - label: Home guarantee calculator for the price cap and loan test
+    url: /tools/business-calculators/home-guarantee/
+  - label: Insurance duty calculator for the duty in a general insurance premium
+    url: /tools/business-calculators/insurance-duty/
 first-home-owner-grant:
   - label: Transfer duty calculator
     url: /tools/business-calculators/transfer-duty/
@@ -400,6 +442,10 @@ first-home-owner-grant:
     url: /tools/individual-tax/fhss/
   - label: Transfer duty rates by state
     url: /rates/transfer-duty/
+  - label: Help to Buy calculator for the Commonwealth’s share of the price
+    url: /tools/business-calculators/help-to-buy/
+  - label: Home guarantee calculator for buying with a small deposit
+    url: /tools/business-calculators/home-guarantee/
 home-guarantee:
   - label: First home owner grant calculator
     url: /tools/business-calculators/first-home-owner-grant/
@@ -414,6 +460,8 @@ payroll-tax:
     url: /tools/business-calculators/workers-compensation/
   - label: Payroll and super questions
     url: /tools/accounting-questions/payroll-super/
+  - label: Payroll tax reconciliation for tax paid against the annual liability
+    url: /tools/business-calculators/payroll-tax-reconcile/
 payroll-tax-reconcile:
   - label: Payroll tax calculator
     url: /tools/business-calculators/payroll-tax/
@@ -421,6 +469,8 @@ payroll-tax-reconcile:
     url: /tools/business-calculators/payroll-tax-group/
   - label: Payroll and super questions
     url: /tools/accounting-questions/payroll-super/
+  - label: Monthly payroll tax calculator for the tax on each periodic return
+    url: /tools/business-calculators/payroll-tax-monthly/
 jobseeker-payment:
   - label: Age pension calculator
     url: /tools/business-calculators/age-pension/
@@ -470,6 +520,8 @@ study-loan:
     url: /tools/individual-tax/take-home-pay/
   - label: Income tests calculator
     url: /tools/individual-tax/income-tests/
+  - label: Scholarship exemption check for whether a scholarship or bursary is exempt
+    url: /tools/individual-tax/scholarship-exemption/
 sole-trader:
   - label: Income tax calculator
     url: /tools/individual-tax/income-tax/
@@ -505,6 +557,8 @@ salary-packaging:
     url: /tools/individual-tax/novated-lease/
   - label: Meal entertainment calculator
     url: /tools/business-calculators/fbt-meal-entertainment/
+  - label: FBT car parking calculator for parking outside the packaging cap
+    url: /tools/business-calculators/fbt-car-parking/
 novated-lease:
   - label: FBT car calculator
     url: /tools/business-calculators/fbt-car/
@@ -540,6 +594,8 @@ super-projection:
     url: /tools/individual-tax/concessional-catch-up/
   - label: Super lump sum tax calculator
     url: /tools/business-calculators/super-benefit-tax/
+  - label: Age pension calculator for the fortnightly rate, which the projection leaves out
+    url: /tools/business-calculators/age-pension/
 fhss:
   - label: First home owner grant calculator
     url: /tools/business-calculators/first-home-owner-grant/
@@ -549,6 +605,8 @@ fhss:
     url: /tools/individual-tax/concessional-catch-up/
   - label: NSW stamp duty calculator (HomeReady Australia)
     url: https://homereadyaustralia.com.au/stamp-duty-calculator-nsw.html
+  - label: Help to Buy calculator for the contribution and entry conditions
+    url: /tools/business-calculators/help-to-buy/
 government-super:
   - label: Concessional catch-up calculator
     url: /tools/individual-tax/concessional-catch-up/
@@ -581,6 +639,10 @@ book-to-tax:
     url: /tools/business-calculators/deferred-tax/
   - label: Company tax and franking calculator
     url: /tools/business-calculators/company-tax/
+  - label: TOFA accruals calculator for spreading a financial gain or loss
+    url: /tools/business-calculators/tofa-accruals/
+  - label: Trading stock calculator for the year’s change in stock value
+    url: /tools/business-calculators/trading-stock/
 casual-overtime:
   - label: Staff cost calculator
     url: /tools/business-calculators/staff/
@@ -601,6 +663,8 @@ debt-forgiveness:
     url: /tools/business-calculators/book-to-tax/
   - label: Deferred tax calculator
     url: /tools/business-calculators/deferred-tax/
+  - label: FBT debt waiver calculator for a debt an employee no longer owes
+    url: /tools/business-calculators/fbt-debt-waiver/
 deferred-revenue:
   - label: Prepaid expenses calculator
     url: /tools/business-calculators/prepayments/
@@ -611,6 +675,10 @@ deferred-tax:
     url: /tools/business-calculators/book-to-tax/
   - label: Company tax and franking calculator
     url: /tools/business-calculators/company-tax/
+  - label: Consolidation eliminations calculator, with deferred tax on unrealised profit
+    url: /tools/business-calculators/consolidation-eliminations/
+  - label: Impairment test calculator for an asset’s recoverable amount
+    url: /tools/business-calculators/impairment-test/
 endorsement-review:
   - label: ABN and ACN check digit checker
     url: /tools/business-calculators/abn-acn-check/
@@ -626,6 +694,8 @@ fbt-return:
     url: /tools/business-calculators/fbt-car/
   - label: Meal entertainment calculator
     url: /tools/business-calculators/fbt-meal-entertainment/
+  - label: FBT car parking calculator for the threshold test and taxable value
+    url: /tools/business-calculators/fbt-car-parking/
 foreign-resident-withholding:
   - label: Capital gains tax calculator
     url: /tools/business-calculators/cgt/
@@ -651,16 +721,22 @@ gst-food-retailer:
     url: /tools/business-calculators/gst/
   - label: GST adjustments calculator
     url: /tools/business-calculators/gst-adjustments/
+  - label: Trading stock calculator for the year-end change in stock value
+    url: /tools/business-calculators/trading-stock/
 help-to-buy:
   - label: Home Guarantee Scheme calculator
     url: /tools/business-calculators/home-guarantee/
   - label: First home owner grant calculator
     url: /tools/business-calculators/first-home-owner-grant/
+  - label: Transfer duty rates by state, a cost the calculator leaves out
+    url: /rates/transfer-duty/
 impairment-test:
   - label: Deferred tax calculator
     url: /tools/business-calculators/deferred-tax/
   - label: Depreciation pools and capital works calculator
     url: /tools/business-calculators/depreciation-pools/
+  - label: Consolidation eliminations calculator for a parent and subsidiary
+    url: /tools/business-calculators/consolidation-eliminations/
 instant-asset-write-off:
   - label: Depreciation pools and capital works calculator
     url: /tools/business-calculators/depreciation-pools/
@@ -681,11 +757,15 @@ motor-vehicle-duty:
     url: /tools/business-calculators/luxury-car-tax/
   - label: Vehicle classifier
     url: /tools/business-calculators/vehicle-class/
+  - label: Insurance duty calculator for the duty in a car insurance premium
+    url: /tools/business-calculators/insurance-duty/
 non-resident-withholding:
   - label: 183-day residency day count
     url: /tools/individual-tax/residency-days/
   - label: Foreign resident CGT withholding calculator
     url: /tools/business-calculators/foreign-resident-withholding/
+  - label: Thin capitalisation calculator for limits on the payer’s debt deductions
+    url: /tools/business-calculators/thin-capitalisation/
 partnership-net-income:
   - label: Book-to-tax calculator
     url: /tools/business-calculators/book-to-tax/
@@ -696,6 +776,8 @@ payday-cashflow:
     url: /tools/business-calculators/sgc-payday/
   - label: 13-week cash forecast
     url: /tools/business-calculators/cash/
+  - label: Monthly payroll tax calculator for payroll tax due in the same months
+    url: /tools/business-calculators/payroll-tax-monthly/
 payroll-tax-group:
   - label: Payroll tax calculator
     url: /tools/business-calculators/payroll-tax/
@@ -716,6 +798,8 @@ prepayments:
     url: /tools/business-calculators/borrowing-expenses/
   - label: Book-to-tax calculator
     url: /tools/business-calculators/book-to-tax/
+  - label: Deferred revenue calculator for payments your customers make in advance
+    url: /tools/business-calculators/deferred-revenue/
 rd-tax-offset:
   - label: Company tax and franking calculator
     url: /tools/business-calculators/company-tax/
@@ -736,6 +820,8 @@ smsf-member-allocation:
     url: /tools/business-calculators/smsf-tax/
   - label: Pension minimum calculator
     url: /tools/individual-tax/pension-minimum/
+  - label: Super crystallisation calculator for a member’s tax free amount at 30 June 2007
+    url: /tools/individual-tax/super-crystallisation/
 smsf-tax:
   - label: SMSF member allocation calculator
     url: /tools/business-calculators/smsf-member-allocation/
@@ -746,6 +832,8 @@ tax-invoice:
     url: /tools/business-calculators/gst/
   - label: ABN and ACN check digit checker
     url: /tools/business-calculators/abn-acn-check/
+  - label: Fixed fee pricing calculator for the fee and its monthly instalments
+    url: /tools/business-calculators/fixed-fee/
 thin-capitalisation:
   - label: Financial and ADI thin capitalisation
     url: /tools/business-calculators/thin-capitalisation-financial-adi/
@@ -756,6 +844,8 @@ thin-capitalisation-financial-adi:
     url: /tools/business-calculators/thin-capitalisation/
   - label: Book-to-tax calculator
     url: /tools/business-calculators/book-to-tax/
+  - label: TOFA accruals calculator for spreading a gain or loss under Division 230
+    url: /tools/business-calculators/tofa-accruals/
 tofa-accruals:
   - label: Loan repayment schedule calculator
     url: /tools/business-calculators/loan/
@@ -771,11 +861,15 @@ trading-stock:
     url: /tools/business-calculators/book-to-tax/
   - label: Margin and markup calculator
     url: /tools/business-calculators/margin/
+  - label: Crypto CGT calculator for crypto that is not trading stock
+    url: /tools/business-calculators/crypto-cgt/
 trust-loss-tests:
   - label: Trust streaming calculator
     url: /tools/business-calculators/trust-streaming/
   - label: Book-to-tax calculator
     url: /tools/business-calculators/book-to-tax/
+  - label: Commercial debt forgiveness calculator for the tax losses it reduces
+    url: /tools/business-calculators/debt-forgiveness/
 trust-streaming:
   - label: Trust loss tests checker
     url: /tools/business-calculators/trust-loss-tests/
@@ -791,6 +885,8 @@ defined-benefit-income-cap:
     url: /tools/individual-tax/transfer-balance/
   - label: Income tax calculator
     url: /tools/individual-tax/income-tax/
+  - label: Foreign pension calculator for the yearly deductible amount on an overseas pension
+    url: /tools/individual-tax/foreign-pension-upp/
 ess-discount:
   - label: Income tax calculator
     url: /tools/individual-tax/income-tax/
@@ -801,6 +897,8 @@ foreign-pension-upp:
     url: /tools/individual-tax/residency-days/
   - label: Income tax calculator
     url: /tools/individual-tax/income-tax/
+  - label: Defined benefit income cap calculator for an Australian super pension
+    url: /tools/individual-tax/defined-benefit-income-cap/
 help-indexation:
   - label: Study and training loan calculator
     url: /tools/individual-tax/study-loan/
@@ -811,16 +909,24 @@ lodgment-required:
     url: /tools/individual-tax/income-tax/
   - label: Income tests calculator
     url: /tools/individual-tax/income-tests/
+  - label: Scholarship exemption check for student income that may be exempt
+    url: /tools/individual-tax/scholarship-exemption/
 pension-minimum:
   - label: Transfer balance calculator
     url: /tools/individual-tax/transfer-balance/
   - label: Super projection calculator
     url: /tools/individual-tax/super-projection/
+  - label: Defined benefit income cap calculator for what is assessable over the cap
+    url: /tools/individual-tax/defined-benefit-income-cap/
+  - label: SMSF member allocation calculator for sharing fund earnings between members
+    url: /tools/business-calculators/smsf-member-allocation/
 residency-days:
   - label: Do I need to lodge a tax return?
     url: /tools/individual-tax/lodgment-required/
   - label: Income tax calculator
     url: /tools/individual-tax/income-tax/
+  - label: Foreign pension calculator for the part of an overseas pension excluded each year
+    url: /tools/individual-tax/foreign-pension-upp/
 scholarship-exemption:
   - label: Do I need to lodge a tax return?
     url: /tools/individual-tax/lodgment-required/

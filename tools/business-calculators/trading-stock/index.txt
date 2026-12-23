@@ -73,6 +73,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Book-to-tax calculator
 - Margin and markup calculator
+- Crypto CGT calculator for crypto that is not trading stock
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -84,3 +85,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Book-to-tax calculator: https://duguid.com.au/tools/business-calculators/book-to-tax/
 - Margin and markup calculator: https://duguid.com.au/tools/business-calculators/margin/
+- Crypto CGT calculator for crypto that is not trading stock: https://duguid.com.au/tools/business-calculators/crypto-cgt/
