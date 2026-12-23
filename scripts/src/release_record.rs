@@ -20,11 +20,6 @@ use std::time::Duration;
 const TIMEOUT: Duration = Duration::from_secs(20);
 const USER_AGENT: &str = "duguid-site-release-record/1 (+https://duguid.com.au)";
 const GAP_MARKER: &str = "published release";
-const UNPINNED_MARKERS: [&str; 3] = [
-    "unpinned",
-    "may reuse a cached",
-    "does not guarantee the latest release",
-];
 pub const MISSING: &str = "no matching release";
 const ABSENT_STATUSES: [u16; 2] = [404, 410];
 pub const RELEASE_PAGE_SIZE: usize = 100;
@@ -488,19 +483,6 @@ fn check_component(root: &Path, name: &str, component: &Json) -> Result<Vec<Stri
                 py_str(&command)?
             ));
         }
-    }
-    let mut tracked = false;
-    for command in iter_items(get_key(component, "tracking_commands")?)? {
-        if raw.contains(text(&command)?) {
-            tracked = true;
-            break;
-        }
-    }
-    // An unpinned uvx command may reuse a cached environment or an installed tool.
-    if tracked && !UNPINNED_MARKERS.iter().all(|m| visible.contains(m)) {
-        failures.push(format!(
-            "{rel}: unpinned adoption commands must say they are unpinned and that uvx may reuse a cached or installed version"
-        ));
     }
     Ok(failures)
 }

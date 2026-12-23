@@ -57,7 +57,7 @@ test('install commands report copy success and denial without changing the actio
   await expect(copy).toHaveText('Copy');
   await expect(copy).toBeFocused();
   expect(await page.evaluate(() => window.copiedCommands)).toEqual([
-    'claude mcp add aus-accounting -- uvx aus-accounting-mcp',
+    'claude mcp add aus-accounting -- uvx --from aus-accounting-mcp==0.17.2 aus-accounting-mcp',
   ]);
 
   await page.evaluate(() => { window.denyCopy = true; });
