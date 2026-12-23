@@ -529,7 +529,8 @@ such a site needed an entry. The link checker therefore reports an HTTP 403 from
 line, an Actions annotation and a count at the end, but not a failure, because the
 refusal says nothing about the page. A timeout from a `.gov.au` host, after its
 retries, is a warning on every run, as those firewalls drop the runner's requests
-without answering. Check a refused source in a browser when you
+without answering. After 4 such timeouts in a row the check stops asking that host
+and warns about its other links too. Check a refused source in a browser when you
 cite it or edit its citation. A 403 from any other host still fails, as cloud
 storage answers 403 for a missing file, and so do a 404, 410, 401 or any other
 HTTP error.
@@ -537,7 +538,10 @@ HTTP error.
 On 27 November 2026 developer.xero.com answered HTTP 403 to the runner on all 8
 links the site makes to it, whose 6 pages each returned HTTP 200 locally that day,
 so a 403 from that exact host is reported as refused
-the runner too. Xero's other hosts get no exception.
+the runner too. Xero's other hosts get no exception. On 24 December 2026
+www.workcoverqld.com.au, Queensland's statutory insurer, did the same on all 3
+links the site makes to it, whose pages each returned HTTP 200 locally that day,
+so it is treated the same way.
 
 ## Release claims
 

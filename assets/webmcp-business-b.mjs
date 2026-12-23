@@ -319,15 +319,15 @@ export function div7aScheduleTool(kit, div7aSchedule) {
  * @param {BusinessCalculators['firstHomeDuty']} firstHomeDuty
  * @param {(value: number) => string} dollars
  */
-function formatFhogTransferDuty(place, home, contractDate, { dutyValue, dutyBar, dutyFrom }, firstHomeDuty, dollars) {
+function formatFhogTransferDuty(place, home, contractDate, { dutyValue, dutyHome, dutyNote, dutyFrom }, firstHomeDuty, dollars) {
   const reason = home === 'built' ? 'Duty on a building contract falls on the land, and first home buyer concessions on vacant land are not computed.'
     : contractDate < dutyFrom ? `Transfer duty rates cover contracts from ${dutyFrom}.` : null;
   if (reason !== null) return { computed: false, reason, dutiableValue: null, firstHomeBuyerDuty: null, generalDuty: null, concessionApplies: null };
   const scale = /** @type {string[][]} */ (DUTY_SCALES.get(place));
-  const f = firstHomeDuty(String(dutyValue), scale, place, home === 'bought' ? 'new' : 'established');
+  const f = firstHomeDuty(String(dutyValue), scale, place, dutyHome);
   return {
-    computed: true, reason: dutyBar || null, dutiableValue: dollars(dutyValue),
-    firstHomeBuyerDuty: dutyBar ? null : dollars(f.duty), generalDuty: dollars(f.general), concessionApplies: !dutyBar && f.duty < f.general,
+    computed: true, reason: dutyNote || null, dutiableValue: dollars(dutyValue),
+    firstHomeBuyerDuty: dollars(f.duty), generalDuty: dollars(f.general), concessionApplies: f.duty < f.general,
   };
 }
 

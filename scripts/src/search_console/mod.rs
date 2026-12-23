@@ -108,20 +108,45 @@ fn cmp_biguint_abs_f64(mag: &BigUint, val: f64) -> Ordering {
     }
 }
 
-/// A row's average position, or `None` without one: a zero would read as better
-/// than first place.
-fn position_from_row(row: Option<&Json>) -> Result<Option<Metric>> {
-    let position = Metric::from_row(row, "position")?;
-    Ok((position.as_f64()? != 0.0).then_some(position))
+/// A row's figures, or the change between 2 rows'.
+struct RowMetrics {
+    clicks: Metric,
+    impressions: Metric,
+    /// `None` without one: a zero would read as better than first place.
+    position: Option<Metric>,
 }
 
-fn metrics_object(clicks: &Metric, impressions: &Metric, position: Option<&Metric>) -> Json {
-    let mut pairs = vec![
-        ("clicks".into(), clicks.to_json()),
-        ("impressions".into(), impressions.to_json()),
-    ];
-    pairs.extend(position.map(|value| ("position".into(), value.to_json())));
-    Json::Object(pairs)
+impl RowMetrics {
+    fn from_row(row: Option<&Json>) -> Result<Self> {
+        let position = Metric::from_row(row, "position")?;
+        Ok(Self {
+            clicks: Metric::from_row(row, "clicks")?,
+            impressions: Metric::from_row(row, "impressions")?,
+            position: (position.as_f64()? != 0.0).then_some(position),
+        })
+    }
+
+    fn sub(&self, other: &Self) -> Result<Self> {
+        let positions = self.position.as_ref().zip(other.position.as_ref());
+        Ok(Self {
+            clicks: self.clicks.sub(&other.clicks)?,
+            impressions: self.impressions.sub(&other.impressions)?,
+            position: positions.map(|(cur, prev)| cur.sub(prev)).transpose()?,
+        })
+    }
+
+    fn to_json(&self) -> Json {
+        let mut pairs = vec![
+            ("clicks".into(), self.clicks.to_json()),
+            ("impressions".into(), self.impressions.to_json()),
+        ];
+        pairs.extend(
+            self.position
+                .as_ref()
+                .map(|value| ("position".into(), value.to_json())),
+        );
+        Json::Object(pairs)
+    }
 }
 
 /// Parse an ISO date string matching Python `date.fromisoformat`.
@@ -279,40 +304,19 @@ pub fn compare_search_rows(
 
     let mut ranked: Vec<(Metric, Json)> = Vec::with_capacity(keys.len());
     for key in keys {
-        let cur_row = current_rows.by_key.get(&key).copied();
-        let prev_row = previous_rows.by_key.get(&key).copied();
-        let cur_clicks = Metric::from_row(cur_row, "clicks")?;
-        let cur_impressions = Metric::from_row(cur_row, "impressions")?;
-        let prev_clicks = Metric::from_row(prev_row, "clicks")?;
-        let prev_impressions = Metric::from_row(prev_row, "impressions")?;
-        let delta_clicks = cur_clicks.sub(&prev_clicks)?;
-        let delta_impressions = cur_impressions.sub(&prev_impressions)?;
-        let cur_position = position_from_row(cur_row)?;
-        let prev_position = position_from_row(prev_row)?;
-        let delta_position = cur_position
-            .as_ref()
-            .zip(prev_position.as_ref())
-            .map(|(cur, prev)| cur.sub(prev))
-            .transpose()?;
+        let cur = RowMetrics::from_row(current_rows.by_key.get(&key).copied())?;
+        let prev = RowMetrics::from_row(previous_rows.by_key.get(&key).copied())?;
+        let delta = cur.sub(&prev)?;
 
         let mut pairs: Vec<(String, Json)> = selected
             .iter()
             .zip(key)
             .map(|(dim, val)| (dim.clone(), Json::Str(val)))
             .collect();
-        pairs.push((
-            "current".into(),
-            metrics_object(&cur_clicks, &cur_impressions, cur_position.as_ref()),
-        ));
-        pairs.push((
-            "previous".into(),
-            metrics_object(&prev_clicks, &prev_impressions, prev_position.as_ref()),
-        ));
-        pairs.push((
-            "delta".into(),
-            metrics_object(&delta_clicks, &delta_impressions, delta_position.as_ref()),
-        ));
-        ranked.push((delta_impressions, Json::Object(pairs)));
+        pairs.push(("current".into(), cur.to_json()));
+        pairs.push(("previous".into(), prev.to_json()));
+        pairs.push(("delta".into(), delta.to_json()));
+        ranked.push((delta.impressions, Json::Object(pairs)));
     }
 
     ranked.sort_by(|(a, _), (b, _)| b.cmp_abs(a));
