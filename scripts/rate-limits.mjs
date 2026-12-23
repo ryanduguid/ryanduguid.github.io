@@ -145,12 +145,12 @@ export async function limits() {
   return found.sort((a, b) => String(a.until).localeCompare(String(b.until)) || a.page.localeCompare(b.page));
 }
 
-/** The calculator's heading and address on the site. */
+/** The calculator's heading, from the page's source or the built page, and its address on the site. */
 export function pageOf(slug) {
   for (const hub of ['business-calculators', 'individual-tax']) {
     try {
-      const heading = /^heading: "(.+)"$/m.exec(read(`tools/${hub}/${slug}/index.html`));
-      return { heading: heading[1], url: `https://duguid.com.au/tools/${hub}/${slug}/` };
+      const [, source, built] = /^heading: "(.+)"$|<h1>([^<]+)/m.exec(read(`tools/${hub}/${slug}/index.html`));
+      return { heading: source ?? built, url: `https://duguid.com.au/tools/${hub}/${slug}/` };
     } catch (error) {
       if (error.code !== 'ENOENT') throw error;
     }
