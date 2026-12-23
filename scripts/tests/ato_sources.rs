@@ -241,7 +241,7 @@ fn watched_pages_are_read_even_when_nothing_cites_them_and_their_values_are_trac
     );
     let directories = [root.path().to_path_buf()];
     let sources = collect_sources(&directories).unwrap();
-    for (url, _) in WATCHED {
+    for &(url, _) in WATCHED.iter() {
         assert!(cited(&sources, url).is_some(), "{url}");
     }
     let levy: Vec<&str> = cited(&sources, LEVY)
@@ -2175,7 +2175,7 @@ fn a_sweep_seeds_the_baseline_then_reports_a_change_with_its_issue() {
     let changed = run(&TEXT.replace("11.17%", "11.42%"));
     assert_eq!(changed.status.code(), Some(2));
     let stderr = String::from_utf8_lossy(&changed.stderr);
-    for (url, _) in WATCHED.iter().copied().chain([(PAGE, &[][..])]) {
+    for url in WATCHED.iter().map(|&(url, _)| url).chain([PAGE]) {
         assert!(
             stderr.contains(&format!("{url}: changed since the previous run\n")),
             "{url}"

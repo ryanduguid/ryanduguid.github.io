@@ -505,7 +505,7 @@ jobs:
       - name: Calculator engine tests with line coverage
         shell: bash
         run: |
-          node_modules/.bin/c8 --reporter=lcovonly --reports-dir=coverage-js --include='assets/**/*.mjs' --exclude='assets/charts/bklit-charts.mjs' \
+          node_modules/.bin/c8 --reporter=lcovonly --reports-dir=coverage-js --include='assets/**/*.mjs' --include=scripts/rate-limits.mjs --exclude='assets/charts/bklit-charts.mjs' \
           node --test --test-reporter=dot \
           scripts/calculator-state.test.mjs scripts/example-values.test.mjs scripts/levy.test.mjs scripts/business-calculators.test.mjs \
           scripts/first-home-grant.test.mjs scripts/individual-tax.test.mjs \
@@ -522,7 +522,7 @@ jobs:
           scripts/rental-property-branches.test.mjs scripts/foreign-surcharge-branches.test.mjs \
           scripts/published-figures.test.mjs scripts/work-expenses.test.mjs \
           scripts/official-examples-business.test.mjs scripts/official-examples-payments.test.mjs \
-          scripts/official-examples-tax.test.mjs
+          scripts/official-examples-tax.test.mjs scripts/rate-limits.test.mjs
           mv coverage-js/lcov.info coverage-js.lcov
       - name: Charts unit tests with line coverage
         shell: bash

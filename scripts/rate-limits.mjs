@@ -118,7 +118,7 @@ export function yearEnd(label, name = '') {
 
 /** The last day a limit's value names, or null when it names none. */
 function lastDay(value, name) {
-  if (Array.isArray(value)) return value.map(item => lastDay(item, name)).filter(Boolean).sort().at(-1) ?? null;
+  if (Array.isArray(value)) return value.map(item => lastDay(item, name)).filter(Boolean).sort((a, b) => a.localeCompare(b)).at(-1) ?? null;
   if (value !== null && typeof value === 'object') {
     return lastDay(value.to ?? value.until ?? value.ended ?? value.yearEnd ?? Object.keys(value), name);
   }
@@ -164,7 +164,7 @@ const longDate = date => new Intl.DateTimeFormat('en-AU', { dateStyle: 'long', t
 /** The issue's Markdown list of the limits due on a day, or '' when there are none. */
 export async function dueList(today) {
   const horizon = new Date(Date.parse(today) + NOTICE_DAYS * 86400000).toISOString().slice(0, 10);
-  const due = (await limits()).filter(limit => limit.until !== null && limit.until <= horizon);
+  const due = (await limits()).filter(({ until }) => until && until <= horizon);
   return due.map(({ until, page, name, file, exported, source = SOURCES[name] ?? SOURCES[page] }) => {
     const { heading, url } = pageOf(page);
     return `- ${until < today ? 'Ended' : 'Ends'} ${longDate(until)}: [${heading}](${url}), ${exported ? `\`${name}\`` : name}. `

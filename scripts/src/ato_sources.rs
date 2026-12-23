@@ -135,136 +135,16 @@ static ESCAPE: LazyLock<Regex> = LazyLock::new(|| pattern("%[0-9A-Fa-f]{2}"));
 // July and September, and Victorian WorkCover premiums each July. They are read every run
 // whether or not a file cites them, and a change lists every file using each value, because
 // the calculators and examples reuse the values without citing the page.
-pub const WATCHED: [(&str, &[&str]); 32] = [
-    (
-        "https://coallsl.com.au/employer/administer-lsl/levy",
-        &["2.7%"],
-    ),
-    (
-        "https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/land-tax/understanding-land-tax/thresholds-and-rates",
-        &["$1,075,000"],
-    ),
-    (
-        "https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/payroll-tax/lodge-and-pay-returns/thresholds-and-rates",
-        &["5.45%", "$1,200,000"],
-    ),
-    (
-        "https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty",
-        &["$52,237", "52237"],
-    ),
-    (
-        "https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-non-principal-place-residence-current-rates",
-        &["$2,870", "2870"],
-    ),
-    (
-        "https://qro.qld.gov.au/duties/transfer-duty/calculate/rates/",
-        &["$38,025", "38025"],
-    ),
-    (
-        "https://www.wa.gov.au/organisation/department-of-treasury-and-finance/transfer-duty-assessment",
-        &["$28,453", "28453"],
-    ),
-    (
-        "https://revenuesa.sa.gov.au/stamp-duty/rate-of-stamp-duty",
-        &["$21,330", "21330"],
-    ),
-    (
-        "https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty",
-        &["$27,810", "27810"],
-    ),
-    (
-        "https://www.legislation.act.gov.au/View/di/2026-155/current/html/2026-155.html",
-        &["$36,950", "36950"],
-    ),
-    (
-        "https://legislation.nt.gov.au/en/Legislation/STAMP-DUTY-ACT-1978",
-        &["0.06571441"],
-    ),
-    (
-        "https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-tax-current-rates",
-        &["$31,650", "31650"],
-    ),
-    (
-        "https://qro.qld.gov.au/land-tax/calculate/individual/",
-        &["$37,500", "37500"],
-    ),
-    (
-        "https://www.wa.gov.au/organisation/department-of-treasury-and-finance/land-tax-assessment",
-        &["$186,550", "186550"],
-    ),
-    (
-        "https://www.revenuesa.sa.gov.au/landtax/rates-and-thresholds",
-        &["$9,680", "9680"],
-    ),
-    (
-        "https://www.sro.tas.gov.au/land-tax/rates-of-land-tax",
-        &["$1,737.50", "1737.50"],
-    ),
-    (
-        "https://www.legislation.act.gov.au/View/di/2026-152/current/html/2026-152.html",
-        &["$1,778", "1778"],
-    ),
-    (
-        "https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/payroll-tax-current-rates",
-        &["4.85%", "'4.85'"],
-    ),
-    (
-        "https://qro.qld.gov.au/payroll-tax/calculate/rates-thresholds/",
-        &["$1,300,000", "1300000"],
-    ),
-    (
-        "https://www.sro.tas.gov.au/payroll-tax/rates-thresholds",
-        &["$1,250,000", "1250000"],
-    ),
-    (
-        "https://www.revenue.act.gov.au/business-taxes-and-levies/payroll-tax/about-payroll-tax",
-        &["$1,750,000", "1750000"],
-    ),
-    (
-        "https://treasury.nt.gov.au/dtf/territory-revenue-office/payroll-tax/payroll-tax-rates-and-thresholds",
-        &["$208,333", "208333"],
-    ),
-    (
-        "https://www.asic.gov.au/for-business-and-companies/forms-and-fees/all-fees/fee-indexation",
-        &["$342", "amount: 342"],
-    ),
-    (
-        "https://www.asic.gov.au/for-business-and-companies/forms-and-fees/late-fees",
-        &["$428", "beyond: 428"],
-    ),
-    (
-        "https://www.servicesaustralia.gov.au/how-much-age-pension-you-can-get",
-        &["$1,237.70", "29520.40"],
-    ),
-    (
-        "https://www.servicesaustralia.gov.au/income-test-for-age-pension",
-        &["'5876'"],
-    ),
-    (
-        "https://www.servicesaustralia.gov.au/assets-test-for-age-pension",
-        &["333000"],
-    ),
-    (
-        "https://www.servicesaustralia.gov.au/how-much-jobseeker-payment-you-can-get",
-        &["824.90"],
-    ),
-    (
-        "https://www.servicesaustralia.gov.au/how-much-rent-assistance-you-can-get",
-        &["223.80"],
-    ),
-    (
-        "https://www.servicesaustralia.gov.au/family-tax-benefit-part-b-payment-rates",
-        &["478.15"],
-    ),
-    (
-        "https://www.servicesaustralia.gov.au/income-test-for-family-tax-benefit-part-b",
-        &["$124,327", "124327"],
-    ),
-    (
-        "https://www.worksafe.vic.gov.au/industry-rates-and-key-dates",
-        &["No. 34"],
-    ),
-];
+// Each line of the file is a page, then the values to watch on it, separated by " | ".
+pub static WATCHED: LazyLock<Vec<(&str, Vec<&str>)>> = LazyLock::new(|| {
+    include_str!("watched_pages.txt")
+        .lines()
+        .map(|line| {
+            let mut fields = line.split(" | ");
+            (fields.next().unwrap_or_default(), fields.collect())
+        })
+        .collect()
+});
 
 const FACT_SOURCE_HOSTS: [&str; 9] = [
     "www.ato.gov.au",
@@ -371,7 +251,7 @@ pub fn extract_urls(text: &str) -> Vec<String> {
             urls.push(url.to_owned());
         }
     }
-    for (url, _) in WATCHED {
+    for &(url, _) in WATCHED.iter() {
         if cites_whole(text, url) && !urls.iter().any(|u| u == url) {
             urls.push(url.to_owned());
         }
