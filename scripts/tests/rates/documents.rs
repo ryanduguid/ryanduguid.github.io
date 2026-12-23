@@ -165,19 +165,24 @@ fn check_measure_statuses(status_by_measure: &std::collections::HashMap<&str, &s
             .values()
             .filter(|s| **s == "legislated")
             .count(),
-        15
+        18
     );
     assert_eq!(
         status_by_measure
             .values()
             .filter(|s| **s == "announced")
             .count(),
-        12
+        20
     );
     // Act No. 86 of 2026 (C2026A00086) is enacted law despite the ATO summary showing TBD.
     assert_eq!(
         status_by_measure.get("Foreign resident CGT regime: transitional arrangements"),
         Some(&"legislated")
+    );
+    // MYEFO 2026-27 adds to that regime; part of the addition is not yet law.
+    assert_eq!(
+        status_by_measure.get("Foreign resident CGT regime: further amendments"),
+        Some(&"announced")
     );
     // Received Royal Assent on 2 Dec 2026 (Acts No. 112, 113 and 116 of 2026).
     assert_eq!(

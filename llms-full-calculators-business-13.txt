@@ -430,7 +430,7 @@ Source: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
 
 Foreign purchaser duty and land tax surcharges in each state and territory, with its own test of who is foreign.
 
-Published 18 November 2026. Last checked 30 November 2026.
+Published 18 November 2026. Last checked 23 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -488,7 +488,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-As at 30 November 2026, a foreign individual holding a temporary visa, or none, who buys $1,000,000 of residential property in New South Wales pays $90,000 of surcharge purchaser duty at 9%. Holding $1,200,000 of residential land, they pay $60,000 of surcharge land tax a year. The calculator above opens on this case.
+As at 23 December 2026, a foreign individual holding a temporary visa, or none, who buys $1,000,000 of residential property in New South Wales pays $90,000 of surcharge purchaser duty at 9%. Holding $1,200,000 of residential land, they pay $60,000 of surcharge land tax a year. The calculator above opens on this case.
 
 ## Boundary cases
 

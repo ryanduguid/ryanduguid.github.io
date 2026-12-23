@@ -1088,7 +1088,7 @@ Source: https://duguid.com.au/tools/accounting-questions/gst-bas/
 
 Practical steps, records and official guidance on GST and BAS.
 
-10 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
+10 of 10 answers checked between 27 September 2026 and 23 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -1183,9 +1183,9 @@ If a customer asks, you must issue a tax invoice within 28 days for any sale ove
 
 Requirements depend on the amount and nature of the sale; a heading alone does not make an invoice valid.
 
-Tax invoice maker · ATO GST guidance · Tax invoices
+Tax invoice maker · ATO GST guidance · When and how to issue tax invoices · What your tax invoice needs to include
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 23 December 2026.
 
 Link to question 35
 
@@ -1308,7 +1308,8 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 33: https://duguid.com.au/tools/accounting-questions/gst-bas/#q33
 - Link to question 34: https://duguid.com.au/tools/accounting-questions/gst-bas/#q34
 - Tax invoice maker: https://duguid.com.au/tools/business-calculators/tax-invoice/
-- Tax invoices: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/tax-invoices
+- When and how to issue tax invoices: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/tax-invoices/when-and-how-to-issue-tax-invoices
+- What your tax invoice needs to include: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/tax-invoices/what-your-invoice-needs-to-include
 - Link to question 35: https://duguid.com.au/tools/accounting-questions/gst-bas/#q35
 - BAS pack readiness checks: https://duguid.com.au/tools/workpaper-review-gate/
 - ATO business activity statements: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas
