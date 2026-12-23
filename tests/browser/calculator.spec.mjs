@@ -1019,7 +1019,7 @@ for (const calculator of ['gst', 'div7a']) for (const width of [390, 1280]) test
   }
   await waitForCalculator(form);
   await expect(form.locator('.calc-utility-bar')).toBeVisible();
-  (await tops()).forEach((top, index) => expect(Math.abs(top - before[index])).toBeLessThan(3));
+  (await tops()).forEach((top, index) => expect(Math.abs(top - before[index])).toBeLessThan(3)); // eslint-disable-line security/detect-object-injection -- the name is fixed in this file or read from the page the site built
 });
 
 function stubModelContext(host = 'document') {

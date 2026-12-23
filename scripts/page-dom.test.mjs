@@ -499,7 +499,7 @@ test('the copy button reports success and failure, and takes one press at a time
   for (const [name, value] of [['document', new Document()], ['navigator', { clipboard: { writeText } }]]) {
     const before = Object.getOwnPropertyDescriptor(globalThis, name);
     Object.defineProperty(globalThis, name, { value, configurable: true });
-    t.after(() => { if (before) Object.defineProperty(globalThis, name, before); else delete globalThis[name]; });
+    t.after(() => { if (before) Object.defineProperty(globalThis, name, before); else delete globalThis[name]; }); // eslint-disable-line security/detect-object-injection -- the name is fixed in this file or read from the page the site built
   }
   const status = document.createElement('p');
   const button = copyButton('Copy result', () => 'the text', status, { done: 'Copied', failed: 'Not copied' });
@@ -534,11 +534,11 @@ test('a form that names its period serves an example that starts with it, and ea
       // The land tax form has no Northern Territory choice, because no land tax applies there.
       if (file === 'land-tax.html' && values === 'AU-NT') continue;
       const options = field.split(' ').map(name => choices(html, name));
-      field.split(' ').forEach((name, index) => assert.ok(options[index].length || html.includes(`name="${name}"`), `${file}: ${name}`));
+      field.split(' ').forEach((name, index) => assert.ok(options[index].length || html.includes(`name="${name}"`), `${file}: ${name}`)); // eslint-disable-line security/detect-object-injection -- the name is fixed in this file or read from the page the site built
       if (kind === 'values') for (const one of values.split(' ')) {
         const parts = options.length > 1 ? one.split('/') : [one];
         assert.equal(parts.length, options.length, `${file}: ${field} ${one}`);
-        parts.forEach((part, index) => assert.ok(options[index].includes(part), `${file}: ${field} ${one}`));
+        parts.forEach((part, index) => assert.ok(options[index].includes(part), `${file}: ${field} ${one}`)); // eslint-disable-line security/detect-object-injection -- the name is fixed in this file or read from the page the site built
       }
     }
   }
@@ -566,9 +566,9 @@ const dutyStates = readFileSync(new URL('../_includes/duty-jurisdictions.html', 
 /** The values a form offers for one field. */
 function choices(html, name) {
   const form = html.replace(/\{% include duty-jurisdictions\.html[^%]*%\}/, () => dutyStates);
-  const select = form.match(new RegExp(`<select[^>]* name="${name}"[^>]*>([\\s\\S]*?)</select>`))?.[1] ?? '';
+  const select = form.match(new RegExp(`<select[^>]* name="${name}"[^>]*>([\\s\\S]*?)</select>`))?.[1] ?? ''; // eslint-disable-line security/detect-non-literal-regexp -- the name is fixed in this file or read from the page the site built
   return [...[...form.matchAll(/<input [^>]*>/g)].filter(([tag]) => tag.includes(` name="${name}"`)).map(([tag]) => tag.match(/ value="([^"]*)"/)?.[1]),
-    ...[...select.matchAll(/<option(?:[^>]*? value="([^"]*)")?[^>]*>([^<]*)/g)].map(([, value, text]) => value ?? text.trim())].filter(value => value !== undefined);
+    ...[...select.matchAll(/<option(?:[^>]*? value="([^"]*)")?[^>]*>([^<]*)/g)].map(([, value, text]) => value ?? text.trim())].filter(value => value !== undefined); // eslint-disable-line security/detect-unsafe-regex -- the name is fixed in this file or read from the page the site built
 }
 
 /** The state or territory a choice stands for. */
@@ -587,7 +587,7 @@ function stateLineFaults(html) {
     const marked = attributes.match(/data-applies-field="([^"]+)" data-applies-values="([^"]+)"/);
     if (!marked && !/href=|, read \d/.test(body)) continue;
     const text = body.replace(/<[^>]+>/g, '');
-    const named = Object.keys(STATES).filter(code => text.includes(STATES[code]) || text.startsWith(`${code}:`));
+    const named = Object.keys(STATES).filter(code => text.includes(STATES[code]) || text.startsWith(`${code}:`)); // eslint-disable-line security/detect-object-injection -- the name is fixed in this file or read from the page the site built
     const host = href.match(/\.(nsw|vic|qld|wa|sa|tas|act|nt)\.gov\.au$/)?.[1].toUpperCase();
     if (marked?.[1].split(' ')[0] === field) {
       const states = [...new Set(marked[2].split(' ').filter(value => stateOf(value)).map(stateOf))];
@@ -609,7 +609,7 @@ test('a source line for 1 state or territory is marked for it, and each choice h
   for (const file of readdirSync(folder)) {
     const html = readFileSync(new URL(file, folder), 'utf8');
     const faults = stateLineFaults(html);
-    if (faults) forms[file] = html;
+    if (faults) forms[file] = html; // eslint-disable-line security/detect-object-injection -- the name is fixed in this file or read from the page the site built
     assert.deepEqual(faults ?? [], [], file);
   }
   for (const name of ['business-days', 'first-home-owner-grant', 'foreign-surcharge', 'insurance-duty', 'land-tax', 'long-service-leave',

@@ -1713,11 +1713,11 @@ test('the FBT car form asks each car and method only its own questions', () => {
   const defaults = formDefaults(form);
   for (const [kind, asked] of [['other', 8], ['battery', 13], ['other', 8], ['fuel-cell', 13], ['plug-in-hybrid', 16], ['battery', 13], ['other', 8]]) {
     const values = { ...defaults, kind };
-    const shown = new Set([...always, ...sets.filter(([, field, list]) => showsFor(list, values[field])).flatMap(([, , , markup]) => [...names(markup)])]);
+    const shown = new Set([...always, ...sets.filter(([, field, list]) => showsFor(list, values[field])).flatMap(([, , , markup]) => [...names(markup)])]); // eslint-disable-line security/detect-object-injection -- the name is fixed in this file or read from the page the site built
     assert.equal(shown.size, asked, kind);
     const value = (name) => {
       assert.ok(shown.has(name), `${kind} reads the hidden ${name}`);
-      return values[name];
+      return values[name]; // eslint-disable-line security/detect-object-injection -- the name is fixed in this file or read from the page the site built
     };
     assert.equal(fbtEvResult({ dataset: { yearEnded: '2027' } }, calculations, { aud: String, value, money: value }) === null, kind === 'other');
   }
