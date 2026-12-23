@@ -5,8 +5,15 @@
   <link href="https://duguid.com.au/feed.xml" rel="self" />
   <link href="https://duguid.com.au/changelog/" />
   <id>https://duguid.com.au/changelog/</id>
-  <updated>2026-12-23T00:00:00Z</updated>
+  <updated>2026-12-24T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
+  <entry>
+    <title>Each asset page in depreciation rates now opens the calculator with that…</title>
+    <link href="https://duguid.com.au/changelog/#entry-8d06fa4288d67f4b" />
+    <id>https://duguid.com.au/changelog/#entry-8d06fa4288d67f4b</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>Each asset page in depreciation rates now opens the calculator with that asset’s effective life filled in, says when a capped life may replace it, and links to the instant asset write-off and depreciation pools calculators.</summary>
+  </entry>
   <entry>
     <title>The Claude Code and Codex commands in the AI tools installation guide name…</title>
     <link href="https://duguid.com.au/changelog/#entry-e16abe9d6eb32804" />

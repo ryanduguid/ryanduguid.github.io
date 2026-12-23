@@ -236,6 +236,8 @@ fails when a documented header or redirect is missing, a `mailto:` link no
 longer arrives intact or Rocket Loader rewrites the scripts; it runs weekly from `source-freshness.yml`.
 `.github/workflows/live-site.yml` opens the published site every day, runs 4 calculators and the
 depreciation finder with fictional figures, reads 20 depreciation pages and checks both certificates.
+It also runs the official tax examples in `scripts/official-examples-*.test.mjs` against the calculator
+files the site serves, using the examples from the published commit.
 It opens an issue when a check fails 3 times or the run does not finish, and closes it after a clean
 run. Run the same checks with `npm run test:live`.
 
