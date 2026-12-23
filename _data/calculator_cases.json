@@ -154,7 +154,7 @@
     ]
   },
   "fbt-car": {
-    "checked": "2026-11-19",
+    "checked": "2026-12-23",
     "function": "fbtCar",
     "example": "A {call.0.cost} car, not an exempt electric car, {call.0.reduced=false:with its base value not yet reduced by a third for age}, available for private use on {call.0.days|n} of {call.1.days|n} days, with {call.0.contribution} of employee contributions{call.0.accessories=0: and no accessories}, has a {result.taxableValue} statutory formula taxable value. At the {call.1.type=1:type 1} gross-up rate and {call.1.fbtRate|n}% FBT rate as at {checked}, it carries {result.fbt} of FBT.",
     "rows": [
@@ -1052,7 +1052,7 @@
     ]
   },
   "foreign-surcharge": {
-    "checked": "2026-11-30",
+    "checked": "2026-12-23",
     "function": "foreignSurcharge",
     "example": "As at {checked}, a foreign individual holding a temporary visa, or none, who buys {call.1.value} of residential property in New South Wales pays {result.duty} of surcharge purchaser duty at {result.dutyRate|n}%. Holding {call.1.land} of residential land, they pay {result.land} of surcharge land tax a year.",
     "rows": [
@@ -1101,7 +1101,7 @@
     ]
   },
   "sgc-payday": {
-    "checked": "2026-11-19",
+    "checked": "2026-12-23",
     "function": "paydaySuperCharge",
     "example": "A {call.0.late} super guarantee contribution for the {call.0.payday} payday, due {result.due} and received {call.0.received}, attracts a {result.charge} super guarantee charge: {result.notional} of notional earnings and a {result.upliftPercent|n}% uplift of {result.uplift}. Notional earnings use the published general interest charge rates for those days, and the uplift is for an employer with {call.0.assessed=no:no disqualifying ATO assessment or estimate} and {call.0.disclosure=none:no approved voluntary disclosure}.",
     "rows": [
@@ -1720,7 +1720,7 @@
     ]
   },
   "tax-invoice": {
-    "checked": "2026-11-26",
+    "checked": "2026-12-23",
     "function": "taxInvoice",
     "example": "A tax invoice the {call.0.issuer=supplier:supplier} issues on {call.0.issued} for pens, boxes of staples and staplers, every supply taxable, totals {result.totalPrice} {call.0.prices=inclusive:including GST}. Its GST of {result.gst}{call.0.rounding=invoice:, worked out by the total invoice rule,} is exactly one-eleventh of the total, so the invoice may say 'Total price includes GST' instead of the amount, and as the total is under the amount at which the buyer's identity or ABN must be shown, it need not show them.",
     "rows": [
