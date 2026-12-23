@@ -1,7 +1,7 @@
 name: live-site
 
 # Opens the published site every day as a visitor would: 4 calculators, the depreciation finder, 20 depreciation pages and
-# both certificates. A failure opens one issue, which later failures update and a clean run closes.
+# both certificates. It also runs the official tax examples against the calculator files the site serves. A failure opens one issue, which later failures update and a clean run closes.
 # The checks before a deploy run the same calculators on the built files, so this finds what changes
 # after them: the edge, a missing file or a certificate that did not renew.
 on:
@@ -21,9 +21,24 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
+      # The examples have to match the published calculators, and main can be ahead of them. An
+      # unreadable commit stops only the examples, so the other checks can still name the fault.
+      - name: Find the published commit
+        id: live
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(curl -fsS --retry 5 --retry-all-errors "https://duguid.com.au/.well-known/deployment.json?run=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" | jq -r .sha) || true
+          [[ $sha =~ ^[0-9a-f]{40}$ ]] || exit 0
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/compare/$sha...main" --jq .behind_by)" != 0 ]; then
+            echo "::error::The published commit $sha is not on main"
+            exit 1
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          ref: ${{ steps.live.outputs.sha || github.sha }}
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
@@ -39,6 +54,8 @@ jobs:
           done
           exit 1
       - name: Check the published site
+        env:
+          LIVE_SHA: ${{ steps.live.outputs.sha }}
         run: npm run test:live
       - name: List what failed
         if: failure()
