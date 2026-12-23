@@ -19,7 +19,8 @@ function fullName(control, label, kind) {
 /** The first clause of a name, where that still says what the field is. @param {string} name */
 function shortName(name) {
   const [clause] = name.split(', ', 1);
-  return clause.length < 12 || /:|\([^)]*$/.test(clause) ? name : clause;
+  const openBracket = clause.lastIndexOf('(') > clause.lastIndexOf(')');
+  return clause.length < 12 || clause.includes(':') || openBracket ? name : clause;
 }
 
 /** A control's value as the result writes it: $27,000, 7.5%, a date or a count of pasted lines. */
