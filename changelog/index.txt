@@ -15,6 +15,10 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 Date | Change
 24 December 2026 | The first home owner grant calculator takes contracts to 30 June 2027, when Tasmania’s current grant ends, and shows the date its rules were read beside each result. For a home bought in New South Wales, Queensland or Western Australia, enter an unencumbered value above the price and the transfer duty is worked out on that value; a Queensland price below it can rule out the first home concession. A home built in Western Australia is tested against the cap with the land at the greater of its price and its unencumbered value, and the page gives the date to value that land and lists the prior ownership rules for Queensland, South Australia and the Northern Territory.
 24 December 2026 | The Victorian property taxes calculator covers 2027 as well as 2025 and 2026, and lists the vacant residential land tax exemptions and the 15 February 2027 notification date.
+24 December 2026 | BAS due dates adds the 2026-27 lodgment and payment dates for tax returns and FBT returns lodged by a registered tax agent, with the condition on each and its ATO page.
+24 December 2026 | Accounting questions answers whether an unpaid trust distribution to a company is a Division 7A loan after the High Court’s decision in Bendel, making 101 questions.
+24 December 2026 | Investments and NSW questions, the rental property calculator and the CGT calculator explain the changes from 1 July 2027 to rental losses and to splitting a capital gain, with the ATO’s pages. The calculators cover the same years as before.
+24 December 2026 | Individual income tax rates and the general interest charge rate lead with the period in force, with the next one beside it, and the take-home pay calculator opens on 2026-27. Links already shared keep their own year.
 24 December 2026 | Each asset page in depreciation rates now opens the calculator with that asset’s effective life filled in, says when a capped life may replace it, and links to the instant asset write-off and depreciation pools calculators.
 23 December 2026 | The Claude Code and Codex commands in the AI tools installation guide name release 0.17.2 of Aus Accounting MCP. Without a version, uvx can run an older copy that is already installed.
 23 December 2026 | The small business roll-over in CGT roll-overs shows the gain that comes back, and when, if no replacement asset is listed and nothing qualifies in time. The tool for a browser’s AI assistant now returns the roll-over’s warnings too.
@@ -376,6 +380,14 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
 - first home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - Victorian property taxes calculator: https://duguid.com.au/tools/business-calculators/vic-property-taxes/
+- BAS due dates: https://duguid.com.au/tools/bas-due-dates/#tax-agent-returns
+- Accounting questions: https://duguid.com.au/tools/accounting-questions/company-compliance/#q101
+- Investments and NSW questions: https://duguid.com.au/tools/accounting-questions/investments-local/
+- rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/
+- CGT calculator: https://duguid.com.au/tools/business-calculators/cgt/
+- Individual income tax rates: https://duguid.com.au/rates/individual-income-tax/
+- general interest charge rate: https://duguid.com.au/rates/general-interest-charge/
+- take-home pay calculator: https://duguid.com.au/tools/individual-tax/take-home-pay/
 - depreciation rates: https://duguid.com.au/tools/depreciation-rates/
 - instant asset write-off: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 - depreciation pools: https://duguid.com.au/tools/business-calculators/depreciation-pools/
@@ -398,8 +410,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - homepage: https://duguid.com.au/
 - Business calculators: https://duguid.com.au/tools/business-calculators/
 - Individual tax: https://duguid.com.au/tools/individual-tax/
-- rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/
-- Schedule 3 withholding: https://duguid.com.au/tools/individual-tax/take-home-pay/
 - Tools: https://duguid.com.au/tools/
 - age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
 - JobSeeker payment calculator: https://duguid.com.au/tools/business-calculators/jobseeker-payment/

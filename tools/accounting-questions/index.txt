@@ -1,14 +1,14 @@
-# 100 Australian accounting questions
+# 101 Australian accounting questions
 
 Source: https://duguid.com.au/tools/accounting-questions/
 
-> Find practical steps, record checklists, calculators and official guidance for 100 Australian accounting questions, including NSW and Newcastle topics.
+> Find practical steps, record checklists, calculators and official guidance for 101 Australian accounting questions, including NSW and Newcastle topics.
 
-# 100 Australian accounting questions
+# 101 Australian accounting questions
 
 Search across all topics or choose one to read its answers and download a checklist. Check the year and circumstances before relying on an answer.
 
-Editorial review: 11 September 2026. Last reviewed 13 December 2026.
+Editorial review: 11 September 2026. Last reviewed 24 December 2026.
 
 Open the business calculators or try the fictional Newcastle cash flow workbook.
 
@@ -120,6 +120,7 @@ Reviewed 11 September 2026. Use the entity and relevant income or FBT year; link
 8. Does providing a company car or paying an employee’s private expenses create FBT?
 9. What information do I need to prepare an ATO payment plan proposal?
 10. Could my related businesses be grouped together for NSW payroll tax?
+11. Is an unpaid trust distribution to a company a Division 7A loan?
 
 03 · Scope and limits
 
@@ -251,6 +252,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Does providing a company car or paying an employee’s private expenses create FBT?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q88
 - What information do I need to prepare an ATO payment plan proposal?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q89
 - Could my related businesses be grouped together for NSW payroll tax?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q90
+- Is an unpaid trust distribution to a company a Division 7A loan?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q101
 - Cash flow: https://duguid.com.au/tools/accounting-questions/cash-flow/
 - How do I build a 13-week cash flow forecast?: https://duguid.com.au/tools/accounting-questions/cash-flow/#q61
 - Why is my business profitable but short of cash?: https://duguid.com.au/tools/accounting-questions/cash-flow/#q62

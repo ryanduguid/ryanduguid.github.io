@@ -200,7 +200,7 @@ Link to question 20
 
 Reviewed 11 September 2026. Check eligibility and record requirements for the income year of the expense. Tax guidance must match your year and circumstances.
 
-One of 10 topics in the 100 Australian accounting questions.
+One of 10 topics in the 101 Australian accounting questions.
 
 - Tax returns
 - Starting a business
@@ -243,7 +243,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Starting, registering or closing a business: https://www.ato.gov.au/businesses-and-organisations/starting-registering-or-closing-a-business
 - $20,000 instant asset write-off, new legislation: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/20000-dollars-instant-asset-write-off
 - Link to question 20: https://duguid.com.au/tools/accounting-questions/deductions/#q20
-- 100 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
+- 101 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Tax returns: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Starting a business: https://duguid.com.au/tools/accounting-questions/business-setup/
 - GST and BAS: https://duguid.com.au/tools/accounting-questions/gst-bas/

@@ -309,17 +309,17 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ---
 
-# What tax rate applies above $18,200 for 2027-28? 14%
+# What tax rate applies above $18,200 for 2026-27? 15%
 
 Source: https://duguid.com.au/rates/individual-income-tax/
 
-> 14% on taxable income from $18,201 to $45,000 for 2027-28 under enacted law, then 30%, 37% and 45%. Resident rates back to 2019-20 and Medicare levy thresholds.
+> 15% on taxable income from $18,201 to $45,000 for 2026-27, then 30%, 37% and 45%. Resident rates for 2019-20 to 2027-28 and Medicare levy thresholds.
 
-14%
+15%
 
 # Individual income tax rates for residents
 
-14% is the first rate above the $18,200 tax-free threshold for 2027-28 under enacted law, down from 15% for 2026-27 and 16% for 2024-25 and 2025-26.
+15% is the first rate above the $18,200 tax-free threshold for 2026-27, down from 16% for 2024-25 and 2025-26. Under enacted law it falls to 14% for 2027-28.
 
 These are the rates for someone who was an Australian resident for tax purposes for the full year and is entitled to the full tax-free threshold: the ATO’s to 2026-27 and, for 2027-28, the Income Tax Rates Act 1986’s as the 2025 amending Act sets them. They do not include the 2% Medicare levy. When checked on 17 November 2026 the ATO had published Medicare levy low-income thresholds to 2025-26 only, so the 2026-27 and 2027-28 thresholds are the Medicare Levy Act’s.
 
@@ -333,18 +333,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 The interactive chart needs JavaScript. The published table below gives all values.
 
-2027-28 resident marginal income tax rate steps across taxable income brackets.
-
-## Rates for 2027-28
-
-14% on taxable income from $18,201 to $45,000 for 2027-28. Schedule 1 item 2 to the Treasury Laws Amendment (More Cost of Living Relief) Act 2025 (No. 28, 2025) adds this table to Schedule 7 of the Income Tax Rates Act 1986 for 2027-28 and later years. The other rates and band limits do not change.
-
-Taxable income | Tax on this income
-$0 to $18,200 | Nil
-$18,201 to $45,000 | 14% of the excess over $18,200
-$45,001 to $135,000 | $3,752 plus 30% of the excess over $45,000
-$135,001 to $190,000 | $30,752 plus 37% of the excess over $135,000
-$190,001 and over | $51,102 plus 45% of the excess over $190,000
+2026-27 resident marginal income tax rate steps across taxable income brackets.
 
 ## Rates for 2026-27
 
@@ -356,6 +345,17 @@ $18,201 to $45,000 | 15% of the excess over $18,200
 $45,001 to $135,000 | $4,020 plus 30% of the excess over $45,000
 $135,001 to $190,000 | $31,020 plus 37% of the excess over $135,000
 $190,001 and over | $51,370 plus 45% of the excess over $190,000
+
+## Rates for 2027-28
+
+14% on taxable income from $18,201 to $45,000 for 2027-28. Schedule 1 item 2 to the Treasury Laws Amendment (More Cost of Living Relief) Act 2025 (No. 28, 2025) adds this table to Schedule 7 of the Income Tax Rates Act 1986 for 2027-28 and later years. The other rates and band limits do not change.
+
+Taxable income | Tax on this income
+$0 to $18,200 | Nil
+$18,201 to $45,000 | 14% of the excess over $18,200
+$45,001 to $135,000 | $3,752 plus 30% of the excess over $45,000
+$135,001 to $190,000 | $30,752 plus 37% of the excess over $135,000
+$190,001 and over | $51,102 plus 45% of the excess over $190,000
 
 ## Rates for 2019-20 to 2025-26
 
@@ -408,14 +408,6 @@ Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: Stage 3 reside
 
 ## Common questions
 
-### What are the resident income tax rates for 2027-28?
-
-Nil up to $18,200, 14% from $18,201 to $45,000, 30% from $45,001 to $135,000, 37% from $135,001 to $190,000 and 45% from $190,001, each on the income in that band. Schedule 1 to the Treasury Laws Amendment (More Cost of Living Relief) Act 2025 sets them for 2027-28 and later years. The rates do not include the 2% Medicare levy.
-
-### What changes for 2027-28?
-
-The rate on taxable income from $18,201 to $45,000 falls from 15% to 14%, so the tax on $45,000 falls from $4,020 to $3,752. The band limits do not change.
-
 ### What are the resident income tax rates for 2026-27?
 
 Nil up to $18,200, 15% from $18,201 to $45,000, 30% from $45,001 to $135,000, 37% from $135,001 to $190,000 and 45% from $190,001, each on the income in that band. The rates do not include the 2% Medicare levy.
@@ -423,6 +415,14 @@ Nil up to $18,200, 15% from $18,201 to $45,000, 30% from $45,001 to $135,000, 37
 ### What changed for 2026-27?
 
 The rate on taxable income from $18,201 to $45,000 fell from 16% to 15%, so the tax on $45,000 fell from $4,288 to $4,020. The band limits did not change.
+
+### What are the resident income tax rates for 2027-28?
+
+Nil up to $18,200, 14% from $18,201 to $45,000, 30% from $45,001 to $135,000, 37% from $135,001 to $190,000 and 45% from $190,001, each on the income in that band. Schedule 1 to the Treasury Laws Amendment (More Cost of Living Relief) Act 2025 sets them for 2027-28 and later years. The rates do not include the 2% Medicare levy.
+
+### What changes for 2027-28?
+
+The rate on taxable income from $18,201 to $45,000 falls from 15% to 14%, so the tax on $45,000 falls from $4,020 to $3,752. The band limits do not change.
 
 ### What are the 2026-27 Medicare levy low-income thresholds?
 
@@ -473,7 +473,7 @@ $69,528
 
 $69,528 for 2026-27. No compulsory repayment is due on repayment income up to that amount; above it the repayment is 15c for each dollar over $69,528.
 
-From 2025-26 the rates apply only to repayment income above each threshold, until repayment income reaches the top threshold, when the repayment is 10% of all of it. For 2024-25 and earlier one rate applied to the whole repayment income. The same thresholds cover HELP, VET Student Loans, SFSS, Student Start-up Loans, ABSTUDY SSL and Australian Apprenticeship Support Loans.
+From 2025-26 the rates apply only to repayment income above each threshold, until repayment income reaches the top threshold, when the repayment is 10% of all of it. For 2024-25 and earlier one rate applied to the whole repayment income. The same thresholds cover HELP (HECS), VET Student Loans, SFSS, Student Start-up Loans, ABSTUDY SSL and Australian Apprenticeship Support Loans.
 
 Published 14 November 2026. Last reviewed 23 November 2026. Source checked 14 November 2026.
 
@@ -691,19 +691,19 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ---
 
-# What is the GIC rate for January to March 2027? 11.93%
+# What is the GIC rate for October to December 2026? 11.51%
 
 Source: https://duguid.com.au/rates/general-interest-charge/
 
-> 11.93% a year, 0.03268493% a day, for January to March 2027. Every quarter’s GIC rate since July 1999 from the ATO, and how section 8AAD sets it.
+> 11.51% a year, 0.03153425% a day, for October to December 2026, then 11.93% for January to March 2027. Every quarter’s GIC rate since July 1999, from the ATO.
 
-11.93%
+11.51%
 
 # General interest charge rate
 
-11.93% a year for January to March 2027 (0.03268493% a day). For October to December 2026 the rate is 11.51% a year (0.03153425% a day).
+11.51% a year for October to December 2026 (0.03153425% a day). For January to March 2027 the rate is 11.93% a year (0.03268493% a day).
 
-The rate changes each quarter. Section 8AAD of the <em>Taxation Administration Act 1953</em> sets it at the Reserve Bank’s monthly average yield of 90-day Bank Accepted Bills for a month before the quarter, plus 7 percentage points, and the rate for a day is that annual rate divided by the days in the calendar year.
+The rate changes each quarter. Section 8AAD of the Taxation Administration Act 1953 sets it at the Reserve Bank’s monthly average yield of 90-day Bank Accepted Bills for a month before the quarter, plus 7 percentage points, and the rate for a day is that annual rate divided by the days in the calendar year.
 
 Published 15 November 2026. Last reviewed 12 December 2026. Source checked 12 December 2026.
 
@@ -850,9 +850,9 @@ Period: October to December 2026 quarter (92 days in a 365-day calendar year). B
 
 ## Common questions
 
-### What is the GIC rate for January to March 2027?
+### What is the GIC rate for October to December 2026?
 
-11.93% a year, or 0.03268493% a day, as the ATO lists it. For October to December 2026 the rate is 11.51% a year (0.03153425% a day).
+11.51% a year, or 0.03153425% a day, as the ATO lists it. For January to March 2027 the rate is 11.93% a year (0.03268493% a day).
 
 ### How is the general interest charge rate set?
 

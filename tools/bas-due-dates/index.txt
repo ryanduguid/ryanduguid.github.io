@@ -2,13 +2,15 @@
 
 Source: https://duguid.com.au/tools/bas-due-dates/
 
-> Monthly and quarterly BAS due dates for 2026-27, with the online and registered agent concessions, each checked at the ATO on 15 November 2026, and a CSV.
+> Monthly and quarterly BAS due dates for 2026-27, online and through an agent, with the dates for tax returns and FBT returns lodged by a tax agent.
 
 # BAS due dates for 2026-27
 
-The ATO’s lodgment and payment due dates for monthly and quarterly BAS covering 2026-27, with the dates for lodging online yourself and through a registered BAS agent. Each date was checked at its ATO page on 15 November 2026.
+The ATO’s lodgment and payment due dates for monthly and quarterly BAS covering 2026-27, with the dates for lodging online yourself and through a registered BAS agent. Each BAS date was checked at its ATO page on 15 November 2026.
 
-Published 15 November 2026. Last reviewed 6 December 2026. Sources checked 6 December 2026.
+The dates for tax returns through a tax agent follow.
+
+Published 15 November 2026. Last reviewed 24 December 2026. BAS sources checked 6 December 2026; tax return sources checked 24 December 2026.
 
 ## Monthly BAS due dates for 2026-27
 
@@ -87,9 +89,38 @@ The agent dates are the BAS agent lodgment program for 2026-27. They apply to el
 
 The December monthly date of 21 February 2027 is for business clients with turnover up to $10 million who report GST monthly and lodge electronically through a registered agent. Other monthly statements have no agent concession.
 
+## Tax return due dates through a tax agent, 2026-27
+
+A registered tax agent’s client can lodge later than 31 October under the ATO’s registered agent lodgment program. The dates below are the program for 1 July 2026 to 30 June 2027, so they cover income tax returns for 2025-26 and the FBT return for the year ending 31 March 2027. They are for clients with a 30 June year end.
+
+For the 2025-26 income tax return, the agent had to tell the ATO it acts for the client by 31 October 2026. A client who joined later and used to lodge their own return is not covered and may have an earlier due date; anyone else who joined later should ask the agent for the date the ATO shows. The agent must also lodge the return electronically.
+
+The agent’s own ATO client list prevails. The ATO calls its published dates a guide only, and a client’s date can change with their circumstances. Ask the agent for the date the ATO shows against your name.
+
+Lodgment and payment dates for returns through a registered tax agent, 2026-27 program
+
+Client and return | Lodgment date | Payment date | Condition | ATO page
+Individuals and trusts with a prior year return outstanding | Sat 31 Oct 2026 | 21 days after the lodgment due date, or after the notice of assessment is received if later | A return for an earlier year was outstanding as at 30 June 2026. If every overdue return was lodged by 31 October 2026, the normal program dates apply instead. A client prosecuted for not lodging may have another date in the ATO’s letter. | Individuals and trusts
+Large and medium trusts, taxable | Sun 31 Jan 2027 | 21 days after the lodgment due date, or after the notice of assessment is received if later | Total income above $10 million in the latest year lodged, and taxable in that year. | Individuals and trusts
+Large and medium trusts, non-taxable or new | Sun 28 Feb 2027 | 21 days after the lodgment due date, or after the notice of assessment is received if later | Total income above $10 million in the latest year lodged and non-taxable in that year, or a new registrant. | Individuals and trusts
+Individuals and trusts with a large last tax bill | Wed 31 Mar 2027 | 21 days after the lodgment due date, or after the notice of assessment is received if later | The latest return resulted in a tax liability of $20,000 or more. Large and medium trusts are excluded. | Individuals and trusts
+All other individuals and trusts | Sat 15 May 2027 | Lodged by 12 February 2027: Sun 21 Mar 2027. Lodged from 13 February to 12 March 2027: Wed 21 Apr 2027. Lodged from 13 March 2027: Sat 5 Jun 2027 | Not required earlier, including new registrations. The notice of assessment may give a later payment date. | Individuals and trusts
+Individuals, partnerships and trusts due 15 May: 5 June concession | Sat 5 Jun 2027 | Sat 5 Jun 2027 | Without penalty only if the return is lodged and any payment required is also made by 5 June. No application is needed, but a date after 5 June needs a deferral. | Individuals and trusts
+Companies and super funds with a prior year return outstanding | Sat 31 Oct 2026 | Tue 1 Dec 2026 | A return for an earlier year was outstanding as at 30 June 2026. If every overdue return was lodged by 31 October 2026, the normal program dates apply instead. The row also covers a client prosecuted for not lodging and advised of this date. | Companies and super funds
+Large and medium companies and super funds, taxable | Sun 31 Jan 2027 | Tue 1 Dec 2026 | The 2025 return was taxable, unless required earlier. Payment falls due before lodgment. | Companies and super funds
+Large and medium companies and super funds, non-taxable or new, new SMSFs and new heads of consolidated groups | Sun 28 Feb 2027 | Sun 28 Feb 2027 | The 2025 return was non-taxable or was made not necessary by 30 June 2026, or the client is a new registrant. A new SMSF may be required earlier. | Companies and super funds
+Companies and super funds with income above $2 million | Wed 31 Mar 2027 | Wed 31 Mar 2027 | Total income of more than $2 million in 2024-25, unless required earlier. | Companies and super funds
+All other companies and super funds | Sat 15 May 2027 | Sat 15 May 2027 | All remaining clients of the tax agent, including new registrants that are not large or medium, heads of consolidated groups or SMSFs. | Companies and super funds
+Companies and super funds due 15 May: 5 June concession | Sat 5 Jun 2027 | Sat 5 Jun 2027 | Both the prior year and the current year are non-taxable or result in a refund. It excludes large and medium taxpayers and heads of consolidated groups. The lodgment date stays 15 May: the ATO waives penalties if the return is lodged by 5 June. | Companies and super funds
+FBT return for the year ending 31 March 2027 | Fri 25 Jun 2027 if lodged electronically, Fri 21 May 2027 on paper | The same date as lodgment | Appoint the tax agent for FBT, and have the client added to the agent’s FBT client list, by 21 May 2027. | FBT return
+
+For an individual or trust whose return is not due on 15 May, a notice of assessment counts as received 7 business days after the ATO issues it. If that return is lodged late, payment is due 21 days after the lodgment due date. When a due date falls on a weekend or public holiday, the agent can lodge and the client can pay on the next business day. The ATO describes 5 June as a concession for companies and super funds, not a due date, so check with the ATO before relying on a day after Saturday 5 June 2027.
+
+The table leaves out companies and super funds the ATO requires to lodge early, companies that are not full self-assessment taxpayers, members leaving a consolidated group and clients with a substituted accounting period. Someone who lodges their own return does not get these dates.
+
 ## What the BAS tables cover
 
-The tables cover the BAS periods from 1 July 2026 to 30 June 2027 for businesses that report GST monthly or quarterly. The ATO shows the due date for lodging and paying on each activity statement, so check it there before relying on a date here.
+The BAS tables cover the BAS periods from 1 July 2026 to 30 June 2027 for businesses that report GST monthly or quarterly. The ATO shows the due date for lodging and paying on each activity statement, so check it there before relying on a date here.
 
 They do not cover:
 
@@ -99,7 +130,7 @@ They do not cover:
 
 ## Sources
 
-Each source below was read on 6 December 2026.
+Each BAS source below was read on 6 December 2026.
 
 - ATO, Due dates for lodging and paying your BAS, last updated 17 September 2026: the monthly and quarterly due dates, quarter 2 and the weekend and public holiday rule.
 - ATO, Activity statements (due dates by topic), last updated 11 December 2017: the online due dates of 11 November, 12 May and 11 August.
@@ -115,11 +146,28 @@ Each source below was read on 6 December 2026.
 - SafeWork SA, Public holidays: Christmas Eve and New Year’s Eve 2026 from 7pm to midnight.
 - WorkSafe Tasmania, Public holidays: the King Island Show holiday on 2 March 2027, King Island only.
 
+### Sources for the tax agent dates
+
+Each ATO page below was read on 24 December 2026.
+
+- ATO, Individuals and trusts, last updated 1 July 2026: the tax agent dates for individuals, partnerships and trusts, their payment dates and the 5 June concession.
+- ATO, Companies and super funds, last updated 1 July 2026: the tax agent dates for companies and super funds and their 5 June concession.
+- ATO, FBT return, last updated 1 July 2026: the electronic and paper dates and the FBT client list.
+- ATO, About the lodgment program, last updated 1 July 2026: the published dates are a guide only and are for 30 June balancers, and the next business day.
+- ATO, Ensure clients are covered by your lodgment program, last updated 1 July 2026: the last days for an agent to add a client for income tax and FBT, and electronic lodgment.
+- ATO, Taxpayers with overdue tax returns, last updated 1 July 2026: the 31 October 2026 date and when the normal program dates apply instead.
+
 ## Links
 
+- tax returns through a tax agent: https://duguid.com.au/tools/bas-due-dates/#tax-agent-returns
 - Download both tables as CSV: https://duguid.com.au/tools/bas-due-dates/bas-due-dates-2026-27.csv
 - Payday Super business days: https://duguid.com.au/tools/payday-super/business-days/
 - Download the public holiday table as CSV: https://duguid.com.au/tools/bas-due-dates/public-holidays-2026-27.csv
+- by 31 October 2026: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/managing-your-lodgment-program/ensure-clients-are-covered-by-your-lodgment-program
+- every overdue return was lodged by 31 October 2026: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/taxpayers-with-overdue-tax-returns
+- Individuals and trusts: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/due-dates-for-tax-returns-by-client-type/individuals-and-trusts
+- Companies and super funds: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/due-dates-for-tax-returns-by-client-type/companies-and-super-funds
+- FBT return: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/due-dates-by-obligation-type/fbt-return
 - Due dates for lodging and paying your BAS: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/due-dates-for-lodging-and-paying-your-bas
 - Activity statements: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/due-dates-for-lodging-and-paying/due-dates-by-topic/activity-statements
 - Two week lodgment concession: terms and conditions: https://www.ato.gov.au/online-services/businesses-and-organisations-online-services/lodgments-in-online-services-for-business/two-week-lodgment-concession-terms-and-conditions
@@ -133,3 +181,4 @@ Each source below was read on 6 December 2026.
 - Victorian public holidays 2026: https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2026
 - Public holidays: https://www.safework.sa.gov.au/resources/public-holidays
 - Public holidays: https://worksafe.tas.gov.au/topics/laws-and-compliance/public-holidays
+- About the lodgment program: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/about-the-lodgment-program

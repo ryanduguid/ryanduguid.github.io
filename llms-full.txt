@@ -18,7 +18,7 @@ Free calculators, ATO rate tables and open source review tools. No sign-up. Calc
 
 Browse all tools View rates
 
-110: Business calculators 25: Individual tax, pay and super 7,430: Depreciation effective lives 100: Accounting questions 199: Excel LAMBDA functions
+110: Business calculators 25: Individual tax, pay and super 7,430: Depreciation effective lives 101: Accounting questions 199: Excel LAMBDA functions
 
 ## Work out the GST
 
@@ -102,7 +102,7 @@ Last reviewed 23 December 2026.
 - 110: Business calculators: https://duguid.com.au/tools/business-calculators/
 - 25: Individual tax, pay and super: https://duguid.com.au/tools/individual-tax/
 - 7,430: Depreciation effective lives: https://duguid.com.au/tools/depreciation-rates/
-- 100: Accounting questions: https://duguid.com.au/tools/accounting-questions/
+- 101: Accounting questions: https://duguid.com.au/tools/accounting-questions/
 - 199: Excel LAMBDA functions: https://duguid.com.au/tools/ozzit/
 - Open the GST calculator: https://duguid.com.au/tools/business-calculators/gst/
 - Workpaper Review Gate: https://duguid.com.au/tools/workpaper-review-gate/
@@ -1846,7 +1846,7 @@ Australian rates across 11 enacted tables and one table of announced measures. E
 
 Rate changes Year-pinned CSVs Depreciation BAS due dates
 
-Last reviewed 15 December 2026.
+Last reviewed 24 December 2026.
 
 ## Super guarantee rate history
 
@@ -1946,9 +1946,9 @@ Primary source Download CSV
 
 ## Individual income tax rates for residents
 
-14%
+15%
 
-14% on taxable income from $18,201 to $45,000 for 2027-28 under enacted law, then 30%, 37% and 45%. The ATO had published Medicare levy low-income thresholds to 2025-26 only when checked on 17 November 2026, so the 2026-27 and 2027-28 thresholds are the Medicare Levy Act’s.
+15% on taxable income from $18,201 to $45,000 for 2026-27, then 30%, 37% and 45%. Under enacted law the 15% falls to 14% for 2027-28. The ATO had published Medicare levy low-income thresholds to 2025-26 only when checked on 17 November 2026, so the 2026-27 and 2027-28 thresholds are the Medicare Levy Act’s.
 
 Source checked
 
@@ -1994,9 +1994,9 @@ Primary source Download CSV
 
 ## General interest charge rate
 
-11.93%
+11.51%
 
-11.93% a year for January to March 2027, 0.03268493% a day, compounding daily on unpaid tax.
+11.51% a year for October to December 2026, 0.03153425% a day, compounding daily on unpaid tax. From 1 January 2027 it is 11.93%.
 
 Source checked
 
@@ -2933,9 +2933,9 @@ Source: https://duguid.com.au/rates/div7a-benchmark-rate/
 
 # Division 7A benchmark interest rate
 
-The benchmark interest rate for the 2026-27 income year is 8.77% for companies with a 30 June year end.
+The Division 7A (Div 7A) benchmark interest rate for the 2026-27 income year is 8.77% for companies with a 30 June year end.
 
-Section 109N(2) of the <em>Income Tax Assessment Act 1936</em> does not name a figure: it points at the Reserve Bank’s indicator lending rate for bank variable housing loans, the last one published before the income year starts. That makes the rate something you can derive and check yourself.
+Section 109N(2) of the Income Tax Assessment Act 1936 does not name a figure: it points at the Reserve Bank’s indicator lending rate for bank variable housing loans, the last one published before the income year starts. That makes the rate something you can derive and check yourself.
 
 Published 24 August 2026. Last reviewed 3 November 2026. Source checked 13 November 2026.
 
@@ -3450,17 +3450,17 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ---
 
-# What tax rate applies above $18,200 for 2027-28? 14%
+# What tax rate applies above $18,200 for 2026-27? 15%
 
 Source: https://duguid.com.au/rates/individual-income-tax/
 
-> 14% on taxable income from $18,201 to $45,000 for 2027-28 under enacted law, then 30%, 37% and 45%. Resident rates back to 2019-20 and Medicare levy thresholds.
+> 15% on taxable income from $18,201 to $45,000 for 2026-27, then 30%, 37% and 45%. Resident rates for 2019-20 to 2027-28 and Medicare levy thresholds.
 
-14%
+15%
 
 # Individual income tax rates for residents
 
-14% is the first rate above the $18,200 tax-free threshold for 2027-28 under enacted law, down from 15% for 2026-27 and 16% for 2024-25 and 2025-26.
+15% is the first rate above the $18,200 tax-free threshold for 2026-27, down from 16% for 2024-25 and 2025-26. Under enacted law it falls to 14% for 2027-28.
 
 These are the rates for someone who was an Australian resident for tax purposes for the full year and is entitled to the full tax-free threshold: the ATO’s to 2026-27 and, for 2027-28, the Income Tax Rates Act 1986’s as the 2025 amending Act sets them. They do not include the 2% Medicare levy. When checked on 17 November 2026 the ATO had published Medicare levy low-income thresholds to 2025-26 only, so the 2026-27 and 2027-28 thresholds are the Medicare Levy Act’s.
 
@@ -3474,18 +3474,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 The interactive chart needs JavaScript. The published table below gives all values.
 
-2027-28 resident marginal income tax rate steps across taxable income brackets.
-
-## Rates for 2027-28
-
-14% on taxable income from $18,201 to $45,000 for 2027-28. Schedule 1 item 2 to the Treasury Laws Amendment (More Cost of Living Relief) Act 2025 (No. 28, 2025) adds this table to Schedule 7 of the Income Tax Rates Act 1986 for 2027-28 and later years. The other rates and band limits do not change.
-
-Taxable income | Tax on this income
-$0 to $18,200 | Nil
-$18,201 to $45,000 | 14% of the excess over $18,200
-$45,001 to $135,000 | $3,752 plus 30% of the excess over $45,000
-$135,001 to $190,000 | $30,752 plus 37% of the excess over $135,000
-$190,001 and over | $51,102 plus 45% of the excess over $190,000
+2026-27 resident marginal income tax rate steps across taxable income brackets.
 
 ## Rates for 2026-27
 
@@ -3497,6 +3486,17 @@ $18,201 to $45,000 | 15% of the excess over $18,200
 $45,001 to $135,000 | $4,020 plus 30% of the excess over $45,000
 $135,001 to $190,000 | $31,020 plus 37% of the excess over $135,000
 $190,001 and over | $51,370 plus 45% of the excess over $190,000
+
+## Rates for 2027-28
+
+14% on taxable income from $18,201 to $45,000 for 2027-28. Schedule 1 item 2 to the Treasury Laws Amendment (More Cost of Living Relief) Act 2025 (No. 28, 2025) adds this table to Schedule 7 of the Income Tax Rates Act 1986 for 2027-28 and later years. The other rates and band limits do not change.
+
+Taxable income | Tax on this income
+$0 to $18,200 | Nil
+$18,201 to $45,000 | 14% of the excess over $18,200
+$45,001 to $135,000 | $3,752 plus 30% of the excess over $45,000
+$135,001 to $190,000 | $30,752 plus 37% of the excess over $135,000
+$190,001 and over | $51,102 plus 45% of the excess over $190,000
 
 ## Rates for 2019-20 to 2025-26
 
@@ -3549,14 +3549,6 @@ Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: Stage 3 reside
 
 ## Common questions
 
-### What are the resident income tax rates for 2027-28?
-
-Nil up to $18,200, 14% from $18,201 to $45,000, 30% from $45,001 to $135,000, 37% from $135,001 to $190,000 and 45% from $190,001, each on the income in that band. Schedule 1 to the Treasury Laws Amendment (More Cost of Living Relief) Act 2025 sets them for 2027-28 and later years. The rates do not include the 2% Medicare levy.
-
-### What changes for 2027-28?
-
-The rate on taxable income from $18,201 to $45,000 falls from 15% to 14%, so the tax on $45,000 falls from $4,020 to $3,752. The band limits do not change.
-
 ### What are the resident income tax rates for 2026-27?
 
 Nil up to $18,200, 15% from $18,201 to $45,000, 30% from $45,001 to $135,000, 37% from $135,001 to $190,000 and 45% from $190,001, each on the income in that band. The rates do not include the 2% Medicare levy.
@@ -3564,6 +3556,14 @@ Nil up to $18,200, 15% from $18,201 to $45,000, 30% from $45,001 to $135,000, 37
 ### What changed for 2026-27?
 
 The rate on taxable income from $18,201 to $45,000 fell from 16% to 15%, so the tax on $45,000 fell from $4,288 to $4,020. The band limits did not change.
+
+### What are the resident income tax rates for 2027-28?
+
+Nil up to $18,200, 14% from $18,201 to $45,000, 30% from $45,001 to $135,000, 37% from $135,001 to $190,000 and 45% from $190,001, each on the income in that band. Schedule 1 to the Treasury Laws Amendment (More Cost of Living Relief) Act 2025 sets them for 2027-28 and later years. The rates do not include the 2% Medicare levy.
+
+### What changes for 2027-28?
+
+The rate on taxable income from $18,201 to $45,000 falls from 15% to 14%, so the tax on $45,000 falls from $4,020 to $3,752. The band limits do not change.
 
 ### What are the 2026-27 Medicare levy low-income thresholds?
 
@@ -3614,7 +3614,7 @@ $69,528
 
 $69,528 for 2026-27. No compulsory repayment is due on repayment income up to that amount; above it the repayment is 15c for each dollar over $69,528.
 
-From 2025-26 the rates apply only to repayment income above each threshold, until repayment income reaches the top threshold, when the repayment is 10% of all of it. For 2024-25 and earlier one rate applied to the whole repayment income. The same thresholds cover HELP, VET Student Loans, SFSS, Student Start-up Loans, ABSTUDY SSL and Australian Apprenticeship Support Loans.
+From 2025-26 the rates apply only to repayment income above each threshold, until repayment income reaches the top threshold, when the repayment is 10% of all of it. For 2024-25 and earlier one rate applied to the whole repayment income. The same thresholds cover HELP (HECS), VET Student Loans, SFSS, Student Start-up Loans, ABSTUDY SSL and Australian Apprenticeship Support Loans.
 
 Published 14 November 2026. Last reviewed 23 November 2026. Source checked 14 November 2026.
 
@@ -3832,19 +3832,19 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ---
 
-# What is the GIC rate for January to March 2027? 11.93%
+# What is the GIC rate for October to December 2026? 11.51%
 
 Source: https://duguid.com.au/rates/general-interest-charge/
 
-> 11.93% a year, 0.03268493% a day, for January to March 2027. Every quarter’s GIC rate since July 1999 from the ATO, and how section 8AAD sets it.
+> 11.51% a year, 0.03153425% a day, for October to December 2026, then 11.93% for January to March 2027. Every quarter’s GIC rate since July 1999, from the ATO.
 
-11.93%
+11.51%
 
 # General interest charge rate
 
-11.93% a year for January to March 2027 (0.03268493% a day). For October to December 2026 the rate is 11.51% a year (0.03153425% a day).
+11.51% a year for October to December 2026 (0.03153425% a day). For January to March 2027 the rate is 11.93% a year (0.03268493% a day).
 
-The rate changes each quarter. Section 8AAD of the <em>Taxation Administration Act 1953</em> sets it at the Reserve Bank’s monthly average yield of 90-day Bank Accepted Bills for a month before the quarter, plus 7 percentage points, and the rate for a day is that annual rate divided by the days in the calendar year.
+The rate changes each quarter. Section 8AAD of the Taxation Administration Act 1953 sets it at the Reserve Bank’s monthly average yield of 90-day Bank Accepted Bills for a month before the quarter, plus 7 percentage points, and the rate for a day is that annual rate divided by the days in the calendar year.
 
 Published 15 November 2026. Last reviewed 12 December 2026. Source checked 12 December 2026.
 
@@ -3991,9 +3991,9 @@ Period: October to December 2026 quarter (92 days in a 365-day calendar year). B
 
 ## Common questions
 
-### What is the GIC rate for January to March 2027?
+### What is the GIC rate for October to December 2026?
 
-11.93% a year, or 0.03268493% a day, as the ATO lists it. For October to December 2026 the rate is 11.51% a year (0.03153425% a day).
+11.51% a year, or 0.03153425% a day, as the ATO lists it. For January to March 2027 the rate is 11.93% a year (0.03268493% a day).
 
 ### How is the general interest charge rate set?
 
@@ -4245,7 +4245,7 @@ Understand why profit and cash differ: A delayed receipt creates a cash shortfal
 
 7,430 assets Depreciation effective lives: Schedule 2 effective lives by industry and asset, with diminishing value and prime cost.
 
-100 prompts Accounting questions: Review prompts across 10 topics with legislative citations and explicit refusal boundaries.
+101 prompts Accounting questions: Review prompts across 10 topics with legislative citations and explicit refusal boundaries.
 
 199 functions Ozzit Excel LAMBDA library: Native Excel LAMBDA functions for GST, financial years, depreciation, loans and AASB 16 leases.
 
@@ -4475,7 +4475,7 @@ OpenAccountants tax guides for coding agents Xero Python SDK (official) Xero Nod
 - Check a BAS pack before manager review: See missing work and unresolved items in a sample pack. Executable runs without Python or Rust.: https://duguid.com.au/tools/workpaper-review-gate/
 - 25 calculators Individual tax calculators: Income tax, take-home pay, study loans, super contributions, salary packaging and offsets.: https://duguid.com.au/tools/individual-tax/
 - 7,430 assets Depreciation effective lives: Schedule 2 effective lives by industry and asset, with diminishing value and prime cost.: https://duguid.com.au/tools/depreciation-rates/
-- 100 prompts Accounting questions: Review prompts across 10 topics with legislative citations and explicit refusal boundaries.: https://duguid.com.au/tools/accounting-questions/
+- 101 prompts Accounting questions: Review prompts across 10 topics with legislative citations and explicit refusal boundaries.: https://duguid.com.au/tools/accounting-questions/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 - Works with Xero and Claude: https://duguid.com.au/works-with/
 - Xero trial balance CSV export tool: https://duguid.com.au/tools/xero-trial-balance/
@@ -5474,13 +5474,15 @@ Each source below was read on 14 November 2026.
 
 Source: https://duguid.com.au/tools/bas-due-dates/
 
-> Monthly and quarterly BAS due dates for 2026-27, with the online and registered agent concessions, each checked at the ATO on 15 November 2026, and a CSV.
+> Monthly and quarterly BAS due dates for 2026-27, online and through an agent, with the dates for tax returns and FBT returns lodged by a tax agent.
 
 # BAS due dates for 2026-27
 
-The ATO’s lodgment and payment due dates for monthly and quarterly BAS covering 2026-27, with the dates for lodging online yourself and through a registered BAS agent. Each date was checked at its ATO page on 15 November 2026.
+The ATO’s lodgment and payment due dates for monthly and quarterly BAS covering 2026-27, with the dates for lodging online yourself and through a registered BAS agent. Each BAS date was checked at its ATO page on 15 November 2026.
 
-Published 15 November 2026. Last reviewed 6 December 2026. Sources checked 6 December 2026.
+The dates for tax returns through a tax agent follow.
+
+Published 15 November 2026. Last reviewed 24 December 2026. BAS sources checked 6 December 2026; tax return sources checked 24 December 2026.
 
 ## Monthly BAS due dates for 2026-27
 
@@ -5559,9 +5561,38 @@ The agent dates are the BAS agent lodgment program for 2026-27. They apply to el
 
 The December monthly date of 21 February 2027 is for business clients with turnover up to $10 million who report GST monthly and lodge electronically through a registered agent. Other monthly statements have no agent concession.
 
+## Tax return due dates through a tax agent, 2026-27
+
+A registered tax agent’s client can lodge later than 31 October under the ATO’s registered agent lodgment program. The dates below are the program for 1 July 2026 to 30 June 2027, so they cover income tax returns for 2025-26 and the FBT return for the year ending 31 March 2027. They are for clients with a 30 June year end.
+
+For the 2025-26 income tax return, the agent had to tell the ATO it acts for the client by 31 October 2026. A client who joined later and used to lodge their own return is not covered and may have an earlier due date; anyone else who joined later should ask the agent for the date the ATO shows. The agent must also lodge the return electronically.
+
+The agent’s own ATO client list prevails. The ATO calls its published dates a guide only, and a client’s date can change with their circumstances. Ask the agent for the date the ATO shows against your name.
+
+Lodgment and payment dates for returns through a registered tax agent, 2026-27 program
+
+Client and return | Lodgment date | Payment date | Condition | ATO page
+Individuals and trusts with a prior year return outstanding | Sat 31 Oct 2026 | 21 days after the lodgment due date, or after the notice of assessment is received if later | A return for an earlier year was outstanding as at 30 June 2026. If every overdue return was lodged by 31 October 2026, the normal program dates apply instead. A client prosecuted for not lodging may have another date in the ATO’s letter. | Individuals and trusts
+Large and medium trusts, taxable | Sun 31 Jan 2027 | 21 days after the lodgment due date, or after the notice of assessment is received if later | Total income above $10 million in the latest year lodged, and taxable in that year. | Individuals and trusts
+Large and medium trusts, non-taxable or new | Sun 28 Feb 2027 | 21 days after the lodgment due date, or after the notice of assessment is received if later | Total income above $10 million in the latest year lodged and non-taxable in that year, or a new registrant. | Individuals and trusts
+Individuals and trusts with a large last tax bill | Wed 31 Mar 2027 | 21 days after the lodgment due date, or after the notice of assessment is received if later | The latest return resulted in a tax liability of $20,000 or more. Large and medium trusts are excluded. | Individuals and trusts
+All other individuals and trusts | Sat 15 May 2027 | Lodged by 12 February 2027: Sun 21 Mar 2027. Lodged from 13 February to 12 March 2027: Wed 21 Apr 2027. Lodged from 13 March 2027: Sat 5 Jun 2027 | Not required earlier, including new registrations. The notice of assessment may give a later payment date. | Individuals and trusts
+Individuals, partnerships and trusts due 15 May: 5 June concession | Sat 5 Jun 2027 | Sat 5 Jun 2027 | Without penalty only if the return is lodged and any payment required is also made by 5 June. No application is needed, but a date after 5 June needs a deferral. | Individuals and trusts
+Companies and super funds with a prior year return outstanding | Sat 31 Oct 2026 | Tue 1 Dec 2026 | A return for an earlier year was outstanding as at 30 June 2026. If every overdue return was lodged by 31 October 2026, the normal program dates apply instead. The row also covers a client prosecuted for not lodging and advised of this date. | Companies and super funds
+Large and medium companies and super funds, taxable | Sun 31 Jan 2027 | Tue 1 Dec 2026 | The 2025 return was taxable, unless required earlier. Payment falls due before lodgment. | Companies and super funds
+Large and medium companies and super funds, non-taxable or new, new SMSFs and new heads of consolidated groups | Sun 28 Feb 2027 | Sun 28 Feb 2027 | The 2025 return was non-taxable or was made not necessary by 30 June 2026, or the client is a new registrant. A new SMSF may be required earlier. | Companies and super funds
+Companies and super funds with income above $2 million | Wed 31 Mar 2027 | Wed 31 Mar 2027 | Total income of more than $2 million in 2024-25, unless required earlier. | Companies and super funds
+All other companies and super funds | Sat 15 May 2027 | Sat 15 May 2027 | All remaining clients of the tax agent, including new registrants that are not large or medium, heads of consolidated groups or SMSFs. | Companies and super funds
+Companies and super funds due 15 May: 5 June concession | Sat 5 Jun 2027 | Sat 5 Jun 2027 | Both the prior year and the current year are non-taxable or result in a refund. It excludes large and medium taxpayers and heads of consolidated groups. The lodgment date stays 15 May: the ATO waives penalties if the return is lodged by 5 June. | Companies and super funds
+FBT return for the year ending 31 March 2027 | Fri 25 Jun 2027 if lodged electronically, Fri 21 May 2027 on paper | The same date as lodgment | Appoint the tax agent for FBT, and have the client added to the agent’s FBT client list, by 21 May 2027. | FBT return
+
+For an individual or trust whose return is not due on 15 May, a notice of assessment counts as received 7 business days after the ATO issues it. If that return is lodged late, payment is due 21 days after the lodgment due date. When a due date falls on a weekend or public holiday, the agent can lodge and the client can pay on the next business day. The ATO describes 5 June as a concession for companies and super funds, not a due date, so check with the ATO before relying on a day after Saturday 5 June 2027.
+
+The table leaves out companies and super funds the ATO requires to lodge early, companies that are not full self-assessment taxpayers, members leaving a consolidated group and clients with a substituted accounting period. Someone who lodges their own return does not get these dates.
+
 ## What the BAS tables cover
 
-The tables cover the BAS periods from 1 July 2026 to 30 June 2027 for businesses that report GST monthly or quarterly. The ATO shows the due date for lodging and paying on each activity statement, so check it there before relying on a date here.
+The BAS tables cover the BAS periods from 1 July 2026 to 30 June 2027 for businesses that report GST monthly or quarterly. The ATO shows the due date for lodging and paying on each activity statement, so check it there before relying on a date here.
 
 They do not cover:
 
@@ -5571,7 +5602,7 @@ They do not cover:
 
 ## Sources
 
-Each source below was read on 6 December 2026.
+Each BAS source below was read on 6 December 2026.
 
 - ATO, Due dates for lodging and paying your BAS, last updated 17 September 2026: the monthly and quarterly due dates, quarter 2 and the weekend and public holiday rule.
 - ATO, Activity statements (due dates by topic), last updated 11 December 2017: the online due dates of 11 November, 12 May and 11 August.
@@ -5587,11 +5618,28 @@ Each source below was read on 6 December 2026.
 - SafeWork SA, Public holidays: Christmas Eve and New Year’s Eve 2026 from 7pm to midnight.
 - WorkSafe Tasmania, Public holidays: the King Island Show holiday on 2 March 2027, King Island only.
 
+### Sources for the tax agent dates
+
+Each ATO page below was read on 24 December 2026.
+
+- ATO, Individuals and trusts, last updated 1 July 2026: the tax agent dates for individuals, partnerships and trusts, their payment dates and the 5 June concession.
+- ATO, Companies and super funds, last updated 1 July 2026: the tax agent dates for companies and super funds and their 5 June concession.
+- ATO, FBT return, last updated 1 July 2026: the electronic and paper dates and the FBT client list.
+- ATO, About the lodgment program, last updated 1 July 2026: the published dates are a guide only and are for 30 June balancers, and the next business day.
+- ATO, Ensure clients are covered by your lodgment program, last updated 1 July 2026: the last days for an agent to add a client for income tax and FBT, and electronic lodgment.
+- ATO, Taxpayers with overdue tax returns, last updated 1 July 2026: the 31 October 2026 date and when the normal program dates apply instead.
+
 ## Links
 
+- tax returns through a tax agent: https://duguid.com.au/tools/bas-due-dates/#tax-agent-returns
 - Download both tables as CSV: https://duguid.com.au/tools/bas-due-dates/bas-due-dates-2026-27.csv
 - Payday Super business days: https://duguid.com.au/tools/payday-super/business-days/
 - Download the public holiday table as CSV: https://duguid.com.au/tools/bas-due-dates/public-holidays-2026-27.csv
+- by 31 October 2026: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/managing-your-lodgment-program/ensure-clients-are-covered-by-your-lodgment-program
+- every overdue return was lodged by 31 October 2026: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/taxpayers-with-overdue-tax-returns
+- Individuals and trusts: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/due-dates-for-tax-returns-by-client-type/individuals-and-trusts
+- Companies and super funds: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/due-dates-for-tax-returns-by-client-type/companies-and-super-funds
+- FBT return: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/due-dates-by-obligation-type/fbt-return
 - Due dates for lodging and paying your BAS: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/due-dates-for-lodging-and-paying-your-bas
 - Activity statements: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/due-dates-for-lodging-and-paying/due-dates-by-topic/activity-statements
 - Two week lodgment concession: terms and conditions: https://www.ato.gov.au/online-services/businesses-and-organisations-online-services/lodgments-in-online-services-for-business/two-week-lodgment-concession-terms-and-conditions
@@ -5605,6 +5653,7 @@ Each source below was read on 6 December 2026.
 - Victorian public holidays 2026: https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2026
 - Public holidays: https://www.safework.sa.gov.au/resources/public-holidays
 - Public holidays: https://worksafe.tas.gov.au/topics/laws-and-compliance/public-holidays
+- About the lodgment program: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/about-the-lodgment-program
 
 ---
 
@@ -6939,6 +6988,10 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 Date | Change
 24 December 2026 | The first home owner grant calculator takes contracts to 30 June 2027, when Tasmania’s current grant ends, and shows the date its rules were read beside each result. For a home bought in New South Wales, Queensland or Western Australia, enter an unencumbered value above the price and the transfer duty is worked out on that value; a Queensland price below it can rule out the first home concession. A home built in Western Australia is tested against the cap with the land at the greater of its price and its unencumbered value, and the page gives the date to value that land and lists the prior ownership rules for Queensland, South Australia and the Northern Territory.
 24 December 2026 | The Victorian property taxes calculator covers 2027 as well as 2025 and 2026, and lists the vacant residential land tax exemptions and the 15 February 2027 notification date.
+24 December 2026 | BAS due dates adds the 2026-27 lodgment and payment dates for tax returns and FBT returns lodged by a registered tax agent, with the condition on each and its ATO page.
+24 December 2026 | Accounting questions answers whether an unpaid trust distribution to a company is a Division 7A loan after the High Court’s decision in Bendel, making 101 questions.
+24 December 2026 | Investments and NSW questions, the rental property calculator and the CGT calculator explain the changes from 1 July 2027 to rental losses and to splitting a capital gain, with the ATO’s pages. The calculators cover the same years as before.
+24 December 2026 | Individual income tax rates and the general interest charge rate lead with the period in force, with the next one beside it, and the take-home pay calculator opens on 2026-27. Links already shared keep their own year.
 24 December 2026 | Each asset page in depreciation rates now opens the calculator with that asset’s effective life filled in, says when a capped life may replace it, and links to the instant asset write-off and depreciation pools calculators.
 23 December 2026 | The Claude Code and Codex commands in the AI tools installation guide name release 0.17.2 of Aus Accounting MCP. Without a version, uvx can run an older copy that is already installed.
 23 December 2026 | The small business roll-over in CGT roll-overs shows the gain that comes back, and when, if no replacement asset is listed and nothing qualifies in time. The tool for a browser’s AI assistant now returns the roll-over’s warnings too.
@@ -7300,6 +7353,14 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
 - first home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - Victorian property taxes calculator: https://duguid.com.au/tools/business-calculators/vic-property-taxes/
+- BAS due dates: https://duguid.com.au/tools/bas-due-dates/#tax-agent-returns
+- Accounting questions: https://duguid.com.au/tools/accounting-questions/company-compliance/#q101
+- Investments and NSW questions: https://duguid.com.au/tools/accounting-questions/investments-local/
+- rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/
+- CGT calculator: https://duguid.com.au/tools/business-calculators/cgt/
+- Individual income tax rates: https://duguid.com.au/rates/individual-income-tax/
+- general interest charge rate: https://duguid.com.au/rates/general-interest-charge/
+- take-home pay calculator: https://duguid.com.au/tools/individual-tax/take-home-pay/
 - depreciation rates: https://duguid.com.au/tools/depreciation-rates/
 - instant asset write-off: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 - depreciation pools: https://duguid.com.au/tools/business-calculators/depreciation-pools/
@@ -7322,8 +7383,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - homepage: https://duguid.com.au/
 - Business calculators: https://duguid.com.au/tools/business-calculators/
 - Individual tax: https://duguid.com.au/tools/individual-tax/
-- rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/
-- Schedule 3 withholding: https://duguid.com.au/tools/individual-tax/take-home-pay/
 - Tools: https://duguid.com.au/tools/
 - age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
 - JobSeeker payment calculator: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
@@ -7700,17 +7759,17 @@ No. PASS means the configured checks passed on the supplied inputs. A human stil
 
 ---
 
-# 100 Australian accounting questions
+# 101 Australian accounting questions
 
 Source: https://duguid.com.au/tools/accounting-questions/
 
-> Find practical steps, record checklists, calculators and official guidance for 100 Australian accounting questions, including NSW and Newcastle topics.
+> Find practical steps, record checklists, calculators and official guidance for 101 Australian accounting questions, including NSW and Newcastle topics.
 
-# 100 Australian accounting questions
+# 101 Australian accounting questions
 
 Search across all topics or choose one to read its answers and download a checklist. Check the year and circumstances before relying on an answer.
 
-Editorial review: 11 September 2026. Last reviewed 13 December 2026.
+Editorial review: 11 September 2026. Last reviewed 24 December 2026.
 
 Open the business calculators or try the fictional Newcastle cash flow workbook.
 
@@ -7822,6 +7881,7 @@ Reviewed 11 September 2026. Use the entity and relevant income or FBT year; link
 8. Does providing a company car or paying an employee’s private expenses create FBT?
 9. What information do I need to prepare an ATO payment plan proposal?
 10. Could my related businesses be grouped together for NSW payroll tax?
+11. Is an unpaid trust distribution to a company a Division 7A loan?
 
 03 · Scope and limits
 
@@ -7953,6 +8013,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Does providing a company car or paying an employee’s private expenses create FBT?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q88
 - What information do I need to prepare an ATO payment plan proposal?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q89
 - Could my related businesses be grouped together for NSW payroll tax?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q90
+- Is an unpaid trust distribution to a company a Division 7A loan?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q101
 - Cash flow: https://duguid.com.au/tools/accounting-questions/cash-flow/
 - How do I build a 13-week cash flow forecast?: https://duguid.com.au/tools/accounting-questions/cash-flow/#q61
 - Why is my business profitable but short of cash?: https://duguid.com.au/tools/accounting-questions/cash-flow/#q62
@@ -8163,7 +8224,7 @@ Published 11 September 2026. Last checked 24 December 2026, the newest of the ca
 - Business days calculator Business days between 2 dates, or the date a number of business days on or back, with each state’s public holidays for 2026 and 2027.
 - ASIC fees calculator ASIC’s 2026-27 fees and late fee tiers.
 
-See also 25 individual tax calculators, depreciation rates and effective lives, 2026-27 BAS due dates and 100 accounting questions.
+See also 25 individual tax calculators, depreciation rates and effective lives, 2026-27 BAS due dates and 101 accounting questions.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up, and percentages to two decimal places, with exact halves rounded away from zero; loan estimates allow for calculation precision.
 
@@ -8296,7 +8357,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - depreciation rates and effective lives: https://duguid.com.au/tools/depreciation-rates/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
-- 100 accounting questions: https://duguid.com.au/tools/accounting-questions/
+- 101 accounting questions: https://duguid.com.au/tools/accounting-questions/
 
 ---
 
@@ -9332,7 +9393,7 @@ Link to question 10
 
 Reviewed 11 September 2026. Use the income year and residency facts for the return being prepared. Tax guidance must match your year and circumstances.
 
-One of 10 topics in the 100 Australian accounting questions.
+One of 10 topics in the 101 Australian accounting questions.
 
 - Deductions
 - Starting a business
@@ -9383,7 +9444,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - $20,000 instant asset write-off, new legislation: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/20000-dollars-instant-asset-write-off
 - Cents per kilometre rates on this site: https://duguid.com.au/rates/cents-per-kilometre/
 - Link to question 10: https://duguid.com.au/tools/accounting-questions/general-tax/#q10
-- 100 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
+- 101 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Deductions: https://duguid.com.au/tools/accounting-questions/deductions/
 - Starting a business: https://duguid.com.au/tools/accounting-questions/business-setup/
 - GST and BAS: https://duguid.com.au/tools/accounting-questions/gst-bas/
@@ -9598,7 +9659,7 @@ Link to question 20
 
 Reviewed 11 September 2026. Check eligibility and record requirements for the income year of the expense. Tax guidance must match your year and circumstances.
 
-One of 10 topics in the 100 Australian accounting questions.
+One of 10 topics in the 101 Australian accounting questions.
 
 - Tax returns
 - Starting a business
@@ -9641,7 +9702,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Starting, registering or closing a business: https://www.ato.gov.au/businesses-and-organisations/starting-registering-or-closing-a-business
 - $20,000 instant asset write-off, new legislation: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/20000-dollars-instant-asset-write-off
 - Link to question 20: https://duguid.com.au/tools/accounting-questions/deductions/#q20
-- 100 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
+- 101 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Tax returns: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Starting a business: https://duguid.com.au/tools/accounting-questions/business-setup/
 - GST and BAS: https://duguid.com.au/tools/accounting-questions/gst-bas/
@@ -9856,7 +9917,7 @@ Link to question 30
 
 Reviewed 11 September 2026. Use the entity, activity and income year being assessed. Tax guidance must match your year and circumstances.
 
-One of 10 topics in the 100 Australian accounting questions.
+One of 10 topics in the 101 Australian accounting questions.
 
 - Tax returns
 - Deductions
@@ -9900,7 +9961,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Non-commercial losses calculator: https://duguid.com.au/tools/individual-tax/sole-trader/#non-commercial-losses
 - Non-commercial losses: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/losses/non-commercial-losses/what-is-a-non-commercial-loss
 - Link to question 30: https://duguid.com.au/tools/accounting-questions/business-setup/#q30
-- 100 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
+- 101 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Tax returns: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Deductions: https://duguid.com.au/tools/accounting-questions/deductions/
 - GST and BAS: https://duguid.com.au/tools/accounting-questions/gst-bas/
@@ -10115,7 +10176,7 @@ Link to question 40
 
 Reviewed 11 September 2026. Use the BAS period, GST accounting basis and account due date being reviewed. Tax guidance must match your year and circumstances.
 
-One of 10 topics in the 100 Australian accounting questions.
+One of 10 topics in the 101 Australian accounting questions.
 
 - Tax returns
 - Deductions
@@ -10161,7 +10222,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - How to correct GST errors: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/completing-your-bas-for-gst/correcting-gst-errors/how-to-correct-gst-errors
 - GST errors that can’t be corrected on a later BAS: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/completing-your-bas-for-gst/correcting-gst-errors/gst-errors-that-cannot-be-corrected-on-a-later-bas
 - Link to question 40: https://duguid.com.au/tools/accounting-questions/gst-bas/#q40
-- 100 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
+- 101 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Tax returns: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Deductions: https://duguid.com.au/tools/accounting-questions/deductions/
 - Starting a business: https://duguid.com.au/tools/accounting-questions/business-setup/
@@ -10376,7 +10437,7 @@ Link to question 50
 
 Reviewed 11 September 2026. Use the pay date and applicable payroll rules. Super questions distinguish the regime from July 2026. Tax guidance must match your year and circumstances.
 
-One of 10 topics in the 100 Australian accounting questions.
+One of 10 topics in the 101 Australian accounting questions.
 
 - Tax returns
 - Deductions
@@ -10424,7 +10485,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 49: https://duguid.com.au/tools/accounting-questions/payroll-super/#q49
 - Staff cost calculator: https://duguid.com.au/tools/business-calculators/staff/
 - Link to question 50: https://duguid.com.au/tools/accounting-questions/payroll-super/#q50
-- 100 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
+- 101 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Tax returns: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Deductions: https://duguid.com.au/tools/accounting-questions/deductions/
 - Starting a business: https://duguid.com.au/tools/accounting-questions/business-setup/
@@ -10621,7 +10682,7 @@ Link to question 60
 
 Reviewed 11 September 2026. Use the same reporting date and accounting basis for all reconciliations. Tax guidance must match your year and circumstances.
 
-One of 10 topics in the 100 Australian accounting questions.
+One of 10 topics in the 101 Australian accounting questions.
 
 - Tax returns
 - Deductions
@@ -10655,7 +10716,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 58: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q58
 - Link to question 59: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q59
 - Link to question 60: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q60
-- 100 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
+- 101 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Tax returns: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Deductions: https://duguid.com.au/tools/accounting-questions/deductions/
 - Starting a business: https://duguid.com.au/tools/accounting-questions/business-setup/
@@ -10850,7 +10911,7 @@ Link to question 70
 
 Reviewed 11 September 2026. Planning method for the dates entered. Include obligations in their expected payment weeks. Tax guidance must match your year and circumstances.
 
-One of 10 topics in the 100 Australian accounting questions.
+One of 10 topics in the 101 Australian accounting questions.
 
 - Tax returns
 - Deductions
@@ -10882,7 +10943,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 69: https://duguid.com.au/tools/accounting-questions/cash-flow/#q69
 - Budget variance calculator: https://duguid.com.au/tools/business-calculators/variance/
 - Link to question 70: https://duguid.com.au/tools/accounting-questions/cash-flow/#q70
-- 100 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
+- 101 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Tax returns: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Deductions: https://duguid.com.au/tools/accounting-questions/deductions/
 - Starting a business: https://duguid.com.au/tools/accounting-questions/business-setup/
@@ -11077,7 +11138,7 @@ Link to question 80
 
 Reviewed 11 September 2026. Compare the same reporting period and basis; historical benchmarks retain their published years. Tax guidance must match your year and circumstances.
 
-One of 10 topics in the 100 Australian accounting questions.
+One of 10 topics in the 101 Australian accounting questions.
 
 - Tax returns
 - Deductions
@@ -11114,7 +11175,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 79: https://duguid.com.au/tools/accounting-questions/management-reporting/#q79
 - Xero trial balance export: https://duguid.com.au/tools/xero-trial-balance/
 - Link to question 80: https://duguid.com.au/tools/accounting-questions/management-reporting/#q80
-- 100 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
+- 101 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Tax returns: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Deductions: https://duguid.com.au/tools/accounting-questions/deductions/
 - Starting a business: https://duguid.com.au/tools/accounting-questions/business-setup/
@@ -11127,31 +11188,31 @@ The linked repositories have different scopes and supported periods. A preparati
 
 ---
 
-# Companies and trusts: 10 Australian accounting questions
+# Companies and trusts: 11 Australian accounting questions
 
 Source: https://duguid.com.au/tools/accounting-questions/company-compliance/
 
-> Ten questions on companies and trusts for Australian businesses, each with practical steps, a record checklist, official guidance and any linked calculator.
+> Eleven questions on companies and trusts for Australian businesses, each with practical steps, a record checklist, official guidance and any linked calculator.
 
 # Companies and trusts
 
 Practical steps, records and official guidance on companies and trusts.
 
-10 of 10 answers checked between 27 September 2026 and 23 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
+11 of 11 answers checked between 27 September 2026 and 24 December 2026. Other guidance reviewed 11 September 2026. Page updated 24 December 2026.
 
 Search or build a checklist
 
 Search questions in Companies and trusts
 
-Search these 10 questions by keyword. The search is kept in the page address, so a filtered view can be shared or reloaded. Your browser history keeps that address, and a referrer can carry it within this site; other sites receive only the domain. Do not enter names, taxpayer identifiers or client details.
+Search these 11 questions by keyword. The search is kept in the page address, so a filtered view can be shared or reloaded. Your browser history keeps that address, and a referrer can carry it within this site; other sites receive only the domain. Do not enter names, taxpayer identifiers or client details.
 
 Clear filters Download selected checklist Print selected checklist Clear selection
 
-10 questions. 0 selected.
+11 questions. 0 selected.
 
 Selections remain when you filter. They clear on reload. The downloaded checklist includes your selected questions, steps, limits and links.
 
-All 10 answers are available below. JavaScript adds search, selection and checklist downloads.
+All 11 answers are available below. JavaScript adds search, selection and checklist downloads.
 
 81.
 
@@ -11198,7 +11259,7 @@ A payment, loan or forgiven debt from a private company to a shareholder or thei
 
 The calculator gives a minimum yearly repayment; it does not decide whether a loan is complying or whether a deemed dividend arises.
 
-Division 7A minimum repayment calculator · Private company benefits - Division 7A dividends · Loans by private companies
+Division 7A minimum repayment calculator · Private company benefits - Division 7A dividends · Loans by private companies · Question 101: unpaid trust distributions to a company
 
 The bold answer was checked on 27 September 2026.
 
@@ -11253,7 +11314,7 @@ A resolution making beneficiaries presently entitled to trust income is only eff
 
 The tool cannot validate a deed or cure a late or ineffective trustee decision.
 
-Trust distributions example · Trusts · Trustee resolutions
+Trust distributions example · Trusts · Trustee resolutions · Question 101: unpaid trust distributions to a company
 
 The bold answer was checked on 16 December 2026.
 
@@ -11327,9 +11388,26 @@ The bold answer was checked on 27 September 2026.
 
 Link to question 90
 
+101.
+
+### Is an unpaid trust distribution to a company a Division 7A loan?
+
+No, as long as the company has taken no relevant action on the entitlement. After Commissioner of Taxation v Bendel [2026] HCA 18, the ATO will not treat such an entitlement as a loan under section 109D, whether or not the amount is held on a separate trust. If steps have replaced or satisfied the entitlement in a way that creates a loan, the ATO treats it as one. An entitlement already put on complying loan terms is a loan and stays one. Subdivision EA can still apply if the trust pays, lends to or forgives a debt of a shareholder of the company or their associate. Section 100A can make the trustee liable to tax at the top marginal rate.
+
+1. Gather the trust deed, the trustee’s resolutions, both sets of accounts and anything the company has agreed to or done about the amount.
+2. List what the trust has paid, lent or forgiven to the company’s shareholders and their associates, and have a registered tax agent review it.
+
+The law may change. The government has consulted on bringing unpaid entitlements within Division 7A, but that was not law on 24 December 2026. The ATO has said it will withdraw TD 2022/11, its earlier view, which it still showed as under review that day.
+
+Division 7A loan schedule · Decision impact statement on Bendel · Taxation Determination TD 2022/11 · Consultation on unpaid entitlements, 8 July 2026
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 101
+
 Reviewed 11 September 2026. Use the entity and relevant income or FBT year; linked tools have separate supported periods. Tax guidance must match your year and circumstances.
 
-One of 10 topics in the 100 Australian accounting questions.
+One of 10 topics in the 101 Australian accounting questions.
 
 - Tax returns
 - Deductions
@@ -11356,6 +11434,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 82: https://duguid.com.au/tools/accounting-questions/company-compliance/#q82
 - Division 7A minimum repayment calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - Private company benefits - Division 7A dividends: https://www.ato.gov.au/businesses-and-organisations/corporate-tax-measures-and-assurance/private-company-benefits-division-7a-dividends
+- Question 101: unpaid trust distributions to a company: https://duguid.com.au/tools/accounting-questions/company-compliance/#q101
 - Link to question 83: https://duguid.com.au/tools/accounting-questions/company-compliance/#q83
 - Division 7A benchmark interest rate on this site: https://duguid.com.au/rates/div7a-benchmark-rate/
 - Link to question 84: https://duguid.com.au/tools/accounting-questions/company-compliance/#q84
@@ -11383,7 +11462,10 @@ The linked repositories have different scopes and supported periods. A preparati
 - Revenue NSW payroll tax: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/payroll-tax
 - What is payroll tax grouping?, Revenue NSW: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/payroll-tax/grouping/what-is-payroll-tax-grouping
 - Link to question 90: https://duguid.com.au/tools/accounting-questions/company-compliance/#q90
-- 100 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
+- Decision impact statement on Bendel: https://www.ato.gov.au/law/view/pdf/dis/dis_bendel3.pdf
+- Taxation Determination TD 2022/11: https://www.ato.gov.au/law/view/document?docid=TXD/TD202211/NAT/ATO/00001
+- Consultation on unpaid entitlements, 8 July 2026: https://ministers.treasury.gov.au/ministers/jim-chalmers-2022/media-releases/consultation-discretionary-trusts-reform-implementation
+- 101 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Tax returns: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Deductions: https://duguid.com.au/tools/accounting-questions/deductions/
 - Starting a business: https://duguid.com.au/tools/accounting-questions/business-setup/
@@ -11406,7 +11488,7 @@ Source: https://duguid.com.au/tools/accounting-questions/investments-local/
 
 Practical steps, records and official guidance on investments and NSW matters.
 
-10 of 10 answers checked between 27 September 2026 and 23 December 2026. Other guidance reviewed 11 September 2026. Page updated 24 December 2026.
+10 of 10 answers checked between 27 September 2026 and 24 December 2026. Other guidance reviewed 11 September 2026. Page updated 24 December 2026.
 
 Search or build a checklist
 
@@ -11426,16 +11508,16 @@ All 10 answers are available below. JavaScript adds search, selection and checkl
 
 ### Which expenses can I claim for a rental property?
 
-Loan interest, council rates and qualifying repairs and maintenance may be deductible for income-producing use. A depreciating asset costing $300 or less may qualify for an immediate deduction only if used predominantly to produce non-business assessable income and the set and identical or substantially identical asset cost tests are met. Check the second-hand residential asset restrictions before claiming. Other depreciating assets, eligible capital works and borrowing expenses have separate deduction rules. Apportion private use. Separate rental income, private use, borrowing costs, repairs and capital items before claiming expenses.
+Loan interest, council rates and qualifying repairs and maintenance may be deductible for income-producing use. A depreciating asset costing $300 or less may qualify for an immediate deduction only if used predominantly to produce non-business assessable income and the set and identical or substantially identical asset cost tests are met. Check the second-hand residential asset restrictions before claiming. Other depreciating assets, eligible capital works and borrowing expenses have separate deduction rules. Apportion private use. From 2027-28, a net loss on an established residential rental property acquired, or contracted for, after 7:30 pm AEST on 12 May 2026 will generally reduce only net rent from residential rental properties and eligible gains from selling them, not your other income. Any unused loss carries forward for use against the same kinds of income and gain. Separate rental income, private use, borrowing costs, repairs and capital items before claiming expenses.
 
 1. Gather agent statements, invoices, loan interest, ownership details and rental availability records.
 2. Apportion costs where required and reconcile the deduction schedule to the supporting documents.
 
-The treatment depends on the expense and property use; a rental label alone does not establish deductibility.
+The treatment depends on the expense and property use; a rental label alone does not establish deductibility. The ATO says some details of the 2027-28 changes are not yet law.
 
-Rental property deductions calculator · Property and land · How to claim rental expenses · Income Tax Assessment Act 1997, section 40-80 · Income Tax Assessment Act 1997, section 40-27
+Rental property deductions calculator · Property and land · How to claim rental expenses · Income Tax Assessment Act 1997, section 40-80 · Income Tax Assessment Act 1997, section 40-27 · Negative gearing changes for rental properties
 
-The bold answer was checked on 4 November 2026.
+The bold answer was checked on 24 December 2026.
 
 Link to question 91
 
@@ -11460,9 +11542,9 @@ Link to question 92
 
 ### How do I work out the capital gain when I sell an investment property?
 
-The capital gain is the capital proceeds less the cost base. An Australian resident individual who owned the property for at least 12 months can usually reduce the gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the enacted reforms treat gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date. An owner can choose to keep the current rules for an eligible new residential dwelling or affordable housing. Build the capital gains calculation from the relevant event, proceeds and adjusted cost base.
+The capital gain is the capital proceeds less the cost base. An Australian resident individual who owned the property for at least 12 months can usually reduce the gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the enacted reforms treat gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date. An owner can choose to keep the current rules for an eligible new residential dwelling or affordable housing. To split the gain on an asset that a trust or an Australian resident individual holds at 1 July 2027 and sells later, use its market value immediately before that date or an apportioning method set by a December 2026 determination. Build the capital gains calculation from the relevant event, proceeds and adjusted cost base.
 
-1. Gather purchase and sale contracts, costs, ownership and occupancy history, and capital works records, and for a property acquired before 1 July 2027 and sold on or after that date, its market value immediately before that date, where required.
+1. Gather purchase and sale contracts, costs, ownership and occupancy history, and capital works records, and, if the property was held at 1 July 2027, its market value immediately before then, where required.
 2. Review any exemptions, adjustments, residency and discount conditions before calculating the net result.
 
 Fictional worked example
@@ -11473,7 +11555,7 @@ A sale price minus purchase price calculation can omit material tax adjustments.
 
 Capital gains tax calculator · Capital gains tax · How to calculate your CGT · Capital gains tax reform
 
-The bold answer was checked on 23 December 2026.
+The bold answer was checked on 24 December 2026.
 
 Link to question 93
 
@@ -11481,7 +11563,7 @@ Link to question 93
 
 ### How do capital losses and the CGT discount affect tax on shares I sell?
 
-Apply capital losses first. An Australian resident individual who owned the shares for at least 12 months can then reduce the remaining gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the enacted reforms treat gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date. Calculate each gain or loss, apply eligible capital losses, then consider any available discount.
+Apply capital losses first. An Australian resident individual who owned the shares for at least 12 months can then reduce the remaining gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the enacted reforms treat gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date. To split the gain on an asset that a trust or an Australian resident individual holds at 1 July 2027 and sells later, use its market value immediately before that date or an apportioning method set by a December 2026 determination, on which the ATO says it will give more guidance. Calculate each gain or loss, apply eligible capital losses, then consider any available discount.
 
 1. Retain trade records, cost base adjustments, holding periods and carried-forward loss balances, and for shares acquired before 1 July 2027 and sold on or after that date, each holding’s market value immediately before that date, where required.
 2. Reconcile the final calculation to the year’s CGT schedule and keep the remaining loss record.
@@ -11490,7 +11572,7 @@ The main form works out one sale. The share parcels form below it nets several s
 
 Capital gains tax calculator · Capital gains tax · How to calculate your CGT · Capital gains tax reform
 
-The bold answer was checked on 23 December 2026.
+The bold answer was checked on 24 December 2026.
 
 Link to question 94
 
@@ -11598,7 +11680,7 @@ Link to question 100
 
 Reviewed 11 September 2026. Use the relevant disposal, income or NSW assessment year. Tax guidance must match your year and circumstances.
 
-One of 10 topics in the 100 Australian accounting questions.
+One of 10 topics in the 101 Australian accounting questions.
 
 - Tax returns
 - Deductions
@@ -11619,6 +11701,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - How to claim rental expenses: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/residential-rental-properties/rental-expenses/how-to-claim-rental-expenses
 - Income Tax Assessment Act 1997, section 40-80: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/40-80
 - Income Tax Assessment Act 1997, section 40-27: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/40-27
+- Negative gearing changes for rental properties: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/residential-rental-properties/negative-gearing-changes-for-rental-properties
 - Link to question 91: https://duguid.com.au/tools/accounting-questions/investments-local/#q91
 - Repair and maintenance expenses: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/residential-rental-properties/rental-expenses/repair-and-maintenance-expenses
 - Income Tax Assessment Act 1997, section 110-45: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/110-45
@@ -11652,7 +11735,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 99: https://duguid.com.au/tools/accounting-questions/investments-local/#q99
 - TPB register of tax and BAS agents: https://www.tpb.gov.au/public-register
 - Link to question 100: https://duguid.com.au/tools/accounting-questions/investments-local/#q100
-- 100 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
+- 101 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Tax returns: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Deductions: https://duguid.com.au/tools/accounting-questions/deductions/
 - Starting a business: https://duguid.com.au/tools/accounting-questions/business-setup/
@@ -12592,7 +12675,7 @@ The calculator makes 2 counting choices the ATO gives no worked example for, as 
 
 ## What the rental property calculator does not cover
 
-The calculator works the income years 2020-21 to 2026-27 and refuses 2027-28, from which section 26-155 can limit residential rental deductions. It refuses a holiday home whose costs section 26-50 denies (TR 2026/1), a loan redrawn or drawn further in the year (TR 2000/2 paragraphs 23 to 25), an asset acquired on 9 May 2017, the day section 40-27 starts at 7.30 pm, and the effect on tax before 2024-25. It also refuses works or an asset first used after you first held the property in a year it was not available every day, as the days of rental use are then not known.
+The calculator works the income years 2020-21 to 2026-27 and refuses 2027-28, from which section 26-155 can limit residential rental deductions. The ATO’s page on the change says it will generally apply to an established residential rental property acquired, or contracted for, after 7:30 pm AEST on 12 May 2026: a net rental loss will reduce net rent from residential rental properties and eligible gains from selling them, but not other income. Any unused loss carries forward for use against the same kinds of income and gain, and the ATO says some details are not yet law. The calculator also refuses a holiday home whose costs section 26-50 denies (TR 2026/1), a loan redrawn or drawn further in the year (TR 2000/2 paragraphs 23 to 25), an asset acquired on 9 May 2017, the day section 40-27 starts at 7.30 pm, and the effect on tax before 2024-25. It also refuses works or an asset first used after you first held the property in a year it was not available every day, as the days of rental use are then not known.
 
 Not covered: a business of letting; a company, trust or other entity; letting part of a dwelling or at less than market rent; GST on short stays; the 4% rate for build to rent or short-term traveller accommodation; vacant land under section 26-102; a tax loss under Division 36; and the Medicare levy, the surcharge, offsets and study loan repayments. The calculator never derives construction expenditure from a price or a valuation. A value or total of $70,368,744,177,664 or more is refused, as the page cannot show it to the cent. Have a registered tax agent confirm the result before you lodge.
 
@@ -12639,6 +12722,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - borrowing expenses calculator: https://duguid.com.au/tools/business-calculators/borrowing-expenses/
+- ATO’s page on the change: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/residential-rental-properties/negative-gearing-changes-for-rental-properties
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/rental-property/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
@@ -12955,7 +13039,7 @@ Source: https://duguid.com.au/tools/business-calculators/div7a/
 
 # Division 7A loan calculator
 
-Minimum yearly repayment, interest and principal on one amalgamated loan.
+Minimum yearly repayment, interest and principal on one amalgamated Division 7A (Div 7A) loan.
 
 Published 13 November 2026. Last checked 13 November 2026.
 
@@ -13021,6 +13105,7 @@ The Division 7A minimum repayment calculator works out one income year’s minim
 - Division 7A benchmark interest rate
 - Division 7A loan schedule calculator
 - Companies and trusts questions
+- Unpaid trust distributions to a company
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -13035,6 +13120,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Division 7A loan schedule calculator: https://duguid.com.au/tools/business-calculators/div7a-schedule/
 - Companies and trusts questions: https://duguid.com.au/tools/accounting-questions/company-compliance/
+- Unpaid trust distributions to a company: https://duguid.com.au/tools/accounting-questions/company-compliance/#q101
 
 ---
 
@@ -14633,7 +14719,7 @@ Source: https://duguid.com.au/tools/business-calculators/div7a-schedule/
 
 # Division 7A loan schedule calculator
 
-A complying Division 7A loan year by year: each minimum yearly repayment, the interest, extra repayments and any shortfall taken to be a dividend.
+A complying Division 7A (Div 7A) loan year by year: each minimum yearly repayment, the interest, extra repayments and any shortfall taken to be a dividend.
 
 Published 17 November 2026. Last checked 17 November 2026.
 
@@ -14705,6 +14791,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 ## Related
 
 - Division 7A benchmark interest rate
+- Unpaid trust distributions to a company
 - Division 7A loan calculator
 - Company tax and franking calculator
 
@@ -14719,6 +14806,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
+- Unpaid trust distributions to a company: https://duguid.com.au/tools/accounting-questions/company-compliance/#q101
 - Company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
 
 ---
@@ -17403,6 +17491,7 @@ The calculator gives the tax of one person who was a resident, a foreign residen
 - a study loan debt smaller than the repayment: the repayment cannot exceed what is still owed (section 154-20(1)(c) of the Higher Education Support Act 2003), which the calculator does not ask for;
 - a working holiday maker who is an Australian resident, or one with other income besides working holiday taxable income;
 - tax on superannuation or employment termination remainders, income averaging, or a minor’s unearned income, worked out below for 2024-25 to 2026-27;
+- the capital gain on a sale: include a net capital gain in taxable income, which the CGT calculator helps work out for one sale contract to 30 June 2027;
 - Division 293 tax, the 2027-28 capital gains minimum tax (Division 119), excess contributions, PAYG instalments or other credits besides the tax withheld you enter.
 
 Confirm the figures with the ATO’s Simple tax calculator or a registered tax agent.
@@ -17556,6 +17645,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - who is eligible: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tax-offsets/tax-offsets-n-z/seniors-and-pensioners-tax-offset
 - Medicare levy reduction for low-income earners: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners
+- CGT calculator: https://duguid.com.au/tools/business-calculators/cgt/
 - Simple tax calculator: https://www.ato.gov.au/calculators-and-tools/tax-return-simple-tax-calculator
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/income-tax/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
@@ -17607,13 +17697,13 @@ Also work out withholding under another schedule? No, Schedule 1 only Daily or c
 
 Use dated earnings for super
 
-For one employer with super paid on top, enter one payment per line as date, gross salary before sacrifice and earnings for super. Separate the 3 entries with spaces, for example 2026-06-25 3000.00 2500.00. Use ordinary time earnings through 2025-26 and qualifying earnings from 2026-27. Gross payments must add up to the salary for the year. For an extra pay, enter the total salary and sacrifice for the year.
+For one employer with super paid on top, enter one payment per line as date, gross salary before sacrifice and earnings for super. Separate the 3 entries with spaces, for example 2026-07-09 3000.00 2500.00. Use ordinary time earnings through 2025-26 and qualifying earnings from 2026-27. Gross payments must add up to the salary for the year. For an extra pay, enter the total salary and sacrifice for the year.
 
 Dated payments (optional)
 
 Tax and PAYG assume one job paid evenly all year, a single person with no dependants, no other income and no claimed deductions. For weekly, fortnightly or monthly pay, the calculator shows withholding under that year’s schedules.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26, Australian resident, salary $75,000.00 a year plus super, $0.00 a year sacrificed to super, no study or training loan, with private hospital cover. Salary for the year $75,000.00 Salary sacrificed to super $0.00 Estimated employer super guarantee $9,000.00 Standard deduction for work-related expenses $0.00 Income tax less offsets $13,288.00 Medicare levy $1,500.00 Medicare levy surcharge $0.00 Study and training loan repayment $0.00 Take-home pay for the year $60,212.00 Each month, a twelfth $5,017.67 Each fortnight, a 26th $2,315.85 Each week, a 52nd $1,157.92 The year’s tax on this salary spread evenly, not the amounts an employer withholds each pay.
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27, Australian resident, salary $75,000.00 a year plus super, $0.00 a year sacrificed to super, no study or training loan, with private hospital cover. Salary for the year $75,000.00 Salary sacrificed to super $0.00 Estimated employer super guarantee $9,000.00 Standard deduction for work-related expenses $1,000.00 Income tax less offsets $12,720.00 Medicare levy $1,480.00 Medicare levy surcharge $0.00 Study and training loan repayment $0.00 Take-home pay for the year $60,800.00 Each month, a twelfth $5,066.67 Each fortnight, a 26th $2,338.46 Each week, a 52nd $1,169.23 The year’s tax on this salary spread evenly, not the amounts an employer withholds each pay.
 
 ## How the take-home pay calculator works
 
@@ -17645,7 +17735,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-A resident with no study loan or salary sacrifice, paid $75,000 a year plus super in 2025-26, takes home $60,212 after $13,288 of income tax and $1,500 of Medicare levy. The calculator above opens on this case.
+A resident with no study loan or salary sacrifice, paid $75,000 a year plus super in 2026-27, takes home $60,800 after $12,720 of income tax and $1,480 of Medicare levy. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -17656,8 +17746,8 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: Take-home pay calculator
 
 Case | Inputs | Result
-ATO example: Matthew’s Medicare levy on $75,000, 2025-26 | 2025-26, Australian resident, $75,000 a year plus super | Take-home $60,212.00 a year, $2,315.85 a fortnight; super $9,000.00
 2026-27: the $1,000 standard deduction comes off the salary | 2026-27, Australian resident, $75,000 a year plus super | Take-home $60,800.00 a year, $2,338.46 a fortnight; super $9,000.00
+ATO example: Matthew’s Medicare levy on $75,000, 2025-26 | 2025-26, Australian resident, $75,000 a year plus super | Take-home $60,212.00 a year, $2,315.85 a fortnight; super $9,000.00
 Package including super | 2026-27, Australian resident, $112,000 a year including super | Take-home $77,800.00 a year, $2,992.31 a fortnight; super $12,000.00
 With a study loan | 2026-27, Australian resident, $90,000 a year plus super, study loan | Take-home $68,079.20 a year, $2,618.43 a fortnight; super $10,800.00
 Above the 2026-27 maximum contribution base | 2026-27, Australian resident, $300,000 a year plus super | Take-home $193,600.00 a year, $7,446.15 a fortnight; super $32,499.60; Division 293 on $32,499.60
@@ -17816,7 +17906,7 @@ Source: https://duguid.com.au/tools/individual-tax/study-loan/
 
 # Study and training loan calculator
 
-The compulsory HELP or other study loan repayment for 2020-21 to 2026-27, marginal from 2025-26.
+The compulsory HELP (HECS) or other study loan repayment for 2020-21 to 2026-27, marginal from 2025-26.
 
 Published 17 November 2026. Last checked 18 November 2026.
 
@@ -19187,7 +19277,7 @@ Source: https://duguid.com.au/tools/individual-tax/help-indexation/
 
 # HELP indexation calculator
 
-Your HELP debt after indexation on 1 June, 2020 to 2026.
+Your HELP (HECS) debt after indexation on 1 June, 2020 to 2026.
 
 Published 27 November 2026. Last checked 27 November 2026.
 
@@ -25756,7 +25846,9 @@ The calculator gives an estimate for one sale, and no advice. It does not cover:
 - the 6 months for 2 homes when changing main residences (section 118-140), land over 2 hectares, spouses with different main residences, inherited homes and building on land you owned;
 - indexing capital works deductions, which come off at their face amount, capital works deductions on an asset bought before 13 May 1997 and improved after 30 June 1999 (subsection 110-45(1A)), and a substituted accounting period.
 
-Confirm the figure with the ATO or a registered tax agent before relying on it.
+To split the gain on an asset that a trust or an Australian resident individual holds at 1 July 2027 and sells later, use its market value immediately before that date or an apportioning method set by a December 2026 determination, as the ATO’s page on the reform explains. The page says companies, complying super funds and individuals who are not Australian residents at any relevant time do not need that valuation, and that the change generally also covers pre-CGT assets of any owner. This calculator does not split a gain.
+
+To see the tax on an individual’s net capital gain, include it in taxable income in the income tax calculator. Confirm the figure with the ATO or a registered tax agent before relying on it.
 
 ## Shares or units bought in parcels
 
@@ -25850,6 +25942,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- ATO’s page on the reform: https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/capital-gains-tax-reform
+- income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/cgt/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
