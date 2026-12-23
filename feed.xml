@@ -8,6 +8,13 @@
   <updated>2026-12-23T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
   <entry>
+    <title>Search on Business calculators and Individual tax now leads with the closest…</title>
+    <link href="https://duguid.com.au/changelog/#entry-cf8d39ba22af75e6" />
+    <id>https://duguid.com.au/changelog/#entry-cf8d39ba22af75e6</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Search on Business calculators and Individual tax now leads with the closest match in its category. The rental property calculator rounds an exact half cent of loan interest up, Schedule 3 withholding rounds an exact half dollar up, so some daily amounts are $1 higher, and the thin capitalisation calculator puts a rounding cent against the right deduction.</summary>
+  </entry>
+  <entry>
     <title>Search on Tools now puts the closest page first, so BAS leads to BAS due dates…</title>
     <link href="https://duguid.com.au/changelog/#entry-a612ae544ae74486" />
     <id>https://duguid.com.au/changelog/#entry-a612ae544ae74486</id>

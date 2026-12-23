@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { directoryResults, matches, searchable, words } from './directory-search.mjs';
+import { directoryResults, directoryRows, ranked, words } from './directory-search.mjs';
 
 // The questions and calculators indexes once held every answer and form under
 // a fragment id. Each old id is still on the index entry that links to the new
@@ -64,27 +64,40 @@ if (calcForm && calcInput && calcCount) {
   const categories = categoryLinks[0]?.closest('details');
   const summary = categories?.querySelector('summary');
   const allCategories = summary?.textContent;
+  const headings = new Map(lists.map(list => [list, list.previousElementSibling?.tagName === 'H2' ? list.previousElementSibling : null]));
   const items = lists.flatMap(list => [...list.querySelectorAll(':scope > li')]);
-  const haystack = new Map(items.map(item => {
-    const list = item.closest('.calculator-list');
-    const heading = list?.previousElementSibling?.tagName === 'H2' ? list.previousElementSibling.textContent : '';
-    return [item, searchable(item.id, `${heading} ${item.textContent}`)];
-  }));
+  const rows = items.map(item => {
+    const { pathname } = item.querySelector('a');
+    const title = item.querySelector('a').textContent.trim();
+    const [row] = directoryRows([[pathname, title, 'Calculator', `${headings.get(item.parentElement)?.textContent ?? ''} ${item.textContent}`]]);
+    return { ...row, item };
+  });
+  const end = document.createComment('');
+  lists.at(-1).after(end);
   const describe = shown => shown === items.length
     ? `Showing all ${shown} calculators.`
     : shown
       ? `Showing ${shown} of ${items.length} calculators.`
       : `No calculators match. Clear the search to show all ${items.length}.`;
   let timer;
+  let order = items;
   const filter = () => {
     const query = words(calcInput.value);
-    for (const item of items) item.hidden = !matches(haystack.get(item), query);
-    for (const list of lists) {
-      const empty = !list.querySelector(':scope > li:not([hidden])');
-      list.hidden = empty;
-      if (list.previousElementSibling?.tagName === 'H2') list.previousElementSibling.hidden = empty;
+    const found = query.length ? ranked(rows, query).map(row => row.item) : items;
+    for (const item of items) item.hidden = !found.includes(item);
+    const foundLists = new Set(found.map(item => item.parentElement));
+    // The best match leads its category and the best category leads the page. Moving a link takes focus
+    // from it, so Back leaves an unchanged order alone.
+    if (found.length !== order.length || found.some((item, index) => item !== order.at(index))) {
+      order = found;
+      for (const item of found) item.parentElement.append(item);
+      for (const list of new Set([...foundLists, ...lists])) end.before(...[headings.get(list), list].filter(Boolean));
     }
-    const shown = items.filter(item => !item.hidden).length;
+    for (const list of lists) {
+      list.hidden = !foundLists.has(list);
+      if (headings.get(list)) headings.get(list).hidden = list.hidden;
+    }
+    const shown = found.length;
     for (const link of categoryLinks) link.hidden = Boolean(document.getElementById(link.hash.slice(1))?.hidden);
     if (categories && summary) {
       categories.hidden = !shown;
