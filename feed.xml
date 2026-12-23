@@ -8,6 +8,13 @@
   <updated>2026-12-23T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
   <entry>
+    <title>The small business roll-over in CGT roll-overs shows the gain that comes back…</title>
+    <link href="https://duguid.com.au/changelog/#entry-a6b951ddaed47a47" />
+    <id>https://duguid.com.au/changelog/#entry-a6b951ddaed47a47</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>The small business roll-over in CGT roll-overs shows the gain that comes back, and when, if no replacement asset is listed and nothing qualifies in time. The tool for a browser’s AI assistant now returns the roll-over’s warnings too.</summary>
+  </entry>
+  <entry>
     <title>The concessional catch-up and Division 293 calculators take super for the June…</title>
     <link href="https://duguid.com.au/changelog/#entry-f51cc3b42334a940" />
     <id>https://duguid.com.au/changelog/#entry-f51cc3b42334a940</id>
@@ -125,6 +132,13 @@
     <id>https://duguid.com.au/changelog/#entry-51a3a7ada55501e4</id>
     <updated>2026-12-23T00:00:00Z</updated>
     <summary>The SGC and Payday Super calculator now gives a due date for every 2026-27 payday. It used to refuse paydays such as 22 December 2026, where an unresolved holiday leaves more than 1 possible due date. It now leads with the earliest date, which is on time on every reading listed, then lists the later dates, and shows the charge only if it is the same on every date.</summary>
+  </entry>
+  <entry>
+    <title>Aus Accounting MCP aus-accounting-mcp/v0.17.2</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.17.2" />
+    <id>https://duguid.com.au/changelog/#entry-d084a538b1d507db</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Aus Accounting MCP: release aus-accounting-mcp/v0.17.2.</summary>
   </entry>
   <entry>
     <title>Monthly Close Controls monthly-close-control-plane/v1.7.1</title>

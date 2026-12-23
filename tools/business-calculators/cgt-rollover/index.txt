@@ -46,7 +46,7 @@ The CGT roll-overs calculator works out the cost bases, disregarded capital gain
 
 For marriage or relationship breakdown under Subdivision 126-A, disposal events A1 and B1 carry the transferor’s cost base and reduced cost base to the transferee and keep the original acquisition date for the CGT discount under section 115-30(1) item 1, whilst preserving collectable and personal use status. Creation events D1, D2, D3 and F1 set both first elements to the transferor’s expenditure.
 
-For the small business roll-over under Subdivision 152-E, the calculator tracks the disregarded gain, the replacement asset period under section 104-190(1A) and any period-end gain under CGT event J5 or J6. Use the small business CGT concessions checker first when you still need to test Division 152 basic conditions.
+For the small business roll-over under Subdivision 152-E, the calculator tracks the disregarded gain, the replacement asset period under section 104-190(1A) and any period-end gain under CGT event J5 or J6. If you list no replacement assets or expenditure, it shows the gain that comes back if nothing qualifies by the end of that period. Use the small business CGT concessions checker first when you still need to test Division 152 basic conditions.
 
 For a disposal to a wholly-owned company under Subdivision 122-A, the calculator sums asset cost bases (and precluded asset market values for a whole business), deducts liabilities undertaken up to the section 122-35 limit, divides across the shares received and carries non-precluded asset cost bases to the company.
 

@@ -12717,9 +12717,19 @@ test('the CGT roll-overs page opens on its worked example and handles every bran
   // Small business: default replacement assets (J6), with earnout + no replacement assets (nil tables).
   const sb = cgtRoPage({ rollover: 'small_business' });
   assert.equal(sb.tables.replacement.length, 2);
-  assert.equal(sb.rows[4][1], 'CGT event J6 on 2027-09-30');
+  assert.deepEqual(sb.rows.slice(4), [['Period-end CGT event', 'CGT event J6 on 2027-09-30'],
+    ['Qualifying replacement amount incurred', '$16,000.00'], ['Capital gain at period end', '$4,000.00']]);
+  assert.equal(sb.note.split('is not a discount capital gain').length, 2);
   const sbEmpty = cgtRoPage({ rollover: 'small_business', 'sb-replacement-assets': '\n', 'sb-earnout-due': '2028-06-30' });
-  assert.deepEqual([sbEmpty.tables, sbEmpty.rows[4][1]], [undefined, 'Not worked: no replacement assets stated']);
+  assert.deepEqual([sbEmpty.tables, ...sbEmpty.rows.slice(4)], [undefined,
+    ['Period-end CGT event', 'CGT event J5 on 2028-12-30 if nothing qualifies by then'],
+    ['Capital gain at period end in that case', '$20,000.00']]);
+  assert.match(sbEmpty.note, /No replacement assets were stated.*J5 or J6 is not a discount capital gain/);
+  // ATO, Small business roll-over, example Luke: a gain of $80,000 rolled over and nothing bought within 2 years.
+  const luke = cgtRoPage({ rollover: 'small_business', year: '2020-21', 'sb-capital-gain': '80000', 'sb-disregarded': '80000',
+    'sb-last-event': '2020-09-15', 'sb-replacement-assets': '' });
+  assert.deepEqual(luke.rows.slice(4).map((row) => row[1]),
+    ['CGT event J5 on 2022-09-15 if nothing qualifies by then', '$80,000.00']);
   assert.match(sbEmpty.inputs, /earnout due 2028-06-30; 0 replacement assets/);
   const sbOne = cgtRoPage({ rollover: 'small_business', 'sb-replacement-assets': 'Shop | 2026-03-01 | 20000 | | | yes' });
   assert.equal(sbOne.rows[4][1], 'No CGT event J5 or J6 (disregarded gain met)');
