@@ -90,6 +90,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Car limit for depreciation
 - Vehicle classifier
 - FBT car calculator
+- Motor vehicle duty calculator for registering the car in any state or territory
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -103,3 +104,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
 - FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
+- Motor vehicle duty calculator for registering the car in any state or territory: https://duguid.com.au/tools/business-calculators/motor-vehicle-duty/

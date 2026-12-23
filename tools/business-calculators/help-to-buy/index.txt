@@ -94,6 +94,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Home Guarantee Scheme calculator
 - First home owner grant calculator
+- Transfer duty rates by state, a cost the calculator leaves out
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -105,3 +106,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Home Guarantee Scheme calculator: https://duguid.com.au/tools/business-calculators/home-guarantee/
 - First home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
+- Transfer duty rates by state, a cost the calculator leaves out: https://duguid.com.au/rates/transfer-duty/

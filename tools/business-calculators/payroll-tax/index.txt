@@ -78,6 +78,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Staff cost calculator
 - Workers compensation premium calculator
 - Payroll and super questions
+- Payroll tax reconciliation for tax paid against the annual liability
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -93,3 +94,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Staff cost calculator: https://duguid.com.au/tools/business-calculators/staff/
 - Workers compensation premium calculator: https://duguid.com.au/tools/business-calculators/workers-compensation/
 - Payroll and super questions: https://duguid.com.au/tools/accounting-questions/payroll-super/
+- Payroll tax reconciliation for tax paid against the annual liability: https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/

@@ -85,6 +85,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 - FBT rate and gross-up rates
 - Novated lease calculator
 - Meal entertainment calculator
+- FBT car parking calculator for parking outside the packaging cap
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -97,3 +98,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - Meal entertainment calculator: https://duguid.com.au/tools/business-calculators/fbt-meal-entertainment/
+- FBT car parking calculator for parking outside the packaging cap: https://duguid.com.au/tools/business-calculators/fbt-car-parking/

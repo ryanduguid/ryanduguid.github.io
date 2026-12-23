@@ -88,6 +88,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Staff cost calculator
 - Payroll tax calculator
 - Payroll and super questions
+- Payroll tax reconciliation for the year’s wages and tax paid
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -100,3 +101,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Staff cost calculator: https://duguid.com.au/tools/business-calculators/staff/
 - Payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - Payroll and super questions: https://duguid.com.au/tools/accounting-questions/payroll-super/
+- Payroll tax reconciliation for the year’s wages and tax paid: https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/

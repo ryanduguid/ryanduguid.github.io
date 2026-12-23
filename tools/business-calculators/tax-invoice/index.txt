@@ -120,6 +120,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - GST calculator
 - ABN and ACN check digit checker
+- Fixed fee pricing calculator for the fee and its monthly instalments
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -132,3 +133,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - GST calculator: https://duguid.com.au/tools/business-calculators/gst/
 - ABN and ACN check digit checker: https://duguid.com.au/tools/business-calculators/abn-acn-check/
+- Fixed fee pricing calculator for the fee and its monthly instalments: https://duguid.com.au/tools/business-calculators/fixed-fee/

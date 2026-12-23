@@ -160,6 +160,8 @@ An eligible first home buyer pays no duty. A company, trust or SMSF buying as an
 - Transfer duty rates by state
 - First home owner grant calculator
 - Foreign purchaser surcharge calculator
+- Home guarantee calculator for the price cap and loan test
+- Insurance duty calculator for the duty in a general insurance premium
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -182,3 +184,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
+- Home guarantee calculator for the price cap and loan test: https://duguid.com.au/tools/business-calculators/home-guarantee/
+- Insurance duty calculator for the duty in a general insurance premium: https://duguid.com.au/tools/business-calculators/insurance-duty/

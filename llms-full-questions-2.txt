@@ -1238,7 +1238,7 @@ Source: https://duguid.com.au/tools/accounting-questions/investments-local/
 
 Practical steps, records and official guidance on investments and NSW matters.
 
-10 of 10 answers checked between 27 September 2026 and 23 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
+10 of 10 answers checked between 27 September 2026 and 23 December 2026. Other guidance reviewed 11 September 2026. Page updated 24 December 2026.
 
 Search or build a checklist
 
@@ -1371,7 +1371,7 @@ Trustees must appoint an approved SMSF auditor each year, at least 45 days befor
 
 This checklist does not perform an SMSF audit or certify compliance.
 
-ATO self-managed super funds · Your SMSF auditor
+SMSF member allocation calculator for sharing earnings by balance · ATO self-managed super funds · Your SMSF auditor
 
 The bold answer was checked on 27 September 2026.
 
@@ -1469,6 +1469,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Exchange traded funds: https://www.ato.gov.au/individuals-and-families/investments-and-assets/shares-funds-and-trusts/exchange-traded-funds
 - Managed investment trusts: https://www.ato.gov.au/individuals-and-families/investments-and-assets/shares-funds-and-trusts/managed-investment-trusts
 - Link to question 96: https://duguid.com.au/tools/accounting-questions/investments-local/#q96
+- SMSF member allocation calculator for sharing earnings by balance: https://duguid.com.au/tools/business-calculators/smsf-member-allocation/
 - ATO self-managed super funds: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/self-managed-super-funds-smsf
 - Your SMSF auditor: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/self-managed-super-funds-smsf/smsf-administration-and-reporting/your-smsf-auditor
 - Link to question 97: https://duguid.com.au/tools/accounting-questions/investments-local/#q97

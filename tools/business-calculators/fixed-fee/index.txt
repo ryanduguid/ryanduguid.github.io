@@ -79,6 +79,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Hourly pricing calculator
 - Margin and markup calculator
 - GST calculator
+- Deferred revenue calculator for fees billed before the work is done
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up; the fee rounds up to the step you choose, and instalments round down to the cent with the rest in the first.
 
@@ -91,3 +92,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Margin and markup calculator: https://duguid.com.au/tools/business-calculators/margin/
 - GST calculator: https://duguid.com.au/tools/business-calculators/gst/
+- Deferred revenue calculator for fees billed before the work is done: https://duguid.com.au/tools/business-calculators/deferred-revenue/
