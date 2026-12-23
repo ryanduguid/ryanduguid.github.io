@@ -3,9 +3,11 @@
 
 // Everyday names for a page, by the last part of its address. A search for one of them puts that page first.
 const aliases = new Map(Object.entries({
-  'abn-acn-check': ['ABN lookup', 'ACN lookup'],
+  'abn-acn-check': ['ABN check', 'ACN check'],
   'age-pension': ['pension', 'Centrelink'],
   'bas-due-dates': ['BAS', 'when is my BAS due'],
+  'concessional-catch-up': ['carry forward super', 'carried forward super'],
+  'crypto-cgt': ['bitcoin'],
   'car-limit': ['car cost limit'],
   'cash': ['cash flow', 'cash forecast'],
   'cents-per-kilometre': ['cents per km', 'km rate', 'car expenses', 'mileage'],
@@ -15,19 +17,23 @@ const aliases = new Map(Object.entries({
   'depreciation-rates': ['depreciation', 'effective life', 'laptop', 'ute', 'tools and equipment'],
   'div7a': ['Div 7A', 'Division 7A'],
   'div7a-benchmark-rate': ['Div 7A interest rate'],
-  'ess-discount': ['employee shares', 'ESS'],
-  'fbt-car': ['FBT', 'company car'],
-  'ftb-part-b': ['FTB', 'family tax benefit'],
+  'ess-discount': ['employee shares', 'ESS', 'share options'],
+  'fbt-car': ['FBT', 'fringe benefits tax', 'company car'],
+  'first-home-owner-grant': ['first home buyer', 'FHOG'],
+  'ftb-part-b': ['FTB', 'family tax benefit', 'Centrelink'],
   'general-interest-charge': ['GIC', 'ATO interest'],
   'gic-payment-plan': ['ATO payment plan'],
   'gst': ['GST rate'],
   'help-indexation': ['HECS debt indexation'],
-  'help-to-buy': ['first home buyer'],
   'hire-purchase': ['car loan'],
   'hourly': ['hourly rate'],
   'income-tax': ['tax', 'tax calculator', 'tax return', 'tax refund', 'Medicare levy', 'how much tax will I pay'],
-  'individual-income-tax': ['tax brackets', 'tax rates', 'marginal tax rate'],
-  'instant-asset-write-off': ['20000 write off'],
+  'individual-income-tax': ['tax brackets', 'tax rates', 'marginal tax rate', 'tax free threshold'],
+  'instant-asset-write-off': ['20000 write off', '20,000 write off'],
+  'help-to-buy': ['first home buyer scheme'],
+  'home-guarantee': ['first home buyer guarantee'],
+  'jobseeker-payment': ['dole', 'Centrelink'],
+  'land-tax': ['land tax NSW VIC QLD SA WA TAS ACT'],
   'lease': ['AASB 16', 'lease accounting'],
   'loan': ['loan repayment', 'mortgage'],
   'long-service-leave': ['LSL'],
@@ -35,6 +41,9 @@ const aliases = new Map(Object.entries({
   'margin': ['profit margin', 'markup'],
   'ato-penalties-interest': ['late lodgement penalty', 'late lodgment penalty'],
   'casual-overtime': ['overtime', 'penalty rates'],
+  'motor-vehicle-duty': ['car stamp duty', 'car rego duty'],
+  'payroll-tax': ['payroll tax NSW VIC QLD SA WA TAS ACT NT'],
+  'rent-assistance': ['Centrelink'],
   'payg-withholding': ['PAYG', 'tax tables'],
   'rental-property': ['investment property', 'negative gearing'],
   'salary-packaging': ['salary sacrifice'],
@@ -48,7 +57,7 @@ const aliases = new Map(Object.entries({
   'termination-payment': ['redundancy', 'ETP'],
   'transfer-duty': ['stamp duty', 'NSW', 'VIC', 'QLD', 'SA', 'WA', 'TAS', 'ACT', 'NT'],
   'trust-distributions': ['trust distribution'],
-  'unused-leave': ['annual leave'],
+  'unused-leave': ['annual leave payout'],
   'wine-equalisation-tax': ['WET'],
   'work-expenses': ['work from home', 'working from home', 'WFH', 'home office'],
   'workers-compensation': ['WorkCover'],
@@ -61,25 +70,30 @@ export function searchable(key, text) {
   return words(`${key} ${(aliases.get(key) ?? []).join(' ')} ${text}`);
 }
 
-export const matches = (terms, query) => query.every(word =>
-  terms.some(term => term === word || (word.length > 2 && word !== 'bas' && term.startsWith(word))));
+// A year such as 2026-27 is in many descriptions but names no page, so it only counts when nothing else is asked.
+const topic = query => {
+  const year = word => /^20\d\d$/.test(word);
+  const rest = query.filter((word, index) => !year(word) && !(/^\d\d$/.test(word) && year(query[index - 1])));
+  return rest.length ? rest : query;
+};
+
+export const matches = (terms, query) => topic(query).every(word =>
+  terms.some(term => term === word
+    || (word.length > 2 && word !== 'bas' && term.startsWith(word.length > 3 ? word.replace(/s$/, '') : word))));
 
 // The type a visitor most likely wants comes first; a question or an Excel function comes last.
 const LATER = new Map([['Directory', 1], ['Question', 2], ['Excel workbook', 3]]);
 
 /** Best matches first: a page's own or everyday name, then every word in one of those, then its description. */
 export function ranked(rows, query) {
-  const wanted = query.join(' ');
+  const wanted = topic(query).join(' ');
   const score = ({ names, type }) => {
     const found = names.filter(name => matches(name, query));
     // On a tie the shorter name is the closer one.
     return [found.some(name => name.join(' ') === wanted) ? 0 : found.length ? 1 : 2, LATER.get(type) ?? 0, Math.min(...found.map(name => name.length), 99)];
   };
-  const found = rows.filter(row => matches(row.terms, query)).map(row => [score(row), row])
+  return rows.filter(row => matches(row.terms, query)).map(row => [score(row), row])
     .sort(([a], [b]) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).map(([, row]) => row);
-  // A year such as 2026-27 is on few pages, so a search that finds nothing tries again without its numbers.
-  const text = query.filter(word => !/^\d+$/.test(word));
-  return found.length || !text.length || text.length === query.length ? found : ranked(rows, text);
 }
 
 let catalogue;
@@ -91,13 +105,14 @@ async function loadDirectory() {
 
 export function directoryRows(rows) {
   return rows.map(([href, title, type, keywords]) => {
-    if (!/^\/(?![/\\])/.test(href)) {
+    if (!href.startsWith('/') || new URL(href, 'https://duguid.com.au').origin !== 'https://duguid.com.au') {
       throw new Error('Unexpected directory destination');
     }
     const key = href.split('/').at(-2);
     return {
       href, title, type,
-      names: [title, title.replace(/ calculator$/, ''), key, ...(aliases.get(key) ?? [])].map(words),
+      // A question or an Excel function has its page's address, which is not its own name.
+      names: [title, title.replace(/ calculator$/, ''), ...(LATER.has(type) ? [] : [key, ...(aliases.get(key) ?? [])])].map(words),
       terms: searchable(key, `${title} ${type} ${keywords || ''}`),
     };
   });

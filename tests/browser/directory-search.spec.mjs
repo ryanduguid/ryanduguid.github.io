@@ -28,6 +28,9 @@ test('an obvious search puts the obvious page first', async ({ request }) => {
   const first = Object.fromEntries(Object.entries({
     'bas': '/tools/bas-due-dates/',
     'gst': '/tools/business-calculators/gst/',
+    'gst 2026-27': '/tools/business-calculators/gst/',
+    'first home': '/tools/business-calculators/first-home-owner-grant/',
+    'debt': '/tools/business-calculators/debt-forgiveness/',
     'income tax': '/tools/individual-tax/income-tax/',
     'tax rates 2026-27': '/rates/individual-income-tax/',
     'take home pay': '/tools/individual-tax/take-home-pay/',

@@ -280,16 +280,23 @@ const directory = [
   ['/tools/bas-due-dates/', 'BAS due dates', 'Calendar', 'business activity statement'],
   ['/tools/business-calculators/gst-adjustments/', 'GST adjustments calculator', 'Calculator'],
   ['/tools/business-calculators/gst/', 'GST calculator', 'Calculator', 'GST at 10%'],
+  ['/tools/ozzit/functions/dates/#oz-days', 'oz.DAYS', 'Excel workbook', 'Ozzit Excel function for a lease'],
+  ['/tools/accounting-questions/loans/#q2', 'Can I claim a repayment?', 'Question'],
+  ['/tools/business-calculators/loan/', 'Loan repayment schedule calculator', 'Calculator', 'Basis: monthly, for 2026-27'],
+  ['/tools/business-calculators/lease/', 'Lease calculator', 'Calculator', 'From 2026-27'],
 ];
 
 test('search puts a page’s own name first, then names that hold every word, then descriptions', () => {
   const found = (query) => ranked(directoryRows(directory), words(query)).map(({ title }) => title);
   assert.deepEqual(found('bas'), ['BAS due dates', 'When is my BAS due?', 'Luxury car tax calculator']);
   assert.deepEqual(found('GST calculator'), ['GST calculator', 'GST adjustments calculator']);
-  assert.deepEqual(found('gst 2026-27'), ['GST calculator', 'GST adjustments calculator'], 'a year on no page is left out');
-  assert.deepEqual(found('2026-27'), []);
+  assert.deepEqual(found('gst 2026-27'), ['GST calculator', 'GST adjustments calculator'], 'a year does not choose the page');
+  assert.deepEqual(found('2026-27'), ['Loan repayment schedule calculator', 'Lease calculator'], 'unless nothing else is asked');
+  assert.deepEqual(found('repayments'), ['Loan repayment schedule calculator', 'Can I claim a repayment?'], 'a calculator leads a question');
+  assert.deepEqual(found('lease'), ['Lease calculator', 'oz.DAYS']);
+  assert.deepEqual(found('dates'), ['BAS due dates', 'oz.DAYS'], 'the address of an Excel function is not its name');
   assert.deepEqual(found('payroll'), []);
-  for (const href of ['https://example.com/', '//example.com/', '/\\example.com/']) {
+  for (const href of ['https://example.com/', '//example.com/', '/\\example.com/', '/\t/example.com/']) {
     assert.throws(() => directoryRows([[href, 'Elsewhere', 'Page']]), /Unexpected directory destination/);
   }
 });
