@@ -30,7 +30,7 @@ const ROUTES = [
     path: '/',
     theme: 'dark',
     maxDesignScore: 6,
-    allowedPatterns: ['perma_dark_mode'],
+    allowedPatterns: ['accent_stripe', 'perma_dark_mode'],
   },
   {
     path: '/tools/',

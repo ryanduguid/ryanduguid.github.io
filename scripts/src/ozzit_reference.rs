@@ -14,6 +14,7 @@ use crate::pyformat;
 use crate::pyjson::{self, Json};
 use crate::pyobj::{Dict, hashable, iterate, py_len, set, set_eq, subscript, type_name};
 use crate::pyre::{I, re};
+use crate::seo_core::visible_text;
 use std::collections::BTreeSet;
 use std::path::Path;
 
@@ -475,6 +476,8 @@ pub fn count_failures(root: &Path) -> Result<Vec<String>> {
     let mut failures = Vec::new();
     for rel in COUNT_PAGES {
         let text = crate::read(&root.join(rel))?;
+        // The markup, for descriptions, then the text, where a count can sit in its own element.
+        let shown = format!("{text}\n{}", visible_text(&text));
         for named in release.findall_groups(&text).into_iter().flatten() {
             if !named.is_empty() && named != tag {
                 failures.push(format!(
@@ -483,7 +486,7 @@ pub fn count_failures(root: &Path) -> Result<Vec<String>> {
             }
         }
         for (pattern, count, label) in &expected {
-            let stated = stated_counts(pattern, &text)?;
+            let stated = stated_counts(pattern, &shown)?;
             if stated.iter().any(|value| *value != (*count).into()) {
                 let listed: Vec<String> = stated.iter().map(ToString::to_string).collect();
                 failures.push(format!(

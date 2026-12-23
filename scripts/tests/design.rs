@@ -318,7 +318,7 @@ fn stylesheet_version() {
         &delivery(site),
         "expected one versioned accounting stylesheet",
     );
-    for rel in &STYLESHEET_PAGES[2..] {
+    for rel in STYLESHEET_PAGES.iter().filter(|rel| **rel != "404.html") {
         replace_file(
             site,
             rel,

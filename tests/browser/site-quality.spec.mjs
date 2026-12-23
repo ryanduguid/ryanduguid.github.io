@@ -68,19 +68,17 @@ const noCurrentNavigationRoutes = ['/examples/profit-vs-cash-flow/', '/contact/'
 
 // One destination from each reader route, plus the task routes they lead with.
 const homepagePreviewRoutes = [
-  ['Calculate a Coal LSL levy', '/tools/coal-lsl-levy/', 'calc-form'],
-  ['Check a BAS pack before manager review', '/tools/workpaper-review-gate/', 'worked-example'],
-  ['Use accounting functions in Excel', '/tools/ozzit/', 'worked-example'],
-  ['Maintained rate tables', '/rates/', 'excel'],
+  ['Coal LSL levy', '/tools/coal-lsl-levy/', 'calc-form'],
+  ['Workpaper Review Gate', '/tools/workpaper-review-gate/', 'worked-example'],
   ['Evidence behind the tools', '/evidence/', 'identity-and-credentials'],
 ];
 
 const homeHeightBaseline = {
   // Ceilings = latest measured height + allowance.
-  // 6,643px mobile + 234px guard (10 Dec 2026, S5-A homepage bands) = 6,877px;
-  // 3,522px desktop + 234px guard (10 Dec 2026, S5-A homepage bands) = 3,756px.
-  mobile: 6877,
-  desktop: 3756,
+  // 5,186px mobile + 234px guard (23 Dec 2026, search and calculator hero) = 5,420px;
+  // 2,819px desktop + 234px guard (23 Dec 2026, search and calculator hero) = 3,053px.
+  mobile: 5420,
+  desktop: 3053,
 };
 
 const representativeHeightBaseline = {
@@ -285,7 +283,7 @@ test('known missing-route response is explicitly allowed', async ({ page }) => {
   expect(() => health.assertHealthy()).not.toThrow();
 });
 
-test('home offers the tools, rates and cash case, then 3 reader routes and the release register', async ({ page }, testInfo) => {
+test('home offers search, a calculator and the collections, then 3 routes, the cash case and the releases', async ({ page }, testInfo) => {
   const health = observePageHealth(page);
   await page.goto('/');
   await waitForVisualFonts(page);
@@ -305,12 +303,12 @@ test('home offers the tools, rates and cash case, then 3 reader routes and the r
   await actions.getByRole('link').first().focus();
   await page.keyboard.press('Tab');
   await expect(actions.getByRole('link').nth(1)).toBeFocused();
-  const shortcuts = page.getByRole('navigation', { name: 'Common tasks' }).getByRole('link');
-  expect(await shortcuts.evaluateAll(links => links.map(link => link.pathname))).toEqual([
-    '/tools/business-calculators/', '/tools/business-calculators/gst/',
-    '/tools/depreciation-rates/', '/tools/workpaper-review-gate/',
+  const collections = page.getByRole('navigation', { name: 'Collections' }).getByRole('link');
+  expect(await collections.evaluateAll(links => links.map(link => link.pathname))).toEqual([
+    '/tools/business-calculators/', '/tools/individual-tax/', '/tools/depreciation-rates/',
+    '/tools/accounting-questions/', '/tools/ozzit/',
   ]);
-  expect((await shortcuts.first().boundingBox()).y).toBeLessThan(page.viewportSize().height);
+  expect((await collections.first().boundingBox()).y).toBeLessThan(page.viewportSize().height);
   await expect(page.getByRole('link', { name: 'Open the 45-day example' }))
     .toHaveAttribute('href', '/examples/profit-vs-cash-flow/');
 
@@ -323,11 +321,12 @@ test('home offers the tools, rates and cash case, then 3 reader routes and the r
 
   const categories = page.getByRole('navigation', { name: 'Starting routes' });
   await expect(categories.getByRole('heading', { level: 3 })).toHaveText([
-    'Check a pack or calculate',
-    'Answer a tax or payroll question',
-    'Review my work',
+    'Prepare and check',
+    'Look it up',
+    'See the evidence',
   ]);
-  await expect(page.locator('.home-tool-preview + section')).toHaveId('adopt');
+  await expect(page.locator('.home-tool-preview + section')).toHaveClass(/home-case/);
+  await expect(page.locator('.home-case + section')).toHaveId('adopt');
   for (const identifier of ['adopt', 'verify']) {
     await expect(page.locator(`#${identifier}`)).toHaveCount(1);
   }
@@ -377,15 +376,17 @@ test('home proposition and actions fit the initial desktop viewport', async ({ p
       const headingStyle = getComputedStyle(heading);
       const headingBounds = heading.getBoundingClientRect();
       const actionBounds = actions.getBoundingClientRect();
-      const summary = document.querySelector('.home-hero__summary').getBoundingClientRect();
+      const calculator = document.querySelector('.home-try').getBoundingClientRect();
       const chart = document.querySelector('.case-preview').getBoundingClientRect();
       const caseTitle = document.querySelector('#cash-case-title').getBoundingClientRect();
       return {
         fontSize: parseFloat(headingStyle.fontSize),
         lineCount: Math.round(headingBounds.height / parseFloat(headingStyle.lineHeight)),
-        headingRight: headingBounds.right,
+        calculatorLeft: calculator.left,
+        calculatorButton: document.querySelector('.home-try button').getBoundingClientRect().bottom,
+        summaryRight: document.querySelector('.home-hero__summary').getBoundingClientRect().right,
+        collectionsRight: document.querySelector('.home-counts').getBoundingClientRect().right,
         chartLeft: chart.left,
-        chartOffset: chart.top - summary.top,
         caseRight: caseTitle.right,
         actionsBottom: actionBounds.bottom,
         viewportHeight: innerHeight,
@@ -394,17 +395,45 @@ test('home proposition and actions fit the initial desktop viewport', async ({ p
 
     expect(geometry.fontSize, `${viewport.width}px long headline`).toBe(60);
     expect(geometry.lineCount, `${viewport.width}px heading lines`).toBe(1);
-    expect(geometry.headingRight).toBeGreaterThan(geometry.chartLeft);
-    expect(geometry.chartOffset).toBeCloseTo(0, 0);
+    expect(geometry.summaryRight).toBeGreaterThan(0);
+    expect(geometry.calculatorLeft).toBeGreaterThan(Math.max(geometry.summaryRight, geometry.collectionsRight));
     expect(geometry.caseRight).toBeLessThan(geometry.chartLeft);
     expect(geometry.actionsBottom, `${viewport.width}px action position`)
+      .toBeLessThanOrEqual(geometry.viewportHeight);
+    expect(geometry.calculatorButton, `${viewport.width}px calculator button`)
       .toBeLessThanOrEqual(geometry.viewportHeight);
   }
 });
 
+test('the homepage searches the whole site and works out GST', async ({ page }) => {
+  const health = observePageHealth(page);
+  await page.goto('/');
+  await waitForCalculators(page);
+  const answer = page.locator('.home-try output');
+  await expect(answer).toContainText('Change the amount and calculate your own.');
+  await page.getByLabel('Amount (AUD)').fill('550');
+  await page.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(answer).toContainText('$500.00');
+  await expect(answer).not.toContainText('Fictional example');
+  // An error takes its own row, so it never squeezes the button or moves the tick box.
+  const button = page.getByRole('button', { name: 'Calculate', exact: true });
+  const calm = (await button.boundingBox()).height;
+  await page.getByLabel('Amount (AUD)').fill('');
+  await button.click();
+  const error = await page.locator('.home-try .field-error').boundingBox();
+  const field = await page.locator('.home-try .field').boundingBox();
+  const tick = await page.locator('.home-try .check-field').boundingBox();
+  expect(error.width).toBeGreaterThan(field.width * 0.9);
+  expect(tick.x).toBeCloseTo(field.x, 0);
+  expect((await button.boundingBox()).height).toBe(calm);
+  await page.getByRole('searchbox').fill('payroll tax');
+  await expect(page.locator('#directory-results a').first()).toHaveAttribute('href', '/tools/business-calculators/payroll-tax/');
+  health.assertHealthy();
+});
+
 test('homepage supporting text respects contrast and print overrides while staying dark on screen', async ({ page }) => {
   await page.goto('/');
-  const note = page.locator('.home-hero__note');
+  const note = page.locator('.home-case p').first();
   for (const colorScheme of ['light', 'dark']) {
     await page.emulateMedia({ colorScheme });
     await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(0, 0, 0)');

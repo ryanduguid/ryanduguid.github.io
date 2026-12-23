@@ -722,7 +722,7 @@ fn public_contracts_install_and_adoption_routes() {
         ),
         (
             "homepage review guidance",
-            "<p>Read my background and credentials, then check the releases, source reviews and tests behind each tool.</p>",
+            "<span>Releases, source reviews and tests.</span>",
             "",
             "index.html: authority section #verify must keep its guidance",
         ),
@@ -1350,18 +1350,16 @@ fn public_contracts_routes_privacy_and_evaluations() {
 }
 
 #[test]
-fn homepage_first_route_lists_the_task_routes() {
-    // The hero opens the cash case; the first reader route lists the rest,
-    // so the homepage ItemList and llms.txt describe routes a reader can see.
-    let (_, first) = contracts::HOMEPAGE_ROUTES[0];
-    let tasks: Vec<&str> = contracts::TASK_ROUTE_ENTRIES[1..]
-        .iter()
-        .map(|(_, url)| *url)
-        .collect();
-    assert!(
-        tasks.iter().all(|url| first.contains(url)),
-        "first homepage route {first:?} must include every task route {tasks:?}"
-    );
+fn homepage_links_every_task_route() {
+    // The homepage ItemList and llms.txt describe routes a reader can see.
+    let tree = core::parse_structure(&read_text(root(), "index.html"));
+    let links = tree.descendants(core::Tree::ROOT, Some("a"), true);
+    for (_, url) in contracts::TASK_ROUTE_ENTRIES {
+        assert!(
+            links.iter().any(|a| tree.attr(*a, "href") == Some(url)),
+            "index.html has no visible link to {url}"
+        );
+    }
 }
 
 #[test]
@@ -1397,8 +1395,8 @@ fn public_contracts_homepage_and_metadata_mutations() {
         ),
         (
             "homepage reader route destination",
-            "href=\"/tools/accounting-questions/\">100 accounting questions",
-            "href=\"/tools/missing-accounting-questions/\">100 accounting questions",
+            "href=\"/tools/bas-due-dates/\">2026-27 BAS due dates",
+            "href=\"/tools/missing-due-dates/\">2026-27 BAS due dates",
             "index.html: reader routes are",
         ),
         (

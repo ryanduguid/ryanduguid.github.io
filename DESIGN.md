@@ -31,9 +31,9 @@ The pass treats each page as a reviewer's working file: content first, one
 metadata line per item, the answer before its explanation and crimson only
 where something needs action. Its rules:
 
-- The homepage links directly to common tasks and shows the cash case.
-  The 3 routes and latest releases follow. The Coal LSL calculator and its
-  scripts stay on the calculator page.
+- The homepage opens with search and a working GST calculator. The 3 routes,
+  the cash case and the latest releases follow. The Coal LSL calculator and
+  its scripts stay on the calculator page.
 - A tool page opens with a one-sentence lead and one metadata line from
   `_includes/tool-meta.html`: the current release and its date (or, for the
   Coal LSL calculator, its source revision), the repository and the page's
@@ -416,17 +416,19 @@ Mono labels and rules bind those parts without turning them into rounded cards. 
 The homepage gives readers direct access to the tools and an interactive
 example of the work.
 
-### Hero and cash case
+### Hero
 
-'Tools for Australian accountants' introduces the collection, how to use it
-and where calculator inputs stay. Browse all tools and View rates lead to the
-2 directories. The next 4 links open business calculators, GST, depreciation
-and the BAS pack. Keep the byline and review date together.
+'Tools for Australian accountants' introduces the collection, says there is no
+sign-up and says where calculator inputs stay. Site search follows, then
+Browse all tools and View rates, then the 5 collections with their sizes.
+A working GST calculator sits beside them on wide screens and below them on
+smaller ones, so a reader gets an answer on the first page.
 
-On wide screens the title spans both columns. The cash chart starts level
-with the introduction. 'When profit hides a cash shortfall' sits below the
-byline to the left of the chart. On smaller screens the chart follows this
-explanation at full width. The inline SVG
+### Cash case
+
+The cash case follows the routes. On wide screens 'When profit hides a cash
+shortfall' sits to the left of the chart. On smaller screens the chart follows
+this explanation at full width. The inline SVG
 compares 5 reconciled receipt delays from 0 to 60 days. Its text alternative,
 balances and paths follow the selected delay, including after Back. The
 workbook opens at 45 days. Label that link with its starting delay. Chart
@@ -434,20 +436,23 @@ notes and source data stay available in a native disclosure.
 
 ### Choose a route
 
-Give each of the 3 routes a heading, one sentence and its links.
+'For the work in front of you' gives each of the 3 routes a heading and 3 links,
+each with one line on what it does.
 
-- 'Check a pack or calculate' covers business and personal calculations,
-  depreciation, Excel, month-end close, Coal LSL and BAS pack review.
-- 'Answer a tax or payroll question' covers the 100 accounting questions and rate tables.
-- 'Review my work' leads to About and Evidence.
+- 'Prepare and check' covers workpaper review, month-end close and subcontractor ledgers.
+- 'Look it up' covers BAS due dates, the Coal LSL levy and AI governance.
+- 'See the evidence' leads to Evidence, the evaluations and About.
+
+The routes follow the hero directly. Leave the collections out of them, because
+the hero links those already.
 
 One label maps to one intent.
 
 ### Fictional data first
 
-'Try each tool with fictional data first' links the reproducible evaluations
-and the AI tools setup guide, beside the 3 latest tool releases with their
-dates.
+'Try each tool with fictional data first' links the AI tools setup guide and
+holds the review date, beside the 3 latest tool releases with their dates.
+Merged work in other projects follows.
 
 ### Collection registers
 

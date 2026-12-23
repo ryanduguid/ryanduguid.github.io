@@ -392,7 +392,7 @@ pub fn check_mcp_review_dates(html: &str) -> Vec<String> {
 }
 
 /// Require an authority route to open with its statement, keep its guidance
-/// sentence in a visible paragraph and link to its destination. The element
+/// sentence in a visible paragraph or span and link to its destination. The element
 /// carrying the identifier may be any tag: #adopt is the release register
 /// section, #verify a row of the reader routes.
 pub fn check_authority_section(
@@ -422,9 +422,9 @@ pub fn check_authority_section(
         ));
     }
     if !tree
-        .descendants(section, Some("p"), true)
+        .descendants(section, None, true)
         .into_iter()
-        .any(|p| tree.text(p).contains(guidance))
+        .any(|e| matches!(tree.tag(e), "p" | "span") && tree.text(e).contains(guidance))
     {
         failures.push(format!(
             "index.html: authority section #{identifier} must keep its guidance: {guidance}"
@@ -1938,7 +1938,7 @@ const COUNTED_LLMS_BUSINESS: &str =
 
 /// Sentences that state a calculator count: file, pattern with the number as group 1, and
 /// whether it is the total of every calculator rather than the business pages.
-const STATED_COUNTS: [(&str, &str, bool); 15] = [
+const STATED_COUNTS: [(&str, &str, bool); 13] = [
     (
         "tools/index.html",
         r"(\d+) business planning calculators",
@@ -1957,12 +1957,6 @@ const STATED_COUNTS: [(&str, &str, bool); 15] = [
     (
         "tools/individual-tax/index.html",
         r#"href="/tools/business-calculators/">(\d+) business calculators"#,
-        false,
-    ),
-    ("index.html", r"The (\d+) calculators include", true),
-    (
-        "index.html",
-        r"Run (\d+) business and \d+ individual calculators",
         false,
     ),
     ("docs/agent-tooling.md", COUNTED_PAGES, false),
@@ -1990,8 +1984,10 @@ pub fn check_calculator_dates(root: &Path) -> Result<Vec<String>, String> {
         regex::Regex::new(r#"href="/tools/business-calculators/([a-z0-9-]+)/""#).unwrap()
     });
     static HOME_COUNT: LazyLock<regex::Regex> = LazyLock::new(|| {
-        regex::Regex::new(r#"href="/tools/business-calculators/">(\d+) business calculators"#)
-            .unwrap()
+        regex::Regex::new(
+            r#"href="/tools/business-calculators/"><strong>(\d+)</strong> <span>Business calculators<"#,
+        )
+        .unwrap()
     });
     static ONE_OF: LazyLock<regex::Regex> = LazyLock::new(|| {
         regex::Regex::new(r#"One of the <a href="[^"]*">(\d+) business calculators</a>"#).unwrap()
