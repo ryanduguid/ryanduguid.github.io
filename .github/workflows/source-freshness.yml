@@ -6,6 +6,7 @@ name: source-freshness
 # visitor request ever reaches the GitHub API.
 # A separate job flags newer stable releases for editorial review in a tracking
 # issue; it never rewrites capability descriptions or evaluation references.
+# The last job reports a failed weekly run in an issue of its own.
 #
 # GitHub holds pull_request runs raised with GITHUB_TOKEN for a maintainer's
 # approval, and an unapproved run ends as a failed run with no jobs. The publish
@@ -106,10 +107,10 @@ jobs:
           overwrite: true
           retention-days: 1
 
-  # A red scheduled run notifies nobody, so drift is also kept in one tracking
-  # issue: opened on the first drift, rewritten while drift remains and closed by
-  # the first run that finds none. Two checks feed it, each exiting 1 on drift and
-  # 2 on an outage: page links against GitHub releases, and the reviewed release
+  # Drift is kept in one tracking issue and leaves the run green: opened on the
+  # first drift, rewritten while drift remains and closed by the first run that
+  # finds none. Two checks feed it, each exiting 1 on drift and 2 on an outage,
+  # which fails the job: page links against GitHub releases, and the reviewed release
   # record against GitHub, PyPI, the MCP registry and the release asset bytes.
   # When neither drifted but either was inconclusive, the issue is left alone.
   releases:
@@ -141,7 +142,7 @@ jobs:
           status=$?
           cat "$RUNNER_TEMP/drift.txt" >&2
           echo "status=$status" >> "$GITHUB_OUTPUT"
-          exit "$status"
+          [ "$status" -le 1 ] || exit "$status"
       - name: Check the release record against the public sources
         id: record
         if: ${{ !cancelled() }}
@@ -154,8 +155,10 @@ jobs:
           "$RUNNER_TEMP/site-tools/site-tools" release_record --verify-live > "$RUNNER_TEMP/record.txt" 2>&1
           status=$?
           cat "$RUNNER_TEMP/record.txt"
+          # A command that stops on an error exits 1 too, but only a finished check prints this line.
+          if [ "$status" = 1 ] && ! grep -q '^Review each drift' "$RUNNER_TEMP/record.txt"; then status=2; fi
           echo "status=$status" >> "$GITHUB_OUTPUT"
-          exit "$status"
+          [ "$status" -le 1 ] || exit "$status"
       - name: Open, update or close the tracking issue
         if: ${{ !cancelled() && steps.check.outputs.status != '' && steps.record.outputs.status != '' }}
         shell: bash
@@ -277,7 +280,7 @@ jobs:
   # Holds the refresh to what wrote it before the publish job may push it. The
   # mirror check renders the site with Jekyll, whose gems stay out of the job that
   # holds a write token; the publish job pushes only the patch this job checked.
-  # The releases job fails on the very drift this refresh answers, and a job whose
+  # The releases job fails when a check could not finish, and a job whose
   # condition has no status function is skipped when any job before it failed, so
   # both conditions start with !cancelled() and name the result they need.
   check-tool-releases:
@@ -646,3 +649,37 @@ jobs:
             --body "The last commit date of one or more tool sources has moved. Dates come from the GitHub API at build time and are baked into tools/index.html, so the published site makes no runtime request. The offline site checks passed on this branch before it was pushed; the checks workflow runs on this pull request, which squash-merges once the required checks pass."
           # Only this date-only commit may be queued for automatic merge.
           gh pr merge "$branch" --auto --squash --match-head-commit "$sha"
+
+  # A red scheduled run notifies nobody, so a weekly run with a failed job opens one
+  # issue or comments on the open one, and the next clean weekly run closes it.
+  report-failure:
+    needs: [pending, release-tools, releases, tool-releases, check-tool-releases, publish-tool-releases, production, stamp, update-stamp-pr, check-stamps, publish]
+    if: ${{ !cancelled() && github.event.schedule == '0 6 * * 1' }}
+    timeout-minutes: 5
+    runs-on: ubuntu-24.04
+    permissions:
+      issues: write
+    steps:
+      - name: Open, update or close the failure issue
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: The weekly source freshness run failed
+          RESULTS: ${{ toJSON(needs) }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          # A job past its time limit can end as cancelled in a run nobody cancelled.
+          failed=$(jq -r 'to_entries[] | select(.value.result == "failure" or .value.result == "cancelled") | "- \(.key): \(.value.result)"' <<< "$RESULTS")
+          number=$(gh issue list --state open --author 'github-actions[bot]' --search "\"$TITLE\" in:title" --json number,title \
+            --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')
+          if [ -z "$failed" ]; then
+            if [ -n "$number" ]; then gh issue close "$number" --comment "No job failed in $RUN_URL."; fi
+            exit 0
+          fi
+          body=$(printf 'These jobs did not pass in %s:\n\n%s' "$RUN_URL" "$failed")
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$TITLE" --body "$body"
+          fi

@@ -2,7 +2,8 @@
 //! the redirect request given in process, and the question rules the sweep leans on.
 use serde_json::json;
 use site_tools::ato_sources::{
-    Page, RateRechecks, answers_to_recheck, question_source_urls, rates_to_recheck, sweep_with,
+    LEFT_OVER, MAX_URLS, Page, RateRechecks, WATCHED, answers_to_recheck, baseline_file,
+    question_source_urls, rates_to_recheck, sweep_with,
 };
 use std::collections::HashMap;
 use std::path::Path;
@@ -138,6 +139,42 @@ fn an_answer_without_an_id_is_still_listed_for_recheck() {
         report.contains("Updated 2026-11-03, after the answers to questions  were checked"),
         "{report}"
     );
+}
+
+/// A page one sweep leaves over is read by the next, though a full run of pages cited
+/// since then sorts ahead of it.
+#[test]
+fn a_page_left_over_from_one_sweep_is_read_by_the_next() {
+    let root = tempfile::tempdir().unwrap();
+    let out = root.path().join("out");
+    let cite = |file: &str, name: &str, count: usize| {
+        let links: String = (0..count)
+            .map(|i| format!("https://www.ato.gov.au/{name}/page-{i}\n"))
+            .collect();
+        write(&root.path().join("site").join(file), &links);
+    };
+    let sweep = || {
+        sweep_with(
+            &args(root.path(), &out),
+            &mut pages(&HashMap::new()),
+            &mut |url| panic!("no PDF is cited: {url}"),
+            &mut |url| panic!("nothing moved: {url}"),
+        )
+    };
+    let baseline = root.path().join("baseline");
+    let listed = || std::fs::read_to_string(baseline.join(LEFT_OVER)).unwrap();
+
+    cite("first.md", "z-first", MAX_URLS - WATCHED.len() + 1);
+    assert_eq!(sweep(), Ok(0));
+    let left_over = listed();
+    assert!(left_over.starts_with("https://www.ato.gov.au/z-first/"));
+    assert_eq!(left_over.lines().count(), 1);
+    assert!(!baseline.join(baseline_file(&left_over)).exists());
+
+    cite("since.md", "a-since", MAX_URLS);
+    assert_eq!(sweep(), Ok(0));
+    assert!(baseline.join(baseline_file(&left_over)).exists());
+    assert_eq!(listed().lines().count(), MAX_URLS + 1);
 }
 
 #[test]

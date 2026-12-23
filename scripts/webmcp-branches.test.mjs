@@ -252,7 +252,7 @@ test('the catch-up tool passes on an earlier year’s balance, which decides how
 
 test('the arrears tool passes on a recent year’s net capital gain and rebate arrears', async () => {
   // The ATO's 'Lump sum payment in arrears' page (read 29 November 2026) and ITAA 1936 ss 159ZRB to 159ZRD:
-  // https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/income-you-must-declare/lump-sum-payment-in-arrears
+  // https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/income-you-must-declare/government-compensation-and-other-payments/lump-sum-payment-in-arrears
   // Tax on the $11,000 of arrears at 2025-26's 30% band: $3,300. Notional tax, 2023-24: $30,000 to $33,000 at 19%,
   // $570; 2022-23: $17,000 to $19,500, $1,300 above $18,200 at 19%, $247. The recent rates are 570 / 3,000 = 0.190
   // and 247 / 2,500 = 0.0988, which is 0.099; the distant $5,500 at their 0.1445 average is $794.75. The offset is

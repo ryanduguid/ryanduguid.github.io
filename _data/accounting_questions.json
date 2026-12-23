@@ -155,8 +155,12 @@
       "url": "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/registering-for-gst"
     },
     "tax-invoice": {
-      "label": "Tax invoices",
-      "url": "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/tax-invoices"
+      "label": "When and how to issue tax invoices",
+      "url": "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/tax-invoices/when-and-how-to-issue-tax-invoices"
+    },
+    "tax-invoice-content": {
+      "label": "What your tax invoice needs to include",
+      "url": "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/tax-invoices/what-your-invoice-needs-to-include"
     },
     "bas-due": {
       "label": "Due dates for lodging and paying your BAS",
@@ -1313,8 +1317,10 @@
       "source": "gst",
       "tool": "invoice",
       "fact": "If a customer asks, you must issue a tax invoice within 28 days for any sale over $82.50 including GST. It must show that it is a tax invoice, your identity and ABN, the date, what was sold with quantity and price, the GST amount and how much of each sale is taxable. Sales of $1,000 or more must also show the buyer’s identity or ABN.",
+      "fact_checked": "2026-12-23",
       "fact_sources": [
-        "tax-invoice"
+        "tax-invoice",
+        "tax-invoice-content"
       ]
     },
     {
@@ -2131,7 +2137,7 @@
       "source": "fbt-source",
       "tool": "fbt",
       "fact": "A company car used or available for private use by an employee or their associate can attract FBT unless an exemption applies. Paying or reimbursing an employee’s expense can create an expense payment fringe benefit. For the year ending 31 March 2027, FBT is 47% of the grossed-up taxable value.",
-      "fact_checked": "2026-12-21",
+      "fact_checked": "2026-12-23",
       "fact_sources": [
         "fbt-rate",
         "fbt-cars",
@@ -2224,8 +2230,8 @@
       "boundary": "A sale price minus purchase price calculation can omit material tax adjustments. The calculator covers sale contracts from 1 July 2020 to 30 June 2027.",
       "source": "cgt",
       "tool": "cgt",
-      "fact": "The capital gain is the capital proceeds less the cost base. An Australian resident individual who owned the property for at least 12 months can usually reduce the gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the first enacted stage of reform treats gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date. An owner can choose to keep the current rules for an eligible new residential dwelling or affordable housing.",
-      "fact_checked": "2026-12-21",
+      "fact": "The capital gain is the capital proceeds less the cost base. An Australian resident individual who owned the property for at least 12 months can usually reduce the gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the enacted reforms treat gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date. An owner can choose to keep the current rules for an eligible new residential dwelling or affordable housing.",
+      "fact_checked": "2026-12-23",
       "fact_sources": [
         "cgt-calc",
         "cgt-reform"
@@ -2244,8 +2250,8 @@
       "boundary": "The main form works out one sale. The share parcels form below it nets several share sales in 2025-26 or 2026-27. Neither nets sales from 1 July 2027.",
       "source": "cgt",
       "tool": "cgt",
-      "fact": "Apply capital losses first. An Australian resident individual who owned the shares for at least 12 months can then reduce the remaining gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the first enacted stage of reform treats gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date.",
-      "fact_checked": "2026-12-21",
+      "fact": "Apply capital losses first. An Australian resident individual who owned the shares for at least 12 months can then reduce the remaining gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the enacted reforms treat gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date.",
+      "fact_checked": "2026-12-23",
       "fact_sources": [
         "cgt-calc",
         "cgt-reform"

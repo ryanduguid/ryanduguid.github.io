@@ -405,7 +405,11 @@ pub fn collect_sources(directories: &[PathBuf]) -> Result<Sources, String> {
                 .iter()
                 .filter(|q| node::truthy(q.get("fact")))
             {
-                for url in question_source_urls(&data, question)? {
+                // The site's own pages are no source: the sweep reads the ATO pages they cite.
+                for url in question_source_urls(&data, question)?
+                    .into_iter()
+                    .filter(|url| !url.starts_with("https://duguid.com.au/"))
+                {
                     cite(&mut sources, url, format!("{label}/{QUESTIONS}"), true);
                 }
             }
@@ -415,15 +419,22 @@ pub fn collect_sources(directories: &[PathBuf]) -> Result<Sources, String> {
     Ok(sources)
 }
 
-/// The sources one run reads, in their listed order, and how many are left for a later
-/// run. Up to `limit` every source is read. Over it the run takes the watched pages, then
-/// pages new to the baseline, then those whose baseline file was written longest ago
-/// (every read rewrites it, and a page that failed keeps its older file), so a list too
-/// long for one run is read in turns rather than refused.
-pub fn select_sources(sources: &Sources, baseline: &Path, limit: usize) -> (Sources, usize) {
+/// The file in the baseline folder listing, one URL a line, what the last run left over.
+pub const LEFT_OVER: &str = "left-over.txt";
+
+/// The sources one run reads, in their listed order, and the URLs left for a later run.
+/// Up to `limit` every source is read. Over it the run takes the watched pages, then those
+/// the last run left over ([`LEFT_OVER`]), then pages new to the baseline, then those whose
+/// baseline file was written longest ago (every read rewrites it, and a page that failed
+/// keeps its older file), so a list too long for one run is read in turns rather than
+/// refused, and new or failing pages cannot keep the same URLs out of every run.
+pub fn select_sources(sources: &Sources, baseline: &Path, limit: usize) -> (Sources, Vec<String>) {
     if sources.len() <= limit {
-        return (sources.clone(), 0);
+        return (sources.clone(), Vec::new());
     }
+    // No list yet, or none readable: nothing goes ahead of the new pages.
+    let list = std::fs::read_to_string(baseline.join(LEFT_OVER)).unwrap_or_default();
+    let last: HashSet<&str> = list.lines().collect();
     let mut order: Vec<(u8, SystemTime, usize)> = sources
         .iter()
         .enumerate()
@@ -432,19 +443,23 @@ pub fn select_sources(sources: &Sources, baseline: &Path, limit: usize) -> (Sour
                 return (0, SystemTime::UNIX_EPOCH, i);
             }
             let file = baseline.join(baseline_file(url));
-            match std::fs::metadata(&file).and_then(|m| m.modified()) {
-                Ok(written) => (2, written, i),
+            let (turn, written) = match std::fs::metadata(&file).and_then(|m| m.modified()) {
+                Ok(written) => (3, written),
                 // No baseline file yet, or none readable: read the page.
-                Err(_) => (1, SystemTime::UNIX_EPOCH, i),
-            }
+                Err(_) => (2, SystemTime::UNIX_EPOCH),
+            };
+            let turn = if last.contains(url.as_str()) { 1 } else { turn };
+            (turn, written, i)
         })
         .collect();
     order.sort_unstable();
-    let mut chosen: Vec<usize> = order[..limit].iter().map(|&(.., i)| i).collect();
+    let mut order: Vec<usize> = order.into_iter().map(|(.., i)| i).collect();
+    let (chosen, left) = order.split_at_mut(limit);
     chosen.sort_unstable();
+    left.sort_unstable();
     (
-        chosen.into_iter().map(|i| sources[i].clone()).collect(),
-        sources.len() - limit,
+        chosen.iter().map(|&i| sources[i].clone()).collect(),
+        left.iter().map(|&i| sources[i].0.clone()).collect(),
     )
 }
 
@@ -1829,7 +1844,8 @@ pub fn sweep_with(
         );
         return Ok(1);
     };
-    let (sources, deferred) = select_sources(&sources, Path::new(&baseline), MAX_URLS);
+    let (sources, left_over) = select_sources(&sources, Path::new(&baseline), MAX_URLS);
+    let deferred = left_over.len();
     let urls: Vec<String> = sources.iter().map(|(u, _)| u.clone()).collect();
     let pages = read_pages(&urls, batch, pdf)?;
     let value_files = collect_values(&directories)?;
@@ -1842,7 +1858,9 @@ pub fn sweep_with(
     let mut moved = Vec::new();
     let mut held = Vec::new();
     let mut recovered = Vec::new();
-    let mut keep: Vec<(PathBuf, String)> = Vec::new();
+    // Saved with the baselines, so a run that stops early leaves the last list standing.
+    let mut keep: Vec<(PathBuf, String)> =
+        vec![(Path::new(&baseline).join(LEFT_OVER), left_over.join("\n"))];
     let mut texts: HashMap<String, String> = HashMap::new();
     for (url, files) in &sources {
         let file = Path::new(&baseline).join(baseline_file(url));
@@ -2003,7 +2021,7 @@ pub fn sweep_with(
         std::fs::remove_file(marker).map_err(|e| node::fs_error(&e, "unlink", marker))?;
     }
     // Each standing finding's page was read and rewritten above; dating its file to the
-    // epoch puts it first in the next run's turn after the watched and new pages.
+    // epoch puts it first in the next run's turn after the watched, left-over and new pages.
     for url in standing_findings(&findings) {
         let file = Path::new(&baseline).join(baseline_file(url));
         reset_baseline_mtime(&file)?;
