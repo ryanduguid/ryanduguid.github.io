@@ -489,7 +489,7 @@ pub fn render(site: &Site, row: RowRef) -> String {
     out.push_str(&nearby(site, row));
     out.push_str(&elsewhere(site, row));
     out.push_str(&super::name::pointer(site, row));
-    out.push_str(&notes::calculator(life));
+    out.push_str(&notes::calculator(life, &entry.flags));
     out.push_str(&ending(site, &trail, &head.description));
     out
 }

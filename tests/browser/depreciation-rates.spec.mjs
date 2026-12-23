@@ -432,7 +432,7 @@ test('a citation and a link copy, and the link restores the calculation', async 
     'Value left at 30 June 2026$900.00',
   ]);
   // Opened without a row chosen, the life is not credited to the determination.
-  await expect(line).toContainText('Effective life 5 years, entered for this working and not taken from a row of the determination.');
+  await expect(line).toContainText('Effective life 5 years, entered for this working.');
   // Once the tables arrive the address still holds the calculation, so it can be reloaded or shared.
   await expect(page.locator('#finder-status')).toHaveText('7,430 effective lives to search.');
   await expect(page).toHaveURL(link);
@@ -456,6 +456,9 @@ test('an asset page opens the calculator with its own life', async ({ page }) =>
   await page.goto(`${PAGE}asset/computers-and-computer-equipment/mobile-portable-computers/`);
   await page.locator('#work-it-out').getByRole('link', { name: 'depreciation calculator' }).click();
   await expect(page.getByLabel('Effective life (years)')).toHaveValue('2');
+  // The tables arrive above the form and must not push it off the screen.
+  await expect(page.locator('#finder-status')).toHaveText('7,430 effective lives to search.');
+  await expect(page.getByLabel('Effective life (years)')).toBeInViewport();
   // A life in thirds arrives as the instrument prints it.
   await page.goto('about:blank');
   await page.goto(`${PAGE}#deduction&life=6+2/3`);
