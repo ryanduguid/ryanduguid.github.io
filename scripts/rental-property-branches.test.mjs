@@ -276,8 +276,8 @@ test('the depreciation working names 1 year, an industry row, a 2-place use and 
     ['1 year', '62.55', 'Retail trade / Shops']);
   const runs = [{ method: 'prime-cost', lines: [{ yearEnd: 2027, days: 365, opening: 30_000n, decline: 30_000n, deduction: 30_000n, closing: 0n }] }];
   const base = { cost: 30_000n, start: '2026-07-01', use: 10_000n, runs, link: 'L' };
-  assert.equal(citation({ ...base, entry: null, source: null, life: '1' }), 'Effective life 1 year, entered for this working and not taken '
-    + 'from a row of the determination. Cost $300.00, first used or installed ready for use on 1 July 2026. Prime cost: decline in value for 2026-27 $300.00. Working: L');
+  assert.equal(citation({ ...base, entry: null, source: null, life: '1' }), 'Effective life 1 year, entered for this working. '
+    + 'Cost $300.00, first used or installed ready for use on 1 July 2026. Prime cost: decline in value for 2026-27 $300.00. Working: L');
   // A row from a determination the page has no commencement for: cited by its register number alone, with no 40-95(2) note.
   const entry = { table: 'A', division: 'RETAIL TRADE', section: 'Shops', path: [], asset: 'Tills' };
   assert.ok(citation({ ...base, entry, source: { register_id: 'F2000L00001', title: 'Old Determination', read: '2026-11-13' }, life: '4' })
