@@ -2908,7 +2908,8 @@ input:is([type="radio"], [type="checkbox"]):focus-visible {
 
 .field {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  /* With a template column, WebKit makes a fieldset's legend a grid item and adds a gap below it. */
+  grid-auto-columns: minmax(0, 1fr);
   gap: var(--space-2);
 }
 
