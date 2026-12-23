@@ -91,6 +91,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Trust streaming calculator
 - Book-to-tax calculator
+- Commercial debt forgiveness calculator for the tax losses it reduces
 
 Planning estimate. Confirm tax treatment and dates separately.
 
@@ -102,3 +103,4 @@ Planning estimate. Confirm tax treatment and dates separately.
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Trust streaming calculator: https://duguid.com.au/tools/business-calculators/trust-streaming/
 - Book-to-tax calculator: https://duguid.com.au/tools/business-calculators/book-to-tax/
+- Commercial debt forgiveness calculator for the tax losses it reduces: https://duguid.com.au/tools/business-calculators/debt-forgiveness/

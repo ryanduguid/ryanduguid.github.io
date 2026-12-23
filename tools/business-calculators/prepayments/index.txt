@@ -69,6 +69,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Borrowing expenses calculator
 - Book-to-tax calculator
+- Deferred revenue calculator for payments your customers make in advance
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -80,3 +81,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Borrowing expenses calculator: https://duguid.com.au/tools/business-calculators/borrowing-expenses/
 - Book-to-tax calculator: https://duguid.com.au/tools/business-calculators/book-to-tax/
+- Deferred revenue calculator for payments your customers make in advance: https://duguid.com.au/tools/business-calculators/deferred-revenue/

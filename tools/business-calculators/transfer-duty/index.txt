@@ -61,7 +61,7 @@ For an eligible first home buyer, the calculator applies the state or territory�
 - New South Wales: no duty up to $800,000. Below $1 million, the duty on $800,000, scaled down evenly to nil at $1 million, comes off the general duty, with the $20 minimum.
 - Victoria: no duty up to $600,000. Up to $750,000, the general duty multiplied by the value over $600,000 and divided by $150,000.
 - Queensland: the home concession rate less the first home concession amount for the value’s $10,000 band, from $17,350 below $710,000 down to nil from $800,000, so no duty up to $700,000. No duty on a new home, whatever its value.
-- Western Australia: no duty up to $600,000. Up to $800,000, $16.15 for every $100, or part of $100, over $600,000.
+- Western Australia, for agreements from 7 May 2026: no duty up to $600,000. Up to $800,000, $16.15 for every $100, or part of $100, over $600,000.
 - South Australia: no duty on a new home, whatever its value. An established home pays the general rate.
 - Australian Capital Territory: no duty under the Home Buyer Concession Scheme, whatever the value. The scheme is open to buyers who have not owned property in the past 5 years, not only first home buyers.
 - Tasmania and the Northern Territory: no first home buyer duty concession on a home, so the general rate applies. Tasmania’s exemption for established homes ended with settlements on 30 June 2026.
@@ -160,6 +160,8 @@ An eligible first home buyer pays no duty. A company, trust or SMSF buying as an
 - Transfer duty rates by state
 - First home owner grant calculator
 - Foreign purchaser surcharge calculator
+- Home guarantee calculator for the price cap and loan test
+- Insurance duty calculator for the duty in a general insurance premium
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -182,3 +184,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
+- Home guarantee calculator for the price cap and loan test: https://duguid.com.au/tools/business-calculators/home-guarantee/
+- Insurance duty calculator for the duty in a general insurance premium: https://duguid.com.au/tools/business-calculators/insurance-duty/

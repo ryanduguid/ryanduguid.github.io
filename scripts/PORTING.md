@@ -30,6 +30,7 @@ Constraint numbering follows the repository implementation standard:
 | Path | Language / runtime | Constraint | Reason retained |
 | --- | --- | --- | --- |
 | `scripts/form-fields.mjs`, `scripts/income-year-review.mjs` and `scripts/super-income-cases.mjs` | Node ESM | 1 | The Node suites import these helpers directly to exercise the browser modules, including form readers, income-year coverage sweeps and callbacks. |
+| `scripts/rate-limits.mjs` | Node 24 ESM | 1 | Imports the browser modules to read the last day each calculator's rates cover, for the weekly issue. |
 | `scripts/*.test.mjs` | Node 24 ESM | 1, 2 | Import the browser ES modules from `assets/*.mjs` under `node:test` to verify the browser calculator engines; `site-tools mutation_check` runs them against mutated copies. |
 | `scripts/render-social-cards.mjs` (+ `scripts/capture-social-cards.spec.mjs`) | Node 24 / Playwright | 1, 2 | Renders SVG social-card templates to PNG using headless Chromium via `@playwright/test`. |
 | `scripts/capture-coal-lsl-proof.mjs` (+ `scripts/capture-coal-lsl-proof.spec.mjs`, `scripts/coal-lsl-proof-fixture.mjs`) | Node 24 / Playwright | 1, 2 | Drives interactive DOM calculation and captures WebP proof screenshots in headless Chromium via `@playwright/test`. |

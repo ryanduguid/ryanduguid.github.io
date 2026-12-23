@@ -450,6 +450,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 - Transfer duty calculator
 - Concessional catch-up calculator
 - NSW stamp duty calculator (HomeReady Australia)
+- Help to Buy calculator for the contribution and entry conditions
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -468,6 +469,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - First home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - Concessional catch-up calculator: https://duguid.com.au/tools/individual-tax/concessional-catch-up/
+- Help to Buy calculator for the contribution and entry conditions: https://duguid.com.au/tools/business-calculators/help-to-buy/
 
 ---
 
@@ -782,6 +784,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 - FBT rate and gross-up rates
 - Novated lease calculator
 - Meal entertainment calculator
+- FBT car parking calculator for parking outside the packaging cap
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -794,6 +797,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - Meal entertainment calculator: https://duguid.com.au/tools/business-calculators/fbt-meal-entertainment/
+- FBT car parking calculator for parking outside the packaging cap: https://duguid.com.au/tools/business-calculators/fbt-car-parking/
 
 ---
 

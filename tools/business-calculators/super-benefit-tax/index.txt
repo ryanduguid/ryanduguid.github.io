@@ -109,6 +109,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Super projection calculator
 - Division 296 tax calculator
 - Redundancy and ETP withholding
+- Super crystallisation calculator for the tax free amount fixed at 30 June 2007
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -122,3 +123,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Super projection calculator: https://duguid.com.au/tools/individual-tax/super-projection/
 - Division 296 tax calculator: https://duguid.com.au/tools/business-calculators/division-296/
+- Super crystallisation calculator for the tax free amount fixed at 30 June 2007: https://duguid.com.au/tools/individual-tax/super-crystallisation/

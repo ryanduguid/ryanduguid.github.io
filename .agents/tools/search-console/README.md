@@ -15,10 +15,15 @@ It exposes 3 tools:
 - `list_sitemaps` reads the property's current sitemap report.
 
 Each period can return only top rows. A row absent from one returned set is
-normalised to zero, so deltas are indicative rather than exhaustive. Treat the
-results as evidence for a decision, not as an instruction to change or publish
-the site. MCP responses remain in the current conversation; CLI responses stay
-in the operator's terminal. Never redirect, persist, commit or upload them.
+normalised to zero, so deltas are indicative rather than exhaustive. Position
+is Google's average, where 1 is the top, so a negative change is a rise; it is
+left out when a row has none, never shown as zero. Treat the results as
+evidence for a decision, not as an instruction to change or publish the site.
+MCP responses remain in the current conversation; CLI responses stay in the
+operator's terminal. Never redirect, persist, commit or upload them. The one
+exception is the owner's private weekly totals of clicks, impressions and
+position by device and page group: they hold no query or page address and stay
+out of every repository.
 
 ## Build and local registration
 

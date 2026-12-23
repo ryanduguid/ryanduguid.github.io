@@ -130,11 +130,12 @@ static ESCAPE: LazyLock<Regex> = LazyLock::new(|| pattern("%[0-9A-Fa-f]{2}"));
 
 // Pages outside the ATO behind values their publishers revise: the NSW budget in June,
 // the land tax year in January, the Coal LSL corporation when it announces a new levy,
-// and each state and territory's transfer duty scale and land tax scale, by a figure from
-// that scale. They are read every run whether or not a file cites them,
-// and a change lists every file using each value, because the calculators and examples
-// reuse the values without citing the page.
-pub const WATCHED: [(&str, &[&str]); 17] = [
+// each state and territory's transfer duty scale and land tax scale, by a figure from
+// that scale, payroll tax for 5 more places, ASIC fees each July, Centrelink rates in March,
+// July and September, and Victorian WorkCover premiums each July. They are read every run
+// whether or not a file cites them, and a change lists every file using each value, because
+// the calculators and examples reuse the values without citing the page.
+pub const WATCHED: [(&str, &[&str]); 32] = [
     (
         "https://coallsl.com.au/employer/administer-lsl/levy",
         &["2.7%"],
@@ -202,6 +203,66 @@ pub const WATCHED: [(&str, &[&str]); 17] = [
     (
         "https://www.legislation.act.gov.au/View/di/2026-152/current/html/2026-152.html",
         &["$1,778", "1778"],
+    ),
+    (
+        "https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/payroll-tax-current-rates",
+        &["4.85%", "'4.85'"],
+    ),
+    (
+        "https://qro.qld.gov.au/payroll-tax/calculate/rates-thresholds/",
+        &["$1,300,000", "1300000"],
+    ),
+    (
+        "https://www.sro.tas.gov.au/payroll-tax/rates-thresholds",
+        &["$1,250,000", "1250000"],
+    ),
+    (
+        "https://www.revenue.act.gov.au/business-taxes-and-levies/payroll-tax/about-payroll-tax",
+        &["$1,750,000", "1750000"],
+    ),
+    (
+        "https://treasury.nt.gov.au/dtf/territory-revenue-office/payroll-tax/payroll-tax-rates-and-thresholds",
+        &["$208,333", "208333"],
+    ),
+    (
+        "https://www.asic.gov.au/for-business-and-companies/forms-and-fees/all-fees/fee-indexation",
+        &["$342", "amount: 342"],
+    ),
+    (
+        "https://www.asic.gov.au/for-business-and-companies/forms-and-fees/late-fees",
+        &["$428", "beyond: 428"],
+    ),
+    (
+        "https://www.servicesaustralia.gov.au/how-much-age-pension-you-can-get",
+        &["$1,237.70", "29520.40"],
+    ),
+    (
+        "https://www.servicesaustralia.gov.au/income-test-for-age-pension",
+        &["'5876'"],
+    ),
+    (
+        "https://www.servicesaustralia.gov.au/assets-test-for-age-pension",
+        &["333000"],
+    ),
+    (
+        "https://www.servicesaustralia.gov.au/how-much-jobseeker-payment-you-can-get",
+        &["824.90"],
+    ),
+    (
+        "https://www.servicesaustralia.gov.au/how-much-rent-assistance-you-can-get",
+        &["223.80"],
+    ),
+    (
+        "https://www.servicesaustralia.gov.au/family-tax-benefit-part-b-payment-rates",
+        &["478.15"],
+    ),
+    (
+        "https://www.servicesaustralia.gov.au/income-test-for-family-tax-benefit-part-b",
+        &["$124,327", "124327"],
+    ),
+    (
+        "https://www.worksafe.vic.gov.au/industry-rates-and-key-dates",
+        &["No. 34"],
     ),
 ];
 

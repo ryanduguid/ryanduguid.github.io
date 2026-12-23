@@ -66,6 +66,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 
 - Transfer balance calculator
 - Income tax calculator
+- Foreign pension calculator for the yearly deductible amount on an overseas pension
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -77,3 +78,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Transfer balance calculator: https://duguid.com.au/tools/individual-tax/transfer-balance/
 - Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
+- Foreign pension calculator for the yearly deductible amount on an overseas pension: https://duguid.com.au/tools/individual-tax/foreign-pension-upp/

@@ -564,6 +564,10 @@
       "label": "Depreciation rates and deduction",
       "url": "/tools/depreciation-rates/"
     },
+    "smsf-members": {
+      "label": "SMSF member allocation calculator for sharing earnings by balance",
+      "url": "/tools/business-calculators/smsf-member-allocation/"
+    },
     "write-off": {
       "label": "Instant asset write-off calculator",
       "url": "/tools/business-calculators/instant-asset-write-off/"
@@ -2346,7 +2350,7 @@
       ],
       "boundary": "This checklist does not perform an SMSF audit or certify compliance.",
       "source": "smsf-source",
-      "tool": "",
+      "tool": "smsf-members",
       "fact": "Trustees must appoint an approved SMSF auditor each year, at least 45 days before the SMSF annual return is due. The auditor needs a statement of financial position and an operating statement before starting, and any requested information within 14 days; the audit must be finished before the return is lodged.",
       "fact_sources": [
         "smsf-auditor"
