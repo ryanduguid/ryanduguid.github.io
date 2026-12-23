@@ -10028,43 +10028,44 @@ process.stdout.write(JSON.stringify(JSON.parse(input).map(({ place, date, home, 
 ";
 
 /// The first home owner grant in whole dollars, or `None` where the page refuses, typed from
-/// each source as read on 22 November 2026 (AEDT), not from the engine's tables:
+/// each source as read on 24 December 2026 (AEDT), not from the engine's tables:
 /// - NSW: First Home Owner Grant and Shared Equity Act 2000, current version from 10 July 2026,
 ///   <https://legislation.nsw.gov.au/view/whole/html/inforce/current/act-2000-021> (through
-///   Firecrawl): $10,000 from 1 January 2016; caps $600,000 bought and $750,000 built; s 18(4)
-///   (read 30 November 2026): no more than the consideration. Section 13B (in force 22 November
-///   2026, read 30 November 2026): a home bought is tested on the greater of the price and the
-///   unencumbered value, a home built on the contract plus the land at the greater of its price and
+///   Firecrawl): $10,000 from 1 January 2016; caps $600,000 bought and $750,000 built; s 18(4):
+///   no more than the consideration. Section 13B: a home bought is tested on the greater of the
+///   price and the unencumbered value, a home built on the contract plus the land at the greater of its price and
 ///   its unencumbered value, so on the greater of the 2 totals.
 /// - Vic: <https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/first-home-owner-grant-current-rates>:
 ///   $10,000 up to $750,000; First Home Owner Grant and Home Buyer Schemes Act 2000, authorised
-///   version 053 (read 24 November 2026), s 18(1A): the lesser of the consideration and $10,000;
+///   version 053, s 18(1A): the lesser of the consideration and $10,000;
 ///   s 13(1A) and (7)(b): for a home built the cap is on the building work alone, so the page
 ///   refuses a land and building total over $750,000.
-/// - Qld: First Home Owner Grant and Other Home Owner Grants Act 2000 ss 5(6) to (8) and 20,
+/// - Qld: First Home Owner Grant and Other Home Owner Grants Act 2000 ss 5(6) to (8), 20 and 25EB,
 ///   <https://www.legislation.qld.gov.au/view/pdf/current/act-2000-014>: the lesser of the
 ///   consideration and $30,000; none at $750,000 or more.
 /// - WA: <https://www.wa.gov.au/system/files/2026-10/first-home-owner-grant.pdf>: $10,000; caps
 ///   $750,000 south and $1,000,000 north to 6 May 2026, $800,000 south from 7 May 2026; First Home
-///   Owner Grant Act 2000 as at 22 October 2026 (read 24 November 2026) s 19(2CA): the lesser of
-///   $10,000 and the consideration.
+///   Owner Grant Act 2000 as at 22 October 2026 s 19(2CA): the lesser of $10,000 and the
+///   consideration; s 14AC(5): the land under a home built at the greater of its price and its
+///   unencumbered value, so the cap is tested on the greater of the 2 totals.
 /// - SA: <https://www.revenuesa.sa.gov.au/FHOG/grant-details>: $15,000, not more than the
 ///   consideration; no cap from 6 June 2024.
 /// - Tas: First Home Owner Grant Act 2000 ss 7, 18, 18L and 18M, authorised version as at 9 October
-///   2026, <https://www.legislation.tas.gov.au/view/html/inforce/current/act-2000-019> (read 23
-///   November 2026), and <https://www.sro.tas.gov.au/first-home-owner/eligibility>: the lesser of
-///   the consideration and $30,000 to 30 June 2026 or $20,000 from 1 July 2026; no value cap.
+///   2026, <https://www.legislation.tas.gov.au/view/html/inforce/current/act-2000-019>, and
+///   <https://www.sro.tas.gov.au/first-home-owner/eligibility>: the lesser of
+///   the consideration and $30,000 to 30 June 2026 or $20,000 from 1 July 2026 to 30 June 2027; no value
+///   cap.
 /// - NT: <https://nt.gov.au/property/home-owner-assistance/buy-build-new-home>: $50,000, no cap;
-///   First Home Owner Grant Act 2000 as in force at 1 July 2026 (read 24 November 2026) s 18(1):
+///   First Home Owner Grant Act 2000 as in force at 1 July 2026 s 18(1):
 ///   the lesser of the consideration and the amount; s 13(1)(a)(iii) and s 18(3D)(b): $10,000 for
 ///   an established home bought from 1 October 2024 to 30 September 2025.
 /// - ACT: <https://www.revenue.act.gov.au/home-buyer-assistance/first-home-owner-grant>: $0.
 ///
-/// The page covers contracts from 1 July 2025 to 22 November 2026. With every fact stated, a home
+/// The page covers contracts from 1 July 2025 to 30 June 2027. With every fact stated, a home
 /// built has a building contract price of at least the grant, so a total value below the grant is
-/// refused. `cap_value` is the value the cap tests, taken in NSW, Qld and WA only: NSW and a home
-/// bought in Qld or WA test the greater of it and `dollars` (NSW s 13B, Qld s 5(6) to (8), WA
-/// s 14AC(2)), a Qld or WA home built `cap_value` alone (Qld s 5(8), WA s 14AC(3)).
+/// refused. `cap_value` is the value the cap tests, taken in NSW, Qld and WA only: NSW, WA
+/// and a home bought in Qld test the greater of it and `dollars` (NSW s 13B, Qld s 5(6) and (7),
+/// WA s 14AC), a Qld home built `cap_value` alone (Qld s 5(8)).
 fn fhog_oracle(
     place: &str,
     day: Date,
@@ -10073,7 +10074,7 @@ fn fhog_oracle(
     north: bool,
     cap_value: Option<u64>,
 ) -> Option<u64> {
-    if day < date(2025, 7, 1) || day > date(2026, 11, 22) {
+    if day < date(2025, 7, 1) || day > date(2027, 6, 30) {
         return None;
     }
     let takes_cap_value = matches!(place, "AU-NSW" | "AU-QLD" | "AU-WA");
@@ -10103,7 +10104,7 @@ fn fhog_oracle(
         _ => None,
     };
     let tested = match cap_value {
-        Some(value) if place == "AU-NSW" || home == "bought" => dollars.max(value),
+        Some(value) if place != "AU-QLD" || home == "bought" => dollars.max(value),
         Some(value) => value,
         None => dollars,
     };
@@ -10346,12 +10347,12 @@ fn the_first_home_owner_grant_oracle_gives_the_published_figures() {
         ),
         (
             "AU-NSW",
-            date(2026, 11, 23),
+            date(2027, 7, 1),
             "bought",
             500_000,
             false,
             None,
-            "after the day read",
+            "after the first rule ends",
         ),
         (
             "AU-NSW",
@@ -10385,8 +10386,8 @@ fn the_first_home_owner_grant_engine_agrees_with_the_oracle_on_every_boundary() 
         date(2026, 5, 7),
         date(2026, 6, 30),
         date(2026, 7, 1),
-        date(2026, 11, 22),
-        date(2026, 11, 23),
+        date(2027, 6, 30),
+        date(2027, 7, 1),
     ];
     let mut values = vec![1, 1_000_000_000];
     for edge in [
@@ -10478,6 +10479,10 @@ fn the_first_home_owner_grant_oracle_tests_the_value_the_cap_tests() {
     assert_eq!(
         fhog_oracle("AU-QLD", day, "built", 760_000, false, Some(740_000)),
         Some(30_000)
+    );
+    assert_eq!(
+        fhog_oracle("AU-WA", day, "built", 820_000, false, Some(800_000)),
+        Some(0)
     );
     assert_eq!(
         fhog_oracle("AU-VIC", day, "bought", 590_000, false, Some(600_000)),

@@ -315,20 +315,19 @@ export function div7aScheduleTool(kit, div7aSchedule) {
  * @param {string} place
  * @param {string} home
  * @param {string} contractDate
- * @param {number} value
- * @param {string} dutyFrom
+ * @param {ReturnType<BusinessCalculators['firstHomeOwnerGrant']>} grant
  * @param {BusinessCalculators['firstHomeDuty']} firstHomeDuty
  * @param {(value: number) => string} dollars
  */
-function formatFhogTransferDuty(place, home, contractDate, value, dutyFrom, firstHomeDuty, dollars) {
+function formatFhogTransferDuty(place, home, contractDate, { dutyValue, dutyHome, dutyNote, dutyFrom }, firstHomeDuty, dollars) {
   const reason = home === 'built' ? 'Duty on a building contract falls on the land, and first home buyer concessions on vacant land are not computed.'
     : contractDate < dutyFrom ? `Transfer duty rates cover contracts from ${dutyFrom}.` : null;
-  if (reason !== null) return { computed: false, reason, firstHomeBuyerDuty: null, generalDuty: null, concessionApplies: null };
+  if (reason !== null) return { computed: false, reason, dutiableValue: null, firstHomeBuyerDuty: null, generalDuty: null, concessionApplies: null };
   const scale = /** @type {string[][]} */ (DUTY_SCALES.get(place));
-  const f = firstHomeDuty(String(value), scale, place, home === 'bought' ? 'new' : 'established');
+  const f = firstHomeDuty(String(dutyValue), scale, place, dutyHome);
   return {
-    computed: true, reason: null,
-    firstHomeBuyerDuty: dollars(f.duty), generalDuty: dollars(f.general), concessionApplies: f.concession,
+    computed: true, reason: dutyNote || null, dutiableValue: dollars(dutyValue),
+    firstHomeBuyerDuty: dollars(f.duty), generalDuty: dollars(f.general), concessionApplies: f.duty < f.general,
   };
 }
 
@@ -355,8 +354,9 @@ export function firstHomeOwnerGrantTool(kit, calculate) {
       + 'cap, the amounts the cap tested (capTested: relay it with the grant, as without capValue only the price or total value '
       + 'was tested and no grant is payable if the value the Act tests is outside the cap), stated residence requirement and (for '
       + 'bought or established homes within supported duty rate dates) eligible '
-      + 'first home buyer transfer duty beside general transfer duty. Refuses unstated required eligibility facts, '
-      + 'out-of-range dates, owner-builders and substantially renovated homes.',
+      + 'first home buyer transfer duty beside general transfer duty, both on dutiableValue: the greater of value and capValue. Refuses unstated required eligibility facts, '
+      + 'out-of-range dates, owner-builders and substantially renovated homes. rulesRead gives the day the rules were read; '
+      + 'relay it with the grant.',
     inputSchema: record({
       place: choice(Object.keys(calculate.FHOG), 'State or territory, for example "AU-NSW".'),
       contractDate: text('date', `Contract date as YYYY-MM-DD, from ${calculate.FHOG_FIRST} to ${calculate.FHOG_LAST}.`),
@@ -364,10 +364,12 @@ export function firstHomeOwnerGrantTool(kit, calculate) {
       value: whole(1, 1000000000, 'Total value of the home and land in whole AUD, from 1 to 1,000,000,000.'),
       capValue: whole(1, 1000000000, 'New South Wales, Queensland and Western Australia only: the value the cap tests where it differs '
         + 'from value, in whole AUD. For a home bought, the unencumbered value at the contract date, and the cap tests the greater of it '
-        + 'and the price; for a home built, the contract plus the land’s value. In New South Wales the land is valued at the greater of '
-        + 'its price and its unencumbered value (section 13B(2)), so enter value as the contract plus the land’s price and capValue as '
-        + 'the contract plus its unencumbered value, and the cap tests the greater. Omitted, the cap tests value alone and capTested '
-        + 'says so. The grant is still no more than the consideration.'),
+        + 'and the price; for a home built, the contract plus the land’s value. In New South Wales and Western Australia the land is valued at the '
+        + 'greater of its price and its unencumbered value (NSW section 13B(2), WA section 14AC(5)), so enter value as the contract plus the land’s price and capValue as '
+        + 'the contract plus its unencumbered value, and the cap tests the greater. Take the land’s value at the building contract date, but for a '
+        + 'Western Australian building contract made from 22 October 2026 within 12 months after the land was acquired, on the day it was acquired '
+        + '(the day the contract of sale was made, if bought; WA section 14AC(3)). Omitted, the cap tests value alone and capTested '
+        + 'says so. For a bought or established home, enter the unencumbered value where it is above the price: transfer duty is then computed on it, and without it on the price alone. The grant is still no more than the consideration.'),
       northOf26thParallel: { type: 'boolean', description: 'Western Australia only: true when north of the 26th parallel, false when south; omit for other jurisdictions.' },
       facts: factsSchema,
     }, ['place', 'contractDate', 'home', 'value', 'facts']),
@@ -389,8 +391,9 @@ export function firstHomeOwnerGrantTool(kit, calculate) {
         valueCap: r.cap,
         capTested: r.capTested,
         residenceRequirement: r.residence,
+        rulesRead: r.rulesRead,
         dutyFrom: r.dutyFrom,
-        transferDuty: formatFhogTransferDuty(place, home, contractDate, value, r.dutyFrom, calculate.firstHomeDuty, dollars),
+        transferDuty: formatFhogTransferDuty(place, home, contractDate, r, calculate.firstHomeDuty, dollars),
         currency: 'AUD',
         source: `${CALCULATORS}first-home-owner-grant/`,
       };

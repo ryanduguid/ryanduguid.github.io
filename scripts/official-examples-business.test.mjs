@@ -3,7 +3,7 @@
 
 // Business and state tax calculators against figures an official source published. Each input and expected figure
 // was typed from the page or Act named beside it, never from this site or its engine. All were read on
-// 23 December 2026. Where a page leaves out a fact the calculator needs, or publishes a rate without an example, the test
+// 23 December 2026, and the Victorian 2027 rates on 24 December 2026. Where a page leaves out a fact the calculator needs, or publishes a rate without an example, the test
 // supplies the fact or the amount. The second half works 4 areas again from the legislation and compares generated inputs.
 
 import { test } from 'node:test';
@@ -293,10 +293,11 @@ official('Windfall gains tax', 'uplifts of $400,000 and $600,000', 'vicWindfall'
   assert.equal(windfall(600000), 300000);
 });
 official('Vacant residential land tax', '1%, 2% and 3% of capital improved value by years liable', 'vicVacant', () => {
-  const vacant = (previous, before) => vicPropertyTaxes({ tax: 'vacant_residential_land', year: '2026', scope_confirmed: true,
+  const vacant = (previous, before, year = '2026') => vicPropertyTaxes({ tax: 'vacant_residential_land', year, scope_confirmed: true,
     capital_improved_value: '500000', residential_land: 'vacant_home', new_residential_concession: false, liable_previous_tax_year: previous,
     liable_tax_year_before: before }).total;
   assert.deepEqual([vacant(false, false), vacant(true, false), vacant(true, true)], [5000, 10000, 15000]);
+  assert.deepEqual([vacant(false, false, '2027'), vacant(true, false, '2027'), vacant(true, true, '2027')], [5000, 10000, 15000]);
 });
 
 // Separate calculations from the legislation ----------------------------------------------------------------------
