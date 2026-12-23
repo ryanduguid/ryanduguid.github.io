@@ -6,7 +6,7 @@
 // run keeps one issue open that lists the limits past or ending in the next 45 days.
 // Run node scripts/rate-limits.mjs [YYYY-MM-DD]: it prints the issue's list, or nothing when no
 // limit is due. scripts/rate-limits.test.mjs fails when a new dated limit in assets is not here.
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { formatDay } from '../assets/aa-command.mjs';
 import { isValidIsoDate } from '../assets/calculator-state.mjs';
@@ -148,15 +148,10 @@ export async function limits() {
 
 /** The calculator's heading, from the page's source or the built page, and its address on the site. */
 export function pageOf(slug) {
-  for (const hub of ['business-calculators', 'individual-tax']) {
-    try {
-      const [, source, built] = /^heading: "(.+)"$|<h1>([^<]+)/m.exec(read(`tools/${hub}/${slug}/index.html`));
-      return { heading: source ?? built, url: `https://duguid.com.au/tools/${hub}/${slug}/` };
-    } catch (error) {
-      if (error.code !== 'ENOENT') throw error;
-    }
-  }
-  throw new Error(`No calculator page is named ${slug}.`);
+  const hub = ['business-calculators', 'individual-tax'].find(name => existsSync(new URL(`tools/${name}/${slug}/index.html`, root)));
+  if (!hub) throw new Error(`No calculator page is named ${slug}.`);
+  const [, heading] = /^(?:heading: "|.*<h1>)([^"<]+)/m.exec(read(`tools/${hub}/${slug}/index.html`));
+  return { heading, url: `https://duguid.com.au/tools/${hub}/${slug}/` };
 }
 
 const longDate = date => new Intl.DateTimeFormat('en-AU', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date));
