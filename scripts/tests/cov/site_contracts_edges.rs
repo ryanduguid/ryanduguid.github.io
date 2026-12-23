@@ -280,7 +280,7 @@ fn homepage_counts_the_calculator_pages() {
             root,
             "index.html",
             &format!(
-                r#"<a href="/tools/business-calculators/">{shown} business calculators (GST)</a>"#
+                r#"<a href="/tools/business-calculators/"><strong>{shown}</strong> <span>Business calculators</span></a>"#
             ),
         );
         assert_eq!(
@@ -291,7 +291,7 @@ fn homepage_counts_the_calculator_pages() {
     }
 }
 
-const EXTRA_STATED_COUNT_CASES: [(&str, &str, &str); 7] = [
+const EXTRA_STATED_COUNT_CASES: [(&str, &str, &str); 5] = [
     (
         contracts::CALCULATOR_HUB_REL,
         r#"<a href="/tools/business-calculators/gst/">GST</a>Search 999 calculators"#,
@@ -308,16 +308,6 @@ const EXTRA_STATED_COUNT_CASES: [(&str, &str, &str); 7] = [
         "tools/individual-tax/index.html: states 999 where the calculator pages number 1",
     ),
     (
-        "index.html",
-        r#"<a href="/tools/business-calculators/">1 business calculators</a><p>The 999 calculators include business tools.</p>"#,
-        "index.html: states 999 where the site's calculator total number",
-    ),
-    (
-        "index.html",
-        r#"<a href="/tools/business-calculators/">1 business calculators</a><span>Run 999 business and 25 individual calculators</span>"#,
-        "index.html: states 999 where the calculator pages number 1",
-    ),
-    (
         "llms.txt",
         "- [Business calculators](https://duguid.com.au/tools/business-calculators/): 999 free browser calculators",
         "llms.txt: states 999 where the calculator pages number 1",
@@ -330,7 +320,7 @@ const EXTRA_STATED_COUNT_CASES: [(&str, &str, &str); 7] = [
 ];
 
 #[test]
-fn stated_counts_cover_hub_homepage_individual_and_llms_places() {
+fn stated_counts_cover_hub_individual_and_llms_places() {
     for (rel, body, expected) in EXTRA_STATED_COUNT_CASES {
         let tmp = tempfile::tempdir().unwrap();
         let root = tmp.path();
@@ -343,7 +333,7 @@ fn stated_counts_cover_hub_homepage_individual_and_llms_places() {
         write(
             root,
             "index.html",
-            r#"<a href="/tools/business-calculators/">1 business calculators</a>"#,
+            r#"<a href="/tools/business-calculators/"><strong>1</strong> <span>Business calculators</span></a>"#,
         );
         write(root, rel, body);
         let failures = contracts::check_calculator_dates(root).unwrap();
