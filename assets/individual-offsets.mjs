@@ -3,14 +3,15 @@
 
 // The beneficiary tax offset (ITAA 1936 s 160AAA), the invalid and invalid carer tax offset (ITAA
 // 1997 Subdivision 61-A) and the zone and overseas forces tax offsets (ITAA 1936 ss 79A and 79B,
-// with ITAA 1997 Division 961), each for one person and one income year from 2020-21 to 2026-27.
+// with ITAA 1997 Division 961), each for one person and one income year from 2020-21 to 2026-27, and
+// the seniors and pensioners tax offset (ITAA 1936 s 160AAAA) from 2024-25 to 2027-28.
 // Ported from the australian-accounting commands beneficiary-tax-offset, invalid-carer-tax-offset
 // and zone-tax-offset, with their refusal codes. Sources read 22 November 2026: ITAA 1936
 // Compilation No. 193 (1 October 2026), ITAA 1997 Compilation No. 268 (1 October 2026), the Income
 // Tax Assessment (1936 Act) Regulations 2025 and Regulation 2015 s 13, and the ATO's T4 and T5
 // supplementary return instructions for 2021 to 2026. Amounts are worked in cents.
 import { number, ratioCents } from './money.mjs';
-import { daysInYear } from './income-tax.mjs';
+import { RESIDENT_SCALES, SENIORS_LEVY_THRESHOLDS, daysInYear } from './income-tax.mjs';
 import { refuse, supportedYear } from './private-health-rebate.mjs';
 
 /** An amount from 0 to $1 billion, to the cent, in cents. @param {unknown} value */
@@ -45,6 +46,57 @@ export function beneficiaryOffset(input) {
   // 15% of a dollar is 15 cents.
   const cents = 15 * Math.max(0, amount - lower) + 15 * Math.max(0, amount - upper);
   return { amount, offset: Math.ceil(cents / 100) };
+}
+
+// The seniors and pensioners tax offset (ITAA 1936 s 160AAAA, Compilation No. 193), ported from the australian-accounting
+// command seniors-pensioners-tax-offset, whose evidence dates its reading to 14 and 15 November 2026. Regulations s 9(2):
+// the base rebate amount for each status. The 2025 Regulations apply from 2026-27 and the 2015 Regulation, with the same
+// rules and section numbers, before it.
+/** @type {Map<string, number>} */
+export const SENIORS_BASE = new Map([['single', 2230], ['illness_separated', 2040], ['couple', 1602]]);
+
+/** Regulations s 9(4) to (8): the rebate threshold for a base amount in cents, rounded up to the dollar. No threshold is
+ * stored: each follows from the year's tax-free threshold and its 2 lowest marginal rates.
+ * @param {string} year @param {number} cents */
+function rebateThreshold(year, cents) {
+  const [[free, lowest], [, second]] = RESIDENT_SCALES[year]; // eslint-disable-line security/detect-object-injection -- the caller has checked the year
+  // $445 is the rebate maximum amount; cents over a rate per cent are dollars.
+  const amount = (44500 + cents) / lowest + free;
+  if (amount <= 37000) return Math.ceil(amount);
+  // s 9(6), each term times 1,000: 0.015 is the rebate reduction rate and $37,000 its threshold.
+  return Math.ceil((10 * lowest * free + 445000 + 10 * cents + 37000 * (15 + 10 * (second - lowest))) / (15 + 10 * second));
+}
+
+/** @typedef {{rebateIncome: number, taxableIncome: number, eligible: boolean, exemptPension: number}} SeniorsSpouse */
+
+/** One person's offset in whole dollars before it is applied against tax, for a person who meets the pension condition of
+ * s 160AAAA(2). A couple is tested on half their joint rebate income (s 160AAAA(4)), but the offset falls by 12.5 cents
+ * for each dollar of the person's own above the threshold (regulations s 11(2)). An eligible spouse's unused base amount
+ * raises the base and the threshold, not the cut-out, once the person's own offset is below its base (s 12). The ATO
+ * rounds the offset up to the dollar.
+ * @param {string} year @param {string} status a key of SENIORS_BASE @param {number} income rebate income in whole dollars
+ * @param {SeniorsSpouse | null} spouse */
+export function seniorsOffset(year, status, income, spouse) {
+  if (!Object.hasOwn(SENIORS_LEVY_THRESHOLDS, year)) {
+    throw Object.assign(new Error('The seniors and pensioners tax offset is worked out for 2024-25 to 2027-28 only. For an earlier year, use '
+      + 'the ATO’s calculator.'), { field: 'seniors' });
+  }
+  const base = SENIORS_BASE.get(status);
+  if (base === undefined) throw new Error('Choose single, couple or a couple living apart because of illness.');
+  const ownThreshold = rebateThreshold(year, base * 100);
+  const cutOut = base * 8 + ownThreshold;
+  const tested = spouse ? (income + spouse.rebateIncome) / 2 : income;
+  const entitled = tested < cutOut;
+  let transferred = 0;
+  if (entitled && spouse?.eligible && income > ownThreshold) {
+    // s 12(3)(b), (4) and (5): 15% of taxable income plus exempt pension income above $6,000 is used.
+    transferred = Math.max(0, base * 100 - 15 * Math.max(0, spouse.taxableIncome + spouse.exemptPension - 6000));
+  }
+  const raised = base * 100 + transferred;
+  const threshold = rebateThreshold(year, raised);
+  // In tenths of a cent, where 12.5 cents is 125.
+  const offset = entitled ? Math.max(0, Math.ceil((10 * raised - 125 * Math.max(0, income - threshold)) / 1000)) : 0;
+  return { offset, tested, threshold, cutOut, transferred: transferred / 100 };
 }
 
 // ITAA 1997 ss 61-20 and 61-30 as the ATO publishes them in each year's T5 instructions: the
