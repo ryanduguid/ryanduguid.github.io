@@ -34,7 +34,7 @@ const WARN_PERIOD = 'The Commissioner can extend the replacement asset period, a
   + '116-60(3) modifies it (ITAA 1997 s 104-190(1) and (2)); this worksheet uses the period s 104-190(1A) sets.';
 const WARN_NO_REP = 'No replacement_assets were stated: CGT event J5 or J6 is worked out at the end of the replacement asset period '
   + '(ITAA 1997 ss 104-197(3) and 104-198(2)) from the replacement assets acquired and fourth element expenditure incurred by then.';
-const WARN_J5_J6 = 'A capital gain from CGT event J5 or J6 is not a discount capital gain (ITAA 1997 s 115-25(3)(hb) and (hc)).';
+export const WARN_J5_J6 = 'A capital gain from CGT event J5 or J6 is not a discount capital gain (ITAA 1997 s 115-25(3)(hb) and (hc)).';
 const WARN_SHARES = 'The shares are acquired at the trigger event; if one has been owned for less than 12 months at a later CGT event, '
   + 'ss 115-25 and 115-40 apply as if it had been acquired at least 12 months before (ITAA 1997 s 115-34(1)(c)(i) and (2)).';
 const WARN_PRECLUDED = 'A precluded asset (a depreciating asset, trading stock, a film copyright interest under s 118-30 or a registered emissions '
