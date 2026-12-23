@@ -274,19 +274,23 @@ fn release_claims() {
         );
     }
 
-    // An unpinned adoption command must stay labelled as tracking the package.
+    // Without a version uvx can run an older copy that is already installed, so each
+    // install command names the published release.
     {
         let _saved = SavedFile::capture(site.path(), MCP_REL);
         replace_file(
             site.path(),
             MCP_REL,
-            "The MCP install commands above are unpinned. uvx may reuse a cached environment or an",
-            "Each command above installs the latest release every time it runs, and",
+            &format!(
+                "codex mcp add aus-accounting -- uvx {MCP}@{}",
+                published(&record, "version")
+            ),
+            &format!("codex mcp add aus-accounting -- uvx {MCP}@0.17.0"),
         );
         expect_failure(
-            "unpinned command promising the latest release",
+            "install command left on an older release",
             &check(site.path(), &record),
-            "must say they are unpinned",
+            "does not show 'codex mcp add aus-accounting",
         );
     }
 

@@ -225,10 +225,55 @@ fn the_published_patch_is_the_checked_one() {
     in_order(&publish, &[DIGEST, APPLY]);
 }
 
-/// The releases job exits 1 on the drift this refresh answers. Without a status
-/// function a job is skipped once any job before it failed, which kept the refresh
-/// pull request from opening on 2 and 3 December 2026. Publishing still waits for
-/// the content check to pass.
+/// Drift is the finding the releases job exists to make: it goes to the tracking issue and
+/// leaves the run green. Any other exit still fails the job, as does a record check that
+/// exits 1 without naming a drift, because a command that stops on an error exits 1 too.
+#[test]
+fn release_drift_alone_leaves_the_run_green() {
+    let text = std::fs::read_to_string(repository().join(Path::new(WORKFLOW))).unwrap();
+    let releases = job(&text, "releases");
+    let ends = |line: &&&str| line.contains("exit \"$status\"");
+    assert_eq!(
+        releases.iter().filter(ends).collect::<Vec<_>>(),
+        [&"[ \"$status\" -le 1 ] || exit \"$status\""; 2],
+        "each check must pass on drift and fail on anything else"
+    );
+    in_order(
+        &releases,
+        &[
+            "if [ \"$status\" = 1 ] && ! grep -q '^Review each drift' \"$RUNNER_TEMP/record.txt\"; then status=2; fi",
+            "- name: Open, update or close the tracking issue",
+        ],
+    );
+}
+
+/// A failed job in any part of the weekly run reaches the issue, so the job that writes it
+/// needs every other job; a job added without joining the list fails here.
+#[test]
+fn a_failed_weekly_run_opens_or_updates_an_issue() {
+    let text = std::fs::read_to_string(repository().join(Path::new(WORKFLOW))).unwrap();
+    let others: Vec<&str> = text
+        .lines()
+        .skip_while(|line| *line != "jobs:")
+        .filter_map(|line| line.strip_prefix("  ")?.strip_suffix(':'))
+        .filter(|name| !name.starts_with([' ', '#']) && *name != "report-failure")
+        .collect();
+    let report = job(&text, "report-failure");
+    let needs = format!("needs: [{}]", others.join(", "));
+    for line in [
+        needs.as_str(),
+        "if: ${{ !cancelled() && github.event.schedule == '0 6 * * 1' }}",
+        "issues: write",
+        "gh issue comment \"$number\" --body \"$body\"",
+        "gh issue create --title \"$TITLE\" --body \"$body\"",
+    ] {
+        assert!(report.contains(&line), "report-failure lost {line:?}");
+    }
+}
+
+/// The releases job fails when a check could not finish. Without a status function a job
+/// is skipped once any job before it failed, which kept the refresh pull request from
+/// opening on 2 and 3 December 2026. Publishing still waits for the content check to pass.
 #[test]
 fn release_drift_still_opens_the_refresh() {
     let text = std::fs::read_to_string(repository().join(Path::new(WORKFLOW))).unwrap();
@@ -244,7 +289,7 @@ fn release_drift_still_opens_the_refresh() {
     ] {
         assert!(
             job(&text, name).contains(&condition),
-            "{name} must run after a drift failure, and only on its needed result"
+            "{name} must run after a failed release check, and only on its needed result"
         );
     }
 }
