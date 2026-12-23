@@ -1438,7 +1438,7 @@ test('first home owner grant tool returns the page worked example, matches form 
   assert.deepEqual(figures(await duty('AU-WA', 780000)), ['780000.00', '29070.00', '31285.50']);
   assert.deepEqual(figures(await duty('AU-NSW', 780000, 850000)), ['850000.00', '9796.75', '32437.00']);
   const barred = await duty('AU-QLD', 690000, 730000);
-  assert.deepEqual([...figures(barred), barred.concessionApplies], ['730000.00', null, '25875.00', false]);
+  assert.deepEqual([...figures(barred), barred.concessionApplies], ['730000.00', '18700.00', '25875.00', true]);
   assert.match(barred.reason, /first home concession needs a price of at least the unencumbered value/);
   const priced = await duty('AU-QLD', 730000);
   assert.deepEqual([...figures(priced), priced.concessionApplies, priced.reason], ['730000.00', '0.00', '25875.00', true, null]);

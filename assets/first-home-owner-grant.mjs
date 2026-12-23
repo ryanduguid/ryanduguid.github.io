@@ -26,7 +26,8 @@ import { number } from './money.mjs';
 // - Transfer duty in NSW, Qld and WA falls on the greater of the price and the unencumbered value: Duties Act 1997 (NSW)
 //   s 21(1), Duties Act 2001 (Qld) s 11(7)(b)(iii), Duties Act 2008 (WA) s 27(b)(iii). NSW s 74(3) tests the first home
 //   concession on that value too. Queensland's first home concession needs a price of at least the unencumbered value
-//   for a new home (s 92A(1)(d)), and for any other home whose unencumbered value is over $700,000 (s 92(1)(c)).
+//   for a new home (s 92A(1)(d)), and for any other home whose unencumbered value is over $700,000 (s 92(1)(c)); below
+//   that price the home concession applies (s 91). From $800,000 an established home's first home concession is nil anyway.
 // - WA: Department of Treasury and Finance fact sheet as at 28 July 2026: $10,000; caps of $750,000
 //   south and $1,000,000 north of the 26th parallel to 6 May 2026, $800,000 south from 7 May 2026;
 //   First Home Owner Grant Act 2000 (as at 22 October 2026) s 19(2CA): the lesser of
@@ -154,11 +155,11 @@ function contractPriceOf(contractPrice, home, dollars, capDollars) {
  *   payable for the building work; in the NT the amount actually paid, s 18(1)(a)): where below the grant amount, the
  *   grant is limited to that price (NSW s 18(4), Qld s 20(1), Vic s 18(1A), WA s 19(2CA), SA, Tas and NT s 18(1)), and
  *   in Victoria it is what the s 13(1A) cap tests. It replaces the `contract` fact.
- * @returns {{grant: number, reason: string, cap: string, capTested: string, residence: string, dutyFrom: string, dutyValue: number, dutyBar: string, rulesRead: string}}
+ * @returns {{grant: number, reason: string, cap: string, capTested: string, residence: string, dutyFrom: string, dutyValue: number, dutyHome: 'new' | 'established' | 'owner', dutyNote: string, rulesRead: string}}
  *   `capTested` names the amounts the cap tested ('none' where no cap applies) and, where a place's `capValue` was not
  *   entered, that no grant is payable if the value the Act tests is outside the cap; `rulesRead` is the day the rules were
  *   read, with a prompt to check for a change where the contract is dated after it. `dutyValue` is the value transfer duty
- *   falls on for a home not built under a contract, and `dutyBar` says why Queensland's first home concession does not apply, or is ''.
+ *   falls on for a home not built under a contract, `dutyHome` is the home firstHomeDuty takes, and `dutyNote` says why it is 'owner', or is ''.
  */
 export function firstHomeOwnerGrant({ place, date, home, value, north, capValue, contractPrice, facts }) {
   if (!Object.hasOwn(FHOG, place)) throw new Error('Choose a state or territory.');
@@ -177,9 +178,11 @@ export function firstHomeOwnerGrant({ place, date, home, value, north, capValue,
   const tested = price !== undefined && place === 'AU-VIC' ? price
     : capDollars === undefined ? dollars : greater ? Math.max(dollars, capDollars) : capDollars;
   const dutyValue = home === 'built' ? dollars : Math.max(dollars, capDollars ?? 0);
-  const dutyBar = place === 'AU-QLD' && dutyValue > dollars && (home === 'bought' || dutyValue > 700000)
-    ? `not computed: Queensland’s first home concession needs a price of at least the unencumbered value${home === 'bought' ? '' : ' where that value is over $700,000'}; its home concession may still apply` : '';
-  const out = { residence: scheme.residence, dutyFrom: DUTY_FROM[place], dutyValue, dutyBar, capTested: 'none',
+  const priceTooLow = place === 'AU-QLD' && dutyValue > dollars && (home === 'bought' || (dutyValue > 700000 && dutyValue < 800000));
+  /** @type {'new' | 'established' | 'owner'} */
+  const dutyHome = priceTooLow ? 'owner' : home === 'bought' ? 'new' : 'established';
+  const dutyNote = priceTooLow ? `Queensland’s home concession, because its first home concession needs a price of at least the unencumbered value${home === 'bought' ? '' : ' where that value is from $700,001 to $799,999'}` : '';
+  const out = { residence: scheme.residence, dutyFrom: DUTY_FROM[place], dutyValue, dutyHome, dutyNote, capTested: 'none',
     rulesRead: longDate(FHOG_READ) + (date > FHOG_READ ? ': check with the revenue office for a later change' : '') };
   // Each place's rules cover every date contractDate accepts, which a test checks day by day.
   const rule = /** @type {GrantRule} */ (scheme.rules.find((r) => r.from <= date && date <= r.to));
@@ -264,9 +267,9 @@ export function firstHomeOwnerGrantResult(value, checked, scale, firstHomeDuty, 
   } else if (input.date < r.dutyFrom) {
     rows.push(['Transfer duty', `not computed: the transfer duty calculator’s ${name} rates cover contracts from ${longDate(r.dutyFrom)}`]);
   } else {
-    const f = firstHomeDuty(String(r.dutyValue), scale, input.place, input.home === 'bought' ? 'new' : 'established');
+    const f = firstHomeDuty(String(r.dutyValue), scale, input.place, r.dutyHome);
     if (r.dutyValue > Number(input.value)) rows.push(['Value the duty uses', `${aud(r.dutyValue)}: the unencumbered value, which is above the price`]);
-    rows.push(['Transfer duty for an eligible first home buyer', r.dutyBar || (f.duty < f.general ? aud(f.duty) : 'no concession for this home, so general duty applies')],
+    rows.push(['Transfer duty for an eligible first home buyer', f.duty < f.general ? aud(f.duty) + (r.dutyNote && `: ${r.dutyNote}`) : 'no concession for this home, so general duty applies'],
       ['General transfer duty on the same value', aud(f.general)]);
   }
   rows.push(['Grant rules read', r.rulesRead]);
