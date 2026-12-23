@@ -267,15 +267,15 @@ test('structured lines, entity selections and cleared optional amounts survive a
   await recipient.close();
 });
 
-test('TO-3: global income-year switcher persists across multi-year calculators, syncs tabs and skips single-year/embed', async ({ page, context }) => {
+test('TO-3: the income year chosen persists across multi-year calculators, syncs tabs and skips single-year/embed', async ({ page, context }) => {
   await page.goto('/tools/individual-tax/income-tax/');
   const form = page.locator('#income-tax form');
   await waitForCalculator(form);
 
-  const switcher = form.locator('.calc-year-switcher');
-  await expect(switcher).toBeVisible();
-  await switcher.getByRole('button', { name: '2025-26', exact: true }).click();
-  await expect(form.locator('input[name="year"][value="2025-26"]')).toBeChecked();
+  // One year picker: the form's own. A note says that the choice carries.
+  await expect(form.getByRole('button', { name: /^20\d\d-\d\d$/ })).toHaveCount(0);
+  await expect(form.locator('.calc-year-note')).toHaveText('A choice of 2025-26 or 2026-27 carries across calculators on this device.');
+  await form.getByRole('radio', { name: '2025-26', exact: true }).check();
   expect(await page.evaluate(() => localStorage.getItem('duguid:income-year'))).toBe('2025-26');
 
   // Second multi-year calculator picks up persisted preference.
@@ -287,16 +287,16 @@ test('TO-3: global income-year switcher persists across multi-year calculators, 
 
   // Switch back to 2026-27 on tab 1: tab 2 syncs via storage event while preserving entered salary.
   await form2.locator('#take-home-salary').fill('88000');
-  await switcher.getByRole('button', { name: '2026-27', exact: true }).click();
+  await form.getByRole('radio', { name: '2026-27', exact: true }).check();
   await expect(form2.locator('input[name="year"][value="2026-27"]')).toBeChecked();
   await expect(form2.locator('#take-home-salary')).toHaveValue('88000');
   await tab2.close();
 
-  // Single-year calculator has NO global year switcher.
+  // A single-year calculator has no year to carry.
   await page.goto('/tools/business-calculators/gst/');
   const gstForm = page.locator('form[data-calculator="gst"]');
   await waitForCalculator(gstForm);
-  await expect(gstForm.locator('.calc-year-switcher')).toHaveCount(0);
+  await expect(gstForm.locator('.calc-year-note')).toHaveCount(0);
 
   // Embedded calculator stays isolated (no utility bar, keeps default year).
   await page.goto('/tools/individual-tax/income-tax/embed/');
@@ -413,12 +413,81 @@ test('TO-3: throwing localStorage getter does not interrupt year switching or ca
   await page.goto('/tools/individual-tax/income-tax/');
   const form = page.locator('#income-tax form');
   await waitForCalculator(form);
-  await form.locator('.calc-year-switcher').getByRole('button', { name: '2025-26', exact: true }).click();
-  await expect(form.locator('input[name="year"][value="2025-26"]')).toBeChecked();
+  await form.getByRole('radio', { name: '2025-26', exact: true }).check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-inputs')).toContainText('2025-26');
-  const nextYear = form.locator('.calc-year-switcher').getByRole('button', { name: '2026-27', exact: true });
-  await nextYear.click();
-  await expect(nextYear).toBeFocused();
+  await form.getByRole('radio', { name: '2026-27', exact: true }).check();
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-inputs')).toContainText('2026-27');
+});
+
+test('calculator look: the answer leads, fields line up and hidden questions stay hidden', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/tools/individual-tax/income-tax/');
+  const form = page.locator('#income-tax form');
+  await waitForCalculator(form);
+  const box = locator => locator.boundingBox();
+  expect((await box(form)).x).toBeCloseTo((await box(page.locator('h1'))).x, 0);
+  // The answer is above its working and its inputs line, though the markup keeps the order of the working.
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form).toHaveAttribute('data-calculated', 'true');
+  const answer = await box(form.locator('output .result-row--principal'));
+  expect(answer.y).toBeLessThan((await box(form.locator('output .result-row:not(.result-row--principal)').first())).y);
+  expect(answer.y).toBeLessThan((await box(form.locator('output > .result-inputs').first())).y);
+  // Fields that share a row line up on their controls, whatever their labels wrap to.
+  const bottom = async id => { const b = await box(form.locator(id)); return b.y + b.height; };
+  expect(await bottom('#income-tax-income')).toBeCloseTo(await bottom('#income-tax-fringe'), 0);
+  // The sources open on request, and print shows them either way, then folds them again.
+  const sources = form.locator('.sources-applied');
+  await expect(sources.locator('li').first()).toBeHidden();
+  await sources.locator('summary').click();
+  await expect(sources.locator('li').first()).toBeVisible();
+  await sources.locator('summary').click();
+  await expect(sources.locator('li').first()).toBeHidden();
+  await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+  await expect(sources.locator('li').first()).toBeVisible();
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  await expect(sources.locator('li').first()).toBeHidden();
+  // On a laptop the result is taller than the window: Calculate still shows its answer, clear of the header.
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  const header = await box(page.locator('.site-header'));
+  const shown = await box(form.locator('output .result-row--principal strong'));
+  expect(shown.y).toBeGreaterThanOrEqual(header.y + header.height);
+  expect(shown.y + shown.height).toBeLessThanOrEqual(720);
+  await page.setViewportSize({ width: 1440, height: 900 });
+
+  // The dedicated home office question applies to 2020-21 and 2021-22 only.
+  await page.goto('/tools/individual-tax/work-expenses/');
+  const expenses = page.locator('form[data-calculator]');
+  await waitForCalculator(expenses);
+  const office = expenses.getByRole('group', { name: 'A dedicated home office' });
+  await expect(office).toBeHidden();
+  // An error message moves later fields down, never up past an earlier question.
+  await expenses.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(expenses.locator('.form-grid > .field-error').first()).toBeVisible();
+  expect(await expenses.locator('.form-grid').first().evaluate(grid => {
+    const tops = [...grid.children].filter(child => child.getClientRects().length).map(child => child.getBoundingClientRect());
+    return tops.filter((rect, index) => index && rect.bottom <= tops[index - 1].top).length;
+  })).toBe(0);
+  await expenses.getByRole('radio', { name: '2021-22', exact: true }).check();
+  await expect(office).toBeVisible();
+
+  // Each group's fields sit under its own heading, with each label over its control.
+  await page.goto('/tools/business-calculators/tourist-refund/');
+  const refund = page.locator('form[data-calculator]');
+  await waitForCalculator(refund);
+  const [first, second] = await Promise.all(['Item 1', 'Item 2 (optional)'].map(name => box(refund.getByRole('group', { name, exact: true }).locator('select').first())));
+  expect(first.y).toBeCloseTo(second.y, 0);
+
+  // A field beside a tall group starts level with it, not at its foot.
+  await page.goto('/tools/individual-tax/government-super/');
+  const eligible = page.getByLabel('Income from employment or a business');
+  const taxable = page.getByRole('group', { name: 'Income from your return (whole dollars)', exact: true }).getByLabel('Taxable income');
+  expect((await box(eligible)).x).toBeLessThan((await box(taxable)).x);
+  expect((await box(eligible)).y).toBeLessThan((await box(taxable)).y);
+
+  // The question lists keep their wide column.
+  await page.goto('/tools/accounting-questions/');
+  expect((await box(page.locator('.question-concern-group').first())).width).toBeGreaterThan(900);
 });

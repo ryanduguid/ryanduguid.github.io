@@ -307,7 +307,7 @@ test('the example notice follows year changes made by radio, in another tab and 
   let { form, notice, calculate } = await incomeTax(page);
   // A year chosen in another tab is not an edit here.
   const other = await incomeTax(await context.newPage());
-  await other.form.locator('.calc-year-switcher__btn', { hasText: '2025-26' }).click();
+  await other.form.locator('input[name=year][value="2025-26"]').check();
   await expect(form.locator('.calc-utility-status')).toContainText('Income year updated to 2025-26 from another tab.');
   await calculate();
   await expect(form).toHaveAttribute('data-calculated', 'true');
@@ -317,6 +317,7 @@ test('the example notice follows year changes made by radio, in another tab and 
   ({ form, notice, calculate } = await incomeTax(page));
   await expect(form.locator('.calc-utility-status')).toContainText('Using the income year saved on this device (2025-26).');
   await form.locator('input[name=year][value="2024-25"]').check();
+  await expect(form.locator('.calc-utility-status')).toBeEmpty();
   await calculate();
   await expect(notice).toContainText('Tax withheld $21,000');
 
@@ -475,7 +476,8 @@ test('the example notice follows clearing, reloading, saved years, scenarios and
   await calculate();
   await expect(notice).toHaveCount(0);
   // Choosing a year is an edit; the same year applied from storage on the next visit is not.
-  await form.locator('.calc-year-switcher__btn', { hasText: '2025-26' }).click();
+  await form.locator('input[name=year][value="2025-26"]').check();
+  await calculate();
   await expect(notice).toContainText('Taxable income $90,000');
   ({ form, notice, calculate } = await incomeTax(page));
   await expect(form.locator('.calc-utility-status')).toContainText('Using the income year saved on this device (2025-26).');

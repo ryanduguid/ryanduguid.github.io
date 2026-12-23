@@ -6,7 +6,6 @@ import { registrar } from './webmcp-register.mjs';
 
 import { BODY_NAMES, kg, vehicleRows } from './vehicle-rows.mjs';
 import {
-  GLOBAL_INCOME_YEARS,
   INCOME_YEAR_STORAGE_KEY,
   MAX_JSON_BYTES,
   applyFormValues,
@@ -68,6 +67,8 @@ function renderResult(output, result, exampleNotice) {
     const row = span(index === result.principal ? 'result-row result-row--principal' : 'result-row');
     // Keep long figures and phrases on a line of their own.
     if (/\s/.test(value) || value.length > 12) row.classList.add('result-row--stacked');
+    // An answer in words is read, not glanced at, so it does not take the large figures.
+    if (value.length > 24) row.classList.add('result-row--long');
     const figure = document.createElement('strong');
     figure.textContent = value;
     row.append(span('result-label', label), span('visually-hidden', ':'), ' ', figure, span('visually-hidden', '.'));
@@ -80,6 +81,16 @@ function renderResult(output, result, exampleNotice) {
   if (exampleNotice) parts.push(' ', exampleNotice);
   output.replaceChildren(...parts);
 }
+
+// Print shows folded sources and example names in full, from this page's button or the browser's own.
+let unfolded = [];
+window.addEventListener('beforeprint', () => {
+  unfolded = [...document.querySelectorAll(':is(.sources-applied, .example-values) details:not([open])')];
+  for (const fold of unfolded) fold.open = true;
+});
+window.addEventListener('afterprint', () => {
+  for (const fold of unfolded) fold.open = false;
+});
 
 const CHARTED_CALCULATORS = new Set(['cash', 'super-projection', 'div7a-schedule', 'loan', 'tofa-accruals', 'payday-cashflow', 'deferred-revenue']);
 
@@ -356,6 +367,8 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       output.tabIndex = -1;
       output.focus({ preventScroll: true });
       output.scrollIntoView({ behavior: 'instant', block: 'nearest' });
+      // A result taller than the window ends up aligned to its foot; its answer is at the top.
+      output.querySelector('.result-row--principal')?.scrollIntoView({ behavior: 'instant', block: 'nearest' });
     };
     const markProblem = (error, fallback) => { // eslint-disable-line xss/no-mixed-html -- sets field text and focus only, never returns HTML
       const name = error?.field;
@@ -492,13 +505,6 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
     const sampleActions = document.createElement('div');
     sampleActions.className = 'calc-utility-actions calc-example-actions';
     sampleActions.append(example);
-    /** @type {HTMLButtonElement[]} */
-    const yearButtons = [];
-    const syncYearButtons = activeYear => {
-      for (const btn of yearButtons) {
-        btn.setAttribute('aria-pressed', btn.dataset.globalYear === activeYear ? 'true' : 'false');
-      }
-    };
     for (const clear of [true, false]) {
       const button = document.createElement('button');
       button.type = 'button';
@@ -523,7 +529,6 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
         output.textContent = 'Enter the inputs and calculate.';
         example.hidden = clear;
         exampleCleared = clear;
-        if (schema.yearField) syncYearButtons(value(schema.yearField));
         for (const status of form.querySelectorAll('.calc-utility-status, #cash-file-status')) status.textContent = '';
         form.querySelector('.calc-share-fallback')?.remove();
       });
@@ -540,60 +545,18 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       statusEl.setAttribute('role', 'status');
       statusEl.setAttribute('aria-live', 'polite');
 
-      const applyYearChange = (newYear, { persist, fromStorage }) => {
-        if (!schema.yearField) return;
-        const currentYear = String(readFormValues(form, schema).get(schema.yearField) ?? '');
-        if (currentYear === newYear) {
-          syncYearButtons(newYear);
-          return;
-        }
-        applyFormValues(form, schema, new Map([[schema.yearField, newYear]]));
-        yearFromStorage = fromStorage;
-        if (conditionalFields.length) showFields();
-        syncYearButtons(newYear);
-        if (persist) {
-          delete form.dataset.scenarioYearLocked;
-          writeStoredIncomeYear(getSafeLocalStorage(), newYear);
-        }
-        example.hidden = true;
-        if (form.dataset.calculated === 'true' && form.checkValidity()) recalculate();
-        else invalidate();
-        statusEl.textContent = fromStorage
-          ? `Income year updated to ${newYear} from another tab.`
-          : `Income year set to ${newYear}.`;
-      };
-
       if (schema.yearField) {
-        const yearGroup = document.createElement('div');
-        yearGroup.className = 'calc-year-switcher';
-        yearGroup.setAttribute('role', 'group');
-        yearGroup.setAttribute('aria-label', 'Global income year');
-        const yearLabel = document.createElement('span');
-        yearLabel.className = 'calc-year-switcher__label';
-        yearLabel.textContent = 'Income year saved across calculators on this device';
-        const unavailable = GLOBAL_INCOME_YEARS.filter(year => !schema.supportedGlobalYears.includes(year));
-        if (unavailable.length) yearLabel.textContent += `. This calculator does not cover ${unavailable.join(', ')}.`;
-        yearGroup.append(yearLabel);
-        for (const yr of schema.supportedGlobalYears) {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'calc-year-switcher__btn';
-          btn.dataset.globalYear = yr;
-          btn.textContent = yr;
-          btn.setAttribute('aria-pressed', 'false');
-          btn.addEventListener('click', () => applyYearChange(yr, { persist: true, fromStorage: false }));
-          yearButtons.push(btn);
-          yearGroup.append(btn);
-        }
+        const yearNote = document.createElement('p');
+        yearNote.className = 'field-note calc-year-note';
+        yearNote.textContent = `A choice of ${schema.supportedGlobalYears.join(' or ')} carries across calculators on this device.`;
         const yearControl = form.querySelector(`[name="${CSS.escape(schema.yearField)}"]`);
-        const group = yearControl.closest(yearControl.type === 'radio' ? 'fieldset' : 'label');
-        (group ?? yearControl).after(yearGroup);
+        yearControl.closest(yearControl.type === 'radio' ? 'fieldset' : '.field').after(yearNote);
 
         form.addEventListener('change', event => {
           if (event.target?.name !== schema.yearField) return;
           yearFromStorage = false;
+          statusEl.textContent = '';
           const chosen = String(readFormValues(form, schema).get(schema.yearField) ?? '');
-          syncYearButtons(chosen);
           if (schema.supportedGlobalYears.includes(chosen)) {
             delete form.dataset.scenarioYearLocked;
             writeStoredIncomeYear(getSafeLocalStorage(), chosen);
@@ -605,7 +568,14 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           if (!schema.supportedGlobalYears.includes(event.newValue)) return;
           // An explicitly loaded historical scenario must not silently change on cross-tab events.
           if (form.dataset.scenarioYearLocked === 'true') return;
-          applyYearChange(event.newValue, { persist: false, fromStorage: true });
+          if (value(schema.yearField) === event.newValue) return;
+          applyFormValues(form, schema, new Map([[schema.yearField, event.newValue]]));
+          yearFromStorage = true;
+          if (conditionalFields.length) showFields();
+          example.hidden = true;
+          if (form.dataset.calculated === 'true' && form.checkValidity()) recalculate();
+          else invalidate();
+          statusEl.textContent = `Income year updated to ${event.newValue} from another tab.`;
         });
       }
 
@@ -702,10 +672,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
             form.querySelector('.calc-share-fallback')?.remove();
             delete form.dataset.scenarioYearLocked;
             const calculated = restoreScenario(staged);
-            if (schema.yearField) {
-              if (staged.has(schema.yearField)) form.dataset.scenarioYearLocked = 'true';
-              syncYearButtons(value(schema.yearField));
-            }
+            if (schema.yearField && staged.has(schema.yearField)) form.dataset.scenarioYearLocked = 'true';
             statusEl.textContent = calculated ? 'Scenario loaded and calculated.' : `Scenario loaded. Check the inputs and calculate.${note}`;
           } catch (error) {
             statusEl.textContent = inputMessage(error);
@@ -740,7 +707,6 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
               if (schema.yearField && staged.has(schema.yearField)) {
                 form.dataset.scenarioYearLocked = 'true';
                 yearLoadedFromFragment = true;
-                syncYearButtons(String(staged.get(schema.yearField)));
               }
               statusEl.textContent = calculated ? 'Shared scenario loaded and calculated.' : 'Shared scenario loaded. Check the inputs and calculate.';
             }
@@ -766,7 +732,6 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           if (conditionalFields.length) showFields();
           invalidate();
         }
-        syncYearButtons(resolved.year);
       }
     }
   }

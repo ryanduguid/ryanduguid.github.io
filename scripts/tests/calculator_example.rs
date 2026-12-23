@@ -135,7 +135,7 @@ fn every_calculator_example_include_renders_complete_rows() {
     )
     .unwrap();
     let row_re = regex::Regex::new(
-        r#"<span class="result-row(?: result-row--principal)?(?: result-row--stacked)?"><span class="result-label">([^<]+)</span><span class="visually-hidden">:</span> <strong>([^<]+)</strong><span class="visually-hidden">\.</span></span>"#,
+        r#"<span class="result-row(?: result-row--principal)?(?: result-row--stacked)?(?: result-row--long)?"><span class="result-label">([^<]+)</span><span class="visually-hidden">:</span> <strong>([^<]+)</strong><span class="visually-hidden">\.</span></span>"#,
     )
     .unwrap();
     let mut entries: Vec<_> = std::fs::read_dir(&dir)
