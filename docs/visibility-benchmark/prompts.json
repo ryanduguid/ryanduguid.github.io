@@ -53,7 +53,7 @@
       "expected_facts": [
         {
           "id": "F4-local",
-          "fact": "A local stdio Model Context Protocol server, installed with uvx aus-accounting-mcp, that computes on figures the caller supplies.",
+          "fact": "A local stdio Model Context Protocol server, run with uvx from the aus-accounting-mcp package, that computes on figures the caller supplies.",
           "source": "https://duguid.com.au/tools/australian-tax-ai-agents/"
         },
         {

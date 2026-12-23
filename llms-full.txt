@@ -909,7 +909,7 @@ Verify the live hosted connector with a fictional, non-confidential GST check be
 
 ## Set up and try
 
-1. For MCP in Claude Code: install Python 3.14 or later and uv, then open the installation guide and choose the Claude Code tab. Check the installed version; the unpinned command may reuse a cached package.
+1. For MCP in Claude Code: install Python 3.14 or later and uv, then open the installation guide and choose the Claude Code tab. The command names the release it runs, so an older copy already on your computer is not used.
 2. For MCP in Claude Desktop: open the v0.17.2 bundle after checking its SHA256SUMS. It includes the calculators executable for x86-64 Linux and Windows. For manual pinned stdio setup, use the v0.17.2 guide. The hosted connector download is a Worker archive, not an MCPB bundle.
 3. For skills in Claude Code: use Git, Node and a working Claude Code installation. Choose Skills in the installation guide to copy the tagged release into a project. This route does not start the MCP server.
 
@@ -2010,17 +2010,17 @@ Primary source Download CSV
 
 ## Announced tax measures and enacted law
 
-8 TBD
+15 TBD
 
-The ATO summary lists 8 selected measures as TBD, one as Various and 4 with a bill. The page separates those source statuses and each bill’s stage from enacted measures, application dates and transition rules.
+The ATO summary lists 15 selected measures as TBD, one as Various and 5 with a bill, and leaves one blank. The page separates those source statuses and each bill’s stage from enacted measures, application dates and transition rules.
 
 Source checked
 
-20 November 2026 for pending measures and 15 December 2026 for legislated measures
+23 December 2026 for pending measures and 23 December 2026 for legislated measures
 
 Scope
 
-Tax and super measures on the ATO’s Budget 2026-27 and MYEFO 2025-26 lists, by status.
+Tax and super measures on the ATO’s Budget 2026-27, MYEFO 2026-27 and MYEFO 2025-26 lists, by status.
 
 Primary source Download CSV
 
@@ -2624,58 +2624,80 @@ Study and training loan repayment thresholds | study-loan-repayment-2026-27.csv,
 
 ---
 
-# Announced Australian tax measures for 2026-27? 8 TBD
+# Announced Australian tax measures for 2026-27? 15 TBD
 
 Source: https://duguid.com.au/rates/announced-not-yet-law/
 
-> ATO statuses, bill stages and enacted-law dates for 27 selected tax and super measures: 8 TBD. December 2026 enactments checked 15 December 2026.
+> ATO statuses, bill stages and enacted-law dates for 38 selected tax and super measures: 15 TBD. Includes MYEFO 2026-27. Checked 23 December 2026.
 
-8 TBD
+15 TBD
 
 # Announced tax measures and enacted law
 
-Of the 27 selected Budget and MYEFO measures below, the ATO summary shows 8 TBD and one as Various, and names a bill for 4. It names enacted legislation for the other 14: 5 with later application dates and 9 with earlier dates.
+Of the 38 selected Budget and MYEFO measures below, the ATO summary shows 15 TBD and one as Various, names a bill for 5 and leaves one blank. The other 16 are enacted: 5 with later application dates and 11 with earlier dates.
 
 TBD and Various are source-reported categories, not a finding that no draft, bill or instrument exists. Check application and transition rules before using a measure.
 
-Published 20 September 2026. Last reviewed 15 December 2026. Source checked 20 November 2026 for pending measures. Source checked 15 December 2026 for legislated measures. Reform provisions reviewed 15 December 2026.
+Published 20 September 2026. Last reviewed 15 December 2026. Source checked 23 December 2026 for pending measures. Source checked 23 December 2026 for legislated measures. Reform provisions reviewed 15 December 2026.
 
-Last verified 2026-12-15 Sources & method
+Last verified 2026-12-23 Sources & method
 
-The status column summarises the ATO’s latest news on tax and superannuation law and policy (QC43473). The 13 pending measures were checked against the ATO summary on 20 November 2026. The 11 legislated Budget 2026-27 measures were checked on 15 December 2026 against the ATO’s 11 December 2026 update. The 3 legislated MYEFO 2025-26 measures retain the ATO summary checked on 13 November 2026 because the ATO has since replaced that list. All 14 legislated measures were checked against the Federal Register of Legislation on 15 December 2026. The private health row uses the registered Act title. The ATO summary retains ‘[No. 2]’ from the bill. TBD alone does not establish whether a consultation draft, bill or instrument exists. Various identifies a package whose components may be at different stages.
+The status column summarises the ATO’s latest news on tax and superannuation law and policy (QC43473). The Budget 2026-27 and MYEFO 2026-27 measures were checked on 23 December 2026 against the ATO’s 11 December 2026 update. The 6 MYEFO 2025-26 measures retain the ATO summary checked in November 2026 because the ATO has since replaced that list. All 16 legislated measures were checked against the Federal Register of Legislation on 23 December 2026. MYEFO 2026-27 details come from Appendix A of the official document. The private health row uses the registered Act title. The ATO summary retains ‘[No. 2]’ from the bill. TBD alone does not establish whether a consultation draft, bill or instrument exists. Various identifies a package whose components may be at different stages.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Not yet legislated in the ATO summary
 
-An announcement does not amend the law. Do not automatically apply a proposal in a current-law calculation. Clearly labelled planning scenarios may model proposed changes. The ATO’s guidance on announced measures explains options and consequences for taxpayers who follow existing law or anticipate a change. The Treasury consultation index (archived 6 October 2026) is a historical reference. Check the measure’s current consultation material, parliamentary record and Federal Register entry before assigning a legal status; the archived index does not establish current law. Eight selected rows show TBD and 4 name a bill; the MYEFO philanthropy package shows Various and needs component-level checking.
+An announcement does not amend the law. Do not automatically apply a proposal in a current-law calculation. Clearly labelled planning scenarios may model proposed changes. The ATO’s guidance on announced measures explains options and consequences for taxpayers who follow existing law or anticipate a change. The Treasury consultation index (archived 6 October 2026) is a historical reference. Check the measure’s current consultation material, parliamentary record and Federal Register entry before assigning a legal status; the archived index does not establish current law. Fifteen rows show TBD, 5 name a bill and one shows no status. The MYEFO 2025-26 philanthropy package shows Various and needs component-level checking.
 
 Measures with TBD, Various or a bill in the ATO summary
 
 Measure | Announced in | ATO start date | ATO development status | Stage recorded
-Electric car discount: changes to the FBT treatment of electric cars | Budget 2026-27 | 1 April 2027 | Treasury Laws Amendment (Tax Reform No. 4) Bill 2026 | Second reading moved in the Senate 16 November 2026
-Global minimum tax (Pillar Two): side-by-side package | Budget 2026-27 | 1 January 2026 | TBD | No bill identified in the material checked
+Electric car discount: changes to the FBT treatment of electric cars | Budget 2026-27 | 1 April 2027 | Treasury Laws Amendment (Tax Reform No. 4) Bill 2026 | Referred to the Senate Economics Legislation Committee 26 November 2026
+Global minimum tax (Pillar Two): side-by-side package | Budget 2026-27 | 1 January 2026 | TBD | F2026L01703, registered 9 December 2026; F2026L01728, registered 11 December 2026
 Foreign resident CGT regime: transitional arrangements | Budget 2026-27 | First quarter after Royal Assent | TBD | Act No. 86 of 2026, Royal Assent 15 September 2026
 Foreign investment: extending the ban on foreign purchases of established dwellings | Budget 2026-27 | 1 April 2027 | TBD | No bill identified in the material checked
-Supporting philanthropy: deductible gift recipients | Budget 2026-27 | Various | TBD | No bill identified in the material checked
-Better targeting the R&D Tax Incentive | Budget 2026-27 | 1 July 2028 | Treasury Laws Amendment (Tax Reform No. 4) Bill 2026 | Second reading moved in the Senate 16 November 2026
-Expanding venture capital incentives | Budget 2026-27 | 1 July 2027 | Treasury Laws Amendment (Tax Reform No. 4) Bill 2026 | Second reading moved in the Senate 16 November 2026
+Supporting philanthropy: deductible gift recipients | Budget 2026-27 | Various | TBD | Second reading moved in the House of Representatives 26 November 2026
+Better targeting the R&D Tax Incentive | Budget 2026-27 | 1 July 2028 | Treasury Laws Amendment (Tax Reform No. 4) Bill 2026 | Referred to the Senate Economics Legislation Committee 26 November 2026
+Expanding venture capital incentives | Budget 2026-27 | 1 July 2027 | Treasury Laws Amendment (Tax Reform No. 4) Bill 2026 | Referred to the Senate Economics Legislation Committee 26 November 2026
 Loss refundability for small start-up companies (beyond the carry-back) | Budget 2026-27 | 1 July 2028 | TBD | No bill identified in the material checked
-Dynamic PAYG instalments | Budget 2026-27 | 1 July 2027 | Treasury Laws Amendment (Tax Reform No. 4) Bill 2026 | Second reading moved in the Senate 16 November 2026
-Law reform to tackle fraud against the tax system | Budget 2026-27 | Royal Assent | TBD | Treasury consultation on the design of the law opened 14 October 2026 (closes 27 November 2026)
-OECD Crypto Asset Reporting Framework and domestic reporting | MYEFO 2025-26 | 1 January 2027 | TBD | Exposure draft released for Treasury consultation 15 October 2026 (closed 28 October 2026)
+Dynamic PAYG instalments | Budget 2026-27 | 1 July 2027 | Treasury Laws Amendment (Tax Reform No. 4) Bill 2026 | Referred to the Senate Economics Legislation Committee 26 November 2026
+Law reform to tackle fraud against the tax system | Budget 2026-27 | Royal Assent | TBD | Treasury consultation on the design of the law opened 14 October 2026 (closed 27 November 2026)
+Income tax exemption: Brisbane 2032 Olympic and Paralympic Games | MYEFO 2026-27 | 1 July 2028 | TBD | No bill identified in the material checked
+Income tax exemption: 2028 T20 World Cup (men) | MYEFO 2026-27 | 1 July 2026 | TBD | No bill identified in the material checked
+Foreign resident CGT regime: further amendments | MYEFO 2026-27 | Royal Assent | No status shown | Enacted in part; draft instruments for the safe harbour and notification exemption released for Treasury consultation 30 November 2026 (closed 15 December 2026)
+Supporting philanthropy: 6 named deductible gift recipients | MYEFO 2026-27 | Various | TBD | No bill identified in the material checked
+Reforms to better protect consumers: self-managed super funds | MYEFO 2026-27 | TBA | TBD | No bill identified in the material checked
+Robodebt compensation payments: income tax exemption | MYEFO 2026-27 | 1 July 2027 | TBD | No bill identified in the material checked
+Innovative Business CGT Concession | MYEFO 2026-27 | 1 July 2027 | Treasury Laws Amendment (Tax Reform No. 4) Bill 2026 | Referred to the Senate Economics Legislation Committee 26 November 2026
+Treatment of short-term forex gains and losses | MYEFO 2026-27 | TBA | TBD | No bill identified in the material checked
+Tax reform: various legislation and implementation changes | MYEFO 2026-27 | Various | TBD | Spread across 3 Acts and the Tax Reform No. 4 Bill
+OECD Crypto Asset Reporting Framework and domestic reporting | MYEFO 2025-26 | 1 January 2027 | TBD | Second reading moved in the House of Representatives 26 November 2026
 Tax treaties with Ukraine and Croatia | MYEFO 2025-26 | To be determined | TBD | No bill identified in the material checked
 Supporting philanthropy | MYEFO 2025-26 | Various | Various | Components not identified; legislative stage not established
 
-The stage column was read on 14 November 2026 from each bill’s page on the Parliament website, the Federal Register and Treasury’s consultation pages; the CSV’s stage_source_url column links each source. On 20 November 2026, the parliamentary records were rechecked for the 4 measures in the Tax Reform No. 4 Bill and for both discretionary trust bills. ‘No bill identified in the material checked’ means none was found in the titles of the 127 bills before Parliament on 14 November 2026, the schedule headings of the Tax Reform No. 3 and No. 4 Bills or the titles of Acts made since 1 September 2026; it does not establish that no bill exists. A bill can still change or lapse; check its page before relying on a stage.
+The stage column was read on 23 December 2026 from each bill’s page on the Parliament website, the Federal Register and Treasury’s consultation pages; the CSV’s stage_source_url column links each source. ‘No bill identified in the material checked’ means none was found in the titles on the House of Representatives Daily Bills List of 4 December 2026 or the titles of 2026 Acts on the Federal Register; it does not establish that no bill exists. A bill can still change or lapse; check its page before relying on a stage.
 
-Later report for the foreign resident CGT row: the ATO measure page, updated 9 October 2026, says the Treasury Laws Amendment (Strengthening Accountability for Tax Adviser Misconduct and Other Measures) Act 2026 is law and the changes commenced on 1 October 2026. The Federal Register gives assent on 15 September 2026. The ATO summary still showed TBD when checked on 20 November 2026, so the row repeats it.
+### Pending rows that are already law in part
 
-Left out on purpose: the Budget and MYEFO rows that fund administration rather than change tax or super law (child support systems, the foreign investment framework, the Consumer Data Right, ABN authentication and lookup services, Digital ID, the counter-fraud and NDIS taskforces, director identification number linking and the wind-down of cheques).
+The ATO summary can trail the law, so a row marked TBD may be enacted in full or in part.
+
+- Foreign resident CGT, transitional arrangements: the ATO measure page, updated 9 October 2026, says the Treasury Laws Amendment (Strengthening Accountability for Tax Adviser Misconduct and Other Measures) Act 2026 is law and the changes commenced on 1 October 2026. The Federal Register gives assent on 15 September 2026.
+- Foreign resident CGT, further amendments: the same Act limits amended assessments and applies the renewable energy discount before 1 July 2040. Treasury consulted on draft instruments for a safe harbour for the principal asset test and a notification exemption from 30 November to 15 December 2026.
+- Pillar Two: rules registered on 9 December 2026 add the side-by-side safe harbour. The ATO says further amendments are planned.
+- Tax reform, various changes: Schedule 5 of the Treasury Laws Amendment (Tax Reform No. 1) Act 2026 limits new super fund borrowing for real property to business real property from 10 August 2026. Other changes are in the Tax Reform No. 2 and No. 3 Acts and the Tax Reform No. 4 Bill. Treasury is consulting until 8 January 2027 on further draft changes to the trust, negative gearing and CGT rules and the Innovative Business CGT Concession; those drafts are not law.
+
+### MYEFO 2026-27: start dates and items left out
+
+MYEFO 2026-27 gives 1 January 2026 as the start of the T20 World Cup income tax exemption, whilst the ATO summary gives 1 July 2026; the row repeats the ATO’s date. For the News Bargaining Incentive, the ATO summary names only the 2 Acts that distribute the money; the charge is in the News Media Bargaining (Administration) Act 2026 and the News Media Bargaining Charge Act 2026.
+
+The ATO list does not show the Greater Sunrise fiscal arrangements, for which MYEFO says the Government will amend Australia’s tax laws. It also omits MYEFO’s changes to agricultural levies, 2 customs tariff concessions and indirect tax refunds for the diplomatic missions of the Federated States of Micronesia.
+
+Left out on purpose: the Budget and MYEFO rows that fund administration rather than change tax or super law (child support systems, the foreign investment framework, the Consumer Data Right, ABN authentication and lookup services, Digital ID, the counter-fraud and NDIS taskforces, the health system business case, the GST compliance program, small business support, director identification number linking and the wind-down of cheques).
 
 ## Legislated: later application
 
-The ATO summary names Acts for these 5 measures with application dates from 1 April 2027 onwards. The stage column in this table and the next was checked on 15 December 2026 against the Federal Register of Legislation; the CSV’s stage_source_url column links the first Act or instrument named, and the stage cites each by its Act number or Register ID. Commencement, income year application and transaction cut-offs are different. Earlier acquisitions can affect later treatment, as the reform provisions below show.
+The ATO summary names Acts for these 5 measures with application dates from 1 April 2027 onwards. The stage column in this table and the next was checked on 23 December 2026 against the Federal Register of Legislation; the CSV’s stage_source_url column links the first Act or instrument named, and the stage cites each by its Act number or Register ID. Commencement, income year application and transaction cut-offs are different. Earlier acquisitions can affect later treatment, as the reform provisions below show.
 
 ATO-reported legislation with later application
 
@@ -2702,7 +2724,7 @@ On 2 December 2026, the Treasury Laws Amendment (Tax Reform No. 3) Act 2026 (Act
 
 ## Legislated: earlier application
 
-For these 9 measures the ATO summary names an Act or instrument and an application date on or before 22 September 2026. This table reproduces that summary; it does not independently establish every eligibility condition, application rule or transitional exception. Read the measure and legislation for the period being calculated.
+For these 11 measures the ATO summary names an Act or instrument and an application date on or before 22 September 2026. This table reproduces that summary; it does not independently establish every eligibility condition, application rule or transitional exception. Read the measure and legislation for the period being calculated.
 
 ATO-reported legislation with earlier application
 
@@ -2716,6 +2738,8 @@ Temporary reduction of fuel excise and the heavy vehicle road user charge | Budg
 Enhancing Pacific engagement | Budget 2026-27 | 1 July 2025 | Treasury Laws Amendment (Tax Reform No. 2) Act 2026, Royal Assent 26 August 2026 | Act No. 71 of 2026, Royal Assent 26 August 2026
 Combatting illicit tobacco | Budget 2026-27 | Royal Assent | Combatting Illicit Tobacco Act 2026, Royal Assent 26 August 2026 | Act No. 82 of 2026, Royal Assent 26 August 2026
 Income tax exemption for international sporting events | MYEFO 2025-26 | 1 July 2025 | Income Tax Assessment (1997 Act) Amendment (Income Tax Exemption) Regulations 2026, registered 26 June 2026 | F2026L00831, registered 26 June 2026; automatically repealed 17 September 2026 under s 48A of the Legislation Act 2003
+Further temporary reduction of fuel excise and the heavy vehicle road user charge | MYEFO 2026-27 | 1 July 2026 | Treasury Laws Amendment (Fuel Excise Relief No. 2) Act 2026, Royal Assent 30 June 2026 | Act No. 59 of 2026, Royal Assent 30 June 2026
+News Bargaining Incentive: amendments | MYEFO 2026-27 | 27 August 2026 | News Journalism Payments Act 2026 and News Journalism Payments (Consequential Amendments) Act 2026, Royal Assent 26 August 2026 | Act No. 75 of 2026 and Act No. 76 of 2026 and Act No. 77 of 2026 and Act No. 78 of 2026, Royal Assent 26 August 2026
 
 Download the three tables as CSV. Cite as Duguid, R. (2026). Announced Australian tax measures and enacted law [Data set]. https://duguid.com.au/rates/announced-not-yet-law/. Verify a measure’s status against the ATO page before relying on it; the list changes every sitting.
 
@@ -2754,6 +2778,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - latest news on tax and superannuation law and policy: https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy
+- official document: https://budget.gov.au/content/myefo/download/myefo-2026-27.pdf
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/announced-not-yet-law/
 - guidance on announced measures: https://www.ato.gov.au/about-ato/new-legislation/guidance-on-tax-and-superannuation-measures
 - Treasury consultation index (archived 6 October 2026): https://web.archive.org/web/20261006045904/https://treasury.gov.au/consultation
@@ -2767,7 +2792,13 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Expanding venture capital incentives: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/tax-reform-expanding-venture-capital-incentives
 - Loss refundability for small start-up companies (beyond the carry-back): https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/tax-reform-loss-refundability-reforms-for-businesses-and-start-ups
 - Dynamic PAYG instalments: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/dynamic-pay-as-you-go-instalments-making-tax-simpler-for-businesses
+- Reforms to better protect consumers: self-managed super funds: https://www.ato.gov.au/about-ato/new-legislation/in-detail/superannuation/changes-to-self-managed-superannuation-funds
 - Federal Register: https://www.legislation.gov.au/C2026A00086/latest/text
+- consulted on draft instruments: https://consult.treasury.gov.au/c2026-825256
+- rules registered on 9 December 2026: https://www.legislation.gov.au/F2026L01703/latest/text
+- consulting until 8 January 2027: https://consult.treasury.gov.au/c2026-822536
+- News Media Bargaining (Administration) Act 2026: https://www.legislation.gov.au/C2026A00077/latest/text
+- News Media Bargaining Charge Act 2026: https://www.legislation.gov.au/C2026A00078/latest/text
 - Negative gearing and CGT discount reform: https://www.ato.gov.au/about-ato/new-legislation/in-detail/individuals/tax-reform-boosting-home-ownership-reforming-negative-gearing-and-capital-gains-tax
 - Minimum tax on discretionary trusts: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/tax-reform-introducing-a-minimum-tax-on-discretionary-trusts
 - Treasury Laws Amendment (Tax Reform No. 1) Act 2026: https://www.legislation.gov.au/C2026A00049/latest/text
@@ -6514,7 +6545,7 @@ The current published release is aus-accounting-mcp/v0.17.2, published on GitHub
 
 Each route runs its own server and calculators versions:
 
-- Standalone. The Claude Code and Codex commands below start the server from PyPI, 0.17.2 when this page was reviewed. With 64-bit Python on x86-64 Windows or Linux, they also install the calculators that run the tax worksheets. On macOS or ARM the server starts without them, and those worksheets refuse. On a Mac, run brew install ryanduguid/tap/australian-tax-calculators ryanduguid/tap/aus-accounting-mcp, then set your MCP client to run aus-accounting-mcp. Homebrew also installed server 0.17.2 when this page was reviewed. Homebrew no longer supports Intel Macs, so the install may fail there. To use another copy of the calculators, set AUS_TAX_CALCULATORS_BIN to its absolute path. The server recognises the released x86-64 Linux and Windows copies by SHA-256; for any other copy, set AUS_TAX_CALCULATORS_SHA256 to its SHA-256. The server needs permission to run the verified copy from its temporary directory.
+- Standalone. The Claude Code and Codex commands below start server 0.17.2 from PyPI. With 64-bit Python on x86-64 Windows or Linux, they also install the calculators that run the tax worksheets. On macOS or ARM the server starts without them, and those worksheets refuse. On a Mac, run brew install ryanduguid/tap/australian-tax-calculators ryanduguid/tap/aus-accounting-mcp, then set your MCP client to run aus-accounting-mcp. Homebrew also installed server 0.17.2 when this page was reviewed. Homebrew no longer supports Intel Macs, so the install may fail there. To use another copy of the calculators, set AUS_TAX_CALCULATORS_BIN to its absolute path. The server recognises the released x86-64 Linux and Windows copies by SHA-256; for any other copy, set AUS_TAX_CALCULATORS_SHA256 to its SHA-256. The server needs permission to run the verified copy from its temporary directory.
 - Claude Desktop bundle. aus-accounting-mcp-bundle/v0.17.2 installs server 0.17.2 from PyPI on first launch and includes the calculators executable for x86-64 Linux and Windows. On other platforms, build the calculators from source.
 - Tagged Claude Code Skills plugin. The Claude Code plugin in Skills v0.15.0 (commit ec4c1fb4) starts server 0.15.0 from its release commit and uses calculators 2.1.1. Install calculators 2.1.1 separately for it. The Codex plugin in the same release and the copy-only Skills install route below carry the skills only and start no MCP server; add the server with the Codex or Claude Code command below.
 
@@ -6540,20 +6571,20 @@ Open the fictional Excel forecast in desktop Excel, or send a reproducible evalu
 
 Claude Code
 
-Needs 64-bit Python 3.14 or later and uv. The tax worksheets run on x86-64 Windows and Linux; on a Mac, use Homebrew as described above. Release v0.17.2 uses the GNU Affero General Public License v3.0 or later. Check the version uvx installs.
+Needs 64-bit Python 3.14 or later and uv. The tax worksheets run on x86-64 Windows and Linux; on a Mac, use Homebrew as described above. Release v0.17.2 uses the GNU Affero General Public License v3.0 or later.
 
 ```
 # Australian Accounting & Tax MCP server for Claude Code
-claude mcp add aus-accounting -- uvx aus-accounting-mcp
+claude mcp add aus-accounting -- uvx aus-accounting-mcp@0.17.2
 ```
 
 Codex
 
-Needs 64-bit Python 3.14 or later and uv. The tax worksheets run on x86-64 Windows and Linux; on a Mac, use Homebrew as described above. Release v0.17.2 uses the GNU Affero General Public License v3.0 or later. Check the version uvx installs.
+Needs 64-bit Python 3.14 or later and uv. The tax worksheets run on x86-64 Windows and Linux; on a Mac, use Homebrew as described above. Release v0.17.2 uses the GNU Affero General Public License v3.0 or later.
 
 ```
 # Australian Accounting & Tax MCP server for Codex
-codex mcp add aus-accounting -- uvx aus-accounting-mcp
+codex mcp add aus-accounting -- uvx aus-accounting-mcp@0.17.2
 ```
 
 Skills
@@ -6579,9 +6610,9 @@ This command installs the default branch, which can be ahead of the v0.15.0 rele
 npx --yes skills@1.5.22 add ryanduguid/australian-accounting-skills
 ```
 
-### Pinned and unpinned installs
+### Pinned installs
 
-The MCP install commands above are unpinned. uvx may reuse a cached environment or an already installed tool, so an unpinned command does not guarantee the latest release on every run. Upgrade deliberately, and check which version you are running before you compare a result with anything. The pinned command under Try two tool calls reproduces release 0.2.8, and each evaluation keeps the release it was run against.
+The MCP install commands above name release 0.17.2. Without a version, uvx can run an older copy that is already installed. To upgrade, remove the server from your client and add it again with the newer version. Check which version you are running before you compare a result with anything. The command under Try two tool calls reproduces release 0.2.8, and each evaluation keeps the release it was run against.
 
 The Skills commands pin the installer to version 1.5.22. The installation above pins v0.15.0 (commit ec4c1fb4), published on 19 December 2026, with 130 workflows under the Apache License 2.0. For development installs, check the licence in the checkout. The development Skills command installs the default branch, which can include work no tagged release carries. Individual tool pages name the release their worked example reproduces.
 
@@ -6902,7 +6933,10 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+23 December 2026 | The Claude Code and Codex commands in the AI tools installation guide name release 0.17.2 of Aus Accounting MCP. Without a version, uvx can run an older copy that is already installed.
 23 December 2026 | The small business roll-over in CGT roll-overs shows the gain that comes back, and when, if no replacement asset is listed and nothing qualifies in time. The tool for a browser’s AI assistant now returns the roll-over’s warnings too.
+23 December 2026 | Announced tax measures adds 11 measures from the mid-year update of December 2026 (MYEFO 2026-27), making 38, and updates the stage of 7 others, including Pillar Two and crypto-asset reporting.
+23 December 2026 | Lump sum in arrears, Payday Super charge and tax invoice now cite the ATO pages as updated in December 2026, and explain where the ATO’s arrears example rounds differently. No result changes.
 23 December 2026 | The concessional catch-up and Division 293 calculators take super for the June 2026 quarter paid in July 2026, which section 291-25 of the Income Tax (Transitional Provisions) Act 1997 can leave out of the 2026-27 cap. In the Act’s example the excess on $40,000 falls from $7,500 to nil.
 23 December 2026 | The income tax calculator asks whether 2027-28 income includes a capital gain. It gives an Australian resident no result if it does, because it does not work out the minimum tax that starts on 1 July 2027.
 23 December 2026 | The transfer duty tool that a browser’s AI assistant can call now asks what the land is used for, as the page does, instead of taking it as residential.
@@ -7257,7 +7291,12 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- AI tools installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - CGT roll-overs: https://duguid.com.au/tools/business-calculators/cgt-rollover/
+- Announced tax measures: https://duguid.com.au/rates/announced-not-yet-law/
+- Lump sum in arrears: https://duguid.com.au/tools/individual-tax/lump-sum-arrears/
+- Payday Super charge: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- tax invoice: https://duguid.com.au/tools/business-calculators/tax-invoice/
 - concessional catch-up: https://duguid.com.au/tools/individual-tax/concessional-catch-up/
 - Division 293: https://duguid.com.au/tools/individual-tax/division-293/
 - income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
@@ -7276,14 +7315,12 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - Tools: https://duguid.com.au/tools/
 - age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
 - JobSeeker payment calculator: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
-- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - 427 pages that each compare one asset name across industries and tables: https://duguid.com.au/tools/depreciation-rates/compare/
 - forklifts: https://duguid.com.au/tools/depreciation-rates/compare/forklifts/
 - carpets: https://duguid.com.au/tools/depreciation-rates/compare/carpets/
 - hot water systems: https://duguid.com.au/tools/depreciation-rates/compare/hot-water-systems/
 - Ozzit reference: https://duguid.com.au/tools/ozzit/
 - Ozzit v3.15.1: https://github.com/ryanduguid/Ozzit/releases/tag/v3.15.1
-- AI tools installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
 - AI governance guide: https://duguid.com.au/tools/ai-governance-accounting-firms/
 - evidence register: https://duguid.com.au/evidence/
@@ -7332,7 +7369,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - sole trader against company: https://duguid.com.au/tools/business-calculators/sole-trader-company/
 - 183-day residency day count: https://duguid.com.au/tools/individual-tax/residency-days/
 - casual and overtime pay: https://duguid.com.au/tools/business-calculators/casual-overtime/
-- tax invoice generator: https://duguid.com.au/tools/business-calculators/tax-invoice/
 - trust streaming: https://duguid.com.au/tools/business-calculators/trust-streaming/
 - Do I need to lodge a tax return?: https://duguid.com.au/tools/individual-tax/lodgment-required/
 - aus-accounting-mcp v0.13.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.13.0
@@ -9878,7 +9914,7 @@ Source: https://duguid.com.au/tools/accounting-questions/gst-bas/
 
 Practical steps, records and official guidance on GST and BAS.
 
-10 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
+10 of 10 answers checked between 27 September 2026 and 23 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -9973,9 +10009,9 @@ If a customer asks, you must issue a tax invoice within 28 days for any sale ove
 
 Requirements depend on the amount and nature of the sale; a heading alone does not make an invoice valid.
 
-Tax invoice maker · ATO GST guidance · Tax invoices
+Tax invoice maker · ATO GST guidance · When and how to issue tax invoices · What your tax invoice needs to include
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 23 December 2026.
 
 Link to question 35
 
@@ -10098,7 +10134,8 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 33: https://duguid.com.au/tools/accounting-questions/gst-bas/#q33
 - Link to question 34: https://duguid.com.au/tools/accounting-questions/gst-bas/#q34
 - Tax invoice maker: https://duguid.com.au/tools/business-calculators/tax-invoice/
-- Tax invoices: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/tax-invoices
+- When and how to issue tax invoices: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/tax-invoices/when-and-how-to-issue-tax-invoices
+- What your tax invoice needs to include: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/tax-invoices/what-your-invoice-needs-to-include
 - Link to question 35: https://duguid.com.au/tools/accounting-questions/gst-bas/#q35
 - BAS pack readiness checks: https://duguid.com.au/tools/workpaper-review-gate/
 - ATO business activity statements: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas
@@ -11091,7 +11128,7 @@ Source: https://duguid.com.au/tools/accounting-questions/company-compliance/
 
 Practical steps, records and official guidance on companies and trusts.
 
-10 of 10 answers checked between 27 September 2026 and 21 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
+10 of 10 answers checked between 27 September 2026 and 23 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -11243,7 +11280,7 @@ The calculator values one car. Other benefits, such as a private expense you pay
 
 Car fringe benefit calculator · Fringe benefits tax (FBT) · FBT rate and gross-up rates on this site · How FBT applies to cars · Expense payment fringe benefits
 
-The bold answer was checked on 21 December 2026.
+The bold answer was checked on 23 December 2026.
 
 Link to question 88
 
@@ -11360,7 +11397,7 @@ Source: https://duguid.com.au/tools/accounting-questions/investments-local/
 
 Practical steps, records and official guidance on investments and NSW matters.
 
-10 of 10 answers checked between 27 September 2026 and 21 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
+10 of 10 answers checked between 27 September 2026 and 23 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -11414,7 +11451,7 @@ Link to question 92
 
 ### How do I work out the capital gain when I sell an investment property?
 
-The capital gain is the capital proceeds less the cost base. An Australian resident individual who owned the property for at least 12 months can usually reduce the gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the first enacted stage of reform treats gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date. An owner can choose to keep the current rules for an eligible new residential dwelling or affordable housing. Build the capital gains calculation from the relevant event, proceeds and adjusted cost base.
+The capital gain is the capital proceeds less the cost base. An Australian resident individual who owned the property for at least 12 months can usually reduce the gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the enacted reforms treat gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date. An owner can choose to keep the current rules for an eligible new residential dwelling or affordable housing. Build the capital gains calculation from the relevant event, proceeds and adjusted cost base.
 
 1. Gather purchase and sale contracts, costs, ownership and occupancy history, and capital works records, and for a property acquired before 1 July 2027 and sold on or after that date, its market value immediately before that date, where required.
 2. Review any exemptions, adjustments, residency and discount conditions before calculating the net result.
@@ -11427,7 +11464,7 @@ A sale price minus purchase price calculation can omit material tax adjustments.
 
 Capital gains tax calculator · Capital gains tax · How to calculate your CGT · Capital gains tax reform
 
-The bold answer was checked on 21 December 2026.
+The bold answer was checked on 23 December 2026.
 
 Link to question 93
 
@@ -11435,7 +11472,7 @@ Link to question 93
 
 ### How do capital losses and the CGT discount affect tax on shares I sell?
 
-Apply capital losses first. An Australian resident individual who owned the shares for at least 12 months can then reduce the remaining gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the first enacted stage of reform treats gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date. Calculate each gain or loss, apply eligible capital losses, then consider any available discount.
+Apply capital losses first. An Australian resident individual who owned the shares for at least 12 months can then reduce the remaining gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the enacted reforms treat gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date. Calculate each gain or loss, apply eligible capital losses, then consider any available discount.
 
 1. Retain trade records, cost base adjustments, holding periods and carried-forward loss balances, and for shares acquired before 1 July 2027 and sold on or after that date, each holding’s market value immediately before that date, where required.
 2. Reconcile the final calculation to the year’s CGT schedule and keep the remaining loss record.
@@ -11444,7 +11481,7 @@ The main form works out one sale. The share parcels form below it nets several s
 
 Capital gains tax calculator · Capital gains tax · How to calculate your CGT · Capital gains tax reform
 
-The bold answer was checked on 21 December 2026.
+The bold answer was checked on 23 December 2026.
 
 Link to question 94
 
@@ -12989,7 +13026,7 @@ Source: https://duguid.com.au/tools/business-calculators/fbt-car/
 
 Taxable value and FBT on one car for the FBT year ending 31 March 2027, by the statutory formula or the operating cost method.
 
-Published 15 November 2026. Last checked 19 November 2026.
+Published 15 November 2026. Last checked 23 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -13019,13 +13056,13 @@ The ATO’s Electric cars exemption page gives 3 examples, each a boundary case 
 
 ## What the FBT car calculator does not cover
 
-The calculator does not decide whether a vehicle is a car, whether a benefit arises, or whether the work vehicle exemption or a reduction applies. For the electric cars exemption it does not decide the kind of car, its dates, its luxury car tax value or a plug-in hybrid’s commitments, which you state. It takes the fuel-efficient threshold, so it does not cover a car that was not fuel-efficient under the Luxury Car Tax Act when first sold, or a car never sold at retail in Australia, such as one its user imported, and it reads a value above the threshold as luxury car tax payable, so a supply exempt from that tax is not covered either. The changes announced on 5 May 2026 for electric cars from 1 April 2027 were not law when read on 19 November 2026; they are listed under announced, not yet law. It does not work out operating costs: add deemed depreciation, at 25% of the car’s depreciated value for a car acquired on or after 10 May 2006, and deemed interest at the statutory interest rate on the ATO’s FBT rates and thresholds page, both apportioned to the days held. It values one car for one FBT year. It does not work out a leased car value, apply the older statutory percentages kept for commitments made before 10 May 2011, or work out the reportable fringe benefits amount or FBT for other benefits. On 15 November 2026 chapter 7 of the ATO’s guide said it was being reviewed after the Full Federal Court’s decision of 27 March 2026 in SEPL Pty Ltd as trustee of the SFT Trust v Commissioner of Taxation [2026] FCAFC 36, on whether the directors of a discretionary trust’s corporate trustee were employees and whether their cars were provided in respect of employment, a question this calculator leaves to you. Confirm the figures with the ATO’s guide or a registered tax agent.
+The calculator does not decide whether a vehicle is a car, whether a benefit arises, or whether the work vehicle exemption or a reduction applies. For the electric cars exemption it does not decide the kind of car, its dates, its luxury car tax value or a plug-in hybrid’s commitments, which you state. It takes the fuel-efficient threshold, so it does not cover a car that was not fuel-efficient under the Luxury Car Tax Act when first sold, or a car never sold at retail in Australia, such as one its user imported, and it reads a value above the threshold as luxury car tax payable, so a supply exempt from that tax is not covered either. The changes announced on 5 May 2026 for electric cars from 1 April 2027 were not law when read on 23 December 2026; they are listed under announced, not yet law. It does not work out operating costs: add deemed depreciation, at 25% of the car’s depreciated value for a car acquired on or after 10 May 2006, and deemed interest at the statutory interest rate on the ATO’s FBT rates and thresholds page, both apportioned to the days held. It values one car for one FBT year. It does not work out a leased car value, apply the older statutory percentages kept for commitments made before 10 May 2011, or work out the reportable fringe benefits amount or FBT for other benefits. On 15 November 2026 chapter 7 of the ATO’s guide said it was being reviewed after the Full Federal Court’s decision of 27 March 2026 in SEPL Pty Ltd as trustee of the SFT Trust v Commissioner of Taxation [2026] FCAFC 36, on whether the directors of a discretionary trust’s corporate trustee were employees and whether their cars were provided in respect of employment, a question this calculator leaves to you. Confirm the figures with the ATO’s guide or a registered tax agent.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-A $60,000.00 car, not an exempt electric car, with its base value not yet reduced by a third for age, available for private use on 182 of 365 days, with $1,000.00 of employee contributions and no accessories, has a $4,983.56 statutory formula taxable value. At the type 1 gross-up rate and 47% FBT rate as at 19 November 2026, it carries $4,872.43 of FBT. The calculator above opens on this case.
+A $60,000.00 car, not an exempt electric car, with its base value not yet reduced by a third for age, available for private use on 182 of 365 days, with $1,000.00 of employee contributions and no accessories, has a $4,983.56 statutory formula taxable value. At the type 1 gross-up rate and 47% FBT rate as at 23 December 2026, it carries $4,872.43 of FBT. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -17642,7 +17679,7 @@ Salary, wages or a Centrelink or compensation payment that you receive as a lump
 
 For the 2 latest accrual years it adds the arrears to that year’s taxable income at that year’s resident rates. Arrears from any earlier years are taxed at the average of those 2 years’ rates, so the oldest years’ arrears can share one row. Where a recent year was itself a year you got this offset for, or arrears of such a year accrued in it, its income is adjusted as the Act directs.
 
-The ATO’s page on lump sum payments in arrears works Yan’s breakdown of arrears by year, received in 2025-26. The calculator opens on it; the ATO does not give Yan’s taxable incomes, so the $100,000, $30,000 and $17,000 are fictional. Anthony’s, Sudeep’s and Heather’s examples are among the boundary cases.
+The ATO’s page on lump sum payments in arrears works Yan’s breakdown of arrears by year, received in 2025-26. The calculator opens on it; the ATO does not give Yan’s taxable incomes, so the $100,000, $30,000 and $17,000 are fictional. Anthony’s, Sudeep’s and Heather’s examples are among the boundary cases. The ATO’s table for Anthony rounds each year’s tax to the dollar, which gives a 2023-24 rate of 0.374 and an offset of $3,422. Section 159ZRD on the unrounded tax gives 0.375, so the calculator gives $3,412.47.
 
 ## What the lump sum in arrears calculator does not cover
 
@@ -17666,7 +17703,7 @@ Boundary cases: Lump sum in arrears tax offset calculator
 
 Case | Inputs | Result
 ATO example: Yan’s 4 distant years take the average of the recent years’ rates | 2025-26, taxable $100,000.00; 2023-24 $3,000.00 on $30,000.00, 2022-23 $2,500.00 on $17,000.00, 2021-22 $1,400.00, 2020-21 $1,700.00, 2019-20 $1,400.00, 2018-19 $1,000.00 | Tax on arrears $3,300.00, notional tax $1,611.75, offset $1,688.25
-ATO example: Anthony’s 2016-17 arrears at 37% against 45% in 2025-26 | 2025-26, taxable $314,166.00, net capital gain $111,231.00; 2016-17 $43,979.00 on $100,000.00 | Tax on arrears $19,790.55, notional tax $16,272.23, offset $3,518.32
+ATO example: Anthony’s 2022-23 arrears take the average of the 2 later years’ rates | 2025-26, taxable $314,166.00, net capital gain $111,231.00; 2024-25 $12,252.00 on $175,650.00, 2023-24 $13,194.00 on $167,550.00, 2022-23 $18,533.00 | Tax on arrears $19,790.55, notional tax $16,378.08, offset $3,412.47
 ATO example: Sudeep’s $3,500 is less than 10% of $49,500, so no offset | 2025-26, taxable $53,000.00; 2023-24 $3,500.00 on $50,000.00 | Arrears $3,500.00 below $4,950.00, offset $0.00
 ATO example: Heather meets the test but paid less tax in 2025-26 | 2025-26, taxable $34,000.00; 2022-23 $4,000.00 on $28,000.00, 2023-24 $4,500.00 on $30,000.00 | Tax on arrears $1,360.00, notional tax $1,615.00, offset $0.00
 A rate of exactly 0.0985 rises to 0.099, and 0.0984 stays 0.098 | 2025-26, taxable $40,000.00; 2023-24 $3,800.00 on $16,370.00, 2022-23 $3,800.00 on $16,368.00, 2021-22 $1,000.00 | Tax on arrears $1,376.00, notional tax $846.72, offset $529.28
@@ -20235,7 +20272,7 @@ Source: https://duguid.com.au/tools/business-calculators/sgc-payday/
 
 Payday Super due dates in business days, and the super guarantee charge for one employee, each step cited.
 
-Published 18 November 2026. Last checked 19 November 2026.
+Published 18 November 2026. Last checked 23 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -24110,7 +24147,7 @@ Source: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
 
 Foreign purchaser duty and land tax surcharges in each state and territory, with its own test of who is foreign.
 
-Published 18 November 2026. Last checked 30 November 2026.
+Published 18 November 2026. Last checked 23 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -24168,7 +24205,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-As at 30 November 2026, a foreign individual holding a temporary visa, or none, who buys $1,000,000 of residential property in New South Wales pays $90,000 of surcharge purchaser duty at 9%. Holding $1,200,000 of residential land, they pay $60,000 of surcharge land tax a year. The calculator above opens on this case.
+As at 23 December 2026, a foreign individual holding a temporary visa, or none, who buys $1,000,000 of residential property in New South Wales pays $90,000 of surcharge purchaser duty at 9%. Holding $1,200,000 of residential land, they pay $60,000 of surcharge land tax a year. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -25386,7 +25423,7 @@ Source: https://duguid.com.au/tools/business-calculators/tax-invoice/
 
 A printable tax invoice, checked against the GST Act, made in your browser.
 
-Published 26 November 2026. Last checked 26 November 2026.
+Published 26 November 2026. Last checked 23 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 

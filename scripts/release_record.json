@@ -53,11 +53,23 @@
       "pinned_commands": [
         "uvx --from aus-accounting-mcp==0.2.8 aus-accounting-mcp-demo"
       ],
-      "tracking_commands": [
-        "claude mcp add aus-accounting -- uvx aus-accounting-mcp",
-        "codex mcp add aus-accounting -- uvx aus-accounting-mcp"
-      ],
       "published_mentions": [
+        {
+          "page": "tools/australian-tax-ai-agents/index.html",
+          "text": "start server {version} from PyPI"
+        },
+        {
+          "page": "tools/australian-tax-ai-agents/index.html",
+          "text": "commands above name release {version}"
+        },
+        {
+          "page": "tools/australian-tax-ai-agents/index.html",
+          "text": "claude mcp add aus-accounting -- uvx aus-accounting-mcp@{version}"
+        },
+        {
+          "page": "tools/australian-tax-ai-agents/index.html",
+          "text": "codex mcp add aus-accounting -- uvx aus-accounting-mcp@{version}"
+        },
         {
           "page": "tools/limitations/index.html",
           "text": "The published server, aus-accounting-mcp {version}, pins checker {payday-super-checker}"

@@ -705,7 +705,7 @@ fn public_contracts_install_and_adoption_routes() {
         (
             "homepage install command duplication",
             "Set up AI tools",
-            "claude mcp add aus-accounting -- uvx aus-accounting-mcp",
+            "claude mcp add aus-accounting -- uvx aus-accounting-mcp@0.17.2",
             "index.html: install commands belong in the integration guide",
         ),
         (
