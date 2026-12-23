@@ -14,6 +14,7 @@ pub mod check_production;
 pub mod check_publication;
 pub mod check_seo;
 pub mod check_site;
+pub mod check_tested_tree;
 pub mod deployment;
 pub mod effective_life;
 pub mod effective_life_pages;

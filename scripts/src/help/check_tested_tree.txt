@@ -1,0 +1,11 @@
+usage: site-tools check_tested_tree [-h] --repository REPOSITORY
+                                    --commit COMMIT
+
+Print tested=true when a successful pull request run tested the exact tree of
+a main commit, browser and Lighthouse checks included. Otherwise print
+tested=false, with the reason on standard error.
+
+options:
+  -h, --help            show this help message and exit
+  --repository REPOSITORY
+  --commit COMMIT
