@@ -1,0 +1,88 @@
+name: live-site
+
+# Opens the published site every day as a visitor would: 5 calculators, 20 depreciation pages and
+# both certificates. A failure opens one issue, which later failures update and a clean run closes.
+# The checks before a deploy run the same calculators on the built files, so this finds what changes
+# after them: the edge, a missing file or a certificate that did not renew.
+on:
+  schedule:
+    - cron: "30 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-site
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Check the published site
+        run: npm run test:live
+      - name: List what failed
+        if: failure()
+        run: |
+          jq -r '[.. | objects | select(has("ok") and .ok == false) | .title] | unique[] | "- " + .' \
+            work/live-report.json > work/live-failures.txt || echo "- The checks did not finish." > work/live-failures.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: live-site
+          path: work/live-*
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # Holds the only write permission and runs no repository code.
+  report:
+    needs: check
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: The published site failed its daily check
+      RESULT: ${{ needs.check.result }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        if: env.RESULT != 'success'
+        continue-on-error: true
+        with:
+          name: live-site
+          path: work
+      - name: Open, update or close the issue
+        run: |
+          number=$(gh issue list --state open --author 'github-actions[bot]' --search "\"$TITLE\" in:title" --json number,title \
+            --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')
+          if [ "$RESULT" = success ]; then
+            if [ -n "$number" ]; then gh issue close "$number" --comment "Every check passed in $RUN_URL."; fi
+            exit 0
+          fi
+          mkdir -p work
+          [ -s work/live-failures.txt ] || echo "- The checks did not finish." > work/live-failures.txt
+          {
+            echo "These daily checks of https://duguid.com.au failed 3 times each in $RUN_URL:"
+            echo
+            cat work/live-failures.txt
+          } > work/body.md
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body-file work/body.md
+          else
+            gh issue create --title "$TITLE" --body-file work/body.md
+          fi
