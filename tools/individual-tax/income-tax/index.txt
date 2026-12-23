@@ -50,7 +50,7 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 
 ## How the income tax calculator works
 
-The income tax calculator works out one individual’s tax for a full income year from 2020-21 to 2027-28: the tax on taxable income at the year’s rates, the offsets, the Medicare levy and the Medicare levy surcharge. The offsets are the low income tax offset, for a person eligible from 2024-25 the seniors and pensioners tax offset, for 2020-21 and 2021-22 the low and middle income tax offset and, from 2027-28, the working Australians tax offset. It then takes that total, and any study or training loan repayment, from the tax withheld you enter, to estimate a refund or an amount owing.
+The income tax calculator works out one individual’s tax for a full income year from 2020-21 to 2027-28: the tax on taxable income at the year’s rates, the offsets, the Medicare levy and the Medicare levy surcharge. The offsets are the low income, seniors and pensioners (from 2024-25), low and middle income (2020-21 and 2021-22) and working Australians (from 2027-28) tax offsets. It then takes that total, and any study or training loan repayment, from the tax withheld you enter, to estimate a refund or an amount owing.
 
 It can also work out the beneficiary tax offset, the invalid and invalid carer tax offset, the zone or overseas forces tax offset, the foreign income tax offset and the private health insurance rebate. The first 4 come off the tax but not below nil. The rebate is worked from your private health insurance statement: what you were entitled to at your tier, less the premium reduction you received, comes off the total and can make it negative; a premium reduction above your entitlement is added to the total.
 
