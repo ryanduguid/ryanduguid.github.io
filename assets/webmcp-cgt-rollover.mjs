@@ -95,7 +95,7 @@ export function cgtRolloverTool(kit, { cgtRollover, CGT_ROLLOVER_YEARS }) {
         else if (k === 'assets') mapped.assets = v.map((/** @type {Record<string, unknown>} */ a) => mapKeys(a));
         else mapped[snake(k)] = v;
       }
-      const { warnings: _w, ...out } = cgtRollover({ rollover, facts: mapped, year, scope_confirmed: scopeConfirmed });
+      const out = cgtRollover({ rollover, facts: mapped, year, scope_confirmed: scopeConfirmed });
       return { ...out, currency: 'AUD', source: `${CALCULATORS}cgt-rollover/` };
     },
   });
