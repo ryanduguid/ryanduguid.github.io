@@ -28,11 +28,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sha=$(curl -fsS --retry 5 --retry-all-errors "https://duguid.com.au/.well-known/deployment.json?run=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" | jq -r .sha) || true
+          sha=$(curl -fsS --max-time 15 --retry 5 --retry-all-errors "https://duguid.com.au/.well-known/deployment.json?run=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" | jq -r .sha) || true
           [[ $sha =~ ^[0-9a-f]{40}$ ]] || exit 0
           if [ "$(gh api "repos/$GITHUB_REPOSITORY/compare/$sha...main" --jq .behind_by)" != 0 ]; then
-            echo "::error::The published commit $sha is not on main"
-            exit 1
+            echo "::error::Could not confirm that the published commit $sha is on main"
+            exit 0
           fi
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

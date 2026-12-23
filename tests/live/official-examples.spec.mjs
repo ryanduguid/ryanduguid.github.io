@@ -17,8 +17,8 @@ for (const name of readdirSync(SCRIPTS).filter((file) => /^official-examples-.+\
   test(`published calculators match the official ${kind} examples`, async ({ request }, testInfo) => {
     const published = async () => (await (await request.get(`/.well-known/deployment.json?t=${Date.now()}`)).json()).sha;
     const commit = await published();
-    // The workflow sets LIVE_SHA, empty if it could not read the published commit before the checkout.
-    expect(process.env.LIVE_SHA, 'the published commit was read before the checkout').not.toBe('');
+    // The workflow sets LIVE_SHA, empty if it could not read the published commit or confirm it is on main.
+    expect(process.env.LIVE_SHA, 'the published commit was read and is on main').not.toBe('');
     const head = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
     test.skip(commit !== head, 'This checkout is not the published commit: a deployment has finished since, or this is a local run.');
 
@@ -43,7 +43,7 @@ for (const name of readdirSync(SCRIPTS).filter((file) => /^official-examples-.+\
     await imports(`scripts/${name}`, readFileSync(examples, 'utf8'));
     expect(await published(), 'no deployment finished during the download').toBe(commit);
 
-    const run = spawnSync(process.execPath, ['--test', '--test-reporter=tap', examples], { encoding: 'utf8' });
+    const run = spawnSync(process.execPath, ['--test', '--test-reporter=tap', examples], { encoding: 'utf8', timeout: 30_000 });
     const failed = [...run.stdout.matchAll(/^\s*not ok \d+ - (.+)$/gm)].map((match) => match[1]);
     expect(failed, 'examples the published calculators no longer match').toEqual([]);
     expect(run.status, run.stdout.slice(-2000) + run.stderr.slice(-2000)).toBe(0);
