@@ -23,6 +23,7 @@ import { FOREIGN_SURCHARGES } from '../assets/foreign-surcharge.mjs';
 import { BUSINESS_DAY_PLACES, BUSINESS_DAYS_COVERAGE, STATE_ONLY_HOLIDAYS } from '../assets/business-days.mjs';
 import './aa-ports.test.mjs';
 import { ENDORSEMENT_QUESTIONS } from '../assets/endorsement-review.mjs';
+import * as thinCapDecimal from '../assets/thin-capitalisation.mjs';
 
 // The opening example include on a calculator page: with a note, with an optional note, and without one.
 const exampleTag = /\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/;
@@ -10442,6 +10443,15 @@ test('thin capitalisation: the group ratio earnings limit divides last, so an ex
     gr_group_net_profit: '21999800.00', gr_group_adjusted_net_third_party_interest_expense: '100.00',
     gr_group_depreciation_and_amortisation: '100.00', gr_group_negative_member_ebitda: [] }));
   assert.deepEqual([r.amounts.tax_ebitda, r.amounts.group_ratio_earnings_limit, r.amounts.total_disallowed_amount], ['20900.11', '950.01', '50.00']);
+});
+
+// The expected values are Python's decimal module at 40 digits, the arithmetic the command uses.
+test('thin capitalisation: a sum past 40 digits rounds a half to even', () => {
+  const one = `1${'0'.repeat(38)}`;
+  for (const [a, b, sum] of [[`${one}0`, '0.5', `${one}0`], [`${one}1`, '0.5', `${one}2`], [`${one}1`, '0.4', `${one}1`],
+    ['9'.repeat(40), '0.5', `1.${'0'.repeat(39)}E+40`]]) {
+    assert.equal(thinCapDecimal.decText(thinCapDecimal.add(thinCapDecimal.lit(a), thinCapDecimal.lit(b))), sum);
+  }
 });
 
 test('thin capitalisation refuses what it does not decide, each with its code', () => {
