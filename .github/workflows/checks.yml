@@ -719,16 +719,18 @@ jobs:
         if: ${{ !cancelled() && matrix.shard == 1 }}
         run: npm --prefix charts-src audit --audit-level=high
 
-  # Safari's and Firefox's engines, weekly or on demand, on the same minified site as the Chromium gate.
+  # The whole browser suite in Safari's and Firefox's engines, weekly or on demand,
+  # on the same minified site as the Chromium gate.
   cross-browser:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     needs: tools
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         browser: [webkit, firefox]
+        shard: [1, 2]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -745,17 +747,38 @@ jobs:
         with:
           node-version: "24"
       - run: npm ci --ignore-scripts
-      - name: Exercise navigation, touch and calculator privacy
+      - name: Install the browser and its system dependencies
         env:
           BROWSER: ${{ matrix.browser }}
+        # As in the Lighthouse job: drop the Microsoft source, then retry.
+        run: |
+          (grep -rl packages.microsoft.com /etc/apt/sources.list.d || true) | xargs -r sudo rm -f
+          for _ in 1 2 3; do
+            ./node_modules/.bin/playwright install --with-deps "$BROWSER" && exit 0
+            sleep 20
+          done
+          exit 1
+      - name: Browser checks
+        env:
+          BROWSER: ${{ matrix.browser }}
+          BROWSER_SHARD: ${{ matrix.shard }}/2
           SITE_TOOLS: ${{ runner.temp }}/site-tools/site-tools
           SITE_SERVE_DIR: ${{ runner.temp }}/served-site
         run: |
           chmod +x "$SITE_TOOLS"
           mkdir "$SITE_SERVE_DIR"
           tar -xf "$RUNNER_TEMP/served-site-archive/served-site.tar" -C "$SITE_SERVE_DIR"
-          ./node_modules/.bin/playwright install --with-deps "$BROWSER"
-          npm run "test:browser:$BROWSER" -- mobile-discovery.spec.mjs calculator.spec.mjs --grep 'task shortcuts|calculator privacy'
+          npm run "test:browser:$BROWSER" -- --shard="$BROWSER_SHARD"
+      - name: Upload browser evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cross-browser-evidence-${{ matrix.browser }}-${{ matrix.shard }}
+          path: |
+            work/playwright-report
+            work/test-results
+          if-no-files-found: ignore
+          retention-days: 7
 
   lighthouse:
     needs: tools
@@ -924,7 +947,7 @@ jobs:
             "https://github.com/ryanduguid/release-policy/releases/download/v${POLICY_VERSION}/release-policy-${POLICY_VERSION}-x86_64-unknown-linux-musl.tar.gz"
           printf '%s  %s\n' "$POLICY_SHA256" "$archive" | sha256sum --check
           tar -xzf "$archive" -C "$RUNNER_TEMP" release-policy
-          "$RUNNER_TEMP/release-policy" check-gates .github/workflows/checks.yml checks-gates --exempt deploy --exempt fuzzing --exempt publication --exempt codecov --exempt cross-browser
+          "$RUNNER_TEMP/release-policy" check-gates .github/workflows/checks.yml checks-gates --exempt deploy --exempt fuzzing --exempt publication --exempt codecov --exempt cross-browser --exempt report-failure
 
   publication:
     # Its own job so that only main pushes, never pull request code, get the
@@ -1044,3 +1067,47 @@ jobs:
               echo "::warning::IndexNow request failed (HTTP $status)"
             fi
           done
+
+  # A red run on main notifies nobody, so a failed weekly run and a failed main push
+  # each open one issue or comment on the open one, and the next clean run of the same
+  # kind closes it. Holds the only issue permission and runs no repository code.
+  report-failure:
+    needs: [coal-lsl-service, lint, check-llms, tools, rust-windows, checks, rust-coverage, browser, lighthouse, checks-gates, codecov, cross-browser, fuzzing, publication, deploy]
+    if: ${{ !cancelled() && github.repository == 'ryanduguid/ryanduguid.github.io' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'push') }}
+    timeout-minutes: 5
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Open, update or close the failure issue
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: ${{ github.event_name == 'schedule' && 'The weekly checks of main failed' || 'Main failed its checks after a merge' }}
+          RESULTS: ${{ toJSON(needs) }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          # A newer merge stops this commit's publication, and its own run reports on main.
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            main=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+            if [ "$main" != "$GITHUB_SHA" ]; then
+              echo "Main has moved, so the newer run reports."
+              exit 0
+            fi
+          fi
+          # A job past its time limit can end as cancelled in a run nobody cancelled.
+          failed=$(jq -r 'to_entries[] | select(.value.result == "failure" or .value.result == "cancelled") | "- \(.key): \(.value.result)"' <<< "$RESULTS")
+          number=$(gh issue list --state open --author 'github-actions[bot]' --search "\"$TITLE\" in:title" --json number,title \
+            --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')
+          if [ -z "$failed" ]; then
+            if [ -n "$number" ]; then gh issue close "$number" --comment "No job failed in $RUN_URL."; fi
+            exit 0
+          fi
+          body=$(printf 'These jobs did not pass in %s:\n\n%s' "$RUN_URL" "$failed")
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$TITLE" --body "$body"
+          fi

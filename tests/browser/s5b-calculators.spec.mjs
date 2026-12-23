@@ -5,6 +5,8 @@ import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 import { resultText, waitForCalculator } from './calculator-ready.mjs';
+import { recordCopies } from './clipboard.mjs';
+import { waitForPendingFonts } from './visual.mjs';
 
 test('/tools/ renders the 5-collection spotlight without JS and passes axe', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
@@ -72,7 +74,7 @@ for (const hub of [
       await expect(page.locator('#calc-filter')).toBeVisible();
       await expect(page.locator('#calc-search')).toBeDisabled();
       await expect(page.locator('#calc-count')).toHaveText(`Showing all ${hub.count} calculators.`);
-      await page.evaluate(() => document.fonts.ready);
+      await waitForPendingFonts(page);
       initial = await headingTop();
     } finally {
       release();
@@ -145,7 +147,7 @@ test('Back restores this directory search and the matching calculator links toge
 });
 
 test('TO-2: fragment share link stays strictly in hash, round-trips state and auto-opens details', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const copiedText = await recordCopies(page);
   await page.goto('/tools/individual-tax/income-tax/');
   const form = page.locator('#income-tax form');
   await waitForCalculator(form);
@@ -159,7 +161,7 @@ test('TO-2: fragment share link stays strictly in hash, round-trips state and au
 
   await form.getByRole('button', { name: 'Copy share link', exact: true }).click();
   await expect(form.locator('.calc-utility-status')).toContainText('Share link copied');
-  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  const copied = await copiedText();
   const parsedUrl = new URL(copied);
   expect(parsedUrl.search).toBe('');
   expect(parsedUrl.hash).toContain('calc=income-tax');
@@ -248,7 +250,7 @@ test('clearing shared inputs prevents their restoration without discarding other
 });
 
 test('structured lines, entity selections and cleared optional amounts survive a link', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const copiedText = await recordCopies(page);
   await page.goto('/tools/business-calculators/tofa-accruals/');
   const form = page.locator('form[data-calculator="tofa-accruals"]');
   await waitForCalculator(form);
@@ -258,7 +260,7 @@ test('structured lines, entity selections and cleared optional amounts survive a
   await form.locator('[name="turnover"]').clear();
   await form.getByRole('button', { name: 'Copy share link', exact: true }).click();
   await expect(form.locator('.calc-utility-status')).toContainText('Share link copied');
-  const link = await page.evaluate(() => navigator.clipboard.readText());
+  const link = await copiedText();
   const recipient = await context.newPage();
   await recipient.goto(link);
   await expect(recipient.locator('[name="benefits"]')).toHaveValue(lines);
@@ -321,8 +323,8 @@ test('TC-2: MLS break-even callout shows on surcharge and hides when covered', a
   await expect(form.locator('output .result-callout')).toHaveCount(0);
 });
 
-test('TO-2: a share link recalculates when it holds every field in use', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+test('TO-2: a share link recalculates when it holds every field in use', async ({ page }) => {
+  const copiedText = await recordCopies(page);
   // Each has a field the form was not using, or a question it had not needed answered.
   for (const url of ['/tools/individual-tax/income-tax/', '/tools/business-calculators/first-home-owner-grant/',
     '/tools/business-calculators/franking-account/', '/tools/business-calculators/cgt-rollover/']) {
@@ -334,7 +336,7 @@ test('TO-2: a share link recalculates when it holds every field in use', async (
     const result = await resultText(form.locator('output'));
     await form.getByRole('button', { name: 'Copy share link', exact: true }).click();
     await expect(form.locator('.calc-utility-status')).toContainText('Share link copied');
-    const link = await page.evaluate(() => navigator.clipboard.readText());
+    const link = await copiedText();
     await page.goto('about:blank');
     await page.goto(link);
     await expect(form.locator('.calc-utility-status')).toHaveText('Shared scenario loaded and calculated.');
@@ -351,15 +353,15 @@ test('TO-2: cash calculator excludes both Copy share link and generic JSON contr
   await expect(form.locator('.calc-utility-bar')).toHaveCount(0);
 });
 
-test('TO-2: ABN/ACN checker excludes identifier digits from share links and JSON exports', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+test('TO-2: ABN/ACN checker excludes identifier digits from share links and JSON exports', async ({ page }) => {
+  const copiedText = await recordCopies(page);
   await page.goto('/tools/business-calculators/abn-acn-check/');
   const form = page.locator('form[data-calculator="abn-acn-check"]');
   await waitForCalculator(form);
   await form.locator('#abn-acn-check-number').fill('51824753556');
 
   await form.getByRole('button', { name: 'Copy share link', exact: true }).click();
-  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  const copied = await copiedText();
   expect(copied).not.toContain('51824753556');
   expect(copied).not.toContain('f.number=');
 

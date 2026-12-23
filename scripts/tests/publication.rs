@@ -557,18 +557,19 @@ fn the_pages_artifact_survives_a_rerun_of_only_the_failed_jobs() {
     assert!(upload.contains("overwrite: true"), "{upload}");
 }
 
-/// Fuzzing and the cross-browser smoke tests never run on pull requests.
+/// Fuzzing and the cross-browser suite never run on pull requests.
 /// `publication` runs after the aggregate, on main
-/// pushes only. `codecov` only uploads coverage, and Codecov reports its own
-/// statuses. The aggregate runs the pinned `release-policy check-gates`, which
-/// checks the job list itself on every run.
+/// pushes only, and `report-failure` after them all, on main. `codecov` only
+/// uploads coverage, and Codecov reports its own statuses. The aggregate runs
+/// the pinned `release-policy check-gates`, which checks the job list itself on
+/// every run.
 #[test]
 fn the_aggregate_exempts_only_publication_uploads_and_scheduled_checks() {
     let repository = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
     let workflow =
         std::fs::read_to_string(repository.join(".github/workflows/checks.yml")).unwrap();
     assert!(workflow.contains(
-        "\"$RUNNER_TEMP/release-policy\" check-gates .github/workflows/checks.yml checks-gates --exempt deploy --exempt fuzzing --exempt publication --exempt codecov --exempt cross-browser\n"
+        "\"$RUNNER_TEMP/release-policy\" check-gates .github/workflows/checks.yml checks-gates --exempt deploy --exempt fuzzing --exempt publication --exempt codecov --exempt cross-browser --exempt report-failure\n"
     ));
     // The runner tests hold these 3 parts of check_site to the whole list of checks.
     assert!(workflow.contains("        part: [rest, links, mutations]\n"));
