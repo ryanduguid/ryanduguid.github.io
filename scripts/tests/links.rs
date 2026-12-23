@@ -4,7 +4,7 @@
 //! Deterministic transport tests for the link checker.
 use site_tools::check_links::{
     Checker, Clock, NetError, Opened, Opener, github_blob_raw_url, is_release_asset_redirect,
-    is_sign_in_redirect, own_repository, refused_the_runner,
+    is_sign_in_redirect, own_repository, page_hrefs, refused_the_runner,
 };
 use std::cell::RefCell;
 use std::collections::VecDeque;
@@ -375,6 +375,15 @@ fn pinned_release_download_accepts_only_github_asset_hosts() {
         "https://github.com/ryanduguid/Ozzit/blob/main/README.md",
         "https://release-assets.githubusercontent.com/asset"
     ));
+}
+
+#[test]
+fn a_report_link_is_checked_as_the_form_it_opens() {
+    let form = "https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml";
+    let page = format!(
+        r#"<a href="{form}&amp;location=https://duguid.com.au/rates/fbt-rate/">Report it</a><a href="{form}">Form</a>"#
+    );
+    assert_eq!(page_hrefs(&page), (strings(&[form, form]), 0));
 }
 
 #[test]

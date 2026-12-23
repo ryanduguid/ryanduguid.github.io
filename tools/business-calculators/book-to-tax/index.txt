@@ -46,6 +46,8 @@ Earlier tax losses eligible for deduction under Subdivision 165-A and other loss
 
 The calculator does not decide whether an item is assessable, deductible or exempt, or whether a difference is permanent or temporary: you state each. Nor does it test whether earlier tax losses are eligible for deduction under Subdivision 165-A or other loss recoupment rules: enter only eligible earlier losses. Nor does it reconcile balance-sheet temporary differences outside profit or loss (such as other comprehensive income revaluations or business combinations). It refuses a loss carried back under Division 160, excess franking offsets (section 36-17(5) and section 36-55), a company that fails the continuity of ownership and business continuity tests in this income year (Subdivision 165-B), a member of a consolidated group (Part 3-90) and net exempt income that includes exempt shipping income (sections 36-10(5) and 36-17(4A)). It does not cover the order in which 2 or more earlier losses are used (section 36-17(7)), net capital losses or the tax payable on taxable income. It takes up to 500 reconciling items, for the 2020-21 to 2026-27 income years.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A company with an accounting profit of $100,000 for 2025-26 adds back Entertainment of $4,000, a permanent difference, and nets its temporary differences to reach net income of $100,000 before tax losses. It chooses to deduct $30,000 of earlier tax losses under section 36-17(2), so its taxable income is $70,000. The calculator above opens on this case.
@@ -75,6 +77,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/book-to-tax/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

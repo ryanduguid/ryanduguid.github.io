@@ -104,6 +104,8 @@ The calculator works the income years 2020-21 to 2026-27 and refuses 2027-28, fr
 
 Not covered: a business of letting; a company, trust or other entity; letting part of a dwelling or at less than market rent; GST on short stays; the 4% rate for build to rent or short-term traveller accommodation; vacant land under section 26-102; a tax loss under Division 36; and the Medicare levy, the surcharge, offsets and study loan repayments. The calculator never derives construction expenditure from a price or a valuation. A value or total of $70,368,744,177,664 or more is refused, as the page cannot show it to the cent. Have a registered tax agent confirm the result before you lodge.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 For 2025-26, a wholly owned rental property held from 20 July 2025 and let or available for 346 days earns $9,300.00 of rent against $20,193.33 of deductions, for net rent of ($10,893.33), a loss. The calculator above opens on this case.
@@ -145,6 +147,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - borrowing expenses calculator: https://duguid.com.au/tools/business-calculators/borrowing-expenses/
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/rental-property/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
@@ -215,6 +218,8 @@ The result shows the section 25-25 amount before any applicable limit. Section 2
 
 The accounting column takes every expense as integral to the effective interest rate, fixed monthly payments in arrears and the expected life you give, and shares a month’s amortisation across 30 June by days. It does not work a modification under 10%, a variable rate repricing, fair value through profit or loss, AASB 112 deferred tax or the AASB 123 capitalisation period. Confirm the result with the ATO’s Borrowing expenses page or a registered tax agent before relying on it.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 Borrowing expenses of $1,600.00 and $1,670.00 were incurred on loans taken out on 3 July 2020 and 17 July 2020, under contracts running to 2 July 2045 and 16 July 2040, the first not repaid early and the second not either. They are spread by day over the period of each loan, which subsection 25-25(5) caps at five years from the day the money was borrowed. For 2024-25, with the first loan used wholly to produce income, that allows at most $653.65, a deduction of $591.36 once the second loan's income use of 81.3397% is applied, and leaves $16.38 for later years. The calculator above opens on this case.
@@ -251,6 +256,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - Section 26-102: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/land-vacant-land-and-subdividing/deductions-for-vacant-land
 - Borrowing expenses: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/residential-rental-properties/rental-expenses/borrowing-expenses
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/borrowing-expenses/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
@@ -302,6 +308,8 @@ A capital works deduction is your construction expenditure times the days used o
 
 The calculator does not decide which assets may go into a pool, whether you are a small business entity that chose simplified depreciation, or each asset’s taxable use: you enter the amounts after those choices. It does not work out temporary full expensing of individual assets from 2020-21 to 2022-23, the instant asset write-off or backing business investment, and refuses the one 2020-21 small business pool case where the 57.5% rate could apply. It leaves out the change of business use adjustment, roll-over relief, the car limit and balancing adjustments outside a pool. For capital works it refuses works begun before 16 September 1987 and the 4% rate for works begun before 27 February 1992, and does not decide whether the works qualify, work out the undeducted construction expenditure or split it amongst co-owners. Results are planning estimates: check them against your records and the ATO’s guidance.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 For 2025-26, a low-value pool that closed the previous year at $5,000.00 takes in $594.00 of low-cost assets, counted at the taxable use percentage of their cost, with no low-value assets, no second element costs and no termination values. It declines in value by $1,986.38 under section 40-440 and closes at $3,607.62. The calculator above opens on this case.
@@ -347,6 +355,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/depreciation-pools/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
@@ -400,6 +409,8 @@ Its results match the instant-asset-write-off command of Ryan Duguid’s austral
 
 The calculator does not decide whether a business is a small business entity or medium sized business, whether it chose simplified depreciation, or the taxable use: you state those. It does not work out the small business pool, the car limit, second element costs added later, a balancing adjustment on disposal, backing business investment, or temporary full expensing for entities other than small business entities using simplified depreciation, which it refuses. It refuses an asset acquired on a budget day itself where the limit turns on acquisition after that budget. Results are planning estimates: check them against your records and the ATO’s guidance.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A small business entity using simplified depreciation that first used a $6,800 computer on 18 November 2025 writes off $5,440, its 80% taxable purpose share, in 2025-26. The calculator above opens on this case.
@@ -435,6 +446,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - australian-accounting: https://github.com/ryanduguid/australian-accounting
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
@@ -481,6 +493,8 @@ The ATO’s worked example on Loans by private companies takes $55,000 at 5.95% 
 
 The calculator does not decide whether a payment or loan is a Division 7A loan, whether the loan agreement complies, whether a shortfall is a deemed dividend or how much of it, or how a distributable surplus limits one. It works one income year only, with no repayment schedule, and none for the year in which the loan was made. It takes the balance as you enter it: it does not work it out from the loans made, repayments made before the lodgment day or the previous year’s interest, and it does not combine several loans. It does not handle an income year that ends on a day other than 30 June. Subsection 109E(5) lets regulations set another amount, and this calculator applies the formula only. Confirm the figures with the ATO Division 7A calculator and decision tool or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 As at 13 November 2026, a $1,000.00 Division 7A loan at the 8.77% benchmark rate with 1 year left needs a $1,087.70 minimum yearly repayment: $87.70 interest and $1,000.00 principal. The calculator above opens on this case.
@@ -523,6 +537,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Division 7A benchmark rate table: https://duguid.com.au/rates/div7a-benchmark-rate/
 - Loans by private companies: https://www.ato.gov.au/businesses-and-organisations/corporate-tax-measures-and-assurance/private-company-benefits-division-7a-dividends/in-detail/division-7a-loans
 - ATO Division 7A calculator and decision tool: https://www.ato.gov.au/calculators-and-tools/division-7a-calculator-and-decision-tool
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/div7a/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
@@ -573,6 +588,8 @@ The ATO’s Electric cars exemption page gives 3 examples, each a boundary case 
 
 The calculator does not decide whether a vehicle is a car, whether a benefit arises, or whether the work vehicle exemption or a reduction applies. For the electric cars exemption it does not decide the kind of car, its dates, its luxury car tax value or a plug-in hybrid’s commitments, which you state. It takes the fuel-efficient threshold, so it does not cover a car that was not fuel-efficient under the Luxury Car Tax Act when first sold, or a car never sold at retail in Australia, such as one its user imported, and it reads a value above the threshold as luxury car tax payable, so a supply exempt from that tax is not covered either. The changes announced on 5 May 2026 for electric cars from 1 April 2027 were not law when read on 19 November 2026; they are listed under announced, not yet law. It does not work out operating costs: add deemed depreciation, at 25% of the car’s depreciated value for a car acquired on or after 10 May 2006, and deemed interest at the statutory interest rate on the ATO’s FBT rates and thresholds page, both apportioned to the days held. It values one car for one FBT year. It does not work out a leased car value, apply the older statutory percentages kept for commitments made before 10 May 2011, or work out the reportable fringe benefits amount or FBT for other benefits. On 15 November 2026 chapter 7 of the ATO’s guide said it was being reviewed after the Full Federal Court’s decision of 27 March 2026 in SEPL Pty Ltd as trustee of the SFT Trust v Commissioner of Taxation [2026] FCAFC 36, on whether the directors of a discretionary trust’s corporate trustee were employees and whether their cars were provided in respect of employment, a question this calculator leaves to you. Confirm the figures with the ATO’s guide or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A $60,000.00 car, not an exempt electric car, with its base value not yet reduced by a third for age, available for private use on 182 of 365 days, with $1,000.00 of employee contributions and no accessories, has a $4,983.56 statutory formula taxable value. At the type 1 gross-up rate and 47% FBT rate as at 19 November 2026, it carries $4,872.43 of FBT. The calculator above opens on this case.
@@ -619,6 +636,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - ATO’s guide for employers: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00008
 - announced, not yet law: https://duguid.com.au/rates/announced-not-yet-law/
 - ATO’s FBT rates and thresholds: https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/fbt-car/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
@@ -664,6 +682,8 @@ The method is the employer’s choice, made by election for every method but the
 
 Apart from the threshold test, the calculator does not decide whether a car parking benefit arises. It does not check that a car was parked for more than 4 hours between 7 am and 7 pm at premises the employer controls near the employee’s primary place of employment, that the car was used to travel between home and work that day, and that a facility is a commercial parking station within 1 km by the shortest practicable route. It does not check that a fee is representative (sections 39AA and 39AB) or set at arm’s length (subsection 39E(2)), or that an election, valuer’s report or register is valid; it checks only a register’s age, not the 10% increase rule in subsection 39GF(3). Nor does it check that the numbers of employees and spaces behind the spaces method’s reduction are representative (subsection 39FB(6)). Under the station, market value and average cost methods it takes contributions off in total, which is right only where no benefit’s contribution is more than that benefit’s value: an excess on one benefit does not reduce another. It does not apply exemptions, such as the small business exemption in section 58GA, the exempt employers or the disabled persons’ parking exclusion. It values one work car park: under the commercial parking station method it takes one value for every benefit, and under the spaces method one group of spaces sharing a daily rate amount and availability period. It does not split the value between Type 1 and Type 2 benefits, gross it up or work out FBT. Confirm the figures with the ATO’s guide or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 Under the commercial parking station method, 22 car parking benefits valued at $12.36 each with no employee contribution, where the station's $12.36 fee is above the $11.48 threshold, have a $271.92 taxable value for the 2027 FBT year. The calculator above opens on this case.
@@ -700,6 +720,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - ATO’s guide for employers: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00017
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/fbt-car-parking/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
@@ -747,6 +768,8 @@ For an employment-related debt waiver fringe benefit, enter the taxable value at
 
 The calculator assumes a non-exempt employment-related debt waiver when that option is selected. It does not assess whether the section 58P minor benefits exemption applies to a qualifying infrequent and irregular debt waiver with a notional taxable value of less than $300 (as recognised in TD 2008/11 paragraph 14), nor does it decide as a matter of fact whether a write-off is a genuine commercial bad debt or whether a waiver was provided in respect of employment. It does not cover income tax bad debt deductions (section 25-35 of the Income Tax Assessment Act 1997), commercial debt forgiveness under Division 245, Division 7A deemed dividends when a private company forgives a shareholder’s or associate’s debt (section 109F of the Income Tax Assessment Act 1936) or GST bad debt adjustments (Division 21 of the GST Act). It values one benefit for a taxable employer and does not apply not-for-profit rebates (section 65J) or capping thresholds (section 57A). Confirm the figures with the ATO’s guide or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 An employer that waives $5,000.00 owed by an employee in 2026-27 in respect of employment has a $5,000.00 taxable value, a $9,433.96 grossed-up taxable value and $4,433.96 of FBT. The calculator above opens on this case.
@@ -780,6 +803,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - FBT return calculator: https://duguid.com.au/tools/business-calculators/fbt-return/
 - commercial debt forgiveness under Division 245: https://duguid.com.au/tools/business-calculators/debt-forgiveness/
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/fbt-debt-waiver/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

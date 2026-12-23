@@ -18,6 +18,8 @@ Sources & method
 
 Read on 15 November 2026 from Revenue NSW, the State Revenue Office Victoria, the Queensland Revenue Office, the Western Australian Department of Treasury and Finance, RevenueSA, the State Revenue Office Tasmania, the ACT duty determination DI2026-155 and the Northern Territory Stamp Duty Act 1978. Each table names its source.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Scales by state and territory
 
 7% on the value over $3,870,000 in New South Wales. In each scale the base amount is the duty on the value up to the band’s lower limit. The scales assume residential land; South Australia and the Australian Capital Territory treat commercial land differently. The transfer duty calculator applies these scales to a dutiable value.
@@ -164,6 +166,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/transfer-duty/
 - South Australia and the Australian Capital Territory: https://duguid.com.au/rates/transfer-duty/#not-included
 - transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - Revenue NSW, How to calculate transfer duty: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty

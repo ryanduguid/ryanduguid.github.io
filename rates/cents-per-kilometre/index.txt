@@ -18,6 +18,8 @@ Sources & method
 
 Each rate below is taken from the determination that sets it, last checked on 13 November 2026: the 2026 determination (F2026L00785) and the 2024 determination (F2024L00697), both made under section 28-25 of the Income Tax Assessment Act 1997.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 The interactive chart needs JavaScript. The published table below gives all values.
 
 ATO cents per kilometre car expense deduction rate by income year, plotted from the table below.
@@ -96,6 +98,7 @@ Rates here were read from the determinations on the date above. Check the curren
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 2026 determination (F2026L00785): https://www.legislation.gov.au/F2026L00785/asmade
 - 2024 determination (F2024L00697): https://www.legislation.gov.au/F2024L00697/asmade
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/cents-per-kilometre/
 - Download the table as CSV: https://duguid.com.au/rates/cents-per-kilometre/cents-per-kilometre-rates.csv
 - ATO limits this method: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/deductions/deductions-for-motor-vehicle-expenses/cents-per-kilometre-method
 - work expenses calculator: https://duguid.com.au/tools/individual-tax/work-expenses/

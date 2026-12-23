@@ -50,6 +50,8 @@ A scholarship, bursary, educational allowance or educational assistance paid to 
 
 The check refuses the Commonwealth payments s 51-35 excludes (assistance for secondary education or isolated children, education or training payments such as Austudy, ABSTUDY and Youth Allowance, and the education entry payment), which other provisions may exempt in whole or part. It also refuses friendly society scholarship plans, which can be taxable. It does not test a prize or award, decide whether you are a full-time student, or work out tax or withholding on a payment that is not exempt. Confirm your answers with the provider, the ATO or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 In 2025-26, a scholarship paid to a full-time student, with no condition that they become or remain an employee or work under a contract and paid principally for education, is exempt income under section 51-10. The calculator above opens on this case.
@@ -80,6 +82,7 @@ Planning estimate. Confirm tax treatment separately.
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/scholarship-exemption/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
@@ -126,6 +129,8 @@ The pre-July 83 component is the value less the concessional, invalidity and CGT
 
 The calculator takes the non-qualifying and excessive components as nil and does not check the components your fund held. It refuses an interest from an untaxed source and one paying an income stream before 1 July 2007, which have their own rules. It does not work later contributions or the proportioning of a benefit paid now. Confirm the figures with your fund or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 At the end of 2006-07, a super interest of $500,000.00 with eligible service from 1 March 1975 and $50,000.00 of undeducted contributions has a crystallised segment of $178,873.84: those contributions and a pre-July eighty-three component of $128,873.84, leaving a taxable component of $321,126.16. The calculator above opens on this case.
@@ -156,6 +161,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/super-crystallisation/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
@@ -206,6 +212,8 @@ From 2023 the factor is the lower of the CPI and WPI factors, which reset the 20
 
 The calculator does not take a location-preferred HELP debtor’s reduced factor or debt, or VET Student Loan, SFSS or other loans indexed under other Acts. The form takes one debt in each half-year and one repayment; the WebMCP tool takes up to 100 of each, grouped by course, with amended assessments. It does not estimate your balance or work out a compulsory repayment: take both from your ATO account. It does not apply the 20% reduction to any year but 2025. Confirm your balance with the ATO or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A HELP debt of $30,000 at the previous indexation, with no new debts, voluntary repayments or compulsory repayments since, is indexed by $840 in 2025-26, to an accumulated debt of $30,840. The calculator above opens on this case.
@@ -237,6 +245,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/help-indexation/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
@@ -301,6 +310,8 @@ Tax is deferred (Subdivision 83A-C) where there is a real risk of forfeiture, wh
 
 The calculator does not take interests acquired before 1 July 2015, foreign employment or foreign or temporary residents, or the capital gains tax on a later disposal. It never values a share: enter market values from your employer’s statement or a valuation. The form takes one interest; the WebMCP tool takes up to 50, with forfeited interests and the regulations’ value at a taxing point. Confirm the amounts with your employee share scheme statement and a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 An employee who pays $0 on 1 September 2025 for a share worth $2,500 has a $2,500 discount, less a $1,000 reduction, so $1,500 is assessable in 2025-26. The share has no real risk of forfeiture, the scheme qualifies for the upfront reduction and the employee's income for the test is $90,000. The calculator above opens on this case.
@@ -330,6 +341,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/ess-discount/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
@@ -412,6 +424,8 @@ Confirm eligibility, contribution classification, any transitional treatment and
 
 Estimate your upfront duty and any first home buyer concessions with HomeReady Australia’s NSW stamp duty calculator.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A first home super saver determination stating $8,500 of concessional contributions, $5,000 of non-concessional contributions and $850 of associated earnings allows a release of up to $14,350. Requesting $14,350 adds the concessional contributions and earnings, $9,350, to assessable income under section 313-20 and gives a tax offset of $2,805 under section 313-25. The calculator above opens on this case.
@@ -447,6 +461,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - First Home Super Saver Tax Act 2017: https://www.legislation.gov.au/C2017A00133/asmade
 - Treasury Laws Amendment (2023 Measures No. 3) Act 2023, Schedule 4, items 28 and 30: https://www.legislation.gov.au/C2023A00075
 - NSW stamp duty calculator: https://homereadyaustralia.com.au/stamp-duty-calculator-nsw.html
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/fhss/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
@@ -508,6 +523,8 @@ For self-education, expenses count only when, at the time you incurred them, you
 
 The calculator refuses an expense reimbursed or paid by an employer or anyone else, or covered by an allowance. It also refuses a car you did not own or lease, a log book kept more than 4 years before the claim year, one covering under 12 weeks and one that no longer represents the car’s use. It also refuses cents per kilometre expenses in category D beside log book car expenses in category A. It does not cover occupancy expenses such as rent, mortgage interest, rates and house insurance, or decide whether your home is a place of business. It also leaves out the substantiation rules and their exceptions, occupation-specific guidance, cars taken on hire or jointly owned, a new log book after an ATO notice or an added car, and the electric vehicle home charging rate. It does not work out decline in value, apportion an expense or work out the tax saved. Years before 2020-21 and after 2026-27 are not covered: no cents per kilometre rate had been determined for 2027-28 when the calculator was checked.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 In 2025-26, 843 hours of working from home, with the running expenses borne by the worker and not reimbursed, at the $0.70 an hour fixed rate give a $590.10 deduction, claimed as $590.00 with the cents disregarded. The calculator above opens on this case.
@@ -554,6 +571,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/work-expenses/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
@@ -624,6 +642,8 @@ The calculator applies the 2026-27 schedules only, to a resident claiming the ta
 
 Confirm the figures with the ATO’s tax withheld calculator or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 As at 19 November 2026, under the withholding schedules for 2026-27, a resident employee claiming the tax-free threshold paid $1,400 a week with a study loan has $641 withheld when a $900 bonus is spread over 52 pays by Method A. The calculator above opens on this case.
@@ -666,6 +686,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - take-home pay calculator: https://duguid.com.au/tools/individual-tax/take-home-pay/
 - tax withheld calculator: https://www.ato.gov.au/calculators-and-tools/tax-withheld-calculator
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/bonus-withholding/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
@@ -726,6 +747,8 @@ The calculator covers the FBT years ending 31 March 2023 to 2027, for one employ
 
 Confirm the figures with your employer’s salary packaging provider or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A resident employee of a public benevolent institution or health promotion charity with no study loan, on $70,000.00 in 2026-27, who packages $15,899.93 of type 2 benefits fills the $30,000.00 grossed-up cap and saves $5,291.50 of tax. That takes taxable income from $69,000.00, after the standard deduction, to $53,100.00, with no type 1 benefits or meal entertainment packaged. The calculator above opens on this case.
@@ -765,6 +788,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - novated lease calculator: https://duguid.com.au/tools/individual-tax/novated-lease/
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/salary-packaging/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
@@ -844,6 +868,8 @@ The calculator covers the FBT years ending 31 March 2024 to 2027, for one car an
 
 Confirm the figures with your employer, your lease provider or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A resident with no study loan on $100,000.00 who novates an FBT-exempt $60,000.00 battery electric car, first held and used on 1 April 2026 and first sold in 2025-26 under that year's $91,387.00 luxury car tax threshold, saves $6,047.48 in 2026-27. The saving is against paying its $16,000.00 of costs after tax, with private hospital cover and the car available for private use every day of the FBT year. The calculator above opens on this case.
@@ -883,6 +909,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/novated-lease/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/

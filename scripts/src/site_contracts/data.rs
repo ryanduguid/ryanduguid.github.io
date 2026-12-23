@@ -61,8 +61,9 @@ pub const RETIRED_GITHUB_SOURCE_INSTALL_PATTERN: &str = concat!(
 );
 pub const CA_ANZ_MEMBERSHIP: &str = "I am a Provisional CA ANZ Member.";
 pub const MCP_REL: &str = "tools/australian-tax-ai-agents/index.html";
-pub const ASSURANCE_ANCHORS: [(&str, &str); 11] = [
+pub const ASSURANCE_ANCHORS: [(&str, &str); 12] = [
     ("results-you-can-check", "Results you can check"),
+    ("how-figures-are-checked", "How figures are checked"),
     (
         "quarter-close-to-forecast",
         "From monthly close to a cash forecast",

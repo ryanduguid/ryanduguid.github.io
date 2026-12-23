@@ -44,6 +44,8 @@ The calculator works one fortnight’s rent assistance on a day from 1 July 2026
 
 Services Australia decides qualification, what counts as rent (such as lodging rules where two-thirds of board and lodging counts) and whether the income or assets test on the primary payment reduces the total paid. The single sharer rate does not apply to a person who pays board and lodging, lives in exempt accommodation (a boarding house, hostel or similar premises) or a nursing home, or receives disability support pension or carer payment (section 5A(2)); the calculator does not ask for the payment, so choose that situation only where the rate applies. Services Australia lists the sharer rate for ABSTUDY Living Allowance, Age Pension, Austudy, Farm Household Allowance, JobSeeker Payment, Special Benefit and Youth Allowance (read 4 December 2026). The calculator covers days from 1 July 2026 to 19 March 2027 only; rates indexed on 20 March 2027 are not yet known. It does not cover families with dependent children receiving rent assistance with family tax benefit Part A under Schedule 1 clauses 38B to 38H of the A New Tax System (Family Assistance) Act 1999, partners receiving a veteran payment or service pension (section 1070L items 4 to 6), Youth Allowance, Austudy, parenting payments, or disability support pensioners aged under 21 (sections 1070N and 1070P). Check any rate with Services Australia before relying on it.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 On 1 October 2026, a single person paying $400.00 of fortnightly rent receives $181.65 of rent assistance a fortnight (Rate A of $181.65 capped at the $223.80 maximum). That assumes a payment under Pension Rate Calculator A or Benefit Rate Calculator B, private rent in Australia, no dependent children and no partner receiving a veteran payment. The calculator above opens on this case.
@@ -80,6 +82,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/rent-assistance/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

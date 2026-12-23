@@ -34,6 +34,8 @@ Section 58P minor benefits are never exempted automatically: in-house residual b
 
 The calculator explicitly refuses airline transport residual benefits (paragraphs 48(ab) and 49(ab)), other specialist residual valuation concessions and period spans crossing 31 March (section 46). It excludes the section 52 otherwise deductible rule and does not assess section 47 or section 47A exemptions (such as business-premises facilities, qualifying non-car work vehicles under subsection 47(6) or no-private-use declarations) or paragraph 58P(1)(f) minor benefit factors. It values one benefit for a taxable employer without not-for-profit rebates (section 65J) or capping thresholds (section 57A). Confirm the figures with the ATO’s guide or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 An in-house non-period residual benefit identical to a public offering priced at $1,000.00, with a $100.00 contribution and $0.00 of section 62 reduction, has a $750.00 gross value and $650.00 taxable value. With Type 1 GST credit entitlement, its grossed-up value is $1,352.14 and FBT is $635.51. The calculator above opens on this case.
@@ -74,6 +76,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - FBT return calculator: https://duguid.com.au/tools/business-calculators/fbt-return/
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/fbt-residual/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

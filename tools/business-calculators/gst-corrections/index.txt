@@ -56,6 +56,8 @@ The calculator answers one of 2 questions for a later GST return lodged in 2024-
 
 The calculator works no amount of GST and does not amend or revise an assessment or activity statement. It does not decide the facts: you establish the period of review, the compliance activity, the current GST turnover (for a member of a GST group, the group’s, under section 188-15(2) of the GST Act) and the net sum of the debit errors. It assumes the mistake is about GST, an input tax credit or an adjustment under the GST Act (section 6(a)), not another tax. It refuses a Commissioner’s attribution determination, the exceptions in section 93-10(4) and (5), and a supplier who accounted for only part of the GST after its period of review ended. Where a last day is a Saturday, Sunday or public holiday, section 36(2) of the Acts Interpretation Act lets the thing be done on the next working day; the calculator shows the unextended date. Returns lodged before 1 July 2024 or after 30 June 2027 are outside its years. Results are planning estimates: check them against your records and the ATO’s guidance.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A $4,000 net debit error from the tax period starting 1 October 2024, whose return was due 28 February 2025, may be corrected in a return lodged 28 December 2025 with $1,500,000 of current GST turnover: the time limit is 31 August 2026. It assumes the return is lodged within the earlier assessment’s period of review, with no compliance activity notified, and that the error was not corrected before, was not reckless or intentional and is neither a credit that ceased under Division 93 nor an amount the Commissioner need not refund under section 105-65. The calculator above opens on this case.
@@ -92,6 +94,7 @@ Confirm the dates and any debit error limit separately.
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/gst-corrections/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

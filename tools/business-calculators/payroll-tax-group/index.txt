@@ -78,6 +78,8 @@ The calculator works the group and its deduction from the links you enter. It do
 
 Confirm the figure with the revenue office or a registered tax agent before relying on it.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 Company A, with $2,000,000 of taxable wages in New South Wales and $0 in other states, and company B, with $1,000,000 there and $1,000,000 in other states, are related bodies corporate, each paying wages for the whole of 2026-27. A, the designated group employer, alone deducts the group’s $900,000: the $1,200,000 threshold on the group’s Australian wages, shared by its $3,000,000 of New South Wales wages over its $4,000,000 of Australian wages. The calculator above opens on this case.
@@ -116,6 +118,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

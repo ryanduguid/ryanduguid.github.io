@@ -52,6 +52,8 @@ The calculator works the cap only. It does not decide what counts as a concessio
 
 Your carry-forward amounts are on ATO online services (Super, then Information, then Carry forward concessional contributions), which use the contributions your funds have reported. Confirm the figures there or with a registered tax agent before you contribute.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 In 2024-25, a member whose total super balance was $450,000 at the end of the previous income year and whose $97,500 of concessional contributions passes the $30,000 general cap applies $67,500 of unused cap carried forward, leaving $0 of excess contributions. The calculator above opens on this case.
@@ -86,6 +88,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/concessional-catch-up/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/

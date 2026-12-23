@@ -38,6 +38,8 @@ The calculator works out the duty on one general insurance premium for a contrac
 
 The calculator does not decide which class a policy falls in, what the premium includes, or whether an exemption applies: you state those facts. It does not work life insurance, Queensland accident insurance or CTP insurance outside Queensland, and it refuses a Northern Territory policy for more than one year, whose charge on a whole-term premium the Act leaves unsettled. It does not add GST, the fire services levy or other charges. Results are planning estimates: check them against the insurer’s notice.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 In Victoria, a general insurance premium of $1,000 on a contract effected on 1 September 2026 carries $100 of insurance duty in 2026-27. The calculator above opens on this case.
@@ -66,6 +68,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/insurance-duty/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

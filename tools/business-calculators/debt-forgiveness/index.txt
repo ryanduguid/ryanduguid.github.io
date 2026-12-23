@@ -70,6 +70,8 @@ The calculator works Division 245 of the Income Tax Assessment Act 1997 for one 
 
 The calculator does not decide whether a debt is a commercial debt or is forgiven (Subdivisions 245-A and 245-B), its value or the amount offset (ss 245-55 to 245-65), or the amounts other provisions bring to account. Nor does it decide whether a s 245-90 agreement is valid, which losses, expenditure and assets qualify, or the most each may be reduced (ss 245-155, 245-157 and 245-190(3)). It does not split the amount within a class other than in order, though ss 245-120(1)(b), 245-135(1)(b), 245-150(1)(b) and 245-180(1)(b) let you choose the amount applied to each item. It does not work the later effect of a reduction on deductions and cost bases (ss 245-155 to 245-160 and 245-190), transferred losses of a consolidated group (s 707-415) or record keeping (Subdivision 245-G). It refuses a partnership, whose unapplied amount passes to its partners (Subdivision 245-F), the attributable income of a non-resident trust estate or a CFC (s 245-100), and an amount forgone by a creditor without a s 245-90 agreement or above the provisional net forgiven amount.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A creditor accepts $60 in full settlement of a $100 commercial debt that section 245-40 does not exclude, owed by the debtor alone, not a partnership, so the net forgiven amount for 2025-26 is $40. In the order Subdivision 245-E sets, it reduces the 2023-24 tax loss of $25 by $25, the 2022-23 net capital loss of $10 by $10, Division 40 expenditure on Plant of $3 by $3, and the cost base of the Shares, not an investment in an associate, by $2, leaving nothing for section 245-195 to disregard. With a single item in each class, the choice Subdivision 245-E gives the taxpayer of the order and of the amount applied to each cannot change these figures; with more, the calculator applies each in full in the order entered. The calculator above opens on this case.
@@ -105,6 +107,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/debt-forgiveness/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

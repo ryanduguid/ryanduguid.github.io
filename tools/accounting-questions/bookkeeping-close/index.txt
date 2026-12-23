@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/
 
 Practical steps, records and official guidance on bookkeeping and close.
 
-1 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
+1 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -35,7 +35,7 @@ Reconcile the bank statement and Xero at the same date before posting a correcti
 
 Do not post a balancing journal while the cause remains unknown.
 
-Record keeping for business · Monthly close review pack
+Monthly Close Controls · Record keeping for business
 
 Link to question 51
 
@@ -78,9 +78,9 @@ Code the private payment according to the entity and the person’s relationship
 1. Keep the receipt, purpose and repayment evidence, and separate any business portion.
 2. For a sole trader, review drawings; for a company, review the director or shareholder account and tax consequences.
 
-A company payment cannot automatically be treated as sole-trader drawings.
+A company payment cannot automatically be treated as sole-trader drawings. The calculator gives the minimum yearly repayment on a company loan; it does not show how to record the purchase.
 
-Record keeping for business · Division 7A review case and limitations
+Division 7A minimum repayment calculator · Record keeping for business
 
 Link to question 54
 
@@ -112,7 +112,7 @@ Use a chart of accounts that supports reporting and reconciliations at a managea
 
 Do not create a new account for every customer or supplier when the subledger already tracks them.
 
-Record keeping for business · Monthly close review pack
+Record keeping for business
 
 Link to question 56
 
@@ -123,11 +123,11 @@ Link to question 56
 Split each repayment using the loan statement and the agreement. Interest is a finance cost; principal reduces the loan balance.
 
 1. Reconcile opening principal, advances, principal repayments and closing principal.
-2. Use the loan calculator to sense-check a fixed-rate monthly schedule, then compare with the lender’s statement.
+2. Use the loan calculator to sense-check a fixed-rate schedule, then compare with the lender’s statement.
 
-Fees, daily interest, variable rates and balloons need the actual lender schedule.
+Fees, daily interest and variable rates need the actual lender schedule.
 
-Set up a cash flow statement · Monthly loan payment calculator
+Loan repayment schedule calculator · Set up a cash flow statement
 
 Link to question 57
 
@@ -142,7 +142,7 @@ Apply your accounting policy to the nature, use and expected benefit of the purc
 
 An accounting asset policy and an immediate tax deduction rule can give different treatments.
 
-Record keeping for business · Experimental tax worksheets and supported years
+Depreciation rates and deduction · Record keeping for business
 
 Link to question 58
 
@@ -157,7 +157,7 @@ Compare the aged report and ledger on the same date with the same filters.
 
 A matching total alone does not establish that individual balances are collectible or payable.
 
-Record keeping for business · Monthly close review pack
+Monthly Close Controls · Record keeping for business
 
 Link to question 59
 
@@ -176,7 +176,7 @@ Result: $12,000.00 reconciled bank balance and one $500.00 receivables control e
 
 The existing close pack supports review; it does not automatically approve journals or finalise accounts.
 
-Record keeping for business · Monthly close review pack
+Monthly Close Controls · Record keeping for business
 
 Link to question 60
 
@@ -198,21 +198,21 @@ The linked repositories have different scopes and supported periods. A preparati
 
 ## Links
 
+- Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
 - Record keeping for business: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/record-keeping-for-business
-- Monthly close review pack: https://github.com/ryanduguid/accounting-review-pipeline
 - Link to question 51: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q51
 - Link to question 52: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q52
 - Link to question 53: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q53
-- Division 7A review case and limitations: https://github.com/ryanduguid/australian-accounting/blob/cb1aaf45198fc7e8083936b398de7b4cf052d992/packages/div7a-loan-review/docs/manager-case-study.md
+- Division 7A minimum repayment calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - Link to question 54: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q54
 - Overview of record-keeping rules for business: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/record-keeping-for-business/overview-of-record-keeping-rules-for-business
 - Records you need to keep for longer than five years: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/record-keeping-for-business/overview-of-record-keeping-rules-for-business/records-to-keep-longer-than-five-years
 - Link to question 55: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q55
 - Link to question 56: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q56
+- Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/
 - Set up a cash flow statement: https://business.gov.au/finance/cash-flow/set-up-a-cash-flow-statement
-- Monthly loan payment calculator: https://duguid.com.au/tools/business-calculators/loan/
 - Link to question 57: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q57
-- Experimental tax worksheets and supported years: https://github.com/ryanduguid/australian-accounting/tree/main/packages/australian-tax-calculators
+- Depreciation rates and deduction: https://duguid.com.au/tools/depreciation-rates/
 - Link to question 58: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q58
 - Link to question 59: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q59
 - Link to question 60: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q60

@@ -58,6 +58,8 @@ The calculator works the revenue recognised and the contract balances at each pe
 
 The calculator does not judge whether an obligation is satisfied over time or which measure is faithful. It refuses variable consideration (paragraphs 50 to 59), a significant financing component (paragraphs 60 to 65), a change in the measure of progress or its estimates (paragraph 43), consideration above the price, which needs a refund liability (paragraph 55), a performance period over 120 months and a start outside the year chosen. It does not split a contract into obligations or allocate a price between them, or measure costs to obtain or fulfil a contract. This is general information, not advice.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A $12,000.00 contract performed from 1 July 2025 to 30 June 2026 in 2025-26, its progress measured by days elapsed, at a fixed price with no significant financing component and no change in that measure. The customer was billed $12,000.00 on 1 July 2025 and paid $12,000.00 on 1 July 2025. With period ends on 30 September 2025, 31 December 2025 and 31 March 2026, revenue recognised to 31 March 2026 is $9,008.22, with a contract liability of $2,991.78 and a contract asset of $0.00. The calculator above opens on this case.
@@ -95,6 +97,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/deferred-revenue/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

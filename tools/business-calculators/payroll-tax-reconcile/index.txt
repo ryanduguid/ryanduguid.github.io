@@ -50,6 +50,8 @@ The annual payroll tax reconciliation calculator does not work out payroll tax f
 
 Nor does this page check lodgement due dates such as the 28 July annual return date, interest, penalties or each Act’s refund application time limit (for example Revenue NSW’s five-year limit). Obtain human review before lodging a return, paying an adjustment or applying for a refund.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 In 2026-27, a non-regional Victorian employer (ungrouped, employing all year) with taxable wages of $4,200,000 in Victoria and $4,200,000 across Australia deducts $400,000 for $184,300 payroll tax; against $180,000 paid periodically and $0 earlier refunded, $4,300 remains payable. The calculator above opens on this case.
@@ -84,6 +86,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - annual payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

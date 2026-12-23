@@ -54,6 +54,8 @@ Enter the tax rate as AASB 112 sets it. Under paragraph 11 the tax base in conso
 
 The calculator does accounting consolidation under AASB 10, not tax consolidation: it does not work the allocable cost amount or the tax cost setting of ITAA 1997 Part 3-90. It refuses a subsidiary acquired during the year, acquisition-date fair value adjustments, a business combination achieved in stages, a change in the parent’s share without loss of control, intra-group dividends, a bargain purchase and an investment line that carries more than the consideration. It does not test whether the parent controls the subsidiary, and it does not handle indirect holdings, foreign currency translation or intra-group sales of non-current assets. It does not handle unrealised profit in opening inventory from an earlier year, goodwill impairment under AASB 136 (goodwill stays at its acquisition amount), intra-group losses that may indicate impairment (AASB 10 paragraph B86(c)), uniform accounting policies or a common reporting date (paragraphs 19, B87 and B92: enter balances already aligned), other comprehensive income (paragraph B94), a different tax rate for each buyer, or a deferred tax asset recognised only in part under AASB 112 paragraph 24. Through its WebMCP tool it takes up to 20 subsidiaries.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 P Ltd bought 80% of S Ltd before this year for $80,000, with a non-controlling interest of $20,000 and equity at acquisition of $60,000 share capital and $20,000 retained earnings, all at carrying amounts. Goodwill is $20,000. After eliminating a $10,000 intra-group balance, $40,000 of intra-group sales and $5,000 of unrealised profit on goods S Ltd sold to P Ltd, with deferred tax at 30%, consolidated profit is $40,500: $35,600 to the owners and $4,900 to the non-controlling interest, with no earlier holding, no change in the share and no intra-group dividends. The calculator above opens on this case.
@@ -87,6 +89,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/consolidation-eliminations/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

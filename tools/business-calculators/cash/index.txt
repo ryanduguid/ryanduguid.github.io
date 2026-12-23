@@ -67,6 +67,8 @@ The funding gap is a planning gap, not a lending decision. The 13-week cash fore
 
 The Lumbridge cash flow case works the same question with a 45-day receipt delay.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A cash flow forecast that opens at ($50), overdrawn, with no cash in or out until a $1,000 receipt in its last week, week 13, keeps a $100 buffer and delays $600 of that receipt by 1 week. That moves it past the forecast's end, so it closes at $350, falls to ($50), overdrawn, at its lowest, needs $150 of funding and shows $600 deferred. The calculator above opens on this case.
@@ -97,6 +99,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - business.gov.au: cash flow: https://business.gov.au/finance/cash-flow/set-up-a-cash-flow-statement
 - Lumbridge cash flow case: https://duguid.com.au/examples/profit-vs-cash-flow/
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/cash/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

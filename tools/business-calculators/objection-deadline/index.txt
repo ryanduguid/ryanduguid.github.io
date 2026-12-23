@@ -32,6 +32,8 @@ Each period starts the day after notice, because subsection 36(1) of the Acts In
 
 The checker does not decide whether a decision can be objected to, which item of subsection 170(1) applies, or when notice was given, so keep the notice’s issue and receipt dates. It does not know public holidays: they differ by state and town, so check the last day and the day after it where you lodge. It does not cover private rulings, administrative penalties, retained refunds, deceased estates, specialised taxes or the other decisions for which section 14ZW sets its own period, or the time to seek review of an objection decision. Confirm the date with the notice of decision or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 For an income tax assessment with a 2-year amendment period, notice given on 18 November 2026 starts a period to object that ends on 18 November 2028 under subparagraph 14ZW(1)(aa)(i). That day is a Saturday, so section 36 of the Acts Interpretation Act moves the last day to object to 20 November 2028. The calculator above opens on this case.
@@ -68,6 +70,7 @@ Planning estimate. Confirm the notice date and the deadline separately.
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/objection-deadline/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

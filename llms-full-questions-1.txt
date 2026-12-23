@@ -305,7 +305,7 @@ Source: https://duguid.com.au/tools/accounting-questions/general-tax/
 
 Practical steps, records and official guidance on tax returns.
 
-10 of 10 answers checked between 27 September 2026 and 5 December 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
+10 of 10 answers checked between 27 September 2026 and 5 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -334,9 +334,9 @@ Fictional worked example
 
 Result: $20,920.00 total tax and Medicare levy. In a fictional 2026-27 example, a single full-year Australian resident with $95,000 of taxable income owes $19,020.00 income tax ($4,020.00 at 15% from $18,201 to $45,000 plus $15,000.00 at 30% from $45,001 to $95,000) and $1,900.00 Medicare levy (2%). Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: Stage 3 resident marginal rates and 2% Medicare levy above $35,013, assuming no tax offsets, HELP repayment or Medicare levy surcharge. Primary source: ATO resident tax rates and Medicare Levy Act 1986 s 3(1) (checked 14 November 2026; Medicare thresholds checked 17 November 2026).
 
-The linked experimental income tax worksheet excludes levies and offsets; check its supported years.
+The income tax calculator estimates from the figures you enter; it does not decide whether an amount is assessable or deductible.
 
-Your tax return · Tax rates for Australian residents · Experimental tax worksheets and supported years
+Income tax calculator · Your tax return · Tax rates for Australian residents
 
 The bold answer was checked on 14 November 2026.
 
@@ -353,7 +353,7 @@ To claim a work-related expense, you must have paid it yourself without reimburs
 
 A receipt proves spending, but does not by itself establish deductibility.
 
-Deductions you can claim · Claiming deductions · Standard deduction for work-related expenses · Business use apportionment calculator
+Work expenses calculator · Deductions you can claim · Claiming deductions · Standard deduction for work-related expenses
 
 The bold answer was checked on 16 November 2026.
 
@@ -489,7 +489,7 @@ From 1 July 2026, the 16% personal tax rate fell to 15% and the cents per kilome
 
 An announcement is not evidence that a measure applied to your transaction. This is a review procedure, not an exhaustive legislative history.
 
-Your tax return · Tax rates for Australian residents · Payment deadlines for Payday Super · $20,000 instant asset write-off, new legislation · Cents per kilometre rates on this site · Announced tax measures and enacted law
+Announced tax measures and enacted law · Your tax return · Tax rates for Australian residents · Payment deadlines for Payday Super · $20,000 instant asset write-off, new legislation · Cents per kilometre rates on this site
 
 The bold answer was checked on 29 October 2026.
 
@@ -513,14 +513,14 @@ The linked repositories have different scopes and supported periods. A preparati
 
 ## Links
 
+- Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - Your tax return: https://www.ato.gov.au/individuals-and-families/your-tax-return
 - Tax rates for Australian residents: https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents
-- Experimental tax worksheets and supported years: https://github.com/ryanduguid/australian-accounting/tree/main/packages/australian-tax-calculators
 - Link to question 1: https://duguid.com.au/tools/accounting-questions/general-tax/#q1
+- Work expenses calculator: https://duguid.com.au/tools/individual-tax/work-expenses/
 - Deductions you can claim: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim
 - Claiming deductions: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/claiming-deductions
 - Standard deduction for work-related expenses: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/standard-deduction-for-work-related-expenses
-- Business use apportionment calculator: https://duguid.com.au/tools/business-calculators/business-use/
 - Link to question 2: https://duguid.com.au/tools/accounting-questions/general-tax/#q2
 - Pre-fill availability: https://www.ato.gov.au/individuals-and-families/your-tax-return/how-to-lodge-your-tax-return/lodge-your-tax-return-online-with-mytax/pre-fill-availability
 - Preparing your tax return: https://www.ato.gov.au/individuals-and-families/your-tax-return/before-you-prepare-your-tax-return/preparing-your-tax-return
@@ -543,10 +543,10 @@ The linked repositories have different scopes and supported periods. A preparati
 - How to lodge your tax return: https://www.ato.gov.au/individuals-and-families/your-tax-return/how-to-lodge-your-tax-return
 - Link to question 8: https://duguid.com.au/tools/accounting-questions/general-tax/#q8
 - Link to question 9: https://duguid.com.au/tools/accounting-questions/general-tax/#q9
+- Announced tax measures and enacted law: https://duguid.com.au/rates/announced-not-yet-law/
 - Payment deadlines for Payday Super: https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/payment-deadlines-for-payday-super
 - $20,000 instant asset write-off, new legislation: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/20000-dollars-instant-asset-write-off
 - Cents per kilometre rates on this site: https://duguid.com.au/rates/cents-per-kilometre/
-- Announced tax measures and enacted law: https://duguid.com.au/rates/announced-not-yet-law/
 - Link to question 10: https://duguid.com.au/tools/accounting-questions/general-tax/#q10
 - 100 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Deductions: https://duguid.com.au/tools/accounting-questions/deductions/
@@ -571,7 +571,7 @@ Source: https://duguid.com.au/tools/accounting-questions/deductions/
 
 Practical steps, records and official guidance on deductions.
 
-10 of 10 answers checked between 27 September 2026 and 18 December 2026. Other guidance reviewed 11 September 2026. Page updated 18 December 2026.
+10 of 10 answers checked between 27 September 2026 and 18 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -602,7 +602,7 @@ Result: $280.00 working-from-home deduction. In a fictional 2025-26 example, 400
 
 Eligibility, rates and record requirements must be checked for the year; this site does not select the method for you.
 
-Deductions you can claim · Working from home fixed rate method · Business use apportionment calculator
+Work expenses calculator · Deductions you can claim · Working from home fixed rate method
 
 The bold answer was checked on 18 December 2026.
 
@@ -636,7 +636,7 @@ The cents per kilometre rate is 91 cents for 2026-27 (88 cents for 2024-25 and 2
 
 Vehicle type, ownership and entity structure can change which methods are available.
 
-Deductions you can claim · Cents per kilometre rates on this site · Logbook method · Cents-per-kilometre rate table and method
+Work expenses calculator · Deductions you can claim · Cents per kilometre rates on this site · Logbook method
 
 The bold answer was checked on 27 September 2026.
 
@@ -653,7 +653,7 @@ A logbook must cover at least 12 continuous weeks and be broadly representative 
 
 Check the ATO’s required recording period and validity conditions before relying on the logbook.
 
-Deductions you can claim · Logbook method · Cents-per-kilometre rate table and method
+Work expenses calculator · Deductions you can claim · Logbook method
 
 The bold answer was checked on 27 September 2026.
 
@@ -670,7 +670,7 @@ Work out your work use percentage on a reasonable basis over a continuous 4-week
 
 Do not separately claim costs already covered by your chosen working-from-home method.
 
-Deductions you can claim · Mobile phone, mobile internet and other devices · Business use apportionment calculator
+Business use apportionment calculator · Deductions you can claim · Mobile phone, mobile internet and other devices
 
 The bold answer was checked on 27 September 2026.
 
@@ -685,9 +685,9 @@ An employee can deduct the work-related share of an item costing $300 or less st
 1. Record cost, acquisition date, first use, work use share and whether the item forms part of a set.
 2. Check the applicable year’s asset rules and retain the calculation in an asset register.
 
-The depreciation worksheet covers a bounded ordinary first-year method; it does not decide immediate-deduction eligibility.
+The depreciation page gives an asset’s effective life and a year’s deduction; it does not decide whether you can deduct the item immediately.
 
-Deductions you can claim · Assets costing $300 or less · Instant asset write-off · Experimental tax worksheets and supported years
+Depreciation rates and deduction · Deductions you can claim · Assets costing $300 or less · Instant asset write-off
 
 The bold answer was checked on 27 September 2026.
 
@@ -721,7 +721,7 @@ Self-education is deductible when it maintains or improves the specific skills o
 
 A professional label or employer recommendation alone does not settle the tax treatment.
 
-Deductions you can claim · Self-education expenses
+Work expenses calculator · Deductions you can claim · Self-education expenses
 
 The bold answer was checked on 27 September 2026.
 
@@ -753,9 +753,9 @@ Yes, if your aggregated turnover is under $10 million and you use the simplified
 1. Record aggregated turnover, asset cost, acquisition and first use dates, and business use share.
 2. Check the current ATO small business depreciation rules, including exclusions and any applicable election.
 
-The ordinary depreciation worksheet does not determine instant asset write-off eligibility.
+The calculator tests one asset at a time from the dates and costs you enter. It does not decide whether your business is a small business entity or has chosen simplified depreciation.
 
-Starting, registering or closing a business · Instant asset write-off · $20,000 instant asset write-off, new legislation · Experimental tax worksheets and supported years
+Instant asset write-off calculator · Starting, registering or closing a business · Instant asset write-off · $20,000 instant asset write-off, new legislation
 
 The bold answer was checked on 27 September 2026.
 
@@ -779,20 +779,21 @@ The linked repositories have different scopes and supported periods. A preparati
 
 ## Links
 
+- Work expenses calculator: https://duguid.com.au/tools/individual-tax/work-expenses/
 - Deductions you can claim: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim
 - Working from home fixed rate method: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/working-from-home-expenses/fixed-rate-method
-- Business use apportionment calculator: https://duguid.com.au/tools/business-calculators/business-use/
 - Link to question 11: https://duguid.com.au/tools/accounting-questions/deductions/#q11
 - Link to question 12: https://duguid.com.au/tools/accounting-questions/deductions/#q12
 - Cents per kilometre rates on this site: https://duguid.com.au/rates/cents-per-kilometre/
 - Logbook method: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/cars-transport-and-travel/motor-vehicle-and-car-expenses/expenses-for-a-car-you-own-or-lease/logbook-method
 - Link to question 13: https://duguid.com.au/tools/accounting-questions/deductions/#q13
 - Link to question 14: https://duguid.com.au/tools/accounting-questions/deductions/#q14
+- Business use apportionment calculator: https://duguid.com.au/tools/business-calculators/business-use/
 - Mobile phone, mobile internet and other devices: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/tools-computers-and-items-you-use-for-work/mobile-phone-mobile-internet-and-other-devices
 - Link to question 15: https://duguid.com.au/tools/accounting-questions/deductions/#q15
+- Depreciation rates and deduction: https://duguid.com.au/tools/depreciation-rates/
 - Assets costing $300 or less: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/tools-computers-and-items-you-use-for-work/depreciating-assets-you-use-for-work/assets-costing-300-dollars-or-less
 - Instant asset write-off: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/depreciation-and-capital-expenses-and-allowances/simpler-depreciation-for-small-business/instant-asset-write-off
-- Experimental tax worksheets and supported years: https://github.com/ryanduguid/australian-accounting/tree/main/packages/australian-tax-calculators
 - Link to question 16: https://duguid.com.au/tools/accounting-questions/deductions/#q16
 - Clothing, laundry and dry-cleaning expenses: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/clothes-and-items-you-wear-at-work/clothing-laundry-and-dry-cleaning-expenses
 - Link to question 17: https://duguid.com.au/tools/accounting-questions/deductions/#q17
@@ -801,6 +802,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - ATO income, deductions and records: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records
 - Records you need to keep: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/records-you-need-to-keep
 - Link to question 19: https://duguid.com.au/tools/accounting-questions/deductions/#q19
+- Instant asset write-off calculator: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 - Starting, registering or closing a business: https://www.ato.gov.au/businesses-and-organisations/starting-registering-or-closing-a-business
 - $20,000 instant asset write-off, new legislation: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/20000-dollars-instant-asset-write-off
 - Link to question 20: https://duguid.com.au/tools/accounting-questions/deductions/#q20
@@ -827,7 +829,7 @@ Source: https://duguid.com.au/tools/accounting-questions/business-setup/
 
 Practical steps, records and official guidance on starting a business.
 
-10 of 10 answers checked between 27 September 2026 and 29 October 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
+10 of 10 answers checked between 27 September 2026 and 23 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -905,7 +907,7 @@ A sole trader reports business income as their own and is personally liable for 
 
 A lower company tax rate alone does not establish a lower total cost or a suitable structure.
 
-Starting, registering or closing a business · Difference between a sole trader and a company, business.gov.au · Changes to company tax rates · 13-week cash forecast
+Sole trader or company calculator · Starting, registering or closing a business · Difference between a sole trader and a company, business.gov.au · Changes to company tax rates
 
 The bold answer was checked on 27 September 2026.
 
@@ -926,7 +928,7 @@ Result: $18,320.00 annual tax and Medicare levy ($4,580.00 a quarter, or $183.20
 
 A fixed percentage of sales can miss deductions, other income and tax already paid.
 
-Your tax return · Starting PAYG instalments · 13-week cash forecast
+Sole trader tax calculator · Your tax return · Starting PAYG instalments
 
 The bold answer was checked on 27 September 2026.
 
@@ -960,7 +962,7 @@ What you draw doesn’t change what a sole trader reports: all your business inc
 
 A sole trader’s drawings do not set the amount of taxable business profit.
 
-Starting, registering or closing a business · Using business money and assets · 13-week cash forecast
+13-week cash forecast · Starting, registering or closing a business · Using business money and assets
 
 The bold answer was checked on 27 September 2026.
 
@@ -977,7 +979,7 @@ For income that is mainly a reward for your personal effort or skill, the PSI ru
 
 An ABN or company structure does not by itself switch off the PSI rules.
 
-Starting, registering or closing a business · The PSI 80% rule
+Personal services income calculator · Starting, registering or closing a business · The PSI 80% rule
 
 The bold answer was checked on 27 September 2026.
 
@@ -1004,16 +1006,16 @@ Link to question 29
 
 ### Can I offset a business loss against my salary or other income?
 
-Only if you meet the non-commercial loss rules: your income for the income requirement must be under $250,000 and you must pass one of 4 tests, such as earning at least $20,000 of assessable income from the business. Otherwise the loss is deferred. A business loss needs a separate review before it can reduce other income.
+Only if you meet the non-commercial loss rules. Usually your income for the income requirement must be under $250,000 and you must pass one of 4 tests, such as earning at least $20,000 of assessable income from the business. A primary production or professional arts business with under $40,000 of other income is excepted, and the ATO can use a discretion. Otherwise the loss is deferred. A business loss needs a separate review before it can reduce other income.
 
 1. Keep the loss calculation, activity history and records relevant to the non-commercial loss tests.
 2. Record whether an exception, test or discretion applies, or whether the loss must be deferred.
 
 A loss in the accounts does not automatically offset salary in the tax return.
 
-Starting, registering or closing a business · Non-commercial losses
+Non-commercial losses calculator · Starting, registering or closing a business · Non-commercial losses
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 23 December 2026.
 
 Link to question 30
 
@@ -1042,21 +1044,25 @@ The linked repositories have different scopes and supported periods. A preparati
 - Starting, registering or closing a business: https://www.ato.gov.au/businesses-and-organisations/starting-registering-or-closing-a-business
 - Are you in business?: https://www.ato.gov.au/businesses-and-organisations/starting-registering-or-closing-a-business/starting-your-own-business/are-you-in-business
 - Link to question 23: https://duguid.com.au/tools/accounting-questions/business-setup/#q23
+- Sole trader or company calculator: https://duguid.com.au/tools/business-calculators/sole-trader-company/
 - Difference between a sole trader and a company, business.gov.au: https://business.gov.au/planning/business-structures-and-types/business-structures/difference-between-a-sole-trader-and-a-company
 - Changes to company tax rates: https://www.ato.gov.au/tax-rates-and-codes/company-tax-rate-changes
-- 13-week cash forecast: https://duguid.com.au/tools/business-calculators/cash/
 - Link to question 24: https://duguid.com.au/tools/accounting-questions/business-setup/#q24
+- Sole trader tax calculator: https://duguid.com.au/tools/individual-tax/sole-trader/
 - Your tax return: https://www.ato.gov.au/individuals-and-families/your-tax-return
 - Starting PAYG instalments: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/payg-instalments/starting-payg-instalments
 - Link to question 25: https://duguid.com.au/tools/accounting-questions/business-setup/#q25
 - Set up your business bank account, business.gov.au: https://business.gov.au/finance/set-up-your-finances/set-up-your-business-bank-account
 - Link to question 26: https://duguid.com.au/tools/accounting-questions/business-setup/#q26
+- 13-week cash forecast: https://duguid.com.au/tools/business-calculators/cash/
 - Using business money and assets: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/tax-time/tax-time-toolkits/tax-time-toolkit-small-business/small-business-guides/using-business-money-and-assets
 - Link to question 27: https://duguid.com.au/tools/accounting-questions/business-setup/#q27
+- Personal services income calculator: https://duguid.com.au/tools/business-calculators/psi-determination/
 - The PSI 80% rule: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/personal-services-income/working-out-if-the-psi-rules-apply/self-assessing-as-a-psb
 - Link to question 28: https://duguid.com.au/tools/accounting-questions/business-setup/#q28
 - Types of activities in the sharing economy: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/sharing-economy-and-tax/types-of-activities-in-the-sharing-economy
 - Link to question 29: https://duguid.com.au/tools/accounting-questions/business-setup/#q29
+- Non-commercial losses calculator: https://duguid.com.au/tools/individual-tax/sole-trader/#non-commercial-losses
 - Non-commercial losses: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/losses/non-commercial-losses/what-is-a-non-commercial-loss
 - Link to question 30: https://duguid.com.au/tools/accounting-questions/business-setup/#q30
 - 100 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
@@ -1082,7 +1088,7 @@ Source: https://duguid.com.au/tools/accounting-questions/gst-bas/
 
 Practical steps, records and official guidance on GST and BAS.
 
-10 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
+10 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -1109,7 +1115,7 @@ GST is 10% of the GST-exclusive price. To find the GST included in a GST-inclusi
 
 The calculator does not classify GST-free, input-taxed or mixed supplies.
 
-ATO GST guidance · How GST works · Calculating sales using the calculation worksheet · GST calculator
+GST calculator · ATO GST guidance · How GST works · Calculating sales using the calculation worksheet
 
 The bold answer was checked on 27 September 2026.
 
@@ -1177,7 +1183,7 @@ If a customer asks, you must issue a tax invoice within 28 days for any sale ove
 
 Requirements depend on the amount and nature of the sale; a heading alone does not make an invoice valid.
 
-ATO GST guidance · Tax invoices
+Tax invoice maker · ATO GST guidance · Tax invoices
 
 The bold answer was checked on 27 September 2026.
 
@@ -1198,7 +1204,7 @@ Result: GST component payable is $1,200.00 ($3,000.00 label 1A less $1,800.00 la
 
 The linked readiness gate checks a prepared pack. It does not prepare the BAS, decide tax treatment or authorise lodgement.
 
-ATO business activity statements · GST reporting methods · Simpler BAS GST bookkeeping guide · BAS pack readiness checks
+BAS pack readiness checks · ATO business activity statements · GST reporting methods · Simpler BAS GST bookkeeping guide
 
 The bold answer was checked on 27 September 2026.
 
@@ -1215,7 +1221,7 @@ Quarterly BAS is due on 28 October, 28 February, 28 April and 28 July. Monthly B
 
 General quarterly dates can differ from the dates that apply to your account.
 
-ATO GST guidance · Due dates for lodging and paying your BAS · 13-week cash forecast
+BAS due dates · ATO GST guidance · Due dates for lodging and paying your BAS
 
 The bold answer was checked on 27 September 2026.
 
@@ -1249,7 +1255,7 @@ On the cash basis, you account for GST on the BAS covering the period in which y
 
 A control account balance is not automatically the GST payable for one BAS period. The linked gate tests supplied tie-outs; it does not investigate reconciling items.
 
-ATO GST guidance · Choosing an accounting method for GST · BAS pack readiness checks
+BAS pack readiness checks · ATO GST guidance · Choosing an accounting method for GST
 
 The bold answer was checked on 27 September 2026.
 
@@ -1264,9 +1270,9 @@ You can generally correct a GST error on a later BAS lodged within the period of
 1. Record the original period, error type, amount, discovery date and supporting transactions.
 2. Apply the ATO’s correction conditions and retain the approved amendment or later-period adjustment.
 
-Do not choose a later-period correction without checking the period of review and the 4-year credit time limit.
+Do not choose a later-period correction without checking the period of review, the 4-year credit time limit and, if you underpaid, the time and value limits for debit errors.
 
-ATO GST guidance · How to correct GST errors · GST errors that can’t be corrected on a later BAS
+GST corrections calculator · ATO GST guidance · How to correct GST errors · GST errors that can’t be corrected on a later BAS
 
 The bold answer was checked on 27 September 2026.
 
@@ -1290,10 +1296,10 @@ The linked repositories have different scopes and supported periods. A preparati
 
 ## Links
 
+- GST calculator: https://duguid.com.au/tools/business-calculators/gst/
 - ATO GST guidance: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst
 - How GST works: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/how-gst-works
 - Calculating sales using the calculation worksheet: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/completing-your-bas-for-gst/complete-your-bas/step-2-calculating-sales-using-the-calculation-worksheet
-- GST calculator: https://duguid.com.au/tools/business-calculators/gst/
 - Link to question 31: https://duguid.com.au/tools/accounting-questions/gst-bas/#q31
 - Registering for GST: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/registering-for-gst
 - Link to question 32: https://duguid.com.au/tools/accounting-questions/gst-bas/#q32
@@ -1301,19 +1307,21 @@ The linked repositories have different scopes and supported periods. A preparati
 - Input-taxed sales: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/when-to-charge-gst-and-when-not-to/input-taxed-sales
 - Link to question 33: https://duguid.com.au/tools/accounting-questions/gst-bas/#q33
 - Link to question 34: https://duguid.com.au/tools/accounting-questions/gst-bas/#q34
+- Tax invoice maker: https://duguid.com.au/tools/business-calculators/tax-invoice/
 - Tax invoices: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/tax-invoices
 - Link to question 35: https://duguid.com.au/tools/accounting-questions/gst-bas/#q35
+- BAS pack readiness checks: https://duguid.com.au/tools/workpaper-review-gate/
 - ATO business activity statements: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas
 - GST reporting methods: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/goods-and-services-tax-gst/gst-reporting-methods
 - Simpler BAS GST bookkeeping guide: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/goods-and-services-tax-gst/simpler-bas-gst-bookkeeping-guide
-- BAS pack readiness checks: https://duguid.com.au/tools/workpaper-review-gate/
 - Link to question 36: https://duguid.com.au/tools/accounting-questions/gst-bas/#q36
+- BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 - Due dates for lodging and paying your BAS: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/due-dates-for-lodging-and-paying-your-bas
-- 13-week cash forecast: https://duguid.com.au/tools/business-calculators/cash/
 - Link to question 37: https://duguid.com.au/tools/accounting-questions/gst-bas/#q37
 - Choosing an accounting method for GST: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/accounting-for-gst-in-your-business/choosing-an-accounting-method
 - Link to question 38: https://duguid.com.au/tools/accounting-questions/gst-bas/#q38
 - Link to question 39: https://duguid.com.au/tools/accounting-questions/gst-bas/#q39
+- GST corrections calculator: https://duguid.com.au/tools/business-calculators/gst-corrections/
 - How to correct GST errors: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/completing-your-bas-for-gst/correcting-gst-errors/how-to-correct-gst-errors
 - GST errors that can’t be corrected on a later BAS: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/completing-your-bas-for-gst/correcting-gst-errors/gst-errors-that-cannot-be-corrected-on-a-later-bas
 - Link to question 40: https://duguid.com.au/tools/accounting-questions/gst-bas/#q40

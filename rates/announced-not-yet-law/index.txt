@@ -18,6 +18,8 @@ Last verified 2026-12-15 Sources & method
 
 The status column summarises the ATO’s latest news on tax and superannuation law and policy (QC43473). The 13 pending measures were checked against the ATO summary on 20 November 2026. The 11 legislated Budget 2026-27 measures were checked on 15 December 2026 against the ATO’s 11 December 2026 update. The 3 legislated MYEFO 2025-26 measures retain the ATO summary checked on 13 November 2026 because the ATO has since replaced that list. All 14 legislated measures were checked against the Federal Register of Legislation on 15 December 2026. The private health row uses the registered Act title. The ATO summary retains ‘[No. 2]’ from the bill. TBD alone does not establish whether a consultation draft, bill or instrument exists. Various identifies a package whose components may be at different stages.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Not yet legislated in the ATO summary
 
 An announcement does not amend the law. Do not automatically apply a proposal in a current-law calculation. Clearly labelled planning scenarios may model proposed changes. The ATO’s guidance on announced measures explains options and consequences for taxpayers who follow existing law or anticipate a change. The Treasury consultation index (archived 6 October 2026) is a historical reference. Check the measure’s current consultation material, parliamentary record and Federal Register entry before assigning a legal status; the archived index does not establish current law. Eight selected rows show TBD and 4 name a bill; the MYEFO philanthropy package shows Various and needs component-level checking.
@@ -126,6 +128,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - latest news on tax and superannuation law and policy: https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/announced-not-yet-law/
 - guidance on announced measures: https://www.ato.gov.au/about-ato/new-legislation/guidance-on-tax-and-superannuation-measures
 - Treasury consultation index (archived 6 October 2026): https://web.archive.org/web/20261006045904/https://treasury.gov.au/consultation
 - parliamentary record: https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation

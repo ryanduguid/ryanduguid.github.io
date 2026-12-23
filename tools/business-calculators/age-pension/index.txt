@@ -66,6 +66,8 @@ The calculator works one fortnight’s age pension under Pension Rate Calculator
 
 The calculator does not decide whether someone qualifies for the age pension: age, residence and the claim are for Services Australia. It takes days from 20 September 2025 to 19 March 2027; the rates indexed on 20 March 2027 are not yet known. It does not work rent assistance, the work bonus (enter income after it), transitional rates, the blind, illness separated or respite care couples, a couple with one pensioner, advance deductions, the additional remote area allowance for children, compensation, gifting and deprivation, income streams’ own rules or hardship. Where a supplement is taken quarterly, it works the fortnightly pension only, not the quarterly payments. Section 1064 also sets the rates of other payments, such as the disability support pension and carer payment, each with its own qualifications; this page works only the age pension. It does not work the home sale proceeds rule of sections 1076(3B) and 1077(3B). This is general information, not financial advice: check a rate with Services Australia.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 On 1 October 2026, a single homeowner with $300.00 of ordinary income a fortnight, $100,000.00 of financial assets and $400,000.00 of assets in all can receive $1,036.70 of age pension a fortnight. That is the maximum rate of $1,237.70 less the assets test reduction of $201.00, which is larger than the income test reduction of $83.42. That assumes the person lives in Australia and is here, is not permanently blind, is not paid a transitional rate and gets no rent assistance, and that no under-age de facto relationship, advance deduction, armed services pension, remote area residence, minimum pension supplement election or quarterly energy supplement applies. The calculator above opens on this case.
@@ -111,6 +113,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/age-pension/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

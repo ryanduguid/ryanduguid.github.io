@@ -28,6 +28,8 @@ No statutory rate or threshold is applied. The method follows the hourly rate pr
 
 The hourly pricing calculator does not test whether customers will pay the rate, compare it with an award or market rate, or add GST to it.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 Costs of $20.15 over 2 hours, with no profit added, need an hourly rate of $10.08, with the half cent rounded up. The calculator above opens on this case.
@@ -57,6 +59,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Business Queensland: pricing products and services: https://www.business.qld.gov.au/running-business/marketing-sales/marketing/strategy-planning/pricing-products-services
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/hourly/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

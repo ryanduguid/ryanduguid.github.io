@@ -23,7 +23,7 @@
   margin-block-start: var(--space-4);
 }
 
-:where(.accounting-page) .accounting-content > section + section {
+:where(.accounting-page) .accounting-content > :is(section, .report-link) + section {
   margin-block-start: clamp(var(--space-6), 4vw, var(--space-7));
 }
 

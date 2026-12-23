@@ -205,6 +205,12 @@ fn the_3_parts_together_run_every_check_once() {
     parts.sort();
     whole.sort();
     assert_eq!(parts, whole);
+    let mut quick = run(&["--quick"]);
+    let mut rest = run(&["--rest"]);
+    rest.retain(|command| command[0] != "cargo");
+    quick.sort();
+    rest.sort();
+    assert_eq!(quick, rest);
     // 2 parts in one command would silently run only the first.
     let mut host = Recorder::default();
     assert_eq!(
@@ -216,6 +222,25 @@ fn the_3_parts_together_run_every_check_once() {
         Ok(2)
     );
     assert!(host.commands.is_empty());
+}
+
+#[test]
+fn every_node_suite_is_named_by_a_check() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let named = [
+        "scripts/src/check_site.rs",
+        "scripts/src/mutation_check/table.json",
+        ".github/workflows/checks.yml",
+    ]
+    .map(|path| std::fs::read_to_string(root.join(path)).unwrap())
+    .concat();
+    let unnamed: Vec<String> = std::fs::read_dir(root.join("scripts"))
+        .unwrap()
+        .map(|entry| entry.unwrap().file_name().into_string().unwrap())
+        .filter(|name| name.ends_with(".test.mjs"))
+        .filter(|name| !named.contains(&format!("scripts/{name}")))
+        .collect();
+    assert_eq!(unnamed, Vec::<String>::new(), "no check runs these");
 }
 
 #[test]

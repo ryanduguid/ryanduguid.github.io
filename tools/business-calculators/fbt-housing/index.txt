@@ -38,6 +38,8 @@ The calculator does not decide whether accommodation is an employee’s usual pl
 
 Temporary accommodation relocation reductions (section 61C), remote area housing assistance reductions (section 60), weighted-average multi-tenancy base years (sub-subparagraph 26(2)(b)(i)(B)), PCG 2016/14 retirement village discounts and Bankruptcy Regulations 2021 modifications are excluded. Each run values one benefit for a taxable employer without not-for-profit rebates (section 65J) or capping thresholds (section 57A). Confirm the figures with the ATO’s guide or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A non-remote Australian housing fringe benefit in its base year with $41,600.00 of market rent over 365 days and $5,200.00 of recipient’s rent has a $41,600.00 statutory annual value and $36,400.00 taxable value. With Type 2 gross-up, its grossed-up value is $68,679.25, FBT is $32,279.25 and standalone reportable fringe benefits are $68,679.00. The calculator above opens on this case.
@@ -78,6 +80,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - FBT return calculator: https://duguid.com.au/tools/business-calculators/fbt-return/
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/fbt-housing/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
