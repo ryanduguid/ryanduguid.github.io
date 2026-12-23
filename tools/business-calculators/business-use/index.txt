@@ -30,6 +30,8 @@ For car expenses under the cents per kilometre method, the rate by income year i
 
 Phone and internet record checklist
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 At 50% business use, the business share of a $20.15 expense is $10.08, with the half cent rounded up. The calculator above opens on this case.
@@ -61,6 +63,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - rate by income year: https://duguid.com.au/rates/cents-per-kilometre/
 - Phone and internet record checklist: https://duguid.com.au/tools/accounting-questions/deductions/#q15
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/business-use/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

@@ -18,6 +18,8 @@ Sources & method
 
 Last checked on 13 November 2026 against the ATO’s super guarantee rates and thresholds page (Tables 23 and 24, last updated 17 April 2026), with the Superannuation Guarantee (Administration) Act 1992 as amended by the Treasury Laws Amendment (Payday Superannuation) Act 2025.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 The interactive chart needs JavaScript. The published table below gives all values.
 
 Quarterly maximum super contribution base from 2021-22 to 2025-26; 2026-27 moved to an annual $270,830 cap.
@@ -85,6 +87,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - super guarantee rates and thresholds: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee
 - Superannuation Guarantee (Administration) Act 1992: https://www.legislation.gov.au/C2004A04402/latest/text
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/maximum-contribution-base/
 - Download the table as CSV: https://duguid.com.au/rates/maximum-contribution-base/maximum-contribution-base.csv
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Source and contact: https://github.com/ryanduguid

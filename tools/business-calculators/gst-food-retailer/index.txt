@@ -52,6 +52,8 @@ Division 123 of the GST Act lets a small food retailer estimate its GST-free sal
 
 The calculator does not make the choice of a method, which is made by notice in the approved form and cannot be revoked within 12 months, or decide which goods are GST-free. It refuses tax periods before a determination commenced, outside 2017-18 to 2026-27 or across 31 December where a sample is needed, and a business that starts trading in January to June under the 2017 sample methods. It does not work annual tax periods under section 8 of F2026L01275, the determination for government entities selling food in prisons and detention institutions (F2025L00997) or a business new in the year beyond the sample periods the determinations name. It does not choose between the sample periods of F2026L01275 s 7: enter the day you started using the method only in the s 7(d) case, as it moves the sample into the tax period. This is general information: check the method against its determination (F2017L01274, F2025L01055 or F2026L01275) before relying on it.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A hot bread shop sells taxable and GST-free food from the same premises and has no point-of-sale equipment that records them apart. It meets the definition of a hot bread shop in section 8 of F2017L01274, has SAM turnover of $600,000 and uses the business norms method for the tax period from 1 July 2025 to 30 September 2025 in 2025-26. Of its $120,000 of trading sales, $60,000 are GST-free and $60,000 are not; of its $95,000 of trading stock purchases, $71,250 are GST-free and $23,750 are not. The calculator above opens on this case.
@@ -85,6 +87,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/gst-food-retailer/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

@@ -816,6 +816,8 @@ Last verified 2026-12-15 Sources & method
 
 The status column summarises the ATO’s latest news on tax and superannuation law and policy (QC43473). The 13 pending measures were checked against the ATO summary on 20 November 2026. The 11 legislated Budget 2026-27 measures were checked on 15 December 2026 against the ATO’s 11 December 2026 update. The 3 legislated MYEFO 2025-26 measures retain the ATO summary checked on 13 November 2026 because the ATO has since replaced that list. All 14 legislated measures were checked against the Federal Register of Legislation on 15 December 2026. The private health row uses the registered Act title. The ATO summary retains ‘[No. 2]’ from the bill. TBD alone does not establish whether a consultation draft, bill or instrument exists. Various identifies a package whose components may be at different stages.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Not yet legislated in the ATO summary
 
 An announcement does not amend the law. Do not automatically apply a proposal in a current-law calculation. Clearly labelled planning scenarios may model proposed changes. The ATO’s guidance on announced measures explains options and consequences for taxpayers who follow existing law or anticipate a change. The Treasury consultation index (archived 6 October 2026) is a historical reference. Check the measure’s current consultation material, parliamentary record and Federal Register entry before assigning a legal status; the archived index does not establish current law. Eight selected rows show TBD and 4 name a bill; the MYEFO philanthropy package shows Various and needs component-level checking.
@@ -924,6 +926,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - latest news on tax and superannuation law and policy: https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/announced-not-yet-law/
 - guidance on announced measures: https://www.ato.gov.au/about-ato/new-legislation/guidance-on-tax-and-superannuation-measures
 - Treasury consultation index (archived 6 October 2026): https://web.archive.org/web/20261006045904/https://treasury.gov.au/consultation
 - parliamentary record: https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation
@@ -972,6 +975,8 @@ Published 24 August 2026. Last reviewed 13 December 2026. Source checked 13 Nove
 Sources & method
 
 Read on 30 August 2026 from the ATO’s super guarantee rate table, the Treasury Laws Amendment (Payday Superannuation) Act 2025 and the Superannuation Guarantee (Administration) Act 1992. The general SG rate table was rechecked against the ATO on 14 September 2026. All CSV rows were rechecked on 13 November 2026.
+
+Wrong figure or missing case? Report it on GitHub, without client details.
 
 The interactive chart needs JavaScript. The published table below gives all values.
 
@@ -1042,6 +1047,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - super guarantee rate table: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee
 - Treasury Laws Amendment (Payday Superannuation) Act 2025: https://www.legislation.gov.au/C2025A00057/asmade
 - Superannuation Guarantee (Administration) Act 1992: https://www.legislation.gov.au/C2004A04402/latest/text
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/super-guarantee/
 - Download the table as CSV: https://duguid.com.au/rates/super-guarantee/super-guarantee-rates.csv
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Source and contact: https://github.com/ryanduguid
@@ -1075,6 +1081,8 @@ Published 24 August 2026. Last reviewed 3 November 2026. Source checked 13 Novem
 Sources & method
 
 Rates below are derived from section 109N(2) of the Income Tax Assessment Act 1936 and the Reserve Bank of Australia statistical table F5, Indicator Lending Rates, series FILRHLBVS, Lending rates; Housing loans; Banks; Variable; Standard; Owner-occupier, read 28 August 2026. The May 2026 series value is 8.77% and the May 2025 value is 8.37%. The rates for 2021-22 to 2026-27 were rechecked against the ATO benchmark rate table on 14 September 2026.
+
+Wrong figure or missing case? Report it on GitHub, without client details.
 
 The interactive chart needs JavaScript. The published table below gives all values.
 
@@ -1156,6 +1164,7 @@ These figures are derived from the Reserve Bank series the Act names, on the dat
 - section 109N(2) of the Income Tax Assessment Act 1936: https://www.legislation.gov.au/C1936A00027/latest/text
 - statistical table F5: https://www.rba.gov.au/statistics/tables/
 - ATO benchmark rate table: https://www.ato.gov.au/tax-rates-and-codes/division-7a-benchmark-interest-rate
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/div7a-benchmark-rate/
 - Download the table as CSV: https://duguid.com.au/rates/div7a-benchmark-rate/div7a-benchmark-rates.csv
 - Division 7A loan calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - Cents per kilometre rate for car expenses: https://duguid.com.au/rates/cents-per-kilometre/
@@ -1185,6 +1194,8 @@ Published 24 August 2026. Last reviewed 3 November 2026. Source checked 13 Novem
 Sources & method
 
 Each rate below is taken from the determination that sets it, last checked on 13 November 2026: the 2026 determination (F2026L00785) and the 2024 determination (F2024L00697), both made under section 28-25 of the Income Tax Assessment Act 1997.
+
+Wrong figure or missing case? Report it on GitHub, without client details.
 
 The interactive chart needs JavaScript. The published table below gives all values.
 
@@ -1264,108 +1275,11 @@ Rates here were read from the determinations on the date above. Check the curren
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 2026 determination (F2026L00785): https://www.legislation.gov.au/F2026L00785/asmade
 - 2024 determination (F2024L00697): https://www.legislation.gov.au/F2024L00697/asmade
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/cents-per-kilometre/
 - Download the table as CSV: https://duguid.com.au/rates/cents-per-kilometre/cents-per-kilometre-rates.csv
 - ATO limits this method: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/deductions/deductions-for-motor-vehicle-expenses/cents-per-kilometre-method
 - work expenses calculator: https://duguid.com.au/tools/individual-tax/work-expenses/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 - Division 7A benchmark interest rate: https://duguid.com.au/rates/div7a-benchmark-rate/
 - Australian tax tools for AI agents: https://duguid.com.au/tools/australian-tax-ai-agents/
-- About Ryan Duguid: https://duguid.com.au/about/
-
----
-
-# Maximum super contribution base for 2026-27? $270,830
-
-Source: https://duguid.com.au/rates/maximum-contribution-base/
-
-> $270,830 a year for 2026-27 under Payday Super, and the quarterly bases back to 2021-22. The formula, the SG ceiling it sets and the ATO source.
-
-$270,830
-
-# Maximum super contribution base
-
-The maximum contribution base is $270,830 for 2026-27, now an annual figure that applies to each employer separately.
-
-Once the qualifying earnings an employer has paid an employee for the year pass the base, that employer can stop paying super guarantee for that employee for the rest of the year. For quarters up to 30 June 2026 the base was set per quarter, $62,500 for 2025-26.
-
-Published 20 September 2026. Last reviewed 23 November 2026. Source checked 13 November 2026.
-
-Sources & method
-
-Last checked on 13 November 2026 against the ATO’s super guarantee rates and thresholds page (Tables 23 and 24, last updated 17 April 2026), with the Superannuation Guarantee (Administration) Act 1992 as amended by the Treasury Laws Amendment (Payday Superannuation) Act 2025.
-
-The interactive chart needs JavaScript. The published table below gives all values.
-
-Quarterly maximum super contribution base from 2021-22 to 2025-26; 2026-27 moved to an annual $270,830 cap.
-
-## Current base
-
-$270,830 for 2026-27. Payday Super made the base an annual limit on the qualifying earnings each employer pays from 1 July 2026; an employee with two employers has a separate base with each. The ATO derives it as the concessional contributions cap multiplied by 100, divided by the charge percentage, rounded down to the nearest $10. At 12% that caps compulsory super guarantee for one employee at $32,499.60 for the year.
-
-Income year | Maximum contribution base (annual)
-2026-27 | $270,830
-
-## Quarterly bases to 30 June 2026
-
-For quarters ending on or before 30 June 2026 the base was a quarterly earnings amount and applied to ordinary time earnings. The ATO publishes the base and the super guarantee it implies at that year’s percentage.
-
-Income year | Base per quarter | Maximum SG per quarter
-2025-26 | $62,500 | $7,500.00
-2024-25 | $65,070 | $7,483.05
-2023-24 | $62,270 | $6,849.70
-2022-23 | $60,220 | $6,323.10
-2021-22 | $58,920 | $5,892.00
-
-The base is indexed to average weekly ordinary time earnings. Earlier years are on the ATO page and are not listed here because they were not read from it.
-
-Download the table as CSV. Each row of the CSV gives the ATO page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 13 November 2026. Every row also quotes the ATO page. source_quote holds the words on that page that state the figure, copied exactly as read, with each run of whitespace, including tabs and no-break spaces, written as one space; source_quote_sha256 is the SHA-256 digest of those words and source_quote_read_at the date they were read. To verify a figure, open the source_url page, find the quoted words and check that they state the figure in the row. Where the source is a table, the quote is the cells of one row or more, read left to right; find the row by its first cell. Cite as Duguid, R. (2026). Maximum super contribution base by year [Data set]. https://duguid.com.au/rates/maximum-contribution-base/. Verify against current ATO guidance before relying on a figure.
-
-## Worked example
-
-$99.60 super guarantee on a $1,000.00 payday, $32,499.60 annual cap. In a fictional 2026-27 example, an employee paid $270,000.00 earlier in the year and $1,000.00 on 3 September 2026 reaches the $270,830 annual cap after $830.00, attracting 12% on $830.00 ($99.60).
-
-Period: 2026-27 income year (annual base from 1 July 2026 under Payday Super). Basis: per-employer annual $270,830 qualifying earnings ceiling at 12% super guarantee; model paydays on the SGC and Payday Super calculator. Primary source: ATO super guarantee Tables 23 and 24 and Superannuation Guarantee (Administration) Act 1992 (checked 13 November 2026).
-
-## Common questions
-
-### What is the maximum super contribution base for 2026-27?
-
-$270,830 of qualifying earnings for the year, counted separately by each employer. An employer does not have to pay super guarantee on the earnings it pays above that.
-
-### Is the base annual or quarterly?
-
-Annual from 1 July 2026, when Payday Super started, and applied per employer. For quarters up to 30 June 2026 it was a quarterly amount, $62,500 for each quarter of 2025-26.
-
-### How is the base worked out?
-
-Concessional contributions cap, multiplied by 100, divided by the super guarantee charge percentage, rounded down to the nearest $10. That is the ATO’s published formula.
-
-### What is the most super guarantee an employer must pay for one employee in 2026-27?
-
-12% of $270,830, which is $32,499.60 for the year, before any salary sacrifice or additional contributions the employer chooses to make.
-
-Figures here reflect the sources named above as at the dates given. Check current ATO guidance or the legislation before relying on a figure.
-
-Maintained by Ryan Duguid as part of his Australian computational accounting tools. He is a Provisional CA ANZ Member. Source and contact.
-
-## Related
-
-- Super guarantee rate history
-- When is payday super due
-- Staff cost calculator
-- Division 7A benchmark interest rate
-- About Ryan Duguid
-
-## Links
-
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- super guarantee rates and thresholds: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee
-- Superannuation Guarantee (Administration) Act 1992: https://www.legislation.gov.au/C2004A04402/latest/text
-- Download the table as CSV: https://duguid.com.au/rates/maximum-contribution-base/maximum-contribution-base.csv
-- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
-- Source and contact: https://github.com/ryanduguid
-- Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
-- When is payday super due: https://duguid.com.au/tools/payday-super/
-- Staff cost calculator: https://duguid.com.au/tools/business-calculators/staff/
-- Division 7A benchmark interest rate: https://duguid.com.au/rates/div7a-benchmark-rate/
 - About Ryan Duguid: https://duguid.com.au/about/

@@ -50,6 +50,8 @@ The calculator gives an estimate for one employee and one payday or quarter, and
 
 Confirm the figure with the ATO or a registered tax agent before relying on it.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A $120.00 super guarantee contribution for the 30 July 2026 payday, due 11 August 2026 and received 25 August 2026, attracts a $0.74 super guarantee charge: $0.53 of notional earnings and a 40% uplift of $0.21. Notional earnings use the published general interest charge rates for those days, and the uplift is for an employer with no disqualifying ATO assessment or estimate and no approved voluntary disclosure. The calculator above opens on this case.
@@ -106,6 +108,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Payday Super calendar: https://duguid.com.au/tools/payday-super/business-days/
 - GIC table: https://duguid.com.au/rates/general-interest-charge/
 - Tax and Superannuation Laws Amendment (Norfolk Island Reforms) Act 2015: https://www.legislation.gov.au/C2015A00053/latest/text
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

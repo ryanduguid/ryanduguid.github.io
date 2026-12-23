@@ -37,9 +37,9 @@ Fictional worked example
 
 Result: $20,920.00 total tax and Medicare levy. In a fictional 2026-27 example, a single full-year Australian resident with $95,000 of taxable income owes $19,020.00 income tax ($4,020.00 at 15% from $18,201 to $45,000 plus $15,000.00 at 30% from $45,001 to $95,000) and $1,900.00 Medicare levy (2%). Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: Stage 3 resident marginal rates and 2% Medicare levy above $35,013, assuming no tax offsets, HELP repayment or Medicare levy surcharge. Primary source: ATO resident tax rates and Medicare Levy Act 1986 s 3(1) (checked 14 November 2026; Medicare thresholds checked 17 November 2026).
 
-The linked experimental income tax worksheet excludes levies and offsets; check its supported years.
+The income tax calculator estimates from the figures you enter; it does not decide whether an amount is assessable or deductible.
 
-Your tax return · Tax rates for Australian residents · Experimental tax worksheets and supported years
+Income tax calculator · Your tax return · Tax rates for Australian residents
 
 The bold answer was checked on 14 November 2026.
 
@@ -56,7 +56,7 @@ To claim a work-related expense, you must have paid it yourself without reimburs
 
 A receipt proves spending, but does not by itself establish deductibility.
 
-Deductions you can claim · Claiming deductions · Standard deduction for work-related expenses · Business use apportionment calculator
+Work expenses calculator · Deductions you can claim · Claiming deductions · Standard deduction for work-related expenses
 
 The bold answer was checked on 16 November 2026.
 
@@ -124,7 +124,7 @@ You can pay the ATO by BPAY, direct deposit, debit card, Government EasyPay, in 
 
 This website does not collect payments or supply bank details.
 
-Paying the ATO · How to pay · Other payment options
+ATO payment plan calculator · Paying the ATO · How to pay · Other payment options
 
 The bold answer was checked on 5 December 2026.
 
@@ -192,7 +192,7 @@ From 1 July 2026, the 16% personal tax rate fell to 15% and the cents per kilome
 
 An announcement is not evidence that a measure applied to your transaction. This is a review procedure, not an exhaustive legislative history.
 
-Your tax return · Tax rates for Australian residents · Payment deadlines for Payday Super · $20,000 instant asset write-off, new legislation · Cents per kilometre rates on this site · Announced tax measures and enacted law
+Announced tax measures and enacted law · Your tax return · Tax rates for Australian residents · Payment deadlines for Payday Super · $20,000 instant asset write-off, new legislation · Cents per kilometre rates on this site
 
 The bold answer was checked on 29 October 2026.
 
@@ -216,14 +216,14 @@ The linked repositories have different scopes and supported periods. A preparati
 
 ## Links
 
+- Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - Your tax return: https://www.ato.gov.au/individuals-and-families/your-tax-return
 - Tax rates for Australian residents: https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents
-- Experimental tax worksheets and supported years: https://github.com/ryanduguid/australian-accounting/tree/main/packages/australian-tax-calculators
 - Link to question 1: https://duguid.com.au/tools/accounting-questions/general-tax/#q1
+- Work expenses calculator: https://duguid.com.au/tools/individual-tax/work-expenses/
 - Deductions you can claim: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim
 - Claiming deductions: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/claiming-deductions
 - Standard deduction for work-related expenses: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/standard-deduction-for-work-related-expenses
-- Business use apportionment calculator: https://duguid.com.au/tools/business-calculators/business-use/
 - Link to question 2: https://duguid.com.au/tools/accounting-questions/general-tax/#q2
 - Pre-fill availability: https://www.ato.gov.au/individuals-and-families/your-tax-return/how-to-lodge-your-tax-return/lodge-your-tax-return-online-with-mytax/pre-fill-availability
 - Preparing your tax return: https://www.ato.gov.au/individuals-and-families/your-tax-return/before-you-prepare-your-tax-return/preparing-your-tax-return
@@ -235,6 +235,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Due dates for lodging and paying your BAS: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/due-dates-for-lodging-and-paying-your-bas
 - Finalise your STP data by 14 July: https://www.ato.gov.au/businesses-and-organisations/small-business-newsroom/finalise-your-stp-data-by-14-july
 - Link to question 5: https://duguid.com.au/tools/accounting-questions/general-tax/#q5
+- ATO payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
 - Paying the ATO: https://www.ato.gov.au/individuals-and-families/paying-the-ato
 - How to pay: https://www.ato.gov.au/individuals-and-families/paying-the-ato/how-to-pay
 - Other payment options: https://www.ato.gov.au/individuals-and-families/paying-the-ato/how-to-pay/other-payment-options
@@ -246,10 +247,10 @@ The linked repositories have different scopes and supported periods. A preparati
 - How to lodge your tax return: https://www.ato.gov.au/individuals-and-families/your-tax-return/how-to-lodge-your-tax-return
 - Link to question 8: https://duguid.com.au/tools/accounting-questions/general-tax/#q8
 - Link to question 9: https://duguid.com.au/tools/accounting-questions/general-tax/#q9
+- Announced tax measures and enacted law: https://duguid.com.au/rates/announced-not-yet-law/
 - Payment deadlines for Payday Super: https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/payment-deadlines-for-payday-super
 - $20,000 instant asset write-off, new legislation: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/20000-dollars-instant-asset-write-off
 - Cents per kilometre rates on this site: https://duguid.com.au/rates/cents-per-kilometre/
-- Announced tax measures and enacted law: https://duguid.com.au/rates/announced-not-yet-law/
 - Link to question 10: https://duguid.com.au/tools/accounting-questions/general-tax/#q10
 - 100 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Deductions: https://duguid.com.au/tools/accounting-questions/deductions/

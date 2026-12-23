@@ -59,6 +59,8 @@ The calculator applies the 2026-27 schedules only, to a resident claiming the ta
 
 Confirm the figures with the ATO’s tax withheld calculator or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 As at 19 November 2026, under the withholding schedules for 2026-27, a resident employee claiming the tax-free threshold paid $1,400 a week with a study loan has $641 withheld when a $900 bonus is spread over 52 pays by Method A. The calculator above opens on this case.
@@ -101,6 +103,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - take-home pay calculator: https://duguid.com.au/tools/individual-tax/take-home-pay/
 - tax withheld calculator: https://www.ato.gov.au/calculators-and-tools/tax-withheld-calculator
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/bonus-withholding/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/

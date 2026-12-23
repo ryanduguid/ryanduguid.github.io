@@ -32,6 +32,8 @@ For 2026-27, the instalment amount the ATO notifies already includes its GDP adj
 
 The calculator does not work out instalment income, the tax on it or whether you can choose between the 2 options. It does not cover monthly instalments, the 2 instalments a year some payers make, annual instalments or consolidated groups, and it does not estimate general interest charge on a variation that proves too low. It does not check whether you may claim a credit or when an instalment is due. Confirm the figures with the ATO’s PAYG instalments calculator or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 Instalment income of $20,100.00 at a 1.7% instalment rate gives a $341.00 PAYG instalment, with the cents dropped from $341.70. The calculator above opens on this case.
@@ -72,6 +74,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/payg-instalments/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

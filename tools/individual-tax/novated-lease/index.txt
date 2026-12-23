@@ -69,6 +69,8 @@ The calculator covers the FBT years ending 31 March 2024 to 2027, for one car an
 
 Confirm the figures with your employer, your lease provider or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A resident with no study loan on $100,000.00 who novates an FBT-exempt $60,000.00 battery electric car, first held and used on 1 April 2026 and first sold in 2025-26 under that year's $91,387.00 luxury car tax threshold, saves $6,047.48 in 2026-27. The saving is against paying its $16,000.00 of costs after tax, with private hospital cover and the car available for private use every day of the FBT year. The calculator above opens on this case.
@@ -108,6 +110,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/novated-lease/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/

@@ -36,6 +36,8 @@ For an employment-related debt waiver fringe benefit, enter the taxable value at
 
 The calculator assumes a non-exempt employment-related debt waiver when that option is selected. It does not assess whether the section 58P minor benefits exemption applies to a qualifying infrequent and irregular debt waiver with a notional taxable value of less than $300 (as recognised in TD 2008/11 paragraph 14), nor does it decide as a matter of fact whether a write-off is a genuine commercial bad debt or whether a waiver was provided in respect of employment. It does not cover income tax bad debt deductions (section 25-35 of the Income Tax Assessment Act 1997), commercial debt forgiveness under Division 245, Division 7A deemed dividends when a private company forgives a shareholder’s or associate’s debt (section 109F of the Income Tax Assessment Act 1936) or GST bad debt adjustments (Division 21 of the GST Act). It values one benefit for a taxable employer and does not apply not-for-profit rebates (section 65J) or capping thresholds (section 57A). Confirm the figures with the ATO’s guide or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 An employer that waives $5,000.00 owed by an employee in 2026-27 in respect of employment has a $5,000.00 taxable value, a $9,433.96 grossed-up taxable value and $4,433.96 of FBT. The calculator above opens on this case.
@@ -69,6 +71,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - FBT return calculator: https://duguid.com.au/tools/business-calculators/fbt-return/
 - commercial debt forgiveness under Division 245: https://duguid.com.au/tools/business-calculators/debt-forgiveness/
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/fbt-debt-waiver/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

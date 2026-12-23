@@ -36,7 +36,7 @@
       "6a78072d3636169935318ccde794011b712d3d21503c0ecb2725510dd905197f"
     ],
     "evidence/index.html": [
-      "d23ce0f1fb0327b5d1a4fd271fcd057d8b8d54d42172c51a6ac868712ff07c03"
+      "dfa3157215ad807b26d12734eaf519d85753394a8d40d9963671a97072b4a3fe"
     ],
     "examples/profit-vs-cash-flow/index.html": [
       "19ef6b679623ecc764721c7d648b89c496a2b1fb36e4154112d6b5455758cd18"
@@ -626,13 +626,14 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "3894b71ba063a0ce156111fd2ff14a9dc9c863b92cbfc1c603646aab330d2370"
+    "sitemap.xml": "d5d924f8b5ad555d4c6ab68734188127598fcab5da8f309ce2195fdba21bdc42"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
       "/evidence/#sources-and-review-dates",
       "https://www.legislation.gov.au/F2026L00785/asmade",
       "https://www.legislation.gov.au/F2024L00697/asmade",
+      "https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/cents-per-kilometre/",
       "#rate-by-income-year",
       "#why-the-rate-changed",
       "#how-the-method-works",
@@ -652,6 +653,7 @@
       "https://www.legislation.gov.au/C1936A00027/latest/text",
       "https://www.rba.gov.au/statistics/tables/",
       "https://www.ato.gov.au/tax-rates-and-codes/division-7a-benchmark-interest-rate",
+      "https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/div7a-benchmark-rate/",
       "#rate-by-income-year",
       "#how-to-work-it-out",
       "#what-the-rate-is-for",
@@ -672,6 +674,7 @@
       "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
       "https://www.legislation.gov.au/C2025A00057/asmade",
       "https://www.legislation.gov.au/C2004A04402/latest/text",
+      "https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/super-guarantee/",
       "#current-rate",
       "#rate-history",
       "#worked-example",
@@ -691,9 +694,9 @@
     ]
   },
   "protected_main_text": {
-    "rates/cents-per-kilometre/index.html": "d3f218f7bd7fa4d190f9c429209d9fce1828f4197069d6b0616d8a0abe58805e",
-    "rates/div7a-benchmark-rate/index.html": "349b1197a516da7c28e8aec1b43817d2eb7166e6606891e8b03750f4c5b6ccb1",
-    "rates/super-guarantee/index.html": "0cbdba5eb572c4af581f5505530c22b9f3b2d423b40eed889487ca5486ea2df4"
+    "rates/cents-per-kilometre/index.html": "0a8dfaded00e6d71dc10c2c9f9146906938357957125bad2d8866634ea9ec30e",
+    "rates/div7a-benchmark-rate/index.html": "aaff7b0b28362f84f4777c4befc8b8d5561fc94269998542522068038df1d960",
+    "rates/super-guarantee/index.html": "7f956e2e5fc37145115e5353ee0c175ca1952c54669a65ffc572c1f955317733"
   },
   "protected_text": {
     "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 8306,

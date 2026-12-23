@@ -60,6 +60,8 @@ The calculator refuses a person who held a temporary visa at any time in the yea
 
 It leaves out contributions your fund had not received by 30 June, LISTO the ATO estimates without a return, concessional contributions to constitutionally protected funds and other amounts LISTO disregards, a deceased person’s income, interest on late payments, and 2019-20 and earlier. It does not cover 2027-28, when the law changes LISTO and the co-contribution thresholds are not yet published. It takes each amount and answer as you enter them; confirm them with your fund, the ATO or a registered tax agent.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 For 2023-24, a resident has $35,000 of assessable income, no reportable fringe benefits, no reportable employer super contributions and no business deductions, so a total income under section 8 of the co-contribution Act of $35,000, all of it eligible income. They make $1,040 of personal super contributions without claiming a deduction, are under the age limit, have lodged a return, held no temporary visa, stayed within the non-concessional cap and had a total super balance below the cap, so they get a super co-contribution of $500: half the contributions is $520, capped at $500. The calculator above opens on this case.
@@ -101,6 +103,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/government-super/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/

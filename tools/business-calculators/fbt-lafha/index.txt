@@ -40,6 +40,8 @@ Use item 23G in the FBT return calculator. This cash allowance uses Type 2 gross
 
 The calculator excludes business travel, reimbursements, employer rebates and caps. For an employee’s usual residence, see the housing fringe benefits calculator.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 A living-away-from-home allowance of $23,640.00 with $14,000.00 of exempt accommodation and $7,960.00 of exempt food leaves $1,680.00 taxable. The Type 2 grossed-up value is $3,169.81 and FBT is $1,489.81. The calculator above opens on this case.
@@ -77,6 +79,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - FBT return calculator: https://duguid.com.au/tools/business-calculators/fbt-return/
 - housing fringe benefits calculator: https://duguid.com.au/tools/business-calculators/fbt-housing/
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/fbt-lafha/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

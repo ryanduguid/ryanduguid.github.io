@@ -18,6 +18,8 @@ Sources & method
 
 Read on 14 November 2026 from the ATO’s Study and training loan repayment thresholds and rates page (Tables 1 to 7, last updated 30 June 2026).
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 The interactive chart needs JavaScript. The published table below gives all values.
 
 2026-27 study and training loan repayment rates by bracket (marginal up to $186,050; 10% of whole income from $186,051).
@@ -104,6 +106,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Study and training loan repayment thresholds and rates: https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/study-loan-repayment/
 - Download the table as CSV: https://duguid.com.au/rates/study-loan-repayment/study-loan-repayment-thresholds.csv
 - study loan repayment calculator: https://duguid.com.au/tools/individual-tax/study-loan/
 - Source and contact: https://github.com/ryanduguid

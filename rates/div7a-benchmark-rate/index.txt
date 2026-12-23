@@ -18,6 +18,8 @@ Sources & method
 
 Rates below are derived from section 109N(2) of the Income Tax Assessment Act 1936 and the Reserve Bank of Australia statistical table F5, Indicator Lending Rates, series FILRHLBVS, Lending rates; Housing loans; Banks; Variable; Standard; Owner-occupier, read 28 August 2026. The May 2026 series value is 8.77% and the May 2025 value is 8.37%. The rates for 2021-22 to 2026-27 were rechecked against the ATO benchmark rate table on 14 September 2026.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 The interactive chart needs JavaScript. The published table below gives all values.
 
 Statutory Division 7A benchmark interest rate by income year, plotted from the table below.
@@ -98,6 +100,7 @@ These figures are derived from the Reserve Bank series the Act names, on the dat
 - section 109N(2) of the Income Tax Assessment Act 1936: https://www.legislation.gov.au/C1936A00027/latest/text
 - statistical table F5: https://www.rba.gov.au/statistics/tables/
 - ATO benchmark rate table: https://www.ato.gov.au/tax-rates-and-codes/division-7a-benchmark-interest-rate
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/div7a-benchmark-rate/
 - Download the table as CSV: https://duguid.com.au/rates/div7a-benchmark-rate/div7a-benchmark-rates.csv
 - Division 7A loan calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - Cents per kilometre rate for car expenses: https://duguid.com.au/rates/cents-per-kilometre/

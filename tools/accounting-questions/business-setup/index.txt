@@ -86,7 +86,7 @@ A sole trader reports business income as their own and is personally liable for 
 
 A lower company tax rate alone does not establish a lower total cost or a suitable structure.
 
-Starting, registering or closing a business · Difference between a sole trader and a company, business.gov.au · Changes to company tax rates · 13-week cash forecast
+Sole trader or company calculator · Starting, registering or closing a business · Difference between a sole trader and a company, business.gov.au · Changes to company tax rates
 
 The bold answer was checked on 27 September 2026.
 
@@ -107,7 +107,7 @@ Result: $18,320.00 annual tax and Medicare levy ($4,580.00 a quarter, or $183.20
 
 A fixed percentage of sales can miss deductions, other income and tax already paid.
 
-Your tax return · Starting PAYG instalments · 13-week cash forecast
+Sole trader tax calculator · Your tax return · Starting PAYG instalments
 
 The bold answer was checked on 27 September 2026.
 
@@ -141,7 +141,7 @@ What you draw doesn’t change what a sole trader reports: all your business inc
 
 A sole trader’s drawings do not set the amount of taxable business profit.
 
-Starting, registering or closing a business · Using business money and assets · 13-week cash forecast
+13-week cash forecast · Starting, registering or closing a business · Using business money and assets
 
 The bold answer was checked on 27 September 2026.
 
@@ -158,7 +158,7 @@ For income that is mainly a reward for your personal effort or skill, the PSI ru
 
 An ABN or company structure does not by itself switch off the PSI rules.
 
-Starting, registering or closing a business · The PSI 80% rule
+Personal services income calculator · Starting, registering or closing a business · The PSI 80% rule
 
 The bold answer was checked on 27 September 2026.
 
@@ -192,7 +192,7 @@ Only if you meet the non-commercial loss rules: your income for the income requi
 
 A loss in the accounts does not automatically offset salary in the tax return.
 
-Starting, registering or closing a business · Non-commercial losses
+Sole trader tax calculator · Starting, registering or closing a business · Non-commercial losses
 
 The bold answer was checked on 27 September 2026.
 
@@ -223,17 +223,20 @@ The linked repositories have different scopes and supported periods. A preparati
 - Starting, registering or closing a business: https://www.ato.gov.au/businesses-and-organisations/starting-registering-or-closing-a-business
 - Are you in business?: https://www.ato.gov.au/businesses-and-organisations/starting-registering-or-closing-a-business/starting-your-own-business/are-you-in-business
 - Link to question 23: https://duguid.com.au/tools/accounting-questions/business-setup/#q23
+- Sole trader or company calculator: https://duguid.com.au/tools/business-calculators/sole-trader-company/
 - Difference between a sole trader and a company, business.gov.au: https://business.gov.au/planning/business-structures-and-types/business-structures/difference-between-a-sole-trader-and-a-company
 - Changes to company tax rates: https://www.ato.gov.au/tax-rates-and-codes/company-tax-rate-changes
-- 13-week cash forecast: https://duguid.com.au/tools/business-calculators/cash/
 - Link to question 24: https://duguid.com.au/tools/accounting-questions/business-setup/#q24
+- Sole trader tax calculator: https://duguid.com.au/tools/individual-tax/sole-trader/
 - Your tax return: https://www.ato.gov.au/individuals-and-families/your-tax-return
 - Starting PAYG instalments: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/payg-instalments/starting-payg-instalments
 - Link to question 25: https://duguid.com.au/tools/accounting-questions/business-setup/#q25
 - Set up your business bank account, business.gov.au: https://business.gov.au/finance/set-up-your-finances/set-up-your-business-bank-account
 - Link to question 26: https://duguid.com.au/tools/accounting-questions/business-setup/#q26
+- 13-week cash forecast: https://duguid.com.au/tools/business-calculators/cash/
 - Using business money and assets: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/tax-time/tax-time-toolkits/tax-time-toolkit-small-business/small-business-guides/using-business-money-and-assets
 - Link to question 27: https://duguid.com.au/tools/accounting-questions/business-setup/#q27
+- Personal services income calculator: https://duguid.com.au/tools/business-calculators/psi-determination/
 - The PSI 80% rule: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/personal-services-income/working-out-if-the-psi-rules-apply/self-assessing-as-a-psb
 - Link to question 28: https://duguid.com.au/tools/accounting-questions/business-setup/#q28
 - Types of activities in the sharing economy: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/sharing-economy-and-tax/types-of-activities-in-the-sharing-economy

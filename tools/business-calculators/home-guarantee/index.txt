@@ -54,6 +54,8 @@ Under Part 5A of the Housing Australia Investment Mandate Direction 2018, Housin
 
 The calculator does not assess eligibility, reserve a guarantee place or replace a lender’s credit assessment. Housing Australia and a participating lender decide each guarantee (section 29C(1)(b)), and Housing Australia’s guidance says the purchase price must not exceed the cap either. The calculator excludes the New Home Guarantee (section 29IA), the closed Regional First Home Buyer Guarantee (section 29IBA(9)), construction-loan rules (sections 29CA and 29CB) and refinancing (section 29C(4)). For an issue date before 1 July 2026, subsections 29C(2)(i) and 29C(2B)(c) required a ratio ‘between’ 80 and 95 or 98 per cent, so the calculator refuses an exact 80%, 95% or 98% ratio in that period. Housing Australia now titles the scheme the Australian Government 5% Deposit Scheme with no income caps or place limits from 1 October 2025. General information only, not financial advice.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 On 3 August 2026 in 2026-27, a First Home Guarantee loan of $1,425,000 in a New South Wales capital city or regional centre for 2 borrowers on a $1,500,000 home gives a 95.00% loan-to-value ratio and $75,000 deposit. It sits within the $1,500,000 price cap, assuming every eligibility fact of the Housing Australia Investment Mandate Direction holds. The calculator above opens on this case.
@@ -90,6 +92,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/home-guarantee/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/

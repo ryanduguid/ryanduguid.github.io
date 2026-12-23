@@ -35,7 +35,7 @@ GST is 10% of the GST-exclusive price. To find the GST included in a GST-inclusi
 
 The calculator does not classify GST-free, input-taxed or mixed supplies.
 
-ATO GST guidance · How GST works · Calculating sales using the calculation worksheet · GST calculator
+GST calculator · ATO GST guidance · How GST works · Calculating sales using the calculation worksheet
 
 The bold answer was checked on 27 September 2026.
 
@@ -103,7 +103,7 @@ If a customer asks, you must issue a tax invoice within 28 days for any sale ove
 
 Requirements depend on the amount and nature of the sale; a heading alone does not make an invoice valid.
 
-ATO GST guidance · Tax invoices
+Tax invoice maker · ATO GST guidance · Tax invoices
 
 The bold answer was checked on 27 September 2026.
 
@@ -124,7 +124,7 @@ Result: GST component payable is $1,200.00 ($3,000.00 label 1A less $1,800.00 la
 
 The linked readiness gate checks a prepared pack. It does not prepare the BAS, decide tax treatment or authorise lodgement.
 
-ATO business activity statements · GST reporting methods · Simpler BAS GST bookkeeping guide · BAS pack readiness checks
+BAS pack readiness checks · ATO business activity statements · GST reporting methods · Simpler BAS GST bookkeeping guide
 
 The bold answer was checked on 27 September 2026.
 
@@ -141,7 +141,7 @@ Quarterly BAS is due on 28 October, 28 February, 28 April and 28 July. Monthly B
 
 General quarterly dates can differ from the dates that apply to your account.
 
-ATO GST guidance · Due dates for lodging and paying your BAS · 13-week cash forecast
+BAS due dates · ATO GST guidance · Due dates for lodging and paying your BAS
 
 The bold answer was checked on 27 September 2026.
 
@@ -175,7 +175,7 @@ On the cash basis, you account for GST on the BAS covering the period in which y
 
 A control account balance is not automatically the GST payable for one BAS period. The linked gate tests supplied tie-outs; it does not investigate reconciling items.
 
-ATO GST guidance · Choosing an accounting method for GST · BAS pack readiness checks
+BAS pack readiness checks · ATO GST guidance · Choosing an accounting method for GST
 
 The bold answer was checked on 27 September 2026.
 
@@ -192,7 +192,7 @@ You can generally correct a GST error on a later BAS lodged within the period of
 
 Do not choose a later-period correction without checking the period of review and the 4-year credit time limit.
 
-ATO GST guidance · How to correct GST errors · GST errors that can’t be corrected on a later BAS
+GST corrections calculator · ATO GST guidance · How to correct GST errors · GST errors that can’t be corrected on a later BAS
 
 The bold answer was checked on 27 September 2026.
 
@@ -216,10 +216,10 @@ The linked repositories have different scopes and supported periods. A preparati
 
 ## Links
 
+- GST calculator: https://duguid.com.au/tools/business-calculators/gst/
 - ATO GST guidance: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst
 - How GST works: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/how-gst-works
 - Calculating sales using the calculation worksheet: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/completing-your-bas-for-gst/complete-your-bas/step-2-calculating-sales-using-the-calculation-worksheet
-- GST calculator: https://duguid.com.au/tools/business-calculators/gst/
 - Link to question 31: https://duguid.com.au/tools/accounting-questions/gst-bas/#q31
 - Registering for GST: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/registering-for-gst
 - Link to question 32: https://duguid.com.au/tools/accounting-questions/gst-bas/#q32
@@ -227,19 +227,21 @@ The linked repositories have different scopes and supported periods. A preparati
 - Input-taxed sales: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/when-to-charge-gst-and-when-not-to/input-taxed-sales
 - Link to question 33: https://duguid.com.au/tools/accounting-questions/gst-bas/#q33
 - Link to question 34: https://duguid.com.au/tools/accounting-questions/gst-bas/#q34
+- Tax invoice maker: https://duguid.com.au/tools/business-calculators/tax-invoice/
 - Tax invoices: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/tax-invoices
 - Link to question 35: https://duguid.com.au/tools/accounting-questions/gst-bas/#q35
+- BAS pack readiness checks: https://duguid.com.au/tools/workpaper-review-gate/
 - ATO business activity statements: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas
 - GST reporting methods: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/goods-and-services-tax-gst/gst-reporting-methods
 - Simpler BAS GST bookkeeping guide: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/goods-and-services-tax-gst/simpler-bas-gst-bookkeeping-guide
-- BAS pack readiness checks: https://duguid.com.au/tools/workpaper-review-gate/
 - Link to question 36: https://duguid.com.au/tools/accounting-questions/gst-bas/#q36
+- BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 - Due dates for lodging and paying your BAS: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/due-dates-for-lodging-and-paying-your-bas
-- 13-week cash forecast: https://duguid.com.au/tools/business-calculators/cash/
 - Link to question 37: https://duguid.com.au/tools/accounting-questions/gst-bas/#q37
 - Choosing an accounting method for GST: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/accounting-for-gst-in-your-business/choosing-an-accounting-method
 - Link to question 38: https://duguid.com.au/tools/accounting-questions/gst-bas/#q38
 - Link to question 39: https://duguid.com.au/tools/accounting-questions/gst-bas/#q39
+- GST corrections calculator: https://duguid.com.au/tools/business-calculators/gst-corrections/
 - How to correct GST errors: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/completing-your-bas-for-gst/correcting-gst-errors/how-to-correct-gst-errors
 - GST errors that can’t be corrected on a later BAS: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/completing-your-bas-for-gst/correcting-gst-errors/gst-errors-that-cannot-be-corrected-on-a-later-bas
 - Link to question 40: https://duguid.com.au/tools/accounting-questions/gst-bas/#q40

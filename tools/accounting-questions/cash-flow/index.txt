@@ -39,7 +39,7 @@ Result: minus $100.00 lowest weekly cash and a $200.00 funding gap to the $100.0
 
 Weekly closing balances can hide a shortage within the week; review daily timing where cash is tight.
 
-Set up a cash flow statement · 13-week cash forecast
+13-week cash forecast · Set up a cash flow statement
 
 Link to question 61
 
@@ -54,7 +54,7 @@ Profit and cash diverge because income and expenses can be recognised at differe
 
 Loan proceeds and principal repayments affect cash without being ordinary trading revenue and expense.
 
-Set up a cash flow statement · Fictional Newcastle cash flow workbook
+Fictional Newcastle cash flow workbook · Set up a cash flow statement
 
 Link to question 62
 
@@ -69,7 +69,7 @@ Schedule the actual expected liabilities and payment dates, then choose a buffer
 
 The forecast reserves supplied amounts; it does not calculate statutory liabilities from sales.
 
-Set up a cash flow statement · 13-week cash forecast
+13-week cash forecast · Set up a cash flow statement
 
 Link to question 63
 
@@ -84,7 +84,7 @@ Move the expected receipt to its revised date and compare the lowest cash balanc
 
 The browser scenario accepts whole weeks, so it is not an exact day-based simulation.
 
-Set up a cash flow statement · 13-week cash forecast
+13-week cash forecast · Set up a cash flow statement
 
 Link to question 64
 
@@ -99,7 +99,7 @@ Compare the extra cash costs of hiring with conservative additional receipts and
 
 Annual profitability does not establish that each payroll payment will be affordable.
 
-Set up a cash flow statement · Staff cost calculator
+Staff cost calculator · Set up a cash flow statement
 
 Link to question 65
 
@@ -114,7 +114,7 @@ Compare the timing and total payments of outright purchase and finance.
 
 The loan calculator assumes fixed monthly payments with no fees or balloon. Tax and ownership effects require separate review.
 
-Set up a cash flow statement · Monthly loan payment calculator
+Monthly loan payment calculator · Set up a cash flow statement
 
 Link to question 66
 
@@ -129,7 +129,7 @@ Find the lowest forecast balance and compare it with the cash buffer you need.
 
 A calculated gap is not a credit approval or proof that borrowing is suitable.
 
-Set up a cash flow statement · 13-week cash forecast
+13-week cash forecast · Set up a cash flow statement
 
 Link to question 67
 
@@ -159,7 +159,7 @@ Plan from the seasonal payment and receipt pattern, including the costs incurred
 
 A straight average month can conceal the quarter’s lowest cash balance.
 
-Set up a cash flow statement · 13-week cash forecast
+13-week cash forecast · Set up a cash flow statement
 
 Link to question 69
 
@@ -174,7 +174,7 @@ Replace completed periods with reconciled actuals and explain the difference bef
 
 Do not overwrite the old forecast if you still need it to explain accuracy and decisions.
 
-Set up a cash flow statement · Budget variance calculator
+Budget variance calculator · Set up a cash flow statement
 
 Link to question 70
 
@@ -196,8 +196,8 @@ The linked repositories have different scopes and supported periods. A preparati
 
 ## Links
 
-- Set up a cash flow statement: https://business.gov.au/finance/cash-flow/set-up-a-cash-flow-statement
 - 13-week cash forecast: https://duguid.com.au/tools/business-calculators/cash/
+- Set up a cash flow statement: https://business.gov.au/finance/cash-flow/set-up-a-cash-flow-statement
 - Link to question 61: https://duguid.com.au/tools/accounting-questions/cash-flow/#q61
 - Fictional Newcastle cash flow workbook: https://duguid.com.au/evaluate/#profit-and-cash
 - Link to question 62: https://duguid.com.au/tools/accounting-questions/cash-flow/#q62

@@ -10,7 +10,7 @@ Check the records behind each tool, from its published release to the tests you 
 
 Verify a release Inspect a source Reproduce a result
 
-Last reviewed 20 December 2026.
+Last reviewed 23 December 2026.
 
 ## Results you can check
 
@@ -39,6 +39,18 @@ Queensland payroll tax interstate deduction ($1,356,789 QLD wages of $1,789,776 
 Western Australia payroll tax ($1,104,000 annual wages; $1,200,000 local and $1,000,000 of $4,000,000 interstate) | RevenueWA (Payroll tax employer guide) | 2026-27 ($1,000,000 threshold, 5.5% rate) | $1,104,000 reproduced exactly; local and interstate examples retain cents where guide rounds deduction to the dollar first; source read 17 November 2026; automated test active 7 December 2026 | scripts/business-calculators.test.mjs (RevenueWA payroll tax test)
 South Australia payroll tax deductions and phased rate ($800,000 of $1,600,000; $500,000 of $2,000,000) | RevenueSA (Guide to Legislation 2026-27, v2026-27.01) | 2026-27 ($1,500,000 threshold, Sch 1 cl 5(2) phased rate) | Deductions reproduced exactly; phased rate follows statutory 2.475% where guide table truncates to 2.47%; source read 17 November 2026; automated test active 7 December 2026 | scripts/business-calculators.test.mjs (RevenueSA payroll tax test)
 Tasmania payroll tax annual adjustment (Example 1: $2,400,000 TAS only; Example 2: $2,400,000 of $3,000,000) | State Revenue Office Tasmania | 2025-26 and 2026-27 (unchanged 4% and 6.1% tiers) | Reproduced exactly; source read 17 November 2026; automated test active 7 December 2026 | scripts/business-calculators.test.mjs (SRO Tasmania payroll tax test)
+
+## How figures are checked
+
+The date beside a figure is the day its source was read for this site. The check behind it depends on the kind of page.
+
+- Rate tables. Each table links the law, notice or official page it was read from. The rates register also records how each of its rows was read: by a program, or by a named person. Both rows published so far, for the Coal LSL levy, were read by a program.
+- Depreciation lives. On 13 November 2026 a program compared all 7,430 effective lives with the Federal Register of Legislation’s Word version and authorised PDF of LI 2025/20. No description, life, mark or date differed.
+- Calculators. Automated tests run fictional inputs through every calculator, including values at limits and thresholds. Some also reproduce the official worked examples listed above. Many are compared with Ryan Duguid’s own australian-accounting calculators, which shows that the page follows the same method, not that the method reads the law correctly.
+- Accounting answers. A bold answer shows the day it was compared with the sources linked below it.
+- The published site. Once a day a test works out known results in 4 calculators and the depreciation finder on this site, and reads 20 depreciation pages.
+
+Each calculator and rate table has a link to report a wrong figure.
 
 ## From monthly close to a cash forecast
 
@@ -228,6 +240,7 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - scripts/business-calculators.test.mjs: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - scripts/depreciation-rates.test.mjs: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/depreciation-rates.test.mjs
 - scripts/work-expenses.test.mjs: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/work-expenses.test.mjs
+- rates register: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/rates/register/README.md
 - Monthly values and review states (CSV, AUD): https://duguid.com.au/assets/examples/quarter-close-to-forecast/quarter-monthly.csv
 - October reader report (JSON): https://duguid.com.au/assets/examples/quarter-close-to-forecast/2026-10-31.json
 - November reader report (JSON): https://duguid.com.au/assets/examples/quarter-close-to-forecast/2026-11-30.json

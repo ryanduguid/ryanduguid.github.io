@@ -18,6 +18,8 @@ Sources & method
 
 Read on 14 November 2026 from the ATO’s Schedule 1 coefficients page and its About this schedule (applies to payments made from 1 July 2026), Using a formula, Working out the weekly earnings and Withholding amounts sample data pages (each published 17 June 2026). The sample data shows nil scale 2 withholding on weekly earnings of $361.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Tax-free threshold claimed (scale 2)
 
 No coefficients below $362 a week. Each range is a weekly earnings amount x less than the figure shown.
@@ -97,6 +99,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Using a formula: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/using-a-formula
 - Working out the weekly earnings: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/working-out-the-weekly-earnings
 - Withholding amounts sample data: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/sample-data/withholding-amounts-sample-data
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/payg-withholding/
 - Download the table as CSV: https://duguid.com.au/rates/payg-withholding/schedule-1-coefficients.csv
 - take-home pay calculator: https://duguid.com.au/tools/individual-tax/take-home-pay/
 - Source and contact: https://github.com/ryanduguid

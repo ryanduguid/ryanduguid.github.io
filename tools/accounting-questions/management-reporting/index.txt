@@ -39,7 +39,7 @@ Result: 300 units ($30,000.00 of sales) to break even. In a fictional monthly bu
 
 The calculator assumes one product or a stable representative mix; it excludes tax and financing cash timing.
 
-Choose a pricing strategy · Break-even calculator
+Break-even calculator · Choose a pricing strategy
 
 Link to question 71
 
@@ -54,7 +54,7 @@ Gross margin divides gross profit by revenue. Markup divides gross profit by cos
 
 A zero denominator has no meaningful percentage; the calculator leaves that percentage undefined.
 
-Choose a pricing strategy · Margin and markup calculator
+Margin and markup calculator · Choose a pricing strategy
 
 Link to question 72
 
@@ -69,7 +69,7 @@ Divide annual costs plus target profit by realistic billable hours.
 
 The calculated rate is a cost recovery target before GST; customers’ willingness to pay needs separate evidence.
 
-Choose a pricing strategy · Hourly pricing calculator
+Hourly pricing calculator · Choose a pricing strategy
 
 Link to question 73
 
@@ -84,7 +84,7 @@ Build contribution by customer, job or service line from consistent revenue and 
 
 An allocation method can change apparent profitability without changing total business profit.
 
-Choose a pricing strategy · Margin and markup calculator
+Margin and markup calculator · Choose a pricing strategy
 
 Link to question 74
 
@@ -99,7 +99,7 @@ Compare actual and budget figures for the same period and accounting basis, then
 
 The variance calculator measures the difference; it cannot infer its cause from two numbers.
 
-Set up a cash flow statement · Budget variance calculator
+Budget variance calculator · Set up a cash flow statement
 
 Link to question 75
 
@@ -114,7 +114,7 @@ Review profit, financial position and cash together, with the balances that expl
 
 Choose detail that changes a decision; a larger dashboard does not necessarily improve the review.
 
-Set up a cash flow statement · Monthly close review pack
+Monthly Close Controls · Set up a cash flow statement
 
 Link to question 76
 
@@ -129,7 +129,7 @@ Choose the ATO industry and turnover range that match your business and reportin
 
 The linked benchmark tool uses specified historical datasets; a difference is not proof of an error or non-compliance.
 
-ATO benchmark comparison method
+ATO benchmark comparison · ATO benchmark comparison method
 
 Link to question 77
 
@@ -144,7 +144,7 @@ Separate the accounting basis for recognising revenue from the amount billed.
 
 The existing tool covers construction cost-to-cost schedules; it does not classify every service contract.
 
-Record keeping for business · Construction WIP schedule
+Construction WIP schedule · Record keeping for business
 
 Link to question 78
 
@@ -159,7 +159,7 @@ Higher sales can coincide with a lower margin when prices, product mix or costs 
 
 A total sales comparison alone cannot identify which driver reduced margin.
 
-Choose a pricing strategy · Margin and markup calculator
+Margin and markup calculator · Choose a pricing strategy
 
 Link to question 79
 
@@ -174,7 +174,7 @@ Start with reconciled exports and a small set of decisions the report needs to s
 
 The export tool supplies data; this guide does not install a Power BI connector or grant Xero access.
 
-Record keeping for business · Xero trial balance export
+Xero trial balance export · Record keeping for business
 
 Link to question 80
 
@@ -196,23 +196,23 @@ The linked repositories have different scopes and supported periods. A preparati
 
 ## Links
 
-- Choose a pricing strategy: https://business.gov.au/products-and-services/choose-a-pricing-strategy
 - Break-even calculator: https://duguid.com.au/tools/business-calculators/break-even/
+- Choose a pricing strategy: https://business.gov.au/products-and-services/choose-a-pricing-strategy
 - Link to question 71: https://duguid.com.au/tools/accounting-questions/management-reporting/#q71
 - Margin and markup calculator: https://duguid.com.au/tools/business-calculators/margin/
 - Link to question 72: https://duguid.com.au/tools/accounting-questions/management-reporting/#q72
 - Hourly pricing calculator: https://duguid.com.au/tools/business-calculators/hourly/
 - Link to question 73: https://duguid.com.au/tools/accounting-questions/management-reporting/#q73
 - Link to question 74: https://duguid.com.au/tools/accounting-questions/management-reporting/#q74
-- Set up a cash flow statement: https://business.gov.au/finance/cash-flow/set-up-a-cash-flow-statement
 - Budget variance calculator: https://duguid.com.au/tools/business-calculators/variance/
+- Set up a cash flow statement: https://business.gov.au/finance/cash-flow/set-up-a-cash-flow-statement
 - Link to question 75: https://duguid.com.au/tools/accounting-questions/management-reporting/#q75
-- Monthly close review pack: https://github.com/ryanduguid/accounting-review-pipeline
+- Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
 - Link to question 76: https://duguid.com.au/tools/accounting-questions/management-reporting/#q76
-- ATO benchmark comparison method: https://duguid.com.au/tools/ato-benchmarks/
+- ATO benchmark comparison: https://duguid.com.au/tools/ato-benchmarks/
 - Link to question 77: https://duguid.com.au/tools/accounting-questions/management-reporting/#q77
-- Record keeping for business: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/record-keeping-for-business
 - Construction WIP schedule: https://duguid.com.au/tools/wip-schedule/
+- Record keeping for business: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/record-keeping-for-business
 - Link to question 78: https://duguid.com.au/tools/accounting-questions/management-reporting/#q78
 - Link to question 79: https://duguid.com.au/tools/accounting-questions/management-reporting/#q79
 - Xero trial balance export: https://duguid.com.au/tools/xero-trial-balance/

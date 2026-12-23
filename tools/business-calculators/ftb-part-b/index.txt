@@ -54,6 +54,8 @@ The calculator works the annual Family Tax Benefit Part B rate for 2025-26 or 20
 
 The calculator does not work shared care percentages, days overlapping parental leave pay (clause 28C), the secondary earner return-to-work method (clause 29A), part-year claims, changes in relationship status, Family Tax Benefit Part A or maintenance income rules. It does not work part-year receipt of an income support payment, a youngest child who turns 5 or 13 during the year (the age band must hold on every day) or a child aged 18 other than one who turned 18 between 1 January and 30 June of the income year, because a senior secondary school child aged 18 counts only until the end of that calendar year (Family Assistance Act s 22B(1)(a)(i)). It does not establish eligibility (Australian residence, FTB child status or care), which Services Australia decides. Services Australia reconciles FTB after the income year from lodged tax returns and pays the FTB Part B supplement only after reconciliation. This is general information, not advice.
 
+Wrong figure or missing case? Report it on GitHub, without client details.
+
 ## Worked example
 
 For a single individual in 2026-27 whose youngest FTB child is 4, with an adjusted taxable income of $80,000.00, no income support, not a grandparent and no energy supplement, the annual FTB Part B rate is $5,701.30. The maximum rate is $5,701.30 (standard rate $5,223.15 plus $478.15 supplement), assuming full-time care all year with no shared care, no parental leave pay and the general method. The calculator above opens on this case.
@@ -87,6 +89,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/ftb-part-b/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
