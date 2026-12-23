@@ -16,6 +16,11 @@ test('an answer opens a page of this site, not a source repository', () => {
   }
 });
 
+test('an answer shows its tool before its sources', () => {
+  const layout = readFileSync(new URL('../_layouts/question-topic.html', import.meta.url), 'utf8');
+  assert.match(layout, /<p class="question-links">{% if tool %}<a href="{{ tool\.url \| escape }}">.*?{% endif %}<a href="{{ source\.url/);
+});
+
 test('every calculator and rate page offers 1 report link, which names the page and none of its inputs', () => {
   const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
   for (const layout of ['calculator', 'rate']) assert.equal(read(`_layouts/${layout}.html`).split('{% include report-link.html %}').length, 2, layout);

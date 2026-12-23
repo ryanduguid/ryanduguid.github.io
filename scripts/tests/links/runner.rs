@@ -225,6 +225,25 @@ fn the_3_parts_together_run_every_check_once() {
 }
 
 #[test]
+fn every_node_suite_is_named_by_a_check() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let named = [
+        "scripts/src/check_site.rs",
+        "scripts/src/mutation_check/table.json",
+        ".github/workflows/checks.yml",
+    ]
+    .map(|path| std::fs::read_to_string(root.join(path)).unwrap())
+    .concat();
+    let unnamed: Vec<String> = std::fs::read_dir(root.join("scripts"))
+        .unwrap()
+        .map(|entry| entry.unwrap().file_name().into_string().unwrap())
+        .filter(|name| name.ends_with(".test.mjs"))
+        .filter(|name| !named.contains(&format!("scripts/{name}")))
+        .collect();
+    assert_eq!(unnamed, Vec::<String>::new(), "no check runs these");
+}
+
+#[test]
 fn site_runner_keeps_the_tool_path_it_started_with() {
     use site_tools::check_site::{Host, main_with};
     let mut host = Recorder {
