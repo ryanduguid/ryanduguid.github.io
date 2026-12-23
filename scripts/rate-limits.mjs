@@ -1,6 +1,6 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
-/* eslint-disable security/detect-object-injection, security/detect-non-literal-fs-filename, security/detect-unsafe-regex, no-unsanitized/method -- every key, file name and pattern comes from this repository's own files */
+/* eslint-disable security/detect-object-injection, security/detect-non-literal-fs-filename, security/detect-unsafe-regex, no-unsanitized/method, xss/no-mixed-html -- every key, file name and pattern comes from this repository's own files, and the page text it reads is never shown as HTML */
 
 // The last day each calculator's rates or supported years run to. The weekly source-freshness
 // run keeps one issue open that lists the limits past or ending in the next 45 days.
