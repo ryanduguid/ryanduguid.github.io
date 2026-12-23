@@ -6575,7 +6575,7 @@ Needs 64-bit Python 3.14 or later and uv. The tax worksheets run on x86-64 Windo
 
 ```
 # Australian Accounting & Tax MCP server for Claude Code
-claude mcp add aus-accounting -- uvx --from aus-accounting-mcp==0.17.2 aus-accounting-mcp
+claude mcp add aus-accounting -- uvx aus-accounting-mcp@0.17.2
 ```
 
 Codex
@@ -6584,7 +6584,7 @@ Needs 64-bit Python 3.14 or later and uv. The tax worksheets run on x86-64 Windo
 
 ```
 # Australian Accounting & Tax MCP server for Codex
-codex mcp add aus-accounting -- uvx --from aus-accounting-mcp==0.17.2 aus-accounting-mcp
+codex mcp add aus-accounting -- uvx aus-accounting-mcp@0.17.2
 ```
 
 Skills
