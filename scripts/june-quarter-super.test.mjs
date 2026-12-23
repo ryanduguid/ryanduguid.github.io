@@ -94,6 +94,9 @@ test('the catch-up form shows what is left out, and asks for it when 2026-27 is 
   assert.doesNotMatch(show('division-293', { year: '2026-27', taxable: '300000', concessional: '40000', 'june-quarter': '0' }).note, /enter it/);
   // Under the cap there is nothing to leave out or to ask for, and another year ignores the hidden field.
   assert.doesNotMatch(show('concessional-catch-up', { ...fields, concessional: '32500' }).note, /June 2026/);
+  assert.match(show('concessional-catch-up', { ...fields, concessional: '32500', proposed: '1000' }).note, /June 2026 quarter between 1 and 28 July 2026, enter it/);
+  // Relief that only the proposed contribution brings is explained too.
+  assert.match(show('concessional-catch-up', { ...fields, concessional: '30000', 'june-quarter': '10000', proposed: '5000' }).note, /Section 291-25/);
   assert.doesNotMatch(show('concessional-catch-up', { 'june-quarter': '10000' }).inputs, /June 2026/);
 });
 
@@ -114,6 +117,9 @@ test('both tools take the June quarter amount and give what is left out', async 
   const [a, b] = [await individual['concessional-catch-up'].execute(cap), await individual['concessional-catch-up'].execute({ ...cap, ...june })];
   assert.deepEqual([a.juneQuarterSuperLeftOut, a.excessConcessionalContributions, b.juneQuarterSuperLeftOut, b.excessConcessionalContributions],
     ['0.00', '7500.00', '7500.00', '0.00']);
+  // $42,500 less $10,000 is the $32,500 cap, so $2,500 more fits, and $1,000 more is left out as well.
+  const more = await individual['concessional-catch-up'].execute({ ...cap, ...june, proposedContribution: '1000' });
+  assert.deepEqual([more.juneQuarterSuperLeftOutWithProposal, more.furtherContributionBeforeExcess], ['8500.00', '2500.00']);
   const tax = { incomeYear: '2026-27', accumulationOnly: true, taxableIncome: 300000, concessionalContributions: '40000' };
   const [c, d] = [await individual['division-293'].execute(tax), await individual['division-293'].execute({ ...tax, ...june })];
   assert.deepEqual([c.juneQuarterSuperLeftOut, c.division293Tax, d.juneQuarterSuperLeftOut, d.division293Tax], ['0.00', '4875.00', '7500.00', '6000.00']);

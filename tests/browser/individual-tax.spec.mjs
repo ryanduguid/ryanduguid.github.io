@@ -318,6 +318,30 @@ test('June 2026 quarter super is asked for in 2026-27 only, and a 2027-28 capita
   await income.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(income).toContainText('it gives no 2027-28 result with a capital gain');
   await expect(income.locator('output .result-row')).toHaveCount(0);
+  await expect(income.locator('input[name="capital-gain"][value="yes"]')).toBeFocused();
+});
+
+test('a link made before a question existed calculates on opening, unless its year asks that question', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  for (const [slug, question, year, asking] of [['income-tax', 'capital-gain', '2025-26', '2027-28'],
+    ['division-293', 'june-quarter', '2025-26', '2026-27'], ['concessional-catch-up', 'june-quarter', '2024-25', '2026-27']]) {
+    const url = `/tools/individual-tax/${slug}/`;
+    const form = page.locator(`#${slug} form`);
+    await page.goto(url);
+    await waitForCalculator(form);
+    await form.getByRole('button', { name: 'Copy share link', exact: true }).click();
+    await expect(form.locator('.calc-utility-status')).toContainText('Share link copied');
+    const saved = new URLSearchParams(new URL(await page.evaluate(() => navigator.clipboard.readText())).hash.slice(1));
+    saved.delete(`f.${question}`);
+    for (const [asked, rows] of [[year, true], [asking, false]]) {
+      saved.set('f.year', asked);
+      await page.goto('about:blank');
+      await page.goto(`${url}#${saved}`);
+      await waitForCalculator(form);
+      await expect(form.locator('.calc-utility-status')).toContainText('Shared scenario loaded');
+      expect(await form.locator('output .result-row').count() > 0, `${slug} ${asked}`).toBe(rows);
+    }
+  }
 });
 
 test('a saved scenario keeps the spouse’s taxable income, and one made before the question asks for it', async ({ page, context }) => {

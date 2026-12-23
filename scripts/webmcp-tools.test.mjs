@@ -555,8 +555,11 @@ test('income tax tool applies the 2027-28 working Australians tax offset on net 
   assert.deepEqual([r.taxOnTaxableIncome, r.workingAustraliansTaxOffset, r.lowIncomeTaxOffset, r.medicareLevy,
     r.medicareLevySurcharge, r.total, r.refund], ['15542.00', '250.00', '0.00', '1686.00', '0.00', '16978.00', '22.00']);
   await assert.rejects(tool.execute({ ...noGain, residency: 'resident', taxableIncome: 84300 }), /Enter your net labour income/);
-  await assert.rejects(tool.execute({ incomeYear: '2027-28', residency: 'foreign', taxableIncome: 84300 }), /Give includesCapitalGain for 2027-28/);
-  await assert.rejects(tool.execute({ ...noGain, includesCapitalGain: true, residency: 'foreign', taxableIncome: 84300 }), /a minimum tax can apply to a capital gain \(Division 119/);
+  await assert.rejects(tool.execute({ incomeYear: '2027-28', residency: 'resident', taxableIncome: 84300, netLabourIncome: 84000 }), /Give includesCapitalGain for 2027-28/);
+  await assert.rejects(tool.execute({ ...noGain, includesCapitalGain: true, residency: 'resident', taxableIncome: 84300, netLabourIncome: 84000 }), /a minimum tax can apply to a capital gain \(Division 119/);
+  const abroad = { incomeYear: '2027-28', residency: 'foreign', taxableIncome: 84300 };
+  assert.equal((await tool.execute(abroad)).total, '25290.00');
+  assert.deepEqual(await tool.execute({ ...abroad, includesCapitalGain: true }), await tool.execute(abroad));
   await assert.rejects(tool.execute({ ...noGain, residency: 'resident', taxableIncome: 84300, netLabourIncome: 84000,
     daysWithoutHospitalCover: 1 }), /supported only with 0 days without hospital cover/);
   assert.match(tool.description, /working Australians tax offset from 2027-28/);
@@ -2528,15 +2531,15 @@ test('transfer duty tool returns worked examples, matches duty-jurisdictions.htm
     assert.deepEqual(DUTY_SCALES.get(code), scaleText.split(';').map((row) => row.split(',')), code);
   }
   assert.deepEqual(seen, Array.from(DUTY_SCALES.keys()));
-  const nsw = await tool.execute({ place: 'AU-NSW', dutiableValue: 1350000 });
+  const nsw = await tool.execute({ place: 'AU-NSW', dutiableValue: 1350000, landUse: 'residential' });
   assert.deepEqual([nsw.generalDuty, nsw.firstHomeBuyerDuty, nsw.nswResidentialPremiumBracket, nsw.currency, nsw.source],
     ['55537.00', null, false, 'AUD', 'https://duguid.com.au/tools/business-calculators/transfer-duty/']);
   assert.doesNotThrow(() => JSON.stringify(nsw));
-  const fhb = await tool.execute({ place: 'AU-NSW', dutiableValue: 850000, buyer: 'established' });
+  const fhb = await tool.execute({ place: 'AU-NSW', dutiableValue: 850000, landUse: 'residential', buyer: 'established' });
   assert.deepEqual([fhb.firstHomeConcessionApplies, fhb.firstHomeBuyerDuty], [true, '9796.75']);
-  const premium = await tool.execute({ place: 'AU-NSW', dutiableValue: 4000000 });
+  const premium = await tool.execute({ place: 'AU-NSW', dutiableValue: 4000000, landUse: 'residential' });
   assert.deepEqual([premium.generalDuty, premium.nswResidentialPremiumBracket], ['203237.00', true]);
-  const tas = await tool.execute({ place: 'AU-TAS', dutiableValue: 500000, buyer: 'established' });
+  const tas = await tool.execute({ place: 'AU-TAS', dutiableValue: 500000, landUse: 'residential', buyer: 'established' });
   assert.deepEqual([tas.firstHomeConcessionApplies, tas.firstHomeBuyerDuty], [false, '18247.50']);
   assert.deepEqual([nsw.landUse, nsw.note], ['residential', null]);
   assert.match(tool.description, /published scales assume residential land.*no duty in SA, and in the ACT no duty up to \$2,100,000 then 5%/);
@@ -2554,7 +2557,9 @@ test('transfer duty tool returns worked examples, matches duty-jurisdictions.htm
   assert.deepEqual([sa.generalDuty, sa.nswResidentialPremiumBracket], ['0.00', false]);
   await assert.rejects(tool.execute({ place: 'AU-NSW', dutiableValue: 5000000, landUse: 'other' }), /ss 32A, 32B and 32C/);
   await assert.rejects(tool.execute({ place: 'AU-SA', dutiableValue: 500000, landUse: 'other', buyer: 'new' }), /First home buyer duty is for a home/);
-  await assert.rejects(tool.execute({ place: 'AU-NSW', dutiableValue: 0 }), /dutiableValue must be a whole number/);
+  await assert.rejects(tool.execute({ place: 'AU-NSW', dutiableValue: 0, landUse: 'residential' }), /dutiableValue must be a whole number/);
+  // SA charges no duty on other land, so the use is never assumed.
+  await assert.rejects(tool.execute({ place: 'AU-SA', dutiableValue: 1000000 }), /landUse is required/);
   await assert.rejects(tool.execute({ place: 'AU-NSW', dutiableValue: 1350000, extra: 1 }), /extra is not an input of this tool/);
 });
 

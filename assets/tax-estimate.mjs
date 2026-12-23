@@ -108,8 +108,9 @@ function seniorsClaim(r, { taxable, fringe, contributions, losses }) {
  * repayment are worked out for a full-year resident.
  * @param {Return} r */
 export function taxEstimate(r) {
-  // ITAA 1997 Division 119 (Act No. 49 of 2026): a minimum tax on gains from CGT events from 1 July 2027.
-  if (r.capitalGain && r.year === '2027-28') {
+  // ITAA 1997 Division 119 (Act No. 49 of 2026): a minimum tax on gains from CGT events from 1 July 2027, for a person
+  // who is an Australian resident at any time in the year (s 119-10(1)(b)).
+  if (r.capitalGain && r.year === '2027-28' && r.residency !== 'foreign') {
     throw fieldError('capital-gain', 'From 1 July 2027 a minimum tax can apply to a capital gain (Division 119 of the Income Tax Assessment Act 1997), which can add '
       + 'to the tax. This calculator does not work it out, so it gives no 2027-28 result with a capital gain.');
   }

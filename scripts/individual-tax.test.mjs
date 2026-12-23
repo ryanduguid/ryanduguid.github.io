@@ -1717,6 +1717,9 @@ test('the income tax page gives no 2027-28 result with a capital gain, and ignor
   assert.throws(() => work({ year: '2027-28', 'capital-gain': 'yes' }), (error) => error.field === 'capital-gain'
     && /minimum tax can apply to a capital gain \(Division 119/.test(error.message));
   assert.doesNotThrow(() => work({ year: '2027-28', uncovered: '0' }));
+  // Only a person who is an Australian resident at some time in the year can pay the minimum tax (s 119-10(1)(b)).
+  const foreign = { year: '2027-28', residency: 'foreign', uncovered: '0' };
+  assert.deepEqual(work({ ...foreign, 'capital-gain': 'yes' }), work(foreign));
   assert.deepEqual(work({ year: '2026-27', 'capital-gain': 'yes' }), work({ year: '2026-27' }));
 });
 
