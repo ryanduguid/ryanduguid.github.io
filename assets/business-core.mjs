@@ -303,7 +303,7 @@ export function firstHomeDuty(value, scale, place, home) {
   if (home !== 'established' && home !== 'new' && home !== 'owner') throw new Error('Choose an established or a new home.');
   const general = transferDuty(value, scale).duty;
   const { [place]: schemes } = FIRST_HOME;
-  const scheme = schemes[home];
+  const scheme = schemes[home]; // eslint-disable-line security/detect-object-injection -- home is 1 of the 3 choices checked above
   if (!scheme) return { duty: general, general, concession: false };
   const whole = BigInt(number(value, { min: 1, max: 1e9, integer: true, money: true }));
   // transferDuty's figures are whole cents, so this recovers them exactly.
