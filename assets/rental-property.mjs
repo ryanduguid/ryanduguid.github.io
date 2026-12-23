@@ -244,7 +244,9 @@ function interest(loans, h) {
         + 'rental from that day (TR 2000/2 paragraphs 23 to 25); work the loan’s sub-accounts and give each as a loan of its own.');
     }
     if (whole === 0n || rental > whole) conflict('the principal used for the rental must not be more than the total principal, which must be above nil.');
-    const deduction = cents(div(mul(div(mul(ofCents(charged), ofCents(rental)), ofCents(whole)), int(h.available)), int(h.days)));
+    // Whole numbers divided once: as 2 quotients, an exact half cent such as $0.04 x 1/3 x 3/8 fell just under it.
+    const [top, bottom] = [charged * rental * BigInt(h.available), whole * BigInt(h.days)];
+    const deduction = (2n * top + bottom) / (2n * bottom);
     return { loan: i + 1, interest: charged, principalForRental: rental, principalTotal: whole, deduction };
   }));
 }

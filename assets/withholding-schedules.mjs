@@ -135,7 +135,8 @@ function entertainer(a, offsetsArg) {
   }
   const x = add(mul(down(earnings), int(week)), dec('0.99'));
   const { a: ca, b: cb, y } = formula(x, SCHEDULE_3[year === '2026-27' ? 2026 : 2024][threshold ? 0 : 1]);
-  const daily = halfUp(mul(div(y, int(week)), int(day)));
+  // Divided last: $17 a week for 3 of 6 performances is $8.50, which rounds up.
+  const daily = halfUp(div(mul(y, int(day)), int(week)));
   /** @type {Step[]} */
   const steps = [{ id: 'weekly_earnings_used', value: x }, { id: 'weekly_withholding', value: y }, { id: 'daily_withholding', value: daily }];
   if (!claimed) steps.push({ id: 'withholding', value: daily });

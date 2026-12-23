@@ -375,8 +375,8 @@ function shares(items, disallowed, dd) {
   return items.map((x) => {
     let share = lit('0.00');
     if (dd.c !== 0n) {
-      running = add(running, div(mul(whole, x.amount), dd));
-      const now = cents(running);
+      running = add(running, x.amount);
+      const now = cents(div(mul(whole, running), dd));
       share = sub(now, before);
       before = now;
     }

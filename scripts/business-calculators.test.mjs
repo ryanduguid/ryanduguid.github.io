@@ -23,6 +23,7 @@ import { FOREIGN_SURCHARGES } from '../assets/foreign-surcharge.mjs';
 import { BUSINESS_DAY_PLACES, BUSINESS_DAYS_COVERAGE, STATE_ONLY_HOLIDAYS } from '../assets/business-days.mjs';
 import './aa-ports.test.mjs';
 import { ENDORSEMENT_QUESTIONS } from '../assets/endorsement-review.mjs';
+import * as thinCapDecimal from '../assets/thin-capitalisation.mjs';
 
 // The opening example include on a calculator page: with a note, with an optional note, and without one.
 const exampleTag = /\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/;
@@ -7621,9 +7622,9 @@ test('rental property applies Division 43’s rates and limit and section 40-27'
   const may2017 = (first) => rental({ depreciating_assets: [rentalAsset('1000.00', '2017-05-08', first, true, true, { deductible_in_2016_17: false })] });
   assert.deepEqual([may2017('2017-07-01').amounts.decline_in_value, may2017('2017-05-10').amounts.decline_in_value], [1000, 0]);
   assert.equal(rental({ depreciating_assets: [rentalAsset('100.00', '2026-01-01', '2026-01-01', true, false)] }).amounts.decline_in_value, 100);
-  // Exactly half a cent through a recurring third: the command's 28-digit context lands just below it, as the command gives.
+  // Exactly half a cent through a recurring third rounds up, as the command gives since it divides last.
   const third = (interest, rentalPart, disposed) => rental({ disposed, days_available: 3, loans: [rentalLoan(interest, rentalPart, '3.00')] }).amounts.interest;
-  assert.deepEqual([third('0.17', '2.00', '2025-07-04'), third('0.04', '1.00', '2025-07-08')], [0.08, 0]);
+  assert.deepEqual([third('0.17', '2.00', '2025-07-04'), third('0.04', '1.00', '2025-07-08')], [0.09, 0.01]);
 });
 
 test('rental property refuses what the command refuses', () => {
@@ -10340,6 +10341,16 @@ test('the leave, write-off and SMSF engines show a negative zero and refuse 40-d
   assert.deepEqual([fund.no_tfn_contributions_tax, fund.gross_tax], ['-0.00', '21300.00']);
 });
 
+test('a disallowed amount split over equal deductions puts each cent where the running total does', () => {
+  // The australian-accounting test cumulative_share_rounding_divides_cumulative_amount_once_per_row.
+  const r = calculations.thinCapitalisation({ test: 'fixed_ratio', entity_class: 'general_class_investor', plantation_forestry_entity: false,
+    special_purpose_entity: false, outward_investor_only: false, year: '2025-26', scope_confirmed: true, associate_inclusive_debt_deductions: '6000000.00',
+    interest_and_equivalent_income: '0.00', taxable_income: '10666666.63', division_40_43_deductions: '0.00',
+    debt_deductions: [1, 2, 3, 4, 5, 6].map((n) => ({ label: `Loan ${n}`, amount: '1000000.00' })) });
+  assert.equal(r.amounts.total_disallowed_amount, '1000000.01');
+  assert.deepEqual(r.debt_deductions.map((d) => d.disallowed), ['166666.67', '166666.67', '166666.67', '166666.66', '166666.67', '166666.67']);
+});
+
 test('the thin capitalisation engine agrees with the australian-accounting command on every differential case it works', () => {
   const { engine, cases } = JSON.parse(readFileSync(new URL('./thin-capitalisation-engine-differential.json', import.meta.url), 'utf8'));
   assert.match(engine, /at e10377e /);
@@ -10432,6 +10443,15 @@ test('thin capitalisation: the group ratio earnings limit divides last, so an ex
     gr_group_net_profit: '21999800.00', gr_group_adjusted_net_third_party_interest_expense: '100.00',
     gr_group_depreciation_and_amortisation: '100.00', gr_group_negative_member_ebitda: [] }));
   assert.deepEqual([r.amounts.tax_ebitda, r.amounts.group_ratio_earnings_limit, r.amounts.total_disallowed_amount], ['20900.11', '950.01', '50.00']);
+});
+
+// The expected values are Python's decimal module at 40 digits, the arithmetic the command uses.
+test('thin capitalisation: a sum past 40 digits rounds a half to even', () => {
+  const one = `1${'0'.repeat(38)}`;
+  for (const [a, b, sum] of [[`${one}0`, '0.5', `${one}0`], [`${one}1`, '0.5', `${one}2`], [`${one}1`, '0.4', `${one}1`],
+    ['9'.repeat(40), '0.5', `1.${'0'.repeat(39)}E+40`]]) {
+    assert.equal(thinCapDecimal.decText(thinCapDecimal.add(thinCapDecimal.lit(a), thinCapDecimal.lit(b))), sum);
+  }
 });
 
 test('thin capitalisation refuses what it does not decide, each with its code', () => {

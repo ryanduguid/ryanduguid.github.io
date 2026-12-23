@@ -13,6 +13,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+23 December 2026 | Search on Business calculators and Individual tax now leads with the closest match in its category. The rental property calculator rounds an exact half cent of loan interest up, Schedule 3 withholding rounds an exact half dollar up, so some daily amounts are $1 higher, and the thin capitalisation calculator puts a rounding cent against the right deduction.
 23 December 2026 | Search on Tools now puts the closest page first, so BAS leads to BAS due dates and GST to the GST calculator. Everyday names such as net pay, tax brackets and negative gearing find a page. Share links for income tax, the first home owner grant, the franking account and CGT rollovers reopen with their result.
 23 December 2026 | Each business and individual tax calculator with one main answer now shows it first, in larger type, with the working under it. Choices are easier to scan and tap, fields line up, the sources open on request and a form that asks for an income year has one picker for it. No calculation changed.
 23 December 2026 | The age pension calculator now applies the minimum pension rate, so a part pension near the cut-off is at least $61.60 a fortnight for a single person or $46.40 for each member of a couple from 20 September 2026. A minimum pension supplement election now takes the energy supplement out of the fortnightly rate too. The JobSeeker payment calculator no longer shows less than the pharmaceutical allowance where the rate includes it and some payment is due.
@@ -356,9 +357,12 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- Business calculators: https://duguid.com.au/tools/business-calculators/
+- Individual tax: https://duguid.com.au/tools/individual-tax/
+- rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/
+- Schedule 3 withholding: https://duguid.com.au/tools/individual-tax/take-home-pay/
+- thin capitalisation calculator: https://duguid.com.au/tools/business-calculators/thin-capitalisation/
 - Tools: https://duguid.com.au/tools/
-- business: https://duguid.com.au/tools/business-calculators/
-- individual tax: https://duguid.com.au/tools/individual-tax/
 - age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
 - JobSeeker payment calculator: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
 - income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
@@ -418,7 +422,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - leave provisions: https://duguid.com.au/tools/business-calculators/leave-provisions/
 - instant asset write-off: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 - super lump sum tax calculator: https://duguid.com.au/tools/business-calculators/super-benefit-tax/
-- take-home pay calculator: https://duguid.com.au/tools/individual-tax/take-home-pay/
 - sole trader against company: https://duguid.com.au/tools/business-calculators/sole-trader-company/
 - 183-day residency day count: https://duguid.com.au/tools/individual-tax/residency-days/
 - casual and overtime pay: https://duguid.com.au/tools/business-calculators/casual-overtime/

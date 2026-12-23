@@ -3,8 +3,8 @@
 
 // The DOM halves of assets/field-errors.mjs and assets/rate-tables.mjs, run against a small stand-in
 // document: field errors are shown, linked and cleared, and rate tables mark today's row and copy
-// for Excel.
-import { test } from 'node:test';
+// for Excel. The hub pages' links, topics and calculator search run whole from assets/hub-routes.mjs.
+import { mock, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { clearFieldError, ensureControlId, reportFirstInvalid, showFieldError } from '../assets/field-errors.mjs';
 import { toTabSeparated } from '../assets/rate-tables.mjs';
@@ -17,6 +17,9 @@ class Element {
       textContent: '', listeners: new Map(), offsetHeight: 44, offsetTop: NaN });
   }
   replaceChildren() { this.children = []; }
+  get tagName() { return this.tag.toUpperCase(); }
+  get parentElement() { return this.parent; }
+  get previousElementSibling() { return this.parent.children[this.parent.children.indexOf(this) - 1] ?? null; }
   get nextElementSibling() { return this.parent.children[this.parent.children.indexOf(this) + 1] ?? null; }
   getAttribute(name) { return this.attributes.has(name) ? this.attributes.get(name) : null; }
   setAttribute(name, value) { this.attributes.set(name, String(value)); }
@@ -33,8 +36,18 @@ class Element {
       this.children.unshift(node);
     }
   }
-  querySelector(selector) { return this.all.find((node) => node.matches(selector)) ?? null; }
-  before(node) { this.parent.children.splice(this.parent.children.indexOf(this), 0, node); node.parent = this.parent; }
+  querySelector(selector) { return this.querySelectorAll(selector)[0] ?? null; }
+  querySelectorAll(selector) {
+    return selector.startsWith(':scope > ') ? this.children.filter((node) => node.matches(selector.slice(9))) : this.all.filter((node) => node.matches(selector));
+  }
+  before(...nodes) {
+    for (const node of nodes) {
+      node.parent?.children.splice(node.parent.children.indexOf(node), 1);
+      this.parent.children.splice(this.parent.children.indexOf(this), 0, node);
+      node.parent = this.parent;
+    }
+  }
+  after(node) { this.insertAdjacentElement('afterend', node); }
   insertAdjacentElement(where, node) {
     assert.equal(where, 'afterend');
     this.parent.children.splice(this.parent.children.indexOf(this) + 1, 0, node);
@@ -45,7 +58,15 @@ class Element {
     for (let node = this.parent; node; node = node.parent) if (node.matches(selector)) return node;
     return null;
   }
-  matches(selector) { return selector === this.tag || selector === `.${this.className}`; }
+  matches(selector) {
+    return selector.split(', ').some((one) => {
+      const outer = one.split(' ');
+      const own = outer.pop();
+      if (![this.tag, `#${this.id}`, `${this.tag}[href]`, ...this.className.split(' ').map((name) => `.${name}`)].includes(own)) return false;
+      if (outer.at(-1) === '>') return this.parent.matches(outer.slice(0, -1).join(' '));
+      return !outer.length || Boolean(this.closest(outer.join(' ')));
+    });
+  }
   addEventListener(type, listener) { this.listeners.set(type, listener); }
   get all() { return this.children.flatMap((child) => [child, ...child.all]); }
 }
@@ -53,6 +74,7 @@ class Element {
 class Document extends Element {
   constructor() { super('#document', null); }
   createElement(tag) { return new Element(tag, this); }
+  createComment() { return new Element('#comment', this); }
   getElementById(id) { return this.all.find((node) => node.id === id) ?? null; }
 }
 
@@ -305,7 +327,9 @@ test('search lists 8 results, folds the rest, keeps only the latest query and re
   globalThis.document = new Document();
   const list = document.createElement('ul');
   const status = document.createElement('p');
-  const rows = Array.from({ length: 10 }, (_, index) => [`/tools/page-${index}/`, `Lease ${index}`, index ? 'Calculator' : 'Rate table']);
+  // The page keeps the first index it loads, so the question index test below searches this one too.
+  const rows = [['/tools/accounting-questions/business/#q1', 'When is my BAS due?', 'Question'],
+    ...Array.from({ length: 10 }, (_, index) => [`/tools/page-${index}/`, `Lease ${index}`, index ? 'Calculator' : 'Rate table'])];
   const load = globalThis.fetch;
   const search = directoryResults(list, status);
   try {
@@ -331,4 +355,125 @@ test('search lists 8 results, folds the rest, keeps only the latest query and re
     globalThis.fetch = load;
     delete globalThis.document;
   }
+});
+
+/** Runs assets/hub-routes.mjs on a page built from [tag, properties, children]. */
+let visits = 0;
+async function hub(tree, address = {}) {
+  const page = new Document();
+  const build = ([tag, properties = {}, children = []]) => {
+    const node = Object.assign(page.createElement(tag), { hidden: false }, properties);
+    node.append(...children.map(build));
+    return node;
+  };
+  page.append(...tree.map(build));
+  const went = [];
+  const listeners = new Map();
+  const location = { hash: '', search: '', pathname: '/tools/business-calculators/', replace: (href) => went.push(href), ...address };
+  Object.assign(globalThis, { document: page, location, history: { state: null, replaceState(state) { this.state = state; } },
+    window: { location, scrollY: 0, addEventListener: (type, listener) => listeners.set(type, listener), scrollTo: (to) => went.push(to.top) } });
+  await import(`../assets/hub-routes.mjs?visit=${visits += 1}`); // eslint-disable-line no-unsanitized/method -- a fixed module and a counter
+  return { page, went, listeners, seen: () => page.all.filter((node) => node.matches('.calculator-list > li') && !node.hidden && !node.parent.hidden).map((node) => node.id) };
+}
+const leavePage = () => { for (const name of ['document', 'location', 'history', 'window']) Reflect.deleteProperty(globalThis, name); };
+
+test('an old answer or form address goes to its new page, and a saved topic search to its topic', async () => {
+  try {
+    const entry = [['ul', { className: 'calculator-list' }, [['li', { id: 'gst' }, [['a', { href: 'https://duguid.com.au/tools/business-calculators/gst/' }]]]]]];
+    assert.deepEqual((await hub(entry, { hash: '#gst' })).went, ['https://duguid.com.au/tools/business-calculators/gst/']);
+    assert.deepEqual((await hub(entry, { hash: '#elsewhere' })).went, []);
+    const topics = () => [['p', { id: 'question-search-context', hidden: true, append(text = '') { this.textContent += text; } }],
+      ['section', { className: 'question-group', id: 'gst-bas' }, [['h2', {}, [['a', { href: 'https://duguid.com.au/tools/accounting-questions/gst-bas/' }]]]]]];
+    assert.deepEqual((await hub(topics(), { search: '?topic=gst-bas&q=due' })).went, ['https://duguid.com.au/tools/accounting-questions/gst-bas/?q=due']);
+    assert.deepEqual((await hub(topics(), { search: '?topic=gst-bas' })).went, ['https://duguid.com.au/tools/accounting-questions/gst-bas/']);
+    const notice = async (search) => { const { page } = await hub(topics(), { search }); return [page.getElementById('question-search-context').textContent, page.querySelector('a').href]; };
+    assert.deepEqual(await notice('?q=due&topic=old'), ['Saved search: due. Choose a topic below to search its ten questions. The saved topic was not recognised.',
+      'https://duguid.com.au/tools/accounting-questions/gst-bas/?q=due']);
+    assert.deepEqual(await notice('?topic=old'), ['This saved topic is no longer available. Choose a topic below.', 'https://duguid.com.au/tools/accounting-questions/gst-bas/']);
+    assert.equal((await notice(''))[0], '');
+  } finally { leavePage(); }
+});
+
+test('the question index searches as the visitor types, and at once for text the browser kept', async () => {
+  mock.timers.enable({ apis: ['setTimeout'] });
+  try {
+    const index = (value) => [['form', { id: 'question-filter', hidden: true }, [['input', { value }]]], ['ul', { id: 'directory-results' }], ['p', { id: 'directory-status' }]];
+    const { page } = await hub(index(''));
+    mock.timers.tick(200);
+    assert.deepEqual([page.getElementById('question-filter').hidden, page.getElementById('directory-status').textContent], [false, '']);
+    const input = page.querySelector('input');
+    input.value = 'bas';
+    input.listeners.get('input')();
+    let stopped = false;
+    page.getElementById('question-filter').listeners.get('submit')({ preventDefault: () => { stopped = true; } });
+    mock.timers.tick(200);
+    await new Promise((done) => { setImmediate(done); });
+    assert.deepEqual([stopped, page.getElementById('directory-status').textContent], [true, '1 result.']);
+    const kept = await hub(index('due'));
+    mock.timers.tick(200);
+    await new Promise((done) => { setImmediate(done); });
+    assert.equal(kept.page.getElementById('directory-status').textContent, '1 result.');
+  } finally { mock.timers.reset(); leavePage(); }
+});
+
+test('the calculator search leads with the closest match in its category, and Back leaves the order alone', async () => {
+  mock.timers.enable({ apis: ['setTimeout'] });
+  const calculator = (id, title, about = '') => ['li', { id, textContent: `${title} ${about}` }, [['a', { textContent: title, pathname: `/tools/business-calculators/${id}/` }]]];
+  const tree = [['form', { id: 'calc-filter' }, [['input', { id: 'calc-search', value: '', disabled: true }], ['p', { id: 'calc-count' }]]],
+    ['p', { id: 'directory-status' }], ['ul', { id: 'directory-results' }],
+    ['details', {}, [['summary', { textContent: 'Browse 2 categories' }], ['nav', { className: 'calc-category-bar' }, [['a', { hash: '#cat-pricing' }], ['a', { hash: '#cat-state' }]]]]],
+    ['h2', { id: 'cat-pricing', textContent: 'Pricing' }],
+    ['ul', { className: 'calculator-list' }, [calculator('margin', 'Margin calculator', 'before land tax'), calculator('loan', 'Loan repayment calculator')]],
+    ['h2', { id: 'cat-state', textContent: 'State' }],
+    ['ul', { className: 'calculator-list' }, [calculator('transfer-duty', 'Transfer duty calculator', 'not land tax'), calculator('land-tax', 'Land tax calculator')]],
+    ['ul', { className: 'calculator-list' }, [calculator('gst', 'GST calculator')]], ['p', { id: 'review-note' }]];
+  try {
+    const { page, seen, listeners, went } = await hub(tree);
+    const [input, count] = [page.getElementById('calc-search'), page.getElementById('calc-count')];
+    const type = (value) => { input.value = value; input.listeners.get('input')(); mock.timers.tick(200); };
+    const all = ['margin', 'loan', 'transfer-duty', 'land-tax', 'gst'];
+    // Each heading leads its own list, and the note under the lists stays under them.
+    const layout = () => { const kept = page.children.filter((node) => ['h2', 'ul', 'p'].includes(node.tag)); return kept.slice(kept.findIndex((node) => node.tag === 'h2')).map((node) => node.id || node.children.map((entry) => entry.id).sort().join('+')); };
+    const [pricing, state] = [['cat-pricing', 'loan+margin'], ['cat-state', 'land-tax+transfer-duty']];
+    assert.deepEqual(layout(), [...pricing, ...state, 'gst', 'review-note']);
+    assert.deepEqual([input.disabled, seen(), count.textContent], [false, all, 'Showing all 5 calculators.']);
+    type('land tax');
+    assert.deepEqual([seen(), count.textContent], [['land-tax', 'transfer-duty', 'margin'], 'Showing 3 of 5 calculators.']);
+    assert.deepEqual(layout(), [...state, ...pricing, 'gst', 'review-note']);
+    type('state');
+    assert.deepEqual(seen(), ['transfer-duty', 'land-tax'], 'a category name finds its calculators');
+    type('pricing');
+    assert.deepEqual(seen(), ['margin', 'loan'], 'a different search with as many results is a different list');
+    assert.equal(page.querySelector('summary').textContent, 'Browse matching categories');
+    type('loan');
+    assert.deepEqual([seen(), page.getElementById('cat-state').hidden, page.querySelectorAll('.calc-category-bar a').map((link) => link.hidden)], [['loan'], true, [false, true]]);
+    const siteStatus = async () => { await new Promise((done) => { setImmediate(done); }); return page.getElementById('directory-status').textContent; };
+    assert.equal(await siteStatus(), '', 'the rest of the site is searched only when no calculator matches');
+    const moved = mock.method(Element.prototype, 'append');
+    listeners.get('popstate')();
+    mock.timers.tick(200);
+    assert.deepEqual([moved.mock.callCount(), seen()], [0, ['loan']], 'moving a link would take focus from it');
+    moved.mock.restore();
+    globalThis.history.state = { calculatorSearch: 'land tax' };
+    listeners.get('popstate')();
+    mock.timers.tick(200);
+    assert.deepEqual([input.value, seen()], ['land tax', ['land-tax', 'transfer-duty', 'margin']], 'Back brings its own search');
+    type('loan');
+    globalThis.window.scrollY = 640;
+    listeners.get('pagehide')();
+    listeners.get('pageshow')();
+    mock.timers.tick(200);
+    assert.deepEqual([went, input.value], [[640], 'loan']);
+    type('no such thing');
+    assert.deepEqual([seen(), page.querySelector('details').hidden, count.textContent], [[], true, 'No calculators match. Clear the search to show all 5.']);
+    assert.equal(await siteStatus(), 'No matches. Try fewer words or browse a collection.');
+    type('');
+    assert.deepEqual([seen(), page.querySelector('summary').textContent, page.querySelector('details').hidden], [all, 'Browse 2 categories', false]);
+    globalThis.history.replaceState = () => { throw new Error('unavailable'); };
+    type('gst');
+    assert.deepEqual(seen(), ['gst']);
+    let stopped = false;
+    page.getElementById('calc-filter').listeners.get('submit')({ preventDefault: () => { stopped = true; } });
+    assert.ok(stopped);
+  } finally { mock.timers.reset(); leavePage(); }
 });
