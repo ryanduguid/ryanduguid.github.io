@@ -53,7 +53,7 @@ to emphasise. The browser suite checks that Calculate gives the same text.
 {%- endif -%}
 {%- assign carry = "" -%}
 {%- assign cells = row | split: "|" -%}
-{%- capture index %}{{ row_index }}{% endcapture %} <span class="result-row{% if index == include.principal %} result-row--principal{% endif %}{% if cells[1] contains " " %} result-row--stacked{% endif %}"><span class="result-label">{{ cells[0] }}</span><span class="visually-hidden">:</span> <strong>{{ cells[1] }}</strong><span class="visually-hidden">.</span></span>
+{%- capture index %}{{ row_index }}{% endcapture %} <span class="result-row{% if index == include.principal %} result-row--principal{% endif %}{% if cells[1] contains " " %} result-row--stacked{% endif %}{% if cells[1].size > 24 %} result-row--long{% endif %}"><span class="result-label">{{ cells[0] }}</span><span class="visually-hidden">:</span> <strong>{{ cells[1] }}</strong><span class="visually-hidden">.</span></span>
 {%- assign row_index = row_index | plus: 1 -%}
 {%- endif -%}
 {%- endfor -%}

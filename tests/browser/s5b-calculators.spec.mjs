@@ -274,7 +274,7 @@ test('TO-3: the income year chosen persists across multi-year calculators, syncs
 
   // One year picker: the form's own. A note says that the choice carries.
   await expect(form.getByRole('button', { name: /^20\d\d-\d\d$/ })).toHaveCount(0);
-  await expect(form.locator('.calc-year-note')).toContainText('Your income year carries across calculators on this device.');
+  await expect(form.locator('.calc-year-note')).toHaveText('A choice of 2025-26 or 2026-27 carries across calculators on this device.');
   await form.getByRole('radio', { name: '2025-26', exact: true }).check();
   expect(await page.evaluate(() => localStorage.getItem('duguid:income-year'))).toBe('2025-26');
 
@@ -437,15 +437,25 @@ test('calculator look: the answer leads, fields line up and hidden questions sta
   // Fields that share a row line up on their controls, whatever their labels wrap to.
   const bottom = async id => { const b = await box(form.locator(id)); return b.y + b.height; };
   expect(await bottom('#income-tax-income')).toBeCloseTo(await bottom('#income-tax-fringe'), 0);
-  // The sources open on request, and print shows them either way.
+  // The sources open on request, and print shows them either way, then folds them again.
   const sources = form.locator('.sources-applied');
   await expect(sources.locator('li').first()).toBeHidden();
   await sources.locator('summary').click();
   await expect(sources.locator('li').first()).toBeVisible();
   await sources.locator('summary').click();
-  await page.emulateMedia({ media: 'print' });
-  expect((await box(sources.locator('ul.sources'))).height).toBeGreaterThan(100);
-  await page.emulateMedia({ media: 'screen' });
+  await expect(sources.locator('li').first()).toBeHidden();
+  await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+  await expect(sources.locator('li').first()).toBeVisible();
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  await expect(sources.locator('li').first()).toBeHidden();
+  // On a laptop the result is taller than the window: Calculate still shows its answer, clear of the header.
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  const header = await box(page.locator('.site-header'));
+  const shown = await box(form.locator('output .result-row--principal strong'));
+  expect(shown.y).toBeGreaterThanOrEqual(header.y + header.height);
+  expect(shown.y + shown.height).toBeLessThanOrEqual(720);
+  await page.setViewportSize({ width: 1440, height: 900 });
 
   // The dedicated home office question applies to 2020-21 and 2021-22 only.
   await page.goto('/tools/individual-tax/work-expenses/');
@@ -453,6 +463,13 @@ test('calculator look: the answer leads, fields line up and hidden questions sta
   await waitForCalculator(expenses);
   const office = expenses.getByRole('group', { name: 'A dedicated home office' });
   await expect(office).toBeHidden();
+  // An error message moves later fields down, never up past an earlier question.
+  await expenses.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(expenses.locator('.form-grid > .field-error').first()).toBeVisible();
+  expect(await expenses.locator('.form-grid').first().evaluate(grid => {
+    const tops = [...grid.children].filter(child => child.getClientRects().length).map(child => child.getBoundingClientRect());
+    return tops.filter((rect, index) => index && rect.bottom <= tops[index - 1].top).length;
+  })).toBe(0);
   await expenses.getByRole('radio', { name: '2021-22', exact: true }).check();
   await expect(office).toBeVisible();
 
@@ -462,4 +479,8 @@ test('calculator look: the answer leads, fields line up and hidden questions sta
   await waitForCalculator(refund);
   const [first, second] = await Promise.all(['Item 1', 'Item 2 (optional)'].map(name => box(refund.getByRole('group', { name, exact: true }).locator('select').first())));
   expect(first.y).toBeCloseTo(second.y, 0);
+
+  // The question lists keep their wide column.
+  await page.goto('/tools/accounting-questions/');
+  expect((await box(page.locator('.question-concern-group').first())).width).toBeGreaterThan(900);
 });

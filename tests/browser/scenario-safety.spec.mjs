@@ -317,6 +317,7 @@ test('the example notice follows year changes made by radio, in another tab and 
   ({ form, notice, calculate } = await incomeTax(page));
   await expect(form.locator('.calc-utility-status')).toContainText('Using the income year saved on this device (2025-26).');
   await form.locator('input[name=year][value="2024-25"]').check();
+  await expect(form.locator('.calc-utility-status')).toBeEmpty();
   await calculate();
   await expect(notice).toContainText('Tax withheld $21,000');
 

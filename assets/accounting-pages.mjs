@@ -6,7 +6,6 @@ import { registrar } from './webmcp-register.mjs';
 
 import { BODY_NAMES, kg, vehicleRows } from './vehicle-rows.mjs';
 import {
-  GLOBAL_INCOME_YEARS,
   INCOME_YEAR_STORAGE_KEY,
   MAX_JSON_BYTES,
   applyFormValues,
@@ -68,6 +67,8 @@ function renderResult(output, result, exampleNotice) {
     const row = span(index === result.principal ? 'result-row result-row--principal' : 'result-row');
     // Keep long figures and phrases on a line of their own.
     if (/\s/.test(value) || value.length > 12) row.classList.add('result-row--stacked');
+    // An answer in words is read, not glanced at, so it does not take the large figures.
+    if (value.length > 24) row.classList.add('result-row--long');
     const figure = document.createElement('strong');
     figure.textContent = value;
     row.append(span('result-label', label), span('visually-hidden', ':'), ' ', figure, span('visually-hidden', '.'));
@@ -80,6 +81,16 @@ function renderResult(output, result, exampleNotice) {
   if (exampleNotice) parts.push(' ', exampleNotice);
   output.replaceChildren(...parts);
 }
+
+// Print shows folded sources and example names in full, from this page's button or the browser's own.
+let unfolded = [];
+window.addEventListener('beforeprint', () => {
+  unfolded = [...document.querySelectorAll(':is(.sources-applied, .example-values) details:not([open])')];
+  for (const fold of unfolded) fold.open = true;
+});
+window.addEventListener('afterprint', () => {
+  for (const fold of unfolded) fold.open = false;
+});
 
 const CHARTED_CALCULATORS = new Set(['cash', 'super-projection', 'div7a-schedule', 'loan', 'tofa-accruals', 'payday-cashflow', 'deferred-revenue']);
 
@@ -356,6 +367,8 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       output.tabIndex = -1;
       output.focus({ preventScroll: true });
       output.scrollIntoView({ behavior: 'instant', block: 'nearest' });
+      // A result taller than the window ends up aligned to its foot; its answer is at the top.
+      output.querySelector('.result-row--principal')?.scrollIntoView({ behavior: 'instant', block: 'nearest' });
     };
     const markProblem = (error, fallback) => { // eslint-disable-line xss/no-mixed-html -- sets field text and focus only, never returns HTML
       const name = error?.field;
@@ -535,17 +548,14 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       if (schema.yearField) {
         const yearNote = document.createElement('p');
         yearNote.className = 'field-note calc-year-note';
-        yearNote.textContent = 'Your income year carries across calculators on this device.';
-        const unavailable = GLOBAL_INCOME_YEARS.filter(year => !schema.supportedGlobalYears.includes(year));
-        if (unavailable.length) yearNote.textContent += ` This calculator does not cover ${unavailable.join(', ')}.`;
+        yearNote.textContent = `A choice of ${schema.supportedGlobalYears.join(' or ')} carries across calculators on this device.`;
         const yearControl = form.querySelector(`[name="${CSS.escape(schema.yearField)}"]`);
-        // Under the year options, or below the fields when the year is a list, which shares its row.
-        if (yearControl.type === 'radio') yearControl.closest('fieldset').after(yearNote);
-        else (yearControl.closest('.form-grid') ?? yearControl.closest('fieldset')).append(yearNote);
+        yearControl.closest(yearControl.type === 'radio' ? 'fieldset' : '.field').after(yearNote);
 
         form.addEventListener('change', event => {
           if (event.target?.name !== schema.yearField) return;
           yearFromStorage = false;
+          statusEl.textContent = '';
           const chosen = String(readFormValues(form, schema).get(schema.yearField) ?? '');
           if (schema.supportedGlobalYears.includes(chosen)) {
             delete form.dataset.scenarioYearLocked;

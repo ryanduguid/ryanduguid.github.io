@@ -14,6 +14,11 @@
   padding-bottom: var(--space-8);
 }
 
+/* The question lists run past the reading width of the article body. */
+:where(.accounting-page) .article-body.accounting-content {
+  max-width: 76rem;
+}
+
 :where(.accounting-page) .accounting-content section > :is(h2, h3) + :is(p, ul, ol, .table-scroll) {
   margin-block-start: var(--space-4);
 }
@@ -178,17 +183,8 @@
   margin-top: var(--space-6);
 }
 
-/* An inline error spans the field row under the field that failed, so it
-   does not take a neighbouring field's cell. Dense packing returns the
-   fields after it to the gap it leaves in that row, so they do not move. It
-   applies only beside an error: at rest it would lift a later field above an
-   earlier question. */
 :where(.accounting-page) .form-grid {
   row-gap: var(--space-5);
-}
-
-:where(.accounting-page) .form-grid:has(> .field-error) {
-  grid-auto-flow: row dense;
 }
 
 /* Labels wrap to different heights, so a row lines up on its controls. A group
@@ -201,6 +197,8 @@
   align-content: start;
 }
 
+/* An inline error has the row under the field that failed. The fields after it
+   move down, never up past an earlier question. */
 :where(.accounting-page) .form-grid > .field-error {
   grid-column: 1 / -1;
 }
@@ -256,6 +254,11 @@
   font-weight: 600;
 }
 
+/* A question's own heading sits closer to it than the form's heading does. */
+.accounting-page .form-grid > fieldset > legend {
+  padding-block: var(--space-2);
+}
+
 /* Each form shares the reading measure of its description, so inputs, the
    button and the result box close on one edge. The button is a grid item
    of the fieldset and would otherwise stretch to that edge. */
@@ -295,6 +298,11 @@
   min-height: 0;
 }
 
+/* Text boxes, dates and lists have one height, so their labels line up too. */
+.accounting-page form .field :is(input:not([type="radio"], [type="checkbox"], [type="file"]), select) {
+  block-size: 3rem;
+}
+
 /* Choices take the bordered options of the Tools page's Delivery filter, each
    question on its own row of the form. */
 .accounting-page form fieldset:not([hidden]):has(> label > input[type="radio"]) {
@@ -309,7 +317,8 @@
 }
 
 .accounting-page form fieldset > label:has(> input[type="radio"]) {
-  align-items: center;
+  /* The mark sits by the first line of a long option. */
+  align-items: start;
   gap: var(--space-2);
   padding: var(--space-2) var(--space-3);
   border: var(--rule-thin) solid var(--colour-rule-strong);
@@ -323,7 +332,7 @@
 }
 
 .accounting-page form fieldset > label > input[type="radio"] {
-  margin-top: 0;
+  margin-top: 0.25rem;
 }
 
 /* As on the Tools page, the option carries the focus ring and its radio keeps
@@ -453,6 +462,11 @@
   text-align: start;
 }
 
+.accounting-page output .result-rows > .result-row--principal.result-row--long strong {
+  font-size: var(--text-lead);
+  line-height: 1.4;
+}
+
 .accounting-page output .result-rows > :is(.result-row--principal:only-child, .result-row:has(+ .result-row--principal:last-child)) {
   padding-bottom: 0;
   border-bottom: 0;
@@ -485,7 +499,7 @@
     grid-column: 2;
   }
 
-  :where(.accounting-page) .calculator-split > output {
+  :where(.accounting-page) .calculator-split > fieldset + output {
     margin-top: 0;
   }
 }
@@ -542,10 +556,6 @@
 @media print {
   .sources-applied summary {
     list-style: none;
-  }
-  .sources-applied details::details-content {
-    content-visibility: visible;
-    block-size: auto;
   }
   :where(.accounting-page) .question-controls,
   :where(.accounting-page) .question-topics,
