@@ -93,6 +93,17 @@ pub const CHECKS: &[Check] = &[
     Check::External(&["node", "--test", "scripts/canary.test.mjs"]),
     Check::External(&["node", "--test", "scripts/mcp-server-card.test.mjs"]),
     Check::External(&["node", "--test", "scripts/question-links.test.mjs"]),
+    Check::External(&[
+        "node",
+        "--test",
+        "scripts/official-examples-business.test.mjs",
+    ]),
+    Check::External(&[
+        "node",
+        "--test",
+        "scripts/official-examples-payments.test.mjs",
+    ]),
+    Check::External(&["node", "--test", "scripts/official-examples-tax.test.mjs"]),
 ];
 
 /// The steps before the checked tree exists, in order, around the Jekyll build.
