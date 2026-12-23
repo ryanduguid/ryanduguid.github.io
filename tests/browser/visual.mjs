@@ -30,6 +30,11 @@ export async function waitForVisualFonts(page) {
   }, visualFonts);
 }
 
+// A blocked module can keep document.fonts.ready pending after the faces load.
+export async function waitForPendingFonts(page) {
+  await page.waitForFunction(() => [...document.fonts].every(face => face.status !== 'loading'));
+}
+
 export async function gotoForVisualSnapshot(page, url) {
   await page.goto(url);
   await waitForVisualFonts(page);

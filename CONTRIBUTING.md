@@ -74,6 +74,11 @@ Playwright's `--shard`, and the first also runs the type check, proof capture an
 dependency audit. Lighthouse runs as three jobs: `LHCI_SHARD=2/3 npm run test:lighthouse`
 runs the second job's pages, and leaving it unset runs every page.
 
+The weekly and manual runs also take the whole browser suite through mobile WebKit
+and desktop Firefox on Linux, in 2 jobs each. A failed weekly run or main push
+opens an issue that lists the failed jobs, or comments on the open one. The next clean
+run of the same kind closes it. Download `cross-browser-evidence-*` for the traces.
+
 The homepage image baselines use Chromium on Windows. After an intentional
 visual change, open the Windows browser job for that commit and download its
 `browser-evidence-*` artefact. Compare the actual desktop and mobile images
