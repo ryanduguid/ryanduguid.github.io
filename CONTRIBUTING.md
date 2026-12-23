@@ -229,7 +229,7 @@ longest ago, so its finding is raised every run unless left-over and new pages f
 offline. Its tests run through the site check command.
 
 The same sweep reads 32 pages outside the ATO whose figures their publishers
-revise, listed in `WATCHED` in `scripts/src/ato_sources.rs`: the Coal LSL levy
+revise, listed in `scripts/src/watched_pages.txt`: the Coal LSL levy
 (2.7%), land tax, transfer duty and payroll tax rates by one figure from each
 scale, ASIC fees, the Services Australia rates and tests behind the Centrelink
 calculators, and WorkSafe Victoria's industry rates. South Australia's payroll
@@ -237,7 +237,7 @@ tax page is left out, because its text can differ between 2 reads of the same
 page. It reads them whether or not a file cites them. When one changes,
 the report also lists every file containing each watched value, because the
 calculators and examples reuse these values without citing the page. Update the
-value in `WATCHED` with the pages that use it.
+value in that file with the pages that use it.
 
 The sweep also reads every `source` and `fact_sources` page behind an accounting
 question with a non-empty `fact`. These references come from
