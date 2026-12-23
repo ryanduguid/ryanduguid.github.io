@@ -143,6 +143,11 @@ test('the higher levy thresholds need at least $1 of the offset', () => {
   const mixed = taxEstimate({ ...COUPLE, taxable: '53000', spouse: '45000', spouseTaxable: '45000', children: '7',
     seniors: { status: 'illness_separated', spouseRebate: '45000', spouseEligible: true, spouseExemptPension: '0' } });
   assert.deepEqual([mixed.seniors, mixed.seniorsClaim.spouseSenior, mixed.medicare], [0, true, 509.22]);
+  // At or below the spouse's own family threshold of $74,637 the spouse has no levy (s 8(1)), so nothing passes on:
+  // $98.90 less $105.20 x 29,000/74,000.
+  const within = taxEstimate({ ...COUPLE, taxable: '29000', super: '25000', spouse: '45000', spouseTaxable: '45000', children: '3',
+    seniors: { status: 'illness_separated', spouseRebate: '45000', spouseEligible: true, spouseExemptPension: '0' } });
+  assert.deepEqual([within.seniors, within.seniorsClaim.spouseSenior, within.medicare], [0, true, 57.67]);
   // An eligible spouse with no offset of their own keeps the ordinary thresholds: half of $96,770 is above the cut-out.
   const neither = taxEstimate({ ...COUPLE, taxable: '34444', super: '17993', spouse: '44333', spouseTaxable: '44333', children: '3',
     seniors: { status: 'couple', spouseRebate: '44333', spouseEligible: true, spouseExemptPension: '0' } });
