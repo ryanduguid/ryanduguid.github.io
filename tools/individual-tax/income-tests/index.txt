@@ -18,7 +18,7 @@ Was the person an Australian resident for the whole income year? Yes No Taxable 
 
 Enter 0 for any amount you do not have. The labels are those of the income tests section of the individual tax return.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: resident all year, taxable income $50,420.00, reportable fringe benefits from other employers $4,560.00, reportable employer super contributions $15,000.00, net financial investment loss $1,250.00, target foreign income $2,580.00, exempt foreign employment income $2,580.00, assessable income $50,420.00. Taxable income without the FHSS amount $50,420.00 Reportable fringe benefits total $4,560.00 Adjusted fringe benefits total $4,560.00 Total net investment loss $1,250.00 Reportable super contributions $15,000.00 Income for surcharge purposes $71,230.00 Division 293 income $56,230.00 Rebate income $71,230.00 Repayment income $73,810.00 Adjusted taxable income $73,810.00 Co-contribution total income $69,980.00 Income for surcharge purposes leaves out exempt foreign employment income, as section 995-1 defines it; the ATO’s surcharge page adds it where taxable income is $1 or more.
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: an income year from 2024-25 to 2026-27, resident all year, taxable income $50,420.00, reportable fringe benefits from other employers $4,560.00, reportable employer super contributions $15,000.00, net financial investment loss $1,250.00, target foreign income $2,580.00, exempt foreign employment income $2,580.00, assessable income $50,420.00. Taxable income without the FHSS amount $50,420.00 Reportable fringe benefits total $4,560.00 Adjusted fringe benefits total $4,560.00 Total net investment loss $1,250.00 Reportable super contributions $15,000.00 Income for surcharge purposes $71,230.00 Division 293 income $56,230.00 Rebate income $71,230.00 Repayment income $73,810.00 Adjusted taxable income $73,810.00 Co-contribution total income $69,980.00 Income for surcharge purposes leaves out exempt foreign employment income, as section 995-1 defines it; the ATO’s surcharge page adds it where taxable income is $1 or more.
 
 ## How the income tests calculator works
 
@@ -50,6 +50,8 @@ A person has $50,420 of taxable income and no first home super saver amount, $4,
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+11 boundary cases
 
 Boundary cases: Income tests calculator
 

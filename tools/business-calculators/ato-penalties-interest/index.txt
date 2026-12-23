@@ -50,6 +50,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+9 boundary cases
+
 Boundary cases: ATO penalties and interest calculator
 
 Case | Inputs | Result

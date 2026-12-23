@@ -106,6 +106,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+12 boundary cases
+
 Boundary cases: Tax invoice generator
 
 Case | Inputs | Result
@@ -244,6 +246,8 @@ A rental property bought on 1 July 1997 and sold on 1 February 2026 for $496,000
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+35 boundary cases
 
 Boundary cases: Capital gains tax calculator
 

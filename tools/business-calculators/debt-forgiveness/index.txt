@@ -82,6 +82,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+10 boundary cases
+
 Boundary cases: Commercial debt forgiveness calculator
 
 Case | Inputs | Result

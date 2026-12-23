@@ -32,7 +32,7 @@ A company: incorporated outside Australia? No Yes Company, trust or fund: larges
 
 Each revenue office determines dutiable value and foreign status. General duty uses the transfer duty rate table. Federal consideration can differ from dutiable value. Use the value determined under section 14.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, an individual: another visa or none, residential property worth $1,000,000.00, buyer’s share $1,000,000.00, land value for land tax $1,200,000.00, FIRB application for residential land without an established dwelling, federal consideration $1,000,000.00, sole purchaser. Foreign purchaser duty surcharge at 9% of the buyer’s share $90,000.00 Duty surcharge test Foreign: a temporary or bridging visa holder, or a non-citizen with no visa (G009) General transfer duty on the whole property, all buyers $39,187.00 FIRB application fee for 2026-27 $15,600.00 Upfront total: general duty, duty surcharge and FIRB fee $144,787.00 Land tax surcharge for a full year $60,000.00 Land tax surcharge test Foreign: a temporary or bridging visa holder, or a non-citizen with no visa (G009) Each test is the jurisdiction’s own, from your answers; the revenue office decides who is foreign.
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27 rates, New South Wales, an individual: another visa or none, residential property worth $1,000,000.00, buyer’s share $1,000,000.00, land value for land tax $1,200,000.00, FIRB application for residential land without an established dwelling, federal consideration $1,000,000.00, sole purchaser. Foreign purchaser duty surcharge at 9% of the buyer’s share $90,000.00 Duty surcharge test Foreign: a temporary or bridging visa holder, or a non-citizen with no visa (G009) General transfer duty on the whole property, all buyers $39,187.00 FIRB application fee for 2026-27 $15,600.00 Upfront total: general duty, duty surcharge and FIRB fee $144,787.00 Land tax surcharge for a full year $60,000.00 Land tax surcharge test Foreign: a temporary or bridging visa holder, or a non-citizen with no visa (G009) Each test is the jurisdiction’s own, from your answers; the revenue office decides who is foreign.
 
 ## How the foreign buyer surcharge calculator works
 
@@ -73,6 +73,8 @@ As at 23 December 2026, a foreign individual holding a temporary visa, or none, 
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+23 boundary cases
 
 Boundary cases: Foreign buyer surcharge calculator
 

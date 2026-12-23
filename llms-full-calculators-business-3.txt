@@ -26,7 +26,7 @@ Valuation method Commercial parking station method Market value method, elected,
 
 Each method reads only its own fields and the first business day fee. A weekly or monthly fee counts as the fee ÷ the business days in the period.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: commercial parking station method, first business day fee $12.36, 22 benefits at $12.36, employee contributions $0.00. Gross taxable value $271.92 Employee contributions applied $0.00 Excess contributions $0.00 Taxable value $271.92
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ending 31 March 2027, commercial parking station method, first business day fee $12.36, 22 benefits at $12.36, employee contributions $0.00. Gross taxable value $271.92 Employee contributions applied $0.00 Excess contributions $0.00 Taxable value $271.92
 
 ## How the FBT car parking calculator works
 
@@ -53,6 +53,8 @@ Under the commercial parking station method, 22 car parking benefits valued at $
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+9 boundary cases
 
 Boundary cases: FBT car parking calculator
 
@@ -140,6 +142,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+5 boundary cases
+
 Boundary cases: FBT debt waiver calculator
 
 Case | Inputs | Result
@@ -191,7 +195,7 @@ Kind of expense payment External: the payment or reimbursement, with the otherwi
 
 Where your payment ignored the business share, the employee’s deduction for their part is (expenditure − payment net of their contribution) × the share; where it covered that share, expenditure × the share − that net payment, never below nil.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: external, expenditure $500.00, paid or reimbursed $250.00, employee contribution $0.00, 80% income use, deduction for the recipient’s portion $200.00. Payment or reimbursement $250.00 Employee contribution applied $0.00 Excess contribution $0.00 Value after the contribution $250.00 Gross deduction $400.00 Deduction for the recipient’s portion applied $200.00 Notional deduction $200.00 Otherwise deductible reduction $200.00 Taxable value $50.00 The otherwise deductible reduction needs the evidence paragraph 24(1)(c) asks for, usually documentary evidence of the expenditure, and for most payments the employee’s declaration before the declaration date (paragraph 24(1)(e)).
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ending 31 March 2027, external, expenditure $500.00, paid or reimbursed $250.00, employee contribution $0.00, 80% income use, deduction for the recipient’s portion $200.00. Payment or reimbursement $250.00 Employee contribution applied $0.00 Excess contribution $0.00 Value after the contribution $250.00 Gross deduction $400.00 Deduction for the recipient’s portion applied $200.00 Notional deduction $200.00 Otherwise deductible reduction $200.00 Taxable value $50.00 The otherwise deductible reduction needs the evidence paragraph 24(1)(c) asks for, usually documentary evidence of the expenditure, and for most payments the employee’s declaration before the declaration date (paragraph 24(1)(e)).
 
 ## How the FBT expense payment calculator works
 
@@ -216,6 +220,8 @@ An employer that reimburses $250 of an employee's $500 expense, 80% of it for wo
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+9 boundary cases
 
 Boundary cases: FBT expense payment calculator
 
@@ -275,7 +281,7 @@ Last base year ending 31 March (2018 to 2026; indexed) Tenancy days in 2026-27 (
 
 Each rule reads its own fields. Applies to a usual residence; excludes LAFHA, work travel and ss 60 and 61C.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Australia (non-remote) base year, market rent $41,600.00 over 365 days, recipient’s rent $5,200.00, Type 2 gross-up. Statutory valuation rule s 26(1)(c), s 26(2)(a) Statutory annual value $41,600.00 Gross taxable value $41,600.00 Recipient’s rent applied $5,200.00 Excess rent $0.00 Taxable value $36,400.00 Grossed-up taxable value (Type 2) $68,679.25 FBT at 47% $32,279.25 Reportable fringe benefits amount (standalone, s 135P) $68,679.00 Standalone reportable fringe benefits amount uses Type 2 (1.8868) in whole dollars, cents dropped (s 135P(2)), regardless of employer FBT type; combine with other non-excluded benefits. Residential accommodation is ordinarily an input-taxed supply with no GST credits, so Type 2 (1.8868) applies unless credits are claimable. Excludes ss 60 and 61C reductions, s 65J rebates and s 57A caps.
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ending 31 March 2027, Australia (non-remote) base year, market rent $41,600.00 over 365 days, recipient’s rent $5,200.00, Type 2 gross-up. Statutory valuation rule s 26(1)(c), s 26(2)(a) Statutory annual value $41,600.00 Gross taxable value $41,600.00 Recipient’s rent applied $5,200.00 Excess rent $0.00 Taxable value $36,400.00 Grossed-up taxable value (Type 2) $68,679.25 FBT at 47% $32,279.25 Reportable fringe benefits amount (standalone, s 135P) $68,679.00 Standalone reportable fringe benefits amount uses Type 2 (1.8868) in whole dollars, cents dropped (s 135P(2)), regardless of employer FBT type; combine with other non-excluded benefits. Residential accommodation is ordinarily an input-taxed supply with no GST credits, so Type 2 (1.8868) applies unless credits are claimable. Excludes ss 60 and 61C reductions, s 65J rebates and s 57A caps.
 
 ## How the FBT housing fringe benefits calculator works
 
@@ -304,6 +310,8 @@ A non-remote Australian housing fringe benefit in its base year with $41,600.00 
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+13 boundary cases
 
 Boundary cases: FBT housing fringe benefits calculator
 
@@ -398,6 +406,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+9 boundary cases
+
 Boundary cases: FBT living-away-from-home allowance calculator
 
 Case | Inputs | Result
@@ -453,7 +463,7 @@ Total of the loan’s daily balances for the days the employee owed it in the ye
 
 A balance of $50,000 owed every day of the year totals $50,000 × 365 = $18,250,000. Enter 0% income use for a loan to an associate, or where the employee has not given you the loan declaration subsection 19(1) requires (an employee credit or share loan benefit needs none): the reduction then does not apply.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: daily balances totalling $18,250,000.00, interest accrued $2,000.00, 60% income use, deduction for the interest accrued $1,200.00. Notional interest at 8.27% $4,135.00 Gross taxable value $2,135.00 Gross deduction $2,481.00 Notional deduction $1,281.00 Reduction applied $1,281.00 Taxable value $854.00
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ending 31 March 2027, daily balances totalling $18,250,000.00, interest accrued $2,000.00, 60% income use, deduction for the interest accrued $1,200.00. Notional interest at 8.27% $4,135.00 Gross taxable value $2,135.00 Gross deduction $2,481.00 Notional deduction $1,281.00 Reduction applied $1,281.00 Taxable value $854.00
 
 ## How the FBT loan calculator works
 
@@ -478,6 +488,8 @@ A loan whose daily balances over 365 days total $18,250,000, at the 8.27% statut
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+6 boundary cases
 
 Boundary cases: FBT loan calculator
 
@@ -534,7 +546,7 @@ Valuation method elected 50/50 split method 12-week register method Meal enterta
 
 Each method reads only its own fields. The register method reads the expenses of each year from the register’s first valid year to the year ending 31 March 2026.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 50/50 split method, meal entertainment expenses $4,000.00. Taxable value, 50% of the expenses $2,000.00
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ending 31 March 2027, 50/50 split method, meal entertainment expenses $4,000.00. Taxable value, 50% of the expenses $2,000.00
 
 ## How the meal entertainment calculator works
 
@@ -561,6 +573,8 @@ Under the split method, $4,000 of meal entertainment expenses has a $2,000 taxab
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+7 boundary cases
 
 Boundary cases: Meal entertainment calculator
 
@@ -771,6 +785,8 @@ In the 2026 FBT year, benefits with taxable values of $10,000.00 and $1,000.00 t
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+5 boundary cases
 
 Boundary cases: FBT return calculator
 

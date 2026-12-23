@@ -73,6 +73,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+11 boundary cases
+
 Boundary cases: Victorian property taxes calculator
 
 Case | Inputs | Result
@@ -134,7 +136,7 @@ Trust rates are a special trust’s in New South Wales, the trust surcharge rate
 
 The surcharge value is the land value the New South Wales or Tasmanian surcharge applies to, as set out below the calculator; elsewhere a surcharge applies to the taxable land value. The calculator has no foreign or absentee rates for Western Australia or South Australia.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, total taxable land value $1,100,000.00. Land tax for the year $500.00 Rate applied $100 plus 1.6% of the value over $1,075,000
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026 land tax year, New South Wales, total taxable land value $1,100,000.00. Land tax for the year $500.00 Rate applied $100 plus 1.6% of the value over $1,075,000
 
 ## How the land tax calculator works
 
@@ -175,6 +177,8 @@ As at 16 November 2026, New South Wales land tax at the general rates on a $1,10
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+25 boundary cases
 
 Boundary cases: Land tax calculator
 
@@ -276,7 +280,7 @@ Tick each buyer to include a foreign purchaser surcharge on the whole value wher
 
 Company Trustee of a trust SMSF trustee
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, dutiable value $1,350,000.00. General transfer duty, residential land $55,537.00 Rate applied $52,237 plus $5.50 for every $100, or part of $100, over $1,290,000
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27 rates, New South Wales, dutiable value $1,350,000.00. General transfer duty, residential land $55,537.00 Rate applied $52,237 plus $5.50 for every $100, or part of $100, over $1,290,000
 
 ## How the transfer duty calculator works
 
@@ -346,6 +350,8 @@ As at 23 December 2026, general transfer duty on a $1,350,000 residential purcha
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+26 boundary cases
 
 Boundary cases: Transfer duty calculator
 
@@ -505,6 +511,8 @@ An adult first home buyer who is an Australian citizen or permanent resident sig
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+47 boundary cases
 
 Boundary cases: First home owner grant calculator
 
@@ -667,6 +675,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+12 boundary cases
+
 Boundary cases: Help to Buy calculator
 
 Case | Inputs | Result
@@ -772,6 +782,8 @@ On 3 August 2026 in 2026-27, a First Home Guarantee loan of $1,425,000 in a New 
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+10 boundary cases
 
 Boundary cases: Home Guarantee Scheme calculator
 

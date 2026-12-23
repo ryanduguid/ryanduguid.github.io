@@ -52,6 +52,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+25 boundary cases
+
 Boundary cases: Workers compensation premium calculator
 
 Case | Inputs | Result

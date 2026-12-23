@@ -6992,6 +6992,10 @@ Date | Change
 24 December 2026 | Accounting questions answers whether an unpaid trust distribution to a company is a Division 7A loan after the High Court’s decision in Bendel, making 101 questions.
 24 December 2026 | Investments and NSW questions, the rental property calculator and the CGT calculator explain the changes from 1 July 2027 to rental losses and to splitting a capital gain, with the ATO’s pages. The calculators cover the same years as before.
 24 December 2026 | Individual income tax rates and the general interest charge rate lead with the period in force, with the next one beside it, and the take-home pay calculator opens on 2026-27. Links already shared keep their own year.
+24 December 2026 | The FBT car calculator now asks only the questions for your car and valuation method: 8 for a petrol car valued by the statutory formula. Its links, files and copied results leave out answers that do not apply, and earlier links and files give the same result. It also links to the FBT car parking calculator.
+24 December 2026 | On a phone, a search of the depreciation rates now moves to the number of matches and the first results. The pages for each industry, asset and comparison show both rates under each asset, with no sideways scrolling.
+24 December 2026 | The business calculators and individual tax calculators now copy a result as text, with its inputs, sources and page address. Print working prints the result, its sources and what it leaves out, most often on 1 or 2 pages. Your browser’s own print command still prints the whole page.
+24 December 2026 | Results from the calculators for FBT on each kind of benefit, land tax, transfer duty, foreign purchaser surcharges, unused leave, company tax and income tests now name the year or years they apply to. The boundary cases table on each calculator page now opens when you select it.
 24 December 2026 | Each asset page in depreciation rates now opens the calculator with that asset’s effective life filled in, says when a capped life may replace it, and links to the instant asset write-off and depreciation pools calculators.
 23 December 2026 | The Claude Code and Codex commands in the AI tools installation guide name release 0.17.2 of Aus Accounting MCP. Without a version, uvx can run an older copy that is already installed.
 23 December 2026 | The small business roll-over in CGT roll-overs shows the gain that comes back, and when, if no replacement asset is listed and nothing qualifies in time. The tool for a browser’s AI assistant now returns the roll-over’s warnings too.
@@ -7361,7 +7365,19 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - Individual income tax rates: https://duguid.com.au/rates/individual-income-tax/
 - general interest charge rate: https://duguid.com.au/rates/general-interest-charge/
 - take-home pay calculator: https://duguid.com.au/tools/individual-tax/take-home-pay/
+- FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
+- FBT car parking calculator: https://duguid.com.au/tools/business-calculators/fbt-car-parking/
 - depreciation rates: https://duguid.com.au/tools/depreciation-rates/
+- industry: https://duguid.com.au/tools/depreciation-rates/industry/
+- comparison: https://duguid.com.au/tools/depreciation-rates/compare/
+- business calculators: https://duguid.com.au/tools/business-calculators/
+- individual tax calculators: https://duguid.com.au/tools/individual-tax/
+- land tax: https://duguid.com.au/tools/business-calculators/land-tax/
+- transfer duty: https://duguid.com.au/tools/business-calculators/transfer-duty/
+- foreign purchaser surcharges: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
+- unused leave: https://duguid.com.au/tools/business-calculators/unused-leave/
+- company tax: https://duguid.com.au/tools/business-calculators/company-tax/
+- income tests: https://duguid.com.au/tools/individual-tax/income-tests/
 - instant asset write-off: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 - depreciation pools: https://duguid.com.au/tools/business-calculators/depreciation-pools/
 - AI tools installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
@@ -7373,7 +7389,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - concessional catch-up: https://duguid.com.au/tools/individual-tax/concessional-catch-up/
 - Division 293: https://duguid.com.au/tools/individual-tax/division-293/
 - income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
-- transfer duty: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - privacy page: https://duguid.com.au/privacy/
 - Monthly payroll tax: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
 - thin capitalisation for financial entities: https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/
@@ -7381,12 +7396,9 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - accounting answers: https://duguid.com.au/tools/accounting-questions/
 - how figures are checked: https://duguid.com.au/evidence/#how-figures-are-checked
 - homepage: https://duguid.com.au/
-- Business calculators: https://duguid.com.au/tools/business-calculators/
-- Individual tax: https://duguid.com.au/tools/individual-tax/
 - Tools: https://duguid.com.au/tools/
 - age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
 - JobSeeker payment calculator: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
-- 427 pages that each compare one asset name across industries and tables: https://duguid.com.au/tools/depreciation-rates/compare/
 - forklifts: https://duguid.com.au/tools/depreciation-rates/compare/forklifts/
 - carpets: https://duguid.com.au/tools/depreciation-rates/compare/carpets/
 - hot water systems: https://duguid.com.au/tools/depreciation-rates/compare/hot-water-systems/
@@ -7431,7 +7443,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - portable LSL levy: https://duguid.com.au/tools/business-calculators/portable-lsl-levy/
 - employee share scheme discount calculator: https://duguid.com.au/tools/individual-tax/ess-discount/
 - depreciation register data file: https://duguid.com.au/tools/depreciation-rates/effective-life.json
-- company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
 - blackhole expenditure: https://duguid.com.au/tools/business-calculators/blackhole-expenditure/
 - leave provisions: https://duguid.com.au/tools/business-calculators/leave-provisions/
 - super lump sum tax calculator: https://duguid.com.au/tools/business-calculators/super-benefit-tax/
@@ -11790,6 +11801,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+3 boundary cases
+
 Boundary cases: GST calculator
 
 Case | Inputs | Result
@@ -11872,6 +11885,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+3 boundary cases
+
 Boundary cases: Business use share calculator
 
 Case | Inputs | Result
@@ -11943,6 +11958,8 @@ Selling for $100 something that cost $80 makes $20 of profit: a 20% margin on sa
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+3 boundary cases
 
 Boundary cases: Margin and markup calculator
 
@@ -12021,6 +12038,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+2 boundary cases
+
 Boundary cases: Break-even sales calculator
 
 Case | Inputs | Result
@@ -12093,6 +12112,8 @@ Costs of $20.15 over 2 hours, with no profit added, need an hourly rate of $10.0
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+2 boundary cases
 
 Boundary cases: Hourly pricing calculator
 
@@ -12189,6 +12210,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+4 boundary cases
+
 Boundary cases: Fixed fee pricing calculator
 
 Case | Inputs | Result
@@ -12268,6 +12291,8 @@ Actual income of $110 against a $100 budget is a $10 variance, 10% of the budget
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+3 boundary cases
 
 Boundary cases: Budget variance calculator
 
@@ -12359,6 +12384,8 @@ A $60,000.00 loan at 7.5% a year, repaid by 60 monthly payments in arrears from 
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+11 boundary cases
 
 Boundary cases: Loan repayment schedule calculator
 
@@ -12452,6 +12479,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+5 boundary cases
+
 Boundary cases: Hire purchase and chattel mortgage schedule
 
 Case | Inputs | Result
@@ -12543,6 +12572,8 @@ A lease of 60 monthly payments of $1,000.00 in arrears from 1 July 2026, with no
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+8 boundary cases
 
 Boundary cases: AASB 16 lease calculator
 
@@ -12691,6 +12722,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+14 boundary cases
+
 Boundary cases: Rental property calculator
 
 Case | Inputs | Result
@@ -12806,6 +12839,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+8 boundary cases
+
 Boundary cases: Borrowing expenses calculator
 
 Case | Inputs | Result
@@ -12895,6 +12930,8 @@ For 2025-26, a low-value pool that closed the previous year at $5,000.00 takes i
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+19 boundary cases
 
 Boundary cases: Depreciation pools and capital works calculator
 
@@ -12997,6 +13034,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+9 boundary cases
+
 Boundary cases: Instant asset write-off calculator
 
 Case | Inputs | Result
@@ -13051,6 +13090,8 @@ Loan not repaid at the end of the previous income year (AUD)
 
 Income year (benchmark rate) 2026-27 (8.77%) 2025-26 (8.37%) 2024-25 (8.77%) 2023-24 (8.27%) 2022-23 (4.77%) 2021-22 (4.52%) 2020-21 (4.52%) 2019-20 (5.37%)
 
+A choice of 2025-26 or 2026-27 carries across calculators on this device.
+
 Remaining term (whole years)
 
 The years and rates are those in the Division 7A benchmark rate table, for a company whose income year ends on 30 June. Round a remaining term that is not a whole number up to the next whole year.
@@ -13080,6 +13121,8 @@ As at 13 November 2026, a $1,000.00 Division 7A loan at the 8.77% benchmark rate
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+3 boundary cases
 
 Boundary cases: Division 7A loan calculator
 
@@ -13140,11 +13183,11 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 FBT car inputs for the FBT year 1 April 2026 to 31 March 2027
 
-Valuation method Statutory formula Operating cost, elected, with log book records Cost price, including GST, dealer delivery and accessories fitted at purchase (AUD) Non-business accessories fitted later (AUD) First held by the employer or an associate before 1 April 2022? No Yes: use two-thirds of the cost price Days used or available for private use Operating costs for the year, operating cost method only (AUD) Business use percentage, operating cost method only Employee contributions for the year (AUD) Is the employer, or another provider, entitled to a GST credit for providing the car? Yes: Type 1 gross-up, 2.0802 No: Type 2 gross-up, 1.8868 Kind of car Petrol, diesel or other Battery electric Hydrogen fuel cell electric Plug-in hybrid electric Electric cars only: for a current employee or their associate? Yes No Electric cars only: first day held and used or available for use, by anyone Electric cars only: first retail sale Electric cars only: luxury car tax value at that sale, GST included (AUD) Electric cars only: luxury car tax on another sale or import before the benefit? No Yes Plug-in hybrids only: committed before 1 April 2025 to the employee’s use, for a period that began before then and includes this year’s use? No Yes Plug-in hybrids only: a new commitment made from 1 April 2025 for a period that includes this year’s use? No Yes Plug-in hybrids only: an exempt car benefit before 1 April 2025? No Yes
+Valuation method Statutory formula Operating cost, elected, with log book records
 
-Operating costs include deemed depreciation and deemed interest for a car the employer owns, or the lease charges for a leased car.
+Cost price, including GST, dealer delivery and accessories fitted at purchase (AUD) Non-business accessories fitted later (AUD) First held by the employer or an associate before 1 April 2022? No Yes: use two-thirds of the cost price Days used or available for private use Employee contributions for the year (AUD) Is the employer, or another provider, entitled to a GST credit for providing the car? Yes: Type 1 gross-up, 2.0802 No: Type 2 gross-up, 1.8868 Kind of car Petrol, diesel or other Battery electric Hydrogen fuel cell electric Plug-in hybrid electric
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: statutory formula, cost price $60,000.00, later non-business accessories $0.00, first held on or after 1 April 2022, 182 days of 365 available for private use, employee contributions $1,000.00, Type 1 gross-up. Base value $60,000.00 Statutory formula taxable value $4,983.56 Taxable value $4,983.56 Grossed-up taxable value $10,366.88 FBT at 47% $4,872.43
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ending 31 March 2027, statutory formula, cost price $60,000.00, later non-business accessories $0.00, first held on or after 1 April 2022, 182 days of 365 available for private use, employee contributions $1,000.00, Type 1 gross-up. Base value $60,000.00 Statutory formula taxable value $4,983.56 Taxable value $4,983.56 Grossed-up taxable value $10,366.88 FBT at 47% $4,872.43
 
 ## How the FBT car calculator works
 
@@ -13178,6 +13221,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+15 boundary cases
+
 Boundary cases: FBT car calculator
 
 Case | Inputs | Result
@@ -13204,6 +13249,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - FBT rate and gross-up rates
 - Vehicle classifier
 - Novated lease calculator
+- FBT car parking calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -13221,6 +13267,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - Vehicle classifier: https://duguid.com.au/tools/business-calculators/vehicle-class/
 - Novated lease calculator: https://duguid.com.au/tools/individual-tax/novated-lease/
+- FBT car parking calculator: https://duguid.com.au/tools/business-calculators/fbt-car-parking/
 
 ---
 
@@ -13244,7 +13291,7 @@ Valuation method Commercial parking station method Market value method, elected,
 
 Each method reads only its own fields and the first business day fee. A weekly or monthly fee counts as the fee ÷ the business days in the period.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: commercial parking station method, first business day fee $12.36, 22 benefits at $12.36, employee contributions $0.00. Gross taxable value $271.92 Employee contributions applied $0.00 Excess contributions $0.00 Taxable value $271.92
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ending 31 March 2027, commercial parking station method, first business day fee $12.36, 22 benefits at $12.36, employee contributions $0.00. Gross taxable value $271.92 Employee contributions applied $0.00 Excess contributions $0.00 Taxable value $271.92
 
 ## How the FBT car parking calculator works
 
@@ -13271,6 +13318,8 @@ Under the commercial parking station method, 22 car parking benefits valued at $
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+9 boundary cases
 
 Boundary cases: FBT car parking calculator
 
@@ -13358,6 +13407,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+5 boundary cases
+
 Boundary cases: FBT debt waiver calculator
 
 Case | Inputs | Result
@@ -13409,7 +13460,7 @@ Kind of expense payment External: the payment or reimbursement, with the otherwi
 
 Where your payment ignored the business share, the employee’s deduction for their part is (expenditure − payment net of their contribution) × the share; where it covered that share, expenditure × the share − that net payment, never below nil.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: external, expenditure $500.00, paid or reimbursed $250.00, employee contribution $0.00, 80% income use, deduction for the recipient’s portion $200.00. Payment or reimbursement $250.00 Employee contribution applied $0.00 Excess contribution $0.00 Value after the contribution $250.00 Gross deduction $400.00 Deduction for the recipient’s portion applied $200.00 Notional deduction $200.00 Otherwise deductible reduction $200.00 Taxable value $50.00 The otherwise deductible reduction needs the evidence paragraph 24(1)(c) asks for, usually documentary evidence of the expenditure, and for most payments the employee’s declaration before the declaration date (paragraph 24(1)(e)).
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ending 31 March 2027, external, expenditure $500.00, paid or reimbursed $250.00, employee contribution $0.00, 80% income use, deduction for the recipient’s portion $200.00. Payment or reimbursement $250.00 Employee contribution applied $0.00 Excess contribution $0.00 Value after the contribution $250.00 Gross deduction $400.00 Deduction for the recipient’s portion applied $200.00 Notional deduction $200.00 Otherwise deductible reduction $200.00 Taxable value $50.00 The otherwise deductible reduction needs the evidence paragraph 24(1)(c) asks for, usually documentary evidence of the expenditure, and for most payments the employee’s declaration before the declaration date (paragraph 24(1)(e)).
 
 ## How the FBT expense payment calculator works
 
@@ -13434,6 +13485,8 @@ An employer that reimburses $250 of an employee's $500 expense, 80% of it for wo
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+9 boundary cases
 
 Boundary cases: FBT expense payment calculator
 
@@ -13493,7 +13546,7 @@ Last base year ending 31 March (2018 to 2026; indexed) Tenancy days in 2026-27 (
 
 Each rule reads its own fields. Applies to a usual residence; excludes LAFHA, work travel and ss 60 and 61C.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Australia (non-remote) base year, market rent $41,600.00 over 365 days, recipient’s rent $5,200.00, Type 2 gross-up. Statutory valuation rule s 26(1)(c), s 26(2)(a) Statutory annual value $41,600.00 Gross taxable value $41,600.00 Recipient’s rent applied $5,200.00 Excess rent $0.00 Taxable value $36,400.00 Grossed-up taxable value (Type 2) $68,679.25 FBT at 47% $32,279.25 Reportable fringe benefits amount (standalone, s 135P) $68,679.00 Standalone reportable fringe benefits amount uses Type 2 (1.8868) in whole dollars, cents dropped (s 135P(2)), regardless of employer FBT type; combine with other non-excluded benefits. Residential accommodation is ordinarily an input-taxed supply with no GST credits, so Type 2 (1.8868) applies unless credits are claimable. Excludes ss 60 and 61C reductions, s 65J rebates and s 57A caps.
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ending 31 March 2027, Australia (non-remote) base year, market rent $41,600.00 over 365 days, recipient’s rent $5,200.00, Type 2 gross-up. Statutory valuation rule s 26(1)(c), s 26(2)(a) Statutory annual value $41,600.00 Gross taxable value $41,600.00 Recipient’s rent applied $5,200.00 Excess rent $0.00 Taxable value $36,400.00 Grossed-up taxable value (Type 2) $68,679.25 FBT at 47% $32,279.25 Reportable fringe benefits amount (standalone, s 135P) $68,679.00 Standalone reportable fringe benefits amount uses Type 2 (1.8868) in whole dollars, cents dropped (s 135P(2)), regardless of employer FBT type; combine with other non-excluded benefits. Residential accommodation is ordinarily an input-taxed supply with no GST credits, so Type 2 (1.8868) applies unless credits are claimable. Excludes ss 60 and 61C reductions, s 65J rebates and s 57A caps.
 
 ## How the FBT housing fringe benefits calculator works
 
@@ -13522,6 +13575,8 @@ A non-remote Australian housing fringe benefit in its base year with $41,600.00 
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+13 boundary cases
 
 Boundary cases: FBT housing fringe benefits calculator
 
@@ -13616,6 +13671,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+9 boundary cases
+
 Boundary cases: FBT living-away-from-home allowance calculator
 
 Case | Inputs | Result
@@ -13671,7 +13728,7 @@ Total of the loan’s daily balances for the days the employee owed it in the ye
 
 A balance of $50,000 owed every day of the year totals $50,000 × 365 = $18,250,000. Enter 0% income use for a loan to an associate, or where the employee has not given you the loan declaration subsection 19(1) requires (an employee credit or share loan benefit needs none): the reduction then does not apply.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: daily balances totalling $18,250,000.00, interest accrued $2,000.00, 60% income use, deduction for the interest accrued $1,200.00. Notional interest at 8.27% $4,135.00 Gross taxable value $2,135.00 Gross deduction $2,481.00 Notional deduction $1,281.00 Reduction applied $1,281.00 Taxable value $854.00
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ending 31 March 2027, daily balances totalling $18,250,000.00, interest accrued $2,000.00, 60% income use, deduction for the interest accrued $1,200.00. Notional interest at 8.27% $4,135.00 Gross taxable value $2,135.00 Gross deduction $2,481.00 Notional deduction $1,281.00 Reduction applied $1,281.00 Taxable value $854.00
 
 ## How the FBT loan calculator works
 
@@ -13696,6 +13753,8 @@ A loan whose daily balances over 365 days total $18,250,000, at the 8.27% statut
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+6 boundary cases
 
 Boundary cases: FBT loan calculator
 
@@ -13752,7 +13811,7 @@ Valuation method elected 50/50 split method 12-week register method Meal enterta
 
 Each method reads only its own fields. The register method reads the expenses of each year from the register’s first valid year to the year ending 31 March 2026.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 50/50 split method, meal entertainment expenses $4,000.00. Taxable value, 50% of the expenses $2,000.00
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ending 31 March 2027, 50/50 split method, meal entertainment expenses $4,000.00. Taxable value, 50% of the expenses $2,000.00
 
 ## How the meal entertainment calculator works
 
@@ -13779,6 +13838,8 @@ Under the split method, $4,000 of meal entertainment expenses has a $2,000 taxab
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+7 boundary cases
 
 Boundary cases: Meal entertainment calculator
 
@@ -13990,6 +14051,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+5 boundary cases
+
 Boundary cases: FBT return calculator
 
 Case | Inputs | Result
@@ -14041,7 +14104,7 @@ Valuation rule In-house under salary packaging: the notional value In-house good
 
 Each rule reads only its own price or notional value. Enter 0% income use for a depreciating asset costing $301 or more, a benefit to an associate, or without the employee’s declaration where paragraph 44(1)(c) needs one.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: in-house made and sold to the public, 75% of the lowest public price, lowest public price $900.00, employee contribution $500.00, 0% income use, deduction for the contribution $0.00, in-house reduction left $0.00. Value before the contribution $675.00 Employee contribution applied $500.00 Excess contribution $0.00 Value after the contribution $175.00 Gross deduction $0.00 Deduction for the contribution applied $0.00 Notional deduction $0.00 Otherwise deductible reduction $0.00 In-house reduction, section 62 $0.00 Taxable value $175.00 The $1,000 in-house reduction in section 62 is for all of the employee’s in-house fringe benefits in the year together.
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ending 31 March 2027, in-house made and sold to the public, 75% of the lowest public price, lowest public price $900.00, employee contribution $500.00, 0% income use, deduction for the contribution $0.00, in-house reduction left $0.00. Value before the contribution $675.00 Employee contribution applied $500.00 Excess contribution $0.00 Value after the contribution $175.00 Gross deduction $0.00 Deduction for the contribution applied $0.00 Notional deduction $0.00 Otherwise deductible reduction $0.00 In-house reduction, section 62 $0.00 Taxable value $175.00 The $1,000 in-house reduction in section 62 is for all of the employee’s in-house fringe benefits in the year together.
 
 ## How the FBT property calculator works
 
@@ -14066,6 +14129,8 @@ A desk identical to those the employer makes and sells to the public, not the tr
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+12 boundary cases
 
 Boundary cases: FBT property calculator
 
@@ -14126,7 +14191,7 @@ Valuation rule (ss 48 to 51) In-house, identical benefit provided to the public:
 
 Leave s 62 at $0 unless confirmed across eligible in-house benefits. Excludes ss 47, 47A and 52.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: in-house identical public offering, 75% of lowest public price, non-period, valuation amount $1,000.00, employee contribution $100.00, in-house reduction left $0.00, Type 1 gross-up. Statutory valuation rule s 48(a) Value before contribution $750.00 Employee contribution applied $100.00 Excess contribution $0.00 Value after contribution $650.00 In-house reduction, section 62 $0.00 Taxable value $650.00 Section 58P minor benefit Not available (in-house residual benefit, s 58P(1)(c)) Grossed-up taxable value (Type 1) $1,352.14 FBT at 47% $635.51 In-house residual fringe benefits do not qualify for the section 58P minor benefits exemption regardless of value (paragraph 58P(1)(c)). The $1,000 in-house reduction in section 62 is for all of the employee’s in-house fringe benefits in the year together. Does not apply the section 52 otherwise deductible rule or assess sections 47 and 47A exemptions, which require separate eligibility review. Type 1 gross-up requires employer or provider GST credit entitlement for providing the benefit, not merely GST on an invoice.
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ending 31 March 2027, in-house identical public offering, 75% of lowest public price, non-period, valuation amount $1,000.00, employee contribution $100.00, in-house reduction left $0.00, Type 1 gross-up. Statutory valuation rule s 48(a) Value before contribution $750.00 Employee contribution applied $100.00 Excess contribution $0.00 Value after contribution $650.00 In-house reduction, section 62 $0.00 Taxable value $650.00 Section 58P minor benefit Not available (in-house residual benefit, s 58P(1)(c)) Grossed-up taxable value (Type 1) $1,352.14 FBT at 47% $635.51 In-house residual fringe benefits do not qualify for the section 58P minor benefits exemption regardless of value (paragraph 58P(1)(c)). The $1,000 in-house reduction in section 62 is for all of the employee’s in-house fringe benefits in the year together. Does not apply the section 52 otherwise deductible rule or assess sections 47 and 47A exemptions, which require separate eligibility review. Type 1 gross-up requires employer or provider GST credit entitlement for providing the benefit, not merely GST on an invoice.
 
 ## How the FBT residual fringe benefits calculator works
 
@@ -14153,6 +14218,8 @@ An in-house non-period residual benefit identical to a public offering priced at
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+13 boundary cases
 
 Boundary cases: FBT residual fringe benefits calculator
 
@@ -14245,6 +14312,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+19 boundary cases
+
 Boundary cases: Vehicle classifier
 
 Case | Inputs | Result
@@ -14336,6 +14405,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+7 boundary cases
+
 Boundary cases: PCG 2021/4 risk scorer
 
 Case | Inputs | Result
@@ -14425,6 +14496,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+9 boundary cases
+
 Boundary cases: PCG 2021/4 allocation
 
 Case | Inputs | Result
@@ -14503,6 +14576,8 @@ A $1,000.00 tax debt due on 1 October 2026 and paid by 3 equal monthly instalmen
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+11 boundary cases
 
 Boundary cases: GIC payment plan calculator
 
@@ -14593,6 +14668,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+9 boundary cases
+
 Boundary cases: ATO penalties and interest calculator
 
 Case | Inputs | Result
@@ -14675,6 +14752,8 @@ In 2026-27, a member with a $4,000,000 total super balance at the end of the yea
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+9 boundary cases
 
 Boundary cases: Division 296 tax calculator
 
@@ -14768,6 +14847,8 @@ A $100,000.00 Division 7A loan made on 1 October 2022 over 7 years, at an assume
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+13 boundary cases
 
 Boundary cases: Division 7A loan schedule calculator
 
@@ -14884,6 +14965,8 @@ An individual carrying on a business, with aggregated turnover of $2,150,000 the
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+32 boundary cases
 
 Boundary cases: Small business CGT concessions checker
 
@@ -15010,6 +15093,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+23 boundary cases
+
 Boundary cases: PSI rules checker
 
 Case | Inputs | Result
@@ -15129,6 +15214,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+11 boundary cases
+
 Boundary cases: Casual and overtime pay calculator
 
 Case | Inputs | Result
@@ -15210,6 +15297,8 @@ Wages of $51.30 a year, with no super and no other costs, come to $51.30 a year,
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+2 boundary cases
 
 Boundary cases: Staff cost calculator
 
@@ -15308,6 +15397,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+8 boundary cases
+
 Boundary cases: Consolidation eliminations calculator
 
 Case | Inputs | Result
@@ -15393,6 +15484,8 @@ A dividend of $10,000 paid to a foreign resident in 2025-26, $5,000 of it franke
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+4 boundary cases
 
 Boundary cases: Non-resident withholding calculator
 
@@ -15518,6 +15611,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+12 boundary cases
+
 Boundary cases: Contractor against employee calculator
 
 Case | Inputs | Result
@@ -15611,6 +15706,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+8 boundary cases
+
 Boundary cases: DGR and charity endorsement review
 
 Case | Inputs | Result
@@ -15691,6 +15788,8 @@ The number 51 824 753 556, checked as an ABN, passes its published check digit t
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+9 boundary cases
 
 Boundary cases: ABN and ACN check digit checker
 
@@ -15807,6 +15906,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+2 boundary cases
+
 Boundary cases: 13-week cash forecast
 
 Case | Inputs | Result
@@ -15881,6 +15982,8 @@ For an income tax assessment with a 2-year amendment period, notice given on 18 
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+10 boundary cases
 
 Boundary cases: Objection deadline checker
 
@@ -15963,6 +16066,8 @@ Instalment income of $20,100.00 at a 1.7% instalment rate gives a $341.00 PAYG i
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+14 boundary cases
 
 Boundary cases: PAYG instalments calculator
 
@@ -16098,6 +16203,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+10 boundary cases
+
 Boundary cases: Super lump sum tax calculator
 
 Case | Inputs | Result
@@ -16184,6 +16291,8 @@ For the year ending 30 June 2027, a $48,000 genuine redundancy payment after 5 y
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+7 boundary cases
 
 Boundary cases: Redundancy and ETP withholding
 
@@ -16281,6 +16390,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+3 boundary cases
+
 Boundary cases: Motor vehicle duty calculator
 
 Case | Inputs | Result
@@ -16361,6 +16472,8 @@ In Victoria, a general insurance premium of $1,000 on a contract effected on 1 S
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+3 boundary cases
 
 Boundary cases: Insurance duty calculator
 
@@ -16456,6 +16569,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+11 boundary cases
+
 Boundary cases: Victorian property taxes calculator
 
 Case | Inputs | Result
@@ -16517,7 +16632,7 @@ Trust rates are a special trust’s in New South Wales, the trust surcharge rate
 
 The surcharge value is the land value the New South Wales or Tasmanian surcharge applies to, as set out below the calculator; elsewhere a surcharge applies to the taxable land value. The calculator has no foreign or absentee rates for Western Australia or South Australia.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, total taxable land value $1,100,000.00. Land tax for the year $500.00 Rate applied $100 plus 1.6% of the value over $1,075,000
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026 land tax year, New South Wales, total taxable land value $1,100,000.00. Land tax for the year $500.00 Rate applied $100 plus 1.6% of the value over $1,075,000
 
 ## How the land tax calculator works
 
@@ -16558,6 +16673,8 @@ As at 16 November 2026, New South Wales land tax at the general rates on a $1,10
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+25 boundary cases
 
 Boundary cases: Land tax calculator
 
@@ -16659,7 +16776,7 @@ Tick each buyer to include a foreign purchaser surcharge on the whole value wher
 
 Company Trustee of a trust SMSF trustee
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, dutiable value $1,350,000.00. General transfer duty, residential land $55,537.00 Rate applied $52,237 plus $5.50 for every $100, or part of $100, over $1,290,000
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27 rates, New South Wales, dutiable value $1,350,000.00. General transfer duty, residential land $55,537.00 Rate applied $52,237 plus $5.50 for every $100, or part of $100, over $1,290,000
 
 ## How the transfer duty calculator works
 
@@ -16729,6 +16846,8 @@ As at 23 December 2026, general transfer duty on a $1,350,000 residential purcha
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+26 boundary cases
 
 Boundary cases: Transfer duty calculator
 
@@ -16888,6 +17007,8 @@ An adult first home buyer who is an Australian citizen or permanent resident sig
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+47 boundary cases
 
 Boundary cases: First home owner grant calculator
 
@@ -17050,6 +17171,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+12 boundary cases
+
 Boundary cases: Help to Buy calculator
 
 Case | Inputs | Result
@@ -17155,6 +17278,8 @@ On 3 August 2026 in 2026-27, a First Home Guarantee loan of $1,425,000 in a New 
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+10 boundary cases
 
 Boundary cases: Home Guarantee Scheme calculator
 
@@ -17362,6 +17487,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+8 boundary cases
+
 Boundary cases: Concessional catch-up calculator
 
 Case | Inputs | Result
@@ -17566,6 +17693,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+33 boundary cases
+
 Boundary cases: Income tax calculator
 
 Case | Inputs | Result
@@ -17743,6 +17872,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+16 boundary cases
+
 Boundary cases: Take-home pay calculator
 
 Case | Inputs | Result
@@ -17863,6 +17994,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+9 boundary cases
+
 Boundary cases: Lump sum in arrears tax offset calculator
 
 Case | Inputs | Result
@@ -17953,6 +18086,8 @@ In 2026-27, $86,380.00 of repayment income, $60,470.00 of it taxable income, giv
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+15 boundary cases
 
 Boundary cases: Study and training loan calculator
 
@@ -18087,6 +18222,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+7 boundary cases
+
 Boundary cases: Sole trader tax set-aside calculator
 
 Case | Inputs | Result
@@ -18181,6 +18318,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+14 boundary cases
+
 Boundary cases: Division 293 tax calculator
 
 Case | Inputs | Result
@@ -18241,7 +18380,7 @@ Was the person an Australian resident for the whole income year? Yes No Taxable 
 
 Enter 0 for any amount you do not have. The labels are those of the income tests section of the individual tax return.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: resident all year, taxable income $50,420.00, reportable fringe benefits from other employers $4,560.00, reportable employer super contributions $15,000.00, net financial investment loss $1,250.00, target foreign income $2,580.00, exempt foreign employment income $2,580.00, assessable income $50,420.00. Taxable income without the FHSS amount $50,420.00 Reportable fringe benefits total $4,560.00 Adjusted fringe benefits total $4,560.00 Total net investment loss $1,250.00 Reportable super contributions $15,000.00 Income for surcharge purposes $71,230.00 Division 293 income $56,230.00 Rebate income $71,230.00 Repayment income $73,810.00 Adjusted taxable income $73,810.00 Co-contribution total income $69,980.00 Income for surcharge purposes leaves out exempt foreign employment income, as section 995-1 defines it; the ATO’s surcharge page adds it where taxable income is $1 or more.
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: an income year from 2024-25 to 2026-27, resident all year, taxable income $50,420.00, reportable fringe benefits from other employers $4,560.00, reportable employer super contributions $15,000.00, net financial investment loss $1,250.00, target foreign income $2,580.00, exempt foreign employment income $2,580.00, assessable income $50,420.00. Taxable income without the FHSS amount $50,420.00 Reportable fringe benefits total $4,560.00 Adjusted fringe benefits total $4,560.00 Total net investment loss $1,250.00 Reportable super contributions $15,000.00 Income for surcharge purposes $71,230.00 Division 293 income $56,230.00 Rebate income $71,230.00 Repayment income $73,810.00 Adjusted taxable income $73,810.00 Co-contribution total income $69,980.00 Income for surcharge purposes leaves out exempt foreign employment income, as section 995-1 defines it; the ATO’s surcharge page adds it where taxable income is $1 or more.
 
 ## How the income tests calculator works
 
@@ -18273,6 +18412,8 @@ A person has $50,420 of taxable income and no first home super saver amount, $4,
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+11 boundary cases
 
 Boundary cases: Income tests calculator
 
@@ -18380,6 +18521,8 @@ A 30-year-old has $50,000.00 in super and earns $80,000.00 with employer contrib
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+13 boundary cases
 
 Boundary cases: Super projection calculator
 
@@ -18495,6 +18638,8 @@ For 2023-24, a resident has $35,000 of assessable income, no reportable fringe b
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+14 boundary cases
 
 Boundary cases: Super co-contribution, LISTO and spouse offset calculator
 
@@ -18620,6 +18765,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+10 boundary cases
+
 Boundary cases: Transfer balance calculator
 
 Case | Inputs | Result
@@ -18703,6 +18850,8 @@ For 2026-27, a super income stream whose account balance at the start of the yea
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+8 boundary cases
 
 Boundary cases: Pension minimum calculator
 
@@ -18800,6 +18949,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+8 boundary cases
+
 Boundary cases: Do I need to lodge a tax return?
 
 Case | Inputs | Result
@@ -18891,6 +19042,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+7 boundary cases
+
 Boundary cases: 183-day residency day count
 
 Case | Inputs | Result
@@ -18976,6 +19129,8 @@ In 2025-26, $140,000 of defined benefit income from tax-free and taxed elements 
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+6 boundary cases
 
 Boundary cases: Defined benefit income cap calculator
 
@@ -19071,6 +19226,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+8 boundary cases
+
 Boundary cases: Foreign pension deductible amount
 
 Case | Inputs | Result
@@ -19161,6 +19318,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+5 boundary cases
+
 Boundary cases: Scholarship exemption check
 
 Case | Inputs | Result
@@ -19239,6 +19398,8 @@ At the end of 2006-07, a super interest of $500,000.00 with eligible service fro
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+5 boundary cases
 
 Boundary cases: Super crystallisation calculator
 
@@ -19322,6 +19483,8 @@ A HELP debt of $30,000 at the previous indexation, with no new debts, voluntary 
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+6 boundary cases
 
 Boundary cases: HELP indexation calculator
 
@@ -19420,6 +19583,8 @@ An employee who pays $0 on 1 September 2025 for a share worth $2,500 has a $2,50
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+4 boundary cases
 
 Boundary cases: Employee share scheme discount calculator
 
@@ -19535,6 +19700,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+2 boundary cases
+
 Boundary cases: First home super saver calculator
 
 Case | Inputs | Result
@@ -19635,6 +19802,8 @@ In 2025-26, 843 hours of working from home, with the running expenses borne by t
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+20 boundary cases
 
 Boundary cases: Work expenses calculator
 
@@ -19755,6 +19924,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+14 boundary cases
+
 Boundary cases: Bonus withholding calculator
 
 Case | Inputs | Result
@@ -19859,6 +20030,8 @@ A resident employee of a public benevolent institution or health promotion chari
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+12 boundary cases
 
 Boundary cases: Salary packaging calculator
 
@@ -19983,6 +20156,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+13 boundary cases
+
 Boundary cases: Novated lease calculator
 
 Case | Inputs | Result
@@ -20075,6 +20250,8 @@ As at 20 November 2026, a New South Wales employer outside a group, paying $1,50
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+15 boundary cases
 
 Boundary cases: Payroll tax calculator
 
@@ -20214,6 +20391,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+12 boundary cases
+
 Boundary cases: Payroll tax grouping calculator
 
 Case | Inputs | Result
@@ -20307,6 +20486,8 @@ As at 2 December 2026, a New South Wales employer outside a group paying wages a
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+19 boundary cases
 
 Boundary cases: Monthly payroll tax calculator
 
@@ -20416,6 +20597,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+6 boundary cases
+
 Boundary cases: Annual payroll tax reconciliation calculator
 
 Case | Inputs | Result
@@ -20513,6 +20696,8 @@ A $120.00 super guarantee contribution for the 30 July 2026 payday, due 11 Augus
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+27 boundary cases
 
 Boundary cases: SGC and Payday Super calculator
 
@@ -20632,6 +20817,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+7 boundary cases
+
 Boundary cases: Payday Super cashflow calculator
 
 Case | Inputs | Result
@@ -20716,6 +20903,8 @@ A New South Wales employee on $1,500 a week, employed from 1 February 2014 to 31
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+39 boundary cases
 
 Boundary cases: Long service leave calculator
 
@@ -20875,6 +21064,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+10 boundary cases
+
 Boundary cases: Leave provisions calculator
 
 Case | Inputs | Result
@@ -20987,6 +21178,8 @@ For 2026-27, a wine producer with no associated producer reports $11,890 of wine
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+16 boundary cases
 
 Boundary cases: Wine equalisation tax calculator
 
@@ -21104,6 +21297,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+12 boundary cases
+
 Boundary cases: Fuel tax credit calculator
 
 Case | Inputs | Result
@@ -21218,6 +21413,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+7 boundary cases
+
 Boundary cases: Luxury car tax calculator
 
 Case | Inputs | Result
@@ -21274,7 +21471,7 @@ Unused annual leave (AUD) Leave loading on it (AUD) Unused long service leave (A
 
 Leave the parts blank when the leave began to accrue after their dates. A genuine redundancy, early retirement scheme or invalidity needs only the part before 16 August 1978. Earnings and the pay period are not needed without a TFN.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: annual leave $0.00, leave loading $0.00, long service leave $22,020.00, accrued from 1 January 1977, a normal termination, TFN given, tax-free threshold claimed (scale 2), normal gross earnings $1,155.00 a week. Capped at 30%: lump sum A, type T $6,420.00 Long service leave before 16 August 1978: lump sum B $780.00 5% of it, assessable at marginal rates $39.00 At marginal rates: unused leave on termination (paid leave type U) $14,820.00 Assessable income $21,279.00 Withheld at 32% from lump sum A, to the nearest dollar $2,054.00 Withheld from $14,859.00 at marginal rates $4,732.00 Total to withhold from the leave $6,786.00 Marginal rate calculation: $14,859.00 over 52 pays is $285.00 a pay with cents ignored; Schedule 1 withholds $188.00 from $1,155.00 and $279.00 with it added, so $91.00 × 52 is $4,732.00.
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: paid in 2026-27, annual leave $0.00, leave loading $0.00, long service leave $22,020.00, accrued from 1 January 1977, a normal termination, TFN given, tax-free threshold claimed (scale 2), normal gross earnings $1,155.00 a week. Capped at 30%: lump sum A, type T $6,420.00 Long service leave before 16 August 1978: lump sum B $780.00 5% of it, assessable at marginal rates $39.00 At marginal rates: unused leave on termination (paid leave type U) $14,820.00 Assessable income $21,279.00 Withheld at 32% from lump sum A, to the nearest dollar $2,054.00 Withheld from $14,859.00 at marginal rates $4,732.00 Total to withhold from the leave $6,786.00 Marginal rate calculation: $14,859.00 over 52 pays is $285.00 a pay with cents ignored; Schedule 1 withholds $188.00 from $1,155.00 and $279.00 with it added, so $91.00 × 52 is $4,732.00.
 
 This is the payer’s withholding under Schedule 7 and the labels for the employee’s income statement; it does not estimate the tax assessed on their return.
 
@@ -21307,6 +21504,8 @@ On a normal termination, $22,020 of unused long service leave accrued from 1 Jan
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+19 boundary cases
 
 Boundary cases: Unused leave on termination
 
@@ -21409,6 +21608,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+4 boundary cases
+
 Boundary cases: Portable long service leave levy calculator
 
 Case | Inputs | Result
@@ -21491,6 +21692,8 @@ In the Northern Territory, an employer estimating $400,000 of wages at the insur
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+25 boundary cases
 
 Boundary cases: Workers compensation premium calculator
 
@@ -21618,6 +21821,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+20 boundary cases
+
 Boundary cases: Franking account calculator
 
 Case | Inputs | Result
@@ -21719,7 +21924,7 @@ Franking account balance at the end of the year (AUD) Tax loss carried back to t
 
 Aggregated turnover includes that of connected entities and affiliates. The previous year’s figures set the rate for franking dividends; when the company did not exist then, they are not used. The shareholder is an Australian resident individual.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: this year aggregated turnover $104,000.00, assessable income $104,000.00, base rate entity passive income $4,000.00, taxable income $104,000.00; previous year aggregated turnover $104,000.00, assessable income $104,000.00, base rate entity passive income $4,000.00; dividend $30,000.00 franked at 100%, shareholder’s marginal rate 30%. Company tax rate: 25% A base rate entity (section 23AA), with passive income 3.85% of assessable income Tax on taxable income $26,000.00 Corporate tax rate for imputation purposes: 25% A base rate entity (section 23AA) Maximum franking credit on the dividend $10,000.00 Franking credit at 100% $10,000.00 Grossed-up dividend in the shareholder’s assessable income $40,000.00 Shareholder’s tax at 30% on it $12,000.00 Franking tax offset $10,000.00 Tax left to pay on the dividend $2,000.00 Franking credits round down to the cent, so the credit stated never exceeds the maximum (section 202-65).
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: an income year from 2021-22, this year aggregated turnover $104,000.00, assessable income $104,000.00, base rate entity passive income $4,000.00, taxable income $104,000.00; previous year aggregated turnover $104,000.00, assessable income $104,000.00, base rate entity passive income $4,000.00; dividend $30,000.00 franked at 100%, shareholder’s marginal rate 30%. Company tax rate: 25% A base rate entity (section 23AA), with passive income 3.85% of assessable income Tax on taxable income $26,000.00 Corporate tax rate for imputation purposes: 25% A base rate entity (section 23AA) Maximum franking credit on the dividend $10,000.00 Franking credit at 100% $10,000.00 Grossed-up dividend in the shareholder’s assessable income $40,000.00 Shareholder’s tax at 30% on it $12,000.00 Franking tax offset $10,000.00 Tax left to pay on the dividend $2,000.00 Franking credits round down to the cent, so the credit stated never exceeds the maximum (section 202-65).
 
 ## How the company tax and franking calculator works
 
@@ -21754,6 +21959,8 @@ As at 26 November 2026, a company with $104,000 of aggregated turnover and $4,00
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+12 boundary cases
 
 Boundary cases: Company tax and franking calculator
 
@@ -21859,6 +22066,8 @@ For 2021-22, an R&D entity that is not a base rate entity, with $60,000,000 of a
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+11 boundary cases
 
 Boundary cases: R&D tax offset calculator
 
@@ -21968,6 +22177,8 @@ In 2025-26, a general class investor that is not a special purpose entity, does 
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+9 boundary cases
 
 Boundary cases: Thin capitalisation calculator
 
@@ -22085,6 +22296,8 @@ In 2025-26, an outward investing financial entity that is not an inward investme
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+9 boundary cases
 
 Boundary cases: Financial and ADI thin capitalisation
 
@@ -22205,6 +22418,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+10 boundary cases
+
 Boundary cases: Commercial debt forgiveness calculator
 
 Case | Inputs | Result
@@ -22317,6 +22532,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+5 boundary cases
+
 Boundary cases: CGT roll-overs calculator
 
 Case | Inputs | Result
@@ -22409,6 +22626,8 @@ A company with an accounting profit of $100,000 for 2025-26 adds back Entertainm
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+4 boundary cases
 
 Boundary cases: Book-to-tax calculator
 
@@ -22519,6 +22738,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+8 boundary cases
+
 Boundary cases: TOFA accruals calculator
 
 Case | Inputs | Result
@@ -22618,6 +22839,8 @@ A traveller leaving a scheme airport by air on 20 March 2026, not as crew, bough
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+8 boundary cases
 
 Boundary cases: Tourist refund calculator
 
@@ -22726,6 +22949,8 @@ In 2025-26, an individual who pays $100,000 for new shares in a company incorpor
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+4 boundary cases
 
 Boundary cases: ESIC tax offset calculator
 
@@ -22842,6 +23067,8 @@ For 2026-27, a resident discretionary trust with a $100,000.00 capital gain, $70
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+11 boundary cases
 
 Boundary cases: Trust streaming calculator
 
@@ -22978,6 +23205,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+8 boundary cases
+
 Boundary cases: Deferred tax calculator
 
 Case | Inputs | Result
@@ -23061,6 +23290,8 @@ For 2026-27, a company with $200,000.00 of profit, a base rate entity this year 
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+10 boundary cases
 
 Boundary cases: Salary against dividends calculator
 
@@ -23149,6 +23380,8 @@ For 2026-27, a resident sole trader with $150,000.00 of business profit that qua
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+7 boundary cases
 
 Boundary cases: Sole trader against company calculator
 
@@ -23281,6 +23514,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+6 boundary cases
+
 Boundary cases: Blackhole expenditure
 
 Case | Inputs | Result
@@ -23369,6 +23604,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+3 boundary cases
+
 Boundary cases: SMSF tax calculator
 
 Case | Inputs | Result
@@ -23447,6 +23684,8 @@ In 2025-26, a self-managed super fund opens with $400,000 in Member A (an accoun
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+4 boundary cases
 
 Boundary cases: SMSF member allocation calculator
 
@@ -23540,6 +23779,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+3 boundary cases
+
 Boundary cases: Trading stock calculator
 
 Case | Inputs | Result
@@ -23626,6 +23867,8 @@ For 2025-26, a taxpayer that is neither a small business entity nor covered by s
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+3 boundary cases
 
 Boundary cases: Prepaid expenses calculator
 
@@ -23715,6 +23958,8 @@ In 2026-27, a manufacturer eligible for the alcohol remission scheme enters 5000
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+3 boundary cases
 
 Boundary cases: Alcohol excise calculator
 
@@ -23815,6 +24060,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+12 boundary cases
+
 Boundary cases: Deferred revenue calculator
 
 Case | Inputs | Result
@@ -23908,6 +24155,8 @@ A cash-generating unit expected to earn $100 next year, discounted at a pre-tax 
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+12 boundary cases
 
 Boundary cases: Impairment test calculator
 
@@ -24006,6 +24255,8 @@ An individual who bought 100 Coin A on 5 July 2025 for $15,000 and swapped 20 of
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+7 boundary cases
 
 Boundary cases: Crypto CGT calculator
 
@@ -24126,6 +24377,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+7 boundary cases
+
 Boundary cases: Foreign resident CGT withholding calculator
 
 Case | Inputs | Result
@@ -24226,6 +24479,8 @@ A partnership with $250,000 of assessable income and $130,000 of deductions, $10
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+3 boundary cases
 
 Boundary cases: Partnership net income calculator
 
@@ -24332,6 +24587,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+5 boundary cases
+
 Boundary cases: Trust loss tests checker
 
 Case | Inputs | Result
@@ -24397,7 +24654,7 @@ A company: incorporated outside Australia? No Yes Company, trust or fund: larges
 
 Each revenue office determines dutiable value and foreign status. General duty uses the transfer duty rate table. Federal consideration can differ from dutiable value. Use the value determined under section 14.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, an individual: another visa or none, residential property worth $1,000,000.00, buyer’s share $1,000,000.00, land value for land tax $1,200,000.00, FIRB application for residential land without an established dwelling, federal consideration $1,000,000.00, sole purchaser. Foreign purchaser duty surcharge at 9% of the buyer’s share $90,000.00 Duty surcharge test Foreign: a temporary or bridging visa holder, or a non-citizen with no visa (G009) General transfer duty on the whole property, all buyers $39,187.00 FIRB application fee for 2026-27 $15,600.00 Upfront total: general duty, duty surcharge and FIRB fee $144,787.00 Land tax surcharge for a full year $60,000.00 Land tax surcharge test Foreign: a temporary or bridging visa holder, or a non-citizen with no visa (G009) Each test is the jurisdiction’s own, from your answers; the revenue office decides who is foreign.
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27 rates, New South Wales, an individual: another visa or none, residential property worth $1,000,000.00, buyer’s share $1,000,000.00, land value for land tax $1,200,000.00, FIRB application for residential land without an established dwelling, federal consideration $1,000,000.00, sole purchaser. Foreign purchaser duty surcharge at 9% of the buyer’s share $90,000.00 Duty surcharge test Foreign: a temporary or bridging visa holder, or a non-citizen with no visa (G009) General transfer duty on the whole property, all buyers $39,187.00 FIRB application fee for 2026-27 $15,600.00 Upfront total: general duty, duty surcharge and FIRB fee $144,787.00 Land tax surcharge for a full year $60,000.00 Land tax surcharge test Foreign: a temporary or bridging visa holder, or a non-citizen with no visa (G009) Each test is the jurisdiction’s own, from your answers; the revenue office decides who is foreign.
 
 ## How the foreign buyer surcharge calculator works
 
@@ -24438,6 +24695,8 @@ As at 23 December 2026, a foreign individual holding a temporary visa, or none, 
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+23 boundary cases
 
 Boundary cases: Foreign buyer surcharge calculator
 
@@ -24559,6 +24818,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+11 boundary cases
+
 Boundary cases: GST corrections calculator
 
 Case | Inputs | Result
@@ -24662,6 +24923,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+4 boundary cases
+
 Boundary cases: Residential vacancy fee calculator
 
 Case | Inputs | Result
@@ -24758,6 +25021,8 @@ An annual review fee due 15 September 2026 and received by ASIC on 15 October 20
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+29 boundary cases
 
 Boundary cases: ASIC fees calculator
 
@@ -24859,6 +25124,8 @@ Counting from the day after 21 December 2026 up to and including 4 January 2027,
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+12 boundary cases
 
 Boundary cases: Business days calculator
 
@@ -24971,6 +25238,8 @@ A freehold lot whose share of a $400,000.00 margin scheme purchase is $40,000.00
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+18 boundary cases
 
 Boundary cases: GST margin scheme calculator
 
@@ -25096,6 +25365,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+20 boundary cases
+
 Boundary cases: Age pension calculator
 
 Case | Inputs | Result
@@ -25208,6 +25479,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+10 boundary cases
+
 Boundary cases: JobSeeker payment calculator
 
 Case | Inputs | Result
@@ -25301,6 +25574,8 @@ On 1 October 2026, a single person paying $400.00 of fortnightly rent receives $
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+11 boundary cases
 
 Boundary cases: Rent assistance calculator
 
@@ -25405,6 +25680,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+8 boundary cases
+
 Boundary cases: Family Tax Benefit Part B calculator
 
 Case | Inputs | Result
@@ -25498,6 +25775,8 @@ For 2021-22, an acquisition with a $300 full input tax credit, an intended credi
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+18 boundary cases
 
 Boundary cases: GST adjustments calculator
 
@@ -25606,6 +25885,8 @@ A hot bread shop sells taxable and GST-free food from the same premises and has 
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+8 boundary cases
 
 Boundary cases: Food retailer simplified accounting methods calculator
 
@@ -25740,6 +26021,8 @@ A tax invoice the supplier issues on 26 November 2026 for pens, boxes of staples
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+12 boundary cases
 
 Boundary cases: Tax invoice generator
 
@@ -25879,6 +26162,8 @@ A rental property bought on 1 July 1997 and sold on 1 February 2026 for $496,000
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+35 boundary cases
 
 Boundary cases: Capital gains tax calculator
 

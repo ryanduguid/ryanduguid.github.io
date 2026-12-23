@@ -64,6 +64,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+8 boundary cases
+
 Boundary cases: AASB 16 lease calculator
 
 Case | Inputs | Result
@@ -211,6 +213,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+14 boundary cases
+
 Boundary cases: Rental property calculator
 
 Case | Inputs | Result
@@ -326,6 +330,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+8 boundary cases
+
 Boundary cases: Borrowing expenses calculator
 
 Case | Inputs | Result
@@ -415,6 +421,8 @@ For 2025-26, a low-value pool that closed the previous year at $5,000.00 takes i
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+19 boundary cases
 
 Boundary cases: Depreciation pools and capital works calculator
 
@@ -517,6 +525,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+9 boundary cases
+
 Boundary cases: Instant asset write-off calculator
 
 Case | Inputs | Result
@@ -571,6 +581,8 @@ Loan not repaid at the end of the previous income year (AUD)
 
 Income year (benchmark rate) 2026-27 (8.77%) 2025-26 (8.37%) 2024-25 (8.77%) 2023-24 (8.27%) 2022-23 (4.77%) 2021-22 (4.52%) 2020-21 (4.52%) 2019-20 (5.37%)
 
+A choice of 2025-26 or 2026-27 carries across calculators on this device.
+
 Remaining term (whole years)
 
 The years and rates are those in the Division 7A benchmark rate table, for a company whose income year ends on 30 June. Round a remaining term that is not a whole number up to the next whole year.
@@ -600,6 +612,8 @@ As at 13 November 2026, a $1,000.00 Division 7A loan at the 8.77% benchmark rate
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+3 boundary cases
 
 Boundary cases: Division 7A loan calculator
 
@@ -660,11 +674,11 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 FBT car inputs for the FBT year 1 April 2026 to 31 March 2027
 
-Valuation method Statutory formula Operating cost, elected, with log book records Cost price, including GST, dealer delivery and accessories fitted at purchase (AUD) Non-business accessories fitted later (AUD) First held by the employer or an associate before 1 April 2022? No Yes: use two-thirds of the cost price Days used or available for private use Operating costs for the year, operating cost method only (AUD) Business use percentage, operating cost method only Employee contributions for the year (AUD) Is the employer, or another provider, entitled to a GST credit for providing the car? Yes: Type 1 gross-up, 2.0802 No: Type 2 gross-up, 1.8868 Kind of car Petrol, diesel or other Battery electric Hydrogen fuel cell electric Plug-in hybrid electric Electric cars only: for a current employee or their associate? Yes No Electric cars only: first day held and used or available for use, by anyone Electric cars only: first retail sale Electric cars only: luxury car tax value at that sale, GST included (AUD) Electric cars only: luxury car tax on another sale or import before the benefit? No Yes Plug-in hybrids only: committed before 1 April 2025 to the employee’s use, for a period that began before then and includes this year’s use? No Yes Plug-in hybrids only: a new commitment made from 1 April 2025 for a period that includes this year’s use? No Yes Plug-in hybrids only: an exempt car benefit before 1 April 2025? No Yes
+Valuation method Statutory formula Operating cost, elected, with log book records
 
-Operating costs include deemed depreciation and deemed interest for a car the employer owns, or the lease charges for a leased car.
+Cost price, including GST, dealer delivery and accessories fitted at purchase (AUD) Non-business accessories fitted later (AUD) First held by the employer or an associate before 1 April 2022? No Yes: use two-thirds of the cost price Days used or available for private use Employee contributions for the year (AUD) Is the employer, or another provider, entitled to a GST credit for providing the car? Yes: Type 1 gross-up, 2.0802 No: Type 2 gross-up, 1.8868 Kind of car Petrol, diesel or other Battery electric Hydrogen fuel cell electric Plug-in hybrid electric
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: statutory formula, cost price $60,000.00, later non-business accessories $0.00, first held on or after 1 April 2022, 182 days of 365 available for private use, employee contributions $1,000.00, Type 1 gross-up. Base value $60,000.00 Statutory formula taxable value $4,983.56 Taxable value $4,983.56 Grossed-up taxable value $10,366.88 FBT at 47% $4,872.43
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ending 31 March 2027, statutory formula, cost price $60,000.00, later non-business accessories $0.00, first held on or after 1 April 2022, 182 days of 365 available for private use, employee contributions $1,000.00, Type 1 gross-up. Base value $60,000.00 Statutory formula taxable value $4,983.56 Taxable value $4,983.56 Grossed-up taxable value $10,366.88 FBT at 47% $4,872.43
 
 ## How the FBT car calculator works
 
@@ -698,6 +712,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+15 boundary cases
+
 Boundary cases: FBT car calculator
 
 Case | Inputs | Result
@@ -724,6 +740,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - FBT rate and gross-up rates
 - Vehicle classifier
 - Novated lease calculator
+- FBT car parking calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -741,3 +758,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - Vehicle classifier: https://duguid.com.au/tools/business-calculators/vehicle-class/
 - Novated lease calculator: https://duguid.com.au/tools/individual-tax/novated-lease/
+- FBT car parking calculator: https://duguid.com.au/tools/business-calculators/fbt-car-parking/

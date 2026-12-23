@@ -18,7 +18,7 @@ Total of the loan’s daily balances for the days the employee owed it in the ye
 
 A balance of $50,000 owed every day of the year totals $50,000 × 365 = $18,250,000. Enter 0% income use for a loan to an associate, or where the employee has not given you the loan declaration subsection 19(1) requires (an employee credit or share loan benefit needs none): the reduction then does not apply.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: daily balances totalling $18,250,000.00, interest accrued $2,000.00, 60% income use, deduction for the interest accrued $1,200.00. Notional interest at 8.27% $4,135.00 Gross taxable value $2,135.00 Gross deduction $2,481.00 Notional deduction $1,281.00 Reduction applied $1,281.00 Taxable value $854.00
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ending 31 March 2027, daily balances totalling $18,250,000.00, interest accrued $2,000.00, 60% income use, deduction for the interest accrued $1,200.00. Notional interest at 8.27% $4,135.00 Gross taxable value $2,135.00 Gross deduction $2,481.00 Notional deduction $1,281.00 Reduction applied $1,281.00 Taxable value $854.00
 
 ## How the FBT loan calculator works
 
@@ -43,6 +43,8 @@ A loan whose daily balances over 365 days total $18,250,000, at the 8.27% statut
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+6 boundary cases
 
 Boundary cases: FBT loan calculator
 

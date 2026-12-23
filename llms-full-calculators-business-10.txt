@@ -79,6 +79,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+20 boundary cases
+
 Boundary cases: Franking account calculator
 
 Case | Inputs | Result
@@ -180,7 +182,7 @@ Franking account balance at the end of the year (AUD) Tax loss carried back to t
 
 Aggregated turnover includes that of connected entities and affiliates. The previous year’s figures set the rate for franking dividends; when the company did not exist then, they are not used. The shareholder is an Australian resident individual.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: this year aggregated turnover $104,000.00, assessable income $104,000.00, base rate entity passive income $4,000.00, taxable income $104,000.00; previous year aggregated turnover $104,000.00, assessable income $104,000.00, base rate entity passive income $4,000.00; dividend $30,000.00 franked at 100%, shareholder’s marginal rate 30%. Company tax rate: 25% A base rate entity (section 23AA), with passive income 3.85% of assessable income Tax on taxable income $26,000.00 Corporate tax rate for imputation purposes: 25% A base rate entity (section 23AA) Maximum franking credit on the dividend $10,000.00 Franking credit at 100% $10,000.00 Grossed-up dividend in the shareholder’s assessable income $40,000.00 Shareholder’s tax at 30% on it $12,000.00 Franking tax offset $10,000.00 Tax left to pay on the dividend $2,000.00 Franking credits round down to the cent, so the credit stated never exceeds the maximum (section 202-65).
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: an income year from 2021-22, this year aggregated turnover $104,000.00, assessable income $104,000.00, base rate entity passive income $4,000.00, taxable income $104,000.00; previous year aggregated turnover $104,000.00, assessable income $104,000.00, base rate entity passive income $4,000.00; dividend $30,000.00 franked at 100%, shareholder’s marginal rate 30%. Company tax rate: 25% A base rate entity (section 23AA), with passive income 3.85% of assessable income Tax on taxable income $26,000.00 Corporate tax rate for imputation purposes: 25% A base rate entity (section 23AA) Maximum franking credit on the dividend $10,000.00 Franking credit at 100% $10,000.00 Grossed-up dividend in the shareholder’s assessable income $40,000.00 Shareholder’s tax at 30% on it $12,000.00 Franking tax offset $10,000.00 Tax left to pay on the dividend $2,000.00 Franking credits round down to the cent, so the credit stated never exceeds the maximum (section 202-65).
 
 ## How the company tax and franking calculator works
 
@@ -215,6 +217,8 @@ As at 26 November 2026, a company with $104,000 of aggregated turnover and $4,00
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+12 boundary cases
 
 Boundary cases: Company tax and franking calculator
 
@@ -320,6 +324,8 @@ For 2021-22, an R&D entity that is not a base rate entity, with $60,000,000 of a
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+11 boundary cases
 
 Boundary cases: R&D tax offset calculator
 
@@ -429,6 +435,8 @@ In 2025-26, a general class investor that is not a special purpose entity, does 
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+9 boundary cases
 
 Boundary cases: Thin capitalisation calculator
 
@@ -546,6 +554,8 @@ In 2025-26, an outward investing financial entity that is not an inward investme
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+9 boundary cases
 
 Boundary cases: Financial and ADI thin capitalisation
 

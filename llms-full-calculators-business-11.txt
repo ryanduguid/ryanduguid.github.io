@@ -90,6 +90,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+10 boundary cases
+
 Boundary cases: Commercial debt forgiveness calculator
 
 Case | Inputs | Result
@@ -202,6 +204,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+5 boundary cases
+
 Boundary cases: CGT roll-overs calculator
 
 Case | Inputs | Result
@@ -294,6 +298,8 @@ A company with an accounting profit of $100,000 for 2025-26 adds back Entertainm
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+4 boundary cases
 
 Boundary cases: Book-to-tax calculator
 
@@ -404,6 +410,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+8 boundary cases
+
 Boundary cases: TOFA accruals calculator
 
 Case | Inputs | Result
@@ -503,6 +511,8 @@ A traveller leaving a scheme airport by air on 20 March 2026, not as crew, bough
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+8 boundary cases
 
 Boundary cases: Tourist refund calculator
 
@@ -611,6 +621,8 @@ In 2025-26, an individual who pays $100,000 for new shares in a company incorpor
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+4 boundary cases
 
 Boundary cases: ESIC tax offset calculator
 
@@ -727,6 +739,8 @@ For 2026-27, a resident discretionary trust with a $100,000.00 capital gain, $70
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+11 boundary cases
 
 Boundary cases: Trust streaming calculator
 
@@ -862,6 +876,8 @@ For 2025-26, a company that is not a base rate entity with $100,000 of accountin
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+8 boundary cases
 
 Boundary cases: Deferred tax calculator
 
