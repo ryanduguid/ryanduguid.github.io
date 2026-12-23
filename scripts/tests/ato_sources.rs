@@ -3,11 +3,11 @@
 mod common;
 use serde_json::{Value, json};
 use site_tools::ato_sources::{
-    Change, Entry, Findings, Move, Moved, Options, Page, QUESTIONS, Quiet, Sources, WATCHED,
-    answers_to_recheck, baseline_file, classify, collect_sources, collect_values, dead_confirmed,
-    exit_code, extract_urls, follow_redirects, get_unfollowed, is_iso_date, last_updated,
-    line_diff, parse_args, read_pages, read_pdf, render_issue, render_report, same_url,
-    save_results, select_sources, sort_moves, standing_findings, tidy,
+    Change, Entry, Findings, LEFT_OVER, Move, Moved, Options, Page, QUESTIONS, Quiet, Sources,
+    WATCHED, answers_to_recheck, baseline_file, classify, collect_sources, collect_values,
+    dead_confirmed, exit_code, extract_urls, follow_redirects, get_unfollowed, is_iso_date,
+    last_updated, line_diff, parse_args, read_pages, read_pdf, render_issue, render_report,
+    same_url, save_results, select_sources, sort_moves, standing_findings, tidy,
 };
 // Only the Unix-only batch tests start the browser runner directly.
 #[cfg(unix)]
@@ -299,6 +299,10 @@ fn the_sweep_covers_every_source_behind_a_fact_bearing_accounting_answer() {
                 .unwrap()
                 .to_string();
             match cited(&sources, &url) {
+                // The site's own pages are left out of the sweep.
+                found if url.starts_with("https://duguid.com.au/") => {
+                    assert_eq!(found, None, "{url}");
+                }
                 None => missing.push(url),
                 Some(files) => assert!(
                     files
@@ -336,7 +340,7 @@ fn fact_source_discovery_refuses_missing_and_unsupported_sources() {
 }
 
 #[test]
-fn relative_rate_sources_use_the_same_url_for_discovery_and_answer_date_checks() {
+fn a_relative_source_is_a_page_of_this_site_that_the_sweep_leaves_out() {
     let root = tempfile::tempdir().unwrap();
     let url = "https://duguid.com.au/rates/super-guarantee/";
     let data = json!({
@@ -346,7 +350,7 @@ fn relative_rate_sources_use_the_same_url_for_discovery_and_answer_date_checks()
     });
     write(&root.path().join(QUESTIONS), &data.to_string());
     let sources = collect_sources(&[root.path().to_path_buf()]).unwrap();
-    assert_eq!(cited(&sources, url).map(Vec::len), Some(1));
+    assert_eq!(cited(&sources, url), None);
     let texts = HashMap::from([(url.to_owned(), "Last updated 15 October 2026".to_owned())]);
     assert_eq!(
         answers_to_recheck(&data, &texts).unwrap(),
@@ -1166,7 +1170,7 @@ fn cited_urls(count: usize) -> Vec<String> {
 }
 
 #[test]
-fn over_the_limit_a_run_takes_watched_then_new_then_longest_unread_pages() {
+fn over_the_limit_a_run_takes_watched_then_left_over_then_new_then_longest_unread_pages() {
     let baseline = tempfile::tempdir().unwrap();
     let page = |name: &str| format!("https://www.ato.gov.au/turns/{name}");
     let written = |url: &str, seconds: u64| {
@@ -1197,9 +1201,9 @@ fn over_the_limit_a_run_takes_watched_then_new_then_longest_unread_pages() {
     .map(|url| (url, vec!["site/a.md".to_owned()]))
     .collect();
     let urls = |limit: usize| {
-        let (chosen, deferred) = select_sources(&sources, baseline.path(), limit);
+        let (chosen, left_over) = select_sources(&sources, baseline.path(), limit);
         let urls: Vec<String> = chosen.into_iter().map(|(url, _)| url).collect();
-        (urls, deferred)
+        (urls, left_over)
     };
     assert_eq!(
         urls(4),
@@ -1210,7 +1214,7 @@ fn over_the_limit_a_run_takes_watched_then_new_then_longest_unread_pages() {
                 page("oldest"),
                 page("new-2")
             ],
-            2
+            vec![page("newest"), page("middle")]
         )
     );
     assert_eq!(
@@ -1223,11 +1227,20 @@ fn over_the_limit_a_run_takes_watched_then_new_then_longest_unread_pages() {
                 page("middle"),
                 page("new-2")
             ],
-            1
+            vec![page("newest")]
+        )
+    );
+    // Read last of all, but left over from the last run, so it goes ahead of the new pages.
+    write(&baseline.path().join(LEFT_OVER), &page("newest"));
+    assert_eq!(
+        urls(3),
+        (
+            vec![watched.clone(), page("newest"), page("new-1")],
+            vec![page("oldest"), page("middle"), page("new-2")]
         )
     );
     let every: Vec<String> = sources.iter().map(|(url, _)| url.clone()).collect();
-    assert_eq!(urls(6), (every, 0));
+    assert_eq!(urls(6), (every, Vec::new()));
 }
 
 #[test]

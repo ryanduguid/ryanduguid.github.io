@@ -137,9 +137,12 @@ The same job also runs `site-tools release_record --verify-live` (below). When
 either check finds drift (exit 1), the job opens or rewrites one issue titled
 'Release references are behind the current releases', with a section for the
 pages (one line per package for the changelog) and one for the release record,
-comments when the list changes, and the first clean run closes it. A check that
-only failed to reach its sources exits 2; with no drift elsewhere, that leaves
-the issue as it was. For a release-only verification after a fix, dispatch `source-freshness.yml`
+comments when the list changes, and the first clean run closes it. Drift alone
+leaves the run green. A check that only failed to reach its sources exits 2 and
+fails the run; with no drift elsewhere, that leaves the issue as it was. When any
+job of the Monday run fails, the last job opens or comments on an issue titled
+'The weekly source freshness run failed', which the next clean Monday run closes.
+For a release-only verification after a fix, dispatch `source-freshness.yml`
 with `releases_only=true`. This checks the releases and updates the tracking
 issue. It skips production checks and leaves pull requests alone. Daily runs
 still prepare release drafts. Date refreshes in GitHub Actions require
@@ -202,10 +205,11 @@ issue each week until the citations are updated. With `--issue FILE` the command
 writes these findings as the body of the GitHub issue the scheduled task opens,
 naming only public URLs and repository paths. The command saves the report before it
 moves any baseline, and a rerun the same day adds to that day's report. A run
-reads at most 1,000 URLs: over that it takes the watched pages, then those new to
+reads at most 1,000 URLs: over that it takes the watched pages, then those the last
+run left over (listed in `left-over.txt` in the baseline folder), then those new to
 the baseline, then those read longest ago, and the report says how many it left for
 a later run. A page with a permanent redirect, or answers or rate rows to recheck, counts as read
-longest ago, so its finding is raised every run unless new pages fill the run. `site-tools check_ato_sources --list` prints the URLs and citing files
+longest ago, so its finding is raised every run unless left-over and new pages fill the run. `site-tools check_ato_sources --list` prints the URLs and citing files
 offline. Its tests run through the site check command.
 
 The same sweep reads 11 pages outside the ATO whose figures their publishers
@@ -220,7 +224,7 @@ value in `WATCHED` with the pages that use it.
 The sweep also reads every `source` and `fact_sources` page behind an accounting
 question with a non-empty `fact`. These references come from
 `_data/accounting_questions.json`; relative links resolve against
-`https://duguid.com.au`. Missing references, credentials, non-default ports and
+`https://duguid.com.au`, and the sweep leaves out this site's own pages. Missing references, credentials, non-default ports and
 URLs outside the sweep's supported public HTTPS hosts stop the run before
 fetching. New source hosts need an explicit addition to `FACT_SOURCE_HOSTS`.
 
@@ -395,7 +399,8 @@ After a new determination:
    means the key file at the site root does not match; 422 means a URL is on
    another host. Run `--indexnow` after the last `--write` and before the next:
    a second `--write` on another day dates only what it changed, so the first
-   batch is no longer listed.
+   batch is no longer listed. If the last `--write` moved no date, as when only
+   `mirrors_sha256` changed, skip this step: `--indexnow` would list an earlier batch.
 
 ## Ozzit reference examples
 
@@ -572,9 +577,9 @@ a reader's machine, and two things follow.
 A package name nobody has published is claimable by anyone, who then serves their
 own code from a command printed in an official file. An unpinned third-party
 command runs whatever that registry serves at read time, so someone else's later
-release changes what this site tells an agent to do. Ryan's own names resolve to
-his own latest release, so those may stay unpinned; anything published by someone
-else names its version.
+release changes what this site tells an agent to do. Ryan's own names can
+only run one of his own releases, so those may stay unpinned; anything published
+by someone else names its version.
 
 `scripts/agent_file_policy.json` is the reviewed record of every package those
 files can install, and `site-tools check_agent_files` holds the pages to it
@@ -746,7 +751,9 @@ conflict in a page source, then rebuild before committing: `site-tools build_fee
 --update-baseline`, in that order. The driver also keeps the current side of
 `tools/depreciation-rates/llms.txt` and the 5 sample effective life pages' `index.txt`
 mirrors, so when both sides changed those pages, run `site-tools
-build_effective_life_pages --write` first. A generated file the merge kept from the
+build_effective_life_pages --write` first. The address map has no merge driver: if only
+its `mirrors_sha256` line conflicts, keep either side's line before that run. A generated
+file the merge kept from the
 current side is stale until then, and the `--check` runs fail on it. GitHub runs
 no merge driver, so a pull request page still reports these conflicts until the
 default branch is merged in locally. Git takes merge attributes from the

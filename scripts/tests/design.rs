@@ -68,6 +68,11 @@ fn copy_reporting() {
             vec!["index.html: banned visible phrase 'insights'"],
         ),
         ("seamlessx leveragedness insightsful", vec![]),
+        ("Innovative Business CGT Concession", vec![]),
+        (
+            "Innovative Business CGT Concession, an innovative offset",
+            vec!["index.html: banned visible phrase 'innovative'"],
+        ),
         (
             "Review \u{1f60a}",
             vec!["index.html: decorative emoji is not permitted"],

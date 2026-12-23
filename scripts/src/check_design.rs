@@ -1117,6 +1117,8 @@ fn surface_copy_failures<S: AsRef<str>>(rel: &str, surfaces: Vec<(S, String)>) -
     let mut failures = Vec::new();
     for (surface, text) in surfaces {
         let surface = surface.as_ref();
+        // The measure's official title, whose words these rules do not govern.
+        let text = text.replace("Innovative Business CGT Concession", " ");
         if banned_screen(&text) {
             for (label, pattern) in BANNED_VISIBLE_PATTERNS {
                 if re(pattern, I).is_match(&text) {

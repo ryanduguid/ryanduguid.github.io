@@ -289,13 +289,16 @@ pub fn is_exact_version(registry: &str, version: Option<&str>) -> bool {
         })
 }
 
-/// Python spells a pin name==1.2.3, npm spells it name@1.2.3.
+/// Python spells a pin name==1.2.3, npm and uvx spell it name@1.2.3.
 fn split_version(registry: &str, token: &str) -> (String, Option<String>) {
     let token = token.trim_matches(|c| matches!(c, '"' | '\'' | '`' | ','));
     let token = re(r"\[[^\]]*\]$", 0).sub("", token);
     let some = |v: &str| (!v.is_empty()).then(|| v.to_owned());
     if registry == "pypi" {
-        let (name, version) = token.split_once("==").unwrap_or((&token, ""));
+        let (name, version) = token
+            .split_once("==")
+            .or_else(|| token.split_once('@'))
+            .unwrap_or((&token, ""));
         return (name.to_owned(), some(version));
     }
     if let Some(rest) = token.strip_prefix('@') {
@@ -778,6 +781,14 @@ mod tests {
                 ("pypi", "ruff".into(), Some("0.1.0".into())),
                 ("pypi", "black".into(), None)
             ]
+        );
+    }
+
+    #[test]
+    fn reads_a_uvx_version_after_an_at_sign() {
+        assert_eq!(
+            found("uvx ruff@0.1.0"),
+            [("pypi", "ruff".into(), Some("0.1.0".into()))]
         );
     }
 

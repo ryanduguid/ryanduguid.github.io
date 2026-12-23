@@ -8,7 +8,7 @@ nobody has published is claimable by anyone, and the agent installs the
 claimant's code from the correct, official-looking file; - an unpinned third-
 party command runs whatever that registry serves at read time, so a later
 release of someone else's tool changes what this site tells an agent to do.
-Ryan's own names resolve to his own latest release, so those may stay
+Ryan's own names can only run one of his releases, so those may stay
 unpinned; anything published by someone else must name its version. Invisible
 and direction-control characters are checked in the same pass. They do not
 render for a reader, so text can be hidden in a file that looks clean while

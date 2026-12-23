@@ -5,8 +5,9 @@
 // checked against section 29-70(1) of the GST Act. Nothing is stored or sent. Read 26 November 2026:
 // - A New Tax System (Goods and Services Tax) Act 1999, Compilation No. 96 (1 January 2026), ss 9-70,
 //   9-75 (GST is 10% of the value, the price less one-eleventh) and 29-70(1) (the requirements).
-// - The ATO's 'Tax invoices' (last updated 18 September 2026): the 7 details, the $1,000 rule, taxable
-//   and non-taxable sales, the rounding rules and recipient created tax invoices (RCTIs).
+// - The ATO's 'What your tax invoice needs to include', 'When and how to issue tax invoices' and 'Recipient
+//   created tax invoices' (all last updated 15 December 2026, read 23 December 2026): the 7 details, the
+//   $1,000 rule, taxable and non-taxable sales, the rounding rules and recipient created tax invoices (RCTIs).
 // - GSTR 2013/1, paragraphs 17 to 38: headings, identity, price per line, the extent each supply is taxable.
 // - Recipient Created Tax Invoice Determination 2023 (F2023L00785), sections 6 to 8.
 // The ABN check digit is ABN Lookup's published test ('Format of the ABN'), as `validate_abn` in

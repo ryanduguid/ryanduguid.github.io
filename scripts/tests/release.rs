@@ -274,19 +274,23 @@ fn release_claims() {
         );
     }
 
-    // An unpinned adoption command must stay labelled as tracking the package.
+    // Without a version uvx can run an older copy that is already installed, so each
+    // install command names the published release.
     {
         let _saved = SavedFile::capture(site.path(), MCP_REL);
         replace_file(
             site.path(),
             MCP_REL,
-            "The MCP install commands above are unpinned. uvx may reuse a cached environment or an",
-            "Each command above installs the latest release every time it runs, and",
+            &format!(
+                "codex mcp add aus-accounting -- uvx {MCP}@{}",
+                published(&record, "version")
+            ),
+            &format!("codex mcp add aus-accounting -- uvx {MCP}@0.17.0"),
         );
         expect_failure(
-            "unpinned command promising the latest release",
+            "install command left on an older release",
             &check(site.path(), &record),
-            "must say they are unpinned",
+            "does not show 'codex mcp add aus-accounting",
         );
     }
 
@@ -420,13 +424,24 @@ fn release_claims() {
             &mut current,
             &["components", "aus-accounting-mcp", "pinned_engines"],
         ) = pins;
-        // The limitations page names the real published release; name the documented one.
-        rewrite(site.path(), "tools/limitations/index.html", |t| {
-            t.replace(
-                &format!("aus-accounting-mcp {mcp_version}, pins"),
-                "aus-accounting-mcp 0.9.0, pins",
-            )
-        });
+        // Both pages name the real published release; name the documented one.
+        for (page, before, after) in [
+            (
+                "tools/limitations/index.html",
+                "aus-accounting-mcp ",
+                ", pins",
+            ),
+            (MCP_REL, "start server ", " from PyPI"),
+            (MCP_REL, "commands above name release ", ""),
+            (MCP_REL, "uvx aus-accounting-mcp@", ""),
+        ] {
+            rewrite(site.path(), page, |t| {
+                t.replace(
+                    &format!("{before}{mcp_version}{after}"),
+                    &format!("{before}0.9.0{after}"),
+                )
+            });
+        }
         assert_clean("matching engine pins", &check(site.path(), &current));
         replace_file(
             site.path(),
