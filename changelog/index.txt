@@ -13,6 +13,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+23 December 2026 | The income tax calculator now works out the seniors and pensioners tax offset for 2024-25 to 2027-28, with a spouse’s unused offset and the higher Medicare levy thresholds that come with it. An eligible single person with $34,000 of taxable income in 2025-26 now sees nil tax and levy.
 23 December 2026 | Search on Business calculators and Individual tax now leads with the closest match in its category. The rental property calculator rounds an exact half cent of loan interest up, Schedule 3 withholding rounds an exact half dollar up, so some daily amounts are $1 higher, and the thin capitalisation calculator puts a rounding cent against the right deduction.
 23 December 2026 | Search on Tools now puts the closest page first, so BAS leads to BAS due dates and GST to the GST calculator. Everyday names such as net pay, tax brackets and negative gearing find a page. Share links for income tax, the first home owner grant, the franking account and CGT rollovers reopen with their result.
 23 December 2026 | Each business and individual tax calculator with one main answer now shows it first, in larger type, with the working under it. Choices are easier to scan and tap, fields line up, the sources open on request and a form that asks for an income year has one picker for it. No calculation changed.
@@ -357,6 +358,7 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - Business calculators: https://duguid.com.au/tools/business-calculators/
 - Individual tax: https://duguid.com.au/tools/individual-tax/
 - rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/
@@ -365,7 +367,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - Tools: https://duguid.com.au/tools/
 - age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
 - JobSeeker payment calculator: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
-- income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - 427 pages that each compare one asset name across industries and tables: https://duguid.com.au/tools/depreciation-rates/compare/

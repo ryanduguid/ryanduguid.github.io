@@ -231,6 +231,12 @@ Spouse’s income for surcharge purposes, if you had one (whole dollars) Depende
 
 A family on a low income pays less Medicare levy, or none. If you had a spouse or a dependent child, more questions show here.
 
+Are you eligible for the seniors and pensioners tax offset?
+
+Answer yes if in the year you received the Age Pension or another pension the ATO lists, or were old enough for the Age Pension or a veterans’ pension and missed out only because of the income or assets test or because you did not claim. You must not have been in jail for the whole year. The calculator does the income test. The ATO sets out who is eligible. Covers 2024-25 to 2027-28, for an Australian resident all year.
+
+No Yes
+
 Tax withheld, from your income statements (dollars and cents)
 
 ## Offsets and other refinements (optional)
@@ -243,13 +249,13 @@ Zone or overseas forces tax offset None Zone A Zone B Special area in Zone A or 
 
 Claim the foreign income tax offset? No Yes
 
-Taxable income is assessable income less deductions; from 2026-27 those include the standard deduction of up to $1,000 for work-related expenses that the ATO applies. If you or your spouse are entitled to the seniors and pensioners tax offset, do not rely on this result: that offset and its higher Medicare levy thresholds are not worked out. Enter 0 for any amount you do not have.
+Taxable income is assessable income less deductions; from 2026-27 those include the standard deduction of up to $1,000 for work-related expenses that the ATO applies. If you are eligible for the seniors and pensioners tax offset, answer yes to that question, or the result can show too much tax. If only your spouse is, do not rely on the levy shown for a family. Enter 0 for any amount you do not have.
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27, Australian resident, taxable income $90,000.00, reportable fringe benefits $27,000.00, reportable super contributions $0.00, total net investment loss $0.00, no study or training loan, 365 days without private hospital cover, no spouse and no dependent children, tax withheld $21,000.00. Tax on taxable income $17,520.00 Low income tax offset $0.00 Medicare levy $1,800.00 Medicare levy surcharge $1,170.00 Total tax, levies and repayment $20,490.00 Tax withheld $21,000.00 Refund estimate $510.00 MLS break-even: private hospital cover under $97.50 a month ($1,170.00 a year) costs less than this surcharge before any rebate or excess. Income for surcharge purposes $117,000 against a singles threshold of $105,000: 1% for the days without cover.
 
 ## How the income tax calculator works
 
-The income tax calculator works out one individual’s tax for a full income year from 2020-21 to 2027-28: the tax on taxable income at the year’s rates, the offsets, the Medicare levy and the Medicare levy surcharge. The offsets are the low income tax offset, for 2020-21 and 2021-22 the low and middle income tax offset and, from 2027-28, the working Australians tax offset. It then takes that total, and any study or training loan repayment, from the tax withheld you enter, to estimate a refund or an amount owing.
+The income tax calculator works out one individual’s tax for a full income year from 2020-21 to 2027-28: the tax on taxable income at the year’s rates, the offsets, the Medicare levy and the Medicare levy surcharge. The offsets are the low income tax offset, for a person eligible from 2024-25 the seniors and pensioners tax offset, for 2020-21 and 2021-22 the low and middle income tax offset and, from 2027-28, the working Australians tax offset. It then takes that total, and any study or training loan repayment, from the tax withheld you enter, to estimate a refund or an amount owing.
 
 It can also work out the beneficiary tax offset, the invalid and invalid carer tax offset, the zone or overseas forces tax offset, the foreign income tax offset and the private health insurance rebate. The first 4 come off the tax but not below nil. The rebate is worked from your private health insurance statement: what you were entitled to at your tier, less the premium reduction you received, comes off the total and can make it negative; a premium reduction above your entitlement is added to the total.
 
@@ -265,10 +271,17 @@ For 2026-27 and 2027-28 the Medicare levy thresholds are those the Act held on 1
 
 A family on a low income pays less Medicare levy, or none. With a spouse, the test is your taxable income and your spouse’s together; with sole care of a child and no spouse, it is your own. For 2025-26 there is no levy up to $47,238, plus $4,338 for each dependent child, and the levy then phases in. Two parents with 2 children, $45,000 of taxable income and none for the spouse pay no levy. A year in which this reduction applies also has no study or training loan repayment.
 
+## How the seniors and pensioners tax offset changes the result
+
+The offset comes off tax before the low income tax offset, and at least $1 of it raises the income at which the Medicare levy starts. In 2025-26 a single person on $34,000 of taxable income gets the full $2,230, the low income tax offset clears the other $298 of tax and there is no levy, so they owe nothing. The calculator does not ask your age or date of birth.
+
 ## Who should not rely on the Medicare levy shown
 
-Do not rely on the tax, levy or loan repayment shown if you or your spouse are entitled to the seniors and pensioners tax offset. The calculator works out neither that offset nor its higher Medicare levy thresholds, for one person or a family. For the levy it also leaves out:
+Do not rely on the tax, levy or loan repayment shown if you are eligible for the seniors and pensioners tax offset and one of these applies. The calculator refuses to work out the offset for a year before 2024-25, for a part-year or foreign resident or a working holiday maker, for a person who had a spouse for only part of the year, or beside the beneficiary tax offset. It works from your spouse’s taxable income as ordinary income, so it does not suit a foreign resident spouse or one with a super or employment termination payment taxed at a special rate. It also leaves out:
 
+- the higher Medicare levy thresholds of a spouse who is entitled to that offset when you are not, which can change a family’s levy;
+- the part of your own offset that could pass to your spouse. Read literally, section 12 of the Regulations can also reduce your own offset by it, which would matter where your taxable income is low and your rebate income is well above it;
+- a First Home Super Saver amount released to you or your spouse, which taxable income can include and rebate income leaves out;
 - a Medicare levy exemption, yours or your spouse’s, or a spouse who was not an Australian resident;
 - a part-year resident whose spouse or dependent child was an Australian resident on days you were not: the levy is not reduced for those days, so yours may be higher than shown;
 - the family reduction for a person whose spouse was with them on 30 June but not all year, whose spouse died in the year, or who has no spouse or sole care and claims the invalid carer offset for their own child;
@@ -416,6 +429,10 @@ Paste the snippet below into an https: page to embed the standalone income tax c
 
 The income tax calculator covers 2020-21 to 2027-28 for Australian residents, foreign residents and working holiday makers, applying each year’s statutory brackets, LITO, the working Australians tax offset from 2027-28, Medicare levy and HELP thresholds.
 
+### Does it work out the seniors and pensioners tax offset?
+
+Yes, for 2024-25 to 2027-28 and an Australian resident for the whole year. Say you are eligible and it does the income test, adds an eligible spouse’s unused offset and applies the higher Medicare levy thresholds.
+
 ### Does the calculator send my income figures to a server?
 
 No. All calculations run locally in your browser with no sign-up and no network requests.
@@ -430,6 +447,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- who is eligible: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tax-offsets/tax-offsets-n-z/seniors-and-pensioners-tax-offset
 - Medicare levy reduction for low-income earners: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners
 - Simple tax calculator: https://www.ato.gov.au/calculators-and-tools/tax-return-simple-tax-calculator
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
@@ -508,7 +526,7 @@ The tax and PAYG estimates assume one employer, a salary paid evenly over the fu
 - 2025-26 withholding with a study loan that mixes the 2 Schedule 8s: the year’s withholding and refund take the one from 24 September 2025 for every pay, and the component before that date is shown beside it;
 - work-related deductions you claim, which reduce the standard deduction dollar for dollar except those section 25-130(3) disregards, such as professional association fees;
 - salary sacrifice of anything but super, reportable fringe benefits, excess concessional contributions or Division 293 tax;
-- the Medicare levy reduction for families, which the income tax calculator works out, or anything that calculator leaves out, such as the seniors and pensioners tax offset;
+- the Medicare levy reduction for families or the seniors and pensioners tax offset, which the income tax calculator works out, or anything that calculator leaves out;
 - a family’s surcharge, which the income tax calculator works out: the surcharge here is for a single person with no dependants;
 - a study loan debt smaller than the repayment, which section 154-20(1)(c) of the Higher Education Support Act 2003 caps at what is still owed;
 - whether an employee is entitled to super guarantee, the lower transitional rate for employees on Norfolk Island (11% for 2026-27), or a second employer’s separate maximum contribution base;
