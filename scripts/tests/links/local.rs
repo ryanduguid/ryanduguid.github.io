@@ -58,6 +58,8 @@ fn fragments_match_literal_and_decoded_browser_targets() {
             ("/#%6Dissing", false),
             ("/notes.txt#absent", true),
             ("/#top", true),
+            ("/#plus+sign&life=6+2/3", true),
+            ("/#missing&life=5", false),
             ("/#ToP", true),
             ("/#%74op", true),
             ("/#top%2520", false),
