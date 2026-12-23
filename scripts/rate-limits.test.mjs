@@ -2,8 +2,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { readdirSync } from 'node:fs';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { STATED, SOURCES, dueList, limits, pageOf, read, yearEnd } from './rate-limits.mjs';
 
 const all = await limits();
@@ -117,4 +119,13 @@ test('the list starts 45 days before a limit, keeps it once past and leaves out 
   const everything = await dueList('2099-01-01');
   assert.doesNotMatch(everything, /CHARGE_YEARS|undefined|null|Invalid/);
   assert.ok(everything.length < 60_000, 'GitHub refuses an issue body over 65,536 characters');
+});
+
+test('run as a script, it prints the list for today or a given day and refuses anything else', async () => {
+  const script = fileURLToPath(new URL('rate-limits.mjs', import.meta.url));
+  const run = (...args) => spawnSync(process.execPath, [script, ...args], { encoding: 'utf8' });
+  assert.equal(run('2099-01-01').stdout, await dueList('2099-01-01'));
+  assert.equal(run().status, 0);
+  for (const args of [['2027-02-30'], ['2027-02-28', 'extra']]) assert.match(run(...args).stderr, /Expected one optional date/);
+  assert.throws(() => pageOf('no-such-page'), /No calculator page is named no-such-page\./);
 });
