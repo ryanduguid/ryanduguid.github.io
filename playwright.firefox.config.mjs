@@ -4,13 +4,13 @@
 import { defineConfig } from '@playwright/test';
 import base from './playwright.config.mjs';
 
-// A manual Firefox pass. Firefox has no scroll timelines, so it is the browser
-// that shows the table scroll regions' edge-rule cue. Playwright's Firefox has
-// no phone emulation, so this is one desktop project; the width sweep in
+// The whole suite in Firefox. Weekly CI runs it. Firefox has no scroll timelines, so
+// it is the browser that shows the table scroll regions' edge-rule cue. Playwright's
+// Firefox has no phone emulation, so this is one desktop project; the width sweep in
 // site-quality.spec.mjs still checks every page at 320 and 390px. It reuses the
 // main configuration, and the screenshot comparisons skip because their
-// committed baselines are Chromium renders. Weekly CI runs a subset. Run
-// `npm run test:browser:firefox` after a table or layout change.
+// committed baselines are Chromium renders. Also run `npm run test:browser:firefox`
+// after a table or layout change.
 export default defineConfig({
   ...base,
   projects: [

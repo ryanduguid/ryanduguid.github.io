@@ -1369,6 +1369,16 @@ function finishLoading() {
   }
 }
 
+// WebKit keeps a failed dependency, even under a fresh engine URL, until a script imports it by its own URL.
+async function refetchDependencies() {
+  const loaded = new Set(performance.getEntriesByType('resource').map(({ name }) => name).filter(name => /\.mjs(?:\?|$)/.test(name)));
+  const dependencies = await Promise.all(Array.from(loaded, async url => {
+    const source = await fetch(url).then(response => response.text()).catch(() => '');
+    return Array.from(source.matchAll(/\bfrom\s*["'](\.\/[\w-]+\.mjs)["']/g), ([, path]) => new URL(path, url).href);
+  }));
+  await Promise.allSettled([...new Set(dependencies.flat())].map(url => import(url))); // eslint-disable-line no-unsanitized/method -- only modules that this page's own modules already import
+}
+
 function loadCalculators(retryForm) {
   // A failed module import can remain cached, so a manual retry uses fresh URLs.
   const suffix = retryForm ? `?retry=${Date.now()}` : '';
@@ -1414,7 +1424,7 @@ function loadCalculators(retryForm) {
         retry.textContent = 'Retry loading calculators';
         retry.addEventListener('click', () => {
           retry.disabled = true;
-          loadCalculators(form);
+          refetchDependencies().then(() => loadCalculators(form));
         });
         output.replaceChildren('Calculators could not load. ', retry);
       }
