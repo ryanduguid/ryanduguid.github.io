@@ -480,6 +480,13 @@ test('calculator look: the answer leads, fields line up and hidden questions sta
   const [first, second] = await Promise.all(['Item 1', 'Item 2 (optional)'].map(name => box(refund.getByRole('group', { name, exact: true }).locator('select').first())));
   expect(first.y).toBeCloseTo(second.y, 0);
 
+  // A field beside a tall group starts level with it, not at its foot.
+  await page.goto('/tools/individual-tax/government-super/');
+  const eligible = page.getByLabel('Income from employment or a business');
+  const taxable = page.getByRole('group', { name: 'Income from your return (whole dollars)', exact: true }).getByLabel('Taxable income');
+  expect((await box(eligible)).x).toBeLessThan((await box(taxable)).x);
+  expect((await box(eligible)).y).toBeLessThan((await box(taxable)).y);
+
   // The question lists keep their wide column.
   await page.goto('/tools/accounting-questions/');
   expect((await box(page.locator('.question-concern-group').first())).width).toBeGreaterThan(900);

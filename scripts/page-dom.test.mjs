@@ -13,8 +13,9 @@ import { toTabSeparated } from '../assets/rate-tables.mjs';
 class Element {
   constructor(tag, document) {
     Object.assign(this, { tag, document, attributes: new Map(), children: [], parent: null, id: '', className: '',
-      textContent: '', listeners: new Map() });
+      textContent: '', listeners: new Map(), offsetHeight: 44, offsetTop: NaN });
   }
+  get nextElementSibling() { return this.parent.children[this.parent.children.indexOf(this) + 1] ?? null; }
   getAttribute(name) { return this.attributes.has(name) ? this.attributes.get(name) : null; }
   setAttribute(name, value) { this.attributes.set(name, String(value)); }
   removeAttribute(name) { this.attributes.delete(name); }
@@ -83,6 +84,20 @@ test('a shown field error follows the field’s label, is announced and is linke
   assert.equal(document.getElementById(id), null);
   assert.equal(control.getAttribute('aria-invalid'), null);
   assert.equal(control.getAttribute('aria-describedby'), 'hint');
+  delete globalThis.document;
+});
+
+test('an error goes after every field on its row, so it moves none of them', () => {
+  globalThis.document = new Document();
+  const [first, hidden, second, below] = Array.from({ length: 4 }, () => numberField(document));
+  for (const { label } of [first, second]) label.offsetTop = 100;
+  Object.assign(hidden.label, { offsetHeight: 0, offsetTop: 0 });
+  below.label.offsetTop = 200;
+  showFieldError(first.control);
+  showFieldError(second.control);
+  showFieldError(below.control);
+  assert.deepEqual(document.children.map((node) => node.id || [first, hidden, second, below].findIndex(({ label }) => label === node)),
+    [0, 1, 2, `${first.control.id}-error`, `${second.control.id}-error`, 3, `${below.control.id}-error`]);
   delete globalThis.document;
 });
 

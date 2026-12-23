@@ -132,7 +132,10 @@ export function showFieldError(control, text = fieldErrorMessage(control), annou
   message.className = 'field-error';
   if (announce) message.setAttribute('role', 'alert');
   message.textContent = text;
-  const anchor = control.closest('label') || control;
+  let anchor = control.closest('label') || control;
+  // After every field on the same row, so the message moves none of them.
+  const top = anchor.offsetTop;
+  for (let next = anchor.nextElementSibling; next && (!next.offsetHeight || next.offsetTop === top || next.className === 'field-error'); next = next.nextElementSibling) anchor = next;
   anchor.insertAdjacentElement('afterend', message);
   control.setAttribute('aria-invalid', 'true');
   const tokens = describedByTokens(control);

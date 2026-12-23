@@ -689,8 +689,9 @@ working, so copied text and what a screen reader announces do not change.
 Choices take the bordered options of the Tools page's Delivery filter, each
 question on its own row. Labels sit over their controls, fields that share a
 row line up on those controls, and a group of fields starts under its own
-heading. A note or an error between fields has its own row, and no field moves
-above an earlier one to fill a gap. Calculator, directory, question and
+heading; `field--top` starts a lone field level with a tall group beside it. A
+note between fields has its own row. So does an error, which goes after every
+field on the row that failed, so none of them moves. Calculator, directory, question and
 depreciation pages start their content on the title's left edge. 'Sources
 applied' folds, and the page opens it to print. The form's own income year
 field is the only year picker: a note under it names the years that carry

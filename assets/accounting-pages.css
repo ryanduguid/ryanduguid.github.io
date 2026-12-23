@@ -197,8 +197,13 @@
   align-content: start;
 }
 
-/* An inline error has the row under the field that failed. The fields after it
-   move down, never up past an earlier question. */
+/* A field beside such a group starts level with its heading, not at its foot. */
+.accounting-page .form-grid > .field--top {
+  align-content: start;
+}
+
+/* An inline error has the row under the field that failed. field-errors.mjs
+   places it after the fields that share that row, so none of them moves. */
 :where(.accounting-page) .form-grid > .field-error {
   grid-column: 1 / -1;
 }
