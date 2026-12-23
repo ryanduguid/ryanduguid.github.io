@@ -6902,6 +6902,11 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+23 December 2026 | The concessional catch-up and Division 293 calculators take super for the June 2026 quarter paid in July 2026, which section 291-25 of the Income Tax (Transitional Provisions) Act 1997 can leave out of the 2026-27 cap. In the Act’s example the excess on $40,000 falls from $7,500 to nil.
+23 December 2026 | The income tax calculator asks whether 2027-28 income includes a capital gain. It gives an Australian resident no result if it does, because it does not work out the minimum tax that starts on 1 July 2027.
+23 December 2026 | The transfer duty tool that a browser’s AI assistant can call now asks what the land is used for, as the page does, instead of taking it as residential.
+23 December 2026 | The privacy page says that following a link on this site also sends any search text in the page address to the host.
+23 December 2026 | Monthly payroll tax, and the worldwide gearing and disallowed amounts in thin capitalisation for financial entities, now round an exact half cent up. There and in thin capitalisation, the deductions allowed and disallowed now always add to the total. Some results move by 1 cent.
 23 December 2026 | 70 of the 100 accounting answers now open the page of this site that does the job, up from 40, and that link comes first.
 23 December 2026 | Evidence explains how figures are checked, and every calculator and rate table has a link to report a wrong figure.
 23 December 2026 | The homepage opens with a search of the whole site and a working GST calculator, then links each collection with its size. It is shorter, and the cash example and the latest releases sit further down.
@@ -7250,19 +7255,24 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- concessional catch-up: https://duguid.com.au/tools/individual-tax/concessional-catch-up/
+- Division 293: https://duguid.com.au/tools/individual-tax/division-293/
+- income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
+- transfer duty: https://duguid.com.au/tools/business-calculators/transfer-duty/
+- privacy page: https://duguid.com.au/privacy/
+- Monthly payroll tax: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
+- thin capitalisation for financial entities: https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/
+- thin capitalisation: https://duguid.com.au/tools/business-calculators/thin-capitalisation/
 - accounting answers: https://duguid.com.au/tools/accounting-questions/
 - how figures are checked: https://duguid.com.au/evidence/#how-figures-are-checked
 - homepage: https://duguid.com.au/
-- income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - Business calculators: https://duguid.com.au/tools/business-calculators/
 - Individual tax: https://duguid.com.au/tools/individual-tax/
 - rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/
 - Schedule 3 withholding: https://duguid.com.au/tools/individual-tax/take-home-pay/
-- thin capitalisation calculator: https://duguid.com.au/tools/business-calculators/thin-capitalisation/
 - Tools: https://duguid.com.au/tools/
 - age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
 - JobSeeker payment calculator: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
-- transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - 427 pages that each compare one asset name across industries and tables: https://duguid.com.au/tools/depreciation-rates/compare/
 - forklifts: https://duguid.com.au/tools/depreciation-rates/compare/forklifts/
@@ -7293,7 +7303,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - Payday Super cashflow: https://duguid.com.au/tools/business-calculators/payday-cashflow/
 - General tax question 6: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Home Guarantee Scheme: https://duguid.com.au/tools/business-calculators/home-guarantee/
-- thin capitalisation for financial entities and ADIs: https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/
 - rent assistance: https://duguid.com.au/tools/business-calculators/rent-assistance/
 - Family Tax Benefit Part B: https://duguid.com.au/tools/business-calculators/ftb-part-b/
 - crypto CGT: https://duguid.com.au/tools/business-calculators/crypto-cgt/
@@ -7342,7 +7351,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - ATO penalties and interest: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
 - work expenses: https://duguid.com.au/tools/individual-tax/work-expenses/
 - ASIC fees: https://duguid.com.au/tools/business-calculators/asic-fees/
-- site licence notice: https://duguid.com.au/privacy/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
 - monthly-close-control-plane/v1.7.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.7.1
@@ -17097,7 +17105,9 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 Concessional contributions for one income year
 
-Income year 2026-27 2025-26 2024-25 Total super balance on 30 June before the year (dollars and cents) Concessional contributions for the year so far (dollars and cents) A further concessional contribution you are considering, if any (dollars and cents) Does the person have a defined benefit interest in any fund? No Yes
+Income year 2026-27 2025-26 2024-25 Total super balance on 30 June before the year (dollars and cents) Concessional contributions for the year so far (dollars and cents)
+
+A further concessional contribution you are considering, if any (dollars and cents) Does the person have a defined benefit interest in any fund? No Yes
 
 Earlier years: each year from 5 before the income year to the year before it, and any earlier years back to 2018-19 without a gap. Leave a year blank if it is not one of those.
 
@@ -17125,13 +17135,15 @@ The concessional catch-up calculator works out each earlier year’s unused conc
 
 With a total super balance under $500,000 on 30 June before the year, the cap available is the general cap plus that carried amount. The calculator shows how much of it this year’s contributions use, any excess, and what is left of each year’s amount with the year after which it lapses. A proposed contribution is added to the contributions so far, so you can see how far it goes before it becomes excess.
 
+Super for the June 2026 quarter paid in July 2026 falls in 2026-27, beside that year’s own super. If you enter it, the calculator leaves out as much of it as takes the contributions back to the general cap, before it uses any unused cap.
+
 The ATO’s concessional contributions cap page works Sam’s example: unused cap of $14,000, $13,000, $14,500, $13,500 and $12,500 from 2019-20 to 2023-24 gives $67,500, so his 2024-25 cap is $97,500, and contributions of $97,500 use it all with no excess. The calculator opens on his figures; the ATO says only that his balance was below $500,000, so the $450,000 is fictional.
 
 A downsizer contribution, from selling a home you held for 10 years or more, counts towards neither cap. Answer yes to test one: you must be 55 or older when you make it, the sale contract must be from 1 July 2018 and the contribution within 90 days after the change of ownership unless the Commissioner allows longer. The part covered is limited to $300,000 less your contributions already covered and to the capital proceeds less contributions already covered from them, by you or your spouse.
 
 ## What the concessional catch-up calculator does not cover
 
-The calculator works the cap only. It does not decide what counts as a concessional contribution, in which year a contribution counts, or whether a deduction notice is valid, and it does not work out the tax on excess contributions or Division 293 tax. It does not cover a defined benefit interest, or non-concessional contributions and their bring-forward. It tests one downsizer contribution on the ages, days and amounts you give; it does not check the other conditions of section 292-102 you confirm, and whether a fund accepts the part the test does not cover is the fund’s decision. For 2026-27, it does not model the transitional Payday Super concessional cap disregard under section 291-25 of the Income Tax (Transitional Provisions) Act 1997 (Schedule 6 to the Treasury Laws Amendment (Tax Reform No. 3) Act 2026, Royal Assent 2 December 2026, commencing 1 January 2027), which disregards qualifying non-sacrificed June-quarter 2026 SG and 1 to 28 July 2026 industrial instrument contributions against the basic cap before carry-forward; omitting it can overstate excess contributions and carried-forward cap consumption. It covers 2024-25, 2025-26 and 2026-27.
+The calculator works the cap only. It does not decide what counts as a concessional contribution, in which year a contribution counts, or whether a deduction notice is valid, and it does not work out the tax on excess contributions or Division 293 tax. It does not cover a defined benefit interest, or non-concessional contributions and their bring-forward. It tests one downsizer contribution on the ages, days and amounts you give; it does not check the other conditions of section 292-102 you confirm, and whether a fund accepts the part the test does not cover is the fund’s decision. For 2026-27 it takes the June 2026 quarter super you enter as qualifying, without testing each payment. It covers 2024-25, 2025-26 and 2026-27.
 
 Your carry-forward amounts are on ATO online services (Super, then Information, then Carry forward concessional contributions), which use the contributions your funds have reported. Confirm the figures there or with a registered tax agent before you contribute.
 
@@ -17923,7 +17935,9 @@ Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22
 
 Your super interests this year Accumulation interests only A defined benefit interest, a constitutionally protected fund or a Commonwealth judges’ pension scheme
 
-Taxable income, including any excess concessional contributions assessed (whole dollars) Reportable fringe benefits total (whole dollars) Total net investment loss, financial and rental (whole dollars) Income on which family trust distribution tax was paid (whole dollars) Assessable first home super saver released amount in taxable income (whole dollars) Super lump sum taxed at 0%, received from preservation age to under 60, to 2023-24 only (whole dollars) Concessional contributions for the financial year: employer, super guarantee, salary sacrifice and personal contributions you deduct (dollars and cents) Unused concessional cap from the previous 5 years not yet applied (dollars and cents) Total super balance just before the year began $500,000 or more Under $500,000, so unused cap carries forward
+Taxable income, including any excess concessional contributions assessed (whole dollars) Reportable fringe benefits total (whole dollars) Total net investment loss, financial and rental (whole dollars) Income on which family trust distribution tax was paid (whole dollars) Assessable first home super saver released amount in taxable income (whole dollars) Super lump sum taxed at 0%, received from preservation age to under 60, to 2023-24 only (whole dollars) Concessional contributions for the financial year: employer, super guarantee, salary sacrifice and personal contributions you deduct (dollars and cents)
+
+Unused concessional cap from the previous 5 years not yet applied (dollars and cents) Total super balance just before the year began $500,000 or more Under $500,000, so unused cap carries forward
 
 Enter 0 for any part you do not have. Your tax return gives the income parts and your super fund’s statements the contributions; your ATO online account shows unused cap and your total super balance. Leave out contributions made under the super guarantee amnesty.
 
@@ -17931,7 +17945,7 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 
 ## How the Division 293 tax calculator works
 
-The Division 293 tax calculator works out the extra 15% tax on concessional super contributions for one income year when income and contributions together exceed $250,000. It adds up Division 293 income, the income measure used for the Medicare levy surcharge without reportable super contributions, then takes the contributions less any excess over the year’s cap, raised by unused cap carried forward when your total super balance allows it. Those are the low tax contributions. The taxable contributions are the lesser of the low tax contributions and the amount by which they and Division 293 income exceed $250,000, so only the part above the threshold is taxed, and never more than the contributions. Each step is shown, with the room left under the threshold when you are below it.
+The Division 293 tax calculator works out the extra 15% tax on concessional super contributions for one income year when income and contributions together exceed $250,000. It adds up Division 293 income, the income measure used for the Medicare levy surcharge without reportable super contributions, then takes the contributions less any excess over the year’s cap, raised by unused cap carried forward when your total super balance allows it. Those are the low tax contributions. Super for the June 2026 quarter paid in July 2026 can be left out of the 2026-27 excess, and still counts here. The taxable contributions are the lesser of the low tax contributions and the amount by which they and Division 293 income exceed $250,000, so only the part above the threshold is taxed, and never more than the contributions. Each step is shown, with the room left under the threshold when you are below it.
 
 Excess concessional contributions are not taxed by Division 293: they are added to your assessable income and taxed at your marginal rate less a 15% offset instead. A one-off event, such as a capital gain, an employment termination payment or back pay, can take you over the threshold for a single year. The ATO assesses Division 293 tax on its own notice once it has your return and your fund’s contribution reports. It is payable 21 days after the notice, and you can elect within 60 days to have it released from super.
 
@@ -25676,7 +25690,7 @@ Source: https://duguid.com.au/privacy/
 
 The duguid.com.au privacy notice explains how the site handles browser calculations, hosting and feedback.
 
-Published 12 September 2026. Last reviewed 22 December 2026.
+Published 12 September 2026. Last reviewed 23 December 2026.
 
 ## Browser calculations
 
@@ -25684,7 +25698,7 @@ The calculators work in your browser. The site does not automatically save your 
 
 Share links put inputs after the # in the address. The browser leaves that part out of its request to the site. Anyone with the link, your browser history or a saved scenario file may see the figures. Older depreciation links put figures before the #. Opening one sends them to the host on the first request. Create a fresh link before sharing it.
 
-The accounting questions and depreciation searches put terms and filters in the page address. They appear in browser history and can reach the host if you submit a form, open a saved link or reload. Keep confidential information out of searches. The calculator directories remember filters for the current history entry.
+The accounting questions and depreciation searches put terms and filters in the page address. They appear in browser history and can reach the host if you submit a form, open a saved link, reload or follow a link to another page of this site. Keep confidential information out of searches. The calculator directories remember filters for the current history entry.
 
 ## Local tools and AI apps
 

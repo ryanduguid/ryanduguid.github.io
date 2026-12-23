@@ -16,7 +16,7 @@ Source: https://duguid.com.au/privacy/
 
 The duguid.com.au privacy notice explains how the site handles browser calculations, hosting and feedback.
 
-Published 12 September 2026. Last reviewed 22 December 2026.
+Published 12 September 2026. Last reviewed 23 December 2026.
 
 ## Browser calculations
 
@@ -24,7 +24,7 @@ The calculators work in your browser. The site does not automatically save your 
 
 Share links put inputs after the # in the address. The browser leaves that part out of its request to the site. Anyone with the link, your browser history or a saved scenario file may see the figures. Older depreciation links put figures before the #. Opening one sends them to the host on the first request. Create a fresh link before sharing it.
 
-The accounting questions and depreciation searches put terms and filters in the page address. They appear in browser history and can reach the host if you submit a form, open a saved link or reload. Keep confidential information out of searches. The calculator directories remember filters for the current history entry.
+The accounting questions and depreciation searches put terms and filters in the page address. They appear in browser history and can reach the host if you submit a form, open a saved link, reload or follow a link to another page of this site. Keep confidential information out of searches. The calculator directories remember filters for the current history entry.
 
 ## Local tools and AI apps
 

@@ -8,6 +8,41 @@
   <updated>2026-12-23T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
   <entry>
+    <title>The concessional catch-up and Division 293 calculators take super for the June…</title>
+    <link href="https://duguid.com.au/changelog/#entry-f51cc3b42334a940" />
+    <id>https://duguid.com.au/changelog/#entry-f51cc3b42334a940</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>The concessional catch-up and Division 293 calculators take super for the June 2026 quarter paid in July 2026, which section 291-25 of the Income Tax (Transitional Provisions) Act 1997 can leave out of the 2026-27 cap. In the Act’s example the excess on $40,000 falls from $7,500 to nil.</summary>
+  </entry>
+  <entry>
+    <title>The income tax calculator asks whether 2027-28 income includes a capital gain.…</title>
+    <link href="https://duguid.com.au/changelog/#entry-159db3e858be06e0" />
+    <id>https://duguid.com.au/changelog/#entry-159db3e858be06e0</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>The income tax calculator asks whether 2027-28 income includes a capital gain. It gives an Australian resident no result if it does, because it does not work out the minimum tax that starts on 1 July 2027.</summary>
+  </entry>
+  <entry>
+    <title>The transfer duty tool that a browser’s AI assistant can call now asks what the…</title>
+    <link href="https://duguid.com.au/changelog/#entry-4456a5b2e7be1f15" />
+    <id>https://duguid.com.au/changelog/#entry-4456a5b2e7be1f15</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>The transfer duty tool that a browser’s AI assistant can call now asks what the land is used for, as the page does, instead of taking it as residential.</summary>
+  </entry>
+  <entry>
+    <title>The privacy page says that following a link on this site also sends any search…</title>
+    <link href="https://duguid.com.au/changelog/#entry-402d910c8333887a" />
+    <id>https://duguid.com.au/changelog/#entry-402d910c8333887a</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>The privacy page says that following a link on this site also sends any search text in the page address to the host.</summary>
+  </entry>
+  <entry>
+    <title>Monthly payroll tax, and the worldwide gearing and disallowed amounts in thin…</title>
+    <link href="https://duguid.com.au/changelog/#entry-f9245cbf9a6306b8" />
+    <id>https://duguid.com.au/changelog/#entry-f9245cbf9a6306b8</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Monthly payroll tax, and the worldwide gearing and disallowed amounts in thin capitalisation for financial entities, now round an exact half cent up. There and in thin capitalisation, the deductions allowed and disallowed now always add to the total. Some results move by 1 cent.</summary>
+  </entry>
+  <entry>
     <title>70 of the 100 accounting answers now open the page of this site that does the…</title>
     <link href="https://duguid.com.au/changelog/#entry-75d481d0949a27fe" />
     <id>https://duguid.com.au/changelog/#entry-75d481d0949a27fe</id>

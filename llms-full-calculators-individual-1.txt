@@ -122,7 +122,9 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 Concessional contributions for one income year
 
-Income year 2026-27 2025-26 2024-25 Total super balance on 30 June before the year (dollars and cents) Concessional contributions for the year so far (dollars and cents) A further concessional contribution you are considering, if any (dollars and cents) Does the person have a defined benefit interest in any fund? No Yes
+Income year 2026-27 2025-26 2024-25 Total super balance on 30 June before the year (dollars and cents) Concessional contributions for the year so far (dollars and cents)
+
+A further concessional contribution you are considering, if any (dollars and cents) Does the person have a defined benefit interest in any fund? No Yes
 
 Earlier years: each year from 5 before the income year to the year before it, and any earlier years back to 2018-19 without a gap. Leave a year blank if it is not one of those.
 
@@ -150,13 +152,15 @@ The concessional catch-up calculator works out each earlier year’s unused conc
 
 With a total super balance under $500,000 on 30 June before the year, the cap available is the general cap plus that carried amount. The calculator shows how much of it this year’s contributions use, any excess, and what is left of each year’s amount with the year after which it lapses. A proposed contribution is added to the contributions so far, so you can see how far it goes before it becomes excess.
 
+Super for the June 2026 quarter paid in July 2026 falls in 2026-27, beside that year’s own super. If you enter it, the calculator leaves out as much of it as takes the contributions back to the general cap, before it uses any unused cap.
+
 The ATO’s concessional contributions cap page works Sam’s example: unused cap of $14,000, $13,000, $14,500, $13,500 and $12,500 from 2019-20 to 2023-24 gives $67,500, so his 2024-25 cap is $97,500, and contributions of $97,500 use it all with no excess. The calculator opens on his figures; the ATO says only that his balance was below $500,000, so the $450,000 is fictional.
 
 A downsizer contribution, from selling a home you held for 10 years or more, counts towards neither cap. Answer yes to test one: you must be 55 or older when you make it, the sale contract must be from 1 July 2018 and the contribution within 90 days after the change of ownership unless the Commissioner allows longer. The part covered is limited to $300,000 less your contributions already covered and to the capital proceeds less contributions already covered from them, by you or your spouse.
 
 ## What the concessional catch-up calculator does not cover
 
-The calculator works the cap only. It does not decide what counts as a concessional contribution, in which year a contribution counts, or whether a deduction notice is valid, and it does not work out the tax on excess contributions or Division 293 tax. It does not cover a defined benefit interest, or non-concessional contributions and their bring-forward. It tests one downsizer contribution on the ages, days and amounts you give; it does not check the other conditions of section 292-102 you confirm, and whether a fund accepts the part the test does not cover is the fund’s decision. For 2026-27, it does not model the transitional Payday Super concessional cap disregard under section 291-25 of the Income Tax (Transitional Provisions) Act 1997 (Schedule 6 to the Treasury Laws Amendment (Tax Reform No. 3) Act 2026, Royal Assent 2 December 2026, commencing 1 January 2027), which disregards qualifying non-sacrificed June-quarter 2026 SG and 1 to 28 July 2026 industrial instrument contributions against the basic cap before carry-forward; omitting it can overstate excess contributions and carried-forward cap consumption. It covers 2024-25, 2025-26 and 2026-27.
+The calculator works the cap only. It does not decide what counts as a concessional contribution, in which year a contribution counts, or whether a deduction notice is valid, and it does not work out the tax on excess contributions or Division 293 tax. It does not cover a defined benefit interest, or non-concessional contributions and their bring-forward. It tests one downsizer contribution on the ages, days and amounts you give; it does not check the other conditions of section 292-102 you confirm, and whether a fund accepts the part the test does not cover is the fund’s decision. For 2026-27 it takes the June 2026 quarter super you enter as qualifying, without testing each payment. It covers 2024-25, 2025-26 and 2026-27.
 
 Your carry-forward amounts are on ATO online services (Super, then Information, then Carry forward concessional contributions), which use the contributions your funds have reported. Confirm the figures there or with a registered tax agent before you contribute.
 
