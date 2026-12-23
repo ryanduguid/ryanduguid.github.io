@@ -33,6 +33,18 @@ pub fn which(name: &str) -> PathBuf {
 /// Render `source` into `source/_site` with the repository's locked gems.
 pub fn build(root: &Path, source: &Path) -> Result<PathBuf, String> {
     let source = crate::py::resolve(source);
+    // Git ignores the effective life pages, so every render writes them first. Either input
+    // asks for them: a site missing only one must fail, not publish without its pages.
+    if [
+        crate::effective_life::DATA_REL,
+        crate::effective_life_pages::map::MAP_REL,
+    ]
+    .iter()
+    .any(|rel| source.join(rel).is_file())
+        && crate::effective_life_pages::run(&source, &["--generate".to_owned()])? != 0
+    {
+        return Err("The effective life pages were not generated, so Jekyll did not run.".into());
+    }
     let destination = source.join("_site");
     let gemfile = format!(
         "--gemfile={}",

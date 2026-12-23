@@ -129,7 +129,6 @@ fn expected_commands(passed: &[&str]) -> Vec<Vec<String>> {
     let mut expected = vec![
         strings(&["site-tools", "build_calculator_examples", "--check"]),
         strings(&["site-tools", "build_ozzit_reference", "--check"]),
-        strings(&["site-tools", "build_effective_life_pages", "--check"]),
         strings(&["site-tools", "build_licence_page", "--check"]),
         strings(&["site-tools", "build_rates_changelog", "--check"]),
         cargo("build_site"),

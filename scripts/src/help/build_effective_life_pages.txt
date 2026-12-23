@@ -1,4 +1,4 @@
-usage: site-tools build_effective_life_pages [-h] (--write | --check | --indexnow)
+usage: site-tools build_effective_life_pages [-h] (--write | --generate | --check | --indexnow)
 
 Build and check the page for every effective life in
 tools/depreciation-rates/effective-life.json, the pages for each Table A
@@ -10,6 +10,8 @@ rates page includes from _includes/effective-life-groups.html.
 options:
   -h, --help  show this help message and exit
   --write     rewrite the pages from the data file; refuses to remove a published page
-  --check     fail when a committed page differs from a rebuild
+  --generate  write only the pages, with the dates the address map holds, then run
+              --check; build_site does this before Jekyll
+  --check     fail when a page or a committed file beside it differs from a rebuild
   --indexnow  print the IndexNow request body for the pages the last --write
               added or changed, to POST to a search engine's /indexnow
