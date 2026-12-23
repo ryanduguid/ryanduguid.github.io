@@ -1666,7 +1666,7 @@ const SAM = [['2019-20', '11000'], ['2020-21', '12000'], ['2021-22', '13000'], [
 const catchUp = (given) => concessionalCatchUp({ year: '2024-25', balance: '450000', concessional: '97500',
   definedBenefit: false, earlier: SAM, ...given });
 
-// ATO, 'Concessional contributions cap' (last updated 2 July 2026, read 19 November 2026): Sam's table 1.
+// ATO, 'Concessional contributions cap' (last updated 7 December 2026, read 23 December 2026): Sam's table 1.
 test('Sam’s unused cap of 2019-20 to 2023-24 makes his 2024-25 cap $97,500, used earliest year first', () => {
   const r = catchUp({});
   assert.deepEqual([r.cap, r.unusedCarried, r.available, r.carryForwardApplied, r.excess], [30000, 67500, 97500, 67500, 0]);

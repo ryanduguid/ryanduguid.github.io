@@ -5038,7 +5038,7 @@ test('the SGC page leads with the safe date for a 22 December 2026 payday, then 
 });
 
 // ATO, 'Making a voluntary disclosure for Payday Super' (last updated 1 July 2026), read 18 November
-// 2026, Juliet: '$24.74' of notional earnings on $3,600 paid 25 days late and '$49.65 (based on 50
+// 2026, Juliet, a version the ATO replaced on 11 December 2026: '$24.74' of notional earnings on $3,600 paid 25 days late and '$49.65 (based on 50
 // days)', both at the 10% the example assumes.
 test('notional earnings compound daily as the ATO’s Juliet example does', () => {
   const tenPercent = (days) => Array.from({ length: days }, () => [1000, 365]);
@@ -9581,9 +9581,10 @@ Object.assign(ENGINE_LABELS, {
 });
 Object.assign(FORM_CALLS, { esicFigures: (f) => [calculations.esicFormInput((name) => f[name] ?? '')],
   rvfFigures: (f) => [calculations.rvfFormInput((name) => f[name] ?? '')] });
-// The tax invoice generator: GST Act s 29-70(1) (Compilation No. 96, 1 January 2026), the ATO's 'Tax invoices'
-// (last updated 18 September 2026), GSTR 2013/1 paragraphs 17 to 38 and the Recipient Created Tax Invoice
-// Determination 2023, all read 26 November 2026.
+// The tax invoice generator: GST Act s 29-70(1) (Compilation No. 96, 1 January 2026), the ATO's 'What
+// your tax invoice needs to include' and 'When and how to issue tax invoices' (both last updated 15 December
+// 2026, read 23 December 2026), and GSTR 2013/1 paragraphs 17 to 38 and the Recipient Created Tax Invoice
+// Determination 2023, both read 26 November 2026.
 Object.assign(INPUTS, { taxInvoice: (x) => calculations.taxInvoiceInputsText(x) });
 Object.assign(ENGINE_LABELS, { taxInvoice: { heading: (v) => v, totalPrice: 'total price' } });
 Object.assign(FORM_CALLS, { taxInvoice: (f) => [calculations.taxInvoiceFormInput((name) => f[name] ?? '')] });
@@ -9602,7 +9603,7 @@ test('the tax invoice page opens on GSTR 2013/1 example 2 and dates its sources'
   const fields = formDefaults(invoiceHtmlSource);
   const result = calculations.taxInvoiceResult((name) => fields[name] ?? '', invoiceAud);
   assert.deepEqual(exampleFields(result), example.slice(1));
-  for (const cited of ['C2004A00446/2026-01-01/text', '(last updated 18 September 2026)', 'GSTR20131', 'F2023L00785', 'Help/AbnFormat',
+  for (const cited of ['C2004A00446/2026-01-01/text', 'both last updated 15 December 2026, read 23 December 2026', 'GSTR20131', 'F2023L00785', 'Help/AbnFormat',
     'read 26 November 2026']) {
     assert.ok(invoiceHtmlSource.includes(cited), cited);
   }

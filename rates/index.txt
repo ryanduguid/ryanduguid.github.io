@@ -174,17 +174,17 @@ Primary source Download CSV
 
 ## Announced tax measures and enacted law
 
-8 TBD
+15 TBD
 
-The ATO summary lists 8 selected measures as TBD, one as Various and 4 with a bill. The page separates those source statuses and each bill’s stage from enacted measures, application dates and transition rules.
+The ATO summary lists 15 selected measures as TBD, one as Various and 5 with a bill, and leaves one blank. The page separates those source statuses and each bill’s stage from enacted measures, application dates and transition rules.
 
 Source checked
 
-20 November 2026 for pending measures and 15 December 2026 for legislated measures
+23 December 2026 for pending measures and 23 December 2026 for legislated measures
 
 Scope
 
-Tax and super measures on the ATO’s Budget 2026-27 and MYEFO 2025-26 lists, by status.
+Tax and super measures on the ATO’s Budget 2026-27, MYEFO 2026-27 and MYEFO 2025-26 lists, by status.
 
 Primary source Download CSV
 

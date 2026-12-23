@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/business-calculators/sgc-payday/
 
 Payday Super due dates in business days, and the super guarantee charge for one employee, each step cited.
 
-Published 18 November 2026. Last checked 19 November 2026.
+Published 18 November 2026. Last checked 23 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 

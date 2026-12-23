@@ -428,7 +428,7 @@ fn measure_csv_matches_visible_tables() {
         .iter()
         .map(|t| measure_rows(t).len())
         .collect();
-    assert_eq!(sizes, vec![13, 5, 9]);
+    assert_eq!(sizes, vec![22, 5, 11]);
 
     // A source status is not the absence of legislation.
     for absent in [
@@ -1961,7 +1961,8 @@ fn rate_fact(slug: &str) -> RateFact {
         .collect();
     checked.sort();
     checked.dedup();
-    // Announced rows fall into 2 groups, each checked on its own day.
+    // Announced rows fall into 2 groups, each checked on one day. The page dates each
+    // group, so a day they share is shown twice.
     let scopes = if slug == "announced-not-yet-law" {
         [("pending measures", false), ("legislated measures", true)]
             .map(|(scope, legislated)| {
@@ -1981,6 +1982,10 @@ fn rate_fact(slug: &str) -> RateFact {
     } else {
         Vec::new()
     };
+    if !scopes.is_empty() {
+        checked = scopes.iter().map(|(date, _)| date.clone()).collect();
+        checked.sort();
+    }
     RateFact {
         year,
         value,
@@ -2659,22 +2664,21 @@ fn rate_page_contract_catches_a_stale_title_or_date() {
         );
     }
 
-    // Swapped labels on the announced page and its index entry fail, in either file.
+    // A mislabelled group on the announced page and its index entry fails, in either file.
     let slug = "announced-not-yet-law";
     let (page, fact) = (
         read("rates/announced-not-yet-law/index.html"),
         rate_fact(slug),
     );
     assert!(rate_page_failures(slug, &page, &index, &fact).is_empty());
-    let swap = |text: &str| {
-        text.replace("for pending measures", "for GROUP")
-            .replace("for legislated measures", "for pending measures")
-            .replace("for GROUP", "for legislated measures")
-    };
+    let mislabel = |text: &str| text.replace("for pending measures", "for legislated measures");
     for failures in [
-        rate_page_failures(slug, &swap(&page), &index, &fact),
-        rate_page_failures(slug, &page, &swap(&index), &fact),
-        rate_text_failures(&swap(&read("rates/announced-not-yet-law/index.txt")), &fact),
+        rate_page_failures(slug, &mislabel(&page), &index, &fact),
+        rate_page_failures(slug, &page, &mislabel(&index), &fact),
+        rate_text_failures(
+            &mislabel(&read("rates/announced-not-yet-law/index.txt")),
+            &fact,
+        ),
     ] {
         assert!(
             failures.iter().any(|f| f.contains("dates lack")),
