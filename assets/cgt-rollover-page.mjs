@@ -3,7 +3,7 @@
 
 // Form mapping, input text summary and result-table formatting for `/tools/business-calculators/cgt-rollover/`.
 
-import { AGREEMENT_BASES, cgtRollover } from './cgt-rollover.mjs';
+import { AGREEMENT_BASES, WARN_J5_J6, cgtRollover } from './cgt-rollover.mjs';
 
 const MODE_WORDS = new Map([['marriage_breakdown', 'Subdivision 126-A marriage or relationship breakdown'],
   ['small_business', 'Subdivision 152-E small business roll-over'], ['wholly_owned_company', 'Subdivision 122-A wholly-owned company roll-over']]);
@@ -98,25 +98,31 @@ const disRows = (a, moneyStr) => ('disregarded_capital_gain' in a ? [
 function smallBusinessResult(r, inputs, moneyStr) {
   const a = r.amounts;
   const p = /** @type {{from: string, to: string}} */ (r.replacement_asset_period);
-  const eventText = r.cgt_event === null
-    ? (r.replacement_assets ? 'No CGT event J5 or J6 (disregarded gain met)' : 'Not worked: no replacement assets stated')
-    : `CGT event ${r.cgt_event} on ${r.cgt_event_date}`;
+  const eventText = r.cgt_event === null ? 'No CGT event J5 or J6 (disregarded gain met)' : `CGT event ${r.cgt_event} on ${r.cgt_event_date}`;
+  // With nothing listed yet, the whole disregarded gain comes back under s 104-197 unless an asset or expenditure qualifies by the end of the period.
+  /** @type {[string, string][]} */
+  const endRows = r.replacement_assets ? [
+    ['Period-end CGT event', eventText],
+    ['Qualifying replacement amount incurred', moneyStr(a.amount_incurred)],
+    ['Capital gain at period end', moneyStr(a.capital_gain_at_period_end)],
+  ] : [
+    ['Period-end CGT event', `CGT event J5 on ${p.to} if nothing qualifies by then`],
+    ['Capital gain at period end in that case', moneyStr(a.disregarded_capital_gain)],
+  ];
   /** @type {[string, string][]} */
   const rows = [
     ['Capital gain after earlier concessions', moneyStr(a.capital_gain)],
     ['Capital gain disregarded (Subdivision 152-E)', moneyStr(a.disregarded_capital_gain)],
     ['Remaining capital gain', moneyStr(a.remaining_capital_gain)],
     ['Replacement asset period (s 104-190(1A))', `${p.from} to ${p.to}`],
-    ['Period-end CGT event', eventText],
-    ...('amount_incurred' in a ? /** @type {[string, string][]} */ ([
-      ['Qualifying replacement amount incurred', moneyStr(a.amount_incurred)],
-      ['Capital gain at period end', moneyStr(a.capital_gain_at_period_end)],
-    ]) : []),
+    ...endRows,
   ];
   const tables = r.replacement_assets ? {
     replacement: r.replacement_assets.map((item) => [item.label, item.date, moneyStr(item.amount_incurred), item.qualifies ? 'Yes' : 'No']),
   } : undefined;
-  return { inputs, rows, principal: 1, note: r.warnings.join(' ').replace(/\.$/, ''), ...(tables ? { tables } : {}) };
+  const warnings = r.replacement_assets ? r.warnings : [...r.warnings, WARN_J5_J6];
+  const note = warnings.join(' ').replace('replacement_assets', 'replacement assets').replace(/\.$/, '');
+  return { inputs, rows, principal: 1, note, ...(tables ? { tables } : {}) };
 }
 
 /** @param {import('./cgt-rollover.mjs').CgtRolloverResult} r @param {string} inputs @param {(v: string) => string} moneyStr */

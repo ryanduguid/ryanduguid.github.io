@@ -4703,6 +4703,11 @@ test('the CGT roll-overs tool works Subdivisions 126-A, 152-E and 122-A', async 
       replacementAssets: [{ label: 'Shop', date: '2026-03-01', firstElementCostBase: '15000.00', incidentalCosts: '1000.00', qualifies: true }] },
   });
   assert.deepEqual([sb.cgt_event, sb.amounts.capital_gain_at_period_end], ['J6', '4000.00']);
+  assert.match(sb.warnings.join(' '), /J5 or J6 is not a discount capital gain/);
+  const none = await tool.execute({ rollover: 'small_business', year: '2025-26',
+    facts: { basicConditionsMet: true, capitalGain: '25000.00', disregarded: '20000.00', lastCgtEvent: '2025-09-30' } });
+  assert.deepEqual([none.cgt_event, none.amounts.disregarded_capital_gain, none.replacement_asset_period.to], [null, '20000.00', '2027-09-30']);
+  assert.match(none.warnings.join(' '), /No replacement_assets were stated: CGT event J5 or J6 is worked out at the end/);
 
   const co = await tool.execute({
     rollover: 'wholly_owned_company', year: '2025-26',

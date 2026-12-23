@@ -6902,6 +6902,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+23 December 2026 | The small business roll-over in CGT roll-overs shows the gain that comes back, and when, if no replacement asset is listed and nothing qualifies in time. The tool for a browser’s AI assistant now returns the roll-over’s warnings too.
 23 December 2026 | The concessional catch-up and Division 293 calculators take super for the June 2026 quarter paid in July 2026, which section 291-25 of the Income Tax (Transitional Provisions) Act 1997 can leave out of the 2026-27 cap. In the Act’s example the excess on $40,000 falls from $7,500 to nil.
 23 December 2026 | The income tax calculator asks whether 2027-28 income includes a capital gain. It gives an Australian resident no result if it does, because it does not work out the minimum tax that starts on 1 July 2027.
 23 December 2026 | The transfer duty tool that a browser’s AI assistant can call now asks what the land is used for, as the page does, instead of taking it as residential.
@@ -7256,6 +7257,7 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- CGT roll-overs: https://duguid.com.au/tools/business-calculators/cgt-rollover/
 - concessional catch-up: https://duguid.com.au/tools/individual-tax/concessional-catch-up/
 - Division 293: https://duguid.com.au/tools/individual-tax/division-293/
 - income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
@@ -22044,7 +22046,7 @@ The CGT roll-overs calculator works out the cost bases, disregarded capital gain
 
 For marriage or relationship breakdown under Subdivision 126-A, disposal events A1 and B1 carry the transferor’s cost base and reduced cost base to the transferee and keep the original acquisition date for the CGT discount under section 115-30(1) item 1, whilst preserving collectable and personal use status. Creation events D1, D2, D3 and F1 set both first elements to the transferor’s expenditure.
 
-For the small business roll-over under Subdivision 152-E, the calculator tracks the disregarded gain, the replacement asset period under section 104-190(1A) and any period-end gain under CGT event J5 or J6. Use the small business CGT concessions checker first when you still need to test Division 152 basic conditions.
+For the small business roll-over under Subdivision 152-E, the calculator tracks the disregarded gain, the replacement asset period under section 104-190(1A) and any period-end gain under CGT event J5 or J6. If you list no replacement assets or expenditure, it shows the gain that comes back if nothing qualifies by the end of that period. Use the small business CGT concessions checker first when you still need to test Division 152 basic conditions.
 
 For a disposal to a wholly-owned company under Subdivision 122-A, the calculator sums asset cost bases (and precluded asset market values for a whole business), deducts liabilities undertaken up to the section 122-35 limit, divides across the shares received and carries non-precluded asset cost bases to the company.
 
