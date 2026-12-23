@@ -420,6 +420,8 @@ test('first home owner grant: an unknown place is refused, every place has a rul
       assert.ok(rules.some((r) => r.from <= date && date <= r.to), `${place} ${date}`);
     }
   }
+  // The last date taken is the day the first place's last rule ends, so no place is refused a day early or paid a day late.
+  assert.equal(FHOG_LAST, Object.values(FHOG).map(({ rules }) => rules[rules.length - 1].to).sort()[0]);
   assert.equal(fhogInputsText({ place: 'AU-XX', date: '2026-01-01', home: 'bought', value: '500000', facts: { person: true, citizen: true, first: true, residence: true } }, aud),
     'AU-XX, contract 1 January 2026, new home bought, total value $500,000.00, every eligibility fact stated');
 });

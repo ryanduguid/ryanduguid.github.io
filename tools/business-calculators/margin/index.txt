@@ -56,6 +56,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Break-even sales calculator
 - Budget variance calculator
 - Management reporting questions
+- Fixed fee pricing calculator for quoting from hours, cost and margin
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up; percentages round to two decimal places, with exact halves rounded away from zero.
 
@@ -70,3 +71,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Break-even sales calculator: https://duguid.com.au/tools/business-calculators/break-even/
 - Budget variance calculator: https://duguid.com.au/tools/business-calculators/variance/
 - Management reporting questions: https://duguid.com.au/tools/accounting-questions/management-reporting/
+- Fixed fee pricing calculator for quoting from hours, cost and margin: https://duguid.com.au/tools/business-calculators/fixed-fee/

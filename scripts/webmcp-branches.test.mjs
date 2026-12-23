@@ -58,7 +58,7 @@ test('the first home owner grant tool says why it computes no duty for a buildin
     facts: { ...facts, contract: true } });
   assert.deepEqual(built.transferDuty, { computed: false,
     reason: 'Duty on a building contract falls on the land, and first home buyer concessions on vacant land are not computed.',
-    firstHomeBuyerDuty: null, generalDuty: null, concessionApplies: null });
+    dutiableValue: null, firstHomeBuyerDuty: null, generalDuty: null, concessionApplies: null });
   const early = await tools['first-home-owner-grant'].execute({ place: 'AU-NSW', contractDate: '2026-01-15', home: 'bought', value: 600000, facts });
   assert.equal(early.transferDuty.computed, false);
   assert.match(early.transferDuty.reason, /^Transfer duty rates cover contracts from \d{4}-\d\d-\d\d\.$/);

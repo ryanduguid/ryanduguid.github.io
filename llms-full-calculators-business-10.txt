@@ -239,6 +239,8 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Franking account calculator
 - Salary against dividends calculator
 - Division 7A loan calculator
+- Commercial debt forgiveness calculator for the losses and cost bases it reduces
+- Thin capitalisation calculator for debt deductions the rules disallow
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up; franking credits round down to the cent, so a credit never exceeds the maximum.
 
@@ -252,6 +254,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Franking account calculator: https://duguid.com.au/tools/business-calculators/franking-account/
 - Salary against dividends calculator: https://duguid.com.au/tools/business-calculators/salary-dividend/
 - Division 7A loan calculator: https://duguid.com.au/tools/business-calculators/div7a/
+- Commercial debt forgiveness calculator for the losses and cost bases it reduces: https://duguid.com.au/tools/business-calculators/debt-forgiveness/
+- Thin capitalisation calculator for debt deductions the rules disallow: https://duguid.com.au/tools/business-calculators/thin-capitalisation/
 
 ---
 
@@ -562,6 +566,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Thin capitalisation calculator
 - Book-to-tax calculator
+- TOFA accruals calculator for spreading a gain or loss under Division 230
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -573,3 +578,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Book-to-tax calculator: https://duguid.com.au/tools/business-calculators/book-to-tax/
+- TOFA accruals calculator for spreading a gain or loss under Division 230: https://duguid.com.au/tools/business-calculators/tofa-accruals/

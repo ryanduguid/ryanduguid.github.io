@@ -274,6 +274,62 @@ fn compare_search_rows_orders_ties_stably_and_normalises_missing() {
 }
 
 #[test]
+fn compare_search_rows_reports_position_only_where_google_gives_one() {
+    let rows = compare_search_rows(
+        &[
+            json(r#"{"keys": ["both"], "clicks": 2, "impressions": 90, "position": 7.25}"#),
+            json(r#"{"keys": ["new"], "clicks": 0, "impressions": 30, "position": 41}"#),
+            json(r#"{"keys": ["unplaced"], "clicks": 0, "impressions": 10}"#),
+        ],
+        &[
+            json(r#"{"keys": ["both"], "clicks": 1, "impressions": 40, "position": 9.5}"#),
+            json(r#"{"keys": ["new"], "clicks": 0, "impressions": 0, "position": 0}"#),
+            json(r#"{"keys": ["unplaced"], "clicks": 0, "impressions": 5, "position": 60}"#),
+        ],
+        &s(&["query"]),
+    )
+    .unwrap();
+    assert_eq!(
+        rows,
+        vec![
+            json(
+                r#"{
+                  "query": "both",
+                  "current": {"clicks": 2, "impressions": 90, "position": 7.25},
+                  "previous": {"clicks": 1, "impressions": 40, "position": 9.5},
+                  "delta": {"clicks": 1, "impressions": 50, "position": -2.25}
+                }"#
+            ),
+            json(
+                r#"{
+                  "query": "new",
+                  "current": {"clicks": 0, "impressions": 30, "position": 41},
+                  "previous": {"clicks": 0, "impressions": 0},
+                  "delta": {"clicks": 0, "impressions": 30}
+                }"#
+            ),
+            json(
+                r#"{
+                  "query": "unplaced",
+                  "current": {"clicks": 0, "impressions": 10},
+                  "previous": {"clicks": 0, "impressions": 5, "position": 60},
+                  "delta": {"clicks": 0, "impressions": 5}
+                }"#
+            ),
+        ]
+    );
+
+    let bad = [json(
+        r#"{"keys": ["a"], "clicks": 1, "impressions": 1, "position": "3"}"#,
+    )];
+    assert_eq!(
+        compare_search_rows(&bad, &[], &s(&["query"])).unwrap_err(),
+        "Search Console row position must be numeric"
+    );
+    assert!(compare_search_rows(&[], &bad, &s(&["query"])).is_err());
+}
+
+#[test]
 fn compare_search_rows_rejects_malformed_inputs_and_handles_floats() {
     let float_rows = compare_search_rows(
         &[

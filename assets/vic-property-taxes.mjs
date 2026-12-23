@@ -1,17 +1,18 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// One of 3 Victorian taxes on land for the 2025 or 2026 tax year: vacant residential land tax (Land Tax Act 2005
+// One of 3 Victorian taxes on land for the 2025, 2026 or 2027 tax year: vacant residential land tax (Land Tax Act 2005
 // (Vic) Part 2 Division 6 and s 35(3)), the commercial and industrial property tax (Commercial and Industrial
-// Property Tax Reform Act 2024 (Vic)), nil in both years with the land's earliest possible tax year, and windfall
+// Property Tax Reform Act 2024 (Vic)), nil in each year with the land's earliest possible tax year, and windfall
 // gains tax (Windfall Gains Tax Act 2021 (Vic)) on a rezoning. The `vic-property-taxes` command of
-// ryanduguid/australian-accounting (main at 4df634b) ported line for line, with its inputs, rounding and refusal
-// codes in the order the command checks them. Every figure was read on 23 and 24 November 2026.
+// ryanduguid/australian-accounting (version 2.3.3, at 05dfc4be) ported line for line, with its inputs, rounding and refusal
+// codes in the order the command checks them. The rates for all 3 years were read on 24 December 2026; the 2027 scale is
+// the 2026 one, as authorised version 086 of the Land Tax Act 2005 has no later change to ss 34A to 35, 37A or 88EB.
 
 import { addMonths, field, flag, formatDay, money, parseDate, parseDecimal, readFields, refuse, scope } from './aa-command.mjs';
 import { add, cents, cmp, dec, fromInput, lit, mul, sub, text, whole } from './aa-decimal.mjs';
 
-export const VIC_PROPERTY_YEARS = ['2025', '2026'];
+export const VIC_PROPERTY_YEARS = ['2025', '2026', '2027'];
 const PARAMS = /** @type {const} */ ([['tax', 'raw'], ['year', 'raw'], ['scope_confirmed', 'raw']]);
 const OPTIONAL = /** @type {const} */ ([['capital_improved_value', 'dec'], ['residential_land', 'raw'], ['new_residential_concession', 'raw'],
   ['liable_previous_tax_year', 'raw'], ['liable_tax_year_before', 'raw'], ['entry_date', 'raw'], ['parcels', 'raw']]);
@@ -26,7 +27,7 @@ export const VIC_PROPERTY_AUTHORITIES = {
   history: ['1% of the capital improved value, the land not liable in the preceding tax year', '2%, the land liable in the preceding tax year but '
     + 'not the one before', '3%, the land liable in the last 2 preceding tax years'],
   cipt: 'Commercial and Industrial Property Tax Reform Act 2024 (Vic) ss 3 and 17: land is CIPT taxable land only once its 10-year transition '
-    + 'period from its entry date has ended, and an entry on or after 1 July 2024 ends no earlier than 1 July 2034, so the tax is nil in 2025 and 2026',
+    + 'period from its entry date has ended, and an entry on or after 1 July 2024 ends no earlier than 1 July 2034, so the tax is nil in 2025, 2026 and 2027',
   wgt: 'Windfall Gains Tax Act 2021 (Vic) ss 9, 10, 11 and 16: the value uplift on each title, negative uplifts ignored; nil to $100,000, 62.5% of '
     + 'the part over $100,000 below $500,000, and 50% of the whole uplift from $500,000',
 };

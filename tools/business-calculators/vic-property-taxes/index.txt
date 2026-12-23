@@ -2,13 +2,13 @@
 
 Source: https://duguid.com.au/tools/business-calculators/vic-property-taxes/
 
-> Victoria’s vacant residential land tax at 1%, 2% or 3%, the commercial and industrial property tax and windfall gains tax on a rezoning, for 2025 and 2026.
+> Victoria’s vacant residential land tax at 1%, 2% or 3%, the commercial and industrial property tax and windfall gains tax on a rezoning, for 2025, 2026 and 2027.
 
 # Victorian property taxes calculator
 
-Vacant residential land tax, the commercial and industrial property tax and windfall gains tax, for 2025 and 2026.
+Vacant residential land tax, the commercial and industrial property tax and windfall gains tax, for 2025, 2026 and 2027.
 
-Published 27 November 2026. Last checked 24 November 2026.
+Published 27 November 2026. Last checked 24 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -16,7 +16,7 @@ One Victorian tax on land
 
 Tax Vacant residential land tax Commercial and industrial property tax Windfall gains tax
 
-Tax year (the calendar year) 2026 2025
+Tax year (the calendar year) 2027 2026 2025
 
 Vacant residential land tax: capital improved value (whole AUD)
 
@@ -38,7 +38,16 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 ## How the Victorian property taxes calculator works
 
-The calculator works out one of 3 Victorian taxes on land for the 2025 or 2026 tax year. Vacant residential land tax is 1% of the capital improved value in the first year the land is liable, 2% in the second and 3% from the third (section 35(3)), and 1% for undeveloped residential land from 2026 or land under the section 88EB concession. The commercial and industrial property tax is nil in both years: land is liable only once its 10-year transition period from its entry date has ended, and no land entered the scheme before 1 July 2024, so the calculator shows when the period ends and the earliest tax year the land can be liable. Windfall gains tax takes the value uplift on each rezoned title, ignores negative uplifts, and charges nothing to $100,000, 62.5% of the part over $100,000 below $500,000, and 50% of the whole uplift from $500,000. It is a port of the vic-property-taxes command in the australian-accounting repository, checked against that command case by case.
+The calculator works out one of 3 Victorian taxes on land for the 2025, 2026 or 2027 tax year. Vacant residential land tax is 1% of the capital improved value in the first year the land is liable, 2% in the second and 3% from the third (section 35(3)), and 1% for undeveloped residential land from 2026 or land under the section 88EB concession. The commercial and industrial property tax is nil in each year: land is liable only once its 10-year transition period from its entry date has ended, and no land entered the scheme before 1 July 2024, so the calculator shows when the period ends and the earliest tax year the land can be liable. Windfall gains tax takes the value uplift on each rezoned title, ignores negative uplifts, and charges nothing to $100,000, 62.5% of the part over $100,000 below $500,000, and 50% of the whole uplift from $500,000. It is a port of the vic-property-taxes command in the australian-accounting repository, checked against that command case by case.
+
+## Vacant residential land tax for 2027
+
+The 2027 rates are the same as for 2026: 1%, 2% or 3% of the capital improved value by the years the land has been liable. For a home, the 2027 tax depends on whether it was vacant for more than 6 months in 2026.
+
+- Notification: the State Revenue Office says owners must notify it by 15 February 2027 of land that was vacant in 2026, even if they believe it is exempt. An owner who has notified before need only do so again if their circumstances have changed. Section 34G(1) says before 15 February.
+- Exemptions: the office lists land exempt from land tax, including a principal place of residence; holiday homes used by the owner or relatives for at least 4 weeks in 2026, if the owner’s own home was also in Australia; property that changed ownership in the previous year; land that recently became residential; land incapable of residential development; work accommodation; and some homes under construction or renovation, or uninhabitable, in the previous year.
+- Bushfires: the office may waive the 2027 tax on a residential property that could not be used or accessed in 2026 because of the January 2026 Victorian bushfires; apply from 1 January to 31 December 2027.
+- From 1 January 2027, Part 11 of the Building Legislation and Treasury Legislation (Tax Relief) Amendment Act 2026 changes the land tax exemption for a principal place of residence. It does not change the vacant residential land tax rates.
 
 ## What the Victorian property taxes calculator does not cover
 
@@ -62,6 +71,14 @@ Case | Inputs | Result
 Vacant residential land tax in the first liable year: 1% | 2026 vacant residential land tax; capital improved value $800,000.00; vacant home; liable in the preceding tax year: no; the one before: no | Total $8,000.00
 Vacant residential land tax, liable in both earlier years: 3% | 2026 vacant residential land tax; capital improved value $800,000.00; vacant home; liable in the preceding tax year: yes; the one before: yes | Total $24,000.00
 Windfall gains tax on a $400,000 uplift: 62.5% over $100,000 | 2026 windfall gains tax; $1,000,000.00 to $1,400,000.00 | Total $187,500.00
+2027 vacant residential land tax in the first liable year: 1% | 2027 vacant residential land tax; capital improved value $800,000.00; vacant home; liable in the preceding tax year: no; the one before: no | Total $8,000.00
+2027 vacant residential land tax in the second liable year: 2% | 2027 vacant residential land tax; capital improved value $800,000.00; vacant home; liable in the preceding tax year: yes; the one before: no | Total $16,000.00
+2027 vacant residential land tax from the third liable year: 3% | 2027 vacant residential land tax; capital improved value $800,000.00; vacant home; liable in the preceding tax year: yes; the one before: yes | Total $24,000.00
+2027 vacant residential land tax on undeveloped residential land: 1% | 2027 vacant residential land tax; capital improved value $800,000.00; undeveloped; undeveloped land | Total $8,000.00
+2027 windfall gains tax on a $100,000 uplift: nil | 2027 windfall gains tax; $1,000,000.00 to $1,100,000.00 | Total $0.00
+2027 windfall gains tax on a $100,001 uplift: 62.5% of $1 | 2027 windfall gains tax; $1,000,000.00 to $1,100,001.00 | Total $0.63
+2027 windfall gains tax on a $499,999 uplift: 62.5% over $100,000 | 2027 windfall gains tax; $1,000,000.00 to $1,499,999.00 | Total $249,999.38
+2027 windfall gains tax on a $500,000 uplift: 50% of the whole uplift | 2027 windfall gains tax; $1,000,000.00 to $1,500,000.00 | Total $250,000.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 

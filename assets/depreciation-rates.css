@@ -4,6 +4,11 @@
 /* Depreciation rates page: the tables of effective lives in the search results and the
    browse view. Colours and spacing are tokens from tokens.css. */
 
+/* The tables load above the calculator, so a smooth scroll to it would stop short. */
+html {
+  scroll-behavior: auto;
+}
+
 /* Sections are ruled off and spaced as the site's article sections are; the first follows
    the header's own rule. */
 .depreciation-page .accounting-content > section {

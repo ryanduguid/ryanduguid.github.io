@@ -80,6 +80,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 - Study loan repayment thresholds
 - Take-home pay calculator
 - Income tests calculator
+- Scholarship exemption check for whether a scholarship or bursary is exempt
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -93,3 +94,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Study loan repayment thresholds: https://duguid.com.au/rates/study-loan-repayment/
 - Income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/
+- Scholarship exemption check for whether a scholarship or bursary is exempt: https://duguid.com.au/tools/individual-tax/scholarship-exemption/

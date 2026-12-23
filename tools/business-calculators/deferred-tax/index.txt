@@ -116,6 +116,8 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Book-to-tax calculator
 - Company tax and franking calculator
+- Consolidation eliminations calculator, with deferred tax on unrealised profit
+- Impairment test calculator for an asset’s recoverable amount
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -127,3 +129,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Book-to-tax calculator: https://duguid.com.au/tools/business-calculators/book-to-tax/
 - Company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
+- Consolidation eliminations calculator, with deferred tax on unrealised profit: https://duguid.com.au/tools/business-calculators/consolidation-eliminations/
+- Impairment test calculator for an asset’s recoverable amount: https://duguid.com.au/tools/business-calculators/impairment-test/
