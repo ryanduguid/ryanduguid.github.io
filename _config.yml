@@ -11,7 +11,7 @@ require_front_matter: true
 readme_index:
   enabled: false
 theme: null
-asset_version: "17ef1d18ca4a"
+asset_version: "2fbcaa287c07"
 include:
   - .well-known
 exclude:
