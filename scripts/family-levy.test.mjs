@@ -221,7 +221,7 @@ test('the form asks for the spouse’s taxable income only with a spouse and for
   const counts = markup.match(/data-show-field="children" data-show-values="([^"]*)" hidden disabled/)[1].split(' ').map(Number);
   assert.deepEqual(counts, Array.from({ length: 20 }, (_, i) => i + 1));
   // One fieldset, shown only to someone who can pay the levy, holds every question about the family reduction.
-  const family = markup.slice(markup.indexOf('fieldset data-show-field="residency" data-show-values="resident part-year" ') - 1, markup.indexOf('<fieldset aria-describedby="income-tax-seniors-help">'));
+  const family = markup.slice(markup.indexOf('fieldset data-show-field="residency" data-show-values="resident part-year" ') - 1, markup.indexOf('fieldset aria-describedby="income-tax-seniors-help">') - 1);
   assert.equal(family.match(/<fieldset/g).length, family.match(/<\/fieldset>/g).length);
   assert.deepEqual([...new Set([...family.matchAll(/ name="([^"]+)"/g)].map(([, name]) => name))], ['spouse-taxable', 'sole-care', 'ftb-children']);
 });
