@@ -243,6 +243,7 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+23 December 2026 | Aus Accounting MCP | aus-accounting-mcp/v0.17.2
 21 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.7.1
 21 December 2026 | Workpaper Review Gate | review-ready-gate/v1.3.2
 20 December 2026 | Xero trial balance CSV export tool | xero-trial-balance-export/v1.0.1
@@ -464,6 +465,7 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - ASIC fees: https://duguid.com.au/tools/business-calculators/asic-fees/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- aus-accounting-mcp/v0.17.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.17.2
 - monthly-close-control-plane/v1.7.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.7.1
 - review-ready-gate/v1.3.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.3.2
 - xero-trial-balance-export/v1.0.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.1

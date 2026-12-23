@@ -7,11 +7,11 @@
     "url": "https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v0.2.2"
   },
   "australian-tax-ai-agents": {
-    "version": "0.16.0",
-    "tag": "aus-accounting-mcp/v0.16.0",
-    "date": "2026-12-20",
-    "dateLabel": "20 December 2026",
-    "url": "https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.16.0"
+    "version": "0.17.2",
+    "tag": "aus-accounting-mcp/v0.17.2",
+    "date": "2026-12-23",
+    "dateLabel": "23 December 2026",
+    "url": "https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.17.2"
   },
   "company-tax-franking": {
     "version": "1.0.0",
