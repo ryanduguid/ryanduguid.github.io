@@ -7924,7 +7924,7 @@ test('the first home owner grant page opens on the result its calculation gives,
   const example = fhogHtml.match(exampleTagNoNote);
   const result = fhogResult();
   assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal)], example.slice(1));
-  assert.equal((fhogHtml.match(/read 22 November 2026/gi) ?? []).length, 8);
+  assert.equal((fhogHtml.match(/read 24 December 2026/gi) ?? []).length, 11);
   const date = fhogHtml.match(/<input id="first-home-owner-grant-date"[^>]*>/)[0];
   assert.match(date, new RegExp(`min="${calculations.FHOG_FIRST}" max="${calculations.FHOG_LAST}"`));
   assert.deepEqual(Object.keys(calculations.FHOG).sort(), Object.keys(PLACES).sort());
@@ -7956,11 +7956,11 @@ test('the first home owner grant shows the transfer duty calculator’s first ho
   for (const [place, date, from] of [['AU-NSW', '2026-06-30', '1 July 2026'], ['AU-WA', '2026-05-06', '7 May 2026'], ['AU-TAS', '2026-06-30', '1 July 2026'],
     ['AU-ACT', '2026-06-30', '1 July 2026']]) {
     const r = fhogResult({ jurisdiction: place, date });
-    assert.equal(r.rows.length, 4, place);
+    assert.equal(r.rows.length, 5, place);
     assert.match(r.rows[3][1], new RegExp(`cover contracts from ${from}$`), place);
   }
-  for (const place of ['AU-VIC', 'AU-QLD', 'AU-SA', 'AU-NT']) assert.equal(fhogResult({ jurisdiction: place, date: '2025-07-01' }).rows.length, 5, place);
-  assert.equal(fhogResult({ jurisdiction: 'AU-WA', date: '2026-05-07' }).rows.length, 5);
+  for (const place of ['AU-VIC', 'AU-QLD', 'AU-SA', 'AU-NT']) assert.equal(fhogResult({ jurisdiction: place, date: '2025-07-01' }).rows.length, 6, place);
+  assert.equal(fhogResult({ jurisdiction: 'AU-WA', date: '2026-05-07' }).rows.length, 6);
 });
 
 test('the first home owner grant refuses an unstated fact and a date outside the sources, and pays NSW the lesser of the consideration', () => {
@@ -7968,9 +7968,10 @@ test('the first home owner grant refuses an unstated fact and a date outside the
     assert.throws(() => fhogResult({}, { [`fact-${fact}`]: false }), /^Error: Not computed: the grant and the first home buyer duty need every eligibility fact stated/);
   }
   assert.throws(() => calculations.firstHomeOwnerGrant({ place: 'AU-NSW', date: '2026-08-01', home: 'bought', value: '500000' }), /not stated: every applicant/);
-  for (const date of ['2025-06-30', '2026-11-23', '', '2026-8-1']) assert.throws(() => fhogResult({ date }), /choose a contract date from 1 July 2025 to 22 November 2026/, date);
-  // NSW s 18(4): no more than the consideration, which s 13(7)(a) makes the purchase price. The australian-accounting
-  // command first-home-owner-grant still refuses a NSW consideration below the grant.
+  for (const date of ['2025-06-30', '2027-07-01', '', '2026-8-1']) {
+    assert.throws(() => fhogResult({ date }), { message: 'Not computed: choose a contract date from 1 July 2025 to 30 June 2027, when the first of these grant rules, read on 24 December 2026, ends.' }, date);
+  }
+  // NSW s 18(4): no more than the consideration, which s 13(7)(a) makes the purchase price.
   assert.equal(fhogResult({ value: '9999' }).rows[0][1], '$9,999.00: the grant cannot be more than the consideration');
   assert.equal(fhogResult({ value: '10000' }).rows[0][1], '$10,000.00');
   // Tasmania's section 18(1) gives the lesser of the consideration and the amount.
@@ -8010,7 +8011,7 @@ test('the first home owner grant pays the lesser of the consideration and the am
   assert.equal(fhogGrant({ jurisdiction: 'AU-NT', value: '49999' }), '$49,999.00: the grant cannot be more than the consideration');
 });
 
-// NSW s 13B(1) and (2), Qld s 5(6) to (8) and WA s 14AC(2) and (3) test the cap on a value that can differ from the
+// NSW s 13B(1) and (2), Qld s 5(6) to (8) and WA s 14AC(2) to (5) test the cap on a value that can differ from the
 // consideration, which still limits the grant (NSW s 18(4), Qld s 20(1), WA s 19(2CA)). The vectors are australian-accounting PR 836's
 // (head b81fa1c1, the_cap_value_is_kept_apart_from_the_consideration), all dated 1 August 2026.
 test('the first home owner grant tests the Qld and WA caps on the value given, and limits the grant to the consideration', () => {
@@ -8028,10 +8029,14 @@ test('the first home owner grant tests the Qld and WA caps on the value given, a
   assert.equal(wa('bought', 800001, 700000), '$0.00: the value is over the Western Australia cap');
   assert.equal(wa('bought', 700000, 800001), '$0.00: the value is over the Western Australia cap');
   assert.equal(wa('bought', 700000, 800000), '$10,000.00');
-  // A home built is tested on the value given alone: the contract and the land's value.
+  // A Qld home built is tested on the value given alone, the contract and the land's value (s 5(8)); a WA one on the land
+  // at the greater of its price and its unencumbered value (s 14AC(5)), so on the greater of the 2 totals.
   assert.equal(qld('built', 760000, 740000), '$30,000.00');
   assert.equal(qld('built', 700000, 750000), '$0.00: the value is $750,000 or more');
-  assert.equal(wa('built', 820000, 800000), '$10,000.00');
+  assert.equal(wa('built', 820000, 800000), '$0.00: the value is over the Western Australia cap');
+  assert.equal(wa('built', 800001, 700000), '$0.00: the value is over the Western Australia cap');
+  assert.equal(wa('built', 800000, 700000), '$10,000.00');
+  assert.equal(wa('built', 700000, 800000), '$10,000.00');
   assert.equal(wa('built', 700000, 800001), '$0.00: the value is over the Western Australia cap');
   // NSW s 13B(1)(a): a home bought is tested on the greater of the price and the unencumbered value, either side of
   // $600,000 by each measure; s 13B(1)(b) and (2): a home built on the contract plus the land at the greater of its price
@@ -8053,8 +8058,7 @@ test('the first home owner grant tests the Qld and WA caps on the value given, a
   assert.equal(nsw('built', 700000, 750001), overNsw);
   // Without a value the total value is tested, as before.
   assert.equal(fhogGrant({ jurisdiction: 'AU-QLD', value: '20000' }), `$20,000.00: ${lesser}`);
-  // Elsewhere the value is refused; it must be a whole number of dollars. The australian-accounting command
-  // first-home-owner-grant also refuses it in New South Wales, whose s 13B the page follows, as the page says.
+  // Elsewhere the value is refused; it must be a whole number of dollars.
   assert.throws(() => fhogResult({ jurisdiction: 'AU-VIC', 'cap-value': '700000' }),
     /the value the cap tests is taken only in New South Wales, Queensland and Western Australia; clear it for Victoria/);
   for (const cap of ['0', '1000000001', '700000.50', '-1']) {
@@ -8063,7 +8067,7 @@ test('the first home owner grant tests the Qld and WA caps on the value given, a
   assert.match(fhogResult({ jurisdiction: 'AU-QLD', 'cap-value': '700000' }).inputs, /total value \$600,000\.00, value the cap tests \$700,000\.00, /);
   assert.match(fhogHtml, /The cap tests the greater of the price and the unencumbered value of the home and land, or for a home built the contract and the land’s value; enter that value where it differs\./);
   assert.match(fhogHtml, /for a home built, the contract plus the land at the greater of its price and its unencumbered value \(section 13B\(2\)\)/);
-  assert.match(fhogHtml, /command <code>first-home-owner-grant<\/code> still refuses a New South Wales value the cap tests and a New South Wales consideration below the grant/);
+  assert.match(fhogHtml, /and \$1,000,000 north, tested as in New South Wales except the land date below; enter any different value\./);
 });
 
 test('the first home owner grant says which amounts the cap tested, so a price alone never reads as within the cap', () => {
@@ -8079,9 +8083,9 @@ test('the first home owner grant says which amounts the cap tested, so a price a
   assert.equal(tested({ value: '590000', 'cap-value': '600000' }), 'the greater of the total value and the value the cap tests');
   assert.equal(tested({ home: 'built', value: '740000', 'cap-value': '750000' }), 'the greater of the total value and the value the cap tests');
   assert.equal(tested({ home: 'built', value: '740000' }), 'the total value alone: no grant if the contract plus the greater of the land’s price and its unencumbered value is outside the cap');
-  const qldBuilt = 'the total value alone: no grant if the contract plus the land’s value is outside the cap';
-  assert.equal(tested({ jurisdiction: 'AU-QLD', home: 'built' }), qldBuilt);
-  assert.equal(tested({ jurisdiction: 'AU-WA', home: 'built' }), qldBuilt);
+  assert.equal(tested({ jurisdiction: 'AU-WA', home: 'built' }), 'the total value alone: no grant if the contract plus the greater of the land’s price and its unencumbered value is outside the cap');
+  assert.equal(tested({ jurisdiction: 'AU-WA', home: 'built', 'cap-value': '700000' }), 'the greater of the total value and the value the cap tests');
+  assert.equal(tested({ jurisdiction: 'AU-QLD', home: 'built' }), 'the total value alone: no grant if the contract plus the land’s value is outside the cap');
   assert.equal(tested({ jurisdiction: 'AU-QLD', home: 'built', 'cap-value': '700000' }), 'the value the cap tests');
   assert.equal(tested({ jurisdiction: 'AU-QLD', 'cap-value': '700000' }), 'the greater of the total value and the value the cap tests');
   assert.equal(tested({ jurisdiction: 'AU-VIC' }), 'the total value');
@@ -8176,8 +8180,11 @@ test('the first home owner grant asks for the facts a home built, Western Austra
   assert.match(fhogHtml, /Tasmania: [^<]*completed within 24 months, or a period the Commissioner extends, and not replace a transaction for the same property, between or benefiting substantially the same parties, entered before 1 July 2025 for a 2025-26 contract or 1 July 2026 for a 2026-27 contract\.</);
   assert.equal(fhogResult({ jurisdiction: 'AU-NT', home: 'established', 'fact-nt': false }).rows[0][1], '$0.00: the grant is for a new home only');
   // S3: the prior ownership rules keep each jurisdiction's own period.
-  assert.match(fhogHtml, /Western Australia: none owned residential property on or after 1 July 2000 and lived in it for a continuous 6 months or more beginning on or after 1 July 2004\./);
+  assert.match(fhogHtml, /Western Australia: none owned residential property before 1 July 2000, lived before 1 July 2004 in one they owned on or after 1 July 2000, or lived in one for a continuous 6 months or more beginning on or after 1 July 2004\./);
   assert.match(fhogHtml, /Tasmania: none owned a residential property before 1 July 2000, or owned and lived in one for more than 6 months after 1 July 2000\./);
+  // NT s 11(1) and (3): property owned from 1 July 2000 excludes only if the applicant or a spouse lived in it, as in Queensland.
+  assert.match(fhogHtml, /Queensland and the Northern Territory: none owned residential property in Australia before 1 July 2000, or lived in one they owned on or after 1 July 2000\./);
+  assert.match(fhogHtml, /South Australia: none owns or has owned an Australian residential property, for contracts from 13 February 2025\./);
   // G2: duty shows only from a date the transfer duty calculator's general scale and first home buyer rules both cover.
   const scaleFrom = {};
   for (const line of readFileSync(new URL('../rates/transfer-duty/transfer-duty-rates.csv', import.meta.url), 'utf8').trim().split(/\r?\n/).slice(1)) {
@@ -8189,6 +8196,18 @@ test('the first home owner grant asks for the facts a home built, Western Austra
     const floor = [calculations.FHOG_FIRST, scaleFrom[place], concessionFrom[place] ?? ''].sort().at(-1);
     assert.equal(calculations.DUTY_FROM[place], floor, place);
   }
+});
+
+test('the first home owner grant says when its rules were read, and asks for a check on a later contract', () => {
+  const read = (date) => Object.fromEntries(fhogResult({ jurisdiction: 'AU-VIC', date }).rows)['Grant rules read'];
+  assert.equal(read('2026-12-24'), '24 December 2026');
+  assert.equal(read('2026-12-25'), '24 December 2026: check with the revenue office for a later change');
+  assert.equal(read('2027-06-30'), '24 December 2026: check with the revenue office for a later change');
+  assert.equal(calculations.FHOG_READ, shownCases['first-home-owner-grant'].checked);
+  assert.match(fhogHtml, /Contracts 1 July 2025 to 30 June 2027, on rules read on 24 December 2026;/);
+  assert.match(fhogHtml, /would remove Victoria’s grant from 1 July 2027; no law read makes that change\./);
+  // WA s 14AC(3)(a), from 22 October 2026: land acquired in the 12 months before the building contract is valued at its acquisition.
+  assert.match(fhogHtml, /made from 22 October 2026 within 12 months after the land was acquired, use the land’s value on the day it was acquired \(the day the contract of sale was made, if bought\)/);
 });
 
 test('first home owner grant amounts and caps change on the days their sources give', () => {
@@ -8203,7 +8222,10 @@ test('first home owner grant amounts and caps change on the days their sources g
     grant('AU-NSW', '2026-08-01', 'bought', '600000'), grant('AU-NSW', '2026-08-01', 'bought', '600001')], [10000, 0, 10000, 0]);
   // North of the 26th parallel counts only in Western Australia.
   assert.equal(grant('AU-NSW', '2026-08-01', 'bought', '950000', true), 0);
-  assert.deepEqual([grant('AU-QLD', '2025-07-01', 'built', '749999'), grant('AU-QLD', '2026-11-22', 'built', '750000')], [30000, 0]);
+  assert.deepEqual([grant('AU-QLD', '2025-07-01', 'built', '749999'), grant('AU-QLD', '2027-06-30', 'built', '750000')], [30000, 0]);
+  // The last day covered pays each place's current amount, and the ACT nothing.
+  assert.deepEqual(['AU-NSW', 'AU-VIC', 'AU-QLD', 'AU-WA', 'AU-SA', 'AU-TAS', 'AU-NT', 'AU-ACT'].map((place) => grant(place, '2027-06-30', 'bought', '500000')),
+    [10000, 10000, 30000, 10000, 15000, 20000, 50000, 0]);
   assert.deepEqual([grant('AU-SA', '2025-07-01', 'bought', '1000000000'), grant('AU-NT', '2025-07-01', 'built', '1000000000')], [15000, 50000]);
   for (const place of Object.keys(calculations.FHOG)) assert.equal(grant(place, '2026-08-01', 'established', '500000'), 0, place);
 });
@@ -9263,10 +9285,11 @@ const s9Code = (run) => code(() => run());
 const s9Engines = { 'motor-vehicle-duty': calculations.motorVehicleDuty, 'insurance-duty': calculations.insuranceDuty,
   'vic-property-taxes': calculations.vicPropertyTaxes };
 const s9Sorted = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < b ? -1 : 1)));
-for (const [command, tests, total, refusals] of [['motor-vehicle-duty', 275, 575, 107], ['insurance-duty', 253, 552, 135], ['vic-property-taxes', 99, 312, 145]]) {
+for (const [command, at, tests, total, refusals] of [['motor-vehicle-duty', /at 4df634b /, 275, 575, 107], ['insurance-duty', /at 4df634b /, 253, 552, 135],
+  ['vic-property-taxes', /at 05dfc4be /, 99, 356, 142]]) {
   test(`the ${command} page agrees with the australian-accounting command on every differential case`, () => {
     const { engine, cases } = JSON.parse(readFileSync(new URL(`./${command}-engine-differential.json`, import.meta.url), 'utf8'));
-    assert.match(engine, /at 4df634b /);
+    assert.match(engine, at);
     assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, tests);
     assert.equal(cases.length, total);
     let refused = 0;
@@ -9326,6 +9349,11 @@ test('the Victorian property taxes page applies the year rules, the CIPT transit
   delete undeveloped.liable_tax_year_before;
   assert.equal(run(undeveloped, {}).amounts.total, '8000.00');
   assert.equal(s9Code(() => run(undeveloped, { year: '2025' })), 'vic_property_taxes.undeveloped_before_2026');
+  // 2027 keeps the 2026 scale (SRO current rates and s 35(3), read 24 December 2026): 1%, 2% and 3%, and 1% for undeveloped land.
+  const vrlt2027 = (previous, before) => run(vrlt, { year: '2027', liable_previous_tax_year: previous, liable_tax_year_before: before }).amounts.total;
+  assert.deepEqual([vrlt2027(false, false), vrlt2027(false, true), vrlt2027(true, false), vrlt2027(true, true)], ['8000.00', '8000.00', '16000.00', '24000.00']);
+  assert.equal(run(undeveloped, { year: '2027' }).amounts.total, '8000.00');
+  for (const year of ['2024', '2028']) assert.equal(s9Code(() => run(vrlt, { year })), 'period.unsupported', year);
   const cipt = run({ tax: 'commercial_industrial', year: '2026', scope_confirmed: true }, { entry_date: '2028-02-29' });
   assert.deepEqual([cipt.amounts.total, cipt.rates.transition_period_ends, cipt.rates.earliest_possible_tax_year], ['0.00', '2038-02-28', '2039']);
   assert.equal(s9Code(() => run({ tax: 'commercial_industrial', year: '2026', scope_confirmed: true }, { entry_date: '2025-12-31' })),

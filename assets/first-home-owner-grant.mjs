@@ -4,28 +4,28 @@
 import { number } from './money.mjs';
 
 // First home owner grants in the 8 states and territories for a new home bought or built under
-// a contract made from 1 July 2025, as each source stated them on 22 November 2026 (the page
+// a contract made from 1 July 2025, as each source stated them on 24 December 2026 (the page
 // lists the sources):
-// - NSW: First Home Owner Grant and Shared Equity Act 2000 No 21 (current version for 10 July 2026 to date,
-//   read 30 November 2026): $10,000 from 1 January 2016; eligibility caps of $600,000 for a home bought and
+// - NSW: First Home Owner Grant and Shared Equity Act 2000 No 21 (current version for 10 July 2026 to date): $10,000 from 1 January 2016; eligibility caps of $600,000 for a home bought and
 //   $750,000 for a home built; s 18(4): no more than the consideration, which s 13(7) makes the purchase price
 //   or the building work's total consideration.
 // - Vic: State Revenue Office: $10,000 from 1 July 2013 for a home worth up to $750,000; First Home Owner
-//   Grant and Home Buyer Schemes Act 2000 (authorised version 053, read 24 November 2026) s 18(1A): the lesser
+//   Grant and Home Buyer Schemes Act 2000 (authorised version 053) s 18(1A): the lesser
 //   of the consideration and $10,000; s 13(1A) and (7)(b): the $750,000 cap on a home built is on the
 //   building work's consideration alone, so a land and building total over it is not computed.
-// - Qld: First Home Owner Grant and Other Home Owner Grants Act 2000 s 20: the lesser of the
+// - Qld: First Home Owner Grant and Other Home Owner Grants Act 2000 s 20 (s 25EB for a transaction to 30 June 2026): the lesser of the
 //   consideration and $30,000; s 5(6) to (8): not eligible at $750,000 or more.
-// - NSW, Qld and WA: NSW s 13B(1) and (2), Qld s 5(6) to (8) and WA s 14AC(2) and (3) test the cap on a value
+// - NSW, Qld and WA: NSW s 13B(1) and (2), Qld s 5(6) to (8) and WA s 14AC(2) to (5) test the cap on a value
 //   that can differ from the consideration: for a home bought, the greater of the price and the unencumbered
 //   value; for a home built, the contract and the land's value. The page takes that value as `capValue` where
 //   it differs; the consideration still limits the grant (NSW s 18(4), Qld s 20(1), WA s 19(2CA)). NSW s 13B(2)
-//   values the land as the greater of its price and its unencumbered value, so with `value` the contract plus the
-//   land's price and `capValue` the contract plus its unencumbered value, NSW tests the greater of the 2 for
-//   either home. Without `capValue` only `value` is tested, and `capTested` says so.
+//   and WA s 14AC(5) value the land as the greater of its price and its unencumbered value, so with `value` the contract plus the
+//   land's price and `capValue` the contract plus its unencumbered value, NSW and WA test the greater of the 2
+//   for either home. NSW values the land at the building contract date; WA s 14AC(3)(a), from 22 October 2026, at the day it was
+//   acquired where the contract is made within 12 months after that day. Without `capValue` only `value` is tested, and `capTested` says so.
 // - WA: Department of Treasury and Finance fact sheet as at 28 July 2026: $10,000; caps of $750,000
 //   south and $1,000,000 north of the 26th parallel to 6 May 2026, $800,000 south from 7 May 2026;
-//   First Home Owner Grant Act 2000 (as at 22 October 2026, read 24 November 2026) s 19(2CA): the lesser of
+//   First Home Owner Grant Act 2000 (as at 22 October 2026) s 19(2CA): the lesser of
 //   $10,000 and the consideration.
 // - SA: RevenueSA: $15,000 but not more than the consideration; no cap from 6 June 2024.
 // - Tas: First Home Owner Grant Act 2000 (authorised version as at 9 October 2026) s 18: the lesser
@@ -34,13 +34,16 @@ import { number } from './money.mjs';
 //   Commissioner extends, that replaces no transaction for the same property between or benefiting
 //   substantially the same parties entered before the 1 July starting its period; s 7 sets no value cap. The State Revenue Office's table gives the same amounts.
 // - NT: HomeGrown Territory Grant: $50,000 for contracts from 1 October 2024 to 30 September 2027,
-//   with no cap; First Home Owner Grant Act 2000 (as in force at 1 July 2026, read 24 November 2026)
+//   with no cap; First Home Owner Grant Act 2000 (as in force at 1 July 2026)
 //   s 18(1): the lesser of the consideration and the amount; s 13(1)(a)(iii) and s 18(3D)(b): $10,000
 //   for an established home bought from 1 October 2024 to 30 September 2025; s 13(1)(a)(iv): a new home only after.
 // - ACT: ACT Revenue Office: no grant from 1 July 2019.
 
 export const FHOG_FIRST = '2025-07-01';
-export const FHOG_LAST = '2026-11-22';
+// The day the first of the rules below ends: Tasmania's s 18M covers a transaction commencing before 1 July 2027.
+export const FHOG_LAST = '2027-06-30';
+// The day every place's rules were read. A contract date after it takes the rules as they stood that day.
+export const FHOG_READ = '2026-12-24';
 export const FHOG_HOMES = ['bought', 'built', 'established'];
 export const FHOG_FACTS = ['person', 'citizen', 'first', 'residence'];
 // Facts only some transactions need: the grant for a home built is the lesser of the building
@@ -92,7 +95,7 @@ const longDate = (/** @type {string} */ iso) => new Date(`${iso}T00:00:00Z`).toL
 /** Refuses a contract date outside the rules read or not on the calendar. @param {string} date YYYY-MM-DD */
 function contractDate(date) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < FHOG_FIRST || date > FHOG_LAST) {
-    throw new Error(`Not computed: choose a contract date from ${longDate(FHOG_FIRST)} to ${longDate(FHOG_LAST)}, the day the grant rules were read.`);
+    throw new Error(`Not computed: choose a contract date from ${longDate(FHOG_FIRST)} to ${longDate(FHOG_LAST)}, when the first of these grant rules, read on ${longDate(FHOG_READ)}, ends.`);
   }
   // Date.parse rolls an impossible day such as 30 February on into the next month and gives NaN for day 99.
   const day = Date.parse(`${date}T00:00:00Z`);
@@ -142,14 +145,15 @@ function contractPriceOf(contractPrice, home, dollars, capDollars) {
  *   (b), WA s 14AB(b), NSW s 13(7)(b), s 13 in Vic, SA, Tas, ACT and NT), so land is excluded from the
  *   lower-consideration limit and the `contract` fact states that the building contract price is at least the grant;
  *   `north` is required in Western Australia; `capValue`, taken only in New South Wales, Queensland and Western Australia,
- *   is the value their caps test where it differs from `value`; NSW tests the greater of the 2 (s 13B(2)).
+ *   is the value their caps test where it differs from `value`; NSW and WA test the greater of the 2 (NSW s 13B(2), WA s 14AC(5)).
  *   `contractPrice`, taken only for a home built, is the building contract's price, its consideration (the total
  *   payable for the building work; in the NT the amount actually paid, s 18(1)(a)): where below the grant amount, the
  *   grant is limited to that price (NSW s 18(4), Qld s 20(1), Vic s 18(1A), WA s 19(2CA), SA, Tas and NT s 18(1)), and
  *   in Victoria it is what the s 13(1A) cap tests. It replaces the `contract` fact.
- * @returns {{grant: number, reason: string, cap: string, capTested: string, residence: string, dutyFrom: string}}
+ * @returns {{grant: number, reason: string, cap: string, capTested: string, residence: string, dutyFrom: string, rulesRead: string}}
  *   `capTested` names the amounts the cap tested ('none' where no cap applies) and, where a place's `capValue` was not
- *   entered, that no grant is payable if the value the Act tests is outside the cap.
+ *   entered, that no grant is payable if the value the Act tests is outside the cap; `rulesRead` is the day the rules were
+ *   read, with a prompt to check for a change where the contract is dated after it.
  */
 export function firstHomeOwnerGrant({ place, date, home, value, north, capValue, contractPrice, facts }) {
   if (!Object.hasOwn(FHOG, place)) throw new Error('Choose a state or territory.');
@@ -161,13 +165,14 @@ export function firstHomeOwnerGrant({ place, date, home, value, north, capValue,
   const scheme = FHOG[place];
   const capDollars = capValueOf(capValue, place, scheme);
   const price = contractPriceOf(contractPrice, home, dollars, capDollars);
-  // NSW s 13B(1) and (2), Qld s 5(6) to (8), WA s 14AC(2) and (3): a home bought is tested on the greater of the price and
-  // the value, a NSW home built on the greater of the 2 totals, a Qld or WA home built on the value given;
+  // NSW s 13B(1) and (2), Qld s 5(6) to (8), WA s 14AC(2) to (5): a home bought is tested on the greater of the price and
+  // the value, a NSW or WA home built on the greater of the 2 totals, a Qld home built on the value given;
   // Vic s 13(1A) and (7)(b): a home built on its contract price.
-  const greater = place === 'AU-NSW' || home === 'bought';
+  const greater = place !== 'AU-QLD' || home === 'bought';
   const tested = price !== undefined && place === 'AU-VIC' ? price
     : capDollars === undefined ? dollars : greater ? Math.max(dollars, capDollars) : capDollars;
-  const out = { residence: scheme.residence, dutyFrom: DUTY_FROM[place], capTested: 'none' };
+  const out = { residence: scheme.residence, dutyFrom: DUTY_FROM[place], capTested: 'none',
+    rulesRead: longDate(FHOG_READ) + (date > FHOG_READ ? ': check with the revenue office for a later change' : '') };
   // Each place's rules cover every date contractDate accepts, which a test checks day by day.
   const rule = /** @type {GrantRule} */ (scheme.rules.find((r) => r.from <= date && date <= r.to));
   if (rule.amount === 0) return { ...out, grant: 0, cap: 'none', reason: `the ${scheme.name} has paid none since ${longDate(rule.from)}` };
@@ -190,7 +195,7 @@ export function firstHomeOwnerGrant({ place, date, home, value, north, capValue,
       : capDollars !== undefined ? (greater ? 'the greater of the total value and the value the cap tests' : 'the value the cap tests')
       : place === 'AU-VIC' ? 'the total value'
       : home === 'bought' ? 'the price alone: no grant if the unencumbered value is outside the cap'
-      : place === 'AU-NSW' ? 'the total value alone: no grant if the contract plus the greater of the land’s price and its unencumbered value is outside the cap'
+      : place !== 'AU-QLD' ? 'the total value alone: no grant if the contract plus the greater of the land’s price and its unencumbered value is outside the cap'
       : 'the total value alone: no grant if the contract plus the land’s value is outside the cap';
   }
   if (limit !== undefined && tested > limit) {
@@ -255,5 +260,6 @@ export function firstHomeOwnerGrantResult(value, checked, scale, firstHomeDuty, 
     rows.push(['Transfer duty for an eligible first home buyer', f.concession ? aud(f.duty) : 'no concession for this home, so general duty applies'],
       ['General transfer duty on the same value', aud(f.general)]);
   }
+  rows.push(['Grant rules read', r.rulesRead]);
   return { inputs: fhogInputsText(input, aud), rows, principal: 0 };
 }
