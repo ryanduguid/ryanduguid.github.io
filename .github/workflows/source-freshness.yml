@@ -6,6 +6,8 @@ name: source-freshness
 # visitor request ever reaches the GitHub API.
 # A separate job flags newer stable releases for editorial review in a tracking
 # issue; it never rewrites capability descriptions or evaluation references.
+# Each Monday another job lists the calculators whose rates are about to run out,
+# in an issue of its own.
 # The last job reports a failed weekly run in an issue of its own.
 #
 # GitHub holds pull_request runs raised with GITHUB_TOKEN for a maintainer's
@@ -429,6 +431,61 @@ jobs:
           chmod +x "$RUNNER_TEMP/site-tools/site-tools"
           "$RUNNER_TEMP/site-tools/site-tools" check_production --check-embed
 
+  # Keeps one issue open that lists the calculator limits past or ending in the
+  # next 45 days: opened when one is due, rewritten whilst any is and closed by the
+  # first run that finds none. A due limit leaves the run green.
+  rate-limits:
+    if: github.ref == 'refs/heads/main' && github.event.schedule != '0 6 * * 0,2-6' && (github.event_name != 'workflow_dispatch' || !inputs.releases_only)
+    timeout-minutes: 5
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      issues: write
+    env:
+      TITLE: Calculator rates are about to run out
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: List the limits due
+        shell: bash
+        run: node scripts/rate-limits.mjs | tee "$RUNNER_TEMP/limits.md"
+      - name: Open, update or close the limits issue
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          number=$(gh issue list --state open --author 'github-actions[bot]' --search "\"$TITLE\" in:title" --json number,title \
+            --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')
+          if [ ! -s "$RUNNER_TEMP/limits.md" ]; then
+            if [ -n "$number" ]; then gh issue close "$number" --comment "No limit is due in $RUN_URL."; fi
+            exit 0
+          fi
+          {
+            echo "Each calculator below refuses dates past its limit, or has figures only up to it."
+            echo "Read the official page, update the figures and move the limit. The first Monday run with none due closes this issue."
+            echo
+            cat "$RUNNER_TEMP/limits.md"
+            echo
+            echo "Last checked: $RUN_URL"
+          } > "$RUNNER_TEMP/body.md"
+          if [ -n "$number" ]; then
+            # A body edit notifies nobody, so a changed list also gets a comment.
+            old=$(gh issue view "$number" --json body --jq .body | tr -d '\r' | grep -v '^Last checked: ')
+            new=$(grep -v '^Last checked: ' "$RUNNER_TEMP/body.md")
+            gh issue edit "$number" --add-assignee ryanduguid --body-file "$RUNNER_TEMP/body.md"
+            if [ "$old" != "$new" ]; then
+              gh issue comment "$number" --body "The list of limits changed in $RUN_URL."
+            fi
+          else
+            gh issue create --title "$TITLE" --assignee ryanduguid --body-file "$RUNNER_TEMP/body.md"
+          fi
+
   stamp:
     needs: pending
     # Only main: a manual run from another branch would otherwise carry that
@@ -653,7 +710,7 @@ jobs:
   # A red scheduled run notifies nobody, so a weekly run with a failed job opens one
   # issue or comments on the open one, and the next clean weekly run closes it.
   report-failure:
-    needs: [pending, release-tools, releases, tool-releases, check-tool-releases, publish-tool-releases, production, stamp, update-stamp-pr, check-stamps, publish]
+    needs: [pending, release-tools, releases, tool-releases, check-tool-releases, publish-tool-releases, production, rate-limits, stamp, update-stamp-pr, check-stamps, publish]
     if: ${{ !cancelled() && github.event.schedule == '0 6 * * 1' }}
     timeout-minutes: 5
     runs-on: ubuntu-24.04
