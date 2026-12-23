@@ -19,8 +19,8 @@ test('the fabricated workbook sample remains available', async ({ request }) => 
   expect((await pack.body()).byteLength).toBeGreaterThan(10000);
 });
 
-// The five starting routes, as Tools and llms.txt state them. The homepage
-// hero already opens the cash case, so its task list starts at the second route.
+// The five starting routes, as Tools and llms.txt state them. The homepage links
+// all five under its own wording.
 const startingRoutes = [
   ["Understand why profit and cash differ", "/examples/profit-vs-cash-flow/", 'a.button[download][href$="/lumbridge.xlsx"]'],
   ["Use accounting functions in Excel", "/tools/ozzit/", 'a.button[href$="/ozzit.xlsx"]'],
@@ -30,17 +30,12 @@ const startingRoutes = [
 ];
 
 test('starting routes lead to the promised activity on both pages', async ({ page }) => {
-  for (const [source, container, routes] of [
-    ['/', 'Starting routes', startingRoutes.slice(1)],
-    ['/tools/', 'Try a worked example', startingRoutes],
-  ]) {
-    await page.goto(source);
-    const nav = page.getByRole('navigation', { name: container });
-    await expect(nav.getByRole('link', { name: /^Understand why profit and cash differ/ })).toHaveCount(source === '/' ? 0 : 1);
-    for (const [label, href] of routes) {
-      await expect(nav.getByRole('link', { name: new RegExp(`^${label}`) }))
-        .toHaveAttribute('href', href);
-    }
+  await page.goto('/');
+  for (const [, href] of startingRoutes) await expect(page.locator(`main a[href="${href}"]`).first()).toBeVisible();
+  await page.goto('/tools/');
+  const nav = page.getByRole('navigation', { name: 'Try a worked example' });
+  for (const [label, href] of startingRoutes) {
+    await expect(nav.getByRole('link', { name: new RegExp(`^${label}`) })).toHaveAttribute('href', href);
   }
   for (const [, href, activity] of startingRoutes) {
     const response = await page.goto(href);
@@ -50,7 +45,7 @@ test('starting routes lead to the promised activity on both pages', async ({ pag
   }
 });
 
-test('homepage hero BAS link opens the worked example below the sticky header', async ({ page }, testInfo) => {
+test('the BAS pack link opens the worked example below the sticky header', async ({ page }, testInfo) => {
   await page.setViewportSize(
     projectKind(testInfo) === 'mobile'
       ? { width: 390, height: 844 }
@@ -58,11 +53,8 @@ test('homepage hero BAS link opens the worked example below the sticky header', 
   );
 
   for (const mode of ['keyboard', 'click']) {
-    await page.goto('/');
-    const link = page
-      .getByRole('navigation', { name: 'Common tasks' })
-      .getByRole('link', { name: 'See a worked BAS pack', exact: true });
-    await expect(link).toHaveAttribute('href', '/tools/workpaper-review-gate/#worked-example');
+    await page.goto('/evaluate/');
+    const link = page.locator('main a[href="/tools/workpaper-review-gate/#worked-example"]').first();
     if (mode === 'keyboard') {
       await link.focus();
       await expect(link).toBeFocused();

@@ -233,9 +233,9 @@ test('cash-flow entry points reach the workbook and About reaches review evidenc
   const lowDot = chart.locator('[data-cash-low-dot]');
   const status = chart.locator('[data-cash-status]');
 
-  await figure.locator('.case-notes summary').click();
-  await expect(figure.locator('a[href="/assets/examples/lumbridge/sensitivity.json"]')).toHaveText('Source data');
-  await figure.locator('.case-notes summary').click();
+  await page.locator('.case-notes summary').click();
+  await expect(page.locator('.case-notes a[href="/assets/examples/lumbridge/sensitivity.json"]')).toHaveText('Source data');
+  await page.locator('.case-notes summary').click();
   await expect(chart.locator('.cash-chart__kpi dt').first()).toHaveText('Quarterly profit before tax');
   await expect(chart).toContainText('$35,957.55');
   await expect(chart.locator('svg')).toContainText('$67,320');

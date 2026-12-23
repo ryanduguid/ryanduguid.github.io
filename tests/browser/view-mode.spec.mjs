@@ -157,7 +157,7 @@ test('Tab reaches both switches and all five links without doubling back through
       if (control === menu) await page.keyboard.press('Enter');
     }
     await page.keyboard.press('Tab');
-    await expect(page.locator('.home-hero__actions a').first()).toBeFocused();
+    await expect(page.locator('#tool-search')).toBeFocused();
   }
 });
 

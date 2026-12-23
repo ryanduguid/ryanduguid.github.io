@@ -197,7 +197,7 @@ const IMAGE_DESCRIPTION_META_PATTERN: &str = concat!(
 const ACCESSIBLE_NAME_PATTERN: &str = r#"\b(?:aria-label|alt)\s*=\s*"([^"]*)""#;
 const META_CONTENT_PATTERN: &str = r#"<meta\b[^>]*\bcontent\s*=\s*"([^"]*)""#;
 const OPENING_REVIEW_DATE_CONTEXTS: [(&str, &str); 3] = [
-    ("index.html", "home-hero__copy"),
+    ("index.html", "home-register__lead"),
     ("tools/index.html", "article-header"),
     ("evidence/index.html", "article-header"),
 ];

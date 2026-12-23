@@ -392,7 +392,7 @@ pub fn check_mcp_review_dates(html: &str) -> Vec<String> {
 }
 
 /// Require an authority route to open with its statement, keep its guidance
-/// sentence in a visible paragraph and link to its destination. The element
+/// sentence in a visible paragraph or span and link to its destination. The element
 /// carrying the identifier may be any tag: #adopt is the release register
 /// section, #verify a row of the reader routes.
 pub fn check_authority_section(
@@ -422,9 +422,9 @@ pub fn check_authority_section(
         ));
     }
     if !tree
-        .descendants(section, Some("p"), true)
+        .descendants(section, None, true)
         .into_iter()
-        .any(|p| tree.text(p).contains(guidance))
+        .any(|e| matches!(tree.tag(e), "p" | "span") && tree.text(e).contains(guidance))
     {
         failures.push(format!(
             "index.html: authority section #{identifier} must keep its guidance: {guidance}"

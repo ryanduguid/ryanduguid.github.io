@@ -41,6 +41,7 @@
   <link rel="preload" href="/assets/fonts/PublicSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/tokens.css?v={{ site.asset_version }}" />
   <link rel="stylesheet" href="/assets/site.css?v={{ site.asset_version }}" />
+  <link rel="stylesheet" href="/assets/accounting-pages.css?v={{ site.asset_version }}" />
   <link rel="modulepreload" href="/assets/cash-chart.mjs" />
 </head>
 <body class="page-home">
@@ -51,114 +52,89 @@
       <div class="home-hero__copy">
         <h1 id="home-title">Tools for Australian accountants</h1>
         <p class="home-hero__summary short-answer">Free calculators, ATO rate tables and open source review tools. No sign-up. Calculator inputs stay in your browser.</p>
+        <form class="tool-filter home-search" id="tool-filter" method="dialog" role="search" aria-label="Search the site" hidden>
+          <label class="field" for="tool-search">Search tools, calculators, questions and rates<input type="search" id="tool-search" name="q" maxlength="100" autocomplete="off" placeholder="Try HECS, Div7A or payroll tax" /></label>
+          <p id="directory-status" class="field-note" role="status"></p>
+          <ul class="directory-results" id="directory-results"></ul>
+        </form>
         <nav class="home-hero__actions" aria-label="Homepage actions">
           <a tabindex="0" class="button" href="/tools/">Browse all tools</a>
           <a tabindex="0" href="/rates/">View rates</a>
         </nav>
-        <nav class="home-shortcuts" aria-label="Common tasks">
-          <a tabindex="0" href="/tools/business-calculators/">Business calculators <small>{{ site.data.calculator_cases | size }} tools</small></a>
-          <a tabindex="0" href="/tools/business-calculators/gst/">Calculate GST</a>
-          <a tabindex="0" href="/tools/depreciation-rates/">Find an asset <small>7,430 entries</small></a>
-          <a tabindex="0" href="/tools/workpaper-review-gate/#worked-example">See a worked BAS pack</a>
+        <nav class="home-counts" aria-label="Collections">
+          <a href="/tools/business-calculators/"><strong>{{ site.data.calculator_cases | size }}</strong> <span>Business calculators</span></a>
+          <a href="/tools/individual-tax/"><strong>{{ site.data.individual_tax_cases | size }}</strong> <span>Individual tax, pay and super</span></a>
+          <a href="/tools/depreciation-rates/"><strong>7,430</strong> <span>Depreciation effective lives</span></a>
+          <a href="/tools/accounting-questions/"><strong>{{ site.data.accounting_questions.questions | size }}</strong> <span>Accounting questions</span></a>
+          <a href="/tools/ozzit/"><strong>199</strong> <span>Excel LAMBDA functions</span></a>
         </nav>
-        <p class="home-hero__note">Built by Ryan Duguid, a senior accountant in Newcastle, NSW.</p>
-        <p class="page-meta">Last reviewed 19 December 2026.</p>
       </div>
-      <section class="home-case" aria-labelledby="cash-case-title">
-        <div>
-          <h2 id="cash-case-title">When profit hides a cash shortfall</h2>
-          <p>Change the receipt delay for Lumbridge Services, a fictional Newcastle business. Watch the lowest cash balance change whilst profit stays fixed.</p>
-        </div>
-        <figure class="case-preview">
-{% include cash-chart.html %}
-          <figcaption>
-            <div class="case-key">
-              <span>Daily closing cash · AUD</span>
-              <a href="/examples/profit-vs-cash-flow/">Open the 45-day example</a>
-            </div>
-            <details class="case-notes">
-              <summary>Chart notes and source data</summary>
-              <p>October to December 2026. The thin line shows cash with the receipt paid on time. The dashed line marks the $15,000 buffer. Red shows days below $0. The chart excludes intraday movements.</p>
-              <p>Delaying one $44,000 receipt by up to 60 days leaves profit before tax at $35,957.55 and closing cash at $67,320. <a href="/assets/examples/lumbridge/sensitivity.json">Source data</a>.</p>
-            </details>
-          </figcaption>
-        </figure>
+      <section class="home-try accounting-page" id="gst" aria-labelledby="try-title">
+        <h2 id="try-title">Work out the GST</h2>
+        <form method="dialog" data-calculator="gst" autocomplete="off">
+          <fieldset disabled><legend class="visually-hidden">GST inputs</legend>
+            <label class="field" for="gst-amount">Amount (AUD)<input id="gst-amount" name="amount" type="number" inputmode="decimal" min="0" max="1000000000" step=".01" value="110" required /></label>
+            <label class="check-field"><input type="checkbox" name="inclusive" checked /> Amount includes GST</label>
+            <button type="submit" class="button">Calculate</button></fieldset>
+          {% include calculator-example.html inputs="amount $110.00, includes GST" rows="Excluding GST|$100.00;GST|$10.00;Including GST|$110.00" principal="1" notice="Change the amount and calculate your own." %}
+        </form>
+        <noscript><p>JavaScript runs the calculator; the GST page has the formulas and sources.</p></noscript>
+        <p class="home-try__more"><a href="/tools/business-calculators/gst/">Open the GST calculator</a> for the method and sources.</p>
       </section>
-      <dl class="home-stats" aria-label="Verified toolkit figures">
-        <div><dt>Business calculators</dt><dd>{{ site.data.calculator_cases | size }}</dd></div>
-        <div><dt>Ozzit LAMBDA functions</dt><dd>185</dd></div>
-        <div><dt>Accounting questions</dt><dd>{{ site.data.accounting_questions.questions | size }}</dd></div>
-        <div><dt>Maintained rate tables</dt><dd>12</dd></div>
-        <div><dt>Depreciation effective lives</dt><dd>7,430</dd></div>
-      </dl>
     </section>
 
     <section class="home-tool-preview site-shell" aria-labelledby="preview-title">
-      <header>
-        <p class="section-eyebrow"><span class="section-eyebrow__num">01</span> · Tools and evidence</p>
-        <h2 id="preview-title">Choose a route</h2>
-      </header>
+      <h2 id="preview-title">For the work in front of you</h2>
       <nav class="home-tool-preview__list" aria-label="Starting routes">
         <div class="home-tool-preview__entry">
-          <h3 id="route-check">Check a pack or calculate</h3>
-          {% assign individual_count = site.data.individual_tax_cases | size %}{% assign tool_count = site.data.tool_calculator_cases | size %}{% assign total = site.data.calculator_cases | size | plus: individual_count | plus: tool_count %}
-          <p>The {{ total }} calculators include business and individual tax tools, depreciation and the Coal LSL levy. <a href="/tools/#tool-search">Search all tools</a>.</p>
+          <h3 id="route-check">Prepare and check</h3>
           <ul aria-labelledby="route-check">
-            <li><a href="/tools/business-calculators/">{{ site.data.calculator_cases | size }} business calculators (GST, FBT, CGT, duty, payroll tax)</a></li>
-            <li><a href="/tools/individual-tax/">{{ site.data.individual_tax_cases | size }} individual tax, pay and super calculators</a></li>
-            <li><a href="/tools/depreciation-rates/">Depreciation rates (7,430 ATO effective lives)</a></li>
-            <li><a href="/tools/ozzit/">Use accounting functions in Excel</a></li>
-            <li><a href="/tools/monthly-close-controls/">Review a month-end close</a></li>
-            <li><a href="/tools/coal-lsl-levy/">Calculate a Coal LSL levy</a></li>
-            <li><a href="/tools/workpaper-review-gate/">Check a BAS pack before manager review</a></li>
+            <li><a href="/tools/workpaper-review-gate/">Workpaper Review Gate</a> <span>Answers whether a folder of workpapers is ready for review.</span></li>
+            <li><a href="/tools/monthly-close-controls/">Monthly Close Controls</a> <span>Compares 2 months’ trial balances and reports the exceptions.</span></li>
+            <li><a href="/tools/subcontractor-ledgers/">Subcontractor ledgers</a> <span>Progress claims, retentions and work in progress.</span></li>
           </ul>
         </div>
         <div class="home-tool-preview__entry">
-          <h3 id="route-answer">Answer a tax or payroll question</h3>
-          <p>Find the records, calculations and steps for a question, then check the current rate against its primary source.</p>
+          <h3 id="route-answer">Look it up</h3>
           <ul aria-labelledby="route-answer">
-            <li><a href="/tools/accounting-questions/">{{ site.data.accounting_questions.questions | size }} accounting questions</a></li>
-            <li><a href="/rates/">Maintained rate tables</a></li>
-            <li><a href="/tools/bas-due-dates/">2026-27 BAS due dates</a></li>
+            <li><a href="/tools/bas-due-dates/">2026-27 BAS due dates</a> <span>Monthly and quarterly, lodged online or through an agent.</span></li>
+            <li><a href="/tools/coal-lsl-levy/">Coal LSL levy</a> <span>The levy on monthly eligible wages.</span></li>
+            <li><a href="/tools/ai-governance-accounting-firms/">AI governance for firms</a> <span>The law and standards that apply to AI in a practice.</span></li>
           </ul>
         </div>
         <div id="verify" class="home-tool-preview__entry">
-          <h3 id="route-review">Review my work</h3>
-          <p>Read my background and credentials, then check the releases, source reviews and tests behind each tool.</p>
+          <h3 id="route-review">See the evidence</h3>
           <ul aria-labelledby="route-review">
-            <li><a href="/about/">About Ryan Duguid</a></li>
-            <li><a href="/evidence/">Evidence behind the tools</a></li>
+            <li><a href="/evidence/">Evidence behind the tools</a> <span>Releases, source reviews and tests.</span></li>
+            <li><a href="/evaluate/">Reproducible evaluations</a> <span>3 tools, fictional inputs and expected results recorded by hand.</span></li>
+            <li><a href="/about/">About Ryan Duguid</a> <span>A senior accountant in Newcastle, NSW.</span></li>
           </ul>
         </div>
       </nav>
-      <div class="home-band home-friction">
-        <h3 id="friction-title">What accountants run into</h3>
-        <ul class="home-band__grid home-band__grid--4" role="list">
-          <li><strong>Stale statutory rates</strong> <span>Check 12 maintained reference tables with primary source dates.</span> <a href="/rates/">Rate tables</a></li>
-          <li><strong>Unchecked BAS packs</strong> <span>Flag missing reconciliations before manager review.</span> <a href="/tools/workpaper-review-gate/">Workpaper Review Gate</a></li>
-          <li><strong>AI privacy and TPB(GS) 55/2026</strong> <span>Set firm guardrails before staff use AI on client work.</span> <a href="/tools/ai-governance-accounting-firms/">Firm AI governance</a></li>
-          <li><strong>Fragile Excel models</strong> <span>Replace copy-pasted formulas with audited LAMBDA functions.</span> <a href="/tools/ozzit/">Ozzit for Excel</a></li>
-        </ul>
-      </div>
-      <div class="home-band home-tiers">
-        <h3 id="tiers-title">Start at your practice pace</h3>
-        <ol class="home-band__grid home-band__grid--3" role="list">
-          <li><span class="home-band__step">Browser · no install</span> <strong>Zero-install calculators</strong> <span>Run {{ site.data.calculator_cases | size }} business and {{ site.data.individual_tax_cases | size }} individual calculators locally in your browser.</span> <span class="home-band__links"><a href="/tools/business-calculators/">Business calculators</a> <a href="/tools/individual-tax/">Individual tax</a></span></li>
-          <li><span class="home-band__step">Excel and skills · desktop</span> <strong>Desktop workbooks and workflows</strong> <span>Add 199 native LAMBDA functions in Excel or copy released ledger skills.</span> <span class="home-band__links"><a href="/tools/ozzit/">Ozzit</a> <a href="/tools/subcontractor-ledgers/">Ledger skills</a></span></li>
-          <li><span class="home-band__step">Local MCP and review gate · practice</span> <strong>Repeatable practice controls</strong> <span>Run deterministic BAS checks, close controls and local MCP tools.</span> <span class="home-band__links"><a href="/tools/australian-tax-ai-agents/">MCP setup</a> <a href="/tools/workpaper-review-gate/">Review gate</a></span></li>
-        </ol>
-      </div>
+    </section>
+
+    <section class="home-case site-shell" aria-labelledby="cash-case-title">
       <div>
-        {% include external-contributions.html %}
+        <h2 id="cash-case-title">When profit hides a cash shortfall</h2>
+        <p>Change the receipt delay for Lumbridge Services, a fictional Newcastle business. Watch the lowest cash balance change whilst profit stays fixed.</p>
+        <p class="case-key"><a href="/examples/profit-vs-cash-flow/">Open the 45-day example</a></p>
+        <details class="case-notes">
+          <summary>Chart notes and source data</summary>
+          <p>Daily closing cash in Australian dollars, October to December 2026. The thin line shows cash with the receipt paid on time. The dashed line marks the $15,000 buffer. Red shows days below $0. The chart excludes intraday movements.</p>
+          <p>Delaying one $44,000 receipt by up to 60 days leaves profit before tax at $35,957.55 and closing cash at $67,320. <a href="/assets/examples/lumbridge/sensitivity.json">Source data</a>.</p>
+        </details>
       </div>
+      <figure class="case-preview">
+{% include cash-chart.html %}
+      </figure>
     </section>
 
     <section id="adopt" class="home-register site-shell" aria-labelledby="adopt-title">
       <div class="home-register__lead">
-        <p class="section-eyebrow"><span class="section-eyebrow__num">02</span> · Adopt in practice</p>
         <h2 id="adopt-title">Try each tool with fictional data first</h2>
         <p>Use the sample files to check what each tool accepts, refuses and explains before using it in a firm. Check its version and limits in the setup guide before you install it.</p>
-        <p class="home-register__links"><a href="/evaluate/">Browse reproducible evaluations</a> <a href="/tools/australian-tax-ai-agents/#install">Set up AI tools</a></p>
+        <p class="home-register__links"><a href="/tools/australian-tax-ai-agents/#install">Set up AI tools</a></p>
+        <p class="page-meta">Last reviewed 23 December 2026.</p>
       </div>
       <div class="home-register__list">
         <h3 class="latest-releases__title" id="latest-releases-title">Latest tool releases</h3>
@@ -168,14 +144,8 @@
             <li><a href="/tools/xero-trial-balance/">Xero trial balance CSV export tool v1.0.1</a> <time datetime="2026-12-20">20 December 2026</time></li>
         </ul>
       </div>
-      <div class="home-band home-ladder">
-        <h3 id="ladder-title">Four-step adoption ladder</h3>
-        <ol class="home-band__grid home-band__grid--4" role="list">
-          <li><span class="home-band__step">First · Verify</span> <strong>Check the numbers</strong> <span>Verify tax, payroll and depreciation working first.</span> <span class="home-band__links"><a href="/tools/business-calculators/">Calculators</a> <a href="/tools/ozzit/">Ozzit</a></span></li>
-          <li><span class="home-band__step">Second · Govern</span> <strong>Set governance guardrails</strong> <span>Align staff AI use and pre-review packs.</span> <span class="home-band__links"><a href="/tools/ai-governance-accounting-firms/">Governance</a> <a href="/tools/workpaper-review-gate/">Review gate</a></span></li>
-          <li><span class="home-band__step">Third · Close</span> <strong>Tighten month-end close</strong> <span>Run repeatable trial-balance controls.</span> <span class="home-band__links"><a href="/tools/monthly-close-controls/">Close controls</a></span></li>
-          <li><span class="home-band__step">Fourth · Maintain</span> <strong>Keep statutory data current</strong> <span>Track enacted ATO rates and effective lives.</span> <span class="home-band__links"><a href="/rates/">Rate tables</a> <a href="/tools/depreciation-rates/">Depreciation</a></span></li>
-        </ol>
+      <div class="home-credits">
+        {% include external-contributions.html %}
       </div>
     </section>
   </main>
@@ -204,7 +174,7 @@
         "description": "Ryan Duguid’s 137 free Australian tax and business calculators, 12 maintained rate tables, 7,430 depreciation effective lives, Ozzit and open source tools.",
         "inLanguage": "en-AU",
         "datePublished": "2026-08-22",
-        "dateModified": "2026-12-19",
+        "dateModified": "2026-12-23",
         "license": "https://duguid.com.au/privacy/#licences",
         "isPartOf": { "@id": "https://duguid.com.au/#website" },
         "about": { "@id": "https://duguid.com.au/about/#person" },
@@ -365,5 +335,7 @@
   </script>
   <script type="module" src="/assets/legacy-routes.mjs"></script>
   <script type="module" src="/assets/cash-chart.mjs"></script>
+  <script type="module" src="/assets/tool-filter.mjs"></script>
+  <script type="module" src="/assets/accounting-pages.mjs?v={{ site.asset_version }}"></script>
 </body>
 </html>

@@ -32,7 +32,7 @@ The site publishes its pages as registers, each under one top-level path.
 - `assets/hub-routes.mjs` forwards an old `#q12` or `#cash` bookmark on either index to the page that now holds it.
 - `/feed.xml` is an Atom feed built from the changelog tables by `site-tools build_feed`.
 
-The homepage is a short adoption path into those registers.
+The homepage opens with a search of those registers and a working GST calculator.
 
 ## Questions about the site
 
