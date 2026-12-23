@@ -382,7 +382,7 @@ test('an old answer or form address goes to its new page, and a saved topic sear
     const entry = [['ul', { className: 'calculator-list' }, [['li', { id: 'gst' }, [['a', { href: 'https://duguid.com.au/tools/business-calculators/gst/' }]]]]]];
     assert.deepEqual((await hub(entry, { hash: '#gst' })).went, ['https://duguid.com.au/tools/business-calculators/gst/']);
     assert.deepEqual((await hub(entry, { hash: '#elsewhere' })).went, []);
-    const topics = () => [['p', { id: 'question-search-context', hidden: true, append(text) { this.textContent += text; } }],
+    const topics = () => [['p', { id: 'question-search-context', hidden: true, append(text = '') { this.textContent += text; } }],
       ['section', { className: 'question-group', id: 'gst-bas' }, [['h2', {}, [['a', { href: 'https://duguid.com.au/tools/accounting-questions/gst-bas/' }]]]]]];
     assert.deepEqual((await hub(topics(), { search: '?topic=gst-bas&q=due' })).went, ['https://duguid.com.au/tools/accounting-questions/gst-bas/?q=due']);
     assert.deepEqual((await hub(topics(), { search: '?topic=gst-bas' })).went, ['https://duguid.com.au/tools/accounting-questions/gst-bas/']);
@@ -426,24 +426,39 @@ test('the calculator search leads with the closest match in its category, and Ba
     ['ul', { className: 'calculator-list' }, [calculator('margin', 'Margin calculator', 'before land tax'), calculator('loan', 'Loan repayment calculator')]],
     ['h2', { id: 'cat-state', textContent: 'State' }],
     ['ul', { className: 'calculator-list' }, [calculator('transfer-duty', 'Transfer duty calculator', 'not land tax'), calculator('land-tax', 'Land tax calculator')]],
-    ['ul', { className: 'calculator-list' }, [calculator('gst', 'GST calculator')]]];
+    ['ul', { className: 'calculator-list' }, [calculator('gst', 'GST calculator')]], ['p', { id: 'review-note' }]];
   try {
     const { page, seen, listeners, went } = await hub(tree);
     const [input, count] = [page.getElementById('calc-search'), page.getElementById('calc-count')];
     const type = (value) => { input.value = value; input.listeners.get('input')(); mock.timers.tick(200); };
     const all = ['margin', 'loan', 'transfer-duty', 'land-tax', 'gst'];
+    // Each heading leads its own list, and the note under the lists stays under them.
+    const layout = () => { const kept = page.children.filter((node) => ['h2', 'ul', 'p'].includes(node.tag)); return kept.slice(kept.findIndex((node) => node.tag === 'h2')).map((node) => node.id || node.children.map((entry) => entry.id).sort().join('+')); };
+    const [pricing, state] = [['cat-pricing', 'loan+margin'], ['cat-state', 'land-tax+transfer-duty']];
+    assert.deepEqual(layout(), [...pricing, ...state, 'gst', 'review-note']);
     assert.deepEqual([input.disabled, seen(), count.textContent], [false, all, 'Showing all 5 calculators.']);
     type('land tax');
     assert.deepEqual([seen(), count.textContent], [['land-tax', 'transfer-duty', 'margin'], 'Showing 3 of 5 calculators.']);
-    assert.equal(page.getElementById('cat-state').nextElementSibling.children[0].id, 'land-tax', 'a heading stays with its list');
+    assert.deepEqual(layout(), [...state, ...pricing, 'gst', 'review-note']);
+    type('state');
+    assert.deepEqual(seen(), ['transfer-duty', 'land-tax'], 'a category name finds its calculators');
+    type('pricing');
+    assert.deepEqual(seen(), ['margin', 'loan'], 'a different search with as many results is a different list');
     assert.equal(page.querySelector('summary').textContent, 'Browse matching categories');
     type('loan');
     assert.deepEqual([seen(), page.getElementById('cat-state').hidden, page.querySelectorAll('.calc-category-bar a').map((link) => link.hidden)], [['loan'], true, [false, true]]);
+    const siteStatus = async () => { await new Promise((done) => { setImmediate(done); }); return page.getElementById('directory-status').textContent; };
+    assert.equal(await siteStatus(), '', 'the rest of the site is searched only when no calculator matches');
     const moved = mock.method(Element.prototype, 'append');
     listeners.get('popstate')();
     mock.timers.tick(200);
     assert.deepEqual([moved.mock.callCount(), seen()], [0, ['loan']], 'moving a link would take focus from it');
     moved.mock.restore();
+    globalThis.history.state = { calculatorSearch: 'land tax' };
+    listeners.get('popstate')();
+    mock.timers.tick(200);
+    assert.deepEqual([input.value, seen()], ['land tax', ['land-tax', 'transfer-duty', 'margin']], 'Back brings its own search');
+    type('loan');
     globalThis.window.scrollY = 640;
     listeners.get('pagehide')();
     listeners.get('pageshow')();
@@ -451,6 +466,7 @@ test('the calculator search leads with the closest match in its category, and Ba
     assert.deepEqual([went, input.value], [[640], 'loan']);
     type('no such thing');
     assert.deepEqual([seen(), page.querySelector('details').hidden, count.textContent], [[], true, 'No calculators match. Clear the search to show all 5.']);
+    assert.equal(await siteStatus(), 'No matches. Try fewer words or browse a collection.');
     type('');
     assert.deepEqual([seen(), page.querySelector('summary').textContent, page.querySelector('details').hidden], [all, 'Browse 2 categories', false]);
     globalThis.history.replaceState = () => { throw new Error('unavailable'); };
