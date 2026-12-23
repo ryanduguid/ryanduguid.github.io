@@ -296,70 +296,118 @@ fn fetch_targets_skip_unsplittable_hrefs_and_join_the_rest() {
     );
 }
 
-/// A government host that stops answering costs 3 links' retries, not every link's: the
-/// rest get the same warning unasked, and a link on a second page is not asked for again.
-#[test]
-fn a_silent_government_host_is_not_asked_for_every_link() {
-    use site_tools::check_links::{Clock, Opened, Opener, prefetch};
-    use std::sync::atomic::{AtomicUsize, Ordering};
-    use std::sync::{Arc, Mutex};
+/// Answers each URL with `reply`, and records what was asked for.
+struct Replies {
+    reply: std::sync::Arc<dyn Fn(&str) -> Answer + Send + Sync>,
+    asked: std::sync::Arc<std::sync::Mutex<std::collections::HashSet<String>>>,
+}
 
-    /// Answers the ATO and never the register, and counts what the register was asked.
-    struct Outage(Arc<AtomicUsize>, Arc<Mutex<Vec<String>>>);
-    impl Opener for Outage {
-        fn open(&mut self, url: &str, _: &[(&str, String)]) -> Result<Opened, NetError> {
-            if url.starts_with("https://www.ato.gov.au/") {
-                return ok(200, url, "");
-            }
-            self.0.fetch_add(1, Ordering::SeqCst);
-            self.1.lock().unwrap().push(url.to_owned());
-            Err(NetError::Timeout("timed out".into()))
-        }
+impl site_tools::check_links::Opener for Replies {
+    fn open(&mut self, url: &str, _: &[(&str, String)]) -> Answer {
+        self.asked.lock().unwrap().insert(url.to_owned());
+        (self.reply)(url)
     }
-    let (asked, seen) = (
-        Arc::new(AtomicUsize::new(0)),
-        Arc::new(Mutex::new(Vec::new())),
-    );
+}
+
+/// What a prefetch of `urls` recorded, and the URLs it asked for.
+fn prefetch_replies(
+    urls: &[String],
+    reply: impl Fn(&str) -> Answer + Send + Sync + 'static,
+) -> (
+    site_tools::check_links::Prefetched,
+    std::collections::HashSet<String>,
+) {
+    use site_tools::check_links::{Clock, Opener, prefetch};
+    let reply: std::sync::Arc<dyn Fn(&str) -> Answer + Send + Sync> = std::sync::Arc::new(reply);
+    let asked = std::sync::Arc::new(std::sync::Mutex::default());
     let transport = || {
         (
-            Box::new(Outage(asked.clone(), seen.clone())) as Box<dyn Opener>,
+            Box::new(Replies {
+                reply: reply.clone(),
+                asked: asked.clone(),
+            }) as Box<dyn Opener>,
             Box::new(NoWait) as Box<dyn Clock>,
         )
     };
-    let law = |n: usize| format!("https://www.legislation.gov.au/{n}");
-    let mut hrefs: Vec<String> = (0..40).map(law).collect();
-    hrefs.push("https://www.ato.gov.au/a".into());
-    let dir = tempfile::tempdir().unwrap();
-    let fetched = prefetch(dir.path(), hrefs.clone(), &transport);
+    let fetched = prefetch(Path::new("."), urls.to_vec(), &transport);
+    let asked = asked.lock().unwrap().clone();
+    (fetched, asked)
+}
 
-    // 3 links may be in flight when the third timeout is counted, so at most 5 are asked for.
-    let mut urls = seen.lock().unwrap().clone();
-    urls.sort();
-    urls.dedup();
-    assert!((3..=5).contains(&urls.len()), "{urls:?}");
-    assert!(fetched["https://www.ato.gov.au/a"].0.is_ok());
+fn forty_links(host: &str) -> Vec<String> {
+    (0..40).map(|n| format!("https://{host}/{n}")).collect()
+}
 
-    // Both pages report every silent link, and neither asks again.
-    let before = asked.load(Ordering::SeqCst);
-    let (mut opener, mut clock) = transport();
-    let mut out = |_: &str| {};
-    let mut checker = site_tools::check_links::Checker::new(
-        dir.path().to_path_buf(),
-        &mut *opener,
-        &mut *clock,
-        &mut out,
+fn timed_out() -> Answer {
+    Err(NetError::Timeout("timed out".into()))
+}
+
+/// A government host that stops answering costs a few links' retries, not every link's.
+/// Another host's timeouts and a government host's 404s are all asked for and kept.
+#[test]
+fn a_silent_government_host_is_not_asked_for_every_link() {
+    let (law, ato, other) = (
+        forty_links("www.legislation.gov.au"),
+        forty_links("www.ato.gov.au"),
+        forty_links("example.com"),
     );
+    let urls = [law.clone(), ato.clone(), other.clone()].concat();
+    let (fetched, asked) = prefetch_replies(&urls, |url| {
+        if url.contains("ato.gov.au") {
+            http(404)
+        } else {
+            timed_out()
+        }
+    });
+    // The 4th timeout stops the host, and 2 more links can be in flight by then.
+    let law_asked = law.iter().filter(|url| asked.contains(*url)).count();
+    assert!((4..=6).contains(&law_asked), "{law_asked}");
+    for url in &ato {
+        assert!(asked.contains(url));
+        assert!(matches!(
+            fetched[url].0,
+            Err(NetError::Http { code: 404, .. })
+        ));
+    }
+    for url in &other {
+        assert!(asked.contains(url));
+        assert_eq!(fetched[url].0, Err(NetError::Timeout("timed out".into())));
+    }
+
+    // Every page still warns about each silent link, and no page asks again.
+    let asked_again = std::sync::Arc::new(std::sync::Mutex::default());
+    let mut opener = Replies {
+        reply: std::sync::Arc::new(|_| timed_out()),
+        asked: asked_again.clone(),
+    };
+    let (mut clock, mut out) = (NoWait, |_: &str| {});
+    let mut checker = Checker::new(PathBuf::from("."), &mut opener, &mut clock, &mut out);
     checker.prefetched = fetched;
     for page in ["one.html", "two.html"] {
-        assert_eq!(
-            checker.check_hrefs(page, &hrefs, false).unwrap(),
-            Vec::<String>::new()
-        );
+        let failures = checker.check_hrefs(page, &law, false).unwrap();
+        assert_eq!(failures, Vec::<String>::new());
     }
     assert_eq!(checker.warnings.len(), 80);
-    assert!(checker.warnings.iter().any(|w| {
-        w.ends_with("-> not asked: www.legislation.gov.au did not answer the links before it")
-    }));
-    drop(checker);
-    assert_eq!(asked.load(Ordering::SeqCst), before);
+    let unasked = "-> not asked: www.legislation.gov.au did not answer the links before it";
+    assert!(checker.warnings.iter().any(|w| w.ends_with(unasked)));
+    assert!(asked_again.lock().unwrap().is_empty());
+}
+
+/// An answer restarts the count, so a host that drops some requests is asked for every link.
+/// Links 2 to 4 wait for each other, so both early timeouts are counted before the answers.
+#[test]
+fn an_answer_from_a_government_host_restarts_its_timeout_count() {
+    let urls = forty_links("www.legislation.gov.au");
+    let together = std::sync::Barrier::new(3);
+    let (_, asked) = prefetch_replies(&urls, move |url| {
+        match url.rsplit('/').next().unwrap() {
+            "0" | "1" | "5" | "6" => return timed_out(),
+            "2" | "3" | "4" => {
+                together.wait();
+            }
+            _ => {}
+        }
+        ok(200, url, "")
+    });
+    assert_eq!(asked.len(), urls.len());
 }

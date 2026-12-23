@@ -294,7 +294,7 @@ pub type Verdict = Result<bool, String>;
 pub type Hook<'a, T> = Option<Box<dyn FnMut(&str) -> T + 'a>>;
 
 /// One run's state: the transport, clock and output, and the caches Python keeps
-/// (successful fetches by URL; archived verdicts or failures by repository).
+/// (successful fetches and `.gov.au` timeouts by URL; archived verdicts or failures by repository).
 pub struct Checker<'a> {
     pub root: PathBuf,
     pub opener: &'a mut dyn Opener,
@@ -346,8 +346,9 @@ pub type Transport<'a> = dyn Fn() -> (Box<dyn Opener>, Box<dyn Clock>) + Sync + 
 const PER_HOST: usize = 3;
 const WORKERS: usize = 8;
 
-/// Links in a row to one `.gov.au` host that time out before the rest are not asked for.
-const SILENT_AFTER: usize = 3;
+/// Links in a row to one `.gov.au` host that time out before the rest are not asked for. One
+/// more than can be in flight, so neighbouring dead links alone never stop a host that answers.
+const SILENT_AFTER: usize = PER_HOST + 1;
 
 /// The external URLs the sequential pass fetches, in first-use order: every plainly
 /// written `http` or `https` link (scheme in any case) that is not same-origin and, on
@@ -454,22 +455,20 @@ fn is_self_origin(parts: &Split) -> Result<bool, String> {
 /// Legislation would otherwise take hours.
 pub fn prefetch(root: &Path, urls: Vec<String>, transport: &Transport<'_>) -> Prefetched {
     let timeouts = std::sync::Mutex::new(HashMap::<String, usize>::new());
+    let counts = || timeouts.lock().expect("no worker panics whilst counting");
     prefetch_each(root, urls, transport, &|checker, url| {
         let host = HostQueue::host(url);
-        let in_a_row = |update: &dyn Fn(usize) -> usize| {
-            let mut counts = timeouts.lock().unwrap_or_else(|e| e.into_inner());
-            let count = counts.entry(host.clone()).or_insert(0);
-            *count = update(*count);
-            *count
-        };
-        if in_a_row(&|count| count) >= SILENT_AFTER {
+        if counts().get(&host).is_some_and(|n| *n >= SILENT_AFTER) {
             return Err(NetError::Timeout(format!(
                 "not asked: {host} did not answer the links before it"
             )));
         }
         let outcome = checker.fetch_final_url(url);
-        let silent = outcome.as_ref().is_err_and(|e| gov_timeout(url, e));
-        in_a_row(&|count| if silent { count + 1 } else { 0 });
+        if outcome.as_ref().is_err_and(|e| gov_timeout(url, e)) {
+            *counts().entry(host).or_insert(0) += 1;
+        } else {
+            counts().remove(&host);
+        }
         outcome
     })
 }
