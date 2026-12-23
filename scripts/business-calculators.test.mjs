@@ -7924,7 +7924,7 @@ test('the first home owner grant page opens on the result its calculation gives,
   const example = fhogHtml.match(exampleTagNoNote);
   const result = fhogResult();
   assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal)], example.slice(1));
-  assert.equal((fhogHtml.match(/read 24 December 2026/gi) ?? []).length, 11);
+  assert.equal((fhogHtml.match(/read 24 December 2026/gi) ?? []).length, 12);
   const date = fhogHtml.match(/<input id="first-home-owner-grant-date"[^>]*>/)[0];
   assert.match(date, new RegExp(`min="${calculations.FHOG_FIRST}" max="${calculations.FHOG_LAST}"`));
   assert.deepEqual(Object.keys(calculations.FHOG).sort(), Object.keys(PLACES).sort());
@@ -7961,6 +7961,37 @@ test('the first home owner grant shows the transfer duty calculator’s first ho
   }
   for (const place of ['AU-VIC', 'AU-QLD', 'AU-SA', 'AU-NT']) assert.equal(fhogResult({ jurisdiction: place, date: '2025-07-01' }).rows.length, 6, place);
   assert.equal(fhogResult({ jurisdiction: 'AU-WA', date: '2026-05-07' }).rows.length, 6);
+});
+
+test('the first home owner grant works out duty on an unencumbered value above the price', () => {
+  const rows = (change) => fhogResult(change).rows.filter(([label]) => /duty/i.test(label)).map(([, text]) => text);
+  const uses = (value) => `${value}: the unencumbered value, which is above the price`;
+  // WA Duties Act 2008 s 27(b)(iii) and Schedule 2 Division 1: $28,453 + $5.15 x 950 on $820,000. The concessional rate
+  // ends at $800,000 (s 142(1A)(b) and Division 2), so an eligible buyer pays the same.
+  const wa = (value, cap) => rows({ jurisdiction: 'AU-WA', date: '2026-10-22', value, 'cap-value': cap });
+  const none = 'no concession for this home, so general duty applies';
+  assert.deepEqual(wa('780000', '820000'), [uses('$820,000.00'), none, '$33,345.50']);
+  assert.deepEqual(wa('820000', '780000'), [none, '$33,345.50']);
+  // Price alone: $16.15 x 1,800, and $28,453 + $5.15 x 550.
+  assert.deepEqual(wa('780000', ''), ['$29,070.00', '$31,285.50']);
+  assert.deepEqual(wa('780000', '780000'), wa('780000', ''));
+  // NSW Duties Act 1997 ss 21(1) and 74(3): the NSW Government's table gives $9,796.75 on $850,000; general duty is
+  // $11,602 + $4.50 x 4,630.
+  assert.deepEqual(rows({ value: '780000', 'cap-value': '850000' }), [uses('$850,000.00'), '$9,796.75', '$32,437.00']);
+  assert.deepEqual(rows({ value: '850000', 'cap-value': '780000' }), rows({ value: '850000' }));
+  // Qld Duties Act 2001 s 11(7)(b)(iii) and Schedule 3: general duty on $730,000 is $17,325 + $4.50 x 1,900. A price below
+  // the unencumbered value ends the first home concession for a new home (s 92A(1)(d)) and, over $700,000, for any other (s 92(1)(c)).
+  const qld = (home, value, cap) => rows({ jurisdiction: 'AU-QLD', home, value, 'cap-value': cap });
+  const bar = 'not computed: Queensland’s first home concession needs a price of at least the unencumbered value';
+  assert.deepEqual(qld('bought', '690000', '730000'), [uses('$730,000.00'), `${bar}; its home concession may still apply`, '$25,875.00']);
+  assert.deepEqual(qld('established', '690000', '730000'),
+    [uses('$730,000.00'), `${bar} where that value is over $700,000; its home concession may still apply`, '$25,875.00']);
+  assert.deepEqual(qld('established', '690000', '700000'), [uses('$700,000.00'), '$0.00', '$24,525.00']);
+  assert.deepEqual(qld('established', '690000', '700001')[1], qld('established', '690000', '730000')[1]);
+  assert.deepEqual(qld('bought', '730000', '690000'), ['$0.00', '$25,875.00']);
+  // A home built still shows no duty.
+  assert.match(rows({ home: 'built', value: '700000', 'cap-value': '740000' })[0], /^not computed: duty on a building contract/);
+  assert.match(fhogHtml, /the duty is on the greater of the price and the unencumbered value you enter; without that value, it is on the price alone\./);
 });
 
 test('the first home owner grant refuses an unstated fact and a date outside the sources, and pays NSW the lesser of the consideration', () => {

@@ -1428,6 +1428,21 @@ test('first home owner grant tool returns the page worked example, matches form 
     assert.deepEqual([check.transferDuty.firstHomeBuyerDuty, check.transferDuty.generalDuty],
       [expected.duty.toFixed(2), expected.general.toFixed(2)], place);
   }
+  // Duty on an unencumbered value above the price, by hand in the page's test: WA s 27(b)(iii), NSW s 21(1), Qld ss 11(7) and 92A(1)(d).
+  const duty = async (place, value, capValue, home = 'bought') => (await tool.execute({ place, contractDate: '2026-10-22', home, value, facts,
+    ...(capValue ? { capValue } : {}), ...(place === 'AU-WA' ? { northOf26thParallel: false } : {}) })).transferDuty;
+  const figures = ({ dutiableValue, firstHomeBuyerDuty, generalDuty }) => [dutiableValue, firstHomeBuyerDuty, generalDuty];
+  const over = await duty('AU-WA', 780000, 820000);
+  assert.deepEqual([...figures(over), over.concessionApplies], ['820000.00', '33345.50', '33345.50', false]);
+  assert.deepEqual(figures(await duty('AU-WA', 820000, 780000)), ['820000.00', '33345.50', '33345.50']);
+  assert.deepEqual(figures(await duty('AU-WA', 780000)), ['780000.00', '29070.00', '31285.50']);
+  assert.deepEqual(figures(await duty('AU-NSW', 780000, 850000)), ['850000.00', '9796.75', '32437.00']);
+  const barred = await duty('AU-QLD', 690000, 730000);
+  assert.deepEqual([...figures(barred), barred.concessionApplies], ['730000.00', null, '25875.00', false]);
+  assert.match(barred.reason, /first home concession needs a price of at least the unencumbered value/);
+  const priced = await duty('AU-QLD', 730000);
+  assert.deepEqual([...figures(priced), priced.concessionApplies, priced.reason], ['730000.00', '0.00', '25875.00', true, null]);
+  assert.equal((await duty('AU-NSW', 780000, undefined, 'established')).dutiableValue, '780000.00');
   await assert.rejects(tool.execute({ place: 'AU-NSW', contractDate: '2026-02-30', home: 'bought', value: 600000, facts }),
     /real calendar date/);
   await assert.rejects(tool.execute({ place: 'AU-NSW', contractDate: '2026-08-01', home: 'bought', value: 600000, northOf26thParallel: true, facts }),

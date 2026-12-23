@@ -315,20 +315,19 @@ export function div7aScheduleTool(kit, div7aSchedule) {
  * @param {string} place
  * @param {string} home
  * @param {string} contractDate
- * @param {number} value
- * @param {string} dutyFrom
+ * @param {ReturnType<BusinessCalculators['firstHomeOwnerGrant']>} grant
  * @param {BusinessCalculators['firstHomeDuty']} firstHomeDuty
  * @param {(value: number) => string} dollars
  */
-function formatFhogTransferDuty(place, home, contractDate, value, dutyFrom, firstHomeDuty, dollars) {
+function formatFhogTransferDuty(place, home, contractDate, { dutyValue, dutyBar, dutyFrom }, firstHomeDuty, dollars) {
   const reason = home === 'built' ? 'Duty on a building contract falls on the land, and first home buyer concessions on vacant land are not computed.'
     : contractDate < dutyFrom ? `Transfer duty rates cover contracts from ${dutyFrom}.` : null;
-  if (reason !== null) return { computed: false, reason, firstHomeBuyerDuty: null, generalDuty: null, concessionApplies: null };
+  if (reason !== null) return { computed: false, reason, dutiableValue: null, firstHomeBuyerDuty: null, generalDuty: null, concessionApplies: null };
   const scale = /** @type {string[][]} */ (DUTY_SCALES.get(place));
-  const f = firstHomeDuty(String(value), scale, place, home === 'bought' ? 'new' : 'established');
+  const f = firstHomeDuty(String(dutyValue), scale, place, home === 'bought' ? 'new' : 'established');
   return {
-    computed: true, reason: null,
-    firstHomeBuyerDuty: dollars(f.duty), generalDuty: dollars(f.general), concessionApplies: f.concession,
+    computed: true, reason: dutyBar || null, dutiableValue: dollars(dutyValue),
+    firstHomeBuyerDuty: dutyBar ? null : dollars(f.duty), generalDuty: dollars(f.general), concessionApplies: !dutyBar && f.duty < f.general,
   };
 }
 
@@ -355,7 +354,7 @@ export function firstHomeOwnerGrantTool(kit, calculate) {
       + 'cap, the amounts the cap tested (capTested: relay it with the grant, as without capValue only the price or total value '
       + 'was tested and no grant is payable if the value the Act tests is outside the cap), stated residence requirement and (for '
       + 'bought or established homes within supported duty rate dates) eligible '
-      + 'first home buyer transfer duty beside general transfer duty. Refuses unstated required eligibility facts, '
+      + 'first home buyer transfer duty beside general transfer duty, both on dutiableValue: the greater of value and capValue. Refuses unstated required eligibility facts, '
       + 'out-of-range dates, owner-builders and substantially renovated homes. rulesRead gives the day the rules were read; '
       + 'relay it with the grant.',
     inputSchema: record({
@@ -370,7 +369,7 @@ export function firstHomeOwnerGrantTool(kit, calculate) {
         + 'the contract plus its unencumbered value, and the cap tests the greater. Take the land’s value at the building contract date, but for a '
         + 'Western Australian building contract made from 22 October 2026 within 12 months after the land was acquired, on the day it was acquired '
         + '(the day the contract of sale was made, if bought; WA section 14AC(3)). Omitted, the cap tests value alone and capTested '
-        + 'says so. The grant is still no more than the consideration.'),
+        + 'says so. For a bought or established home, enter the unencumbered value where it is above the price: transfer duty is then computed on it, and without it on the price alone. The grant is still no more than the consideration.'),
       northOf26thParallel: { type: 'boolean', description: 'Western Australia only: true when north of the 26th parallel, false when south; omit for other jurisdictions.' },
       facts: factsSchema,
     }, ['place', 'contractDate', 'home', 'value', 'facts']),
@@ -394,7 +393,7 @@ export function firstHomeOwnerGrantTool(kit, calculate) {
         residenceRequirement: r.residence,
         rulesRead: r.rulesRead,
         dutyFrom: r.dutyFrom,
-        transferDuty: formatFhogTransferDuty(place, home, contractDate, value, r.dutyFrom, calculate.firstHomeDuty, dollars),
+        transferDuty: formatFhogTransferDuty(place, home, contractDate, r, calculate.firstHomeDuty, dollars),
         currency: 'AUD',
         source: `${CALCULATORS}first-home-owner-grant/`,
       };
