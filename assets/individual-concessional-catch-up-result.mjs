@@ -42,7 +42,7 @@ export function result(value, aud) {
   notes.push(r.carriesForward ? 'Unused cap applies earliest year first, and only to contributions above the general cap'
     : 'With a total super balance of $500,000 or more on 30 June before the year, no unused cap increases this year’s; '
       + 'the unused amounts still lapse after 5 years');
-  if (r.disregarded) {
+  if (r.disregarded || r.disregardedWithProposal) {
     notes.push('Section 291-25 of the Income Tax (Transitional Provisions) Act 1997 leaves June 2026 quarter super out up to the amount '
       + 'above the general cap, before any unused cap applies');
   } else if (year === '2026-27' && juneQuarter === '' && Number(value('concessional')) + Number(proposed) > r.cap) {

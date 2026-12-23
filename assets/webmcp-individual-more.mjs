@@ -25,7 +25,8 @@ const CATCH_UP_DESCRIPTION = 'Carry-forward unused concessional super contributi
   + 'previous 5 years. An optional downsizer input tests one downsizer contribution under s 292-102: age 55 or more, a '
   + 'contract from 1 July 2018, within 90 days of the change of ownership unless allowed longer, covered to the lesser of '
   + '$300,000 less amounts already covered and the capital proceeds less amounts already covered from them. For 2026-27, '
-  + 'juneQuarterSuperPaidInJuly2026 is left out up to the excess over the general cap (IT(TP)A 1997 s 291-25). Sources on ';
+  + 'juneQuarterSuperPaidInJuly2026 is left out up to the excess over the general cap (IT(TP)A 1997 s 291-25). '
+  + 'furtherContributionBeforeExcess is how much more could go in with no excess, before any proposedContribution. Sources on ';
 
 const ARREARS_DESCRIPTION = 'Lump sum payment in arrears tax offset in AUD for a 2024-25, 2025-26 or 2026-27 year of receipt '
   + 'under ITAA 1936 Part III Division 17 Subdivision AB (ss 159ZR to 159ZRD), for an Australian resident for the whole of the '
