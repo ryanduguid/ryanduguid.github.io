@@ -34,7 +34,9 @@ pub const INSPECTION_API: &str = "https://searchconsole.googleapis.com/v1";
 pub const LANGUAGE_CODE: &str = "en-AU";
 pub const TOP_ROWS_NOTICE: &str = concat!(
     "Each period can return only top rows. A row absent from one returned set ",
-    "is normalised to zero, so deltas are indicative rather than exhaustive."
+    "is normalised to zero, so deltas are indicative rather than exhaustive. ",
+    "Position is Google's average, where 1 is the top, so a negative change is a ",
+    "rise; it is left out when a row has none, never shown as zero."
 );
 
 const INVALID_URL_ERR: &str = "inspection target must be an HTTPS URL on duguid.com.au";
@@ -106,11 +108,20 @@ fn cmp_biguint_abs_f64(mag: &BigUint, val: f64) -> Ordering {
     }
 }
 
-fn metrics_object(clicks: &Metric, impressions: &Metric) -> Json {
-    Json::Object(vec![
+/// A row's average position, or `None` without one: a zero would read as better
+/// than first place.
+fn position_from_row(row: Option<&Json>) -> Result<Option<Metric>> {
+    let position = Metric::from_row(row, "position")?;
+    Ok((position.as_f64()? != 0.0).then_some(position))
+}
+
+fn metrics_object(clicks: &Metric, impressions: &Metric, position: Option<&Metric>) -> Json {
+    let mut pairs = vec![
         ("clicks".into(), clicks.to_json()),
         ("impressions".into(), impressions.to_json()),
-    ])
+    ];
+    pairs.extend(position.map(|value| ("position".into(), value.to_json())));
+    Json::Object(pairs)
 }
 
 /// Parse an ISO date string matching Python `date.fromisoformat`.
@@ -276,6 +287,13 @@ pub fn compare_search_rows(
         let prev_impressions = Metric::from_row(prev_row, "impressions")?;
         let delta_clicks = cur_clicks.sub(&prev_clicks)?;
         let delta_impressions = cur_impressions.sub(&prev_impressions)?;
+        let cur_position = position_from_row(cur_row)?;
+        let prev_position = position_from_row(prev_row)?;
+        let delta_position = cur_position
+            .as_ref()
+            .zip(prev_position.as_ref())
+            .map(|(cur, prev)| cur.sub(prev))
+            .transpose()?;
 
         let mut pairs: Vec<(String, Json)> = selected
             .iter()
@@ -284,15 +302,15 @@ pub fn compare_search_rows(
             .collect();
         pairs.push((
             "current".into(),
-            metrics_object(&cur_clicks, &cur_impressions),
+            metrics_object(&cur_clicks, &cur_impressions, cur_position.as_ref()),
         ));
         pairs.push((
             "previous".into(),
-            metrics_object(&prev_clicks, &prev_impressions),
+            metrics_object(&prev_clicks, &prev_impressions, prev_position.as_ref()),
         ));
         pairs.push((
             "delta".into(),
-            metrics_object(&delta_clicks, &delta_impressions),
+            metrics_object(&delta_clicks, &delta_impressions, delta_position.as_ref()),
         ));
         ranked.push((delta_impressions, Json::Object(pairs)));
     }

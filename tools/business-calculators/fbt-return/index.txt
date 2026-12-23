@@ -189,6 +189,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - FBT car calculator
 - Meal entertainment calculator
+- FBT car parking calculator for the threshold test and taxable value
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -200,3 +201,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
 - Meal entertainment calculator: https://duguid.com.au/tools/business-calculators/fbt-meal-entertainment/
+- FBT car parking calculator for the threshold test and taxable value: https://duguid.com.au/tools/business-calculators/fbt-car-parking/

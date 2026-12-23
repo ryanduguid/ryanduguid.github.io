@@ -289,6 +289,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 - Super guarantee rate history
 - Concessional catch-up calculator
 - Super lump sum tax calculator
+- Age pension calculator for the fortnightly rate, which the projection leaves out
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -301,6 +302,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 - Concessional catch-up calculator: https://duguid.com.au/tools/individual-tax/concessional-catch-up/
 - Super lump sum tax calculator: https://duguid.com.au/tools/business-calculators/super-benefit-tax/
+- Age pension calculator for the fortnightly rate, which the projection leaves out: https://duguid.com.au/tools/business-calculators/age-pension/
 
 ---
 
@@ -604,6 +606,8 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 
 - Transfer balance calculator
 - Super projection calculator
+- Defined benefit income cap calculator for what is assessable over the cap
+- SMSF member allocation calculator for sharing fund earnings between members
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -615,6 +619,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Transfer balance calculator: https://duguid.com.au/tools/individual-tax/transfer-balance/
 - Super projection calculator: https://duguid.com.au/tools/individual-tax/super-projection/
+- Defined benefit income cap calculator for what is assessable over the cap: https://duguid.com.au/tools/individual-tax/defined-benefit-income-cap/
+- SMSF member allocation calculator for sharing fund earnings between members: https://duguid.com.au/tools/business-calculators/smsf-member-allocation/
 
 ---
 
@@ -696,6 +702,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 
 - Income tax calculator
 - Income tests calculator
+- Scholarship exemption check for student income that may be exempt
 
 Planning estimate. Confirm whether you must lodge and the due date separately.
 
@@ -708,6 +715,7 @@ Planning estimate. Confirm whether you must lodge and the due date separately.
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - Income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/
+- Scholarship exemption check for student income that may be exempt: https://duguid.com.au/tools/individual-tax/scholarship-exemption/
 
 ---
 
@@ -784,6 +792,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 
 - Do I need to lodge a tax return?
 - Income tax calculator
+- Foreign pension calculator for the part of an overseas pension excluded each year
 
 Planning estimate. Confirm residency and the dates you count separately.
 
@@ -796,6 +805,7 @@ Planning estimate. Confirm residency and the dates you count separately.
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Do I need to lodge a tax return?: https://duguid.com.au/tools/individual-tax/lodgment-required/
 - Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
+- Foreign pension calculator for the part of an overseas pension excluded each year: https://duguid.com.au/tools/individual-tax/foreign-pension-upp/
 
 ---
 
@@ -867,6 +877,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 
 - Transfer balance calculator
 - Income tax calculator
+- Foreign pension calculator for the yearly deductible amount on an overseas pension
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -878,6 +889,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Transfer balance calculator: https://duguid.com.au/tools/individual-tax/transfer-balance/
 - Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
+- Foreign pension calculator for the yearly deductible amount on an overseas pension: https://duguid.com.au/tools/individual-tax/foreign-pension-upp/
 
 ---
 
@@ -961,6 +973,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 
 - 183-day residency day count
 - Income tax calculator
+- Defined benefit income cap calculator for an Australian super pension
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -972,3 +985,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - 183-day residency day count: https://duguid.com.au/tools/individual-tax/residency-days/
 - Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
+- Defined benefit income cap calculator for an Australian super pension: https://duguid.com.au/tools/individual-tax/defined-benefit-income-cap/

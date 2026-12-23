@@ -184,6 +184,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 ## Related
 
 - Cents per kilometre rate for car expenses
+- Rates changelog: how the car limit and other rates changed
 - Business use share calculator
 - Deduction questions
 - Division 7A benchmark interest rate
@@ -202,6 +203,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - vehicle classifier: https://duguid.com.au/tools/business-calculators/vehicle-class/
 - Source and contact: https://github.com/ryanduguid
 - Cents per kilometre rate for car expenses: https://duguid.com.au/rates/cents-per-kilometre/
+- Rates changelog: how the car limit and other rates changed: https://duguid.com.au/rates/changelog/
 - Business use share calculator: https://duguid.com.au/tools/business-calculators/business-use/
 - Deduction questions: https://duguid.com.au/tools/accounting-questions/deductions/
 - Division 7A benchmark interest rate: https://duguid.com.au/rates/div7a-benchmark-rate/

@@ -91,6 +91,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 - Super guarantee rate history
 - Concessional catch-up calculator
 - Super lump sum tax calculator
+- Age pension calculator for the fortnightly rate, which the projection leaves out
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -103,3 +104,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 - Concessional catch-up calculator: https://duguid.com.au/tools/individual-tax/concessional-catch-up/
 - Super lump sum tax calculator: https://duguid.com.au/tools/business-calculators/super-benefit-tax/
+- Age pension calculator for the fortnightly rate, which the projection leaves out: https://duguid.com.au/tools/business-calculators/age-pension/

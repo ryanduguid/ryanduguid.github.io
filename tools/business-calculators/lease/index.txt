@@ -75,6 +75,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Hire purchase and chattel mortgage schedule
 - Loan repayment schedule calculator
 - Borrowing expenses calculator
+- Impairment test calculator, a step the lease schedule leaves out
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -88,3 +89,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Hire purchase and chattel mortgage schedule: https://duguid.com.au/tools/business-calculators/hire-purchase/
 - Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/
 - Borrowing expenses calculator: https://duguid.com.au/tools/business-calculators/borrowing-expenses/
+- Impairment test calculator, a step the lease schedule leaves out: https://duguid.com.au/tools/business-calculators/impairment-test/

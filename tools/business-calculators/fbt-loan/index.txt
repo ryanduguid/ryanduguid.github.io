@@ -61,6 +61,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - FBT rate and gross-up rates
 - Division 7A loan calculator
 - FBT expense payment calculator
+- FBT debt waiver calculator for a loan you no longer require repaid
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -74,3 +75,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - Division 7A loan calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - FBT expense payment calculator: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- FBT debt waiver calculator for a loan you no longer require repaid: https://duguid.com.au/tools/business-calculators/fbt-debt-waiver/
