@@ -495,8 +495,8 @@ jobs:
           scripts/trust-streaming-branches.test.mjs scripts/gst-adjustments-page-branches.test.mjs \
           scripts/rental-property-branches.test.mjs scripts/foreign-surcharge-branches.test.mjs \
           scripts/published-figures.test.mjs scripts/work-expenses.test.mjs \
-          tests/official-examples-business.test.mjs tests/official-examples-payments.test.mjs \
-          tests/official-examples-tax.test.mjs
+          scripts/official-examples-business.test.mjs scripts/official-examples-payments.test.mjs \
+          scripts/official-examples-tax.test.mjs
           mv coverage-js/lcov.info coverage-js.lcov
       - name: Charts unit tests with line coverage
         shell: bash
