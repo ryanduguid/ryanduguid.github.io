@@ -11,7 +11,6 @@
 }
 
 :where(.accounting-page) .accounting-content {
-  max-width: 76rem;
   padding-bottom: var(--space-8);
 }
 
@@ -181,13 +180,24 @@
 
 /* An inline error spans the field row under the field that failed, so it
    does not take a neighbouring field's cell. Dense packing returns the
-   fields after it to the gap it leaves in that row, so they do not move. */
+   fields after it to the gap it leaves in that row, so they do not move. It
+   applies only beside an error: at rest it would lift a later field above an
+   earlier question. */
 :where(.accounting-page) .form-grid {
-  grid-auto-flow: row dense;
   row-gap: var(--space-5);
 }
 
-:where(.accounting-page) .form-grid > :is(label, .field) {
+:where(.accounting-page) .form-grid:has(> .field-error) {
+  grid-auto-flow: row dense;
+}
+
+/* Labels wrap to different heights, so a row lines up on its controls. A group
+   of fields keeps its fields under its own heading. */
+:where(.accounting-page) .form-grid > :is(label, div.field) {
+  align-content: end;
+}
+
+:where(.accounting-page) .form-grid > fieldset {
   align-content: start;
 }
 
@@ -253,13 +263,88 @@
   max-width: var(--reading-width);
 }
 
+/* A heading inside a form starts a new part of it. */
+.accounting-page form .form-grid ~ :is(h2, h3) {
+  margin-top: var(--space-6);
+}
+
 .accounting-page form button {
   justify-self: start;
   margin-top: var(--space-4);
 }
 
+/* A row of actions spaces itself, so its buttons and its file label share a line. */
+.accounting-page .calc-utility-actions > * {
+  margin-block: 0;
+}
+
+.accounting-page .calc-example-actions {
+  margin-top: var(--space-3);
+}
+
+/* A label beside its box suits a tick box. A field's label sits over its
+   control: beside it, 'Fuel' broke in two. */
+.accounting-page form fieldset label:not([hidden]):has(> :is(input:not([type="radio"], [type="checkbox"], [type="file"]), select, textarea)) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  min-height: 0;
+}
+
+.accounting-page form div.field > label {
+  min-height: 0;
+}
+
+/* Choices take the bordered options of the Tools page's Delivery filter, each
+   question on its own row of the form. */
+.accounting-page form fieldset:not([hidden]):has(> label > input[type="radio"]) {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: var(--space-2);
+}
+
+.accounting-page form fieldset:has(> label > input[type="radio"]) > :not(label) {
+  flex-basis: 100%;
+}
+
+.accounting-page form fieldset > label:has(> input[type="radio"]) {
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: var(--rule-thin) solid var(--colour-rule-strong);
+  border-radius: var(--radius-control);
+  font-variant-numeric: tabular-nums;
+}
+
+.accounting-page form fieldset > label:has(> input[type="radio"]:checked) {
+  border-color: var(--colour-ink);
+  background: var(--colour-stamp-wash);
+}
+
+.accounting-page form fieldset > label > input[type="radio"] {
+  margin-top: 0;
+}
+
+/* As on the Tools page, the option carries the focus ring and its radio keeps
+   the thin outline. */
+.accounting-page form fieldset > label:has(> input[type="radio"]:focus-visible) {
+  outline: 0.1875rem solid var(--colour-ink);
+  outline-offset: 0.1875rem;
+}
+
+.accounting-page form fieldset > label > input[type="radio"]:focus-visible {
+  outline-width: var(--rule-thin);
+}
+
+/* A note between fields has its own row, so it does not push one of them down. */
+:where(.accounting-page) .form-grid > .field-note {
+  grid-column: 1 / -1;
+  margin-block: 0;
+}
+
 /* The result is the record the reader came for: an accent rule over the
-   inputs line, then its figures as the Coal LSL page's result rows. */
+   answer, then its working as the Coal LSL page's result rows. */
 .accounting-page output {
   display: block;
   container-type: inline-size;
@@ -310,10 +395,6 @@
   border-bottom: 0;
 }
 
-:where(.accounting-page) .result-row--principal {
-  font-size: var(--text-lead);
-}
-
 :where(.accounting-page) .result-note {
   display: block;
   margin-top: var(--space-3);
@@ -343,6 +424,40 @@
   }
 }
 
+/* The answer leads, in the large figures of the Rates page, and its working
+   and the inputs it used follow. The markup keeps the order of the working, so
+   the sentence a screen reader hears and the copied text do not change. */
+.accounting-page output:not([hidden]):has(> .result-rows) {
+  display: flex;
+  flex-direction: column;
+}
+
+.accounting-page output > .result-inputs:not(.result-example) {
+  order: 1;
+  margin-top: var(--space-3);
+}
+
+.accounting-page output .result-rows > .result-row--principal {
+  display: grid;
+  order: -1;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  padding-block: 0 var(--space-3);
+  border-bottom: var(--rule-thin) solid var(--colour-rule);
+  font-size: var(--text-lead);
+}
+
+.accounting-page output .result-rows > .result-row--principal strong {
+  font-size: clamp(1.5rem, 9cqi, 2.75rem);
+  line-height: 1.15;
+  text-align: start;
+}
+
+.accounting-page output .result-rows > :is(.result-row--principal:only-child, .result-row:has(+ .result-row--principal:last-child)) {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
 /* The compact calculators opt in to a split view on wide screens: inputs on
    the left, the result and its sources on the right. Source order stays
    fieldset, result, sources, so reading and keyboard order do not change,
@@ -351,6 +466,9 @@
   .accounting-page form.calculator-split {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    /* The last row takes the height the inputs have left over, so the result,
+       its buttons and its sources stay together. */
+    grid-template-rows: repeat(11, auto) 1fr;
     column-gap: var(--space-7);
     align-items: start;
     max-width: none;
@@ -358,7 +476,7 @@
 
   :where(.accounting-page) .calculator-split > fieldset {
     grid-column: 1;
-    grid-row: 1 / span 3;
+    grid-row: 1 / span 12;
   }
 
   :where(.accounting-page) .calculator-split > output,
@@ -415,7 +533,20 @@
   display: none;
 }
 
+:where(.accounting-page) .sources-applied ul {
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-4) var(--space-6);
+  font-size: var(--text-small);
+}
+
 @media print {
+  .sources-applied summary {
+    list-style: none;
+  }
+  .sources-applied details::details-content {
+    content-visibility: visible;
+    block-size: auto;
+  }
   :where(.accounting-page) .question-controls,
   :where(.accounting-page) .question-topics,
   :where(.accounting-page) .question-select,

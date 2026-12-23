@@ -4432,8 +4432,7 @@ a.tools-spotlight__card:is(:hover, :active, :focus-visible) > :is(span, strong) 
   gap: var(--space-2);
 }
 
-.calc-example-actions,
-.calc-year-switcher {
+.calc-example-actions {
   grid-column: 1 / -1;
   margin-bottom: var(--space-3);
 }
@@ -4446,21 +4445,6 @@ output.is-stale > strong:first-child {
   background: var(--colour-stamp-wash);
 }
 
-.calc-year-switcher {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-  margin-inline-end: var(--space-2);
-}
-
-.calc-year-switcher__label {
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  color: var(--colour-ink-soft);
-}
-
-.calc-year-switcher__btn,
 .calc-utility-btn {
   display: inline-flex;
   align-items: center;
@@ -4477,14 +4461,6 @@ output.is-stale > strong:first-child {
   cursor: pointer;
 }
 
-.calc-year-switcher__btn[aria-pressed="true"] {
-  border-color: var(--colour-stroke);
-  background: var(--colour-stamp-wash);
-  font-weight: 600;
-}
-
-.calc-year-switcher__btn:hover,
-.calc-year-switcher__btn:focus-visible,
 .calc-utility-btn:hover,
 .calc-utility-btn:focus-visible,
 .calc-utility-file:focus-within {
@@ -4515,14 +4491,16 @@ output.is-stale > strong:first-child {
   font-size: var(--text-caption);
 }
 
-.calc-refinements {
+.calc-refinements,
+.sources-applied > details {
   margin-block: var(--space-4);
   border: var(--rule-thin) solid var(--colour-rule);
   border-radius: var(--radius-control);
   background: var(--colour-paper-raised);
 }
 
-.calc-refinements > summary {
+.calc-refinements > summary,
+.sources-applied > details > summary {
   display: list-item;
   min-height: 44px;
   padding: var(--space-3) var(--space-4);
@@ -4531,7 +4509,7 @@ output.is-stale > strong:first-child {
   cursor: pointer;
 }
 
-.calc-refinements > summary h2 {
+:is(.calc-refinements, .sources-applied > details) > summary :is(h2, h3) {
   display: inline;
   margin: 0;
   padding: 0;
@@ -4583,7 +4561,7 @@ output.is-stale > strong:first-child {
   .cash-chart__controls,
   .calc-utility-bar,
   .calc-example-actions,
-  .calc-year-switcher,
+  .calc-year-note,
   output.is-stale,
   .toc-disclosure,
   .question-index,

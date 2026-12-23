@@ -680,6 +680,18 @@ whilst the field it names is blank or 0. A list of more than 8 names the first
 device had saved is not an edit, and nothing is named after Clear all inputs.
 The opening example itself does not change.
 
+Each calculator result leads with its answer in large type, then its working,
+then the inputs it used (23 December 2026). The markup keeps the order of the
+working, so copied text and what a screen reader announces do not change.
+Choices take the bordered options of the Tools page's Delivery filter, each
+question on its own row. Labels sit over their controls, fields that share a
+row line up on those controls, and a group of fields starts under its own
+heading. A note between fields has its own row. The form starts on the title's
+left edge. 'Sources applied' folds, and print shows it in full. The form's own
+income year field is the only year picker: a note under it says that the
+choice carries across calculators on the device, and a change needs Calculate
+like any other edit.
+
 Tools uses smaller gaps around its introduction and supporting sections to
 keep the task chooser and delivery labels within the existing page-length
 limits. Print mode renders warning text in black.

@@ -267,15 +267,15 @@ test('structured lines, entity selections and cleared optional amounts survive a
   await recipient.close();
 });
 
-test('TO-3: global income-year switcher persists across multi-year calculators, syncs tabs and skips single-year/embed', async ({ page, context }) => {
+test('TO-3: the income year chosen persists across multi-year calculators, syncs tabs and skips single-year/embed', async ({ page, context }) => {
   await page.goto('/tools/individual-tax/income-tax/');
   const form = page.locator('#income-tax form');
   await waitForCalculator(form);
 
-  const switcher = form.locator('.calc-year-switcher');
-  await expect(switcher).toBeVisible();
-  await switcher.getByRole('button', { name: '2025-26', exact: true }).click();
-  await expect(form.locator('input[name="year"][value="2025-26"]')).toBeChecked();
+  // One year picker: the form's own. A note says that the choice carries.
+  await expect(form.getByRole('button', { name: /^20\d\d-\d\d$/ })).toHaveCount(0);
+  await expect(form.locator('.calc-year-note')).toContainText('Your income year carries across calculators on this device.');
+  await form.getByRole('radio', { name: '2025-26', exact: true }).check();
   expect(await page.evaluate(() => localStorage.getItem('duguid:income-year'))).toBe('2025-26');
 
   // Second multi-year calculator picks up persisted preference.
@@ -287,16 +287,16 @@ test('TO-3: global income-year switcher persists across multi-year calculators, 
 
   // Switch back to 2026-27 on tab 1: tab 2 syncs via storage event while preserving entered salary.
   await form2.locator('#take-home-salary').fill('88000');
-  await switcher.getByRole('button', { name: '2026-27', exact: true }).click();
+  await form.getByRole('radio', { name: '2026-27', exact: true }).check();
   await expect(form2.locator('input[name="year"][value="2026-27"]')).toBeChecked();
   await expect(form2.locator('#take-home-salary')).toHaveValue('88000');
   await tab2.close();
 
-  // Single-year calculator has NO global year switcher.
+  // A single-year calculator has no year to carry.
   await page.goto('/tools/business-calculators/gst/');
   const gstForm = page.locator('form[data-calculator="gst"]');
   await waitForCalculator(gstForm);
-  await expect(gstForm.locator('.calc-year-switcher')).toHaveCount(0);
+  await expect(gstForm.locator('.calc-year-note')).toHaveCount(0);
 
   // Embedded calculator stays isolated (no utility bar, keeps default year).
   await page.goto('/tools/individual-tax/income-tax/embed/');
@@ -413,12 +413,53 @@ test('TO-3: throwing localStorage getter does not interrupt year switching or ca
   await page.goto('/tools/individual-tax/income-tax/');
   const form = page.locator('#income-tax form');
   await waitForCalculator(form);
-  await form.locator('.calc-year-switcher').getByRole('button', { name: '2025-26', exact: true }).click();
-  await expect(form.locator('input[name="year"][value="2025-26"]')).toBeChecked();
+  await form.getByRole('radio', { name: '2025-26', exact: true }).check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-inputs')).toContainText('2025-26');
-  const nextYear = form.locator('.calc-year-switcher').getByRole('button', { name: '2026-27', exact: true });
-  await nextYear.click();
-  await expect(nextYear).toBeFocused();
+  await form.getByRole('radio', { name: '2026-27', exact: true }).check();
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-inputs')).toContainText('2026-27');
+});
+
+test('calculator look: the answer leads, fields line up and hidden questions stay hidden', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/tools/individual-tax/income-tax/');
+  const form = page.locator('#income-tax form');
+  await waitForCalculator(form);
+  const box = locator => locator.boundingBox();
+  expect((await box(form)).x).toBeCloseTo((await box(page.locator('h1'))).x, 0);
+  // The answer is above its working and its inputs line, though the markup keeps the order of the working.
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form).toHaveAttribute('data-calculated', 'true');
+  const answer = await box(form.locator('output .result-row--principal'));
+  expect(answer.y).toBeLessThan((await box(form.locator('output .result-row:not(.result-row--principal)').first())).y);
+  expect(answer.y).toBeLessThan((await box(form.locator('output > .result-inputs').first())).y);
+  // Fields that share a row line up on their controls, whatever their labels wrap to.
+  const bottom = async id => { const b = await box(form.locator(id)); return b.y + b.height; };
+  expect(await bottom('#income-tax-income')).toBeCloseTo(await bottom('#income-tax-fringe'), 0);
+  // The sources open on request, and print shows them either way.
+  const sources = form.locator('.sources-applied');
+  await expect(sources.locator('li').first()).toBeHidden();
+  await sources.locator('summary').click();
+  await expect(sources.locator('li').first()).toBeVisible();
+  await sources.locator('summary').click();
+  await page.emulateMedia({ media: 'print' });
+  expect((await box(sources.locator('ul.sources'))).height).toBeGreaterThan(100);
+  await page.emulateMedia({ media: 'screen' });
+
+  // The dedicated home office question applies to 2020-21 and 2021-22 only.
+  await page.goto('/tools/individual-tax/work-expenses/');
+  const expenses = page.locator('form[data-calculator]');
+  await waitForCalculator(expenses);
+  const office = expenses.getByRole('group', { name: 'A dedicated home office' });
+  await expect(office).toBeHidden();
+  await expenses.getByRole('radio', { name: '2021-22', exact: true }).check();
+  await expect(office).toBeVisible();
+
+  // Each group's fields sit under its own heading, with each label over its control.
+  await page.goto('/tools/business-calculators/tourist-refund/');
+  const refund = page.locator('form[data-calculator]');
+  await waitForCalculator(refund);
+  const [first, second] = await Promise.all(['Item 1', 'Item 2 (optional)'].map(name => box(refund.getByRole('group', { name, exact: true }).locator('select').first())));
+  expect(first.y).toBeCloseTo(second.y, 0);
 });
