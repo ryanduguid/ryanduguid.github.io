@@ -205,6 +205,12 @@ fn the_3_parts_together_run_every_check_once() {
     parts.sort();
     whole.sort();
     assert_eq!(parts, whole);
+    let mut quick = run(&["--quick"]);
+    let mut rest = run(&["--rest"]);
+    rest.retain(|command| command[0] != "cargo");
+    quick.sort();
+    rest.sort();
+    assert_eq!(quick, rest);
     // 2 parts in one command would silently run only the first.
     let mut host = Recorder::default();
     assert_eq!(

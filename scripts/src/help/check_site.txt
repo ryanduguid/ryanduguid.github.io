@@ -1,5 +1,5 @@
 usage: site-tools check_site [-h] [--offline] [--ci]
-                             [--ci-metadata-only | --links | --mutations | --rest]
+                             [--ci-metadata-only | --links | --mutations | --rest | --quick]
 
 Run every repository-defined site check through one documented command.
 Checks after the build all run; failures are listed together at the end.
@@ -13,3 +13,4 @@ options:
   --links             run the link check only
   --mutations         run the mutation check only
   --rest              run every other check
+  --quick             run every other check but the Rust tests, before a push

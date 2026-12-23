@@ -26,6 +26,8 @@ site-tools check_site
 Use `site-tools check_site --offline` to skip external requests while
 checking the built pages and local links. CI runs the checks as 3 jobs side by
 side, `--links`, `--mutations` and `--rest`, which together cover the whole list.
+Before a push, `site-tools check_site --quick` runs the rest without the Rust test suites, so
+a stale feed, text copy or design baseline shows up first.
 CI uses `site-tools check_site --ci`:
 pull requests whose changed files contain no links, templates or front matter
 use offline checks, as do HTML changes limited to plain paragraph text in pages

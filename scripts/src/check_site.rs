@@ -124,6 +124,15 @@ impl Check {
         }
     }
 
+    /// Whether this check runs under the option. `--quick` is the rest without the Rust test
+    /// suites, whose build takes longer than every other check together.
+    fn runs_under(&self, option: &str) -> bool {
+        match option {
+            "--quick" => self.part() == "--rest" && !matches!(self, Check::Tests(_)),
+            part => part == self.part(),
+        }
+    }
+
     /// The command line, given the `site-tools` executable.
     pub fn argv(&self, exe: &str) -> Vec<String> {
         match self {
@@ -305,8 +314,15 @@ const PARSER: crate::pyargs::Parser = crate::pyargs::Parser {
         "--links",
         "--mutations",
         "--rest",
+        "--quick",
     ],
-    exclusive: &["--ci-metadata-only", "--links", "--mutations", "--rest"],
+    exclusive: &[
+        "--ci-metadata-only",
+        "--links",
+        "--mutations",
+        "--rest",
+        "--quick",
+    ],
     required: false,
 };
 
@@ -358,7 +374,7 @@ fn prepare_site(
     root: &Path,
     part: Option<&str>,
 ) -> Result<PathBuf, String> {
-    let runs = |step: &&Check| part.is_none_or(|part| part == step.part());
+    let runs = |step: &&Check| part.is_none_or(|part| step.runs_under(part));
     for step in BEFORE_BUILD.iter().filter(runs) {
         run_required(host, step, exe, root)?;
     }
@@ -392,7 +408,7 @@ fn run_checks(
     let mut failed: Vec<(i32, String)> = Vec::new();
     let steps: Vec<&Check> = CHECKS
         .iter()
-        .filter(|step| part.is_none_or(|part| part == step.part()))
+        .filter(|step| part.is_none_or(|part| step.runs_under(part)))
         .collect();
     for step in &steps {
         // A pull request warns on links still failing with HTTP 429, 5xx or a timeout
@@ -452,7 +468,7 @@ pub fn main_with(root: &Path, args: &[String], host: &mut dyn Host) -> Result<u8
     run_checks(
         root,
         host,
-        ["--links", "--mutations", "--rest"]
+        ["--links", "--mutations", "--rest", "--quick"]
             .into_iter()
             .find(|part| flags.contains(part)),
         offline,
