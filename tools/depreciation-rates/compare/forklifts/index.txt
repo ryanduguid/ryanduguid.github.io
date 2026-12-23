@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/forklifts/
 
 Rows named or headed ‘Forklifts’ most often have an effective life of 11 years: 6 of the 8 that the Commissioner’s 2025 effective life determination lists across 6 industries and Table B.
 
-Published 20 December 2026. Page updated 20 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 24 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -48,6 +48,8 @@ Forklifts not used in waste handling | Waste treatment and disposal services | 1
 
 The depreciation calculator uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.
 
+Another rule can apply instead. The instant asset write-off calculator is for a small business using simplified depreciation. The depreciation pools calculator covers low-value pools and the general small business pool.
+
 ## Source
 
 Schedule 2 of the Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (F2025L01097) was registered on 15 September 2025 and checked on 13 November 2026. Download the register data (JSON) or read how the data was checked.
@@ -73,6 +75,8 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Forklifts used in waste handling: https://duguid.com.au/tools/depreciation-rates/industry/waste-treatment-and-disposal-services/forklifts-used-in-waste-handling/
 - Forklifts not used in waste handling: https://duguid.com.au/tools/depreciation-rates/industry/waste-treatment-and-disposal-services/forklifts-not-used-in-waste-handling/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- instant asset write-off calculator: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
+- depreciation pools calculator: https://duguid.com.au/tools/business-calculators/depreciation-pools/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

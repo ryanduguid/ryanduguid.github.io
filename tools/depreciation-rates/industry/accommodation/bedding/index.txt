@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/accommodation/be
 
 ‘Guestroom assets: Bedding (including mattress protectors, pillows and sheets)’, for an asset used in Accommodation, has an effective life of 2 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2005.
 
-Published 14 November 2026. Page updated 21 December 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 24 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -44,7 +44,9 @@ Window blinds and curtains | 6 years | 16.67% | 33.33%
 
 ## Work out a deduction
 
-The depreciation calculator uses your cost, start date and this effective life of 2 years to work out each year’s decline in value.
+The depreciation calculator opens with this effective life of 2 years filled in. Enter your cost and start date to work out each year’s decline in value.
+
+Another rule can apply instead. The instant asset write-off calculator is for a small business using simplified depreciation. The depreciation pools calculator covers low-value pools and the general small business pool.
 
 ## Source
 
@@ -62,7 +64,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Bed spreads, blankets and quilts: https://duguid.com.au/tools/depreciation-rates/industry/accommodation/bed-spreads-blankets-and-quilts/
 - Clocks and clock radios: https://duguid.com.au/tools/depreciation-rates/industry/accommodation/clocks-and-clock-radios/
 - Window blinds and curtains: https://duguid.com.au/tools/depreciation-rates/industry/accommodation/window-blinds-and-curtains/
-- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
+- depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction&life=2
+- instant asset write-off calculator: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
+- depreciation pools calculator: https://duguid.com.au/tools/business-calculators/depreciation-pools/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

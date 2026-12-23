@@ -10,6 +10,7 @@ use crate::effective_life_pages::figures::{count, years};
 use crate::effective_life_pages::group::{ending, opening};
 use crate::effective_life_pages::head::{TITLE_MAX, esc};
 use crate::effective_life_pages::load::{Data, Source, Table};
+use crate::effective_life_pages::notes::POOLS_AND_WRITE_OFF;
 use crate::effective_life_pages::site::{
     RowRef, Site, index_name, index_url as site_index_url, self_entry,
 };
@@ -239,7 +240,7 @@ pub fn render(site: &Site, index: usize) -> String {
     }
     out.push_str(&related_section(site, index));
     out.push_str(&format!(
-        "        <section id=\"work-it-out\">\n        <h2>Work out a deduction</h2>\n        <p>The <a href=\"{BASE_URL}#deduction\">depreciation calculator</a> uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.</p>\n        </section>\n"
+        "        <section id=\"work-it-out\">\n        <h2>Work out a deduction</h2>\n        <p>The <a href=\"{BASE_URL}#deduction\">depreciation calculator</a> uses your cost, start date and the effective life of the row that applies to work out each year’s decline in value.</p>\n{POOLS_AND_WRITE_OFF}        </section>\n"
     ));
     out.push_str(&ending(site, &trail, &head.description));
     out

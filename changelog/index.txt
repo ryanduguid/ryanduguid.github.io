@@ -13,6 +13,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+24 December 2026 | Each asset page in depreciation rates now opens the calculator with that asset’s effective life filled in, says when a capped life may replace it, and links to the instant asset write-off and depreciation pools calculators.
 23 December 2026 | The Claude Code and Codex commands in the AI tools installation guide name release 0.17.2 of Aus Accounting MCP. Without a version, uvx can run an older copy that is already installed.
 23 December 2026 | The small business roll-over in CGT roll-overs shows the gain that comes back, and when, if no replacement asset is listed and nothing qualifies in time. The tool for a browser’s AI assistant now returns the roll-over’s warnings too.
 23 December 2026 | Announced tax measures adds 11 measures from the mid-year update of December 2026 (MYEFO 2026-27), making 38, and updates the stage of 7 others, including Pillar Two and crypto-asset reporting.
@@ -371,6 +372,9 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- depreciation rates: https://duguid.com.au/tools/depreciation-rates/
+- instant asset write-off: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
+- depreciation pools: https://duguid.com.au/tools/business-calculators/depreciation-pools/
 - AI tools installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - CGT roll-overs: https://duguid.com.au/tools/business-calculators/cgt-rollover/
 - Announced tax measures: https://duguid.com.au/rates/announced-not-yet-law/
@@ -439,12 +443,10 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - ESIC tax offset: https://duguid.com.au/tools/business-calculators/esic/
 - portable LSL levy: https://duguid.com.au/tools/business-calculators/portable-lsl-levy/
 - employee share scheme discount calculator: https://duguid.com.au/tools/individual-tax/ess-discount/
-- depreciation register: https://duguid.com.au/tools/depreciation-rates/
 - depreciation register data file: https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
 - blackhole expenditure: https://duguid.com.au/tools/business-calculators/blackhole-expenditure/
 - leave provisions: https://duguid.com.au/tools/business-calculators/leave-provisions/
-- instant asset write-off: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 - super lump sum tax calculator: https://duguid.com.au/tools/business-calculators/super-benefit-tax/
 - sole trader against company: https://duguid.com.au/tools/business-calculators/sole-trader-company/
 - 183-day residency day count: https://duguid.com.au/tools/individual-tax/residency-days/

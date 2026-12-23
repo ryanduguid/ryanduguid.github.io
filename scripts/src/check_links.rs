@@ -615,8 +615,9 @@ impl<'a> Checker<'a> {
 
     /// True when a same-origin target declares an element whose id or name is the
     /// fragment, literally or percent-decoded, or the fragment is the document top, or
-    /// the target passes any fragment. Each target is read once: thousands of effective
-    /// life pages link to the same few pages.
+    /// the target passes any fragment. Text after an `&` fills in the form the id names,
+    /// as in `#deduction&life=5`, so only the id has to exist. Each target is read once:
+    /// thousands of effective life pages link to the same few pages.
     fn fragment_exists(&mut self, target: &Path, fragment: &str) -> Result<bool, String> {
         let decoded = pyurl::unquote(fragment, false).expect("replace never fails");
         if decoded.eq_ignore_ascii_case("top") {
@@ -626,9 +627,13 @@ impl<'a> Checker<'a> {
             let ids = fragment_targets(target)?;
             self.fragments.insert(target.to_path_buf(), ids);
         }
-        Ok(self.fragments[target]
-            .as_ref()
-            .is_none_or(|ids| ids.contains(fragment) || ids.contains(&decoded)))
+        Ok(self.fragments[target].as_ref().is_none_or(|ids| {
+            ids.contains(fragment)
+                || ids.contains(&decoded)
+                || fragment
+                    .split_once('&')
+                    .is_some_and(|(id, _)| ids.contains(id))
+        }))
     }
 
     /// The run's one progress line: a line per link or file buried the failures.
