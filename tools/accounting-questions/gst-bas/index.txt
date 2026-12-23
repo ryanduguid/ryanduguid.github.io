@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/accounting-questions/gst-bas/
 
 Practical steps, records and official guidance on GST and BAS.
 
-10 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
+10 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -190,7 +190,7 @@ You can generally correct a GST error on a later BAS lodged within the period of
 1. Record the original period, error type, amount, discovery date and supporting transactions.
 2. Apply the ATO’s correction conditions and retain the approved amendment or later-period adjustment.
 
-Do not choose a later-period correction without checking the period of review and the 4-year credit time limit.
+Do not choose a later-period correction without checking the period of review, the 4-year credit time limit and, if you underpaid, the time and value limits for debit errors.
 
 GST corrections calculator · ATO GST guidance · How to correct GST errors · GST errors that can’t be corrected on a later BAS
 

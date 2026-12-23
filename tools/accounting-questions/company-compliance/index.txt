@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/accounting-questions/company-compliance/
 
 Practical steps, records and official guidance on companies and trusts.
 
-10 of 10 answers checked between 27 September 2026 and 21 December 2026. Other guidance reviewed 11 September 2026. Page updated 21 December 2026.
+10 of 10 answers checked between 27 September 2026 and 21 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -31,7 +31,7 @@ All 10 answers are available below. JavaScript adds search, selection and checkl
 The 25% rate applies to a base rate entity: a company with aggregated turnover under $50 million and no more than 80% of its assessable income from base rate entity passive income. Other companies pay 30%. Test the company’s income and aggregated turnover conditions for the relevant year.
 
 1. Reconcile taxable income, passive income categories and connected entity information.
-2. Use the existing company tax example only after the inputs and applicable conditions have been established.
+2. Use the calculator only after the inputs and applicable conditions have been established.
 
 The calculator applies the base rate entity test to the figures you enter; accounting profit alone does not settle it.
 
@@ -50,7 +50,7 @@ Wages and director’s fees are assessable income to you, and the company must w
 1. Gather payroll records, dividend documents or loan terms and trace each payment.
 2. Review withholding, super, franking and Division 7A consequences before posting or reclassifying it.
 
-Changing the ledger label does not change the underlying transaction.
+Changing the ledger label does not change the underlying transaction. The calculator compares the tax on salary and dividends; it does not show how to record a payment.
 
 Salary or dividend calculator · Corporate tax measures and assurance · Using business money and assets · Types of payments to employees · Loans by private companies
 
@@ -65,7 +65,7 @@ Link to question 82
 A payment, loan or forgiven debt from a private company to a shareholder or their associate can be treated as a dividend under Division 7A, generally unfranked. A loan avoids this if it is fully repaid, or put under a complying written agreement, before the company’s lodgment day. Review company payments, loans and debt forgiveness involving shareholders or associates under Division 7A.
 
 1. Reconcile the person’s account and gather agreements, dates and repayment evidence.
-2. Use the existing review case to organise the evidence and identify unresolved legal questions.
+2. Organise the evidence and list the legal questions still to be resolved.
 
 The calculator gives a minimum yearly repayment; it does not decide whether a loan is complying or whether a deemed dividend arises.
 
@@ -82,7 +82,7 @@ Link to question 83
 The minimum yearly repayment uses the benchmark interest rate (8.77% for 2026-27 and 8.37% for 2025-26 for a 30 June year end), the unpaid balance and the remaining term. The maximum term is 7 years, or 25 years for a loan fully secured by a registered mortgage over real property. Use the minimum yearly repayment calculation for an established complying loan and the correct year.
 
 1. Gather the relevant opening balance, benchmark rate, remaining term and qualifying repayments.
-2. Reproduce the existing Division 7A case, then retain the inputs and compare required with actual qualifying repayments.
+2. Work out the minimum repayment with the calculator, keep the inputs and compare the amount with the actual qualifying repayments.
 
 Fictional worked example
 
@@ -120,7 +120,7 @@ Link to question 85
 A resolution making beneficiaries presently entitled to trust income is only effective for tax if it is made by 30 June, or earlier if the deed requires. If it isn’t effective, the trustee or other beneficiaries may be assessed instead, and a trustee may be taxed at the top rate. Build the distribution file from the deed, beneficiary position, income calculation and trustee decision.
 
 1. Check the deed and timing requirements, prepare the relevant income and distribution schedules, and retain resolutions.
-2. Use the existing trust example to separate arithmetic from missing documents and unresolved entitlement.
+2. Use the trust checks for the arithmetic only, and list missing documents and unresolved entitlements separately.
 
 The tool cannot validate a deed or cure a late or ineffective trustee decision.
 
@@ -156,7 +156,7 @@ A company car used or available for private use by an employee or their associat
 1. Gather vehicle records or expense invoices, employee contributions and any claimed exemption evidence.
 2. Apply the appropriate valuation method and reconcile the resulting taxable value to the FBT workpaper.
 
-The calculator values one car. Other benefits, such as a private expense you pay, need their own valuation, and it does not decide whether a benefit or exemption exists.
+The calculator values one car. Other benefits, such as a private expense you pay, need their own valuation, and it does not decide whether a benefit arises. It checks the electric cars exemption from the facts you enter, but no other exemption.
 
 Car fringe benefit calculator · Fringe benefits tax (FBT) · FBT rate and gross-up rates on this site · How FBT applies to cars · Expense payment fringe benefits
 

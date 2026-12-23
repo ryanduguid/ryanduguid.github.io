@@ -305,7 +305,7 @@ Source: https://duguid.com.au/tools/accounting-questions/general-tax/
 
 Practical steps, records and official guidance on tax returns.
 
-10 of 10 answers checked between 27 September 2026 and 5 December 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
+10 of 10 answers checked between 27 September 2026 and 5 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -421,7 +421,7 @@ You can pay the ATO by BPAY, direct deposit, debit card, Government EasyPay, in 
 
 This website does not collect payments or supply bank details.
 
-ATO payment plan calculator · Paying the ATO · How to pay · Other payment options
+Paying the ATO · How to pay · Other payment options
 
 The bold answer was checked on 5 December 2026.
 
@@ -532,7 +532,6 @@ The linked repositories have different scopes and supported periods. A preparati
 - Due dates for lodging and paying your BAS: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/due-dates-for-lodging-and-paying-your-bas
 - Finalise your STP data by 14 July: https://www.ato.gov.au/businesses-and-organisations/small-business-newsroom/finalise-your-stp-data-by-14-july
 - Link to question 5: https://duguid.com.au/tools/accounting-questions/general-tax/#q5
-- ATO payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
 - Paying the ATO: https://www.ato.gov.au/individuals-and-families/paying-the-ato
 - How to pay: https://www.ato.gov.au/individuals-and-families/paying-the-ato/how-to-pay
 - Other payment options: https://www.ato.gov.au/individuals-and-families/paying-the-ato/how-to-pay/other-payment-options
@@ -572,7 +571,7 @@ Source: https://duguid.com.au/tools/accounting-questions/deductions/
 
 Practical steps, records and official guidance on deductions.
 
-10 of 10 answers checked between 27 September 2026 and 18 December 2026. Other guidance reviewed 11 September 2026. Page updated 18 December 2026.
+10 of 10 answers checked between 27 September 2026 and 18 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -654,7 +653,7 @@ A logbook must cover at least 12 continuous weeks and be broadly representative 
 
 Check the ATO’s required recording period and validity conditions before relying on the logbook.
 
-Cents-per-kilometre rate table and method · Deductions you can claim · Logbook method
+Work expenses calculator · Deductions you can claim · Logbook method
 
 The bold answer was checked on 27 September 2026.
 
@@ -754,7 +753,7 @@ Yes, if your aggregated turnover is under $10 million and you use the simplified
 1. Record aggregated turnover, asset cost, acquisition and first use dates, and business use share.
 2. Check the current ATO small business depreciation rules, including exclusions and any applicable election.
 
-The calculator tests one asset at a time from the dates and costs you enter.
+The calculator tests one asset at a time from the dates and costs you enter. It does not decide whether your business is a small business entity or has chosen simplified depreciation.
 
 Instant asset write-off calculator · Starting, registering or closing a business · Instant asset write-off · $20,000 instant asset write-off, new legislation
 
@@ -830,7 +829,7 @@ Source: https://duguid.com.au/tools/accounting-questions/business-setup/
 
 Practical steps, records and official guidance on starting a business.
 
-10 of 10 answers checked between 27 September 2026 and 29 October 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
+10 of 10 answers checked between 27 September 2026 and 23 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -1007,16 +1006,16 @@ Link to question 29
 
 ### Can I offset a business loss against my salary or other income?
 
-Only if you meet the non-commercial loss rules: your income for the income requirement must be under $250,000 and you must pass one of 4 tests, such as earning at least $20,000 of assessable income from the business. Otherwise the loss is deferred. A business loss needs a separate review before it can reduce other income.
+Only if you meet the non-commercial loss rules. Usually your income for the income requirement must be under $250,000 and you must pass one of 4 tests, such as earning at least $20,000 of assessable income from the business. A primary production or professional arts business with under $40,000 of other income is excepted, and the ATO can use a discretion. Otherwise the loss is deferred. A business loss needs a separate review before it can reduce other income.
 
 1. Keep the loss calculation, activity history and records relevant to the non-commercial loss tests.
 2. Record whether an exception, test or discretion applies, or whether the loss must be deferred.
 
 A loss in the accounts does not automatically offset salary in the tax return.
 
-Sole trader tax calculator · Starting, registering or closing a business · Non-commercial losses
+Non-commercial losses calculator · Starting, registering or closing a business · Non-commercial losses
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 23 December 2026.
 
 Link to question 30
 
@@ -1063,6 +1062,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 28: https://duguid.com.au/tools/accounting-questions/business-setup/#q28
 - Types of activities in the sharing economy: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/sharing-economy-and-tax/types-of-activities-in-the-sharing-economy
 - Link to question 29: https://duguid.com.au/tools/accounting-questions/business-setup/#q29
+- Non-commercial losses calculator: https://duguid.com.au/tools/individual-tax/sole-trader/#non-commercial-losses
 - Non-commercial losses: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/losses/non-commercial-losses/what-is-a-non-commercial-loss
 - Link to question 30: https://duguid.com.au/tools/accounting-questions/business-setup/#q30
 - 100 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
@@ -1088,7 +1088,7 @@ Source: https://duguid.com.au/tools/accounting-questions/gst-bas/
 
 Practical steps, records and official guidance on GST and BAS.
 
-10 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
+10 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -1270,7 +1270,7 @@ You can generally correct a GST error on a later BAS lodged within the period of
 1. Record the original period, error type, amount, discovery date and supporting transactions.
 2. Apply the ATO’s correction conditions and retain the approved amendment or later-period adjustment.
 
-Do not choose a later-period correction without checking the period of review and the 4-year credit time limit.
+Do not choose a later-period correction without checking the period of review, the 4-year credit time limit and, if you underpaid, the time and value limits for debit errors.
 
 GST corrections calculator · ATO GST guidance · How to correct GST errors · GST errors that can’t be corrected on a later BAS
 

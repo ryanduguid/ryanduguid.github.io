@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/accounting-questions/deductions/
 
 Practical steps, records and official guidance on deductions.
 
-10 of 10 answers checked between 27 September 2026 and 18 December 2026. Other guidance reviewed 11 September 2026. Page updated 18 December 2026.
+10 of 10 answers checked between 27 September 2026 and 18 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -90,7 +90,7 @@ A logbook must cover at least 12 continuous weeks and be broadly representative 
 
 Check the ATO’s required recording period and validity conditions before relying on the logbook.
 
-Cents-per-kilometre rate table and method · Deductions you can claim · Logbook method
+Work expenses calculator · Deductions you can claim · Logbook method
 
 The bold answer was checked on 27 September 2026.
 
@@ -190,7 +190,7 @@ Yes, if your aggregated turnover is under $10 million and you use the simplified
 1. Record aggregated turnover, asset cost, acquisition and first use dates, and business use share.
 2. Check the current ATO small business depreciation rules, including exclusions and any applicable election.
 
-The calculator tests one asset at a time from the dates and costs you enter.
+The calculator tests one asset at a time from the dates and costs you enter. It does not decide whether your business is a small business entity or has chosen simplified depreciation.
 
 Instant asset write-off calculator · Starting, registering or closing a business · Instant asset write-off · $20,000 instant asset write-off, new legislation
 

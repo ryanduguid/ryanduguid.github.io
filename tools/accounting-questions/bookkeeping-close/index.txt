@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/
 
 Practical steps, records and official guidance on bookkeeping and close.
 
-1 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
+1 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -78,7 +78,7 @@ Code the private payment according to the entity and the person’s relationship
 1. Keep the receipt, purpose and repayment evidence, and separate any business portion.
 2. For a sole trader, review drawings; for a company, review the director or shareholder account and tax consequences.
 
-A company payment cannot automatically be treated as sole-trader drawings.
+A company payment cannot automatically be treated as sole-trader drawings. The calculator gives the minimum yearly repayment on a company loan; it does not show how to record the purchase.
 
 Division 7A minimum repayment calculator · Record keeping for business
 
@@ -123,11 +123,11 @@ Link to question 56
 Split each repayment using the loan statement and the agreement. Interest is a finance cost; principal reduces the loan balance.
 
 1. Reconcile opening principal, advances, principal repayments and closing principal.
-2. Use the loan calculator to sense-check a fixed-rate monthly schedule, then compare with the lender’s statement.
+2. Use the loan calculator to sense-check a fixed-rate schedule, then compare with the lender’s statement.
 
-Fees, daily interest, variable rates and balloons need the actual lender schedule.
+Fees, daily interest and variable rates need the actual lender schedule.
 
-Monthly loan payment calculator · Set up a cash flow statement
+Loan repayment schedule calculator · Set up a cash flow statement
 
 Link to question 57
 
@@ -209,7 +209,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Records you need to keep for longer than five years: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/record-keeping-for-business/overview-of-record-keeping-rules-for-business/records-to-keep-longer-than-five-years
 - Link to question 55: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q55
 - Link to question 56: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q56
-- Monthly loan payment calculator: https://duguid.com.au/tools/business-calculators/loan/
+- Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/
 - Set up a cash flow statement: https://business.gov.au/finance/cash-flow/set-up-a-cash-flow-statement
 - Link to question 57: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q57
 - Depreciation rates and deduction: https://duguid.com.au/tools/depreciation-rates/

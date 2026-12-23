@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/accounting-questions/business-setup/
 
 Practical steps, records and official guidance on starting a business.
 
-10 of 10 answers checked between 27 September 2026 and 29 October 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
+10 of 10 answers checked between 27 September 2026 and 23 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -185,16 +185,16 @@ Link to question 29
 
 ### Can I offset a business loss against my salary or other income?
 
-Only if you meet the non-commercial loss rules: your income for the income requirement must be under $250,000 and you must pass one of 4 tests, such as earning at least $20,000 of assessable income from the business. Otherwise the loss is deferred. A business loss needs a separate review before it can reduce other income.
+Only if you meet the non-commercial loss rules. Usually your income for the income requirement must be under $250,000 and you must pass one of 4 tests, such as earning at least $20,000 of assessable income from the business. A primary production or professional arts business with under $40,000 of other income is excepted, and the ATO can use a discretion. Otherwise the loss is deferred. A business loss needs a separate review before it can reduce other income.
 
 1. Keep the loss calculation, activity history and records relevant to the non-commercial loss tests.
 2. Record whether an exception, test or discretion applies, or whether the loss must be deferred.
 
 A loss in the accounts does not automatically offset salary in the tax return.
 
-Sole trader tax calculator · Starting, registering or closing a business · Non-commercial losses
+Non-commercial losses calculator · Starting, registering or closing a business · Non-commercial losses
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 23 December 2026.
 
 Link to question 30
 
@@ -241,6 +241,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 28: https://duguid.com.au/tools/accounting-questions/business-setup/#q28
 - Types of activities in the sharing economy: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/sharing-economy-and-tax/types-of-activities-in-the-sharing-economy
 - Link to question 29: https://duguid.com.au/tools/accounting-questions/business-setup/#q29
+- Non-commercial losses calculator: https://duguid.com.au/tools/individual-tax/sole-trader/#non-commercial-losses
 - Non-commercial losses: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/losses/non-commercial-losses/what-is-a-non-commercial-loss
 - Link to question 30: https://duguid.com.au/tools/accounting-questions/business-setup/#q30
 - 100 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/

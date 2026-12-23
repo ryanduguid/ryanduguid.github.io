@@ -96,37 +96,37 @@
       "2b28b691acaa1a91d742a624895ecb8e2958db69675c7f925010e285ea41cbe8"
     ],
     "tools/accounting-questions/bookkeeping-close/index.html": [
-      "9ef3f6fd8c7835a40a6718ccdbe6b4c660871288f68c3fcc4f0b3bcda630dd4c"
+      "a4b67b7b95ed88538540b8bdb6284269cbd56410ff57aae119e47f57f95bdf80"
     ],
     "tools/accounting-questions/business-setup/index.html": [
-      "a21cb05cd27930ea29f1b82bd4a2e228df93cd85fd67bf93bbc7ee9abafd32a8"
+      "97bd0828dedfe9d122300b7a1d27134e48a1453b8de219bb240b2d4d46d03ef0"
     ],
     "tools/accounting-questions/cash-flow/index.html": [
       "e68154f980e972d10212c9386446e5bc846e70e821293a14ffda0703d645f8d1"
     ],
     "tools/accounting-questions/company-compliance/index.html": [
-      "3ccd730db3a8eee7e311559a8e931b464ed333546521ced476adb94faf3830e2"
+      "383740c47fa0bbdc04b47485a2b229e5a99c9599bbb9e565f46f8fabcbf33d5d"
     ],
     "tools/accounting-questions/deductions/index.html": [
-      "012d17425a5ac72567c0b160712f5ef095c2a13e8d36f6c6f3926defa5c6f74e"
+      "ff823a88924e98daa506d55a6303b12ca6dd48b7168640530881f66fb4812578"
     ],
     "tools/accounting-questions/general-tax/index.html": [
-      "dc71540a51bc85166053455679c828ab57e0793eb1730685bfa6892de9b0c1de"
+      "190351de1451452520e0469dce5d06f3d9d01fde4536fa7b8bdad66588ac6a00"
     ],
     "tools/accounting-questions/gst-bas/index.html": [
-      "a6a3a7704fb5d4bb0396eafbbf34461f8b1ef0a3438d2c8b19a3468632df266b"
+      "ccf9f4f32a10b276c260b2743c1f6d226afaa087da2d72a8f78fe4ee7cebbd74"
     ],
     "tools/accounting-questions/index.html": [
       "c3bcce1fa6dc09a07ca7d266e1059579e8996c15074dbe535a1de5618974998d"
     ],
     "tools/accounting-questions/investments-local/index.html": [
-      "af5622fb73d65d03e799e73e2647028b7c843e3cd3ba6a851046c230c21f7e1f"
+      "2a4ef0567e07cc5d73a82efa9e00c99046fef4452f5e378e9d3193c91536f47a"
     ],
     "tools/accounting-questions/management-reporting/index.html": [
-      "1a45dfbfa9d47d2ca49a04edfe5ae31fd249ca9166bfec0781b765bf6a28e0f5"
+      "166a9a9d6fb6332b7ca544674bf0bac7d08fd4bfe6a72cdcd24efba17d83a0a4"
     ],
     "tools/accounting-questions/payroll-super/index.html": [
-      "302ec0c5c7cd038edc97b2577e014d6b517bcafd8d8f65754d089001924a1971"
+      "4c56b4f6b2ce65936cbe22eb52cfba40d7184f600b6ea10d96cd603db3f8cdc2"
     ],
     "tools/ai-governance-accounting-firms/index.html": [
       "c72e7394820d0181e927f9d37f7512c3f8e33404651bc730a98848e7a1deec87"
@@ -626,7 +626,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "3894b71ba063a0ce156111fd2ff14a9dc9c863b92cbfc1c603646aab330d2370"
+    "sitemap.xml": "9ff46e95842771cbe5bd0a5d7a6b6974ad250d5e7678dad54809079eab2cc1f9"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

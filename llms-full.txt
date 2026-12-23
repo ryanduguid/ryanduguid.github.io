@@ -1015,13 +1015,13 @@ Tasmania payroll tax annual adjustment (Example 1: $2,400,000 TAS only; Example 
 
 ## How figures are checked
 
-The date beside a figure is the day its source was read for this site. The check behind it depends on the kind of page.
+A date given as checked or read is the day the source was read for this site. The check behind it depends on the kind of page.
 
 - Rate tables. Each table links the law, notice or official page it was read from. The rates register also records how each of its rows was read: by a program, or by a named person. Both rows published so far, for the Coal LSL levy, were read by a program.
 - Depreciation lives. On 13 November 2026 a program compared all 7,430 effective lives with the Federal Register of Legislation’s Word version and authorised PDF of LI 2025/20. No description, life, mark or date differed.
 - Calculators. Automated tests run fictional inputs through every calculator, including values at limits and thresholds. Some also reproduce the official worked examples listed above. Many are compared with Ryan Duguid’s own australian-accounting calculators, which shows that the page follows the same method, not that the method reads the law correctly.
 - Accounting answers. A bold answer shows the day it was compared with the sources linked below it.
-- The published site. Once a day a test works out known results in 4 calculators and the depreciation finder on this site, and reads 20 depreciation pages.
+- The published site. Once a day a test works out known results in 4 calculators on this site, searches the depreciation finder and reads 20 depreciation pages.
 
 Each calculator and rate table has a link to report a wrong figure.
 
@@ -6902,6 +6902,8 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+23 December 2026 | 70 of the 100 accounting answers now open the page of this site that does the job, up from 40, and that link comes first.
+23 December 2026 | Evidence explains how figures are checked, and every calculator and rate table has a link to report a wrong figure.
 23 December 2026 | The homepage opens with a search of the whole site and a working GST calculator, then links each collection with its size. It is shorter, and the cash example and the latest releases sit further down.
 23 December 2026 | The income tax calculator now works out the seniors and pensioners tax offset for 2024-25 to 2027-28, with a spouse’s unused offset and the higher Medicare levy thresholds that come with it. An eligible single person with $34,000 of taxable income in 2025-26 now sees nil tax and levy.
 23 December 2026 | Search on Business calculators and Individual tax now leads with the closest match in its category. The rental property calculator rounds an exact half cent of loan interest up, Schedule 3 withholding rounds an exact half dollar up, so some daily amounts are $1 higher, and the thin capitalisation calculator puts a rounding cent against the right deduction.
@@ -7248,6 +7250,8 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- accounting answers: https://duguid.com.au/tools/accounting-questions/
+- how figures are checked: https://duguid.com.au/evidence/#how-figures-are-checked
 - homepage: https://duguid.com.au/
 - income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - Business calculators: https://duguid.com.au/tools/business-calculators/
@@ -9079,7 +9083,7 @@ Source: https://duguid.com.au/tools/accounting-questions/general-tax/
 
 Practical steps, records and official guidance on tax returns.
 
-10 of 10 answers checked between 27 September 2026 and 5 December 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
+10 of 10 answers checked between 27 September 2026 and 5 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -9195,7 +9199,7 @@ You can pay the ATO by BPAY, direct deposit, debit card, Government EasyPay, in 
 
 This website does not collect payments or supply bank details.
 
-ATO payment plan calculator · Paying the ATO · How to pay · Other payment options
+Paying the ATO · How to pay · Other payment options
 
 The bold answer was checked on 5 December 2026.
 
@@ -9306,7 +9310,6 @@ The linked repositories have different scopes and supported periods. A preparati
 - Due dates for lodging and paying your BAS: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/due-dates-for-lodging-and-paying-your-bas
 - Finalise your STP data by 14 July: https://www.ato.gov.au/businesses-and-organisations/small-business-newsroom/finalise-your-stp-data-by-14-july
 - Link to question 5: https://duguid.com.au/tools/accounting-questions/general-tax/#q5
-- ATO payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
 - Paying the ATO: https://www.ato.gov.au/individuals-and-families/paying-the-ato
 - How to pay: https://www.ato.gov.au/individuals-and-families/paying-the-ato/how-to-pay
 - Other payment options: https://www.ato.gov.au/individuals-and-families/paying-the-ato/how-to-pay/other-payment-options
@@ -9346,7 +9349,7 @@ Source: https://duguid.com.au/tools/accounting-questions/deductions/
 
 Practical steps, records and official guidance on deductions.
 
-10 of 10 answers checked between 27 September 2026 and 18 December 2026. Other guidance reviewed 11 September 2026. Page updated 18 December 2026.
+10 of 10 answers checked between 27 September 2026 and 18 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -9428,7 +9431,7 @@ A logbook must cover at least 12 continuous weeks and be broadly representative 
 
 Check the ATO’s required recording period and validity conditions before relying on the logbook.
 
-Cents-per-kilometre rate table and method · Deductions you can claim · Logbook method
+Work expenses calculator · Deductions you can claim · Logbook method
 
 The bold answer was checked on 27 September 2026.
 
@@ -9528,7 +9531,7 @@ Yes, if your aggregated turnover is under $10 million and you use the simplified
 1. Record aggregated turnover, asset cost, acquisition and first use dates, and business use share.
 2. Check the current ATO small business depreciation rules, including exclusions and any applicable election.
 
-The calculator tests one asset at a time from the dates and costs you enter.
+The calculator tests one asset at a time from the dates and costs you enter. It does not decide whether your business is a small business entity or has chosen simplified depreciation.
 
 Instant asset write-off calculator · Starting, registering or closing a business · Instant asset write-off · $20,000 instant asset write-off, new legislation
 
@@ -9604,7 +9607,7 @@ Source: https://duguid.com.au/tools/accounting-questions/business-setup/
 
 Practical steps, records and official guidance on starting a business.
 
-10 of 10 answers checked between 27 September 2026 and 29 October 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
+10 of 10 answers checked between 27 September 2026 and 23 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -9781,16 +9784,16 @@ Link to question 29
 
 ### Can I offset a business loss against my salary or other income?
 
-Only if you meet the non-commercial loss rules: your income for the income requirement must be under $250,000 and you must pass one of 4 tests, such as earning at least $20,000 of assessable income from the business. Otherwise the loss is deferred. A business loss needs a separate review before it can reduce other income.
+Only if you meet the non-commercial loss rules. Usually your income for the income requirement must be under $250,000 and you must pass one of 4 tests, such as earning at least $20,000 of assessable income from the business. A primary production or professional arts business with under $40,000 of other income is excepted, and the ATO can use a discretion. Otherwise the loss is deferred. A business loss needs a separate review before it can reduce other income.
 
 1. Keep the loss calculation, activity history and records relevant to the non-commercial loss tests.
 2. Record whether an exception, test or discretion applies, or whether the loss must be deferred.
 
 A loss in the accounts does not automatically offset salary in the tax return.
 
-Sole trader tax calculator · Starting, registering or closing a business · Non-commercial losses
+Non-commercial losses calculator · Starting, registering or closing a business · Non-commercial losses
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 23 December 2026.
 
 Link to question 30
 
@@ -9837,6 +9840,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 28: https://duguid.com.au/tools/accounting-questions/business-setup/#q28
 - Types of activities in the sharing economy: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/sharing-economy-and-tax/types-of-activities-in-the-sharing-economy
 - Link to question 29: https://duguid.com.au/tools/accounting-questions/business-setup/#q29
+- Non-commercial losses calculator: https://duguid.com.au/tools/individual-tax/sole-trader/#non-commercial-losses
 - Non-commercial losses: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/losses/non-commercial-losses/what-is-a-non-commercial-loss
 - Link to question 30: https://duguid.com.au/tools/accounting-questions/business-setup/#q30
 - 100 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
@@ -9862,7 +9866,7 @@ Source: https://duguid.com.au/tools/accounting-questions/gst-bas/
 
 Practical steps, records and official guidance on GST and BAS.
 
-10 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
+10 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -10044,7 +10048,7 @@ You can generally correct a GST error on a later BAS lodged within the period of
 1. Record the original period, error type, amount, discovery date and supporting transactions.
 2. Apply the ATO’s correction conditions and retain the approved amendment or later-period adjustment.
 
-Do not choose a later-period correction without checking the period of review and the 4-year credit time limit.
+Do not choose a later-period correction without checking the period of review, the 4-year credit time limit and, if you underpaid, the time and value limits for debit errors.
 
 GST corrections calculator · ATO GST guidance · How to correct GST errors · GST errors that can’t be corrected on a later BAS
 
@@ -10122,7 +10126,7 @@ Source: https://duguid.com.au/tools/accounting-questions/payroll-super/
 
 Practical steps, records and official guidance on payroll and super.
 
-10 of 10 answers checked between 27 September 2026 and 29 October 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
+10 of 10 answers checked between 27 September 2026 and 29 October 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -10166,7 +10170,7 @@ Link to question 41
 Since 1 July 2026, the fund must receive the contribution within 7 business days after payday, or within 20 business days for the first contribution for a new employee or to a new fund. Test receipt at the employee’s fund against the applicable deadline.
 
 1. Record payday, pathway, amount, remittance date and confirmed fund receipt date.
-2. Use the existing timing example to distinguish timely remittance from evidence of timely receipt.
+2. Use the calculator for the last day the fund can receive the money, and keep evidence of receipt apart from the date you paid.
 
 The calculator works out one payday for one employee; it does not show that the fund received the money.
 
@@ -10385,7 +10389,7 @@ Source: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/
 
 Practical steps, records and official guidance on bookkeeping and close.
 
-1 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
+1 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -10455,7 +10459,7 @@ Code the private payment according to the entity and the person’s relationship
 1. Keep the receipt, purpose and repayment evidence, and separate any business portion.
 2. For a sole trader, review drawings; for a company, review the director or shareholder account and tax consequences.
 
-A company payment cannot automatically be treated as sole-trader drawings.
+A company payment cannot automatically be treated as sole-trader drawings. The calculator gives the minimum yearly repayment on a company loan; it does not show how to record the purchase.
 
 Division 7A minimum repayment calculator · Record keeping for business
 
@@ -10500,11 +10504,11 @@ Link to question 56
 Split each repayment using the loan statement and the agreement. Interest is a finance cost; principal reduces the loan balance.
 
 1. Reconcile opening principal, advances, principal repayments and closing principal.
-2. Use the loan calculator to sense-check a fixed-rate monthly schedule, then compare with the lender’s statement.
+2. Use the loan calculator to sense-check a fixed-rate schedule, then compare with the lender’s statement.
 
-Fees, daily interest, variable rates and balloons need the actual lender schedule.
+Fees, daily interest and variable rates need the actual lender schedule.
 
-Monthly loan payment calculator · Set up a cash flow statement
+Loan repayment schedule calculator · Set up a cash flow statement
 
 Link to question 57
 
@@ -10586,7 +10590,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Records you need to keep for longer than five years: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/record-keeping-for-business/overview-of-record-keeping-rules-for-business/records-to-keep-longer-than-five-years
 - Link to question 55: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q55
 - Link to question 56: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q56
-- Monthly loan payment calculator: https://duguid.com.au/tools/business-calculators/loan/
+- Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/
 - Set up a cash flow statement: https://business.gov.au/finance/cash-flow/set-up-a-cash-flow-statement
 - Link to question 57: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q57
 - Depreciation rates and deduction: https://duguid.com.au/tools/depreciation-rates/
@@ -10720,9 +10724,9 @@ Compare the timing and total payments of outright purchase and finance.
 1. Put the purchase price into the relevant cash week for the outright option.
 2. For finance, schedule deposit, fees, repayments and any balloon; compare the cash minimum and total cost.
 
-The loan calculator assumes fixed monthly payments with no fees or balloon. Tax and ownership effects require separate review.
+The loan calculator assumes a rate that does not change, regular payments and no fees, and it can include a balloon. Tax and ownership effects require separate review.
 
-Monthly loan payment calculator · Set up a cash flow statement
+Loan repayment schedule calculator · Set up a cash flow statement
 
 Link to question 66
 
@@ -10813,7 +10817,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 64: https://duguid.com.au/tools/accounting-questions/cash-flow/#q64
 - Staff cost calculator: https://duguid.com.au/tools/business-calculators/staff/
 - Link to question 65: https://duguid.com.au/tools/accounting-questions/cash-flow/#q65
-- Monthly loan payment calculator: https://duguid.com.au/tools/business-calculators/loan/
+- Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/
 - Link to question 66: https://duguid.com.au/tools/accounting-questions/cash-flow/#q66
 - Link to question 67: https://duguid.com.au/tools/accounting-questions/cash-flow/#q67
 - Link to question 68: https://duguid.com.au/tools/accounting-questions/cash-flow/#q68
@@ -10843,7 +10847,7 @@ Source: https://duguid.com.au/tools/accounting-questions/management-reporting/
 
 Practical steps, records and official guidance on management reporting.
 
-Source review: 11 September 2026. Page updated 7 December 2026.
+Source review: 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -11075,7 +11079,7 @@ Source: https://duguid.com.au/tools/accounting-questions/company-compliance/
 
 Practical steps, records and official guidance on companies and trusts.
 
-10 of 10 answers checked between 27 September 2026 and 21 December 2026. Other guidance reviewed 11 September 2026. Page updated 21 December 2026.
+10 of 10 answers checked between 27 September 2026 and 21 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -11098,7 +11102,7 @@ All 10 answers are available below. JavaScript adds search, selection and checkl
 The 25% rate applies to a base rate entity: a company with aggregated turnover under $50 million and no more than 80% of its assessable income from base rate entity passive income. Other companies pay 30%. Test the company’s income and aggregated turnover conditions for the relevant year.
 
 1. Reconcile taxable income, passive income categories and connected entity information.
-2. Use the existing company tax example only after the inputs and applicable conditions have been established.
+2. Use the calculator only after the inputs and applicable conditions have been established.
 
 The calculator applies the base rate entity test to the figures you enter; accounting profit alone does not settle it.
 
@@ -11117,7 +11121,7 @@ Wages and director’s fees are assessable income to you, and the company must w
 1. Gather payroll records, dividend documents or loan terms and trace each payment.
 2. Review withholding, super, franking and Division 7A consequences before posting or reclassifying it.
 
-Changing the ledger label does not change the underlying transaction.
+Changing the ledger label does not change the underlying transaction. The calculator compares the tax on salary and dividends; it does not show how to record a payment.
 
 Salary or dividend calculator · Corporate tax measures and assurance · Using business money and assets · Types of payments to employees · Loans by private companies
 
@@ -11132,7 +11136,7 @@ Link to question 82
 A payment, loan or forgiven debt from a private company to a shareholder or their associate can be treated as a dividend under Division 7A, generally unfranked. A loan avoids this if it is fully repaid, or put under a complying written agreement, before the company’s lodgment day. Review company payments, loans and debt forgiveness involving shareholders or associates under Division 7A.
 
 1. Reconcile the person’s account and gather agreements, dates and repayment evidence.
-2. Use the existing review case to organise the evidence and identify unresolved legal questions.
+2. Organise the evidence and list the legal questions still to be resolved.
 
 The calculator gives a minimum yearly repayment; it does not decide whether a loan is complying or whether a deemed dividend arises.
 
@@ -11149,7 +11153,7 @@ Link to question 83
 The minimum yearly repayment uses the benchmark interest rate (8.77% for 2026-27 and 8.37% for 2025-26 for a 30 June year end), the unpaid balance and the remaining term. The maximum term is 7 years, or 25 years for a loan fully secured by a registered mortgage over real property. Use the minimum yearly repayment calculation for an established complying loan and the correct year.
 
 1. Gather the relevant opening balance, benchmark rate, remaining term and qualifying repayments.
-2. Reproduce the existing Division 7A case, then retain the inputs and compare required with actual qualifying repayments.
+2. Work out the minimum repayment with the calculator, keep the inputs and compare the amount with the actual qualifying repayments.
 
 Fictional worked example
 
@@ -11187,7 +11191,7 @@ Link to question 85
 A resolution making beneficiaries presently entitled to trust income is only effective for tax if it is made by 30 June, or earlier if the deed requires. If it isn’t effective, the trustee or other beneficiaries may be assessed instead, and a trustee may be taxed at the top rate. Build the distribution file from the deed, beneficiary position, income calculation and trustee decision.
 
 1. Check the deed and timing requirements, prepare the relevant income and distribution schedules, and retain resolutions.
-2. Use the existing trust example to separate arithmetic from missing documents and unresolved entitlement.
+2. Use the trust checks for the arithmetic only, and list missing documents and unresolved entitlements separately.
 
 The tool cannot validate a deed or cure a late or ineffective trustee decision.
 
@@ -11223,7 +11227,7 @@ A company car used or available for private use by an employee or their associat
 1. Gather vehicle records or expense invoices, employee contributions and any claimed exemption evidence.
 2. Apply the appropriate valuation method and reconcile the resulting taxable value to the FBT workpaper.
 
-The calculator values one car. Other benefits, such as a private expense you pay, need their own valuation, and it does not decide whether a benefit or exemption exists.
+The calculator values one car. Other benefits, such as a private expense you pay, need their own valuation, and it does not decide whether a benefit arises. It checks the electric cars exemption from the facts you enter, but no other exemption.
 
 Car fringe benefit calculator · Fringe benefits tax (FBT) · FBT rate and gross-up rates on this site · How FBT applies to cars · Expense payment fringe benefits
 
@@ -11344,7 +11348,7 @@ Source: https://duguid.com.au/tools/accounting-questions/investments-local/
 
 Practical steps, records and official guidance on investments and NSW matters.
 
-10 of 10 answers checked between 27 September 2026 and 21 December 2026. Other guidance reviewed 11 September 2026. Page updated 21 December 2026.
+10 of 10 answers checked between 27 September 2026 and 21 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -11407,7 +11411,7 @@ Fictional worked example
 
 Result: $100,000.00 net capital gain and $37,350.00 extra income tax and Medicare levy. In a fictional 2026-27 example, an investment property bought on 1 July 2020 for a $400,000.00 cost base and sold on 1 September 2026 for $600,000.00 produces a $200,000.00 gross gain, reduced by the 50% discount to $100,000.00 and taxed alongside $100,000.00 of other taxable income. Period: 2026-27 income year (contract 1 September 2026). Basis: Australian resident individual holding an investment asset for more than 12 months with nil capital losses, applying Division 115 discount. Primary source: Income Tax Assessment Act 1997 Parts 3-1 and 3-3 and ATO Guide to capital gains tax 2026 (checked 19 November 2026).
 
-A sale price minus purchase price calculation can omit material tax adjustments.
+A sale price minus purchase price calculation can omit material tax adjustments. The calculator covers sale contracts from 1 July 2020 to 30 June 2027.
 
 Capital gains tax calculator · Capital gains tax · How to calculate your CGT · Capital gains tax reform
 
@@ -11424,7 +11428,7 @@ Apply capital losses first. An Australian resident individual who owned the shar
 1. Retain trade records, cost base adjustments, holding periods and carried-forward loss balances, and for shares acquired before 1 July 2027 and sold on or after that date, each holding’s market value immediately before that date, where required.
 2. Reconcile the final calculation to the year’s CGT schedule and keep the remaining loss record.
 
-The calculator works out one sale at a time, so gains and losses from several sales still need to be brought together.
+The main form works out one sale. The share parcels form below it nets several share sales in 2025-26 or 2026-27. Neither nets sales from 1 July 2027.
 
 Capital gains tax calculator · Capital gains tax · How to calculate your CGT · Capital gains tax reform
 
@@ -17503,11 +17507,10 @@ The tax and PAYG estimates assume one employer, a salary paid evenly over the fu
 - 2025-26 withholding with a study loan that mixes the 2 Schedule 8s: the year’s withholding and refund take the one from 24 September 2025 for every pay, and the component before that date is shown beside it;
 - work-related deductions you claim, which reduce the standard deduction dollar for dollar except those section 25-130(3) disregards, such as professional association fees;
 - salary sacrifice of anything but super, reportable fringe benefits, excess concessional contributions or Division 293 tax;
-- the Medicare levy reduction for families or the seniors and pensioners tax offset, which the income tax calculator works out, or anything that calculator leaves out;
-- a family’s surcharge, which the income tax calculator works out: the surcharge here is for a single person with no dependants;
+- the Medicare levy reduction or surcharge for families or the seniors and pensioners tax offset, which the income tax calculator works out, or anything that calculator leaves out. The surcharge here is for a single person with no dependants;
 - a study loan debt smaller than the repayment, which section 154-20(1)(c) of the Higher Education Support Act 2003 caps at what is still owed;
 - whether an employee is entitled to super guarantee, the lower transitional rate for employees on Norfolk Island (11% for 2026-27), or a second employer’s separate maximum contribution base;
-- actual PAYG withholding from the optional dated earnings. Those entries calculate super only. Without dates, super is estimated on the year’s earnings and rounded once. For example, $260,000 from 26 fortnightly $10,000 pays beginning 8 July 2025 gives $29,400 using the quarterly caps, compared with the $30,000 annual estimate.
+- actual PAYG withholding from the optional dated earnings. Those entries calculate super only. Without dates, super is estimated on the year’s earnings and rounded once. For example, $260,000 from 26 fortnightly $10,000 pays beginning 8 July 2025 gives $29,400 using the quarterly caps against the $30,000 annual estimate.
 
 Confirm the figures with the ATO’s Simple tax calculator or a registered tax agent.
 

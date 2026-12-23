@@ -112,9 +112,9 @@ Compare the timing and total payments of outright purchase and finance.
 1. Put the purchase price into the relevant cash week for the outright option.
 2. For finance, schedule deposit, fees, repayments and any balloon; compare the cash minimum and total cost.
 
-The loan calculator assumes fixed monthly payments with no fees or balloon. Tax and ownership effects require separate review.
+The loan calculator assumes a rate that does not change, regular payments and no fees, and it can include a balloon. Tax and ownership effects require separate review.
 
-Monthly loan payment calculator · Set up a cash flow statement
+Loan repayment schedule calculator · Set up a cash flow statement
 
 Link to question 66
 
@@ -205,7 +205,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 64: https://duguid.com.au/tools/accounting-questions/cash-flow/#q64
 - Staff cost calculator: https://duguid.com.au/tools/business-calculators/staff/
 - Link to question 65: https://duguid.com.au/tools/accounting-questions/cash-flow/#q65
-- Monthly loan payment calculator: https://duguid.com.au/tools/business-calculators/loan/
+- Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/
 - Link to question 66: https://duguid.com.au/tools/accounting-questions/cash-flow/#q66
 - Link to question 67: https://duguid.com.au/tools/accounting-questions/cash-flow/#q67
 - Link to question 68: https://duguid.com.au/tools/accounting-questions/cash-flow/#q68

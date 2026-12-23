@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/accounting-questions/investments-local/
 
 Practical steps, records and official guidance on investments and NSW matters.
 
-10 of 10 answers checked between 27 September 2026 and 21 December 2026. Other guidance reviewed 11 September 2026. Page updated 21 December 2026.
+10 of 10 answers checked between 27 September 2026 and 21 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -71,7 +71,7 @@ Fictional worked example
 
 Result: $100,000.00 net capital gain and $37,350.00 extra income tax and Medicare levy. In a fictional 2026-27 example, an investment property bought on 1 July 2020 for a $400,000.00 cost base and sold on 1 September 2026 for $600,000.00 produces a $200,000.00 gross gain, reduced by the 50% discount to $100,000.00 and taxed alongside $100,000.00 of other taxable income. Period: 2026-27 income year (contract 1 September 2026). Basis: Australian resident individual holding an investment asset for more than 12 months with nil capital losses, applying Division 115 discount. Primary source: Income Tax Assessment Act 1997 Parts 3-1 and 3-3 and ATO Guide to capital gains tax 2026 (checked 19 November 2026).
 
-A sale price minus purchase price calculation can omit material tax adjustments.
+A sale price minus purchase price calculation can omit material tax adjustments. The calculator covers sale contracts from 1 July 2020 to 30 June 2027.
 
 Capital gains tax calculator · Capital gains tax · How to calculate your CGT · Capital gains tax reform
 
@@ -88,7 +88,7 @@ Apply capital losses first. An Australian resident individual who owned the shar
 1. Retain trade records, cost base adjustments, holding periods and carried-forward loss balances, and for shares acquired before 1 July 2027 and sold on or after that date, each holding’s market value immediately before that date, where required.
 2. Reconcile the final calculation to the year’s CGT schedule and keep the remaining loss record.
 
-The calculator works out one sale at a time, so gains and losses from several sales still need to be brought together.
+The main form works out one sale. The share parcels form below it nets several share sales in 2025-26 or 2026-27. Neither nets sales from 1 July 2027.
 
 Capital gains tax calculator · Capital gains tax · How to calculate your CGT · Capital gains tax reform
 

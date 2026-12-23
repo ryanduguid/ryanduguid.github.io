@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/accounting-questions/payroll-super/
 
 Practical steps, records and official guidance on payroll and super.
 
-10 of 10 answers checked between 27 September 2026 and 29 October 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
+10 of 10 answers checked between 27 September 2026 and 29 October 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
 
 Search or build a checklist
 
@@ -52,7 +52,7 @@ Link to question 41
 Since 1 July 2026, the fund must receive the contribution within 7 business days after payday, or within 20 business days for the first contribution for a new employee or to a new fund. Test receipt at the employee’s fund against the applicable deadline.
 
 1. Record payday, pathway, amount, remittance date and confirmed fund receipt date.
-2. Use the existing timing example to distinguish timely remittance from evidence of timely receipt.
+2. Use the calculator for the last day the fund can receive the money, and keep evidence of receipt apart from the date you paid.
 
 The calculator works out one payday for one employee; it does not show that the fund received the money.
 
