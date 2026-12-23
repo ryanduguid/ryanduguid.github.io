@@ -1133,7 +1133,8 @@ pub fn uncited(html: &str) -> String {
     own
 }
 
-/// Every non-empty href and src in a page, in order, and the count of empty ones.
+/// Every non-empty href and src in a page, in order, and the count of empty ones. A report
+/// link fills in the page it is on, so it counts as the 1 form behind them all.
 pub fn page_hrefs(html: &str) -> (Vec<String>, usize) {
     let mut hrefs = Vec::new();
     let mut empty = 0;
@@ -1142,7 +1143,12 @@ pub fn page_hrefs(html: &str) -> (Vec<String>, usize) {
             for (name, value) in attrs {
                 if name == "href" || name == "src" {
                     match value {
-                        Some(value) if !value.is_empty() => hrefs.push(value),
+                        Some(mut value) if !value.is_empty() => {
+                            if let Some(at) = value.find("&location=https://duguid.com.au/") {
+                                value.truncate(at);
+                            }
+                            hrefs.push(value);
+                        }
                         _ => empty += 1,
                     }
                 }

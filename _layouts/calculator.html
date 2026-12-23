@@ -67,7 +67,7 @@
       <div class="site-shell accounting-content">
         <noscript><p>JavaScript runs the calculator; formulas and sources follow below.</p></noscript>
 {% include calculators/{{ page.calculator }}.html %}
-{% assign worked = site.data.calculator_examples[page.calculator] %}{% if worked %}        <section aria-labelledby="worked-example">
+{% include report-link.html %}{% assign worked = site.data.calculator_examples[page.calculator] %}{% if worked %}        <section aria-labelledby="worked-example">
           <h2 id="worked-example">Worked example</h2>
           <p>{{ worked | escape }} The calculator above opens on this case.</p>
         </section>

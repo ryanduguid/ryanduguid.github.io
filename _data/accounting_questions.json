@@ -448,10 +448,6 @@
     }
   },
   "tools": {
-    "tax": {
-      "label": "Experimental tax worksheets and supported years",
-      "url": "https://github.com/ryanduguid/australian-accounting/tree/main/packages/australian-tax-calculators"
-    },
     "use": {
       "label": "Business use apportionment calculator",
       "url": "/tools/business-calculators/business-use/"
@@ -500,17 +496,13 @@
       "label": "Margin and markup calculator",
       "url": "/tools/business-calculators/margin/"
     },
-    "payday": {
-      "label": "Payday Super receipt evidence example",
-      "url": "/tools/payday-super/"
-    },
     "bas": {
       "label": "BAS pack readiness checks",
       "url": "/tools/workpaper-review-gate/"
     },
     "close": {
-      "label": "Monthly close review pack",
-      "url": "https://github.com/ryanduguid/accounting-review-pipeline"
+      "label": "Monthly Close Controls",
+      "url": "/tools/monthly-close-controls/"
     },
     "example": {
       "label": "Fictional Newcastle cash flow workbook",
@@ -521,12 +513,8 @@
       "url": "/tools/xero-trial-balance/"
     },
     "div7a": {
-      "label": "Division 7A review case and limitations",
-      "url": "https://github.com/ryanduguid/australian-accounting/blob/cb1aaf45198fc7e8083936b398de7b4cf052d992/packages/div7a-loan-review/docs/manager-case-study.md"
-    },
-    "company-tool": {
-      "label": "Company tax and franking example",
-      "url": "/tools/company-tax-franking/"
+      "label": "Division 7A minimum repayment calculator",
+      "url": "/tools/business-calculators/div7a/"
     },
     "trust": {
       "label": "Trust distributions example",
@@ -539,6 +527,110 @@
     "coal": {
       "label": "Coal LSL levy calculator",
       "url": "/tools/coal-lsl-levy/"
+    },
+    "income-tax": {
+      "label": "Income tax calculator",
+      "url": "/tools/individual-tax/income-tax/"
+    },
+    "work-expenses": {
+      "label": "Work expenses calculator",
+      "url": "/tools/individual-tax/work-expenses/"
+    },
+    "payment-plan": {
+      "label": "ATO payment plan calculator",
+      "url": "/tools/business-calculators/gic-payment-plan/"
+    },
+    "depreciation": {
+      "label": "Depreciation rates and deduction",
+      "url": "/tools/depreciation-rates/"
+    },
+    "write-off": {
+      "label": "Instant asset write-off calculator",
+      "url": "/tools/business-calculators/instant-asset-write-off/"
+    },
+    "structure": {
+      "label": "Sole trader or company calculator",
+      "url": "/tools/business-calculators/sole-trader-company/"
+    },
+    "sole-trader": {
+      "label": "Sole trader tax calculator",
+      "url": "/tools/individual-tax/sole-trader/"
+    },
+    "psi": {
+      "label": "Personal services income calculator",
+      "url": "/tools/business-calculators/psi-determination/"
+    },
+    "invoice": {
+      "label": "Tax invoice maker",
+      "url": "/tools/business-calculators/tax-invoice/"
+    },
+    "bas-dates": {
+      "label": "BAS due dates",
+      "url": "/tools/bas-due-dates/"
+    },
+    "gst-corrections": {
+      "label": "GST corrections calculator",
+      "url": "/tools/business-calculators/gst-corrections/"
+    },
+    "sgc": {
+      "label": "Payday Super due date and charge calculator",
+      "url": "/tools/business-calculators/sgc-payday/"
+    },
+    "contractor": {
+      "label": "Contractor or employee cost calculator",
+      "url": "/tools/business-calculators/contractor-employee/"
+    },
+    "pay": {
+      "label": "Take-home pay and withholding calculator",
+      "url": "/tools/individual-tax/take-home-pay/"
+    },
+    "leave": {
+      "label": "Unused leave withholding calculator",
+      "url": "/tools/business-calculators/unused-leave/"
+    },
+    "payroll-tax": {
+      "label": "Payroll tax calculator",
+      "url": "/tools/business-calculators/payroll-tax/"
+    },
+    "benchmarks": {
+      "label": "ATO benchmark comparison",
+      "url": "/tools/ato-benchmarks/"
+    },
+    "company-tax": {
+      "label": "Company tax and franking calculator",
+      "url": "/tools/business-calculators/company-tax/"
+    },
+    "salary-dividend": {
+      "label": "Salary or dividend calculator",
+      "url": "/tools/business-calculators/salary-dividend/"
+    },
+    "div7a-schedule": {
+      "label": "Division 7A loan schedule",
+      "url": "/tools/business-calculators/div7a-schedule/"
+    },
+    "fbt": {
+      "label": "Car fringe benefit calculator",
+      "url": "/tools/business-calculators/fbt-car/"
+    },
+    "payroll-group": {
+      "label": "Payroll tax grouping calculator",
+      "url": "/tools/business-calculators/payroll-tax-group/"
+    },
+    "rental": {
+      "label": "Rental property deductions calculator",
+      "url": "/tools/business-calculators/rental-property/"
+    },
+    "cgt": {
+      "label": "Capital gains tax calculator",
+      "url": "/tools/business-calculators/cgt/"
+    },
+    "crypto": {
+      "label": "Crypto capital gains calculator",
+      "url": "/tools/business-calculators/crypto-cgt/"
+    },
+    "land-tax": {
+      "label": "Land tax calculator",
+      "url": "/tools/business-calculators/land-tax/"
     }
   },
   "topics": [
@@ -613,9 +705,9 @@
         "Gather income statements, investment statements, deductible expenses and PAYG credits.",
         "Use the ATO return estimate and reconcile each adjustment before treating it as a budget."
       ],
-      "boundary": "The linked experimental income tax worksheet excludes levies and offsets; check its supported years.",
+      "boundary": "The income tax calculator estimates from the figures you enter; it does not decide whether an amount is assessable or deductible.",
       "source": "returns",
-      "tool": "tax",
+      "tool": "income-tax",
       "fact": "For 2026-27, a resident pays no tax on the first $18,200, 15% from $18,201 to $45,000, 30% to $135,000, 37% to $190,000 and 45% above that, plus the 2% Medicare levy.",
       "fact_sources": [
         "ato-rates"
@@ -634,7 +726,7 @@
       ],
       "boundary": "A receipt proves spending, but does not by itself establish deductibility.",
       "source": "deductions",
-      "tool": "use",
+      "tool": "work-expenses",
       "fact": "To claim a work-related expense, you must have paid it yourself without reimbursement, it must directly relate to earning your income, and you need a record to prove it, usually a receipt. From 2026-27, eligible taxpayers can claim a standard deduction of up to $1,000 for work-related expenses without records; it is reduced by any work-related expenses they claim that it covers.",
       "fact_sources": [
         "claiming-deductions",
@@ -708,7 +800,7 @@
       ],
       "boundary": "This website does not collect payments or supply bank details.",
       "source": "pay",
-      "tool": "",
+      "tool": "payment-plan",
       "fact": "You can pay the ATO by BPAY, direct deposit, debit card, Government EasyPay, in person at Australia Post or through an international money remitter. Credit card payments are accepted until 30 June 2027.",
       "fact_sources": [
         "how-to-pay",
@@ -801,7 +893,7 @@
       ],
       "boundary": "Eligibility, rates and record requirements must be checked for the year; this site does not select the method for you.",
       "source": "deductions",
-      "tool": "use",
+      "tool": "work-expenses",
       "fact": "Under the fixed rate method, you claim 70 cents for each hour you work from home in 2024-25, 2025-26 and 2026-27. The actual cost method is the alternative.",
       "fact_checked": "2026-12-18",
       "fact_sources": [
@@ -837,7 +929,7 @@
       ],
       "boundary": "Vehicle type, ownership and entity structure can change which methods are available.",
       "source": "deductions",
-      "tool": "car",
+      "tool": "work-expenses",
       "fact": "The cents per kilometre rate is 91 cents for 2026-27 (88 cents for 2024-25 and 2025-26), capped at 5,000 business kilometres per car. The logbook method has no kilometre cap but needs a valid logbook.",
       "fact_sources": [
         "cpk",
@@ -887,9 +979,9 @@
         "Record cost, acquisition date, first use, work use share and whether the item forms part of a set.",
         "Check the applicable year’s asset rules and retain the calculation in an asset register."
       ],
-      "boundary": "The depreciation worksheet covers a bounded ordinary first-year method; it does not decide immediate-deduction eligibility.",
+      "boundary": "The depreciation page gives an asset’s effective life and a year’s deduction; it does not decide whether you can deduct the item immediately.",
       "source": "deductions",
-      "tool": "tax",
+      "tool": "depreciation",
       "fact": "An employee can deduct the work-related share of an item costing $300 or less straight away, unless it is part of a set costing more than $300; a dearer item is depreciated over its effective life. A small business with aggregated turnover under $10 million that uses the simplified depreciation rules can write off each eligible asset costing less than $20,000 that is first used or installed ready for use on or after 1 July 2023.",
       "fact_sources": [
         "tools-300",
@@ -925,7 +1017,7 @@
       ],
       "boundary": "A professional label or employer recommendation alone does not settle the tax treatment.",
       "source": "deductions",
-      "tool": "",
+      "tool": "work-expenses",
       "fact": "Self-education is deductible when it maintains or improves the specific skills or knowledge you need for your current employment, or is likely to increase your income from it.",
       "fact_sources": [
         "self-education"
@@ -958,9 +1050,9 @@
         "Record aggregated turnover, asset cost, acquisition and first use dates, and business use share.",
         "Check the current ATO small business depreciation rules, including exclusions and any applicable election."
       ],
-      "boundary": "The ordinary depreciation worksheet does not determine instant asset write-off eligibility.",
+      "boundary": "The calculator tests one asset at a time from the dates and costs you enter.",
       "source": "business",
-      "tool": "tax",
+      "tool": "write-off",
       "fact": "Yes, if your aggregated turnover is under $10 million and you use the simplified depreciation rules. You can deduct the full cost of each eligible asset costing less than $20,000 that is first used or installed ready for use in the year. The $20,000 limit applied in 2025-26 and is permanent from 1 July 2026.",
       "fact_sources": [
         "iawo",
@@ -1027,7 +1119,7 @@
       ],
       "boundary": "A lower company tax rate alone does not establish a lower total cost or a suitable structure.",
       "source": "business",
-      "tool": "cash",
+      "tool": "structure",
       "fact": "A sole trader reports business income as their own and is personally liable for the business’s debts. A company is a separate legal entity with higher set-up and running costs and an annual ASIC review; it pays tax at 25% or 30%, and it pays directors wages or fees rather than drawings.",
       "fact_sources": [
         "structures",
@@ -1045,7 +1137,7 @@
       ],
       "boundary": "A fixed percentage of sales can miss deductions, other income and tax already paid.",
       "source": "returns",
-      "tool": "cash",
+      "tool": "sole-trader",
       "fact": "The ATO automatically enters an individual, including a sole trader, into PAYG instalments when their latest return shows instalment income of $4,000 or more, tax payable of $1,000 or more and estimated tax of $500 or more. You can also enter voluntarily.",
       "fact_sources": [
         "payg-instalments"
@@ -1097,7 +1189,7 @@
       ],
       "boundary": "An ABN or company structure does not by itself switch off the PSI rules.",
       "source": "business",
-      "tool": "",
+      "tool": "psi",
       "fact": "For income that is mainly a reward for your personal effort or skill, the PSI rules apply when 80% or more of it comes from one client and its associates, unless you pass the results test or hold a personal services business determination.",
       "fact_sources": [
         "psi-80"
@@ -1131,7 +1223,7 @@
       ],
       "boundary": "A loss in the accounts does not automatically offset salary in the tax return.",
       "source": "business",
-      "tool": "",
+      "tool": "sole-trader",
       "fact": "Only if you meet the non-commercial loss rules: your income for the income requirement must be under $250,000 and you must pass one of 4 tests, such as earning at least $20,000 of assessable income from the business. Otherwise the loss is deferred.",
       "fact_sources": [
         "ncl"
@@ -1218,7 +1310,7 @@
       ],
       "boundary": "Requirements depend on the amount and nature of the sale; a heading alone does not make an invoice valid.",
       "source": "gst",
-      "tool": "",
+      "tool": "invoice",
       "fact": "If a customer asks, you must issue a tax invoice within 28 days for any sale over $82.50 including GST. It must show that it is a tax invoice, your identity and ABN, the date, what was sold with quantity and price, the GST amount and how much of each sale is taxable. Sales of $1,000 or more must also show the buyer’s identity or ABN.",
       "fact_sources": [
         "tax-invoice"
@@ -1254,7 +1346,7 @@
       ],
       "boundary": "General quarterly dates can differ from the dates that apply to your account.",
       "source": "gst",
-      "tool": "cash",
+      "tool": "bas-dates",
       "fact": "Quarterly BAS is due on 28 October, 28 February, 28 April and 28 July. Monthly BAS is due on the 21st day of the following month. Payment is due by the same date.",
       "fact_sources": [
         "bas-due"
@@ -1305,7 +1397,7 @@
       ],
       "boundary": "Do not choose a later-period correction without checking the period of review and the 4-year credit time limit.",
       "source": "gst",
-      "tool": "",
+      "tool": "gst-corrections",
       "fact": "You can generally correct a GST error on a later BAS lodged within the period of review for the period of the error, but not to claim GST credits after the 4-year time limit, and not more than once. Revising the earlier BAS instead can attract penalties or general interest charge.",
       "fact_sources": [
         "gst-errors",
@@ -1321,7 +1413,7 @@
         "From July 2026, use the ATO Payday Super guidance and map each pay component to the relevant earnings definition.",
         "Check worker eligibility, limits and payroll settings; retain the calculation and contribution evidence."
       ],
-      "boundary": "The old quarterly SG worksheet does not establish current Payday Super entitlement.",
+      "boundary": "The old quarterly super guarantee method does not establish current Payday Super entitlement.",
       "source": "super",
       "tool": "base",
       "keywords": "superannuation SG",
@@ -1342,9 +1434,9 @@
         "Record payday, pathway, amount, remittance date and confirmed fund receipt date.",
         "Use the existing timing example to distinguish timely remittance from evidence of timely receipt."
       ],
-      "boundary": "The timing tool needs the contribution amount supplied and the correct pathway selected.",
+      "boundary": "The calculator works out one payday for one employee; it does not show that the fund received the money.",
       "source": "super",
-      "tool": "payday",
+      "tool": "sgc",
       "keywords": "superannuation SG",
       "fact": "Since 1 July 2026, the fund must receive the contribution within 7 business days after payday, or within 20 business days for the first contribution for a new employee or to a new fund.",
       "fact_sources": [
@@ -1363,7 +1455,7 @@
       ],
       "boundary": "Sending a replacement does not automatically remove a late-payment consequence.",
       "source": "super",
-      "tool": "payday",
+      "tool": "sgc",
       "keywords": "superannuation SG",
       "fact": "Since 1 July 2026, super that is unpaid, late, short or paid to the wrong fund makes you liable to the super guarantee charge, which the ATO assesses. The charge includes notional earnings and may include an administrative uplift of up to 60%; paying the fund what you owe as soon as possible, even in part, reduces it.",
       "fact_sources": [
@@ -1383,7 +1475,7 @@
       ],
       "boundary": "An ABN is not proof that super is unnecessary.",
       "source": "super",
-      "tool": "",
+      "tool": "contractor",
       "keywords": "superannuation SG",
       "fact": "If you pay a contractor under a contract that is mainly for their labour, meaning more than half its dollar value, they are an employee for super guarantee purposes and you may need to pay super for them. An ABN makes no difference.",
       "fact_sources": [
@@ -1399,9 +1491,9 @@
         "Check the declaration, residency, tax-free threshold choice, study loan information and any variation.",
         "Apply the current schedule or calculator and reconcile payroll totals to the withholding liability."
       ],
-      "boundary": "A resident annual income tax worksheet is not a payroll withholding calculator.",
+      "boundary": "Check an estimate against the ATO tax table that applies before you withhold.",
       "source": "payg",
-      "tool": "",
+      "tool": "pay",
       "fact": "Use the ATO tax withheld calculator or tax tables for the pay period, whether weekly, fortnightly or monthly. The employee’s TFN declaration or withholding declaration tells you whether to withhold extra for a study or training support loan.",
       "fact_sources": [
         "tax-withheld"
@@ -1418,7 +1510,7 @@
       ],
       "boundary": "An ordinary payroll submission and a finalisation declaration are different steps.",
       "source": "stp",
-      "tool": "close",
+      "tool": "",
       "keywords": "STP",
       "fact": "Make the STP finalisation declaration by 14 July each year.",
       "fact_sources": [
@@ -1436,9 +1528,9 @@
         "Gather the award or agreement, termination date, unpaid hours, leave balances and notice details.",
         "Check leave loading, redundancy and long service leave where applicable, then apply the relevant tax treatment."
       ],
-      "boundary": "The generic staff cost calculator cannot determine final pay entitlements.",
+      "boundary": "The calculator works out the tax to withhold from unused leave; it does not decide the leave or notice an award or contract gives.",
       "source": "finalpay",
-      "tool": "",
+      "tool": "leave",
       "fact": "Final pay is the wages owing, including penalty rates and allowances, plus any unused annual leave with loading if it would have been paid during employment; it can also include accrued or pro rata long service leave. Sick and carer’s leave isn’t paid out, and most awards require final pay within 7 days after the last day of employment."
     },
     {
@@ -1452,7 +1544,7 @@
       ],
       "boundary": "Book payroll expense alone can omit taxable benefits, super or grouped wages.",
       "source": "nsw-payroll",
-      "tool": "",
+      "tool": "payroll-tax",
       "fact": "For 2026-27, NSW payroll tax applies to taxable wages above $1,200,000 a year, at a rate of 5.45%.",
       "fact_sources": [
         "nsw-payroll-rates"
@@ -1573,7 +1665,7 @@
       ],
       "boundary": "Do not create a new account for every customer or supplier when the subledger already tracks them.",
       "source": "records",
-      "tool": "close"
+      "tool": ""
     },
     {
       "id": 57,
@@ -1599,7 +1691,7 @@
       ],
       "boundary": "An accounting asset policy and an immediate tax deduction rule can give different treatments.",
       "source": "records",
-      "tool": "tax"
+      "tool": "depreciation"
     },
     {
       "id": 59,
@@ -1860,7 +1952,7 @@
       ],
       "boundary": "The linked benchmark tool uses specified historical datasets; a difference is not proof of an error or non-compliance.",
       "source": "benchmark",
-      "tool": ""
+      "tool": "benchmarks"
     },
     {
       "id": 78,
@@ -1911,9 +2003,9 @@
         "Reconcile taxable income, passive income categories and connected entity information.",
         "Use the existing company tax example only after the inputs and applicable conditions have been established."
       ],
-      "boundary": "The example does not determine eligibility merely from accounting profit.",
+      "boundary": "The calculator applies the base rate entity test to the figures you enter; accounting profit alone does not settle it.",
       "source": "company",
-      "tool": "company-tool",
+      "tool": "company-tax",
       "fact": "The 25% rate applies to a base rate entity: a company with aggregated turnover under $50 million and no more than 80% of its assessable income from base rate entity passive income. Other companies pay 30%.",
       "fact_sources": [
         "company-rate"
@@ -1930,7 +2022,7 @@
       ],
       "boundary": "Changing the ledger label does not change the underlying transaction.",
       "source": "company",
-      "tool": "company-tool",
+      "tool": "salary-dividend",
       "fact": "Wages and director’s fees are assessable income to you, and the company must withhold PAYG from them. A loan to a shareholder or their associate can be treated as a dividend under Division 7A unless it is repaid, or put under a complying written agreement, before the company’s lodgment day.",
       "fact_sources": [
         "business-money",
@@ -1947,7 +2039,7 @@
         "Reconcile the person’s account and gather agreements, dates and repayment evidence.",
         "Use the existing review case to organise the evidence and identify unresolved legal questions."
       ],
-      "boundary": "The repayment worksheet does not decide whether a loan is complying or whether a deemed dividend arises.",
+      "boundary": "The calculator gives a minimum yearly repayment; it does not decide whether a loan is complying or whether a deemed dividend arises.",
       "source": "div7a-source",
       "tool": "div7a",
       "fact": "A payment, loan or forgiven debt from a private company to a shareholder or their associate can be treated as a dividend under Division 7A, generally unfranked. A loan avoids this if it is fully repaid, or put under a complying written agreement, before the company’s lodgment day.",
@@ -1980,11 +2072,11 @@
       "answer": "Review the source, timing and surrounding arrangements for each proposed repayment.",
       "steps": [
         "Trace the payment through bank and loan records and identify any reborrowing or circular movement.",
-        "Document the section 109R review and qualifying amount before using the minimum repayment worksheet."
+        "Document the section 109R review and qualifying amount before using the loan schedule."
       ],
       "boundary": "A credit to a director loan account is not automatically a qualifying Division 7A repayment.",
       "source": "div7a-source",
-      "tool": "div7a",
+      "tool": "div7a-schedule",
       "fact": "A repayment may not count if you reborrow a similar or larger amount from the company afterwards, or use money borrowed from the company to make it. A dividend can be set off against a minimum yearly repayment only if both exist and the offset is agreed by the end of the income year, usually 30 June.",
       "fact_sources": [
         "div7a-myths"
@@ -2019,7 +2111,7 @@
       ],
       "boundary": "A stated franking credit does not automatically establish entitlement to use the offset.",
       "source": "investments",
-      "tool": "",
+      "tool": "company-tax",
       "fact": "A franking credit is tax the company has already paid on the dividend. Include the dividend and franking credit in your return; the credit reduces your tax, and an eligible individual gets any excess refunded. If your franking credits for the year total $5,000 or more, you must have held the shares at risk for at least 45 days (90 for preference shares).",
       "fact_sources": [
         "franking-refund"
@@ -2034,9 +2126,9 @@
         "Gather vehicle records or expense invoices, employee contributions and any claimed exemption evidence.",
         "Apply the appropriate valuation method and reconcile the resulting taxable value to the FBT workpaper."
       ],
-      "boundary": "The existing worksheet grosses up supplied taxable values; it does not decide whether a benefit or exemption exists.",
+      "boundary": "The calculator values one car. Other benefits, such as a private expense you pay, need their own valuation, and it does not decide whether a benefit or exemption exists.",
       "source": "fbt-source",
-      "tool": "tax",
+      "tool": "fbt",
       "fact": "A company car used or available for private use by an employee or their associate can attract FBT unless an exemption applies. Paying or reimbursing an employee’s expense can create an expense payment fringe benefit. For the year ending 31 March 2027, FBT is 47% of the grossed-up taxable value.",
       "fact_checked": "2026-12-21",
       "fact_sources": [
@@ -2056,7 +2148,7 @@
       ],
       "boundary": "A forecast does not establish acceptance, interest relief or removal of other obligations.",
       "source": "pay",
-      "tool": "cash",
+      "tool": "payment-plan",
       "fact": "A payment plan must clear the debt in the shortest possible fixed period, with weekly, fortnightly or monthly instalments. General interest charge keeps accruing daily, you must pay new tax debts on time, and each account with an overdue debt, such as income tax and activity statement accounts, must be paid in full or have its own plan.",
       "fact_sources": [
         "payment-plans"
@@ -2074,7 +2166,7 @@
       ],
       "boundary": "Separate company names or accounts do not by themselves prevent payroll tax grouping.",
       "source": "nsw-payroll",
-      "tool": "",
+      "tool": "payroll-group",
       "fact": "Businesses can be grouped for NSW payroll tax through related corporations, common employees, common control, tracing of interests, phoenix operators or subsuming smaller groups. Only one group member claims the tax-free threshold, against the group’s combined wages.",
       "fact_sources": [
         "nsw-grouping"
@@ -2091,7 +2183,7 @@
       ],
       "boundary": "The treatment depends on the expense and property use; a rental label alone does not establish deductibility.",
       "source": "property",
-      "tool": "",
+      "tool": "rental",
       "fact": "Loan interest, council rates and qualifying repairs and maintenance may be deductible for income-producing use. A depreciating asset costing $300 or less may qualify for an immediate deduction only if used predominantly to produce non-business assessable income and the set and identical or substantially identical asset cost tests are met. Check the second-hand residential asset restrictions before claiming. Other depreciating assets, eligible capital works and borrowing expenses have separate deduction rules. Apportion private use.",
       "fact_sources": [
         "rental-claim",
@@ -2130,7 +2222,7 @@
       ],
       "boundary": "A sale price minus purchase price calculation can omit material tax adjustments.",
       "source": "cgt",
-      "tool": "tax",
+      "tool": "cgt",
       "fact": "The capital gain is the capital proceeds less the cost base. An Australian resident individual who owned the property for at least 12 months can usually reduce the gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the first enacted stage of reform treats gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date. An owner can choose to keep the current rules for an eligible new residential dwelling or affordable housing.",
       "fact_checked": "2026-12-21",
       "fact_sources": [
@@ -2148,9 +2240,9 @@
         "Retain trade records, cost base adjustments, holding periods and carried-forward loss balances, and for shares acquired before 1 July 2027 and sold on or after that date, each holding’s market value immediately before that date, where required.",
         "Reconcile the final calculation to the year’s CGT schedule and keep the remaining loss record."
       ],
-      "boundary": "The bounded worksheet assumes the gains, losses and discount eligibility have already been established.",
+      "boundary": "The calculator works out one sale at a time, so gains and losses from several sales still need to be brought together.",
       "source": "cgt",
-      "tool": "tax",
+      "tool": "cgt",
       "fact": "Apply capital losses first. An Australian resident individual who owned the shares for at least 12 months can then reduce the remaining gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the first enacted stage of reform treats gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date.",
       "fact_checked": "2026-12-21",
       "fact_sources": [
@@ -2169,7 +2261,7 @@
       ],
       "boundary": "The tax treatment depends on the activity and event; this site does not import wallets or classify transactions.",
       "source": "crypto",
-      "tool": "",
+      "tool": "crypto",
       "fact": "Often, yes. Selling crypto or swapping one crypto asset for another is a CGT event, so a gain can be taxable.",
       "fact_sources": [
         "crypto-cgt"
@@ -2221,7 +2313,7 @@
       ],
       "boundary": "Purchase price and one property’s value alone do not establish the full land tax position.",
       "source": "land",
-      "tool": "",
+      "tool": "land-tax",
       "fact": "For owners entitled to the general threshold, NSW land tax for the 2026 land tax year applies when the combined taxable value of their non-exempt NSW land exceeds $1,075,000. Some trusts and related companies do not qualify for that threshold, and foreign-owner surcharge land tax has no tax-free threshold.",
       "fact_checked": "2026-12-16",
       "fact_sources": [
