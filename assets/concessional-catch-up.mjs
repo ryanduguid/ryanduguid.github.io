@@ -100,6 +100,36 @@ function readAmounts(input, readFirst) {
   readFirst?.();
 }
 
+/** The unused cap of each earlier year, after the increases that earlier excesses used.
+ * @param {CatchUpInput['earlier']} earlier @param {number} current the year's first calendar year */
+function unusedCaps(earlier, current) {
+  /** @type {Unused[]} */
+  const pool = [];
+  /** @type {Record<string, Record<string, number>>} */
+  const earlierApplied = {};
+  for (const year of earlierYears(earlier, current)) {
+    const yearCap = CAP[label(year.start)] * 100;
+    if (year.contributions > yearCap) {
+      const name = label(year.start);
+      if (year.balance === null) {
+        throw new Error(`${name}’s concessional contributions exceed its $${(yearCap / 100).toLocaleString('en-AU')} cap: `
+          + 'give its total super balance on the 30 June before it, which decides whether its cap was increased.');
+      }
+      if (year.balance < BALANCE_LIMIT) {
+        const from = Math.max(2018, year.start - YEARS_CARRIED);
+        if ((pool[0]?.start ?? year.start) > from) {
+          throw new Error(`${name}’s concessional contributions exceed its cap, so unused cap from ${label(from)} onwards `
+            + `increased it, earliest first: give each year from ${label(from)}.`);
+        }
+        const applied = apply(pool.filter((unused) => unused.start >= from), year.contributions - yearCap);
+        if (Object.keys(applied).length) earlierApplied[name] = applied;
+      }
+    }
+    pool.push({ start: year.start, amount: Math.max(0, yearCap - year.contributions), applied: 0 });
+  }
+  return { pool, earlierApplied };
+}
+
 /**
  * The year's concessional cap with the unused cap carried forward, in dollars and cents.
  * @param {CatchUpInput} input
@@ -124,30 +154,7 @@ export function concessionalCatchUp(input, readFirst) {
   const hasProposal = isGiven(input.proposed);
   const proposed = hasProposal ? amount(input.proposed, 'Proposed contribution') : 0;
   const cap = CAP[input.year] * 100;
-  /** @type {Unused[]} */
-  const pool = [];
-  /** @type {Record<string, Record<string, number>>} */
-  const earlierApplied = {};
-  for (const year of earlierYears(input.earlier, current)) {
-    const yearCap = CAP[label(year.start)] * 100;
-    if (year.contributions > yearCap) {
-      const name = label(year.start);
-      if (year.balance === null) {
-        throw new Error(`${name}’s concessional contributions exceed its $${(yearCap / 100).toLocaleString('en-AU')} cap: `
-          + 'give its total super balance on the 30 June before it, which decides whether its cap was increased.');
-      }
-      if (year.balance < BALANCE_LIMIT) {
-        const from = Math.max(2018, year.start - YEARS_CARRIED);
-        if ((pool[0]?.start ?? year.start) > from) {
-          throw new Error(`${name}’s concessional contributions exceed its cap, so unused cap from ${label(from)} onwards `
-            + `increased it, earliest first: give each year from ${label(from)}.`);
-        }
-        const applied = apply(pool.filter((unused) => unused.start >= from), year.contributions - yearCap);
-        if (Object.keys(applied).length) earlierApplied[name] = applied;
-      }
-    }
-    pool.push({ start: year.start, amount: Math.max(0, yearCap - year.contributions), applied: 0 });
-  }
+  const { pool, earlierApplied } = unusedCaps(input.earlier, current);
   const window = pool.filter((unused) => unused.start >= current - YEARS_CARRIED);
   const carried = window.reduce((sum, unused) => sum + unused.amount - unused.applied, 0);
   const below = balance < BALANCE_LIMIT;

@@ -67,7 +67,8 @@ test('the catch-up agrees with the australian-accounting engine on every relief 
       continue;
     }
     const r = concessionalCatchUp(call);
-    assert.deepEqual(Object.fromEntries(Object.keys(amounts).map((key) => [key, r[key].toFixed(2)])), amounts, source);
+    const worked = new Map(Object.entries(r));
+    assert.deepEqual(Object.fromEntries(Object.keys(amounts).map((key) => [key, worked.get(key).toFixed(2)])), amounts, source);
     assert.deepEqual(Object.fromEntries(Object.entries(r.applied).map(([year, value]) => [year, value.toFixed(2)])), applied, source);
   }
 });

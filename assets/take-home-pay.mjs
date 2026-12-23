@@ -47,7 +47,7 @@ export function juneQuarterRelief(year, qualifying, contributions, proposed = 0)
   if (qualifying > contributions) {
     throw new Error('Super for the June 2026 quarter paid in July 2026 is part of the concessional contributions, so it cannot be more than them.');
   }
-  return Math.min(qualifying, Math.max(0, contributions + proposed - CONCESSIONAL_CAP[year] * 100));
+  return Math.min(qualifying, Math.max(0, contributions + proposed - CONCESSIONAL_CAP['2026-27'] * 100));
 }
 
 /** Division 293 taxable contributions in cents (ITAA 1997 s 293-20): the lesser of the low tax

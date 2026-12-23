@@ -144,6 +144,14 @@ function worldwideGearing(w, outwardOnly, audited, totalDebtBase, zero, excessAm
   return g;
 }
 
+/** The excess over the worldwide gearing debt amount and the average debt, both times worldwide debt plus equity, so that the
+ * gearing share is not rounded first. @param {D[]} w @param {D} debt the adjusted average debt less the amounts the gearing
+ * debt amount adds whole @param {D} base the total debt base @param {D} avg @returns {[D, D]} */
+function gearedExcess(w, debt, base, avg) {
+  const by = add(w[0], w[1]);
+  return [max0(sub(mul(debt, by), mul(base, w[0]))), mul(avg, by)];
+}
+
 /** Subdivisions 820-B and 820-C: financial entity (non-ADI) maximum allowable debt test.
  * @param {Map<string, Field>} fields @param {string} c @param {D} dd @param {Array<[string, D]>} steps */
 function financialWork(fields, c, dd, steps) {
@@ -196,17 +204,9 @@ function financialWork(fields, c, dd, steps) {
   }
   const avg = add(debtCapital, costFree);
   steps.push(['excess_debt', ex], ['average_debt', avg]);
-  const disAuth = outwardClass
-    ? 's 820-115(3): each debt deduction x excess debt / average debt'
-    : 's 820-220(3): each debt deduction x excess debt / average debt';
-  if (w !== null && g !== null && mad === g) {
-    // Both sides of the fraction times worldwide debt plus equity, so that the gearing share is not rounded first.
-    const by = add(w[0], w[1]);
-    const over = sub(mul(sub(sub(aad, zero), excessAmount), by), mul(totalDebtBase, w[0]));
-    proportionate(steps, 'excess_debt', disAuth, dd, max0(over), mul(avg, by));
-  } else {
-    proportionate(steps, 'excess_debt', disAuth, dd, ex, avg);
-  }
+  const [excess, average] = w !== null && g !== null && mad === g
+    ? gearedExcess(w, sub(sub(aad, zero), excessAmount), totalDebtBase, avg) : [ex, avg];
+  proportionate(steps, 'excess_debt', `s 820-${outwardClass ? '115' : '220'}(3): each debt deduction x excess debt / average debt`, dd, excess, average);
   return rates;
 }
 
