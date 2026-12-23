@@ -1424,7 +1424,8 @@ function loadCalculators(retryForm) {
         retry.textContent = 'Retry loading calculators';
         retry.addEventListener('click', () => {
           retry.disabled = true;
-          refetchDependencies().then(() => loadCalculators(form));
+          const load = () => loadCalculators(form);
+          refetchDependencies().then(load, load);
         });
         output.replaceChildren('Calculators could not load. ', retry);
       }
