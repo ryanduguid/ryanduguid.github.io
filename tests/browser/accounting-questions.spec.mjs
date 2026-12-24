@@ -326,7 +326,7 @@ test('search, topic selection and a direct link can reveal the last question', a
   await expect(page.locator('details.question:visible')).toHaveCount(3);
   await expect(page.locator('#q99')).toBeVisible();
   await page.getByLabel('Search questions').fill('payroll tax');
-  await expect(page.locator('#question-count')).toContainText('0 questions');
+  await expect(page.locator('#question-count')).toContainText('No questions match.');
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await expect(page.locator('details.question:visible')).toHaveCount(17);
   await page.goto('/tools/accounting-questions/investments-local/#q100');
