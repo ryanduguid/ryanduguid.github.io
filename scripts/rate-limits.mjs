@@ -45,16 +45,16 @@ const CLOSED = new Set(['CHARGE_YEARS']); // The excess concessional contributio
 // Limits the code does not export, each with words that stay in the file only until the figures move on.
 // Change the date here with the figures.
 const fbtYear = 'FBT year ending 31 March 2027';
-const SOUTHERN_LAND_TAX = 'the 2026 calendar year in New South Wales and Victoria';
+const SOUTHERN_LAND_TAX = 'the 2026 and 2027 land tax years in New South Wales and Victoria';
 export const STATED = [
   { page: 'ato-penalties-interest', name: 'interest rates', until: '2027-03-31', file: 'assets/ato-penalties-interest.mjs', words: "TABLE_END = '2027-03-31'" },
   { page: 'income-tax', name: 'private health insurance rebate percentages', until: '2027-03-31', file: 'assets/private-health-rebate.mjs', words: '[32158, 24118, 16079]]],\n]);' },
   { page: 'fbt-expense-payment', name: fbtYear, until: '2027-03-31', file: '_includes/calculators/fbt-expense-payment.html', words: fbtYear },
   { page: 'fbt-loan', name: fbtYear, until: '2027-03-31', file: '_includes/calculators/fbt-loan.html', words: fbtYear },
   { page: 'fbt-property', name: fbtYear, until: '2027-03-31', file: '_includes/calculators/fbt-property.html', words: fbtYear },
-  { page: 'land-tax', name: 'New South Wales, 2026 land tax year', until: '2026-12-31', file: '_includes/calculators/land-tax.html', words: SOUTHERN_LAND_TAX,
+  { page: 'land-tax', name: 'New South Wales, 2026 and 2027 land tax years', until: '2027-12-31', file: '_includes/calculators/land-tax.html', words: SOUTHERN_LAND_TAX,
     source: ['Revenue NSW: land tax thresholds and rates', 'https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/land-tax/understanding-land-tax/thresholds-and-rates'] },
-  { page: 'land-tax', name: 'Victoria, 2026 land tax year', until: '2026-12-31', file: '_includes/calculators/land-tax.html', words: SOUTHERN_LAND_TAX,
+  { page: 'land-tax', name: 'Victoria, 2026 and 2027 land tax years', until: '2027-12-31', file: '_includes/calculators/land-tax.html', words: SOUTHERN_LAND_TAX,
     source: ['State Revenue Office: land tax current rates', 'https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-tax-current-rates'] },
   { page: 'land-tax', name: 'other states and the ACT, 2026-27', until: '2027-06-30', file: '_includes/calculators/land-tax.html', words: 'and the 2026-27 financial year in Queensland' },
   { page: 'company-tax', name: 'income years of the return statement', until: '2027-06-30', file: 'assets/company-tax-statement.mjs', words: 'fy < 2021 || fy > 2027' },

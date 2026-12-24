@@ -4089,11 +4089,11 @@ test('land tax radios carry a scale for each of the 7 jurisdictions that levy la
   assert.deepEqual(landTaxRadios.flatMap(({ data }) => Object.keys(data)).filter((key, index, keys) => keys.indexOf(key) === index).sort(),
     ['absenteeScale', 'absenteeTrust', 'fixed', 'mrit', 'name', 'payable', 'period', 'scale', 'surcharge', 'surchargeBase', 'trustScale']);
   // The page puts the land tax year first in each result.
-  for (const { code, data } of landTaxRadios) assert.equal(data.period, ['AU-NSW', 'AU-VIC'].includes(code) ? '2026 land tax year' : '2026-27', code);
+  for (const { code, data } of landTaxRadios) assert.equal(data.period, ['AU-NSW', 'AU-VIC'].includes(code) ? '2026 and 2027 land tax years' : '2026-27', code);
   assert.equal(landTaxPlaces['AU-ACT'].data.fixed, '1778');
   assert.match(landTaxHtml, /The Northern Territory has no land tax\./);
   // Each scale's land tax year, SA's s 6 rule and Tas's s 7 rounding are stated on the page.
-  assert.match(landTaxHtml, /the 2026 calendar year in New South Wales and Victoria, and the 2026-27 financial year in Queensland, Western Australia, South Australia, Tasmania and the Australian Capital Territory\./);
+  assert.match(landTaxHtml, /the 2026 and 2027 land tax years in New South Wales and Victoria, with the same rates in both years, and the 2026-27 financial year in Queensland, Western Australia, South Australia, Tasmania and the Australian Capital Territory\./);
   assert.match(landTaxHtml, /under section 6 of the Land Tax Act 1936 \(SA\) no land tax is payable where the calculated amount is under \$20/);
   assert.match(landTaxHtml, /section 7 of the Land Tax Rating Act 2000 \(Tas\)/);
   // The indexes describe what the page computes: trust rates and surcharges, not only the general scale.

@@ -2649,7 +2649,7 @@ test('land tax adds a foreign owner surcharge and MRIT from the radios and check
   await form.getByLabel('Total taxable land value (whole dollars)').fill('1200000');
   await form.getByLabel('Surcharge value, New South Wales and Tasmania only (whole dollars)').fill('1200000');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  expect(await text()).toBe('Inputs: 2026 land tax year, New South Wales, foreign or absentee owner, total taxable land value $1,200,000.00, '
+  expect(await text()).toBe('Inputs: 2026 and 2027 land tax years, New South Wales, foreign or absentee owner, total taxable land value $1,200,000.00, '
     + 'surcharge value $1,200,000.00. Land tax for the year: $2,100.00. Rate applied: $100 plus 1.6% of the value over $1,075,000. '
     + 'Foreign or absentee owner surcharge: $60,000.00. Total for the year: $62,100.00.');
   // Western Australia has no surcharge here, so the choice is refused rather than ignored.
