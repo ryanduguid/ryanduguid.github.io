@@ -546,18 +546,59 @@ test('a form that names its period serves an example that starts with it, and ea
   assert.ok(periods >= 14 && lines >= 300, `${periods} periods, ${lines} source lines`);
 });
 
-test('a served year note names the years its form shares with the other calculators', () => {
-  const folder = new URL('../_includes/calculators/', import.meta.url);
-  let notes = 0;
-  for (const file of readdirSync(folder)) {
-    const html = readFileSync(new URL(file, folder), 'utf8');
-    const note = html.match(/<p class="field-note calc-year-note">([^<]+)<\/p>/)?.[1];
-    if (!note) continue;
-    notes += 1;
-    const years = GLOBAL_INCOME_YEARS.filter(year => choices(html, 'year').includes(year));
-    assert.equal(note, `A choice of ${years.join(' or ')} carries across calculators on this device.`, file);
+function primaryYearField(html) {
+  const fields = new Map();
+  for (const m of html.matchAll(/<select\b([^>]*)>([\s\S]*?)<\/select>|<input\b([^>]*)>/g)) {
+    if (m[0].startsWith('<select')) {
+      const name = m[1].match(/\sname="([^"]+)"/)?.[1];
+      if (!name) continue;
+      const options = [...m[2].matchAll(/<option\b([^>]*)>([^<]*)/g)].map(o => o[1].match(/\svalue="([^"]*)"/)?.[1] ?? o[2].trim());
+      fields.set(name, { kind: 'select', options });
+    } else if ((m[3].match(/\stype="([^"]+)"/)?.[1] ?? 'text') === 'radio') {
+      const name = m[3].match(/\sname="([^"]+)"/)?.[1];
+      const val = m[3].match(/\svalue="([^"]*)"/)?.[1];
+      if (!name || val === undefined) continue;
+      const prev = fields.get(name);
+      if (prev?.kind === 'radio') prev.options.push(val);
+      else fields.set(name, { kind: 'radio', options: [val] });
+    }
   }
-  assert.ok(notes > 0);
+  let candidate = null;
+  for (const [name, spec] of fields) {
+    if (name !== 'year' && (!name.endsWith('-year') || name.includes('prior') || name.includes('other'))) continue;
+    const years = GLOBAL_INCOME_YEARS.filter(year => spec.options.includes(year));
+    if (!years.length) continue;
+    if (name === 'year') return { name, years };
+    if (!candidate || years.length > candidate.years.length) candidate = { name, years };
+  }
+  return candidate;
+}
+
+test('every calculator with a shared income year serves its year note, and no other does', () => {
+  const includes = new URL('../_includes/', import.meta.url);
+  const files = [
+    ...readdirSync(includes).filter(name => name.endsWith('.html')),
+    ...readdirSync(new URL('calculators/', includes)).filter(name => name.endsWith('.html')).map(name => `calculators/${name}`),
+  ];
+  let notes = 0;
+  for (const file of files) {
+    const html = readFileSync(new URL(file, includes), 'utf8');
+    for (const [, id, form] of html.matchAll(/<form\b[^>]*\sdata-calculator="([^"]+)"[^>]*>([\s\S]*?)<\/form>/g)) {
+      const matches = [...form.matchAll(/<p class="field-note calc-year-note">([^<]+)<\/p>/g)];
+      const match = primaryYearField(form);
+      if (!match) {
+        assert.equal(matches.length, 0, `${file} (${id}): unexpected year note`);
+        continue;
+      }
+      notes += 1;
+      assert.equal(matches.length, 1, `${file} (${id}): expected 1 year note`);
+      assert.equal(matches[0][1], `A choice of ${match.years.join(' or ')} carries across calculators on this device.`, `${file} (${id})`);
+      if (id === 'income-tax') {
+        assert.match(form, /\{% unless include\.embed %\}<p class="field-note calc-year-note">[^<]+<\/p>\{% endunless %\}/);
+      }
+    }
+  }
+  assert.ok(notes >= 69, `expected >= 69 served year notes, got ${notes}`);
 });
 
 const textOf = html => html.split(/<[^>]+>/).join('');
