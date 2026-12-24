@@ -7037,7 +7037,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
-25 December 2026 | The JobSeeker payment calculator now works pharmaceutical allowance from 1 January 2027, at $7.20 a fortnight single and $3.60 partnered. Before, it stopped at 31 December 2026. Days in 2026 keep $7.00 and $3.50.
+25 December 2026 | The JobSeeker payment calculator now works pharmaceutical allowance from 1 January 2027, at $7.20 a fortnight single and $3.60 partnered. Before, it stopped the allowance at 31 December 2026. Days in 2026 keep $7.00 and $3.50.
 24 December 2026 | The pages for ATO benchmarks, company tax and franking, trust distributions, Payday Super timing, construction WIP and Monthly Close Controls describe the 23 December releases.
 24 December 2026 | Australian Accounting Skills v0.18.0 replaces v0.17.0 in the installation guide, the pages that name it and the agent skills manifest. Its Claude Code plugin starts Aus Accounting MCP 0.17.2 and, on x86-64 Windows and Linux, installs the calculators with it.
 24 December 2026 | The Workpaper Review Gate example is rerun on v1.4.2 with the same result. The Xero trial balance export names both read-only scopes it requests.
