@@ -198,6 +198,31 @@ fn gov_au_timeouts_warn_on_every_run_and_other_hosts_still_fail() {
 }
 
 #[test]
+fn a_missing_gov_au_page_is_asked_again_once_and_other_hosts_are_not() {
+    let gov = "https://qro.qld.gov.au/land-tax/calculate/absentee/";
+    let back = Harness::new(vec![http(404), ok(200, gov, "")]);
+    back.run(|c| assert_eq!(c.fetch_final_url(gov).unwrap().0, 200));
+    assert_eq!((back.requests().len(), back.sleeps()), (2, vec![60.0]));
+
+    for (url, requests, sleeps) in [
+        (gov, 2, vec![60.0]),
+        ("https://example.com/missing", 1, vec![]),
+        ("https://gov.au.example.com/missing", 1, vec![]),
+    ] {
+        let gone = Harness::new(vec![http(404)]);
+        gone.run(|c| {
+            let error = c.fetch_final_url(url).unwrap_err();
+            assert!(matches!(error, NetError::Http { code: 404, .. }), "{url}");
+        });
+        assert_eq!(
+            (gone.requests().len(), gone.sleeps()),
+            (requests, sleeps),
+            "{url}"
+        );
+    }
+}
+
+#[test]
 fn unanswered_archive_snapshots_warn_only_on_pull_requests() {
     let snapshot = "https://web.archive.org/web/2026/https://example.com/page";
     let refused = || Err(NetError::Url("Connection refused (os error 111)".into()));

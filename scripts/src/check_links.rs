@@ -11,8 +11,10 @@
 //! A source that refuses the checker (HTTP 403 from a `.gov.au` host,
 //! developer.xero.com or www.workcoverqld.com.au, or LinkedIn's 999) is reported as refused the runner, not failed: government sites refuse
 //! automated requests, GitHub's runners most of all, and the answer says nothing about
-//! the page, as is a timeout from a `.gov.au` host, whose firewalls drop the requests. A 404, 410, a 403
-//! from any other host or any other error still fails.
+//! the page, as is a timeout from a `.gov.au` host, whose firewalls drop the requests. A 404
+//! from a `.gov.au` host is asked again once, after a minute, as those sites drop pages for
+//! moments. A second 404, a 404 from any other host, a 410, a 403 from any other host or any
+//! other error still fails.
 //! With `--transient-warnings`, links still failing with HTTP 429, 5xx or a timeout
 //! after their retries, and web.archive.org snapshots that fail with a transport
 //! error, are reported as warnings instead.
@@ -31,6 +33,8 @@ use std::time::Duration;
 pub const USER_AGENT: &str = "duguid-link-check/1.0";
 pub const MAX_FETCH_ATTEMPTS: u32 = 5;
 const MAX_RETRY_WAIT_SECONDS: f64 = 30.0;
+/// How long a missing `.gov.au` page has to come back before it counts as missing.
+const GOV_MISSING_WAIT_SECONDS: f64 = 60.0;
 const SELF_ORIGIN: &str = "https://duguid.com.au";
 const SELF_HOST: &str = "duguid.com.au";
 const GITHUB_API: &str = "https://api.github.com/repos/ryanduguid/";
@@ -219,11 +223,14 @@ pub fn refused_the_runner(href: &str, status: u16) -> bool {
 /// host, whose firewalls drop the runner's requests without answering, as they refuse
 /// them with a 403. A timeout from any other host may be an outage, so it still fails.
 pub fn gov_timeout(href: &str, error: &NetError) -> bool {
-    matches!(error, NetError::Timeout(_))
-        && pyurl::urlsplit(href)
-            .ok()
-            .and_then(|split| pyurl::hostname(&split.netloc))
-            .is_some_and(|host| host == "gov.au" || host.ends_with(".gov.au"))
+    matches!(error, NetError::Timeout(_)) && gov_host(href)
+}
+
+fn gov_host(href: &str) -> bool {
+    pyurl::urlsplit(href)
+        .ok()
+        .and_then(|split| pyurl::hostname(&split.netloc))
+        .is_some_and(|host| host == "gov.au" || host.ends_with(".gov.au"))
 }
 
 /// Map an own-repository file view to its exact public file endpoint.
@@ -721,6 +728,11 @@ impl<'a> Checker<'a> {
                         ));
                     }
                     return Ok((response.status, response.url));
+                }
+                Err(error @ NetError::Http { code: 404, .. }) if waited == 0.0 && gov_host(url) => {
+                    self.clock.sleep(GOV_MISSING_WAIT_SECONDS);
+                    waited = GOV_MISSING_WAIT_SECONDS;
+                    self.say(&format!("retry 1/1 {url}: {error}"));
                 }
                 Err(error) => {
                     let server_error =
