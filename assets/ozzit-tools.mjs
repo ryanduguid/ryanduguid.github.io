@@ -3,7 +3,7 @@
 
 import { registrar } from './webmcp-register.mjs';
 
-function openTarget(hash) {
+function openTarget(hash, scroll = true) {
   if (!hash || hash.length < 2) return;
   let id;
   try {
@@ -16,24 +16,29 @@ function openTarget(hash) {
   if (details) {
     const wasOpen = details.open;
     details.open = true;
-    if (!wasOpen) target.scrollIntoView();
+    if (scroll && !wasOpen) target.scrollIntoView();
   }
 }
 
 openTarget(window.location.hash);
 window.addEventListener('hashchange', () => openTarget(window.location.hash));
 document.addEventListener('click', (event) => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
-  if (link) openTarget(link.getAttribute('href'));
+  if (!link || (link.target && link.target !== '_self')) return;
+  openTarget(link.getAttribute('href'), false);
 });
 
-let unfolded = [];
+let unfolded;
 window.addEventListener('beforeprint', () => {
+  if (unfolded) return;
   unfolded = [...document.querySelectorAll('details.function-reference:not([open])')];
   for (const fold of unfolded) fold.open = true;
 });
 window.addEventListener('afterprint', () => {
+  if (!unfolded) return;
   for (const fold of unfolded) fold.open = false;
+  unfolded = undefined;
 });
 
 // WebMCP: offer the Ozzit function reference to the browser's agent on the module pages.

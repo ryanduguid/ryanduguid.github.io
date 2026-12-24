@@ -105,12 +105,28 @@ test('Ozzit module entries fold on mobile, open on deep link or jump click and p
   await page.locator('.function-index__list a[href="#oz-amortise"]').click();
   await expect(amortise).toHaveAttribute('open', '');
 
-  // Print with JavaScript on unfolds closed entries and restores them afterwards.
+  // Print with JavaScript on unfolds closed entries, ignores repeated beforeprint and preserves open ones.
+  const gst = page.locator('details#oz-gstextract');
   await amortise.evaluate((el) => { el.open = false; });
-  await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+  await gst.evaluate((el) => { el.open = true; });
+  await page.evaluate(() => {
+    window.dispatchEvent(new Event('beforeprint'));
+    window.dispatchEvent(new Event('beforeprint'));
+  });
   await expect(page.locator('details.function-reference:not([open])')).toHaveCount(0);
   await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
   await expect(amortise).not.toHaveAttribute('open', '');
+  await expect(gst).toHaveAttribute('open', '');
+
+  // A stray afterprint after printing leaves a newly opened entry open.
+  await amortise.evaluate((el) => { el.open = true; });
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  await expect(amortise).toHaveAttribute('open', '');
+
+  // Hashchange opens a closed entry directly (use a different id from the click check above).
+  await gst.evaluate((el) => { el.open = false; });
+  await page.evaluate(() => { window.location.hash = '#oz-gstextract'; });
+  await expect(gst).toHaveAttribute('open', '');
 
   // Navigating directly to a fragment opens its entry.
   await page.goto('/tools/ozzit/functions/financial/#oz-yeartodate');
