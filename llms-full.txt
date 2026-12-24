@@ -86,9 +86,9 @@ Last reviewed 23 December 2026.
 
 ### Latest tool releases
 
-- Aus Accounting MCP v0.17.2 23 December 2026
-- Workpaper Review Gate v1.3.2 21 December 2026
-- Monthly Close Controls v1.7.1 21 December 2026
+- Xero trial balance CSV export tool v1.0.3 23 December 2026
+- Workpaper Review Gate v1.4.2 23 December 2026
+- TheWIPTally construction WIP schedule v1.0.2 23 December 2026
 
 ## Contributions to other projects
 
@@ -117,7 +117,8 @@ Last reviewed 23 December 2026.
 - Open the 45-day example: https://duguid.com.au/examples/profit-vs-cash-flow/
 - Source data: https://duguid.com.au/assets/examples/lumbridge/sensitivity.json
 - Set up AI tools: https://duguid.com.au/tools/australian-tax-ai-agents/#install
-- Aus Accounting MCP v0.17.2: https://duguid.com.au/tools/australian-tax-ai-agents/
+- Xero trial balance CSV export tool v1.0.3: https://duguid.com.au/tools/xero-trial-balance/
+- TheWIPTally construction WIP schedule v1.0.2: https://duguid.com.au/tools/wip-schedule/
 - Lodgeit: https://lodgeit.net.au/ai-that-calculates/
 - conformance-passed: https://lodgeit.org/coal-lsl.html
 - OpenAccountants: https://www.openaccountants.com/
@@ -143,7 +144,7 @@ I hold a Bachelor of Commerce (Accounting) from the University of Newcastle, am 
 
 To send feedback on a tool or example, use the Contact page.
 
-Last reviewed 20 December 2026.
+Last reviewed 23 December 2026.
 
 ## The short facts
 
@@ -198,7 +199,7 @@ Outside accounting, my personal projects are on a separate GitHub account, yungS
 
 ## Published packages
 
-- payday-super-checker, with its PyPI distribution.
+- payday-super-checker, with its crates.io package.
 - Aus Accounting MCP, listed on Glama and in the official MCP Registry.
 
 ## How the work is grounded
@@ -255,7 +256,7 @@ I write and maintain this site in my own time and on my own equipment.
 - Reformed Agent: https://duguid.com.au/reformed-agent/
 - source on GitHub: https://github.com/yungSNAT/reformed-agent
 - payday-super-checker: https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker
-- PyPI distribution: https://pypi.org/project/payday-super-checker/
+- crates.io package: https://crates.io/crates/payday-super-checker
 - Aus Accounting MCP: https://github.com/ryanduguid/australian-accounting/tree/main/apps/aus-accounting-mcp
 - Glama: https://glama.ai/mcp/servers/ryanduguid/australian-accounting
 - official MCP Registry: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.ryanduguid%2Faus-accounting/versions/latest
@@ -801,13 +802,13 @@ Source: https://duguid.com.au/works-with/xero/
 
 Export a Xero trial balance to a local CSV for review in Excel, Power BI or pandas. Both monthly movement and year-to-date totals must balance before the exporter writes the file.
 
-Published 25 October 2026. Last reviewed 20 December 2026.
+Published 25 October 2026. Last reviewed 24 December 2026.
 
 ## Export a trial balance
 
 Xero trial balance CSV export reads Xero’s Trial Balance reporting API and produces consistent account, debit, credit and year-to-date columns. A balanced file is an input for review; it does not establish that the accounts are complete or correctly classified.
 
-Use the released native exporter, v1.0.1. The tool guide keeps the pinned installation commands and first export together. Use xero-tb-auth for consent and export-tb for the CSV.
+Use the released native exporter, v1.0.3. The tool guide keeps the pinned installation commands and first export together. Use xero-tb-auth for consent and export-tb for the CSV.
 
 Open the Xero installation and first run guide
 
@@ -825,7 +826,7 @@ To try the balance gate without credentials, reproduce the trial balance integri
 Access used by the released exporter. Scroll sideways on small screens.
 
 Resource | Read | Write
-Xero organisation | Trial Balance report through accounting.reports.trialbalance.read, after consent. | No ledger write access.
+Xero organisation | Trial Balance report through accounting.reports.trialbalance.read and the organisation’s currency, GST basis and country through accounting.settings.read, after consent. | No ledger write access.
 Local files | App configuration and the local token cache. | Authentication updates the token cache. Export writes a CSV and its provenance manifest after validation.
 Excel or Power BI | You import the resulting CSV into your chosen application. | No direct connection to those applications is supplied.
 
@@ -835,7 +836,7 @@ The exporter contacts Xero for authentication and the requested report. The resu
 
 For an AI agent that works inside Xero rather than on an exported file, Xero runs a hosted Developer Remote MCP Server at https://api.xero.com/mcp/v1. Xero has documented its setup for Claude Desktop, Claude Code, Cursor and VS Code. The user signs in through Xero’s OAuth 2.0 flow, which Xero recommends with PKCE, and the agent can then read and write accounting data in the organisations the user authorises.
 
-Each tool needs the scope Xero lists for it, which the user approves when connecting the app; only get_connected_tenants needs none. list_trial_balance reads the trial balance with accounting.reports.trialbalance.read, the scope this exporter requests. Tools whose names start with create_, update_, authorise_ or void_ write to the organisation. They include create_payment, create_manual_journal and void_invoice, which need the write scopes accounting.payments, accounting.manualjournals and accounting.invoices.
+Each tool needs the scope Xero lists for it, which the user approves when connecting the app; only get_connected_tenants needs none. list_trial_balance reads the trial balance with accounting.reports.trialbalance.read, 1 of the 2 read-only scopes this exporter requests. Tools whose names start with create_, update_, authorise_ or void_ write to the organisation. They include create_payment, create_manual_journal and void_invoice, which need the write scopes accounting.payments, accounting.manualjournals and accounting.invoices.
 
 Xero’s Remote MCP questions say these version 1 tools do not ask the user to confirm before writing; Xero advises asking the agent to confirm with you first. Xero logs each API call in the Developer Portal, but not the tool calls or prompts behind them. The documented tools cover no payroll or activity statements, and their journal tools handle manual journals only.
 
@@ -858,7 +859,7 @@ Return to Works with for the other supported software route.
 ## Links
 
 - Xero trial balance CSV export: https://duguid.com.au/tools/xero-trial-balance/
-- released native exporter, v1.0.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.1
+- released native exporter, v1.0.3: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.3
 - Open the Xero installation and first run guide: https://duguid.com.au/tools/xero-trial-balance/#get-it
 - Starter plan: https://developer.xero.com/pricing
 - exempt from this pricing: https://developer.xero.com/faq/pricing-and-policy-updates
@@ -894,7 +895,7 @@ For quick checks in Claude’s web app, the hosted connector v0.2.0 offers 8 sta
 
 ### Preparation through accounting skills
 
-The released Australian Accounting Skills v0.15.0 gives Claude Code workflows for preparing and checking workpapers. The subcontract ledger guide covers progress claims, retentions and WIP preparation.
+The released Australian Accounting Skills v0.17.0 gives Claude Code workflows for preparing and checking workpapers. The subcontract ledger guide covers progress claims, retentions and WIP preparation.
 
 Skills are instructions used by the agent. They do not disable the agent’s other tools or enforce its permissions. Review the agent’s file, command and external-service access separately.
 
@@ -957,7 +958,7 @@ For Xero report access, use the separate Xero exporter guide. Return to Works wi
 - v0.17.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.17.2
 - hosted connector v0.2.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.2.0
 - v0.17.2 client integration guide: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.17.2/apps/aus-accounting-mcp/README.md#client-integration
-- Australian Accounting Skills v0.15.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.15.0
+- Australian Accounting Skills v0.17.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.17.0
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
 - installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - v0.17.2 bundle: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle/v0.17.2
@@ -987,10 +988,10 @@ Last reviewed 23 December 2026.
 
 ## Results you can check
 
-Australian Accounting’s Division 7A, Payday Super and MCP results below each carry a date, because sources and releases move. The repository README gives commands for the last 2.
+Australian Accounting’s Division 7A, Payday Super and MCP results below each carry a date, because sources and releases move. The repository README gives commands for the last 2. Change payday-super-checker there to 1.0.2 and aus-accounting-mcp to 0.17.2.
 
-- Division 7A. On 7 October 2026 the minimum yearly repayment function of the ATO’s Division 7A calculator and decision tool and the div7a-loan-review Python 0.2.0 source agreed to the cent on 12,800 fictional cases with no repayments, for 2019-20 to 2026-27. Its repayment code and rate table are unchanged to the published 0.3.2, but the comparison was not rerun on later releases or the unreleased Rust port. It covers the repayment figure only, not the calculator’s interest or closing balance (record and limits).
-- Payday Super. For wages paid on 30 July 2026, payday-super-check 0.2.3 gives a due date of 11 August 2026, because NT Picnic Day on 3 August is not a business day. The ATO’s worked example gives the same date on the usual 7 business day path. Run and read 5 November 2026.
+- Division 7A. On 7 October 2026 the minimum yearly repayment function of the ATO’s Division 7A calculator and decision tool and the div7a-loan-review Python 0.2.0 source agreed to the cent on 12,800 fictional cases with no repayments, for 2019-20 to 2026-27. Its repayment code and rate table are unchanged to the published 0.3.2, but the comparison was not rerun on later releases or the Rust release, 1.0.2. It covers the repayment figure only, not the calculator’s interest or closing balance (record and limits).
+- Payday Super. For wages paid on 30 July 2026, payday-super-check 1.0.2 gives a due date of 11 August 2026, because NT Picnic Day on 3 August is not a business day. The ATO’s worked example gives the same date on the usual 7 business day path. Run 23 December 2026; ATO example read 5 November 2026.
 - MCP tools. Aus Accounting MCP 0.17.2, the published release, lists 29 tools and serves 181 worksheet kinds with the 2.3.2 calculators executable. Release 0.13.0 served 148 kinds with calculators 1.4.0 and added find_citing_provisions and itr_label. Release 0.12.0 served 102 worksheet kinds with calculators 1.2.0 and 0.11.0 served 66 with calculators 1.1.0. Release 0.10.0 added validate_bsb_format and validate_account_number_format. 0.9.0 added no tool to 0.8.0, which listed 25 local tools on 13 November 2026, including get_reviewed_rate, validate_abn and validate_acn.
 
 ### Worked-example verification matrix
@@ -1122,10 +1123,11 @@ View certificate (PDF) Xero trial balance export and review workflow
 Install commands are under Adopt. The package, release, compatibility and licence links below point to maintained records.
 
 - Aus Accounting MCP: MCP Registry, PyPI, repository, releases, engine compatibility source and GNU Affero General Public License v3.0 or later (v0.17.2).
-- payday-super-checker: PyPI, repository, releases, release records and Apache License 2.0 (v0.2.3).
-- ATO benchmarks, trust distributions and company tax: ato-benchmark-compare repository, releases and Apache License 2.0 (v0.2.2); Solomon’s Sword repository, releases and GNU Affero General Public License v3.0 or later (v1.0.0); The Exchequer Tally repository, releases and GNU Affero General Public License v3.0 or later (v1.0.0).
-- Agent skills and construction WIP: Australian Accounting Skills, releases and Apache License 2.0 (v0.15.0); Hardhat Ledger, releases and Apache License 2.0 (v0.15.0); TheWIPTally repository and Apache License 2.0 (v0.2.0).
-- Xero export and Workpaper Review Gate: xero-trial-balance-export repository, releases, release and compatibility record and GNU Affero General Public License v3.0 or later (v1.0.1); Workpaper Review Gate repository, release record and GNU Affero General Public License v3.0 or later (v1.1.0).
+- payday-super-checker: crates.io, PyPI (v1.0.2 is the final version there), repository, releases, release records and GNU Affero General Public License v3.0 or later, AGPL (v1.0.2).
+- ATO benchmarks, trust distributions and company tax: ato-benchmark-compare repository, releases and AGPL v3.0 or later (v1.0.3); Solomon’s Sword repository, releases and AGPL v3.0 or later (v1.1.2); The Exchequer Tally repository, releases and AGPL v3.0 or later (v1.0.3).
+- Agent skills and construction WIP: Australian Accounting Skills, releases and Apache License 2.0 (v0.17.0); Hardhat Ledger, releases and Apache License 2.0 (v0.17.0); TheWIPTally repository and AGPL v3.0 or later (v1.0.2).
+- Division 7A, GST review, lodgment dates and month-end close: div7a-loan-review repository, crates.io and AGPL v3.0 or later (v1.0.2); gst-review repository, crates.io and AGPL v3.0 or later (v1.2.1); lodgment-calendar repository, crates.io and AGPL v3.0 or later (v1.0.3); Monthly Close Controls repository, crates.io and AGPL v3.0 or later (v1.9.0).
+- Xero export and Workpaper Review Gate: xero-trial-balance-export repository, releases, release and compatibility record and AGPL v3.0 or later (v1.0.3); Workpaper Review Gate repository, release record and AGPL v3.0 or later (v1.4.2).
 - Coal LSL calculator: site repository and Apache License 2.0 (be0f154).
 
 ## Sources and review dates
@@ -1173,9 +1175,9 @@ This site | SECURITY.md | GitHub Actions
 
 Published products expose release assets through the release pages linked above. Each repository’s attestation index provides inspectable SLSA provenance and SPDX SBOM records. Live release workflow pages show current run results; pinned definitions preserve the earlier Python release process:
 
-- australian-accounting: attestations; release workflows for Aus Accounting MCP and, since the engines moved to Rust and their Python release workflows were removed, the release workflow definitions at each last Python release: Payday Super at payday-super-checker/v0.2.3, ATO benchmarks at ato-benchmark-compare/v0.2.2, trust distributions at solomons-sword/v0.3.2 and company tax at the-exchequer-tally/v0.2.0
+- australian-accounting: attestations; release workflows for Aus Accounting MCP, Payday Super, ATO benchmarks, trust distributions and company tax. Earlier definitions are at each last Python release: Payday Super at payday-super-checker/v0.2.3, ATO benchmarks at ato-benchmark-compare/v0.2.2, trust distributions at solomons-sword/v0.3.2 and company tax at the-exchequer-tally/v0.2.0
 - australian-accounting-skills (Hardhat Ledger included): attestations; release workflow
-- accounting-review-pipeline (Xero export): attestations; the Python release workflow was removed when the exporter moved to Rust. Its definition is preserved at the last Python release: Xero trial balance export at xero-trial-balance-export/v0.1.15
+- accounting-review-pipeline (Xero export): attestations; the release workflow and its last Python definition: Xero trial balance export at xero-trial-balance-export/v0.1.15
 - Shared across repositories: Release Policy workflows for releases, provenance attestations and Python package checks
 
 Passing tests proves only the specified behaviour under the tested conditions. It does not prove a real-world accounting conclusion or a client outcome.
@@ -1245,28 +1247,41 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - releases: https://github.com/ryanduguid/australian-accounting/releases
 - engine compatibility source: https://github.com/ryanduguid/australian-accounting/blob/main/apps/aus-accounting-mcp/pyproject.toml
 - GNU Affero General Public License v3.0 or later (v0.17.2): https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.17.2/apps/aus-accounting-mcp/LICENSE
+- crates.io: https://crates.io/crates/payday-super-checker
 - PyPI: https://pypi.org/project/payday-super-checker/
 - repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker
 - release records: https://github.com/ryanduguid/australian-accounting/blob/main/packages/payday-super-checker/RELEASE_NOTES.md
-- Apache License 2.0 (v0.2.3): https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v0.2.3/packages/payday-super-checker/LICENSE
+- GNU Affero General Public License v3.0 or later, AGPL (v1.0.2): https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.2/packages/payday-super-checker/LICENSE
 - ato-benchmark-compare repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/ato-benchmark-compare
-- Apache License 2.0 (v0.2.2): https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v0.2.2/packages/ato-benchmark-compare/LICENSE
+- AGPL v3.0 or later (v1.0.3): https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v1.0.3/packages/ato-benchmark-compare/LICENSE
 - Solomon’s Sword repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/solomons-sword
-- GNU Affero General Public License v3.0 or later (v1.0.0): https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v1.0.0/packages/solomons-sword/LICENSE
+- AGPL v3.0 or later (v1.1.2): https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v1.1.2/packages/solomons-sword/LICENSE
 - The Exchequer Tally repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-exchequer-tally
-- GNU Affero General Public License v3.0 or later (v1.0.0): https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.0/packages/the-exchequer-tally/LICENSE
+- AGPL v3.0 or later (v1.0.3): https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.3/packages/the-exchequer-tally/LICENSE
 - Australian Accounting Skills: https://github.com/ryanduguid/australian-accounting-skills
 - releases: https://github.com/ryanduguid/australian-accounting-skills/releases
-- Apache License 2.0 (v0.15.0): https://github.com/ryanduguid/australian-accounting-skills/blob/v0.15.0/LICENSE
+- Apache License 2.0 (v0.17.0): https://github.com/ryanduguid/australian-accounting-skills/blob/v0.17.0/LICENSE
 - TheWIPTally repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-wip-tally
-- Apache License 2.0 (v0.2.0): https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v0.2.0/packages/the-wip-tally/LICENSE
+- AGPL v3.0 or later (v1.0.2): https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v1.0.2/packages/the-wip-tally/LICENSE
+- div7a-loan-review repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/div7a-loan-review
+- crates.io: https://crates.io/crates/div7a-loan-review
+- AGPL v3.0 or later (v1.0.2): https://github.com/ryanduguid/australian-accounting/blob/div7a-loan-review/v1.0.2/packages/div7a-loan-review/LICENSE
+- gst-review repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/gst-review
+- crates.io: https://crates.io/crates/gst-review
+- AGPL v3.0 or later (v1.2.1): https://github.com/ryanduguid/australian-accounting/blob/gst-review/v1.2.1/packages/gst-review/LICENSE
+- lodgment-calendar repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/lodgment-calendar
+- crates.io: https://crates.io/crates/lodgment-calendar
+- AGPL v3.0 or later (v1.0.3): https://github.com/ryanduguid/australian-accounting/blob/lodgment-calendar/v1.0.3/packages/lodgment-calendar/LICENSE
+- Monthly Close Controls repository: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/monthly-close-control-plane
+- crates.io: https://crates.io/crates/monthly-close-control-plane
+- AGPL v3.0 or later (v1.9.0): https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.9.0/packages/monthly-close-control-plane/LICENSE
 - xero-trial-balance-export repository: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export
 - releases: https://github.com/ryanduguid/accounting-review-pipeline/releases
 - release and compatibility record: https://github.com/ryanduguid/accounting-review-pipeline/blob/main/packages/xero-trial-balance-export/RELEASE_NOTES.md
-- GNU Affero General Public License v3.0 or later (v1.0.1): https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.1/packages/xero-trial-balance-export/LICENSE
+- AGPL v3.0 or later (v1.0.3): https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.3/packages/xero-trial-balance-export/LICENSE
 - Workpaper Review Gate repository: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/review-ready-gate
 - release record: https://github.com/ryanduguid/accounting-review-pipeline/blob/main/packages/review-ready-gate/RELEASE_NOTES.md
-- GNU Affero General Public License v3.0 or later (v1.1.0): https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.1.0/packages/review-ready-gate/LICENSE
+- AGPL v3.0 or later (v1.4.2): https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.4.2/packages/review-ready-gate/LICENSE
 - site repository: https://github.com/ryanduguid/ryanduguid.github.io
 - Apache License 2.0 (be0f154): https://github.com/ryanduguid/ryanduguid.github.io/blob/be0f1542a47049ea0c833879eec1c48c2950bc5e/LICENSE
 - Income Tax Assessment Act 1997: https://www.legislation.gov.au/C2004A05138/latest/text
@@ -1309,6 +1324,10 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - GitHub Actions: https://github.com/ryanduguid/ryanduguid.github.io/actions
 - attestations: https://github.com/ryanduguid/australian-accounting/attestations
 - Aus Accounting MCP: https://github.com/ryanduguid/australian-accounting/actions/workflows/release-aus-accounting-mcp.yml
+- Payday Super: https://github.com/ryanduguid/australian-accounting/actions/workflows/release-payday-super-checker.yml
+- ATO benchmarks: https://github.com/ryanduguid/australian-accounting/actions/workflows/release-ato-benchmark-compare.yml
+- trust distributions: https://github.com/ryanduguid/australian-accounting/actions/workflows/release-solomons-sword.yml
+- company tax: https://github.com/ryanduguid/australian-accounting/actions/workflows/release-the-exchequer-tally.yml
 - Payday Super at payday-super-checker/v0.2.3: https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v0.2.3/.github/workflows/release-payday-super-checker.yml
 - ATO benchmarks at ato-benchmark-compare/v0.2.2: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v0.2.2/.github/workflows/release-ato-benchmark-compare.yml
 - trust distributions at solomons-sword/v0.3.2: https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v0.3.2/.github/workflows/release-solomons-sword.yml
@@ -1316,6 +1335,7 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - attestations: https://github.com/ryanduguid/australian-accounting-skills/attestations
 - release workflow: https://github.com/ryanduguid/australian-accounting-skills/actions/workflows/release.yml
 - attestations: https://github.com/ryanduguid/accounting-review-pipeline/attestations
+- release workflow: https://github.com/ryanduguid/accounting-review-pipeline/actions/workflows/release-xero-trial-balance-export.yml
 - Xero trial balance export at xero-trial-balance-export/v0.1.15: https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v0.1.15/.github/workflows/release-xero-trial-balance-export.yml
 - Release Policy: https://github.com/ryanduguid/release-policy
 - Guidance for AI Adoption: https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices/guidance-ai-adoption-implementation-guidance
@@ -1342,7 +1362,7 @@ An evaluation shows what one version did on declared fixtures. It does not prove
 
 For identity, source and release assurance, see the Evidence register. Each evaluated tool is listed on the Tools page. Choose an example for any tool.
 
-Last reviewed 26 September 2026.
+Last reviewed 23 December 2026.
 
 ## $35,957.55 profit, yet a $25,160 cash shortfall
 
@@ -1375,7 +1395,7 @@ Coal LSL levy calculator | Browser calculator | Choose Load the fictional exampl
 Trust distribution checks | Pinned package trial | $100,000 on the declared section 99B assumptions, plus a refusal case.
 Company tax and franking checks | Pinned package trial | 25.0% on the declared base rate entity inputs, plus an unsupported-year refusal.
 Workpaper Review Gate | Fixed-release evaluation | NOT_READY findings, then READY after the stated corrections.
-Monthly Close Controls | Pinned source case | REVIEW with 8 exceptions in the supplied July close.
+Monthly Close Controls | Pinned release case | REVIEW with 9 exceptions in the supplied July close.
 Australian tax tools for AI agents | Pinned package demonstration | Two tool calls with fictional facts, without an agent session or credentials.
 Ozzit Excel LAMBDA library | Pinned workbook | Download release v3.8.0, check the published SHA-256 and confirm one LAMBDA result in desktop Excel.
 
@@ -1387,9 +1407,9 @@ Start with a review question and inspect the fictional inputs, command and outpu
 
 ### Balanced trial balance, unfinished review
 
-The fictional July close returns REVIEW: 8 exceptions, none blocked. Three findings explain why the balanced trial balance still needs attention.
+The fictional July close returns REVIEW in release 1.9.0: 9 exceptions, none blocked. Three findings explain why the balanced trial balance still needs attention.
 
-Three findings from the supplied case. The 8 exceptions are not 8 accounting errors.
+Three findings from the supplied case. The 9 exceptions are not 9 accounting errors.
 
 Finding | Evidence | Reviewer action
 Creditors reconciliation | Trial balance less supplied subledger: −$250. | Trace the difference and document its cause.
@@ -1398,7 +1418,7 @@ Financial year reset | The comparison crosses from June to July. | Use a suitabl
 
 Monthly Close Controls guide: inputs, exception report and reproducible command.
 
-Inspect the case, files and reproduction command at the captured source commit. The source records reproduction on 6 September 2026. A person must resolve the evidence before signing off.
+Inspect the case, files and reproduction command at the v1.9.0 tag. The result was reproduced with release 1.9.0 on 23 December 2026. A person must resolve the evidence before signing off.
 
 - Payday Super: sent before the deadline, received when? A remittance record and a fund receipt support different conclusions.
 - Division 7A: does the repayment count? Inspect a $10,000 change in the repayment assertion without treating the arithmetic as repayment classification.
@@ -1406,7 +1426,7 @@ Inspect the case, files and reproduction command at the captured source commit. 
 
 ## Workpaper Review Gate evaluation
 
-The Workpaper Review Gate evaluation runs 2 fictional BAS packs through the gate, fixes the stated failures and reproduces the READY result. It is the historical run of v0.1.3 from source; the native v1.1.0 demonstration runs the release executable on the packs as they stand at that release.
+The Workpaper Review Gate evaluation runs 2 fictional BAS packs through the gate, fixes the stated failures and reproduces the READY result. It is the historical run of v0.1.3 from source; the native v1.4.2 demonstration runs the release executable on the packs as they stand at that release.
 
 Fictional input
 
@@ -1490,10 +1510,10 @@ Evaluation source · Primary source: Superannuation Guarantee (Administration) A
 - Ozzit Excel LAMBDA library: https://duguid.com.au/tools/ozzit/#download
 - browser planning calculators: https://duguid.com.au/tools/business-calculators/
 - Monthly Close Controls guide: inputs, exception report and reproducible command: https://duguid.com.au/tools/monthly-close-controls/
-- Inspect the case, files and reproduction command at the captured source commit: https://github.com/ryanduguid/accounting-review-pipeline/blob/1ce98d50f1c81d9f9873d47986a33a42f40f4e96/packages/monthly-close-control-plane/docs/manager-case-study.md
+- Inspect the case, files and reproduction command at the v1.9.0 tag: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.9.0/packages/monthly-close-control-plane/docs/manager-case-study.md
 - Payday Super: sent before the deadline, received when?: https://github.com/ryanduguid/australian-accounting/blob/f10086d0c99c77bb3dabd3a0fc08b9e5ab1b939a/packages/payday-super-checker/docs/manager-case-study.md
 - Division 7A: does the repayment count?: https://github.com/ryanduguid/australian-accounting/blob/f10086d0c99c77bb3dabd3a0fc08b9e5ab1b939a/packages/div7a-loan-review/docs/manager-case-study.md
-- native v1.1.0 demonstration: https://duguid.com.au/tools/workpaper-review-gate/#worked-example
+- native v1.4.2 demonstration: https://duguid.com.au/tools/workpaper-review-gate/#worked-example
 - Evaluation source: https://github.com/ryanduguid/accounting-review-pipeline/tree/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/evaluation/manager_review_gate
 - Australian Taxation Office, Business activity statements: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas
 - Evaluation source: https://github.com/ryanduguid/accounting-review-pipeline/tree/3ae854911bf36f00bd3cc3eeafd1855848896629/packages/xero-trial-balance-export/evaluation/xero_tb_integrity
@@ -4231,11 +4251,11 @@ Source: https://duguid.com.au/tools/
 
 Browse collections or find a business calculator. Each tool links to its version’s licence.
 
-Last reviewed 20 December 2026.
+Last reviewed 23 December 2026.
 
 ## Try a worked example
 
-Understand why profit and cash differ: A delayed receipt creates a cash shortfall. Read in your browser; Excel optional. Use accounting functions in Excel: Download Ozzit and try ten worked formulas. Microsoft 365 or Excel 2024 or later. Review a month-end close: Inspect eight exceptions in a fictional close. Read in your browser; Git and Rust to rerun. Calculate a Coal LSL levy: Calculate eligible wages with the formula visible. Browser; nothing to install. Check a BAS pack before manager review: See missing work and unresolved items in a sample pack. Executable runs without Python or Rust.
+Understand why profit and cash differ: A delayed receipt creates a cash shortfall. Read in your browser; Excel optional. Use accounting functions in Excel: Download Ozzit and try ten worked formulas. Microsoft 365 or Excel 2024 or later. Review a month-end close: Inspect 9 exceptions in a fictional close. Read in your browser; the close-control program to rerun. Calculate a Coal LSL levy: Calculate eligible wages with the formula visible. Browser; nothing to install. Check a BAS pack before manager review: See missing work and unresolved items in a sample pack. Executable runs without Python or Rust.
 
 ## Browse by collection
 
@@ -4265,7 +4285,7 @@ Rust
 
 Boundary
 
-Read-only Xero scope; no ledger writes.
+Read-only Xero scopes; no ledger writes.
 
 Try an example Source code Last commit 22 December 2026
 
@@ -4289,13 +4309,13 @@ Calculates cost-to-cost revenue, contract assets or liabilities and profit fade 
 
 Delivery
 
-Python
+Rust
 
 Boundary
 
 Review aid under AASB 15, not an accounting determination.
 
-Try an example Source code Last commit 21 December 2026
+Try an example Source code Last commit 23 December 2026
 
 Calculate
 
@@ -4307,13 +4327,13 @@ Classifies supplied receipt evidence against the ordinary deadline of 7 business
 
 Delivery
 
-Python
+Rust
 
 Boundary
 
 Missing receipt evidence stays at risk; the tool does not infer payment.
 
-Try an example Source code Reproduce the evaluation Last commit 22 December 2026
+Try an example Source code Reproduce the evaluation Last commit 23 December 2026
 
 ### ATO small business benchmark comparison tool
 
@@ -4321,13 +4341,13 @@ Maps a profit and loss to published ATO categories and shows each ratio beside t
 
 Delivery
 
-Python
+Rust
 
 Boundary
 
 A comparison is not an audit finding or compliance conclusion.
 
-Try an example Source code Last commit 21 December 2026
+Try an example Source code Last commit 23 December 2026
 
 ### Coal LSL levy calculator
 
@@ -4357,7 +4377,7 @@ Boundary
 
 Does not invent arrangements, intentions or beneficiary facts.
 
-Try an example Source code Last commit 16 December 2026
+Try an example Source code Last commit 23 December 2026
 
 ### Company tax and franking worksheets
 
@@ -4371,7 +4391,7 @@ Boundary
 
 Requires verified income composition, distributions and ledger inputs.
 
-Try an example Source code Last commit 16 December 2026
+Try an example Source code Last commit 23 December 2026
 
 ### Ozzit
 
@@ -4417,7 +4437,7 @@ Boundary
 
 PASS applies to the configured checks. A human approves the close.
 
-Try an example Source code Last commit 21 December 2026
+Try an example Source code Last commit 23 December 2026
 
 Inspect
 
@@ -4444,7 +4464,7 @@ Try an example Source code Last commit 22 December 2026
 
 ## Before using a tool
 
-Delivery ranges from browser tools to Python packages, an MCP server and agent skills. An MCP server is a standard way to hand an AI assistant a fixed set of tools. Start with fictional data and keep the stated boundary in view.
+Delivery ranges from browser tools to command-line programs, an MCP server and agent skills. An MCP server is a standard way to hand an AI assistant a fixed set of tools. Start with fictional data and keep the stated boundary in view.
 
 Three tools carry reproducible evaluations against fixed releases. See what these tools refuse, known limitations and AI governance for accounting firms before adopting a workflow.
 
@@ -4470,7 +4490,7 @@ OpenAccountants tax guides for coding agents Xero Python SDK (official) Xero Nod
 - find a business calculator: https://duguid.com.au/tools/business-calculators/
 - Understand why profit and cash differ: A delayed receipt creates a cash shortfall. Read in your browser; Excel optional.: https://duguid.com.au/examples/profit-vs-cash-flow/
 - Use accounting functions in Excel: Download Ozzit and try ten worked formulas. Microsoft 365 or Excel 2024 or later.: https://duguid.com.au/tools/ozzit/
-- Review a month-end close: Inspect eight exceptions in a fictional close. Read in your browser; Git and Rust to rerun.: https://duguid.com.au/tools/monthly-close-controls/
+- Review a month-end close: Inspect 9 exceptions in a fictional close. Read in your browser; the close-control program to rerun.: https://duguid.com.au/tools/monthly-close-controls/
 - Calculate a Coal LSL levy: Calculate eligible wages with the formula visible. Browser; nothing to install.: https://duguid.com.au/tools/coal-lsl-levy/
 - Check a BAS pack before manager review: See missing work and unresolved items in a sample pack. Executable runs without Python or Rust.: https://duguid.com.au/tools/workpaper-review-gate/
 - 25 calculators Individual tax calculators: Income tax, take-home pay, study loans, super contributions, salary packaging and offsets.: https://duguid.com.au/tools/individual-tax/
@@ -4550,11 +4570,11 @@ One section quotes the refusal scenarios from DrDebits, an external prompt guide
 
 Each refusal below is recorded against the release named beside it. Where a newer release exists, the refusal was not rechecked against it; the changelog lists current releases.
 
-Published 4 September 2026. Last reviewed 23 November 2026.
+Published 4 September 2026. Last reviewed 23 December 2026.
 
 ## Fictional inputs
 
-Every run below used repository fixtures or a 2-row file written for this page. None of it is client, taxpayer, payroll or credential data. Each command was run on 4 September 2026 against the tagged release commit named in its section, so the output can be reproduced from that commit.
+Every run below used repository fixtures or a 2-row file written for this page. None of it is client, taxpayer, payroll or credential data. Unless a section gives another date, each command was run on 4 September 2026 against the tagged release commit named in its section, so the output can be reproduced from that commit.
 
 A refusal never decides the matter. It returns the file, the pack or the question to a person with the reason attached.
 
@@ -4596,6 +4616,8 @@ EMP009,2026-08-20,100.00,2026-08-21,2026-09-03,no,no,,no
 Row | Verdict | Reason | Human step
 Row 2, QE day 2026-08-06 | AT_RISK | No fund receipt date supplied; the statutory test is receipt by the fund under SGAA s 18C(1) | Fill the fund receipt date from the clearing house or fund, then rerun.
 Row 3, QE day 2026-08-20 | UNKNOWN, between LATE or ON_TIME | In this example an earlier row could have extended the deadline to 3 September 2026 under s 18C(2) item 4, but the file does not evidence an eligible contribution received by the fund, applied to that earlier QE day and on time | Reconcile the fund receipt and statutory allocation before deciding between the candidate verdicts. The run exits 2.
+
+Release payday-super-checker/v1.0.2, run on 23 December 2026 with separate fictional files, returns UNKNOWN in 2 more cases. One is a deadline that turns on whether 28 September, 3 November, 24 December or 31 December 2026 is a business day; the row lists the possible due dates. The other is a contribution marked returned_by_fund with no dated events showing what came back. Neither row carries SG charge figures. Both runs exit 2. Confirm the holiday’s status, or supply the dated return with --events, then rerun.
 
 ## Aus Accounting MCP
 
@@ -4765,6 +4787,7 @@ A refusal shows that a configured gate tripped on the supplied input. It does no
 - failing_movement.csv: https://github.com/ryanduguid/accounting-review-pipeline/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/contracts/xero-trial-balance-v1/fixtures/failing_movement.csv
 - failing_ytd.csv: https://github.com/ryanduguid/accounting-review-pipeline/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/contracts/xero-trial-balance-v1/fixtures/failing_ytd.csv
 - Payday Super timing: https://duguid.com.au/tools/payday-super/
+- business day: https://duguid.com.au/tools/payday-super/business-days/#unresolved-days
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
 - refuse_div7a: https://github.com/ryanduguid/australian-accounting/blob/6c64b76d8aa485aa4dc3ed66849304f6bf400af9/apps/aus-accounting-mcp/aus_accounting_mcp/server.py
 - DrDebits: https://github.com/ryanduguid/DrDebits
@@ -4788,7 +4811,7 @@ A refusal is a question handed back. A limitation is an answer you should not re
 
 Each entry names the trigger, what it affects, what stays correct and the step that settles it.
 
-Published 16 September 2026. Last reviewed 20 December 2026. The 22 September review qualifies PSC-1 and PSC-2 and records the published workbook difference; the other entries retain their review scope.
+Published 16 September 2026. Last reviewed 23 December 2026. The 22 September review qualified PSC-1 and PSC-2 and recorded the published workbook difference. The 23 December review reran the triggers on payday-super-checker 1.0.2 and ato-benchmark-compare 1.0.3.
 
 ## What belongs here
 
@@ -4797,25 +4820,27 @@ Three kinds of boundary run through these tools, and only one of them belongs on
 Kind | What happens | Where it is recorded
 Scope | The tool never attempts it. | Each tool page, and the "what it does not do" section of each repository README.
 Refusal | The tool stops and returns the question to a person with the reason attached. | What these tools refuse.
-Limitation | The tool answers, and the answer rests on something the reader should be told. | This page, and LIMITATIONS.md in each package.
+Limitation | The tool answers, and the answer rests on something the reader should be told. | This page, and LIMITATIONS.md in the Payday Super and ATO benchmark packages.
 
 Every entry below is declared at runtime by the tool that carries it, so a reader who runs the command sees the caveat whether or not they find this page. Publishing them together is for the reader deciding whether to run anything at all.
 
+The released files hold 3 more entries. payday-super-checker 1.0.2 records PSC-3, that returned contributions rest on the rows and events you supply, and PSC-4, that receipt evidence is recorded as supplied and moves no verdict. ato-benchmark-compare 1.0.3 records ABC-2, that a benchmark the ATO prints as one figure is compared as that figure, with no range around it.
+
 ## Payday Super: an exposure estimate past the rate table is withheld unless asked for
 
-Recorded as PSC-1 against release payday-super-checker/v0.1.4. Release payday-super-checker/v0.1.6 (20 September 2026) makes the extrapolation an opt-in: a default run withholds the estimate for the row instead.
+Recorded as PSC-1 against release payday-super-checker/v0.1.4. Release payday-super-checker/v0.1.6 (20 September 2026) makes the extrapolation an opt-in: a default run withholds the estimate for the row instead. Release payday-super-checker/v1.0.2 (23 December 2026) keeps the opt-in, and its rate table ends on 31 March 2027.
 
 Field | Detail
 Trigger | Any day in the notional earnings period falls after the last quarter recorded in the tool’s general interest charge table, and the run was started with --allow-stale-gic. Without that flag the row keeps its verdict, its days late and its shortfall and carries no SG charge estimate at all, with a caveat naming the day, the last quarter on record and the file to update. The MCP server has no equivalent option. The published server, aus-accounting-mcp 0.17.2, pins checker 0.2.3, so a result it returns never carries an extrapolated figure. The tagged 0.1.6 Excel workbook differs: it extrapolates after 31 December 2026. The workbook version note records the 0.1.7 correction and verification scope.
 Effect | With the flag, the last known quarterly rate is carried forward, so the notional earnings component under SGAA 1992 s 19A compounds at a rate the ATO has not published for that quarter. The administrative uplift under s 19B(1) is a percentage of shortfalls plus notional earnings, so every scenario with a non-zero uplift moves with the extrapolated figure. The percentage is not fixed: it spans 0% for the low estimate (clean 24-month history with a voluntary disclosure inside 30 days) to 60% for the high estimate (prior history, no disclosure). Both exposure totals move, including the low one: the notional earnings are added into each total before the uplift, so only the low estimate’s uplift component is unmoved, because 0% of a larger base is still nil. Do not read the low estimate as a rate-independent floor.
 Unaffected by this rate issue | The verdict calculation does not use the GIC table. All 6 verdicts, ON_TIME, AT_RISK, LATE, UNPAID, UNKNOWN and SKIPPED, are decided by the deadline and fund receipt tests, which never read the rate table. Deadlines, business-day arithmetic, matched and remitted amounts, and the SG shortfall itself are unaffected. The exposure estimate is the only consumer of the rate. Separately, the receipt amount limitation and the matching limitations below can affect a verdict. A sound verdict does not make the row’s figures sound: a LATE or UNPAID row carries the exposure estimate this entry qualifies when the run asked for it, and shows none on a default run past the table; a SKIPPED row has no estimate to qualify.
-Declared at runtime | Asking for the estimate is the first signal. A caveat on the result then names the table’s end date, the rate carried forward and the file to update. On a default run the caveat instead says the notional earnings and the SG charge estimate were not assessed for that row, and the five charge columns of report.csv are empty rather than nil.
-Human step | Update the rate table from the ATO general interest charge rates page rather than passing --allow-stale-gic. Rerun and confirm the caveat is gone before relying on an exposure figure.
+Declared at runtime | Asking for the estimate is the first signal. A caveat on the result then names the table’s end date, the rate carried forward and the file to update. On a default run the caveat instead says the notional earnings and the SG charge estimate were not assessed for that row, and the 5 charge columns of report.csv are empty rather than nil. In 1.0.2, when no late or unpaid row has an estimate, the console total and the review and evidence packs also say the SG charge is not assessed.
+Human step | Use a later release whose rate table covers the day, from crates.io or GitHub Releases, rather than passing --allow-stale-gic. The table is compiled into the program, so if you add a rate from the ATO general interest charge rates page yourself, rebuild it. Rerun and confirm the caveat is gone before relying on an exposure figure.
 Status | Narrowed in v0.1.6. The extrapolation used to run behind a caveat the reader had to notice, which put an unpublished rate into both exposure totals by default. It is now an opt-in, so a default run either has a published rate for every day of the period or withholds the estimate for that row. The shortfall figure is reported either way; its reliability still depends on the supplied amounts and matching evidence.
 
 ## Payday Super: the payroll-to-super join degrades in four declared ways
 
-Recorded as PSC-2 against release payday-super-checker/v0.1.4. Each condition weakens the join that every verdict rests on, so a verdict can be wrong without any arithmetic being wrong. Release payday-super-checker/v0.1.5 (20 September 2026) carries each warning into the report’s caveats column and the evidence pack; the four conditions are unchanged.
+Recorded as PSC-2 against release payday-super-checker/v0.1.4. Each condition weakens the join that every verdict rests on, so a verdict can be wrong without any arithmetic being wrong. Release payday-super-checker/v0.1.5 (20 September 2026) carries each warning into the report’s caveats column and the evidence pack; the 4 conditions are unchanged, and are the same in 1.0.2.
 
 Condition in the supplied exports | Effect on matching
 Either file has a blank employee id on any row | Matching falls back to employee name. Two employees sharing a name are merged.
@@ -4833,9 +4858,11 @@ Human step. Re-export with an employee id column on both files, a pay-period-end
 
 Recorded as ABC-1 against release ato-benchmark-compare/v0.1.7. Release ato-benchmark-compare/v0.1.8 (20 September 2026) gates the command line text, JSON and exit code on the buckets the mapping supplied. A bucket no account was mapped to reads not_supplied on both paths, and the key ratio stays the ATO’s published one where cost of sales was not supplied. The entry below describes 0.1.7.
 
-A bucket a ratio needs is absent from the supplied totals, and reaches the comparison as exactly the nil that a genuine zero produces. Where that bucket is cost of sales and the business type’s key ratio is cost of sales to turnover, the ATO’s own fallback to total expenses triggers on that nil, so the effect also reaches which ratio is marked key. The two output paths resolve this differently, on purpose, for the same comparison.
+Release ato-benchmark-compare/v1.0.3 (23 December 2026) keeps that gate. A mapping row that matches no account in the export, or whose account has no readable amount, leaves its whole bucket out, so the ratios that need it read not_supplied. The command can still exit 0, so read each result, not the exit code alone.
 
-This is not the same as a profit and loss account with no mapping entry. The tool raises a mapping error listing the first 20 unmapped rows and a count of any beyond that, and the command line exits before any comparison happens, so that input reaches neither output path. The trigger here is a bucket that no account was mapped to: the mapping is complete, the bucket simply has nothing in it.
+A bucket a ratio needs is absent from the supplied totals, and reaches the comparison as exactly the nil that a genuine zero produces. Where that bucket is cost of sales and the business type’s key ratio is cost of sales to turnover, that nil triggers the ATO’s own fallback to total expenses, which can change the ratio marked key. The 2 output paths resolve this differently, on purpose.
+
+This is not the same as a profit and loss account with no mapping entry. The tool raises a mapping error listing the first 20 unmapped rows and counting the rest, and the command line exits before any comparison, so that input reaches neither output path. Here the mapping is complete, but a bucket is empty.
 
 Behaviour | Command line text and JSON | Python library payload
 A ratio whose buckets were not supplied | Emitted as a computed figure, typically 0.0000, with no marker separating it from an established nil. | Value withheld as null, status not_supplied.
@@ -4889,6 +4916,8 @@ The page is a register of limitations found and confirmed, not a proof that none
 ## Links
 
 - What these tools refuse: https://duguid.com.au/tools/refusals/
+- payday-super-checker 1.0.2: https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.2/packages/payday-super-checker/LIMITATIONS.md
+- ato-benchmark-compare 1.0.3: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v1.0.3/packages/ato-benchmark-compare/LIMITATIONS.md
 - workbook version note: https://duguid.com.au/tools/payday-super/#workbook-versions
 - receipt amount limitation: https://duguid.com.au/tools/payday-super/#receipt-amount
 - Evaluations: https://duguid.com.au/evaluate/
@@ -4913,7 +4942,7 @@ Source: https://duguid.com.au/tools/ai-governance-accounting-firms/
 
 Deterministic calculations, documented human oversight and reproducible evidence support compliance with applicable professional and statutory obligations. This guide maps Australian legislation, professional standards, regulator guidance and voluntary governance controls for accounting firms adopting AI in 2026-27; it is not legal advice.
 
-Published 9 December 2026. Last reviewed 19 December 2026. Covers APP 1.7-1.9 commencing from 10 December 2026, TPB(GS) 55/2026 (issued 22 July 2026) and ATO 25 November 2026 draft AI guidance (consultation closing 15 January 2027).
+Published 9 December 2026. Last reviewed 24 December 2026. Covers APP 1.7-1.9 commencing from 10 December 2026, TPB(GS) 55/2026 (issued 22 July 2026) and ATO 25 November 2026 draft AI guidance (consultation closing 15 January 2027).
 
 ## Four levels of authority
 
@@ -4993,7 +5022,7 @@ Deterministic local tools separate statutory arithmetic from language-model draf
 - Works with Claude: hosted Streamable HTTP evaluation route for fictional inputs alongside local stdio setup and cloud-model boundary notes.
 - Monthly Close Controls: deterministic month-end close checks and exception outputs designed for human sign-off.
 - Reproducible evaluations and Evidence and Assurance: pinned test cases, release provenance and explicit review boundaries.
-- au-ai-governance-tpb-privacy skill: structured governance workflow in tagged release v0.15.0 of australian-accounting-skills.
+- au-ai-governance-tpb-privacy skill: structured governance workflow in tagged release v0.17.0 of australian-accounting-skills.
 
 ## Links
 
@@ -5005,7 +5034,7 @@ Deterministic local tools separate statutory arithmetic from language-model draf
 - Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
 - Reproducible evaluations: https://duguid.com.au/evaluate/
 - Evidence and Assurance: https://duguid.com.au/evidence/
-- au-ai-governance-tpb-privacy skill: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.15.0/.claude/skills/au-ai-governance-tpb-privacy/SKILL.md
+- au-ai-governance-tpb-privacy skill: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.17.0/.claude/skills/au-ai-governance-tpb-privacy/SKILL.md
 
 ---
 
@@ -5202,13 +5231,13 @@ Eligible wages vary each month. Do not set a fixed or automatic levy payment fro
 
 Source: https://duguid.com.au/tools/payday-super/
 
-> Current release payday-super-checker v0.2.3. Inspect a fictional $120 contribution, its AT_RISK result and fund receipt evidence. Review aid.
+> Current release payday-super-checker v1.0.2. Inspect a fictional $120 contribution, its AT_RISK result and fund receipt evidence. Review aid.
 
 # Payday Super receipt evidence
 
 The checker keeps each super contribution at risk until its fund receipt evidence proves it arrived on time.
 
-Current release payday-super-checker v0.2.3, 30 October 2026, from the australian-accounting repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 23 December 2026.
+Current release payday-super-checker v1.0.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
 
 ## Fictional worked example
 
@@ -5224,7 +5253,7 @@ Receipt amount matters. A fund receipt date alone does not establish full paymen
 
 The contribution amount this check tests is set by the super guarantee rate, kept as a maintained table on this site.
 
-The fixed evaluation stays pinned to v0.1.3; the command below stays pinned to v0.1.9 so its result remains reproducible.
+The fixed evaluation stays pinned to v0.1.3; the command below is pinned to v1.0.2 so its result remains reproducible.
 
 ## Receipt dates and amounts
 
@@ -5240,27 +5269,33 @@ matched_amount is the supplied amount associated with the payday. It takes prece
 
 For the $120 obligation in this example, a timely $60 matched receipt returns UNPAID, not full payment. A timely $120 matched receipt returns ON_TIME only on the supplied facts. Late receipt returns LATE; a receipt date before the remittance date is rejected. Resolve unmatched records and contradictory evidence before relying on any result.
 
+Returned contributions and unsettled dates stay open. Mark a contribution the fund sent back with returned_by_fund, or list dated returns and receipts in an --events file. The row stays UNKNOWN unless the events show that the fund kept and allocated the full amount. A payday whose result turns on 28 September, 3 November, 24 December or 31 December 2026 also reads UNKNOWN, with each possible due date, because the checker treats their business day status as unsettled.
+
+The Xero import does not read Super Payment Date as the day you paid. If that leaves a payment undated, the import leaves the date blank and exits 2.
+
 ## Workbook versions and limits
 
-Historical workbooks can assume full receipt when a receipt date has no amount and can extrapolate GIC beyond their covered period. The recorded workbook coverage ends on 31 December 2026; a later period must remain Not assessed unless covered rates are supplied. The CLI option --allow-stale-gic is an explicit override, not current-rate evidence. Do not rely on those amounts without checking the workbook’s Review Checks and rate coverage.
+Historical workbooks can assume full receipt when a receipt date has no amount and can extrapolate GIC beyond their covered period. GIC rates in release 0.2.3 end on 31 December 2026. The 1.0.2 checker and the workbook in its source, which shows engine version 1.0.0, cover periods to 31 March 2027; a later period must remain Not assessed unless covered rates are supplied. The CLI option --allow-stale-gic is an explicit override, not current-rate evidence. Do not rely on those amounts without checking the workbook’s Review Checks and rate coverage.
 
-The current source workbook withholds rate-dependent totals if any row needs an uncovered rate. A PyPI install does not install the workbook. The 22 September verification record identifies the tested files and hashes. Those checks do not establish parity for every input, option or later workbook. Read Review Checks before using row results; invalid input can leave a displayed verdict while the workbook is BLOCKED.
+The current source workbook withholds rate-dependent totals if any row needs an uncovered rate. A PyPI install does not install the workbook, and neither does cargo install. The 22 September verification record identifies the tested files and hashes. Those checks do not establish parity for every input, option or later workbook. Read Review Checks before using row results; invalid input can leave a displayed verdict while the workbook is BLOCKED.
 
 ## Try the CSV without cloning
 
 With uv installed, download the fictional CSV as timely_remittance_no_receipt.csv. Open a terminal in that folder and run:
 
 ```
-uvx --from payday-super-checker==0.1.9 payday-super-check timely_remittance_no_receipt.csv --as-at 2026-08-20 --confirm-remittance-only -o payday-report.csv
+uvx --from payday-super-checker==1.0.2 payday-super-check timely_remittance_no_receipt.csv --as-at 2026-08-20 --confirm-remittance-only -o payday-report.csv
 ```
 
-The command downloads v0.1.9 from PyPI under the MIT License and writes payday-report.csv, replacing that file if it exists. Open it to find one AT_RISK contribution with due date 2026-08-17. The current release needs Python 3.14 or later and is Apache-2.0.
+The command downloads v1.0.2, the final PyPI release, under the GNU Affero General Public License v3.0 or later and writes payday-report.csv, replacing that file if it exists. Open it to find one AT_RISK contribution with due date 2026-08-17. Keep the version number: on a computer without a matching build, an unpinned install can fetch an old Python version without a warning.
+
+To keep the checker, run cargo install payday-super-checker --locked --version 1.0.2, which needs Rust 1.99 or later. Or download the program for Windows, macOS or Linux from the v1.0.2 release and check it against SHA256SUMS. Later versions go to crates.io and GitHub Releases only.
 
 Check the matching evidence before relying on the exported file. If employee identifiers or pay period columns are missing, the join degrades and which super payment matches which payday can change. The current checker carries structural matching warnings into the report’s caveats column. Keep the console output with a historical report that omits them. Reconcile affected matches before using a verdict; a row labelled ON_TIME is not reliable evidence of the match itself. See Known limitations (PSC-2).
 
 Exit 0 records your remittance-only acknowledgement. It does not establish timely receipt. Omit --confirm-remittance-only to get the same verdict with exit 2 and a request to resolve or acknowledge the evidence gap.
 
-The fixed example above and the recorded public evaluation use release 0.1.3. Follow that evaluation’s revision and commands to reproduce the historical run. This quick trial uses release 0.1.9 and leaves the fund receipt decision with the reviewer.
+The fixed example above and the recorded public evaluation use release 0.1.3. Follow that evaluation’s revision and commands to reproduce the historical run. This quick trial uses release 1.0.2 and leaves the fund receipt decision with the reviewer.
 
 ## Evidence pack workflow
 
@@ -5286,7 +5321,7 @@ The ordinary timing pathway tests fund receipt within 7 business days of payday.
 
 Source on GitHub · Open an issue
 
-Alongside the receipt amount limitation, two further limitations are recorded against this tool: an extrapolated general interest charge rate past the end of the published table, and the ways the payroll-to-super join degrades when identifiers do not match. See Known limitations.
+Alongside the receipt amount limitation, 2 further limitations are recorded on this site: an extrapolated general interest charge rate past the end of the published table, and the ways the payroll-to-super join degrades when identifiers do not match. See Known limitations. The release’s limitations file adds returned contributions and receipt evidence, which the checker takes as you supply them.
 
 Version, file fingerprints and timing boundary
 
@@ -5306,9 +5341,9 @@ Reproduction record
 
 ## Links
 
-- v0.2.3: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v0.2.3
+- v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.2
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker
-- Apache License 2.0: https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v0.2.3/packages/payday-super-checker/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.2/packages/payday-super-checker/LICENSE
 - Inspect the exact fixture: https://github.com/ryanduguid/australian-accounting/blob/8e9bd7235030b2c42bc8f2e7d2e8a60dce627182/packages/payday-super-checker/evaluation/payday_super_evidence/fixtures/timely_remittance_no_receipt.csv
 - Read the version-specific receipt rules: https://duguid.com.au/tools/payday-super/#receipt-amount
 - super guarantee rate: https://duguid.com.au/rates/super-guarantee/
@@ -5318,7 +5353,6 @@ Reproduction record
 - 22 September verification record: https://github.com/ryanduguid/australian-accounting/blob/9cc29537e8675478d400b64863b01fcae2704887/packages/payday-super-checker/docs/release-parity-review-2026-09-22.md
 - uv installed: https://docs.astral.sh/uv/
 - download the fictional CSV: https://duguid.com.au/assets/examples/payday/timely_remittance_no_receipt.csv
-- MIT License: https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v0.1.9/packages/payday-super-checker/LICENSE
 - Known limitations: https://duguid.com.au/tools/limitations/
 - recorded public evaluation: https://duguid.com.au/evaluate/payday-super-evidence/#reproduce
 - CLI change: https://github.com/ryanduguid/australian-accounting/pull/147
@@ -5328,6 +5362,7 @@ Reproduction record
 - Superannuation Guarantee (Administration) Act 1992: https://www.legislation.gov.au/C2004A04402/latest/text
 - Australian Taxation Office, LCR 2026/2: https://www.ato.gov.au/law/view/document?DocID=COG%2FLCR20262%2FNAT%2FATO%2F00001
 - Open an issue: https://github.com/ryanduguid/australian-accounting/issues
+- limitations file: https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.2/packages/payday-super-checker/LIMITATIONS.md
 - Reproduction record: https://duguid.com.au/tools/payday-super/example-provenance.json
 
 ---
@@ -5414,7 +5449,7 @@ Due date: Tuesday 11 August 2026 for a 30 July 2026 payday. In the ATO’s own w
 
 Period: 2026-27 income year (Payday Super from 1 July 2026; calendar coverage 1 July 2026 to 31 August 2027). Basis: standard 7-business-day contribution due date after payday under Superannuation Guarantee (Administration) Act 1992 s 6(1), skipping weekends and confirmed whole-of-state weekday holidays. Primary source: ATO payment deadlines for Payday Super and NT Government public holidays (checked 14 November 2026; unresolved 2026 dates reviewed 7 December 2026).
 
-The ATO allows longer in 4 situations: the first contribution for a new employee or to a new fund (20 business days after payday), out-of-cycle payments, exceptional circumstances affecting multiple employers and its bunching rule for overlapping due dates. The Payday Super checker uses the confirmed calendar at commit 701b3d4, so it still treats the 4 unresolved 2026 dates as business days until updated.
+The ATO allows longer in 4 situations: the first contribution for a new employee or to a new fund (20 business days after payday), out-of-cycle payments, exceptional circumstances affecting multiple employers and its bunching rule for overlapping due dates. When a result turns on one of the 4 unresolved 2026 dates, the Payday Super checker v1.0.2 returns UNKNOWN, lists the possible due dates and withholds the SG charge figures. Version 0.2.3 and earlier count those dates as business days.
 
 ## What the calendar covers
 
@@ -5427,7 +5462,7 @@ It does not cover:
 - a public holiday declared or moved after 14 November 2026, such as a one-off holiday, which would change the due dates around it; check the jurisdiction’s page before relying on a date
 - an earlier deadline in a fund’s rules, an award or an enterprise agreement, or the time a clearing house or fund takes to process a payment
 
-The full-day holiday table uses the confirmed weekday rows inside that period of data/business_days.json in payday-super-checker, copied from australian-accounting commit 701b3d4. Release v0.2.3 ships the same file. That file records its own source check on 15 August 2026; each full-day holiday row was checked again against the sources below on 14 November 2026. The part-day holiday review on 23 November used the Queensland Holidays Act 1983, the South Australian Public Holidays Act 2023 and the Northern Territory Public Holidays Act 1981.
+The full-day holiday table uses the confirmed weekday rows inside that period of data/business_days.json in payday-super-checker, copied from australian-accounting commit 701b3d4. Release v1.0.2 has the same confirmed weekday holidays for that period and also lists the 4 unresolved dates. That file records its own source check on 15 August 2026; each full-day holiday row was checked again against the sources below on 14 November 2026. The part-day holiday review on 23 November used the Queensland Holidays Act 1983, the South Australian Public Holidays Act 2023 and the Northern Territory Public Holidays Act 1981.
 
 ## Sources
 
@@ -5661,21 +5696,21 @@ Each ATO page below was read on 24 December 2026.
 
 Source: https://duguid.com.au/tools/ato-benchmarks/
 
-> Current release ato-benchmark-compare v0.2.2. Compare a business’s profit and loss against ATO small business benchmark ranges and review differences locally.
+> Current release ato-benchmark-compare v1.0.3. Compare a business’s profit and loss against ATO small business benchmark ranges and review differences locally.
 
 # ATO small business benchmark comparison tool
 
 The ATO small business benchmark comparison tool maps a profit and loss to the ATO’s own categories, applies its narrow definitions and shows whether each ratio falls inside the published range.
 
-Current release ato-benchmark-compare v0.2.2, 20 October 2026, from the australian-accounting repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 23 November 2026.
+Current release ato-benchmark-compare v1.0.3, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
 
 Delivery
 
-Python
+Rust
 
 Needs
 
-Python 3.14 or later
+Windows, Linux or macOS on x86_64 or aarch64. The executable runs without Python or Rust.
 
 Boundary
 
@@ -5706,6 +5741,7 @@ The workflow is 2 steps on purpose. First, the tool drafts a mapping from the pr
 - Reads a profit and loss and maps each account to the ATO’s benchmark categories, with a person reviewing that mapping before anything is compared.
 - Applies the ATO’s own narrow definitions of turnover, cost of sales and total expenses, for example excluding wages inside cost of sales from that ratio and deducting payments to associated persons from total expenses.
 - Prints the figures behind each ratio and shows whether it sits inside or outside the ATO’s published range.
+- Works out the dollar gap to the nearest edge of a range the business falls outside, through the compare-figures JSON command. In the bakery sample, motor vehicle expenses of $9,500 are $1,000 above the ATO’s 1% figure.
 
 ## Worked example: cost of sales excluding wages
 
@@ -5733,7 +5769,7 @@ cd packages/ato-benchmark-compare
 uv run --locked --extra dev --python 3.12 pytest -q tests/test_ratios.py::test_cost_of_sales_ratio_excludes_wages_inside_cost_of_sales
 ```
 
-Expected: one passing test and exit 0. The test asserts the figures above. The broader sample under Get it contains different inputs.
+Expected: one passing test and exit 0. The test asserts the figures above, and v1.0.3 gives the same 30%. The broader sample under Get it contains different inputs.
 
 ## Limits
 
@@ -5741,18 +5777,23 @@ Sitting outside a range is not a finding that anything is wrong. The ATO publish
 
 ## Get it
 
-Needs Python 3.14 or later. A command-line tool for whoever runs Python at your firm. These commands install v0.2.2 under the Apache License 2.0. This is the last Python release; the default branch now holds an unreleased Rust rewrite that pip does not install.
+A command-line tool. These commands need Git and Rust 1.99 or later. They install v1.0.3 from crates.io under the GNU Affero General Public License v3.0 or later, then compare a fictional bakery. To do without Rust, download the executable for Windows, macOS or Linux (x86-64 or ARM64) from the v1.0.3 release and check it against SHA256SUMS.
 
 ```
+cargo install ato-benchmark-compare --locked --version 1.0.3
 git clone https://github.com/ryanduguid/australian-accounting.git
-git -C australian-accounting checkout ato-benchmark-compare/v0.2.2
+git -C australian-accounting checkout ato-benchmark-compare/v1.0.3
 cd australian-accounting/packages/ato-benchmark-compare
-pip install .
+ato-benchmark-compare compare --profit-and-loss examples/bakery-pnl.csv --mapping examples/bakery-mapping.csv --industry "Bakeries and hot bread shops"
 ```
+
+The sample shows cost of sales at 31.76% of $850,000 turnover, inside the ATO’s 29% to 36% for 2023-24. Its mapping is already reviewed. For your own export, run ato-benchmark-compare map first and correct the mapping it writes.
+
+The release holds the 2022-23 and 2023-24 benchmarks. Exit code 2 means the key ratio is outside the ATO’s range, and 3 means some accounts still carry a suggested category.
 
 Source on GitHub · Primary source: the ATO’s small business benchmarks.
 
-One known limitation is recorded against this tool. When a bucket a ratio needs is absent from the supplied totals, it reaches the command-line comparison as exactly the nil that a genuine zero produces, while the Python library marks it not_supplied. The two output paths differ in releases up to 0.1.7. Release 0.1.8 gates the command line on the same presence rules as the library, so a bucket no account was mapped to reads not_supplied on both. That is separate from a profit and loss account with no mapping entry, which stops the comparison with a mapping error before any ratio is produced. Check the required buckets, including income fields, before relying on a ratio. See Known limitations.
+The tool withholds a ratio when a bucket it needs has no figure behind it, and prints not supplied instead of treating the gap as nil. This happens when no account is mapped to the bucket, and also when a mapping row matches no account in the export or its account has no readable amount. The command can still exit 0 with its key ratio withheld, so read the result column. A profit and loss account with no mapping entry stops the comparison with a mapping error before any ratio is produced. Check the required buckets, including income fields, before relying on a ratio. If no account is mapped to other income, every ratio is withheld until you confirm there was none with --confirm-other-income-nil. See Known limitations.
 
 Software issue using fictional data? Open an issue or email with the tool named in the subject. If the email link does not open, the contact page spells the address out. Wrong rate, date or rule on this page? Report a correction.
 
@@ -5783,9 +5824,9 @@ Because no account name on its own tells you whether wages went to an associated
 
 ## Links
 
-- v0.2.2: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v0.2.2
+- v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.3
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/ato-benchmark-compare
-- Apache License 2.0: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v0.2.2/packages/ato-benchmark-compare/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v1.0.3/packages/ato-benchmark-compare/LICENSE
 - Install ato-benchmark-compare: https://duguid.com.au/tools/ato-benchmarks/#get-it
 - Read the worked example: https://duguid.com.au/tools/ato-benchmarks/#worked-example
 - ratio tests in ato-benchmark-compare v0.1.6: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v0.1.6/packages/ato-benchmark-compare/tests/test_ratios.py
@@ -5813,7 +5854,7 @@ Source: https://duguid.com.au/tools/trust-distributions/
 
 The software compares supplied flags with its implemented PCG 2022/2 zone criteria and calculates conditional Division 6 and section 99B amounts.
 
-Current release solomons-sword v1.0.0, 25 November 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 November 2026.
+Current release solomons-sword v1.1.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
 
 Delivery
 
@@ -5821,7 +5862,7 @@ Rust
 
 Needs
 
-Windows x86_64 or Linux x86_64. The executable runs without Python or Rust.
+Windows, Linux or macOS on x86_64 or aarch64. The executable runs without Python or Rust.
 
 Boundary
 
@@ -5832,18 +5873,18 @@ Install solomons-sword Read the worked example
 ## Check a section 99B receipt
 
 ```
-uvx --from solomons-sword==0.1.9 solomons-sword s99b-check --beneficiary "Fabricated Beneficiary" --gross 150000 --corpus 50000 --resident-during-year
+uvx --from solomons-sword==1.1.2 solomons-sword s99b-check --beneficiary "Fabricated Beneficiary" --gross 150000 --corpus 50000 --resident-during-year
 ```
 
 $100,000.00 assessable under s99B
 
-Fictional $150,000 gross receipt less $50,000 corpus exemption in v0.1.9. See the full output and refusal check.
+Fictional $150,000 gross receipt less $50,000 corpus exemption in v1.1.2. See the full output and refusal check.
 
 PCG 2022/2 sorts section 100A arrangements into white, green and red zones. There is no blue zone: that was proposed in the draft, PCG 2022/D1, and did not survive into the final guideline. The software does not establish the underlying facts or give tax clearance.
 
 Section 100A can treat a trust distribution as a reimbursement agreement and tax it at the top rate instead of the beneficiary’s own rate. The ATO’s finalised guideline PCG 2022/2 says where the risk sits.
 
-The white zone, for income years ending before 1 July 2014, is out of scope because the tool does not take an income year. Division 6 shares follow the High Court’s decision in Bamford.
+The white zone, for income years ending before 1 July 2014, is out of scope because the section 100A check does not take an income year. Division 6 shares follow the High Court’s decision in Bamford.
 
 Where the tool does not implement a rule, such as trust capital gains and franked dividends, streamed or not, under the Division 6E carve-out, it refuses the input rather than returning a number it cannot stand behind.
 
@@ -5852,30 +5893,33 @@ Where the tool does not implement a rule, such as trust capital gains and franke
 - Classifies a trust distribution against the ATO’s section 100A green and red risk zones under PCG 2022/2, from facts you supply.
 - Works out each beneficiary’s proportionate share of trust income under Division 6, following the Bamford case.
 - Calculates the assessable amount on a foreign trust distribution under section 99B, after corpus and previously taxed income deductions.
+- For 2024-25 to 2026-27, splits partnership net income or loss between partners, works out the tax assessed to a resident trust’s trustee before offsets and credits, with the section 99A Medicare levy shown separately, and reports which trust loss tests apply to a prior-year tax loss.
+
+The section 100A and section 99B checks take command-line options. The other worksheets read a JSON object, set out in the release instructions under Get it. The trustee assessment refuses non-resident trusts, beneficiaries under 18, capital gains and franked distributions.
 
 ## Get it
 
-Needs Python 3.10 or later. The command installs v0.1.9 under the MIT License.
+Needs Rust 1.99 or later to build from crates.io. The command installs v1.1.2 under the GNU Affero General Public License v3.0 or later.
 
 ```
-python -m pip install "solomons-sword==0.1.9"
+cargo install solomons-sword --locked --version 1.1.2
 ```
 
 Published package and release instructions.
 
-The current release, solomons-sword/v1.0.0, published on 25 November 2026, replaces the Python package with an executable for Linux x86_64 and Windows x86_64, with provenance attestations, under the GNU Affero General Public License v3.0 or later. It needs no Python. Run on 26 November 2026, it printed this page’s assessment figures and its refusal for this page’s inputs with the same message and exit code as the pinned release. The command above stays pinned to the Python release so the example stays reproducible.
+To skip the build, download the executable for Windows, Linux or macOS on x86_64 or aarch64 from the current release, solomons-sword/v1.1.2, published on 23 December 2026 with provenance attestations. It needs no Python or Rust. The worked example runs the same version from PyPI. That is the final PyPI release: new versions go to crates.io and GitHub only.
 
 ## Fictional worked example
 
 With uv installed, run this pinned package directly. No clone or input file is needed.
 
-This section 99B example assumes a beneficiary who was resident during the income year, a gross receipt of $150,000 and $50,000 of qualifying corpus. It assumes no corpus attributable to notionally assessable income and no other exclusions. The name and amounts are fictional. The command states residency with --resident-during-year because release 0.1.9 refuses a run that states neither residency flag.
+This section 99B example assumes a beneficiary who was resident during the income year, a gross receipt of $150,000 and $50,000 of qualifying corpus. It assumes no corpus attributable to notionally assessable income and no other exclusions. The name and amounts are fictional. The command states residency with --resident-during-year because release 1.1.2 refuses a run that states neither residency flag.
 
 ```
-uvx --from solomons-sword==0.1.9 solomons-sword s99b-check --beneficiary "Fabricated Beneficiary" --gross 150000 --corpus 50000 --resident-during-year
+uvx --from solomons-sword==1.1.2 solomons-sword s99b-check --beneficiary "Fabricated Beneficiary" --gross 150000 --corpus 50000 --resident-during-year
 ```
 
-Selected output from release 0.1.9, verified on 27 September 2026. The command exits 0 and also prints its statutory basis, a caveat naming the amounts left at nil and its review boundaries.
+Selected output from release 1.1.2, verified on 23 December 2026. The command exits 0 and also prints its statutory basis, a caveat naming the amounts left at nil and its review boundaries.
 
 ```
 Gross Receipt:           $150,000.00
@@ -5909,7 +5953,7 @@ No. The blue zone appeared only in the draft, PCG 2022/D1. The finalised PCG 202
 
 ### What is the white zone?
 
-The white zone covers arrangements in income years ending before 1 July 2014. This tool does not take an income year, so the white zone is out of scope here.
+The white zone covers arrangements in income years ending before 1 July 2014. The section 100A check does not take an income year, so the white zone is out of scope here.
 
 ### How is each beneficiary’s share of trust income worked out?
 
@@ -5929,15 +5973,14 @@ Anything it does not implement, including trust capital gains and franked divide
 
 ## Links
 
-- v1.0.0: https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v1.0.0
+- v1.1.2: https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v1.1.2
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/solomons-sword
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v1.0.0/packages/solomons-sword/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v1.1.2/packages/solomons-sword/LICENSE
 - Install solomons-sword: https://duguid.com.au/tools/trust-distributions/#get-it
 - Read the worked example: https://duguid.com.au/tools/trust-distributions/#worked-example
 - guideline PCG 2022/2: https://www.ato.gov.au/law/view/view.htm?docid=COG%2FPCG20222%2FNAT%2FATO%2F00001
-- MIT License: https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v0.1.9/packages/solomons-sword/LICENSE
-- Published package: https://pypi.org/project/solomons-sword/0.1.9/
-- release instructions: https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v0.1.9/packages/solomons-sword/README.md#quickstart
+- Published package: https://crates.io/crates/solomons-sword/1.1.2
+- release instructions: https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v1.1.2/packages/solomons-sword/README.md
 - uv installed: https://docs.astral.sh/uv/
 - Income Tax Assessment Act 1936: https://www.legislation.gov.au/C1936A00027/latest/text
 - Open an issue: https://github.com/ryanduguid/australian-accounting/issues
@@ -5961,7 +6004,7 @@ Source: https://duguid.com.au/tools/company-tax-franking/
 
 The company tax and franking worksheets run the base rate entity test, track the franking account and check the Division 203 benchmark rule.
 
-Current release the-exchequer-tally v1.0.0, 25 November 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 November 2026.
+Current release the-exchequer-tally v1.0.3, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
 
 Delivery
 
@@ -5969,7 +6012,7 @@ Rust
 
 Needs
 
-Windows x86_64 or Linux x86_64. The executable runs without Python or Rust.
+Windows, Linux or macOS on x86_64 or aarch64. The executable runs without Python or Rust.
 
 Boundary
 
@@ -5980,12 +6023,12 @@ Install the-exchequer-tally Read the worked example
 ## Test base rate entity status
 
 ```
-uvx --from the-exchequer-tally==0.1.7 the-exchequer-tally bre-test --fy 2025 --turnover 4500000 --assessable 800000 --passive 120000
+uvx --from the-exchequer-tally==1.0.3 the-exchequer-tally bre-test --fy 2025 --turnover 4500000 --assessable 800000 --passive 120000
 ```
 
 25.0% applicable rate (15.00% passive income)
 
-Fictional 2025 inputs in v0.1.7; exits 0 and does not set a franking rate. See the full output and refusal check.
+Fictional 2025 inputs in v1.0.3; exits 0 and does not set a franking rate. See the full output and refusal check.
 
 A company gets the lower tax rate only if it is a base rate entity: aggregated turnover under the year’s threshold, and no more than 80% of assessable income being base rate entity passive income. Get that test wrong and the company pays the wrong income tax for the year. The rate used to frank a dividend is a separate imputation question that turns on prior-year facts, not this year’s test; this tool keeps the two apart and the worked example below does not determine a maximum franking rate.
 
@@ -5997,23 +6040,28 @@ The worksheets also build the statement fields a dividend distribution statement
 
 - Tests whether a company is a base rate entity for a given financial year, against the aggregated turnover threshold and the 80% passive income test.
 - Tracks a franking account ledger and checks franking deficit tax and any offset reduction for supported debit types, subject to the conditions under Common questions.
-- Checks distributions in a franking period against the Division 203 benchmark rule, for over-franking tax and franking debit shortfalls.
+- Checks distributions in a franking period against the Division 203 benchmark rule, for over-franking tax and franking debit shortfalls. If distributions fall in both halves of the income year, it refuses until you state whether the company is private, because that sets the franking period.
+- Works a company tax statement from taxable income or a tax loss to the amount due or refundable, for 2020-21 to 2026-27. It takes the outcome of each prior-year loss test as you state it, and includes the loss carry back offset for the years that have one.
+
+The rate test and the dividend statement take command-line options. The other worksheets read a JSON object, set out in the release instructions under Get it.
 
 ## Limits
 
 The examples assume supplied facts, and nothing this engine produces is an assessment, a determination or confirmation of entitlement, liability or compliance. Outputs are review aids: confirm every rate, threshold and consequence against the current law and the entity’s facts before acting, have a registered tax agent verify the supplied facts and review their tax treatment, and leave lodgement decisions with a registered practitioner.
 
+The benchmark check assumes a 1 July to 30 June income year and does not model substituted accounting periods or the section 203-20 exemption for listed public companies. The company tax statement refuses consolidated groups, foreign residents and part-year loss deductions.
+
 ## Get it
 
-Needs Python 3.10 or later. The command installs v0.1.7 under the MIT License.
+Needs Rust 1.99 or later to build from crates.io. The command installs v1.0.3 under the GNU Affero General Public License v3.0 or later.
 
 ```
-python -m pip install "the-exchequer-tally==0.1.7"
+cargo install the-exchequer-tally --locked --version 1.0.3
 ```
 
 Published package and release instructions.
 
-The current release, the-exchequer-tally/v1.0.0, published on 25 November 2026, replaces the Python package with an executable for Linux x86_64 and Windows x86_64, with provenance attestations, under the GNU Affero General Public License v3.0 or later. It needs no Python. Run on 26 November 2026, it printed this page’s rate test and its refusal for this page’s inputs with the same message and exit code as the pinned release. The command above stays pinned to the Python release so the example stays reproducible.
+To skip the build, download the executable for Windows, Linux or macOS on x86_64 or aarch64 from the current release, the-exchequer-tally/v1.0.3, published on 23 December 2026 with provenance attestations. It needs no Python or Rust. The worked example runs the same version from PyPI. That is the final PyPI release: new versions go to crates.io and GitHub only.
 
 Source on GitHub · Primary sources: ATO company tax rates and Division 203 of the Income Tax Assessment Act 1997.
 
@@ -6026,10 +6074,10 @@ With uv installed, run this pinned package directly. No clone or input file is n
 For the income year ending in 2025, use fictional aggregated turnover of $4,500,000, assessable income of $800,000 and base rate entity passive income of $120,000. The caller must establish those classifications before running the test.
 
 ```
-uvx --from the-exchequer-tally==0.1.7 the-exchequer-tally bre-test --fy 2025 --turnover 4500000 --assessable 800000 --passive 120000
+uvx --from the-exchequer-tally==1.0.3 the-exchequer-tally bre-test --fy 2025 --turnover 4500000 --assessable 800000 --passive 120000
 ```
 
-Selected output from release 0.1.7, verified on 26 September 2026. The command exits 0 and also prints its statutory basis and review boundary.
+Selected output from release 1.0.3, verified on 23 December 2026. The command exits 0 and also prints its statutory basis and review boundary.
 
 ```
 Passive Income Ratio:    15.00% (<= 80%: True)
@@ -6039,7 +6087,7 @@ Applicable Tax Rate:     25.0%
 
 ### Try a refusal
 
-Change --fy 2025 to --fy 2017. Release 0.1.7 has no bundled rate table for that year. It exits 2 and returns no rate.
+Change --fy 2025 to --fy 2017. Release 1.0.3 has rate tables for 2017-18 to 2026-27 only. It exits 2 and returns no rate.
 
 This verifies the published command’s behaviour on fictional inputs. It does not determine the maximum franking rate, which uses prior-year facts, or replace review of the company’s circumstances.
 
@@ -6068,14 +6116,13 @@ Under Division 203, a company must frank all distributions in a franking period 
 
 ## Links
 
-- v1.0.0: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.0
+- v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.3
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-exchequer-tally
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.0/packages/the-exchequer-tally/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.3/packages/the-exchequer-tally/LICENSE
 - Install the-exchequer-tally: https://duguid.com.au/tools/company-tax-franking/#get-it
 - Read the worked example: https://duguid.com.au/tools/company-tax-franking/#worked-example
-- MIT License: https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v0.1.7/packages/the-exchequer-tally/LICENSE
-- Published package: https://pypi.org/project/the-exchequer-tally/0.1.7/
-- release instructions: https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v0.1.7/packages/the-exchequer-tally/README.md#quickstart
+- Published package: https://crates.io/crates/the-exchequer-tally/1.0.3
+- release instructions: https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.3/packages/the-exchequer-tally/README.md
 - ATO company tax rates: https://www.ato.gov.au/tax-rates-and-codes/company-tax-rates
 - Division 203 of the Income Tax Assessment Act 1997: https://www.legislation.gov.au/C2004A05138/latest/text
 - Open an issue: https://github.com/ryanduguid/australian-accounting/issues
@@ -6101,7 +6148,7 @@ Source: https://duguid.com.au/tools/subcontractor-ledgers/
 
 The subcontractor ledger skills for Claude Code cover progress claims, retention schedules, work in progress and overbilling and underbilling under AASB 15, fuel tax credits, the Coal LSL levy, payroll tax on contractors, and plant and equipment costing.
 
-Current release australian-accounting-skills v0.15.0, 19 December 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 19 December 2026.
+Current release australian-accounting-skills v0.17.0, 22 December 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 24 December 2026.
 
 Delivery
 
@@ -6156,7 +6203,7 @@ This method measures adherence to visible instructions. It does not test indepen
 
 Needs an AI coding agent such as Claude Code or Codex, and Node.
 
-Release v0.3.1 contains 65 skills, including these 10 subcontractor workflows; 72 of its 76 validation cards have confirmed results from a whole-card model run; the four core failure cards it adds have no recorded live verdict. Release v0.5.0 has 76 skills and moves the pack from Apache-2.0 to FSL-1.1-ALv2, with Apache-2.0 as the future licence. The installation guide pins v0.15.0 (commit ec4c1fb4), published on 19 December 2026. It has 130 skills, including these 10 workflows, under the Apache License 2.0, with 276 validation cards and Python behavioural tests covering all 130 skills. Its Claude Code plugin pins Aus Accounting MCP 0.15.0 and pairs with calculators 2.1.1, whilst the copy-only install and Codex plugin carry the skills only and start no MCP server. In v0.5.0, contractor-super-tpar points to the provision or ATO page for figures that change instead of stating them, so its cards need a rerun at the revised commit, and wip-over-under-billing gains steps for verifying and citing a local AASB corpus snapshot. Use Adopt for the v0.15.0 installation under the Apache License 2.0 or its separate development option. The v0.4.0 installation guide covers that historical tag. The contracting workflows are included in this unified pack.
+Release v0.3.1 contains 65 skills, including these 10 subcontractor workflows; 72 of its 76 validation cards have confirmed results from a whole-card model run; the 4 core failure cards it adds have no recorded live verdict. Release v0.5.0 has 76 skills and moves the pack from Apache-2.0 to FSL-1.1-ALv2, with Apache-2.0 as the future licence. The installation guide pins v0.17.0 (commit 42fafbb2), published on 22 December 2026. It has 130 skills, including these 10 workflows, under the Apache License 2.0, with 284 validation cards and Python behavioural tests covering all 130 skills. Its Claude Code plugin pins Aus Accounting MCP 0.15.0 and pairs with calculators 2.1.1, whilst the copy-only install and Codex plugin carry the skills only and start no MCP server. In v0.5.0, contractor-super-tpar points to the provision or ATO page for figures that change instead of stating them, so its cards need a rerun at the revised commit, and wip-over-under-billing gains steps for verifying and citing a local AASB corpus snapshot. Use Adopt for the v0.17.0 installation under the Apache License 2.0 or its separate development option. The v0.4.0 installation guide covers that historical tag. The contracting workflows are included in this unified pack.
 
 Source on GitHub
 
@@ -6187,9 +6234,9 @@ Not as working figures. Each skill encodes the workflow, the tie-outs and the ex
 
 ## Links
 
-- v0.15.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.15.0
+- v0.17.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.17.0
 - australian-accounting-skills: https://github.com/ryanduguid/australian-accounting-skills/tree/main
-- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.15.0/LICENSE
+- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.17.0/LICENSE
 - Get the skill pack: https://duguid.com.au/tools/subcontractor-ledgers/#get-it
 - Repeat the evaluation: https://duguid.com.au/tools/subcontractor-ledgers/#reproduce
 - TheWIPTally: https://duguid.com.au/tools/wip-schedule/
@@ -6218,15 +6265,15 @@ Source: https://duguid.com.au/tools/wip-schedule/
 
 TheWIPTally reads one row per unit of account and produces a cost-to-cost work-in-progress schedule: earned revenue after AASB 15 para B19 exclusions, constrained unapproved variations, and a contract asset or contract liability per job.
 
-Current release the-wip-tally v0.2.0, 19 October 2026, from the australian-accounting repository. Release licence: Apache License 2.0. Published 25 August 2026. Last reviewed 23 November 2026.
+Current release the-wip-tally v1.0.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 23 December 2026.
 
 Delivery
 
-Python
+Rust
 
 Needs
 
-Python 3.14 or later
+Windows, Linux or macOS on x86_64 or aarch64. The executable runs without Python or Rust.
 
 Boundary
 
@@ -6248,13 +6295,14 @@ Assets and liabilities are never netted. Review aid, not a determination.
 
 Construction month-end turns on the WIP schedule. The formula is easy. Applying it the same way every month is the work: strip waste from percentage complete without dropping it from margin, book uninstalled materials at cost, constrain unapproved claims and present each contract as an asset or a liability, never a portfolio net.
 
-This tool does the arithmetic. Install the Python engine, point it at a contract CSV and keep the schedule beside the review pack. Recognition over time versus at a point in time, contract combination, claim enforceability and any onerous-contract provision stay with a person. The subcontractor ledger skills own that workflow: they assemble the file and name this engine rather than inventing the numbers.
+This tool does the arithmetic. Install the engine, point it at a contract CSV and keep the schedule beside the review pack. Recognition over time versus at a point in time, contract combination, claim enforceability and any onerous-contract provision stay with a person. The subcontractor ledger skills own that workflow: they assemble the file and name this engine rather than inventing the numbers.
 
 ## What this tool does
 
 - Measures cost-to-cost progress after AASB 15 para B19 exclusions: waste does not accelerate percentage complete; uninstalled materials are recognised at cost with zero margin. Whether uninstalled materials qualify for that treatment depends on the applicable paragraph B19 conditions, so check them against the contract before relying on it; the fixed example below contains none.
 - Constrains unapproved variation estimates by the include ratio you supply, flags the excluded slice and never treats an uncertified claim as billing or entitlement.
 - Classifies each contract as a contract asset or a contract liability, flags profit fade of 1.00 percentage point or more, and flags a stale estimate to complete after material extra spend.
+- Takes certified billings, rounded to cents, as revenue where a contract with a measurable outcome uses the right_to_invoice method, so rounding cannot create a contract asset or liability. The row is flagged as not cost-to-cost.
 
 ## Worked example: a $50,000 contract asset
 
@@ -6282,20 +6330,23 @@ cd packages/the-wip-tally
 uv run --locked --extra dev --python 3.12 pytest -q tests/test_schedule.py::test_clean_cost_to_cost_underbilling
 ```
 
-Expected: one passing test and exit 0. The test asserts the figures above. The broader sample under Get it contains different inputs. The test is pinned to the-wip-tally/v0.1.2 so its figures stay reproducible.
+Expected: one passing test and exit 0. The test asserts the figures above. The broader sample under Get it contains different inputs. The test is pinned to the-wip-tally/v0.1.2 so its figures stay reproducible. v1.0.2 gives the same contract asset.
 
 ## Limits
 
 Outputs are not an accounting opinion, an audit conclusion or an AASB 15 determination. Confirm the operative compilation at standards.aasb.gov.au before citing a paragraph number, and leave sign-off with a registered practitioner.
 
+The paragraph references were checked against AASB 15 compilation F2026C01056, which applies to annual periods beginning on or after 1 July 2026 and before 1 January 2027.
+
 ## Get it
 
-Needs Python 3.14 or later. A command-line tool for whoever runs Python at your firm. These commands install v0.2.0 under the Apache License 2.0. This is the last Python release; the default branch now holds an unreleased Rust rewrite that pip does not install.
+A command-line tool. These commands need Git and Rust 1.99 or later. They install v1.0.2 from crates.io under the GNU Affero General Public License v3.0 or later, then build a schedule from 5 fictional contracts. To do without Rust, download the executable for Windows, macOS or Linux (x86-64 or ARM64) from the v1.0.2 release and check it against SHA256SUMS.
 
 ```
+cargo install the-wip-tally --locked --version 1.0.2
 git clone https://github.com/ryanduguid/australian-accounting.git
-git -C australian-accounting checkout the-wip-tally/v0.2.0
-cd australian-accounting/packages/the-wip-tally && pip install .
+git -C australian-accounting checkout the-wip-tally/v1.0.2
+cd australian-accounting/packages/the-wip-tally
 wip-tally schedule examples/sample_contracts.csv --as-at 2026-08-31
 ```
 
@@ -6337,15 +6388,16 @@ No. It is a review aid. Recognition over time versus at a point in time, whether
 
 ## Links
 
-- v0.2.0: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v0.2.0
+- v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v1.0.2
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-wip-tally
-- Apache License 2.0: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v0.2.0/packages/the-wip-tally/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v1.0.2/packages/the-wip-tally/LICENSE
 - Install the-wip-tally: https://duguid.com.au/tools/wip-schedule/#get-it
 - Read the worked example: https://duguid.com.au/tools/wip-schedule/#worked-example
 - subcontractor ledger skills: https://duguid.com.au/tools/subcontractor-ledgers/
 - cost-to-cost underbilling test in the-wip-tally v0.1.2: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v0.1.2/packages/the-wip-tally/tests/test_schedule.py
 - MIT License: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v0.1.2/packages/the-wip-tally/LICENSE
 - uv: https://docs.astral.sh/uv/
+- checked against AASB 15 compilation F2026C01056: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v1.0.2/packages/the-wip-tally/docs/aasb-15-source-notes-2026-08-25.md
 - Open an issue: https://github.com/ryanduguid/australian-accounting/issues
 - contact page: https://duguid.com.au/contact/
 - Report a correction: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml
@@ -6366,7 +6418,7 @@ Source: https://duguid.com.au/tools/xero-trial-balance/
 
 The Xero trial balance export pulls the trial balance from Xero’s own reporting API and refuses to write the CSV unless both the month’s movement and the year-to-date figures balance.
 
-Current release xero-trial-balance-export v1.0.1, 20 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 20 December 2026.
+Current release xero-trial-balance-export v1.0.3, 23 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 24 December 2026.
 
 Delivery
 
@@ -6378,7 +6430,7 @@ A native executable and a Xero developer app (free Starter plan: up to 5 connect
 
 Boundary
 
-Read-only Xero scope; no ledger writes.
+Read-only Xero scopes; no ledger writes.
 
 Install the exporter Read the worked example
 
@@ -6392,7 +6444,7 @@ CSV written only when movement and YTD balance
 
 Unbalanced YTD figures exit 1 and write no CSV file in v0.1.6 tests. Compare both fictional outcomes.
 
-The export asks Xero for report reading scope only, so it cannot write anything back to a ledger.
+The export asks Xero for 2 read-only scopes, so it cannot write anything back to a ledger.
 
 The export reads the trial balance from Xero’s reporting API and writes consistent CSV columns for account codes, names, monthly movements and year-to-date balances.
 
@@ -6407,17 +6459,17 @@ Related work: XeroAPI accepted my correction to its command-line report flags. I
 
 ## Limits
 
-Read-only (accounting.reports.trialbalance.read); this tool cannot write to any ledger.
+Read-only (accounting.reports.trialbalance.read and accounting.settings.read); this tool cannot write to any ledger.
 
 The exporter comes without a warranty. Review the CSV before you use it as a workpaper input.
 
 ## Get it
 
-The commands install v1.0.1 under the GNU Affero General Public License v3.0 or later. Setup needs Git, Rust 1.99 or later and a Xero developer app, about 5 minutes of one-off setup. Xero’s free Starter plan lets an app have up to 5 connections, at 1,000 API calls a day per organisation; Works with Xero covers the paid plans and Xero’s exemption for an integration built solely for your own practice or a single client. It works with Xero’s free Demo Company, so nothing has to touch a live ledger.
+The commands install v1.0.3 under the GNU Affero General Public License v3.0 or later. Setup needs Git, Rust 1.99 or later and a Xero developer app, about 5 minutes of one-off setup. Xero’s free Starter plan lets an app have up to 5 connections, at 1,000 API calls a day per organisation; Works with Xero covers the paid plans and Xero’s exemption for an integration built solely for your own practice or a single client. It works with Xero’s free Demo Company, so nothing has to touch a live ledger.
 
 ```
 git clone https://github.com/ryanduguid/accounting-review-pipeline.git
-git -C accounting-review-pipeline checkout xero-trial-balance-export/v1.0.1
+git -C accounting-review-pipeline checkout xero-trial-balance-export/v1.0.3
 cd accounting-review-pipeline/packages/xero-trial-balance-export
 cargo install --locked --path .
 # copy .env.example to .env and add the app's client ID and secret, then:
@@ -6431,7 +6483,7 @@ export-tb --date 2026-06-30
 # writes a CSV such as demo-company-au-...-tb-2026-06-30-accrual.csv, only when both balance checks pass
 ```
 
-The commands above install the current release, v1.0.1 (its source). The native commands replace the Python scripts. The CSV columns and token cache carry over. The fictional worked example stays pinned to v0.1.6, the release its evaluation tests.
+The commands above install the current release, v1.0.3 (its source). The native commands replace the Python scripts. The CSV columns and token cache carry over. If you used the Python version, run xero-tb-auth once more, because the export now also needs accounting.settings.read. The fictional worked example stays pinned to v0.1.6, the release its evaluation tests.
 
 Source on GitHub
 
@@ -6459,7 +6511,7 @@ No. Xero’s Trial Balance endpoint accepts an as-at date, not a range, so the T
 
 ### Can this tool change my Xero data?
 
-No. It requests the accounting.reports.trialbalance.read scope, which is read-only, so it cannot write to any ledger.
+No. It requests accounting.reports.trialbalance.read for the report and accounting.settings.read for the organisation’s currency, GST basis and country. Both are read-only, so it cannot write to any ledger.
 
 ### What happens if the trial balance does not balance?
 
@@ -6477,16 +6529,16 @@ No file is written. The balance check runs before anything reaches disk, and bot
 
 ## Links
 
-- v1.0.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.1
+- v1.0.3: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.3
 - accounting-review-pipeline: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.1/packages/xero-trial-balance-export/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.3/packages/xero-trial-balance-export/LICENSE
 - Install the exporter: https://duguid.com.au/tools/xero-trial-balance/#get-it
 - Read the worked example: https://duguid.com.au/tools/xero-trial-balance/#synthetic-worked-example
 - XeroAPI accepted my correction to its command-line report flags: https://github.com/XeroAPI/xero-command-line/pull/44
 - Read the accepted-work record: https://duguid.com.au/evidence/#accepted-upstream-work
 - Starter plan: https://developer.xero.com/pricing
 - Works with Xero: https://duguid.com.au/works-with/xero/
-- its source: https://github.com/ryanduguid/accounting-review-pipeline/tree/xero-trial-balance-export/v1.0.1/packages/xero-trial-balance-export
+- its source: https://github.com/ryanduguid/accounting-review-pipeline/tree/xero-trial-balance-export/v1.0.3/packages/xero-trial-balance-export
 - Open an issue: https://github.com/ryanduguid/accounting-review-pipeline/issues
 - contact page: https://duguid.com.au/contact/
 - Report a correction: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml
@@ -6600,7 +6652,7 @@ Each route runs its own server and calculators versions:
 
 - Standalone. The Claude Code and Codex commands below start server 0.17.2 from PyPI. With 64-bit Python on x86-64 Windows or Linux, they also install the calculators that run the tax worksheets. On macOS or ARM the server starts without them, and those worksheets refuse. On a Mac, run brew install ryanduguid/tap/australian-tax-calculators ryanduguid/tap/aus-accounting-mcp, then set your MCP client to run aus-accounting-mcp. Homebrew also installed server 0.17.2 when this page was reviewed. Homebrew no longer supports Intel Macs, so the install may fail there. To use another copy of the calculators, set AUS_TAX_CALCULATORS_BIN to its absolute path. The server recognises the released x86-64 Linux and Windows copies by SHA-256; for any other copy, set AUS_TAX_CALCULATORS_SHA256 to its SHA-256. The server needs permission to run the verified copy from its temporary directory.
 - Claude Desktop bundle. aus-accounting-mcp-bundle/v0.17.2 installs server 0.17.2 from PyPI on first launch and includes the calculators executable for x86-64 Linux and Windows. On other platforms, build the calculators from source.
-- Tagged Claude Code Skills plugin. The Claude Code plugin in Skills v0.15.0 (commit ec4c1fb4) starts server 0.15.0 from its release commit and uses calculators 2.1.1. Install calculators 2.1.1 separately for it. The Codex plugin in the same release and the copy-only Skills install route below carry the skills only and start no MCP server; add the server with the Codex or Claude Code command below.
+- Tagged Claude Code Skills plugin. The Claude Code plugin in Skills v0.17.0 (commit 42fafbb2) starts server 0.15.0 from its release commit and uses calculators 2.1.1. Install calculators 2.1.1 separately for it. The Codex plugin in the same release and the copy-only Skills install route below carry the skills only and start no MCP server; add the server with the Codex or Claude Code command below.
 
 ### Release v0.10.0
 
@@ -6642,12 +6694,12 @@ codex mcp add aus-accounting -- uvx aus-accounting-mcp@0.17.2
 
 Skills
 
-Needs Git and Node. This installs the 130 workflows in v0.15.0 (commit ec4c1fb4) under the Apache License 2.0.
+Needs Git and Node. This installs the 130 workflows in v0.17.0 (commit 42fafbb2) under the Apache License 2.0.
 
 ```
 # Run from the project where you want the released skills
 git clone https://github.com/ryanduguid/australian-accounting-skills.git accounting-skills-release
-git -C accounting-skills-release checkout --detach v0.15.0
+git -C accounting-skills-release checkout --detach v0.17.0
 npx --yes skills@1.5.22 add ./accounting-skills-release --agent codex claude-code --skill '*' --yes --copy
 ```
 
@@ -6657,7 +6709,7 @@ Clone once per project. To repeat or retry from that directory, rerun only the c
 
 Development installation
 
-This command installs the default branch, which can be ahead of the v0.15.0 release.
+This command installs the default branch, which can be ahead of the v0.17.0 release.
 
 ```
 npx --yes skills@1.5.22 add ryanduguid/australian-accounting-skills
@@ -6667,7 +6719,7 @@ npx --yes skills@1.5.22 add ryanduguid/australian-accounting-skills
 
 The MCP install commands above name release 0.17.2. Without a version, uvx can run an older copy that is already installed. To upgrade, remove the server from your client and add it again with the newer version. Check which version you are running before you compare a result with anything. The command under Try two tool calls reproduces release 0.2.8, and each evaluation keeps the release it was run against.
 
-The Skills commands pin the installer to version 1.5.22. The installation above pins v0.15.0 (commit ec4c1fb4), published on 19 December 2026, with 130 workflows under the Apache License 2.0. For development installs, check the licence in the checkout. The development Skills command installs the default branch, which can include work no tagged release carries. Individual tool pages name the release their worked example reproduces.
+The Skills commands pin the installer to version 1.5.22. The installation above pins v0.17.0 (commit 42fafbb2), published on 22 December 2026, with 130 workflows under the Apache License 2.0. For development installs, check the licence in the checkout. The development Skills command installs the default branch, which can include work no tagged release carries. Individual tool pages name the release their worked example reproduces.
 
 aus-accounting-mcp is published on PyPI and from its source repository. Source on GitHub, PyPI and registry record. payday-super-checker is already on PyPI. The official Model Context Protocol registry lists this server as io.github.ryanduguid/aus-accounting.
 
@@ -6753,14 +6805,14 @@ Yes. The listing name is io.github.ryanduguid/aus-accounting. The install comman
 - MIT License: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.2.8/apps/aus-accounting-mcp/LICENSE
 - calculator release 2.3.2: https://github.com/ryanduguid/australian-accounting/releases/tag/australian-tax-calculators/v2.3.2
 - aus-accounting-mcp-bundle/v0.17.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle/v0.17.2
-- Skills v0.15.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.15.0/README.md#install
+- Skills v0.17.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.17.0/README.md#install
 - v0.10.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.10.0
 - v0.9.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.9.0
 - Excel cash flow example: https://duguid.com.au/examples/profit-vs-cash-flow/
 - browser calculator: https://duguid.com.au/tools/coal-lsl-levy/
 - reproducible evaluation: https://duguid.com.au/evaluate/
-- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.15.0/LICENSE
-- v0.15.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.15.0
+- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.17.0/LICENSE
+- v0.17.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.17.0
 - PyPI: https://pypi.org/project/aus-accounting-mcp/
 - registry record: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.ryanduguid%2Faus-accounting/versions/latest
 - PyPI: https://pypi.org/project/payday-super-checker/
@@ -6785,7 +6837,7 @@ Yes. The listing name is io.github.ryanduguid/aus-accounting. The install comman
 
 Source: https://duguid.com.au/tools/workpaper-review-gate/
 
-> Current release review-ready-gate v1.3.2. Flags missing GST evidence, incomplete self-review or an unbalanced trial balance before manager review.
+> Current release review-ready-gate v1.4.2. Flags missing GST evidence, incomplete self-review or an unbalanced trial balance before manager review.
 
 # Workpaper Review Gate
 
@@ -6793,7 +6845,7 @@ The Workpaper Review Gate inspects a folder of workpapers and answers READY, NOT
 
 Inspect the fictional BAS pack Get the local review tool
 
-Current release review-ready-gate v1.3.2, 21 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 21 December 2026.
+Current release review-ready-gate v1.4.2, 23 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 24 December 2026.
 
 Delivery
 
@@ -6809,7 +6861,7 @@ READY means ready for human review, not approved or signed off.
 
 ## Compare 2 fictional BAS packs
 
-NOT_READY, then READY (release v1.3.2)
+NOT_READY, then READY (release v1.4.2)
 
 Incomplete pack | Corrected pack
 NOT_READY | READY
@@ -6819,13 +6871,13 @@ Fixtures, findings.csv | Fixtures, cover sheet
 
 PAYG withholding control and prior findings did not run on the corrected pack: it supplies no file for them. READY means the pack is ready for a reviewer, who remains responsible for sign-off. All data is fictional.
 
-The run record covers both packs. Reproduce both at v1.3.2 or inspect the findings.
+The run record covers both packs. Reproduce both at v1.4.2 or inspect the findings.
 
 The gate flags the pack as not ready and shows what needs fixing.
 
 ## Inspect a fictional BAS pack
 
-Release review-ready-gate/v1.3.2 returns NOT_READY for its incomplete pack and READY with no findings for its corrected pack. Both runs were reproduced on 21 December 2026 with the standalone executable from the published x86_64 Windows download, using the unchanged fictional fixtures. The run record gives the download’s SHA-256, each command and exit code, and the SHA-256 of each published output.
+Release review-ready-gate/v1.4.2 returns NOT_READY for its incomplete pack and READY with no findings for its corrected pack. Both runs were reproduced on 24 December 2026 with the x86_64 Windows executable that pip install review-ready-gate==1.4.2 installs, using the unchanged fictional fixtures. The run record gives the executable’s SHA-256, each command and exit code, and the SHA-256 of each published output.
 
 Three findings in the incomplete pack’s generated findings.csv.
 
@@ -6852,24 +6904,24 @@ Point the CLI at a pack directory. It checks that the required artefacts are pre
 
 Local files only. No Xero connection, no lodgement, no LLM, no period lock. A READY result is not sign-off.
 
-Releases from v1.1.0 (including v1.3.2) are under the GNU Affero General Public License v3.0 or later; v1.0.0 and v1.0.1 are under the Ryan Duguid Public Attribution Licence 1.0, and earlier releases keep their own licences. No warranty.
+Releases from v1.1.0 (including v1.4.2) are under the GNU Affero General Public License v3.0 or later; v1.0.0 and v1.0.1 are under the Ryan Duguid Public Attribution Licence 1.0, and earlier releases keep their own licences. No warranty.
 
 ## Get it
 
-Download review-ready-gate/v1.3.2 for Windows, Linux or macOS on x86_64 or aarch64 under the GNU Affero General Public License v3.0 or later. The review-ready executable runs without Python or Rust. Each archive now includes 4 more licence files. The report format is unchanged. The release guide shows how to verify the download and its signed provenance.
+Download review-ready-gate/v1.4.2 for Windows, Linux or macOS on x86_64 or aarch64 under the GNU Affero General Public License v3.0 or later. The review-ready executable runs without Python or Rust. pip install review-ready-gate==1.4.2 installs the same executable. A BAS self-review must now also state its reporting method, simpler or full, and that it is a draft. The release guide shows how to verify the download and its signed provenance.
 
-### Reproduce the v1.3.2 example
+### Reproduce the v1.4.2 example
 
-Check the v1.3.2 download for your platform against the release’s SHA256SUMS, extract it and put review-ready on PATH. The commands below then need only Git; they fetch the fictional packs at the release and gate both.
+Check the v1.4.2 download for your platform against the release’s SHA256SUMS, extract it and put review-ready on PATH. The commands below then need only Git; they fetch the fictional packs at the release and gate both.
 
 ```
-git clone --branch review-ready-gate/v1.3.2 --depth 1 https://github.com/ryanduguid/accounting-review-pipeline.git
+git clone --branch review-ready-gate/v1.4.2 --depth 1 https://github.com/ryanduguid/accounting-review-pipeline.git
 cd accounting-review-pipeline/packages/review-ready-gate
 review-ready gate --profile bas --pack examples/bas-not-ready --output ../../../review-ready-demo/bas-not-ready
 review-ready gate --profile bas --pack examples/bas-ready --output ../../../review-ready-demo/bas-ready
 ```
 
-The output goes outside the clone on purpose. A readiness pack names a client’s file and its open findings, so it belongs outside version control rather than behind an ignore entry the next commit can waive. Releases since v0.1.6 refuse an output inside a version control checkout; v1.3.2 exits 1. The path above leaves the clone, which is what you want when you run these commands from an ordinary directory. If you are already inside another checkout, point --output at a directory outside that one instead.
+The output goes outside the clone on purpose. A readiness pack names a client’s file and its open findings, so it belongs outside version control rather than behind an ignore entry the next commit can waive. Releases since v0.1.6 refuse an output inside a version control checkout; v1.4.2 exits 1. The path above leaves the clone, which is what you want when you run these commands from an ordinary directory. If you are already inside another checkout, point --output at a directory outside that one instead.
 
 Source on GitHub
 
@@ -6902,17 +6954,17 @@ No. It reads local files and writes a readiness pack. It cannot post, pay, lodge
 
 - Inspect the fictional BAS pack: https://duguid.com.au/tools/workpaper-review-gate/#worked-example
 - Get the local review tool: https://duguid.com.au/tools/workpaper-review-gate/#get-it
-- v1.3.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.3.2
+- v1.4.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.4.2
 - accounting-review-pipeline: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/review-ready-gate
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.3.2/packages/review-ready-gate/LICENSE
-- Fixtures: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.3.2/packages/review-ready-gate/examples/bas-not-ready
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.4.2/packages/review-ready-gate/LICENSE
+- Fixtures: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.4.2/packages/review-ready-gate/examples/bas-not-ready
 - findings.csv: https://duguid.com.au/assets/examples/review-gate/findings.csv
-- Fixtures: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.3.2/packages/review-ready-gate/examples/bas-ready
+- Fixtures: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.4.2/packages/review-ready-gate/examples/bas-ready
 - cover sheet: https://duguid.com.au/assets/examples/review-gate/readiness-summary.md
 - run record: https://duguid.com.au/assets/examples/review-gate/record.txt
-- Reproduce both at v1.3.2: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.3.2/packages/review-ready-gate/examples/README.md
+- Reproduce both at v1.4.2: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.4.2/packages/review-ready-gate/examples/README.md
 - historical v0.1.3 evaluation: https://duguid.com.au/evaluate/manager-review-gate/
-- release guide: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.3.2/packages/review-ready-gate/RELEASING.md
+- release guide: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.4.2/packages/review-ready-gate/RELEASING.md
 - Open an issue: https://github.com/ryanduguid/accounting-review-pipeline/issues
 - contact page: https://duguid.com.au/contact/
 - Report a correction: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml
@@ -6986,6 +7038,9 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+24 December 2026 | The pages for ATO benchmarks, company tax and franking, trust distributions, Payday Super timing, construction WIP and Monthly Close Controls describe the 23 December releases.
+24 December 2026 | The Workpaper Review Gate example is rerun on v1.4.2 with the same result. The Xero trial balance export names both read-only scopes it requests.
+24 December 2026 | The AI tools installation guide, subcontract ledger guide, AI governance guide and agent skills manifest name Australian Accounting Skills v0.17.0 (130 workflows, 284 validation cards, Apache License 2.0).
 24 December 2026 | The land tax calculator covers the 2027 land tax year for New South Wales and Victoria as well as 2026. Both States keep the same thresholds and rates.
 24 December 2026 | The payroll tax calculator and its group, monthly and reconciliation versions drop the cents that Victoria’s, Queensland’s and South Australia’s Acts disregard in a formula. Queensland wages of $1,356,789 of $1,789,776 are taxed $20,155.68, not $20,155.64.
 24 December 2026 | Accounting questions has 24 more answers, making 125. They cover study loan repayments, adjusted taxable income, scholarships, ATO interest and late lodgment; the car limit; director IDs; construction long service levies, super and redundancy pay; FBT, franking and small business CGT concessions; and buying or selling a home and Victorian land tax. Each gives its official source and check date.
@@ -7234,7 +7289,18 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+24 December 2026 | Reformed Agent | v0.25.6
+23 December 2026 | ATO benchmark comparison | ato-benchmark-compare/v1.0.3
+23 December 2026 | Company tax and franking checks | the-exchequer-tally/v1.0.3
+23 December 2026 | Trust distribution checks | solomons-sword/v1.1.2
+23 December 2026 | Payday Super timing | payday-super-checker/v1.0.2
+23 December 2026 | Division 7A loan review | div7a-loan-review/v1.0.2
+23 December 2026 | Construction WIP schedule | the-wip-tally/v1.0.2
+23 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.9.0
+23 December 2026 | Workpaper Review Gate | review-ready-gate/v1.4.2
+23 December 2026 | Xero trial balance CSV export tool | xero-trial-balance-export/v1.0.3
 23 December 2026 | Aus Accounting MCP | aus-accounting-mcp/v0.17.2
+22 December 2026 | Subcontractor ledger skills for construction and mining | v0.17.0
 21 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.7.1
 21 December 2026 | Workpaper Review Gate | review-ready-gate/v1.3.2
 20 December 2026 | Xero trial balance CSV export tool | xero-trial-balance-export/v1.0.1
@@ -7353,11 +7419,24 @@ Date | Tool | Release
 
 Each release links its tagged source. The evaluations record which releases were tested against fictional inputs, and the evidence register records identity, source and release assurance.
 
-Published 30 August 2026. Last reviewed 20 December 2026.
+Published 30 August 2026. Last reviewed 24 December 2026.
 
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- ATO benchmarks: https://duguid.com.au/tools/ato-benchmarks/
+- company tax and franking: https://duguid.com.au/tools/company-tax-franking/
+- trust distributions: https://duguid.com.au/tools/trust-distributions/
+- Payday Super timing: https://duguid.com.au/tools/payday-super/
+- construction WIP: https://duguid.com.au/tools/wip-schedule/
+- Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
+- Workpaper Review Gate: https://duguid.com.au/tools/workpaper-review-gate/
+- Xero trial balance export: https://duguid.com.au/tools/xero-trial-balance/
+- AI tools installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
+- subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
+- AI governance guide: https://duguid.com.au/tools/ai-governance-accounting-firms/
+- agent skills manifest: https://duguid.com.au/.well-known/agent-skills/index.json
+- Australian Accounting Skills v0.17.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.17.0
 - land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - group: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
@@ -7394,7 +7473,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - income tests: https://duguid.com.au/tools/individual-tax/income-tests/
 - instant asset write-off: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 - depreciation pools: https://duguid.com.au/tools/business-calculators/depreciation-pools/
-- AI tools installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - CGT roll-overs: https://duguid.com.au/tools/business-calculators/cgt-rollover/
 - Announced tax measures: https://duguid.com.au/rates/announced-not-yet-law/
 - Lump sum in arrears: https://duguid.com.au/tools/individual-tax/lump-sum-arrears/
@@ -7416,10 +7494,7 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - hot water systems: https://duguid.com.au/tools/depreciation-rates/compare/hot-water-systems/
 - Ozzit reference: https://duguid.com.au/tools/ozzit/
 - Ozzit v3.15.1: https://github.com/ryanduguid/Ozzit/releases/tag/v3.15.1
-- subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
-- AI governance guide: https://duguid.com.au/tools/ai-governance-accounting-firms/
 - evidence register: https://duguid.com.au/evidence/
-- agent skills manifest: https://duguid.com.au/.well-known/agent-skills/index.json
 - Australian Accounting Skills v0.15.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.15.0
 - profit vs cash flow case: https://duguid.com.au/examples/profit-vs-cash-flow/
 - au-fpa-pack v0.14.0: https://github.com/ryanduguid/OzFPA/releases/tag/v0.14.0
@@ -7483,6 +7558,16 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - ASIC fees: https://duguid.com.au/tools/business-calculators/asic-fees/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- v0.25.6: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.6
+- ato-benchmark-compare/v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.3
+- the-exchequer-tally/v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.3
+- solomons-sword/v1.1.2: https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v1.1.2
+- payday-super-checker/v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.2
+- div7a-loan-review/v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/div7a-loan-review/v1.0.2
+- the-wip-tally/v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v1.0.2
+- monthly-close-control-plane/v1.9.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.9.0
+- review-ready-gate/v1.4.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.4.2
+- xero-trial-balance-export/v1.0.3: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.3
 - aus-accounting-mcp/v0.17.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.17.2
 - monthly-close-control-plane/v1.7.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.7.1
 - review-ready-gate/v1.3.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.3.2
@@ -7599,13 +7684,13 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 
 Source: https://duguid.com.au/tools/monthly-close-controls/
 
-> Current release monthly-close-control-plane v1.7.1. Compare Xero trial balance CSVs locally and flag exceptions for human review.
+> Current release monthly-close-control-plane v1.9.0. Compare Xero trial balance CSVs locally and flag exceptions for human review.
 
 # Monthly Close Controls
 
 Monthly Close Controls compares current and prior Xero-shaped trial balance CSVs and writes an exception report for a human reviewer.
 
-Current release monthly-close-control-plane v1.7.1, 21 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 11 September 2026. Last reviewed 21 December 2026.
+Current release monthly-close-control-plane v1.9.0, 23 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 11 September 2026. Last reviewed 23 December 2026.
 
 Delivery
 
@@ -7613,33 +7698,33 @@ Rust
 
 Needs
 
-Git and Rust 1.99.0
+Windows, Linux or macOS on x86_64 or aarch64. The executable runs without Python or Rust.
 
 Boundary
 
 PASS applies to the configured checks. A human approves the close.
 
-Inspect the eight exceptions Run the example
+Inspect the 9 exceptions Run the example
 
-Fictional July close: REVIEW, including a $250 creditors difference. Read it in your browser; reproducing it needs Git and Rust.
+Fictional July close: REVIEW, including a $250 creditors difference. Read it in your browser; reproducing it needs only the close-control program.
 
 ## Fictional July close output
 
 ```
-close-control: REVIEW; 8 exception(s); 6 client query(ies) drafted
+close-control: REVIEW; 9 exception(s); 6 client query(ies) drafted
 ```
 
 Exit 2 (REVIEW) with a $250 creditors difference
 
-Compares 31 July 2026 with 30 June 2026 at $10,000 and 10% thresholds. Inspect the 8 exceptions and CSVs.
+Compares 31 July 2026 with 30 June 2026 at $10,000 and 10% thresholds. Inspect the 9 exceptions and CSVs.
 
 It flags material movements, missing mappings and supplied subledger differences. It runs on local files without connecting to Xero.
 
 ## Worked example: balanced trial balance, unfinished review
 
-The worked example runs the Rust source, version 1.0.0, at commit 1ce98d5, before its release.
+The worked example runs release 1.9.0 on the fictional files that close-control demo supplies.
 
-The fictional example compares 31 July 2026 with 30 June 2026. With thresholds of $10,000 and 10%, and a reconciliation tolerance of $0.01, the result is REVIEW: 8 exceptions, none blocked, and 6 draft client queries.
+The fictional example compares 31 July 2026 with 30 June 2026. With thresholds of $10,000 and 10%, and a reconciliation tolerance of $0.01, the result is REVIEW: 9 exceptions, none blocked, and 6 draft client queries.
 
 ### From supplied balances to an exception
 
@@ -7650,14 +7735,14 @@ current_trial_balance.csv | YTDCredit | 65000.00
 subledger_balances.csv | SubledgerBalance | -64750.00
 exceptions.csv | difference | -250.00
 
-The engine compares -65000.00 with -64750.00 and writes subledger_reconciliation,REVIEW. Download the generated exceptions.csv with all 8 exceptions, or inspect the complete fictional input files at the same commit. Reproduced on 3 November 2026.
+The engine compares -65000.00 with -64750.00 and writes subledger_reconciliation,REVIEW. Download the generated exceptions.csv with all 9 exceptions, or inspect the complete fictional input files at the v1.9.0 tag. Reproduced on 23 December 2026.
 
 Exception | Result | Reviewer action
 Creditors reconciliation | Trial balance less supplied subledger: −$250. | Trace the reconciling items and document their cause.
 Account mapping | Operating Expenses, account 6000, has no supplied mapping. | Confirm the account’s review group.
 Financial year reset | The comparison crosses 1 July. | Resolve the reset before treating profit and loss YTD differences as ordinary monthly movements.
 
-Five threshold movements make up the remaining exceptions. The 8 exceptions are not 8 accounting errors. The review acknowledgement leaves the result at REVIEW.
+Five threshold movements and a roll-forward notice make up the remaining exceptions. The notice says the year-to-date roll-forward check did not run, because profit and loss balances reset on 1 July. The 9 exceptions are not 9 accounting errors. The review acknowledgement leaves the result at REVIEW.
 
 ### From an exception to a draft client query
 
@@ -7671,7 +7756,7 @@ Source finding | period_variance for Varrock Ventures Pty Ltd, account ID 100, c
 Question | What drove the year-to-date movement in this account against the prior period?
 Evidence requested | The transactions or documents behind the movement, and confirmation that no part of it belongs to another period. This comparison crosses a 30 June year-to-date reset, so confirm the movement is real before putting this query to anyone: a profit-and-loss account restarts at nil on 1 July.
 
-The captured manager case study explains the selected exceptions. The command below reproduces the 4-file output at that same commit. All inputs are fictional.
+The captured manager case study explains the selected exceptions. The command below reproduces the 4-file output from release 1.9.0. All inputs are fictional.
 
 ## Inputs
 
@@ -7682,7 +7767,9 @@ Start with canonical CSVs written by the Xero trial balance exporter. The exampl
 - Subledger balances, optional: supplied balances to compare with the trial balance. Omit them and subledger reconciliation is not run.
 - Review note, optional: a human acknowledgement. It does not clear exceptions or approve the close.
 
-Set the absolute and percentage materiality thresholds and reconciliation tolerance for the review. Choose an output directory outside version control. The pinned source documentation defines the accepted files and controls.
+Set the absolute and percentage materiality thresholds and reconciliation tolerance for the review. Choose an output directory outside version control. The v1.9.0 documentation defines the accepted files and controls.
+
+From version 1.9.0, every review also compares each account’s monthly movement with the prior file’s, except in the assets, liabilities and equity sections. It then checks that prior year-to-date balances plus this month’s movements equal the current balances, to the cent. That second check needs a prior file dated the previous month-end in the same financial year; otherwise the pack says it did not run and stays at REVIEW.
 
 ## Outputs and status
 
@@ -7695,24 +7782,21 @@ PASS means the configured checks passed on the supplied files. REVIEW or BLOCKED
 
 ## Run the example
 
-The example uses revision 1ce98d5 under FSL-1.1-ALv2. It needs Git and Rust installed with rustup. The component pins Rust 1.99.0 in rust-toolchain.toml, which rustup uses in that directory. The first build downloads the crates locked in Cargo.lock. It needs no Xero account, API access or client files.
+The example needs only the close-control program, version 1.9.0. Installing it from crates.io needs Rust 1.99 or later. The 23 December 2026 release (v1.9.0) also has executables for Linux, macOS and Windows on x86_64 and arm64, which run without a Rust toolchain. The example needs no Xero account, API access or client files.
 
 ```
-git clone https://github.com/ryanduguid/accounting-review-pipeline.git
-cd accounting-review-pipeline
-git checkout 1ce98d50f1c81d9f9873d47986a33a42f40f4e96
-cd packages/monthly-close-control-plane
+cargo install monthly-close-control-plane --locked --version 1.9.0
 ```
 
 ```
-cargo run --locked --release --bin close-control -- review --current examples/current_trial_balance.csv --prior examples/prior_trial_balance.csv --mapping examples/account_mapping.csv --subledger examples/subledger_balances.csv --absolute-threshold 10000 --percentage-threshold 0.10 --reconciliation-tolerance 0.01 --review-note examples/review_note.json --output ../../../close-control-demo
+close-control demo --output close-control-demo
 ```
 
-After Cargo’s build messages, expect exit code 2 and close-control: REVIEW; 8 exception(s); 6 client query(ies) drafted, followed by the absolute path of each of the 4 pack files. The output directory is beside the checkout. Keep review packs outside version control; the command refuses an output directory inside a checkout.
+Expect exit code 2 and close-control: REVIEW; 9 exception(s); 6 client query(ies) drafted, followed by the absolute path of each of the 4 pack files. The command writes the fictional files to inputs and the pack to pack. Choose a new or empty directory; the command refuses one inside a checkout. Keep review packs outside version control.
 
-The 21 December 2026 release (v1.7.1) adds monthly-close-control-plane.mcpb for x86_64 Linux and Windows. The bundle runs the read-only MCP server. Check the bundle against SHA256SUMS and verify its provenance before opening it in a compatible client. Choose the folder the server may read. On macOS or arm64, configure the executable instead. If you use an installer, choose the v1.7.1 script. The v1.7.0 installer rejects the extra licence files.
+The release includes monthly-close-control-plane.mcpb for x86_64 Linux and Windows. The bundle runs the read-only MCP server, which gives an assistant 24 review tools. Check the bundle against SHA256SUMS and verify its provenance before opening it in a compatible client. Choose the folder the server may read. On macOS or arm64, configure the executable instead.
 
-Use close-control bas --source-ledger to compare workpaper rows with an independent ledger by line ID. It flags missing, extra and changed rows without changing the draft. This option is available on the command line only. The close-control signoff command records review decisions locally and flags workpapers that have changed since review or approval. Use close-control clearing-tieout for quarterly and year-end clearing account checks. You can download close-control for Linux, macOS and Windows on x86_64 and aarch64. The executables include signed provenance and run without a Rust toolchain. The release uses the GNU Affero General Public License v3.0 or later. Its release guide shows how to verify a download.
+Use close-control bas --source-ledger to compare workpaper rows with an independent ledger by line ID. It flags missing, extra and changed rows without changing the draft. This option is available on the command line only. The close-control signoff command records review decisions locally and flags workpapers that have changed since review or approval. Use close-control clearing-tieout for quarterly and year-end clearing account checks. The executables include signed provenance. The release uses the GNU Affero General Public License v3.0 or later. Its release guide shows how to verify a download.
 
 Source on GitHub
 
@@ -7720,13 +7804,14 @@ Software issue using fictional data? Open an issue. Wrong rate, date or rule on 
 
 ## Reproduce a refusal: output inside the checkout
 
-From the same component directory at source commit 1ce98d5, repeat the fictional example with only --output changed to ./close-control-demo:
+In a folder outside any checkout, create an empty Git repository and point the demo inside it:
 
 ```
-cargo run --locked --release --bin close-control -- review --current examples/current_trial_balance.csv --prior examples/prior_trial_balance.csv --mapping examples/account_mapping.csv --subledger examples/subledger_balances.csv --absolute-threshold 10000 --percentage-threshold 0.10 --reconciliation-tolerance 0.01 --review-note examples/review_note.json --output ./close-control-demo
+git init checkout-test
+close-control demo --output checkout-test/close-control-demo
 ```
 
-Expect exit code 1 and an output error saying the directory is inside the version-control checkout and naming that checkout. The command creates no pack. This guard runs before reading the input files, because review packs can contain client accounts and balances.
+Expect exit code 1 and an error saying the directory is inside the version-control checkout and naming that checkout. The command creates no pack. close-control review applies the same guard before reading the input files, because review packs can contain client accounts and balances.
 
 Use a new access-controlled directory outside version control for an actual review. The example proves this output-path refusal; it does not test every malformed input or establish that a close is acceptable.
 
@@ -7760,19 +7845,18 @@ No. PASS means the configured checks passed on the supplied inputs. A human stil
 
 ## Links
 
-- v1.7.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.7.1
+- v1.9.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.9.0
 - accounting-review-pipeline: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/monthly-close-control-plane
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.7.1/packages/monthly-close-control-plane/LICENSE
-- Inspect the eight exceptions: https://duguid.com.au/tools/monthly-close-controls/#worked-example
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.9.0/packages/monthly-close-control-plane/LICENSE
+- Inspect the 9 exceptions: https://duguid.com.au/tools/monthly-close-controls/#worked-example
 - Run the example: https://duguid.com.au/tools/monthly-close-controls/#get-it
 - Download the generated exceptions.csv: https://duguid.com.au/assets/examples/monthly-close/exceptions.csv
-- complete fictional input files at the same commit: https://github.com/ryanduguid/accounting-review-pipeline/tree/1ce98d50f1c81d9f9873d47986a33a42f40f4e96/packages/monthly-close-control-plane/examples
+- complete fictional input files at the v1.9.0 tag: https://github.com/ryanduguid/accounting-review-pipeline/tree/monthly-close-control-plane/v1.9.0/packages/monthly-close-control-plane/examples
 - Download the generated client-queries.csv: https://duguid.com.au/assets/examples/monthly-close/client-queries.csv
-- captured manager case study: https://github.com/ryanduguid/accounting-review-pipeline/blob/1ce98d50f1c81d9f9873d47986a33a42f40f4e96/packages/monthly-close-control-plane/docs/manager-case-study.md
+- captured manager case study: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.9.0/packages/monthly-close-control-plane/docs/manager-case-study.md
 - Xero trial balance exporter: https://duguid.com.au/tools/xero-trial-balance/
-- pinned source documentation: https://github.com/ryanduguid/accounting-review-pipeline/blob/1ce98d50f1c81d9f9873d47986a33a42f40f4e96/packages/monthly-close-control-plane/README.md
-- FSL-1.1-ALv2: https://github.com/ryanduguid/accounting-review-pipeline/blob/1ce98d50f1c81d9f9873d47986a33a42f40f4e96/packages/monthly-close-control-plane/LICENSE
-- release guide: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.7.1/packages/monthly-close-control-plane/RELEASING.md
+- v1.9.0 documentation: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.9.0/packages/monthly-close-control-plane/README.md
+- release guide: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.9.0/packages/monthly-close-control-plane/RELEASING.md
 - Open an issue: https://github.com/ryanduguid/accounting-review-pipeline/issues
 - Report a correction: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml
 - Check a workpaper pack before manager review: https://duguid.com.au/tools/workpaper-review-gate/

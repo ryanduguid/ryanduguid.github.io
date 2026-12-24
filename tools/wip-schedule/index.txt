@@ -8,15 +8,15 @@ Source: https://duguid.com.au/tools/wip-schedule/
 
 TheWIPTally reads one row per unit of account and produces a cost-to-cost work-in-progress schedule: earned revenue after AASB 15 para B19 exclusions, constrained unapproved variations, and a contract asset or contract liability per job.
 
-Current release the-wip-tally v0.2.0, 19 October 2026, from the australian-accounting repository. Release licence: Apache License 2.0. Published 25 August 2026. Last reviewed 23 November 2026.
+Current release the-wip-tally v1.0.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 23 December 2026.
 
 Delivery
 
-Python
+Rust
 
 Needs
 
-Python 3.14 or later
+Windows, Linux or macOS on x86_64 or aarch64. The executable runs without Python or Rust.
 
 Boundary
 
@@ -38,13 +38,14 @@ Assets and liabilities are never netted. Review aid, not a determination.
 
 Construction month-end turns on the WIP schedule. The formula is easy. Applying it the same way every month is the work: strip waste from percentage complete without dropping it from margin, book uninstalled materials at cost, constrain unapproved claims and present each contract as an asset or a liability, never a portfolio net.
 
-This tool does the arithmetic. Install the Python engine, point it at a contract CSV and keep the schedule beside the review pack. Recognition over time versus at a point in time, contract combination, claim enforceability and any onerous-contract provision stay with a person. The subcontractor ledger skills own that workflow: they assemble the file and name this engine rather than inventing the numbers.
+This tool does the arithmetic. Install the engine, point it at a contract CSV and keep the schedule beside the review pack. Recognition over time versus at a point in time, contract combination, claim enforceability and any onerous-contract provision stay with a person. The subcontractor ledger skills own that workflow: they assemble the file and name this engine rather than inventing the numbers.
 
 ## What this tool does
 
 - Measures cost-to-cost progress after AASB 15 para B19 exclusions: waste does not accelerate percentage complete; uninstalled materials are recognised at cost with zero margin. Whether uninstalled materials qualify for that treatment depends on the applicable paragraph B19 conditions, so check them against the contract before relying on it; the fixed example below contains none.
 - Constrains unapproved variation estimates by the include ratio you supply, flags the excluded slice and never treats an uncertified claim as billing or entitlement.
 - Classifies each contract as a contract asset or a contract liability, flags profit fade of 1.00 percentage point or more, and flags a stale estimate to complete after material extra spend.
+- Takes certified billings, rounded to cents, as revenue where a contract with a measurable outcome uses the right_to_invoice method, so rounding cannot create a contract asset or liability. The row is flagged as not cost-to-cost.
 
 ## Worked example: a $50,000 contract asset
 
@@ -72,20 +73,23 @@ cd packages/the-wip-tally
 uv run --locked --extra dev --python 3.12 pytest -q tests/test_schedule.py::test_clean_cost_to_cost_underbilling
 ```
 
-Expected: one passing test and exit 0. The test asserts the figures above. The broader sample under Get it contains different inputs. The test is pinned to the-wip-tally/v0.1.2 so its figures stay reproducible.
+Expected: one passing test and exit 0. The test asserts the figures above. The broader sample under Get it contains different inputs. The test is pinned to the-wip-tally/v0.1.2 so its figures stay reproducible. v1.0.2 gives the same contract asset.
 
 ## Limits
 
 Outputs are not an accounting opinion, an audit conclusion or an AASB 15 determination. Confirm the operative compilation at standards.aasb.gov.au before citing a paragraph number, and leave sign-off with a registered practitioner.
 
+The paragraph references were checked against AASB 15 compilation F2026C01056, which applies to annual periods beginning on or after 1 July 2026 and before 1 January 2027.
+
 ## Get it
 
-Needs Python 3.14 or later. A command-line tool for whoever runs Python at your firm. These commands install v0.2.0 under the Apache License 2.0. This is the last Python release; the default branch now holds an unreleased Rust rewrite that pip does not install.
+A command-line tool. These commands need Git and Rust 1.99 or later. They install v1.0.2 from crates.io under the GNU Affero General Public License v3.0 or later, then build a schedule from 5 fictional contracts. To do without Rust, download the executable for Windows, macOS or Linux (x86-64 or ARM64) from the v1.0.2 release and check it against SHA256SUMS.
 
 ```
+cargo install the-wip-tally --locked --version 1.0.2
 git clone https://github.com/ryanduguid/australian-accounting.git
-git -C australian-accounting checkout the-wip-tally/v0.2.0
-cd australian-accounting/packages/the-wip-tally && pip install .
+git -C australian-accounting checkout the-wip-tally/v1.0.2
+cd australian-accounting/packages/the-wip-tally
 wip-tally schedule examples/sample_contracts.csv --as-at 2026-08-31
 ```
 
@@ -127,15 +131,16 @@ No. It is a review aid. Recognition over time versus at a point in time, whether
 
 ## Links
 
-- v0.2.0: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v0.2.0
+- v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v1.0.2
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-wip-tally
-- Apache License 2.0: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v0.2.0/packages/the-wip-tally/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v1.0.2/packages/the-wip-tally/LICENSE
 - Install the-wip-tally: https://duguid.com.au/tools/wip-schedule/#get-it
 - Read the worked example: https://duguid.com.au/tools/wip-schedule/#worked-example
 - subcontractor ledger skills: https://duguid.com.au/tools/subcontractor-ledgers/
 - cost-to-cost underbilling test in the-wip-tally v0.1.2: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v0.1.2/packages/the-wip-tally/tests/test_schedule.py
 - MIT License: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v0.1.2/packages/the-wip-tally/LICENSE
 - uv: https://docs.astral.sh/uv/
+- checked against AASB 15 compilation F2026C01056: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v1.0.2/packages/the-wip-tally/docs/aasb-15-source-notes-2026-08-25.md
 - Open an issue: https://github.com/ryanduguid/australian-accounting/issues
 - contact page: https://duguid.com.au/contact/
 - Report a correction: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml

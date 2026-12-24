@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/xero-trial-balance/
 
 The Xero trial balance export pulls the trial balance from Xero’s own reporting API and refuses to write the CSV unless both the month’s movement and the year-to-date figures balance.
 
-Current release xero-trial-balance-export v1.0.1, 20 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 20 December 2026.
+Current release xero-trial-balance-export v1.0.3, 23 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 24 December 2026.
 
 Delivery
 
@@ -20,7 +20,7 @@ A native executable and a Xero developer app (free Starter plan: up to 5 connect
 
 Boundary
 
-Read-only Xero scope; no ledger writes.
+Read-only Xero scopes; no ledger writes.
 
 Install the exporter Read the worked example
 
@@ -34,7 +34,7 @@ CSV written only when movement and YTD balance
 
 Unbalanced YTD figures exit 1 and write no CSV file in v0.1.6 tests. Compare both fictional outcomes.
 
-The export asks Xero for report reading scope only, so it cannot write anything back to a ledger.
+The export asks Xero for 2 read-only scopes, so it cannot write anything back to a ledger.
 
 The export reads the trial balance from Xero’s reporting API and writes consistent CSV columns for account codes, names, monthly movements and year-to-date balances.
 
@@ -49,17 +49,17 @@ Related work: XeroAPI accepted my correction to its command-line report flags. I
 
 ## Limits
 
-Read-only (accounting.reports.trialbalance.read); this tool cannot write to any ledger.
+Read-only (accounting.reports.trialbalance.read and accounting.settings.read); this tool cannot write to any ledger.
 
 The exporter comes without a warranty. Review the CSV before you use it as a workpaper input.
 
 ## Get it
 
-The commands install v1.0.1 under the GNU Affero General Public License v3.0 or later. Setup needs Git, Rust 1.99 or later and a Xero developer app, about 5 minutes of one-off setup. Xero’s free Starter plan lets an app have up to 5 connections, at 1,000 API calls a day per organisation; Works with Xero covers the paid plans and Xero’s exemption for an integration built solely for your own practice or a single client. It works with Xero’s free Demo Company, so nothing has to touch a live ledger.
+The commands install v1.0.3 under the GNU Affero General Public License v3.0 or later. Setup needs Git, Rust 1.99 or later and a Xero developer app, about 5 minutes of one-off setup. Xero’s free Starter plan lets an app have up to 5 connections, at 1,000 API calls a day per organisation; Works with Xero covers the paid plans and Xero’s exemption for an integration built solely for your own practice or a single client. It works with Xero’s free Demo Company, so nothing has to touch a live ledger.
 
 ```
 git clone https://github.com/ryanduguid/accounting-review-pipeline.git
-git -C accounting-review-pipeline checkout xero-trial-balance-export/v1.0.1
+git -C accounting-review-pipeline checkout xero-trial-balance-export/v1.0.3
 cd accounting-review-pipeline/packages/xero-trial-balance-export
 cargo install --locked --path .
 # copy .env.example to .env and add the app's client ID and secret, then:
@@ -73,7 +73,7 @@ export-tb --date 2026-06-30
 # writes a CSV such as demo-company-au-...-tb-2026-06-30-accrual.csv, only when both balance checks pass
 ```
 
-The commands above install the current release, v1.0.1 (its source). The native commands replace the Python scripts. The CSV columns and token cache carry over. The fictional worked example stays pinned to v0.1.6, the release its evaluation tests.
+The commands above install the current release, v1.0.3 (its source). The native commands replace the Python scripts. The CSV columns and token cache carry over. If you used the Python version, run xero-tb-auth once more, because the export now also needs accounting.settings.read. The fictional worked example stays pinned to v0.1.6, the release its evaluation tests.
 
 Source on GitHub
 
@@ -101,7 +101,7 @@ No. Xero’s Trial Balance endpoint accepts an as-at date, not a range, so the T
 
 ### Can this tool change my Xero data?
 
-No. It requests the accounting.reports.trialbalance.read scope, which is read-only, so it cannot write to any ledger.
+No. It requests accounting.reports.trialbalance.read for the report and accounting.settings.read for the organisation’s currency, GST basis and country. Both are read-only, so it cannot write to any ledger.
 
 ### What happens if the trial balance does not balance?
 
@@ -119,16 +119,16 @@ No file is written. The balance check runs before anything reaches disk, and bot
 
 ## Links
 
-- v1.0.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.1
+- v1.0.3: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.3
 - accounting-review-pipeline: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.1/packages/xero-trial-balance-export/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.3/packages/xero-trial-balance-export/LICENSE
 - Install the exporter: https://duguid.com.au/tools/xero-trial-balance/#get-it
 - Read the worked example: https://duguid.com.au/tools/xero-trial-balance/#synthetic-worked-example
 - XeroAPI accepted my correction to its command-line report flags: https://github.com/XeroAPI/xero-command-line/pull/44
 - Read the accepted-work record: https://duguid.com.au/evidence/#accepted-upstream-work
 - Starter plan: https://developer.xero.com/pricing
 - Works with Xero: https://duguid.com.au/works-with/xero/
-- its source: https://github.com/ryanduguid/accounting-review-pipeline/tree/xero-trial-balance-export/v1.0.1/packages/xero-trial-balance-export
+- its source: https://github.com/ryanduguid/accounting-review-pipeline/tree/xero-trial-balance-export/v1.0.3/packages/xero-trial-balance-export
 - Open an issue: https://github.com/ryanduguid/accounting-review-pipeline/issues
 - contact page: https://duguid.com.au/contact/
 - Report a correction: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml

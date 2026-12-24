@@ -38,7 +38,7 @@ The homepage opens with a search of those registers and a working GST calculator
 
 **Does the site lodge anything?** No. The website is static pages, and its calculators run in the browser, so it lodges nothing with the ATO or any other agency. Ryan Duguid is not a registered tax agent or BAS agent. Outputs are review aids for a qualified professional, not compliance determinations.
 
-**What does a calculator need?** A browser with JavaScript and the figures you enter. There is nothing to install and no account. The Python packages, MCP server and agent workflows list their own requirements in the [installation guide](https://duguid.com.au/tools/australian-tax-ai-agents/#install).
+**What does a calculator need?** A browser with JavaScript and the figures you enter. There is nothing to install and no account. The MCP server and agent workflows list their requirements in the [installation guide](https://duguid.com.au/tools/australian-tax-ai-agents/#install); each command-line tool lists its own on its page.
 
 **What data leaves the browser?** The calculators do not send the figures you enter to a server or save them in browser storage. The accounting-question search places its term and topic in the page address, so they appear in browser history and in any address you pass on. GitHub Pages and Cloudflare process technical information about visits, which may include IP addresses and request details. The [privacy notice](https://duguid.com.au/privacy/) gives the full account.
 

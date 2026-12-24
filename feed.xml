@@ -8,6 +8,27 @@
   <updated>2026-12-24T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
   <entry>
+    <title>The pages for ATO benchmarks, company tax and franking, trust distributions…</title>
+    <link href="https://duguid.com.au/changelog/#entry-2d36e7381ff9250d" />
+    <id>https://duguid.com.au/changelog/#entry-2d36e7381ff9250d</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>The pages for ATO benchmarks, company tax and franking, trust distributions, Payday Super timing, construction WIP and Monthly Close Controls describe the 23 December releases.</summary>
+  </entry>
+  <entry>
+    <title>The Workpaper Review Gate example is rerun on v1.4.2 with the same result. The…</title>
+    <link href="https://duguid.com.au/changelog/#entry-c3997832a3b0809c" />
+    <id>https://duguid.com.au/changelog/#entry-c3997832a3b0809c</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>The Workpaper Review Gate example is rerun on v1.4.2 with the same result. The Xero trial balance export names both read-only scopes it requests.</summary>
+  </entry>
+  <entry>
+    <title>The AI tools installation guide, subcontract ledger guide, AI governance guide…</title>
+    <link href="https://duguid.com.au/changelog/#entry-e53e68b67890313f" />
+    <id>https://duguid.com.au/changelog/#entry-e53e68b67890313f</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>The AI tools installation guide, subcontract ledger guide, AI governance guide and agent skills manifest name Australian Accounting Skills v0.17.0 (130 workflows, 284 validation cards, Apache License 2.0).</summary>
+  </entry>
+  <entry>
     <title>The land tax calculator covers the 2027 land tax year for New South Wales and…</title>
     <link href="https://duguid.com.au/changelog/#entry-17a51bf720725cf7" />
     <id>https://duguid.com.au/changelog/#entry-17a51bf720725cf7</id>
@@ -104,6 +125,13 @@
     <id>https://duguid.com.au/changelog/#entry-8d06fa4288d67f4b</id>
     <updated>2026-12-24T00:00:00Z</updated>
     <summary>Each asset page in depreciation rates now opens the calculator with that asset’s effective life filled in, says when a capped life may replace it, and links to the instant asset write-off and depreciation pools calculators.</summary>
+  </entry>
+  <entry>
+    <title>Reformed Agent v0.25.6</title>
+    <link href="https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.6" />
+    <id>https://duguid.com.au/changelog/#entry-901051237214174f</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>Reformed Agent: release v0.25.6.</summary>
   </entry>
   <entry>
     <title>The Claude Code and Codex commands in the AI tools installation guide name…</title>
@@ -253,11 +281,81 @@
     <summary>The SGC and Payday Super calculator now gives a due date for every 2026-27 payday. It used to refuse paydays such as 22 December 2026, where an unresolved holiday leaves more than 1 possible due date. It now leads with the earliest date, which is on time on every reading listed, then lists the later dates, and shows the charge only if it is the same on every date.</summary>
   </entry>
   <entry>
+    <title>ATO benchmark comparison ato-benchmark-compare/v1.0.3</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.3" />
+    <id>https://duguid.com.au/changelog/#entry-9cef6bc75442b6ec</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>ATO benchmark comparison: release ato-benchmark-compare/v1.0.3.</summary>
+  </entry>
+  <entry>
+    <title>Company tax and franking checks the-exchequer-tally/v1.0.3</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.3" />
+    <id>https://duguid.com.au/changelog/#entry-616749cb9ffbbab7</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Company tax and franking checks: release the-exchequer-tally/v1.0.3.</summary>
+  </entry>
+  <entry>
+    <title>Trust distribution checks solomons-sword/v1.1.2</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v1.1.2" />
+    <id>https://duguid.com.au/changelog/#entry-2f32bfda08de2fb6</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Trust distribution checks: release solomons-sword/v1.1.2.</summary>
+  </entry>
+  <entry>
+    <title>Payday Super timing payday-super-checker/v1.0.2</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.2" />
+    <id>https://duguid.com.au/changelog/#entry-991830e5d2fd6d25</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Payday Super timing: release payday-super-checker/v1.0.2.</summary>
+  </entry>
+  <entry>
+    <title>Division 7A loan review div7a-loan-review/v1.0.2</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/div7a-loan-review/v1.0.2" />
+    <id>https://duguid.com.au/changelog/#entry-2cd990172cca09bf</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Division 7A loan review: release div7a-loan-review/v1.0.2.</summary>
+  </entry>
+  <entry>
+    <title>Construction WIP schedule the-wip-tally/v1.0.2</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v1.0.2" />
+    <id>https://duguid.com.au/changelog/#entry-9e9533ad3201e53d</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Construction WIP schedule: release the-wip-tally/v1.0.2.</summary>
+  </entry>
+  <entry>
+    <title>Monthly Close Controls monthly-close-control-plane/v1.9.0</title>
+    <link href="https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.9.0" />
+    <id>https://duguid.com.au/changelog/#entry-506656b2789fa67e</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Monthly Close Controls: release monthly-close-control-plane/v1.9.0.</summary>
+  </entry>
+  <entry>
+    <title>Workpaper Review Gate review-ready-gate/v1.4.2</title>
+    <link href="https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.4.2" />
+    <id>https://duguid.com.au/changelog/#entry-42efa1adb78a6148</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Workpaper Review Gate: release review-ready-gate/v1.4.2.</summary>
+  </entry>
+  <entry>
+    <title>Xero trial balance CSV export tool xero-trial-balance-export/v1.0.3</title>
+    <link href="https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.3" />
+    <id>https://duguid.com.au/changelog/#entry-01405c6ae52ce7bb</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Xero trial balance CSV export tool: release xero-trial-balance-export/v1.0.3.</summary>
+  </entry>
+  <entry>
     <title>Aus Accounting MCP aus-accounting-mcp/v0.17.2</title>
     <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.17.2" />
     <id>https://duguid.com.au/changelog/#entry-d084a538b1d507db</id>
     <updated>2026-12-23T00:00:00Z</updated>
     <summary>Aus Accounting MCP: release aus-accounting-mcp/v0.17.2.</summary>
+  </entry>
+  <entry>
+    <title>Subcontractor ledger skills for construction and mining v0.17.0</title>
+    <link href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.17.0" />
+    <id>https://duguid.com.au/changelog/#entry-9298fe34ffe48569</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>Subcontractor ledger skills for construction and mining: release v0.17.0.</summary>
   </entry>
   <entry>
     <title>Monthly Close Controls monthly-close-control-plane/v1.7.1</title>

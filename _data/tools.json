@@ -11,13 +11,15 @@
       "ato-benchmark-compare"
     ],
     "sameAs": [
+      "https://crates.io/crates/ato-benchmark-compare",
       "https://pypi.org/project/ato-benchmark-compare/"
     ],
-    "delivery": "Python",
-    "needs": "Python 3.14 or later",
+    "delivery": "Rust",
+    "needs": "Windows, Linux or macOS on x86_64 or aarch64. The executable runs without Python or Rust.",
     "boundary": "A comparison is not an audit finding or compliance conclusion.",
     "licences": {
-      "0.2.2": "Apache License 2.0"
+      "0.2.2": "Apache License 2.0",
+      "1.0.3": "GNU Affero General Public License v3.0 or later"
     }
   },
   "australian-tax-ai-agents": {
@@ -85,13 +87,15 @@
       "Company tax and franking checks"
     ],
     "sameAs": [
+      "https://crates.io/crates/the-exchequer-tally",
       "https://pypi.org/project/the-exchequer-tally/"
     ],
     "delivery": "Rust",
-    "needs": "Windows x86_64 or Linux x86_64. The executable runs without Python or Rust.",
+    "needs": "Windows, Linux or macOS on x86_64 or aarch64. The executable runs without Python or Rust.",
     "boundary": "Requires verified income composition, distributions and ledger inputs.",
     "licences": {
-      "1.0.0": "GNU Affero General Public License v3.0 or later"
+      "1.0.0": "GNU Affero General Public License v3.0 or later",
+      "1.0.3": "GNU Affero General Public License v3.0 or later"
     }
   },
   "monthly-close-controls": {
@@ -106,10 +110,11 @@
       "monthly-close-control-plane"
     ],
     "sameAs": [
+      "https://crates.io/crates/monthly-close-control-plane",
       "https://pypi.org/project/monthly-close-control-plane/"
     ],
     "delivery": "Rust",
-    "needs": "Git and Rust 1.99.0",
+    "needs": "Windows, Linux or macOS on x86_64 or aarch64. The executable runs without Python or Rust.",
     "boundary": "PASS applies to the configured checks. A human approves the close.",
     "licences": {
       "1.2.0": "GNU Affero General Public License v3.0 or later",
@@ -118,7 +123,8 @@
       "1.5.1": "GNU Affero General Public License v3.0 or later",
       "1.6.1": "GNU Affero General Public License v3.0 or later",
       "1.7.0": "GNU Affero General Public License v3.0 or later",
-      "1.7.1": "GNU Affero General Public License v3.0 or later"
+      "1.7.1": "GNU Affero General Public License v3.0 or later",
+      "1.9.0": "GNU Affero General Public License v3.0 or later"
     }
   },
   "ozzit": {
@@ -161,13 +167,15 @@
       "Payday Super timing"
     ],
     "sameAs": [
+      "https://crates.io/crates/payday-super-checker",
       "https://pypi.org/project/payday-super-checker/"
     ],
-    "delivery": "Python",
-    "needs": "uv, which fetches the pinned checker from PyPI",
+    "delivery": "Rust",
+    "needs": "Windows, Linux or macOS on x86_64 or aarch64. The executable runs without Python or Rust.",
     "boundary": "Missing receipt evidence stays at risk; the tool does not infer payment.",
     "licences": {
-      "0.2.3": "Apache License 2.0"
+      "0.2.3": "Apache License 2.0",
+      "1.0.2": "GNU Affero General Public License v3.0 or later"
     }
   },
   "subcontractor-ledgers": {
@@ -192,7 +200,8 @@
       "0.12.0": "Apache License 2.0",
       "0.13.0": "Apache License 2.0",
       "0.14.0": "Apache License 2.0",
-      "0.15.0": "Apache License 2.0"
+      "0.15.0": "Apache License 2.0",
+      "0.17.0": "Apache License 2.0"
     }
   },
   "trust-distributions": {
@@ -208,13 +217,15 @@
       "Trust distribution checks"
     ],
     "sameAs": [
+      "https://crates.io/crates/solomons-sword",
       "https://pypi.org/project/solomons-sword/"
     ],
     "delivery": "Rust",
-    "needs": "Windows x86_64 or Linux x86_64. The executable runs without Python or Rust.",
+    "needs": "Windows, Linux or macOS on x86_64 or aarch64. The executable runs without Python or Rust.",
     "boundary": "Does not invent arrangements, intentions or beneficiary facts.",
     "licences": {
-      "1.0.0": "GNU Affero General Public License v3.0 or later"
+      "1.0.0": "GNU Affero General Public License v3.0 or later",
+      "1.1.2": "GNU Affero General Public License v3.0 or later"
     }
   },
   "wip-schedule": {
@@ -230,13 +241,15 @@
       "Construction WIP schedule"
     ],
     "sameAs": [
+      "https://crates.io/crates/the-wip-tally",
       "https://pypi.org/project/the-wip-tally/"
     ],
-    "delivery": "Python",
-    "needs": "Python 3.14 or later",
+    "delivery": "Rust",
+    "needs": "Windows, Linux or macOS on x86_64 or aarch64. The executable runs without Python or Rust.",
     "boundary": "Review aid under AASB 15, not an accounting determination.",
     "licences": {
-      "0.2.0": "Apache License 2.0"
+      "0.2.0": "Apache License 2.0",
+      "1.0.2": "GNU Affero General Public License v3.0 or later"
     }
   },
   "workpaper-review-gate": {
@@ -260,7 +273,8 @@
       "1.1.0": "GNU Affero General Public License v3.0 or later",
       "1.2.1": "GNU Affero General Public License v3.0 or later",
       "1.3.1": "GNU Affero General Public License v3.0 or later",
-      "1.3.2": "GNU Affero General Public License v3.0 or later"
+      "1.3.2": "GNU Affero General Public License v3.0 or later",
+      "1.4.2": "GNU Affero General Public License v3.0 or later"
     }
   },
   "xero-trial-balance": {
@@ -279,10 +293,11 @@
     ],
     "delivery": "Rust",
     "needs": "A native executable and a Xero developer app (free Starter plan: up to 5 connections, 1,000 API calls a day per organisation)",
-    "boundary": "Read-only Xero scope; no ledger writes.",
+    "boundary": "Read-only Xero scopes; no ledger writes.",
     "licences": {
       "0.1.15": "MIT License",
-      "1.0.1": "GNU Affero General Public License v3.0 or later"
+      "1.0.1": "GNU Affero General Public License v3.0 or later",
+      "1.0.3": "GNU Affero General Public License v3.0 or later"
     }
   }
 }

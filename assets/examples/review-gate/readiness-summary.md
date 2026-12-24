@@ -12,7 +12,7 @@ This pack is a review aid. It does not approve a file, lodge a return, or replac
 - Tie-out tolerance: $0.01
 - Findings: 0 total; 0 blocked; 0 not ready; 0 repeats.
 - Controls not run: 2.
-- Produced by: review-ready-gate 1.3.2, commit 8b7e8c80ecc82886677a891807cb8f7cb338c4d1, pack contract 2.
+- Produced by: review-ready-gate 1.4.2, commit 9e441c020ec52ad44a29b498ca73cca9cad47543, pack contract 2.
 
 ## Source evidence
 
@@ -21,7 +21,7 @@ This pack is a review aid. It does not approve a file, lodge a return, or replac
 - `gst_control_gl` (`gst_control_gl.csv`): `07cb67c2641979c0de9fe435ceb8d25fcda2afd323efeeef16f3af9133f3d923`
 - `bank_rec` (`bank_rec.csv`): `d362a4273d549ee80729562a9708df68f703f4b85707ba36981cc084255a002f`
 - `open_items` (`open_items.csv`): `356f5bf6460934829469ceea2fab101a5544369b47ac6b3fb77afbcf8fbc4687`
-- `self_review` (`self_review.json`): `6140d677bca2a525910177a37f04b565dbe7aee703bf3b2c06345e8289eb8ace`
+- `self_review` (`self_review.json`): `4d70519721855db83532ee633961092fc2ee16857e8a3a942b90c842f19f1a63`
 
 ## Controls not run
 

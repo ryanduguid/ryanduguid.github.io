@@ -13,6 +13,9 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+24 December 2026 | The pages for ATO benchmarks, company tax and franking, trust distributions, Payday Super timing, construction WIP and Monthly Close Controls describe the 23 December releases.
+24 December 2026 | The Workpaper Review Gate example is rerun on v1.4.2 with the same result. The Xero trial balance export names both read-only scopes it requests.
+24 December 2026 | The AI tools installation guide, subcontract ledger guide, AI governance guide and agent skills manifest name Australian Accounting Skills v0.17.0 (130 workflows, 284 validation cards, Apache License 2.0).
 24 December 2026 | The land tax calculator covers the 2027 land tax year for New South Wales and Victoria as well as 2026. Both States keep the same thresholds and rates.
 24 December 2026 | The payroll tax calculator and its group, monthly and reconciliation versions drop the cents that Victoria’s, Queensland’s and South Australia’s Acts disregard in a formula. Queensland wages of $1,356,789 of $1,789,776 are taxed $20,155.68, not $20,155.64.
 24 December 2026 | Accounting questions has 24 more answers, making 125. They cover study loan repayments, adjusted taxable income, scholarships, ATO interest and late lodgment; the car limit; director IDs; construction long service levies, super and redundancy pay; FBT, franking and small business CGT concessions; and buying or selling a home and Victorian land tax. Each gives its official source and check date.
@@ -261,7 +264,18 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+24 December 2026 | Reformed Agent | v0.25.6
+23 December 2026 | ATO benchmark comparison | ato-benchmark-compare/v1.0.3
+23 December 2026 | Company tax and franking checks | the-exchequer-tally/v1.0.3
+23 December 2026 | Trust distribution checks | solomons-sword/v1.1.2
+23 December 2026 | Payday Super timing | payday-super-checker/v1.0.2
+23 December 2026 | Division 7A loan review | div7a-loan-review/v1.0.2
+23 December 2026 | Construction WIP schedule | the-wip-tally/v1.0.2
+23 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.9.0
+23 December 2026 | Workpaper Review Gate | review-ready-gate/v1.4.2
+23 December 2026 | Xero trial balance CSV export tool | xero-trial-balance-export/v1.0.3
 23 December 2026 | Aus Accounting MCP | aus-accounting-mcp/v0.17.2
+22 December 2026 | Subcontractor ledger skills for construction and mining | v0.17.0
 21 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.7.1
 21 December 2026 | Workpaper Review Gate | review-ready-gate/v1.3.2
 20 December 2026 | Xero trial balance CSV export tool | xero-trial-balance-export/v1.0.1
@@ -380,11 +394,24 @@ Date | Tool | Release
 
 Each release links its tagged source. The evaluations record which releases were tested against fictional inputs, and the evidence register records identity, source and release assurance.
 
-Published 30 August 2026. Last reviewed 20 December 2026.
+Published 30 August 2026. Last reviewed 24 December 2026.
 
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- ATO benchmarks: https://duguid.com.au/tools/ato-benchmarks/
+- company tax and franking: https://duguid.com.au/tools/company-tax-franking/
+- trust distributions: https://duguid.com.au/tools/trust-distributions/
+- Payday Super timing: https://duguid.com.au/tools/payday-super/
+- construction WIP: https://duguid.com.au/tools/wip-schedule/
+- Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
+- Workpaper Review Gate: https://duguid.com.au/tools/workpaper-review-gate/
+- Xero trial balance export: https://duguid.com.au/tools/xero-trial-balance/
+- AI tools installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
+- subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
+- AI governance guide: https://duguid.com.au/tools/ai-governance-accounting-firms/
+- agent skills manifest: https://duguid.com.au/.well-known/agent-skills/index.json
+- Australian Accounting Skills v0.17.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.17.0
 - land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - group: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
@@ -421,7 +448,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - income tests: https://duguid.com.au/tools/individual-tax/income-tests/
 - instant asset write-off: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 - depreciation pools: https://duguid.com.au/tools/business-calculators/depreciation-pools/
-- AI tools installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - CGT roll-overs: https://duguid.com.au/tools/business-calculators/cgt-rollover/
 - Announced tax measures: https://duguid.com.au/rates/announced-not-yet-law/
 - Lump sum in arrears: https://duguid.com.au/tools/individual-tax/lump-sum-arrears/
@@ -443,10 +469,7 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - hot water systems: https://duguid.com.au/tools/depreciation-rates/compare/hot-water-systems/
 - Ozzit reference: https://duguid.com.au/tools/ozzit/
 - Ozzit v3.15.1: https://github.com/ryanduguid/Ozzit/releases/tag/v3.15.1
-- subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
-- AI governance guide: https://duguid.com.au/tools/ai-governance-accounting-firms/
 - evidence register: https://duguid.com.au/evidence/
-- agent skills manifest: https://duguid.com.au/.well-known/agent-skills/index.json
 - Australian Accounting Skills v0.15.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.15.0
 - profit vs cash flow case: https://duguid.com.au/examples/profit-vs-cash-flow/
 - au-fpa-pack v0.14.0: https://github.com/ryanduguid/OzFPA/releases/tag/v0.14.0
@@ -510,6 +533,16 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - ASIC fees: https://duguid.com.au/tools/business-calculators/asic-fees/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- v0.25.6: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.6
+- ato-benchmark-compare/v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.3
+- the-exchequer-tally/v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.3
+- solomons-sword/v1.1.2: https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v1.1.2
+- payday-super-checker/v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.2
+- div7a-loan-review/v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/div7a-loan-review/v1.0.2
+- the-wip-tally/v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v1.0.2
+- monthly-close-control-plane/v1.9.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.9.0
+- review-ready-gate/v1.4.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.4.2
+- xero-trial-balance-export/v1.0.3: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.3
 - aus-accounting-mcp/v0.17.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.17.2
 - monthly-close-control-plane/v1.7.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.7.1
 - review-ready-gate/v1.3.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.3.2
