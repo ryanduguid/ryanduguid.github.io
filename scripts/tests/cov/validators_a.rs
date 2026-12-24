@@ -358,7 +358,11 @@ fn check_site_covers_selection_git_and_main_with_host() {
 
     host.calls = 0;
     host.fail_at = Some(0);
-    assert!(check_site::main_with(clean_site.path(), &s(&["--ci"]), &mut host).is_err());
+    assert_eq!(
+        check_site::main_with(clean_site.path(), &s(&["--ci"]), &mut host),
+        Ok(1)
+    );
+    assert!(host.calls > 10);
 }
 
 #[test]

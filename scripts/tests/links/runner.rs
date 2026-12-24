@@ -82,9 +82,10 @@ fn site_runner_reports_every_failed_check_in_one_run() {
         BEFORE_BUILD.len() + AFTER_BUILD.len() + CHECKS.len(),
         "every check ran after the first failure"
     );
+    let total = BEFORE_BUILD.len() + AFTER_BUILD.len() + CHECKS.len();
     let summary = host.said.split("site checks failed").nth(1).unwrap();
     assert!(
-        summary.starts_with(&format!(": 4 of {}\n", CHECKS.len())),
+        summary.starts_with(&format!(": 4 of {total}\n")),
         "{summary}"
     );
     assert!(summary.contains("exit 3: cargo test --locked"), "{summary}");
@@ -98,13 +99,30 @@ fn site_runner_reports_every_failed_check_in_one_run() {
     }
     assert!(!host.said.contains("site checks passed"));
 
-    // A step before the checked tree exists still stops the run.
+    // Failures before or after the build still run every remaining check and report together.
     let mut host = Recorder {
-        failing: &["build_ozzit_reference --check"],
+        failing: &[
+            "build_ozzit_reference --check",
+            "--test build_site",
+            "site-tools check_passages",
+        ],
         ..Recorder::default()
     };
-    assert!(main_with(Path::new("."), &[], &mut host).is_err());
-    assert_eq!(host.commands.len(), 2);
+    assert_eq!(main_with(Path::new("."), &[], &mut host), Ok(3));
+    assert_eq!(host.commands.len(), total);
+    let summary = host.said.split("site checks failed").nth(1).unwrap();
+    assert!(
+        summary.starts_with(&format!(": 3 of {total}\n")),
+        "{summary}"
+    );
+    for line in [
+        "exit 3: site-tools build_ozzit_reference --check\n",
+        "--test build_site\n",
+        "exit 4: cargo test --locked",
+        "exit 5: site-tools check_passages\n",
+    ] {
+        assert!(summary.contains(line), "{summary}");
+    }
 }
 
 fn expected_commands(passed: &[&str]) -> Vec<Vec<String>> {
