@@ -5,6 +5,7 @@ import {
   PAYROLL_RECONCILE_REDUCED, payrollTaxReconcile,
 } from './payroll-tax-reconcile.mjs';
 import { PLACE_NAMES } from './payroll-tax-monthly.mjs';
+import { CENTS_CLAUSES } from './payroll-tax.mjs';
 
 /** The command's amounts map for boundary cases. @param {Record<string, any>} call */
 export function payrollReconcileAmounts(call) {
@@ -56,15 +57,20 @@ export function payrollReconcileInputsText(x, aud) {
   return parts.join('; ');
 }
 
-/** @param {Record<string, string>} a @param {(n: number) => string} aud */
-function buildRows(a, aud) {
+/** @param {Record<string, string>} a @param {(n: number) => string} aud @param {string} place
+ * @param {string} australian the Australian wages as entered */
+function buildRows(a, aud, place, australian) {
   const money = (/** @type {string} */ s) => aud(Number(s));
+  const clause = CENTS_CLAUSES.get(place);
   /** @type {[string, string][]} */
-  const rows = [
+  const rows = [];
+  if ('whole_taxable_wages' in a) rows.push([`Taxable wages in the formulas, cents dropped (${clause})`, money(a.whole_taxable_wages)]);
+  if ('whole_australian_wages' in a) rows.push([`Australian wages in the formulas, cents dropped (${clause})`, money(a.whole_australian_wages)]);
+  rows.push(
     ['Australian deduction', money(a.australian_deduction)],
     ['Deduction for jurisdiction', money(a.deduction)],
     ['Taxable amount', money(a.taxable_amount)],
-  ];
+  );
   if ('tax_at_lower_rate' in a) {
     rows.push(['Tax at lower rate (4%)', money(a.tax_at_lower_rate)], ['Tax at higher rate (6.1%)', money(a.tax_at_higher_rate)]);
   }
@@ -74,8 +80,11 @@ function buildRows(a, aud) {
       ['COVID-19 debt temporary surcharge', money(a.covid_19_debt_temporary_surcharge)]);
   }
   if ('mental_health_levy_primary' in a) {
-    rows.push(['Mental health levy (primary)', money(a.mental_health_levy_primary)],
-      ['Mental health levy (additional)', money(a.mental_health_levy_additional)]);
+    // The levy drops the cents of the Australian wages as 1 total, which can be $1 above the wages in the formulas.
+    const levied = Math.floor(Number(australian));
+    const using = Number(a.whole_australian_wages ?? levied) === levied ? '' : `, using Australian wages of ${aud(levied)}`;
+    rows.push([`Mental health levy (primary)${using}`, money(a.mental_health_levy_primary)],
+      [`Mental health levy (additional)${using}`, money(a.mental_health_levy_additional)]);
   }
   rows.push(['Total annual liability', money(a.total)]);
   if ('periodic_tax' in a) {
@@ -96,7 +105,7 @@ function buildRows(a, aud) {
 export function payrollTaxReconcileResult(value, aud) {
   const call = payrollReconcileFormInput(value);
   const { amounts: a } = payrollTaxReconcile(call);
-  const rows = buildRows(a, aud);
+  const rows = buildRows(a, aud, call.jurisdiction, call.australian_wages);
   let principal = rows.length - 1;
   if ('periodic_tax' in a) {
     const label = Number(a.adjustment_refund) > 0 && Number(a.adjustment_payable) === 0

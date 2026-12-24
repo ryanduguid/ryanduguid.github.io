@@ -8,6 +8,20 @@
   <updated>2026-12-24T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
   <entry>
+    <title>The land tax calculator covers the 2027 land tax year for New South Wales and…</title>
+    <link href="https://duguid.com.au/changelog/#entry-17a51bf720725cf7" />
+    <id>https://duguid.com.au/changelog/#entry-17a51bf720725cf7</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>The land tax calculator covers the 2027 land tax year for New South Wales and Victoria as well as 2026. Both States keep the same thresholds and rates.</summary>
+  </entry>
+  <entry>
+    <title>The payroll tax calculator and its group, monthly and reconciliation versions…</title>
+    <link href="https://duguid.com.au/changelog/#entry-a3c35075e3be0556" />
+    <id>https://duguid.com.au/changelog/#entry-a3c35075e3be0556</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>The payroll tax calculator and its group, monthly and reconciliation versions drop the cents that Victoria’s, Queensland’s and South Australia’s Acts disregard in a formula. Queensland wages of $1,356,789 of $1,789,776 are taxed $20,155.68, not $20,155.64.</summary>
+  </entry>
+  <entry>
     <title>The first home owner grant calculator takes contracts to 30 June 2027, when…</title>
     <link href="https://duguid.com.au/changelog/#entry-99e7ca395f7ff391" />
     <id>https://duguid.com.au/changelog/#entry-99e7ca395f7ff391</id>

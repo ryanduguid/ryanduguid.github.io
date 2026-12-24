@@ -120,7 +120,7 @@
       "cb079a6d5400f19a0f992906d417d90ea8b75d99ea11da434b48803be14ddb49"
     ],
     "tools/accounting-questions/investments-local/index.html": [
-      "8cb9481d8f061b8b5b6ee9812deac36d1f1522c8e0fe50e9fdf060b63da66ace"
+      "ea90ce4e45d7f516520c53ba7b7416798817304cb61a3630da276e642ad8790f"
     ],
     "tools/accounting-questions/management-reporting/index.html": [
       "166a9a9d6fb6332b7ca544674bf0bac7d08fd4bfe6a72cdcd24efba17d83a0a4"
@@ -327,7 +327,7 @@
       "3c4612d4bee36b1721d5737a662f0513ffac45d15e7cdbf42c46b93ea7c9ef20"
     ],
     "tools/business-calculators/land-tax/index.html": [
-      "3fee65f58365430bd6c875b3fc925830dd727eff89c6d38972d66d21c531ba8c"
+      "b45bc769c78c7833c47f785adc2b9ef3fdb9aa7399ef480e4d297f0ac022f627"
     ],
     "tools/business-calculators/lease/index.html": [
       "a7e9dab02687944d7be2fbed08792c184ca00a71b5a562fcaf2b02c19f19aff8"
@@ -366,10 +366,10 @@
       "f5ac5a03d3b28b47c33602bf42e20f323492a9a3474084fb83dac6f50b73552c"
     ],
     "tools/business-calculators/payroll-tax-group/index.html": [
-      "516f1f20ca607f9e5dd1b441f3f13f70b31daa1abcc59644b0f2fdca3a573728"
+      "0320c8fe5ffbc331e0c8fbbd0343ee462a21c551379c65cb4846a937ceeefadf"
     ],
     "tools/business-calculators/payroll-tax-monthly/index.html": [
-      "eeb57fa6824be95f5e9a30ac531be6f672f6f15aede1858f8891e01b20f9882d"
+      "af5e10c257ac5b8144502bd30364c2a93e9bfb6a45a8859ccd48852d61392a80"
     ],
     "tools/business-calculators/payroll-tax-reconcile/index.html": [
       "1045dc70b5b08fd63653f86e159b1c38ce27e3a83580c4904e6f071565f7d2f4"
@@ -626,7 +626,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "0d2f170737ec038fb6c8d4505a229c3eedd6cb7a88f9f36af34e3ad3d74172a8"
+    "sitemap.xml": "940b36cc36695220614d969b88d893576d06f3606e20e02c6fbfbe69f11a8157"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

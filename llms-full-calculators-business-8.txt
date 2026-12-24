@@ -16,7 +16,7 @@ Source: https://duguid.com.au/tools/business-calculators/payroll-tax/
 
 One employer’s annual payroll tax for 2026-27 in any Australian state or territory, step by step, each step cited to its Act or revenue office.
 
-Published 17 November 2026. Last checked 20 November 2026.
+Published 17 November 2026. Last checked 24 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -32,9 +32,9 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 
 ## How the payroll tax calculator works
 
-The payroll tax calculator estimates one employer’s payroll tax for the whole of 2026-27 in one state or territory. Each jurisdiction allows a deduction or tax-free threshold, which an employer that also pays wages elsewhere in Australia shares in proportion to its wages there. Victoria, Queensland, Western Australia and the Northern Territory reduce the deduction as Australian wages grow, until it reaches nil. The result shows the deduction, the amount taxed, the tax at each rate and, in Victoria and Queensland, each surcharge or levy on its own line, with the provision applied.
+The payroll tax calculator estimates one employer’s payroll tax for the whole of 2026-27 in one state or territory. Each jurisdiction allows a deduction or tax-free threshold, which an employer that also pays wages elsewhere in Australia shares in proportion to its wages there. Victoria, Queensland, Western Australia and the Northern Territory reduce the deduction as Australian wages grow, until it reaches nil. The result shows the deduction, the amount taxed, the tax at each rate and, in Victoria and Queensland, each surcharge or levy on its own line, with the provision applied. Victoria, Queensland and South Australia drop the cents of the wages in their formulas, and the first 2 those of the deduction and each surcharge or levy; dropping is not rounding.
 
-Where a revenue office publishes worked figures, the tests hold them. Revenue NSW: $1,500,000 of NSW wages are taxed on $300,000, and $900,000 of $3,000,000 has a threshold of $360,000. The Victorian State Revenue Office: $80 million in Victoria and $70 million in New South Wales give surcharge thresholds of $5,333,333.33 and $53,333,333.33. The Queensland Revenue Office: $1,356,789 of $1,789,776 has a deduction of $932,460 to the dollar. RevenueWA: annual wages of $1,104,000 give $6,600; its other 2 examples round the deduction to the dollar and come out 1 and 3 cents lower than this calculator. RevenueSA: $800,000 of $1,600,000 has a deduction of $300,000 and $500,000 of $2,000,000 one of $150,000. The Tasmanian State Revenue Office: $2,400,000 gives $54,400, and $2,400,000 of $3,000,000 gives $72,800. The ACT Revenue Office and the Territory Revenue Office publish no worked figures that could be read, so the tests work examples from the Acts by hand: $84,375 on $3,000,000 in the Australian Capital Territory and $41,250 on $3,000,000 in the Northern Territory. This calculator opens on Revenue NSW’s first example.
+Where a revenue office publishes worked figures, the tests hold them. Revenue NSW: $1,500,000 of NSW wages are taxed on $300,000, and $900,000 of $3,000,000 has a threshold of $360,000. The Victorian State Revenue Office: $80 million in Victoria and $70 million in New South Wales give surcharge thresholds of $5,333,333.33 and $53,333,333.33, so each surcharge is $506,666 with its cents dropped. The Queensland Revenue Office rounds the deduction on $1,356,789 of $1,789,776 up to $932,460; the Act drops the cents, so this calculator gives $932,459. RevenueWA: annual wages of $1,104,000 give $6,600; its other 2 examples round the deduction to the dollar and come out 1 and 3 cents lower than this calculator. RevenueSA: $800,000 of $1,600,000 has a deduction of $300,000 and $500,000 of $2,000,000 one of $150,000. The Tasmanian State Revenue Office: $2,400,000 gives $54,400, and $2,400,000 of $3,000,000 gives $72,800. The ACT Revenue Office and the Territory Revenue Office publish no worked figures that could be read, so the tests work examples from the Acts by hand: $84,375 on $3,000,000 in the Australian Capital Territory and $41,250 on $3,000,000 in the Northern Territory. This calculator opens on Revenue NSW’s first example.
 
 ## What the payroll tax calculator does not compute
 
@@ -52,7 +52,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-As at 20 November 2026, a New South Wales employer outside a group, paying $1,500,000 of wages for the full year, all of them in New South Wales, deducts $1,200,000 and pays $16,350 of payroll tax on the $300,000 left. The calculator above opens on this case.
+As at 24 December 2026, a New South Wales employer outside a group, paying $1,500,000 of wages for the full year, all of them in New South Wales, deducts $1,200,000 and pays $16,350 of payroll tax on the $300,000 left. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -68,10 +68,10 @@ Case | Inputs | Result
 Revenue NSW’s example: $1,500,000 of wages, all in NSW, for the full year | New South Wales, wages $1,500,000.00, Australian wages $1,500,000.00 | Deduction $1,200,000.00, taxable amount $300,000.00, payroll tax $16,350.00, total $16,350.00
 Revenue NSW’s interstate example: a threshold of $360,000 | New South Wales, wages $900,000.00, Australian wages $3,000,000.00 | Deduction $360,000.00, taxable amount $540,000.00, payroll tax $29,430.00, total $29,430.00
 At the NSW threshold: no tax | New South Wales, wages $1,200,000.00, Australian wages $1,200,000.00 | Deduction $1,200,000.00, taxable amount $0.00, payroll tax $0.00, total $0.00
-The Victorian surcharges example: $80 million of $150 million | Victoria, wages $80,000,000.00, Australian wages $150,000,000.00 | Deduction $0.00, taxable amount $80,000,000.00, payroll tax $3,880,000.00, first surcharge or levy $506,666.67, second surcharge or levy $506,666.67, total $4,893,333.34
+The Victorian surcharges example: $80 million of $150 million | Victoria, wages $80,000,000.00, Australian wages $150,000,000.00 | Deduction $0.00, taxable amount $80,000,000.00, payroll tax $3,880,000.00, first surcharge or levy $506,666.00, second surcharge or levy $506,666.00, total $4,893,332.00
 Victoria, deduction phased out to $400,000 at $4,200,000 | Victoria, wages $4,200,000.00, Australian wages $4,200,000.00 | Deduction $400,000.00, taxable amount $3,800,000.00, payroll tax $184,300.00, first surcharge or levy $0.00, second surcharge or levy $0.00, total $184,300.00
 Victoria, regional employer rate of 1.2125% | Victoria, regional employer, wages $4,200,000.00, Australian wages $4,200,000.00 | Deduction $400,000.00, taxable amount $3,800,000.00, payroll tax $46,075.00, first surcharge or levy $0.00, second surcharge or levy $0.00, total $46,075.00
-The Queensland Revenue Office’s deduction example: $932,460 to the dollar | Queensland, wages $1,356,789.00, Australian wages $1,789,776.00 | Deduction $932,459.64, taxable amount $424,329.36, payroll tax $20,155.64, first surcharge or levy $0.00, second surcharge or levy $0.00, total $20,155.64
+The Queensland Revenue Office’s deduction example, its cents dropped, not rounded | Queensland, wages $1,356,789.00, Australian wages $1,789,776.00 | Deduction $932,459.00, taxable amount $424,330.00, payroll tax $20,155.68, first surcharge or levy $0.00, second surcharge or levy $0.00, total $20,155.68
 RevenueWA’s example: $6,600 on $1,104,000 | Western Australia, wages $1,104,000.00, Australian wages $1,104,000.00 | Deduction $984,000.00, taxable amount $120,000.00, payroll tax $6,600.00, total $6,600.00
 RevenueSA’s deduction example: $150,000 for $500,000 of $2,000,000 | South Australia, wages $500,000.00, Australian wages $2,000,000.00 | Deduction $150,000.00, taxable amount $350,000.00, payroll tax $17,325.00, total $17,325.00
 RevenueSA’s phased rate: 2.475% at $1,600,000 under the Act | South Australia, wages $800,000.00, Australian wages $1,600,000.00 | Deduction $300,000.00, taxable amount $500,000.00, payroll tax $12,375.00, total $12,375.00
@@ -118,7 +118,7 @@ Source: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 
 Which businesses form a payroll tax group, and the single deduction the group shares.
 
-Published 30 November 2026. Last checked 30 November 2026.
+Published 30 November 2026. Last checked 24 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -172,7 +172,7 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 The calculator finds the payroll tax group an employer belongs to in one state or territory for the whole of 2026-27, and the single deduction the group shares. Businesses are grouped when they are related bodies corporate, share employees, or one controls another (more than 50% of the votes, capital, profits or trust interests, or control of the board), with control passed along chains and interests traced through chains of corporations. Groups that share members merge, and a smaller group whose members together control a business takes that business in. The group’s deduction is worked on the group’s wages as if it were one employer: the jurisdiction’s deduction on the group’s Australian wages, shared by its taxable wages there over its Australian wages. The designated group employer alone claims it. Everywhere but Queensland, nothing is payable when the group’s wages in Australia are not more than the threshold: no member of a group with a designated group employer is liable, and in Western Australia the group’s tax is nil. In Queensland the designated group employer takes the deduction up to its own wages and the excess goes to the member you nominate. In Tasmania, above $2,000,000, the designated group employer also deducts the group’s share of the top bracket.
 
-The tests hold the worked figures of the payroll-tax-group command in the australian-accounting tax engine and agree with it on 762 of 771 cases. On the other 9, groups in Victoria, South Australia and the ACT at or under the threshold, the engine does not yet free the members and the page follows the Act. In Victoria, A with $1,400,000 and B with $600,000 share a $1,000,000 deduction. In Queensland, A ($1,000,000, designated) and B ($400,000) share $1,285,714.29: A takes $1,000,000.00 and B the $285,714.29 excess. In Western Australia, A with $800,000 and B with $700,000 that share employees get $923,076.92, designated or not. In New South Wales, A with $700,000 and B with $400,000 are under the threshold, so neither is liable; so too in Victoria, A with $500,000 (designated) and B with $400,000. This calculator opens on a New South Wales group with $1,000,000 of wages in other states.
+The tests agree with the payroll-tax-group command of the australian-tax-calculators package, version 2.3.5, on all 771 cases. In Victoria, A with $1,400,000 and B with $600,000 share a $1,000,000 deduction. In Queensland, A ($1,000,000, designated) and B ($400,000) share $1,285,714, its cents dropped: A takes $1,000,000 and B the $285,714 excess. In Western Australia, A with $800,000 and B with $700,000 that share employees get $923,076.92, designated or not. In New South Wales, A with $700,000 and B with $400,000 are under the threshold, so neither is liable; so too in Victoria, A with $500,000 (designated) and B with $400,000. This calculator opens on a New South Wales group with $1,000,000 of wages in other states.
 
 ## What the payroll tax grouping calculator does not cover
 
@@ -210,7 +210,7 @@ New South Wales: $1,200,000.00 of group Australian wages, no member liable | New
 New South Wales: $1,200,000.01 of group Australian wages, liable | New South Wales, 2026-27, wages all year; employer A; taxable wages A $1,100,000.00, B $0.00 (and $100,000.01 interstate); A and B related bodies corporate; designated group employer A | Group deduction $1,099,999.99
 Victoria: the $1,000,000 deduction, wages under $3,000,000 | Victoria, 2026-27, wages all year; employer A; taxable wages A $1,400,000.00, B $600,000.00; A and B related bodies corporate; designated group employer A | Group deduction $1,000,000.00
 Victoria: half the wages above $3,000,000 phased out | Victoria, 2026-27, wages all year; employer A; taxable wages A $3,000,000.00, B $1,000,000.00; A and B related bodies corporate; designated group employer A | Group deduction $500,000.00
-Queensland: the excess over A’s wages to B | Queensland, 2026-27, wages all year; employer A; taxable wages A $1,000,000.00, B $400,000.00; A and B related bodies corporate; designated group employer A; excess to B | Group deduction $1,285,714.29, designated group employer’s deduction $1,000,000.00, excess $285,714.29
+Queensland: the excess over A’s wages to B | Queensland, 2026-27, wages all year; employer A; taxable wages A $1,000,000.00, B $400,000.00; A and B related bodies corporate; designated group employer A; excess to B | Group deduction $1,285,714.00, designated group employer’s deduction $1,000,000.00, excess $285,714.00
 Western Australia: common employees, no designated group employer | Western Australia, 2026-27, wages all year; employer A; taxable wages A $800,000.00, B $700,000.00; A and B share employees; designated group employer none | Group deduction $923,076.92
 Tasmania: the top bracket share above $2,000,000 | Tasmania, 2026-27, wages all year; employer A; taxable wages A $3,000,000.00, B $1,000,000.00 (and $1,000,000.00 interstate); A and B related bodies corporate; designated group employer A | Group deduction $1,000,000.00, top bracket deduction $1,600,000.00
 Tracing: 40% direct and 15% through C (half of C’s 30%), grouped | Victoria, 2026-27, wages all year; employer A; taxable wages A $1,000,000.00, B $1,000,000.00, C $1,000,000.00; A holds 40% of the votes in B; A holds 50% of the votes in C; C holds 30% of the votes in B; designated group employer A | Group A, B
@@ -248,7 +248,7 @@ Source: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
 
 Monthly or periodic 2026-27 payroll tax payable in any Australian state or territory for one employer outside a group paying wages all year.
 
-Published 2 December 2026. Last checked 2 December 2026.
+Published 2 December 2026. Last checked 24 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -274,7 +274,7 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 Each Australian state and territory calculates a monthly or periodic payroll tax return under its own Act for 2026-27 using either annualised taxable wages or an apportioned monthly deduction. New South Wales and Tasmania annualise the month’s taxable wages over the days in the month against 365 days in the year, compute annual payroll tax on those wages, and scale back by the days in the month.
 
-Victoria, Queensland, Western Australia, South Australia, the Australian Capital Territory and the Northern Territory apportion their annual threshold or monthly deduction using estimated taxable and interstate wages for the year, or apply a stated monthly deduction where the Act permits or requires one. Queensland adds primary and additional mental health levy thresholds above $10 million and $100 million, whilst Victoria adds equal mental health and wellbeing and COVID-19 debt temporary surcharges above its apportioned thresholds. Each step rounds half up to cents before adding total payroll tax payable.
+Victoria, Queensland, Western Australia, South Australia, the Australian Capital Territory and the Northern Territory apportion their annual threshold or monthly deduction using estimated taxable and interstate wages for the year, or apply a stated monthly deduction where the Act permits or requires one. Queensland adds primary and additional mental health levy thresholds above $10 million and $100 million, whilst Victoria adds equal mental health and wellbeing and COVID-19 debt temporary surcharges above its apportioned thresholds. Each step rounds half up to cents before adding total payroll tax payable, except that Victoria, Queensland and South Australia drop the cents of the wages in their formulas and of each deduction, threshold, surcharge or levy a formula gives. The Victorian and South Australian clauses can also be read to drop the payroll tax’s cents; this calculator keeps them, a difference of under $1 a charge.
 
 ## What the monthly payroll tax calculator does not cover
 
@@ -288,7 +288,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-As at 2 December 2026, a New South Wales employer outside a group paying wages all of 2026-27 has $150,000.00 of taxable wages in August and $0.00 interstate. Annualised to $1,766,129.03, payroll tax is $2,620.48 on $566,129.03 above the threshold. The calculator above opens on this case.
+As at 24 December 2026, a New South Wales employer outside a group paying wages all of 2026-27 has $150,000.00 of taxable wages in August and $0.00 interstate. Annualised to $1,766,129.03, payroll tax is $2,620.48 on $566,129.03 above the threshold. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -307,11 +307,11 @@ Victoria: deduction phases out at 50% above $3,000,000 estimated annual wages | 
 Victoria, regional employer: 1.2125% rate | Victoria, August 2026, taxable wages $350,000.00, interstate wages $0.00, estimated taxable wages $4,200,000.00, estimated interstate wages $0.00, regional employer | Deduction $33,333.00, payroll tax $3,839.59, total payable $3,839.59
 Victoria, surcharges: $10,000,000 in the month adds mental health and COVID-19 debt surcharges | Victoria, August 2026, taxable wages $10,000,000.00, interstate wages $0.00, estimated taxable wages $120,000,000.00, estimated interstate wages $0.00 | Deduction $0.00, payroll tax $485,000.00, mental health surcharge $54,167.00, COVID-19 debt surcharge $54,167.00, total payable $593,334.00
 Victoria interstate with stated deduction inside clause 5 cap | Victoria, August 2026, taxable wages $300,000.00, interstate wages $200,000.00, estimated taxable wages $3,600,000.00, estimated interstate wages $2,400,000.00, stated deduction $12,500.00 | Clause 5 cap $58,333.00, deduction $12,500.00, payroll tax $13,943.75, total payable $13,943.75
-Queensland: $200,000 in the month at 4.75% | Queensland, August 2026, taxable wages $200,000.00, interstate wages $0.00, estimated taxable wages $2,400,000.00, estimated interstate wages $0.00 | Deduction $95,237.71, taxable amount $104,762.29, payroll tax $4,976.21, total payable $4,976.21
-Queensland interstate with mental health levy at 4.95% | Queensland, August 2026, taxable wages $1,000,000.00, interstate wages $500,000.00, estimated taxable wages $12,000,000.00, estimated interstate wages $6,000,000.00 | Deduction $0.00, payroll tax $49,500.00, primary mental health levy $1,111.11, total payable $50,611.11
+Queensland: $200,000 in the month at 4.75% | Queensland, August 2026, taxable wages $200,000.00, interstate wages $0.00, estimated taxable wages $2,400,000.00, estimated interstate wages $0.00 | Deduction $95,237.00, taxable amount $104,763.00, payroll tax $4,976.24, total payable $4,976.24
+Queensland interstate with mental health levy at 4.95% | Queensland, August 2026, taxable wages $1,000,000.00, interstate wages $500,000.00, estimated taxable wages $12,000,000.00, estimated interstate wages $6,000,000.00 | Deduction $0.00, payroll tax $49,500.00, primary mental health levy $1,111.00, total payable $50,611.00
 Western Australia: local monthly deduction tapers between $83,333 and $625,000 | Western Australia, August 2026, taxable wages $300,000.00, interstate wages $0.00, estimated taxable wages $3,600,000.00, estimated interstate wages $0.00 | Deduction $49,999.62, taxable amount $250,000.38, payroll tax $13,750.02, total payable $13,750.02
 Western Australia interstate with nominated deduction | Western Australia, August 2026, taxable wages $100,000.00, interstate wages $50,000.00, estimated taxable wages $1,200,000.00, estimated interstate wages $600,000.00, stated deduction $40,000.00 | Deduction $40,000.00, payroll tax $3,300.00, total payable $3,300.00
-South Australia: phased rate at $1,600,000 estimated annual Australian wages | South Australia, August 2026, taxable wages $133,333.33, interstate wages $0.00, estimated taxable wages $1,600,000.00, estimated interstate wages $0.00 | Deduction $50,000.00, taxable amount $83,333.33, payroll tax $2,062.50, total payable $2,062.50
+South Australia: phased rate at $1,600,000 estimated annual Australian wages | South Australia, August 2026, taxable wages $133,333.33, interstate wages $0.00, estimated taxable wages $1,600,000.00, estimated interstate wages $0.00 | Deduction $50,000.00, taxable amount $83,333.00, payroll tax $2,062.49, total payable $2,062.49
 Tasmania, September 2026 (30 days): lower and higher annualised brackets | Tasmania, September 2026, taxable wages $250,000.00, interstate wages $0.00, estimated taxable wages $3,000,000.00, estimated interstate wages $0.00 | Annualised wages $3,041,666.67, lower-bracket tax $30,000.00, higher-bracket tax $63,541.67, payroll tax $7,688.36, total payable $7,688.36
 Australian Capital Territory interstate at Table 2 rate 6.75% | the Australian Capital Territory, August 2026, taxable wages $100,000.00, interstate wages $50,000.00, estimated taxable wages $1,200,000.00, estimated interstate wages $600,000.00 | Deduction $97,222.22, taxable amount $2,777.78, payroll tax $187.50, total payable $187.50
 Northern Territory: Commissioner-determined deduction at the $208,333.33 monthly cap | the Northern Territory, August 2026, taxable wages $250,000.00, interstate wages $0.00, estimated taxable wages $3,000,000.00, estimated interstate wages $0.00, stated deduction $208,333.33 | Deduction $208,333.33, taxable amount $41,666.67, payroll tax $2,291.67, total payable $2,291.67
@@ -352,7 +352,7 @@ Source: https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/
 
 Reconcile 2026-27 payroll tax paid on periodic returns against each state or territory’s annual liability.
 
-Published 2 December 2026. Last checked 2 December 2026.
+Published 2 December 2026. Last checked 24 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -384,7 +384,7 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 ## How the annual payroll tax reconciliation calculator works
 
-The annual payroll tax reconciliation calculator works out an individual employer’s 2026-27 liability under its state or territory Payroll Tax Act and compares that annual total against the periodic return amounts already paid or payable. For each jurisdiction, it apportions the deduction (or phase-out deduction) by jurisdiction taxable wages over total Australian wages, applies the 2026-27 rate bands, adds Victoria’s mental health and COVID-19 debt surcharges or Queensland’s primary and additional mental health levies where applicable, and rounds each statutory charge half up to the cent before adding.
+The annual payroll tax reconciliation calculator works out an individual employer’s 2026-27 liability under its state or territory Payroll Tax Act and compares that annual total against the periodic return amounts already paid or payable. For each jurisdiction, it apportions the deduction (or phase-out deduction) by jurisdiction taxable wages over total Australian wages, applies the 2026-27 rate bands, adds Victoria’s mental health and COVID-19 debt surcharges or Queensland’s primary and additional mental health levies where applicable, and rounds each statutory charge half up to the cent before adding. Victoria, Queensland and South Australia drop the cents of the wages in their formulas, and Victoria and Queensland those of the deduction and each surcharge or levy.
 
 Against periodic returns, a shortfall between the annual liability and periodic tax paid is payable as the annual adjustment. Under Payroll Tax Act 2011 (ACT) s 83(3), an ACT shortfall under $20.00 is determined to be $0.00. In New South Wales, Victoria, South Australia, Tasmania, the ACT and the Northern Territory, any excess paid above the annual liability is reduced under s 83 by other payroll tax refunds already made for the year; Queensland reconciles payroll tax (ss 30 and 31) and the mental health levy (ss 43J and 43K) separately, and Western Australia (s 16) compares progressive return totals directly without deducting prior refunds.
 
@@ -415,7 +415,7 @@ Victoria: $4,200,000 wages against $180,000 paid periodically leaves $4,300 paya
 Victoria s 83(4): $5,700 overpayment reduced by $5,000 prior refunds to $700 refund | Victoria, 2026-27, wages all year; taxable wages $4,200,000.00; Australian wages $4,200,000.00; periodic tax $190,000.00; other refunds $5,000.00 | Annual liability $184,300.00, periodic tax $190,000.00, adjustment payable $0.00, adjustment refund $700.00
 ACT s 83(3): $19.99 shortfall under $20.00 determined to be $0.00 | the Australian Capital Territory, 2026-27, wages all year; taxable wages $3,000,000.00; Australian wages $3,000,000.00; periodic tax $84,355.01; other refunds $0.00 | Annual liability $84,375.00, periodic tax $84,355.01, adjustment payable $0.00, adjustment refund $0.00
 ACT s 83(3): $20.00 shortfall at the floor stays payable | the Australian Capital Territory, 2026-27, wages all year; taxable wages $3,000,000.00; Australian wages $3,000,000.00; periodic tax $84,355.00; other refunds $0.00 | Annual liability $84,375.00, periodic tax $84,355.00, adjustment payable $20.00, adjustment refund $0.00
-Queensland ss 30 to 31 and 43J to 43K: payroll tax and mental health levy settled apart | Queensland, 2026-27, wages all year; taxable wages $1,356,789.00; Australian wages $1,789,776.00; periodic tax $20,000.00; periodic levy $10.00 | Adjustment payable $155.64, adjustment refund $0.00, annual levy $0.00, levy payable $0.00, levy refund $10.00
+Queensland ss 30 to 31 and 43J to 43K: payroll tax and mental health levy settled apart | Queensland, 2026-27, wages all year; taxable wages $1,356,789.00; Australian wages $1,789,776.00; periodic tax $20,000.00; periodic levy $10.00 | Adjustment payable $155.68, adjustment refund $0.00, annual levy $0.00, levy payable $0.00, levy refund $10.00
 Group member: refused (must be calculated under grouping) | New South Wales, 2026-27, group member, wages all year; taxable wages $1,500,000.00; Australian wages $1,500,000.00; periodic tax $16,000.00; other refunds $0.00 | Refused: a member of a group is not worked: each jurisdiction tests its threshold, rate and any surcharge or levy on the group's Australian wages, and only one member claims the deduction (Revenue NSW: 'Only one group member can claim the payroll tax threshold in NSW'; the Queensland Revenue Office: 'only the designated group employer (DGE) can claim a deduction')
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
@@ -659,122 +659,3 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - 13-week cash forecast: https://duguid.com.au/tools/business-calculators/cash/
 - Monthly payroll tax calculator for payroll tax due in the same months: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
-
----
-
-# Long service leave calculator for every state and territory
-
-Source: https://duguid.com.au/tools/business-calculators/long-service-leave/
-
-> Long service leave in all 8 states and territories: qualifying periods, accrual, pro rata on termination by reason and the payment, each cited to its Act.
-
-# Long service leave calculator
-
-Long service leave under the Act of any Australian state or territory: the leave to take now, or what is paid when employment ends and why, each step cited.
-
-Published 19 November 2026. Last checked 24 November 2026.
-
-JavaScript runs the calculator; formulas and sources follow below.
-
-Long service leave inputs for one employee
-
-State or territory whose Act applies New South Wales Victoria Queensland Western Australia South Australia Tasmania Australian Capital Territory Northern Territory First day of service Last day of employment, or the day to work it out at Days that do not count as service Employment Ends on the last day Continues: leave the employee can take now Why employment ends Resignation Resignation because of illness, incapacity, or a domestic or other pressing necessity Resignation without the notice the contract requires Retirement at or after the retiring age Redundancy, or another dismissal not about conduct, capacity or performance Dismissal because of illness or injury Dismissal for conduct, capacity or performance short of serious misconduct (serious and wilful misconduct in New South Wales, South Australia, Tasmania and the Australian Capital Territory) Dismissal for serious misconduct (serious and wilful misconduct in New South Wales, South Australia, Tasmania and the Australian Capital Territory) A fixed term ended Death of the employee Long service leave already taken or paid (weeks) Ordinary pay a week (AUD)
-
-Count each calendar day of an absence that keeps service continuous but does not count towards it, such as unpaid leave, as the Act you choose defines it. Each Act sets which pay is ordinary pay and how varied hours are averaged: enter the weekly figure that gives. Tax withheld from a payment on termination is worked out separately, from the termination payment calculator’s page.
-
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, Long Service Leave Act 1955 (NSW), service from 1 February 2014 to 31 July 2026, employment ends by redundancy or another dismissal not about the employee’s conduct, capacity or performance, no leave already taken or paid, ordinary pay $1,500.00 a week. Service counted 12 years, 6 months and 0 days (4,564 days) Pro rata on 3 months for 15 years, any reason, subparagraph 4(2)(a)(ii) 10.8333 weeks Weeks to pay on termination 10.8333 weeks Payment at $1,500.00 a week $16,250.00
-
-## How the long service leave calculator works
-
-Long service leave comes from each state and territory’s own Act, not the National Employment Standards. The calculator measures the service from the first day to the last, less the days you exclude, and applies the Act you choose. While employment continues, it gives the leave the employee can take now and when the next amount becomes available. When employment ends, it decides from the length of service and the reason whether the Act pays anything, works out the weeks it pays, deducts leave already taken or paid, and values the rest at the weekly ordinary pay. Each step names its provision. Victoria and the Australian Capital Territory give full leave after 7 years and the other states and territories after 10; New South Wales and the Australian Capital Territory can pay a pro rata amount from 5 years, the others from 7, and Victoria not before 7 years at all.
-
-## What the long service leave calculator does not cover
-
-The calculator gives an estimate under one Act for one employee, and no legal advice. It does not cover:
-
-- which Act applies to employment in more than one state or territory, and whether an award, enterprise agreement or contract gives a better entitlement, including the long service leave terms of a pre-2010 award or agreement that section 113 of the Fair Work Act 2009 preserves;
-- portable schemes, such as building and construction, contract cleaning, community services and security, and the black coal mining industry, Commonwealth and state public servants, Queensland seasonal employees in the sugar industry and meat works and other seasonal employees, and Tasmanian mining employees, who have their own rules;
-- whether a break keeps service continuous, which absences count, and whether a reason for leaving qualifies, such as a pressing necessity or serious misconduct: you decide those;
-- averaging pay for varied hours, casual or part-time work, commission or piece rates;
-- leave taken in advance of the entitlement, cashing out, and service before 23 June 1990, which some Acts count under earlier rules;
-- tax withheld from the payment.
-
-The figures follow the Acts read 19 November 2026; Queensland, South Australia and Tasmania rechecked 24 November 2026. A future date assumes they are unchanged. Confirm the result with the state or territory’s long service leave regulator or a lawyer before relying on it.
-
-Wrong figure or missing case? Report it on GitHub, without client details.
-
-## Worked example
-
-A New South Wales employee on $1,500 a week, employed from 1 February 2014 to 31 July 2026 with every day counting as service and no long service leave taken, and made redundant, is paid 10.8333 weeks of long service leave: $16,250. The calculator above opens on this case.
-
-## Boundary cases
-
-Sources & method
-
-The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
-
-39 boundary cases
-
-Boundary cases: Long service leave calculator
-
-Case | Inputs | Result
-Redundancy after 12 years and 6 months in New South Wales: a proportion on 3 months for 15 years | New South Wales, 1 February 2014 to 31 July 2026, ends by redundancy or another dismissal not about the employee’s conduct, capacity or performance, pay $1,500.00 a week | Pro rata on 3 months for 15 years, any reason, subparagraph 4(2)(a)(ii), 10.8333 weeks, payment $16,250.00
-NSW Industrial Relations’ Dean: 5 years and 6 months, his store closed (its calculator shows 4.76 weeks) | New South Wales, 1 November 2009 to 30 April 2015, ends by redundancy or another dismissal not about the employee’s conduct, capacity or performance, pay $1,500.00 a week | Pro rata on 8 2/3 weeks for 10 years, subparagraph 4(2)(a)(iii), 4.7667 weeks, payment $7,150.00
-New South Wales, a day short of 5 years: nothing | New South Wales, 1 January 2016 to 30 December 2020, ends by redundancy or another dismissal not about the employee’s conduct, capacity or performance, pay $1,500.00 a week | Under 5 years: nothing is payable, 0.0000 weeks, payment $0.00
-New South Wales, a resignation a day short of 10 years: nothing | New South Wales, 1 January 2016 to 30 December 2025, ends by resignation, pay $1,500.00 a week | Under 10 years, resignation does not qualify for pro rata leave, subparagraph 4(2)(a)(iii), 0.0000 weeks, payment $0.00
-New South Wales, a resignation at 10 years: any reason qualifies | New South Wales, 1 January 2016 to 31 December 2025, ends by resignation, pay $1,500.00 a week | Pro rata on 3 months for 15 years, any reason, subparagraph 4(2)(a)(ii), 8.6667 weeks, payment $13,000.00
-New South Wales, serious misconduct after 15 years and 6 months: each completed year | New South Wales, 1 January 2010 to 30 June 2025, ends by dismissal for serious and wilful misconduct, pay $1,500.00 a week | Each completed year at 2 months for 10 years, any reason, subparagraph 4(2)(a)(i), 13.0000 weeks, payment $19,500.00
-New South Wales, still employed after 12 years and 6 months: 2 months to take | New South Wales, 1 February 2014 to 31 July 2026, still employed, pay $1,500.00 a week | 8 2/3 weeks for 10 years and 4 1/3 weeks for each completed 5 years after, subparagraph 4(2)(a)(i), 8.6667 weeks, payment $13,000.00
-New South Wales, 30 days excluded leave 10 years a month short | New South Wales, 1 January 2016 to 31 December 2025, 30 days excluded, still employed, pay $1,500.00 a week | Under 10 years: no leave to take yet, 0.0000 weeks, payment $0.00
-Victoria, death a day short of 7 years: nothing | Victoria, 1 January 2019 to 30 December 2025, ends by the employee’s death, pay $1,500.00 a week | Under 7 years: nothing is payable, 0.0000 weeks, payment $0.00
-Victoria, a resignation at 7 years: 1/60th of 2,557 days | Victoria, 1 January 2019 to 31 December 2025, ends by resignation, pay $1,500.00 a week | 1/60th of the period of continuous employment, any reason, sections 6, 9 and 10, 6.0881 weeks, payment $9,132.14
-Queensland, a resignation at 9 years: nothing | Queensland, 1 January 2017 to 31 December 2025, ends by resignation, pay $1,500.00 a week | Under 10 years, resignation does not qualify for pro rata leave, subsection 95(4), 0.0000 weeks, payment $0.00
-Queensland, a dismissal for performance at 9 years: nothing | Queensland, 1 January 2017 to 31 December 2025, ends by dismissal for conduct, capacity or performance short of serious misconduct, pay $1,500.00 a week | Under 10 years, dismissal for conduct, capacity or performance short of serious misconduct does not qualify for pro rata leave, subsection 95(4), unless the dismissal was unfair, which subparagraph 95(4)(c)(iii) pays for and this calculator does not decide, 0.0000 weeks, payment $0.00
-Queensland, a fixed term ending at 9 years is refused: paragraph 95(4)(d) turns on facts the calculator does not take | Queensland, 1 January 2017 to 31 December 2025, ends by the end of a fixed term, pay $1,500.00 a week | Refused: under 10 years, paragraph 95(4)(d) pays on a fixed term ending only if the employee reasonably expected the employment to continue to 10 years and was prepared to continue it: this calculator does not decide those facts
-Business Queensland: 18 years, 3 months, 2 weeks and 2 days, 15.8548 weeks | Queensland, 1 January 2007 to 16 April 2025, still employed, pay $1,500.00 a week | 8.6667 weeks for 10 years and the same proportion for the further period, subsection 95(2), 15.8548 weeks, payment $23,782.23
-Queensland, still employed after 16 years and 6 months: the proportion for the further period | Queensland, 1 January 2010 to 30 June 2026, still employed, pay $1,500.00 a week | 8.6667 weeks for 10 years and the same proportion for the further period, subsection 95(2), 14.3001 weeks, payment $21,450.08
-Western Australia’s Lee: redundancy after 12 years, 10.4 weeks | Western Australia, 1 January 2014 to 31 December 2025, ends by redundancy or another dismissal not about the employee’s conduct, capacity or performance, pay $1,500.00 a week | Each completed year at 8 2/3 weeks for 10 years, subsection 8(2), 10.4000 weeks, payment $15,600.00
-Western Australia’s Anastasia: serious misconduct after 12 years and 1 month, the 8.667 weeks accrued | Western Australia, 1 January 2014 to 31 January 2026, ends by dismissal for serious misconduct, pay $1,500.00 a week | Leave already accrued only, after dismissal for serious misconduct, subsection 8(2), 8.6667 weeks, payment $13,000.00
-Western Australia, a resignation at 8 years: pro rata | Western Australia, 1 January 2018 to 31 December 2025, ends by resignation, pay $1,500.00 a week | Pro rata on 8 2/3 weeks for 10 years, subsection 8(3), 6.9333 weeks, payment $10,400.00
-Western Australia, serious misconduct at 8 years: nothing | Western Australia, 1 January 2018 to 31 December 2025, ends by dismissal for serious misconduct, pay $1,500.00 a week | Under 10 years, dismissal for serious misconduct does not qualify for pro rata leave, subsection 8(3), 0.0000 weeks, payment $0.00
-SafeWork SA’s Aisha: a resignation after 8 years and 6 months, 10.4 weeks | South Australia, 1 January 2017 to 30 June 2025, ends by resignation, pay $1,500.00 a week | 1.3 weeks for each completed year, subsections 5(3) and (4), 10.4000 weeks, payment $15,600.00
-South Australia, leaving without the required notice at 7 years and 6 months is refused: paragraph 5(4)(b) turns on whether that was unlawful | South Australia, 1 January 2018 to 30 June 2025, ends by resignation without the notice the contract requires, pay $1,500.00 a week | Refused: under 10 years, paragraph 5(4)(b) pays nothing if the worker unlawfully terminated the contract, and leaving without the notice the contract requires may or may not be that: this calculator does not decide it. If the employer waived the notice, choose resignation
-SafeWork SA’s Liam: 13 years, 10 weeks taken, 6.9 weeks left | South Australia, 1 January 2013 to 31 December 2025, still employed, 10 weeks taken, pay $1,500.00 a week | 13 weeks for 10 years and 1.3 weeks for each completed year after, section 5, 16.9000 weeks, 6.9000 weeks left, payment $10,350.00
-SafeWork SA: 12 years and 6 months, 15.6 weeks for any reason | South Australia, 1 January 2013 to 30 June 2025, ends by dismissal for serious and wilful misconduct, pay $1,500.00 a week | 13 weeks for 10 years and 1.3 weeks for each completed year after, any reason, section 5, 15.6000 weeks, payment $23,400.00
-WorkSafe Tasmania’s example 1: exactly 9 years, left because of ill health (7.8003 at a rounded rate) | Tasmania, 1 January 2017 to 31 December 2025, ends by resignation because of illness, incapacity, or a domestic or other pressing necessity, pay $1,500.00 a week | Pro rata on 8 2/3 weeks for 10 years, subsection 8(3), 7.8000 weeks, payment $11,700.00
-WorkSafe Tasmania’s example 2: 13 years, 6 months and 14 days, 13.5383 years (11.7336 at a rounded rate) | Tasmania, 1 January 2012 to 14 July 2025, ends by resignation, pay $1,500.00 a week | Leave accrued and a proportion of 8 2/3 weeks for the years since, any reason, paragraph 8(2)(a), 11.7332 weeks, payment $17,599.83
-Tasmania, a resignation at 8 years: nothing | Tasmania, 1 January 2018 to 31 December 2025, ends by resignation, pay $1,500.00 a week | Under 10 years, resignation does not qualify for pro rata leave, subsection 8(3), 0.0000 weeks, payment $0.00
-Tasmania, death at 9 years: 1/60th of the employment | Tasmania, 1 January 2017 to 31 December 2025, ends by the employee’s death, pay $1,500.00 a week | 1/60th of the period of continuous employment, paragraph 9(2)(b), 7.8262 weeks, payment $11,739.29
-Tasmania, death at 12 years: 8 2/3 weeks and 1/60th of the 2 years since | Tasmania, 1 January 2014 to 31 December 2025, ends by the employee’s death, pay $1,500.00 a week | Leave accrued and 1/60th of the employment since, paragraph 9(2)(a), 10.4071 weeks, payment $15,610.71
-WorkSafe ACT’s full-time employee: 7 years, 6.0667 weeks at $560 a week | Australian Capital Territory, 1 January 2019 to 31 December 2025, still employed, pay $560.00 a week | 1/5 of a month for each completed year, sections 3 and 4, 6.0667 weeks, payment $3,397.33
-Australian Capital Territory, redundancy at 6 years and 6 months: completed months count | Australian Capital Territory, 1 January 2019 to 30 June 2025, ends by redundancy or another dismissal not about the employee’s conduct, capacity or performance, pay $1,500.00 a week | Pro rata on 2 months for 10 years, completed years and months, subsection 11C(2), 5.6333 weeks, payment $8,450.00
-Australian Capital Territory, a resignation at 6 years: nothing | Australian Capital Territory, 1 January 2020 to 31 December 2025, ends by resignation, pay $1,500.00 a week | Under 7 years, resignation does not qualify for pro rata leave, subsection 11C(1), 0.0000 weeks, payment $0.00
-Northern Territory, redundancy at 9 years: 1.3 weeks a completed year | Northern Territory, 1 January 2017 to 31 December 2025, ends by redundancy or another dismissal not about the employee’s conduct, capacity or performance, pay $1,500.00 a week | 1.3 weeks for each completed year, subsection 10(2), 11.7000 weeks, payment $17,550.00
-Northern Territory, serious misconduct at 12 years: the completed 10 years only | Northern Territory, 1 January 2014 to 31 December 2025, ends by dismissal for serious misconduct, pay $1,500.00 a week | The completed 10 and 5-year periods only, after serious misconduct, subsection 10(1A), 13.0000 weeks, payment $19,500.00
-Northern Territory, death at 9 years is refused: choose the reason that would have applied | Northern Territory, 1 January 2017 to 31 December 2025, ends by the employee’s death, pay $1,500.00 a week | Refused: under 10 years, the NT Act pays on death what the employee would have been paid for leaving that day for a reason in subsection 10(2) (subsection 10(3)): choose that reason instead
-New South Wales, a fixed term ending at 7 years is refused | New South Wales, 1 January 2019 to 31 December 2025, ends by the end of a fixed term, pay $1,500.00 a week | Refused: the NSW Act pays pro rata leave under 10 years when the employer ends the employment, and does not say whether a fixed term ending is that: this calculator does not decide it
-Service before 23 June 1990 is refused | New South Wales, 22 June 1990 to 31 July 2026, ends by redundancy or another dismissal not about the employee’s conduct, capacity or performance, pay $1,500.00 a week | Refused: enter the first day of service from 23 June 1990 to 31 December 2099
-A last day before the first is refused | New South Wales, 1 August 2026 to 31 July 2026, ends by redundancy or another dismissal not about the employee’s conduct, capacity or performance, pay $1,500.00 a week | Refused: the last day must be on or after the first day of service
-Excluded days that use up the service are refused | New South Wales, 1 July 2026 to 31 July 2026, 31 days excluded, ends by redundancy or another dismissal not about the employee’s conduct, capacity or performance, pay $1,500.00 a week | Refused: excluded days must be fewer than the days from the first day to the last
-More leave taken than the entitlement is refused | New South Wales, 1 February 2014 to 31 July 2026, ends by redundancy or another dismissal not about the employee’s conduct, capacity or performance, 11 weeks taken, pay $1,500.00 a week | Refused: leave taken or paid is more than this entitlement: the Acts treat leave taken in advance differently, and this calculator does not cover it
-
-One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
-
-## Related
-
-- Coal LSL levy calculator
-- Unused leave on termination
-- Payroll and super questions
-
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
-
-## Links
-
-- termination payment calculator: https://duguid.com.au/tools/business-calculators/termination-payment/
-- black coal mining industry: https://duguid.com.au/tools/coal-lsl-levy/
-- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/long-service-leave/
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 110 business calculators: https://duguid.com.au/tools/business-calculators/
-- Unused leave on termination: https://duguid.com.au/tools/business-calculators/unused-leave/
-- Payroll and super questions: https://duguid.com.au/tools/accounting-questions/payroll-super/

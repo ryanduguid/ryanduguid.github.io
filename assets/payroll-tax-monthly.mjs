@@ -3,13 +3,14 @@
 
 // Monthly and periodic payroll tax return liability for 2026-27 across all 8 Australian states and
 // territories, for one non-grouped employer that pays or is liable to pay wages for the whole year:
-// the `payroll-tax-monthly` command of ryanduguid/australian-accounting (main at 1c62498c), ported to
+// the `payroll-tax-monthly` command of ryanduguid/australian-accounting (2.3.5), ported to
 // run in the browser with the command's own validation and refusal order. Amounts are exact fractions
 // rounded half up to cents, where the command's 40-digit decimals can take an exact half cent under it.
 
 import { field, flag, money, readFields, refuse, scope } from './aa-command.mjs';
+import { CENTS_CLAUSES } from './payroll-tax.mjs';
 import { saPhased } from './payroll-tax-group.mjs';
-import { cents, cmp, dec, exact, halfUp, int, max, q } from './withholding-decimal.mjs';
+import { cents, cmp, dec, down, exact, int, max, q } from './withholding-decimal.mjs';
 
 /** @typedef {import('./withholding-decimal.mjs').Q} Q */
 /** @typedef {import('./aa-command.mjs').Field} Field */
@@ -80,8 +81,8 @@ function readMonth(fields, place, days) {
   const iw = moneyQ(fields, 'interstate_wages');
   const etw = moneyQ(fields, 'estimated_taxable_wages');
   const eiw = moneyQ(fields, 'estimated_interstate_wages');
-  if (etw.p === 0n) {
-    refuse('payroll_tax_monthly.estimate_invalid', 'estimated_taxable_wages must be more than nil: each Act shares the deduction, or sets the rate, on the year\'s estimated wages.');
+  if ((CENTS_CLAUSES.has(place) ? down(etw) : etw).p === 0n) {
+    refuse('payroll_tax_monthly.estimate_invalid', 'estimated_taxable_wages must be more than nil, and in Victoria, Queensland and South Australia at least $1, as their formulas disregard cents: each Act shares the deduction, or sets the rate, on the year\'s estimated wages.');
   }
   const local = iw.p === 0n;
   const regEntry = when(place === 'vic' || place === 'qld', fields.get('regional_employer'), 'regional_employer',
@@ -94,7 +95,23 @@ function readMonth(fields, place, days) {
   const thresholds = readThresholds(fields, place);
   const etwExp = /** @type {{exponent: number}} */ (field(fields, 'estimated_taxable_wages').dec).exponent;
   const eiwExp = /** @type {{exponent: number}} */ (field(fields, 'estimated_interstate_wages').dec).exponent;
-  return { days: int(days), tw, iw, etw, eiw, local, regional, previous, stated, thresholds, saExp: Math.min(0, etwExp, eiwExp) };
+  return { days: int(days), tw, taxed: tw, iw, etw, eiw, paid: add(etw, eiw), local, regional, previous, stated, thresholds,
+    saExp: Math.min(0, etwExp, eiwExp) };
+}
+
+/** Where the Act drops cents, takes them off the wages its formulas use, and gives a step for each amount that had
+ * any. Queensland's rate applies to the wages less the deduction outside a formula (s 20(1)(b)), so there `taxed`
+ * keeps its cents, and its formulas take the estimated wages as 1 total (ss 17, 43C and 43D), dropped once.
+ * @param {string} place @param {ReturnType<typeof readMonth>} m @returns {{m: ReturnType<typeof readMonth>, dropped: [string, Q][]}} */
+function dropCents(place, m) {
+  if (!CENTS_CLAUSES.has(place)) return { m, dropped: [] };
+  const [tw, etw] = [down(m.tw), down(m.etw)];
+  const eiw = place === 'qld' ? sub(down(m.paid), etw) : down(m.eiw);
+  /** @type {[string, Q, Q][]} */
+  const wages = [['whole_taxable_wages', tw, m.tw], ['whole_estimated_taxable_wages', etw, m.etw],
+    ['whole_estimated_interstate_wages', eiw, m.eiw]];
+  return { m: { ...m, tw, etw, eiw, taxed: place === 'qld' ? m.tw : tw },
+    dropped: wages.filter(([, whole, stated]) => cmp(whole, stated) !== 0).map(([id, whole]) => [id, whole]) };
 }
 
 /** @param {Map<string, Field>} fields @param {string} place @param {Q} iw @param {Q} eiw */
@@ -121,10 +138,11 @@ function readThresholds(fields, place) {
 }
 
 /** @typedef {{steps: [string, Q][], charges: number, rates: Record<string, string>}} Worked */
-/** @param {Worked} worked @returns {Worked} */
+/** The charges' total. Only the payroll tax can have a part of a cent, as a surcharge or levy is in whole dollars, so
+ * rounding the total gives the sum of the amounts shown. @param {Worked} worked @returns {Worked} */
 function totalled(worked) {
   const charged = worked.steps.slice(worked.steps.length - worked.charges);
-  const sum = charged.reduce((acc, [, v]) => add(acc, halfUp(v, 2)), NIL);
+  const sum = charged.reduce((acc, [, v]) => add(acc, v), NIL);
   return { ...worked, steps: [...worked.steps, ['total', sum]] };
 }
 
@@ -165,29 +183,28 @@ function workTas(m) {
  * @param {ReturnType<typeof readMonth>} m @param {Q} amount */
 const shared = (m, amount) => div(mul(amount, m.etw), add(m.etw, m.eiw));
 
-/** @param {ReturnType<typeof readMonth>} m @returns {Worked} */
+/** Victoria. Each amount a formula gives but the tax loses its cents. @param {ReturnType<typeof readMonth>} m @returns {Worked} */
 function workVic(m) {
-  const est = add(m.etw, m.eiw);
-  const clause5 = min(int(83333), aboveNil(sub(int(83333), mul(div(sub(m.etw, int(3000000)), int(12)), dec('0.5')))));
+  const clause5 = down(min(int(83333), aboveNil(sub(int(83333), mul(div(sub(m.etw, int(3000000)), int(12)), dec('0.5'))))));
   /** @type {[string, Q][]} */
   const steps = m.local ? [] : [['clause_5_amount', clause5]];
   let deduction = clause5;
   if (!m.local) {
     if (m.stated !== null) {
-      if (cmp(m.stated, clause5) > 0) {
-        refuse('payroll_tax_monthly.deduction_above_cap', 'stated_deduction cannot be more than the cl 5(1) amount for the month (Payroll Tax Act 2007 (Vic) Sch 2 cl 6(4) and (5)).');
+      deduction = down(m.stated);
+      if (cmp(deduction, clause5) > 0) {
+        refuse('payroll_tax_monthly.deduction_above_cap', 'stated_deduction cannot be more than the cl 5(1) amount for the month, each without its cents (Payroll Tax Act 2007 (Vic) Sch 2 cl 6(4) and (5) and cl 23).');
       }
-      deduction = m.stated;
     } else {
       const cap = shared(m, int(83333));
       const tapered = aboveNil(sub(cap, mul(div(sub(m.etw, shared(m, int(3000000))), int(12)), dec('0.5'))));
-      deduction = min(clause5, min(tapered, cap));
+      deduction = down(min(clause5, min(tapered, cap)));
     }
   }
   const taxable = aboveNil(sub(m.tw, deduction));
   const rate = m.regional ? '0.012125' : '0.0485';
   const tax = mul(taxable, dec(rate));
-  const surcharge = vicSurcharge(m, est);
+  const surcharge = vicSurcharge(m);
   return {
     steps: [...steps, ['deduction', deduction], ['taxable_amount', taxable], ['payroll_tax', tax],
       ['mental_health_and_wellbeing_surcharge', surcharge], ['covid_19_debt_temporary_surcharge', surcharge]],
@@ -196,36 +213,38 @@ function workVic(m) {
   };
 }
 
-/** @param {ReturnType<typeof readMonth>} m @param {Q} est */
-function vicSurcharge(m, est) {
+/** @param {ReturnType<typeof readMonth>} m */
+function vicSurcharge(m) {
   let surcharge = NIL;
   if (m.local) {
     if (cmp(m.tw, int(8333333)) > 0) surcharge = sub(mul(m.tw, dec('0.01')), int(45833));
     else if (cmp(m.tw, int(833333)) > 0) surcharge = mul(sub(m.tw, int(833333)), dec('0.005'));
-  } else if (cmp(est, int(100000000)) > 0) {
+  } else if (cmp(m.paid, int(100000000)) > 0) {
     surcharge = sub(mul(m.tw, dec('0.01')), mul(add(shared(m, int(833333)), shared(m, int(8333333))), dec('0.005')));
-  } else if (cmp(est, int(10000000)) > 0) {
+  } else if (cmp(m.paid, int(10000000)) > 0) {
     surcharge = mul(sub(m.tw, shared(m, int(833333))), dec('0.005'));
   }
+  // Less than $1 below nil is cents alone, which clause 23 disregards.
+  surcharge = down(surcharge);
   if (surcharge.p < 0n) {
-    refuse('payroll_tax_monthly.surcharge_negative', 'The month\'s taxable wages are below the employer\'s share of the surcharge threshold, so Payroll Tax Act 2007 (Vic) Sch 2 cl 4(4)\'s formula gives less than nil, and the clause does not say how a negative surcharge is treated.');
+    refuse('payroll_tax_monthly.surcharge_negative', 'The month\'s taxable wages are below the employer\'s share of the surcharge threshold, so Payroll Tax Act 2007 (Vic) Sch 2 cl 4(4)\'s formula gives $1 or more below nil, and the clause does not say how a negative surcharge is treated.');
   }
   return surcharge;
 }
 
-/** @param {ReturnType<typeof readMonth>} m @returns {Worked} */
+/** Queensland. Each amount a formula gives but the tax loses its cents. @param {ReturnType<typeof readMonth>} m @returns {Worked} */
 function workQld(m) {
   if (m.regional) {
     refuse('payroll_tax_monthly.regional_discount', 'A Queensland regional employer is not worked: the 1% discount on the rate (Payroll Tax Act 1971 (Qld) s 10A) turns on where its principal place of employment and employees are, which this worksheet does not take.');
   }
-  const ppt = m.thresholds[0] ?? div(shared(m, int(10000000)), int(12));
-  const apt = m.thresholds[1] ?? div(shared(m, int(100000000)), int(12));
-  const rate = cmp(add(m.tw, m.iw), int(541666)) > 0 ? '0.0495' : '0.0475';
+  const ppt = down(m.thresholds[0] ?? div(shared(m, int(10000000)), int(12)));
+  const apt = down(m.thresholds[1] ?? div(shared(m, int(100000000)), int(12)));
+  const rate = cmp(add(m.taxed, m.iw), int(541666)) > 0 ? '0.0495' : '0.0475';
   const deduction = qldDeduction(m);
-  const taxable = aboveNil(sub(m.tw, deduction));
+  const taxable = aboveNil(sub(m.taxed, deduction));
   const tax = mul(taxable, dec(rate));
-  const levy1 = mul(aboveNil(sub(m.tw, ppt)), dec('0.0025'));
-  const levy2 = mul(aboveNil(sub(m.tw, apt)), dec('0.005'));
+  const levy1 = down(mul(aboveNil(sub(m.tw, ppt)), dec('0.0025')));
+  const levy2 = down(mul(aboveNil(sub(m.tw, apt)), dec('0.005')));
   return {
     steps: [['primary_periodic_threshold', ppt], ['additional_periodic_threshold', apt], ['deduction', deduction], ['taxable_amount', taxable],
       ['payroll_tax', tax], ['mental_health_levy_primary', levy1], ['mental_health_levy_additional', levy2]],
@@ -238,10 +257,10 @@ function workQld(m) {
 function qldDeduction(m) {
   if (m.stated !== null) return m.stated;
   if (m.local && !m.previous) {
-    return aboveNil(sub(int(108333), div(sub(m.tw, int(108333)), int(7))));
+    return down(aboveNil(sub(int(108333), div(sub(m.tw, int(108333)), int(7)))));
   }
   const est = add(m.etw, m.eiw);
-  return aboveNil(shared(m, sub(int(108333), div(sub(div(est, int(12)), int(108333)), int(7)))));
+  return down(aboveNil(shared(m, sub(int(108333), div(sub(div(est, int(12)), int(108333)), int(7))))));
 }
 
 /** @param {ReturnType<typeof readMonth>} m @returns {Worked} */
@@ -272,9 +291,9 @@ function workSa(m) {
     if (cmp(m.stated, int(50000)) > 0) {
       refuse('payroll_tax_monthly.deduction_above_cap', 'stated_deduction cannot be more than the prescribed amount, $50,000 (Payroll Tax Act 2009 (SA) Sch 2 cll 2, 6(4) and 6(5)).');
     }
-    deduction = m.stated;
+    deduction = down(m.stated);
   } else {
-    deduction = shared(m, int(50000));
+    deduction = down(shared(m, int(50000)));
   }
   const tarw = add(m.etw, m.eiw);
   let rateText = '0';
@@ -366,12 +385,12 @@ export function payrollTaxMonthly(call) {
     refuse('payroll_tax_monthly.month_invalid', 'month must be a month of 2026-27, from 2026-07 to 2027-06.');
   }
   checkUnsupported(fields, place, /** @type {string} */ (month));
-  const m = readMonth(fields, place, days);
+  const { m, dropped } = dropCents(place, readMonth(fields, place, days));
   const worker = /** @type {(m: ReturnType<typeof readMonth>) => Worked} */ (WORKERS.get(place));
   const worked = totalled(worker(m));
   return {
     period,
-    amounts: Object.fromEntries(worked.steps.map(([id, v]) => [id, cents(v)])),
+    amounts: Object.fromEntries([...dropped, ...worked.steps].map(([id, v]) => [id, cents(v)])),
     rates: worked.rates,
   };
 }
@@ -392,7 +411,11 @@ const MONTH_NAMES = new Map([
 ]);
 const STEP_LABELS = new Map([
   ['annualised_wages', 'Annualised wages'],
-  ['clause_5_amount', 'Victorian-only deduction cap (clause 5)'],
+  ['whole_taxable_wages', 'Taxable wages in the formulas, cents dropped'],
+  ['whole_estimated_taxable_wages', 'Estimated taxable wages in the formulas, cents dropped'],
+  ['whole_estimated_interstate_wages', 'Estimated interstate wages in the formulas, cents dropped'],
+  ['whole_estimated_australian_wages', 'Estimated Australian wages in the formulas, cents dropped'],
+  ['clause_5_amount', 'Victorian-only deduction cap (clauses 5 and 23)'],
   ['primary_periodic_threshold', 'Mental health levy primary periodic threshold'],
   ['additional_periodic_threshold', 'Mental health levy additional periodic threshold'],
   ['deduction', 'Monthly deduction'],
@@ -474,8 +497,19 @@ export function payrollMonthlyInputsText(x, aud) {
 export function payrollMonthlyResult(value, aud) {
   const input = payrollMonthlyFormInput(value);
   const r = payrollTaxMonthly(input);
+  const entries = Object.entries(r.amounts);
+  if (input.jurisdiction === 'qld') {
+    // Queensland's formulas take the estimated wages as 1 total, so its rows show that total, not the interstate part of it.
+    const interstate = entries.findIndex(([id]) => id === 'whole_estimated_interstate_wages');
+    if (interstate >= 0) entries.splice(interstate, 1);
+    const cents = Math.round(Number(input.estimated_taxable_wages) * 100) + Math.round(Number(input.estimated_interstate_wages) * 100);
+    if (cents % 100 !== 0) {
+      entries.splice(entries.findIndex(([id]) => !id.startsWith('whole_')), 0, ['whole_estimated_australian_wages', String(Math.floor(cents / 100))]);
+    }
+  }
   /** @type {[string, string][]} */
-  const rows = Object.entries(r.amounts).map(([id, text]) => [/** @type {string} */ (STEP_LABELS.get(id)), aud(Number(text))]);
+  const rows = entries.map(([id, text]) => [`${STEP_LABELS.get(id)}${id.startsWith('whole_')
+    ? ` (${CENTS_CLAUSES.get(/** @type {string} */ (input.jurisdiction))})` : ''}`, aud(Number(text))]);
   return {
     inputs: payrollMonthlyInputsText(input, aud),
     rows,

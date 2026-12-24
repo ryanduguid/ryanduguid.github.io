@@ -1,7 +1,8 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { PAYROLL_TAX_2026_27 } from './payroll-tax.mjs';
+import { CENTS_CLAUSES, PAYROLL_TAX_2026_27 } from './payroll-tax.mjs';
+import { saPhased } from './payroll-tax-group.mjs';
 import { field, flag, money, readFields, refuse, scope } from './aa-command.mjs';
 
 export const PAYROLL_RECONCILE_YEAR = '2026-27';
@@ -28,7 +29,9 @@ const OPTIONAL = [
 ];
 
 /** @typedef {[bigint, bigint]} Q */
-/** @typedef {{tax: Q, aus: Q, negZero: boolean}} Wages */
+/** The taxable and Australian wages as the formulas take them, the taxable wages the rate applies to and
+ * the Australian wages as paid.
+ * @typedef {{tax: Q, aus: Q, taxed: Q, paid: Q, negZero: boolean}} Wages */
 /** @typedef {{amounts: Record<string, string>, rates: Record<string, string>, taxCents: bigint, levyCents?: bigint, totalCents: bigint}} Worked */
 
 const ZERO = /** @type {Q} */ ([0n, 1n]);
@@ -58,6 +61,8 @@ const qMin = (a, b) => (qCmp(a, b) <= 0 ? a : b);
 const qMax = (a, b) => (qCmp(a, b) >= 0 ? a : b);
 /** @param {bigint} c */
 const qCents = (c) => qNorm(c, 100n);
+/** An amount of at least nil with its cents dropped. @param {Q} v @returns {Q} */
+const qWhole = ([p, q]) => [p / q, 1n];
 /** @param {string} s */
 const qDec = (s) => {
   const [w, f = ''] = s.split('.');
@@ -70,16 +75,6 @@ const trimZeros = (s) => {
   let out = s;
   while (out.endsWith('0')) out = out.slice(0, -1);
   return out;
-};
-/** @param {bigint} overCents */
-const qStr = (overCents) => {
-  let d1 = overCents % 2n === 0n ? overCents / 2n : overCents * 5n;
-  let e1 = overCents % 2n === 0n ? -7 : -8;
-  while (d1 % 10n === 0n && e1 < -2) { d1 /= 10n; e1 += 1; }
-  const digits = String(d1 * 495n);
-  const adj = e1 - 4 + digits.length - 1;
-  if (adj >= -6) return trimZeros(`0.${'0'.repeat(-adj - 1)}${digits}`);
-  return `${digits[0]}.${digits.slice(1)}E${adj}`;
 };
 /** @param {string} s */
 const pctText = (s) => {
@@ -123,10 +118,27 @@ function readPeriodic(fields, place) {
   };
 }
 
+/** The wages as the Act's formulas take them: in Victoria, Queensland and South Australia the taxable and the
+ * interstate wages without their cents. Queensland's s 29(1) applies the rate to the wages less the deduction
+ * outside a formula, so there `taxed` keeps its cents.
+ * @param {string} place @param {Q} tax @param {Q} paid @param {boolean} negZero @returns {Wages} */
+function formulaWages(place, tax, paid, negZero) {
+  if (!CENTS_CLAUSES.has(place)) return { tax, aus: paid, taxed: tax, paid, negZero };
+  const whole = qWhole(tax);
+  return { tax: whole, aus: qAdd(whole, qWhole(qSub(paid, tax))), taxed: place === 'qld' ? tax : whole, paid, negZero };
+}
+
 /** @param {Wages} w @param {Q} baseQ */
 function baseDeduction(w, baseQ) {
   const ded = qDiv(qMul(qMin(baseQ, w.aus), w.tax), w.aus);
   return { ded, taxableAmount: qSub(w.tax, ded) };
+}
+
+/** Victoria's and Queensland's deduction, an amount a formula gives, so its cents are dropped.
+ * @param {Wages} w @param {Q} baseQ */
+function wholeDeduction(w, baseQ) {
+  const ded = qMin(w.taxed, qWhole(qDiv(qMul(baseQ, w.tax), w.aus)));
+  return { ded, taxableAmount: qSub(w.taxed, ded) };
 }
 
 /** @param {Wages} w @param {Q} baseQ @param {Q} rateQ */
@@ -147,10 +159,11 @@ function oneRate(w, baseQ, rateQ) {
   };
 }
 
-/** @param {Wages} w @param {Q[]} thresholds @param {Q} rateQ */
-function levyPart(w, thresholds, rateQ) {
-  const size = thresholds.reduce((acc, t) => qAdd(acc, qMax(ZERO, qSub(w.aus, t))), ZERO);
-  return qDiv(qMul(qMul(w.tax, size), rateQ), w.aus);
+/** A surcharge or levy, an amount a formula gives, so its cents are dropped.
+ * @param {Wages} w @param {Q} aus the Australian wages in its formula @param {Q[]} thresholds @param {Q} rateQ */
+function levyPart(w, aus, thresholds, rateQ) {
+  const size = thresholds.reduce((acc, t) => qAdd(acc, qMax(ZERO, qSub(aus, t))), ZERO);
+  return qWhole(qDiv(qMul(qMul(w.tax, size), rateQ), aus));
 }
 
 /** @param {Wages} w */
@@ -166,9 +179,9 @@ function workVic(w, regional) {
   const [thr, from, phase, rateQ] = [qDec(cfg.threshold), qDec(cfg.phaseOutFrom), qPct(cfg.phaseOutRate), qPct(cfg.rates[0][1])];
   const [first, second, surchargeRate] = [qDec(cfg.surchargeThreshold), qDec(cfg.secondSurchargeThreshold), qPct(cfg.surchargeRate)];
   const baseQ = qMin(thr, qMax(ZERO, qSub(thr, qMul(qMax(ZERO, qSub(w.aus, from)), phase))));
-  const { ded, taxableAmount } = baseDeduction(w, baseQ);
+  const { ded, taxableAmount } = wholeDeduction(w, baseQ);
   const taxCents = roundCents(qMul(taxableAmount, rateQ));
-  const scCents = roundCents(levyPart(w, [first, second], surchargeRate));
+  const scCents = roundCents(levyPart(w, w.aus, [first, second], surchargeRate));
   const totalCents = taxCents + scCents + scCents;
   return {
     amounts: {
@@ -195,11 +208,13 @@ function workQld(w) {
   const cfg = PAYROLL_TAX_2026_27['AU-QLD'];
   const [k, taper] = [qDec(cfg.threshold), qDec(cfg.taperPer)];
   const baseQ = qMax(ZERO, qSub(k, qDiv(qMax(ZERO, qSub(w.aus, k)), taper)));
-  const rateRaw = qCmp(w.aus, qDec(cfg.rates[1][0])) > 0 ? cfg.rates[1][1] : cfg.rates[0][1];
-  const { ded, taxableAmount } = baseDeduction(w, baseQ);
+  // The rate turns on the wages as paid (s 10(2)); the levy takes the Australian wages as 1 total (s 43I).
+  const rateRaw = qCmp(w.paid, qDec(cfg.rates[1][0])) > 0 ? cfg.rates[1][1] : cfg.rates[0][1];
+  const total = qWhole(w.paid);
+  const { ded, taxableAmount } = wholeDeduction(w, baseQ);
   const taxCents = roundCents(qMul(taxableAmount, qPct(rateRaw)));
-  const pLevyCents = roundCents(levyPart(w, [qDec(cfg.levyThreshold)], qPct(cfg.levyRate)));
-  const aLevyCents = roundCents(levyPart(w, [qDec(cfg.additionalLevyThreshold)], qPct(cfg.additionalLevyRate)));
+  const pLevyCents = roundCents(levyPart(w, total, [qDec(cfg.levyThreshold)], qPct(cfg.levyRate)));
+  const aLevyCents = roundCents(levyPart(w, total, [qDec(cfg.additionalLevyThreshold)], qPct(cfg.additionalLevyRate)));
   const totalCents = taxCents + pLevyCents + aLevyCents;
   return {
     amounts: {
@@ -243,8 +258,7 @@ function workSa(w) {
     rateStr = pctText(cfg.rates[0][1]);
   } else if (qCmp(w.aus, thr) > 0) {
     rateQ = qMul(qDiv(qSub(w.aus, thr), qSub(fullAbove, thr)), fullQ);
-    const overCents = (w.aus[0] * 100n) / w.aus[1] - (thr[0] * 100n) / thr[1];
-    rateStr = qStr(overCents);
+    rateStr = saPhased(qSub(w.aus, thr), 0);
   }
   const taxCents = roundCents(qMul(taxableAmount, rateQ));
   return {
@@ -318,7 +332,7 @@ function workYear(place, w, regional) {
   ]));
   const fn = /** @type {(v: Wages) => Worked} */ (fns.get(place));
   if (w.aus[0] !== 0n) return fn(w);
-  const model = fn({ tax: ZERO, aus: qInt(1), negZero: false });
+  const model = fn({ tax: ZERO, aus: qInt(1), taxed: ZERO, paid: qInt(1), negZero: false });
   const amounts = Object.fromEntries(Object.keys(model.amounts).map((k) => [k, '0.00']));
   return { amounts, rates: model.rates, taxCents: 0n, levyCents: 0n, totalCents: 0n };
 }
@@ -330,6 +344,28 @@ function settlePair(annual, paid, smallThreshold, otherRefunds) {
   const excess = paid > annual ? paid - annual : 0n;
   const refund = excess > otherRefunds ? excess - otherRefunds : 0n;
   return { payable, refund };
+}
+
+/** What is left to pay or get back, after the periodic amounts.
+ * @param {string} place @param {ReturnType<typeof workYear>} worked @param {NonNullable<ReturnType<typeof readPeriodic>>} periodic
+ * @returns {Record<string, string>} */
+function settlement(place, worked, periodic) {
+  if (place === 'qld') {
+    const taxSettle = settlePair(worked.taxCents, periodic.tax, null, 0n);
+    const levySettle = settlePair(/** @type {bigint} */ (worked.levyCents), periodic.levy, null, 0n);
+    return {
+      periodic_tax: centsText(periodic.tax), adjustment_payable: centsText(taxSettle.payable),
+      adjustment_refund: centsText(taxSettle.refund), annual_levy_amount: centsText(/** @type {bigint} */ (worked.levyCents)),
+      periodic_levy: centsText(periodic.levy), levy_adjustment_payable: centsText(levySettle.payable),
+      levy_adjustment_refund: centsText(levySettle.refund),
+    };
+  }
+  const s = settlePair(worked.totalCents, periodic.tax, place === 'act' ? 2000n : null, periodic.otherRefunds);
+  return {
+    periodic_tax: centsText(periodic.tax),
+    adjustment_payable: centsText(s.payable),
+    adjustment_refund: centsText(s.refund),
+  };
 }
 
 /** @param {Record<string, unknown>} call */
@@ -356,25 +392,16 @@ export function payrollTaxReconcile(call) {
   }
   const periodic = readPeriodic(fields, place);
   const negZero = Boolean(taxField.dec?.finite && taxField.dec.negative && taxCents === 0n);
-  const worked = workYear(place, { tax: qCents(taxCents), aus: qCents(ausCents), negZero }, regional);
-  if (!periodic) return { period: year, amounts: worked.amounts, rates: worked.rates };
-  const amounts = { ...worked.amounts };
-  if (place === 'qld') {
-    const taxSettle = settlePair(worked.taxCents, periodic.tax, null, 0n);
-    const levySettle = settlePair(/** @type {bigint} */ (worked.levyCents), periodic.levy, null, 0n);
-    Object.assign(amounts, {
-      periodic_tax: centsText(periodic.tax), adjustment_payable: centsText(taxSettle.payable),
-      adjustment_refund: centsText(taxSettle.refund), annual_levy_amount: centsText(/** @type {bigint} */ (worked.levyCents)),
-      periodic_levy: centsText(periodic.levy), levy_adjustment_payable: centsText(levySettle.payable),
-      levy_adjustment_refund: centsText(levySettle.refund),
-    });
-  } else {
-    const s = settlePair(worked.totalCents, periodic.tax, place === 'act' ? 2000n : null, periodic.otherRefunds);
-    Object.assign(amounts, {
-      periodic_tax: centsText(periodic.tax),
-      adjustment_payable: centsText(s.payable),
-      adjustment_refund: centsText(s.refund),
-    });
-  }
+  const [tax, paid] = [qCents(taxCents), qCents(ausCents)];
+  const wages = formulaWages(place, tax, paid, negZero);
+  const worked = workYear(place, wages, regional);
+  /** @type {Record<string, string>} */
+  const amounts = {
+    ...(qCmp(wages.tax, tax) === 0 ? {} : { whole_taxable_wages: qMoney(wages.tax) }),
+    ...(qCmp(wages.aus, paid) === 0 ? {} : { whole_australian_wages: qMoney(wages.aus) }),
+    ...worked.amounts,
+  };
+  if (!periodic) return { period: year, amounts, rates: worked.rates };
+  Object.assign(amounts, settlement(place, worked, periodic));
   return { period: year, amounts, rates: worked.rates };
 }

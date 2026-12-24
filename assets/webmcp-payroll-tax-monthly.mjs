@@ -19,7 +19,7 @@ const OPTIONAL_FIELDS = /** @type {const} */ ([
 const DESCRIPTION = 'Monthly or periodic payroll tax return payable in AUD for 2026-27 in any Australian state or territory, '
   + 'for one employer outside a payroll tax group that pays or is liable to pay wages for the whole year: annualises taxable '
   + 'wages over days in New South Wales and Tasmania, works the apportioned or nominated deduction and Victoria\'s surcharges or '
-  + 'Queensland\'s mental health levy, and returns every step amount rounded half up to cents with the rates applied. Refuses '
+  + 'Queensland\'s mental health levy, and returns every step amount, rounded half up to cents or in whole dollars where the Act drops cents, with the rates applied. Refuses '
   + 'June in New South Wales and Queensland (use the annual payroll tax calculator with periodic payments), interstate '
   + 'employers in New South Wales and Tasmania, grouped or part-year employers, NT estimates of $100 million or more, '
   + 'negative Victorian surcharges and ACT returns where Table 2 sets no rate. Planning estimate only, before any '
