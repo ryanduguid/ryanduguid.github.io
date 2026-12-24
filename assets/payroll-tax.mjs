@@ -38,7 +38,8 @@ export const PAYROLL_TAX_2026_27 = {
 const LAW = PAYROLL_TAX_2026_27;
 
 /** The provision by which an Act disregards the cents of each amount in a formula, and of an amount a
- * formula gives: they are dropped, not rounded. The other 5 Acts have no such rule for payroll tax. */
+ * formula gives: they are dropped, not rounded. The other 5 Acts have no such rule for the
+ * amount of payroll tax. */
 export const CENTS_CLAUSES = new Map([['vic', 'Sch 2 cl 23'], ['qld', 's 95'], ['sa', 'Sch 2 cl 21']]);
 /** @param {string} place a code such as AU-VIC-REGIONAL */
 const centsClause = (place) => CENTS_CLAUSES.get(place.slice(3, 6).toLowerCase());
@@ -214,7 +215,10 @@ export function payrollTaxResult(wages, australian, place, aud) {
   rows.push([`Deduction (${steps.deduction})`, aud(r.deduction)], ['Taxable amount: wages less the deduction', aud(r.taxable)],
     ...r.lines.filter((line, index) => index === 0 || line.on > 0)
       .map((line) => /** @type {[string, string]} */ ([`Payroll tax at ${line.rate} on ${aud(line.on)} (${steps.tax})`, aud(line.amount)])));
-  if (steps.levy && steps.extraLevy) rows.push([steps.levy, aud(r.levy)], [steps.extraLevy, aud(r.extraLevy)]);
+  // Queensland's levy drops the cents of the Australian wages as 1 total, which can be $1 above the wages in the formulas.
+  const levied = place === 'AU-QLD' ? Math.floor(entered(all)) : r.australian;
+  const using = levied === r.australian ? '' : `, using Australian wages of ${aud(levied)}`;
+  if (steps.levy && steps.extraLevy) rows.push([steps.levy + using, aud(r.levy)], [steps.extraLevy + using, aud(r.extraLevy)]);
   rows.push([steps.total ?? 'Payroll tax', aud(r.total)]);
   return { inputs: `${steps.name}, taxable wages ${aud(entered(wages))}, `
     + `total Australian wages ${aud(entered(all))}`, rows, principal: rows.length - 1,

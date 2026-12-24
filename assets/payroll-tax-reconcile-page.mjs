@@ -57,8 +57,9 @@ export function payrollReconcileInputsText(x, aud) {
   return parts.join('; ');
 }
 
-/** @param {Record<string, string>} a @param {(n: number) => string} aud @param {string} place */
-function buildRows(a, aud, place) {
+/** @param {Record<string, string>} a @param {(n: number) => string} aud @param {string} place
+ * @param {string} australian the Australian wages as entered */
+function buildRows(a, aud, place, australian) {
   const money = (/** @type {string} */ s) => aud(Number(s));
   const clause = CENTS_CLAUSES.get(place);
   /** @type {[string, string][]} */
@@ -79,8 +80,11 @@ function buildRows(a, aud, place) {
       ['COVID-19 debt temporary surcharge', money(a.covid_19_debt_temporary_surcharge)]);
   }
   if ('mental_health_levy_primary' in a) {
-    rows.push(['Mental health levy (primary)', money(a.mental_health_levy_primary)],
-      ['Mental health levy (additional)', money(a.mental_health_levy_additional)]);
+    // The levy drops the cents of the Australian wages as 1 total, which can be $1 above the wages in the formulas.
+    const levied = Math.floor(Number(australian));
+    const using = Number(a.whole_australian_wages ?? levied) === levied ? '' : `, using Australian wages of ${aud(levied)}`;
+    rows.push([`Mental health levy (primary)${using}`, money(a.mental_health_levy_primary)],
+      [`Mental health levy (additional)${using}`, money(a.mental_health_levy_additional)]);
   }
   rows.push(['Total annual liability', money(a.total)]);
   if ('periodic_tax' in a) {
@@ -101,7 +105,7 @@ function buildRows(a, aud, place) {
 export function payrollTaxReconcileResult(value, aud) {
   const call = payrollReconcileFormInput(value);
   const { amounts: a } = payrollTaxReconcile(call);
-  const rows = buildRows(a, aud, call.jurisdiction);
+  const rows = buildRows(a, aud, call.jurisdiction, call.australian_wages);
   let principal = rows.length - 1;
   if ('periodic_tax' in a) {
     const label = Number(a.adjustment_refund) > 0 && Number(a.adjustment_payable) === 0

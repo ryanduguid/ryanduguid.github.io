@@ -4289,6 +4289,7 @@ test('payroll tax drops the cents the Victorian, Queensland and South Australian
   assert.deepEqual(worked('6500000.01', '', 'AU-QLD'), [6500000, 6500000, 557142, 5942858.01, 294171.47, 0, 0]);
   // Its levy drops the cents of the Australian wages once, as 1 total, and its deduction above the wages covers their cents.
   assert.deepEqual(worked('20000000.60', '110000001.20', 'AU-QLD'), [20000000, 110000000, 0, 20000000.6, 990000.03, 45454, 9090]);
+  assert.equal(worked('11697757.60', '16772044.20', 'AU-QLD')[5], 11808);
   assert.deepEqual(worked('400000.50', '', 'AU-QLD'), [400000, 400000, 400000.5, 0, 0, 0, 0]);
   // Wages of less than $1 leave nothing to share.
   for (const place of ['AU-VIC', 'AU-QLD', 'AU-SA']) assert.deepEqual(worked('0.50', '1.00', place), [0, 0, 0, 0, 0, 0, 0], place);
@@ -4305,6 +4306,13 @@ test('payroll tax rows show the wages without cents, with the provision, only wh
     ['Deduction (Payroll Tax Act 2007 (Vic), Sch 1 cl 5, cents dropped under Sch 2 cl 23)', '$190,476.00']]);
   assert.deepEqual(rows('2000000', '4200000', 'AU-QLD')[0], ['Deduction (Payroll Tax Act 1971 (Qld), s 29, cents dropped under s 95)', '$421,768.00']);
   assert.match(rows('2000000', '4200000', 'AU-SA')[0][0], /^Deduction /);
+  // Queensland's levy rows name its total only where that is not the total in the formulas.
+  const levied = rows('11697757.60', '16772044.20', 'AU-QLD');
+  assert.deepEqual([levied[1], ...levied.slice(-3, -1)], [['Australian wages in the formulas, cents dropped (s 95)', '$16,772,043.00'],
+    ['Mental health levy, primary annual levy amount (ss 43I and 95), using Australian wages of $16,772,044.00', '$11,808.00'],
+    ['Mental health levy, additional annual levy amount (ss 43I and 95), using Australian wages of $16,772,044.00', '$0.00']]);
+  assert.equal(rows('11697757.20', '16772044.60', 'AU-QLD').at(-3)[0], 'Mental health levy, primary annual levy amount (ss 43I and 95)');
+  assert.equal(rows('11697757.60', '16772044.20', 'AU-VIC').at(-3)[0], 'Mental health and wellbeing surcharge (Sch 1 cl 5 and Sch 2 cl 23)');
   assert.match(rows('2000000.60', '4200000.10', 'AU-NSW')[0][0], /^Deduction /);
 });
 
@@ -12198,8 +12206,8 @@ test('the payroll tax grouping page drops the cents the Victorian, Queensland an
   assert.equal(amounts(ptgPair('wa', '900000.60', '600000.60')).whole_taxable_wages, undefined);
   // The designated group employer's own wages lose their cents before the test: $999,999.60 is under the $1,000,000 deduction.
   assert.equal(ptgCode(() => ptg(ptgPair('vic', '999999.60', '500000.60'))), 'payroll_tax_group.dge_wages_below_deduction');
-  const page = calculations.payrollGroupResult((name) => ({ jurisdiction: 'vic', employer: 'A', 'taxable-a': '3000000.60', 'interstate-a': '0',
-    'taxable-b': '600000.60', 'interstate-b': '599999.90', 'link-1': 'related', 'from-1': 'A', 'to-1': 'B', dge: 'A' })[name] ?? '', aud); // eslint-disable-line security/detect-object-injection -- keys are the form's own field names
+  const page = calculations.payrollGroupResult((name) => new Map(Object.entries({ jurisdiction: 'vic', employer: 'A', 'taxable-a': '3000000.60', 'interstate-a': '0',
+    'taxable-b': '600000.60', 'interstate-b': '599999.90', 'link-1': 'related', 'from-1': 'A', 'to-1': 'B', dge: 'A' })).get(name) ?? '', aud);
   assert.deepEqual(page.rows.slice(3, 5), [['GTW in the formulas, cents dropped (Sch 2 cl 23)', '$3,600,001.00'],
     ['Australian wages in the formulas, cents dropped (Sch 2 cl 23)', '$4,200,000.00']]);
 });
@@ -13075,6 +13083,9 @@ test('monthly payroll tax drops the cents the Victorian, Queensland and South Au
   assert.equal(run('vic', '300000', '200000', '3600000', '2400000', { stated_deduction: '58333.99' }).deduction, '58333.00');
   assert.throws(() => run('vic', '300000', '200000', '3600000', '2400000', { stated_deduction: '58334' }), { code: 'payroll_tax_monthly.deduction_above_cap' });
   assert.equal(run('vic', '900000.75', '0', '10800000', '0').mental_health_and_wellbeing_surcharge, '333.00');
+  // The $10 million and $100 million tests take the estimated wages as paid, above each by $1 here where the wages without cents are not.
+  assert.deepEqual([run('vic', '1200000', '1', '9000000.50', '1000000.50'), run('vic', '9000000', '1', '90000000.50', '10000000.50')]
+    .map((a) => [a.mental_health_and_wellbeing_surcharge, a.covid_19_debt_temporary_surcharge]), [['2250.00', '2250.00'], ['48750.00', '48750.00']]);
   // $555,554 is under its $555,555.33 share of the surcharge threshold by cents of a surcharge, which is nil; $555,300 by $1 or more.
   assert.equal(run('vic', '555554', '100000', '10000000', '5000000').mental_health_and_wellbeing_surcharge, '0.00');
   assert.throws(() => run('vic', '555300', '100000', '10000000', '5000000'), { code: 'payroll_tax_monthly.surcharge_negative' });
@@ -13082,8 +13093,16 @@ test('monthly payroll tax drops the cents the Victorian, Queensland and South Au
   const local = run('qld', '200000.75', '0', '2400000', '0', { previous_interstate_wage_payer: false });
   assert.deepEqual([local.deduction, local.taxable_amount, local.payroll_tax], ['95237.00', '104763.75', '4976.28']);
   const qld = run('qld', '1000000.40', '500000', '12000000.60', '6000000.60');
-  assert.deepEqual([qld.whole_estimated_interstate_wages, qld.primary_periodic_threshold, qld.payroll_tax, qld.mental_health_levy_primary],
-    ['6000001.00', '555555.00', '49500.02', '1111.00']);
+  assert.deepEqual([qld.primary_periodic_threshold, qld.payroll_tax, qld.mental_health_levy_primary], ['555555.00', '49500.02', '1111.00']);
+  const estimates = (jurisdiction, taxable, interstate) => calculations.payrollMonthlyResult((name) => new Map(Object.entries({ jurisdiction, month: '2026-08', taxable: '1000000',
+    interstate: '500000', 'estimated-taxable': taxable, 'estimated-interstate': interstate, regional: 'no', 'group-member': 'no', 'all-year': 'yes' })).get(name) ?? '',
+  dollars).rows.filter(([label]) => label.startsWith('Estimated'));
+  assert.deepEqual(estimates('qld', '2400000.60', '1200000.60'), [['Estimated taxable wages in the formulas, cents dropped (s 95)', '$2,400,000.00'],
+    ['Estimated Australian wages in the formulas, cents dropped (s 95)', '$3,600,001.00']]);
+  assert.deepEqual(estimates('qld', '2400000', '1200000.60'), [['Estimated Australian wages in the formulas, cents dropped (s 95)', '$3,600,000.00']]);
+  // Cents that add up to $1 leave none to drop from the total.
+  assert.deepEqual(estimates('qld', '2400000.40', '1200000.60'), [['Estimated taxable wages in the formulas, cents dropped (s 95)', '$2,400,000.00']]);
+  assert.equal(estimates('vic', '2400000.60', '1200000.60')[1][0], 'Estimated interstate wages in the formulas, cents dropped (Sch 2 cl 23)');
   const stated = run('qld', '1000000', '500000', '12000000', '6000000', { stated_deduction: '1000.50', stated_primary_threshold: '500000.75',
     stated_additional_threshold: '600000.50' });
   assert.deepEqual([stated.primary_periodic_threshold, stated.additional_periodic_threshold, stated.deduction, stated.total],
@@ -13091,8 +13110,8 @@ test('monthly payroll tax drops the cents the Victorian, Queensland and South Au
   assert.equal(run('sa', '133333', '0', '900000', '900000', { stated_deduction: '1234.56' }).payroll_tax, '6538.90');
   assert.equal(run('sa', '133333', '0', '1500000.99', '0').payroll_tax, '0.00');
   assert.throws(() => run('sa', '133333', '0', '0.99', '0'), { code: 'payroll_tax_monthly.estimate_invalid' });
-  const page = calculations.payrollMonthlyResult((name) => ({ jurisdiction: 'sa', month: '2026-08', taxable: '133333.33', interstate: '0',
-    'estimated-taxable': '1600000', 'estimated-interstate': '0' })[name] ?? '', tofaAud); // eslint-disable-line security/detect-object-injection -- keys are the form's own field names
+  const page = calculations.payrollMonthlyResult((name) => new Map(Object.entries({ jurisdiction: 'sa', month: '2026-08', taxable: '133333.33', interstate: '0',
+    'estimated-taxable': '1600000', 'estimated-interstate': '0' })).get(name) ?? '', tofaAud);
   assert.deepEqual(page.rows[0], ['Taxable wages in the formulas, cents dropped (Sch 2 cl 21)', '$133,333.00']);
 });
 
@@ -13389,12 +13408,17 @@ test('the annual payroll tax reconciliation drops the cents the Victorian, Queen
   assert.deepEqual(amounts('qld', '20000000.60', '110000001.20'), { whole_taxable_wages: '20000000.00', whole_australian_wages: '110000000.00',
     australian_deduction: '0.00', deduction: '0.00', taxable_amount: '20000000.60', payroll_tax: '990000.03', mental_health_levy_primary: '45454.00',
     mental_health_levy_additional: '9090.00', total: '1044544.03' });
+  assert.equal(amounts('qld', '11697757.60', '16772044.20').mental_health_levy_primary, '11808.00');
   assert.equal(amounts('qld', '6500000.01').payroll_tax, '294171.47');
   assert.deepEqual([amounts('qld', '400000.50').deduction, amounts('qld', '0.50', '1.00').taxable_amount], ['400000.50', '0.00']);
   assert.equal(amounts('nsw', '204500', '3488000').payroll_tax, '7310.88');
-  const rows = calculations.payrollTaxReconcileResult((name) => ({ jurisdiction: 'sa', 'taxable-wages': '2000000.99', 'australian-wages': '2000000.99',
-    'employed-all-year': 'yes', year: '2026-27' })[name] ?? '', prAud).rows; // eslint-disable-line security/detect-object-injection -- keys are the form's own field names
-  assert.deepEqual(rows.slice(0, 2), [['Taxable wages in the formulas, cents dropped (Sch 2 cl 21)', '$2,000,000.00'],
+  const rows = (jurisdiction, taxable, australian) => calculations.payrollTaxReconcileResult((name) => new Map(Object.entries({ jurisdiction, 'taxable-wages': taxable,
+    'australian-wages': australian, 'employed-all-year': 'yes', year: '2026-27' })).get(name) ?? '', prAud).rows;
+  const levies = (...input) => rows('qld', ...input).filter(([label]) => label.startsWith('Mental health levy')).map(([label]) => label);
+  assert.deepEqual(levies('11697757.60', '16772044.20'), ['Mental health levy (primary), using Australian wages of $16,772,044.00',
+    'Mental health levy (additional), using Australian wages of $16,772,044.00']);
+  assert.deepEqual(levies('11697757.20', '16772044.60'), ['Mental health levy (primary)', 'Mental health levy (additional)']);
+  assert.deepEqual(rows('sa', '2000000.99', '2000000.99').slice(0, 2), [['Taxable wages in the formulas, cents dropped (Sch 2 cl 21)', '$2,000,000.00'],
     ['Australian wages in the formulas, cents dropped (Sch 2 cl 21)', '$2,000,000.00']]);
 });
 

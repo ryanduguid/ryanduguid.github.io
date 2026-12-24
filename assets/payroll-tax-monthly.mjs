@@ -414,6 +414,7 @@ const STEP_LABELS = new Map([
   ['whole_taxable_wages', 'Taxable wages in the formulas, cents dropped'],
   ['whole_estimated_taxable_wages', 'Estimated taxable wages in the formulas, cents dropped'],
   ['whole_estimated_interstate_wages', 'Estimated interstate wages in the formulas, cents dropped'],
+  ['whole_estimated_australian_wages', 'Estimated Australian wages in the formulas, cents dropped'],
   ['clause_5_amount', 'Victorian-only deduction cap (clauses 5 and 23)'],
   ['primary_periodic_threshold', 'Mental health levy primary periodic threshold'],
   ['additional_periodic_threshold', 'Mental health levy additional periodic threshold'],
@@ -496,8 +497,18 @@ export function payrollMonthlyInputsText(x, aud) {
 export function payrollMonthlyResult(value, aud) {
   const input = payrollMonthlyFormInput(value);
   const r = payrollTaxMonthly(input);
+  const entries = Object.entries(r.amounts);
+  if (input.jurisdiction === 'qld') {
+    // Queensland's formulas take the estimated wages as 1 total, so its rows show that total, not the interstate part of it.
+    const interstate = entries.findIndex(([id]) => id === 'whole_estimated_interstate_wages');
+    if (interstate >= 0) entries.splice(interstate, 1);
+    const cents = Math.round(Number(input.estimated_taxable_wages) * 100) + Math.round(Number(input.estimated_interstate_wages) * 100);
+    if (cents % 100 !== 0) {
+      entries.splice(entries.findIndex(([id]) => !id.startsWith('whole_')), 0, ['whole_estimated_australian_wages', String(Math.floor(cents / 100))]);
+    }
+  }
   /** @type {[string, string][]} */
-  const rows = Object.entries(r.amounts).map(([id, text]) => [`${STEP_LABELS.get(id)}${id.startsWith('whole_')
+  const rows = entries.map(([id, text]) => [`${STEP_LABELS.get(id)}${id.startsWith('whole_')
     ? ` (${CENTS_CLAUSES.get(/** @type {string} */ (input.jurisdiction))})` : ''}`, aud(Number(text))]);
   return {
     inputs: payrollMonthlyInputsText(input, aud),
