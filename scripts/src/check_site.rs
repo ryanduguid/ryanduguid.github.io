@@ -365,16 +365,22 @@ fn run_check(
     result
 }
 
-/// `run_check(..., check=True)`: a failure ends the run as CalledProcessError did.
-fn run_required(host: &mut dyn Host, step: &Check, exe: &str, root: &Path) -> Result<(), String> {
-    let code = run_check(host, step, exe, root, None, &[])?;
+/// Run one step, recording any non-zero exit code in `failed` so a single run surfaces every
+/// failing check instead of stopping at the first stale generated file.
+fn record_check(
+    host: &mut dyn Host,
+    step: &Check,
+    exe: &str,
+    root: &Path,
+    checked: Option<&Path>,
+    extra: &[&str],
+    failed: &mut Vec<(i32, String)>,
+) -> Result<(), String> {
+    let code = run_check(host, step, exe, root, checked, extra)?;
     if code != 0 {
-        let argv = step.argv(exe);
-        let listed: Vec<String> = argv.iter().map(|a| crate::py::repr_str(a)).collect();
-        return Err(format!(
-            "Command '[{}]' returned non-zero exit status {code}.",
-            listed.join(", ")
-        ));
+        let mut argv = step.argv(exe);
+        argv.extend(extra.iter().map(|a| (*a).to_owned()));
+        failed.push((code, argv.join(" ")));
     }
     Ok(())
 }
@@ -386,10 +392,13 @@ fn prepare_site(
     exe: &str,
     root: &Path,
     part: Option<&str>,
-) -> Result<PathBuf, String> {
+    failed: &mut Vec<(i32, String)>,
+) -> Result<(PathBuf, usize), String> {
     let runs = |step: &&Check| part.is_none_or(|part| step.runs_under(part));
+    let mut count = 0;
     for step in BEFORE_BUILD.iter().filter(runs) {
-        run_required(host, step, exe, root)?;
+        count += 1;
+        record_check(host, step, exe, root, None, &[], failed)?;
     }
     let started = Instant::now();
     let rendered = host.build();
@@ -400,9 +409,10 @@ fn prepare_site(
     let rendered = rendered?;
     check_metadata_excluded(&rendered)?;
     for step in AFTER_BUILD.iter().filter(runs) {
-        run_required(host, step, exe, root)?;
+        count += 1;
+        record_check(host, step, exe, root, None, &[], failed)?;
     }
-    host.checked(&rendered)
+    Ok((host.checked(&rendered)?, count))
 }
 
 fn run_checks(
@@ -415,10 +425,10 @@ fn run_checks(
     // Resolved once: a `cargo test` step can replace the running binary, after which
     // Linux reports the executable as '<path> (deleted)'.
     let exe = host.exe();
-    let checked = prepare_site(host, &exe, root, part)?;
     // The checks read the same checked tree and not each other's results, so each runs
     // even after another fails; one run then reports every stale file.
     let mut failed: Vec<(i32, String)> = Vec::new();
+    let (checked, prep_count) = prepare_site(host, &exe, root, part, &mut failed)?;
     let steps: Vec<&Check> = CHECKS
         .iter()
         .filter(|step| part.is_none_or(|part| step.runs_under(part)))
@@ -432,15 +442,11 @@ fn run_checks(
             Check::Tool(["check_links"]) if warn => &["--transient-warnings"],
             _ => &[],
         };
-        let code = run_check(host, step, &exe, root, Some(&checked), extra)?;
-        if code != 0 {
-            let mut argv = step.argv(&exe);
-            argv.extend(extra.iter().map(|a| (*a).to_owned()));
-            failed.push((code, argv.join(" ")));
-        }
+        record_check(host, step, &exe, root, Some(&checked), extra, &mut failed)?;
     }
+    let total = prep_count + steps.len();
     if let Some(&(code, _)) = failed.first() {
-        let mut summary = format!("site checks failed: {} of {}\n", failed.len(), steps.len());
+        let mut summary = format!("site checks failed: {} of {}\n", failed.len(), total);
         for (code, line) in &failed {
             summary.push_str(&format!("  exit {code}: {line}\n"));
         }
