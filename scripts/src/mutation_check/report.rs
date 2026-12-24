@@ -115,7 +115,7 @@ fn render_output(
         "schemaVersion": 1,
         "label": "Calculator mutations (ABN and ACN)",
         "message": format!("{count} \u{b7} {date}"),
-        "color": "66023C",
+        "color": "005EB8",
         "labelColor": "000000",
         "style": "flat",
     });
@@ -241,7 +241,7 @@ mod tests {
             out.badge_json,
             concat!(
                 r#"{"schemaVersion":1,"label":"Calculator mutations (ABN and ACN)","#,
-                r#""message":"2/2 · 2026-12-18","color":"66023C","#,
+                r#""message":"2/2 · 2026-12-18","color":"005EB8","#,
                 r#""labelColor":"000000","style":"flat"}"#,
                 "\n"
             )
