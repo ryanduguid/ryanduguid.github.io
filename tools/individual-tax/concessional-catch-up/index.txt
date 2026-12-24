@@ -14,7 +14,9 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 Concessional contributions for one income year
 
-Income year 2026-27 2025-26 2024-25 Total super balance on 30 June before the year (dollars and cents) Concessional contributions for the year so far (dollars and cents)
+Income year 2026-27 2025-26 2024-25
+
+Total super balance on 30 June before the year (dollars and cents) Concessional contributions for the year so far (dollars and cents)
 
 A further concessional contribution you are considering, if any (dollars and cents) Does the person have a defined benefit interest in any fund? No Yes
 

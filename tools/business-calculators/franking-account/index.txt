@@ -14,7 +14,9 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 One company’s franking account for an income year
 
-Income year 2025-26 2026-27 Entity Not a private company A private company Exempt from the benchmark rule (s 203-20) Corporate tax rate for imputation purposes 30% 25% Opening balance, a deficit as a negative amount (AUD) R&D deferral brought forward under s 205-15(4) (AUD) Last earlier benchmark franking percentage, if any (%) Franking periods since it, up to and including this year’s first Commissioner’s s 205-70(6) determination that the excess was outside the entity’s control No Yes Income tax left for this offset, if known (AUD) Franking deficit tax offset brought forward (AUD) A private company: an income tax liability in an earlier income year? Yes No
+Income year 2025-26 2026-27
+
+Entity Not a private company A private company Exempt from the benchmark rule (s 203-20) Corporate tax rate for imputation purposes 30% 25% Opening balance, a deficit as a negative amount (AUD) R&D deferral brought forward under s 205-15(4) (AUD) Last earlier benchmark franking percentage, if any (%) Franking periods since it, up to and including this year’s first Commissioner’s s 205-70(6) determination that the excess was outside the entity’s control No Yes Income tax left for this offset, if known (AUD) Franking deficit tax offset brought forward (AUD) A private company: an income tax liability in an earlier income year? Yes No
 
 Events, each on its day, including a refund received within 3 months after the year’s end.
 

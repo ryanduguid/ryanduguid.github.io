@@ -14,7 +14,9 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 Sole trader against company inputs for one owner
 
-Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 Business profit before the owner’s pay (AUD) Amount the owner takes out (AUD) Through a company: salary paid to the owner (AUD) Through a company: is it a base rate entity this year and last year? Yes: tax and franking at 25% No: tax and franking at 30% As a sole trader: is aggregated turnover under $5 million? Yes No
+Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22
+
+Business profit before the owner’s pay (AUD) Amount the owner takes out (AUD) Through a company: salary paid to the owner (AUD) Through a company: is it a base rate entity this year and last year? Yes: tax and franking at 25% No: tax and franking at 30% As a sole trader: is aggregated turnover under $5 million? Yes No
 
 Profit is taxable income before the owner is paid. The owner is an Australian resident with no other income, private patient hospital cover and no study loan, and is the company’s only director and shareholder. Through a company the amount taken out is the salary plus a fully franked dividend, and the rest stays in the company. Use the company tax and franking calculator to settle the company’s rate.
 
