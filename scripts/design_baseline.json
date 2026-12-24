@@ -63,19 +63,19 @@
       "238578a373e9ae499ff60dcf7bbe73ca3781b48ab20c5370911e227b67014a8e"
     ],
     "rates/div7a-benchmark-rate/index.html": [
-      "19bb1b684b5600eeb6eac7811cad1f16736d8b213297eee8f8aafc59d0283e71"
+      "403f3f6d8844e7c005cea2adcc02fd9979af9db9bd432e4cd5d167c2de566fbb"
     ],
     "rates/fbt-rate/index.html": [
       "8281b5a3bb22ed4867c94c99b9677795ea9186aa4bce90066ee8c54056e202a5"
     ],
     "rates/general-interest-charge/index.html": [
-      "3dd525c0fe4bfdf9746173566601405a860515755a0b3198d6d9bf6b39384d4c"
+      "cd92314d6546fdcb7e213611750f2ee68e33ba76e56923772a85b2cd1662e5af"
     ],
     "rates/index.html": [
-      "9c96061ca69c37aa6c874b31b6c98949272dbefeecc4d3a20df67643aba6a894"
+      "7af830cc8bafa56123ec40bcd0011dc7d768376d6de0f028e9555a9c90bb327d"
     ],
     "rates/individual-income-tax/index.html": [
-      "8bcff9fc5b7c7fe1eb05099c9b54a6a6b20b521beef1fe8e7335bdebb3e38440"
+      "1d109a1989b83b2bf54af0e952b4033863b39fa0bcc02652dd20c56cd8594898"
     ],
     "rates/maximum-contribution-base/index.html": [
       "8905bba2d7864fc86b38ed337a045e1e6feebe2d139ddb48e6f831b8e9b06afa"
@@ -84,7 +84,7 @@
       "d2da18f21c34c8ce13a8e4c0b17ed5667ad1ef4ff13c6a92f12e7f419829c049"
     ],
     "rates/study-loan-repayment/index.html": [
-      "0232c2aec4172ef006785869058613207656a51b109f2a30b28e866c9cf52c05"
+      "25e5a991d9740c8b9bdf8194f0cab27d0737f3748afeeb64685c56b12c86e4aa"
     ],
     "rates/super-guarantee/index.html": [
       "5c5f2d2be21ad7c7809117bcf21d76973869bc12c1e0f6c6ad8dd41721179df4"
@@ -105,7 +105,7 @@
       "e68154f980e972d10212c9386446e5bc846e70e821293a14ffda0703d645f8d1"
     ],
     "tools/accounting-questions/company-compliance/index.html": [
-      "383740c47fa0bbdc04b47485a2b229e5a99c9599bbb9e565f46f8fabcbf33d5d"
+      "261ca45f42050ab2b471391788ef87d80b82e23b2d7cc1778ed36e3527755ac8"
     ],
     "tools/accounting-questions/deductions/index.html": [
       "ff823a88924e98daa506d55a6303b12ca6dd48b7168640530881f66fb4812578"
@@ -117,10 +117,10 @@
       "ccf9f4f32a10b276c260b2743c1f6d226afaa087da2d72a8f78fe4ee7cebbd74"
     ],
     "tools/accounting-questions/index.html": [
-      "c3bcce1fa6dc09a07ca7d266e1059579e8996c15074dbe535a1de5618974998d"
+      "cb079a6d5400f19a0f992906d417d90ea8b75d99ea11da434b48803be14ddb49"
     ],
     "tools/accounting-questions/investments-local/index.html": [
-      "ef24c6b9fc2636ca04b7811b0883abe9e53d902a6f37b524938f2311b17ddf78"
+      "8cb9481d8f061b8b5b6ee9812deac36d1f1522c8e0fe50e9fdf060b63da66ace"
     ],
     "tools/accounting-questions/management-reporting/index.html": [
       "166a9a9d6fb6332b7ca544674bf0bac7d08fd4bfe6a72cdcd24efba17d83a0a4"
@@ -138,7 +138,7 @@
       "92695caded6503d5f7b8437ec9c56574512ad3b89c6e643d1b8c094b38f72331"
     ],
     "tools/bas-due-dates/index.html": [
-      "22c00b7a1d69829e31700622468a9dbceb14f9410f587def0345fc7a634f1348"
+      "59762c9d905fbed518f89f1b29646fffb48071c11051f641bb7c3a7589448193"
     ],
     "tools/business-calculators/abn-acn-check/index.html": [
       "4664d0a364d769812552ecec0762be59f0826c00dc6b0b91593df25b6ab6251c"
@@ -186,7 +186,7 @@
       "a65ca23e5e2d8376de8fd0f4d3d13ebfd540a8c4432902c903a93eb9336251b8"
     ],
     "tools/business-calculators/cgt/index.html": [
-      "132635ccda0e9e38d024204abf1ffa46564e6775dda0f4b7d5add74c62d34a41"
+      "eb6b9feda9144e23c9b6bd25bb04d8553034ec8fb1e1803c3d806cedcc4487ca"
     ],
     "tools/business-calculators/company-tax/index.html": [
       "8e43c4b14456254468fcc28aff69401a079781a9448d0380d3f43614428fdc05"
@@ -213,10 +213,10 @@
       "e5037eba3039d5730d92e9ec6f1848e8537be915ac3693ef4ee57f341263ad14"
     ],
     "tools/business-calculators/div7a-schedule/index.html": [
-      "4c699a8c4be7b7e0524088f2511bfb50575ba149c26bac3b9c09dcb50ad0c347"
+      "83653ae6bf9d4245fd35ffcfc967efdbe88fbd2f746d5fd5617c6811585ee7f7"
     ],
     "tools/business-calculators/div7a/index.html": [
-      "213f49ae1905d4c7bb39f0c1393f0d9a29afbb291a4ad0ad633a97a9cc4408f3"
+      "3b5aa78724a1bd1bfd4b875aaab0016f90add924b47f4b0f9fd2435c46ec406c"
     ],
     "tools/business-calculators/division-296/index.html": [
       "0f8901ddc477b2b88b75fa23ad2a4f03f98c9d3f03dd3eae3c60a2b122cdf17d"
@@ -399,7 +399,7 @@
       "aad726e497ede34aa27a4b896f8f5e753ec7e00191773f3ae7f995774e49fbd6"
     ],
     "tools/business-calculators/rental-property/index.html": [
-      "c32598b6cff21efad5a091d1d915e4eb9090035c530ae74a8dd000783c43c7cc"
+      "bd29ee97f9a3c04ec804ab61f5f1e15fb139420a74c3c68f3aa91af203a55130"
     ],
     "tools/business-calculators/residential-vacancy-fee/index.html": [
       "0512a3b5ed592be9957fd4445e03cca9eaa0621a35297621820c59802b139fa6"
@@ -510,10 +510,10 @@
       "28564a618992191fa1018a10a7c53c69ccb7662ead7d91e60e95151e4281782d"
     ],
     "tools/individual-tax/help-indexation/index.html": [
-      "251da169c8971dfbc468574ae1579ea758b4ce95d27830b79d9d659baee29ccb"
+      "c94cc75a3589122baf7b43185552cbcaa9d3e21c249b718929d7f5fa10b8f76d"
     ],
     "tools/individual-tax/income-tax/index.html": [
-      "a20c01ce4beb893d80becbd129e0b3b0c2ae9f9c2b33c948f4bac66e3bd225e6"
+      "28a17f1ba323387d151a06fb6915859ebb97b26d60c3c502b8b2da4be6b395bb"
     ],
     "tools/individual-tax/income-tests/index.html": [
       "059533df889c6b9692655ac27555927c1e20d392ad12b8b670235c930b8ffc41"
@@ -546,7 +546,7 @@
       "91e68a1a86cd5447660abf9d10dfa0b1f0c3779ff86f958dfe08d2aacb3b7fd7"
     ],
     "tools/individual-tax/study-loan/index.html": [
-      "29160e6a4bfac0571c442965c61fef5a4567fa048712d1695b498f8522888990"
+      "b5120c9581b3dbff94d14de1c7c778e238db09bf89684562f53df1ddb2222f79"
     ],
     "tools/individual-tax/super-crystallisation/index.html": [
       "fec4ee340c24ee17b8a05d961662f12853159df92fae78137f5cf4867ba1bcc0"
@@ -555,7 +555,7 @@
       "c88501183c6ab5a018d1accd84adf8608adcbcc4ebc113c9f664715b5fbb54c6"
     ],
     "tools/individual-tax/take-home-pay/index.html": [
-      "71df99b2ba5f1bdce9b168c4ca09cfd62412f64dadc4c1a53b27ee749f289b73"
+      "30c54c807b4e05cf2ba9433de3a2d4b06fba0d4334fd22fd1b1b443d5deab879"
     ],
     "tools/individual-tax/transfer-balance/index.html": [
       "01f654ac0756f085c7fead43ad0a2953488bba7eae6ec3ddfd8633896bcab7e8"
@@ -626,7 +626,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "f13a8de35ac6c714037600a761dde0cdd8791837e8018d2e5d31fc4ba05e708d"
+    "sitemap.xml": "c2e6525ea60724d599e8454ba790622405eb251d49f56fd959017275ad0e8a79"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
@@ -695,7 +695,7 @@
   },
   "protected_main_text": {
     "rates/cents-per-kilometre/index.html": "0a8dfaded00e6d71dc10c2c9f9146906938357957125bad2d8866634ea9ec30e",
-    "rates/div7a-benchmark-rate/index.html": "aaff7b0b28362f84f4777c4befc8b8d5561fc94269998542522068038df1d960",
+    "rates/div7a-benchmark-rate/index.html": "b9f5e7d7c4f5bb065afe01fed2a96940e020451572daa2619eb2ca289c47441f",
     "rates/super-guarantee/index.html": "7f956e2e5fc37145115e5353ee0c175ca1952c54669a65ffc572c1f955317733"
   },
   "protected_text": {

@@ -1,16 +1,16 @@
-# What is the GIC rate for January to March 2027? 11.93%
+# What is the GIC rate for October to December 2026? 11.51%
 
 Source: https://duguid.com.au/rates/general-interest-charge/
 
-> 11.93% a year, 0.03268493% a day, for January to March 2027. Every quarter’s GIC rate since July 1999 from the ATO, and how section 8AAD sets it.
+> 11.51% a year, 0.03153425% a day, for October to December 2026, then 11.93% for January to March 2027. Every quarter’s GIC rate since July 1999, from the ATO.
 
-11.93%
+11.51%
 
 # General interest charge rate
 
-11.93% a year for January to March 2027 (0.03268493% a day). For October to December 2026 the rate is 11.51% a year (0.03153425% a day).
+11.51% a year for October to December 2026 (0.03153425% a day). For January to March 2027 the rate is 11.93% a year (0.03268493% a day).
 
-The rate changes each quarter. Section 8AAD of the <em>Taxation Administration Act 1953</em> sets it at the Reserve Bank’s monthly average yield of 90-day Bank Accepted Bills for a month before the quarter, plus 7 percentage points, and the rate for a day is that annual rate divided by the days in the calendar year.
+The rate changes each quarter. Section 8AAD of the Taxation Administration Act 1953 sets it at the Reserve Bank’s monthly average yield of 90-day Bank Accepted Bills for a month before the quarter, plus 7 percentage points, and the rate for a day is that annual rate divided by the days in the calendar year.
 
 Published 15 November 2026. Last reviewed 12 December 2026. Source checked 12 December 2026.
 
@@ -157,9 +157,9 @@ Period: October to December 2026 quarter (92 days in a 365-day calendar year). B
 
 ## Common questions
 
-### What is the GIC rate for January to March 2027?
+### What is the GIC rate for October to December 2026?
 
-11.93% a year, or 0.03268493% a day, as the ATO lists it. For October to December 2026 the rate is 11.51% a year (0.03153425% a day).
+11.51% a year, or 0.03153425% a day, as the ATO lists it. For January to March 2027 the rate is 11.93% a year (0.03268493% a day).
 
 ### How is the general interest charge rate set?
 

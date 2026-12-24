@@ -1,28 +1,28 @@
-# Companies and trusts: 10 Australian accounting questions
+# Companies and trusts: 11 Australian accounting questions
 
 Source: https://duguid.com.au/tools/accounting-questions/company-compliance/
 
-> Ten questions on companies and trusts for Australian businesses, each with practical steps, a record checklist, official guidance and any linked calculator.
+> Eleven questions on companies and trusts for Australian businesses, each with practical steps, a record checklist, official guidance and any linked calculator.
 
 # Companies and trusts
 
 Practical steps, records and official guidance on companies and trusts.
 
-10 of 10 answers checked between 27 September 2026 and 23 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
+11 of 11 answers checked between 27 September 2026 and 24 December 2026. Other guidance reviewed 11 September 2026. Page updated 24 December 2026.
 
 Search or build a checklist
 
 Search questions in Companies and trusts
 
-Search these 10 questions by keyword. The search is kept in the page address, so a filtered view can be shared or reloaded. Your browser history keeps that address, and a referrer can carry it within this site; other sites receive only the domain. Do not enter names, taxpayer identifiers or client details.
+Search these 11 questions by keyword. The search is kept in the page address, so a filtered view can be shared or reloaded. Your browser history keeps that address, and a referrer can carry it within this site; other sites receive only the domain. Do not enter names, taxpayer identifiers or client details.
 
 Clear filters Download selected checklist Print selected checklist Clear selection
 
-10 questions. 0 selected.
+11 questions. 0 selected.
 
 Selections remain when you filter. They clear on reload. The downloaded checklist includes your selected questions, steps, limits and links.
 
-All 10 answers are available below. JavaScript adds search, selection and checklist downloads.
+All 11 answers are available below. JavaScript adds search, selection and checklist downloads.
 
 81.
 
@@ -69,7 +69,7 @@ A payment, loan or forgiven debt from a private company to a shareholder or thei
 
 The calculator gives a minimum yearly repayment; it does not decide whether a loan is complying or whether a deemed dividend arises.
 
-Division 7A minimum repayment calculator · Private company benefits - Division 7A dividends · Loans by private companies
+Division 7A minimum repayment calculator · Private company benefits - Division 7A dividends · Loans by private companies · Question 101: unpaid trust distributions to a company
 
 The bold answer was checked on 27 September 2026.
 
@@ -124,7 +124,7 @@ A resolution making beneficiaries presently entitled to trust income is only eff
 
 The tool cannot validate a deed or cure a late or ineffective trustee decision.
 
-Trust distributions example · Trusts · Trustee resolutions
+Trust distributions example · Trusts · Trustee resolutions · Question 101: unpaid trust distributions to a company
 
 The bold answer was checked on 16 December 2026.
 
@@ -198,9 +198,26 @@ The bold answer was checked on 27 September 2026.
 
 Link to question 90
 
+101.
+
+### Is an unpaid trust distribution to a company a Division 7A loan?
+
+No, as long as the company has taken no relevant action on the entitlement. After Commissioner of Taxation v Bendel [2026] HCA 18, the ATO will not treat such an entitlement as a loan under section 109D, whether or not the amount is held on a separate trust. If steps have replaced or satisfied the entitlement in a way that creates a loan, the ATO treats it as one. An entitlement already put on complying loan terms is a loan and stays one. Subdivision EA can still apply if the trust pays, lends to or forgives a debt of a shareholder of the company or their associate. Section 100A can make the trustee liable to tax at the top marginal rate.
+
+1. Gather the trust deed, the trustee’s resolutions, both sets of accounts and anything the company has agreed to or done about the amount.
+2. List what the trust has paid, lent or forgiven to the company’s shareholders and their associates, and have a registered tax agent review it.
+
+The law may change. The government has consulted on bringing unpaid entitlements within Division 7A, but that was not law on 24 December 2026. The ATO has said it will withdraw TD 2022/11, its earlier view, which it still showed as under review that day.
+
+Division 7A loan schedule · Decision impact statement on Bendel · Taxation Determination TD 2022/11 · Consultation on unpaid entitlements, 8 July 2026
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 101
+
 Reviewed 11 September 2026. Use the entity and relevant income or FBT year; linked tools have separate supported periods. Tax guidance must match your year and circumstances.
 
-One of 10 topics in the 100 Australian accounting questions.
+One of 10 topics in the 101 Australian accounting questions.
 
 - Tax returns
 - Deductions
@@ -227,6 +244,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 82: https://duguid.com.au/tools/accounting-questions/company-compliance/#q82
 - Division 7A minimum repayment calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - Private company benefits - Division 7A dividends: https://www.ato.gov.au/businesses-and-organisations/corporate-tax-measures-and-assurance/private-company-benefits-division-7a-dividends
+- Question 101: unpaid trust distributions to a company: https://duguid.com.au/tools/accounting-questions/company-compliance/#q101
 - Link to question 83: https://duguid.com.au/tools/accounting-questions/company-compliance/#q83
 - Division 7A benchmark interest rate on this site: https://duguid.com.au/rates/div7a-benchmark-rate/
 - Link to question 84: https://duguid.com.au/tools/accounting-questions/company-compliance/#q84
@@ -254,7 +272,10 @@ The linked repositories have different scopes and supported periods. A preparati
 - Revenue NSW payroll tax: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/payroll-tax
 - What is payroll tax grouping?, Revenue NSW: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/payroll-tax/grouping/what-is-payroll-tax-grouping
 - Link to question 90: https://duguid.com.au/tools/accounting-questions/company-compliance/#q90
-- 100 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
+- Decision impact statement on Bendel: https://www.ato.gov.au/law/view/pdf/dis/dis_bendel3.pdf
+- Taxation Determination TD 2022/11: https://www.ato.gov.au/law/view/document?docid=TXD/TD202211/NAT/ATO/00001
+- Consultation on unpaid entitlements, 8 July 2026: https://ministers.treasury.gov.au/ministers/jim-chalmers-2022/media-releases/consultation-discretionary-trusts-reform-implementation
+- 101 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Tax returns: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Deductions: https://duguid.com.au/tools/accounting-questions/deductions/
 - Starting a business: https://duguid.com.au/tools/accounting-questions/business-setup/

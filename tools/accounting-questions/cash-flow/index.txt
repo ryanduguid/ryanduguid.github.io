@@ -180,7 +180,7 @@ Link to question 70
 
 Reviewed 11 September 2026. Planning method for the dates entered. Include obligations in their expected payment weeks. Tax guidance must match your year and circumstances.
 
-One of 10 topics in the 100 Australian accounting questions.
+One of 10 topics in the 101 Australian accounting questions.
 
 - Tax returns
 - Deductions
@@ -212,7 +212,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 69: https://duguid.com.au/tools/accounting-questions/cash-flow/#q69
 - Budget variance calculator: https://duguid.com.au/tools/business-calculators/variance/
 - Link to question 70: https://duguid.com.au/tools/accounting-questions/cash-flow/#q70
-- 100 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
+- 101 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Tax returns: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Deductions: https://duguid.com.au/tools/accounting-questions/deductions/
 - Starting a business: https://duguid.com.au/tools/accounting-questions/business-setup/

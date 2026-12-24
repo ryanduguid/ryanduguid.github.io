@@ -248,9 +248,11 @@ fetching. New source hosts need an explicit addition to `FACT_SOURCE_HOSTS`.
 
 Each page under `/rates/` is rendered by `_layouts/rate.html` from its front
 matter: title, headline, dates, JSON-LD fields and questions. The `fact_check`
-suite reads the latest row of the page's CSV and fails if the title lacks that
-year and value, if the headline or the `/rates/` entry shows another value, or if
-a Source checked date differs from `checked_at`. After a new row or a recheck,
+suite reads the row of the page's CSV in force today in Sydney and fails if the
+title lacks that period and value, if the headline or the `/rates/` entry shows
+another value, or if a Source checked date differs from `checked_at`. A row for a
+later period can go in early: the page may state it second, and the check asks for
+it first from the day it starts. After a new row or a recheck,
 update the front matter, the page's CSV note and the `/rates/` entry together.
 Last reviewed is this page's editorial check. `date_modified` is the day the
 content last changed; it sets `dateModified`, and the sitemap date matches it.

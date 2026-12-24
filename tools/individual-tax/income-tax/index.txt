@@ -93,6 +93,7 @@ The calculator gives the tax of one person who was a resident, a foreign residen
 - a study loan debt smaller than the repayment: the repayment cannot exceed what is still owed (section 154-20(1)(c) of the Higher Education Support Act 2003), which the calculator does not ask for;
 - a working holiday maker who is an Australian resident, or one with other income besides working holiday taxable income;
 - tax on superannuation or employment termination remainders, income averaging, or a minor’s unearned income, worked out below for 2024-25 to 2026-27;
+- the capital gain on a sale: include a net capital gain in taxable income, which the CGT calculator helps work out for one sale contract to 30 June 2027;
 - Division 293 tax, the 2027-28 capital gains minimum tax (Division 119), excess contributions, PAYG instalments or other credits besides the tax withheld you enter.
 
 Confirm the figures with the ATO’s Simple tax calculator or a registered tax agent.
@@ -246,6 +247,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - who is eligible: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tax-offsets/tax-offsets-n-z/seniors-and-pensioners-tax-offset
 - Medicare levy reduction for low-income earners: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners
+- CGT calculator: https://duguid.com.au/tools/business-calculators/cgt/
 - Simple tax calculator: https://www.ato.gov.au/calculators-and-tools/tax-return-simple-tax-calculator
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/income-tax/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
