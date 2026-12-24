@@ -78,9 +78,9 @@ Last reviewed 23 December 2026.
 
 ### Latest tool releases
 
+- Subcontractor ledger skills for construction and mining v0.18.0 24 December 2026
 - Xero trial balance CSV export tool v1.0.3 23 December 2026
 - Workpaper Review Gate v1.4.2 23 December 2026
-- TheWIPTally construction WIP schedule v1.0.2 23 December 2026
 
 ## Contributions to other projects
 
@@ -110,7 +110,6 @@ Last reviewed 23 December 2026.
 - Source data: https://duguid.com.au/assets/examples/lumbridge/sensitivity.json
 - Set up AI tools: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - Xero trial balance CSV export tool v1.0.3: https://duguid.com.au/tools/xero-trial-balance/
-- TheWIPTally construction WIP schedule v1.0.2: https://duguid.com.au/tools/wip-schedule/
 - Lodgeit: https://lodgeit.net.au/ai-that-calculates/
 - conformance-passed: https://lodgeit.org/coal-lsl.html
 - OpenAccountants: https://www.openaccountants.com/
