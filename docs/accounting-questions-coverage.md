@@ -1,6 +1,6 @@
 # Implementation coverage
 
-All 100 research questions have a static guide with 2 preparation steps, a limit and a source. This table records the delivered route; it does not claim new legal determinations or model evaluations.
+All 125 questions have a static guide with 2 preparation steps, a limit and a source. This table records the delivered route; it does not claim new legal determinations or model evaluations.
 
 | ID | Question | Delivered resource |
 | --- | --- | --- |
@@ -104,3 +104,28 @@ All 100 research questions have a static guide with 2 preparation steps, a limit
 | [98](../tools/accounting-questions/index.html#q98) | When does an investment property become liable for land tax in NSW? | [Land tax](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/land-tax) |
 | [99](../tools/accounting-questions/index.html#q99) | Does a Hunter Valley coal mining employer pay the Coal LSL levy? | [Coal LSL levy calculator](https://duguid.com.au/tools/coal-lsl-levy/) |
 | [100](../tools/accounting-questions/index.html#q100) | How do I choose a Newcastle accountant who can help with Xero and cash-flow reporting? | [TPB register of tax and BAS agents](https://www.tpb.gov.au/public-register) |
+| [101](../tools/accounting-questions/index.html#q101) | Is an unpaid trust distribution to a company a Division 7A loan? | [Division 7A loan schedule](https://duguid.com.au/tools/business-calculators/div7a-schedule/) |
+| [102](../tools/accounting-questions/index.html#q102) | How much can I earn before I have to repay my HECS or HELP debt? | [HELP and study loan repayment calculator](https://duguid.com.au/tools/individual-tax/study-loan/) |
+| [103](../tools/accounting-questions/index.html#q103) | At what income do I pay the Medicare levy surcharge if I have no private hospital cover? | [Income tax calculator](https://duguid.com.au/tools/individual-tax/income-tax/) |
+| [104](../tools/accounting-questions/index.html#q104) | What is adjusted taxable income, and what does it add back? | [Income tests calculator](https://duguid.com.au/tools/individual-tax/income-tests/) |
+| [105](../tools/accounting-questions/index.html#q105) | Is my scholarship or bursary taxable? | [Scholarship exemption check](https://duguid.com.au/tools/individual-tax/scholarship-exemption/) |
+| [106](../tools/accounting-questions/index.html#q106) | What interest does the ATO charge on a payment plan, and can I claim it as a deduction? | [ATO payment plan calculator](https://duguid.com.au/tools/business-calculators/gic-payment-plan/) |
+| [107](../tools/accounting-questions/index.html#q107) | What is the penalty for lodging my tax return late? | [ATO penalties and interest calculator](https://duguid.com.au/tools/business-calculators/ato-penalties-interest/) |
+| [108](../tools/accounting-questions/index.html#q108) | What is the car limit for depreciation in 2026-27? | [Car limit for depreciation by year](https://duguid.com.au/rates/car-limit/) |
+| [109](../tools/accounting-questions/index.html#q109) | Do I need a director ID before I start a company? | [ASIC fees calculator](https://duguid.com.au/tools/business-calculators/asic-fees/) |
+| [110](../tools/accounting-questions/index.html#q110) | Who pays the building and construction long service levy, and what is the rate in each state? | [Portable long service leave levy calculator](https://duguid.com.au/tools/business-calculators/portable-lsl-levy/) |
+| [111](../tools/accounting-questions/index.html#q111) | Is the super guarantee rate going up again after 12%? | [Super guarantee rate by year](https://duguid.com.au/rates/super-guarantee/) |
+| [112](../tools/accounting-questions/index.html#q112) | How much can I put into super in 2026-27 without paying extra tax? | [Concessional contributions catch-up calculator](https://duguid.com.au/tools/individual-tax/concessional-catch-up/) |
+| [113](../tools/accounting-questions/index.html#q113) | Will I pay extra tax if I have more than $3 million in super? | [Division 296 tax calculator](https://duguid.com.au/tools/business-calculators/division-296/) |
+| [114](../tools/accounting-questions/index.html#q114) | How much of my redundancy payment is tax-free? | [Redundancy and ETP withholding calculator](https://duguid.com.au/tools/business-calculators/termination-payment/) |
+| [115](../tools/accounting-questions/index.html#q115) | What are the FBT rate and gross-up rates for the current FBT year? | [FBT rate and gross-up rates by year](https://duguid.com.au/rates/fbt-rate/) |
+| [116](../tools/accounting-questions/index.html#q116) | What franking rate does a base rate entity use for its dividends? | [Company tax and franking calculator](https://duguid.com.au/tools/business-calculators/company-tax/) |
+| [117](../tools/accounting-questions/index.html#q117) | Are electric cars still exempt from FBT? | [Novated lease calculator](https://duguid.com.au/tools/individual-tax/novated-lease/) |
+| [118](../tools/accounting-questions/index.html#q118) | Can I reduce capital gains tax when I sell my small business? | [Small business CGT concessions checker](https://duguid.com.au/tools/business-calculators/cgt-concessions/) |
+| [119](../tools/accounting-questions/index.html#q119) | Do first home buyers pay stamp duty in NSW? | [Transfer duty calculator](https://duguid.com.au/tools/business-calculators/transfer-duty/) |
+| [120](../tools/accounting-questions/index.html#q120) | How much is the first home owner grant in each state? | [First home owner grant calculator](https://duguid.com.au/tools/business-calculators/first-home-owner-grant/) |
+| [121](../tools/accounting-questions/index.html#q121) | What is the income limit for the Help to Buy scheme? | [Help to Buy calculator](https://duguid.com.au/tools/business-calculators/help-to-buy/) |
+| [122](../tools/accounting-questions/index.html#q122) | Can I buy my first home with a 5% deposit and no lenders mortgage insurance? | [5% deposit and Home Guarantee calculator](https://duguid.com.au/tools/business-calculators/home-guarantee/) |
+| [123](../tools/accounting-questions/index.html#q123) | How much can I take out of super for a first home deposit? | [First home super saver calculator](https://duguid.com.au/tools/individual-tax/fhss/) |
+| [124](../tools/accounting-questions/index.html#q124) | When do I have to pay land tax in Victoria? | [Land tax calculator](https://duguid.com.au/tools/business-calculators/land-tax/) |
+| [125](../tools/accounting-questions/index.html#q125) | Do I need an ATO clearance certificate to sell my house? | [Foreign resident capital gains withholding calculator](https://duguid.com.au/tools/business-calculators/foreign-resident-withholding/) |

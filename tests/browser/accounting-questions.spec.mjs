@@ -137,7 +137,7 @@ test('a cached older script still leaves Clear filters usable', async ({ page })
 
 test('the questions hub links every question to its topic page', async ({ page }) => {
   await page.goto('/tools/accounting-questions/');
-  await expect(page.locator('ol.question-index li')).toHaveCount(101);
+  await expect(page.locator('ol.question-index li')).toHaveCount(125);
   await expect(page.locator('#q100 a')).toHaveAttribute('href', '/tools/accounting-questions/investments-local/#q100');
   await page.locator('#q100 a').click();
   await expect(page).toHaveURL(/investments-local\/#q100$/);
@@ -186,6 +186,9 @@ test('saved topic searches forward while direct question fragments still take pr
 });
 
 test('every topic scopes search, clears it and accepts its old topic parameter', async ({ page }) => {
+  const topicCounts = {
+    'general-tax': 16, deductions: 11, 'business-setup': 11, 'payroll-super': 15, 'company-compliance': 15, 'investments-local': 17,
+  };
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/tools/accounting-questions/');
@@ -201,7 +204,7 @@ test('every topic scopes search, clears it and accepts its old topic parameter',
     await page.getByRole('button', { name: 'Clear filters' }).click();
     await expect(search).toBeFocused();
     await expect(search).toHaveValue('');
-    await expect(page.locator('details.question:visible')).toHaveCount(topic === 'company-compliance' ? 11 : 10);
+    await expect(page.locator('details.question:visible')).toHaveCount(topicCounts[topic] ?? 10);
     await expect(page).toHaveURL(href);
   }
   expect(errors).toEqual([]);
@@ -298,13 +301,13 @@ test('a cash file load locks saving and loading until the read finishes', async 
   await expect(page.locator('#cash-file-status')).not.toHaveText('Loading saved inputs…');
 });
 
-test('all 101 questions remain readable without JavaScript', async ({ browser }) => {
+test('all 125 questions remain readable without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto('/tools/accounting-questions/');
-  await expect(page.locator('ol.question-index li')).toHaveCount(101);
+  await expect(page.locator('ol.question-index li')).toHaveCount(125);
   await page.goto('/tools/accounting-questions/investments-local/');
-  await expect(page.locator('details.question')).toHaveCount(10);
+  await expect(page.locator('details.question')).toHaveCount(17);
   await page.getByText('Search or build a checklist').click();
   await expect(page.getByLabel('Search questions')).toBeVisible();
   await expect(page.getByLabel('Search questions')).toBeDisabled();
@@ -325,7 +328,7 @@ test('search, topic selection and a direct link can reveal the last question', a
   await page.getByLabel('Search questions').fill('payroll tax');
   await expect(page.locator('#question-count')).toContainText('0 questions');
   await page.getByRole('button', { name: 'Clear filters' }).click();
-  await expect(page.locator('details.question:visible')).toHaveCount(10);
+  await expect(page.locator('details.question:visible')).toHaveCount(17);
   await page.goto('/tools/accounting-questions/investments-local/#q100');
   await expect(page.locator('#q100')).toHaveAttribute('open', '');
   await page.getByLabel('Add to my checklist, question 100', { exact: true }).check();

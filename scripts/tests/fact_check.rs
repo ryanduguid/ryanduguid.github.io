@@ -1656,6 +1656,13 @@ fn rates_dataset_values() {
                 value(&values, "div7a-benchmark-rate-2026-27").py_str()
             )],
         ),
+        (
+            (111, "payroll-super"),
+            vec![format!(
+                "{}%",
+                value(&values, "super-guarantee-rate-2026-27").py_str()
+            )],
+        ),
     ];
     for ((question, topic), wanted) in expected {
         let found = figures(&fact(question, topic));
@@ -1725,6 +1732,84 @@ fn instant_asset_write_off_extract_pins_both_periods() {
             && q20.contains("1 July 2026"),
         "{q20}"
     );
+}
+
+#[test]
+fn rate_answers_state_the_rates_pages_figures() {
+    let repo = std::path::Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/.."));
+    let load = |rel: &str| site_tools::read(&repo.join(rel)).unwrap();
+    let cell = |rel: &str, key: &str, wanted: &str, column: &str| -> String {
+        let rows = pycsv::dict_reader(&load(rel)).unwrap();
+        let row = rows
+            .iter()
+            .find(|r| field(r, key) == wanted)
+            .unwrap_or_else(|| panic!("{rel}: no {key} {wanted}"));
+        field(row, column).to_owned()
+    };
+    let dollars = |amount: &str| {
+        let whole: i64 = amount.parse().unwrap();
+        format!("${}", fmt(",", &Json::Int(whole.into())))
+    };
+    let car = |year: &str| {
+        dollars(&cell(
+            "rates/car-limit/car-limit.csv",
+            "income_year",
+            year,
+            "car_limit",
+        ))
+    };
+    let fbt = |column: &str| {
+        cell(
+            "rates/fbt-rate/fbt-rates.csv",
+            "fbt_year_ending",
+            "2027-03-31",
+            column,
+        )
+    };
+    let gic = |quarter: &str| {
+        let rate = cell(
+            "rates/general-interest-charge/general-interest-charge-rates.csv",
+            "quarter_start",
+            quarter,
+            "annual_rate_percent",
+        );
+        format!("{rate}%")
+    };
+    let loan_threshold = dollars(&cell(
+        "rates/study-loan-repayment/study-loan-repayment-2026-27.csv",
+        "basis",
+        "nil",
+        "repayment_income_to",
+    ));
+    let questions = pyjson::loads(&load("_data/accounting_questions.json")).unwrap();
+    let Json::Array(items) = get(&questions, "questions") else {
+        panic!()
+    };
+    for (id, wanted) in [
+        (102, vec![loan_threshold]),
+        (106, vec![gic("2026-10-01"), gic("2027-01-01")]),
+        (108, vec![car("2026-27"), car("2025-26"), car("2024-25")]),
+        (
+            115,
+            vec![
+                format!("{}%", fbt("fbt_rate_percent")),
+                fbt("type_1_gross_up"),
+                fbt("type_2_gross_up"),
+            ],
+        ),
+    ] {
+        let item = items
+            .iter()
+            .find(|q| get(q, "id") == &Json::Int(i64::from(id).into()))
+            .unwrap_or_else(|| panic!("question {id}"));
+        let fact = text_of(get(item, "fact"));
+        for figure in wanted {
+            assert!(
+                fact.contains(&figure),
+                "question {id}: {figure} not in {fact}"
+            );
+        }
+    }
 }
 
 #[test]

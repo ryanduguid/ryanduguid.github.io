@@ -469,6 +469,226 @@
     "upe-answer": {
       "label": "Question 101: unpaid trust distributions to a company",
       "url": "https://duguid.com.au/tools/accounting-questions/company-compliance/#q101"
+    },
+    "study-loan-rates": {
+      "label": "Study and training loan repayment thresholds and rates",
+      "url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates"
+    },
+    "study-loan-indexation": {
+      "label": "Study and training loan indexation rates",
+      "url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-support-loans-indexation-rates"
+    },
+    "mls-rates": {
+      "label": "Medicare levy surcharge income, thresholds and rates",
+      "url": "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+    },
+    "income-tests-ato": {
+      "label": "Income tests",
+      "url": "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/income-tests"
+    },
+    "scholarship-exempt": {
+      "label": "Income Tax Assessment Act 1997, section 51-10",
+      "url": "https://www.ato.gov.au/law/view/document?docid=PAC/19970038/51-10"
+    },
+    "scholarship-exceptions": {
+      "label": "Income Tax Assessment Act 1997, section 51-35",
+      "url": "https://www.ato.gov.au/law/view/document?docid=PAC/19970038/51-35"
+    },
+    "gic-rates": {
+      "label": "General interest charge rates",
+      "url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates"
+    },
+    "gic-no-deduction": {
+      "label": "Denying deductions for ATO interest charges",
+      "url": "https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/deny-deductions-for-ato-interest-charges"
+    },
+    "late-lodgment": {
+      "label": "Failure to lodge on time penalty",
+      "url": "https://www.ato.gov.au/individuals-and-families/paying-the-ato/interest-and-penalties/penalties/failure-to-lodge-on-time-penalty"
+    },
+    "penalty-units": {
+      "label": "Penalty units",
+      "url": "https://www.ato.gov.au/individuals-and-families/paying-the-ato/interest-and-penalties/penalties/penalty-units"
+    },
+    "car-thresholds": {
+      "label": "Car thresholds from 1 July",
+      "url": "https://www.ato.gov.au/businesses-and-organisations/small-business-newsroom/car-thresholds-from-1-july"
+    },
+    "car-limit-years": {
+      "label": "Tradies: be certain about what you can claim",
+      "url": "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tradies-be-certain-about-what-you-can-claim"
+    },
+    "director-id": {
+      "label": "Director ID: who needs to apply and when, ABRS",
+      "url": "https://www.abrs.gov.au/director-identification-number/who-needs-apply-and-when"
+    },
+    "director-id-apply": {
+      "label": "Apply for your director ID, ABRS",
+      "url": "https://www.abrs.gov.au/director-identification-number/apply-director-identification-number"
+    },
+    "asic-fee-indexation": {
+      "label": "Fee indexation, ASIC",
+      "url": "https://www.asic.gov.au/for-business-and-companies/forms-and-fees/all-fees/fee-indexation"
+    },
+    "sg-table": {
+      "label": "Super guarantee percentages",
+      "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee"
+    },
+    "contribution-caps": {
+      "label": "Contributions caps",
+      "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/contributions-caps"
+    },
+    "div296-ato": {
+      "label": "Division 296 tax on large super balances",
+      "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/division-296-tax/division-296-tax-on-large-super-balances"
+    },
+    "redundancy": {
+      "label": "Genuine redundancy payments",
+      "url": "https://www.ato.gov.au/individuals-and-families/jobs-and-employment-types/working-as-an-employee/leaving-your-job/genuine-redundancy-payments"
+    },
+    "etp-schedule": {
+      "label": "Schedule 11: tax table for employment termination payments",
+      "url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-11-tax-table-for-employment-termination-payments"
+    },
+    "lsl-nsw": {
+      "label": "Building and construction long service levy, NSW Government",
+      "url": "https://www.nsw.gov.au/employment/rights-responsibilities/portable-long-service/bci-long-service-payments-scheme/long-service-levy"
+    },
+    "lsl-qld": {
+      "label": "What is the levy?, QLeave",
+      "url": "https://www.qleave.qld.gov.au/building-and-construction/levy-payers/what-is-the-levy"
+    },
+    "lsl-nt": {
+      "label": "Levy payers, NT Build",
+      "url": "https://www.ntbuild.com.au/levy-payers"
+    },
+    "lsl-vic": {
+      "label": "Long service leave charges, LeavePlus",
+      "url": "https://leaveplus.com.au/employers/charges/"
+    },
+    "lsl-sa": {
+      "label": "Employer returns, SA Portable Long Service Leave",
+      "url": "https://saplsl-construction.org.au/employers/how-to-complete-employer-returns"
+    },
+    "lsl-wa": {
+      "label": "2027 employer contribution rate, MyLeave",
+      "url": "https://www.wa.gov.au/government/announcements/myleave-2027-employer-contribution-rate"
+    },
+    "lsl-tas": {
+      "label": "Employers information, TasBuild",
+      "url": "https://tasbuild.com.au/employers-information/"
+    },
+    "lsl-act": {
+      "label": "Building and construction levy determination 2024, ACT",
+      "url": "https://www.legislation.act.gov.au/View/di/2024-12/current/html/2024-12.html"
+    },
+    "fbt-ato-rates": {
+      "label": "Fringe benefits tax rates and thresholds",
+      "url": "https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds"
+    },
+    "franking-allocation": {
+      "label": "Allocating franking credits",
+      "url": "https://www.ato.gov.au/businesses-and-organisations/corporate-tax-measures-and-assurance/imputation/paying-dividends-and-other-distributions/allocating-franking-credits"
+    },
+    "ev-exemption": {
+      "label": "Electric cars exemption",
+      "url": "https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/fringe-benefits-tax/types-of-fringe-benefits/fbt-on-cars-other-vehicles-parking-and-tolls/electric-cars-exemption"
+    },
+    "ev-changes": {
+      "label": "Electric car discount: proposed changes",
+      "url": "https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/electric-car-discount-more-sustainable-fbt-treatment-of-electric-cars"
+    },
+    "sb-cgt": {
+      "label": "Small business CGT concessions eligibility overview",
+      "url": "https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/incentives-and-concessions/small-business-cgt-concessions/small-business-cgt-concessions-eligibility-conditions/cgt-concessions-eligibility-overview"
+    },
+    "sb-cgt-assets": {
+      "label": "Maximum net asset value test",
+      "url": "https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/incentives-and-concessions/small-business-cgt-concessions/small-business-cgt-concessions-eligibility-conditions/maximum-net-asset-value-test"
+    },
+    "sb-cgt-retirement": {
+      "label": "Small business retirement exemption",
+      "url": "https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/incentives-and-concessions/small-business-cgt-concessions/small-business-retirement-exemption"
+    },
+    "sb-cgt-15-year": {
+      "label": "Small business 15-year exemption",
+      "url": "https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/incentives-and-concessions/small-business-cgt-concessions/small-business-15-year-exemption"
+    },
+    "first-home-duty-nsw": {
+      "label": "First Home Buyers Assistance Scheme, Revenue NSW",
+      "url": "https://www.revenue.nsw.gov.au/grants-schemes/assistance-scheme"
+    },
+    "fhog-nsw": {
+      "label": "First Home Owner (New Homes) Grant, Revenue NSW",
+      "url": "https://www.revenue.nsw.gov.au/grants-schemes/first-home-owner-new-homes-grant"
+    },
+    "fhog-vic": {
+      "label": "First Home Owner Grant current rates, SRO Victoria",
+      "url": "https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/first-home-owner-grant-current-rates"
+    },
+    "fhog-qld": {
+      "label": "First home owner grant eligibility, Queensland Revenue Office",
+      "url": "https://qro.qld.gov.au/property-concessions-grants/first-home-grant/eligibility/"
+    },
+    "fhog-wa": {
+      "label": "First home owner grant fact sheet, WA Government",
+      "url": "https://www.wa.gov.au/system/files/2026-10/first-home-owner-grant.pdf"
+    },
+    "fhog-sa": {
+      "label": "First home owner grant details, RevenueSA",
+      "url": "https://www.revenuesa.sa.gov.au/FHOG/grant-details"
+    },
+    "fhog-tas": {
+      "label": "First Home Owner Grant, SRO Tasmania",
+      "url": "https://www.sro.tas.gov.au/first-home-owner/eligibility"
+    },
+    "fhog-nt": {
+      "label": "HomeGrown Territory Grant, NT Government",
+      "url": "https://nt.gov.au/property/home-owner-assistance/buy-build-new-home"
+    },
+    "fhog-act": {
+      "label": "First Home Owner Grant, ACT Revenue Office",
+      "url": "https://www.revenue.act.gov.au/home-buyer-assistance/first-home-owner-grant"
+    },
+    "help-to-buy-scheme": {
+      "label": "Help to Buy scheme, Australian Government",
+      "url": "https://firsthomebuyers.gov.au/australian-government-help-buy-scheme"
+    },
+    "five-percent": {
+      "label": "5% Deposit Scheme, Australian Government",
+      "url": "https://firsthomebuyers.gov.au/australian-government-5-percent-deposit-scheme"
+    },
+    "five-percent-caps": {
+      "label": "5% Deposit Scheme property price caps",
+      "url": "https://firsthomebuyers.gov.au/australian-government-5-percent-deposit-scheme/property-price-caps"
+    },
+    "fhss-amounts": {
+      "label": "About FHSS release amounts",
+      "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-fhss-release-amounts"
+    },
+    "fhss-eligibility": {
+      "label": "Eligibility for the FHSS scheme",
+      "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/eligibility-for-the-fhss-scheme"
+    },
+    "land-vic": {
+      "label": "Land tax current rates, SRO Victoria",
+      "url": "https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-tax-current-rates"
+    },
+    "land-vic-exempt": {
+      "label": "Land tax exemptions and concessions, SRO Victoria",
+      "url": "https://www.sro.vic.gov.au/owning-property/land-tax/exemptions-and-concessions-land-tax"
+    },
+    "clearance": {
+      "label": "Australian residents and clearance certificates",
+      "url": "https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/foreign-residents-and-capital-gains-tax/foreign-resident-capital-gains-withholding/australian-residents-and-clearance-certificates"
+    },
+    "frcgw": {
+      "label": "Foreign resident capital gains withholding overview",
+      "url": "https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/foreign-residents-and-capital-gains-tax/foreign-resident-capital-gains-withholding/foreign-resident-capital-gains-withholding-overview"
+    },
+    "gov-contributions": {
+      "label": "Government super contributions",
+      "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/government-contributions"
     }
   },
   "tools": {
@@ -659,6 +879,86 @@
     "land-tax": {
       "label": "Land tax calculator",
       "url": "/tools/business-calculators/land-tax/"
+    },
+    "study-loan": {
+      "label": "HELP and study loan repayment calculator",
+      "url": "/tools/individual-tax/study-loan/"
+    },
+    "income-tests": {
+      "label": "Income tests calculator",
+      "url": "/tools/individual-tax/income-tests/"
+    },
+    "scholarship": {
+      "label": "Scholarship exemption check",
+      "url": "/tools/individual-tax/scholarship-exemption/"
+    },
+    "penalties": {
+      "label": "ATO penalties and interest calculator",
+      "url": "/tools/business-calculators/ato-penalties-interest/"
+    },
+    "car-limit": {
+      "label": "Car limit for depreciation by year",
+      "url": "/rates/car-limit/"
+    },
+    "asic-fees": {
+      "label": "ASIC fees calculator",
+      "url": "/tools/business-calculators/asic-fees/"
+    },
+    "portable-lsl": {
+      "label": "Portable long service leave levy calculator",
+      "url": "/tools/business-calculators/portable-lsl-levy/"
+    },
+    "sg-history": {
+      "label": "Super guarantee rate by year",
+      "url": "/rates/super-guarantee/"
+    },
+    "super-caps": {
+      "label": "Concessional contributions catch-up calculator",
+      "url": "/tools/individual-tax/concessional-catch-up/"
+    },
+    "div296": {
+      "label": "Division 296 tax calculator",
+      "url": "/tools/business-calculators/division-296/"
+    },
+    "redundancy-pay": {
+      "label": "Redundancy and ETP withholding calculator",
+      "url": "/tools/business-calculators/termination-payment/"
+    },
+    "fbt-rates": {
+      "label": "FBT rate and gross-up rates by year",
+      "url": "/rates/fbt-rate/"
+    },
+    "novated-lease": {
+      "label": "Novated lease calculator",
+      "url": "/tools/individual-tax/novated-lease/"
+    },
+    "cgt-concessions": {
+      "label": "Small business CGT concessions checker",
+      "url": "/tools/business-calculators/cgt-concessions/"
+    },
+    "duty": {
+      "label": "Transfer duty calculator",
+      "url": "/tools/business-calculators/transfer-duty/"
+    },
+    "home-grant": {
+      "label": "First home owner grant calculator",
+      "url": "/tools/business-calculators/first-home-owner-grant/"
+    },
+    "help-to-buy": {
+      "label": "Help to Buy calculator",
+      "url": "/tools/business-calculators/help-to-buy/"
+    },
+    "home-guarantee": {
+      "label": "5% deposit and Home Guarantee calculator",
+      "url": "/tools/business-calculators/home-guarantee/"
+    },
+    "fhss": {
+      "label": "First home super saver calculator",
+      "url": "/tools/individual-tax/fhss/"
+    },
+    "foreign-withholding": {
+      "label": "Foreign resident capital gains withholding calculator",
+      "url": "/tools/business-calculators/foreign-resident-withholding/"
     }
   },
   "topics": [
@@ -911,6 +1211,119 @@
       "fact_checked": "2026-10-29"
     },
     {
+      "id": 102,
+      "topic": "general-tax",
+      "question": "How much can I earn before I have to repay my HECS or HELP debt?",
+      "answer": "Any part of the debt unpaid for more than 11 months is indexed on 1 June each year; the rate on 1 June 2026 was 2.8%.",
+      "steps": [
+        "Add your taxable income, reportable fringe benefits, net investment losses, reportable super contributions and exempt foreign employment income.",
+        "Compare the total, not your salary alone, with the thresholds, and tell your employer about the loan so tax is withheld for it."
+      ],
+      "boundary": "These thresholds are for 2026-27 only; the 2025-26 threshold was $67,000. They do not say whether a voluntary repayment suits you.",
+      "source": "study-loan-rates",
+      "tool": "study-loan",
+      "fact": "You can have repayment income of up to $69,528 in 2026-27 before a compulsory repayment applies. Above that, you repay 15 cents for each dollar over $69,528 up to $129,717, then $9,028 plus 17 cents for each dollar over $129,717. From $186,051, the repayment is 10% of your whole repayment income.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [
+        "study-loan-indexation"
+      ],
+      "keywords": "HECS HELP student loan debt repayment threshold indexation VSL university"
+    },
+    {
+      "id": 103,
+      "topic": "general-tax",
+      "question": "At what income do I pay the Medicare levy surcharge if I have no private hospital cover?",
+      "answer": "The family limits rise by $1,500 for each dependent child after the first. The surcharge is in addition to the 2% Medicare levy.",
+      "steps": [
+        "Add your taxable income, reportable fringe benefits, net investment losses and reportable super contributions; if you have a spouse, include theirs.",
+        "Check your health insurer’s statement for the days you held hospital cover, as extras cover alone does not count."
+      ],
+      "boundary": "The thresholds do not decide whether a policy is appropriate cover, or whether you are exempt from the Medicare levy.",
+      "source": "mls-rates",
+      "tool": "income-tax",
+      "fact": "The Medicare levy surcharge starts above $105,000 of income for a single person in 2026-27, or $210,000 for a family, without appropriate private hospital cover. The rate is 1% up to $123,000 for a single person, 1.25% up to $164,000 and 1.5% above that. The family limits are double those amounts.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [],
+      "keywords": "MLS private health insurance hospital cover high income"
+    },
+    {
+      "id": 104,
+      "topic": "general-tax",
+      "question": "What is adjusted taxable income, and what does it add back?",
+      "answer": "Reportable fringe benefits from an employer exempt from FBT under section 57A, such as a public hospital, are multiplied by 0.53 first; those from other employers count in full. The ATO uses the total for dependant tax offsets, and the low income super tax offset is limited to people with $37,000 or less.",
+      "steps": [
+        "Take reportable fringe benefits and super contributions from your income statement, and work out any rental or share investment loss.",
+        "Leave out any assessable amount released under the first home super saver scheme, then subtract the child support you paid."
+      ],
+      "boundary": "Other tests use other definitions. Income for the Medicare levy surcharge, rebate income and study loan repayment income each add back a different list.",
+      "source": "income-tests-ato",
+      "tool": "income-tests",
+      "fact": "Adjusted taxable income for 2026-27 is your taxable income plus 5 other amounts, less any child support you pay. The amounts added are your adjusted fringe benefits total, target foreign income, total net investment loss, certain tax-free government pensions or benefits and reportable super contributions.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [
+        "gov-contributions"
+      ],
+      "keywords": "ATI income test fringe benefits net investment loss child support family"
+    },
+    {
+      "id": 105,
+      "topic": "general-tax",
+      "question": "Is my scholarship or bursary taxable?",
+      "answer": "The main exceptions are a payment made on condition that you work for the payer or enter a contract mainly for your labour, a Commonwealth education or training payment, and a scholarship not provided principally for educational purposes.",
+      "steps": [
+        "Read the offer for any condition that you become, or stay, an employee or contractor of the payer.",
+        "Keep the offer and proof of full-time enrolment for the period the payment covers."
+      ],
+      "boundary": "This exemption does not cover part-time students, and prizes and awards have their own rules. The check does not decide what a scholarship is principally for.",
+      "source": "scholarship-exempt",
+      "tool": "scholarship",
+      "fact": "No, a scholarship, bursary, educational allowance or educational assistance is exempt from income tax in 2026-27 if you are a full-time student at a school, college or university and no exception applies.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [
+        "scholarship-exceptions"
+      ],
+      "keywords": "student stipend PhD research university exempt income cadetship"
+    },
+    {
+      "id": 106,
+      "topic": "general-tax",
+      "question": "What interest does the ATO charge on a payment plan, and can I claim it as a deduction?",
+      "answer": "The rate changes each quarter, so a plan that runs for several quarters is charged at more than one rate. Paying sooner reduces the total.",
+      "steps": [
+        "Enter the debt, the instalments and the start date in the calculator to compare a plan with paying now.",
+        "When you prepare a tax return, leave out ATO interest incurred on or after 1 July 2025."
+      ],
+      "boundary": "An entity with a substituted accounting period loses the deduction from its next period starting after 1 July 2025. Interest incurred before 1 July 2025 stays deductible for 2024-25 and earlier years.",
+      "source": "gic-rates",
+      "tool": "payment-plan",
+      "fact": "The ATO charges the general interest charge on a payment plan, at 11.51% a year for October to December 2026 and 11.93% for January to March 2027, compounding daily. You cannot deduct interest incurred on or after 1 July 2025, even if the tax debt is for an earlier year.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [
+        "gic-no-deduction",
+        "payment-plans"
+      ],
+      "keywords": "GIC general interest charge tax debt instalments deductible"
+    },
+    {
+      "id": 107,
+      "topic": "general-tax",
+      "question": "What is the penalty for lodging my tax return late?",
+      "answer": "The ATO says it warns you before applying a penalty. With some exceptions, it generally does not penalise an isolated late lodgment or a late return that gives a refund or a nil result. Interest on unpaid tax is separate.",
+      "steps": [
+        "Lodge the overdue return first, even if you cannot pay the tax yet.",
+        "If a penalty notice arrives, check the dates and ask the ATO for remission with evidence of what delayed you."
+      ],
+      "boundary": "These amounts are for individuals and small withholders. The penalty is multiplied by 2 for a medium withholder, 5 for a large withholder and 500 for a significant global entity.",
+      "source": "late-lodgment",
+      "tool": "penalties",
+      "fact": "The penalty for an individual’s return due on or after 1 July 2026 is $364 for each 28 days, or part of 28 days, that it is overdue, up to $1,820. That is one penalty unit for each period, to a maximum of 5.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [
+        "penalty-units"
+      ],
+      "keywords": "failure to lodge FTL fine overdue tax return penalty unit"
+    },
+    {
       "id": 11,
       "topic": "deductions",
       "question": "How do I calculate my working-from-home deduction?",
@@ -1088,6 +1501,25 @@
       ]
     },
     {
+      "id": 108,
+      "topic": "deductions",
+      "question": "What is the car limit for depreciation in 2026-27?",
+      "answer": "The limit also caps the GST credit on a dearer car at one-eleventh of the limit, generally $6,353 for 2026-27.",
+      "steps": [
+        "Use the limit for the year you first used or leased the car, and keep that figure for later years.",
+        "Work out depreciation on the lower of the cost and the limit, then claim only the business share."
+      ],
+      "boundary": "The limit applies to cars designed to carry a load under one tonne and fewer than 9 passengers, so many utes and vans fall outside it. The luxury car tax threshold is a different figure.",
+      "source": "car-thresholds",
+      "tool": "car-limit",
+      "fact": "The car limit is $69,883 for a car first used or leased in 2026-27. It was $69,674 in both 2025-26 and 2024-25. That is the most you can use as the cost when you work out depreciation, however much the car cost.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [
+        "car-limit-years"
+      ],
+      "keywords": "car cost limit depreciation cap business vehicle luxury GST credit ute"
+    },
+    {
       "id": 21,
       "topic": "business-setup",
       "question": "Do I need an ABN for freelance or contracting work?",
@@ -1257,6 +1689,26 @@
       "fact_sources": [
         "ncl"
       ]
+    },
+    {
+      "id": 109,
+      "topic": "business-setup",
+      "question": "Do I need a director ID before I start a company?",
+      "answer": "ASIC charges a separate fee to register the company: $636 from 1 July 2026 for a proprietary company with share capital.",
+      "steps": [
+        "Set up a Digital ID such as myID to at least Standard strength, then apply through ABRS online.",
+        "Give your director ID to the person who keeps the company’s records, and store it securely."
+      ],
+      "boundary": "A sole trader or partner who is not a company director does not need one for that role. The ID identifies a person, so it is not the same as an ABN, ACN or tax file number.",
+      "source": "director-id",
+      "tool": "asic-fees",
+      "fact": "Yes, you must apply for a director ID before you are appointed as a director of a company. The rule was current on 24 December 2026. The application is free, you must make it yourself and you apply only once.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [
+        "director-id-apply",
+        "asic-fee-indexation"
+      ],
+      "keywords": "director identification number DIN ABRS myID register company"
     },
     {
       "id": 31,
@@ -1614,6 +2066,101 @@
       "fact_sources": [
         "sg-rate"
       ]
+    },
+    {
+      "id": 110,
+      "topic": "payroll-super",
+      "question": "Who pays the building and construction long service levy, and what is the rate in each state?",
+      "answer": "In NSW the applicant for the building approval, or the person the work is for, pays. In the NT it is generally the person the work is for. Queensland’s rate combines 0.35% for long service leave with 2 other industry levies.",
+      "steps": [
+        "Check whether the project or your workers are within the scheme in the state where the work is done.",
+        "For a project levy, pay before work starts; for a wage levy, register with the fund and lodge its returns on time."
+      ],
+      "boundary": "The rates above are for construction schemes only. Cleaning, community services and security schemes have other rates, and exemptions can apply. The calculator does not decide who is covered.",
+      "source": "lsl-nsw",
+      "tool": "portable-lsl",
+      "fact": "For 2026-27, New South Wales, Queensland and the Northern Territory charge the levy on the cost of a project, whilst the other states and the ACT charge employers a percentage of wages. The project rates are 0.25% in NSW on work of $250,000 or more including GST, 0.575% in Queensland on $150,000 or more excluding GST and 0.1% in the NT from $1 million to $5 billion. Employers pay 2.7% in Victoria, 2% in South Australia, 0.75% in Western Australia, 2.75% in the ACT and 2.5% in Tasmania, or 1.8% there if they lodge and pay on time.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [
+        "lsl-qld",
+        "lsl-nt",
+        "lsl-vic",
+        "lsl-sa",
+        "lsl-wa",
+        "lsl-act",
+        "lsl-tas"
+      ],
+      "keywords": "portable long service leave LSL levy QLeave LeavePlus TasBuild MyLeave NT Build builder"
+    },
+    {
+      "id": 111,
+      "topic": "payroll-super",
+      "question": "Is the super guarantee rate going up again after 12%?",
+      "answer": "Payday Super changed when employers pay and the earnings the 12% applies to from 1 July 2026, not the percentage.",
+      "steps": [
+        "Check that payroll uses 12% for every pay date from 1 July 2025.",
+        "Check whether an employment contract or award sets a higher rate than the minimum."
+      ],
+      "boundary": "Norfolk Island has a transitional rate, 11% for 2026-27 and 12% from 1 July 2027. Parliament can change the rate.",
+      "source": "sg-table",
+      "tool": "sg-history",
+      "fact": "No further rise is scheduled: the super guarantee rate is 12% for 2026-27, and the ATO’s table keeps it at 12% from 1 July 2027 onwards. It reached 12% on 1 July 2025, up from 11.5% in 2024-25.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [],
+      "keywords": "superannuation SG rate increase 12 per cent employer"
+    },
+    {
+      "id": 112,
+      "topic": "payroll-super",
+      "question": "How much can I put into super in 2026-27 without paying extra tax?",
+      "answer": "You may be able to use unused concessional cap from the previous 5 years if your total super balance was under $500,000 on 30 June 2026. If you are under 75, you may also be able to bring forward up to 3 years of the non-concessional cap, depending on your balance.",
+      "steps": [
+        "Add up what every fund has received since 1 July, including employer contributions still to come.",
+        "Check your total super balance and unused cap in ATO online services before you contribute more."
+      ],
+      "boundary": "Your non-concessional cap is nil if your total super balance on 30 June 2026 was at or above the general transfer balance cap. High earners can also pay Division 293 tax within the cap.",
+      "source": "contribution-caps",
+      "tool": "super-caps",
+      "fact": "The general cap on concessional (before-tax) contributions is $32,500 for 2026-27, and the cap on non-concessional (after-tax) contributions is $130,000. Employer contributions, salary sacrifice and personal contributions you deduct all count towards the $32,500.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [],
+      "keywords": "superannuation contributions cap concessional non-concessional salary sacrifice carry forward bring forward"
+    },
+    {
+      "id": 113,
+      "topic": "payroll-super",
+      "question": "Will I pay extra tax if I have more than $3 million in super?",
+      "answer": "The tax is on earnings, not on the balance itself. The ATO works it out from what your funds report and expects to start sending 2026-27 assessments in the second half of 2027-28.",
+      "steps": [
+        "Add up your balances in every fund, and ask an SMSF’s accountant how its earnings will be reported.",
+        "When an assessment arrives, choose within 60 days if you want your fund to release the money to pay it."
+      ],
+      "boundary": "For 2027-28 and later years, the test looks at the balance at both the start and the end of the year. Child recipients of a super income stream, people with a structured settlement contribution and those who die in 2026-27 are excepted.",
+      "source": "div296-ato",
+      "tool": "div296",
+      "fact": "Yes, Division 296 tax generally applies for 2026-27 if your total super balance is over $3 million on 30 June 2027. The tax is an extra 15% on the share of your super earnings that relates to the balance above $3 million, and a further 10% on the share that relates to any balance above $10 million.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [],
+      "keywords": "Division 296 superannuation $3 million tax large balance SMSF"
+    },
+    {
+      "id": 114,
+      "topic": "payroll-super",
+      "question": "How much of my redundancy payment is tax-free?",
+      "answer": "Any amount above the limit is an employment termination payment, which is taxed at concessional rates up to certain caps.",
+      "steps": [
+        "Count only completed years with that employer, and check that your job itself was abolished.",
+        "Separate wages owing, unused annual leave and unused long service leave, as none of them counts towards the limit."
+      ],
+      "boundary": "The tax-free amount does not apply if you are age pension age or older, leave because your contract ended or are dismissed for disciplinary or inefficiency reasons.",
+      "source": "redundancy",
+      "tool": "redundancy-pay",
+      "fact": "For 2026-27, a genuine redundancy payment is tax-free up to $13,598 plus $6,801 for each completed year of service. After 5 completed years, for example, the limit is $47,603.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [
+        "etp-schedule"
+      ],
+      "keywords": "genuine redundancy tax free limit severance ETP laid off"
     },
     {
       "id": 51,
@@ -2226,6 +2773,85 @@
       "keywords": "UPE unpaid present entitlement Div 7A bucket company Bendel sub-trust TD 2022/11 section 100A Subdivision EA"
     },
     {
+      "id": 115,
+      "topic": "company-compliance",
+      "question": "What are the FBT rate and gross-up rates for the current FBT year?",
+      "answer": "A $1,000 taxable value costs $977.69 of FBT at the type 1 rate and $886.80 at type 2. The same 3 rates applied in the year ending 31 March 2026.",
+      "steps": [
+        "Split the taxable values between benefits with a GST credit and those without.",
+        "Multiply each total by its gross-up rate, add them and apply 47%."
+      ],
+      "boundary": "For an employee’s income statement, use the type 2 rate for reportable fringe benefits, whichever type applied to the FBT. Reporting applies once the taxable value of that employee’s benefits is more than $2,000.",
+      "source": "fbt-ato-rates",
+      "tool": "fbt-rates",
+      "fact": "For the FBT year from 1 April 2026 to 31 March 2027, the FBT rate is 47%, the type 1 gross-up rate is 2.0802 and the type 2 gross-up rate is 1.8868. Use type 1 if you can claim a GST credit for the benefit and type 2 if you cannot.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [
+        "fbt-rate"
+      ],
+      "keywords": "fringe benefits tax rate gross up type 1 type 2 2026 2027"
+    },
+    {
+      "id": 116,
+      "topic": "company-compliance",
+      "question": "What franking rate does a base rate entity use for its dividends?",
+      "answer": "At 25%, the most a company can attach to a $75 dividend is a $25 franking credit. At 30%, the most for a $70 dividend is $30.",
+      "steps": [
+        "Take aggregated turnover, assessable income and base rate entity passive income from the previous year.",
+        "Check the franking account balance before you declare the dividend and issue the statement."
+      ],
+      "boundary": "The franking rate can differ from the rate the company pays this year, because income tax uses the current year’s figures. A company that did not exist last year franks at 25%.",
+      "source": "company-rate",
+      "tool": "company-tax",
+      "fact": "A base rate entity franks its 2026-27 dividends at 25%. A company tests this on the previous year’s figures: aggregated turnover under $50 million and no more than 80% of assessable income from passive sources. Otherwise, the franking rate is 30%.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [
+        "franking-allocation"
+      ],
+      "keywords": "franking credit rate corporate tax rate for imputation purposes 25% 30% dividend small company"
+    },
+    {
+      "id": 117,
+      "topic": "company-compliance",
+      "question": "Are electric cars still exempt from FBT?",
+      "answer": "Registration, insurance, repairs and charging costs for an eligible car are exempt too. The benefit is still reportable, so it can affect income tests such as study loan repayments.",
+      "steps": [
+        "Check the first sale price and date against the luxury car tax threshold for that year, including for a used car.",
+        "Compare the lease with buying the car from after-tax pay, using the calculator."
+      ],
+      "boundary": "A plug-in hybrid has not qualified since 1 April 2025, except in certain conditions. The government has proposed smaller concessions for cars over $75,000 from 1 April 2027 and for all electric cars from 1 April 2029, with existing leases not affected. That was not law on 24 December 2026.",
+      "source": "ev-exemption",
+      "tool": "novated-lease",
+      "fact": "Yes, private use of an eligible electric car is still exempt from FBT for the year ending 31 March 2027, including under a novated lease. The car must be battery electric or hydrogen fuel cell, first held and used on or after 1 July 2022 and never subject to luxury car tax. The luxury car tax threshold for fuel-efficient cars is $91,661 for 2026-27.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [
+        "ev-changes",
+        "car-thresholds"
+      ],
+      "keywords": "EV electric car FBT exemption novated lease discount plug-in hybrid"
+    },
+    {
+      "id": 118,
+      "topic": "company-compliance",
+      "question": "Can I reduce capital gains tax when I sell my small business?",
+      "answer": "The 15-year exemption can remove the whole gain. The retirement exemption has a lifetime limit of $500,000 a person, and someone under 55 must pay the exempt amount into super.",
+      "steps": [
+        "List the business assets and how long each was owned and used in the business, and value everything you, your affiliates and connected entities own.",
+        "Test the basic conditions before the sale contract is signed, then the extra conditions for each concession."
+      ],
+      "boundary": "Shares in a company and interests in a trust must meet extra conditions, and depreciating assets such as equipment do not qualify. The checker covers sale contracts to 30 June 2027.",
+      "source": "sb-cgt",
+      "tool": "cgt-concessions",
+      "fact": "Yes, for a sale in 2026-27 you may use up to 4 small business CGT concessions on an active asset if your aggregated turnover is under $2 million or your net CGT assets are not more than $6 million. The concessions are the 15-year exemption, the 50% active asset reduction, the retirement exemption and the roll-over.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [
+        "sb-cgt-assets",
+        "sb-cgt-15-year",
+        "sb-cgt-retirement"
+      ],
+      "keywords": "small business CGT concessions sell business retirement exemption 15 year active asset Division 152"
+    },
+    {
       "id": 91,
       "topic": "investments-local",
       "question": "Which expenses can I claim for a rental property?",
@@ -2406,6 +3032,141 @@
       "source": "tpb",
       "tool": "",
       "fact": "Before engaging anyone for tax work, check that they are listed on the Tax Practitioners Board register."
+    },
+    {
+      "id": 119,
+      "topic": "investments-local",
+      "question": "Do first home buyers pay stamp duty in NSW?",
+      "answer": "For vacant land you will build on, the exemption covers land worth up to $350,000 and the reduced rate land below $450,000.",
+      "steps": [
+        "Check that neither you nor your spouse or partner has owned residential property in Australia or used the scheme before.",
+        "Plan to move in within 12 months of settlement and to live there for at least 12 continuous months."
+      ],
+      "boundary": "The scheme is for people, not companies or trusts, and at least one buyer must be an Australian citizen or permanent resident. Other states have different limits, which the calculator covers.",
+      "source": "first-home-duty-nsw",
+      "tool": "duty",
+      "fact": "No, an eligible first home buyer pays no transfer (stamp) duty in 2026-27 on a new or existing NSW home worth up to $800,000. A reduced rate applies above $800,000 and below $1 million. Full duty applies from $1 million.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [],
+      "keywords": "First Home Buyers Assistance Scheme transfer duty stamp duty exemption concession New South Wales Newcastle"
+    },
+    {
+      "id": 120,
+      "topic": "investments-local",
+      "question": "How much is the first home owner grant in each state?",
+      "answer": "Value limits apply in some states: $600,000 to buy or $750,000 to build in NSW, up to $750,000 in Victoria and less than $750,000 in Queensland. The Northern Territory has no price limit.",
+      "steps": [
+        "Check the limit for your state against the total of land, building contract and variations.",
+        "Apply through your lender or the revenue office, and keep evidence of when you moved in."
+      ],
+      "boundary": "The grant is for new homes, not established ones, and generally for people who have not owned a home in Australia. Western Australia’s value limit depends on the location. Amounts and end dates change.",
+      "source": "fhog-nsw",
+      "tool": "home-grant",
+      "fact": "For a new home contract signed on 24 December 2026, the grant is $10,000 in New South Wales and Victoria, up to $10,000 in Western Australia, up to $15,000 in South Australia, $20,000 in Tasmania and $30,000 in Queensland. The Northern Territory pays $50,000 through its HomeGrown Territory Grant, and the ACT has no grant.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [
+        "fhog-vic",
+        "fhog-qld",
+        "fhog-wa",
+        "fhog-sa",
+        "fhog-tas",
+        "fhog-nt",
+        "fhog-act"
+      ],
+      "keywords": "FHOG first home buyer grant new build Queensland Victoria Tasmania HomeGrown Territory"
+    },
+    {
+      "id": 121,
+      "topic": "investments-local",
+      "question": "What is the income limit for the Help to Buy scheme?",
+      "answer": "You need a deposit of at least 2%. The government contributes up to 30% of the price of an existing home, or 40% of a new one, and shares in any gain or loss in the same proportion.",
+      "steps": [
+        "Check the price cap for the area where you want to buy, as well as your income.",
+        "Have your notice of assessment ready and apply through a participating lender."
+      ],
+      "boundary": "The scheme is for Australian citizens aged 18 or over who own no property here or overseas, with limited exceptions for single parents. It has 10,000 places each year, so meeting the tests does not guarantee one.",
+      "source": "help-to-buy-scheme",
+      "tool": "help-to-buy",
+      "fact": "The Help to Buy income limit for 2026-27 is $103,000 of taxable income for a single buyer and $165,000 for a single parent or 2 joint buyers. The scheme uses the taxable income on your 2025-26 notice of assessment.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [],
+      "keywords": "shared equity first home income cap Housing Australia 2% deposit"
+    },
+    {
+      "id": 122,
+      "topic": "investments-local",
+      "question": "Can I buy my first home with a 5% deposit and no lenders mortgage insurance?",
+      "answer": "The home must be within the area’s price cap. For capital cities and regional centres, the cap is $1.5 million in New South Wales, $950,000 in Victoria, $1 million in Queensland, $850,000 in Western Australia, $900,000 in South Australia and $700,000 in Tasmania.",
+      "steps": [
+        "Check the price cap for the suburb and postcode, and confirm it with the lender.",
+        "Apply through a participating lender, then find a home within 90 days of pre-approval."
+      ],
+      "boundary": "The guarantee protects the lender, not you, and you still repay the whole loan. You must live in the home, as an investment property does not qualify.",
+      "source": "five-percent",
+      "tool": "home-guarantee",
+      "fact": "Yes, as at 24 December 2026 the Australian Government 5% Deposit Scheme lets an eligible first home buyer borrow with a 5% deposit, and a single parent or legal guardian with 2%. It has had no income limit and no lenders mortgage insurance since 1 October 2025.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [
+        "five-percent-caps"
+      ],
+      "keywords": "First Home Guarantee Home Guarantee Scheme LMI low deposit price cap single parent"
+    },
+    {
+      "id": 123,
+      "topic": "investments-local",
+      "question": "How much can I take out of super for a first home deposit?",
+      "answer": "Each buyer is assessed separately, so a couple can each release their own contributions for the same home.",
+      "steps": [
+        "Ask your fund which contributions were voluntary, as compulsory employer super does not count.",
+        "Request an ATO determination before you become the owner of any Australian property, including the home you are buying."
+      ],
+      "boundary": "You must be at least 18 when you request the determination and generally never have owned property in Australia, including an investment property or vacant land.",
+      "source": "fhss-amounts",
+      "tool": "fhss",
+      "fact": "Under the first home super saver scheme, you can count up to $50,000 of voluntary contributions made since 1 July 2017, and no more than $15,000 from any one year, as at 24 December 2026. You can release all of the after-tax contributions counted and 85% of the before-tax ones, plus associated earnings.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [
+        "fhss-eligibility"
+      ],
+      "keywords": "FHSS FHSSS first home super saver scheme superannuation deposit release"
+    },
+    {
+      "id": 124,
+      "topic": "investments-local",
+      "question": "When do I have to pay land tax in Victoria?",
+      "answer": "The value is the land’s site value, set by the Valuer-General, not the price you paid or the value of the building. Your principal place of residence may be exempt.",
+      "steps": [
+        "List all the Victorian land you own on 31 December and leave out any exempt land.",
+        "Check the site values and exemptions on the assessment, and tell the State Revenue Office about changes."
+      ],
+      "boundary": "The rates above are the general ones. Trusts generally pay from $25,000, absentee owners pay a surcharge and vacant residential land tax is separate.",
+      "source": "land-vic",
+      "tool": "land-tax",
+      "fact": "For the 2027 land tax year, you pay Victorian land tax if your taxable land there is worth $50,000 or more in total at midnight on 31 December 2026. The tax is $500 from $50,000, $975 from $100,000 and $1,350 plus 0.3% of the value over $300,000 from there to $600,000, with higher rates above that.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [
+        "land-vic-exempt"
+      ],
+      "keywords": "Victorian land tax threshold investment property 2027 Melbourne SRO"
+    },
+    {
+      "id": 125,
+      "topic": "investments-local",
+      "question": "Do I need an ATO clearance certificate to sell my house?",
+      "answer": "The certificate is free, can take up to 28 days to issue and is valid for 12 months. The rule applies to your home as well, even if no capital gains tax is due.",
+      "steps": [
+        "Apply as soon as you think of selling, with a separate certificate for each owner on the title.",
+        "Give the certificate to the buyer at or before settlement."
+      ],
+      "boundary": "A foreign resident cannot use a clearance certificate but can ask the ATO to vary the rate. A few transactions do not need a certificate.",
+      "source": "clearance",
+      "tool": "foreign-withholding",
+      "fact": "Yes, if you are an Australian resident selling property under a contract signed since 1 January 2025, you need a clearance certificate whatever the price. Without one by settlement, the buyer must withhold 15% of the sale price and pay it to the ATO.",
+      "fact_checked": "2026-12-24",
+      "fact_sources": [
+        "frcgw"
+      ],
+      "keywords": "FRCGW foreign resident capital gains withholding 15% selling home vendor settlement"
     }
   ]
 }
