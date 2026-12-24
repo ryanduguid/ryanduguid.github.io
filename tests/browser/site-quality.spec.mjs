@@ -849,6 +849,11 @@ test('home matches its viewport visual baseline', async ({ page, browserName }, 
       row.querySelector('time').textContent = '12 December 2026';
     });
   });
+  // The question count is checked as text, so a new answer does not need a new picture.
+  const { questions } = JSON.parse(readFileSync('_data/accounting_questions.json', 'utf8'));
+  const count = page.locator('main a[href="/tools/accounting-questions/"] strong');
+  await expect(count).toHaveText(String(questions.length));
+  await count.evaluate((node) => { node.textContent = '125'; });
   await page.evaluate(() => scrollTo(0, 0));
 
   const viewport = projectKind(testInfo) === 'mobile'
