@@ -2,11 +2,11 @@
 
 Source: https://duguid.com.au/tools/business-calculators/land-tax/
 
-> Annual land tax in the 7 states and territories that levy it, with trust rates and foreign owner surcharges, checked 16 November 2026. The NT has no land tax.
+> Annual land tax for 2026 and 2027 in NSW and Victoria and 2026-27 in Qld, WA, SA, Tasmania and the ACT, with trust rates and foreign owner surcharges.
 
 # Land tax calculator
 
-Land tax for a year in each Australian state and territory that levies it, at the general or trust rates with any foreign owner surcharge, from each revenue office’s current rates.
+Land tax for a full year at the general or trust rates, with any foreign owner surcharge, for the 2026 and 2027 land tax years in New South Wales and Victoria and for 2026-27 in the other states and the ACT.
 
 Published 16 November 2026. Last checked 16 November 2026.
 
@@ -24,11 +24,11 @@ Trust rates are a special trust’s in New South Wales, the trust surcharge rate
 
 The surcharge value is the land value the New South Wales or Tasmanian surcharge applies to, as set out below the calculator; elsewhere a surcharge applies to the taxable land value. The calculator has no foreign or absentee rates for Western Australia or South Australia.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026 land tax year, New South Wales, total taxable land value $1,100,000.00. Land tax for the year $500.00 Rate applied $100 plus 1.6% of the value over $1,075,000
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026 and 2027 land tax years, New South Wales, total taxable land value $1,100,000.00. Land tax for the year $500.00 Rate applied $100 plus 1.6% of the value over $1,075,000
 
 ## How the land tax calculator works
 
-The calculator applies one state or territory’s general or trust scale to a total taxable land value for a full year. Below the threshold tax is nil; the Australian Capital Territory and New South Wales special trusts have no threshold. Above it, each scale charges a base amount plus a percentage over the band threshold, except Victoria’s flat $500 from $50,000 and $975 from $100,000 up to $300,000. South Australia rounds each excess up to the next $100 and makes land tax under $20 nil (Land Tax Act 1936 (SA) s 6). Tasmania rounds to 10 cents, rounding up only if over 5 cents remain (Land Tax Rating Act 2000 (Tas) s 7). The Australian Capital Territory adds its $1,778 fixed charge to the valuation charge for the full-year amount. Scales are current on 16 November 2026: the 2026 calendar year in New South Wales and Victoria, and the 2026-27 financial year in Queensland, Western Australia, South Australia, Tasmania and the Australian Capital Territory.
+The calculator applies one state or territory’s general or trust scale to a total taxable land value for a full year. Below the threshold tax is nil; the Australian Capital Territory and New South Wales special trusts have no threshold. Above it, each scale charges a base amount plus a percentage over the band threshold, except Victoria’s flat $500 from $50,000 and $975 from $100,000 up to $300,000. South Australia rounds each excess up to the next $100 and makes land tax under $20 nil (Land Tax Act 1936 (SA) s 6). Tasmania rounds to 10 cents, rounding up only if over 5 cents remain (Land Tax Rating Act 2000 (Tas) s 7). The Australian Capital Territory adds its $1,778 fixed charge to the valuation charge for the full-year amount. Scales cover the 2026 and 2027 land tax years in New South Wales and Victoria, with the same rates in both years, and the 2026-27 financial year in Queensland, Western Australia, South Australia, Tasmania and the Australian Capital Territory.
 
 Worked figures match published revenue-office examples. Revenue NSW gives $500 on $1,100,000, $9,600 for a special trust on $600,000, and $2,100 land tax plus $60,000 surcharge on $1,200,000. Victoria’s State Revenue Office gives $5,550 on $1,100,000, and $44,650 on $1,000,000 at general absentee rates. Queensland Revenue Office gives $1,300 on $680,000 and $87,000 on $6,400,000 for an individual, $106,500 on $6,400,000 for a company, $8,420 on $760,000 for a self-managed super fund trustee, and on $400,000 for an absentee or foreign company the statutory surcharge over $349,999 is $1,500.03 ($3,800.03 total). RevenueSA gives $2,670 on $1,470,000, and Tasmania’s surcharge guideline gives $8,000 on $400,000. Hand-worked checks cover the rest: $6,250 on $1,500,000 in Western Australia with $1,680 metropolitan region improvement tax, $2,500 at South Australia’s trust rates on $500,000, $3,237.50 on $600,000 in Tasmania and $7,418 on an average unimproved value of $600,000 in the Australian Capital Territory with $4,500 foreign ownership surcharge.
 
