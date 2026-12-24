@@ -8,11 +8,25 @@
   <updated>2026-12-25T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
   <entry>
+    <title>Updated the Reformed Agent page and llms.txt from v0.25.2 to v0.25.8, covering…</title>
+    <link href="https://duguid.com.au/changelog/#entry-1f0f5d1578d8c63f" />
+    <id>https://duguid.com.au/changelog/#entry-1f0f5d1578d8c63f</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Updated the Reformed Agent page and llms.txt from v0.25.2 to v0.25.8, covering the v0.25.7 settings, local-only and encrypted mail fixes and v0.25.8’s approval checks on input sent to shells and interpreters.</summary>
+  </entry>
+  <entry>
     <title>The JobSeeker payment calculator now works pharmaceutical allowance from 1…</title>
     <link href="https://duguid.com.au/changelog/#entry-a779dded94f2ea19" />
     <id>https://duguid.com.au/changelog/#entry-a779dded94f2ea19</id>
     <updated>2026-12-25T00:00:00Z</updated>
     <summary>The JobSeeker payment calculator now works pharmaceutical allowance from 1 January 2027, at $7.20 a fortnight single and $3.60 partnered. Before, it stopped the allowance at 31 December 2026. Days in 2026 keep $7.00 and $3.50.</summary>
+  </entry>
+  <entry>
+    <title>Reformed Agent v0.25.8</title>
+    <link href="https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.8" />
+    <id>https://duguid.com.au/changelog/#entry-6b48cac901f643b9</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Reformed Agent: release v0.25.8.</summary>
   </entry>
   <entry>
     <title>The pages for ATO benchmarks, company tax and franking, trust distributions…</title>

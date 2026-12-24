@@ -13,6 +13,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+25 December 2026 | Updated the Reformed Agent page and llms.txt from v0.25.2 to v0.25.8, covering the v0.25.7 settings, local-only and encrypted mail fixes and v0.25.8’s approval checks on input sent to shells and interpreters.
 25 December 2026 | The JobSeeker payment calculator now works pharmaceutical allowance from 1 January 2027, at $7.20 a fortnight single and $3.60 partnered. Before, it stopped the allowance at 31 December 2026. Days in 2026 keep $7.00 and $3.50.
 24 December 2026 | The pages for ATO benchmarks, company tax and franking, trust distributions, Payday Super timing, construction WIP and Monthly Close Controls describe the 23 December releases.
 24 December 2026 | Australian Accounting Skills v0.18.0 replaces v0.17.0 in the installation guide, the pages that name it and the agent skills manifest. Its Claude Code plugin starts Aus Accounting MCP 0.17.2 and, on x86-64 Windows and Linux, installs the calculators with it.
@@ -267,6 +268,7 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+25 December 2026 | Reformed Agent | v0.25.8
 24 December 2026 | Subcontractor ledger skills for construction and mining | v0.18.0
 24 December 2026 | Reformed Agent | v0.25.7
 24 December 2026 | Reformed Agent | v0.25.6
@@ -404,6 +406,9 @@ Published 30 August 2026. Last reviewed 24 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- Reformed Agent page: https://duguid.com.au/reformed-agent/
+- llms.txt: https://duguid.com.au/llms.txt
+- v0.25.8: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.8
 - JobSeeker payment calculator: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
 - ATO benchmarks: https://duguid.com.au/tools/ato-benchmarks/
 - company tax and franking: https://duguid.com.au/tools/company-tax-franking/
@@ -482,7 +487,6 @@ Published 30 August 2026. Last reviewed 24 December 2026.
 - profit vs cash flow case: https://duguid.com.au/examples/profit-vs-cash-flow/
 - au-fpa-pack v0.14.0: https://github.com/ryanduguid/OzFPA/releases/tag/v0.14.0
 - Australian Accounting Skills v0.14.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.14.0
-- Reformed Agent page: https://duguid.com.au/reformed-agent/
 - v0.25.2: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.2
 - au-fpa-pack v0.13.0: https://github.com/ryanduguid/OzFPA/releases/tag/v0.13.0
 - family trust resolutions: https://duguid.com.au/tools/accounting-questions/company-compliance/#q86
