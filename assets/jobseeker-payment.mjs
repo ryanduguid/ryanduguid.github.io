@@ -3,13 +3,14 @@
 
 // JobSeeker payment rate a fortnight under Benefit Rate Calculator B (Social Security Act 1991 s 1068,
 // compilation 234 of 20 September 2026): the `jobseeker-payment` command of ryanduguid/australian-accounting
-// (main at 415d87b, packages/australian-tax-calculators/src/engine/jobseeker_payment.rs) ported line for line,
+// (australian-tax-calculators 2.3.6, src/engine/jobseeker_payment.rs) ported line for line,
 // with its inputs, refusal codes and the order it checks them, in the command's 40-digit decimal context
 // (withholding-decimal.mjs). The indexed rates are the DSS Social Security Guide's (5.1.8.20 and 5.1.10.20)
 // and Services Australia's guides and JobSeeker pages, read on 2 December 2026, for days from 1 July 2026
-// to 19 March 2027 (pharmaceutical allowance to 31 December 2026). A rate above nil that includes pharmaceutical
-// allowance is at least that allowance: s 43(4) and (5) of the Social Security (Administration) Act 1999
-// (compilation 164 of 19 September 2026, read 22 December 2026).
+// to 19 March 2027. Pharmaceutical allowance from 1 January 2027 is DSS's 'Social Security Payment Parameters,
+// 1 January 2027 indexation', read on 24 December 2026. A rate above nil that includes pharmaceutical allowance is
+// at least that allowance: s 43(4) and (5) of the Social Security (Administration) Act 1999 (compilation 164 of
+// 19 September 2026, read 22 December 2026).
 
 import { field, flag, longDay as jobseekerDay, money, parseDate, readFields, refuse, scope } from './aa-command.mjs';
 import { add, cents, cmp, dec, div, int, max, mul, q, sub } from './withholding-decimal.mjs';
@@ -17,7 +18,6 @@ import { add, cents, cmp, dec, div, int, max, mul, q, sub } from './withholding-
 export const JOBSEEKER_YEARS = ['2026-27'];
 export const JOBSEEKER_FIRST = '2026-07-01';
 export const JOBSEEKER_LAST = '2027-03-19';
-export const PHARMACEUTICAL_UNTIL = '2026-12-31';
 
 /** The facts every case needs: [key, what it states]. */
 export const JOBSEEKER_FACTS = /** @type {const} */ ([
@@ -49,8 +49,11 @@ export const JOBSEEKER_RATES = /** @type {const} */ ([
 
 /** Annual energy supplement by column (SS Guide 5.1.10.20, point 1068-C3 * 26), not indexed. */
 const ENERGY = /** @type {const} */ (['228.80', '247.00', '205.40']);
-/** Pharmaceutical allowance a fortnight, single then partnered, indexed on 1 January. */
-const PHARMACEUTICAL = /** @type {const} */ (['7.00', '3.50']);
+/** Pharmaceutical allowance a fortnight [single, partnered], indexed each 1 January, from each date to JOBSEEKER_LAST. */
+const PHARMACEUTICAL = /** @type {const} */ ([
+  ['2026-07-01', ['7.00', '3.50']],
+  ['2027-01-01', ['7.20', '3.60']],
+]);
 
 /** @param {import('./withholding-decimal.mjs').Q} a @param {import('./withholding-decimal.mjs').Q} b */
 const min = (a, b) => (cmp(b, a) < 0 ? b : a);
@@ -60,14 +63,17 @@ const FREE_AREA = int(150);
 const BAND_WIDTH = int(106);
 const UPPER_THRESHOLD = int(256);
 
+/** The row of a dated table in force on a covered day. @template {readonly [string, readonly string[]]} T
+ * @param {readonly T[]} table @param {string} day */
+const inForce = (table, day) => /** @type {T} */ (table.findLast(([from]) => from <= day));
+
 /** @param {unknown} given */
 function period(given) {
   const day = typeof given === 'string' && parseDate(given) !== null ? given : null;
   if (day === null || day < JOBSEEKER_FIRST || day > JOBSEEKER_LAST) {
     refuse('jobseeker_payment.date_uncovered', 'Not computed: date must be a YYYY-MM-DD day from 1 July 2026 to 19 March 2027, the days the indexed rates were read for.');
   }
-  const indexed = /** @type {(typeof JOBSEEKER_RATES)[number]} */ ([...JOBSEEKER_RATES].reverse().find((r) => r[0] <= day));
-  return { day, indexed };
+  return { day, indexed: inForce(JOBSEEKER_RATES, day) };
 }
 
 /** @param {unknown} given @param {boolean} partnered @param {bigint} income */
@@ -130,9 +136,6 @@ function jobseekerCase(call) {
   }
   const [situation, column, carer] = sit;
   const pharmaceutical = flag(field(fields, 'pharmaceutical_allowance').value, 'pharmaceutical_allowance');
-  if (pharmaceutical && day > PHARMACEUTICAL_UNTIL) {
-    refuse('jobseeker_payment.pharmaceutical_uncovered', 'Not computed: pharmaceutical allowance is indexed on 1 January and its rate was read for days to 31 December 2026 only.');
-  }
   const ownCents = money(field(fields, 'ordinary_income').dec);
   const partnerIncomeCents = money(field(fields, 'partner_income').dec);
   const status = partnerStatus(field(fields, 'partner').value, column === 2, partnerIncomeCents);
@@ -167,7 +170,7 @@ export function jobseekerPayment(call) {
   const mbr = dec(indexed[1][column]); // eslint-disable-line security/detect-object-injection -- column is 0, 1 or 2 from this module's own list
   const energyAnnual = dec(ENERGY[column]); // eslint-disable-line security/detect-object-injection -- column is 0, 1 or 2 from this module's own list
   const energyFortnight = div(energyAnnual, FORTNIGHTS);
-  const pharma = c.pharmaceutical ? dec(PHARMACEUTICAL[column === 2 ? 1 : 0]) : NIL; // eslint-disable-line security/detect-object-injection -- the index is 0 or 1
+  const pharma = c.pharmaceutical ? dec(inForce(PHARMACEUTICAL, c.day)[1][column === 2 ? 1 : 0]) : NIL;
   const partnerMbr = dec(indexed[1][2]);
   const partnerEnergy = dec(ENERGY[2]);
 
