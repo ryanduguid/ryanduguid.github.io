@@ -86,9 +86,9 @@ Last reviewed 23 December 2026.
 
 ### Latest tool releases
 
+- Xero trial balance CSV export tool v1.0.3 23 December 2026
+- Workpaper Review Gate v1.4.2 23 December 2026
 - TheWIPTally construction WIP schedule v1.0.2 23 December 2026
-- Trust distribution worksheets for professional review v1.1.2 23 December 2026
-- Payday Super receipt evidence v1.0.2 23 December 2026
 
 ## Contributions to other projects
 
@@ -117,9 +117,8 @@ Last reviewed 23 December 2026.
 - Open the 45-day example: https://duguid.com.au/examples/profit-vs-cash-flow/
 - Source data: https://duguid.com.au/assets/examples/lumbridge/sensitivity.json
 - Set up AI tools: https://duguid.com.au/tools/australian-tax-ai-agents/#install
+- Xero trial balance CSV export tool v1.0.3: https://duguid.com.au/tools/xero-trial-balance/
 - TheWIPTally construction WIP schedule v1.0.2: https://duguid.com.au/tools/wip-schedule/
-- Trust distribution worksheets for professional review v1.1.2: https://duguid.com.au/tools/trust-distributions/
-- Payday Super receipt evidence v1.0.2: https://duguid.com.au/tools/payday-super/
 - Lodgeit: https://lodgeit.net.au/ai-that-calculates/
 - conformance-passed: https://lodgeit.org/coal-lsl.html
 - OpenAccountants: https://www.openaccountants.com/
@@ -4863,7 +4862,7 @@ Release ato-benchmark-compare/v1.0.3 (23 December 2026) keeps that gate. A mappi
 
 A bucket a ratio needs is absent from the supplied totals, and reaches the comparison as exactly the nil that a genuine zero produces. Where that bucket is cost of sales and the business type’s key ratio is cost of sales to turnover, the ATO’s own fallback to total expenses triggers on that nil, so the effect also reaches which ratio is marked key. The 2 output paths resolve this differently, on purpose.
 
-This is not the same as a profit and loss account with no mapping entry. The tool raises a mapping error listing the first 20 unmapped rows and counting the rest, and the command line exits before any comparison, so that input reaches neither output path. Here the mapping is complete, but a bucket has nothing mapped to it.
+This is not the same as a profit and loss account with no mapping entry. The tool raises a mapping error listing the first 20 unmapped rows and counting the rest, and the command line exits before any comparison, so that input reaches neither output path. Here the mapping is complete, but a bucket is empty.
 
 Behaviour | Command line text and JSON | Python library payload
 A ratio whose buckets were not supplied | Emitted as a computed figure, typically 0.0000, with no marker separating it from an established nil. | Value withheld as null, status not_supplied.

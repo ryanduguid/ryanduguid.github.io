@@ -86,9 +86,9 @@ Last reviewed 23 December 2026.
 
 ### Latest tool releases
 
+- Xero trial balance CSV export tool v1.0.3 23 December 2026
+- Workpaper Review Gate v1.4.2 23 December 2026
 - TheWIPTally construction WIP schedule v1.0.2 23 December 2026
-- Trust distribution worksheets for professional review v1.1.2 23 December 2026
-- Payday Super receipt evidence v1.0.2 23 December 2026
 
 ## Contributions to other projects
 
@@ -117,9 +117,8 @@ Last reviewed 23 December 2026.
 - Open the 45-day example: https://duguid.com.au/examples/profit-vs-cash-flow/
 - Source data: https://duguid.com.au/assets/examples/lumbridge/sensitivity.json
 - Set up AI tools: https://duguid.com.au/tools/australian-tax-ai-agents/#install
+- Xero trial balance CSV export tool v1.0.3: https://duguid.com.au/tools/xero-trial-balance/
 - TheWIPTally construction WIP schedule v1.0.2: https://duguid.com.au/tools/wip-schedule/
-- Trust distribution worksheets for professional review v1.1.2: https://duguid.com.au/tools/trust-distributions/
-- Payday Super receipt evidence v1.0.2: https://duguid.com.au/tools/payday-super/
 - Lodgeit: https://lodgeit.net.au/ai-that-calculates/
 - conformance-passed: https://lodgeit.org/coal-lsl.html
 - OpenAccountants: https://www.openaccountants.com/
