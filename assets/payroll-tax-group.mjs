@@ -10,6 +10,7 @@
 // tests compare.
 
 import { field, flag, money, parseDecimal, readFields, refuse, scope } from './aa-command.mjs';
+import { CENTS_CLAUSES } from './payroll-tax.mjs';
 
 export const PAYROLL_GROUP_YEARS = ['2026-27'];
 
@@ -40,6 +41,8 @@ const most = (a, b) => (cmp(a, b) >= 0 ? a : b);
 /** @param {number} dollars @returns {Q} */
 const whole = (dollars) => [BigInt(dollars), 1n];
 const NIL = whole(0);
+/** An amount of at least nil with its cents dropped. @param {Q} q @returns {Q} */
+const floor = ([n, d]) => [n / d, 1n];
 
 /** A value of at least nil, half up to the cent, as the command renders an amount (every amount here is
  * a sum of wages, a share of one or a difference never below nil). @param {Q} q */
@@ -359,8 +362,9 @@ const named = (index, value, what) => (value === undefined || (Array.isArray(val
 
 /** The jurisdiction's deduction base on the group's Australian wages, and its rates as the command shows them.
  * @param {string} place @param {Q} gaw @param {number} exponent the least exponent of the members' wage strings
+ * @param {Q} [paid] the Australian wages with any cents `gaw` drops, on which Queensland's rate turns (s 10(2))
  * @returns {[Q, Record<string, string>]} */
-export function deductionBase(place, gaw, exponent) {
+export function deductionBase(place, gaw, exponent, paid = gaw) {
   const over = (/** @type {number} */ t) => most(NIL, sub(gaw, whole(t)));
   const above = (/** @type {number} */ t) => cmp(gaw, whole(t)) > 0;
   switch (place) {
@@ -369,7 +373,7 @@ export function deductionBase(place, gaw, exponent) {
       { threshold: '1000000', phase_out_from: '3000000', phase_out_rate: '0.5', rate: '0.0485', surcharge_threshold: '10000000',
         second_surcharge_threshold: '100000000', surcharge_rate: '0.005' }];
     case 'qld': return [most(NIL, sub(whole(1300000), div(over(1300000), whole(7)))),
-      { threshold: '1300000', rate: above(6500000) ? '0.0495' : '0.0475', levy_threshold: '10000000', levy_rate: '0.0025',
+      { threshold: '1300000', rate: cmp(paid, whole(6500000)) > 0 ? '0.0495' : '0.0475', levy_threshold: '10000000', levy_rate: '0.0025',
         additional_levy_threshold: '100000000', additional_levy_rate: '0.005' }];
     case 'wa': return [most(NIL, sub(whole(1000000), div(mul(over(1000000), whole(1000000)), whole(6500000)))),
       { threshold: '1000000', upper_threshold: '7500000', rate: '0.055' }];
@@ -474,7 +478,9 @@ function excessOrder(fields, index, place, dge, members, persons) {
   return order;
 }
 
-/** The group's amounts as the command's steps, the rates shown and whether a member is liable.
+/** The group's amounts as the command's steps, the rates shown and whether a member is liable. In Victoria,
+ * Queensland and South Australia the cents of the group's taxable and interstate wages are dropped once each is
+ * totalled, and in Victoria and Queensland so are the deduction's; one that covers Queensland wages covers their cents.
  * @param {string} place @param {{nil: boolean}} act @param {number[]} members @param {Person[]} persons
  * @param {boolean} claims */
 function groupSteps(place, act, members, persons, claims) {
@@ -483,23 +489,32 @@ function groupSteps(place, act, members, persons, claims) {
   const gaw = add(gtw, giw);
   /** @type {[string, Q][]} */
   const steps = [['taxable_wages', gtw], ['interstate_wages', giw], ['australian_wages', gaw]];
+  const drops = CENTS_CLAUSES.has(place);
+  const taxable = drops ? floor(gtw) : gtw;
+  const australian = drops ? add(taxable, floor(giw)) : gaw;
+  if (cmp(taxable, gtw) !== 0) steps.push(['whole_taxable_wages', taxable]);
+  if (cmp(australian, gaw) !== 0) steps.push(['whole_australian_wages', australian]);
   const floored = claims && act.nil;
   let liable = true;
   /** @type {Record<string, string>} */
   let rates = {};
-  if (gaw[0] === 0n) {
+  if (australian[0] === 0n) {
     steps.push(['group_deduction', NIL]);
     liable = !floored;
   } else {
     const exponent = Math.min(0, ...members.map((p) => persons[p].exponent));
-    const [base, shown] = deductionBase(place, gaw, exponent);
+    const [base, shown] = deductionBase(place, australian, exponent, gaw);
     rates = shown;
     steps.push(['australian_deduction', base]);
-    if (floored && cmp(gaw, whole(Number(shown.threshold))) <= 0) {
+    // The clause that frees a group is not a formula, so it tests the wages as paid, but South Australia's
+    // cl 9(4) sets a rate only by a formula amount in whole dollars.
+    if (floored && cmp(place === 'sa' ? australian : gaw, whole(Number(shown.threshold))) <= 0) {
       steps.push(['group_deduction', NIL]);
       liable = false;
     } else {
-      const shared = div(mul(least(base, gaw), gtw), gaw);
+      const shared = drops && place !== 'sa'
+        ? least(place === 'qld' ? gtw : taxable, floor(div(mul(base, taxable), australian)))
+        : div(mul(least(base, australian), taxable), australian);
       steps.push(['deduction', shared], ['group_deduction', claims ? shared : NIL]);
     }
   }
@@ -516,7 +531,7 @@ function dgeSteps(place, dge, persons, steps, order, liable, gtw, gaw) {
   const deduction = steps[steps.length - 1][1];
   const own = persons[dge].taxable;
   if (place !== 'qld') {
-    if (cmp(own, deduction) < 0) belowDeduction();
+    if (cmp(CENTS_CLAUSES.has(place) ? floor(own) : own, deduction) < 0) belowDeduction();
   } else {
     const claimed = least(deduction, own);
     const excess = sub(deduction, claimed);

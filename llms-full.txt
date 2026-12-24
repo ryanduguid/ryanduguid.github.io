@@ -1008,7 +1008,7 @@ Car limit and GST credit cap (2025-26 $69,674 / $6,334; 2026-27 $69,883 / $6,353
 Working from home fixed rate method (Keisha 843 hours, Yang 567 hours plus furniture and Piruntha 560 hours) | ATO (PCG 2023/1) | 2024-25 and 2025-26 (70 cents per hour) | Reproduced to the cent and whole-dollar return amount; source read 22 November 2026; automated test active 7 December 2026 | scripts/work-expenses.test.mjs (ATO and PCG 2023/1 fixed rate test)
 NSW payroll tax ($1,500,000 NSW wages; $900,000 of $3,000,000 Australian wages interstate deduction) | Revenue NSW (Thresholds and rates) | 2026-27 ($1,200,000 threshold, 5.45% rate) | Reproduced exactly; source read 17 November 2026; automated test active 7 December 2026 | scripts/business-calculators.test.mjs (Revenue NSW payroll tax test)
 Victoria payroll tax phase-out and surcharges (Example 1: $4,200,000 wages; Example 2: $80m VIC of $150m Australian wages) | State Revenue Office Victoria | 2025-26 and 2026-27 (unchanged thresholds and 4.85% metro rate) | Reproduced to the cent; source read 17 November 2026; automated test active 7 December 2026 | scripts/business-calculators.test.mjs (SRO Victoria payroll tax test)
-Queensland payroll tax interstate deduction ($1,356,789 QLD wages of $1,789,776 Australian wages) | Queensland Revenue Office (Payroll tax deductions) | 2026-27 ($1,300,000 threshold) | Reproduced to the dollar ($932,459.64 unrounded); source read 17 November 2026; automated test active 7 December 2026 | scripts/business-calculators.test.mjs (QRO payroll tax deduction test)
+Queensland payroll tax interstate deduction ($1,356,789 QLD wages of $1,789,776 Australian wages) | Queensland Revenue Office (Payroll tax deductions) | 2026-27 ($1,300,000 threshold) | $932,459, as section 95 of the Payroll Tax Act 1971 (Qld) drops the cents of $932,459.64, where the example rounds up to $932,460; source read 17 November 2026; automated test active 7 December 2026 | scripts/business-calculators.test.mjs (QRO payroll tax deduction test)
 Western Australia payroll tax ($1,104,000 annual wages; $1,200,000 local and $1,000,000 of $4,000,000 interstate) | RevenueWA (Payroll tax employer guide) | 2026-27 ($1,000,000 threshold, 5.5% rate) | $1,104,000 reproduced exactly; local and interstate examples retain cents where guide rounds deduction to the dollar first; source read 17 November 2026; automated test active 7 December 2026 | scripts/business-calculators.test.mjs (RevenueWA payroll tax test)
 South Australia payroll tax deductions and phased rate ($800,000 of $1,600,000; $500,000 of $2,000,000) | RevenueSA (Guide to Legislation 2026-27, v2026-27.01) | 2026-27 ($1,500,000 threshold, Sch 1 cl 5(2) phased rate) | Deductions reproduced exactly; phased rate follows statutory 2.475% where guide table truncates to 2.47%; source read 17 November 2026; automated test active 7 December 2026 | scripts/business-calculators.test.mjs (RevenueSA payroll tax test)
 Tasmania payroll tax annual adjustment (Example 1: $2,400,000 TAS only; Example 2: $2,400,000 of $3,000,000) | State Revenue Office Tasmania | 2025-26 and 2026-27 (unchanged 4% and 6.1% tiers) | Reproduced exactly; source read 17 November 2026; automated test active 7 December 2026 | scripts/business-calculators.test.mjs (SRO Tasmania payroll tax test)
@@ -6986,6 +6986,8 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+24 December 2026 | The land tax calculator covers the 2027 land tax year for New South Wales and Victoria as well as 2026. Both States keep the same thresholds and rates.
+24 December 2026 | The payroll tax calculator and its group, monthly and reconciliation versions drop the cents that Victoria’s, Queensland’s and South Australia’s Acts disregard in a formula. Queensland wages of $1,356,789 of $1,789,776 are taxed $20,155.68, not $20,155.64.
 24 December 2026 | The first home owner grant calculator takes contracts to 30 June 2027, when Tasmania’s current grant ends, and shows the date its rules were read beside each result. For a home bought in New South Wales, Queensland or Western Australia, enter an unencumbered value above the price and the transfer duty is worked out on that value; a Queensland price below it can rule out the first home concession. A home built in Western Australia is tested against the cap with the land at the greater of its price and its unencumbered value, and the page gives the date to value that land and lists the prior ownership rules for Queensland, South Australia and the Northern Territory.
 24 December 2026 | The Victorian property taxes calculator covers 2027 as well as 2025 and 2026, and lists the vacant residential land tax exemptions and the 15 February 2027 notification date.
 24 December 2026 | BAS due dates adds the 2026-27 lodgment and payment dates for tax returns and FBT returns lodged by a registered tax agent, with the condition on each and its ATO page.
@@ -7355,6 +7357,11 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
+- payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
+- group: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
+- monthly: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
+- reconciliation: https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/
 - first home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - Victorian property taxes calculator: https://duguid.com.au/tools/business-calculators/vic-property-taxes/
 - BAS due dates: https://duguid.com.au/tools/bas-due-dates/#tax-agent-returns
@@ -7372,7 +7379,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - comparison: https://duguid.com.au/tools/depreciation-rates/compare/
 - business calculators: https://duguid.com.au/tools/business-calculators/
 - individual tax calculators: https://duguid.com.au/tools/individual-tax/
-- land tax: https://duguid.com.au/tools/business-calculators/land-tax/
 - transfer duty: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - foreign purchaser surcharges: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
 - unused leave: https://duguid.com.au/tools/business-calculators/unused-leave/
@@ -7390,7 +7396,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - Division 293: https://duguid.com.au/tools/individual-tax/division-293/
 - income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - privacy page: https://duguid.com.au/privacy/
-- Monthly payroll tax: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
 - thin capitalisation for financial entities: https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/
 - thin capitalisation: https://duguid.com.au/tools/business-calculators/thin-capitalisation/
 - accounting answers: https://duguid.com.au/tools/accounting-questions/
@@ -11642,16 +11647,16 @@ Link to question 97
 
 ### When does an investment property become liable for land tax in NSW?
 
-For owners entitled to the general threshold, NSW land tax for the 2026 land tax year applies when the combined taxable value of their non-exempt NSW land exceeds $1,075,000. Some trusts and related companies do not qualify for that threshold, and foreign-owner surcharge land tax has no tax-free threshold. Check ownership, land values, exemptions and any surcharge conditions for the relevant NSW land tax year.
+For owners entitled to the general threshold, NSW land tax for the 2026 and 2027 land tax years applies when the combined taxable value of their non-exempt NSW land exceeds $1,075,000. Some trusts and related companies do not qualify for that threshold, and foreign-owner surcharge land tax has no tax-free threshold. Check ownership, land values, exemptions and any surcharge conditions for the relevant NSW land tax year.
 
 1. Reconcile all relevant NSW landholdings, ownership interests and valuation notices.
 2. Use Revenue NSW’s current assessment guidance and retain the calculation and exemption evidence.
 
 Purchase price and one property’s value alone do not establish the full land tax position.
 
-Land tax calculator · Land tax · Preparing for the 2026 land tax year, Revenue NSW · Land tax thresholds and rates, Revenue NSW
+Land tax calculator · Land tax · Preparing for land tax in 2027, Revenue NSW · Land tax thresholds and rates, Revenue NSW
 
-The bold answer was checked on 16 December 2026.
+The bold answer was checked on 24 December 2026.
 
 Link to question 98
 
@@ -11737,7 +11742,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 97: https://duguid.com.au/tools/accounting-questions/investments-local/#q97
 - Land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
 - Land tax: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/land-tax
-- Preparing for the 2026 land tax year, Revenue NSW: https://www.revenue.nsw.gov.au/news-media-releases/preparing-for-the-2026-land-tax-year
+- Preparing for land tax in 2027, Revenue NSW: https://www.revenue.nsw.gov.au/news-media-releases/preparing-for-land-tax-in-2027
 - Land tax thresholds and rates, Revenue NSW: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/land-tax/understanding-land-tax/thresholds-and-rates
 - Link to question 98: https://duguid.com.au/tools/accounting-questions/investments-local/#q98
 - Coal LSL levy calculator: https://duguid.com.au/tools/coal-lsl-levy/
@@ -16610,13 +16615,13 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 Source: https://duguid.com.au/tools/business-calculators/land-tax/
 
-> Annual land tax in the 7 states and territories that levy it, with trust rates and foreign owner surcharges, checked 16 November 2026. The NT has no land tax.
+> Annual land tax for 2026 and 2027 in NSW and Victoria and 2026-27 in Qld, WA, SA, Tasmania and the ACT, with trust rates and foreign owner surcharges.
 
 # Land tax calculator
 
-Land tax for a year in each Australian state and territory that levies it, at the general or trust rates with any foreign owner surcharge, from each revenue office’s current rates.
+Land tax for a full year at the general or trust rates, with any foreign owner surcharge, for the 2026 and 2027 land tax years in New South Wales and Victoria and for 2026-27 in the other states and the ACT.
 
-Published 16 November 2026. Last checked 16 November 2026.
+Published 16 November 2026. Last checked 24 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -16632,11 +16637,11 @@ Trust rates are a special trust’s in New South Wales, the trust surcharge rate
 
 The surcharge value is the land value the New South Wales or Tasmanian surcharge applies to, as set out below the calculator; elsewhere a surcharge applies to the taxable land value. The calculator has no foreign or absentee rates for Western Australia or South Australia.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026 land tax year, New South Wales, total taxable land value $1,100,000.00. Land tax for the year $500.00 Rate applied $100 plus 1.6% of the value over $1,075,000
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026 and 2027 land tax years, New South Wales, total taxable land value $1,100,000.00. Land tax for the year $500.00 Rate applied $100 plus 1.6% of the value over $1,075,000
 
 ## How the land tax calculator works
 
-The calculator applies one state or territory’s general or trust scale to a total taxable land value for a full year. Below the threshold tax is nil; the Australian Capital Territory and New South Wales special trusts have no threshold. Above it, each scale charges a base amount plus a percentage over the band threshold, except Victoria’s flat $500 from $50,000 and $975 from $100,000 up to $300,000. South Australia rounds each excess up to the next $100 and makes land tax under $20 nil (Land Tax Act 1936 (SA) s 6). Tasmania rounds to 10 cents, rounding up only if over 5 cents remain (Land Tax Rating Act 2000 (Tas) s 7). The Australian Capital Territory adds its $1,778 fixed charge to the valuation charge for the full-year amount. Scales are current on 16 November 2026: the 2026 calendar year in New South Wales and Victoria, and the 2026-27 financial year in Queensland, Western Australia, South Australia, Tasmania and the Australian Capital Territory.
+The calculator applies one state or territory’s general or trust scale to a total taxable land value for a full year. Below the threshold tax is nil; the Australian Capital Territory and New South Wales special trusts have no threshold. Above it, each scale charges a base amount plus a percentage over the band threshold, except Victoria’s flat $500 from $50,000 and $975 from $100,000 up to $300,000. South Australia rounds each excess up to the next $100 and makes land tax under $20 nil (Land Tax Act 1936 (SA) s 6). Tasmania rounds to 10 cents, rounding up only if over 5 cents remain (Land Tax Rating Act 2000 (Tas) s 7). The Australian Capital Territory adds its $1,778 fixed charge to the valuation charge for the full-year amount. Scales cover the 2026 and 2027 land tax years in New South Wales and Victoria, with the same rates in both years, and the 2026-27 financial year in Queensland, Western Australia, South Australia, Tasmania and the Australian Capital Territory.
 
 Worked figures match published revenue-office examples. Revenue NSW gives $500 on $1,100,000, $9,600 for a special trust on $600,000, and $2,100 land tax plus $60,000 surcharge on $1,200,000. Victoria’s State Revenue Office gives $5,550 on $1,100,000, and $44,650 on $1,000,000 at general absentee rates. Queensland Revenue Office gives $1,300 on $680,000 and $87,000 on $6,400,000 for an individual, $106,500 on $6,400,000 for a company, $8,420 on $760,000 for a self-managed super fund trustee, and on $400,000 for an absentee or foreign company the statutory surcharge over $349,999 is $1,500.03 ($3,800.03 total). RevenueSA gives $2,670 on $1,470,000, and Tasmania’s surcharge guideline gives $8,000 on $400,000. Hand-worked checks cover the rest: $6,250 on $1,500,000 in Western Australia with $1,680 metropolitan region improvement tax, $2,500 at South Australia’s trust rates on $500,000, $3,237.50 on $600,000 in Tasmania and $7,418 on an average unimproved value of $600,000 in the Australian Capital Territory with $4,500 foreign ownership surcharge.
 
@@ -16666,7 +16671,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-As at 16 November 2026, New South Wales land tax at the general rates on a $1,100,000 land value, averaged over three years, is $500 for the land tax year. The calculator above opens on this case.
+As at 24 December 2026, New South Wales land tax at the general rates on a $1,100,000 land value, averaged over three years, is $500 for the land tax year. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -20207,7 +20212,7 @@ Source: https://duguid.com.au/tools/business-calculators/payroll-tax/
 
 One employer’s annual payroll tax for 2026-27 in any Australian state or territory, step by step, each step cited to its Act or revenue office.
 
-Published 17 November 2026. Last checked 20 November 2026.
+Published 17 November 2026. Last checked 24 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -20223,9 +20228,9 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 
 ## How the payroll tax calculator works
 
-The payroll tax calculator estimates one employer’s payroll tax for the whole of 2026-27 in one state or territory. Each jurisdiction allows a deduction or tax-free threshold, which an employer that also pays wages elsewhere in Australia shares in proportion to its wages there. Victoria, Queensland, Western Australia and the Northern Territory reduce the deduction as Australian wages grow, until it reaches nil. The result shows the deduction, the amount taxed, the tax at each rate and, in Victoria and Queensland, each surcharge or levy on its own line, with the provision applied.
+The payroll tax calculator estimates one employer’s payroll tax for the whole of 2026-27 in one state or territory. Each jurisdiction allows a deduction or tax-free threshold, which an employer that also pays wages elsewhere in Australia shares in proportion to its wages there. Victoria, Queensland, Western Australia and the Northern Territory reduce the deduction as Australian wages grow, until it reaches nil. The result shows the deduction, the amount taxed, the tax at each rate and, in Victoria and Queensland, each surcharge or levy on its own line, with the provision applied. Victoria, Queensland and South Australia drop the cents of the wages in their formulas, and the first 2 those of the deduction and each surcharge or levy; dropping is not rounding.
 
-Where a revenue office publishes worked figures, the tests hold them. Revenue NSW: $1,500,000 of NSW wages are taxed on $300,000, and $900,000 of $3,000,000 has a threshold of $360,000. The Victorian State Revenue Office: $80 million in Victoria and $70 million in New South Wales give surcharge thresholds of $5,333,333.33 and $53,333,333.33. The Queensland Revenue Office: $1,356,789 of $1,789,776 has a deduction of $932,460 to the dollar. RevenueWA: annual wages of $1,104,000 give $6,600; its other 2 examples round the deduction to the dollar and come out 1 and 3 cents lower than this calculator. RevenueSA: $800,000 of $1,600,000 has a deduction of $300,000 and $500,000 of $2,000,000 one of $150,000. The Tasmanian State Revenue Office: $2,400,000 gives $54,400, and $2,400,000 of $3,000,000 gives $72,800. The ACT Revenue Office and the Territory Revenue Office publish no worked figures that could be read, so the tests work examples from the Acts by hand: $84,375 on $3,000,000 in the Australian Capital Territory and $41,250 on $3,000,000 in the Northern Territory. This calculator opens on Revenue NSW’s first example.
+Where a revenue office publishes worked figures, the tests hold them. Revenue NSW: $1,500,000 of NSW wages are taxed on $300,000, and $900,000 of $3,000,000 has a threshold of $360,000. The Victorian State Revenue Office: $80 million in Victoria and $70 million in New South Wales give surcharge thresholds of $5,333,333.33 and $53,333,333.33, so each surcharge is $506,666 with its cents dropped. The Queensland Revenue Office rounds the deduction on $1,356,789 of $1,789,776 up to $932,460; the Act drops the cents, so this calculator gives $932,459. RevenueWA: annual wages of $1,104,000 give $6,600; its other 2 examples round the deduction to the dollar and come out 1 and 3 cents lower than this calculator. RevenueSA: $800,000 of $1,600,000 has a deduction of $300,000 and $500,000 of $2,000,000 one of $150,000. The Tasmanian State Revenue Office: $2,400,000 gives $54,400, and $2,400,000 of $3,000,000 gives $72,800. The ACT Revenue Office and the Territory Revenue Office publish no worked figures that could be read, so the tests work examples from the Acts by hand: $84,375 on $3,000,000 in the Australian Capital Territory and $41,250 on $3,000,000 in the Northern Territory. This calculator opens on Revenue NSW’s first example.
 
 ## What the payroll tax calculator does not compute
 
@@ -20243,7 +20248,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-As at 20 November 2026, a New South Wales employer outside a group, paying $1,500,000 of wages for the full year, all of them in New South Wales, deducts $1,200,000 and pays $16,350 of payroll tax on the $300,000 left. The calculator above opens on this case.
+As at 24 December 2026, a New South Wales employer outside a group, paying $1,500,000 of wages for the full year, all of them in New South Wales, deducts $1,200,000 and pays $16,350 of payroll tax on the $300,000 left. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -20259,10 +20264,10 @@ Case | Inputs | Result
 Revenue NSW’s example: $1,500,000 of wages, all in NSW, for the full year | New South Wales, wages $1,500,000.00, Australian wages $1,500,000.00 | Deduction $1,200,000.00, taxable amount $300,000.00, payroll tax $16,350.00, total $16,350.00
 Revenue NSW’s interstate example: a threshold of $360,000 | New South Wales, wages $900,000.00, Australian wages $3,000,000.00 | Deduction $360,000.00, taxable amount $540,000.00, payroll tax $29,430.00, total $29,430.00
 At the NSW threshold: no tax | New South Wales, wages $1,200,000.00, Australian wages $1,200,000.00 | Deduction $1,200,000.00, taxable amount $0.00, payroll tax $0.00, total $0.00
-The Victorian surcharges example: $80 million of $150 million | Victoria, wages $80,000,000.00, Australian wages $150,000,000.00 | Deduction $0.00, taxable amount $80,000,000.00, payroll tax $3,880,000.00, first surcharge or levy $506,666.67, second surcharge or levy $506,666.67, total $4,893,333.34
+The Victorian surcharges example: $80 million of $150 million | Victoria, wages $80,000,000.00, Australian wages $150,000,000.00 | Deduction $0.00, taxable amount $80,000,000.00, payroll tax $3,880,000.00, first surcharge or levy $506,666.00, second surcharge or levy $506,666.00, total $4,893,332.00
 Victoria, deduction phased out to $400,000 at $4,200,000 | Victoria, wages $4,200,000.00, Australian wages $4,200,000.00 | Deduction $400,000.00, taxable amount $3,800,000.00, payroll tax $184,300.00, first surcharge or levy $0.00, second surcharge or levy $0.00, total $184,300.00
 Victoria, regional employer rate of 1.2125% | Victoria, regional employer, wages $4,200,000.00, Australian wages $4,200,000.00 | Deduction $400,000.00, taxable amount $3,800,000.00, payroll tax $46,075.00, first surcharge or levy $0.00, second surcharge or levy $0.00, total $46,075.00
-The Queensland Revenue Office’s deduction example: $932,460 to the dollar | Queensland, wages $1,356,789.00, Australian wages $1,789,776.00 | Deduction $932,459.64, taxable amount $424,329.36, payroll tax $20,155.64, first surcharge or levy $0.00, second surcharge or levy $0.00, total $20,155.64
+The Queensland Revenue Office’s deduction example, its cents dropped, not rounded | Queensland, wages $1,356,789.00, Australian wages $1,789,776.00 | Deduction $932,459.00, taxable amount $424,330.00, payroll tax $20,155.68, first surcharge or levy $0.00, second surcharge or levy $0.00, total $20,155.68
 RevenueWA’s example: $6,600 on $1,104,000 | Western Australia, wages $1,104,000.00, Australian wages $1,104,000.00 | Deduction $984,000.00, taxable amount $120,000.00, payroll tax $6,600.00, total $6,600.00
 RevenueSA’s deduction example: $150,000 for $500,000 of $2,000,000 | South Australia, wages $500,000.00, Australian wages $2,000,000.00 | Deduction $150,000.00, taxable amount $350,000.00, payroll tax $17,325.00, total $17,325.00
 RevenueSA’s phased rate: 2.475% at $1,600,000 under the Act | South Australia, wages $800,000.00, Australian wages $1,600,000.00 | Deduction $300,000.00, taxable amount $500,000.00, payroll tax $12,375.00, total $12,375.00
@@ -20309,7 +20314,7 @@ Source: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 
 Which businesses form a payroll tax group, and the single deduction the group shares.
 
-Published 30 November 2026. Last checked 30 November 2026.
+Published 30 November 2026. Last checked 24 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -20363,7 +20368,7 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 The calculator finds the payroll tax group an employer belongs to in one state or territory for the whole of 2026-27, and the single deduction the group shares. Businesses are grouped when they are related bodies corporate, share employees, or one controls another (more than 50% of the votes, capital, profits or trust interests, or control of the board), with control passed along chains and interests traced through chains of corporations. Groups that share members merge, and a smaller group whose members together control a business takes that business in. The group’s deduction is worked on the group’s wages as if it were one employer: the jurisdiction’s deduction on the group’s Australian wages, shared by its taxable wages there over its Australian wages. The designated group employer alone claims it. Everywhere but Queensland, nothing is payable when the group’s wages in Australia are not more than the threshold: no member of a group with a designated group employer is liable, and in Western Australia the group’s tax is nil. In Queensland the designated group employer takes the deduction up to its own wages and the excess goes to the member you nominate. In Tasmania, above $2,000,000, the designated group employer also deducts the group’s share of the top bracket.
 
-The tests hold the worked figures of the payroll-tax-group command in the australian-accounting tax engine and agree with it on 762 of 771 cases. On the other 9, groups in Victoria, South Australia and the ACT at or under the threshold, the engine does not yet free the members and the page follows the Act. In Victoria, A with $1,400,000 and B with $600,000 share a $1,000,000 deduction. In Queensland, A ($1,000,000, designated) and B ($400,000) share $1,285,714.29: A takes $1,000,000.00 and B the $285,714.29 excess. In Western Australia, A with $800,000 and B with $700,000 that share employees get $923,076.92, designated or not. In New South Wales, A with $700,000 and B with $400,000 are under the threshold, so neither is liable; so too in Victoria, A with $500,000 (designated) and B with $400,000. This calculator opens on a New South Wales group with $1,000,000 of wages in other states.
+The tests agree with the payroll-tax-group command of the australian-tax-calculators package, version 2.3.5, on all 771 cases. In Victoria, A with $1,400,000 and B with $600,000 share a $1,000,000 deduction. In Queensland, A ($1,000,000, designated) and B ($400,000) share $1,285,714, its cents dropped: A takes $1,000,000 and B the $285,714 excess. In Western Australia, A with $800,000 and B with $700,000 that share employees get $923,076.92, designated or not. In New South Wales, A with $700,000 and B with $400,000 are under the threshold, so neither is liable; so too in Victoria, A with $500,000 (designated) and B with $400,000. This calculator opens on a New South Wales group with $1,000,000 of wages in other states.
 
 ## What the payroll tax grouping calculator does not cover
 
@@ -20401,7 +20406,7 @@ New South Wales: $1,200,000.00 of group Australian wages, no member liable | New
 New South Wales: $1,200,000.01 of group Australian wages, liable | New South Wales, 2026-27, wages all year; employer A; taxable wages A $1,100,000.00, B $0.00 (and $100,000.01 interstate); A and B related bodies corporate; designated group employer A | Group deduction $1,099,999.99
 Victoria: the $1,000,000 deduction, wages under $3,000,000 | Victoria, 2026-27, wages all year; employer A; taxable wages A $1,400,000.00, B $600,000.00; A and B related bodies corporate; designated group employer A | Group deduction $1,000,000.00
 Victoria: half the wages above $3,000,000 phased out | Victoria, 2026-27, wages all year; employer A; taxable wages A $3,000,000.00, B $1,000,000.00; A and B related bodies corporate; designated group employer A | Group deduction $500,000.00
-Queensland: the excess over A’s wages to B | Queensland, 2026-27, wages all year; employer A; taxable wages A $1,000,000.00, B $400,000.00; A and B related bodies corporate; designated group employer A; excess to B | Group deduction $1,285,714.29, designated group employer’s deduction $1,000,000.00, excess $285,714.29
+Queensland: the excess over A’s wages to B | Queensland, 2026-27, wages all year; employer A; taxable wages A $1,000,000.00, B $400,000.00; A and B related bodies corporate; designated group employer A; excess to B | Group deduction $1,285,714.00, designated group employer’s deduction $1,000,000.00, excess $285,714.00
 Western Australia: common employees, no designated group employer | Western Australia, 2026-27, wages all year; employer A; taxable wages A $800,000.00, B $700,000.00; A and B share employees; designated group employer none | Group deduction $923,076.92
 Tasmania: the top bracket share above $2,000,000 | Tasmania, 2026-27, wages all year; employer A; taxable wages A $3,000,000.00, B $1,000,000.00 (and $1,000,000.00 interstate); A and B related bodies corporate; designated group employer A | Group deduction $1,000,000.00, top bracket deduction $1,600,000.00
 Tracing: 40% direct and 15% through C (half of C’s 30%), grouped | Victoria, 2026-27, wages all year; employer A; taxable wages A $1,000,000.00, B $1,000,000.00, C $1,000,000.00; A holds 40% of the votes in B; A holds 50% of the votes in C; C holds 30% of the votes in B; designated group employer A | Group A, B
@@ -20439,7 +20444,7 @@ Source: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
 
 Monthly or periodic 2026-27 payroll tax payable in any Australian state or territory for one employer outside a group paying wages all year.
 
-Published 2 December 2026. Last checked 2 December 2026.
+Published 2 December 2026. Last checked 24 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -20465,7 +20470,7 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 Each Australian state and territory calculates a monthly or periodic payroll tax return under its own Act for 2026-27 using either annualised taxable wages or an apportioned monthly deduction. New South Wales and Tasmania annualise the month’s taxable wages over the days in the month against 365 days in the year, compute annual payroll tax on those wages, and scale back by the days in the month.
 
-Victoria, Queensland, Western Australia, South Australia, the Australian Capital Territory and the Northern Territory apportion their annual threshold or monthly deduction using estimated taxable and interstate wages for the year, or apply a stated monthly deduction where the Act permits or requires one. Queensland adds primary and additional mental health levy thresholds above $10 million and $100 million, whilst Victoria adds equal mental health and wellbeing and COVID-19 debt temporary surcharges above its apportioned thresholds. Each step rounds half up to cents before adding total payroll tax payable.
+Victoria, Queensland, Western Australia, South Australia, the Australian Capital Territory and the Northern Territory apportion their annual threshold or monthly deduction using estimated taxable and interstate wages for the year, or apply a stated monthly deduction where the Act permits or requires one. Queensland adds primary and additional mental health levy thresholds above $10 million and $100 million, whilst Victoria adds equal mental health and wellbeing and COVID-19 debt temporary surcharges above its apportioned thresholds. Each step rounds half up to cents before adding total payroll tax payable, except that Victoria, Queensland and South Australia drop the cents of the wages in their formulas and of each deduction, threshold, surcharge or levy a formula gives. The Victorian and South Australian clauses can also be read to drop the payroll tax’s cents; this calculator keeps them, a difference of under $1 a charge.
 
 ## What the monthly payroll tax calculator does not cover
 
@@ -20479,7 +20484,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-As at 2 December 2026, a New South Wales employer outside a group paying wages all of 2026-27 has $150,000.00 of taxable wages in August and $0.00 interstate. Annualised to $1,766,129.03, payroll tax is $2,620.48 on $566,129.03 above the threshold. The calculator above opens on this case.
+As at 24 December 2026, a New South Wales employer outside a group paying wages all of 2026-27 has $150,000.00 of taxable wages in August and $0.00 interstate. Annualised to $1,766,129.03, payroll tax is $2,620.48 on $566,129.03 above the threshold. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -20498,11 +20503,11 @@ Victoria: deduction phases out at 50% above $3,000,000 estimated annual wages | 
 Victoria, regional employer: 1.2125% rate | Victoria, August 2026, taxable wages $350,000.00, interstate wages $0.00, estimated taxable wages $4,200,000.00, estimated interstate wages $0.00, regional employer | Deduction $33,333.00, payroll tax $3,839.59, total payable $3,839.59
 Victoria, surcharges: $10,000,000 in the month adds mental health and COVID-19 debt surcharges | Victoria, August 2026, taxable wages $10,000,000.00, interstate wages $0.00, estimated taxable wages $120,000,000.00, estimated interstate wages $0.00 | Deduction $0.00, payroll tax $485,000.00, mental health surcharge $54,167.00, COVID-19 debt surcharge $54,167.00, total payable $593,334.00
 Victoria interstate with stated deduction inside clause 5 cap | Victoria, August 2026, taxable wages $300,000.00, interstate wages $200,000.00, estimated taxable wages $3,600,000.00, estimated interstate wages $2,400,000.00, stated deduction $12,500.00 | Clause 5 cap $58,333.00, deduction $12,500.00, payroll tax $13,943.75, total payable $13,943.75
-Queensland: $200,000 in the month at 4.75% | Queensland, August 2026, taxable wages $200,000.00, interstate wages $0.00, estimated taxable wages $2,400,000.00, estimated interstate wages $0.00 | Deduction $95,237.71, taxable amount $104,762.29, payroll tax $4,976.21, total payable $4,976.21
-Queensland interstate with mental health levy at 4.95% | Queensland, August 2026, taxable wages $1,000,000.00, interstate wages $500,000.00, estimated taxable wages $12,000,000.00, estimated interstate wages $6,000,000.00 | Deduction $0.00, payroll tax $49,500.00, primary mental health levy $1,111.11, total payable $50,611.11
+Queensland: $200,000 in the month at 4.75% | Queensland, August 2026, taxable wages $200,000.00, interstate wages $0.00, estimated taxable wages $2,400,000.00, estimated interstate wages $0.00 | Deduction $95,237.00, taxable amount $104,763.00, payroll tax $4,976.24, total payable $4,976.24
+Queensland interstate with mental health levy at 4.95% | Queensland, August 2026, taxable wages $1,000,000.00, interstate wages $500,000.00, estimated taxable wages $12,000,000.00, estimated interstate wages $6,000,000.00 | Deduction $0.00, payroll tax $49,500.00, primary mental health levy $1,111.00, total payable $50,611.00
 Western Australia: local monthly deduction tapers between $83,333 and $625,000 | Western Australia, August 2026, taxable wages $300,000.00, interstate wages $0.00, estimated taxable wages $3,600,000.00, estimated interstate wages $0.00 | Deduction $49,999.62, taxable amount $250,000.38, payroll tax $13,750.02, total payable $13,750.02
 Western Australia interstate with nominated deduction | Western Australia, August 2026, taxable wages $100,000.00, interstate wages $50,000.00, estimated taxable wages $1,200,000.00, estimated interstate wages $600,000.00, stated deduction $40,000.00 | Deduction $40,000.00, payroll tax $3,300.00, total payable $3,300.00
-South Australia: phased rate at $1,600,000 estimated annual Australian wages | South Australia, August 2026, taxable wages $133,333.33, interstate wages $0.00, estimated taxable wages $1,600,000.00, estimated interstate wages $0.00 | Deduction $50,000.00, taxable amount $83,333.33, payroll tax $2,062.50, total payable $2,062.50
+South Australia: phased rate at $1,600,000 estimated annual Australian wages | South Australia, August 2026, taxable wages $133,333.33, interstate wages $0.00, estimated taxable wages $1,600,000.00, estimated interstate wages $0.00 | Deduction $50,000.00, taxable amount $83,333.00, payroll tax $2,062.49, total payable $2,062.49
 Tasmania, September 2026 (30 days): lower and higher annualised brackets | Tasmania, September 2026, taxable wages $250,000.00, interstate wages $0.00, estimated taxable wages $3,000,000.00, estimated interstate wages $0.00 | Annualised wages $3,041,666.67, lower-bracket tax $30,000.00, higher-bracket tax $63,541.67, payroll tax $7,688.36, total payable $7,688.36
 Australian Capital Territory interstate at Table 2 rate 6.75% | the Australian Capital Territory, August 2026, taxable wages $100,000.00, interstate wages $50,000.00, estimated taxable wages $1,200,000.00, estimated interstate wages $600,000.00 | Deduction $97,222.22, taxable amount $2,777.78, payroll tax $187.50, total payable $187.50
 Northern Territory: Commissioner-determined deduction at the $208,333.33 monthly cap | the Northern Territory, August 2026, taxable wages $250,000.00, interstate wages $0.00, estimated taxable wages $3,000,000.00, estimated interstate wages $0.00, stated deduction $208,333.33 | Deduction $208,333.33, taxable amount $41,666.67, payroll tax $2,291.67, total payable $2,291.67
@@ -20543,7 +20548,7 @@ Source: https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/
 
 Reconcile 2026-27 payroll tax paid on periodic returns against each state or territory’s annual liability.
 
-Published 2 December 2026. Last checked 2 December 2026.
+Published 2 December 2026. Last checked 24 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -20575,7 +20580,7 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 ## How the annual payroll tax reconciliation calculator works
 
-The annual payroll tax reconciliation calculator works out an individual employer’s 2026-27 liability under its state or territory Payroll Tax Act and compares that annual total against the periodic return amounts already paid or payable. For each jurisdiction, it apportions the deduction (or phase-out deduction) by jurisdiction taxable wages over total Australian wages, applies the 2026-27 rate bands, adds Victoria’s mental health and COVID-19 debt surcharges or Queensland’s primary and additional mental health levies where applicable, and rounds each statutory charge half up to the cent before adding.
+The annual payroll tax reconciliation calculator works out an individual employer’s 2026-27 liability under its state or territory Payroll Tax Act and compares that annual total against the periodic return amounts already paid or payable. For each jurisdiction, it apportions the deduction (or phase-out deduction) by jurisdiction taxable wages over total Australian wages, applies the 2026-27 rate bands, adds Victoria’s mental health and COVID-19 debt surcharges or Queensland’s primary and additional mental health levies where applicable, and rounds each statutory charge half up to the cent before adding. Victoria, Queensland and South Australia drop the cents of the wages in their formulas, and Victoria and Queensland those of the deduction and each surcharge or levy.
 
 Against periodic returns, a shortfall between the annual liability and periodic tax paid is payable as the annual adjustment. Under Payroll Tax Act 2011 (ACT) s 83(3), an ACT shortfall under $20.00 is determined to be $0.00. In New South Wales, Victoria, South Australia, Tasmania, the ACT and the Northern Territory, any excess paid above the annual liability is reduced under s 83 by other payroll tax refunds already made for the year; Queensland reconciles payroll tax (ss 30 and 31) and the mental health levy (ss 43J and 43K) separately, and Western Australia (s 16) compares progressive return totals directly without deducting prior refunds.
 
@@ -20606,7 +20611,7 @@ Victoria: $4,200,000 wages against $180,000 paid periodically leaves $4,300 paya
 Victoria s 83(4): $5,700 overpayment reduced by $5,000 prior refunds to $700 refund | Victoria, 2026-27, wages all year; taxable wages $4,200,000.00; Australian wages $4,200,000.00; periodic tax $190,000.00; other refunds $5,000.00 | Annual liability $184,300.00, periodic tax $190,000.00, adjustment payable $0.00, adjustment refund $700.00
 ACT s 83(3): $19.99 shortfall under $20.00 determined to be $0.00 | the Australian Capital Territory, 2026-27, wages all year; taxable wages $3,000,000.00; Australian wages $3,000,000.00; periodic tax $84,355.01; other refunds $0.00 | Annual liability $84,375.00, periodic tax $84,355.01, adjustment payable $0.00, adjustment refund $0.00
 ACT s 83(3): $20.00 shortfall at the floor stays payable | the Australian Capital Territory, 2026-27, wages all year; taxable wages $3,000,000.00; Australian wages $3,000,000.00; periodic tax $84,355.00; other refunds $0.00 | Annual liability $84,375.00, periodic tax $84,355.00, adjustment payable $20.00, adjustment refund $0.00
-Queensland ss 30 to 31 and 43J to 43K: payroll tax and mental health levy settled apart | Queensland, 2026-27, wages all year; taxable wages $1,356,789.00; Australian wages $1,789,776.00; periodic tax $20,000.00; periodic levy $10.00 | Adjustment payable $155.64, adjustment refund $0.00, annual levy $0.00, levy payable $0.00, levy refund $10.00
+Queensland ss 30 to 31 and 43J to 43K: payroll tax and mental health levy settled apart | Queensland, 2026-27, wages all year; taxable wages $1,356,789.00; Australian wages $1,789,776.00; periodic tax $20,000.00; periodic levy $10.00 | Adjustment payable $155.68, adjustment refund $0.00, annual levy $0.00, levy payable $0.00, levy refund $10.00
 Group member: refused (must be calculated under grouping) | New South Wales, 2026-27, group member, wages all year; taxable wages $1,500,000.00; Australian wages $1,500,000.00; periodic tax $16,000.00; other refunds $0.00 | Refused: a member of a group is not worked: each jurisdiction tests its threshold, rate and any surcharge or levy on the group's Australian wages, and only one member claims the deduction (Revenue NSW: 'Only one group member can claim the payroll tax threshold in NSW'; the Queensland Revenue Office: 'only the designated group employer (DGE) can claim a deduction')
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
