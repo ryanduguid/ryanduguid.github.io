@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Annual and long service leave provisions under AASB 119, split current and non-current under AASB 101 para 69:
-// the `leave-provisions` command of ryanduguid/australian-accounting ported line for line (its inputs, 40-digit
+// the `leave-provisions` command of ryanduguid/australian-accounting ported line for line (its inputs, 120-digit
 // arithmetic, rounding and refusal codes, in the order it checks them). The command read the AASB 119
 // compilations of December 2022 and the AASB 101 compilations of March 2020 to December 2022 on 23 November 2026.
 // A short-term line is undiscounted (AASB 119 paras 11, 13 and 16); an other long-term line is projected with
@@ -87,6 +87,11 @@ function settled(v) {
   return { c: c + (twice > unit || (twice === unit && c % 2n === 1n) ? 1n : 0n), e: -60 };
 }
 
+/** The command refuses an amount or a total past 40 digits. @param {bigint} amount */
+function checkSize(amount) {
+  if (digits(amount) > MOST_DIGITS) refuse('decimal.invalid_operation', 'The amounts are too large to work out to 40 significant digits.');
+}
+
 /** Cents, rounded half-up; the command's quantize refuses a result of more than 40 digits. @param {Dec} value @returns {bigint} */
 function cents(value) {
   const v = settled(value);
@@ -96,7 +101,7 @@ function cents(value) {
     const unit = pow10(-2 - v.e);
     out = v.c / unit + (2n * (v.c % unit) >= unit ? 1n : 0n);
   }
-  if (digits(out) > MOST_DIGITS) refuse('decimal.invalid_operation', 'The amounts are too large to work out to 40 significant digits.');
+  checkSize(out);
   return out;
 }
 
@@ -215,6 +220,7 @@ export function leaveProvisions(input) {
   const annual = sum((i) => !all[i].longService); // eslint-disable-line security/detect-object-injection -- i indexes the lines
   const longService = sum((i) => all[i].longService); // eslint-disable-line security/detect-object-injection -- i indexes the lines
   const total = annual + longService;
+  checkSize(total);
   const current = sum((i) => measured[i].current); // eslint-disable-line security/detect-object-injection -- i indexes the lines
   const nonCurrent = total - current;
   const lines = all.map((l, i) => {

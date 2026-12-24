@@ -2003,7 +2003,7 @@
     {"name":"TOFA remainder given to the second-last interval","file":"assets/tofa-accruals.mjs","test":"scripts/business-calculators.test.mjs","find":"i === net.length - 2 ?","replace":"i === net.length - 3 ?"},
     {"name":"TOFA rate bound above 300%","file":"assets/tofa-accruals.mjs","test":"scripts/business-calculators.test.mjs","find":"dec('4')","replace":"dec('5')"},
     {"name":"TOFA straight line over one day fewer","file":"assets/tofa-accruals.mjs","test":"scripts/business-calculators.test.mjs","find":"int(end - t.start + 1)","replace":"int(end - t.start)"},
-    {"name":"TOFA income years of 2 years","file":"assets/tofa-accruals.mjs","test":"scripts/business-calculators.test.mjs","find":"`${y + 1}-07-01`","replace":"`${y + 2}-07-01`"},
+    {"name":"TOFA income years of 2 years","file":"assets/tofa-accruals.mjs","test":"scripts/business-calculators.test.mjs","find":"Date.UTC(y + 1, 5, 30)","replace":"Date.UTC(y + 2, 5, 30)"},
     {"name":"TOFA cents not by running total","file":"assets/tofa-accruals.mjs","test":"scripts/business-calculators.test.mjs","find":"centsText(now - before,","replace":"centsText(now,"},
     {"name":"TOFA negative nil shown as nil","file":"assets/tofa-accruals.mjs","test":"scripts/business-calculators.test.mjs","find":"now === before && nowNegative && !beforeNegative","replace":"false"},
     {"name":"TOFA subsection (4) despite an election","file":"assets/tofa-accruals.mjs","test":"scripts/business-calculators.test.mjs","find":" && !flag(value('division_230_election'), 'division_230_election');","replace":";"},

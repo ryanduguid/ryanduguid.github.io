@@ -117,17 +117,17 @@ function benefits(given, t) {
   return net;
 }
 
-/** The sign of the net benefits times `x`, 1 + rate, to the power of the intervals left: nil at the rate of return. Whole
- * numbers of 10^-130 keep hundreds of halvings quick, and intervals after the last benefit cannot change the sign.
+/** The sign of the net benefits times `x`, 1 + rate, to the power of the intervals left: nil at the rate of return. Each
+ * step is rounded as the command rounds it, and intervals after the last benefit cannot change the sign.
  * @param {Q[]} net @param {Q} x */
 function balanceSign(net, x) {
-  const unit = 10n ** 130n;
-  const growth = (x.p * unit) / x.q;
-  let left = 0n;
+  let left = ZERO;
   let last = 0;
   for (const c of net) {
-    left = (left * growth) / unit + (c.p * unit) / c.q;
-    if (c.p !== 0n) last = left < 0n ? -1 : Number(left > 0n);
+    left = context({ p: left.p * x.p, q: left.q * x.q }, false, DIGITS);
+    if (c.p === 0n) continue;
+    left = context({ p: left.p * c.q + c.p * left.q, q: left.q * c.q }, false, DIGITS);
+    last = sign(left);
   }
   return last;
 }
@@ -213,7 +213,7 @@ function daysByYear(from, to) {
   const out = [];
   for (let day = from; day <= to;) {
     const y = incomeYear(day);
-    const last = Math.min(to, /** @type {number} */ (parseDate(`${y + 1}-07-01`)) - 1);
+    const last = Math.min(to, Date.UTC(y + 1, 5, 30) / 86400000);
     out.push([y, last - day + 1]);
     day = last + 1;
   }

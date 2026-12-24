@@ -10101,7 +10101,7 @@ test('the leave provisions agree with the australian-accounting command on every
   const { engine, cases } = JSON.parse(readFileSync(new URL('./leave-provisions-engine-differential.json', import.meta.url), 'utf8'));
   assert.match(engine, /^australian-tax-calculators 2\.3\.6 /);
   assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 47);
-  assert.equal(cases.length, 350);
+  assert.equal(cases.length, 351);
   assert.ok(provisionsHtml.includes(`command of Ryan Duguid’s <a href="https://github.com/ryanduguid/australian-accounting">australian-accounting</a> calculators on ${cases.length} test cases`));
   let refused = 0;
   for (const { source, call, amounts, rates, lines, warnings, refused: code } of cases) {
@@ -10113,7 +10113,7 @@ test('the leave provisions agree with the australian-accounting command on every
     const r = calculations.leaveProvisions(call);
     assert.deepEqual({ amounts: r.amounts, rates: r.rates, lines: r.lines, warnings: r.warnings }, { amounts, rates, lines, warnings }, source);
   }
-  assert.equal(refused, 55);
+  assert.equal(refused, 56);
 });
 
 test('the leave and TOFA engines round an exact half cent up after a recurring rate, and hold a long term', () => {
@@ -10129,6 +10129,10 @@ test('the leave and TOFA engines round an exact half cent up after a recurring r
     const { intervals } = tofa(source);
     assert.deepEqual([intervals.length, new Set(intervals.map((i) => i.accrual)).size, intervals.at(-1).accrual], [360, 1, each], source);
   }
+  // The page takes a term to 31 December 2100, so its last income year runs past the last day a date can be read.
+  const late = calculations.tofaAccruals({ ...stored('tofa-accruals', 'half cent, straight line'), start: '2025-07-01', end: '2100-09-30', interval_months: 3,
+    financial_benefits: [{ date: '2025-07-01', amount: '-1000.00' }, { date: '2100-09-30', amount: '1100.00' }] });
+  assert.deepEqual([late.income_years.length, late.income_years.at(-1).income_year], [76, '2100-01']);
 });
 
 test('the leave provisions form drops blank lines and sends a short-term line without long-term fields', () => {
@@ -12521,7 +12525,7 @@ const TOFA_CODES = ['entity_type_invalid', 'threshold_input', 'elections_invalid
 test('the TOFA accruals engine agrees with the australian-accounting command on every differential case', () => {
   const { engine, cases } = JSON.parse(readFileSync(new URL('./tofa-accruals-engine-differential.json', import.meta.url), 'utf8'));
   assert.match(engine, /^australian-tax-calculators 2\.3\.6 /);
-  assert.deepEqual([cases.length, cases.filter((c) => c.source.startsWith('AA test')).length, cases.filter((c) => c.refused).length], [827, 67, 202]);
+  assert.deepEqual([cases.length, cases.filter((c) => c.source.startsWith('AA test')).length, cases.filter((c) => c.refused).length], [829, 67, 203]);
   const codes = new Set();
   for (const { source, call, refused, message, command: _command, ...want } of cases) {
     if (refused) {
