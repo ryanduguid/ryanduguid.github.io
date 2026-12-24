@@ -86,15 +86,15 @@ const representativeHeightBaseline = {
     ['/', homeHeightBaseline.mobile],
     // 11,006px at 390px (18 Dec 2026, /tools/ divider spacing) + 234px guard = 11,240px.
     ['/tools/', 11240],
-    // 22,103px at 390px (23 Dec 2026, with how figures are checked) + 234px guard = 22,337px.
-    ['/evidence/', 22337],
+    // 22,502px at 390px (24 Dec 2026, with the sources of 3 more tools) + 234px guard = 22,736px.
+    ['/evidence/', 22736],
   ]),
   desktop: new Map([
     ['/', homeHeightBaseline.desktop],
     // 6,332px at 1440px (18 Dec 2026, /tools/ divider spacing) + 234px guard = 6,566px.
     ['/tools/', 6566],
-    // 18,375px at 1440px (23 Dec 2026, with how figures are checked) + 234px guard = 18,609px.
-    ['/evidence/', 18609],
+    // 18,703px at 1440px (24 Dec 2026, with the sources of 3 more tools) + 234px guard = 18,937px.
+    ['/evidence/', 18937],
   ]),
 };
 
