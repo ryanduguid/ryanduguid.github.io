@@ -16,6 +16,7 @@ Date | Change
 24 December 2026 | The pages for ATO benchmarks, company tax and franking, trust distributions, Payday Super timing, construction WIP and Monthly Close Controls describe the 23 December releases.
 24 December 2026 | The Workpaper Review Gate example is rerun on v1.4.2 with the same result. The Xero trial balance export names both read-only scopes it requests.
 24 December 2026 | The AI tools installation guide, subcontract ledger guide, AI governance guide and agent skills manifest name Australian Accounting Skills v0.17.0 (130 workflows, 284 validation cards, Apache License 2.0).
+24 December 2026 | The leave provisions and TOFA accruals calculators round an exact half cent up after a division that recurs, such as by a discount factor or a share of days. An amount there can change by 1 cent, and a total by more. TOFA accruals keeps its precision over up to 360 intervals at a high rate of return, where later amounts could be badly wrong, and works out a term that ends after 30 June 2100.
 24 December 2026 | The land tax calculator covers the 2027 land tax year for New South Wales and Victoria as well as 2026. Both States keep the same thresholds and rates.
 24 December 2026 | The payroll tax calculator and its group, monthly and reconciliation versions drop the cents that Victoria’s, Queensland’s and South Australia’s Acts disregard in a formula. Queensland wages of $1,356,789 of $1,789,776 are taxed $20,155.68, not $20,155.64.
 24 December 2026 | Accounting questions has 24 more answers, making 125. They cover study loan repayments, adjusted taxable income, scholarships, ATO interest and late lodgment; the car limit; director IDs; construction long service levies, super and redundancy pay; FBT, franking and small business CGT concessions; and buying or selling a home and Victorian land tax. Each gives its official source and check date.
@@ -412,6 +413,8 @@ Published 30 August 2026. Last reviewed 24 December 2026.
 - AI governance guide: https://duguid.com.au/tools/ai-governance-accounting-firms/
 - agent skills manifest: https://duguid.com.au/.well-known/agent-skills/index.json
 - Australian Accounting Skills v0.17.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.17.0
+- leave provisions: https://duguid.com.au/tools/business-calculators/leave-provisions/
+- TOFA accruals: https://duguid.com.au/tools/business-calculators/tofa-accruals/
 - land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - group: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
@@ -506,7 +509,6 @@ Published 30 August 2026. Last reviewed 24 December 2026.
 - employee share scheme discount calculator: https://duguid.com.au/tools/individual-tax/ess-discount/
 - depreciation register data file: https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - blackhole expenditure: https://duguid.com.au/tools/business-calculators/blackhole-expenditure/
-- leave provisions: https://duguid.com.au/tools/business-calculators/leave-provisions/
 - super lump sum tax calculator: https://duguid.com.au/tools/business-calculators/super-benefit-tax/
 - sole trader against company: https://duguid.com.au/tools/business-calculators/sole-trader-company/
 - 183-day residency day count: https://duguid.com.au/tools/individual-tax/residency-days/
