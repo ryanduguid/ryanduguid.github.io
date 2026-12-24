@@ -2260,3 +2260,70 @@ fn the_refresh_leaves_a_changed_or_unread_licence_file_for_a_person() {
         assert_eq!(host.asked.len(), asked);
     }
 }
+
+/// A tool page takes its version from `_data`, so the next release cannot leave an old number behind.
+#[test]
+fn tool_pages_do_not_type_their_current_version() {
+    // Text that names a past or pinned release on purpose.
+    const KEPT: [(&str, &str); 2] = [
+        (
+            "tools/monthly-close-controls/index.html",
+            "From version 1.9.0, every review",
+        ),
+        (
+            "tools/australian-tax-ai-agents/index.html",
+            "starts server 0.17.2 from its source commit",
+        ),
+    ];
+    const PAGES: [(&str, &str); 10] = [
+        ("tools/ato-benchmarks/index.html", "ato-benchmarks"),
+        (
+            "tools/australian-tax-ai-agents/index.html",
+            "australian-tax-ai-agents",
+        ),
+        (
+            "tools/company-tax-franking/index.html",
+            "company-tax-franking",
+        ),
+        (
+            "tools/monthly-close-controls/index.html",
+            "monthly-close-controls",
+        ),
+        ("tools/payday-super/index.html", "payday-super"),
+        (
+            "tools/trust-distributions/index.html",
+            "trust-distributions",
+        ),
+        ("tools/wip-schedule/index.html", "wip-schedule"),
+        (
+            "tools/workpaper-review-gate/index.html",
+            "workpaper-review-gate",
+        ),
+        ("tools/xero-trial-balance/index.html", "xero-trial-balance"),
+        ("works-with/claude/index.html", "australian-tax-ai-agents"),
+    ];
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+    let read = |path: &str| std::fs::read_to_string(root.join(path)).unwrap();
+    let releases: Value = serde_json::from_str(&read("_data/tool_releases.json")).unwrap();
+    let mut typed = Vec::new();
+    for (path, slug) in PAGES {
+        let version = releases[slug]["version"].as_str().unwrap();
+        let mut structured_data = false;
+        for (index, line) in read(path).lines().enumerate() {
+            // The release stamping command writes the structured data itself.
+            structured_data |= line.contains("application/ld+json");
+            let kept = KEPT
+                .iter()
+                .any(|(page, text)| *page == path && line.contains(text));
+            if !structured_data && !kept && line.contains(version) {
+                typed.push(format!("{path}:{}", index + 1));
+            }
+            structured_data &= !line.contains("</script>");
+        }
+    }
+    assert_eq!(
+        typed,
+        Vec::<String>::new(),
+        "use tool.example.version or release.version"
+    );
+}

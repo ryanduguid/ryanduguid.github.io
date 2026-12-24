@@ -69,9 +69,9 @@ tool: trust-distributions
         </div>
         <section class="article-preview" aria-labelledby="s99b-preview-title">
           <h2 id="s99b-preview-title">Check a section 99B receipt</h2>
-          <pre class="copyable" tabindex="0" role="region" aria-label="Section 99B check preview command"><code>uvx --from solomons-sword==1.1.2 solomons-sword s99b-check --beneficiary "Fabricated Beneficiary" --gross 150000 --corpus 50000 --resident-during-year</code></pre>
+          <pre class="copyable" tabindex="0" role="region" aria-label="Section 99B check preview command"><code>uvx --from solomons-sword=={{ tool.example.version }} solomons-sword s99b-check --beneficiary "Fabricated Beneficiary" --gross 150000 --corpus 50000 --resident-during-year</code></pre>
           <p class="preview-result"><strong>$100,000.00</strong> assessable under s99B</p>
-          <p>Fictional $150,000 gross receipt less $50,000 corpus exemption in v1.1.2. <a href="#worked-example">See the full output and refusal check</a>.</p>
+          <p>Fictional $150,000 gross receipt less $50,000 corpus exemption in v{{ tool.example.version }}. <a href="#worked-example">See the full output and refusal check</a>.</p>
         </section>
       </header>
       <div class="article-layout site-shell">
@@ -113,17 +113,17 @@ tool: trust-distributions
     </section>
     <section id="get-it" class="install-panel">
     <h2>Get it</h2>
-    <p class="install-needs">Needs Rust 1.99 or later to build from crates.io. The command installs v1.1.2 under the <a href="https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v1.1.2/packages/solomons-sword/LICENSE">GNU Affero General Public License v3.0 or later</a>.</p>
-    <pre tabindex="0" role="region" aria-label="Trust checker installation command"><code>cargo install solomons-sword --locked --version 1.1.2</code></pre>
-    <p><a href="https://crates.io/crates/solomons-sword/1.1.2">Published package</a> and <a href="https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v1.1.2/packages/solomons-sword/README.md">release instructions</a>.</p>
-    <p>To skip the build, download the executable for Windows, Linux or macOS on x86_64 or aarch64 from the current release, <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v1.1.2">solomons-sword/v1.1.2</a>, published on 23 December 2026 with provenance attestations. It needs no Python or Rust. The worked example runs the same version from PyPI. That is the final PyPI release: new versions go to crates.io and GitHub only.</p>
+    <p class="install-needs">Needs Rust 1.99 or later to build from crates.io. The command installs v{{ tool.example.version }} under the <a href="https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v{{ tool.example.version }}/packages/solomons-sword/LICENSE">GNU Affero General Public License v3.0 or later</a>.</p>
+    <pre tabindex="0" role="region" aria-label="Trust checker installation command"><code>cargo install solomons-sword --locked --version {{ tool.example.version }}</code></pre>
+    <p><a href="https://crates.io/crates/solomons-sword/{{ tool.example.version }}">Published package</a> and <a href="https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v{{ tool.example.version }}/packages/solomons-sword/README.md">release instructions</a>.</p>
+    <p>To skip the build, download the executable for Windows, Linux or macOS on x86_64 or aarch64 from the current release, <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v{{ release.version }}">solomons-sword/v{{ release.version }}</a>, published on 23 December 2026 with provenance attestations. It needs no Python or Rust. The worked example runs the same version from PyPI. That is the final PyPI release: new versions go to crates.io and GitHub only.</p>
     </section>
     <section id="worked-example">
     <h2>Fictional worked example</h2>
     <p>With <a href="https://docs.astral.sh/uv/">uv installed</a>, run this pinned package directly. No clone or input file is needed.</p>
-    <p>This section 99B example assumes a beneficiary who was resident during the income year, a gross receipt of $150,000 and $50,000 of qualifying corpus. It assumes no corpus attributable to notionally assessable income and no other exclusions. The name and amounts are fictional. The command states residency with <code>--resident-during-year</code> because release 1.1.2 refuses a run that states neither residency flag.</p>
-    <pre tabindex="0" role="region" aria-label="Fictional trust checker command"><code>uvx --from solomons-sword==1.1.2 solomons-sword s99b-check --beneficiary "Fabricated Beneficiary" --gross 150000 --corpus 50000 --resident-during-year</code></pre>
-    <p>Selected output from release 1.1.2, verified on 23 December 2026. The command exits 0 and also prints its statutory basis, a caveat naming the amounts left at nil and its review boundaries.</p>
+    <p>This section 99B example assumes a beneficiary who was resident during the income year, a gross receipt of $150,000 and $50,000 of qualifying corpus. It assumes no corpus attributable to notionally assessable income and no other exclusions. The name and amounts are fictional. The command states residency with <code>--resident-during-year</code> because release {{ tool.example.version }} refuses a run that states neither residency flag.</p>
+    <pre tabindex="0" role="region" aria-label="Fictional trust checker command"><code>uvx --from solomons-sword=={{ tool.example.version }} solomons-sword s99b-check --beneficiary "Fabricated Beneficiary" --gross 150000 --corpus 50000 --resident-during-year</code></pre>
+    <p>Selected output from release {{ tool.example.version }}, verified on 23 December 2026. The command exits 0 and also prints its statutory basis, a caveat naming the amounts left at nil and its review boundaries.</p>
     <pre tabindex="0" role="region" aria-label="Expected trust checker output"><code>Gross Receipt:           $150,000.00
 Corpus Exemption:        $50,000.00
 Assessable under s99B:   $100,000.00</code></pre>
