@@ -14,6 +14,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 
 Date | Change
 24 December 2026 | The pages for ATO benchmarks, company tax and franking, trust distributions, Payday Super timing, construction WIP and Monthly Close Controls describe the 23 December releases.
+24 December 2026 | Australian Accounting Skills v0.18.0 replaces v0.17.0 in the installation guide, the pages that name it and the agent skills manifest. Its Claude Code plugin starts Aus Accounting MCP 0.17.2 and, on x86-64 Windows and Linux, installs the calculators with it.
 24 December 2026 | The Workpaper Review Gate example is rerun on v1.4.2 with the same result. The Xero trial balance export names both read-only scopes it requests.
 24 December 2026 | The AI tools installation guide, subcontract ledger guide, AI governance guide and agent skills manifest name Australian Accounting Skills v0.17.0 (130 workflows, 284 validation cards, Apache License 2.0).
 24 December 2026 | The leave provisions and TOFA accruals calculators round an exact half cent up after a division that recurs, such as by a discount factor or a share of days. An amount there can change by 1 cent, and a total by more. TOFA accruals keeps its precision over up to 360 intervals at a high rate of return, where later amounts could be badly wrong, and works out a term that ends after 30 June 2100.
@@ -265,6 +266,7 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+24 December 2026 | Subcontractor ledger skills for construction and mining | v0.18.0
 24 December 2026 | Reformed Agent | v0.25.6
 23 December 2026 | ATO benchmark comparison | ato-benchmark-compare/v1.0.3
 23 December 2026 | Company tax and franking checks | the-exchequer-tally/v1.0.3
@@ -406,12 +408,13 @@ Published 30 August 2026. Last reviewed 24 December 2026.
 - Payday Super timing: https://duguid.com.au/tools/payday-super/
 - construction WIP: https://duguid.com.au/tools/wip-schedule/
 - Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
+- Australian Accounting Skills v0.18.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.18.0
+- installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
+- agent skills manifest: https://duguid.com.au/.well-known/agent-skills/index.json
 - Workpaper Review Gate: https://duguid.com.au/tools/workpaper-review-gate/
 - Xero trial balance export: https://duguid.com.au/tools/xero-trial-balance/
-- AI tools installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
 - AI governance guide: https://duguid.com.au/tools/ai-governance-accounting-firms/
-- agent skills manifest: https://duguid.com.au/.well-known/agent-skills/index.json
 - Australian Accounting Skills v0.17.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.17.0
 - leave provisions: https://duguid.com.au/tools/business-calculators/leave-provisions/
 - TOFA accruals: https://duguid.com.au/tools/business-calculators/tofa-accruals/

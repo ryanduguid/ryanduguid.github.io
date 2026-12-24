@@ -129,10 +129,10 @@
       "distribution": "au-fpa-pack",
       "repository": "https://github.com/ryanduguid/OzFPA",
       "published": {
-        "version": "0.16.0",
-        "released_utc": "2026-12-20T02:53:36Z",
-        "verified": "2026-12-20",
-        "release_url": "https://github.com/ryanduguid/OzFPA/releases/tag/v0.16.0",
+        "version": "0.20.1",
+        "released_utc": "2026-12-23T17:12:45Z",
+        "verified": "2026-12-24",
+        "release_url": "https://github.com/ryanduguid/OzFPA/releases/tag/v0.20.1",
         "pypi_url": "https://pypi.org/project/au-fpa-pack/"
       },
       "documented": {
