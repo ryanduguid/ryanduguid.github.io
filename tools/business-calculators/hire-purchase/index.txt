@@ -48,6 +48,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+5 boundary cases
+
 Boundary cases: Hire purchase and chattel mortgage schedule
 
 Case | Inputs | Result
@@ -64,6 +66,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Loan repayment schedule calculator
 - AASB 16 lease calculator
 - Car limit for depreciation
+- Motor vehicle duty calculator for the duty to add to the car’s cost
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -77,3 +80,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/
 - AASB 16 lease calculator: https://duguid.com.au/tools/business-calculators/lease/
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
+- Motor vehicle duty calculator for the duty to add to the car’s cost: https://duguid.com.au/tools/business-calculators/motor-vehicle-duty/

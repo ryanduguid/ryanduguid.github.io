@@ -18,7 +18,7 @@ Valuation method elected 50/50 split method 12-week register method Meal enterta
 
 Each method reads only its own fields. The register method reads the expenses of each year from the register’s first valid year to the year ending 31 March 2026.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 50/50 split method, meal entertainment expenses $4,000.00. Taxable value, 50% of the expenses $2,000.00
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ending 31 March 2027, 50/50 split method, meal entertainment expenses $4,000.00. Taxable value, 50% of the expenses $2,000.00
 
 ## How the meal entertainment calculator works
 
@@ -45,6 +45,8 @@ Under the split method, $4,000 of meal entertainment expenses has a $2,000 taxab
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+7 boundary cases
 
 Boundary cases: Meal entertainment calculator
 

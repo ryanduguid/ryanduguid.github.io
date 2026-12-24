@@ -13,6 +13,7 @@ import {
   INSTRUMENTS, METHOD_NAMES, calculationQuery, citation, formatUse, incomeYear, instrumentNote, longDate, place,
   readCalculation, scheduleColumns, scheduleCsv, years,
 } from './depreciation-working.mjs';
+import { copyButton } from './copy-result.mjs';
 import { clearFieldError, reportFirstInvalid } from './field-errors.mjs';
 
 /** @typedef {import('./depreciation-rates.mjs').Entry} Entry */
@@ -125,33 +126,6 @@ function download(text, name, type) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-/**
- * A button that copies text and says whether it did. It shows that it is copying and takes no
- * second press until the clipboard answers, as the site's other copy controls do.
- * @param {string} label @param {string} text @param {HTMLElement} status
- * @param {{done: string, failed: string}} messages
- */
-function copyButton(label, text, status, { done, failed }) {
-  const button = el('button', { type: 'button', class: 'button button--secondary' }, label);
-  let pending = false;
-  button.addEventListener('click', async () => {
-    if (pending) return;
-    pending = true;
-    button.setAttribute('aria-disabled', 'true');
-    status.textContent = 'Copying...';
-    try {
-      await navigator.clipboard.writeText(text);
-      status.textContent = done;
-    } catch {
-      status.textContent = failed;
-    } finally {
-      pending = false;
-      button.removeAttribute('aria-disabled');
-    }
-  });
-  return button;
-}
-
 /** Prints the schedule alone: the page's other sections are hidden until printing ends. */
 function printSchedule() {
   document.body.classList.add('print-schedule');
@@ -183,10 +157,10 @@ function actions({ runs, use, cost, life }) {
     el('p', {}, el('a', { href: link }, 'Link to this calculation'),
       '. Anyone with this link can read the inputs. Share it only if you are comfortable sharing those figures.'),
     el('div', { class: 'action-row' },
-      copyButton('Copy the citation', line, status, {
+      copyButton('Copy the citation', () => line, status, {
         done: 'Citation copied.', failed: 'Copying is not available here. Select the citation above and copy it.',
       }),
-      copyButton('Copy the link', link, status, {
+      copyButton('Copy the link', () => link, status, {
         done: 'Link copied.', failed: 'Copying is not available here. Copy the address after ‘Working:’ in the citation.',
       }),
       csv, print),

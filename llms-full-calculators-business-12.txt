@@ -54,6 +54,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+10 boundary cases
+
 Boundary cases: Salary against dividends calculator
 
 Case | Inputs | Result
@@ -142,6 +144,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+7 boundary cases
+
 Boundary cases: Sole trader against company calculator
 
 Case | Inputs | Result
@@ -160,6 +164,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Sole trader tax set-aside calculator
 - Salary against dividends calculator
 - PSI rules checker
+- CGT roll-over calculator for moving an asset into your own company
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -174,6 +179,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Sole trader tax set-aside calculator: https://duguid.com.au/tools/individual-tax/sole-trader/
 - Salary against dividends calculator: https://duguid.com.au/tools/business-calculators/salary-dividend/
+- CGT roll-over calculator for moving an asset into your own company: https://duguid.com.au/tools/business-calculators/cgt-rollover/
 
 ---
 
@@ -271,6 +277,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+6 boundary cases
+
 Boundary cases: Blackhole expenditure
 
 Case | Inputs | Result
@@ -359,6 +367,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+3 boundary cases
+
 Boundary cases: SMSF tax calculator
 
 Case | Inputs | Result
@@ -438,6 +448,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+4 boundary cases
+
 Boundary cases: SMSF member allocation calculator
 
 Case | Inputs | Result
@@ -452,6 +464,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - SMSF tax calculator
 - Pension minimum calculator
+- Super crystallisation calculator for a member’s tax free amount at 30 June 2007
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -463,6 +476,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - SMSF tax calculator: https://duguid.com.au/tools/business-calculators/smsf-tax/
 - Pension minimum calculator: https://duguid.com.au/tools/individual-tax/pension-minimum/
+- Super crystallisation calculator for a member’s tax free amount at 30 June 2007: https://duguid.com.au/tools/individual-tax/super-crystallisation/
 
 ---
 
@@ -528,6 +542,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+3 boundary cases
+
 Boundary cases: Trading stock calculator
 
 Case | Inputs | Result
@@ -541,6 +557,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Book-to-tax calculator
 - Margin and markup calculator
+- Crypto CGT calculator for crypto that is not trading stock
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -552,6 +569,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Book-to-tax calculator: https://duguid.com.au/tools/business-calculators/book-to-tax/
 - Margin and markup calculator: https://duguid.com.au/tools/business-calculators/margin/
+- Crypto CGT calculator for crypto that is not trading stock: https://duguid.com.au/tools/business-calculators/crypto-cgt/
 
 ---
 
@@ -613,6 +631,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+3 boundary cases
+
 Boundary cases: Prepaid expenses calculator
 
 Case | Inputs | Result
@@ -626,6 +646,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Borrowing expenses calculator
 - Book-to-tax calculator
+- Deferred revenue calculator for payments your customers make in advance
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -637,6 +658,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Borrowing expenses calculator: https://duguid.com.au/tools/business-calculators/borrowing-expenses/
 - Book-to-tax calculator: https://duguid.com.au/tools/business-calculators/book-to-tax/
+- Deferred revenue calculator for payments your customers make in advance: https://duguid.com.au/tools/business-calculators/deferred-revenue/
 
 ---
 
@@ -699,6 +721,8 @@ In 2026-27, a manufacturer eligible for the alcohol remission scheme enters 5000
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+3 boundary cases
 
 Boundary cases: Alcohol excise calculator
 
@@ -799,6 +823,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+12 boundary cases
+
 Boundary cases: Deferred revenue calculator
 
 Case | Inputs | Result
@@ -893,6 +919,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+12 boundary cases
+
 Boundary cases: Impairment test calculator
 
 Case | Inputs | Result
@@ -915,6 +943,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Deferred tax calculator
 - Depreciation pools and capital works calculator
+- Consolidation eliminations calculator for a parent and subsidiary
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -926,3 +955,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Deferred tax calculator: https://duguid.com.au/tools/business-calculators/deferred-tax/
 - Depreciation pools and capital works calculator: https://duguid.com.au/tools/business-calculators/depreciation-pools/
+- Consolidation eliminations calculator for a parent and subsidiary: https://duguid.com.au/tools/business-calculators/consolidation-eliminations/

@@ -50,6 +50,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+9 boundary cases
+
 Boundary cases: ATO penalties and interest calculator
 
 Case | Inputs | Result
@@ -70,6 +72,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - General interest charge rate
 - GIC payment plan calculator
 - Objection deadline checker
+- GST corrections calculator for whether a later return can fix a GST error
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -82,3 +85,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - General interest charge rate: https://duguid.com.au/rates/general-interest-charge/
 - GIC payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
 - Objection deadline checker: https://duguid.com.au/tools/business-calculators/objection-deadline/
+- GST corrections calculator for whether a later return can fix a GST error: https://duguid.com.au/tools/business-calculators/gst-corrections/

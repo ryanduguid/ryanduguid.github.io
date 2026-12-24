@@ -90,6 +90,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+12 boundary cases
+
 Boundary cases: Payroll tax grouping calculator
 
 Case | Inputs | Result

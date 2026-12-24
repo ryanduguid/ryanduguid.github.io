@@ -274,12 +274,13 @@ const QLD_FIRST_HOME = { rule: 'home-rate-less',
   // [highest whole-dollar value, amount in dollars]; nil from $800,000.
   amounts: [[709999n, 17350n], [719999n, 15615n], [729999n, 13880n], [739999n, 12145n], [749999n, 10410n],
     [759999n, 8675n], [769999n, 6940n], [779999n, 5205n], [789999n, 3470n], [799999n, 1735n]] };
-/** @type {Record<string, {established?: FirstHomeRule, new?: FirstHomeRule}>} */
+/** @type {Record<string, {established?: FirstHomeRule, new?: FirstHomeRule, owner?: FirstHomeRule}>} */
 const FIRST_HOME = {
   'AU-NSW': { established: NSW_FIRST_HOME, new: NSW_FIRST_HOME },
   'AU-VIC': { established: VIC_FIRST_HOME, new: VIC_FIRST_HOME },
-  // First home (new home) concession, from 1 May 2025: full, with no value cap.
-  'AU-QLD': { established: QLD_FIRST_HOME, new: EXEMPT },
+  // First home (new home) concession, from 1 May 2025: full, with no value cap. Owner: the home concession alone
+  // (Duties Act 2001 s 91), where the price is too low for either first home concession.
+  'AU-QLD': { established: QLD_FIRST_HOME, new: EXEMPT, owner: { ...QLD_FIRST_HOME, amounts: [] } },
   'AU-WA': { established: WA_FIRST_HOME, new: WA_FIRST_HOME },
   // RevenueSA, contracts from 13 February 2025: full relief on a new home, whatever its value.
   'AU-SA': { new: EXEMPT },
@@ -296,13 +297,13 @@ const FIRST_HOME = {
  * @param {string} value the dutiable value in whole dollars
  * @param {readonly (readonly string[])[]} scale the jurisdiction's general scale, as transferDuty takes it
  * @param {string} place the jurisdiction's code, such as 'AU-NSW'
- * @param {string} home 'established' or 'new' */
+ * @param {string} home 'established', 'new', or 'owner' for Queensland's home concession alone */
 export function firstHomeDuty(value, scale, place, home) {
   if (!Object.hasOwn(FIRST_HOME, place)) throw new Error('Choose a state or territory.');
-  if (home !== 'established' && home !== 'new') throw new Error('Choose an established or a new home.');
+  if (home !== 'established' && home !== 'new' && home !== 'owner') throw new Error('Choose an established or a new home.');
   const general = transferDuty(value, scale).duty;
   const { [place]: schemes } = FIRST_HOME;
-  const scheme = home === 'new' ? schemes.new : schemes.established;
+  const scheme = schemes[home]; // eslint-disable-line security/detect-object-injection -- home is 1 of the 3 choices checked above
   if (!scheme) return { duty: general, general, concession: false };
   const whole = BigInt(number(value, { min: 1, max: 1e9, integer: true, money: true }));
   // transferDuty's figures are whole cents, so this recovers them exactly.

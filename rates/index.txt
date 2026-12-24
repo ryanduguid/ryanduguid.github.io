@@ -10,7 +10,7 @@ Australian rates across 11 enacted tables and one table of announced measures. E
 
 Rate changes Year-pinned CSVs Depreciation BAS due dates
 
-Last reviewed 15 December 2026.
+Last reviewed 24 December 2026.
 
 ## Super guarantee rate history
 
@@ -110,9 +110,9 @@ Primary source Download CSV
 
 ## Individual income tax rates for residents
 
-14%
+15%
 
-14% on taxable income from $18,201 to $45,000 for 2027-28 under enacted law, then 30%, 37% and 45%. The ATO had published Medicare levy low-income thresholds to 2025-26 only when checked on 17 November 2026, so the 2026-27 and 2027-28 thresholds are the Medicare Levy Act’s.
+15% on taxable income from $18,201 to $45,000 for 2026-27, then 30%, 37% and 45%. Under enacted law the 15% falls to 14% for 2027-28. The ATO had published Medicare levy low-income thresholds to 2025-26 only when checked on 17 November 2026, so the 2026-27 and 2027-28 thresholds are the Medicare Levy Act’s.
 
 Source checked
 
@@ -158,9 +158,9 @@ Primary source Download CSV
 
 ## General interest charge rate
 
-11.93%
+11.51%
 
-11.93% a year for January to March 2027, 0.03268493% a day, compounding daily on unpaid tax.
+11.51% a year for October to December 2026, 0.03153425% a day, compounding daily on unpaid tax. From 1 January 2027 it is 11.93%.
 
 Source checked
 

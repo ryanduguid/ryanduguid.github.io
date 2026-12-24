@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/individual-tax/study-loan/
 
 # Study and training loan calculator
 
-The compulsory HELP or other study loan repayment for 2020-21 to 2026-27, marginal from 2025-26.
+The compulsory HELP (HECS) or other study loan repayment for 2020-21 to 2026-27, marginal from 2025-26.
 
 Published 17 November 2026. Last checked 18 November 2026.
 
@@ -54,6 +54,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+15 boundary cases
+
 Boundary cases: Study and training loan calculator
 
 Case | Inputs | Result
@@ -80,6 +82,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 - Study loan repayment thresholds
 - Take-home pay calculator
 - Income tests calculator
+- Scholarship exemption check for whether a scholarship or bursary is exempt
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -93,3 +96,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Study loan repayment thresholds: https://duguid.com.au/rates/study-loan-repayment/
 - Income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/
+- Scholarship exemption check for whether a scholarship or bursary is exempt: https://duguid.com.au/tools/individual-tax/scholarship-exemption/

@@ -62,6 +62,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+6 boundary cases
+
 Boundary cases: Annual payroll tax reconciliation calculator
 
 Case | Inputs | Result
@@ -79,6 +81,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Payroll tax calculator
 - Payroll tax grouping calculator
 - Payroll and super questions
+- Monthly payroll tax calculator for the tax on each periodic return
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -91,3 +94,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Payroll and super questions: https://duguid.com.au/tools/accounting-questions/payroll-super/
+- Monthly payroll tax calculator for the tax on each periodic return: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/

@@ -6,6 +6,9 @@
 // for Excel. The hub pages' links, topics and calculator search run whole from assets/hub-routes.mjs.
 import { mock, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { GLOBAL_INCOME_YEARS } from '../assets/calculator-state.mjs';
+import { copyButton, resultText } from '../assets/copy-result.mjs';
 import { clearFieldError, ensureControlId, reportFirstInvalid, showFieldError } from '../assets/field-errors.mjs';
 import { toTabSeparated } from '../assets/rate-tables.mjs';
 import { directoryResults, directoryRows, ranked, words } from '../assets/directory-search.mjs';
@@ -387,7 +390,7 @@ test('an old answer or form address goes to its new page, and a saved topic sear
     assert.deepEqual((await hub(topics(), { search: '?topic=gst-bas&q=due' })).went, ['https://duguid.com.au/tools/accounting-questions/gst-bas/?q=due']);
     assert.deepEqual((await hub(topics(), { search: '?topic=gst-bas' })).went, ['https://duguid.com.au/tools/accounting-questions/gst-bas/']);
     const notice = async (search) => { const { page } = await hub(topics(), { search }); return [page.getElementById('question-search-context').textContent, page.querySelector('a').href]; };
-    assert.deepEqual(await notice('?q=due&topic=old'), ['Saved search: due. Choose a topic below to search its ten questions. The saved topic was not recognised.',
+    assert.deepEqual(await notice('?q=due&topic=old'), ['Saved search: due. Choose a topic below to search its questions. The saved topic was not recognised.',
       'https://duguid.com.au/tools/accounting-questions/gst-bas/?q=due']);
     assert.deepEqual(await notice('?topic=old'), ['This saved topic is no longer available. Choose a topic below.', 'https://duguid.com.au/tools/accounting-questions/gst-bas/']);
     assert.equal((await notice(''))[0], '');
@@ -476,4 +479,147 @@ test('the calculator search leads with the closest match in its category, and Ba
     page.getElementById('calc-filter').listeners.get('submit')({ preventDefault: () => { stopped = true; } });
     assert.ok(stopped);
   } finally { mock.timers.reset(); leavePage(); }
+});
+
+test('a copied result gives its name, inputs, rows, notes, tables, sources and address, and leaves out what it lacks', () => {
+  assert.equal(resultText({
+    name: 'Fictional calculator',
+    result: { inputs: '2026-27, value $10.00', rows: [['Tax', '$1.00'], ['Rate', '10%']], callout: 'Due 30 June 2027', note: 'Rounded' },
+    examples: ['Value'], tables: [[['Day', 'Amount'], ['1', '$1.00']]], sources: ['The Act: https://example.com/act'], address: 'https://example.com/#v=1',
+  }), 'Fictional calculator\n\nInputs: 2026-27, value $10.00.\n\nTax: $1.00\nRate: 10%\n\nDue 30 June 2027.\n\nRounded.\n\n'
+    + 'Example values still in the form: Value.\n\nDay\tAmount\n1\t$1.00\n\nSources:\nThe Act: https://example.com/act\n\nhttps://example.com/#v=1');
+  assert.equal(resultText({ name: 'A', result: { inputs: 'B', rows: [['C', 'D']] }, examples: [], tables: [], sources: [], address: 'E' }),
+    'A\n\nInputs: B.\n\nC: D\n\nE');
+});
+
+test('the copy button reports success and failure, and takes one press at a time', async (t) => {
+  const pending = [];
+  let blocked = false;
+  const writeText = (text) => new Promise((resolve, reject) => { pending.push([text, () => (blocked ? reject(new Error('blocked')) : resolve())]); });
+  for (const [name, value] of [['document', new Document()], ['navigator', { clipboard: { writeText } }]]) {
+    const before = Object.getOwnPropertyDescriptor(globalThis, name);
+    Object.defineProperty(globalThis, name, { value, configurable: true });
+    t.after(() => { if (before) Object.defineProperty(globalThis, name, before); else Reflect.deleteProperty(globalThis, name); }); // eslint-disable-line security/detect-object-injection -- the name is fixed in this file or read from the page the site built
+  }
+  const status = document.createElement('p');
+  const button = copyButton('Copy result', () => 'the text', status, { done: 'Copied', failed: 'Not copied' });
+  const press = button.listeners.get('click');
+  const first = press();
+  await press();
+  assert.equal(pending.length, 1);
+  assert.deepEqual([pending[0][0], status.textContent, button.getAttribute('aria-disabled')], ['the text', 'Copying...', 'true']);
+  pending[0][1]();
+  await first;
+  assert.deepEqual([status.textContent, button.getAttribute('aria-disabled')], ['Copied', null]);
+  blocked = true;
+  const second = press();
+  pending[1][1]();
+  await second;
+  assert.equal(status.textContent, 'Not copied');
+});
+
+/* eslint-disable security/detect-non-literal-fs-filename, xss/no-mixed-html -- the tests from here read this repository's own pages as text, and no HTML is parsed */
+test('a form that names its period serves an example that starts with it, and each source line names a real field', () => {
+  const folder = new URL('../_includes/calculators/', import.meta.url);
+  let periods = 0;
+  let lines = 0;
+  for (const file of readdirSync(folder)) {
+    const html = readFileSync(new URL(file, folder), 'utf8');
+    const period = html.match(/<input [^>]*data-period="([^"]+)"[^>]* checked/)?.[1] ?? html.match(/<form [^>]*data-period="([^"]+)"/)?.[1];
+    if (period) {
+      periods += 1;
+      assert.ok(html.includes(`calculator-example.html inputs="${period}, `), file);
+    }
+    for (const [, field, kind, values] of html.matchAll(/<li data-applies-field="([^"]+)" data-applies-(values|except)="([^"]+)">/g)) {
+      lines += 1;
+      // The land tax form has no Northern Territory choice, because no land tax applies there.
+      if (file === 'land-tax.html' && values === 'AU-NT') continue;
+      const options = field.split(' ').map(name => choices(html, name));
+      field.split(' ').forEach((name, index) => assert.ok(options[index].length || html.includes(`name="${name}"`), `${file}: ${name}`)); // eslint-disable-line security/detect-object-injection -- the name is fixed in this file or read from the page the site built
+      if (kind === 'values') for (const one of values.split(' ')) {
+        const parts = options.length > 1 ? one.split('/') : [one];
+        assert.equal(parts.length, options.length, `${file}: ${field} ${one}`);
+        parts.forEach((part, index) => assert.ok(options[index].includes(part), `${file}: ${field} ${one}`)); // eslint-disable-line security/detect-object-injection -- the name is fixed in this file or read from the page the site built
+      }
+    }
+  }
+  assert.ok(periods >= 14 && lines >= 300, `${periods} periods, ${lines} source lines`);
+});
+
+test('a served year note names the years its form shares with the other calculators', () => {
+  const folder = new URL('../_includes/calculators/', import.meta.url);
+  let notes = 0;
+  for (const file of readdirSync(folder)) {
+    const html = readFileSync(new URL(file, folder), 'utf8');
+    const note = html.match(/<p class="field-note calc-year-note">([^<]+)<\/p>/)?.[1];
+    if (!note) continue;
+    notes += 1;
+    const years = GLOBAL_INCOME_YEARS.filter(year => choices(html, 'year').includes(year));
+    assert.equal(note, `A choice of ${years.join(' or ')} carries across calculators on this device.`, file);
+  }
+  assert.ok(notes > 0);
+});
+
+const textOf = html => html.split(/<[^>]+>/).join('');
+const STATES = { NSW: 'New South Wales', VIC: 'Victoria', QLD: 'Queensland', WA: 'Western Australia', SA: 'South Australia',
+  TAS: 'Tasmania', ACT: 'Australian Capital Territory', NT: 'Northern Territory' };
+const dutyStates = readFileSync(new URL('../_includes/duty-jurisdictions.html', import.meta.url), 'utf8');
+
+/** The values a form offers for one field. */
+function choices(html, name) {
+  const form = html.replace(/\{% include duty-jurisdictions\.html[^%]*%\}/, () => dutyStates);
+  const select = [...form.matchAll(/<select([^>]*)>([\s\S]*?)<\/select>/g)].find(([, attributes]) => attributes.includes(` name="${name}"`))?.[2] ?? '';
+  return [...[...form.matchAll(/<input [^>]*>/g)].filter(([tag]) => tag.includes(` name="${name}"`)).map(([tag]) => tag.match(/ value="([^"]*)"/)?.[1]),
+    ...[...select.matchAll(/<option(?:[^>]*? value="([^"]*)")?[^>]*>([^<]*)/g)].map(([, value, text]) => value ?? text.trim())].filter(value => value !== undefined); // eslint-disable-line security/detect-unsafe-regex -- the name is fixed in this file or read from the page the site built
+}
+
+/** The state or territory a choice stands for. */
+const stateOf = choice => choice.match(/^(?:AU-)?(NSW|VIC|QLD|WA|SA|TAS|ACT|NT)(?![a-z])/i)?.[1].toUpperCase();
+
+/** What is wrong with the source lines of a form that asks for a state or territory; undefined where it asks for none. */
+function stateLineFaults(html) {
+  const names = [...new Set([...html.matchAll(/<(?:input|select) [^>]*?name="([^"]+)"/g)].map(match => match[1]).concat('jurisdiction'))];
+  const field = names.find(name => new Set(choices(html, name).map(stateOf).filter(Boolean)).size >= 6);
+  if (!field) return undefined;
+  const faults = [];
+  const covered = new Set();
+  const panel = html.match(/{% capture sources %}([\s\S]*?){% endcapture %}|<ul class="sources">([\s\S]*?)<\/ul>/);
+  for (const [line, attributes, body] of (panel?.[1] ?? panel?.[2] ?? '').matchAll(/<li([^>]*)>(.*?)<\/li>/g)) {
+    const href = body.match(/href="https:\/\/([^/"]+)/)?.[1] ?? '';
+    const marked = attributes.match(/data-applies-field="([^"]+)" data-applies-values="([^"]+)"/);
+    if (!marked && !/href=|, read \d/.test(body)) continue;
+    const text = textOf(body);
+    const named = Object.keys(STATES).filter(code => text.includes(STATES[code]) || text.startsWith(`${code}:`)); // eslint-disable-line security/detect-object-injection -- the name is fixed in this file or read from the page the site built
+    const host = href.match(/\.(nsw|vic|qld|wa|sa|tas|act|nt)\.gov\.au$/)?.[1].toUpperCase();
+    if (marked?.[1].split(' ')[0] === field) {
+      const states = [...new Set(marked[2].split(' ').filter(value => stateOf(value)).map(stateOf))];
+      marked[2].split(' ').forEach(value => covered.add(value));
+      if (named.length === 1 && !(states.length === 1 && states[0] === named[0])) faults.push(`marked ${states}: ${text.slice(0, 80)}`);
+    // A Commonwealth law that names a state is not that state's source.
+    } else if (host || (named.length === 1 && href !== 'www.legislation.gov.au')) faults.push(`unmarked: ${textOf(line).slice(0, 80)}`);
+  }
+  // A line for most states means a line for each choice.
+  if (new Set([...covered].map(stateOf)).size >= 6) for (const choice of choices(html, field)) {
+    if (stateOf(choice) && ![...covered].some(value => value === choice || value.startsWith(`${choice}/`))) faults.push(`no line for ${choice}`);
+  }
+  return faults;
+}
+
+test('a source line for 1 state or territory is marked for it, and each choice has its line', () => {
+  const folder = new URL('../_includes/calculators/', import.meta.url);
+  const forms = {};
+  for (const file of readdirSync(folder)) {
+    const html = readFileSync(new URL(file, folder), 'utf8');
+    const faults = stateLineFaults(html);
+    if (faults) forms[file] = html; // eslint-disable-line security/detect-object-injection -- the name is fixed in this file or read from the page the site built
+    assert.deepEqual(faults ?? [], [], file);
+  }
+  for (const name of ['business-days', 'first-home-owner-grant', 'foreign-surcharge', 'insurance-duty', 'land-tax', 'long-service-leave',
+    'motor-vehicle-duty', 'payroll-tax', 'payroll-tax-group', 'payroll-tax-monthly', 'payroll-tax-reconcile', 'portable-lsl-levy',
+    'transfer-duty', 'workers-compensation']) assert.ok(forms[`${name}.html`], name);
+  // Without its marker, or marked for another state, a line fails; so does a choice left with no line.
+  const duty = forms['transfer-duty.html'];
+  assert.match(stateLineFaults(duty.replaceAll('<li data-applies-field="jurisdiction" data-applies-values="AU-VIC">', '<li>'))[0], /^unmarked: /);
+  assert.match(stateLineFaults(duty.replaceAll('data-applies-values="AU-VIC"', 'data-applies-values="AU-NSW"'))[0], /^marked NSW: /);
+  assert.deepEqual(stateLineFaults(forms['payroll-tax.html'].replace('AU-VIC AU-VIC-REGIONAL', 'AU-VIC')), ['no line for AU-VIC-REGIONAL']);
 });

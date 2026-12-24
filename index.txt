@@ -10,7 +10,7 @@ Free calculators, ATO rate tables and open source review tools. No sign-up. Calc
 
 Browse all tools View rates
 
-110: Business calculators 25: Individual tax, pay and super 7,430: Depreciation effective lives 100: Accounting questions 199: Excel LAMBDA functions
+110: Business calculators 25: Individual tax, pay and super 7,430: Depreciation effective lives 101: Accounting questions 199: Excel LAMBDA functions
 
 ## Work out the GST
 
@@ -94,7 +94,7 @@ Last reviewed 23 December 2026.
 - 110: Business calculators: https://duguid.com.au/tools/business-calculators/
 - 25: Individual tax, pay and super: https://duguid.com.au/tools/individual-tax/
 - 7,430: Depreciation effective lives: https://duguid.com.au/tools/depreciation-rates/
-- 100: Accounting questions: https://duguid.com.au/tools/accounting-questions/
+- 101: Accounting questions: https://duguid.com.au/tools/accounting-questions/
 - 199: Excel LAMBDA functions: https://duguid.com.au/tools/ozzit/
 - Open the GST calculator: https://duguid.com.au/tools/business-calculators/gst/
 - Workpaper Review Gate: https://duguid.com.au/tools/workpaper-review-gate/

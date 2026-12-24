@@ -1411,6 +1411,9 @@ test('first home owner grant tool returns the page worked example, matches form 
   const facts = { person: true, citizen: true, first: true, residence: true };
   const r = await tool.execute({ place: 'AU-NSW', contractDate: '2026-08-01', home: 'bought', value: 600000, facts });
   assert.equal(r.capTested, 'the price alone: no grant if the unencumbered value is outside the cap');
+  assert.equal(r.rulesRead, '24 December 2026');
+  await assert.rejects(tool.execute({ place: 'AU-TAS', contractDate: '2027-07-01', home: 'bought', value: 600000, facts: { ...facts, tas: true } }),
+    /30 June 2027, when the first of these grant rules, read on 24 December 2026, ends/);
   assert.deepEqual([r.grant, r.valueCap, r.transferDuty.computed, r.transferDuty.firstHomeBuyerDuty, r.transferDuty.generalDuty, r.currency, r.source],
     ['10000.00', 'up to $600,000', true, '0.00', '21187.00', 'AUD', 'https://duguid.com.au/tools/business-calculators/first-home-owner-grant/']);
   assert.doesNotThrow(() => JSON.stringify(r));
@@ -1425,6 +1428,21 @@ test('first home owner grant tool returns the page worked example, matches form 
     assert.deepEqual([check.transferDuty.firstHomeBuyerDuty, check.transferDuty.generalDuty],
       [expected.duty.toFixed(2), expected.general.toFixed(2)], place);
   }
+  // Duty on an unencumbered value above the price, by hand in the page's test: WA s 27(b)(iii), NSW s 21(1), Qld ss 11(7) and 92A(1)(d).
+  const duty = async (place, value, capValue, home = 'bought') => (await tool.execute({ place, contractDate: '2026-10-22', home, value, facts,
+    ...(capValue ? { capValue } : {}), ...(place === 'AU-WA' ? { northOf26thParallel: false } : {}) })).transferDuty;
+  const figures = ({ dutiableValue, firstHomeBuyerDuty, generalDuty }) => [dutiableValue, firstHomeBuyerDuty, generalDuty];
+  const over = await duty('AU-WA', 780000, 820000);
+  assert.deepEqual([...figures(over), over.concessionApplies], ['820000.00', '33345.50', '33345.50', false]);
+  assert.deepEqual(figures(await duty('AU-WA', 820000, 780000)), ['820000.00', '33345.50', '33345.50']);
+  assert.deepEqual(figures(await duty('AU-WA', 780000)), ['780000.00', '29070.00', '31285.50']);
+  assert.deepEqual(figures(await duty('AU-NSW', 780000, 850000)), ['850000.00', '9796.75', '32437.00']);
+  const barred = await duty('AU-QLD', 690000, 730000);
+  assert.deepEqual([...figures(barred), barred.concessionApplies], ['730000.00', '18700.00', '25875.00', true]);
+  assert.match(barred.reason, /first home concession needs a price of at least the unencumbered value/);
+  const priced = await duty('AU-QLD', 730000);
+  assert.deepEqual([...figures(priced), priced.concessionApplies, priced.reason], ['730000.00', '0.00', '25875.00', true, null]);
+  assert.equal((await duty('AU-NSW', 780000, undefined, 'established')).dutiableValue, '780000.00');
   await assert.rejects(tool.execute({ place: 'AU-NSW', contractDate: '2026-02-30', home: 'bought', value: 600000, facts }),
     /real calendar date/);
   await assert.rejects(tool.execute({ place: 'AU-NSW', contractDate: '2026-08-01', home: 'bought', value: 600000, northOf26thParallel: true, facts }),
@@ -1446,7 +1464,8 @@ test('first home owner grant tool returns the page worked example, matches form 
   assert.deepEqual([(await built(760000, 740000)).grant, (await built(760000, 740000)).reason], ['0.00', 'the value is over the New South Wales cap']);
   assert.equal((await built(740000, 750000)).grant, '10000.00');
   assert.equal((await built(740000, 750001)).grant, '0.00');
-  assert.match(tool.inputSchema.properties.capValue.description, /greater of its price and its unencumbered value \(section 13B\(2\)\)/);
+  assert.match(tool.inputSchema.properties.capValue.description, /greater of its price and its unencumbered value \(NSW section 13B\(2\), WA section 14AC\(5\)\)/);
+  assert.match(tool.inputSchema.properties.capValue.description, /made from 22 October 2026 within 12 months after the land was acquired, on the day it was acquired/);
   assert.match(tool.description, /capTested: relay it with the grant/);
   assert.equal((await tool.execute({ place: 'AU-SA', contractDate: '2026-08-01', home: 'bought', value: 600000, facts })).capTested, 'none');
   await assert.rejects(tool.execute({ place: 'AU-VIC', contractDate: '2026-08-01', home: 'bought', value: 590000, capValue: 600000, facts }),
@@ -2914,6 +2933,8 @@ test('motor vehicle duty, insurance duty and Victorian property taxes tools retu
   await assert.rejects(tools['insurance-duty'].execute({ jurisdiction: 'vic', class: 'ctp', premium: '1000', effectedDate: '2026-09-01' }), /class in vic/);
   const land = await tools['vic-property-taxes'].execute({ tax: 'windfall_gains', taxYear: '2026', parcels: [{ civBefore: '1000000', civAfter: '1400000' }] });
   assert.deepEqual([land.total, land.amounts.taxable_value_uplift], ['187500.00', '400000.00']);
+  const next = await tools['vic-property-taxes'].execute({ tax: 'windfall_gains', taxYear: '2027', parcels: [{ civBefore: '1000000', civAfter: '1400000' }] });
+  assert.deepEqual([next.taxYear, next.total], ['2027', '187500.00']);
   await assert.rejects(tools['vic-property-taxes'].execute({ tax: 'windfall_gains', taxYear: '2026', entryDate: '2025-01-01' }), /entry_date is an input only/);
 });
 

@@ -40,6 +40,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+3 boundary cases
+
 Boundary cases: GST calculator
 
 Case | Inputs | Result
@@ -56,6 +58,8 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - GST and BAS questions
 - 2026-27 BAS due dates
 - GST margin scheme calculator
+- Food retailer calculator for estimating GST-free sales under a simplified method
+- GST corrections calculator for fixing an earlier error in a later BAS
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -71,3 +75,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - GST and BAS questions: https://duguid.com.au/tools/accounting-questions/gst-bas/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 - GST margin scheme calculator: https://duguid.com.au/tools/business-calculators/gst-margin-scheme/
+- Food retailer calculator for estimating GST-free sales under a simplified method: https://duguid.com.au/tools/business-calculators/gst-food-retailer/
+- GST corrections calculator for fixing an earlier error in a later BAS: https://duguid.com.au/tools/business-calculators/gst-corrections/

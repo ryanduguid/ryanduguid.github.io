@@ -22,6 +22,7 @@ import {
   showsFor,
   writeStoredIncomeYear,
 } from './calculator-state.mjs';
+import { copyButton, resultText } from './copy-result.mjs';
 import { exampleValues } from './example-values.mjs';
 
 /** Saves text as a file. @param {string} text @param {string} name @param {string} type */
@@ -91,6 +92,55 @@ window.addEventListener('beforeprint', () => {
 window.addEventListener('afterprint', () => {
   for (const fold of unfolded) fold.open = false;
 });
+
+/** Prints one calculator's result alone, under the day it printed. The browser's own Print still prints the whole page.
+ * @param {HTMLFormElement} form */
+function printWorking(form) {
+  const day = document.createElement('p');
+  day.className = 'print-date';
+  day.textContent = `Printed ${new Intl.DateTimeFormat('en-AU', { dateStyle: 'long' }).format()}.`;
+  document.querySelector('.article-header h1').after(day);
+  document.body.classList.add('print-working');
+  form.classList.add('is-printing');
+  window.addEventListener('afterprint', () => {
+    day.remove();
+    document.body.classList.remove('print-working');
+    form.classList.remove('is-printing');
+  }, { once: true });
+  window.print();
+}
+
+/** The sections below a calculator that limit what its result means, by heading. */
+const QUALIFIES = /^(?:What .* (?:does not|leaves) |Who should not rely |Where does the LAFHA go |Estimate the maximum |How the release is taxed)/;
+
+/** Marks what Print working keeps outside the form: its heading and description, any sentence straight after it, and the
+ * sections that limit its result.
+ * @param {HTMLFormElement} form */
+function markPrinted(form) {
+  let past = false;
+  let keep = true;
+  for (const node of form.parentElement.children) {
+    if (node === form) past = true;
+    else if (past && node.localName === 'h2') keep = QUALIFIES.test(node.textContent);
+    node.classList.toggle('print-keep', keep && node !== form);
+  }
+}
+
+const RESULT_TABLES = '#cash-results, #div7a-schedule-results, table[data-results]';
+const plain = node => node.textContent.replace(/\s+/g, ' ').trim();
+
+/** The result on show as text to paste. @param {HTMLFormElement} form */
+function workingText(form, { result, examples, address }) {
+  const heading = [...form.parentElement.querySelectorAll('h2')].find(node => node.compareDocumentPosition(form) === Node.DOCUMENT_POSITION_FOLLOWING);
+  const tables = [...form.querySelectorAll(RESULT_TABLES)].filter(table => !table.parentElement.hidden);
+  const links = form.querySelectorAll('.sources-applied li:not([hidden], .not-applied) a[href]');
+  const sources = new Map();
+  for (const link of links) if (!sources.has(link.href)) sources.set(link.href, `${plain(link)}: ${link.href}`);
+  return resultText({ result, examples, address,
+    name: plain(heading ?? document.querySelector('h1')),
+    tables: tables.map(table => [...table.rows].map(row => [...row.cells].map(plain))),
+    sources: [...sources.values()] });
+}
 
 const CHARTED_CALCULATORS = new Set(['cash', 'super-projection', 'div7a-schedule', 'loan', 'tofa-accruals', 'payday-cashflow', 'deferred-revenue']);
 
@@ -186,14 +236,27 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
     // Announce a new result as a whole, in the order the sentence reads.
     output.setAttribute('aria-atomic', 'true');
     const applied = form.querySelector('.sources-applied');
+    const copyStatus = document.createElement('p');
+    let shownResult;
     if (applied) {
-      // The button shows and hides with the sources, so an edit that clears the
-      // result also removes the way to print it.
+      // The buttons show and hide with the sources, so an edit that clears the
+      // result also removes the ways to copy and print it.
+      markPrinted(form);
       const print = document.createElement('button');
       print.type = 'button';
       print.textContent = 'Print working';
-      print.addEventListener('click', () => window.print());
-      applied.append(print);
+      print.addEventListener('click', () => printWorking(form));
+      copyStatus.className = 'field-note';
+      copyStatus.setAttribute('role', 'status');
+      const copy = copyButton('Copy result', () => workingText(form, { result: shownResult,
+        examples: examplesLeft().map(({ text }) => text), address: pageAddress() }), copyStatus, {
+        done: 'Result copied, with this page’s address and any source links.',
+        failed: 'Copying is not available here. Select the result above and copy it.',
+      });
+      const actions = document.createElement('div');
+      actions.className = 'calc-utility-actions';
+      actions.append(copy, print);
+      applied.append(actions, copyStatus);
     }
     let csv = '';
     const cashDownload = form.querySelector('#download-cash');
@@ -298,10 +361,11 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       else if (output.hasAttribute('data-example')) output.textContent = 'Enter the inputs and calculate.';
       output.removeAttribute('data-example');
       if (applied) applied.hidden = true;
+      copyStatus.textContent = '';
       csv = '';
       if (cashDownload) cashDownload.disabled = true;
       if (csvDownload) csvDownload.disabled = true;
-      for (const table of form.querySelectorAll('#cash-results, #div7a-schedule-results, table[data-results]')) table.parentElement.hidden = true;
+      for (const table of form.querySelectorAll(RESULT_TABLES)) table.parentElement.hidden = true;
       if (CHARTED_CALCULATORS.has(form.dataset.calculator ?? '')) {
         /** @type {HTMLFormElement & { __duguidChartDirty?: boolean }} */ (form).__duguidChartDirty = true;
         form.dispatchEvent(new CustomEvent('duguid:calculator-dirty'));
@@ -437,6 +501,20 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       }
       return notice;
     };
+    const showApplied = () => {
+      // The panel names the rule and the figures behind this result; a
+      // branch-specific line shows only for the branch that ran.
+      const branch = form.elements.namedItem('inclusive')?.checked ? 'inclusive' : 'exclusive';
+      for (const line of applied.querySelectorAll('[data-when]')) line.hidden = line.dataset.when !== branch;
+      // A line for another year, place or choice stays on the page but out of the copy and the printout.
+      for (const line of applied.querySelectorAll('[data-applies-field]')) {
+        const { appliesField, appliesValues, appliesExcept } = line.dataset;
+        // Two fields join as in 'nsw/construction'.
+        const chosen = appliesField.split(' ').map(value).join('/');
+        line.classList.toggle('not-applied', appliesExcept ? showsFor(appliesExcept, chosen) : !showsFor(appliesValues, chosen));
+      }
+      applied.hidden = false;
+    };
     form.addEventListener('submit', event => {
       event.preventDefault();
       invalidate();
@@ -455,6 +533,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           csv = out.csv;
           (out.cashCsv ? cashDownload : csvDownload).disabled = false;
         }
+        // Where neither the inputs nor the rows would name the year, the form or the chosen place does.
+        const period = form.querySelector('[data-period]:checked')?.dataset.period ?? form.dataset.period;
+        if (period) out.result.inputs = `${period}, ${out.result.inputs}`;
+        shownResult = out.result;
         renderResult(output, out.result, exampleNotice());
         form.dataset.calculated = 'true';
         if (CHARTED_CALCULATORS.has(form.dataset.calculator ?? '')) {
@@ -467,13 +549,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           }
           emitChart('duguid:calculator-result', { calculator: kind, result: out.result, extra: chartExtra });
         }
-        if (applied) {
-          // The panel names the rule and the figures behind this result; a
-          // branch-specific line shows only for the branch that ran.
-          const branch = form.elements.namedItem('inclusive')?.checked ? 'inclusive' : 'exclusive';
-          for (const line of applied.querySelectorAll('[data-when]')) line.hidden = line.dataset.when !== branch;
-          applied.hidden = false;
-        }
+        if (applied) showApplied();
       } catch (error) {
         invalidate();
         emitChart('duguid:calculator-invalid', null);
@@ -486,6 +562,18 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
     });
 
     const schema = extractFormSchema(form);
+    const shareAddress = () => {
+      const address = new URL(window.location.href);
+      address.search = '';
+      address.hash = buildShareFragment(schema, readFormValues(form, schema)).fragment;
+      return address.toString();
+    };
+    const pageAddress = () => {
+      if (!embedded && !cashDownload) {
+        try { return shareAddress(); } catch { /* These inputs do not fit a share link, so the page's own address stands alone. */ }
+      }
+      return window.location.origin + window.location.pathname;
+    };
     const recalculate = () => {
       if (!form.checkValidity()) return false;
       focusResult = false;
@@ -549,11 +637,14 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       statusEl.setAttribute('aria-live', 'polite');
 
       if (schema.yearField) {
-        const yearNote = document.createElement('p');
-        yearNote.className = 'field-note calc-year-note';
-        yearNote.textContent = `A choice of ${schema.supportedGlobalYears.join(' or ')} carries across calculators on this device.`;
-        const yearControl = form.querySelector(`[name="${CSS.escape(schema.yearField)}"]`);
-        yearControl.closest(yearControl.type === 'radio' ? 'fieldset' : '.field').after(yearNote);
+        // A form can hold this note already, so that adding it does not move the fields below.
+        if (!form.querySelector('.calc-year-note')) {
+          const yearNote = document.createElement('p');
+          yearNote.className = 'field-note calc-year-note';
+          yearNote.textContent = `A choice of ${schema.supportedGlobalYears.join(' or ')} carries across calculators on this device.`;
+          const yearControl = form.querySelector(`[name="${CSS.escape(schema.yearField)}"]`);
+          yearControl.closest(yearControl.type === 'radio' ? 'fieldset' : '.field').after(yearNote);
+        }
 
         form.addEventListener('change', event => {
           if (event.target?.name !== schema.yearField) return;
@@ -621,11 +712,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
         shareBtn.addEventListener('click', async () => {
           if (!fieldErrors.reportFirstInvalid(form)) return;
           try {
-            const { fragment } = buildShareFragment(schema, readFormValues(form, schema));
-            const shareUrl = new URL(window.location.href);
-            shareUrl.search = '';
-            shareUrl.hash = fragment;
-            const urlText = shareUrl.toString();
+            const urlText = shareAddress();
             if (navigator.clipboard?.writeText) {
               try {
                 await navigator.clipboard.writeText(urlText);

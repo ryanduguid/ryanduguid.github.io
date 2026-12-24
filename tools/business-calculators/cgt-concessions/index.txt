@@ -72,6 +72,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+32 boundary cases
+
 Boundary cases: Small business CGT concessions checker
 
 Case | Inputs | Result
@@ -115,6 +117,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Capital gains tax calculator
 - Companies and trusts questions
 - Investments and NSW questions
+- CGT roll-over calculator for the small business replacement asset
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -127,3 +130,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Capital gains tax calculator: https://duguid.com.au/tools/business-calculators/cgt/
 - Companies and trusts questions: https://duguid.com.au/tools/accounting-questions/company-compliance/
 - Investments and NSW questions: https://duguid.com.au/tools/accounting-questions/investments-local/
+- CGT roll-over calculator for the small business replacement asset: https://duguid.com.au/tools/business-calculators/cgt-rollover/

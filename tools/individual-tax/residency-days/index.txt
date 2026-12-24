@@ -54,6 +54,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+7 boundary cases
+
 Boundary cases: 183-day residency day count
 
 Case | Inputs | Result
@@ -71,6 +73,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 
 - Do I need to lodge a tax return?
 - Income tax calculator
+- Foreign pension calculator for the part of an overseas pension excluded each year
 
 Planning estimate. Confirm residency and the dates you count separately.
 
@@ -83,3 +86,4 @@ Planning estimate. Confirm residency and the dates you count separately.
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Do I need to lodge a tax return?: https://duguid.com.au/tools/individual-tax/lodgment-required/
 - Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
+- Foreign pension calculator for the part of an overseas pension excluded each year: https://duguid.com.au/tools/individual-tax/foreign-pension-upp/

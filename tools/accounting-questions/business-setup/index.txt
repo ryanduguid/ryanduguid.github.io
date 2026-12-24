@@ -200,7 +200,7 @@ Link to question 30
 
 Reviewed 11 September 2026. Use the entity, activity and income year being assessed. Tax guidance must match your year and circumstances.
 
-One of 10 topics in the 100 Australian accounting questions.
+One of 10 topics in the 101 Australian accounting questions.
 
 - Tax returns
 - Deductions
@@ -244,7 +244,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Non-commercial losses calculator: https://duguid.com.au/tools/individual-tax/sole-trader/#non-commercial-losses
 - Non-commercial losses: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/losses/non-commercial-losses/what-is-a-non-commercial-loss
 - Link to question 30: https://duguid.com.au/tools/accounting-questions/business-setup/#q30
-- 100 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
+- 101 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Tax returns: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Deductions: https://duguid.com.au/tools/accounting-questions/deductions/
 - GST and BAS: https://duguid.com.au/tools/accounting-questions/gst-bas/

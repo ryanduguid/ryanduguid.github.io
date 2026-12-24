@@ -23,6 +23,7 @@ pub mod map;
 mod name;
 mod notes;
 mod site;
+mod table;
 mod unique;
 
 pub(crate) use command::INDEXNOW_KEY;

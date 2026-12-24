@@ -147,6 +147,28 @@ test('scenario state includes choices and structured lines and excludes personal
   assert.equal(readFormValues(form, schema).has('absent'), false);
 });
 
+test('a form marked data-share-shown keeps answers out of use from its links and files', t => {
+  const { Input } = formControls(t);
+  const elements = [new Input('kind', 'radio', 'other'), new Input('cost', 'number', '60000'), new Input('lct-value', 'number', '250000'),
+    new Input('hybrid-new', 'radio', 'yes')];
+  elements.namedItem = name => elements.find(el => el.name === name);
+  let hidden = elements.slice(2);
+  const form = { dataset: { calculator: 'example' }, elements, querySelectorAll: () => hidden,
+    querySelector: selector => elements.find(el => selector.includes(`"${el.name}"`)) };
+  const schema = extractFormSchema(form);
+  const names = () => [...readFormValues(form, schema).keys()].sort();
+  assert.deepEqual(names(), ['cost', 'hybrid-new', 'kind', 'lct-value']);
+  form.dataset.shareShown = '';
+  assert.deepEqual(names(), ['cost', 'kind']);
+  assert.doesNotMatch(buildShareFragment(schema, readFormValues(form, schema)).fragment, /250000|hybrid/);
+  assert.doesNotMatch(buildScenarioJson(schema, readFormValues(form, schema)).json, /250000|hybrid/);
+  // A link made with every answer still restores, and an answer back in use is shared again.
+  const all = '#v=1&calc=example&f.kind=other&f.cost=60000&f.lct-value=250000&f.hybrid-new=yes';
+  assert.equal(parseShareFragment(schema, all, readFormValues(form, schema)).size, 4);
+  hidden = [];
+  assert.deepEqual(names(), ['cost', 'hybrid-new', 'kind', 'lct-value']);
+});
+
 test('structured rows reject private text before sharing, export or import', () => {
   for (const [name, valid, malformed] of [
     ['benefits', '2026-01-01 | +100.00\n2026-01-02 | -90', '2026-02-29 | -90'],

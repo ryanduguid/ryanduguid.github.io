@@ -18,7 +18,7 @@ GST & BAS Pricing & loans FBT Div 7A & GIC Company tax Accounts & structures Tru
 
 Checks and publication dates
 
-Published 11 September 2026. Last checked 23 December 2026, the newest of the calculators’ source checks.
+Published 11 September 2026. Last checked 24 December 2026, the newest of the calculators’ source checks.
 
 ## GST and BAS
 
@@ -142,7 +142,7 @@ Published 11 September 2026. Last checked 23 December 2026, the newest of the ca
 - Home Guarantee Scheme calculator First Home Guarantee and Family Home Guarantee price caps (including the 1 July 2026 Northern Territory split), loan-to-value ratio band, deposit and borrower count limits under Part 5A.
 - Land tax calculator Land tax for a full year in each of the 7 states and territories that levy it, at the general or trust rates, with a foreign or absentee owner surcharge and WA’s metropolitan region improvement tax where chosen, before any exemption.
 - Foreign purchaser surcharge calculator Foreign purchaser duty and the foreign owner land tax surcharge in each state and territory, with each one’s own test of who is foreign, the 2026-27 FIRB fee and the upfront total in all 8 side by side.
-- Victorian property taxes calculator One of 3 Victorian taxes on land for 2025 or 2026: vacant residential land tax at 1%, 2% or 3% of the capital improved value, the commercial and industrial property tax (nil in both years, with the earliest tax year the land can be liable) and windfall gains tax on a rezoning’s value uplift.
+- Victorian property taxes calculator One of 3 Victorian taxes on land for 2025, 2026 or 2027: vacant residential land tax at 1%, 2% or 3% of the capital improved value, the commercial and industrial property tax (nil in each year, with the earliest tax year the land can be liable) and windfall gains tax on a rezoning’s value uplift.
 - Residential vacancy fee calculator A foreign owner’s annual vacancy fee on a residential dwelling for vacancy years from 2020-21 to 2026-27: the 183-day test, exemptions, the application fee schedule, the doubling from 9 April 2024 and the return’s due date.
 
 ## Payroll tax, motor vehicle duty and insurance duty
@@ -172,7 +172,7 @@ Published 11 September 2026. Last checked 23 December 2026, the newest of the ca
 - Business days calculator Business days between 2 dates, or the date a number of business days on or back, with each state’s public holidays for 2026 and 2027.
 - ASIC fees calculator ASIC’s 2026-27 fees and late fee tiers.
 
-See also 25 individual tax calculators, depreciation rates and effective lives, 2026-27 BAS due dates and 100 accounting questions.
+See also 25 individual tax calculators, depreciation rates and effective lives, 2026-27 BAS due dates and 101 accounting questions.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up, and percentages to two decimal places, with exact halves rounded away from zero; loan estimates allow for calculation precision.
 
@@ -305,4 +305,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - depreciation rates and effective lives: https://duguid.com.au/tools/depreciation-rates/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
-- 100 accounting questions: https://duguid.com.au/tools/accounting-questions/
+- 101 accounting questions: https://duguid.com.au/tools/accounting-questions/

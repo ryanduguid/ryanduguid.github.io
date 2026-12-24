@@ -58,6 +58,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+4 boundary cases
+
 Boundary cases: Book-to-tax calculator
 
 Case | Inputs | Result
@@ -72,6 +74,8 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Deferred tax calculator
 - Company tax and franking calculator
+- TOFA accruals calculator for spreading a financial gain or loss
+- Trading stock calculator for the year’s change in stock value
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -83,3 +87,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Deferred tax calculator: https://duguid.com.au/tools/business-calculators/deferred-tax/
 - Company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
+- TOFA accruals calculator for spreading a financial gain or loss: https://duguid.com.au/tools/business-calculators/tofa-accruals/
+- Trading stock calculator for the year’s change in stock value: https://duguid.com.au/tools/business-calculators/trading-stock/

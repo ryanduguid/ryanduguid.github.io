@@ -78,6 +78,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+20 boundary cases
+
 Boundary cases: Age pension calculator
 
 Case | Inputs | Result

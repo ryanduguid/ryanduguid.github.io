@@ -46,6 +46,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+7 boundary cases
+
 Boundary cases: Sole trader against company calculator
 
 Case | Inputs | Result
@@ -64,6 +66,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Sole trader tax set-aside calculator
 - Salary against dividends calculator
 - PSI rules checker
+- CGT roll-over calculator for moving an asset into your own company
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -78,3 +81,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Sole trader tax set-aside calculator: https://duguid.com.au/tools/individual-tax/sole-trader/
 - Salary against dividends calculator: https://duguid.com.au/tools/business-calculators/salary-dividend/
+- CGT roll-over calculator for moving an asset into your own company: https://duguid.com.au/tools/business-calculators/cgt-rollover/

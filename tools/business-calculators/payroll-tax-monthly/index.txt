@@ -56,6 +56,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+19 boundary cases
+
 Boundary cases: Monthly payroll tax calculator
 
 Case | Inputs | Result

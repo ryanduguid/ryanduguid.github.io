@@ -60,6 +60,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+3 boundary cases
+
 Boundary cases: Motor vehicle duty calculator
 
 Case | Inputs | Result
@@ -73,6 +75,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Luxury car tax calculator
 - Vehicle classifier
+- Insurance duty calculator for the duty in a car insurance premium
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -84,3 +87,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Luxury car tax calculator: https://duguid.com.au/tools/business-calculators/luxury-car-tax/
 - Vehicle classifier: https://duguid.com.au/tools/business-calculators/vehicle-class/
+- Insurance duty calculator for the duty in a car insurance premium: https://duguid.com.au/tools/business-calculators/insurance-duty/

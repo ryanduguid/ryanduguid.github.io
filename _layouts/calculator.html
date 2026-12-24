@@ -77,6 +77,7 @@
             <a class="verified-chip verified-chip--link link-neutral" href="/evidence/#sources-and-review-dates">Sources &amp; method</a>
           </div>
           <p>The <a href="https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/{{ hub_test }}.test.mjs">calculator tests</a> check the results below using fictional inputs, including values at limits and thresholds.</p>
+          <div class="sources-applied"><details><summary>{{ boundary.rows | size }} boundary cases</summary>
           <div class="table-scroll" role="region" aria-label="Boundary cases: {{ page.heading | escape_once }}" tabindex="0">
             <table class="facts">
               <caption>Boundary cases: {{ page.heading | escape_once }}</caption>
@@ -86,6 +87,7 @@
 {% endfor %}              </tbody>
             </table>
           </div>
+          </details></div>
 {% if boundary.peer %}          <p>Official comparison on {{ boundary.peer.checked }}, on one fictional input: for {{ boundary.peer.input | escape_once }}, the <a href="{{ boundary.peer.url | escape_once }}">{{ boundary.peer.name | escape_once }}</a> gave {{ boundary.peer.peer_result | escape_once }}, and this calculator gave {{ boundary.peer.output | escape_once }}. {{ boundary.peer.verdict | escape_once }}. This records that date only and is not a standing match.</p>
 {% endif %}        </section>
         <p>One of the <a href="{{ hub_url }}">{{ hub_cases | size }} {{ hub_noun }}</a>. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.{% if page.calculator == "cash" %} Use Save inputs to download a local scenario file, then Load inputs to resume it.{% endif %}</p>

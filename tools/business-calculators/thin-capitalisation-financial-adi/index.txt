@@ -82,6 +82,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+9 boundary cases
+
 Boundary cases: Financial and ADI thin capitalisation
 
 Case | Inputs | Result
@@ -101,6 +103,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Thin capitalisation calculator
 - Book-to-tax calculator
+- TOFA accruals calculator for spreading a gain or loss under Division 230
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -112,3 +115,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Book-to-tax calculator: https://duguid.com.au/tools/business-calculators/book-to-tax/
+- TOFA accruals calculator for spreading a gain or loss under Division 230: https://duguid.com.au/tools/business-calculators/tofa-accruals/

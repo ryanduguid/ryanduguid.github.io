@@ -90,6 +90,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+10 boundary cases
+
 Boundary cases: Commercial debt forgiveness calculator
 
 Case | Inputs | Result
@@ -110,6 +112,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Book-to-tax calculator
 - Deferred tax calculator
+- FBT debt waiver calculator for a debt an employee no longer owes
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -121,6 +124,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Book-to-tax calculator: https://duguid.com.au/tools/business-calculators/book-to-tax/
 - Deferred tax calculator: https://duguid.com.au/tools/business-calculators/deferred-tax/
+- FBT debt waiver calculator for a debt an employee no longer owes: https://duguid.com.au/tools/business-calculators/fbt-debt-waiver/
 
 ---
 
@@ -199,6 +203,8 @@ On 3 November 2025 in 2025-26, an individual transfers an ordinary asset acquire
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+5 boundary cases
 
 Boundary cases: CGT roll-overs calculator
 
@@ -293,6 +299,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+4 boundary cases
+
 Boundary cases: Book-to-tax calculator
 
 Case | Inputs | Result
@@ -307,6 +315,8 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Deferred tax calculator
 - Company tax and franking calculator
+- TOFA accruals calculator for spreading a financial gain or loss
+- Trading stock calculator for the year’s change in stock value
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -318,6 +328,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Deferred tax calculator: https://duguid.com.au/tools/business-calculators/deferred-tax/
 - Company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
+- TOFA accruals calculator for spreading a financial gain or loss: https://duguid.com.au/tools/business-calculators/tofa-accruals/
+- Trading stock calculator for the year’s change in stock value: https://duguid.com.au/tools/business-calculators/trading-stock/
 
 ---
 
@@ -397,6 +409,8 @@ An entity with aggregated turnover of $150,000,000 lends $10,000 on 1 July 2021 
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+8 boundary cases
 
 Boundary cases: TOFA accruals calculator
 
@@ -497,6 +511,8 @@ A traveller leaving a scheme airport by air on 20 March 2026, not as crew, bough
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+8 boundary cases
 
 Boundary cases: Tourist refund calculator
 
@@ -605,6 +621,8 @@ In 2025-26, an individual who pays $100,000 for new shares in a company incorpor
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+4 boundary cases
 
 Boundary cases: ESIC tax offset calculator
 
@@ -721,6 +739,8 @@ For 2026-27, a resident discretionary trust with a $100,000.00 capital gain, $70
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+11 boundary cases
 
 Boundary cases: Trust streaming calculator
 
@@ -857,6 +877,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+8 boundary cases
+
 Boundary cases: Deferred tax calculator
 
 Case | Inputs | Result
@@ -875,6 +897,8 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Book-to-tax calculator
 - Company tax and franking calculator
+- Consolidation eliminations calculator, with deferred tax on unrealised profit
+- Impairment test calculator for an asset’s recoverable amount
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -886,3 +910,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Book-to-tax calculator: https://duguid.com.au/tools/business-calculators/book-to-tax/
 - Company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
+- Consolidation eliminations calculator, with deferred tax on unrealised profit: https://duguid.com.au/tools/business-calculators/consolidation-eliminations/
+- Impairment test calculator for an asset’s recoverable amount: https://duguid.com.au/tools/business-calculators/impairment-test/

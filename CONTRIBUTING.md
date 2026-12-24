@@ -147,6 +147,17 @@ leaves the run green. A check that only failed to reach its sources exits 2 and
 fails the run; with no drift elsewhere, that leaves the issue as it was. When any
 job of the Monday run fails, the last job opens or comments on an issue titled
 'The weekly source freshness run failed', which the next clean Monday run closes.
+
+The Monday run also keeps one issue open, titled 'Calculator rates are about to run
+out', for the limits that `scripts/rate-limits.mjs` finds past or ending in the next
+45 days, with what to read for each. The first run with none due closes it. The
+script reads each limit from its engine in `assets`. A limit the engine does not
+export goes in its `STATED` list. `scripts/rate-limits.test.mjs` fails when a dated
+limit in `assets`, or a form with years to choose, is in neither. It cannot see a year
+held only in a name or a sentence, a table keyed by the year it starts or a limit
+earlier than the last one in its file, so add those by hand. For the list on any day,
+run `node scripts/rate-limits.mjs YYYY-MM-DD`.
+
 For a release-only verification after a fix, dispatch `source-freshness.yml`
 with `releases_only=true`. This checks the releases and updates the tracking
 issue. It skips production checks and leaves pull requests alone. Daily runs
@@ -217,14 +228,16 @@ a later run. A page with a permanent redirect, or answers or rate rows to rechec
 longest ago, so its finding is raised every run unless left-over and new pages fill the run. `site-tools check_ato_sources --list` prints the URLs and citing files
 offline. Its tests run through the site check command.
 
-The same sweep reads 11 pages outside the ATO whose figures their publishers
-revise, listed in `WATCHED` in `scripts/src/ato_sources.rs`: the Coal LSL levy
-(2.7%), NSW land tax thresholds ($1,075,000), NSW payroll tax thresholds and
-rates (5.45% above $1,200,000), and the transfer duty scale of each of the 8
-states and territories, by one figure from each scale. It reads them whether or not a file cites them. When one changes,
+The same sweep reads 32 pages outside the ATO whose figures their publishers
+revise, listed in `scripts/src/watched_pages.txt`: the Coal LSL levy
+(2.7%), land tax, transfer duty and payroll tax rates by one figure from each
+scale, ASIC fees, the Services Australia rates and tests behind the Centrelink
+calculators, and WorkSafe Victoria's industry rates. South Australia's payroll
+tax page is left out, because its text can differ between 2 reads of the same
+page. It reads them whether or not a file cites them. When one changes,
 the report also lists every file containing each watched value, because the
 calculators and examples reuse these values without citing the page. Update the
-value in `WATCHED` with the pages that use it.
+value in that file with the pages that use it.
 
 The sweep also reads every `source` and `fact_sources` page behind an accounting
 question with a non-empty `fact`. These references come from
@@ -235,9 +248,11 @@ fetching. New source hosts need an explicit addition to `FACT_SOURCE_HOSTS`.
 
 Each page under `/rates/` is rendered by `_layouts/rate.html` from its front
 matter: title, headline, dates, JSON-LD fields and questions. The `fact_check`
-suite reads the latest row of the page's CSV and fails if the title lacks that
-year and value, if the headline or the `/rates/` entry shows another value, or if
-a Source checked date differs from `checked_at`. After a new row or a recheck,
+suite reads the row of the page's CSV in force today in Sydney and fails if the
+title lacks that period and value, if the headline or the `/rates/` entry shows
+another value, or if a Source checked date differs from `checked_at`. A row for a
+later period can go in early: the page may state it second, and the check asks for
+it first from the day it starts. After a new row or a recheck,
 update the front matter, the page's CSV note and the `/rates/` entry together.
 Last reviewed is this page's editorial check. `date_modified` is the day the
 content last changed; it sets `dateModified`, and the sitemap date matches it.
@@ -659,7 +674,9 @@ software, official public resources or free developer interfaces.
    Match the existing family’s WebMCP descriptor and registration.
 3. Add the form to `_includes/calculators/`, its page under `tools/`, the
    directory entry and relevant links in `_data/calculator_related.yml`.
-   Check labels, field notes, keyboard access, print and which inputs can be shared.
+   Check labels, field notes, keyboard access, Copy result, Print working and which
+   inputs can be shared. A result that does not name its year or period sets it in
+   the form's `data-period`, and its served example starts with the same words.
 4. Cover the calculation, its refusal cases and the WebMCP result in the Node
    tests. Record the upstream revision for differential fixtures. Add meaningful
    mutations in `scripts/src/mutation_check/table.json` and browser coverage.

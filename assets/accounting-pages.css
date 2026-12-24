@@ -500,12 +500,56 @@
 
   :where(.accounting-page) .calculator-split > output,
   :where(.accounting-page) .calculator-split > .calc-utility-bar,
+  :where(.accounting-page) .calculator-split::after,
   :where(.accounting-page) .calculator-split > .sources-applied {
     grid-column: 2;
   }
 
   :where(.accounting-page) .calculator-split > fieldset + output {
     margin-top: 0;
+  }
+}
+
+/* Hold the space of the example and share buttons until the script adds them,
+   and show the loading line in the second, so that the page does not move. The
+   cash forecast and embedded calculators have no share buttons. Each second
+   height is for the widths where the buttons take 2 rows. */
+@media screen and (scripting: enabled) {
+  .accounting-page form[data-calculator] > fieldset:first-of-type:not(:has(> .calc-example-actions))::after {
+    content: "";
+    display: block;
+    grid-column: 1 / -1;
+    block-size: 44px;
+    margin-block: var(--space-3);
+  }
+
+  .site-header ~ .accounting-page form[data-calculator]:not([data-calculator="cash"], :has(> .calc-utility-bar))::after {
+    content: "";
+    display: block;
+    block-size: 5.25rem;
+    margin-block: var(--space-4) var(--space-3);
+  }
+
+  .accounting-page output[data-example] {
+    position: relative;
+  }
+
+  .site-header ~ .accounting-page form:not([data-calculator="cash"]) > output[data-example] > [data-loading] {
+    position: absolute;
+    inset-block-start: calc(100% + var(--space-4));
+    inset-inline-start: 0;
+  }
+}
+
+@media screen and (scripting: enabled) and (max-width: 27.8125rem), screen and (scripting: enabled) and (min-width: 56.0625rem) and (max-width: 58.25rem) {
+  .accounting-page form[data-calculator] > fieldset:first-of-type:not(:has(> .calc-example-actions))::after {
+    block-size: calc(88px + var(--space-2));
+  }
+}
+
+@media screen and (scripting: enabled) and (max-width: 24.625rem) {
+  .site-header ~ .accounting-page form[data-calculator]:not([data-calculator="cash"], :has(> .calc-utility-bar))::after {
+    block-size: 8.5rem;
   }
 }
 
@@ -562,6 +606,9 @@
   .sources-applied summary {
     list-style: none;
   }
+  .sources-applied > [role="status"] {
+    display: none;
+  }
   :where(.accounting-page) .question-controls,
   :where(.accounting-page) .question-topics,
   :where(.accounting-page) .question-select,
@@ -575,6 +622,105 @@
   }
   :where(.accounting-page) .question-answer { padding-inline: 0; }
   :where(.accounting-page) #cash-results { min-width: 0; }
+
+  /* 'Print working' prints one calculator's result alone: its title and day, its result with the
+     inputs used, its sources, what it does not cover and the page's closing note and footer.
+     Printing from the browser's menu prints the whole page. */
+  .print-working .article-header > :not(h1, .print-date),
+  .print-working .accounting-content > :not(:has(> .is-printing), .field-note:last-child),
+  .print-working .business-calculator > :not(.print-keep, .is-printing),
+  .print-working .is-printing > :not(output, .table-scroll, .sources-applied),
+  .print-working .not-applied {
+    display: none;
+  }
+
+  .print-working .article-header,
+  .print-working .business-calculator {
+    gap: var(--space-2);
+    margin-block: 0;
+    padding-block: 0 var(--space-2);
+    border: 0;
+  }
+
+  .print-working .site-shell {
+    width: 100%;
+    max-width: none;
+    padding-inline: 0;
+    font-size: 9pt;
+    line-height: 1.4;
+  }
+
+  .print-working .accounting-content {
+    padding-block: 0;
+  }
+
+  .print-working h1 {
+    max-width: none;
+    font-size: 16pt;
+  }
+
+  .print-working .accounting-content h2 {
+    margin-block: var(--space-2) var(--space-1);
+    font-size: 10pt;
+  }
+
+  .print-working :is(form, p, li) {
+    max-width: none;
+  }
+
+  .print-working :is(p.print-keep, .print-keep li, .accounting-content > .field-note, .site-footer__legal) {
+    margin-block: var(--space-1) 0;
+    font-size: 7.5pt;
+    line-height: 1.3;
+  }
+
+  .print-working ul.print-keep {
+    margin-block: var(--space-1) 0;
+    columns: 2;
+    column-gap: var(--space-5);
+  }
+
+  .print-working .site-main output :is(.result-row, .result-row strong, .result-callout, .result-inputs),
+  .print-working .site-main .table-scroll :is(caption, th, td) {
+    padding-block: 0.1rem;
+    font-size: 9pt;
+  }
+
+  body.print-working .site-footer__inner {
+    padding-block: var(--space-2) 0;
+    font-size: 8pt;
+  }
+
+  .print-working .site-main .table-scroll :is(th, td) {
+    padding-inline: var(--space-1);
+  }
+
+  .print-working .site-main output .result-row--principal strong {
+    font-size: 14pt;
+  }
+
+  .print-working .is-printing :is(output, .sources-applied > details) {
+    padding: var(--space-2) var(--space-3);
+    margin-block: var(--space-2);
+  }
+
+  .print-working .is-printing .sources-applied summary {
+    min-height: 0;
+    padding: 0;
+  }
+
+  /* Long source lists set in 2 columns, so a result keeps to a page or 2. */
+  .print-working .is-printing .sources-applied ul {
+    padding: 0 0 0 var(--space-4);
+    columns: 2;
+    column-gap: var(--space-5);
+    font-size: 7pt;
+    line-height: 1.3;
+  }
+
+  .print-working .is-printing .sources-applied li {
+    margin-block: var(--space-1) 0;
+  }
 }
 
 :where(.accounting-page) .question-index,

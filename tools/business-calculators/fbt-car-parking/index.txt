@@ -18,7 +18,7 @@ Valuation method Commercial parking station method Market value method, elected,
 
 Each method reads only its own fields and the first business day fee. A weekly or monthly fee counts as the fee ÷ the business days in the period.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: commercial parking station method, first business day fee $12.36, 22 benefits at $12.36, employee contributions $0.00. Gross taxable value $271.92 Employee contributions applied $0.00 Excess contributions $0.00 Taxable value $271.92
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ending 31 March 2027, commercial parking station method, first business day fee $12.36, 22 benefits at $12.36, employee contributions $0.00. Gross taxable value $271.92 Employee contributions applied $0.00 Excess contributions $0.00 Taxable value $271.92
 
 ## How the FBT car parking calculator works
 
@@ -45,6 +45,8 @@ Under the commercial parking station method, 22 car parking benefits valued at $
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+9 boundary cases
 
 Boundary cases: FBT car parking calculator
 

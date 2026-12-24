@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/individual-tax/help-indexation/
 
 # HELP indexation calculator
 
-Your HELP debt after indexation on 1 June, 2020 to 2026.
+Your HELP (HECS) debt after indexation on 1 June, 2020 to 2026.
 
 Published 27 November 2026. Last checked 27 November 2026.
 
@@ -51,6 +51,8 @@ A HELP debt of $30,000 at the previous indexation, with no new debts, voluntary 
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+6 boundary cases
 
 Boundary cases: HELP indexation calculator
 

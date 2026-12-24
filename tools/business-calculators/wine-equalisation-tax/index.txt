@@ -76,6 +76,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+16 boundary cases
+
 Boundary cases: Wine equalisation tax calculator
 
 Case | Inputs | Result
@@ -103,6 +105,8 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - GST calculator
 - 2026-27 BAS due dates
 - GST and BAS questions
+- Alcohol excise calculator for beer and spirits rather than wine
+- Tourist refund calculator for tax back on wine a traveller takes overseas
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -115,3 +119,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - GST calculator: https://duguid.com.au/tools/business-calculators/gst/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 - GST and BAS questions: https://duguid.com.au/tools/accounting-questions/gst-bas/
+- Alcohol excise calculator for beer and spirits rather than wine: https://duguid.com.au/tools/business-calculators/alcohol-excise/
+- Tourist refund calculator for tax back on wine a traveller takes overseas: https://duguid.com.au/tools/business-calculators/tourist-refund/

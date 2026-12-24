@@ -64,6 +64,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+8 boundary cases
+
 Boundary cases: Food retailer simplified accounting methods calculator
 
 Case | Inputs | Result
@@ -82,6 +84,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - GST calculator
 - GST adjustments calculator
+- Trading stock calculator for the year-end change in stock value
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -93,3 +96,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - GST calculator: https://duguid.com.au/tools/business-calculators/gst/
 - GST adjustments calculator: https://duguid.com.au/tools/business-calculators/gst-adjustments/
+- Trading stock calculator for the year-end change in stock value: https://duguid.com.au/tools/business-calculators/trading-stock/

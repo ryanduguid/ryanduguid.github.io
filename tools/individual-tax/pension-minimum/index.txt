@@ -48,6 +48,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+8 boundary cases
+
 Boundary cases: Pension minimum calculator
 
 Case | Inputs | Result
@@ -66,6 +68,8 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 
 - Transfer balance calculator
 - Super projection calculator
+- Defined benefit income cap calculator for what is assessable over the cap
+- SMSF member allocation calculator for sharing fund earnings between members
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -77,3 +81,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Transfer balance calculator: https://duguid.com.au/tools/individual-tax/transfer-balance/
 - Super projection calculator: https://duguid.com.au/tools/individual-tax/super-projection/
+- Defined benefit income cap calculator for what is assessable over the cap: https://duguid.com.au/tools/individual-tax/defined-benefit-income-cap/
+- SMSF member allocation calculator for sharing fund earnings between members: https://duguid.com.au/tools/business-calculators/smsf-member-allocation/

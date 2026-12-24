@@ -26,7 +26,7 @@ GST & BAS Pricing & loans FBT Div 7A & GIC Company tax Accounts & structures Tru
 
 Checks and publication dates
 
-Published 11 September 2026. Last checked 23 December 2026, the newest of the calculators’ source checks.
+Published 11 September 2026. Last checked 24 December 2026, the newest of the calculators’ source checks.
 
 ## GST and BAS
 
@@ -150,7 +150,7 @@ Published 11 September 2026. Last checked 23 December 2026, the newest of the ca
 - Home Guarantee Scheme calculator First Home Guarantee and Family Home Guarantee price caps (including the 1 July 2026 Northern Territory split), loan-to-value ratio band, deposit and borrower count limits under Part 5A.
 - Land tax calculator Land tax for a full year in each of the 7 states and territories that levy it, at the general or trust rates, with a foreign or absentee owner surcharge and WA’s metropolitan region improvement tax where chosen, before any exemption.
 - Foreign purchaser surcharge calculator Foreign purchaser duty and the foreign owner land tax surcharge in each state and territory, with each one’s own test of who is foreign, the 2026-27 FIRB fee and the upfront total in all 8 side by side.
-- Victorian property taxes calculator One of 3 Victorian taxes on land for 2025 or 2026: vacant residential land tax at 1%, 2% or 3% of the capital improved value, the commercial and industrial property tax (nil in both years, with the earliest tax year the land can be liable) and windfall gains tax on a rezoning’s value uplift.
+- Victorian property taxes calculator One of 3 Victorian taxes on land for 2025, 2026 or 2027: vacant residential land tax at 1%, 2% or 3% of the capital improved value, the commercial and industrial property tax (nil in each year, with the earliest tax year the land can be liable) and windfall gains tax on a rezoning’s value uplift.
 - Residential vacancy fee calculator A foreign owner’s annual vacancy fee on a residential dwelling for vacancy years from 2020-21 to 2026-27: the 183-day test, exemptions, the application fee schedule, the doubling from 9 April 2024 and the return’s due date.
 
 ## Payroll tax, motor vehicle duty and insurance duty
@@ -180,7 +180,7 @@ Published 11 September 2026. Last checked 23 December 2026, the newest of the ca
 - Business days calculator Business days between 2 dates, or the date a number of business days on or back, with each state’s public holidays for 2026 and 2027.
 - ASIC fees calculator ASIC’s 2026-27 fees and late fee tiers.
 
-See also 25 individual tax calculators, depreciation rates and effective lives, 2026-27 BAS due dates and 100 accounting questions.
+See also 25 individual tax calculators, depreciation rates and effective lives, 2026-27 BAS due dates and 101 accounting questions.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up, and percentages to two decimal places, with exact halves rounded away from zero; loan estimates allow for calculation precision.
 
@@ -313,7 +313,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - depreciation rates and effective lives: https://duguid.com.au/tools/depreciation-rates/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
-- 100 accounting questions: https://duguid.com.au/tools/accounting-questions/
+- 101 accounting questions: https://duguid.com.au/tools/accounting-questions/
 
 ---
 
@@ -359,6 +359,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+3 boundary cases
+
 Boundary cases: GST calculator
 
 Case | Inputs | Result
@@ -375,6 +377,8 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - GST and BAS questions
 - 2026-27 BAS due dates
 - GST margin scheme calculator
+- Food retailer calculator for estimating GST-free sales under a simplified method
+- GST corrections calculator for fixing an earlier error in a later BAS
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -390,6 +394,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - GST and BAS questions: https://duguid.com.au/tools/accounting-questions/gst-bas/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 - GST margin scheme calculator: https://duguid.com.au/tools/business-calculators/gst-margin-scheme/
+- Food retailer calculator for estimating GST-free sales under a simplified method: https://duguid.com.au/tools/business-calculators/gst-food-retailer/
+- GST corrections calculator for fixing an earlier error in a later BAS: https://duguid.com.au/tools/business-calculators/gst-corrections/
 
 ---
 
@@ -436,6 +442,8 @@ At 50% business use, the business share of a $20.15 expense is $10.08, with the 
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+3 boundary cases
 
 Boundary cases: Business use share calculator
 
@@ -509,6 +517,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+3 boundary cases
+
 Boundary cases: Margin and markup calculator
 
 Case | Inputs | Result
@@ -525,6 +535,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Break-even sales calculator
 - Budget variance calculator
 - Management reporting questions
+- Fixed fee pricing calculator for quoting from hours, cost and margin
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up; percentages round to two decimal places, with exact halves rounded away from zero.
 
@@ -539,6 +550,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Break-even sales calculator: https://duguid.com.au/tools/business-calculators/break-even/
 - Budget variance calculator: https://duguid.com.au/tools/business-calculators/variance/
 - Management reporting questions: https://duguid.com.au/tools/accounting-questions/management-reporting/
+- Fixed fee pricing calculator for quoting from hours, cost and margin: https://duguid.com.au/tools/business-calculators/fixed-fee/
 
 ---
 
@@ -583,6 +595,8 @@ With $1,000 of fixed costs, a $30 price and $18 of variable cost a unit, each un
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+2 boundary cases
 
 Boundary cases: Break-even sales calculator
 
@@ -656,6 +670,8 @@ Costs of $20.15 over 2 hours, with no profit added, need an hourly rate of $10.0
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+2 boundary cases
 
 Boundary cases: Hourly pricing calculator
 
@@ -752,6 +768,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+4 boundary cases
+
 Boundary cases: Fixed fee pricing calculator
 
 Case | Inputs | Result
@@ -767,6 +785,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Hourly pricing calculator
 - Margin and markup calculator
 - GST calculator
+- Deferred revenue calculator for fees billed before the work is done
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up; the fee rounds up to the step you choose, and instalments round down to the cent with the rest in the first.
 
@@ -779,6 +798,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Margin and markup calculator: https://duguid.com.au/tools/business-calculators/margin/
 - GST calculator: https://duguid.com.au/tools/business-calculators/gst/
+- Deferred revenue calculator for fees billed before the work is done: https://duguid.com.au/tools/business-calculators/deferred-revenue/
 
 ---
 
@@ -829,6 +849,8 @@ Actual income of $110 against a $100 budget is a $10 variance, 10% of the budget
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+3 boundary cases
 
 Boundary cases: Budget variance calculator
 
@@ -920,6 +942,8 @@ A $60,000.00 loan at 7.5% a year, repaid by 60 monthly payments in arrears from 
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+11 boundary cases
 
 Boundary cases: Loan repayment schedule calculator
 
@@ -1013,6 +1037,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+5 boundary cases
+
 Boundary cases: Hire purchase and chattel mortgage schedule
 
 Case | Inputs | Result
@@ -1029,6 +1055,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - Loan repayment schedule calculator
 - AASB 16 lease calculator
 - Car limit for depreciation
+- Motor vehicle duty calculator for the duty to add to the car’s cost
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -1042,96 +1069,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/
 - AASB 16 lease calculator: https://duguid.com.au/tools/business-calculators/lease/
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
-
----
-
-# AASB 16 lease calculator: liability, asset and lease or buy
-
-Source: https://duguid.com.au/tools/business-calculators/lease/
-
-> AASB 16 lease liability and right-of-use asset by income year, with interest, depreciation, journals and a lease, hire purchase or buy comparison.
-
-# AASB 16 lease calculator
-
-Lease liability and right-of-use asset by income year, beside hire purchase and buying, after GST and tax.
-
-Published 19 November 2026. Last checked 19 November 2026.
-
-JavaScript runs the calculator; formulas and sources follow below.
-
-AASB 16 lease inputs
-
-Regular lease payment, excluding GST you can claim (AUD) Number of payments in the lease term Payments fall Weekly Fortnightly Monthly Quarterly Yearly Each payment falls At the end of its period (in arrears) At the start of its period (in advance) Discount rate: the rate implicit in the lease, or your incremental borrowing rate (% a year) Commencement date Residual value guarantee you expect to pay, or a purchase option reasonably certain to be exercised (AUD) Lease payments made before commencement (AUD) Lease incentives received (AUD) Initial direct costs (AUD) Estimated cost to dismantle, remove or restore (AUD) Ownership transfers, or the purchase option is reasonably certain No: depreciate over the lease term Yes: depreciate over the useful life Useful life from commencement, in months (if ownership transfers, or if shorter than the term)
-
-CPI or index remeasurement No Yes
-
-Compare with hire purchase and buying, after GST and tax Yes No
-
-Price to buy, excluding GST (AUD) GST Charged, and you claim full GST credits Charged, and you claim none Not charged Hire purchase interest rate (% a year) Effective life for tax (years, such as 8 or 6 2/3) Decline in value method Diminishing value Prime cost Your tax rate on the deductions (%) A car costing more than the car limit No Yes
-
-Enter amounts excluding GST you can claim. Hire purchase uses the lease’s dates, with the residual as its balloon; buying pays at commencement. Effective lives: the depreciation rates page.
-
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 60 monthly payments of $1,000.00 in arrears, 7.5% a year discount rate, initial direct costs $500.00, commencing 1 July 2026. Lease liability at commencement $49,905.31 Right-of-use asset at commencement $50,405.31 Total interest over the lease $10,094.69 Lease term ends 1 July 2031 Right-of-use asset depreciated straight line to 1 July 2031 Net cost after GST and tax, lease $45,000.00 Net cost after GST and tax, hire purchase $47,306.02 Net cost after GST and tax, buying outright $39,720.66 Hire purchase at 7.5% a year pays $1,102.09 a period; GST charged and claimed in full.
-
-Download schedule CSV
-
-## How the AASB 16 lease calculator works
-
-The calculator measures a lessee’s lease under AASB 16 at commencement and sets out each income year to the end of the lease. The lease liability is the payments not yet paid, with any residual value guarantee you expect to pay or purchase option you are reasonably certain to exercise, discounted at the rate you enter: the rate implicit in the lease or, if that cannot be readily determined, your incremental borrowing rate. A payment in advance falls on the commencement date, so it goes into the right-of-use asset’s cost, not the liability. The asset’s cost adds payments made before commencement, less incentives received, initial direct costs and the estimated cost to dismantle, remove or restore.
-
-Each period’s interest is the period rate on the liability. The schedule sets out every payment’s interest and principal, which are the journal for that payment, and the income year table gives each year’s interest, payments, straight-line depreciation and the liability and asset at 30 June. Depreciation is an equal amount each payment period over the lease term, or each month over the useful life where ownership transfers. Download schedule CSV saves the tables as plain figures.
-
-With the CPI or index review option on, the calculator remeasures the remaining lease payments from the chosen period using the unchanged original discount rate (AASB 16 paragraphs 27(b), 42(b) and 43), adjusts the right-of-use asset under paragraph 39 and recognises any downward adjustment beyond the asset’s carrying amount in profit or loss.
-
-With the comparison on, the page puts the same asset under hire purchase at your rate and bought outright, beside the lease, for each income year to the year the lease term ends: cash paid with GST, GST credits, deductions, the tax they save at your rate and the net cost. The lease deducts its payments when they are paid. Hire purchase deducts its notional interest and, like buying, the asset’s decline in value. The tax value left at the end is what can still be deducted after it: the residual if a lease buys the asset, and the asset’s adjustable value otherwise.
-
-## What the AASB 16 lease calculator does not cover
-
-The calculator does not decide whether a contract is or contains a lease, the lease term, the discount rate or whether a purchase option is reasonably certain. It flags a short-term lease but not a lease of a low-value asset, which paragraph 5(b) also lets the lessee expense. Outside a single CPI or index review using the unchanged discount rate, it does not model floating-rate resets, lease modifications, a reassessed term or option, an early payout, multiple stacked reviews or variable payments that do not depend on an index or rate. It does not separate non-lease components, apply the revaluation or fair value models, impairment, a sale and leaseback, a lessor’s accounting, not-for-profit concessionary leases or deferred tax.
-
-The comparison does not discount the cash flows, value the asset at the end of the term, apply the prepayment rules to a payment in advance, the luxury car lease rules (it refuses a car above the car limit), small business simplified depreciation or an instant asset write-off, or an asset first used after the commencement date. It takes GST credits on the payment dates rather than at the end of each tax period, and the tax saved at 30 June of each year. Confirm the treatment with the agreement, the financier’s statements and a registered tax agent or auditor.
-
-Wrong figure or missing case? Report it on GitHub, without client details.
-
-## Worked example
-
-A lease of 60 monthly payments of $1,000.00 in arrears from 1 July 2026, with no residual value guarantee or purchase option, nothing paid at commencement, no incentives and no restoration costs, is discounted at 7.5% a year compounded monthly. It gives a lease liability of $49,905.31 under paragraph 26 of the leases standard and a right-of-use asset of $50,405.31 once paragraph 24 adds $500.00 of initial direct costs; interest over the term totals $10,094.69. The calculator above opens on this case.
-
-## Boundary cases
-
-Sources & method
-
-The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
-
-Boundary cases: AASB 16 lease calculator
-
-Case | Inputs | Result
-Equipment leased for 5 years, paid monthly in arrears, with initial direct costs | 60 monthly payments of $1,000.00, 7.5% a year, initial direct costs $500.00, from 2026-07-01 | Lease liability $49,905.31, right-of-use asset $50,405.31, total interest $10,094.69
-IFRS 16 Example 13: 10 yearly payments in advance, the first paid at commencement, CU355,391 and CU420,391 | 10 annual payments of $50,000.00 in advance, 5% a year, incentives $5,000.00, initial direct costs $20,000.00, from 2026-07-01 | Lease liability $355,391.08, right-of-use asset $420,391.08, total interest $94,608.92
-A residual value guarantee expected to be paid with the last payment | 60 monthly payments of $1,000.00, 7.5% a year, residual $10,000.00, from 2026-07-01 | Lease liability $56,786.23, right-of-use asset $56,786.23, total interest $13,213.77
-Paid in advance, the residual falls a period after the last payment | 60 monthly payments of $1,000.00 in advance, 7.5% a year, residual $10,000.00, from 2026-07-01 | Lease liability $56,098.13, right-of-use asset $57,098.13, total interest $12,901.87
-At nil interest the liability is the payments; 12 months and no purchase option may be expensed | 12 monthly payments of $100.00, 0% a year, from 2026-07-01 | Lease liability $1,200.00, total interest $0.00, short term
-A payment before commencement and the restoration estimate add to the asset, quarterly from mid-September | 20 quarterly payments of $5,000.00, 6% a year, paid before commencement $5,000.00, restoration $8,000.00, from 2026-09-15 | Lease liability $85,843.19, right-of-use asset $98,843.19, total interest $14,156.81
-Incentives as large as the rest of the cost are refused | 60 monthly payments of $1,000.00, 7.5% a year, incentives $60,000.00, from 2026-07-01 | Refused: the incentives received are as much as the rest of the right-of-use asset’s cost, which leaves it nothing to depreciate
-Ownership transferring without a useful life is refused | 60 monthly payments of $1,000.00, 7.5% a year, residual $5,000.00, from 2026-07-01, ownership transfers | Refused: enter the asset’s useful life in months: with ownership transferring, the asset is depreciated over it
-
-One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
-
-## Related
-
-- Hire purchase and chattel mortgage schedule
-- Loan repayment schedule calculator
-- Borrowing expenses calculator
-
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
-
-## Links
-
-- depreciation rates page: https://duguid.com.au/tools/depreciation-rates/
-- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/lease/
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 110 business calculators: https://duguid.com.au/tools/business-calculators/
-- Hire purchase and chattel mortgage schedule: https://duguid.com.au/tools/business-calculators/hire-purchase/
-- Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/
-- Borrowing expenses calculator: https://duguid.com.au/tools/business-calculators/borrowing-expenses/
+- Motor vehicle duty calculator for the duty to add to the car’s cost: https://duguid.com.au/tools/business-calculators/motor-vehicle-duty/

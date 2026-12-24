@@ -1,5 +1,5 @@
 <section class="business-calculator" id="fbt-meal-entertainment">
-<form method="dialog" class="calculator-split" data-calculator="fbt-meal-entertainment" data-year-ended="2027" autocomplete="off">
+<form method="dialog" class="calculator-split" data-calculator="fbt-meal-entertainment" data-period="FBT year ending 31 March 2027" data-year-ended="2027" autocomplete="off">
 <fieldset disabled aria-describedby="fbt-meal-entertainment-input-help"><legend>Inputs for the FBT year ending 31 March 2027</legend><div class="form-grid"><fieldset class="field"><legend>Valuation method elected</legend>
 <label><input type="radio" name="method" value="split" checked /> 50/50 split method</label>
 <label><input type="radio" name="method" value="register" /> 12-week register method</label></fieldset>
@@ -14,10 +14,10 @@
 </div>
 <p class="field-note" id="fbt-meal-entertainment-input-help">Each method reads only its own fields. The register method reads the expenses of each year from the register’s first valid year to the year ending 31 March 2026.</p>
 <button type="submit" class="button">Calculate</button></fieldset>
-{% include calculator-example.html inputs="50/50 split method, meal entertainment expenses $4,000.00" rows="Taxable value, 50% of the expenses|$2,000.00" principal="0" %}
+{% include calculator-example.html inputs="FBT year ending 31 March 2027, 50/50 split method, meal entertainment expenses $4,000.00" rows="Taxable value, 50% of the expenses|$2,000.00" principal="0" %}
 {% capture sources %}
 <li>Methods: section 37BA (50% of the expenses incurred in providing meal entertainment for the year) and section 37CB (those expenses × the register percentage, the value of the meal entertainment fringe benefits in the 12-week register over the value of all the meal entertainment in it) of the <a href="https://www.legislation.gov.au/C2004A03280/latest/text">Fringe Benefits Tax Assessment Act 1986</a> (Compilation No. 97, C2026C00332, 1 July 2026), read 17 November 2026. Section 37AB leaves out contributions by employees and their associates that the employer does not reimburse.</li>
-<li>Register validity: under subsection 37CD(1) a register is valid for its first year and the 4 after it; under subsection 37CD(3) it ceases to be valid at the end of a year whose expenses are more than 20% higher than those of its first valid year. Section 14.8 of <a href="https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00015">ATO: Fringe benefits tax - a guide for employers, chapter 14</a>, read 17 November 2026, says an increase of more than 20% ‘in a year’; this calculator follows the Act and compares each year with the first.</li>
+<li data-applies-field="method" data-applies-values="register">Register validity: under subsection 37CD(1) a register is valid for its first year and the 4 after it; under subsection 37CD(3) it ceases to be valid at the end of a year whose expenses are more than 20% higher than those of its first valid year. Section 14.8 of <a href="https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00015">ATO: Fringe benefits tax - a guide for employers, chapter 14</a>, read 17 November 2026, says an increase of more than 20% ‘in a year’; this calculator follows the Act and compares each year with the first.</li>
 <li>Example: example 18 of <a href="https://www.ato.gov.au/forms-and-instructions/fringe-benefits-tax-return-2026-instructions/item-23-fringe-benefit-categories-for-fbt-return-2026">ATO: Item 23 fringe benefit categories for FBT return 2026</a>, read 17 November 2026: $4,000 × 50% = $2,000.</li>
 <li>Rounding: the register percentage is used exactly and shown to 2 decimal places; the taxable value rounds half up to the cent. Supplied by you: the method, the year’s expenses, the register’s figures and its first valid year, and each year’s expenses since then.</li>
 {% endcapture %}{% include sources-applied.html items=sources -%}

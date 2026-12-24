@@ -52,6 +52,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+12 boundary cases
+
 Boundary cases: Business days calculator
 
 Case | Inputs | Result
@@ -163,6 +165,8 @@ A freehold lot whose share of a $400,000.00 margin scheme purchase is $40,000.00
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+18 boundary cases
 
 Boundary cases: GST margin scheme calculator
 
@@ -288,6 +292,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+20 boundary cases
+
 Boundary cases: Age pension calculator
 
 Case | Inputs | Result
@@ -400,6 +406,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+10 boundary cases
+
 Boundary cases: JobSeeker payment calculator
 
 Case | Inputs | Result
@@ -493,6 +501,8 @@ On 1 October 2026, a single person paying $400.00 of fortnightly rent receives $
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+11 boundary cases
 
 Boundary cases: Rent assistance calculator
 
@@ -597,6 +607,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+8 boundary cases
+
 Boundary cases: Family Tax Benefit Part B calculator
 
 Case | Inputs | Result
@@ -690,6 +702,8 @@ For 2021-22, an acquisition with a $300 full input tax credit, an intended credi
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+18 boundary cases
 
 Boundary cases: GST adjustments calculator
 
@@ -799,6 +813,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+8 boundary cases
+
 Boundary cases: Food retailer simplified accounting methods calculator
 
 Case | Inputs | Result
@@ -817,6 +833,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - GST calculator
 - GST adjustments calculator
+- Trading stock calculator for the year-end change in stock value
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -828,3 +845,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - GST calculator: https://duguid.com.au/tools/business-calculators/gst/
 - GST adjustments calculator: https://duguid.com.au/tools/business-calculators/gst-adjustments/
+- Trading stock calculator for the year-end change in stock value: https://duguid.com.au/tools/business-calculators/trading-stock/

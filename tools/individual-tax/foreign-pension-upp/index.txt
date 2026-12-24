@@ -60,6 +60,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+8 boundary cases
+
 Boundary cases: Foreign pension deductible amount
 
 Case | Inputs | Result
@@ -78,6 +80,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 
 - 183-day residency day count
 - Income tax calculator
+- Defined benefit income cap calculator for an Australian super pension
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -89,3 +92,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - 183-day residency day count: https://duguid.com.au/tools/individual-tax/residency-days/
 - Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
+- Defined benefit income cap calculator for an Australian super pension: https://duguid.com.au/tools/individual-tax/defined-benefit-income-cap/

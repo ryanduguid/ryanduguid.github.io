@@ -176,6 +176,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+8 boundary cases
+
 Boundary cases: Concessional catch-up calculator
 
 Case | Inputs | Result
@@ -305,6 +307,7 @@ The calculator gives the tax of one person who was a resident, a foreign residen
 - a study loan debt smaller than the repayment: the repayment cannot exceed what is still owed (section 154-20(1)(c) of the Higher Education Support Act 2003), which the calculator does not ask for;
 - a working holiday maker who is an Australian resident, or one with other income besides working holiday taxable income;
 - tax on superannuation or employment termination remainders, income averaging, or a minor’s unearned income, worked out below for 2024-25 to 2026-27;
+- the capital gain on a sale: include a net capital gain in taxable income, which the CGT calculator helps work out for one sale contract to 30 June 2027;
 - Division 293 tax, the 2027-28 capital gains minimum tax (Division 119), excess contributions, PAYG instalments or other credits besides the tax withheld you enter.
 
 Confirm the figures with the ATO’s Simple tax calculator or a registered tax agent.
@@ -378,6 +381,8 @@ A single resident with no children, $90,000 of taxable income and $27,000 of rep
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+33 boundary cases
 
 Boundary cases: Income tax calculator
 
@@ -458,6 +463,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - who is eligible: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tax-offsets/tax-offsets-n-z/seniors-and-pensioners-tax-offset
 - Medicare levy reduction for low-income earners: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners
+- CGT calculator: https://duguid.com.au/tools/business-calculators/cgt/
 - Simple tax calculator: https://www.ato.gov.au/calculators-and-tools/tax-return-simple-tax-calculator
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/income-tax/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
@@ -509,13 +515,13 @@ Also work out withholding under another schedule? No, Schedule 1 only Daily or c
 
 Use dated earnings for super
 
-For one employer with super paid on top, enter one payment per line as date, gross salary before sacrifice and earnings for super. Separate the 3 entries with spaces, for example 2026-06-25 3000.00 2500.00. Use ordinary time earnings through 2025-26 and qualifying earnings from 2026-27. Gross payments must add up to the salary for the year. For an extra pay, enter the total salary and sacrifice for the year.
+For one employer with super paid on top, enter one payment per line as date, gross salary before sacrifice and earnings for super. Separate the 3 entries with spaces, for example 2026-07-09 3000.00 2500.00. Use ordinary time earnings through 2025-26 and qualifying earnings from 2026-27. Gross payments must add up to the salary for the year. For an extra pay, enter the total salary and sacrifice for the year.
 
 Dated payments (optional)
 
 Tax and PAYG assume one job paid evenly all year, a single person with no dependants, no other income and no claimed deductions. For weekly, fortnightly or monthly pay, the calculator shows withholding under that year’s schedules.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26, Australian resident, salary $75,000.00 a year plus super, $0.00 a year sacrificed to super, no study or training loan, with private hospital cover. Salary for the year $75,000.00 Salary sacrificed to super $0.00 Estimated employer super guarantee $9,000.00 Standard deduction for work-related expenses $0.00 Income tax less offsets $13,288.00 Medicare levy $1,500.00 Medicare levy surcharge $0.00 Study and training loan repayment $0.00 Take-home pay for the year $60,212.00 Each month, a twelfth $5,017.67 Each fortnight, a 26th $2,315.85 Each week, a 52nd $1,157.92 The year’s tax on this salary spread evenly, not the amounts an employer withholds each pay.
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27, Australian resident, salary $75,000.00 a year plus super, $0.00 a year sacrificed to super, no study or training loan, with private hospital cover. Salary for the year $75,000.00 Salary sacrificed to super $0.00 Estimated employer super guarantee $9,000.00 Standard deduction for work-related expenses $1,000.00 Income tax less offsets $12,720.00 Medicare levy $1,480.00 Medicare levy surcharge $0.00 Study and training loan repayment $0.00 Take-home pay for the year $60,800.00 Each month, a twelfth $5,066.67 Each fortnight, a 26th $2,338.46 Each week, a 52nd $1,169.23 The year’s tax on this salary spread evenly, not the amounts an employer withholds each pay.
 
 ## How the take-home pay calculator works
 
@@ -547,7 +553,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-A resident with no study loan or salary sacrifice, paid $75,000 a year plus super in 2025-26, takes home $60,212 after $13,288 of income tax and $1,500 of Medicare levy. The calculator above opens on this case.
+A resident with no study loan or salary sacrifice, paid $75,000 a year plus super in 2026-27, takes home $60,800 after $12,720 of income tax and $1,480 of Medicare levy. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -555,11 +561,13 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+16 boundary cases
+
 Boundary cases: Take-home pay calculator
 
 Case | Inputs | Result
-ATO example: Matthew’s Medicare levy on $75,000, 2025-26 | 2025-26, Australian resident, $75,000 a year plus super | Take-home $60,212.00 a year, $2,315.85 a fortnight; super $9,000.00
 2026-27: the $1,000 standard deduction comes off the salary | 2026-27, Australian resident, $75,000 a year plus super | Take-home $60,800.00 a year, $2,338.46 a fortnight; super $9,000.00
+ATO example: Matthew’s Medicare levy on $75,000, 2025-26 | 2025-26, Australian resident, $75,000 a year plus super | Take-home $60,212.00 a year, $2,315.85 a fortnight; super $9,000.00
 Package including super | 2026-27, Australian resident, $112,000 a year including super | Take-home $77,800.00 a year, $2,992.31 a fortnight; super $12,000.00
 With a study loan | 2026-27, Australian resident, $90,000 a year plus super, study loan | Take-home $68,079.20 a year, $2,618.43 a fortnight; super $10,800.00
 Above the 2026-27 maximum contribution base | 2026-27, Australian resident, $300,000 a year plus super | Take-home $193,600.00 a year, $7,446.15 a fortnight; super $32,499.60; Division 293 on $32,499.60
@@ -675,6 +683,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+9 boundary cases
+
 Boundary cases: Lump sum in arrears tax offset calculator
 
 Case | Inputs | Result
@@ -718,7 +728,7 @@ Source: https://duguid.com.au/tools/individual-tax/study-loan/
 
 # Study and training loan calculator
 
-The compulsory HELP or other study loan repayment for 2020-21 to 2026-27, marginal from 2025-26.
+The compulsory HELP (HECS) or other study loan repayment for 2020-21 to 2026-27, marginal from 2025-26.
 
 Published 17 November 2026. Last checked 18 November 2026.
 
@@ -766,6 +776,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+15 boundary cases
+
 Boundary cases: Study and training loan calculator
 
 Case | Inputs | Result
@@ -792,6 +804,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 - Study loan repayment thresholds
 - Take-home pay calculator
 - Income tests calculator
+- Scholarship exemption check for whether a scholarship or bursary is exempt
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -805,6 +818,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Study loan repayment thresholds: https://duguid.com.au/rates/study-loan-repayment/
 - Income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/
+- Scholarship exemption check for whether a scholarship or bursary is exempt: https://duguid.com.au/tools/individual-tax/scholarship-exemption/
 
 ---
 
@@ -896,6 +910,8 @@ An Australian resident sole trader claiming the small business income tax offset
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+7 boundary cases
 
 Boundary cases: Sole trader tax set-aside calculator
 

@@ -106,6 +106,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+12 boundary cases
+
 Boundary cases: Tax invoice generator
 
 Case | Inputs | Result
@@ -128,6 +130,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - GST calculator
 - ABN and ACN check digit checker
+- Fixed fee pricing calculator for the fee and its monthly instalments
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -140,6 +143,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - GST calculator: https://duguid.com.au/tools/business-calculators/gst/
 - ABN and ACN check digit checker: https://duguid.com.au/tools/business-calculators/abn-acn-check/
+- Fixed fee pricing calculator for the fee and its monthly instalments: https://duguid.com.au/tools/business-calculators/fixed-fee/
 
 ---
 
@@ -209,7 +213,9 @@ The calculator gives an estimate for one sale, and no advice. It does not cover:
 - the 6 months for 2 homes when changing main residences (section 118-140), land over 2 hectares, spouses with different main residences, inherited homes and building on land you owned;
 - indexing capital works deductions, which come off at their face amount, capital works deductions on an asset bought before 13 May 1997 and improved after 30 June 1999 (subsection 110-45(1A)), and a substituted accounting period.
 
-Confirm the figure with the ATO or a registered tax agent before relying on it.
+To split the gain on an asset that a trust or an Australian resident individual holds at 1 July 2027 and sells later, use its market value immediately before that date or an apportioning method set by a December 2026 determination, as the ATO’s page on the reform explains. The page says companies, complying super funds and individuals who are not Australian residents at any relevant time do not need that valuation, and that the change generally also covers pre-CGT assets of any owner. This calculator does not split a gain.
+
+To see the tax on an individual’s net capital gain, include it in taxable income in the income tax calculator. Confirm the figure with the ATO or a registered tax agent before relying on it.
 
 ## Shares or units bought in parcels
 
@@ -240,6 +246,8 @@ A rental property bought on 1 July 1997 and sold on 1 February 2026 for $496,000
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+35 boundary cases
 
 Boundary cases: Capital gains tax calculator
 
@@ -303,6 +311,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- ATO’s page on the reform: https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/capital-gains-tax-reform
+- income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/cgt/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
