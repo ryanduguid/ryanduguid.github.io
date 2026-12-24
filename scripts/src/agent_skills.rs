@@ -61,7 +61,7 @@ fn install_commands(commit: &str) -> Json {
 
 fn note_gives_pin_reason(note: &str, license: &str) -> bool {
     note.contains(&format!(
-        "Read on 19 December 2026, {RELEASE} was the latest release under {license}, the licence declared here, so it is pinned"
+        "Read on 24 December 2026, {RELEASE} was the latest release under {license}, the licence declared here, so it is pinned"
     ))
 }
 
@@ -359,7 +359,7 @@ fn build(fetch: Fetch) -> Result<(Json, usize)> {
             s(concat!(
                 "Preparation-only accounting workflows for review by an authorised human. ",
                 "Not tax advice and not lodgement. Each url serves the released bytes; ",
-                "check the digest before use. Read on 19 December 2026, v0.15.0 was the latest ",
+                "check the digest before use. Read on 24 December 2026, v0.17.0 was the latest ",
                 "release under Apache-2.0, the licence declared here, so it is pinned. That is a ",
                 "dated observation: the site check holds it to the declared licence, not to ",
                 "later releases."
@@ -550,7 +550,7 @@ mod tests {
             ("{}", "KeyError: 'sha'"),
             (
                 r#"{"sha": "v0.17.0"}"#,
-                "ValueError: v0.15.0 did not resolve to a commit: 'v0.15.0'",
+                "ValueError: v0.17.0 did not resolve to a commit: 'v0.17.0'",
             ),
         ];
         for (body, expected) in cases {

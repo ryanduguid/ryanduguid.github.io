@@ -60,7 +60,7 @@ tool: xero-trial-balance
         <div class="article-intro">
           <h1>{{ tool.name }}</h1>
           <p class="lead-note">The Xero trial balance export pulls the trial balance from Xero’s own reporting API and refuses to write the CSV unless both the month’s movement and the year-to-date figures balance.</p>
-    {% include tool-meta.html published="24 August 2026" reviewed="20 December 2026" %}
+    {% include tool-meta.html published="24 August 2026" reviewed="24 December 2026" %}
 {% include tool-facts.html %}
           <div class="article-actions">
             <a class="button" href="#get-it">Install the exporter</a>
@@ -133,7 +133,7 @@ tool: xero-trial-balance
     <p>First success takes one command. After the one-off consent step above, export a dated trial balance:</p>
     <pre tabindex="0" role="region" aria-label="First run command"><code><span class="cmd">export-tb --date 2026-06-30</span>
 <span class="comment"># writes a CSV such as demo-company-au-...-tb-2026-06-30-accrual.csv, only when both balance checks pass</span></code></pre>
-    <p>The commands above install the current release, v1.0.3 (<a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/xero-trial-balance-export/v1.0.3/packages/xero-trial-balance-export">its source</a>). The native commands replace the Python scripts. The CSV columns and token cache carry over. The <a href="#synthetic-worked-example">fictional worked example</a> stays pinned to v0.1.6, the release its evaluation tests.</p>
+    <p>The commands above install the current release, v1.0.3 (<a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/xero-trial-balance-export/v1.0.3/packages/xero-trial-balance-export">its source</a>). The native commands replace the Python scripts. The CSV columns and token cache carry over. If you used the Python version, run <code>xero-tb-auth</code> once more, because the export now also needs <code>accounting.settings.read</code>. The <a href="#synthetic-worked-example">fictional worked example</a> stays pinned to v0.1.6, the release its evaluation tests.</p>
     <p><a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export">Source on GitHub</a></p>
     <p>Software issue using fictional data? <a href="https://github.com/ryanduguid/accounting-review-pipeline/issues">Open an issue</a> or <a href="mailto:ryan@duguid.com.au?subject=Xero%20trial%20balance%20CSV%20export">email with the tool named in the subject</a>. If the email link does not open, the <a href="/contact/">contact page</a> spells the address out. Wrong rate, date or rule on this page? <a href="https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml">Report a correction</a>.</p>
     <!-- geo-blocks -->
@@ -222,7 +222,7 @@ tool: xero-trial-balance
       "description": "Export a trial balance from the Xero API to a CSV for Excel, Power BI or pandas. Check debit and credit totals before using the figures in a workpaper.",
       "inLanguage": "en-AU",
       "datePublished": "2026-08-24",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-24",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"
@@ -289,7 +289,7 @@ tool: xero-trial-balance
       "isAccessibleForFree": true,
       "inLanguage": "en-AU",
       "datePublished": "2026-08-24",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-23",
       "alternateName": [
         "How to export a Xero trial balance to CSV that balances",
         "xero-trial-balance-export"
