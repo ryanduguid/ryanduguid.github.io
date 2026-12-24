@@ -114,6 +114,8 @@ test('JobSeeker payment gives the Guide’s example of a partner who receives a 
 // https://www.servicesaustralia.gov.au/income-test-for-jobseeker-payment
 // The totals and the July 2026 figures are GUIDE co029-2609 and co029-2607, page 21 ('Typical total rate') and page 51
 // (Module D). The guide marks the totals that include pharmaceutical allowance; the third column follows those marks.
+// The January 2027 limits are DSS's 1 January 2027 rates list, 'JobSeeker Payment, Income limits', and its totals add that
+// list's allowance: https://www.dss.gov.au/income-support-payments/resource/indexation-rates-january-2027
 test('JobSeeker payment pays each published total and reaches nil at each published income limit', () => {
   for (const [date, situation, pharmaceutical_allowance, total, limit] of [
     ['2026-09-20', 'single', false, '833.70', '1557.17'],
@@ -128,6 +130,9 @@ test('JobSeeker payment pays each published total and reaches nil at each publis
     ['2026-07-01', 'single_55_after_9_months', true, '882.50', '1638.50'],
     ['2026-07-01', 'single_partial_capacity', true, '882.50', '1638.50'],
     ['2026-07-01', 'partnered', false, '748.20', '1414.67'],
+    ['2027-01-01', 'single_principal_carer', true, '900.00', '2400.00'],
+    ['2027-01-01', 'single_55_after_9_months', true, '900.00', '1667.67'],
+    ['2027-01-01', 'single_partial_capacity', true, '900.00', '1667.67'],
   ]) {
     const rate = (ordinary_income) => jobseeker(date, situation, { pharmaceutical_allowance, ordinary_income }).rate;
     const at = `${situation} on ${date}`;
