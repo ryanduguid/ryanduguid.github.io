@@ -17,7 +17,7 @@ test('/tools/ renders the 5-collection spotlight without JS and passes axe', asy
   await expect(cards.nth(0)).toContainText('110 business planning calculators');
   await expect(cards.nth(1)).toContainText('25 calculators');
   await expect(cards.nth(2)).toContainText('7,430 assets');
-  await expect(cards.nth(3)).toContainText('101 prompts');
+  await expect(cards.nth(3)).toContainText('125 prompts');
   await expect(cards.nth(4)).toContainText('199 functions');
   await ctx.close();
 });

@@ -229,6 +229,8 @@ gic-payment-plan:
     url: /tools/business-calculators/ato-penalties-interest/
   - label: 13-week cash forecast
     url: /tools/business-calculators/cash/
+  - label: Payment plan interest and whether you can deduct it
+    url: /tools/accounting-questions/general-tax/#q106
 ato-penalties-interest:
   - label: General interest charge rate
     url: /rates/general-interest-charge/
@@ -293,19 +295,19 @@ cgt:
     url: /tools/business-calculators/cgt-concessions/
   - label: Rental property calculator
     url: /tools/business-calculators/rental-property/
-  - label: Investments and NSW questions
+  - label: Investments, property and NSW questions
     url: /tools/accounting-questions/investments-local/
 crypto-cgt:
   - label: Capital gains tax calculator
     url: /tools/business-calculators/cgt/
-  - label: Investments and NSW questions
+  - label: Investments, property and NSW questions
     url: /tools/accounting-questions/investments-local/
 cgt-concessions:
   - label: Capital gains tax calculator
     url: /tools/business-calculators/cgt/
   - label: Companies and trusts questions
     url: /tools/accounting-questions/company-compliance/
-  - label: Investments and NSW questions
+  - label: Investments, property and NSW questions
     url: /tools/accounting-questions/investments-local/
   - label: CGT roll-over calculator for the small business replacement asset
     url: /tools/business-calculators/cgt-rollover/
@@ -316,7 +318,7 @@ cgt-rollover:
     url: /tools/business-calculators/cgt/
   - label: Companies and trusts questions
     url: /tools/accounting-questions/company-compliance/
-  - label: Investments and NSW questions
+  - label: Investments, property and NSW questions
     url: /tools/accounting-questions/investments-local/
 staff:
   - label: Super guarantee rate history
@@ -452,6 +454,8 @@ first-home-owner-grant:
     url: /tools/business-calculators/help-to-buy/
   - label: Home guarantee calculator for buying with a small deposit
     url: /tools/business-calculators/home-guarantee/
+  - label: First home owner grant amounts by state
+    url: /tools/accounting-questions/investments-local/#q120
 home-guarantee:
   - label: First home owner grant calculator
     url: /tools/business-calculators/first-home-owner-grant/
@@ -549,6 +553,8 @@ income-tests:
     url: /tools/individual-tax/division-293/
   - label: Study and training loan calculator
     url: /tools/individual-tax/study-loan/
+  - label: What adjusted taxable income adds back
+    url: /tools/accounting-questions/general-tax/#q104
 bonus-withholding:
   - label: Take-home pay calculator
     url: /tools/individual-tax/take-home-pay/
@@ -707,6 +713,8 @@ foreign-resident-withholding:
     url: /tools/business-calculators/cgt/
   - label: Foreign buyer surcharge calculator
     url: /tools/business-calculators/foreign-surcharge/
+  - label: Who needs a clearance certificate
+    url: /tools/accounting-questions/investments-local/#q125
 ftb-part-b:
   - label: Rent assistance calculator
     url: /tools/business-calculators/rent-assistance/
@@ -799,6 +807,8 @@ portable-lsl-levy:
     url: /tools/business-calculators/long-service-leave/
   - label: Leave provisions calculator
     url: /tools/business-calculators/leave-provisions/
+  - label: Construction long service levy rates by state
+    url: /tools/accounting-questions/payroll-super/#q110
 prepayments:
   - label: Borrowing expenses calculator
     url: /tools/business-calculators/borrowing-expenses/
@@ -938,6 +948,8 @@ scholarship-exemption:
     url: /tools/individual-tax/lodgment-required/
   - label: Income tax calculator
     url: /tools/individual-tax/income-tax/
+  - label: Whether a scholarship or bursary is taxable
+    url: /tools/accounting-questions/general-tax/#q105
 super-crystallisation:
   - label: Super lump sum tax calculator
     url: /tools/business-calculators/super-benefit-tax/

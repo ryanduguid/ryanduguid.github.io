@@ -172,7 +172,7 @@ Published 11 September 2026. Last checked 24 December 2026, the newest of the ca
 - Business days calculator Business days between 2 dates, or the date a number of business days on or back, with each state’s public holidays for 2026 and 2027.
 - ASIC fees calculator ASIC’s 2026-27 fees and late fee tiers.
 
-See also 25 individual tax calculators, depreciation rates and effective lives, 2026-27 BAS due dates and 101 accounting questions.
+See also 25 individual tax calculators, depreciation rates and effective lives, 2026-27 BAS due dates and 125 accounting questions.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up, and percentages to two decimal places, with exact halves rounded away from zero; loan estimates allow for calculation precision.
 
@@ -305,4 +305,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - depreciation rates and effective lives: https://duguid.com.au/tools/depreciation-rates/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
-- 101 accounting questions: https://duguid.com.au/tools/accounting-questions/
+- 125 accounting questions: https://duguid.com.au/tools/accounting-questions/

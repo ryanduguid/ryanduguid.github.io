@@ -1,28 +1,28 @@
-# Payroll and super: 10 Australian accounting questions
+# Payroll and super: 15 Australian accounting questions
 
 Source: https://duguid.com.au/tools/accounting-questions/payroll-super/
 
-> Ten questions on payroll and super for Australian businesses, each with practical steps, a record checklist, official guidance and any linked calculator.
+> Fifteen questions on payroll and super for Australian businesses, each with practical steps, a record checklist, official guidance and any linked calculator.
 
 # Payroll and super
 
 Practical steps, records and official guidance on payroll and super.
 
-10 of 10 answers checked between 27 September 2026 and 29 October 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
+15 of 15 answers checked between 27 September 2026 and 24 December 2026. Other guidance reviewed 11 September 2026. Page updated 24 December 2026.
 
 Search or build a checklist
 
 Search questions in Payroll and super
 
-Search these 10 questions by keyword. The search is kept in the page address, so a filtered view can be shared or reloaded. Your browser history keeps that address, and a referrer can carry it within this site; other sites receive only the domain. Do not enter names, taxpayer identifiers or client details.
+Search these 15 questions by keyword. The search is kept in the page address, so a filtered view can be shared or reloaded. Your browser history keeps that address, and a referrer can carry it within this site; other sites receive only the domain. Do not enter names, taxpayer identifiers or client details.
 
 Clear filters Download selected checklist Print selected checklist Clear selection
 
-10 questions. 0 selected.
+15 questions. 0 selected.
 
 Selections remain when you filter. They clear on reload. The downloaded checklist includes your selected questions, steps, limits and links.
 
-All 10 answers are available below. JavaScript adds search, selection and checklist downloads.
+All 15 answers are available below. JavaScript adds search, selection and checklist downloads.
 
 41.
 
@@ -198,9 +198,94 @@ The bold answer was checked on 27 September 2026.
 
 Link to question 50
 
+110.
+
+### Who pays the building and construction long service levy, and what is the rate in each state?
+
+For 2026-27, New South Wales, Queensland and the Northern Territory charge the levy on the cost of a project, whilst the other states and the ACT charge employers a percentage of wages. The project rates are 0.25% in NSW on work of $250,000 or more including GST, 0.575% in Queensland on $150,000 or more excluding GST and 0.1% in the NT from $1 million to $5 billion including GST. Employers pay 2.7% in Victoria, 2% in South Australia, 0.75% in Western Australia, 2.75% in the ACT and 2.5% in Tasmania, or 1.8% there if they lodge and pay on time. In NSW and Queensland, the applicant for the building approval or development permit pays, or otherwise the person the work is for. In the NT, it is generally the person the work is for, and a single detached house is not levied. Queensland’s rate combines 0.35% for long service leave with 2 other industry levies.
+
+1. Check whether the project or your workers are within the scheme in the state where the work is done.
+2. For a project levy, pay before the building approval is issued, or before work starts if none is needed; for a wage levy, register with the fund and lodge its returns on time.
+
+The rates above are for construction schemes only. Cleaning, community services and security schemes have other rates, and exemptions can apply. The calculator does not decide who is covered.
+
+Portable long service leave levy calculator · Building and construction long service levy, NSW Government · What is the levy?, QLeave · Levy payers, NT Build · Long service leave charges, LeavePlus · Employer returns, SA Portable Long Service Leave · 2027 employer contribution rate, MyLeave · Building and construction employers, ACT Leave · Employers information, TasBuild · Notify new work, QLeave
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 110
+
+111.
+
+### Is the super guarantee rate going up again after 12%?
+
+No further rise is scheduled: the super guarantee rate is 12% for 2026-27, and the ATO’s table keeps it at 12% from 1 July 2027 onwards. It reached 12% on 1 July 2025, up from 11.5% in 2024-25. Payday Super changed when employers pay and the earnings the 12% applies to from 1 July 2026, not the percentage.
+
+1. Check that payroll uses 12% for every pay date from 1 July 2025.
+2. Check whether an employment contract or award sets a higher rate than the minimum.
+
+Norfolk Island has a transitional rate, 11% for 2026-27 and 12% from 1 July 2027. Parliament can change the rate.
+
+Super guarantee rate by year · Super guarantee percentages
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 111
+
+112.
+
+### How much can I put into super in 2026-27 without paying extra tax?
+
+The general cap on concessional (before-tax) contributions is $32,500 for 2026-27, and the cap on non-concessional (after-tax) contributions is $130,000. Employer contributions, salary sacrifice and personal contributions you deduct all count towards the $32,500. You may be able to use unused concessional cap from the previous 5 years if your total super balance was under $500,000 on 30 June 2026. If you are under 75, you may also be able to use up to 3 years of the non-concessional cap at once, depending on your balance.
+
+1. Add up what every fund has received since 1 July and employer contributions still to come, but leave out compulsory employer super for April to June 2026 that reached your fund between 1 and 28 July 2026.
+2. Check your total super balance and unused cap in ATO online services before you contribute more.
+
+Your non-concessional cap is nil if your total super balance on 30 June 2026 was $2.1 million or more. High earners can also pay Division 293 tax within the cap. The calculator covers concessional contributions only.
+
+Concessional contributions catch-up calculator · Contributions caps · Concessional contributions cap · Non-concessional contributions cap
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 112
+
+113.
+
+### Will I pay extra tax if I have more than $3 million in super?
+
+Yes, Division 296 tax generally applies for 2026-27 if your total super balance is over $3 million on 30 June 2027. The tax is an extra 15% on the share of your super earnings that relates to the balance above $3 million, and a further 10% on the share that relates to any balance above $10 million. The tax is on earnings, not on the balance itself. The ATO works it out from what your funds report and expects to start sending 2026-27 assessments in the second half of 2027-28.
+
+1. Add up your balances in every fund, and ask an SMSF’s accountant how its earnings will be reported.
+2. When an assessment arrives, choose within 60 days if you want your fund to release the money to pay it.
+
+For 2027-28 and later years, the tax can apply if the balance is over the threshold at either the start or the end of the year. Child recipients of a super income stream, people with a structured settlement contribution and those who die in 2026-27 are excepted.
+
+Division 296 tax calculator · Division 296 tax on large super balances
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 113
+
+114.
+
+### How much of my redundancy payment is tax-free?
+
+For 2026-27, a genuine redundancy payment is tax-free up to $13,598 plus $6,801 for each completed year of service. After 5 completed years, for example, the limit is $47,603. Any amount above the limit is an employment termination payment, which is taxed at concessional rates up to certain caps.
+
+1. Count only completed years with that employer, and check that your job itself was abolished.
+2. Separate wages owing, unused annual leave and unused long service leave, as none of them counts towards the limit.
+
+The tax-free amount does not apply if you are age pension age or older, leave because your contract ended or are dismissed for disciplinary or inefficiency reasons.
+
+Redundancy and ETP withholding calculator · Genuine redundancy payments · Schedule 11: tax table for employment termination payments
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 114
+
 Reviewed 11 September 2026. Use the pay date and applicable payroll rules. Super questions distinguish the regime from July 2026. Tax guidance must match your year and circumstances.
 
-One of 10 topics in the 101 Australian accounting questions.
+One of 10 topics in the 125 Australian accounting questions.
 
 - Tax returns
 - Deductions
@@ -210,7 +295,7 @@ One of 10 topics in the 101 Australian accounting questions.
 - Cash flow
 - Management reporting
 - Companies and trusts
-- Investments and NSW
+- Investments, property and NSW
 
 The linked repositories have different scopes and supported periods. A preparation checklist or an unevaluated agent workflow does not establish a tax conclusion.
 
@@ -248,7 +333,32 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 49: https://duguid.com.au/tools/accounting-questions/payroll-super/#q49
 - Staff cost calculator: https://duguid.com.au/tools/business-calculators/staff/
 - Link to question 50: https://duguid.com.au/tools/accounting-questions/payroll-super/#q50
-- 101 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
+- Portable long service leave levy calculator: https://duguid.com.au/tools/business-calculators/portable-lsl-levy/
+- Building and construction long service levy, NSW Government: https://www.nsw.gov.au/employment/rights-responsibilities/portable-long-service/bci-long-service-payments-scheme/long-service-levy
+- What is the levy?, QLeave: https://www.qleave.qld.gov.au/building-and-construction/levy-payers/what-is-the-levy
+- Levy payers, NT Build: https://www.ntbuild.com.au/levy-payers
+- Long service leave charges, LeavePlus: https://leaveplus.com.au/employers/charges/
+- Employer returns, SA Portable Long Service Leave: https://saplsl-construction.org.au/employers/how-to-complete-employer-returns
+- 2027 employer contribution rate, MyLeave: https://www.wa.gov.au/government/announcements/myleave-2027-employer-contribution-rate
+- Building and construction employers, ACT Leave: https://actleave.act.gov.au/construction/employers/
+- Employers information, TasBuild: https://tasbuild.com.au/employers-information/
+- Notify new work, QLeave: https://www.qleave.qld.gov.au/building-and-construction/levy-payers/notify-qleave-of-new-work
+- Link to question 110: https://duguid.com.au/tools/accounting-questions/payroll-super/#q110
+- Super guarantee percentages: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee
+- Link to question 111: https://duguid.com.au/tools/accounting-questions/payroll-super/#q111
+- Concessional contributions catch-up calculator: https://duguid.com.au/tools/individual-tax/concessional-catch-up/
+- Contributions caps: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/contributions-caps
+- Concessional contributions cap: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap
+- Non-concessional contributions cap: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/non-concessional-contributions-cap
+- Link to question 112: https://duguid.com.au/tools/accounting-questions/payroll-super/#q112
+- Division 296 tax calculator: https://duguid.com.au/tools/business-calculators/division-296/
+- Division 296 tax on large super balances: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/division-296-tax/division-296-tax-on-large-super-balances
+- Link to question 113: https://duguid.com.au/tools/accounting-questions/payroll-super/#q113
+- Redundancy and ETP withholding calculator: https://duguid.com.au/tools/business-calculators/termination-payment/
+- Genuine redundancy payments: https://www.ato.gov.au/individuals-and-families/jobs-and-employment-types/working-as-an-employee/leaving-your-job/genuine-redundancy-payments
+- Schedule 11: tax table for employment termination payments: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-11-tax-table-for-employment-termination-payments
+- Link to question 114: https://duguid.com.au/tools/accounting-questions/payroll-super/#q114
+- 125 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Tax returns: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Deductions: https://duguid.com.au/tools/accounting-questions/deductions/
 - Starting a business: https://duguid.com.au/tools/accounting-questions/business-setup/
@@ -257,4 +367,4 @@ The linked repositories have different scopes and supported periods. A preparati
 - Cash flow: https://duguid.com.au/tools/accounting-questions/cash-flow/
 - Management reporting: https://duguid.com.au/tools/accounting-questions/management-reporting/
 - Companies and trusts: https://duguid.com.au/tools/accounting-questions/company-compliance/
-- Investments and NSW: https://duguid.com.au/tools/accounting-questions/investments-local/
+- Investments, property and NSW: https://duguid.com.au/tools/accounting-questions/investments-local/

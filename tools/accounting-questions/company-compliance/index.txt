@@ -1,28 +1,28 @@
-# Companies and trusts: 11 Australian accounting questions
+# Companies and trusts: 15 Australian accounting questions
 
 Source: https://duguid.com.au/tools/accounting-questions/company-compliance/
 
-> Eleven questions on companies and trusts for Australian businesses, each with practical steps, a record checklist, official guidance and any linked calculator.
+> Fifteen questions on companies and trusts for Australian businesses, each with practical steps, a record checklist, official guidance and any linked calculator.
 
 # Companies and trusts
 
 Practical steps, records and official guidance on companies and trusts.
 
-11 of 11 answers checked between 27 September 2026 and 24 December 2026. Other guidance reviewed 11 September 2026. Page updated 24 December 2026.
+15 of 15 answers checked between 27 September 2026 and 24 December 2026. Other guidance reviewed 11 September 2026. Page updated 24 December 2026.
 
 Search or build a checklist
 
 Search questions in Companies and trusts
 
-Search these 11 questions by keyword. The search is kept in the page address, so a filtered view can be shared or reloaded. Your browser history keeps that address, and a referrer can carry it within this site; other sites receive only the domain. Do not enter names, taxpayer identifiers or client details.
+Search these 15 questions by keyword. The search is kept in the page address, so a filtered view can be shared or reloaded. Your browser history keeps that address, and a referrer can carry it within this site; other sites receive only the domain. Do not enter names, taxpayer identifiers or client details.
 
 Clear filters Download selected checklist Print selected checklist Clear selection
 
-11 questions. 0 selected.
+15 questions. 0 selected.
 
 Selections remain when you filter. They clear on reload. The downloaded checklist includes your selected questions, steps, limits and links.
 
-All 11 answers are available below. JavaScript adds search, selection and checklist downloads.
+All 15 answers are available below. JavaScript adds search, selection and checklist downloads.
 
 81.
 
@@ -215,9 +215,77 @@ The bold answer was checked on 24 December 2026.
 
 Link to question 101
 
+115.
+
+### What are the FBT rate and gross-up rates for the current FBT year?
+
+For the FBT year from 1 April 2026 to 31 March 2027, the FBT rate is 47%, the type 1 gross-up rate is 2.0802 and the type 2 gross-up rate is 1.8868. Use type 1 if you can claim a GST credit for the benefit and type 2 if you cannot. A $1,000 taxable value costs $977.69 of FBT at the type 1 rate and $886.80 at type 2. The same 3 rates applied in the year ending 31 March 2026.
+
+1. Split the taxable values between benefits with a GST credit and those without.
+2. Multiply each total by its gross-up rate, add them and apply 47%.
+
+For an employee’s income statement, use the type 2 rate for reportable fringe benefits, whichever type applied to the FBT. Reporting applies once the taxable value of that employee’s benefits is more than $2,000.
+
+FBT rate and gross-up rates by year · Fringe benefits tax rates and thresholds · FBT rate and gross-up rates on this site
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 115
+
+116.
+
+### What franking rate does a base rate entity use for its dividends?
+
+A base rate entity franks its 2026-27 dividends at 25%. A company tests this on the previous year’s figures: aggregated turnover under $50 million and no more than 80% of assessable income from passive sources. Otherwise, the franking rate is 30%. At 25%, the most a company can attach to a $75 dividend is a $25 franking credit. At 30%, the most for a $70 dividend is $30.
+
+1. Take aggregated turnover, assessable income and base rate entity passive income from the previous year.
+2. Check the franking account balance before you declare the dividend and issue the statement.
+
+The franking rate can differ from the rate the company pays this year, because income tax uses the current year’s figures. A company that did not exist last year franks at 25%.
+
+Company tax and franking calculator · Changes to company tax rates · Allocating franking credits
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 116
+
+117.
+
+### Are electric cars still exempt from FBT?
+
+Yes, private use of an eligible electric car is still exempt from FBT for the year ending 31 March 2027, including under a novated lease. The car must be battery electric or hydrogen fuel cell, first held and used on or after 1 July 2022 and never subject to luxury car tax. The luxury car tax threshold for fuel-efficient cars is $91,661 for 2026-27. Registration, insurance, repairs and charging costs for an eligible car are exempt too. The benefit is still reportable, so it can affect income tests such as study loan repayments.
+
+1. Check the first sale price and date against the luxury car tax threshold for that year, including for a used car.
+2. Use the calculator to compare 1 year of the lease with paying the same car costs from after-tax pay.
+
+A plug-in hybrid has not qualified since 1 April 2025, except in certain conditions. The government has proposed smaller concessions for cars over $75,000 from 1 April 2027 and for all electric cars from 1 April 2029, with existing leases not affected. That was not law on 24 December 2026.
+
+Novated lease calculator · Electric cars exemption · Electric car discount: proposed changes · Car thresholds from 1 July
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 117
+
+118.
+
+### Can I reduce capital gains tax when I sell my small business?
+
+Yes, for a sale in 2026-27 you may use up to 4 small business CGT concessions on an active asset if your aggregated turnover is under $2 million or your net CGT assets are not more than $6 million. The concessions are the 15-year exemption, the 50% active asset reduction, the retirement exemption and the roll-over. The 15-year exemption can remove the whole gain if you are 55 or older and retiring, or permanently incapacitated. The retirement exemption has a lifetime limit of $500,000 a person, and someone under 55 must pay the exempt amount into super.
+
+1. List the business assets and how long each was owned and used in the business, and value everything you, your affiliates and connected entities own.
+2. Test the basic conditions before the sale contract is signed, then the extra conditions for each concession.
+
+Shares in a company and interests in a trust must meet extra conditions, and depreciating assets such as equipment do not qualify. The checker covers sale contracts to 30 June 2027.
+
+Small business CGT concessions checker · Small business CGT concessions eligibility overview · Maximum net asset value test · Small business 15-year exemption · Small business retirement exemption
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 118
+
 Reviewed 11 September 2026. Use the entity and relevant income or FBT year; linked tools have separate supported periods. Tax guidance must match your year and circumstances.
 
-One of 10 topics in the 101 Australian accounting questions.
+One of 10 topics in the 125 Australian accounting questions.
 
 - Tax returns
 - Deductions
@@ -227,7 +295,7 @@ One of 10 topics in the 101 Australian accounting questions.
 - Bookkeeping and close
 - Cash flow
 - Management reporting
-- Investments and NSW
+- Investments, property and NSW
 
 The linked repositories have different scopes and supported periods. A preparation checklist or an unevaluated agent workflow does not establish a tax conclusion.
 
@@ -275,7 +343,22 @@ The linked repositories have different scopes and supported periods. A preparati
 - Decision impact statement on Bendel: https://www.ato.gov.au/law/view/pdf/dis/dis_bendel3.pdf
 - Taxation Determination TD 2022/11: https://www.ato.gov.au/law/view/document?docid=TXD/TD202211/NAT/ATO/00001
 - Consultation on unpaid entitlements, 8 July 2026: https://ministers.treasury.gov.au/ministers/jim-chalmers-2022/media-releases/consultation-discretionary-trusts-reform-implementation
-- 101 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
+- Fringe benefits tax rates and thresholds: https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds
+- Link to question 115: https://duguid.com.au/tools/accounting-questions/company-compliance/#q115
+- Allocating franking credits: https://www.ato.gov.au/businesses-and-organisations/corporate-tax-measures-and-assurance/imputation/paying-dividends-and-other-distributions/allocating-franking-credits
+- Link to question 116: https://duguid.com.au/tools/accounting-questions/company-compliance/#q116
+- Novated lease calculator: https://duguid.com.au/tools/individual-tax/novated-lease/
+- Electric cars exemption: https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/fringe-benefits-tax/types-of-fringe-benefits/fbt-on-cars-other-vehicles-parking-and-tolls/electric-cars-exemption
+- Electric car discount: proposed changes: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/electric-car-discount-more-sustainable-fbt-treatment-of-electric-cars
+- Car thresholds from 1 July: https://www.ato.gov.au/businesses-and-organisations/small-business-newsroom/car-thresholds-from-1-july
+- Link to question 117: https://duguid.com.au/tools/accounting-questions/company-compliance/#q117
+- Small business CGT concessions checker: https://duguid.com.au/tools/business-calculators/cgt-concessions/
+- Small business CGT concessions eligibility overview: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/incentives-and-concessions/small-business-cgt-concessions/small-business-cgt-concessions-eligibility-conditions/cgt-concessions-eligibility-overview
+- Maximum net asset value test: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/incentives-and-concessions/small-business-cgt-concessions/small-business-cgt-concessions-eligibility-conditions/maximum-net-asset-value-test
+- Small business 15-year exemption: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/incentives-and-concessions/small-business-cgt-concessions/small-business-15-year-exemption
+- Small business retirement exemption: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/incentives-and-concessions/small-business-cgt-concessions/small-business-retirement-exemption
+- Link to question 118: https://duguid.com.au/tools/accounting-questions/company-compliance/#q118
+- 125 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Tax returns: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Deductions: https://duguid.com.au/tools/accounting-questions/deductions/
 - Starting a business: https://duguid.com.au/tools/accounting-questions/business-setup/
@@ -284,4 +367,4 @@ The linked repositories have different scopes and supported periods. A preparati
 - Bookkeeping and close: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/
 - Cash flow: https://duguid.com.au/tools/accounting-questions/cash-flow/
 - Management reporting: https://duguid.com.au/tools/accounting-questions/management-reporting/
-- Investments and NSW: https://duguid.com.au/tools/accounting-questions/investments-local/
+- Investments, property and NSW: https://duguid.com.au/tools/accounting-questions/investments-local/

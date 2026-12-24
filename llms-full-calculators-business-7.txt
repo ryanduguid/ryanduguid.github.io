@@ -584,6 +584,7 @@ No. It checks the stated contract date, home type and value cap against each rev
 - Transfer duty rates by state
 - Help to Buy calculator for the Commonwealth’s share of the price
 - Home guarantee calculator for buying with a small deposit
+- First home owner grant amounts by state
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -598,6 +599,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Transfer duty rates by state: https://duguid.com.au/rates/transfer-duty/
 - Help to Buy calculator for the Commonwealth’s share of the price: https://duguid.com.au/tools/business-calculators/help-to-buy/
 - Home guarantee calculator for buying with a small deposit: https://duguid.com.au/tools/business-calculators/home-guarantee/
+- First home owner grant amounts by state: https://duguid.com.au/tools/accounting-questions/investments-local/#q120
 
 ---
 

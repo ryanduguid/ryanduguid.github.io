@@ -83,12 +83,12 @@
   "questions": {
     "label": "Accounting questions",
     "heading": [
-      "101 Australian",
-      "accounting questions."
+      "Australian accounting",
+      "questions, answered."
     ],
     "host": "duguid.com.au/tools/accounting-questions/",
-    "output": "social-card-questions-20261224.png",
-    "alt": "OLED register card: 101 Australian accounting questions."
+    "output": "social-card-questions-20261225.png",
+    "alt": "OLED register card: Australian accounting questions, answered."
   },
   "reformed-agent": {
     "label": "Reformed Agent",

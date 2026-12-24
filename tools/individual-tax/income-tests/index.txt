@@ -75,6 +75,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 - Income tax calculator
 - Division 293 tax calculator
 - Study and training loan calculator
+- What adjusted taxable income adds back
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -88,3 +89,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Division 293 tax calculator: https://duguid.com.au/tools/individual-tax/division-293/
 - Study and training loan calculator: https://duguid.com.au/tools/individual-tax/study-loan/
+- What adjusted taxable income adds back: https://duguid.com.au/tools/accounting-questions/general-tax/#q104

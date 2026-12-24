@@ -146,7 +146,7 @@ pub static WATCHED: LazyLock<Vec<(&str, Vec<&str>)>> = LazyLock::new(|| {
         .collect()
 });
 
-const FACT_SOURCE_HOSTS: [&str; 9] = [
+const FACT_SOURCE_HOSTS: [&str; 26] = [
     "www.ato.gov.au",
     "www.abr.gov.au",
     "business.gov.au",
@@ -155,6 +155,23 @@ const FACT_SOURCE_HOSTS: [&str; 9] = [
     "coallsl.com.au",
     "www.tpb.gov.au",
     "ministers.treasury.gov.au",
+    "actleave.act.gov.au",
+    "firsthomebuyers.gov.au",
+    "leaveplus.com.au",
+    "nt.gov.au",
+    "qro.qld.gov.au",
+    "saplsl-construction.org.au",
+    "tasbuild.com.au",
+    "www.abrs.gov.au",
+    "www.asic.gov.au",
+    "www.nsw.gov.au",
+    "www.ntbuild.com.au",
+    "www.qleave.qld.gov.au",
+    "www.revenue.act.gov.au",
+    "www.revenuesa.sa.gov.au",
+    "www.sro.tas.gov.au",
+    "www.sro.vic.gov.au",
+    "www.wa.gov.au",
     "duguid.com.au",
 ];
 

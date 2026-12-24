@@ -156,7 +156,7 @@ Yes. It applies the 50% discount for eligible assets held more than 12 months, i
 - Crypto CGT calculator
 - Small business CGT concessions checker
 - Rental property calculator
-- Investments and NSW questions
+- Investments, property and NSW questions
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -171,4 +171,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Crypto CGT calculator: https://duguid.com.au/tools/business-calculators/crypto-cgt/
 - Small business CGT concessions checker: https://duguid.com.au/tools/business-calculators/cgt-concessions/
 - Rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/
-- Investments and NSW questions: https://duguid.com.au/tools/accounting-questions/investments-local/
+- Investments, property and NSW questions: https://duguid.com.au/tools/accounting-questions/investments-local/
