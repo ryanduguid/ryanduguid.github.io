@@ -13,6 +13,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+25 December 2026 | The JobSeeker payment calculator now works pharmaceutical allowance from 1 January 2027, at $7.20 a fortnight single and $3.60 partnered. Before, it stopped at 31 December 2026. Days in 2026 keep $7.00 and $3.50.
 24 December 2026 | The pages for ATO benchmarks, company tax and franking, trust distributions, Payday Super timing, construction WIP and Monthly Close Controls describe the 23 December releases.
 24 December 2026 | Australian Accounting Skills v0.18.0 replaces v0.17.0 in the installation guide, the pages that name it and the agent skills manifest. Its Claude Code plugin starts Aus Accounting MCP 0.17.2 and, on x86-64 Windows and Linux, installs the calculators with it.
 24 December 2026 | The Workpaper Review Gate example is rerun on v1.4.2 with the same result. The Xero trial balance export names both read-only scopes it requests.
@@ -267,6 +268,7 @@ Selected tool releases: each row names a tool’s current tagged release at the 
 
 Date | Tool | Release
 24 December 2026 | Subcontractor ledger skills for construction and mining | v0.18.0
+24 December 2026 | Reformed Agent | v0.25.7
 24 December 2026 | Reformed Agent | v0.25.6
 23 December 2026 | ATO benchmark comparison | ato-benchmark-compare/v1.0.3
 23 December 2026 | Company tax and franking checks | the-exchequer-tally/v1.0.3
@@ -402,6 +404,7 @@ Published 30 August 2026. Last reviewed 24 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- JobSeeker payment calculator: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
 - ATO benchmarks: https://duguid.com.au/tools/ato-benchmarks/
 - company tax and franking: https://duguid.com.au/tools/company-tax-franking/
 - trust distributions: https://duguid.com.au/tools/trust-distributions/
@@ -469,7 +472,6 @@ Published 30 August 2026. Last reviewed 24 December 2026.
 - homepage: https://duguid.com.au/
 - Tools: https://duguid.com.au/tools/
 - age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
-- JobSeeker payment calculator: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
 - forklifts: https://duguid.com.au/tools/depreciation-rates/compare/forklifts/
 - carpets: https://duguid.com.au/tools/depreciation-rates/compare/carpets/
 - hot water systems: https://duguid.com.au/tools/depreciation-rates/compare/hot-water-systems/
@@ -538,6 +540,7 @@ Published 30 August 2026. Last reviewed 24 December 2026.
 - ASIC fees: https://duguid.com.au/tools/business-calculators/asic-fees/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- v0.25.7: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.7
 - v0.25.6: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.6
 - ato-benchmark-compare/v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.3
 - the-exchequer-tally/v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.3

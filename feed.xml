@@ -5,8 +5,15 @@
   <link href="https://duguid.com.au/feed.xml" rel="self" />
   <link href="https://duguid.com.au/changelog/" />
   <id>https://duguid.com.au/changelog/</id>
-  <updated>2026-12-24T00:00:00Z</updated>
+  <updated>2026-12-25T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
+  <entry>
+    <title>The JobSeeker payment calculator now works pharmaceutical allowance from 1…</title>
+    <link href="https://duguid.com.au/changelog/#entry-a779dded94f2ea19" />
+    <id>https://duguid.com.au/changelog/#entry-a779dded94f2ea19</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>The JobSeeker payment calculator now works pharmaceutical allowance from 1 January 2027, at $7.20 a fortnight single and $3.60 partnered. Before, it stopped at 31 December 2026. Days in 2026 keep $7.00 and $3.50.</summary>
+  </entry>
   <entry>
     <title>The pages for ATO benchmarks, company tax and franking, trust distributions…</title>
     <link href="https://duguid.com.au/changelog/#entry-2d36e7381ff9250d" />
@@ -146,6 +153,13 @@
     <id>https://duguid.com.au/changelog/#entry-b5c2a62c90f7107f</id>
     <updated>2026-12-24T00:00:00Z</updated>
     <summary>Subcontractor ledger skills for construction and mining: release v0.18.0.</summary>
+  </entry>
+  <entry>
+    <title>Reformed Agent v0.25.7</title>
+    <link href="https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.7" />
+    <id>https://duguid.com.au/changelog/#entry-6a9d34ceb7a2e351</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>Reformed Agent: release v0.25.7.</summary>
   </entry>
   <entry>
     <title>Reformed Agent v0.25.6</title>
