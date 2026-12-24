@@ -88,7 +88,7 @@ Due date: Tuesday 11 August 2026 for a 30 July 2026 payday. In the ATO’s own w
 
 Period: 2026-27 income year (Payday Super from 1 July 2026; calendar coverage 1 July 2026 to 31 August 2027). Basis: standard 7-business-day contribution due date after payday under Superannuation Guarantee (Administration) Act 1992 s 6(1), skipping weekends and confirmed whole-of-state weekday holidays. Primary source: ATO payment deadlines for Payday Super and NT Government public holidays (checked 14 November 2026; unresolved 2026 dates reviewed 7 December 2026).
 
-The ATO allows longer in 4 situations: the first contribution for a new employee or to a new fund (20 business days after payday), out-of-cycle payments, exceptional circumstances affecting multiple employers and its bunching rule for overlapping due dates. The Payday Super checker uses the confirmed calendar at commit 701b3d4, so it still treats the 4 unresolved 2026 dates as business days until updated.
+The ATO allows longer in 4 situations: the first contribution for a new employee or to a new fund (20 business days after payday), out-of-cycle payments, exceptional circumstances affecting multiple employers and its bunching rule for overlapping due dates. When a result turns on one of the 4 unresolved 2026 dates, the Payday Super checker v1.0.2 returns UNKNOWN, lists the possible due dates and withholds the SG charge figures. Version 0.2.3 and earlier count those dates as business days.
 
 ## What the calendar covers
 
@@ -101,7 +101,7 @@ It does not cover:
 - a public holiday declared or moved after 14 November 2026, such as a one-off holiday, which would change the due dates around it; check the jurisdiction’s page before relying on a date
 - an earlier deadline in a fund’s rules, an award or an enterprise agreement, or the time a clearing house or fund takes to process a payment
 
-The full-day holiday table uses the confirmed weekday rows inside that period of data/business_days.json in payday-super-checker, copied from australian-accounting commit 701b3d4. Release v0.2.3 ships the same file. That file records its own source check on 15 August 2026; each full-day holiday row was checked again against the sources below on 14 November 2026. The part-day holiday review on 23 November used the Queensland Holidays Act 1983, the South Australian Public Holidays Act 2023 and the Northern Territory Public Holidays Act 1981.
+The full-day holiday table uses the confirmed weekday rows inside that period of data/business_days.json in payday-super-checker, copied from australian-accounting commit 701b3d4. Release v1.0.2 has the same confirmed weekday holidays for that period and also lists the 4 unresolved dates. That file records its own source check on 15 August 2026; each full-day holiday row was checked again against the sources below on 14 November 2026. The part-day holiday review on 23 November used the Queensland Holidays Act 1983, the South Australian Public Holidays Act 2023 and the Northern Territory Public Holidays Act 1981.
 
 ## Sources
 
@@ -335,21 +335,21 @@ Each ATO page below was read on 24 December 2026.
 
 Source: https://duguid.com.au/tools/ato-benchmarks/
 
-> Current release ato-benchmark-compare v0.2.2. Compare a business’s profit and loss against ATO small business benchmark ranges and review differences locally.
+> Current release ato-benchmark-compare v1.0.3. Compare a business’s profit and loss against ATO small business benchmark ranges and review differences locally.
 
 # ATO small business benchmark comparison tool
 
 The ATO small business benchmark comparison tool maps a profit and loss to the ATO’s own categories, applies its narrow definitions and shows whether each ratio falls inside the published range.
 
-Current release ato-benchmark-compare v0.2.2, 20 October 2026, from the australian-accounting repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 23 November 2026.
+Current release ato-benchmark-compare v1.0.3, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
 
 Delivery
 
-Python
+Rust
 
 Needs
 
-Python 3.14 or later
+Windows, Linux or macOS on x86_64 or aarch64. The executable runs without Python or Rust.
 
 Boundary
 
@@ -380,6 +380,7 @@ The workflow is 2 steps on purpose. First, the tool drafts a mapping from the pr
 - Reads a profit and loss and maps each account to the ATO’s benchmark categories, with a person reviewing that mapping before anything is compared.
 - Applies the ATO’s own narrow definitions of turnover, cost of sales and total expenses, for example excluding wages inside cost of sales from that ratio and deducting payments to associated persons from total expenses.
 - Prints the figures behind each ratio and shows whether it sits inside or outside the ATO’s published range.
+- Works out the dollar gap to the nearest edge of a range the business falls outside, through the compare-figures JSON command. In the bakery sample, motor vehicle expenses of $9,500 are $1,000 above the ATO’s 1% figure.
 
 ## Worked example: cost of sales excluding wages
 
@@ -407,7 +408,7 @@ cd packages/ato-benchmark-compare
 uv run --locked --extra dev --python 3.12 pytest -q tests/test_ratios.py::test_cost_of_sales_ratio_excludes_wages_inside_cost_of_sales
 ```
 
-Expected: one passing test and exit 0. The test asserts the figures above. The broader sample under Get it contains different inputs.
+Expected: one passing test and exit 0. The test asserts the figures above, and v1.0.3 gives the same 30%. The broader sample under Get it contains different inputs.
 
 ## Limits
 
@@ -415,18 +416,23 @@ Sitting outside a range is not a finding that anything is wrong. The ATO publish
 
 ## Get it
 
-Needs Python 3.14 or later. A command-line tool for whoever runs Python at your firm. These commands install v0.2.2 under the Apache License 2.0. This is the last Python release; the default branch now holds an unreleased Rust rewrite that pip does not install.
+A command-line tool. These commands need Git and Rust 1.99 or later. They install v1.0.3 from crates.io under the GNU Affero General Public License v3.0 or later, then compare a fictional bakery. To do without Rust, download the executable for Windows, macOS or Linux (x86-64 or ARM64) from the v1.0.3 release and check it against SHA256SUMS.
 
 ```
+cargo install ato-benchmark-compare --locked --version 1.0.3
 git clone https://github.com/ryanduguid/australian-accounting.git
-git -C australian-accounting checkout ato-benchmark-compare/v0.2.2
+git -C australian-accounting checkout ato-benchmark-compare/v1.0.3
 cd australian-accounting/packages/ato-benchmark-compare
-pip install .
+ato-benchmark-compare compare --profit-and-loss examples/bakery-pnl.csv --mapping examples/bakery-mapping.csv --industry "Bakeries and hot bread shops"
 ```
+
+The sample shows cost of sales at 31.76% of $850,000 turnover, inside the ATO’s 29% to 36% for 2023-24. Its mapping is already reviewed. For your own export, run ato-benchmark-compare map first and correct the mapping it writes.
+
+The release holds the 2022-23 and 2023-24 benchmarks. Exit code 2 means the key ratio is outside the ATO’s range, and 3 means some accounts still carry a suggested category.
 
 Source on GitHub · Primary source: the ATO’s small business benchmarks.
 
-One known limitation is recorded against this tool. When a bucket a ratio needs is absent from the supplied totals, it reaches the command-line comparison as exactly the nil that a genuine zero produces, while the Python library marks it not_supplied. The two output paths differ in releases up to 0.1.7. Release 0.1.8 gates the command line on the same presence rules as the library, so a bucket no account was mapped to reads not_supplied on both. That is separate from a profit and loss account with no mapping entry, which stops the comparison with a mapping error before any ratio is produced. Check the required buckets, including income fields, before relying on a ratio. See Known limitations.
+The tool withholds a ratio when a bucket it needs has no figure behind it, and prints not supplied instead of treating the gap as nil. This happens when no account is mapped to the bucket, and also when a mapping row matches no account in the export or its account has no readable amount. The command can still exit 0 with its key ratio withheld, so read the result column. A profit and loss account with no mapping entry stops the comparison with a mapping error before any ratio is produced. Check the required buckets, including income fields, before relying on a ratio. If no account is mapped to other income, every ratio is withheld until you confirm there was none with --confirm-other-income-nil. See Known limitations.
 
 Software issue using fictional data? Open an issue or email with the tool named in the subject. If the email link does not open, the contact page spells the address out. Wrong rate, date or rule on this page? Report a correction.
 
@@ -457,9 +463,9 @@ Because no account name on its own tells you whether wages went to an associated
 
 ## Links
 
-- v0.2.2: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v0.2.2
+- v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.3
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/ato-benchmark-compare
-- Apache License 2.0: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v0.2.2/packages/ato-benchmark-compare/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v1.0.3/packages/ato-benchmark-compare/LICENSE
 - Install ato-benchmark-compare: https://duguid.com.au/tools/ato-benchmarks/#get-it
 - Read the worked example: https://duguid.com.au/tools/ato-benchmarks/#worked-example
 - ratio tests in ato-benchmark-compare v0.1.6: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v0.1.6/packages/ato-benchmark-compare/tests/test_ratios.py
@@ -487,7 +493,7 @@ Source: https://duguid.com.au/tools/trust-distributions/
 
 The software compares supplied flags with its implemented PCG 2022/2 zone criteria and calculates conditional Division 6 and section 99B amounts.
 
-Current release solomons-sword v1.0.0, 25 November 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 November 2026.
+Current release solomons-sword v1.1.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
 
 Delivery
 
@@ -495,7 +501,7 @@ Rust
 
 Needs
 
-Windows x86_64 or Linux x86_64. The executable runs without Python or Rust.
+Windows, Linux or macOS on x86_64 or aarch64. The executable runs without Python or Rust.
 
 Boundary
 
@@ -506,18 +512,18 @@ Install solomons-sword Read the worked example
 ## Check a section 99B receipt
 
 ```
-uvx --from solomons-sword==0.1.9 solomons-sword s99b-check --beneficiary "Fabricated Beneficiary" --gross 150000 --corpus 50000 --resident-during-year
+uvx --from solomons-sword==1.1.2 solomons-sword s99b-check --beneficiary "Fabricated Beneficiary" --gross 150000 --corpus 50000 --resident-during-year
 ```
 
 $100,000.00 assessable under s99B
 
-Fictional $150,000 gross receipt less $50,000 corpus exemption in v0.1.9. See the full output and refusal check.
+Fictional $150,000 gross receipt less $50,000 corpus exemption in v1.1.2. See the full output and refusal check.
 
 PCG 2022/2 sorts section 100A arrangements into white, green and red zones. There is no blue zone: that was proposed in the draft, PCG 2022/D1, and did not survive into the final guideline. The software does not establish the underlying facts or give tax clearance.
 
 Section 100A can treat a trust distribution as a reimbursement agreement and tax it at the top rate instead of the beneficiary’s own rate. The ATO’s finalised guideline PCG 2022/2 says where the risk sits.
 
-The white zone, for income years ending before 1 July 2014, is out of scope because the tool does not take an income year. Division 6 shares follow the High Court’s decision in Bamford.
+The white zone, for income years ending before 1 July 2014, is out of scope because the section 100A check does not take an income year. Division 6 shares follow the High Court’s decision in Bamford.
 
 Where the tool does not implement a rule, such as trust capital gains and franked dividends, streamed or not, under the Division 6E carve-out, it refuses the input rather than returning a number it cannot stand behind.
 
@@ -526,30 +532,33 @@ Where the tool does not implement a rule, such as trust capital gains and franke
 - Classifies a trust distribution against the ATO’s section 100A green and red risk zones under PCG 2022/2, from facts you supply.
 - Works out each beneficiary’s proportionate share of trust income under Division 6, following the Bamford case.
 - Calculates the assessable amount on a foreign trust distribution under section 99B, after corpus and previously taxed income deductions.
+- For 2024-25 to 2026-27, splits partnership net income or loss between partners, works out the tax assessed to a resident trust’s trustee before offsets and credits, with the section 99A Medicare levy shown separately, and reports which trust loss tests apply to a prior-year tax loss.
+
+The section 100A and section 99B checks take command-line options. The other worksheets read a JSON object, set out in the release instructions under Get it. The trustee assessment refuses non-resident trusts, beneficiaries under 18, capital gains and franked distributions.
 
 ## Get it
 
-Needs Python 3.10 or later. The command installs v0.1.9 under the MIT License.
+Needs Rust 1.99 or later to build from crates.io. The command installs v1.1.2 under the GNU Affero General Public License v3.0 or later.
 
 ```
-python -m pip install "solomons-sword==0.1.9"
+cargo install solomons-sword --locked --version 1.1.2
 ```
 
 Published package and release instructions.
 
-The current release, solomons-sword/v1.0.0, published on 25 November 2026, replaces the Python package with an executable for Linux x86_64 and Windows x86_64, with provenance attestations, under the GNU Affero General Public License v3.0 or later. It needs no Python. Run on 26 November 2026, it printed this page’s assessment figures and its refusal for this page’s inputs with the same message and exit code as the pinned release. The command above stays pinned to the Python release so the example stays reproducible.
+To skip the build, download the executable for Windows, Linux or macOS on x86_64 or aarch64 from the current release, solomons-sword/v1.1.2, published on 23 December 2026 with provenance attestations. It needs no Python or Rust. The worked example runs the same version from PyPI. That is the final PyPI release: new versions go to crates.io and GitHub only.
 
 ## Fictional worked example
 
 With uv installed, run this pinned package directly. No clone or input file is needed.
 
-This section 99B example assumes a beneficiary who was resident during the income year, a gross receipt of $150,000 and $50,000 of qualifying corpus. It assumes no corpus attributable to notionally assessable income and no other exclusions. The name and amounts are fictional. The command states residency with --resident-during-year because release 0.1.9 refuses a run that states neither residency flag.
+This section 99B example assumes a beneficiary who was resident during the income year, a gross receipt of $150,000 and $50,000 of qualifying corpus. It assumes no corpus attributable to notionally assessable income and no other exclusions. The name and amounts are fictional. The command states residency with --resident-during-year because release 1.1.2 refuses a run that states neither residency flag.
 
 ```
-uvx --from solomons-sword==0.1.9 solomons-sword s99b-check --beneficiary "Fabricated Beneficiary" --gross 150000 --corpus 50000 --resident-during-year
+uvx --from solomons-sword==1.1.2 solomons-sword s99b-check --beneficiary "Fabricated Beneficiary" --gross 150000 --corpus 50000 --resident-during-year
 ```
 
-Selected output from release 0.1.9, verified on 27 September 2026. The command exits 0 and also prints its statutory basis, a caveat naming the amounts left at nil and its review boundaries.
+Selected output from release 1.1.2, verified on 23 December 2026. The command exits 0 and also prints its statutory basis, a caveat naming the amounts left at nil and its review boundaries.
 
 ```
 Gross Receipt:           $150,000.00
@@ -583,7 +592,7 @@ No. The blue zone appeared only in the draft, PCG 2022/D1. The finalised PCG 202
 
 ### What is the white zone?
 
-The white zone covers arrangements in income years ending before 1 July 2014. This tool does not take an income year, so the white zone is out of scope here.
+The white zone covers arrangements in income years ending before 1 July 2014. The section 100A check does not take an income year, so the white zone is out of scope here.
 
 ### How is each beneficiary’s share of trust income worked out?
 
@@ -603,15 +612,14 @@ Anything it does not implement, including trust capital gains and franked divide
 
 ## Links
 
-- v1.0.0: https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v1.0.0
+- v1.1.2: https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v1.1.2
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/solomons-sword
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v1.0.0/packages/solomons-sword/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v1.1.2/packages/solomons-sword/LICENSE
 - Install solomons-sword: https://duguid.com.au/tools/trust-distributions/#get-it
 - Read the worked example: https://duguid.com.au/tools/trust-distributions/#worked-example
 - guideline PCG 2022/2: https://www.ato.gov.au/law/view/view.htm?docid=COG%2FPCG20222%2FNAT%2FATO%2F00001
-- MIT License: https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v0.1.9/packages/solomons-sword/LICENSE
-- Published package: https://pypi.org/project/solomons-sword/0.1.9/
-- release instructions: https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v0.1.9/packages/solomons-sword/README.md#quickstart
+- Published package: https://crates.io/crates/solomons-sword/1.1.2
+- release instructions: https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v1.1.2/packages/solomons-sword/README.md
 - uv installed: https://docs.astral.sh/uv/
 - Income Tax Assessment Act 1936: https://www.legislation.gov.au/C1936A00027/latest/text
 - Open an issue: https://github.com/ryanduguid/australian-accounting/issues
@@ -635,7 +643,7 @@ Source: https://duguid.com.au/tools/company-tax-franking/
 
 The company tax and franking worksheets run the base rate entity test, track the franking account and check the Division 203 benchmark rule.
 
-Current release the-exchequer-tally v1.0.0, 25 November 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 November 2026.
+Current release the-exchequer-tally v1.0.3, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
 
 Delivery
 
@@ -643,7 +651,7 @@ Rust
 
 Needs
 
-Windows x86_64 or Linux x86_64. The executable runs without Python or Rust.
+Windows, Linux or macOS on x86_64 or aarch64. The executable runs without Python or Rust.
 
 Boundary
 
@@ -654,12 +662,12 @@ Install the-exchequer-tally Read the worked example
 ## Test base rate entity status
 
 ```
-uvx --from the-exchequer-tally==0.1.7 the-exchequer-tally bre-test --fy 2025 --turnover 4500000 --assessable 800000 --passive 120000
+uvx --from the-exchequer-tally==1.0.3 the-exchequer-tally bre-test --fy 2025 --turnover 4500000 --assessable 800000 --passive 120000
 ```
 
 25.0% applicable rate (15.00% passive income)
 
-Fictional 2025 inputs in v0.1.7; exits 0 and does not set a franking rate. See the full output and refusal check.
+Fictional 2025 inputs in v1.0.3; exits 0 and does not set a franking rate. See the full output and refusal check.
 
 A company gets the lower tax rate only if it is a base rate entity: aggregated turnover under the year’s threshold, and no more than 80% of assessable income being base rate entity passive income. Get that test wrong and the company pays the wrong income tax for the year. The rate used to frank a dividend is a separate imputation question that turns on prior-year facts, not this year’s test; this tool keeps the two apart and the worked example below does not determine a maximum franking rate.
 
@@ -671,23 +679,28 @@ The worksheets also build the statement fields a dividend distribution statement
 
 - Tests whether a company is a base rate entity for a given financial year, against the aggregated turnover threshold and the 80% passive income test.
 - Tracks a franking account ledger and checks franking deficit tax and any offset reduction for supported debit types, subject to the conditions under Common questions.
-- Checks distributions in a franking period against the Division 203 benchmark rule, for over-franking tax and franking debit shortfalls.
+- Checks distributions in a franking period against the Division 203 benchmark rule, for over-franking tax and franking debit shortfalls. If distributions fall in both halves of the income year, it refuses until you state whether the company is private, because that sets the franking period.
+- Works a company tax statement from taxable income or a tax loss to the amount due or refundable, for 2020-21 to 2026-27. It takes the outcome of each prior-year loss test as you state it, and includes the loss carry back offset for the years that have one.
+
+The rate test and the dividend statement take command-line options. The other worksheets read a JSON object, set out in the release instructions under Get it.
 
 ## Limits
 
 The examples assume supplied facts, and nothing this engine produces is an assessment, a determination or confirmation of entitlement, liability or compliance. Outputs are review aids: confirm every rate, threshold and consequence against the current law and the entity’s facts before acting, have a registered tax agent verify the supplied facts and review their tax treatment, and leave lodgement decisions with a registered practitioner.
 
+The benchmark check assumes a 1 July to 30 June income year and does not model substituted accounting periods or the section 203-20 exemption for listed public companies. The company tax statement refuses consolidated groups, foreign residents and part-year loss deductions.
+
 ## Get it
 
-Needs Python 3.10 or later. The command installs v0.1.7 under the MIT License.
+Needs Rust 1.99 or later to build from crates.io. The command installs v1.0.3 under the GNU Affero General Public License v3.0 or later.
 
 ```
-python -m pip install "the-exchequer-tally==0.1.7"
+cargo install the-exchequer-tally --locked --version 1.0.3
 ```
 
 Published package and release instructions.
 
-The current release, the-exchequer-tally/v1.0.0, published on 25 November 2026, replaces the Python package with an executable for Linux x86_64 and Windows x86_64, with provenance attestations, under the GNU Affero General Public License v3.0 or later. It needs no Python. Run on 26 November 2026, it printed this page’s rate test and its refusal for this page’s inputs with the same message and exit code as the pinned release. The command above stays pinned to the Python release so the example stays reproducible.
+To skip the build, download the executable for Windows, Linux or macOS on x86_64 or aarch64 from the current release, the-exchequer-tally/v1.0.3, published on 23 December 2026 with provenance attestations. It needs no Python or Rust. The worked example runs the same version from PyPI. That is the final PyPI release: new versions go to crates.io and GitHub only.
 
 Source on GitHub · Primary sources: ATO company tax rates and Division 203 of the Income Tax Assessment Act 1997.
 
@@ -700,10 +713,10 @@ With uv installed, run this pinned package directly. No clone or input file is n
 For the income year ending in 2025, use fictional aggregated turnover of $4,500,000, assessable income of $800,000 and base rate entity passive income of $120,000. The caller must establish those classifications before running the test.
 
 ```
-uvx --from the-exchequer-tally==0.1.7 the-exchequer-tally bre-test --fy 2025 --turnover 4500000 --assessable 800000 --passive 120000
+uvx --from the-exchequer-tally==1.0.3 the-exchequer-tally bre-test --fy 2025 --turnover 4500000 --assessable 800000 --passive 120000
 ```
 
-Selected output from release 0.1.7, verified on 26 September 2026. The command exits 0 and also prints its statutory basis and review boundary.
+Selected output from release 1.0.3, verified on 23 December 2026. The command exits 0 and also prints its statutory basis and review boundary.
 
 ```
 Passive Income Ratio:    15.00% (<= 80%: True)
@@ -713,7 +726,7 @@ Applicable Tax Rate:     25.0%
 
 ### Try a refusal
 
-Change --fy 2025 to --fy 2017. Release 0.1.7 has no bundled rate table for that year. It exits 2 and returns no rate.
+Change --fy 2025 to --fy 2017. Release 1.0.3 has rate tables for 2017-18 to 2026-27 only. It exits 2 and returns no rate.
 
 This verifies the published command’s behaviour on fictional inputs. It does not determine the maximum franking rate, which uses prior-year facts, or replace review of the company’s circumstances.
 
@@ -742,14 +755,13 @@ Under Division 203, a company must frank all distributions in a franking period 
 
 ## Links
 
-- v1.0.0: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.0
+- v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.3
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-exchequer-tally
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.0/packages/the-exchequer-tally/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.3/packages/the-exchequer-tally/LICENSE
 - Install the-exchequer-tally: https://duguid.com.au/tools/company-tax-franking/#get-it
 - Read the worked example: https://duguid.com.au/tools/company-tax-franking/#worked-example
-- MIT License: https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v0.1.7/packages/the-exchequer-tally/LICENSE
-- Published package: https://pypi.org/project/the-exchequer-tally/0.1.7/
-- release instructions: https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v0.1.7/packages/the-exchequer-tally/README.md#quickstart
+- Published package: https://crates.io/crates/the-exchequer-tally/1.0.3
+- release instructions: https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.3/packages/the-exchequer-tally/README.md
 - ATO company tax rates: https://www.ato.gov.au/tax-rates-and-codes/company-tax-rates
 - Division 203 of the Income Tax Assessment Act 1997: https://www.legislation.gov.au/C2004A05138/latest/text
 - Open an issue: https://github.com/ryanduguid/australian-accounting/issues
@@ -775,7 +787,7 @@ Source: https://duguid.com.au/tools/subcontractor-ledgers/
 
 The subcontractor ledger skills for Claude Code cover progress claims, retention schedules, work in progress and overbilling and underbilling under AASB 15, fuel tax credits, the Coal LSL levy, payroll tax on contractors, and plant and equipment costing.
 
-Current release australian-accounting-skills v0.15.0, 19 December 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 19 December 2026.
+Current release australian-accounting-skills v0.17.0, 22 December 2026, from the australian-accounting-skills repository. Release licence: Licence for this version. Published 24 August 2026. Last reviewed 19 December 2026.
 
 Delivery
 
@@ -830,7 +842,7 @@ This method measures adherence to visible instructions. It does not test indepen
 
 Needs an AI coding agent such as Claude Code or Codex, and Node.
 
-Release v0.3.1 contains 65 skills, including these 10 subcontractor workflows; 72 of its 76 validation cards have confirmed results from a whole-card model run; the four core failure cards it adds have no recorded live verdict. Release v0.5.0 has 76 skills and moves the pack from Apache-2.0 to FSL-1.1-ALv2, with Apache-2.0 as the future licence. The installation guide pins v0.15.0 (commit ec4c1fb4), published on 19 December 2026. It has 130 skills, including these 10 workflows, under the Apache License 2.0, with 276 validation cards and Python behavioural tests covering all 130 skills. Its Claude Code plugin pins Aus Accounting MCP 0.15.0 and pairs with calculators 2.1.1, whilst the copy-only install and Codex plugin carry the skills only and start no MCP server. In v0.5.0, contractor-super-tpar points to the provision or ATO page for figures that change instead of stating them, so its cards need a rerun at the revised commit, and wip-over-under-billing gains steps for verifying and citing a local AASB corpus snapshot. Use Adopt for the v0.15.0 installation under the Apache License 2.0 or its separate development option. The v0.4.0 installation guide covers that historical tag. The contracting workflows are included in this unified pack.
+Release v0.3.1 contains 65 skills, including these 10 subcontractor workflows; 72 of its 76 validation cards have confirmed results from a whole-card model run; the four core failure cards it adds have no recorded live verdict. Release v0.5.0 has 76 skills and moves the pack from Apache-2.0 to FSL-1.1-ALv2, with Apache-2.0 as the future licence. The installation guide pins v0.17.0 (commit 42fafbb2), published on 22 December 2026. It has 130 skills, including these 10 workflows, under the Apache License 2.0, with 284 validation cards and Python behavioural tests covering all 130 skills. Its Claude Code plugin pins Aus Accounting MCP 0.15.0 and pairs with calculators 2.1.1, whilst the copy-only install and Codex plugin carry the skills only and start no MCP server. In v0.5.0, contractor-super-tpar points to the provision or ATO page for figures that change instead of stating them, so its cards need a rerun at the revised commit, and wip-over-under-billing gains steps for verifying and citing a local AASB corpus snapshot. Use Adopt for the v0.17.0 installation under the Apache License 2.0 or its separate development option. The v0.4.0 installation guide covers that historical tag. The contracting workflows are included in this unified pack.
 
 Source on GitHub
 
@@ -861,9 +873,9 @@ Not as working figures. Each skill encodes the workflow, the tie-outs and the ex
 
 ## Links
 
-- v0.15.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.15.0
+- v0.17.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.17.0
 - australian-accounting-skills: https://github.com/ryanduguid/australian-accounting-skills/tree/main
-- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.15.0/LICENSE
+- Licence for this version: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.17.0/LICENSE
 - Get the skill pack: https://duguid.com.au/tools/subcontractor-ledgers/#get-it
 - Repeat the evaluation: https://duguid.com.au/tools/subcontractor-ledgers/#reproduce
 - TheWIPTally: https://duguid.com.au/tools/wip-schedule/
@@ -892,15 +904,15 @@ Source: https://duguid.com.au/tools/wip-schedule/
 
 TheWIPTally reads one row per unit of account and produces a cost-to-cost work-in-progress schedule: earned revenue after AASB 15 para B19 exclusions, constrained unapproved variations, and a contract asset or contract liability per job.
 
-Current release the-wip-tally v0.2.0, 19 October 2026, from the australian-accounting repository. Release licence: Apache License 2.0. Published 25 August 2026. Last reviewed 23 November 2026.
+Current release the-wip-tally v1.0.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 23 December 2026.
 
 Delivery
 
-Python
+Rust
 
 Needs
 
-Python 3.14 or later
+Windows, Linux or macOS on x86_64 or aarch64. The executable runs without Python or Rust.
 
 Boundary
 
@@ -922,13 +934,14 @@ Assets and liabilities are never netted. Review aid, not a determination.
 
 Construction month-end turns on the WIP schedule. The formula is easy. Applying it the same way every month is the work: strip waste from percentage complete without dropping it from margin, book uninstalled materials at cost, constrain unapproved claims and present each contract as an asset or a liability, never a portfolio net.
 
-This tool does the arithmetic. Install the Python engine, point it at a contract CSV and keep the schedule beside the review pack. Recognition over time versus at a point in time, contract combination, claim enforceability and any onerous-contract provision stay with a person. The subcontractor ledger skills own that workflow: they assemble the file and name this engine rather than inventing the numbers.
+This tool does the arithmetic. Install the engine, point it at a contract CSV and keep the schedule beside the review pack. Recognition over time versus at a point in time, contract combination, claim enforceability and any onerous-contract provision stay with a person. The subcontractor ledger skills own that workflow: they assemble the file and name this engine rather than inventing the numbers.
 
 ## What this tool does
 
 - Measures cost-to-cost progress after AASB 15 para B19 exclusions: waste does not accelerate percentage complete; uninstalled materials are recognised at cost with zero margin. Whether uninstalled materials qualify for that treatment depends on the applicable paragraph B19 conditions, so check them against the contract before relying on it; the fixed example below contains none.
 - Constrains unapproved variation estimates by the include ratio you supply, flags the excluded slice and never treats an uncertified claim as billing or entitlement.
 - Classifies each contract as a contract asset or a contract liability, flags profit fade of 1.00 percentage point or more, and flags a stale estimate to complete after material extra spend.
+- Takes certified billings, rounded to cents, as revenue where a contract with a measurable outcome uses the right_to_invoice method, so rounding cannot create a contract asset or liability. The row is flagged as not cost-to-cost.
 
 ## Worked example: a $50,000 contract asset
 
@@ -956,20 +969,23 @@ cd packages/the-wip-tally
 uv run --locked --extra dev --python 3.12 pytest -q tests/test_schedule.py::test_clean_cost_to_cost_underbilling
 ```
 
-Expected: one passing test and exit 0. The test asserts the figures above. The broader sample under Get it contains different inputs. The test is pinned to the-wip-tally/v0.1.2 so its figures stay reproducible.
+Expected: one passing test and exit 0. The test asserts the figures above. The broader sample under Get it contains different inputs. The test is pinned to the-wip-tally/v0.1.2 so its figures stay reproducible. v1.0.2 gives the same contract asset.
 
 ## Limits
 
 Outputs are not an accounting opinion, an audit conclusion or an AASB 15 determination. Confirm the operative compilation at standards.aasb.gov.au before citing a paragraph number, and leave sign-off with a registered practitioner.
 
+The paragraph references were checked against AASB 15 compilation F2026C01056, which applies to annual periods beginning on or after 1 July 2026 and before 1 January 2027.
+
 ## Get it
 
-Needs Python 3.14 or later. A command-line tool for whoever runs Python at your firm. These commands install v0.2.0 under the Apache License 2.0. This is the last Python release; the default branch now holds an unreleased Rust rewrite that pip does not install.
+A command-line tool. These commands need Git and Rust 1.99 or later. They install v1.0.2 from crates.io under the GNU Affero General Public License v3.0 or later, then build a schedule from 5 fictional contracts. To do without Rust, download the executable for Windows, macOS or Linux (x86-64 or ARM64) from the v1.0.2 release and check it against SHA256SUMS.
 
 ```
+cargo install the-wip-tally --locked --version 1.0.2
 git clone https://github.com/ryanduguid/australian-accounting.git
-git -C australian-accounting checkout the-wip-tally/v0.2.0
-cd australian-accounting/packages/the-wip-tally && pip install .
+git -C australian-accounting checkout the-wip-tally/v1.0.2
+cd australian-accounting/packages/the-wip-tally
 wip-tally schedule examples/sample_contracts.csv --as-at 2026-08-31
 ```
 
@@ -1011,15 +1027,16 @@ No. It is a review aid. Recognition over time versus at a point in time, whether
 
 ## Links
 
-- v0.2.0: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v0.2.0
+- v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v1.0.2
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-wip-tally
-- Apache License 2.0: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v0.2.0/packages/the-wip-tally/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v1.0.2/packages/the-wip-tally/LICENSE
 - Install the-wip-tally: https://duguid.com.au/tools/wip-schedule/#get-it
 - Read the worked example: https://duguid.com.au/tools/wip-schedule/#worked-example
 - subcontractor ledger skills: https://duguid.com.au/tools/subcontractor-ledgers/
 - cost-to-cost underbilling test in the-wip-tally v0.1.2: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v0.1.2/packages/the-wip-tally/tests/test_schedule.py
 - MIT License: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v0.1.2/packages/the-wip-tally/LICENSE
 - uv: https://docs.astral.sh/uv/
+- checked against AASB 15 compilation F2026C01056: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v1.0.2/packages/the-wip-tally/docs/aasb-15-source-notes-2026-08-25.md
 - Open an issue: https://github.com/ryanduguid/australian-accounting/issues
 - contact page: https://duguid.com.au/contact/
 - Report a correction: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml
@@ -1040,7 +1057,7 @@ Source: https://duguid.com.au/tools/xero-trial-balance/
 
 The Xero trial balance export pulls the trial balance from Xero’s own reporting API and refuses to write the CSV unless both the month’s movement and the year-to-date figures balance.
 
-Current release xero-trial-balance-export v1.0.1, 20 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 20 December 2026.
+Current release xero-trial-balance-export v1.0.3, 23 December 2026, from the accounting-review-pipeline repository. Release licence: Licence for this version. Published 24 August 2026. Last reviewed 20 December 2026.
 
 Delivery
 
@@ -1066,7 +1083,7 @@ CSV written only when movement and YTD balance
 
 Unbalanced YTD figures exit 1 and write no CSV file in v0.1.6 tests. Compare both fictional outcomes.
 
-The export asks Xero for report reading scope only, so it cannot write anything back to a ledger.
+The export asks Xero for 2 read-only scopes, so it cannot write anything back to a ledger.
 
 The export reads the trial balance from Xero’s reporting API and writes consistent CSV columns for account codes, names, monthly movements and year-to-date balances.
 
@@ -1081,17 +1098,17 @@ Related work: XeroAPI accepted my correction to its command-line report flags. I
 
 ## Limits
 
-Read-only (accounting.reports.trialbalance.read); this tool cannot write to any ledger.
+Read-only (accounting.reports.trialbalance.read and accounting.settings.read); this tool cannot write to any ledger.
 
 The exporter comes without a warranty. Review the CSV before you use it as a workpaper input.
 
 ## Get it
 
-The commands install v1.0.1 under the GNU Affero General Public License v3.0 or later. Setup needs Git, Rust 1.99 or later and a Xero developer app, about 5 minutes of one-off setup. Xero’s free Starter plan lets an app have up to 5 connections, at 1,000 API calls a day per organisation; Works with Xero covers the paid plans and Xero’s exemption for an integration built solely for your own practice or a single client. It works with Xero’s free Demo Company, so nothing has to touch a live ledger.
+The commands install v1.0.3 under the GNU Affero General Public License v3.0 or later. Setup needs Git, Rust 1.99 or later and a Xero developer app, about 5 minutes of one-off setup. Xero’s free Starter plan lets an app have up to 5 connections, at 1,000 API calls a day per organisation; Works with Xero covers the paid plans and Xero’s exemption for an integration built solely for your own practice or a single client. It works with Xero’s free Demo Company, so nothing has to touch a live ledger.
 
 ```
 git clone https://github.com/ryanduguid/accounting-review-pipeline.git
-git -C accounting-review-pipeline checkout xero-trial-balance-export/v1.0.1
+git -C accounting-review-pipeline checkout xero-trial-balance-export/v1.0.3
 cd accounting-review-pipeline/packages/xero-trial-balance-export
 cargo install --locked --path .
 # copy .env.example to .env and add the app's client ID and secret, then:
@@ -1105,7 +1122,7 @@ export-tb --date 2026-06-30
 # writes a CSV such as demo-company-au-...-tb-2026-06-30-accrual.csv, only when both balance checks pass
 ```
 
-The commands above install the current release, v1.0.1 (its source). The native commands replace the Python scripts. The CSV columns and token cache carry over. The fictional worked example stays pinned to v0.1.6, the release its evaluation tests.
+The commands above install the current release, v1.0.3 (its source). The native commands replace the Python scripts. The CSV columns and token cache carry over. The fictional worked example stays pinned to v0.1.6, the release its evaluation tests.
 
 Source on GitHub
 
@@ -1133,7 +1150,7 @@ No. Xero’s Trial Balance endpoint accepts an as-at date, not a range, so the T
 
 ### Can this tool change my Xero data?
 
-No. It requests the accounting.reports.trialbalance.read scope, which is read-only, so it cannot write to any ledger.
+No. It requests accounting.reports.trialbalance.read for the report and accounting.settings.read for the organisation’s currency, GST basis and country. Both are read-only, so it cannot write to any ledger.
 
 ### What happens if the trial balance does not balance?
 
@@ -1151,16 +1168,16 @@ No file is written. The balance check runs before anything reaches disk, and bot
 
 ## Links
 
-- v1.0.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.1
+- v1.0.3: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.3
 - accounting-review-pipeline: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.1/packages/xero-trial-balance-export/LICENSE
+- Licence for this version: https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.3/packages/xero-trial-balance-export/LICENSE
 - Install the exporter: https://duguid.com.au/tools/xero-trial-balance/#get-it
 - Read the worked example: https://duguid.com.au/tools/xero-trial-balance/#synthetic-worked-example
 - XeroAPI accepted my correction to its command-line report flags: https://github.com/XeroAPI/xero-command-line/pull/44
 - Read the accepted-work record: https://duguid.com.au/evidence/#accepted-upstream-work
 - Starter plan: https://developer.xero.com/pricing
 - Works with Xero: https://duguid.com.au/works-with/xero/
-- its source: https://github.com/ryanduguid/accounting-review-pipeline/tree/xero-trial-balance-export/v1.0.1/packages/xero-trial-balance-export
+- its source: https://github.com/ryanduguid/accounting-review-pipeline/tree/xero-trial-balance-export/v1.0.3/packages/xero-trial-balance-export
 - Open an issue: https://github.com/ryanduguid/accounting-review-pipeline/issues
 - contact page: https://duguid.com.au/contact/
 - Report a correction: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml

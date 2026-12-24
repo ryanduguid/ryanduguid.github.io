@@ -16,7 +16,7 @@ I hold a Bachelor of Commerce (Accounting) from the University of Newcastle, am 
 
 To send feedback on a tool or example, use the Contact page.
 
-Last reviewed 20 December 2026.
+Last reviewed 23 December 2026.
 
 ## The short facts
 
@@ -71,7 +71,7 @@ Outside accounting, my personal projects are on a separate GitHub account, yungS
 
 ## Published packages
 
-- payday-super-checker, with its PyPI distribution.
+- payday-super-checker, with its crates.io package.
 - Aus Accounting MCP, listed on Glama and in the official MCP Registry.
 
 ## How the work is grounded
@@ -128,7 +128,7 @@ I write and maintain this site in my own time and on my own equipment.
 - Reformed Agent: https://duguid.com.au/reformed-agent/
 - source on GitHub: https://github.com/yungSNAT/reformed-agent
 - payday-super-checker: https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker
-- PyPI distribution: https://pypi.org/project/payday-super-checker/
+- crates.io package: https://crates.io/crates/payday-super-checker
 - Aus Accounting MCP: https://github.com/ryanduguid/australian-accounting/tree/main/apps/aus-accounting-mcp
 - Glama: https://glama.ai/mcp/servers/ryanduguid/australian-accounting
 - official MCP Registry: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.ryanduguid%2Faus-accounting/versions/latest
