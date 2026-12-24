@@ -212,7 +212,9 @@ front of that origin. A response-header transform rule there adds
 `Strict-Transport-Security: max-age=31536000; includeSubDomains`,
 `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`,
 `Permissions-Policy: camera=(), microphone=(), geolocation=()` and
-`Content-Security-Policy: frame-ancestors 'none'`. No `X-Frame-Options` header
+`Content-Security-Policy: frame-ancestors 'none'`. On pages and the 404 page, 2 later rules
+replace that last header with the markup policy below plus `frame-ancestors`, which is `https:`
+on the income tax embed and `'none'` elsewhere. Change those rules and the markup together. No `X-Frame-Options` header
 is set; `frame-ancestors` carries the framing restriction. Those headers live in
 the Cloudflare account, not in this repository: the local preview and the checks
 here cannot see or test them, and a request that reached the origin directly
@@ -241,7 +243,8 @@ files the site serves, using the examples from the published commit.
 It opens an issue when a check fails 3 times or the run does not finish, and closes it after a clean
 run. Run the same checks with `npm run test:live`.
 
-`Content-Security-Policy` is the exception. Browsers honour a policy delivered
+`Content-Security-Policy` also works in markup, so a page keeps its policy when it is
+served without Cloudflare. Browsers honour a policy delivered
 as `<meta http-equiv="Content-Security-Policy">`, minus `frame-ancestors`,
 `report-uri` / `report-to` and report-only mode, which the specification
 reserves for the response header. Pages ship this markup policy:
@@ -262,7 +265,7 @@ page wiring lives in `assets/levy-page.mjs` for that reason, and
 `site-tools check_site` fails if a page drops the policy or gains an inline
 script.
 
-The remainder are response-header-only controls: a `<meta http-equiv>` copy
+The others are response-header-only controls: a `<meta http-equiv>` copy
 either does nothing or is ignored by browsers, so none is emitted rather than
 shipping a header that looks present and is not.
 

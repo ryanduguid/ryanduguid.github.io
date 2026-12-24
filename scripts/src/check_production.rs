@@ -30,7 +30,13 @@ use std::time::Duration;
 use url::Url;
 
 pub const EMBED_PATH: &str = "/tools/individual-tax/income-tax/embed/";
-pub const EMBED_CSP: &str = "frame-ancestors https:";
+// The policy each page's meta tag carries, then who may frame the page: only a header can say that.
+pub const PAGE_CSP: &str = "default-src 'none'; script-src 'self'; style-src 'self'; \
+    img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; \
+    object-src 'none'; frame-ancestors 'none'";
+pub const EMBED_CSP: &str = "default-src 'none'; script-src 'self'; style-src 'self'; \
+    img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; \
+    object-src 'none'; frame-ancestors https:";
 
 // A browser user agent, because Cloudflare adds its analytics tag only for
 // browser-like requests and the check should see what a visitor sees.
@@ -49,7 +55,7 @@ pub const REQUIRED_HEADERS: [(&str, &str); 5] = [
         "permissions-policy",
         "camera=(), microphone=(), geolocation=()",
     ),
-    ("content-security-policy", "frame-ancestors 'none'"),
+    ("content-security-policy", PAGE_CSP),
 ];
 
 /// Expected security headers for `path`: only [`EMBED_PATH`] allows HTTPS framing;

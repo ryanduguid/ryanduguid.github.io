@@ -1,8 +1,9 @@
 //! `site-tools check_production`: the delivery rules on fixed HTML, and the command
 //! against a loopback fixture server standing in for the public site.
 mod common;
+use site_tools::check_design::CSP_META;
 use site_tools::check_production::{
-    EMBED_CSP, EMBED_PATH, Findings, REDIRECTS, REQUIRED_HEADERS, expected_headers_for,
+    EMBED_CSP, EMBED_PATH, Findings, PAGE_CSP, REDIRECTS, REQUIRED_HEADERS, expected_headers_for,
     header_notes, inspect_headers, inspect_html, sitemap_paths,
 };
 use std::process::{Command, Output};
@@ -574,7 +575,13 @@ fn expected_headers_exempt_only_the_designated_embed_path() {
     let embed_headers = expected_headers_for(EMBED_PATH);
     assert_eq!(embed_headers[..4], REQUIRED_HEADERS[..4]);
     assert_eq!(embed_headers[4], ("content-security-policy", EMBED_CSP));
-    assert_ne!(EMBED_CSP, "frame-ancestors *");
+    for (policy, framing) in [
+        (PAGE_CSP, "; frame-ancestors 'none'"),
+        (EMBED_CSP, "; frame-ancestors https:"),
+    ] {
+        let page = policy.strip_suffix(framing).expect("framing rule last");
+        assert!(CSP_META.contains(&format!("content=\"{page}\"")), "{page}");
+    }
 
     for other in [
         "/",
@@ -600,7 +607,7 @@ fn expected_headers_exempt_only_the_designated_embed_path() {
         assert_eq!(
             leaked,
             [format!(
-                r#"{other}: header content-security-policy is "frame-ancestors https:", expected "frame-ancestors 'none'""#
+                r#"{other}: header content-security-policy is "{EMBED_CSP}", expected "{PAGE_CSP}""#
             )]
         );
     }
@@ -614,7 +621,7 @@ fn expected_headers_exempt_only_the_designated_embed_path() {
         })
         .is_empty()
     );
-    for bad in ["frame-ancestors 'none'", "frame-ancestors *"] {
+    for bad in [PAGE_CSP, "frame-ancestors https:", "frame-ancestors *"] {
         let failures = inspect_headers(EMBED_PATH, &|name| {
             if name == "content-security-policy" {
                 Some(bad.into())
@@ -628,7 +635,7 @@ fn expected_headers_exempt_only_the_designated_embed_path() {
         assert_eq!(
             failures,
             [format!(
-                r#"{EMBED_PATH}: header content-security-policy is "{bad}", expected "frame-ancestors https:""#
+                r#"{EMBED_PATH}: header content-security-policy is "{bad}", expected "{EMBED_CSP}""#
             )]
         );
     }
