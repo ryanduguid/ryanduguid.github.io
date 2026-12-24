@@ -65,7 +65,7 @@ const UPPER_THRESHOLD = int(256);
 
 /** The row of a dated table in force on a covered day. @template {readonly [string, readonly string[]]} T
  * @param {readonly T[]} table @param {string} day */
-const inForce = (table, day) => /** @type {T} */ (table.findLast(([from]) => from <= day));
+const inForce = (table, day) => /** @type {T} */ ([...table].reverse().find((row) => row[0] <= day));
 
 /** @param {unknown} given */
 function period(given) {
@@ -170,7 +170,7 @@ export function jobseekerPayment(call) {
   const mbr = dec(indexed[1][column]); // eslint-disable-line security/detect-object-injection -- column is 0, 1 or 2 from this module's own list
   const energyAnnual = dec(ENERGY[column]); // eslint-disable-line security/detect-object-injection -- column is 0, 1 or 2 from this module's own list
   const energyFortnight = div(energyAnnual, FORTNIGHTS);
-  const pharma = c.pharmaceutical ? dec(inForce(PHARMACEUTICAL, c.day)[1][column === 2 ? 1 : 0]) : NIL;
+  const pharma = c.pharmaceutical ? dec(inForce(PHARMACEUTICAL, c.day)[1][column === 2 ? 1 : 0]) : NIL; // eslint-disable-line security/detect-object-injection -- the index is 0 or 1
   const partnerMbr = dec(indexed[1][2]);
   const partnerEnergy = dec(ENERGY[2]);
 
