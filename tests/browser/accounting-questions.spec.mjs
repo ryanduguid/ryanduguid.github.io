@@ -446,7 +446,7 @@ test('Copy result lists only the sources that apply and says when the clipboard 
   expect(copied).not.toContain('sro.vic.gov.au');
   // Every source a line gives is copied: Queensland's trust rates are the second in its line.
   await form.getByLabel('Queensland', { exact: true }).check();
-  await form.getByLabel(/^Trust rates/).check();
+  await form.getByRole('radio', { name: /^Trust rates/ }).check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await copy.click();
   await expect.poll(() => page.evaluate(() => window.__copied)).toContain('/land-tax/calculate/company-trust/');
@@ -2487,7 +2487,7 @@ for (const id of CALCULATORS) {
     await page.reload();
     await waitForCalculator(form);
     // The objection deadline form has dates and choices only.
-    const edit = form.locator('input[type=number], input[type=date]').first();
+    const edit = form.locator('input[type=number]:visible, input[type=date]:visible').first();
     // A form of choices alone (the endorsement review) or with a text box (the ABN check) is edited by choosing the second option.
     if (VERDICT_PAGES.has(id)) await form.getByRole('radio').nth(1).check();
     else await edit.fill(await edit.getAttribute('type') === 'date' ? '2027-01-01' : '1');

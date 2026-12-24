@@ -12,7 +12,7 @@ pub fn table(label: &str, columns: &[&str], body: &str) -> String {
         .map(|name| format!("<th scope=\"col\" role=\"columnheader\">{name}</th>"))
         .collect();
     format!(
-        "        <div class=\"table-scroll\" role=\"region\" aria-label=\"{label}\" tabindex=\"0\">\n        <table class=\"facts facts--figures facts--stack\" role=\"table\">\n          <caption>{label}. Effective lives and rates from the <a href=\"#source\">source determination</a>.</caption>\n          <thead role=\"rowgroup\"><tr role=\"row\">{head}</tr></thead>\n          <tbody role=\"rowgroup\">\n{body}          </tbody>\n        </table>\n        </div>\n"
+        "        <div class=\"table-scroll\" role=\"region\" aria-label=\"{label}\" tabindex=\"0\">\n        <table class=\"facts facts--figures facts--stack\" role=\"table\">\n          <caption>{label}. Effective lives and rates from the source determination.</caption>\n          <thead role=\"rowgroup\"><tr role=\"row\">{head}</tr></thead>\n          <tbody role=\"rowgroup\">\n{body}          </tbody>\n        </table>\n        </div>\n"
     )
 }
 
