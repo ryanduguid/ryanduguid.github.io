@@ -3,6 +3,39 @@
 
 import { registrar } from './webmcp-register.mjs';
 
+function openTarget(hash) {
+  if (!hash || hash.length < 2) return;
+  let id;
+  try {
+    id = decodeURIComponent(hash.slice(1));
+  } catch {
+    return;
+  }
+  const target = document.getElementById(id);
+  const details = target?.closest('details.function-reference');
+  if (details) {
+    const wasOpen = details.open;
+    details.open = true;
+    if (!wasOpen) target.scrollIntoView();
+  }
+}
+
+openTarget(window.location.hash);
+window.addEventListener('hashchange', () => openTarget(window.location.hash));
+document.addEventListener('click', (event) => {
+  const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
+  if (link) openTarget(link.getAttribute('href'));
+});
+
+let unfolded = [];
+window.addEventListener('beforeprint', () => {
+  unfolded = [...document.querySelectorAll('details.function-reference:not([open])')];
+  for (const fold of unfolded) fold.open = true;
+});
+window.addEventListener('afterprint', () => {
+  for (const fold of unfolded) fold.open = false;
+});
+
 // WebMCP: offer the Ozzit function reference to the browser's agent on the module pages.
 // Other browsers skip the import, and a failure leaves the page untouched.
 const register = registrar(window);

@@ -86,3 +86,47 @@ for (const width of [320, 390]) {
     }
   });
 }
+
+test('Ozzit module entries fold on mobile, open on deep link or jump click and print in full', async ({ page, browser }, testInfo) => {
+  test.skip(projectKind(testInfo) !== 'mobile', 'Mobile layout coverage');
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/tools/ozzit/functions/financial/');
+  await page.evaluate(() => document.fonts.ready);
+  const foldedHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+  expect(foldedHeight).toBeLessThan(15000);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  await expect(page.locator('details.function-reference[open]')).toHaveCount(0);
+
+  // Clicking a jump link opens its disclosure, including after manual close.
+  const amortise = page.locator('details#oz-amortise');
+  await page.locator('.function-index__list a[href="#oz-amortise"]').click();
+  await expect(amortise).toHaveAttribute('open', '');
+  await amortise.evaluate((el) => { el.open = false; });
+  await page.locator('.function-index__list a[href="#oz-amortise"]').click();
+  await expect(amortise).toHaveAttribute('open', '');
+
+  // Print with JavaScript on unfolds closed entries and restores them afterwards.
+  await amortise.evaluate((el) => { el.open = false; });
+  await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+  await expect(page.locator('details.function-reference:not([open])')).toHaveCount(0);
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  await expect(amortise).not.toHaveAttribute('open', '');
+
+  // Navigating directly to a fragment opens its entry.
+  await page.goto('/tools/ozzit/functions/financial/#oz-yeartodate');
+  await expect(page.locator('details#oz-yeartodate')).toHaveAttribute('open', '');
+
+  // Print without JavaScript expands closed entries via ::details-content.
+  const noJs = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } });
+  try {
+    const printPage = await noJs.newPage();
+    await printPage.goto('/tools/ozzit/functions/financial/');
+    await printPage.emulateMedia({ media: 'print' });
+    const entry = printPage.locator('details#oz-amortise');
+    const summaryHeight = await entry.locator('summary').evaluate((el) => el.getBoundingClientRect().height);
+    const totalHeight = await entry.evaluate((el) => el.getBoundingClientRect().height);
+    expect(totalHeight).toBeGreaterThan(summaryHeight + 40);
+  } finally {
+    await noJs.close();
+  }
+});

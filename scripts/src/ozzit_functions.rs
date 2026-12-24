@@ -344,10 +344,10 @@ fn render_entry(function: &Value, module: &Module, source: &str, parts: &mut Vec
     let id = anchor(name);
     let signature = text(&function["signature"]).unwrap_or("");
     parts.push(format!(
-        "  <section id=\"{id}\" aria-labelledby=\"{id}-name\">"
+        "  <details class=\"function-reference\" id=\"{id}\">"
     ));
     parts.push(format!(
-        "    <h3 id=\"{id}-name\"><code>{}</code></h3>",
+        "    <summary><h3 id=\"{id}-name\"><code>{}</code></h3></summary>",
         code(name)
     ));
     // A help table takes no arguments, so its signature would repeat its name.
@@ -375,7 +375,7 @@ fn render_entry(function: &Value, module: &Module, source: &str, parts: &mut Vec
             code(previous)
         ));
     }
-    parts.push("  </section>".into());
+    parts.push("  </details>".into());
 }
 
 /// The page around the entries, with `@@NAME@@` markers for the module's values.

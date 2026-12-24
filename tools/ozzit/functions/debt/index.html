@@ -88,12 +88,12 @@
   <li><a href="#oz-debtsculptvariable"><code>oz.DebtSculptVariable<span class="function-symbol">λ</span></code></a></li>
   <li><a href="#oz-interestlrv"><code>oz.InterestLRV<span class="function-symbol">λ</span></code></a></li>
 </ul>
-  <section id="oz-aboutdebt" aria-labelledby="oz-aboutdebt-name">
-    <h3 id="oz-aboutdebt-name"><code>oz.AboutDebt<span class="function-symbol">λ</span></code></h3>
+  <details class="function-reference" id="oz-aboutdebt">
+    <summary><h3 id="oz-aboutdebt-name"><code>oz.AboutDebt<span class="function-symbol">λ</span></code></h3></summary>
     <p>Displays this module's repository URL and function list</p>
-  </section>
-  <section id="oz-amortiseb" aria-labelledby="oz-amortiseb-name">
-    <h3 id="oz-amortiseb-name"><code>oz.AmortiseB<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-amortiseb">
+    <summary><h3 id="oz-amortiseb-name"><code>oz.AmortiseB<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.AmortiseB<span class="function-symbol">λ</span>(Principal, APR, Term, ModelPeriods, [StartPeriod], [MonthsPerPeriod])</code></p>
     <p>Creates an amortisation schedule for a debt/loan across a model's periods</p>
     <p>Creates an amortisation schedule for a debt/loan across a model's periods.</p>
@@ -111,9 +111,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.AmortiseBλ"><code>=oz.AmortiseB<span class="function-symbol">λ</span>(10000, 3%, 48, 60)</code></pre>
     <p>The workbook help shows <code>5 rows, 60 cols</code>.</p>
     <p class="field-note">Previous name: <code>nabla.debt.Amortise<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-debtsculptfixed" aria-labelledby="oz-debtsculptfixed-name">
-    <h3 id="oz-debtsculptfixed-name"><code>oz.DebtSculptFixed<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-debtsculptfixed">
+    <summary><h3 id="oz-debtsculptfixed-name"><code>oz.DebtSculptFixed<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.DebtSculptFixed<span class="function-symbol">λ</span>([OpeningBalance], Debt, CFADS, DSCR, APR, [MonthsPerPeriod])</code></p>
     <p>Creates a debt sculpting schedule where APR and DSCR are fixed for all periods</p>
     <p>Creates a Debt Sculpting schedule where APR and DSCR are fixed for all periods</p>
@@ -131,9 +131,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.DebtSculptFixedλ"><code>=oz.DebtSculptFixed<span class="function-symbol">λ</span>(, {1000,0,0}, {300,300,300}, 1.2, 6%, 12)</code></pre>
     <p>The workbook help shows <code>4 rows, 3 cols</code>.</p>
     <p class="field-note">Previous name: <code>nabla.debt.DebtSculptFixed<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-debtsculptvariablelrv" aria-labelledby="oz-debtsculptvariablelrv-name">
-    <h3 id="oz-debtsculptvariablelrv-name"><code>oz.DebtSculptVariableLRV<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-debtsculptvariablelrv">
+    <summary><h3 id="oz-debtsculptvariablelrv-name"><code>oz.DebtSculptVariableLRV<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.DebtSculptVariableLRV<span class="function-symbol">λ</span>([OpeningBalance], Debt, CFADS, DSCR, APR, [MonthsPerPeriod], [PeriodRates])</code></p>
     <p>Creates a debt sculpting schedule where APR and DSCR are set for each period, with interest charged on the average balance</p>
     <p>Creates a Debt Sculpting schedule where APR and DSCR are set for each period. Interest is charged on the average balance over the period, the method presented by Lance Rubin, and the principal repaid is what the cash available for debt service leaves after that interest.</p>
@@ -152,9 +152,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.DebtSculptVariableLRVλ"><code>=oz.DebtSculptVariableLRV<span class="function-symbol">λ</span>(, {1000,0,0}, {300,300,300}, {1.2,1.2,1.2}, {0.06,0.06,0.06}, 12)</code></pre>
     <p>The workbook help shows <code>4 rows, 3 cols</code>.</p>
     <p class="field-note">Previous name: <code>nabla.debt.DebtSculptVariableLRV<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-debtsculptvariable" aria-labelledby="oz-debtsculptvariable-name">
-    <h3 id="oz-debtsculptvariable-name"><code>oz.DebtSculptVariable<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-debtsculptvariable">
+    <summary><h3 id="oz-debtsculptvariable-name"><code>oz.DebtSculptVariable<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.DebtSculptVariable<span class="function-symbol">λ</span>([OpeningBalance], Debt, CFADS, DSCR, APR, [MonthsPerPeriod], [PeriodRates])</code></p>
     <p>Creates a debt sculpting schedule where APR and DSCR are set for each period</p>
     <p>Creates a Debt Sculpting schedule where APR and DSCR are set for each period</p>
@@ -173,9 +173,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.DebtSculptVariableλ"><code>=oz.DebtSculptVariable<span class="function-symbol">λ</span>(, {1000,0,0}, {300,300,300}, {1.2,1.2,1.2}, {0.06,0.06,0.06}, 12)</code></pre>
     <p>The workbook help shows <code>4 rows, 3 cols</code>.</p>
     <p class="field-note">Previous name: <code>nabla.debt.DebtSculptVariable<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-interestlrv" aria-labelledby="oz-interestlrv-name">
-    <h3 id="oz-interestlrv-name"><code>oz.InterestLRV<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-interestlrv">
+    <summary><h3 id="oz-interestlrv-name"><code>oz.InterestLRV<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.InterestLRV<span class="function-symbol">λ</span>(CFADS, DSCR, Principal, InterestRate)</code></p>
     <p>Calculates debt sculpting interest on the average balance over the period, the method presented by Lance Rubin</p>
     <p>Calculates debt sculpting interest using the method presented by Lance Rubin. Interest is charged on the average balance over the period, with the principal repaid capped at the principal outstanding. The average balance depends on the interest and the interest on the average balance, which is solved in closed form rather than by iteration.</p>
@@ -189,7 +189,7 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.InterestLRVλ"><code>=oz.InterestLRV<span class="function-symbol">λ</span>( 6666.37, 3.50, 90000, 3%/12)</code></pre>
     <p>The workbook help shows <code>222.90</code>.</p>
     <p class="field-note">Previous name: <code>nabla.debt.InterestLRV<span class="function-symbol">λ</span></code>.</p>
-  </section>
+  </details>
           </section>
 
           <section id="modules">
