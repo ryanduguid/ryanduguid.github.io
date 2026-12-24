@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/business-calculators/land-tax/
 
 Land tax for a full year at the general or trust rates, with any foreign owner surcharge, for the 2026 and 2027 land tax years in New South Wales and Victoria and for 2026-27 in the other states and the ACT.
 
-Published 16 November 2026. Last checked 16 November 2026.
+Published 16 November 2026. Last checked 24 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -58,7 +58,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-As at 16 November 2026, New South Wales land tax at the general rates on a $1,100,000 land value, averaged over three years, is $500 for the land tax year. The calculator above opens on this case.
+As at 24 December 2026, New South Wales land tax at the general rates on a $1,100,000 land value, averaged over three years, is $500 for the land tax year. The calculator above opens on this case.
 
 ## Boundary cases
 

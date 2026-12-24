@@ -16,7 +16,7 @@ Source: https://duguid.com.au/tools/business-calculators/payroll-tax/
 
 One employer’s annual payroll tax for 2026-27 in any Australian state or territory, step by step, each step cited to its Act or revenue office.
 
-Published 17 November 2026. Last checked 20 November 2026.
+Published 17 November 2026. Last checked 24 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -52,7 +52,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-As at 20 November 2026, a New South Wales employer outside a group, paying $1,500,000 of wages for the full year, all of them in New South Wales, deducts $1,200,000 and pays $16,350 of payroll tax on the $300,000 left. The calculator above opens on this case.
+As at 24 December 2026, a New South Wales employer outside a group, paying $1,500,000 of wages for the full year, all of them in New South Wales, deducts $1,200,000 and pays $16,350 of payroll tax on the $300,000 left. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -118,7 +118,7 @@ Source: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 
 Which businesses form a payroll tax group, and the single deduction the group shares.
 
-Published 30 November 2026. Last checked 30 November 2026.
+Published 30 November 2026. Last checked 24 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -248,7 +248,7 @@ Source: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
 
 Monthly or periodic 2026-27 payroll tax payable in any Australian state or territory for one employer outside a group paying wages all year.
 
-Published 2 December 2026. Last checked 2 December 2026.
+Published 2 December 2026. Last checked 24 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -288,7 +288,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-As at 2 December 2026, a New South Wales employer outside a group paying wages all of 2026-27 has $150,000.00 of taxable wages in August and $0.00 interstate. Annualised to $1,766,129.03, payroll tax is $2,620.48 on $566,129.03 above the threshold. The calculator above opens on this case.
+As at 24 December 2026, a New South Wales employer outside a group paying wages all of 2026-27 has $150,000.00 of taxable wages in August and $0.00 interstate. Annualised to $1,766,129.03, payroll tax is $2,620.48 on $566,129.03 above the threshold. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -352,7 +352,7 @@ Source: https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/
 
 Reconcile 2026-27 payroll tax paid on periodic returns against each state or territory’s annual liability.
 
-Published 2 December 2026. Last checked 2 December 2026.
+Published 2 December 2026. Last checked 24 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 

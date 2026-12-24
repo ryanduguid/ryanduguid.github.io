@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
 
 Monthly or periodic 2026-27 payroll tax payable in any Australian state or territory for one employer outside a group paying wages all year.
 
-Published 2 December 2026. Last checked 2 December 2026.
+Published 2 December 2026. Last checked 24 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -48,7 +48,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-As at 2 December 2026, a New South Wales employer outside a group paying wages all of 2026-27 has $150,000.00 of taxable wages in August and $0.00 interstate. Annualised to $1,766,129.03, payroll tax is $2,620.48 on $566,129.03 above the threshold. The calculator above opens on this case.
+As at 24 December 2026, a New South Wales employer outside a group paying wages all of 2026-27 has $150,000.00 of taxable wages in August and $0.00 interstate. Annualised to $1,766,129.03, payroll tax is $2,620.48 on $566,129.03 above the threshold. The calculator above opens on this case.
 
 ## Boundary cases
 
