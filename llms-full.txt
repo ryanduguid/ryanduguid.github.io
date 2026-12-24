@@ -87,8 +87,8 @@ Last reviewed 23 December 2026.
 ### Latest tool releases
 
 - Subcontractor ledger skills for construction and mining v0.18.0 24 December 2026
+- Aus Accounting MCP v1.0.0 24 December 2026
 - Xero trial balance CSV export tool v1.0.3 23 December 2026
-- Workpaper Review Gate v1.4.2 23 December 2026
 
 ## Contributions to other projects
 
@@ -117,6 +117,7 @@ Last reviewed 23 December 2026.
 - Open the 45-day example: https://duguid.com.au/examples/profit-vs-cash-flow/
 - Source data: https://duguid.com.au/assets/examples/lumbridge/sensitivity.json
 - Set up AI tools: https://duguid.com.au/tools/australian-tax-ai-agents/#install
+- Aus Accounting MCP v1.0.0: https://duguid.com.au/tools/australian-tax-ai-agents/
 - Xero trial balance CSV export tool v1.0.3: https://duguid.com.au/tools/xero-trial-balance/
 - Lodgeit: https://lodgeit.net.au/ai-that-calculates/
 - conformance-passed: https://lodgeit.org/coal-lsl.html
@@ -888,7 +889,7 @@ Published 25 October 2026. Last reviewed 23 December 2026.
 
 ### Calculations through Aus Accounting MCP
 
-Aus Accounting MCP gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing and tax worksheets. GitHub, PyPI and the official MCP Registry list v0.17.2.
+Aus Accounting MCP gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing and tax worksheets. GitHub, PyPI and the official MCP Registry list v1.0.0.
 
 For quick checks in Claude’s web app, the hosted connector v0.2.0 offers 8 stateless tools at https://duguid.com.au/mcp. It runs without an API key until 31 March 2027 00:00 UTC (11 am AEDT). For the full tool set, run the local stdio server in Claude Code or Claude Desktop. The v0.17.2 client integration guide covers manual setup.
 
@@ -954,7 +955,7 @@ For Xero report access, use the separate Xero exporter guide. Return to Works wi
 ## Links
 
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
-- v0.17.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.17.2
+- v1.0.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v1.0.0
 - hosted connector v0.2.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.2.0
 - v0.17.2 client integration guide: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.17.2/apps/aus-accounting-mcp/README.md#client-integration
 - Australian Accounting Skills v0.18.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.18.0
@@ -6557,17 +6558,17 @@ No file is written. The balance check runs before anything reaches disk, and bot
 
 Source: https://duguid.com.au/tools/australian-tax-ai-agents/
 
-> Aus Accounting MCP v0.17.2: a local MCP server for ATO benchmarks, Payday Super timing, GST review and tax worksheets from the calculators executable.
+> Aus Accounting MCP v1.0.0: a local MCP server for ATO benchmarks, Payday Super timing, GST review and tax worksheets from the calculators executable.
 
 # Aus Accounting MCP
 
-Aus Accounting MCP v0.17.2 is a local Model Context Protocol server for Australian accounting checks: ATO small business benchmarks, Payday Super timing, limited Division 7A review, GST coding and BAS reconciliation review, and tax and super worksheets from the calculators executable.
+Aus Accounting MCP v1.0.0 is a local Model Context Protocol server for Australian accounting checks: ATO small business benchmarks, Payday Super timing, limited Division 7A review, GST coding and BAS reconciliation review, and tax and super worksheets from the calculators executable.
 
 Inspect 2 sample calls Install Aus Accounting MCP
 
 The server runs on your machine, but a cloud-backed AI host may send tool inputs and results to its model provider; see the limits.
 
-Current release aus-accounting-mcp v0.17.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 23 December 2026.
+Current release aus-accounting-mcp v1.0.0, 24 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 23 December 2026.
 
 Delivery
 
@@ -6784,9 +6785,9 @@ Yes. The listing name is io.github.ryanduguid/aus-accounting. The install comman
 - Inspect 2 sample calls: https://duguid.com.au/tools/australian-tax-ai-agents/#try-example
 - Install Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - limits: https://duguid.com.au/tools/australian-tax-ai-agents/#limits
-- v0.17.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.17.2
+- v1.0.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v1.0.0
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/apps/aus-accounting-mcp
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.17.2/apps/aus-accounting-mcp/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v1.0.0/apps/aus-accounting-mcp/LICENSE
 - current README: https://github.com/ryanduguid/australian-accounting/tree/main/apps/aus-accounting-mcp/README.md
 - australian-accounting-skills: https://github.com/ryanduguid/australian-accounting-skills
 - australian-tax-calculators: https://github.com/ryanduguid/australian-accounting/blob/australian-tax-calculators/v0.1.5/packages/australian-tax-calculators/README.md
@@ -6802,6 +6803,7 @@ Yes. The listing name is io.github.ryanduguid/aus-accounting. The install comman
 - Income Tax Assessment Act 1936: https://www.legislation.gov.au/C1936A00027/latest/text
 - uv installed: https://docs.astral.sh/uv/
 - MIT License: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.2.8/apps/aus-accounting-mcp/LICENSE
+- aus-accounting-mcp/v0.17.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.17.2
 - calculator release 2.3.2: https://github.com/ryanduguid/australian-accounting/releases/tag/australian-tax-calculators/v2.3.2
 - aus-accounting-mcp-bundle/v0.17.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle/v0.17.2
 - Skills v0.18.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.18.0/README.md#install
@@ -6810,6 +6812,7 @@ Yes. The listing name is io.github.ryanduguid/aus-accounting. The install comman
 - Excel cash flow example: https://duguid.com.au/examples/profit-vs-cash-flow/
 - browser calculator: https://duguid.com.au/tools/coal-lsl-levy/
 - reproducible evaluation: https://duguid.com.au/evaluate/
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.17.2/apps/aus-accounting-mcp/LICENSE
 - Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.18.0/LICENSE
 - v0.18.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.18.0
 - PyPI: https://pypi.org/project/aus-accounting-mcp/
@@ -7290,6 +7293,7 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+24 December 2026 | Aus Accounting MCP | aus-accounting-mcp/v1.0.0
 24 December 2026 | Subcontractor ledger skills for construction and mining | v0.18.0
 24 December 2026 | Reformed Agent | v0.25.6
 23 December 2026 | ATO benchmark comparison | ato-benchmark-compare/v1.0.3
@@ -7562,6 +7566,7 @@ Published 30 August 2026. Last reviewed 24 December 2026.
 - ASIC fees: https://duguid.com.au/tools/business-calculators/asic-fees/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- aus-accounting-mcp/v1.0.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v1.0.0
 - v0.25.6: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.6
 - ato-benchmark-compare/v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.3
 - the-exchequer-tally/v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.3

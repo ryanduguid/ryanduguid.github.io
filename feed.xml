@@ -141,6 +141,13 @@
     <summary>Each asset page in depreciation rates now opens the calculator with that asset’s effective life filled in, says when a capped life may replace it, and links to the instant asset write-off and depreciation pools calculators.</summary>
   </entry>
   <entry>
+    <title>Aus Accounting MCP aus-accounting-mcp/v1.0.0</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v1.0.0" />
+    <id>https://duguid.com.au/changelog/#entry-77d086d3a2db81c5</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>Aus Accounting MCP: release aus-accounting-mcp/v1.0.0.</summary>
+  </entry>
+  <entry>
     <title>Subcontractor ledger skills for construction and mining v0.18.0</title>
     <link href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.18.0" />
     <id>https://duguid.com.au/changelog/#entry-b5c2a62c90f7107f</id>
