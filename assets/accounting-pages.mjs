@@ -501,6 +501,20 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       }
       return notice;
     };
+    const showApplied = () => {
+      // The panel names the rule and the figures behind this result; a
+      // branch-specific line shows only for the branch that ran.
+      const branch = form.elements.namedItem('inclusive')?.checked ? 'inclusive' : 'exclusive';
+      for (const line of applied.querySelectorAll('[data-when]')) line.hidden = line.dataset.when !== branch;
+      // A line for another year, place or choice stays on the page but out of the copy and the printout.
+      for (const line of applied.querySelectorAll('[data-applies-field]')) {
+        const { appliesField, appliesValues, appliesExcept } = line.dataset;
+        // Two fields join as in 'nsw/construction'.
+        const chosen = appliesField.split(' ').map(value).join('/');
+        line.classList.toggle('not-applied', appliesExcept ? showsFor(appliesExcept, chosen) : !showsFor(appliesValues, chosen));
+      }
+      applied.hidden = false;
+    };
     form.addEventListener('submit', event => {
       event.preventDefault();
       invalidate();
@@ -535,20 +549,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           }
           emitChart('duguid:calculator-result', { calculator: kind, result: out.result, extra: chartExtra });
         }
-        if (applied) {
-          // The panel names the rule and the figures behind this result; a
-          // branch-specific line shows only for the branch that ran.
-          const branch = form.elements.namedItem('inclusive')?.checked ? 'inclusive' : 'exclusive';
-          for (const line of applied.querySelectorAll('[data-when]')) line.hidden = line.dataset.when !== branch;
-          // A line for another year, place or choice stays on the page but out of the copy and the printout.
-          for (const line of applied.querySelectorAll('[data-applies-field]')) {
-            const { appliesField, appliesValues, appliesExcept } = line.dataset;
-            // Two fields join as in 'nsw/construction'.
-            const chosen = appliesField.split(' ').map(value).join('/');
-            line.classList.toggle('not-applied', appliesExcept ? showsFor(appliesExcept, chosen) : !showsFor(appliesValues, chosen));
-          }
-          applied.hidden = false;
-        }
+        if (applied) showApplied();
       } catch (error) {
         invalidate();
         emitChart('duguid:calculator-invalid', null);
