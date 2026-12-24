@@ -5796,6 +5796,11 @@ impl Q {
     fn least(self, other: Q) -> Q {
         if other.below(&self) { other } else { self }
     }
+    /// Whole dollars, the cents disregarded; the amount must not be negative.
+    fn whole(&self) -> Q {
+        assert!(!self.below(&Q::of(0)), "a negative amount");
+        Q(&self.0 / (&self.1 * 100) * 100, 1.into())
+    }
     /// Half up to the cent; the amount must not be negative.
     fn cents(&self) -> u64 {
         assert!(!self.below(&Q::of(0)), "a negative amount");
@@ -5806,8 +5811,11 @@ impl Q {
 
 /// The deduction before it is limited to the wages, each payroll tax term, and the 2 surcharges
 /// or levies, as each Act writes them for an employer outside a group that pays wages all year
-/// (C / FY = 1). `w` is the jurisdiction's taxable wages and `t` the Australian wages.
-fn payroll_tax_terms(place: &str, w: &Q, t: &Q) -> (Q, Vec<Q>, [Q; 2]) {
+/// (C / FY = 1). `paid` is the jurisdiction's taxable wages and the Australian wages. Payroll Tax
+/// Act 2007 (Vic) Sch 2 cl 23, Payroll Tax Act 1971 (Qld) s 95 and Payroll Tax Act 2009 (SA)
+/// Sch 2 cl 21 disregard the cents of an amount in a formula, and of an amount it gives.
+fn payroll_tax_terms(place: &str, paid: [&Q; 2]) -> (Q, Vec<Q>, [Q; 2]) {
+    let [w, t] = &payroll_tax_wages(place, paid);
     let share = w.over(t);
     let d = Q::dollars;
     let nil = || [Q::of(0), Q::of(0)];
@@ -5829,7 +5837,7 @@ fn payroll_tax_terms(place: &str, w: &Q, t: &Q) -> (Q, Vec<Q>, [Q; 2]) {
                 &w.minus(&d(3_000_000).times(&share))
                     .times(&Q(1.into(), 2.into())),
             );
-            let deduction = a.at_least_nil().least(b);
+            let deduction = a.at_least_nil().least(b).whole().least(w.clone());
             let rate = Q::percent(if place == "AU-VIC" { 48_500 } else { 12_125 });
             let (first, second) = (d(10_000_000), d(100_000_000));
             let half = Q::percent(5_000);
@@ -5840,7 +5848,8 @@ fn payroll_tax_terms(place: &str, w: &Q, t: &Q) -> (Q, Vec<Q>, [Q; 2]) {
             } else {
                 w.times(&Q::percent(10_000))
                     .minus(&w.times(&first).plus(&w.times(&second)).over(t).times(&half))
-            };
+            }
+            .whole();
             (
                 deduction.clone(),
                 vec![w.minus(&deduction).times(&rate)],
@@ -5848,27 +5857,32 @@ fn payroll_tax_terms(place: &str, w: &Q, t: &Q) -> (Q, Vec<Q>, [Q; 2]) {
             )
         }
         // Payroll Tax Act 1971 (Qld) s 29(1): AD = AW / (AW + IW) x (K - 1/7 (AW + IW - K)), never
-        // below nil; s 10: 4.95% above $6.5m; s 43I: 0.25% and 0.5% above $10m and $100m.
+        // below nil; s 10: 4.95% above $6.5m; s 43I: 0.25% and 0.5% above $10m and $100m. Section 29
+        // applies the rate to the wages less the deduction outside a formula, so their cents stay,
+        // s 10(2) tests the wages as paid, and D in s 43I is 1 total, its cents dropped once.
         "AU-QLD" => {
             let k = d(1_300_000);
             let deduction = share
-                .times(&k.minus(&t.minus(&k).over(&Q::of(7))))
-                .at_least_nil();
-            let rate = Q::percent(if d(6_500_000).below(t) {
+                .times(&k.minus(&t.minus(&k).over(&Q::of(7))).least(k.clone()))
+                .at_least_nil()
+                .whole()
+                .least(paid[0].clone());
+            let rate = Q::percent(if d(6_500_000).below(paid[1]) {
                 49_500
             } else {
                 47_500
             });
-            let primary = w
-                .minus(&d(10_000_000).times(&share))
-                .times(&Q::percent(2_500));
-            let additional = w
-                .minus(&d(100_000_000).times(&share))
-                .times(&Q::percent(5_000));
+            let total = w.over(&paid[1].whole());
+            let levy = |c: u64, r: u64| {
+                w.minus(&d(c).times(&total))
+                    .times(&Q::percent(r))
+                    .at_least_nil()
+                    .whole()
+            };
             (
                 deduction.clone(),
-                vec![w.minus(&deduction).times(&rate)],
-                [primary, additional],
+                vec![paid[0].minus(&deduction).times(&rate)],
+                [levy(10_000_000, 2_500), levy(100_000_000, 5_000)],
             )
         }
         // Pay-roll Tax Assessment Act 2002 (WA) s 13: nil to AT; DA = (AT - (TW - AT) x TV) x W / TW
@@ -5963,14 +5977,30 @@ fn payroll_tax_terms(place: &str, w: &Q, t: &Q) -> (Q, Vec<Q>, [Q; 2]) {
     }
 }
 
+/// The taxable and the Australian wages as `place`'s formulas take them: in Victoria, Queensland
+/// and South Australia the taxable and the interstate wages each without their cents.
+fn payroll_tax_wages(place: &str, [w, t]: [&Q; 2]) -> [Q; 2] {
+    if matches!(place, "AU-VIC" | "AU-VIC-REGIONAL" | "AU-QLD" | "AU-SA") {
+        [w.whole(), w.whole().plus(&t.minus(w).whole())]
+    } else {
+        [w.clone(), t.clone()]
+    }
+}
+
 /// What the engine must return, each amount half up to the cent once and each total the sum
 /// of the amounts shown.
 fn payroll_tax_oracle(wages: u64, australian: u64, place: &str) -> Value {
-    let (w, t) = (Q::of(wages), Q::of(australian));
-    let (deduction, taxes, levies) = if australian == 0 {
-        (Q::of(0), vec![], [Q::of(0), Q::of(0)])
+    let paid = [&Q::of(wages), &Q::of(australian)];
+    let [whole, all] = payroll_tax_wages(place, paid);
+    let (w, (deduction, taxes, levies)) = if !Q::of(0).below(&all) {
+        (Q::of(0), (Q::of(0), vec![], [Q::of(0), Q::of(0)]))
     } else {
-        payroll_tax_terms(place, &w, &t)
+        let taxed = if place == "AU-QLD" {
+            paid[0].clone()
+        } else {
+            whole
+        };
+        (taxed, payroll_tax_terms(place, paid))
     };
     let deduction = deduction.least(w.clone());
     let tax: u64 = taxes
@@ -6017,14 +6047,15 @@ fn the_payroll_tax_oracle_works_the_revenue_offices_examples() {
     let victoria = payroll_tax_oracle(8_000_000_000, 15_000_000_000, "AU-VIC");
     assert_eq!(
         (&victoria["levy"], &victoria["extraLevy"]),
-        (&json!("506666.67"), &json!("506666.67"))
+        (&json!("506666"), &json!("506666"))
     );
     assert_eq!(total(1_104_000, 1_104_000, "AU-WA"), json!("6600"));
     assert_eq!(total(2_400_000, 2_400_000, "AU-TAS"), json!("54400"));
     assert_eq!(total(2_400_000, 3_000_000, "AU-TAS"), json!("72800"));
-    // The Queensland Revenue Office's deduction of $932,460, to the dollar; RevenueSA's $150,000.
+    // The Queensland Revenue Office's deduction of $932,460 is $932,459.64 rounded up, and s 95
+    // drops the cents; RevenueSA's $150,000.
     let queensland = payroll_tax_oracle(135_678_900, 178_977_600, "AU-QLD");
-    assert_eq!(queensland["deduction"], json!("932459.64"));
+    assert_eq!(queensland["deduction"], json!("932459"));
     assert_eq!(
         payroll_tax_oracle(50_000_000, 200_000_000, "AU-SA")["deduction"],
         json!("150000")

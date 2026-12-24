@@ -4258,8 +4258,10 @@ test('payroll tax agrees with Revenue NSW’s examples', () => {
 // surcharge is 0.5% of Victorian wages above each. Threshold and phase-out rate, example 1, says
 // the full-year Victoria-only deduction is '$5 million minus their wage bill multiplied by the
 // phase-out rate': here ($5,000,000 - $4,200,000) x 50% = $400,000, and $3,800,000 at 4.85%.
+// Sch 2 cl 23 drops the cents of an amount a formula gives, so each surcharge is in whole dollars.
 test('payroll tax agrees with the Victorian State Revenue Office’s examples', () => {
-  const surcharge = Math.round(((80000000 - 5333333.33) * 0.005 + (80000000 - 53333333.33) * 0.005) * 100) / 100;
+  const surcharge = Math.floor((80000000 - 5333333.33) * 0.005 + (80000000 - 53333333.33) * 0.005);
+  assert.equal(surcharge, 506666);
   const big = payrollTax('80000000', '150000000', 'AU-VIC');
   assert.deepEqual([big.deduction, big.tax, big.levy, big.extraLevy], [0, 3880000, surcharge, surcharge]);
   assert.equal(big.total, 3880000 + 2 * surcharge);
@@ -4268,11 +4270,42 @@ test('payroll tax agrees with the Victorian State Revenue Office’s examples', 
 });
 
 // Queensland Revenue Office, payroll tax deductions (example image AD-July-2023.png): Queensland
-// wages $1,356,789 and Australian wages $1,789,776 give an annual deduction of $932,460 to the dollar.
+// wages $1,356,789 and Australian wages $1,789,776 give an annual deduction of $932,460,
+// rounded up from $932,459.64; s 95 disregards the cents.
 test('payroll tax agrees with the Queensland Revenue Office’s deduction example', () => {
   const qld = payrollTax('1356789', '1789776', 'AU-QLD');
-  assert.equal(Math.round(qld.deduction), 932460);
-  assert.deepEqual([qld.deduction, qld.taxable, qld.tax], [932459.64, 424329.36, 20155.64]);
+  assert.deepEqual([qld.deduction, qld.taxable, qld.tax], [932459, 424330, 20155.68]);
+});
+
+// Payroll Tax Act 2007 (Vic) Sch 2 cl 23, Payroll Tax Act 1971 (Qld) s 95 and Payroll Tax Act 2009 (SA) Sch 2 cl 21: every
+// figure here is the australian-tax-calculators 2.3.5 payroll-tax command's.
+test('payroll tax drops the cents the Victorian, Queensland and South Australian Acts disregard, and no others', () => {
+  const worked = (...input) => { const r = payrollTax(...input); return [r.wages, r.australian, r.deduction, r.taxable, r.tax, r.levy, r.extraLevy]; };
+  // The taxable and the interstate wages each lose their cents: $4,200,000.10 across Australia counts as $4,199,999.
+  assert.deepEqual(worked('2000000.60', '4200000.10', 'AU-VIC'), [2000000, 4199999, 190476, 1809524, 87761.91, 0, 0]);
+  assert.deepEqual(worked('2000000.99', '', 'AU-SA'), [2000000, 2000000, 600000, 1400000, 69300, 0, 0]);
+  assert.deepEqual(worked('1500000.99', '', 'AU-SA'), [1500000, 1500000, 600000, 900000, 0, 0, 0]);
+  // Queensland's rate applies to the wages with their cents, and turns on the Australian wages as paid.
+  assert.deepEqual(worked('6500000.01', '', 'AU-QLD'), [6500000, 6500000, 557142, 5942858.01, 294171.47, 0, 0]);
+  // Its levy drops the cents of the Australian wages once, as 1 total, and its deduction above the wages covers their cents.
+  assert.deepEqual(worked('20000000.60', '110000001.20', 'AU-QLD'), [20000000, 110000000, 0, 20000000.6, 990000.03, 45454, 9090]);
+  assert.deepEqual(worked('400000.50', '', 'AU-QLD'), [400000, 400000, 400000.5, 0, 0, 0, 0]);
+  // Wages of less than $1 leave nothing to share.
+  for (const place of ['AU-VIC', 'AU-QLD', 'AU-SA']) assert.deepEqual(worked('0.50', '1.00', place), [0, 0, 0, 0, 0, 0, 0], place);
+  // The other Acts keep the cents, and an exact half cent rounds up: 5.45% of what the recurring share leaves is $7,310.875.
+  assert.deepEqual(worked('204500', '3488000', 'AU-NSW'), [204500, 3488000, 70355.5, 134144.5, 7310.88, 0, 0]);
+  assert.deepEqual(worked('1200000.99', '', 'AU-NSW').slice(0, 5), [1200000.99, 1200000.99, 1200000, 0.99, 0.05]);
+});
+
+test('payroll tax rows show the wages without cents, with the provision, only where cents were dropped', () => {
+  const rows = (...input) => calculations.payrollTaxResult(...input, dollars).rows;
+  assert.deepEqual(rows('2000000.60', '4200000.10', 'AU-VIC').slice(0, 3), [
+    ['Taxable wages in the formulas, cents dropped (Sch 2 cl 23)', '$2,000,000.00'],
+    ['Australian wages in the formulas, cents dropped (Sch 2 cl 23)', '$4,199,999.00'],
+    ['Deduction (Payroll Tax Act 2007 (Vic), Sch 1 cl 5, cents dropped under Sch 2 cl 23)', '$190,476.00']]);
+  assert.deepEqual(rows('2000000', '4200000', 'AU-QLD')[0], ['Deduction (Payroll Tax Act 1971 (Qld), s 29, cents dropped under s 95)', '$421,768.00']);
+  assert.match(rows('2000000', '4200000', 'AU-SA')[0][0], /^Deduction /);
+  assert.match(rows('2000000.60', '4200000.10', 'AU-NSW')[0][0], /^Deduction /);
 });
 
 // RevenueWA, payroll tax employer guide (updated 2 June 2026): annual wages of $1,104,000 give
@@ -4295,7 +4328,7 @@ test('payroll tax agrees with RevenueSA’s deduction examples and the Act’s p
   const phased = payrollTax('800000', '1600000', 'AU-SA');
   assert.deepEqual([phased.deduction, phased.tax, phased.lines[0].rate], [300000, 12375, '2.475%']);
   assert.equal(payrollTax('1560000', '', 'AU-SA').lines[0].rate, '1.485%');
-  assert.equal(payrollTax('1512345.67', '', 'AU-SA').lines[0].rate, 'about 0.3056%');
+  assert.equal(payrollTax('1512345.67', '', 'AU-SA').lines[0].rate, 'about 0.3055%');
 });
 
 // SRO Tasmania, annual adjustment return guideline (2025-26, the same thresholds and rates):
@@ -12073,41 +12106,20 @@ const ptg = (call) => calculations.payrollTaxGroup(call);
 
 test('the payroll tax grouping page agrees with the australian-accounting command on every differential case', () => {
   const { engine, cases } = JSON.parse(readFileSync(new URL('./payroll-tax-group-engine-differential.json', import.meta.url), 'utf8'));
-  assert.match(engine, /at 709311b /);
+  assert.match(engine, /^australian-tax-calculators 2\.3\.5 /);
   assert.equal(cases.filter((/** @type {{source: string}} */ c) => c.source.startsWith('AA test')).length, 145);
   assert.equal(cases.length, 771);
-  // Stated difference, until the command's fix merges: Payroll Tax Act 2007 (Vic) Sch 1 cl 8, Payroll Tax Act 2009 (SA)
-  // Sch 1 cl 8 and Payroll Tax Act 2011 (ACT) Sch 1 s 1.8 free every member of a group with a designated group employer
-  // whose taxable and interstate wages are not more than the group threshold amount. The command at 709311b frees no
-  // group there, so the page adds members_liable to every answer in those places and differs from the command on
-  // exactly these cases, where the page frees the group (the Act's result) and the command refuses or works it.
-  const stated = ['AA test 93', 'AA test 99', 'AA test 118', 'AA test 125', 'AA test 127', 'AA test 134', 'seeded 267', 'seeded 547', 'seeded 611'];
-  const differed = [];
   let refused = 0;
   for (const { source, call, refused: code, ...want } of cases) {
-    const late = ['vic', 'sa', 'act'].includes(call.jurisdiction);
-    if (stated.includes(source)) {
-      differed.push(source);
-      assert.ok(late, source);
-      const got = ptg(structuredClone(call));
-      assert.deepEqual([got.amounts.group_deduction, got.members_liable], ['0.00', false], source);
-      assert.equal(want.members_liable, undefined, source);
-      continue;
-    }
     if (code) {
       refused += 1;
       assert.equal(ptgCode(() => ptg(structuredClone(call))), code, source);
       continue;
     }
     const got = ptg(structuredClone(call));
-    if (late) {
-      assert.equal(got.members_liable, true, source);
-      delete got.members_liable;
-    }
     assert.deepEqual(got, want, source);
     assert.deepEqual(Object.keys(got.amounts), Object.keys(want.amounts), source);
   }
-  assert.deepEqual(differed, stated);
   assert.equal(refused, 322);
 });
 
@@ -12118,8 +12130,8 @@ test('the payroll tax grouping page gives the command’s own test answers', () 
   assert.equal(amounts(ptgPair('vic', '1500000.00', '500000.00', '2000000.00')).group_deduction, '250000.00');
   const qld = ptg(ptgPair('qld', '1000000.00', '400000.00', '0.00', { excess_deduction_order: ['B'] }));
   assert.deepEqual([qld.amounts.group_deduction, qld.amounts.dge_deduction, qld.amounts.excess_deduction, qld.amounts.excess_unshared],
-    ['1285714.29', '1000000.00', '285714.29', '0.00']);
-  assert.deepEqual(qld.excess_shares, [{ person: 'B', share: '285714.29' }]);
+    ['1285714.00', '1000000.00', '285714.00', '0.00']);
+  assert.deepEqual(qld.excess_shares, [{ person: 'B', share: '285714.00' }]);
   assert.equal(ptgCode(() => ptg(ptgPair('qld', '1000000.00', '400000.00'))), 'payroll_tax_group.excess_unnominated');
   assert.equal(amounts(ptgPair('wa', '800000.00', '700000.00', '0.00', { designated_group_employers: [] })).group_deduction, '923076.92');
   assert.equal(amounts(ptgPair('sa', '1000000.00', '800000.00')).group_deduction, '600000.00');
@@ -12150,21 +12162,46 @@ test('the payroll tax grouping page frees a Victorian, South Australian or ACT g
     const r = ptg(call);
     return [r.amounts.group_deduction, r.members_liable];
   };
-  for (const [place, at, over] of [['vic', '1000000.00', '1000000.01'], ['sa', '1500000.00', '1500000.01'], ['act', '1750000.00', '1750000.01']]) {
+  for (const [place, at, over] of [['vic', '1000000.00', '1000000.01'], ['sa', '1500000.00', '1501000.00'], ['act', '1750000.00', '1750000.01']]) {
     assert.deepEqual(freed(ptgPair(place, at, '0.00')), ['0.00', false], place);
     assert.equal(ptg(ptgPair(place, over, '0.00')).members_liable, true, place);
   }
-  // The review's cases: the command refuses the first 3 and gives SA a deduction with members liable.
+  // South Australia's cl 9(4) sets a rate only above $1,500,000 in whole dollars, so cents alone leave no member liable.
+  assert.deepEqual(freed(ptgPair('sa', '1500000.99', '0.00')), ['0.00', false]);
   assert.deepEqual(freed(ptgPair('vic', '500000.00', '400000.00')), ['0.00', false]);
   assert.deepEqual(freed(ptgPair('act', '1000000.00', '500000.00')), ['0.00', false]);
   assert.deepEqual(freed(ptgPair('sa', '300000.00', '900000.00')), ['0.00', false]);
   assert.deepEqual(freed(ptgPair('sa', '1000000.00', '400000.00')), ['0.00', false]);
   assert.deepEqual(freed(ptgPair('vic', '0.00', '0.00')), ['0.00', false]);
-  // As the command does there, an interstate figure left out counts as nil.
+  // An interstate figure left out counts as nil here; the page and the command refuse it.
   const blank = { ...ptgPair('vic', '500000.00', '400000.00'), persons: [{ id: 'A', taxable_wages: '500000.00' }, { id: 'B', taxable_wages: '400000.00' }] };
   assert.equal(ptg(blank).members_liable, false);
   // Without a designated group employer the Part (Sch 1 Part 3; ACT Part 1.3) does not apply.
   assert.equal(ptg(ptgPair('vic', '500000.00', '400000.00', '0.00', { designated_group_employers: [] })).members_liable, true);
+});
+
+test('the payroll tax grouping page drops the cents the Victorian, Queensland and South Australian Acts disregard', () => {
+  const amounts = (/** @type {Record<string, unknown>} */ call) => ptg(call).amounts;
+  // Each total loses its cents once, and Victoria's deduction loses its own; South Australia's is a term, so it does not.
+  const vic = amounts(ptgPair('vic', '3000000.60', '600000.60', '599999.90'));
+  assert.deepEqual([vic.taxable_wages, vic.australian_wages, vic.whole_taxable_wages, vic.whole_australian_wages, vic.group_deduction],
+    ['3600001.20', '4200001.10', '3600001.00', '4200000.00', '342857.00']);
+  assert.equal(amounts(ptgPair('sa', '1000000.60', '1000000.60', '500000.90')).group_deduction, '480000.05');
+  // Queensland's rate turns on the wages as paid, and a deduction above the group's wages covers their cents.
+  assert.equal(ptg(ptgPair('qld', '6500000.01', '0.00')).rates.rate, '0.0495');
+  const qld = ptg(ptgPair('qld', '200000.40', '300000.35', '0.00', { excess_deduction_order: ['B'] }));
+  assert.deepEqual([qld.amounts.group_deduction, qld.amounts.dge_deduction, qld.excess_shares],
+    ['500000.75', '200000.40', [{ person: 'B', share: '300000.35' }]]);
+  // Wages of less than $1 leave no deduction, and wages without cents show no extra step.
+  assert.deepEqual([amounts(ptgPair('sa', '0.40', '0.30')).group_deduction, amounts(ptgPair('sa', '0.40', '0.30')).whole_taxable_wages], ['0.00', '0.00']);
+  assert.equal(amounts(ptgPair('vic', '3000000', '600000')).whole_taxable_wages, undefined);
+  assert.equal(amounts(ptgPair('wa', '900000.60', '600000.60')).whole_taxable_wages, undefined);
+  // The designated group employer's own wages lose their cents before the test: $999,999.60 is under the $1,000,000 deduction.
+  assert.equal(ptgCode(() => ptg(ptgPair('vic', '999999.60', '500000.60'))), 'payroll_tax_group.dge_wages_below_deduction');
+  const page = calculations.payrollGroupResult((name) => ({ jurisdiction: 'vic', employer: 'A', 'taxable-a': '3000000.60', 'interstate-a': '0',
+    'taxable-b': '600000.60', 'interstate-b': '599999.90', 'link-1': 'related', 'from-1': 'A', 'to-1': 'B', dge: 'A' })[name] ?? '', aud); // eslint-disable-line security/detect-object-injection -- keys are the form's own field names
+  assert.deepEqual(page.rows.slice(3, 5), [['GTW in the formulas, cents dropped (Sch 2 cl 23)', '$3,600,001.00'],
+    ['Australian wages in the formulas, cents dropped (Sch 2 cl 23)', '$4,200,000.00']]);
 });
 
 test('the payroll tax grouping page cites each Act’s own grouping sections and states what it leaves out', async () => {
@@ -12993,7 +13030,7 @@ const PTM_CODES = ['jurisdiction_invalid', 'month_invalid', 'grouped', 'part_yea
 
 test('the monthly payroll tax engine agrees with australian-accounting on every differential case', () => {
   const { engine, cases } = JSON.parse(readFileSync(new URL('./payroll-tax-monthly-engine-differential.json', import.meta.url), 'utf8'));
-  assert.match(engine, /at 1c62498c/);
+  assert.match(engine, /^australian-tax-calculators 2\.3\.5 /);
   assert.deepEqual([cases.length, cases.filter((c) => c.refused).length], [588, 208]);
   const codes = new Set();
   for (const { source, call, refused, message, command: _command, ...want } of cases) {
@@ -13010,13 +13047,13 @@ test('the monthly payroll tax engine agrees with australian-accounting on every 
   for (const code of PTM_CODES) assert.ok(codes.has(`payroll_tax_monthly.${code}`), code);
 });
 
-test('a share of monthly wages is an exact fraction, so an exact half cent rounds up in each state', () => {
-  // The first: $83,333 x 170,000 / 1,670,000 is $8,483 exactly, and 4.85% of the $10 left is $0.485. The second:
-  // $83,333 x 330,000 / 485,000 recurs, and 4.85% of what it leaves of $1,635,804 is $76,586.505 exactly.
+test('an exact half cent of monthly tax rounds up in each state', () => {
+  // Victoria: $83,333 x 170,000 / 1,670,000 is $8,483 exactly, and 4.85% of the $10 left is $0.485. Queensland and South
+  // Australia: 4.75% of $56,038 and 4.95% of $10, each left by a deduction without its cents. The ACT keeps a share that
+  // recurs, and 6.75% of what it leaves of $169,942.69 is $7,460.715 exactly.
   for (const [jurisdiction, wages, taxable, interstate, tax] of [
-    ['vic', '8493', '170000', '1500000', '0.49'], ['vic', '1635804', '330000', '155000', '76586.51'],
-    ['qld', '151334', '84000', '24000', '2661.81'], ['qld', '1475390', '40000', '32000', '69650.63'],
-    ['sa', '1176910', '900000', '1800000', '57432.05'], ['act', '169942.69', '528000', '768000', '7460.72']]) {
+    ['vic', '8493', '170000', '1500000', '0.49'], ['qld', '151334', '84000', '24000', '2661.81'],
+    ['sa', '16676', '900000', '1800000', '0.50'], ['act', '169942.69', '528000', '768000', '7460.72']]) {
     const { amounts } = calculations.payrollTaxMonthly({ jurisdiction, month: '2026-08', taxable_wages: wages, interstate_wages: '50000',
       estimated_taxable_wages: taxable, estimated_interstate_wages: interstate, group_member: false, employed_all_year: true, year: '2026-27',
       scope_confirmed: true, ...(['vic', 'qld'].includes(jurisdiction) ? { regional_employer: false } : {}) });
@@ -13025,6 +13062,39 @@ test('a share of monthly wages is an exact fraction, so an exact half cent round
 });
 
 const ptmCall = (over = {}) => ({ ...structuredClone(shownCases['payroll-tax-monthly'].rows[0].call[0]), ...over });
+
+test('monthly payroll tax drops the cents the Victorian, Queensland and South Australian Acts disregard', () => {
+  const run = (jurisdiction, wages, interstate, estimated, estimatedInterstate, more = {}) => calculations.payrollTaxMonthly(ptmCall({ jurisdiction,
+    taxable_wages: wages, interstate_wages: interstate, estimated_taxable_wages: estimated, estimated_interstate_wages: estimatedInterstate,
+    ...(jurisdiction === 'sa' ? {} : { regional_employer: false }), ...more })).amounts;
+  const vic = run('vic', '300000.60', '200000.60', '3600000.60', '2400000.60');
+  assert.deepEqual(Object.entries(vic).slice(0, 7), [['whole_taxable_wages', '300000.00'], ['whole_estimated_taxable_wages', '3600000.00'],
+    ['whole_estimated_interstate_wages', '2400000.00'], ['clause_5_amount', '58333.00'], ['deduction', '0.00'], ['taxable_amount', '300000.00'],
+    ['payroll_tax', '14550.00']]);
+  // A stated deduction is held to the cap, each without its cents.
+  assert.equal(run('vic', '300000', '200000', '3600000', '2400000', { stated_deduction: '58333.99' }).deduction, '58333.00');
+  assert.throws(() => run('vic', '300000', '200000', '3600000', '2400000', { stated_deduction: '58334' }), { code: 'payroll_tax_monthly.deduction_above_cap' });
+  assert.equal(run('vic', '900000.75', '0', '10800000', '0').mental_health_and_wellbeing_surcharge, '333.00');
+  // $555,554 is under its $555,555.33 share of the surcharge threshold by cents of a surcharge, which is nil; $555,300 by $1 or more.
+  assert.equal(run('vic', '555554', '100000', '10000000', '5000000').mental_health_and_wellbeing_surcharge, '0.00');
+  assert.throws(() => run('vic', '555300', '100000', '10000000', '5000000'), { code: 'payroll_tax_monthly.surcharge_negative' });
+  // Queensland taxes the wages with their cents, drops those of the estimated wages once, as 1 total, and takes a stated deduction as it is.
+  const local = run('qld', '200000.75', '0', '2400000', '0', { previous_interstate_wage_payer: false });
+  assert.deepEqual([local.deduction, local.taxable_amount, local.payroll_tax], ['95237.00', '104763.75', '4976.28']);
+  const qld = run('qld', '1000000.40', '500000', '12000000.60', '6000000.60');
+  assert.deepEqual([qld.whole_estimated_interstate_wages, qld.primary_periodic_threshold, qld.payroll_tax, qld.mental_health_levy_primary],
+    ['6000001.00', '555555.00', '49500.02', '1111.00']);
+  const stated = run('qld', '1000000', '500000', '12000000', '6000000', { stated_deduction: '1000.50', stated_primary_threshold: '500000.75',
+    stated_additional_threshold: '600000.50' });
+  assert.deepEqual([stated.primary_periodic_threshold, stated.additional_periodic_threshold, stated.deduction, stated.total],
+    ['500000.00', '600000.00', '1000.50', '52700.48']);
+  assert.equal(run('sa', '133333', '0', '900000', '900000', { stated_deduction: '1234.56' }).payroll_tax, '6538.90');
+  assert.equal(run('sa', '133333', '0', '1500000.99', '0').payroll_tax, '0.00');
+  assert.throws(() => run('sa', '133333', '0', '0.99', '0'), { code: 'payroll_tax_monthly.estimate_invalid' });
+  const page = calculations.payrollMonthlyResult((name) => ({ jurisdiction: 'sa', month: '2026-08', taxable: '133333.33', interstate: '0',
+    'estimated-taxable': '1600000', 'estimated-interstate': '0' })[name] ?? '', tofaAud); // eslint-disable-line security/detect-object-injection -- keys are the form's own field names
+  assert.deepEqual(page.rows[0], ['Taxable wages in the formulas, cents dropped (Sch 2 cl 21)', '$133,333.00']);
+});
 
 test('every monthly payroll tax refusal code is triggered explicitly with its statutory message', () => {
   const edits = {
@@ -13080,7 +13150,7 @@ test('the monthly payroll tax form and result match the page example and cover a
   assert.deepEqual(shown(calculations.payrollMonthlyResult((name) => fields[name] ?? '', tofaAud)), example);
   const qldRes = calculations.payrollMonthlyResult((name) => ({ ...fields, jurisdiction: 'qld', taxable: '1000000',
     interstate: '500000', 'estimated-taxable': '12000000', 'estimated-interstate': '6000000' })[name] ?? '', tofaAud);
-  assert.equal(qldRes.rows.at(-1)[1], '$50,611.11');
+  assert.equal(qldRes.rows.at(-1)[1], '$50,611.00');
   assert.equal(form({ jurisdiction: 'vic', interstate: '10000', 'stated-deduction': '5000' }).stated_deduction, '5000');
   assert.equal(form({ jurisdiction: 'act', interstate: '10000', 'stated-deduction': '5000' }).stated_deduction, '5000');
   assert.equal(calculations.payrollMonthlyAmounts(ptmCall()).total, '2620.48');
@@ -13246,13 +13316,13 @@ test('the SMSF member allocation page cites live legislation and states its boun
 });
 
 // Annual payroll tax reconciliation across all 8 Australian jurisdictions, ported from
-// ryanduguid/australian-accounting main (1c62498c) payroll-tax command.
+// ryanduguid/australian-accounting's payroll-tax command (2.3.5).
 const prAud = (value) => Number(value).toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
 const prRefusal = (call) => { try { calculations.payrollTaxReconcile(call); return null; } catch (e) { return e.code; } };
 
 test('the annual payroll tax reconciliation engine agrees with australian-accounting on every differential case', () => {
   const { engine, cases } = JSON.parse(readFileSync(new URL('./payroll-tax-reconcile-engine-differential.json', import.meta.url), 'utf8'));
-  assert.match(engine, /at 1c62498c/);
+  assert.match(engine, /^australian-tax-calculators 2\.3\.5 /);
   assert.deepEqual([cases.length, cases.filter((c) => c.source.startsWith('AA test')).length, cases.filter((c) => c.refused).length],
     [728, 109, 63]);
   const codes = new Set();
@@ -13272,11 +13342,11 @@ test('the annual payroll tax reconciliation engine agrees with australian-accoun
 
 test('SA phased rates and zero-wage reconciliations follow AA Decimal and s 83 rules', () => {
   for (const [wages, rate] of [
-    ['1500000.04', '9.90E-9'],
-    ['1500000.40', '9.90E-8'],
-    ['1500004.04', '9.9990E-7'],
+    ['1500000.04', '0'],
+    ['1500001.00', '2.475E-7'],
+    ['1500004.04', '9.90E-7'],
     ['1500010.00', '0.000002475'],
-    ['1500010.10', '0.00000249975'],
+    ['1500010.10', '0.000002475'],
   ]) {
     const r = calculations.payrollTaxReconcile({
       jurisdiction: 'sa', taxable_wages: wages, australian_wages: wages,
@@ -13305,6 +13375,27 @@ test('the CGT roll-overs and SMSF allocation forms refuse unclear cells and dupl
   assert.throws(() => calculations.smsfMemberAllocationFormInput((name) => ({
     accounts: 'A | accumulation | 100\nA | accumulation | 200', transactions: 'A | 2026-08-01 | lump_sum | 50' })[name] ?? ''),
   { code: 'smsf_member_allocation.account_invalid' });
+});
+
+test('the annual payroll tax reconciliation drops the cents the Victorian, Queensland and South Australian Acts disregard', () => {
+  const amounts = (jurisdiction, wages, australian = wages) => calculations.payrollTaxReconcile({ jurisdiction, taxable_wages: wages, australian_wages: australian,
+    group_member: false, employed_all_year: true, year: '2026-27', scope_confirmed: true, ...(jurisdiction === 'vic' ? { regional_employer: false } : {}) }).amounts;
+  const qld = amounts('qld', '1356789', '1789776');
+  assert.deepEqual([qld.deduction, qld.payroll_tax, qld.whole_taxable_wages], ['932459.00', '20155.68', undefined]);
+  const vic = amounts('vic', '80000000', '150000000');
+  assert.deepEqual([vic.mental_health_and_wellbeing_surcharge, vic.covid_19_debt_temporary_surcharge], ['506666.00', '506666.00']);
+  assert.deepEqual([amounts('sa', '2000000.99').payroll_tax, amounts('sa', '1500000.99').payroll_tax], ['69300.00', '0.00']);
+  // The levy takes the Australian wages as 1 total, and Queensland's rate turns on them as paid and applies to the cents.
+  assert.deepEqual(amounts('qld', '20000000.60', '110000001.20'), { whole_taxable_wages: '20000000.00', whole_australian_wages: '110000000.00',
+    australian_deduction: '0.00', deduction: '0.00', taxable_amount: '20000000.60', payroll_tax: '990000.03', mental_health_levy_primary: '45454.00',
+    mental_health_levy_additional: '9090.00', total: '1044544.03' });
+  assert.equal(amounts('qld', '6500000.01').payroll_tax, '294171.47');
+  assert.deepEqual([amounts('qld', '400000.50').deduction, amounts('qld', '0.50', '1.00').taxable_amount], ['400000.50', '0.00']);
+  assert.equal(amounts('nsw', '204500', '3488000').payroll_tax, '7310.88');
+  const rows = calculations.payrollTaxReconcileResult((name) => ({ jurisdiction: 'sa', 'taxable-wages': '2000000.99', 'australian-wages': '2000000.99',
+    'employed-all-year': 'yes', year: '2026-27' })[name] ?? '', prAud).rows; // eslint-disable-line security/detect-object-injection -- keys are the form's own field names
+  assert.deepEqual(rows.slice(0, 2), [['Taxable wages in the formulas, cents dropped (Sch 2 cl 21)', '$2,000,000.00'],
+    ['Australian wages in the formulas, cents dropped (Sch 2 cl 21)', '$2,000,000.00']]);
 });
 
 test('the annual payroll tax reconciliation page opens on Victoria and covers all 8 jurisdictions', () => {

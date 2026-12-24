@@ -4327,7 +4327,7 @@ test('the payroll tax grouping tool works the page example, and every argument i
   assert.deepEqual([omitted.group, omitted.amounts], [['A', 'B', 'C'], (await withC({ taxableWages: '0' })).amounts]);
   const qld = await run({ jurisdiction: 'qld', persons: [{ id: 'A', taxableWages: '1000000', interstateWages: '0' }, { id: 'B', taxableWages: '400000', interstateWages: '0' }],
     excessDeductionOrder: ['B'] });
-  assert.deepEqual([qld.amounts.group_deduction, qld.excess_shares], ['1285714.29', [{ person: 'B', share: '285714.29' }]]);
+  assert.deepEqual([qld.amounts.group_deduction, qld.excess_shares], ['1285714.00', [{ person: 'B', share: '285714.00' }]]);
   assert.equal((await run({ jurisdiction: 'nt', annualCalculationAllowed: true })).period, '2026-27');
   assert.equal(await codeOf({ jurisdiction: 'nt' }), 'payroll_tax_group.nt_annual_unallowed');
   // A member's interstate wages are required in every place, Victoria included, where the command takes a blank as nil.

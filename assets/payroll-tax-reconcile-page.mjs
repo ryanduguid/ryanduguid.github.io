@@ -5,6 +5,7 @@ import {
   PAYROLL_RECONCILE_REDUCED, payrollTaxReconcile,
 } from './payroll-tax-reconcile.mjs';
 import { PLACE_NAMES } from './payroll-tax-monthly.mjs';
+import { CENTS_CLAUSES } from './payroll-tax.mjs';
 
 /** The command's amounts map for boundary cases. @param {Record<string, any>} call */
 export function payrollReconcileAmounts(call) {
@@ -56,15 +57,19 @@ export function payrollReconcileInputsText(x, aud) {
   return parts.join('; ');
 }
 
-/** @param {Record<string, string>} a @param {(n: number) => string} aud */
-function buildRows(a, aud) {
+/** @param {Record<string, string>} a @param {(n: number) => string} aud @param {string} place */
+function buildRows(a, aud, place) {
   const money = (/** @type {string} */ s) => aud(Number(s));
+  const clause = CENTS_CLAUSES.get(place);
   /** @type {[string, string][]} */
-  const rows = [
+  const rows = [];
+  if ('whole_taxable_wages' in a) rows.push([`Taxable wages in the formulas, cents dropped (${clause})`, money(a.whole_taxable_wages)]);
+  if ('whole_australian_wages' in a) rows.push([`Australian wages in the formulas, cents dropped (${clause})`, money(a.whole_australian_wages)]);
+  rows.push(
     ['Australian deduction', money(a.australian_deduction)],
     ['Deduction for jurisdiction', money(a.deduction)],
     ['Taxable amount', money(a.taxable_amount)],
-  ];
+  );
   if ('tax_at_lower_rate' in a) {
     rows.push(['Tax at lower rate (4%)', money(a.tax_at_lower_rate)], ['Tax at higher rate (6.1%)', money(a.tax_at_higher_rate)]);
   }
@@ -96,7 +101,7 @@ function buildRows(a, aud) {
 export function payrollTaxReconcileResult(value, aud) {
   const call = payrollReconcileFormInput(value);
   const { amounts: a } = payrollTaxReconcile(call);
-  const rows = buildRows(a, aud);
+  const rows = buildRows(a, aud, call.jurisdiction);
   let principal = rows.length - 1;
   if ('periodic_tax' in a) {
     const label = Number(a.adjustment_refund) > 0 && Number(a.adjustment_payable) === 0

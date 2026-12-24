@@ -13,7 +13,9 @@ import { number, ratioCents } from './money.mjs';
 /** @typedef {[bigint, bigint]} Fraction numerator and positive denominator
  * @typedef {{from: Fraction, to: Fraction, rate: Fraction}} TaxSlice the Australian wages from and
  *   to which a rate applies; the employer's share of them is taxed at it
- * @typedef {{tax: TaxSlice[], levy?: {size: bigint, rate: Fraction}, extraLevy?: {size: bigint, rate: Fraction}}} PayrollTaxRule
+ * @typedef {{size: bigint, of: bigint, rate: Fraction}} Levy the Australian wages above a threshold, of
+ *   the Australian wages that share them, and the rate
+ * @typedef {{tax: TaxSlice[], levy?: Levy, extraLevy?: Levy}} PayrollTaxRule
  * @typedef {'AU-NSW' | 'AU-VIC' | 'AU-VIC-REGIONAL' | 'AU-QLD' | 'AU-WA' | 'AU-SA' | 'AU-TAS' | 'AU-ACT' | 'AU-NT'} PayrollTaxPlace
  */
 
@@ -35,6 +37,12 @@ export const PAYROLL_TAX_2026_27 = {
 };
 const LAW = PAYROLL_TAX_2026_27;
 
+/** The provision by which an Act disregards the cents of each amount in a formula, and of an amount a
+ * formula gives: they are dropped, not rounded. The other 5 Acts have no such rule for payroll tax. */
+export const CENTS_CLAUSES = new Map([['vic', 'Sch 2 cl 23'], ['qld', 's 95'], ['sa', 'Sch 2 cl 21']]);
+/** @param {string} place a code such as AU-VIC-REGIONAL */
+const centsClause = (place) => CENTS_CLAUSES.get(place.slice(3, 6).toLowerCase());
+
 /** @param {string} dollars */
 const lawCents = (dollars) => BigInt(Math.round(Number(dollars) * 100));
 /** A rate per cent as a fraction of 1. @param {string} value @returns {Fraction} */
@@ -43,6 +51,8 @@ const percent = (value) => [BigInt(Math.round(Number(value) * 10000)), 1000000n]
 const above = (a, b) => (a > b ? a - b : 0n);
 /** @param {bigint} a @param {bigint} b */
 const least = (a, b) => (a < b ? a : b);
+/** An amount of n / d cents with its cents dropped, in cents. @param {bigint} n @param {bigint} [d] */
+const wholeDollars = (n, d = 1n) => (n / (d * 100n)) * 100n;
 /** The rate of the last row whose wages the Australian wages are above.
  * @param {string[][]} rates @param {bigint} australian */
 const banded = (rates, australian) => percent(rates.reduce((found, [over, rate]) => (australian > lawCents(over) ? rate : found), rates[0][1]));
@@ -57,22 +67,24 @@ const tapered = (australian, { threshold, taperPer }) => {
 };
 /** Victoria's surcharge size: the wages above each surcharge threshold, at the same rate.
  * @param {bigint} australian @param {(typeof PAYROLL_TAX_2026_27)['AU-VIC']} law */
-const victorianSurcharge = (australian, law) => ({ rate: percent(law.surchargeRate),
+const victorianSurcharge = (australian, law) => ({ rate: percent(law.surchargeRate), of: australian,
   size: above(australian, lawCents(law.surchargeThreshold)) + above(australian, lawCents(law.secondSurchargeThreshold)) });
 
-/** Each jurisdiction's tax on its share of the employer's Australian wages, from those wages.
- * @type {Map<string, (australian: bigint) => PayrollTaxRule>} */
+/** Each jurisdiction's tax on its share of the employer's Australian wages, from those wages as its
+ * formulas take them and as paid.
+ * @type {Map<string, (australian: bigint, paid: bigint) => PayrollTaxRule>} */
 const RULES = new Map(Object.entries({
   // Revenue NSW: the threshold apportioned by NSW wages over Australian wages.
   'AU-NSW': (a) => ({ tax: aboveBase(a, [lawCents(LAW['AU-NSW'].threshold), 1n], banded(LAW['AU-NSW'].rates, a)) }),
   'AU-VIC': (a) => victoria(a, LAW['AU-VIC']),
   'AU-VIC-REGIONAL': (a) => victoria(a, LAW['AU-VIC-REGIONAL']),
-  // Payroll Tax Act 1971 (Qld) ss 10, 29(1) and 43I.
-  'AU-QLD': (a) => {
-    const law = LAW['AU-QLD'];
-    return { tax: aboveBase(a, tapered(a, law), banded(law.rates, a)),
-      levy: { size: above(a, lawCents(law.levyThreshold)), rate: percent(law.levyRate) },
-      extraLevy: { size: above(a, lawCents(law.additionalLevyThreshold)), rate: percent(law.additionalLevyRate) } };
+  // Payroll Tax Act 1971 (Qld) ss 10, 29(1) and 43I. The rate turns on the wages as paid (s 10(2)), and
+  // the levy takes the Australian wages as 1 total, so their cents are dropped once.
+  'AU-QLD': (a, paid) => {
+    const [law, of] = [LAW['AU-QLD'], wholeDollars(paid)];
+    return { tax: [{ from: tapered(a, law), to: [a, 1n], rate: banded(law.rates, paid) }],
+      levy: { size: above(of, lawCents(law.levyThreshold)), of, rate: percent(law.levyRate) },
+      extraLevy: { size: above(of, lawCents(law.additionalLevyThreshold)), of, rate: percent(law.additionalLevyRate) } };
   },
   // Pay-roll Tax Assessment Act 2002 (WA) ss 8, 10 and 13: the deduction falls by the threshold
   // over (upper threshold less threshold) for each dollar above the threshold.
@@ -109,7 +121,7 @@ function victoria(australian, law) {
   const [n, d] = percent(law.phaseOutRate);
   const base = above(lawCents(law.threshold) * d, above(australian, lawCents(law.phaseOutFrom)) * n);
   const surcharge = victorianSurcharge(australian, law);
-  return { tax: aboveBase(australian, [base, d], banded(law.rates, australian)), levy: surcharge, extraLevy: surcharge };
+  return { tax: [{ from: [base, d], to: [australian, 1n], rate: banded(law.rates, australian) }], levy: surcharge, extraLevy: surcharge };
 }
 
 /** @param {string} value */
@@ -124,7 +136,9 @@ const rateText = ([n, d]) => {
 /** One employer's 2026-27 payroll tax in the chosen jurisdiction. `wages` are its taxable wages
  * there and `australian` its taxable and interstate wages across Australia, blank for the same.
  * Each amount is worked exactly and rounds half up to the cent once; the payroll tax and the total
- * add the amounts shown.
+ * add the amounts shown. In Victoria, Queensland and South Australia the formulas take the taxable and
+ * the interstate wages without their cents, and in Victoria and Queensland the deduction and each
+ * surcharge or levy, amounts a formula gives, lose theirs.
  * @param {string} wages @param {string} australian @param {string} place */
 export function payrollTax(wages, australian, place) {
   const rule = RULES.get(place);
@@ -132,20 +146,33 @@ export function payrollTax(wages, australian, place) {
   const own = wagesCents(wages);
   const all = typeof australian === 'string' && australian.trim() === '' ? own : wagesCents(australian);
   if (all < own) throw new Error('Enter total Australian wages of at least the wages in the state or territory.');
-  // The employer's share of n / d of Australian wages, wages × n ÷ (d × Australian wages), in dollars.
-  const shown = (/** @type {bigint} */ n, /** @type {bigint} */ d) => (all === 0n ? 0 : Number(ratioCents(own * n, all * d)) / 100);
-  const { tax, levy, extraLevy } = rule(all);
+  const drops = centsClause(place) !== undefined;
+  const part = drops ? wholeDollars(own) : own;
+  const whole = drops ? part + wholeDollars(all - own) : all;
+  const { tax, levy, extraLevy } = rule(whole, all);
+  // With no Australian wages the employer's share of them is nil, not nil over nil.
+  const over = whole || 1n;
+  /** @param {Fraction} amount in cents */
+  const shown = ([n, d]) => Number(ratioCents(n, d)) / 100;
+  // Queensland's s 29(1) applies the rate to the wages less the deduction outside a formula, so their cents stay.
+  const taxed = place === 'AU-QLD' && whole ? own : part;
   const [base, scale] = tax[0].from;
+  /** @type {Fraction} */
+  const deduction = levy ? [least(taxed, wholeDollars(part * base, over * scale)), 1n] : [part * base, over * scale];
+  /** @type {Fraction} */
+  const taxable = [taxed * deduction[1] - deduction[0], deduction[1]];
   const lines = tax.map(({ from: [fn, fd], to: [tn, td], rate: [rn, rd] }) => {
+    // The employer's share of the slice, wages × slice ÷ Australian wages, or the wages less a deduction in whole dollars.
     const size = tn * fd - fn * td;
-    return { rate: rateText([rn, rd]), on: shown(size, td * fd), amount: shown(size * rn, td * fd * rd) };
+    const [n, d] = levy ? taxable : [part * size, over * td * fd];
+    return { rate: rateText([rn, rd]), on: shown([n, d]), amount: shown([n * rn, d * rd]) };
   });
-  /** @param {{size: bigint, rate: Fraction} | undefined} part */
-  const charge = (part) => (part ? shown(part.size * part.rate[0], part.rate[1]) : 0);
+  /** @param {Levy | undefined} due */
+  const charge = (due) => (due ? shown([wholeDollars(part * due.size * due.rate[0], (due.of || 1n) * due.rate[1]), 1n]) : 0);
   const cents = (/** @type {number} */ value) => Math.round(value * 100);
   const payroll = lines.reduce((sum, line) => sum + cents(line.amount), 0);
   const [first, second] = [charge(levy), charge(extraLevy)];
-  return { deduction: shown(base, scale), taxable: shown(all * scale - base, scale), tax: payroll / 100,
+  return { wages: shown([part, 1n]), australian: shown([whole, 1n]), deduction: shown(deduction), taxable: shown(taxable), tax: payroll / 100,
     levy: first, extraLevy: second, total: (payroll + cents(first) + cents(second)) / 100, lines };
 }
 
@@ -153,14 +180,14 @@ export function payrollTax(wages, australian, place) {
 const STEPS = {
   'AU-NSW': { name: 'New South Wales', deduction: 'Revenue NSW: threshold times NSW wages over Australian wages',
     tax: 'Revenue NSW: thresholds and rates' },
-  'AU-VIC': { name: 'Victoria', deduction: 'Payroll Tax Act 2007 (Vic), Sch 1 cl 5', tax: 'Sch 1 cl 1 and 5',
-    levy: 'Mental health and wellbeing surcharge (Sch 1 cl 5)', extraLevy: 'COVID-19 debt temporary surcharge (Sch 1 cl 1B)',
+  'AU-VIC': { name: 'Victoria', deduction: 'Payroll Tax Act 2007 (Vic), Sch 1 cl 5, cents dropped under Sch 2 cl 23', tax: 'Sch 1 cl 1 and 5',
+    levy: 'Mental health and wellbeing surcharge (Sch 1 cl 5 and Sch 2 cl 23)', extraLevy: 'COVID-19 debt temporary surcharge (Sch 1 cl 1B)',
     total: 'Payroll tax and surcharges' },
-  'AU-VIC-REGIONAL': { name: 'Victoria, regional employer', deduction: 'Payroll Tax Act 2007 (Vic), Sch 1 cl 5',
-    tax: 'regional rate, s 3A and Sch 1 cl 1', levy: 'Mental health and wellbeing surcharge (Sch 1 cl 5)',
+  'AU-VIC-REGIONAL': { name: 'Victoria, regional employer', deduction: 'Payroll Tax Act 2007 (Vic), Sch 1 cl 5, cents dropped under Sch 2 cl 23',
+    tax: 'regional rate, s 3A and Sch 1 cl 1', levy: 'Mental health and wellbeing surcharge (Sch 1 cl 5 and Sch 2 cl 23)',
     extraLevy: 'COVID-19 debt temporary surcharge (Sch 1 cl 1B)', total: 'Payroll tax and surcharges' },
-  'AU-QLD': { name: 'Queensland', deduction: 'Payroll Tax Act 1971 (Qld), s 29', tax: 's 10',
-    levy: 'Mental health levy, primary annual levy amount (s 43I)', extraLevy: 'Mental health levy, additional annual levy amount (s 43I)',
+  'AU-QLD': { name: 'Queensland', deduction: 'Payroll Tax Act 1971 (Qld), s 29, cents dropped under s 95', tax: 's 10',
+    levy: 'Mental health levy, primary annual levy amount (ss 43I and 95)', extraLevy: 'Mental health levy, additional annual levy amount (ss 43I and 95)',
     total: 'Payroll tax and mental health levy' },
   'AU-WA': { name: 'Western Australia', deduction: 'Pay-roll Tax Assessment Act 2002 (WA), ss 8, 10 and 13',
     tax: 'Pay-roll Tax Act 2002 (WA), s 5(4)' },
@@ -178,13 +205,18 @@ export function payrollTaxResult(wages, australian, place, aud) {
   const steps = /** @type {{name: string, deduction: string, tax: string, levy?: string, extraLevy?: string, total?: string}} */ (
     STEPS[/** @type {PayrollTaxPlace} */ (place)]);
   const all = australian.trim() === '' ? wages : australian;
+  const entered = (/** @type {string} */ value) => number(value, { max: 1e11, money: true });
+  const clause = centsClause(place);
   /** @type {[string, string][]} */
-  const rows = [[`Deduction (${steps.deduction})`, aud(r.deduction)], ['Taxable amount: wages less the deduction', aud(r.taxable)],
+  const rows = [];
+  if (r.wages !== entered(wages)) rows.push([`Taxable wages in the formulas, cents dropped (${clause})`, aud(r.wages)]);
+  if (r.australian !== entered(all)) rows.push([`Australian wages in the formulas, cents dropped (${clause})`, aud(r.australian)]);
+  rows.push([`Deduction (${steps.deduction})`, aud(r.deduction)], ['Taxable amount: wages less the deduction', aud(r.taxable)],
     ...r.lines.filter((line, index) => index === 0 || line.on > 0)
-      .map((line) => /** @type {[string, string]} */ ([`Payroll tax at ${line.rate} on ${aud(line.on)} (${steps.tax})`, aud(line.amount)]))];
+      .map((line) => /** @type {[string, string]} */ ([`Payroll tax at ${line.rate} on ${aud(line.on)} (${steps.tax})`, aud(line.amount)])));
   if (steps.levy && steps.extraLevy) rows.push([steps.levy, aud(r.levy)], [steps.extraLevy, aud(r.extraLevy)]);
   rows.push([steps.total ?? 'Payroll tax', aud(r.total)]);
-  return { inputs: `${steps.name}, taxable wages ${aud(number(wages, { max: 1e11, money: true }))}, `
-    + `total Australian wages ${aud(number(all, { max: 1e11, money: true }))}`, rows, principal: rows.length - 1,
+  return { inputs: `${steps.name}, taxable wages ${aud(entered(wages))}, `
+    + `total Australian wages ${aud(entered(all))}`, rows, principal: rows.length - 1,
   note: 'An estimate for 2026-27 for one employer that is not a member of a group and pays wages all year, before any exemption, rebate or discount' };
 }
