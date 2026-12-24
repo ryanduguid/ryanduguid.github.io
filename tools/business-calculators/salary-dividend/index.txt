@@ -14,7 +14,9 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 Salary against dividends inputs for one owner
 
-Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 Company profit before the owner’s salary and super (AUD) Is the company a base rate entity this year and last year? Yes: tax and franking at 25% No: tax and franking at 30% Salary paid to the owner (AUD) Owner’s other taxable income (AUD)
+Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22
+
+Company profit before the owner’s salary and super (AUD) Is the company a base rate entity this year and last year? Yes: tax and franking at 25% No: tax and franking at 30% Salary paid to the owner (AUD) Owner’s other taxable income (AUD)
 
 Profit is the company’s taxable income before it pays the owner. The owner is a director and shareholder, an Australian resident with private patient hospital cover, and has no other concessional super contributions, no other labour income, no work-related deductions (which reduce the standard deduction) and nothing that Division 293 income adds to or takes from taxable income: no reportable fringe benefits, net investment losses, income taxed as a family trust distribution, released first home super saver amount or super lump sum taxed at 0% (the Division 293 calculator works those). Use the company tax and franking calculator to settle the rate.
 

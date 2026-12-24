@@ -11,6 +11,7 @@
 <label><input type="radio" name="year" value="2021-22" /> 2021-22</label>
 <label><input type="radio" name="year" value="2020-21" /> 2020-21</label>
 </fieldset>
+{% unless include.embed %}<p class="field-note calc-year-note">A choice of 2025-26 or 2026-27 carries across calculators on this device.</p>{% endunless %}
 <fieldset><legend>Residency for tax purposes</legend>
 <label><input type="radio" name="residency" value="resident" checked /> Australian resident</label>
 <label><input type="radio" name="residency" value="foreign" /> Foreign resident</label>

@@ -198,7 +198,9 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 Vehicle classifier inputs
 
-Body type Passenger body (sedan, wagon, SUV) Single cab ute Dual or extra cab ute Panel or cargo van Another body, such as a truck or bus Motor cycle Seats, driver included Gross vehicle mass (kg) Basic kerb weight (kg), 0 if unknown Stated payload (kg), 0 if none Accessories at supply, not in kerb weight (kg), 0 if none Modified after manufacture? No Yes, with plate figures Yes, figures unknown Year first held and used 2026-27 2025-26 Price including GST, before luxury car tax (AUD) Full GST credit claimed? Yes No Combined fuel consumption More than 3.5 litres per 100 km 3.5 litres per 100 km or less Private use you state Work-related travel and minor, infrequent and irregular use only More than that
+Body type Passenger body (sedan, wagon, SUV) Single cab ute Dual or extra cab ute Panel or cargo van Another body, such as a truck or bus Motor cycle Seats, driver included Gross vehicle mass (kg) Basic kerb weight (kg), 0 if unknown Stated payload (kg), 0 if none Accessories at supply, not in kerb weight (kg), 0 if none Modified after manufacture? No Yes, with plate figures Yes, figures unknown Year first held and used 2026-27 2025-26
+
+Price including GST, before luxury car tax (AUD) Full GST credit claimed? Yes No Combined fuel consumption More than 3.5 litres per 100 km 3.5 litres per 100 km or less Private use you state Work-related travel and minor, infrequent and irregular use only More than that
 
 Enter the manufacturer’s figures; kerb weight includes fuel and fluids but no people or goods, and a cab-chassis’s tray. The price stands for market value and luxury car tax value on an outright purchase.
 
@@ -378,7 +380,9 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 PCG 2021/4 allocation inputs for one IPP, up to 5 associates and one income year
 
-Gateway 1: is the arrangement commercially driven, as paragraphs 39 to 46 describe? Yes No Gateway 2: is the arrangement free of high-risk features, as paragraphs 47 to 63 describe? Yes No Income year’s tax rates 2026-27 2025-26 2024-25 2023-24 2022-23 2020-21, the rates of the guideline’s examples Risk assessment factors to use Factors 1 and 2: a commercial benchmark is impractical All 3 factors Commercial benchmark for the IPP’s services, all 3 factors only (AUD)
+Gateway 1: is the arrangement commercially driven, as paragraphs 39 to 46 describe? Yes No Gateway 2: is the arrangement free of high-risk features, as paragraphs 47 to 63 describe? Yes No Income year’s tax rates 2026-27 2025-26 2024-25 2023-24 2022-23 2020-21, the rates of the guideline’s examples
+
+Risk assessment factors to use Factors 1 and 2: a commercial benchmark is impractical All 3 factors Commercial benchmark for the IPP’s services, all 3 factors only (AUD)
 
 Recipient | Who | Firm income (AUD) | Firm-related deductions (AUD) | Other income less other deductions (AUD)
 IPP | Individual | | |

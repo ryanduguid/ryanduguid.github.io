@@ -14,7 +14,9 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 PCG 2021/4 allocation inputs for one IPP, up to 5 associates and one income year
 
-Gateway 1: is the arrangement commercially driven, as paragraphs 39 to 46 describe? Yes No Gateway 2: is the arrangement free of high-risk features, as paragraphs 47 to 63 describe? Yes No Income year’s tax rates 2026-27 2025-26 2024-25 2023-24 2022-23 2020-21, the rates of the guideline’s examples Risk assessment factors to use Factors 1 and 2: a commercial benchmark is impractical All 3 factors Commercial benchmark for the IPP’s services, all 3 factors only (AUD)
+Gateway 1: is the arrangement commercially driven, as paragraphs 39 to 46 describe? Yes No Gateway 2: is the arrangement free of high-risk features, as paragraphs 47 to 63 describe? Yes No Income year’s tax rates 2026-27 2025-26 2024-25 2023-24 2022-23 2020-21, the rates of the guideline’s examples
+
+Risk assessment factors to use Factors 1 and 2: a commercial benchmark is impractical All 3 factors Commercial benchmark for the IPP’s services, all 3 factors only (AUD)
 
 Recipient | Who | Firm income (AUD) | Firm-related deductions (AUD) | Other income less other deductions (AUD)
 IPP | Individual | | |

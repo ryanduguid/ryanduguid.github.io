@@ -14,7 +14,9 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 Vehicle classifier inputs
 
-Body type Passenger body (sedan, wagon, SUV) Single cab ute Dual or extra cab ute Panel or cargo van Another body, such as a truck or bus Motor cycle Seats, driver included Gross vehicle mass (kg) Basic kerb weight (kg), 0 if unknown Stated payload (kg), 0 if none Accessories at supply, not in kerb weight (kg), 0 if none Modified after manufacture? No Yes, with plate figures Yes, figures unknown Year first held and used 2026-27 2025-26 Price including GST, before luxury car tax (AUD) Full GST credit claimed? Yes No Combined fuel consumption More than 3.5 litres per 100 km 3.5 litres per 100 km or less Private use you state Work-related travel and minor, infrequent and irregular use only More than that
+Body type Passenger body (sedan, wagon, SUV) Single cab ute Dual or extra cab ute Panel or cargo van Another body, such as a truck or bus Motor cycle Seats, driver included Gross vehicle mass (kg) Basic kerb weight (kg), 0 if unknown Stated payload (kg), 0 if none Accessories at supply, not in kerb weight (kg), 0 if none Modified after manufacture? No Yes, with plate figures Yes, figures unknown Year first held and used 2026-27 2025-26
+
+Price including GST, before luxury car tax (AUD) Full GST credit claimed? Yes No Combined fuel consumption More than 3.5 litres per 100 km 3.5 litres per 100 km or less Private use you state Work-related travel and minor, infrequent and irregular use only More than that
 
 Enter the manufacturer’s figures; kerb weight includes fuel and fluids but no people or goods, and a cab-chassis’s tray. The price stands for market value and luxury car tax value on an outright purchase.
 

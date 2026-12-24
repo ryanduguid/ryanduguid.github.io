@@ -13762,8 +13762,6 @@ Loan not repaid at the end of the previous income year (AUD)
 
 Income year (benchmark rate) 2026-27 (8.77%) 2025-26 (8.37%) 2024-25 (8.77%) 2023-24 (8.27%) 2022-23 (4.77%) 2021-22 (4.52%) 2020-21 (4.52%) 2019-20 (5.37%)
 
-A choice of 2025-26 or 2026-27 carries across calculators on this device.
-
 Remaining term (whole years)
 
 The years and rates are those in the Division 7A benchmark rate table, for a company whose income year ends on 30 June. Round a remaining term that is not a whole number up to the next whole year.
@@ -14948,7 +14946,9 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 Vehicle classifier inputs
 
-Body type Passenger body (sedan, wagon, SUV) Single cab ute Dual or extra cab ute Panel or cargo van Another body, such as a truck or bus Motor cycle Seats, driver included Gross vehicle mass (kg) Basic kerb weight (kg), 0 if unknown Stated payload (kg), 0 if none Accessories at supply, not in kerb weight (kg), 0 if none Modified after manufacture? No Yes, with plate figures Yes, figures unknown Year first held and used 2026-27 2025-26 Price including GST, before luxury car tax (AUD) Full GST credit claimed? Yes No Combined fuel consumption More than 3.5 litres per 100 km 3.5 litres per 100 km or less Private use you state Work-related travel and minor, infrequent and irregular use only More than that
+Body type Passenger body (sedan, wagon, SUV) Single cab ute Dual or extra cab ute Panel or cargo van Another body, such as a truck or bus Motor cycle Seats, driver included Gross vehicle mass (kg) Basic kerb weight (kg), 0 if unknown Stated payload (kg), 0 if none Accessories at supply, not in kerb weight (kg), 0 if none Modified after manufacture? No Yes, with plate figures Yes, figures unknown Year first held and used 2026-27 2025-26
+
+Price including GST, before luxury car tax (AUD) Full GST credit claimed? Yes No Combined fuel consumption More than 3.5 litres per 100 km 3.5 litres per 100 km or less Private use you state Work-related travel and minor, infrequent and irregular use only More than that
 
 Enter the manufacturer’s figures; kerb weight includes fuel and fluids but no people or goods, and a cab-chassis’s tray. The price stands for market value and luxury car tax value on an outright purchase.
 
@@ -15128,7 +15128,9 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 PCG 2021/4 allocation inputs for one IPP, up to 5 associates and one income year
 
-Gateway 1: is the arrangement commercially driven, as paragraphs 39 to 46 describe? Yes No Gateway 2: is the arrangement free of high-risk features, as paragraphs 47 to 63 describe? Yes No Income year’s tax rates 2026-27 2025-26 2024-25 2023-24 2022-23 2020-21, the rates of the guideline’s examples Risk assessment factors to use Factors 1 and 2: a commercial benchmark is impractical All 3 factors Commercial benchmark for the IPP’s services, all 3 factors only (AUD)
+Gateway 1: is the arrangement commercially driven, as paragraphs 39 to 46 describe? Yes No Gateway 2: is the arrangement free of high-risk features, as paragraphs 47 to 63 describe? Yes No Income year’s tax rates 2026-27 2025-26 2024-25 2023-24 2022-23 2020-21, the rates of the guideline’s examples
+
+Risk assessment factors to use Factors 1 and 2: a commercial benchmark is impractical All 3 factors Commercial benchmark for the IPP’s services, all 3 factors only (AUD)
 
 Recipient | Who | Firm income (AUD) | Firm-related deductions (AUD) | Other income less other deductions (AUD)
 IPP | Individual | | |
@@ -18109,7 +18111,9 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 Concessional contributions for one income year
 
-Income year 2026-27 2025-26 2024-25 Total super balance on 30 June before the year (dollars and cents) Concessional contributions for the year so far (dollars and cents)
+Income year 2026-27 2025-26 2024-25
+
+Total super balance on 30 June before the year (dollars and cents) Concessional contributions for the year so far (dollars and cents)
 
 A further concessional contribution you are considering, if any (dollars and cents) Does the person have a defined benefit interest in any fund? No Yes
 
@@ -18628,7 +18632,9 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 Lump sum payments in arrears received in one income year
 
-Year you received the arrears 2026-27 2025-26 2024-25 Taxable income of that year, including the arrears (whole dollars) Net capital gain included in it (whole dollars) Were you an Australian resident for the whole of that year and of the 2 latest accrual years, with the full tax-free threshold? Yes No Did those years include a termination payment, unused leave, a super benefit, special professional income or primary producer averaging? No Yes The latest year in which part of the arrears accrued Income year, such as 2023-24 Arrears that accrued in it (whole dollars) Its taxable income, without these arrears (whole dollars) Its net capital gain, only with 3 or more accrual years (whole dollars) If you got this offset for it: its total arrears amount (whole dollars) Arrears of an earlier offset year that accrued in it (whole dollars)
+Year you received the arrears 2026-27 2025-26 2024-25
+
+Taxable income of that year, including the arrears (whole dollars) Net capital gain included in it (whole dollars) Were you an Australian resident for the whole of that year and of the 2 latest accrual years, with the full tax-free threshold? Yes No Did those years include a termination payment, unused leave, a super benefit, special professional income or primary producer averaging? No Yes The latest year in which part of the arrears accrued Income year, such as 2023-24 Arrears that accrued in it (whole dollars) Its taxable income, without these arrears (whole dollars) Its net capital gain, only with 3 or more accrual years (whole dollars) If you got this offset for it: its total arrears amount (whole dollars) Arrears of an earlier offset year that accrued in it (whole dollars)
 
 The accrual year before it, if any Income year, such as 2023-24 Arrears that accrued in it (whole dollars) Its taxable income, without these arrears (whole dollars) Its net capital gain, only with 3 or more accrual years (whole dollars) If you got this offset for it: its total arrears amount (whole dollars) Arrears of an earlier offset year that accrued in it (whole dollars)
 
@@ -20212,7 +20218,9 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 One employee share scheme interest
 
-Day acquired Income year2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21 InterestShares Rights (options) to acquire shares Amount you paid for them Market value when acquired
+Day acquired Income year2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
+
+InterestShares Rights (options) to acquire shares Amount you paid for them Market value when acquired
 
 Enter totals for the parcel. For rights valued by the regulations’ tables, leave the market value blank.
 
@@ -22446,7 +22454,9 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 One company’s franking account for an income year
 
-Income year 2025-26 2026-27 Entity Not a private company A private company Exempt from the benchmark rule (s 203-20) Corporate tax rate for imputation purposes 30% 25% Opening balance, a deficit as a negative amount (AUD) R&D deferral brought forward under s 205-15(4) (AUD) Last earlier benchmark franking percentage, if any (%) Franking periods since it, up to and including this year’s first Commissioner’s s 205-70(6) determination that the excess was outside the entity’s control No Yes Income tax left for this offset, if known (AUD) Franking deficit tax offset brought forward (AUD) A private company: an income tax liability in an earlier income year? Yes No
+Income year 2025-26 2026-27
+
+Entity Not a private company A private company Exempt from the benchmark rule (s 203-20) Corporate tax rate for imputation purposes 30% 25% Opening balance, a deficit as a negative amount (AUD) R&D deferral brought forward under s 205-15(4) (AUD) Last earlier benchmark franking percentage, if any (%) Franking periods since it, up to and including this year’s first Commissioner’s s 205-70(6) determination that the excess was outside the entity’s control No Yes Income tax left for this offset, if known (AUD) Franking deficit tax offset brought forward (AUD) A private company: an income tax liability in an earlier income year? Yes No
 
 Events, each on its day, including a refund received within 3 months after the year’s end.
 
@@ -23941,7 +23951,9 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 Salary against dividends inputs for one owner
 
-Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 Company profit before the owner’s salary and super (AUD) Is the company a base rate entity this year and last year? Yes: tax and franking at 25% No: tax and franking at 30% Salary paid to the owner (AUD) Owner’s other taxable income (AUD)
+Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22
+
+Company profit before the owner’s salary and super (AUD) Is the company a base rate entity this year and last year? Yes: tax and franking at 25% No: tax and franking at 30% Salary paid to the owner (AUD) Owner’s other taxable income (AUD)
 
 Profit is the company’s taxable income before it pays the owner. The owner is a director and shareholder, an Australian resident with private patient hospital cover, and has no other concessional super contributions, no other labour income, no work-related deductions (which reduce the standard deduction) and nothing that Division 293 income adds to or takes from taxable income: no reportable fringe benefits, net investment losses, income taxed as a family trust distribution, released first home super saver amount or super lump sum taxed at 0% (the Division 293 calculator works those). Use the company tax and franking calculator to settle the rate.
 
@@ -24031,7 +24043,9 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 Sole trader against company inputs for one owner
 
-Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 Business profit before the owner’s pay (AUD) Amount the owner takes out (AUD) Through a company: salary paid to the owner (AUD) Through a company: is it a base rate entity this year and last year? Yes: tax and franking at 25% No: tax and franking at 30% As a sole trader: is aggregated turnover under $5 million? Yes No
+Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22
+
+Business profit before the owner’s pay (AUD) Amount the owner takes out (AUD) Through a company: salary paid to the owner (AUD) Through a company: is it a base rate entity this year and last year? Yes: tax and franking at 25% No: tax and franking at 30% As a sole trader: is aggregated turnover under $5 million? Yes No
 
 Profit is taxable income before the owner is paid. The owner is an Australian resident with no other income, private patient hospital cover and no study loan, and is the company’s only director and shareholder. Through a company the amount taken out is the salary plus a fully franked dividend, and the rest stays in the company. Use the company tax and franking calculator to settle the company’s rate.
 
