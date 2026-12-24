@@ -7,6 +7,7 @@
 import { refuse } from './aa-command.mjs';
 import { ACTS, FACT_TESTS, payrollTaxGroup } from './payroll-tax-group.mjs';
 import { PLACE_NAMES } from './payroll-tax-monthly.mjs';
+import { CENTS_CLAUSES } from './payroll-tax.mjs';
 
 const PERSONS_ON_PAGE = ['A', 'B', 'C', 'D'];
 const LINKS_ON_PAGE = 4;
@@ -78,7 +79,8 @@ export function payrollGroupInputsText(x, aud) {
 
 /** What the page calls each amount. */
 const ROWS = new Map([['taxable_wages', 'Group taxable wages in the jurisdiction (GTW)'], ['interstate_wages', 'Group interstate wages (GIW)'],
-  ['australian_wages', 'Group Australian wages (GTW + GIW)'], ['australian_deduction', 'Deduction on the group’s Australian wages'],
+  ['australian_wages', 'Group Australian wages (GTW + GIW)'], ['whole_taxable_wages', 'GTW in the formulas, cents dropped'],
+  ['whole_australian_wages', 'Australian wages in the formulas, cents dropped'], ['australian_deduction', 'Deduction on the group’s Australian wages'],
   ['deduction', 'That deduction shared by GTW over the Australian wages'], ['group_deduction', 'The group’s single deduction'],
   ['dge_deduction', 'Taken by the designated group employer, up to its wages (s 45)'], ['excess_deduction', 'Excess deduction (s 45)'],
   ['excess_unshared', 'Excess no member takes (s 48(2))'], ['top_bracket_deduction', 'Top bracket share the designated group employer also deducts (Sch 1 cl 9B(2))']]);
@@ -88,7 +90,8 @@ export function payrollGroupResult(value, aud) {
   const input = payrollGroupFormInput(value);
   const r = payrollTaxGroupStated(input);
   /** @type {[string, string][]} */
-  const rows = Object.entries(r.amounts).map(([id, amount]) => [/** @type {string} */ (ROWS.get(id)), aud(Number(amount))]);
+  const rows = Object.entries(r.amounts).map(([id, amount]) => [`${ROWS.get(id)}${id.startsWith('whole_')
+    ? ` (${CENTS_CLAUSES.get(/** @type {string} */ (input.jurisdiction))})` : ''}`, aud(Number(amount))]);
   for (const { person, share } of r.excess_shares ?? []) rows.push([`Excess taken by ${person} (s 48(2))`, aud(Number(share))]);
   const principal = rows.findIndex(([label]) => label === ROWS.get('group_deduction'));
   const bases = r.bases.map((/** @type {any} */ b) => `${b.persons.join(', ')} by ${b.basis} (${b.provision})`).join('; ');

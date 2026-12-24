@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/
 
 Reconcile 2026-27 payroll tax paid on periodic returns against each state or territory’s annual liability.
 
-Published 2 December 2026. Last checked 2 December 2026.
+Published 2 December 2026. Last checked 24 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -40,7 +40,7 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 ## How the annual payroll tax reconciliation calculator works
 
-The annual payroll tax reconciliation calculator works out an individual employer’s 2026-27 liability under its state or territory Payroll Tax Act and compares that annual total against the periodic return amounts already paid or payable. For each jurisdiction, it apportions the deduction (or phase-out deduction) by jurisdiction taxable wages over total Australian wages, applies the 2026-27 rate bands, adds Victoria’s mental health and COVID-19 debt surcharges or Queensland’s primary and additional mental health levies where applicable, and rounds each statutory charge half up to the cent before adding.
+The annual payroll tax reconciliation calculator works out an individual employer’s 2026-27 liability under its state or territory Payroll Tax Act and compares that annual total against the periodic return amounts already paid or payable. For each jurisdiction, it apportions the deduction (or phase-out deduction) by jurisdiction taxable wages over total Australian wages, applies the 2026-27 rate bands, adds Victoria’s mental health and COVID-19 debt surcharges or Queensland’s primary and additional mental health levies where applicable, and rounds each statutory charge half up to the cent before adding. Victoria, Queensland and South Australia drop the cents of the wages in their formulas, and Victoria and Queensland those of the deduction and each surcharge or levy.
 
 Against periodic returns, a shortfall between the annual liability and periodic tax paid is payable as the annual adjustment. Under Payroll Tax Act 2011 (ACT) s 83(3), an ACT shortfall under $20.00 is determined to be $0.00. In New South Wales, Victoria, South Australia, Tasmania, the ACT and the Northern Territory, any excess paid above the annual liability is reduced under s 83 by other payroll tax refunds already made for the year; Queensland reconciles payroll tax (ss 30 and 31) and the mental health levy (ss 43J and 43K) separately, and Western Australia (s 16) compares progressive return totals directly without deducting prior refunds.
 
@@ -71,7 +71,7 @@ Victoria: $4,200,000 wages against $180,000 paid periodically leaves $4,300 paya
 Victoria s 83(4): $5,700 overpayment reduced by $5,000 prior refunds to $700 refund | Victoria, 2026-27, wages all year; taxable wages $4,200,000.00; Australian wages $4,200,000.00; periodic tax $190,000.00; other refunds $5,000.00 | Annual liability $184,300.00, periodic tax $190,000.00, adjustment payable $0.00, adjustment refund $700.00
 ACT s 83(3): $19.99 shortfall under $20.00 determined to be $0.00 | the Australian Capital Territory, 2026-27, wages all year; taxable wages $3,000,000.00; Australian wages $3,000,000.00; periodic tax $84,355.01; other refunds $0.00 | Annual liability $84,375.00, periodic tax $84,355.01, adjustment payable $0.00, adjustment refund $0.00
 ACT s 83(3): $20.00 shortfall at the floor stays payable | the Australian Capital Territory, 2026-27, wages all year; taxable wages $3,000,000.00; Australian wages $3,000,000.00; periodic tax $84,355.00; other refunds $0.00 | Annual liability $84,375.00, periodic tax $84,355.00, adjustment payable $20.00, adjustment refund $0.00
-Queensland ss 30 to 31 and 43J to 43K: payroll tax and mental health levy settled apart | Queensland, 2026-27, wages all year; taxable wages $1,356,789.00; Australian wages $1,789,776.00; periodic tax $20,000.00; periodic levy $10.00 | Adjustment payable $155.64, adjustment refund $0.00, annual levy $0.00, levy payable $0.00, levy refund $10.00
+Queensland ss 30 to 31 and 43J to 43K: payroll tax and mental health levy settled apart | Queensland, 2026-27, wages all year; taxable wages $1,356,789.00; Australian wages $1,789,776.00; periodic tax $20,000.00; periodic levy $10.00 | Adjustment payable $155.68, adjustment refund $0.00, annual levy $0.00, levy payable $0.00, levy refund $10.00
 Group member: refused (must be calculated under grouping) | New South Wales, 2026-27, group member, wages all year; taxable wages $1,500,000.00; Australian wages $1,500,000.00; periodic tax $16,000.00; other refunds $0.00 | Refused: a member of a group is not worked: each jurisdiction tests its threshold, rate and any surcharge or levy on the group's Australian wages, and only one member claims the deduction (Revenue NSW: 'Only one group member can claim the payroll tax threshold in NSW'; the Queensland Revenue Office: 'only the designated group employer (DGE) can claim a deduction')
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.

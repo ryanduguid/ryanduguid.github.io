@@ -101,7 +101,6 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 
 ## Links
 
-- source determination: https://duguid.com.au/tools/depreciation-rates/industry/accommodation/#source
 - Audio visual entertainment assets (including those used in conference and function rooms (including amplifier, audio speaker, digital disc player, microphone, television sets, turntable, video projection equipment)): https://duguid.com.au/tools/depreciation-rates/industry/accommodation/audio-visual-entertainment-assets/
 - Carpets (Accommodation): https://duguid.com.au/tools/depreciation-rates/industry/accommodation/carpets/
 - Door controls and motor drive systems for automatic sliding doors and revolving doors (incorporating chains, controls, motors and sensors, but excluding doors): https://duguid.com.au/tools/depreciation-rates/industry/accommodation/door-controls-and-motor-drive-systems-for-automatic-sliding/

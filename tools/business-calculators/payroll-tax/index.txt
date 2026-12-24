@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/business-calculators/payroll-tax/
 
 One employer’s annual payroll tax for 2026-27 in any Australian state or territory, step by step, each step cited to its Act or revenue office.
 
-Published 17 November 2026. Last checked 20 November 2026.
+Published 17 November 2026. Last checked 24 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -24,9 +24,9 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 
 ## How the payroll tax calculator works
 
-The payroll tax calculator estimates one employer’s payroll tax for the whole of 2026-27 in one state or territory. Each jurisdiction allows a deduction or tax-free threshold, which an employer that also pays wages elsewhere in Australia shares in proportion to its wages there. Victoria, Queensland, Western Australia and the Northern Territory reduce the deduction as Australian wages grow, until it reaches nil. The result shows the deduction, the amount taxed, the tax at each rate and, in Victoria and Queensland, each surcharge or levy on its own line, with the provision applied.
+The payroll tax calculator estimates one employer’s payroll tax for the whole of 2026-27 in one state or territory. Each jurisdiction allows a deduction or tax-free threshold, which an employer that also pays wages elsewhere in Australia shares in proportion to its wages there. Victoria, Queensland, Western Australia and the Northern Territory reduce the deduction as Australian wages grow, until it reaches nil. The result shows the deduction, the amount taxed, the tax at each rate and, in Victoria and Queensland, each surcharge or levy on its own line, with the provision applied. Victoria, Queensland and South Australia drop the cents of the wages in their formulas, and the first 2 those of the deduction and each surcharge or levy; dropping is not rounding.
 
-Where a revenue office publishes worked figures, the tests hold them. Revenue NSW: $1,500,000 of NSW wages are taxed on $300,000, and $900,000 of $3,000,000 has a threshold of $360,000. The Victorian State Revenue Office: $80 million in Victoria and $70 million in New South Wales give surcharge thresholds of $5,333,333.33 and $53,333,333.33. The Queensland Revenue Office: $1,356,789 of $1,789,776 has a deduction of $932,460 to the dollar. RevenueWA: annual wages of $1,104,000 give $6,600; its other 2 examples round the deduction to the dollar and come out 1 and 3 cents lower than this calculator. RevenueSA: $800,000 of $1,600,000 has a deduction of $300,000 and $500,000 of $2,000,000 one of $150,000. The Tasmanian State Revenue Office: $2,400,000 gives $54,400, and $2,400,000 of $3,000,000 gives $72,800. The ACT Revenue Office and the Territory Revenue Office publish no worked figures that could be read, so the tests work examples from the Acts by hand: $84,375 on $3,000,000 in the Australian Capital Territory and $41,250 on $3,000,000 in the Northern Territory. This calculator opens on Revenue NSW’s first example.
+Where a revenue office publishes worked figures, the tests hold them. Revenue NSW: $1,500,000 of NSW wages are taxed on $300,000, and $900,000 of $3,000,000 has a threshold of $360,000. The Victorian State Revenue Office: $80 million in Victoria and $70 million in New South Wales give surcharge thresholds of $5,333,333.33 and $53,333,333.33, so each surcharge is $506,666 with its cents dropped. The Queensland Revenue Office rounds the deduction on $1,356,789 of $1,789,776 up to $932,460; the Act drops the cents, so this calculator gives $932,459. RevenueWA: annual wages of $1,104,000 give $6,600; its other 2 examples round the deduction to the dollar and come out 1 and 3 cents lower than this calculator. RevenueSA: $800,000 of $1,600,000 has a deduction of $300,000 and $500,000 of $2,000,000 one of $150,000. The Tasmanian State Revenue Office: $2,400,000 gives $54,400, and $2,400,000 of $3,000,000 gives $72,800. The ACT Revenue Office and the Territory Revenue Office publish no worked figures that could be read, so the tests work examples from the Acts by hand: $84,375 on $3,000,000 in the Australian Capital Territory and $41,250 on $3,000,000 in the Northern Territory. This calculator opens on Revenue NSW’s first example.
 
 ## What the payroll tax calculator does not compute
 
@@ -44,7 +44,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-As at 20 November 2026, a New South Wales employer outside a group, paying $1,500,000 of wages for the full year, all of them in New South Wales, deducts $1,200,000 and pays $16,350 of payroll tax on the $300,000 left. The calculator above opens on this case.
+As at 24 December 2026, a New South Wales employer outside a group, paying $1,500,000 of wages for the full year, all of them in New South Wales, deducts $1,200,000 and pays $16,350 of payroll tax on the $300,000 left. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -60,10 +60,10 @@ Case | Inputs | Result
 Revenue NSW’s example: $1,500,000 of wages, all in NSW, for the full year | New South Wales, wages $1,500,000.00, Australian wages $1,500,000.00 | Deduction $1,200,000.00, taxable amount $300,000.00, payroll tax $16,350.00, total $16,350.00
 Revenue NSW’s interstate example: a threshold of $360,000 | New South Wales, wages $900,000.00, Australian wages $3,000,000.00 | Deduction $360,000.00, taxable amount $540,000.00, payroll tax $29,430.00, total $29,430.00
 At the NSW threshold: no tax | New South Wales, wages $1,200,000.00, Australian wages $1,200,000.00 | Deduction $1,200,000.00, taxable amount $0.00, payroll tax $0.00, total $0.00
-The Victorian surcharges example: $80 million of $150 million | Victoria, wages $80,000,000.00, Australian wages $150,000,000.00 | Deduction $0.00, taxable amount $80,000,000.00, payroll tax $3,880,000.00, first surcharge or levy $506,666.67, second surcharge or levy $506,666.67, total $4,893,333.34
+The Victorian surcharges example: $80 million of $150 million | Victoria, wages $80,000,000.00, Australian wages $150,000,000.00 | Deduction $0.00, taxable amount $80,000,000.00, payroll tax $3,880,000.00, first surcharge or levy $506,666.00, second surcharge or levy $506,666.00, total $4,893,332.00
 Victoria, deduction phased out to $400,000 at $4,200,000 | Victoria, wages $4,200,000.00, Australian wages $4,200,000.00 | Deduction $400,000.00, taxable amount $3,800,000.00, payroll tax $184,300.00, first surcharge or levy $0.00, second surcharge or levy $0.00, total $184,300.00
 Victoria, regional employer rate of 1.2125% | Victoria, regional employer, wages $4,200,000.00, Australian wages $4,200,000.00 | Deduction $400,000.00, taxable amount $3,800,000.00, payroll tax $46,075.00, first surcharge or levy $0.00, second surcharge or levy $0.00, total $46,075.00
-The Queensland Revenue Office’s deduction example: $932,460 to the dollar | Queensland, wages $1,356,789.00, Australian wages $1,789,776.00 | Deduction $932,459.64, taxable amount $424,329.36, payroll tax $20,155.64, first surcharge or levy $0.00, second surcharge or levy $0.00, total $20,155.64
+The Queensland Revenue Office’s deduction example, its cents dropped, not rounded | Queensland, wages $1,356,789.00, Australian wages $1,789,776.00 | Deduction $932,459.00, taxable amount $424,330.00, payroll tax $20,155.68, first surcharge or levy $0.00, second surcharge or levy $0.00, total $20,155.68
 RevenueWA’s example: $6,600 on $1,104,000 | Western Australia, wages $1,104,000.00, Australian wages $1,104,000.00 | Deduction $984,000.00, taxable amount $120,000.00, payroll tax $6,600.00, total $6,600.00
 RevenueSA’s deduction example: $150,000 for $500,000 of $2,000,000 | South Australia, wages $500,000.00, Australian wages $2,000,000.00 | Deduction $150,000.00, taxable amount $350,000.00, payroll tax $17,325.00, total $17,325.00
 RevenueSA’s phased rate: 2.475% at $1,600,000 under the Act | South Australia, wages $800,000.00, Australian wages $1,600,000.00 | Deduction $300,000.00, taxable amount $500,000.00, payroll tax $12,375.00, total $12,375.00

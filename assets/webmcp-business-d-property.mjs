@@ -74,7 +74,7 @@ export function landTaxTool(kit, landTaxYear) {
     name: 'calculate_land_tax',
     title: 'Land tax calculator',
     description: 'Full-year land tax in AUD across the 7 Australian states and territories that levy land tax '
-      + '(2026 calendar year in NSW and Victoria; 2026-27 financial year in Queensland, WA, SA, Tasmania and ACT; '
+      + '(2026 and 2027 land tax years in NSW and Victoria; 2026-27 financial year in Queensland, WA, SA, Tasmania and ACT; '
       + 'Northern Territory has no land tax), at general or trust rates, with foreign or absentee owner surcharge '
       + 'and WA metropolitan region improvement tax (MRIT) where applicable. Refuses unsupported trust, foreign or '
       + 'MRIT options for a jurisdiction and mismatched separate surcharge values. Does not decide exemptions, '

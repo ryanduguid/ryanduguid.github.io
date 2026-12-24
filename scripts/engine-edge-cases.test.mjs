@@ -468,7 +468,7 @@ test('payroll tax rows: Victoria shows both surcharges, and Tasmania leaves out 
   const { payrollTaxResult } = await import('../assets/payroll-tax.mjs');
   const vic = payrollTaxResult('20000000', '', 'AU-VIC', aud);
   assert.equal(vic.inputs, 'Victoria, taxable wages $20,000,000.00, total Australian wages $20,000,000.00');
-  assert.deepEqual(vic.rows.slice(3), [['Mental health and wellbeing surcharge (Sch 1 cl 5)', '$50,000.00'],
+  assert.deepEqual(vic.rows.slice(3), [['Mental health and wellbeing surcharge (Sch 1 cl 5 and Sch 2 cl 23)', '$50,000.00'],
     ['COVID-19 debt temporary surcharge (Sch 1 cl 1B)', '$50,000.00'], ['Payroll tax and surcharges', '$1,070,000.00']]);
   // $1,500,000 less the $1,250,000 deduction leaves $250,000, all in the 4% band up to $2,000,000.
   assert.deepEqual(payrollTaxResult('1500000', '1500000', 'AU-TAS', aud).rows, [['Deduction (Payroll Tax Act 2008 (Tas), Sch 1 cl 4)', '$1,250,000.00'],

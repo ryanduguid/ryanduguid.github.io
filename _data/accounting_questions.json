@@ -214,9 +214,9 @@
       "label": "Crypto asset transactions",
       "url": "https://www.ato.gov.au/individuals-and-families/investments-and-assets/crypto-asset-investments/transactions-acquiring-and-disposing-of-crypto-assets/crypto-asset-transactions"
     },
-    "land-2026": {
-      "label": "Preparing for the 2026 land tax year, Revenue NSW",
-      "url": "https://www.revenue.nsw.gov.au/news-media-releases/preparing-for-the-2026-land-tax-year"
+    "land-2027": {
+      "label": "Preparing for land tax in 2027, Revenue NSW",
+      "url": "https://www.revenue.nsw.gov.au/news-media-releases/preparing-for-land-tax-in-2027"
     },
     "land-thresholds": {
       "label": "Land tax thresholds and rates, Revenue NSW",
@@ -3038,10 +3038,10 @@
       "boundary": "Purchase price and one property’s value alone do not establish the full land tax position.",
       "source": "land",
       "tool": "land-tax",
-      "fact": "For owners entitled to the general threshold, NSW land tax for the 2026 land tax year applies when the combined taxable value of their non-exempt NSW land exceeds $1,075,000. Some trusts and related companies do not qualify for that threshold, and foreign-owner surcharge land tax has no tax-free threshold.",
-      "fact_checked": "2026-12-16",
+      "fact": "For owners entitled to the general threshold, NSW land tax for the 2026 and 2027 land tax years applies when the combined taxable value of their non-exempt NSW land exceeds $1,075,000. Some trusts and related companies do not qualify for that threshold, and foreign-owner surcharge land tax has no tax-free threshold.",
+      "fact_checked": "2026-12-24",
       "fact_sources": [
-        "land-2026",
+        "land-2027",
         "land-thresholds"
       ]
     },

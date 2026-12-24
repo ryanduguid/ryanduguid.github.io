@@ -449,7 +449,7 @@ test('Copy result lists only the sources that apply and says when the clipboard 
   expect(copied).not.toContain('sro.vic.gov.au');
   // Every source a line gives is copied: Queensland's trust rates are the second in its line.
   await form.getByLabel('Queensland', { exact: true }).check();
-  await form.getByLabel(/^Trust rates/).check();
+  await form.getByRole('radio', { name: /^Trust rates/ }).check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await copy.click();
   await expect.poll(() => page.evaluate(() => window.__copied)).toContain('/land-tax/calculate/company-trust/');
@@ -2490,7 +2490,7 @@ for (const id of CALCULATORS) {
     await page.reload();
     await waitForCalculator(form);
     // The objection deadline form has dates and choices only.
-    const edit = form.locator('input[type=number], input[type=date]').first();
+    const edit = form.locator('input[type=number]:visible, input[type=date]:visible').first();
     // A form of choices alone (the endorsement review) or with a text box (the ABN check) is edited by choosing the second option.
     if (VERDICT_PAGES.has(id)) await form.getByRole('radio').nth(1).check();
     else await edit.fill(await edit.getAttribute('type') === 'date' ? '2027-01-01' : '1');
@@ -2652,7 +2652,7 @@ test('land tax adds a foreign owner surcharge and MRIT from the radios and check
   await form.getByLabel('Total taxable land value (whole dollars)').fill('1200000');
   await form.getByLabel('Surcharge value, New South Wales and Tasmania only (whole dollars)').fill('1200000');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  expect(await text()).toBe('Inputs: 2026 land tax year, New South Wales, foreign or absentee owner, total taxable land value $1,200,000.00, '
+  expect(await text()).toBe('Inputs: 2026 and 2027 land tax years, New South Wales, foreign or absentee owner, total taxable land value $1,200,000.00, '
     + 'surcharge value $1,200,000.00. Land tax for the year: $2,100.00. Rate applied: $100 plus 1.6% of the value over $1,075,000. '
     + 'Foreign or absentee owner surcharge: $60,000.00. Total for the year: $62,100.00.');
   // Western Australia has no surcharge here, so the choice is refused rather than ignored.

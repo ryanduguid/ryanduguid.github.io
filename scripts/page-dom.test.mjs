@@ -499,7 +499,7 @@ test('the copy button reports success and failure, and takes one press at a time
   for (const [name, value] of [['document', new Document()], ['navigator', { clipboard: { writeText } }]]) {
     const before = Object.getOwnPropertyDescriptor(globalThis, name);
     Object.defineProperty(globalThis, name, { value, configurable: true });
-    t.after(() => { if (before) Object.defineProperty(globalThis, name, before); else delete globalThis[name]; }); // eslint-disable-line security/detect-object-injection -- the name is fixed in this file or read from the page the site built
+    t.after(() => { if (before) Object.defineProperty(globalThis, name, before); else Reflect.deleteProperty(globalThis, name); }); // eslint-disable-line security/detect-object-injection -- the name is fixed in this file or read from the page the site built
   }
   const status = document.createElement('p');
   const button = copyButton('Copy result', () => 'the text', status, { done: 'Copied', failed: 'Not copied' });
@@ -560,6 +560,7 @@ test('a served year note names the years its form shares with the other calculat
   assert.ok(notes > 0);
 });
 
+const textOf = html => html.split(/<[^>]+>/).join('');
 const STATES = { NSW: 'New South Wales', VIC: 'Victoria', QLD: 'Queensland', WA: 'Western Australia', SA: 'South Australia',
   TAS: 'Tasmania', ACT: 'Australian Capital Territory', NT: 'Northern Territory' };
 const dutyStates = readFileSync(new URL('../_includes/duty-jurisdictions.html', import.meta.url), 'utf8');
@@ -567,7 +568,7 @@ const dutyStates = readFileSync(new URL('../_includes/duty-jurisdictions.html', 
 /** The values a form offers for one field. */
 function choices(html, name) {
   const form = html.replace(/\{% include duty-jurisdictions\.html[^%]*%\}/, () => dutyStates);
-  const select = form.match(new RegExp(`<select[^>]* name="${name}"[^>]*>([\\s\\S]*?)</select>`))?.[1] ?? ''; // eslint-disable-line security/detect-non-literal-regexp -- the name is fixed in this file or read from the page the site built
+  const select = [...form.matchAll(/<select([^>]*)>([\s\S]*?)<\/select>/g)].find(([, attributes]) => attributes.includes(` name="${name}"`))?.[2] ?? '';
   return [...[...form.matchAll(/<input [^>]*>/g)].filter(([tag]) => tag.includes(` name="${name}"`)).map(([tag]) => tag.match(/ value="([^"]*)"/)?.[1]),
     ...[...select.matchAll(/<option(?:[^>]*? value="([^"]*)")?[^>]*>([^<]*)/g)].map(([, value, text]) => value ?? text.trim())].filter(value => value !== undefined); // eslint-disable-line security/detect-unsafe-regex -- the name is fixed in this file or read from the page the site built
 }
@@ -587,7 +588,7 @@ function stateLineFaults(html) {
     const href = body.match(/href="https:\/\/([^/"]+)/)?.[1] ?? '';
     const marked = attributes.match(/data-applies-field="([^"]+)" data-applies-values="([^"]+)"/);
     if (!marked && !/href=|, read \d/.test(body)) continue;
-    const text = body.replace(/<[^>]+>/g, '');
+    const text = textOf(body);
     const named = Object.keys(STATES).filter(code => text.includes(STATES[code]) || text.startsWith(`${code}:`)); // eslint-disable-line security/detect-object-injection -- the name is fixed in this file or read from the page the site built
     const host = href.match(/\.(nsw|vic|qld|wa|sa|tas|act|nt)\.gov\.au$/)?.[1].toUpperCase();
     if (marked?.[1].split(' ')[0] === field) {
@@ -595,7 +596,7 @@ function stateLineFaults(html) {
       marked[2].split(' ').forEach(value => covered.add(value));
       if (named.length === 1 && !(states.length === 1 && states[0] === named[0])) faults.push(`marked ${states}: ${text.slice(0, 80)}`);
     // A Commonwealth law that names a state is not that state's source.
-    } else if (host || (named.length === 1 && href !== 'www.legislation.gov.au')) faults.push(`unmarked: ${line.replace(/<[^>]+>/g, '').slice(0, 80)}`);
+    } else if (host || (named.length === 1 && href !== 'www.legislation.gov.au')) faults.push(`unmarked: ${textOf(line).slice(0, 80)}`);
   }
   // A line for most states means a line for each choice.
   if (new Set([...covered].map(stateOf)).size >= 6) for (const choice of choices(html, field)) {
