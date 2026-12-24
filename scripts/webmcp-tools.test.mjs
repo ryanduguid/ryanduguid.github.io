@@ -4580,7 +4580,7 @@ test('the TOFA accruals tool refuses every malformed argument with a plain messa
     [{ ...tofaArgs, start: '2021-02-30' }, /start must be a YYYY-MM-DD date/],
     [{ ...tofaArgs, method: 'effective_interest' }, /s 230-140\(3\)/], [{ ...tofaArgs, method: 'straight_line' }, /approximation_confirmed/],
     [{ ...tofaArgs, accrualsChosen: false }, /only if chosen or if s 230-100\(4\) applies/],
-    [withFlow({ date: '2025-06-30', amount: '10000.00' }), /net to nil/], [withFlow({ date: '2025-06-30', amount: '2560000.00' }), /-75% to 300%/],
+    [withFlow({ date: '2025-06-30', amount: '10000.00' }), /net to nil/], [withFlow({ date: '2025-06-30', amount: '2560000.00' }), /-75% or less, or 300% or more/],
     [withFlow({ date: '2023-01-01', amount: '1.00' }), /falls inside an interval/], [{ ...tofaArgs, scopeConfirmed: false }, /scope/],
   ];
   for (const [input, message] of rows) {

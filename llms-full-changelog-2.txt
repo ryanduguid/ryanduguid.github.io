@@ -189,6 +189,8 @@ Published 30 August 2026. Last reviewed 24 December 2026.
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
 - AI governance guide: https://duguid.com.au/tools/ai-governance-accounting-firms/
 - Australian Accounting Skills v0.17.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.17.0
+- leave provisions: https://duguid.com.au/tools/business-calculators/leave-provisions/
+- TOFA accruals: https://duguid.com.au/tools/business-calculators/tofa-accruals/
 - land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - group: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
@@ -283,7 +285,6 @@ Published 30 August 2026. Last reviewed 24 December 2026.
 - employee share scheme discount calculator: https://duguid.com.au/tools/individual-tax/ess-discount/
 - depreciation register data file: https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - blackhole expenditure: https://duguid.com.au/tools/business-calculators/blackhole-expenditure/
-- leave provisions: https://duguid.com.au/tools/business-calculators/leave-provisions/
 - super lump sum tax calculator: https://duguid.com.au/tools/business-calculators/super-benefit-tax/
 - sole trader against company: https://duguid.com.au/tools/business-calculators/sole-trader-company/
 - 183-day residency day count: https://duguid.com.au/tools/individual-tax/residency-days/

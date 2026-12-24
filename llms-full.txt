@@ -7041,6 +7041,7 @@ Date | Change
 24 December 2026 | Australian Accounting Skills v0.18.0 replaces v0.17.0 in the installation guide, the pages that name it and the agent skills manifest. Its Claude Code plugin starts Aus Accounting MCP 0.17.2 and, on x86-64 Windows and Linux, installs the calculators with it.
 24 December 2026 | The Workpaper Review Gate example is rerun on v1.4.2 with the same result. The Xero trial balance export names both read-only scopes it requests.
 24 December 2026 | The AI tools installation guide, subcontract ledger guide, AI governance guide and agent skills manifest name Australian Accounting Skills v0.17.0 (130 workflows, 284 validation cards, Apache License 2.0).
+24 December 2026 | The leave provisions and TOFA accruals calculators round an exact half cent up after a division that recurs, such as by a discount factor or a share of days. An amount there can change by 1 cent, and a total by more. TOFA accruals keeps its precision over up to 360 intervals at a high rate of return, where later amounts could be badly wrong, and works out a term that ends after 30 June 2100.
 24 December 2026 | The land tax calculator covers the 2027 land tax year for New South Wales and Victoria as well as 2026. Both States keep the same thresholds and rates.
 24 December 2026 | The payroll tax calculator and its group, monthly and reconciliation versions drop the cents that Victoria’s, Queensland’s and South Australia’s Acts disregard in a formula. Queensland wages of $1,356,789 of $1,789,776 are taxed $20,155.68, not $20,155.64.
 24 December 2026 | Accounting questions has 24 more answers, making 125. They cover study loan repayments, adjusted taxable income, scholarships, ATO interest and late lodgment; the car limit; director IDs; construction long service levies, super and redundancy pay; FBT, franking and small business CGT concessions; and buying or selling a home and Victorian land tax. Each gives its official source and check date.
@@ -7439,6 +7440,8 @@ Published 30 August 2026. Last reviewed 24 December 2026.
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
 - AI governance guide: https://duguid.com.au/tools/ai-governance-accounting-firms/
 - Australian Accounting Skills v0.17.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.17.0
+- leave provisions: https://duguid.com.au/tools/business-calculators/leave-provisions/
+- TOFA accruals: https://duguid.com.au/tools/business-calculators/tofa-accruals/
 - land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - group: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
@@ -7533,7 +7536,6 @@ Published 30 August 2026. Last reviewed 24 December 2026.
 - employee share scheme discount calculator: https://duguid.com.au/tools/individual-tax/ess-discount/
 - depreciation register data file: https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - blackhole expenditure: https://duguid.com.au/tools/business-calculators/blackhole-expenditure/
-- leave provisions: https://duguid.com.au/tools/business-calculators/leave-provisions/
 - super lump sum tax calculator: https://duguid.com.au/tools/business-calculators/super-benefit-tax/
 - sole trader against company: https://duguid.com.au/tools/business-calculators/sole-trader-company/
 - 183-day residency day count: https://duguid.com.au/tools/individual-tax/residency-days/
@@ -21715,9 +21717,9 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 ## How the leave provisions calculator works
 
-The leave provisions calculator measures an entity’s annual and long service leave at one reporting date, line by line, under AASB 119 Employee Benefits, and splits the total into current and non-current under AASB 101. A short-term line is the hours times the rate times the probability of payment, undiscounted. An other long-term line projects the value at today’s rate forward by salary growth for each whole year to settlement, weights it by the probability of payment and discounts it back at the discount rate over the same years. The arithmetic is carried to 40 significant digits and each line’s amounts are rounded to the cent. Lines the entity has no right to defer for 12 months are current.
+The leave provisions calculator measures an entity’s annual and long service leave at one reporting date, line by line, under AASB 119 Employee Benefits, and splits the total into current and non-current under AASB 101. A short-term line is the hours times the rate times the probability of payment, undiscounted. An other long-term line projects the value at today’s rate forward by salary growth for each whole year to settlement, weights it by the probability of payment and discounts it back at the discount rate over the same years. The arithmetic is carried to 120 significant digits and each line’s amounts are rounded to the cent. Lines the entity has no right to defer for 12 months are current.
 
-Its results match the leave-provisions command of Ryan Duguid’s australian-accounting calculators on 347 test cases, refusals included.
+Its results match the leave-provisions command of Ryan Duguid’s australian-accounting calculators on 351 test cases, refusals included.
 
 ## What the leave provisions calculator does not cover
 
@@ -23423,7 +23425,7 @@ A bond bought at $950 with $50 coupons, repaid at $1,050: $200 spread at 6.9% | 
 A smaller entity’s arrangement that is not a qualifying security, assets a cent under $300 million: Division 230 does not apply | 2021-22; another entity with aggregated turnover of $1,000,000.00, assets of $299,999,999.99 and financial assets of $500,000.00; 2 financial benefits from 2021-07-01 to 2025-06-30 in 12-month intervals; compounding | Division 230 does not apply
 Assets of exactly $300 million: outside section 230-455(4), so Division 230 applies | 2021-22; another entity with aggregated turnover of $1,000,000.00, assets of $300,000,000.00 and financial assets of $500,000.00; 2 financial benefits from 2021-07-01 to 2025-06-30 in 12-month intervals; compounding | Provided $10,000.00, received $20,736.00, overall gain or loss $10,736.00, first income year $2,000.00, rate of return 0.200000000000 per interval
 A benefit dated inside an interval: refused | 2021-22; another entity with aggregated turnover of $150,000,000.00, assets of $400,000,000.00 and financial assets of $120,000,000.00; 2 financial benefits from 2021-07-01 to 2025-06-30 in 12-month intervals, a qualifying security; compounding | Refused: financial benefit 2: falls inside an interval; the amount the rate applies to must then have regard to its timing (s 230-135(6)), which this worksheet does not apply. Date each benefit on start or an interval's last day
-A rate of return of exactly 300% an interval: refused | 2021-22; another entity with aggregated turnover of $150,000,000.00, assets of $400,000,000.00 and financial assets of $120,000,000.00; 2 financial benefits from 2021-07-01 to 2025-06-30 in 12-month intervals, a qualifying security; compounding | Refused: the rate of return per interval falls outside -75% to 300%, the bounds of this worksheet
+A rate of return of exactly 300% an interval: refused | 2021-22; another entity with aggregated turnover of $150,000,000.00, assets of $400,000,000.00 and financial assets of $120,000,000.00; 2 financial benefits from 2021-07-01 to 2025-06-30 in 12-month intervals, a qualifying security; compounding | Refused: the rate of return per interval is -75% or less, or 300% or more, beyond the bounds of this worksheet
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
