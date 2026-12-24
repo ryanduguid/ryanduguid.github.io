@@ -61,7 +61,7 @@
         <p class="lead-note">
           Each entry names the trigger, what it affects, what stays correct and the step that settles it.
         </p>
-        <p class="page-meta">Published 16 September 2026. Last reviewed 20 December 2026. The 22 September review qualifies PSC-1 and PSC-2 and records the published workbook difference; the other entries retain their review scope.</p>
+        <p class="page-meta">Published 16 September 2026. Last reviewed 23 December 2026. The 22 September review qualified PSC-1 and PSC-2 and recorded the published workbook difference. The 23 December review reran the triggers on payday-super-checker 1.0.2 and ato-benchmark-compare 1.0.3.</p>
       </header>
       <div class="article-layout site-shell">
         <nav class="article-toc" aria-label="On this page">
@@ -103,7 +103,7 @@
                 <tr>
                   <th scope="row">Limitation</th>
                   <td>The tool answers, and the answer rests on something the reader should be told.</td>
-                  <td>This page, and <code>LIMITATIONS.md</code> in each package.</td>
+                  <td>This page, and <code>LIMITATIONS.md</code> in the Payday Super and ATO benchmark packages.</td>
                 </tr>
               </tbody>
             </table>
@@ -111,12 +111,15 @@
             <p>
               Every entry below is declared at runtime by the tool that carries it, so a reader who runs the command sees the caveat whether or not they find this page. Publishing them together is for the reader deciding whether to run anything at all.
             </p>
+            <p>
+              The released files hold 3 more entries. <a href="https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.2/packages/payday-super-checker/LIMITATIONS.md">payday-super-checker 1.0.2</a> records PSC-3, that returned contributions rest on the rows and events you supply, and PSC-4, that receipt evidence is recorded as supplied and moves no verdict. <a href="https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v1.0.3/packages/ato-benchmark-compare/LIMITATIONS.md">ato-benchmark-compare 1.0.3</a> records ABC-2, that a benchmark the ATO prints as one figure is compared as that figure, with no range around it.
+            </p>
           </section>
 
           <section id="psc-1">
             <h2>Payday Super: an exposure estimate past the rate table is withheld unless asked for</h2>
             <p>
-              Recorded as PSC-1 against release <code>payday-super-checker/v0.1.4</code>. Release <code>payday-super-checker/v0.1.6</code> (20 September 2026) makes the extrapolation an opt-in: a default run withholds the estimate for the row instead.
+              Recorded as PSC-1 against release <code>payday-super-checker/v0.1.4</code>. Release <code>payday-super-checker/v0.1.6</code> (20 September 2026) makes the extrapolation an opt-in: a default run withholds the estimate for the row instead. Release <code>payday-super-checker/v1.0.2</code> (23 December 2026) keeps the opt-in, and its rate table ends on 31 March 2027.
             </p>
             <div class="table-scroll" role="region" aria-label="PSC-1" tabindex="0">
             <table aria-label="PSC-1" class="facts tool-table--wide">
@@ -141,11 +144,11 @@
                 </tr>
                 <tr>
                   <th scope="row">Declared at runtime</th>
-                  <td>Asking for the estimate is the first signal. A caveat on the result then names the table’s end date, the rate carried forward and the file to update. On a default run the caveat instead says the notional earnings and the SG charge estimate were not assessed for that row, and the five charge columns of <code>report.csv</code> are empty rather than nil.</td>
+                  <td>Asking for the estimate is the first signal. A caveat on the result then names the table’s end date, the rate carried forward and the file to update. On a default run the caveat instead says the notional earnings and the SG charge estimate were not assessed for that row, and the 5 charge columns of <code>report.csv</code> are empty rather than nil. In 1.0.2, when no late or unpaid row has an estimate, the console total and the review and evidence packs also say the SG charge is not assessed.</td>
                 </tr>
                 <tr>
                   <th scope="row">Human step</th>
-                  <td>Update the rate table from the ATO general interest charge rates page rather than passing <code>--allow-stale-gic</code>. Rerun and confirm the caveat is gone before relying on an exposure figure.</td>
+                  <td>Use a later release whose rate table covers the day, from crates.io or GitHub Releases, rather than passing <code>--allow-stale-gic</code>. The table is compiled into the program, so if you add a rate from the ATO general interest charge rates page yourself, rebuild it. Rerun and confirm the caveat is gone before relying on an exposure figure.</td>
                 </tr>
                 <tr>
                   <th scope="row">Status</th>
@@ -159,7 +162,7 @@
           <section id="psc-2">
             <h2>Payday Super: the payroll-to-super join degrades in four declared ways</h2>
             <p>
-              Recorded as PSC-2 against release <code>payday-super-checker/v0.1.4</code>. Each condition weakens the join that every verdict rests on, so a verdict can be wrong without any arithmetic being wrong. Release <code>payday-super-checker/v0.1.5</code> (20 September 2026) carries each warning into the report’s <code>caveats</code> column and the evidence pack; the four conditions are unchanged.
+              Recorded as PSC-2 against release <code>payday-super-checker/v0.1.4</code>. Each condition weakens the join that every verdict rests on, so a verdict can be wrong without any arithmetic being wrong. Release <code>payday-super-checker/v0.1.5</code> (20 September 2026) carries each warning into the report’s <code>caveats</code> column and the evidence pack; the 4 conditions are unchanged, and are the same in 1.0.2.
             </p>
             <div class="table-scroll" role="region" aria-label="PSC-2 conditions" tabindex="0">
             <table aria-label="PSC-2 conditions" class="facts tool-table--wide">
@@ -206,10 +209,13 @@
               Recorded as ABC-1 against release <code>ato-benchmark-compare/v0.1.7</code>. Release <code>ato-benchmark-compare/v0.1.8</code> (20 September 2026) gates the command line text, JSON and exit code on the buckets the mapping supplied. A bucket no account was mapped to reads <code>not_supplied</code> on both paths, and the key ratio stays the ATO’s published one where cost of sales was not supplied. The entry below describes 0.1.7.
             </p>
             <p>
-              A bucket a ratio needs is absent from the supplied totals, and reaches the comparison as exactly the nil that a genuine zero produces. Where that bucket is cost of sales and the business type’s key ratio is cost of sales to turnover, the ATO’s own fallback to total expenses triggers on that nil, so the effect also reaches which ratio is marked key. The two output paths resolve this differently, on purpose, for the same comparison.
+              Release <code>ato-benchmark-compare/v1.0.3</code> (23 December 2026) keeps that gate. A mapping row that matches no account in the export, or whose account has no readable amount, leaves its whole bucket out, so the ratios that need it read <code>not_supplied</code>. The command can still exit 0, so read each result, not the exit code alone.
             </p>
             <p>
-              This is not the same as a profit and loss account with no mapping entry. The tool raises a mapping error listing the first 20 unmapped rows and a count of any beyond that, and the command line exits before any comparison happens, so that input reaches neither output path. The trigger here is a bucket that no account was mapped <em>to</em>: the mapping is complete, the bucket simply has nothing in it.
+              A bucket a ratio needs is absent from the supplied totals, and reaches the comparison as exactly the nil that a genuine zero produces. Where that bucket is cost of sales and the business type’s key ratio is cost of sales to turnover, that nil triggers the ATO’s own fallback to total expenses, which can change the ratio marked key. The 2 output paths resolve this differently, on purpose.
+            </p>
+            <p>
+              This is not the same as a profit and loss account with no mapping entry. The tool raises a mapping error listing the first 20 unmapped rows and counting the rest, and the command line exits before any comparison, so that input reaches neither output path. Here the mapping is complete, but a bucket is empty.
             </p>
             <div class="table-scroll" role="region" aria-label="ABC-1 output paths" tabindex="0">
             <table aria-label="ABC-1 output paths" class="facts tool-table--wide">
@@ -338,7 +344,7 @@
         "description": "Cases where these accounting tools return a figure you should not read at face value, with the trigger and what stays correct.",
         "inLanguage": "en-AU",
         "datePublished": "2026-09-16",
-        "dateModified": "2026-12-20",
+        "dateModified": "2026-12-23",
         "license": "https://duguid.com.au/privacy/#licences",
         "author": { "@type": "Person", "@id": "https://duguid.com.au/about/#person", "name": "Ryan Duguid" },
         "publisher": { "@type": "Person", "@id": "https://duguid.com.au/about/#person", "name": "Ryan Duguid" },

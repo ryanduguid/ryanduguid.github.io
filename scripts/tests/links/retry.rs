@@ -323,3 +323,15 @@ fn transient_warning_annotations_escape_workflow_command_characters() {
         "a.html: https://x.test/a%2520b -> HTTP 503%0D%0Anext"
     );
 }
+
+/// crates.io answers 404 unless the request accepts a web page.
+#[test]
+fn a_page_is_asked_for_as_a_web_page() {
+    let harness = Harness::new(vec![ok(200, "https://crates.io/crates/gst-review", "")]);
+    harness.run(|c| {
+        c.fetch_final_url("https://crates.io/crates/gst-review")
+            .unwrap()
+    });
+    let headers = harness.script.borrow().headers[0].clone();
+    assert!(headers.contains(&("Accept".into(), "text/html,*/*;q=0.8".into())));
+}

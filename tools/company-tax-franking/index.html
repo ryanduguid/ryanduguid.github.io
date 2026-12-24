@@ -60,7 +60,7 @@ tool: company-tax-franking
         <div class="article-intro">
           <h1>{{ tool.name }}</h1>
           <p class="lead-note">The company tax and franking worksheets run the base rate entity test, track the franking account and check the Division 203 benchmark rule.</p>
-    {% include tool-meta.html published="24 August 2026" reviewed="23 November 2026" %}
+    {% include tool-meta.html published="24 August 2026" reviewed="23 December 2026" %}
 {% include tool-facts.html %}
           <div class="article-actions">
             <a class="button" href="#get-it">Install the-exchequer-tally</a>
@@ -69,9 +69,9 @@ tool: company-tax-franking
         </div>
         <section class="article-preview" aria-labelledby="bre-preview-title">
           <h2 id="bre-preview-title">Test base rate entity status</h2>
-          <pre class="copyable" tabindex="0" role="region" aria-label="Base rate entity test preview command"><code>uvx --from the-exchequer-tally==0.1.7 the-exchequer-tally bre-test --fy 2025 --turnover 4500000 --assessable 800000 --passive 120000</code></pre>
+          <pre class="copyable" tabindex="0" role="region" aria-label="Base rate entity test preview command"><code>uvx --from the-exchequer-tally==1.0.3 the-exchequer-tally bre-test --fy 2025 --turnover 4500000 --assessable 800000 --passive 120000</code></pre>
           <p class="preview-result"><strong>25.0%</strong> applicable rate (15.00% passive income)</p>
-          <p>Fictional 2025 inputs in v0.1.7; exits 0 and does not set a franking rate. <a href="#worked-example">See the full output and refusal check</a>.</p>
+          <p>Fictional 2025 inputs in v1.0.3; exits 0 and does not set a franking rate. <a href="#worked-example">See the full output and refusal check</a>.</p>
         </section>
       </header>
       <div class="article-layout site-shell">
@@ -106,8 +106,10 @@ tool: company-tax-franking
     <ul>
       <li>Tests whether a company is a base rate entity for a given financial year, against the aggregated turnover threshold and the 80% passive income test.</li>
       <li>Tracks a franking account ledger and checks franking deficit tax and any offset reduction for supported debit types, subject to the conditions under Common questions.</li>
-      <li>Checks distributions in a franking period against the Division 203 benchmark rule, for over-franking tax and franking debit shortfalls.</li>
+      <li>Checks distributions in a franking period against the Division 203 benchmark rule, for over-franking tax and franking debit shortfalls. If distributions fall in both halves of the income year, it refuses until you state whether the company is private, because that sets the franking period.</li>
+      <li>Works a company tax statement from taxable income or a tax loss to the amount due or refundable, for 2020-21 to 2026-27. It takes the outcome of each prior-year loss test as you state it, and includes the loss carry back offset for the years that have one.</li>
     </ul>
+    <p>The rate test and the dividend statement take command-line options. The other worksheets read a JSON object, set out in the release instructions under <a href="#get-it">Get it</a>.</p>
     </section>
     <section id="limits">
     <h2>Limits</h2>
@@ -121,13 +123,14 @@ tool: company-tax-franking
         decisions with a registered practitioner.
       </p>
     </blockquote>
+    <p>The benchmark check assumes a 1 July to 30 June income year and does not model substituted accounting periods or the section 203-20 exemption for listed public companies. The company tax statement refuses consolidated groups, foreign residents and part-year loss deductions.</p>
     </section>
     <section id="get-it" class="install-panel">
     <h2>Get it</h2>
-    <p class="install-needs">Needs Python 3.10 or later. The command installs v0.1.7 under the <a href="https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v0.1.7/packages/the-exchequer-tally/LICENSE">MIT License</a>.</p>
-    <pre tabindex="0" role="region" aria-label="Company tax checker installation command"><code>python -m pip install "the-exchequer-tally==0.1.7"</code></pre>
-    <p><a href="https://pypi.org/project/the-exchequer-tally/0.1.7/">Published package</a> and <a href="https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v0.1.7/packages/the-exchequer-tally/README.md#quickstart">release instructions</a>.</p>
-    <p>The current release, <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.0">the-exchequer-tally/v1.0.0</a>, published on 25 November 2026, replaces the Python package with an executable for Linux x86_64 and Windows x86_64, with provenance attestations, under the <a href="https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.0/packages/the-exchequer-tally/LICENSE">GNU Affero General Public License v3.0 or later</a>. It needs no Python. Run on 26 November 2026, it printed this page’s rate test and its refusal for this page’s inputs with the same message and exit code as the pinned release. The command above stays pinned to the Python release so the example stays reproducible.</p>
+    <p class="install-needs">Needs Rust 1.99 or later to build from crates.io. The command installs v1.0.3 under the <a href="https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.3/packages/the-exchequer-tally/LICENSE">GNU Affero General Public License v3.0 or later</a>.</p>
+    <pre tabindex="0" role="region" aria-label="Company tax checker installation command"><code>cargo install the-exchequer-tally --locked --version 1.0.3</code></pre>
+    <p><a href="https://crates.io/crates/the-exchequer-tally/1.0.3">Published package</a> and <a href="https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.3/packages/the-exchequer-tally/README.md">release instructions</a>.</p>
+    <p>To skip the build, download the executable for Windows, Linux or macOS on x86_64 or aarch64 from the current release, <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.3">the-exchequer-tally/v1.0.3</a>, published on 23 December 2026 with provenance attestations. It needs no Python or Rust. The worked example runs the same version from PyPI. That is the final PyPI release: new versions go to crates.io and GitHub only.</p>
     <p><a href="https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-exchequer-tally">Source on GitHub</a> · Primary sources: <a href="https://www.ato.gov.au/tax-rates-and-codes/company-tax-rates">ATO company tax rates</a> and <a href="https://www.legislation.gov.au/C2004A05138/latest/text"><span>Division 203 of the <em>Income Tax Assessment Act 1997</em></span></a>.</p>
     <p>Software issue using fictional data? <a href="https://github.com/ryanduguid/australian-accounting/issues">Open an issue</a> or <a href="mailto:ryan@duguid.com.au?subject=Company%20tax%20and%20franking%20checks">email with the tool named in the subject</a>. If the email link does not open, the <a href="/contact/">contact page</a> spells the address out. Wrong rate, date or rule on this page? <a href="https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml">Report a correction</a>.</p>
     <!-- geo-blocks -->
@@ -136,13 +139,13 @@ tool: company-tax-franking
     <h2>Fictional worked example</h2>
     <p>With <a href="https://docs.astral.sh/uv/">uv installed</a>, run this pinned package directly. No clone or input file is needed.</p>
     <p>For the income year ending in 2025, use fictional aggregated turnover of $4,500,000, assessable income of $800,000 and base rate entity passive income of $120,000. The caller must establish those classifications before running the test.</p>
-    <pre tabindex="0" role="region" aria-label="Fictional company tax checker command"><code>uvx --from the-exchequer-tally==0.1.7 the-exchequer-tally bre-test --fy 2025 --turnover 4500000 --assessable 800000 --passive 120000</code></pre>
-    <p>Selected output from release 0.1.7, verified on 26 September 2026. The command exits 0 and also prints its statutory basis and review boundary.</p>
+    <pre tabindex="0" role="region" aria-label="Fictional company tax checker command"><code>uvx --from the-exchequer-tally==1.0.3 the-exchequer-tally bre-test --fy 2025 --turnover 4500000 --assessable 800000 --passive 120000</code></pre>
+    <p>Selected output from release 1.0.3, verified on 23 December 2026. The command exits 0 and also prints its statutory basis and review boundary.</p>
     <pre tabindex="0" role="region" aria-label="Expected company tax checker output"><code>Passive Income Ratio:    15.00% (&lt;= 80%: True)
 Base Rate Entity:        True
 Applicable Tax Rate:     25.0%</code></pre>
     <h3>Try a refusal</h3>
-    <p>Change <code>--fy 2025</code> to <code>--fy 2017</code>. Release 0.1.7 has no bundled rate table for that year. It exits 2 and returns no rate.</p>
+    <p>Change <code>--fy 2025</code> to <code>--fy 2017</code>. Release 1.0.3 has rate tables for 2017-18 to 2026-27 only. It exits 2 and returns no rate.</p>
     <p>This verifies the published command’s behaviour on fictional inputs. It does not determine the maximum franking rate, which uses prior-year facts, or replace review of the company’s circumstances.</p>
     </section>
     <section id="common-questions" class="faq-section">
@@ -184,7 +187,7 @@ Applicable Tax Rate:     25.0%</code></pre>
       "description": "Inspect company tax and franking worksheets from operator-established facts. Have a registered tax agent review the tax position before relying on a result.",
       "inLanguage": "en-AU",
       "datePublished": "2026-08-24",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-23",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"
@@ -239,7 +242,7 @@ Applicable Tax Rate:     25.0%</code></pre>
       "name": "Company tax and franking worksheets",
       "description": "Inspect company tax and franking worksheets from operator-established facts. Have a registered tax agent review the tax position before relying on a result.",
       "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Windows x86_64, Linux x86_64",
+      "operatingSystem": "Windows, Linux, macOS on x86_64 and aarch64",
       "url": "https://duguid.com.au/tools/company-tax-franking/",
       "@id": "https://duguid.com.au/tools/company-tax-franking/#software",
       "author": {
@@ -251,16 +254,17 @@ Applicable Tax Rate:     25.0%</code></pre>
       "isAccessibleForFree": true,
       "inLanguage": "en-AU",
       "datePublished": "2026-08-24",
-      "dateModified": "2026-11-25",
+      "dateModified": "2026-12-23",
       "alternateName": [
         "Company tax rate and franking account checker",
         "the-exchequer-tally",
         "Company tax and franking checks"
       ],
-      "softwareVersion": "1.0.0",
+      "softwareVersion": "1.0.3",
       "codeRepository": "https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-exchequer-tally",
-      "license": "https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.0/packages/the-exchequer-tally/LICENSE",
+      "license": "https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.3/packages/the-exchequer-tally/LICENSE",
       "sameAs": [
+        "https://crates.io/crates/the-exchequer-tally",
         "https://pypi.org/project/the-exchequer-tally/"
       ],
       "offers": {

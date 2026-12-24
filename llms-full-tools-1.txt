@@ -16,11 +16,11 @@ Source: https://duguid.com.au/tools/
 
 Browse collections or find a business calculator. Each tool links to its version’s licence.
 
-Last reviewed 20 December 2026.
+Last reviewed 23 December 2026.
 
 ## Try a worked example
 
-Understand why profit and cash differ: A delayed receipt creates a cash shortfall. Read in your browser; Excel optional. Use accounting functions in Excel: Download Ozzit and try ten worked formulas. Microsoft 365 or Excel 2024 or later. Review a month-end close: Inspect eight exceptions in a fictional close. Read in your browser; Git and Rust to rerun. Calculate a Coal LSL levy: Calculate eligible wages with the formula visible. Browser; nothing to install. Check a BAS pack before manager review: See missing work and unresolved items in a sample pack. Executable runs without Python or Rust.
+Understand why profit and cash differ: A delayed receipt creates a cash shortfall. Read in your browser; Excel optional. Use accounting functions in Excel: Download Ozzit and try ten worked formulas. Microsoft 365 or Excel 2024 or later. Review a month-end close: Inspect 9 exceptions in a fictional close. Read in your browser; the close-control program to rerun. Calculate a Coal LSL levy: Calculate eligible wages with the formula visible. Browser; nothing to install. Check a BAS pack before manager review: See missing work and unresolved items in a sample pack. Executable runs without Python or Rust.
 
 ## Browse by collection
 
@@ -50,7 +50,7 @@ Rust
 
 Boundary
 
-Read-only Xero scope; no ledger writes.
+Read-only Xero scopes; no ledger writes.
 
 Try an example Source code Last commit 22 December 2026
 
@@ -74,13 +74,13 @@ Calculates cost-to-cost revenue, contract assets or liabilities and profit fade 
 
 Delivery
 
-Python
+Rust
 
 Boundary
 
 Review aid under AASB 15, not an accounting determination.
 
-Try an example Source code Last commit 21 December 2026
+Try an example Source code Last commit 23 December 2026
 
 Calculate
 
@@ -92,13 +92,13 @@ Classifies supplied receipt evidence against the ordinary deadline of 7 business
 
 Delivery
 
-Python
+Rust
 
 Boundary
 
 Missing receipt evidence stays at risk; the tool does not infer payment.
 
-Try an example Source code Reproduce the evaluation Last commit 22 December 2026
+Try an example Source code Reproduce the evaluation Last commit 23 December 2026
 
 ### ATO small business benchmark comparison tool
 
@@ -106,13 +106,13 @@ Maps a profit and loss to published ATO categories and shows each ratio beside t
 
 Delivery
 
-Python
+Rust
 
 Boundary
 
 A comparison is not an audit finding or compliance conclusion.
 
-Try an example Source code Last commit 21 December 2026
+Try an example Source code Last commit 23 December 2026
 
 ### Coal LSL levy calculator
 
@@ -142,7 +142,7 @@ Boundary
 
 Does not invent arrangements, intentions or beneficiary facts.
 
-Try an example Source code Last commit 16 December 2026
+Try an example Source code Last commit 23 December 2026
 
 ### Company tax and franking worksheets
 
@@ -156,7 +156,7 @@ Boundary
 
 Requires verified income composition, distributions and ledger inputs.
 
-Try an example Source code Last commit 16 December 2026
+Try an example Source code Last commit 23 December 2026
 
 ### Ozzit
 
@@ -202,7 +202,7 @@ Boundary
 
 PASS applies to the configured checks. A human approves the close.
 
-Try an example Source code Last commit 21 December 2026
+Try an example Source code Last commit 23 December 2026
 
 Inspect
 
@@ -229,7 +229,7 @@ Try an example Source code Last commit 22 December 2026
 
 ## Before using a tool
 
-Delivery ranges from browser tools to Python packages, an MCP server and agent skills. An MCP server is a standard way to hand an AI assistant a fixed set of tools. Start with fictional data and keep the stated boundary in view.
+Delivery ranges from browser tools to command-line programs, an MCP server and agent skills. An MCP server is a standard way to hand an AI assistant a fixed set of tools. Start with fictional data and keep the stated boundary in view.
 
 Three tools carry reproducible evaluations against fixed releases. See what these tools refuse, known limitations and AI governance for accounting firms before adopting a workflow.
 
@@ -255,7 +255,7 @@ OpenAccountants tax guides for coding agents Xero Python SDK (official) Xero Nod
 - find a business calculator: https://duguid.com.au/tools/business-calculators/
 - Understand why profit and cash differ: A delayed receipt creates a cash shortfall. Read in your browser; Excel optional.: https://duguid.com.au/examples/profit-vs-cash-flow/
 - Use accounting functions in Excel: Download Ozzit and try ten worked formulas. Microsoft 365 or Excel 2024 or later.: https://duguid.com.au/tools/ozzit/
-- Review a month-end close: Inspect eight exceptions in a fictional close. Read in your browser; Git and Rust to rerun.: https://duguid.com.au/tools/monthly-close-controls/
+- Review a month-end close: Inspect 9 exceptions in a fictional close. Read in your browser; the close-control program to rerun.: https://duguid.com.au/tools/monthly-close-controls/
 - Calculate a Coal LSL levy: Calculate eligible wages with the formula visible. Browser; nothing to install.: https://duguid.com.au/tools/coal-lsl-levy/
 - Check a BAS pack before manager review: See missing work and unresolved items in a sample pack. Executable runs without Python or Rust.: https://duguid.com.au/tools/workpaper-review-gate/
 - 25 calculators Individual tax calculators: Income tax, take-home pay, study loans, super contributions, salary packaging and offsets.: https://duguid.com.au/tools/individual-tax/
@@ -335,11 +335,11 @@ One section quotes the refusal scenarios from DrDebits, an external prompt guide
 
 Each refusal below is recorded against the release named beside it. Where a newer release exists, the refusal was not rechecked against it; the changelog lists current releases.
 
-Published 4 September 2026. Last reviewed 23 November 2026.
+Published 4 September 2026. Last reviewed 23 December 2026.
 
 ## Fictional inputs
 
-Every run below used repository fixtures or a 2-row file written for this page. None of it is client, taxpayer, payroll or credential data. Each command was run on 4 September 2026 against the tagged release commit named in its section, so the output can be reproduced from that commit.
+Every run below used repository fixtures or a 2-row file written for this page. None of it is client, taxpayer, payroll or credential data. Unless a section gives another date, each command was run on 4 September 2026 against the tagged release commit named in its section, so the output can be reproduced from that commit.
 
 A refusal never decides the matter. It returns the file, the pack or the question to a person with the reason attached.
 
@@ -381,6 +381,8 @@ EMP009,2026-08-20,100.00,2026-08-21,2026-09-03,no,no,,no
 Row | Verdict | Reason | Human step
 Row 2, QE day 2026-08-06 | AT_RISK | No fund receipt date supplied; the statutory test is receipt by the fund under SGAA s 18C(1) | Fill the fund receipt date from the clearing house or fund, then rerun.
 Row 3, QE day 2026-08-20 | UNKNOWN, between LATE or ON_TIME | In this example an earlier row could have extended the deadline to 3 September 2026 under s 18C(2) item 4, but the file does not evidence an eligible contribution received by the fund, applied to that earlier QE day and on time | Reconcile the fund receipt and statutory allocation before deciding between the candidate verdicts. The run exits 2.
+
+Release payday-super-checker/v1.0.2, run on 23 December 2026 with separate fictional files, returns UNKNOWN in 2 more cases. One is a deadline that turns on whether 28 September, 3 November, 24 December or 31 December 2026 is a business day; the row lists the possible due dates. The other is a contribution marked returned_by_fund with no dated events showing what came back. Neither row carries SG charge figures. Both runs exit 2. Confirm the holiday’s status, or supply the dated return with --events, then rerun.
 
 ## Aus Accounting MCP
 
@@ -550,6 +552,7 @@ A refusal shows that a configured gate tripped on the supplied input. It does no
 - failing_movement.csv: https://github.com/ryanduguid/accounting-review-pipeline/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/contracts/xero-trial-balance-v1/fixtures/failing_movement.csv
 - failing_ytd.csv: https://github.com/ryanduguid/accounting-review-pipeline/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/contracts/xero-trial-balance-v1/fixtures/failing_ytd.csv
 - Payday Super timing: https://duguid.com.au/tools/payday-super/
+- business day: https://duguid.com.au/tools/payday-super/business-days/#unresolved-days
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
 - refuse_div7a: https://github.com/ryanduguid/australian-accounting/blob/6c64b76d8aa485aa4dc3ed66849304f6bf400af9/apps/aus-accounting-mcp/aus_accounting_mcp/server.py
 - DrDebits: https://github.com/ryanduguid/DrDebits
@@ -573,7 +576,7 @@ A refusal is a question handed back. A limitation is an answer you should not re
 
 Each entry names the trigger, what it affects, what stays correct and the step that settles it.
 
-Published 16 September 2026. Last reviewed 20 December 2026. The 22 September review qualifies PSC-1 and PSC-2 and records the published workbook difference; the other entries retain their review scope.
+Published 16 September 2026. Last reviewed 23 December 2026. The 22 September review qualified PSC-1 and PSC-2 and recorded the published workbook difference. The 23 December review reran the triggers on payday-super-checker 1.0.2 and ato-benchmark-compare 1.0.3.
 
 ## What belongs here
 
@@ -582,25 +585,27 @@ Three kinds of boundary run through these tools, and only one of them belongs on
 Kind | What happens | Where it is recorded
 Scope | The tool never attempts it. | Each tool page, and the "what it does not do" section of each repository README.
 Refusal | The tool stops and returns the question to a person with the reason attached. | What these tools refuse.
-Limitation | The tool answers, and the answer rests on something the reader should be told. | This page, and LIMITATIONS.md in each package.
+Limitation | The tool answers, and the answer rests on something the reader should be told. | This page, and LIMITATIONS.md in the Payday Super and ATO benchmark packages.
 
 Every entry below is declared at runtime by the tool that carries it, so a reader who runs the command sees the caveat whether or not they find this page. Publishing them together is for the reader deciding whether to run anything at all.
 
+The released files hold 3 more entries. payday-super-checker 1.0.2 records PSC-3, that returned contributions rest on the rows and events you supply, and PSC-4, that receipt evidence is recorded as supplied and moves no verdict. ato-benchmark-compare 1.0.3 records ABC-2, that a benchmark the ATO prints as one figure is compared as that figure, with no range around it.
+
 ## Payday Super: an exposure estimate past the rate table is withheld unless asked for
 
-Recorded as PSC-1 against release payday-super-checker/v0.1.4. Release payday-super-checker/v0.1.6 (20 September 2026) makes the extrapolation an opt-in: a default run withholds the estimate for the row instead.
+Recorded as PSC-1 against release payday-super-checker/v0.1.4. Release payday-super-checker/v0.1.6 (20 September 2026) makes the extrapolation an opt-in: a default run withholds the estimate for the row instead. Release payday-super-checker/v1.0.2 (23 December 2026) keeps the opt-in, and its rate table ends on 31 March 2027.
 
 Field | Detail
 Trigger | Any day in the notional earnings period falls after the last quarter recorded in the tool’s general interest charge table, and the run was started with --allow-stale-gic. Without that flag the row keeps its verdict, its days late and its shortfall and carries no SG charge estimate at all, with a caveat naming the day, the last quarter on record and the file to update. The MCP server has no equivalent option. The published server, aus-accounting-mcp 0.17.2, pins checker 0.2.3, so a result it returns never carries an extrapolated figure. The tagged 0.1.6 Excel workbook differs: it extrapolates after 31 December 2026. The workbook version note records the 0.1.7 correction and verification scope.
 Effect | With the flag, the last known quarterly rate is carried forward, so the notional earnings component under SGAA 1992 s 19A compounds at a rate the ATO has not published for that quarter. The administrative uplift under s 19B(1) is a percentage of shortfalls plus notional earnings, so every scenario with a non-zero uplift moves with the extrapolated figure. The percentage is not fixed: it spans 0% for the low estimate (clean 24-month history with a voluntary disclosure inside 30 days) to 60% for the high estimate (prior history, no disclosure). Both exposure totals move, including the low one: the notional earnings are added into each total before the uplift, so only the low estimate’s uplift component is unmoved, because 0% of a larger base is still nil. Do not read the low estimate as a rate-independent floor.
 Unaffected by this rate issue | The verdict calculation does not use the GIC table. All 6 verdicts, ON_TIME, AT_RISK, LATE, UNPAID, UNKNOWN and SKIPPED, are decided by the deadline and fund receipt tests, which never read the rate table. Deadlines, business-day arithmetic, matched and remitted amounts, and the SG shortfall itself are unaffected. The exposure estimate is the only consumer of the rate. Separately, the receipt amount limitation and the matching limitations below can affect a verdict. A sound verdict does not make the row’s figures sound: a LATE or UNPAID row carries the exposure estimate this entry qualifies when the run asked for it, and shows none on a default run past the table; a SKIPPED row has no estimate to qualify.
-Declared at runtime | Asking for the estimate is the first signal. A caveat on the result then names the table’s end date, the rate carried forward and the file to update. On a default run the caveat instead says the notional earnings and the SG charge estimate were not assessed for that row, and the five charge columns of report.csv are empty rather than nil.
-Human step | Update the rate table from the ATO general interest charge rates page rather than passing --allow-stale-gic. Rerun and confirm the caveat is gone before relying on an exposure figure.
+Declared at runtime | Asking for the estimate is the first signal. A caveat on the result then names the table’s end date, the rate carried forward and the file to update. On a default run the caveat instead says the notional earnings and the SG charge estimate were not assessed for that row, and the 5 charge columns of report.csv are empty rather than nil. In 1.0.2, when no late or unpaid row has an estimate, the console total and the review and evidence packs also say the SG charge is not assessed.
+Human step | Use a later release whose rate table covers the day, from crates.io or GitHub Releases, rather than passing --allow-stale-gic. The table is compiled into the program, so if you add a rate from the ATO general interest charge rates page yourself, rebuild it. Rerun and confirm the caveat is gone before relying on an exposure figure.
 Status | Narrowed in v0.1.6. The extrapolation used to run behind a caveat the reader had to notice, which put an unpublished rate into both exposure totals by default. It is now an opt-in, so a default run either has a published rate for every day of the period or withholds the estimate for that row. The shortfall figure is reported either way; its reliability still depends on the supplied amounts and matching evidence.
 
 ## Payday Super: the payroll-to-super join degrades in four declared ways
 
-Recorded as PSC-2 against release payday-super-checker/v0.1.4. Each condition weakens the join that every verdict rests on, so a verdict can be wrong without any arithmetic being wrong. Release payday-super-checker/v0.1.5 (20 September 2026) carries each warning into the report’s caveats column and the evidence pack; the four conditions are unchanged.
+Recorded as PSC-2 against release payday-super-checker/v0.1.4. Each condition weakens the join that every verdict rests on, so a verdict can be wrong without any arithmetic being wrong. Release payday-super-checker/v0.1.5 (20 September 2026) carries each warning into the report’s caveats column and the evidence pack; the 4 conditions are unchanged, and are the same in 1.0.2.
 
 Condition in the supplied exports | Effect on matching
 Either file has a blank employee id on any row | Matching falls back to employee name. Two employees sharing a name are merged.
@@ -618,9 +623,11 @@ Human step. Re-export with an employee id column on both files, a pay-period-end
 
 Recorded as ABC-1 against release ato-benchmark-compare/v0.1.7. Release ato-benchmark-compare/v0.1.8 (20 September 2026) gates the command line text, JSON and exit code on the buckets the mapping supplied. A bucket no account was mapped to reads not_supplied on both paths, and the key ratio stays the ATO’s published one where cost of sales was not supplied. The entry below describes 0.1.7.
 
-A bucket a ratio needs is absent from the supplied totals, and reaches the comparison as exactly the nil that a genuine zero produces. Where that bucket is cost of sales and the business type’s key ratio is cost of sales to turnover, the ATO’s own fallback to total expenses triggers on that nil, so the effect also reaches which ratio is marked key. The two output paths resolve this differently, on purpose, for the same comparison.
+Release ato-benchmark-compare/v1.0.3 (23 December 2026) keeps that gate. A mapping row that matches no account in the export, or whose account has no readable amount, leaves its whole bucket out, so the ratios that need it read not_supplied. The command can still exit 0, so read each result, not the exit code alone.
 
-This is not the same as a profit and loss account with no mapping entry. The tool raises a mapping error listing the first 20 unmapped rows and a count of any beyond that, and the command line exits before any comparison happens, so that input reaches neither output path. The trigger here is a bucket that no account was mapped to: the mapping is complete, the bucket simply has nothing in it.
+A bucket a ratio needs is absent from the supplied totals, and reaches the comparison as exactly the nil that a genuine zero produces. Where that bucket is cost of sales and the business type’s key ratio is cost of sales to turnover, that nil triggers the ATO’s own fallback to total expenses, which can change the ratio marked key. The 2 output paths resolve this differently, on purpose.
+
+This is not the same as a profit and loss account with no mapping entry. The tool raises a mapping error listing the first 20 unmapped rows and counting the rest, and the command line exits before any comparison, so that input reaches neither output path. Here the mapping is complete, but a bucket is empty.
 
 Behaviour | Command line text and JSON | Python library payload
 A ratio whose buckets were not supplied | Emitted as a computed figure, typically 0.0000, with no marker separating it from an established nil. | Value withheld as null, status not_supplied.
@@ -674,6 +681,8 @@ The page is a register of limitations found and confirmed, not a proof that none
 ## Links
 
 - What these tools refuse: https://duguid.com.au/tools/refusals/
+- payday-super-checker 1.0.2: https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.2/packages/payday-super-checker/LIMITATIONS.md
+- ato-benchmark-compare 1.0.3: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v1.0.3/packages/ato-benchmark-compare/LIMITATIONS.md
 - workbook version note: https://duguid.com.au/tools/payday-super/#workbook-versions
 - receipt amount limitation: https://duguid.com.au/tools/payday-super/#receipt-amount
 - Evaluations: https://duguid.com.au/evaluate/
@@ -698,7 +707,7 @@ Source: https://duguid.com.au/tools/ai-governance-accounting-firms/
 
 Deterministic calculations, documented human oversight and reproducible evidence support compliance with applicable professional and statutory obligations. This guide maps Australian legislation, professional standards, regulator guidance and voluntary governance controls for accounting firms adopting AI in 2026-27; it is not legal advice.
 
-Published 9 December 2026. Last reviewed 19 December 2026. Covers APP 1.7-1.9 commencing from 10 December 2026, TPB(GS) 55/2026 (issued 22 July 2026) and ATO 25 November 2026 draft AI guidance (consultation closing 15 January 2027).
+Published 9 December 2026. Last reviewed 24 December 2026. Covers APP 1.7-1.9 commencing from 10 December 2026, TPB(GS) 55/2026 (issued 22 July 2026) and ATO 25 November 2026 draft AI guidance (consultation closing 15 January 2027).
 
 ## Four levels of authority
 
@@ -778,7 +787,7 @@ Deterministic local tools separate statutory arithmetic from language-model draf
 - Works with Claude: hosted Streamable HTTP evaluation route for fictional inputs alongside local stdio setup and cloud-model boundary notes.
 - Monthly Close Controls: deterministic month-end close checks and exception outputs designed for human sign-off.
 - Reproducible evaluations and Evidence and Assurance: pinned test cases, release provenance and explicit review boundaries.
-- au-ai-governance-tpb-privacy skill: structured governance workflow in tagged release v0.15.0 of australian-accounting-skills.
+- au-ai-governance-tpb-privacy skill: structured governance workflow in tagged release v0.17.0 of australian-accounting-skills.
 
 ## Links
 
@@ -790,7 +799,7 @@ Deterministic local tools separate statutory arithmetic from language-model draf
 - Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
 - Reproducible evaluations: https://duguid.com.au/evaluate/
 - Evidence and Assurance: https://duguid.com.au/evidence/
-- au-ai-governance-tpb-privacy skill: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.15.0/.claude/skills/au-ai-governance-tpb-privacy/SKILL.md
+- au-ai-governance-tpb-privacy skill: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.17.0/.claude/skills/au-ai-governance-tpb-privacy/SKILL.md
 
 ---
 
@@ -987,13 +996,13 @@ Eligible wages vary each month. Do not set a fixed or automatic levy payment fro
 
 Source: https://duguid.com.au/tools/payday-super/
 
-> Current release payday-super-checker v0.2.3. Inspect a fictional $120 contribution, its AT_RISK result and fund receipt evidence. Review aid.
+> Current release payday-super-checker v1.0.2. Inspect a fictional $120 contribution, its AT_RISK result and fund receipt evidence. Review aid.
 
 # Payday Super receipt evidence
 
 The checker keeps each super contribution at risk until its fund receipt evidence proves it arrived on time.
 
-Current release payday-super-checker v0.2.3, 30 October 2026, from the australian-accounting repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 23 December 2026.
+Current release payday-super-checker v1.0.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
 
 ## Fictional worked example
 
@@ -1009,7 +1018,7 @@ Receipt amount matters. A fund receipt date alone does not establish full paymen
 
 The contribution amount this check tests is set by the super guarantee rate, kept as a maintained table on this site.
 
-The fixed evaluation stays pinned to v0.1.3; the command below stays pinned to v0.1.9 so its result remains reproducible.
+The fixed evaluation stays pinned to v0.1.3; the command below is pinned to v1.0.2 so its result remains reproducible.
 
 ## Receipt dates and amounts
 
@@ -1025,27 +1034,33 @@ matched_amount is the supplied amount associated with the payday. It takes prece
 
 For the $120 obligation in this example, a timely $60 matched receipt returns UNPAID, not full payment. A timely $120 matched receipt returns ON_TIME only on the supplied facts. Late receipt returns LATE; a receipt date before the remittance date is rejected. Resolve unmatched records and contradictory evidence before relying on any result.
 
+Returned contributions and unsettled dates stay open. Mark a contribution the fund sent back with returned_by_fund, or list dated returns and receipts in an --events file. The row stays UNKNOWN unless the events show that the fund kept and allocated the full amount. A payday whose result turns on 28 September, 3 November, 24 December or 31 December 2026 also reads UNKNOWN, with each possible due date, because the checker treats their business day status as unsettled.
+
+The Xero import does not read Super Payment Date as the day you paid. If that leaves a payment undated, the import leaves the date blank and exits 2.
+
 ## Workbook versions and limits
 
-Historical workbooks can assume full receipt when a receipt date has no amount and can extrapolate GIC beyond their covered period. The recorded workbook coverage ends on 31 December 2026; a later period must remain Not assessed unless covered rates are supplied. The CLI option --allow-stale-gic is an explicit override, not current-rate evidence. Do not rely on those amounts without checking the workbook’s Review Checks and rate coverage.
+Historical workbooks can assume full receipt when a receipt date has no amount and can extrapolate GIC beyond their covered period. GIC rates in release 0.2.3 end on 31 December 2026. The 1.0.2 checker and the workbook in its source, which shows engine version 1.0.0, cover periods to 31 March 2027; a later period must remain Not assessed unless covered rates are supplied. The CLI option --allow-stale-gic is an explicit override, not current-rate evidence. Do not rely on those amounts without checking the workbook’s Review Checks and rate coverage.
 
-The current source workbook withholds rate-dependent totals if any row needs an uncovered rate. A PyPI install does not install the workbook. The 22 September verification record identifies the tested files and hashes. Those checks do not establish parity for every input, option or later workbook. Read Review Checks before using row results; invalid input can leave a displayed verdict while the workbook is BLOCKED.
+The current source workbook withholds rate-dependent totals if any row needs an uncovered rate. A PyPI install does not install the workbook, and neither does cargo install. The 22 September verification record identifies the tested files and hashes. Those checks do not establish parity for every input, option or later workbook. Read Review Checks before using row results; invalid input can leave a displayed verdict while the workbook is BLOCKED.
 
 ## Try the CSV without cloning
 
 With uv installed, download the fictional CSV as timely_remittance_no_receipt.csv. Open a terminal in that folder and run:
 
 ```
-uvx --from payday-super-checker==0.1.9 payday-super-check timely_remittance_no_receipt.csv --as-at 2026-08-20 --confirm-remittance-only -o payday-report.csv
+uvx --from payday-super-checker==1.0.2 payday-super-check timely_remittance_no_receipt.csv --as-at 2026-08-20 --confirm-remittance-only -o payday-report.csv
 ```
 
-The command downloads v0.1.9 from PyPI under the MIT License and writes payday-report.csv, replacing that file if it exists. Open it to find one AT_RISK contribution with due date 2026-08-17. The current release needs Python 3.14 or later and is Apache-2.0.
+The command downloads v1.0.2, the final PyPI release, under the GNU Affero General Public License v3.0 or later and writes payday-report.csv, replacing that file if it exists. Open it to find one AT_RISK contribution with due date 2026-08-17. Keep the version number: on a computer without a matching build, an unpinned install can fetch an old Python version without a warning.
+
+To keep the checker, run cargo install payday-super-checker --locked --version 1.0.2, which needs Rust 1.99 or later. Or download the program for Windows, macOS or Linux from the v1.0.2 release and check it against SHA256SUMS. Later versions go to crates.io and GitHub Releases only.
 
 Check the matching evidence before relying on the exported file. If employee identifiers or pay period columns are missing, the join degrades and which super payment matches which payday can change. The current checker carries structural matching warnings into the report’s caveats column. Keep the console output with a historical report that omits them. Reconcile affected matches before using a verdict; a row labelled ON_TIME is not reliable evidence of the match itself. See Known limitations (PSC-2).
 
 Exit 0 records your remittance-only acknowledgement. It does not establish timely receipt. Omit --confirm-remittance-only to get the same verdict with exit 2 and a request to resolve or acknowledge the evidence gap.
 
-The fixed example above and the recorded public evaluation use release 0.1.3. Follow that evaluation’s revision and commands to reproduce the historical run. This quick trial uses release 0.1.9 and leaves the fund receipt decision with the reviewer.
+The fixed example above and the recorded public evaluation use release 0.1.3. Follow that evaluation’s revision and commands to reproduce the historical run. This quick trial uses release 1.0.2 and leaves the fund receipt decision with the reviewer.
 
 ## Evidence pack workflow
 
@@ -1071,7 +1086,7 @@ The ordinary timing pathway tests fund receipt within 7 business days of payday.
 
 Source on GitHub · Open an issue
 
-Alongside the receipt amount limitation, two further limitations are recorded against this tool: an extrapolated general interest charge rate past the end of the published table, and the ways the payroll-to-super join degrades when identifiers do not match. See Known limitations.
+Alongside the receipt amount limitation, 2 further limitations are recorded on this site: an extrapolated general interest charge rate past the end of the published table, and the ways the payroll-to-super join degrades when identifiers do not match. See Known limitations. The release’s limitations file adds returned contributions and receipt evidence, which the checker takes as you supply them.
 
 Version, file fingerprints and timing boundary
 
@@ -1091,9 +1106,9 @@ Reproduction record
 
 ## Links
 
-- v0.2.3: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v0.2.3
+- v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.2
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker
-- Apache License 2.0: https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v0.2.3/packages/payday-super-checker/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.2/packages/payday-super-checker/LICENSE
 - Inspect the exact fixture: https://github.com/ryanduguid/australian-accounting/blob/8e9bd7235030b2c42bc8f2e7d2e8a60dce627182/packages/payday-super-checker/evaluation/payday_super_evidence/fixtures/timely_remittance_no_receipt.csv
 - Read the version-specific receipt rules: https://duguid.com.au/tools/payday-super/#receipt-amount
 - super guarantee rate: https://duguid.com.au/rates/super-guarantee/
@@ -1103,7 +1118,6 @@ Reproduction record
 - 22 September verification record: https://github.com/ryanduguid/australian-accounting/blob/9cc29537e8675478d400b64863b01fcae2704887/packages/payday-super-checker/docs/release-parity-review-2026-09-22.md
 - uv installed: https://docs.astral.sh/uv/
 - download the fictional CSV: https://duguid.com.au/assets/examples/payday/timely_remittance_no_receipt.csv
-- MIT License: https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v0.1.9/packages/payday-super-checker/LICENSE
 - Known limitations: https://duguid.com.au/tools/limitations/
 - recorded public evaluation: https://duguid.com.au/evaluate/payday-super-evidence/#reproduce
 - CLI change: https://github.com/ryanduguid/australian-accounting/pull/147
@@ -1113,4 +1127,5 @@ Reproduction record
 - Superannuation Guarantee (Administration) Act 1992: https://www.legislation.gov.au/C2004A04402/latest/text
 - Australian Taxation Office, LCR 2026/2: https://www.ato.gov.au/law/view/document?DocID=COG%2FLCR20262%2FNAT%2FATO%2F00001
 - Open an issue: https://github.com/ryanduguid/australian-accounting/issues
+- limitations file: https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.2/packages/payday-super-checker/LIMITATIONS.md
 - Reproduction record: https://duguid.com.au/tools/payday-super/example-provenance.json

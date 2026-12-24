@@ -80,7 +80,7 @@ Due date: Tuesday 11 August 2026 for a 30 July 2026 payday. In the ATO’s own w
 
 Period: 2026-27 income year (Payday Super from 1 July 2026; calendar coverage 1 July 2026 to 31 August 2027). Basis: standard 7-business-day contribution due date after payday under Superannuation Guarantee (Administration) Act 1992 s 6(1), skipping weekends and confirmed whole-of-state weekday holidays. Primary source: ATO payment deadlines for Payday Super and NT Government public holidays (checked 14 November 2026; unresolved 2026 dates reviewed 7 December 2026).
 
-The ATO allows longer in 4 situations: the first contribution for a new employee or to a new fund (20 business days after payday), out-of-cycle payments, exceptional circumstances affecting multiple employers and its bunching rule for overlapping due dates. The Payday Super checker uses the confirmed calendar at commit 701b3d4, so it still treats the 4 unresolved 2026 dates as business days until updated.
+The ATO allows longer in 4 situations: the first contribution for a new employee or to a new fund (20 business days after payday), out-of-cycle payments, exceptional circumstances affecting multiple employers and its bunching rule for overlapping due dates. When a result turns on one of the 4 unresolved 2026 dates, the Payday Super checker v1.0.2 returns UNKNOWN, lists the possible due dates and withholds the SG charge figures. Version 0.2.3 and earlier count those dates as business days.
 
 ## What the calendar covers
 
@@ -93,7 +93,7 @@ It does not cover:
 - a public holiday declared or moved after 14 November 2026, such as a one-off holiday, which would change the due dates around it; check the jurisdiction’s page before relying on a date
 - an earlier deadline in a fund’s rules, an award or an enterprise agreement, or the time a clearing house or fund takes to process a payment
 
-The full-day holiday table uses the confirmed weekday rows inside that period of data/business_days.json in payday-super-checker, copied from australian-accounting commit 701b3d4. Release v0.2.3 ships the same file. That file records its own source check on 15 August 2026; each full-day holiday row was checked again against the sources below on 14 November 2026. The part-day holiday review on 23 November used the Queensland Holidays Act 1983, the South Australian Public Holidays Act 2023 and the Northern Territory Public Holidays Act 1981.
+The full-day holiday table uses the confirmed weekday rows inside that period of data/business_days.json in payday-super-checker, copied from australian-accounting commit 701b3d4. Release v1.0.2 has the same confirmed weekday holidays for that period and also lists the 4 unresolved dates. That file records its own source check on 15 August 2026; each full-day holiday row was checked again against the sources below on 14 November 2026. The part-day holiday review on 23 November used the Queensland Holidays Act 1983, the South Australian Public Holidays Act 2023 and the Northern Territory Public Holidays Act 1981.
 
 ## Sources
 

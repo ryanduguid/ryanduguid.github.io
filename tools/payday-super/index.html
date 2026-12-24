@@ -66,7 +66,7 @@ tool: payday-super
         <p>This is a fixed example: there is nothing to install or upload, and the dates do not recalculate. <a href="https://github.com/ryanduguid/australian-accounting/blob/8e9bd7235030b2c42bc8f2e7d2e8a60dce627182/packages/payday-super-checker/evaluation/payday_super_evidence/fixtures/timely_remittance_no_receipt.csv">Inspect the exact fixture</a>.</p>
         <p class="field-note"><strong>Receipt amount matters.</strong> A fund receipt date alone does not establish full payment. Check the amount received for this payday and its supporting record. <a href="#receipt-amount">Read the version-specific receipt rules</a>.</p>
         <p class="field-note">The contribution amount this check tests is set by the <a href="/rates/super-guarantee/">super guarantee rate</a>, kept as a maintained table on this site.</p>
-        <p class="field-note">The fixed evaluation stays pinned to v0.1.3; the command below stays pinned to v0.1.9 so its result remains reproducible.</p>
+        <p class="field-note">The fixed evaluation stays pinned to v0.1.3; the command below is pinned to v1.0.2 so its result remains reproducible.</p>
       </section>
       <div class="article-layout site-shell">
         <nav class="article-toc" aria-label="On this page">
@@ -89,22 +89,25 @@ tool: payday-super
             <p><strong>Release 0.2.3 corrects the Employment Hero import.</strong> A row with the Beam status Reconciled is no longer read as sent to the fund: it gets no remitted date and its payday reads as unfunded, with a warning naming the status. No other check changed. Re-run any review made with releases 0.1.3 to 0.2.2 of an Employment Hero export that contains Reconciled rows.</p>
             <p><code>matched_amount</code> is the supplied amount associated with the payday. It takes precedence over <code>remitted_amount</code>, the supplied amount sent. Neither field authenticates a fund record. A remitted amount without fund receipt evidence does not establish receipt.</p>
             <p>For the $120 obligation in this example, a timely $60 matched receipt returns <code>UNPAID</code>, not full payment. A timely $120 matched receipt returns <code>ON_TIME</code> only on the supplied facts. Late receipt returns <code>LATE</code>; a receipt date before the remittance date is rejected. Resolve unmatched records and contradictory evidence before relying on any result.</p>
+            <p><strong>Returned contributions and unsettled dates stay open.</strong> Mark a contribution the fund sent back with <code>returned_by_fund</code>, or list dated returns and receipts in an <code>--events</code> file. The row stays <code>UNKNOWN</code> unless the events show that the fund kept and allocated the full amount. A payday whose result turns on 28 September, 3 November, 24 December or 31 December 2026 also reads <code>UNKNOWN</code>, with each possible due date, because the checker treats their business day status as unsettled.</p>
+            <p>The Xero import does not read Super Payment Date as the day you paid. If that leaves a payment undated, the import leaves the date blank and exits 2.</p>
           </section>
 
           <section id="workbook-versions">
             <h2>Workbook versions and limits</h2>
-            <p>Historical workbooks can assume full receipt when a receipt date has no amount and can extrapolate GIC beyond their covered period. The recorded workbook coverage ends on 31 December 2026; a later period must remain Not assessed unless covered rates are supplied. The CLI option <code>--allow-stale-gic</code> is an explicit override, not current-rate evidence. Do not rely on those amounts without checking the workbook’s Review Checks and rate coverage.</p>
-            <p>The <a href="{{ tool.codeRepository }}/workbooks">current source workbook</a> withholds rate-dependent totals if any row needs an uncovered rate. A PyPI install does not install the workbook. The <a href="https://github.com/ryanduguid/australian-accounting/blob/9cc29537e8675478d400b64863b01fcae2704887/packages/payday-super-checker/docs/release-parity-review-2026-09-22.md">22 September verification record</a> identifies the tested files and hashes. Those checks do not establish parity for every input, option or later workbook. Read Review Checks before using row results; invalid input can leave a displayed verdict while the workbook is <code>BLOCKED</code>.</p>
+            <p>Historical workbooks can assume full receipt when a receipt date has no amount and can extrapolate GIC beyond their covered period. GIC rates in release 0.2.3 end on 31 December 2026. The 1.0.2 checker and the workbook in its source, which shows engine version 1.0.0, cover periods to 31 March 2027; a later period must remain Not assessed unless covered rates are supplied. The CLI option <code>--allow-stale-gic</code> is an explicit override, not current-rate evidence. Do not rely on those amounts without checking the workbook’s Review Checks and rate coverage.</p>
+            <p>The <a href="{{ tool.codeRepository }}/workbooks">current source workbook</a> withholds rate-dependent totals if any row needs an uncovered rate. A PyPI install does not install the workbook, and neither does <code>cargo install</code>. The <a href="https://github.com/ryanduguid/australian-accounting/blob/9cc29537e8675478d400b64863b01fcae2704887/packages/payday-super-checker/docs/release-parity-review-2026-09-22.md">22 September verification record</a> identifies the tested files and hashes. Those checks do not establish parity for every input, option or later workbook. Read Review Checks before using row results; invalid input can leave a displayed verdict while the workbook is <code>BLOCKED</code>.</p>
           </section>
 
           <section id="try-example">
             <h2>Try the CSV without cloning</h2>
             <p>With <a href="https://docs.astral.sh/uv/">uv installed</a>, <a href="/assets/examples/payday/timely_remittance_no_receipt.csv" download>download the fictional CSV</a> as <code>timely_remittance_no_receipt.csv</code>. Open a terminal in that folder and run:</p>
-            <pre class="copyable" tabindex="0" role="region" aria-label="Pinned Payday Super example command"><code>uvx --from payday-super-checker==0.1.9 payday-super-check timely_remittance_no_receipt.csv --as-at 2026-08-20 --confirm-remittance-only -o payday-report.csv</code></pre>
-            <p>The command downloads v0.1.9 from PyPI under the <a href="https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v0.1.9/packages/payday-super-checker/LICENSE">MIT License</a> and writes <code>payday-report.csv</code>, replacing that file if it exists. Open it to find one <code>AT_RISK</code> contribution with due date <code>2026-08-17</code>. The current release needs Python 3.14 or later and is Apache-2.0.</p>
+            <pre class="copyable" tabindex="0" role="region" aria-label="Pinned Payday Super example command"><code>uvx --from payday-super-checker==1.0.2 payday-super-check timely_remittance_no_receipt.csv --as-at 2026-08-20 --confirm-remittance-only -o payday-report.csv</code></pre>
+            <p>The command downloads v1.0.2, the final PyPI release, under the <a href="https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.2/packages/payday-super-checker/LICENSE">GNU Affero General Public License v3.0 or later</a> and writes <code>payday-report.csv</code>, replacing that file if it exists. Open it to find one <code>AT_RISK</code> contribution with due date <code>2026-08-17</code>. Keep the version number: on a computer without a matching build, an unpinned install can fetch an old Python version without a warning.</p>
+            <p>To keep the checker, run <code>cargo install payday-super-checker --locked --version 1.0.2</code>, which needs Rust 1.99 or later. Or download the program for Windows, macOS or Linux from the <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.2">v1.0.2 release</a> and check it against <code>SHA256SUMS</code>. Later versions go to crates.io and GitHub Releases only.</p>
             <p><strong>Check the matching evidence before relying on the exported file.</strong> If employee identifiers or pay period columns are missing, the join degrades and which super payment matches which payday can change. The current checker carries structural matching warnings into the report’s <code>caveats</code> column. Keep the console output with a historical report that omits them. Reconcile affected matches before using a verdict; a row labelled <code>ON_TIME</code> is not reliable evidence of the match itself. See <a href="/tools/limitations/">Known limitations</a> (PSC-2).</p>
             <p>Exit 0 records your remittance-only acknowledgement. It does not establish timely receipt. Omit <code>--confirm-remittance-only</code> to get the same verdict with exit 2 and a request to resolve or acknowledge the evidence gap.</p>
-            <p>The fixed example above and the <a href="/evaluate/payday-super-evidence/#reproduce">recorded public evaluation</a> use release 0.1.3. Follow that evaluation’s revision and commands to reproduce the historical run. This quick trial uses release 0.1.9 and leaves the fund receipt decision with the reviewer.</p>
+            <p>The fixed example above and the <a href="/evaluate/payday-super-evidence/#reproduce">recorded public evaluation</a> use release 0.1.3. Follow that evaluation’s revision and commands to reproduce the historical run. This quick trial uses release 1.0.2 and leaves the fund receipt decision with the reviewer.</p>
           </section>
 
           <section id="evidence-pack">
@@ -123,7 +126,7 @@ tool: payday-super
             <p>Reproduced from <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v0.1.3">Payday Super Checker 0.1.3</a>. The release’s legal review date is 15 August 2026.</p>
             <p>The ordinary timing pathway tests fund receipt within 7 business days of payday. Check whether a different timing pathway applies before relying on the result. Primary sources are the <a href="https://www.legislation.gov.au/C2004A04402/latest/text"><em>Superannuation Guarantee (Administration) Act 1992</em></a> and <a href="https://www.ato.gov.au/law/view/document?DocID=COG%2FLCR20262%2FNAT%2FATO%2F00001">Australian Taxation Office, LCR 2026/2</a>, as recorded in the evaluation pack.</p>
             <p><a href="https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker">Source on GitHub</a> · <a href="https://github.com/ryanduguid/australian-accounting/issues">Open an issue</a></p>
-            <p>Alongside the <a href="#receipt-amount">receipt amount limitation</a>, two further limitations are recorded against this tool: an extrapolated general interest charge rate past the end of the published table, and the ways the payroll-to-super join degrades when identifiers do not match. See <a href="/tools/limitations/">Known limitations</a>.</p>
+            <p>Alongside the <a href="#receipt-amount">receipt amount limitation</a>, 2 further limitations are recorded on this site: an extrapolated general interest charge rate past the end of the published table, and the ways the payroll-to-super join degrades when identifiers do not match. See <a href="/tools/limitations/">Known limitations</a>. The release’s <a href="https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.2/packages/payday-super-checker/LIMITATIONS.md">limitations file</a> adds returned contributions and receipt evidence, which the checker takes as you supply them.</p>
             <details>
               <summary>Version, file fingerprints and timing boundary</summary>
               <p>Without a fund receipt date, records cannot prove ON_TIME. Remittance timing can still prove LATE, while timely remittance without fund receipt evidence remains AT_RISK.</p>
@@ -219,16 +222,17 @@ tool: payday-super
       "isAccessibleForFree": true,
       "inLanguage": "en-AU",
       "datePublished": "2026-08-24",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-12-23",
       "alternateName": [
         "Payday super due date checker",
         "payday-super-checker",
         "Payday Super timing"
       ],
-      "softwareVersion": "0.2.3",
+      "softwareVersion": "1.0.2",
       "codeRepository": "https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker",
-      "license": "https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v0.2.3/packages/payday-super-checker/LICENSE",
+      "license": "https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.2/packages/payday-super-checker/LICENSE",
       "sameAs": [
+        "https://crates.io/crates/payday-super-checker",
         "https://pypi.org/project/payday-super-checker/"
       ],
       "offers": {

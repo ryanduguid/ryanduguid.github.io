@@ -60,7 +60,7 @@ tool: ato-benchmarks
         <div class="article-intro">
           <h1>{{ tool.name }}</h1>
           <p class="lead-note">The ATO small business benchmark comparison tool maps a profit and loss to the ATO’s own categories, applies its narrow definitions and shows whether each ratio falls inside the published range.</p>
-    {% include tool-meta.html published="24 August 2026" reviewed="23 November 2026" %}
+    {% include tool-meta.html published="24 August 2026" reviewed="23 December 2026" %}
 {% include tool-facts.html %}
           <div class="article-actions">
             <a class="button" href="#get-it">Install ato-benchmark-compare</a>
@@ -111,6 +111,7 @@ tool: ato-benchmarks
       <li>Reads a profit and loss and maps each account to the ATO’s benchmark categories, with a person reviewing that mapping before anything is compared.</li>
       <li>Applies the ATO’s own narrow definitions of turnover, cost of sales and total expenses, for example excluding wages inside cost of sales from that ratio and deducting payments to associated persons from total expenses.</li>
       <li>Prints the figures behind each ratio and shows whether it sits inside or outside the ATO’s published range.</li>
+      <li>Works out the dollar gap to the nearest edge of a range the business falls outside, through the <code>compare-figures</code> JSON command. In the bakery sample, motor vehicle expenses of $9,500 are $1,000 above the ATO’s 1% figure.</li>
     </ul>
     </section>
     <section id="worked-example">
@@ -131,7 +132,7 @@ cd australian-accounting
 git checkout ato-benchmark-compare/v0.1.6
 cd packages/ato-benchmark-compare
 uv run --locked --extra dev --python 3.12 pytest -q tests/test_ratios.py::test_cost_of_sales_ratio_excludes_wages_inside_cost_of_sales</code></pre>
-    <p>Expected: one passing test and exit 0. The test asserts the figures above. The broader sample under Get it contains different inputs.</p>
+    <p>Expected: one passing test and exit 0. The test asserts the figures above, and v1.0.3 gives the same 30%. The broader sample under Get it contains different inputs.</p>
     </section>
     <section id="limits">
     <h2>Limits</h2>
@@ -144,13 +145,16 @@ uv run --locked --extra dev --python 3.12 pytest -q tests/test_ratios.py::test_c
     </section>
     <section id="get-it" class="install-panel">
     <h2>Get it</h2>
-    <p class="install-needs">Needs Python 3.14 or later. A command-line tool for whoever runs Python at your firm. These commands install v0.2.2 under the <a href="https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v0.2.2/packages/ato-benchmark-compare/LICENSE">Apache License 2.0</a>. This is the last Python release; the default branch now holds an unreleased Rust rewrite that pip does not install.</p>
-    <pre tabindex="0" role="region" aria-label="Installation commands"><code>git clone https://github.com/ryanduguid/australian-accounting.git
-git -C australian-accounting checkout ato-benchmark-compare/v0.2.2
+    <p class="install-needs">A command-line tool. These commands need Git and Rust 1.99 or later. They install v1.0.3 from crates.io under the <a href="https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v1.0.3/packages/ato-benchmark-compare/LICENSE">GNU Affero General Public License v3.0 or later</a>, then compare a fictional bakery. To do without Rust, download the executable for Windows, macOS or Linux (x86-64 or ARM64) from the <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.3">v1.0.3 release</a> and check it against <code>SHA256SUMS</code>.</p>
+    <pre tabindex="0" role="region" aria-label="Installation commands"><code>cargo install ato-benchmark-compare --locked --version 1.0.3
+git clone https://github.com/ryanduguid/australian-accounting.git
+git -C australian-accounting checkout ato-benchmark-compare/v1.0.3
 cd australian-accounting/packages/ato-benchmark-compare
-pip install .</code></pre>
+ato-benchmark-compare compare --profit-and-loss examples/bakery-pnl.csv --mapping examples/bakery-mapping.csv --industry "Bakeries and hot bread shops"</code></pre>
+    <p>The sample shows cost of sales at 31.76% of $850,000 turnover, inside the ATO’s 29% to 36% for 2023-24. Its mapping is already reviewed. For your own export, run <code>ato-benchmark-compare map</code> first and correct the mapping it writes.</p>
+    <p>The release holds the 2022-23 and 2023-24 benchmarks. Exit code 2 means the key ratio is outside the ATO’s range, and 3 means some accounts still carry a suggested category.</p>
     <p><a href="https://github.com/ryanduguid/australian-accounting/tree/main/packages/ato-benchmark-compare">Source on GitHub</a> · Primary source: the ATO’s <a href="https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/small-business-benchmarks">small business benchmarks</a>.</p>
-    <p>One known limitation is recorded against this tool. When a bucket a ratio needs is absent from the supplied totals, it reaches the command-line comparison as exactly the nil that a genuine zero produces, while the Python library marks it <code>not_supplied</code>. The two output paths differ in releases up to 0.1.7. Release 0.1.8 gates the command line on the same presence rules as the library, so a bucket no account was mapped to reads <code>not_supplied</code> on both. That is separate from a profit and loss account with no mapping entry, which stops the comparison with a mapping error before any ratio is produced. Check the required buckets, including income fields, before relying on a ratio. See <a href="/tools/limitations/">Known limitations</a>.</p>
+    <p>The tool withholds a ratio when a bucket it needs has no figure behind it, and prints <code>not supplied</code> instead of treating the gap as nil. This happens when no account is mapped to the bucket, and also when a mapping row matches no account in the export or its account has no readable amount. The command can still exit 0 with its key ratio withheld, so read the result column. A profit and loss account with no mapping entry stops the comparison with a mapping error before any ratio is produced. Check the required buckets, including income fields, before relying on a ratio. If no account is mapped to other income, every ratio is withheld until you confirm there was none with <code>--confirm-other-income-nil</code>. See <a href="/tools/limitations/">Known limitations</a>.</p>
     <p>Software issue using fictional data? <a href="https://github.com/ryanduguid/australian-accounting/issues">Open an issue</a> or <a href="mailto:ryan@duguid.com.au?subject=ATO%20benchmark%20comparison">email with the tool named in the subject</a>. If the email link does not open, the <a href="/contact/">contact page</a> spells the address out. Wrong rate, date or rule on this page? <a href="https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml">Report a correction</a>.</p>
     <!-- geo-blocks -->
     </section>
@@ -193,7 +197,7 @@ pip install .</code></pre>
       "description": "Compare a profit and loss against the ATO’s own published small business benchmark ranges, on your own machine, with the working shown.",
       "inLanguage": "en-AU",
       "datePublished": "2026-08-24",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-23",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"
@@ -260,15 +264,16 @@ pip install .</code></pre>
       "isAccessibleForFree": true,
       "inLanguage": "en-AU",
       "datePublished": "2026-08-24",
-      "dateModified": "2026-10-20",
+      "dateModified": "2026-12-23",
       "alternateName": [
         "How does this business compare to the ATO small business benchmarks?",
         "ato-benchmark-compare"
       ],
-      "softwareVersion": "0.2.2",
+      "softwareVersion": "1.0.3",
       "codeRepository": "https://github.com/ryanduguid/australian-accounting/tree/main/packages/ato-benchmark-compare",
-      "license": "https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v0.2.2/packages/ato-benchmark-compare/LICENSE",
+      "license": "https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v1.0.3/packages/ato-benchmark-compare/LICENSE",
       "sameAs": [
+        "https://crates.io/crates/ato-benchmark-compare",
         "https://pypi.org/project/ato-benchmark-compare/"
       ],
       "offers": {
