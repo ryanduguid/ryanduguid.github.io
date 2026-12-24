@@ -29,6 +29,7 @@
     <summary>The AI tools installation guide, subcontract ledger guide, AI governance guide and agent skills manifest name Australian Accounting Skills v0.17.0 (130 workflows, 284 validation cards, Apache License 2.0).</summary>
   </entry>
   <entry>
+<<<<<<< current
     <title>The leave provisions and TOFA accruals calculators round an exact half cent up…</title>
     <link href="https://duguid.com.au/changelog/#entry-45ebfbf80f3fd95e" />
     <id>https://duguid.com.au/changelog/#entry-45ebfbf80f3fd95e</id>
@@ -36,6 +37,9 @@
     <summary>The leave provisions and TOFA accruals calculators round an exact half cent up after a division that recurs, such as by a discount factor or a share of days. An amount there can change by 1 cent, and a total by more. TOFA accruals keeps its precision over up to 360 intervals at a high rate of return, where later amounts could be badly wrong, and works out a term that ends after 30 June 2100.</summary>
   </entry>
   <entry>
+||||||| base
+=======
+>>>>>>> incoming
     <title>The land tax calculator covers the 2027 land tax year for New South Wales and…</title>
     <link href="https://duguid.com.au/changelog/#entry-17a51bf720725cf7" />
     <id>https://duguid.com.au/changelog/#entry-17a51bf720725cf7</id>
