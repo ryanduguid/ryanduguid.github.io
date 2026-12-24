@@ -72,7 +72,7 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 The leave provisions calculator measures an entity’s annual and long service leave at one reporting date, line by line, under AASB 119 Employee Benefits, and splits the total into current and non-current under AASB 101. A short-term line is the hours times the rate times the probability of payment, undiscounted. An other long-term line projects the value at today’s rate forward by salary growth for each whole year to settlement, weights it by the probability of payment and discounts it back at the discount rate over the same years. The arithmetic is carried to 40 significant digits and each line’s amounts are rounded to the cent. Lines the entity has no right to defer for 12 months are current.
 
-Its results match the leave-provisions command of Ryan Duguid’s australian-accounting calculators on 347 test cases, refusals included.
+Its results match the leave-provisions command of Ryan Duguid’s australian-accounting calculators on 350 test cases, refusals included.
 
 ## What the leave provisions calculator does not cover
 
