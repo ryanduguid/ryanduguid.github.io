@@ -95,6 +95,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 - Capital gains tax calculator
 - Foreign buyer surcharge calculator
+- Who needs a clearance certificate
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -106,3 +107,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Capital gains tax calculator: https://duguid.com.au/tools/business-calculators/cgt/
 - Foreign buyer surcharge calculator: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
+- Who needs a clearance certificate: https://duguid.com.au/tools/accounting-questions/investments-local/#q125

@@ -182,7 +182,7 @@ Link to question 60
 
 Reviewed 11 September 2026. Use the same reporting date and accounting basis for all reconciliations. Tax guidance must match your year and circumstances.
 
-One of 10 topics in the 101 Australian accounting questions.
+One of 10 topics in the 125 Australian accounting questions.
 
 - Tax returns
 - Deductions
@@ -192,7 +192,7 @@ One of 10 topics in the 101 Australian accounting questions.
 - Cash flow
 - Management reporting
 - Companies and trusts
-- Investments and NSW
+- Investments, property and NSW
 
 The linked repositories have different scopes and supported periods. A preparation checklist or an unevaluated agent workflow does not establish a tax conclusion.
 
@@ -216,7 +216,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 58: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q58
 - Link to question 59: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q59
 - Link to question 60: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q60
-- 101 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
+- 125 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Tax returns: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Deductions: https://duguid.com.au/tools/accounting-questions/deductions/
 - Starting a business: https://duguid.com.au/tools/accounting-questions/business-setup/
@@ -225,4 +225,4 @@ The linked repositories have different scopes and supported periods. A preparati
 - Cash flow: https://duguid.com.au/tools/accounting-questions/cash-flow/
 - Management reporting: https://duguid.com.au/tools/accounting-questions/management-reporting/
 - Companies and trusts: https://duguid.com.au/tools/accounting-questions/company-compliance/
-- Investments and NSW: https://duguid.com.au/tools/accounting-questions/investments-local/
+- Investments, property and NSW: https://duguid.com.au/tools/accounting-questions/investments-local/

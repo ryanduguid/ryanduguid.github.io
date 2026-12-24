@@ -1,28 +1,28 @@
-# Deductions: 10 Australian accounting questions
+# Deductions: 11 Australian accounting questions
 
 Source: https://duguid.com.au/tools/accounting-questions/deductions/
 
-> Ten questions on deductions for Australian businesses, each with practical steps, a record checklist, official guidance and any linked calculator.
+> Eleven questions on deductions for Australian businesses, each with practical steps, a record checklist, official guidance and any linked calculator.
 
 # Deductions
 
 Practical steps, records and official guidance on deductions.
 
-10 of 10 answers checked between 27 September 2026 and 18 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
+11 of 11 answers checked between 27 September 2026 and 24 December 2026. Other guidance reviewed 11 September 2026. Page updated 24 December 2026.
 
 Search or build a checklist
 
 Search questions in Deductions
 
-Search these 10 questions by keyword. The search is kept in the page address, so a filtered view can be shared or reloaded. Your browser history keeps that address, and a referrer can carry it within this site; other sites receive only the domain. Do not enter names, taxpayer identifiers or client details.
+Search these 11 questions by keyword. The search is kept in the page address, so a filtered view can be shared or reloaded. Your browser history keeps that address, and a referrer can carry it within this site; other sites receive only the domain. Do not enter names, taxpayer identifiers or client details.
 
 Clear filters Download selected checklist Print selected checklist Clear selection
 
-10 questions. 0 selected.
+11 questions. 0 selected.
 
 Selections remain when you filter. They clear on reload. The downloaded checklist includes your selected questions, steps, limits and links.
 
-All 10 answers are available below. JavaScript adds search, selection and checklist downloads.
+All 11 answers are available below. JavaScript adds search, selection and checklist downloads.
 
 11.
 
@@ -198,9 +198,26 @@ The bold answer was checked on 27 September 2026.
 
 Link to question 20
 
+108.
+
+### What is the car limit for depreciation in 2026-27?
+
+The car limit is $69,883 for a car first used or leased in 2026-27. It was $69,674 in both 2025-26 and 2024-25. That is the most you can use as the cost when you work out depreciation, however much the car cost. The limit also caps the GST credit on a dearer car at one-eleventh of the limit, generally $6,353 for 2026-27.
+
+1. Use the limit for the year you first used or leased the car, and keep that figure for later years.
+2. Work out depreciation on the lower of the cost and the limit, then claim only the business share.
+
+The limit applies to cars designed to carry a load under one tonne and fewer than 9 passengers, so many utes and vans fall outside it. The luxury car tax threshold is a different figure.
+
+Car limit for depreciation by year · Car thresholds from 1 July · Tradies: be certain about what you can claim
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 108
+
 Reviewed 11 September 2026. Check eligibility and record requirements for the income year of the expense. Tax guidance must match your year and circumstances.
 
-One of 10 topics in the 101 Australian accounting questions.
+One of 10 topics in the 125 Australian accounting questions.
 
 - Tax returns
 - Starting a business
@@ -210,7 +227,7 @@ One of 10 topics in the 101 Australian accounting questions.
 - Cash flow
 - Management reporting
 - Companies and trusts
-- Investments and NSW
+- Investments, property and NSW
 
 The linked repositories have different scopes and supported periods. A preparation checklist or an unevaluated agent workflow does not establish a tax conclusion.
 
@@ -243,7 +260,11 @@ The linked repositories have different scopes and supported periods. A preparati
 - Starting, registering or closing a business: https://www.ato.gov.au/businesses-and-organisations/starting-registering-or-closing-a-business
 - $20,000 instant asset write-off, new legislation: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/20000-dollars-instant-asset-write-off
 - Link to question 20: https://duguid.com.au/tools/accounting-questions/deductions/#q20
-- 101 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
+- Car limit for depreciation by year: https://duguid.com.au/rates/car-limit/
+- Car thresholds from 1 July: https://www.ato.gov.au/businesses-and-organisations/small-business-newsroom/car-thresholds-from-1-july
+- Tradies: be certain about what you can claim: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tradies-be-certain-about-what-you-can-claim
+- Link to question 108: https://duguid.com.au/tools/accounting-questions/deductions/#q108
+- 125 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Tax returns: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Starting a business: https://duguid.com.au/tools/accounting-questions/business-setup/
 - GST and BAS: https://duguid.com.au/tools/accounting-questions/gst-bas/
@@ -252,4 +273,4 @@ The linked repositories have different scopes and supported periods. A preparati
 - Cash flow: https://duguid.com.au/tools/accounting-questions/cash-flow/
 - Management reporting: https://duguid.com.au/tools/accounting-questions/management-reporting/
 - Companies and trusts: https://duguid.com.au/tools/accounting-questions/company-compliance/
-- Investments and NSW: https://duguid.com.au/tools/accounting-questions/investments-local/
+- Investments, property and NSW: https://duguid.com.au/tools/accounting-questions/investments-local/

@@ -66,6 +66,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 - General interest charge rate
 - ATO penalties and interest calculator
 - 13-week cash forecast
+- Payment plan interest and whether you can deduct it
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -78,3 +79,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - ATO penalties and interest calculator: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
 - 13-week cash forecast: https://duguid.com.au/tools/business-calculators/cash/
+- Payment plan interest and whether you can deduct it: https://duguid.com.au/tools/accounting-questions/general-tax/#q106

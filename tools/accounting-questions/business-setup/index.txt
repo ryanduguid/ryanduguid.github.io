@@ -1,28 +1,28 @@
-# Starting a business: 10 Australian accounting questions
+# Starting a business: 11 Australian accounting questions
 
 Source: https://duguid.com.au/tools/accounting-questions/business-setup/
 
-> Ten questions on starting a business for Australian businesses, each with practical steps, a record checklist, official guidance and any linked calculator.
+> Eleven questions on starting a business for Australian businesses, each with practical steps, a record checklist, official guidance and any linked calculator.
 
 # Starting a business
 
 Practical steps, records and official guidance on starting a business.
 
-10 of 10 answers checked between 27 September 2026 and 23 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
+11 of 11 answers checked between 27 September 2026 and 24 December 2026. Other guidance reviewed 11 September 2026. Page updated 24 December 2026.
 
 Search or build a checklist
 
 Search questions in Starting a business
 
-Search these 10 questions by keyword. The search is kept in the page address, so a filtered view can be shared or reloaded. Your browser history keeps that address, and a referrer can carry it within this site; other sites receive only the domain. Do not enter names, taxpayer identifiers or client details.
+Search these 11 questions by keyword. The search is kept in the page address, so a filtered view can be shared or reloaded. Your browser history keeps that address, and a referrer can carry it within this site; other sites receive only the domain. Do not enter names, taxpayer identifiers or client details.
 
 Clear filters Download selected checklist Print selected checklist Clear selection
 
-10 questions. 0 selected.
+11 questions. 0 selected.
 
 Selections remain when you filter. They clear on reload. The downloaded checklist includes your selected questions, steps, limits and links.
 
-All 10 answers are available below. JavaScript adds search, selection and checklist downloads.
+All 11 answers are available below. JavaScript adds search, selection and checklist downloads.
 
 21.
 
@@ -198,9 +198,26 @@ The bold answer was checked on 23 December 2026.
 
 Link to question 30
 
+109.
+
+### Do I need a director ID before I start a company?
+
+Yes, you must apply for a director ID before you are appointed as a director of a company. The rule was current on 24 December 2026. The application is free, you must make it yourself and you apply only once. ASIC charges a separate fee to register the company: $636 from 1 July 2026 for a proprietary company with share capital.
+
+1. Set up a Digital ID such as myID to at least Standard strength and apply through ABRS online, which closes at times, including until 4 January 2027. If you cannot get a Digital ID, apply by phone or on paper.
+2. Give your director ID to the person who keeps the company’s records, and store it securely.
+
+A sole trader or partner who is not a company director does not need one for that role. The ID identifies a person, so it is not the same as an ABN, ACN or tax file number.
+
+ASIC fees calculator · Director ID: who needs to apply and when, ABRS · Apply for your director ID, ABRS · Fee indexation, ASIC
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 109
+
 Reviewed 11 September 2026. Use the entity, activity and income year being assessed. Tax guidance must match your year and circumstances.
 
-One of 10 topics in the 101 Australian accounting questions.
+One of 10 topics in the 125 Australian accounting questions.
 
 - Tax returns
 - Deductions
@@ -210,7 +227,7 @@ One of 10 topics in the 101 Australian accounting questions.
 - Cash flow
 - Management reporting
 - Companies and trusts
-- Investments and NSW
+- Investments, property and NSW
 
 The linked repositories have different scopes and supported periods. A preparation checklist or an unevaluated agent workflow does not establish a tax conclusion.
 
@@ -244,7 +261,12 @@ The linked repositories have different scopes and supported periods. A preparati
 - Non-commercial losses calculator: https://duguid.com.au/tools/individual-tax/sole-trader/#non-commercial-losses
 - Non-commercial losses: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/losses/non-commercial-losses/what-is-a-non-commercial-loss
 - Link to question 30: https://duguid.com.au/tools/accounting-questions/business-setup/#q30
-- 101 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
+- ASIC fees calculator: https://duguid.com.au/tools/business-calculators/asic-fees/
+- Director ID: who needs to apply and when, ABRS: https://www.abrs.gov.au/director-identification-number/who-needs-apply-and-when
+- Apply for your director ID, ABRS: https://www.abrs.gov.au/director-identification-number/apply-director-identification-number
+- Fee indexation, ASIC: https://www.asic.gov.au/for-business-and-companies/forms-and-fees/all-fees/fee-indexation
+- Link to question 109: https://duguid.com.au/tools/accounting-questions/business-setup/#q109
+- 125 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Tax returns: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Deductions: https://duguid.com.au/tools/accounting-questions/deductions/
 - GST and BAS: https://duguid.com.au/tools/accounting-questions/gst-bas/
@@ -253,4 +275,4 @@ The linked repositories have different scopes and supported periods. A preparati
 - Cash flow: https://duguid.com.au/tools/accounting-questions/cash-flow/
 - Management reporting: https://duguid.com.au/tools/accounting-questions/management-reporting/
 - Companies and trusts: https://duguid.com.au/tools/accounting-questions/company-compliance/
-- Investments and NSW: https://duguid.com.au/tools/accounting-questions/investments-local/
+- Investments, property and NSW: https://duguid.com.au/tools/accounting-questions/investments-local/

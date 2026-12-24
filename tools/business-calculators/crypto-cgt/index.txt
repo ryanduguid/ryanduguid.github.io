@@ -86,7 +86,7 @@ When a resident individual held it for at least 12 months before the sale or swa
 ## Related
 
 - Capital gains tax calculator
-- Investments and NSW questions
+- Investments, property and NSW questions
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -97,4 +97,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Capital gains tax calculator: https://duguid.com.au/tools/business-calculators/cgt/
-- Investments and NSW questions: https://duguid.com.au/tools/accounting-questions/investments-local/
+- Investments, property and NSW questions: https://duguid.com.au/tools/accounting-questions/investments-local/

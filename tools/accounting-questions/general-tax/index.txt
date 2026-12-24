@@ -1,28 +1,28 @@
-# Tax returns: 10 Australian accounting questions
+# Tax returns: 16 Australian accounting questions
 
 Source: https://duguid.com.au/tools/accounting-questions/general-tax/
 
-> Ten questions on tax returns for Australian businesses, each with practical steps, a record checklist, official guidance and any linked calculator.
+> Sixteen questions on tax returns for Australian businesses, each with practical steps, a record checklist, official guidance and any linked calculator.
 
 # Tax returns
 
 Practical steps, records and official guidance on tax returns.
 
-10 of 10 answers checked between 27 September 2026 and 5 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
+16 of 16 answers checked between 27 September 2026 and 24 December 2026. Other guidance reviewed 11 September 2026. Page updated 24 December 2026.
 
 Search or build a checklist
 
 Search questions in Tax returns
 
-Search these 10 questions by keyword. The search is kept in the page address, so a filtered view can be shared or reloaded. Your browser history keeps that address, and a referrer can carry it within this site; other sites receive only the domain. Do not enter names, taxpayer identifiers or client details.
+Search these 16 questions by keyword. The search is kept in the page address, so a filtered view can be shared or reloaded. Your browser history keeps that address, and a referrer can carry it within this site; other sites receive only the domain. Do not enter names, taxpayer identifiers or client details.
 
 Clear filters Download selected checklist Print selected checklist Clear selection
 
-10 questions. 0 selected.
+16 questions. 0 selected.
 
 Selections remain when you filter. They clear on reload. The downloaded checklist includes your selected questions, steps, limits and links.
 
-All 10 answers are available below. JavaScript adds search, selection and checklist downloads.
+All 16 answers are available below. JavaScript adds search, selection and checklist downloads.
 
 1.
 
@@ -198,9 +198,111 @@ The bold answer was checked on 29 October 2026.
 
 Link to question 10
 
+102.
+
+### How much can I earn before I have to repay my HECS or HELP debt?
+
+You can have repayment income of up to $69,528 in 2026-27 before a compulsory repayment applies. Above that, you repay 15 cents for each dollar over $69,528 up to $129,717, then $9,028 plus 17 cents for each dollar over $129,717. From $186,051, the repayment is 10% of your whole repayment income. Any part of the debt unpaid for more than 11 months is indexed on 1 June each year; the rate on 1 June 2026 was 2.8%.
+
+1. Add your taxable income, reportable fringe benefits, net investment losses, reportable super contributions and exempt foreign employment income.
+2. Compare the total, not your salary alone, with the thresholds, and tell your employer about the loan so tax is withheld for it.
+
+These thresholds are for 2026-27 only; the 2025-26 threshold was $67,000. No repayment is compulsory if you have a spouse or dependants and low family income reduces or removes your Medicare levy.
+
+HELP and study loan repayment calculator · Study and training loan repayment thresholds and rates · Study and training loan indexation rates · Compulsory repayments
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 102
+
+103.
+
+### At what income do I pay the Medicare levy surcharge if I have no private hospital cover?
+
+The Medicare levy surcharge starts above $105,000 of income for a single person in 2026-27, or $210,000 for a family, without appropriate private hospital cover. The rate is 1% up to $123,000 for a single person, 1.25% up to $164,000 and 1.5% above that. The family limits are double those amounts. The family limits rise by $1,500 for each dependent child after the first. The surcharge is in addition to the 2% Medicare levy.
+
+1. Add your taxable income, any exempt foreign employment income, reportable fringe benefits, net investment losses and reportable super contributions; if you have a spouse, include theirs.
+2. Check your health insurer’s statement for the days you held hospital cover, as extras cover alone does not count.
+
+The thresholds do not decide whether a policy is appropriate cover. A spouse whose own income is very low does not pay the surcharge, even if the family is over the limit.
+
+Income tax calculator · Medicare levy surcharge income, thresholds and rates · Paying the Medicare levy surcharge
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 103
+
+104.
+
+### What is adjusted taxable income, and what does it add back?
+
+Adjusted taxable income for 2026-27 is your taxable income plus 5 other amounts, less any child support you pay. The amounts added are your adjusted fringe benefits total, target foreign income, total net investment loss, certain tax-free government pensions or benefits and reportable super contributions. Reportable fringe benefits from an employer exempt from FBT under section 57A, such as a public hospital, are multiplied by 0.53 first; those from other employers count in full. The ATO uses the total for dependant tax offsets, and the low income super tax offset is limited to people with $37,000 or less.
+
+1. Take reportable fringe benefits and super contributions from your income statement, and work out any rental or share investment loss.
+2. Leave out any assessable amount released under the first home super saver scheme, then subtract the child support you paid.
+
+Other tests use other definitions. Income for the Medicare levy surcharge, rebate income and study loan repayment income each add back a different list.
+
+Income tests calculator · Income tests · Government super contributions
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 104
+
+105.
+
+### Is my scholarship or bursary taxable?
+
+No, a scholarship, bursary, educational allowance or educational assistance is exempt from income tax in 2026-27 if you are a full-time student at a school, college or university and no exception applies. The main exceptions are a payment made on condition that you work for the payer or enter a contract mainly for your labour, a Commonwealth education or training payment, and a scholarship not provided principally for educational purposes.
+
+1. Read the offer for any condition that you become, or stay, an employee or contractor of the payer.
+2. Keep the offer and proof of full-time enrolment for the period the payment covers.
+
+This exemption does not cover part-time students, and prizes and awards have their own rules. The check does not decide what a scholarship is principally for.
+
+Scholarship exemption check · Income Tax Assessment Act 1997, section 51-10 · Income Tax Assessment Act 1997, section 51-35
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 105
+
+106.
+
+### What interest does the ATO charge on a payment plan, and can I claim it as a deduction?
+
+The ATO charges the general interest charge on a payment plan, at 11.51% a year for October to December 2026 and 11.93% for January to March 2027, compounding daily. You cannot deduct interest incurred on or after 1 July 2025, even if the tax debt is for an earlier year. The rate changes each quarter, so a plan that runs for several quarters is charged at more than one rate. Paying sooner reduces the total.
+
+1. Enter the debt, the instalments and the start date in the calculator to compare a plan with paying now.
+2. When you prepare a tax return, leave out ATO interest incurred on or after 1 July 2025.
+
+Interest incurred before 1 July 2025 stays deductible for 2024-25 and earlier years, and the change starts later for an entity with a substituted accounting period. Some small businesses can get an interest-free plan for activity statement debts.
+
+ATO payment plan calculator · General interest charge rates · Denying deductions for ATO interest charges · Payment plans · Alternative payment plans
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 106
+
+107.
+
+### What is the penalty for lodging my tax return late?
+
+The penalty for an individual’s return due on or after 1 July 2026 is $364 for each 28 days, or part of 28 days, that it is overdue, up to $1,820. That is one penalty unit for each period, to a maximum of 5. The ATO says it warns you before applying a penalty. With some exceptions, it generally does not penalise an isolated late lodgment or a late return that gives a refund or a nil result. Interest on unpaid tax is separate.
+
+1. Lodge the overdue return first, even if you cannot pay the tax yet.
+2. If a penalty notice arrives, check the dates and ask the ATO for remission with evidence of what delayed you.
+
+These amounts are for individuals and small withholders. The penalty is multiplied by 2 for a medium withholder, or for assessable income or GST turnover over $1 million and under $20 million, and by 5 for a large withholder or from $20 million. It is multiplied by 500 for a significant global entity.
+
+ATO penalties and interest calculator · Failure to lodge on time penalty · Penalty units
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 107
+
 Reviewed 11 September 2026. Use the income year and residency facts for the return being prepared. Tax guidance must match your year and circumstances.
 
-One of 10 topics in the 101 Australian accounting questions.
+One of 10 topics in the 125 Australian accounting questions.
 
 - Deductions
 - Starting a business
@@ -210,7 +312,7 @@ One of 10 topics in the 101 Australian accounting questions.
 - Cash flow
 - Management reporting
 - Companies and trusts
-- Investments and NSW
+- Investments, property and NSW
 
 The linked repositories have different scopes and supported periods. A preparation checklist or an unevaluated agent workflow does not establish a tax conclusion.
 
@@ -251,7 +353,33 @@ The linked repositories have different scopes and supported periods. A preparati
 - $20,000 instant asset write-off, new legislation: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/20000-dollars-instant-asset-write-off
 - Cents per kilometre rates on this site: https://duguid.com.au/rates/cents-per-kilometre/
 - Link to question 10: https://duguid.com.au/tools/accounting-questions/general-tax/#q10
-- 101 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
+- HELP and study loan repayment calculator: https://duguid.com.au/tools/individual-tax/study-loan/
+- Study and training loan repayment thresholds and rates: https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates
+- Study and training loan indexation rates: https://www.ato.gov.au/tax-rates-and-codes/study-and-training-support-loans-indexation-rates
+- Compulsory repayments: https://www.ato.gov.au/individuals-and-families/study-and-training-support-loans/compulsory-repayments
+- Link to question 102: https://duguid.com.au/tools/accounting-questions/general-tax/#q102
+- Medicare levy surcharge income, thresholds and rates: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates
+- Paying the Medicare levy surcharge: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/paying-the-medicare-levy-surcharge
+- Link to question 103: https://duguid.com.au/tools/accounting-questions/general-tax/#q103
+- Income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/
+- Income tests: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/income-tests
+- Government super contributions: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/government-contributions
+- Link to question 104: https://duguid.com.au/tools/accounting-questions/general-tax/#q104
+- Scholarship exemption check: https://duguid.com.au/tools/individual-tax/scholarship-exemption/
+- Income Tax Assessment Act 1997, section 51-10: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/51-10
+- Income Tax Assessment Act 1997, section 51-35: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/51-35
+- Link to question 105: https://duguid.com.au/tools/accounting-questions/general-tax/#q105
+- ATO payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
+- General interest charge rates: https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates
+- Denying deductions for ATO interest charges: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/deny-deductions-for-ato-interest-charges
+- Payment plans: https://www.ato.gov.au/individuals-and-families/paying-the-ato/help-with-paying/payment-plans
+- Alternative payment plans: https://www.ato.gov.au/individuals-and-families/paying-the-ato/help-with-paying/payment-plans/alternative-payment-plans
+- Link to question 106: https://duguid.com.au/tools/accounting-questions/general-tax/#q106
+- ATO penalties and interest calculator: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
+- Failure to lodge on time penalty: https://www.ato.gov.au/individuals-and-families/paying-the-ato/interest-and-penalties/penalties/failure-to-lodge-on-time-penalty
+- Penalty units: https://www.ato.gov.au/individuals-and-families/paying-the-ato/interest-and-penalties/penalties/penalty-units
+- Link to question 107: https://duguid.com.au/tools/accounting-questions/general-tax/#q107
+- 125 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Deductions: https://duguid.com.au/tools/accounting-questions/deductions/
 - Starting a business: https://duguid.com.au/tools/accounting-questions/business-setup/
 - GST and BAS: https://duguid.com.au/tools/accounting-questions/gst-bas/
@@ -260,4 +388,4 @@ The linked repositories have different scopes and supported periods. A preparati
 - Cash flow: https://duguid.com.au/tools/accounting-questions/cash-flow/
 - Management reporting: https://duguid.com.au/tools/accounting-questions/management-reporting/
 - Companies and trusts: https://duguid.com.au/tools/accounting-questions/company-compliance/
-- Investments and NSW: https://duguid.com.au/tools/accounting-questions/investments-local/
+- Investments, property and NSW: https://duguid.com.au/tools/accounting-questions/investments-local/

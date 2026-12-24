@@ -1,10 +1,10 @@
-# 101 Australian accounting questions
+# 125 Australian accounting questions
 
 Source: https://duguid.com.au/tools/accounting-questions/
 
-> Find practical steps, record checklists, calculators and official guidance for 101 Australian accounting questions, including NSW and Newcastle topics.
+> Find practical steps, record checklists, calculators and official guidance for 125 Australian accounting questions, including NSW and Newcastle topics.
 
-# 101 Australian accounting questions
+# 125 Australian accounting questions
 
 Search across all topics or choose one to read its answers and download a checklist. Check the year and circumstances before relying on an answer.
 
@@ -28,6 +28,12 @@ Reviewed 11 September 2026. Use the income year and residency facts for the retu
 8. How long will the tax return process take?
 9. Where can I submit a completed return?
 10. Which tax rules changed from 1 July 2026?
+11. How much can I earn before I have to repay my HECS or HELP debt?
+12. At what income do I pay the Medicare levy surcharge if I have no private hospital cover?
+13. What is adjusted taxable income, and what does it add back?
+14. Is my scholarship or bursary taxable?
+15. What interest does the ATO charge on a payment plan, and can I claim it as a deduction?
+16. What is the penalty for lodging my tax return late?
 
 ## Deductions
 
@@ -43,6 +49,7 @@ Reviewed 11 September 2026. Check eligibility and record requirements for the in
 8. Can I claim course fees, professional memberships and self-education expenses?
 9. What can I claim if I have lost the receipt?
 10. Does my business qualify for the instant asset write-off this financial year?
+11. What is the car limit for depreciation in 2026-27?
 
 ## Starting a business
 
@@ -58,6 +65,7 @@ Reviewed 11 September 2026. Use the entity, activity and income year being asses
 8. Do the personal services income rules apply to my contracting income?
 9. How do I report income from a side hustle, delivery work or online sales?
 10. Can I offset a business loss against my salary or other income?
+11. Do I need a director ID before I start a company?
 
 ## GST and BAS
 
@@ -90,6 +98,11 @@ Reviewed 11 September 2026. Use the pay date and applicable payroll rules. Super
 8. When does my business become liable for payroll tax in NSW?
 9. Do contractor payments count towards NSW payroll tax?
 10. What does an employee cost after super, leave, insurance and other on-costs?
+11. Who pays the building and construction long service levy, and what is the rate in each state?
+12. Is the super guarantee rate going up again after 12%?
+13. How much can I put into super in 2026-27 without paying extra tax?
+14. Will I pay extra tax if I have more than $3 million in super?
+15. How much of my redundancy payment is tax-free?
 
 ## Bookkeeping and close
 
@@ -121,6 +134,10 @@ Reviewed 11 September 2026. Use the entity and relevant income or FBT year; link
 9. What information do I need to prepare an ATO payment plan proposal?
 10. Could my related businesses be grouped together for NSW payroll tax?
 11. Is an unpaid trust distribution to a company a Division 7A loan?
+12. What are the FBT rate and gross-up rates for the current FBT year?
+13. What franking rate does a base rate entity use for its dividends?
+14. Are electric cars still exempt from FBT?
+15. Can I reduce capital gains tax when I sell my small business?
 
 03 · Scope and limits
 
@@ -154,9 +171,9 @@ Reviewed 11 September 2026. Compare the same reporting period and basis; histori
 9. Why has my gross margin fallen even though sales have increased?
 10. How do I turn Xero data into a useful Excel or Power BI management dashboard?
 
-## Investments and NSW
+## Investments, property and NSW
 
-Reviewed 11 September 2026. Use the relevant disposal, income or NSW assessment year.
+Reviewed 11 September 2026. Use the relevant disposal, income or land tax year, or the contract date.
 
 1. Which expenses can I claim for a rental property?
 2. Is work on my rental property a repair, an improvement or a depreciating asset?
@@ -168,6 +185,13 @@ Reviewed 11 September 2026. Use the relevant disposal, income or NSW assessment 
 8. When does an investment property become liable for land tax in NSW?
 9. Does a Hunter Valley coal mining employer pay the Coal LSL levy?
 10. How do I choose a Newcastle accountant who can help with Xero and cash flow reporting?
+11. Do first home buyers pay stamp duty in NSW?
+12. How much is the first home owner grant in each state?
+13. What is the income limit for the Help to Buy scheme?
+14. Can I buy my first home with a 5% deposit and no lenders mortgage insurance?
+15. How much can I take out of super for a first home deposit?
+16. When do I have to pay land tax in Victoria?
+17. Do I need an ATO clearance certificate to sell my house?
 
 The linked repositories have different scopes and supported periods. A preparation checklist or an unevaluated agent workflow does not establish a tax conclusion.
 
@@ -186,6 +210,12 @@ The linked repositories have different scopes and supported periods. A preparati
 - How long will the tax return process take?: https://duguid.com.au/tools/accounting-questions/general-tax/#q8
 - Where can I submit a completed return?: https://duguid.com.au/tools/accounting-questions/general-tax/#q9
 - Which tax rules changed from 1 July 2026?: https://duguid.com.au/tools/accounting-questions/general-tax/#q10
+- How much can I earn before I have to repay my HECS or HELP debt?: https://duguid.com.au/tools/accounting-questions/general-tax/#q102
+- At what income do I pay the Medicare levy surcharge if I have no private hospital cover?: https://duguid.com.au/tools/accounting-questions/general-tax/#q103
+- What is adjusted taxable income, and what does it add back?: https://duguid.com.au/tools/accounting-questions/general-tax/#q104
+- Is my scholarship or bursary taxable?: https://duguid.com.au/tools/accounting-questions/general-tax/#q105
+- What interest does the ATO charge on a payment plan, and can I claim it as a deduction?: https://duguid.com.au/tools/accounting-questions/general-tax/#q106
+- What is the penalty for lodging my tax return late?: https://duguid.com.au/tools/accounting-questions/general-tax/#q107
 - Deductions: https://duguid.com.au/tools/accounting-questions/deductions/
 - How do I calculate my working-from-home deduction?: https://duguid.com.au/tools/accounting-questions/deductions/#q11
 - What records do I need to support my working-from-home claim?: https://duguid.com.au/tools/accounting-questions/deductions/#q12
@@ -197,6 +227,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Can I claim course fees, professional memberships and self-education expenses?: https://duguid.com.au/tools/accounting-questions/deductions/#q18
 - What can I claim if I have lost the receipt?: https://duguid.com.au/tools/accounting-questions/deductions/#q19
 - Does my business qualify for the instant asset write-off this financial year?: https://duguid.com.au/tools/accounting-questions/deductions/#q20
+- What is the car limit for depreciation in 2026-27?: https://duguid.com.au/tools/accounting-questions/deductions/#q108
 - Starting a business: https://duguid.com.au/tools/accounting-questions/business-setup/
 - Do I need an ABN for freelance or contracting work?: https://duguid.com.au/tools/accounting-questions/business-setup/#q21
 - How do I apply for an ABN, and what information do I need?: https://duguid.com.au/tools/accounting-questions/business-setup/#q22
@@ -208,6 +239,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Do the personal services income rules apply to my contracting income?: https://duguid.com.au/tools/accounting-questions/business-setup/#q28
 - How do I report income from a side hustle, delivery work or online sales?: https://duguid.com.au/tools/accounting-questions/business-setup/#q29
 - Can I offset a business loss against my salary or other income?: https://duguid.com.au/tools/accounting-questions/business-setup/#q30
+- Do I need a director ID before I start a company?: https://duguid.com.au/tools/accounting-questions/business-setup/#q109
 - GST and BAS: https://duguid.com.au/tools/accounting-questions/gst-bas/
 - How do I add GST to a price or extract GST from an inclusive amount?: https://duguid.com.au/tools/accounting-questions/gst-bas/#q31
 - When must my business register for GST?: https://duguid.com.au/tools/accounting-questions/gst-bas/#q32
@@ -230,6 +262,11 @@ The linked repositories have different scopes and supported periods. A preparati
 - When does my business become liable for payroll tax in NSW?: https://duguid.com.au/tools/accounting-questions/payroll-super/#q48
 - Do contractor payments count towards NSW payroll tax?: https://duguid.com.au/tools/accounting-questions/payroll-super/#q49
 - What does an employee cost after super, leave, insurance and other on-costs?: https://duguid.com.au/tools/accounting-questions/payroll-super/#q50
+- Who pays the building and construction long service levy, and what is the rate in each state?: https://duguid.com.au/tools/accounting-questions/payroll-super/#q110
+- Is the super guarantee rate going up again after 12%?: https://duguid.com.au/tools/accounting-questions/payroll-super/#q111
+- How much can I put into super in 2026-27 without paying extra tax?: https://duguid.com.au/tools/accounting-questions/payroll-super/#q112
+- Will I pay extra tax if I have more than $3 million in super?: https://duguid.com.au/tools/accounting-questions/payroll-super/#q113
+- How much of my redundancy payment is tax-free?: https://duguid.com.au/tools/accounting-questions/payroll-super/#q114
 - Bookkeeping and close: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/
 - Why does my Xero bank balance differ from my bank statement?: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q51
 - How do I identify and fix duplicate bank transactions in Xero?: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q52
@@ -253,6 +290,10 @@ The linked repositories have different scopes and supported periods. A preparati
 - What information do I need to prepare an ATO payment plan proposal?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q89
 - Could my related businesses be grouped together for NSW payroll tax?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q90
 - Is an unpaid trust distribution to a company a Division 7A loan?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q101
+- What are the FBT rate and gross-up rates for the current FBT year?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q115
+- What franking rate does a base rate entity use for its dividends?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q116
+- Are electric cars still exempt from FBT?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q117
+- Can I reduce capital gains tax when I sell my small business?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q118
 - Cash flow: https://duguid.com.au/tools/accounting-questions/cash-flow/
 - How do I build a 13-week cash flow forecast?: https://duguid.com.au/tools/accounting-questions/cash-flow/#q61
 - Why is my business profitable but short of cash?: https://duguid.com.au/tools/accounting-questions/cash-flow/#q62
@@ -275,7 +316,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - How do I value and report work in progress and unbilled work?: https://duguid.com.au/tools/accounting-questions/management-reporting/#q78
 - Why has my gross margin fallen even though sales have increased?: https://duguid.com.au/tools/accounting-questions/management-reporting/#q79
 - How do I turn Xero data into a useful Excel or Power BI management dashboard?: https://duguid.com.au/tools/accounting-questions/management-reporting/#q80
-- Investments and NSW: https://duguid.com.au/tools/accounting-questions/investments-local/
+- Investments, property and NSW: https://duguid.com.au/tools/accounting-questions/investments-local/
 - Which expenses can I claim for a rental property?: https://duguid.com.au/tools/accounting-questions/investments-local/#q91
 - Is work on my rental property a repair, an improvement or a depreciating asset?: https://duguid.com.au/tools/accounting-questions/investments-local/#q92
 - How do I work out the capital gain when I sell an investment property?: https://duguid.com.au/tools/accounting-questions/investments-local/#q93
@@ -286,3 +327,10 @@ The linked repositories have different scopes and supported periods. A preparati
 - When does an investment property become liable for land tax in NSW?: https://duguid.com.au/tools/accounting-questions/investments-local/#q98
 - Does a Hunter Valley coal mining employer pay the Coal LSL levy?: https://duguid.com.au/tools/accounting-questions/investments-local/#q99
 - How do I choose a Newcastle accountant who can help with Xero and cash flow reporting?: https://duguid.com.au/tools/accounting-questions/investments-local/#q100
+- Do first home buyers pay stamp duty in NSW?: https://duguid.com.au/tools/accounting-questions/investments-local/#q119
+- How much is the first home owner grant in each state?: https://duguid.com.au/tools/accounting-questions/investments-local/#q120
+- What is the income limit for the Help to Buy scheme?: https://duguid.com.au/tools/accounting-questions/investments-local/#q121
+- Can I buy my first home with a 5% deposit and no lenders mortgage insurance?: https://duguid.com.au/tools/accounting-questions/investments-local/#q122
+- How much can I take out of super for a first home deposit?: https://duguid.com.au/tools/accounting-questions/investments-local/#q123
+- When do I have to pay land tax in Victoria?: https://duguid.com.au/tools/accounting-questions/investments-local/#q124
+- Do I need an ATO clearance certificate to sell my house?: https://duguid.com.au/tools/accounting-questions/investments-local/#q125

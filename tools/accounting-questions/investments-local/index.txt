@@ -1,28 +1,28 @@
-# Investments and NSW: 10 Australian accounting questions
+# Investments, property and NSW: 17 accounting questions
 
 Source: https://duguid.com.au/tools/accounting-questions/investments-local/
 
-> Ten questions on investments and NSW matters, each with practical steps, a record checklist, official guidance and any linked calculator.
+> Seventeen questions on investments, homes and NSW matters, each with practical steps, a record checklist, official guidance and any linked calculator.
 
-# Investments and NSW
+# Investments, property and NSW
 
-Practical steps, records and official guidance on investments and NSW matters.
+Practical steps, records and official guidance on investments, buying or selling a home and NSW matters.
 
-10 of 10 answers checked between 27 September 2026 and 24 December 2026. Other guidance reviewed 11 September 2026. Page updated 24 December 2026.
+17 of 17 answers checked between 27 September 2026 and 24 December 2026. Other guidance reviewed 11 September 2026. Page updated 24 December 2026.
 
 Search or build a checklist
 
-Search questions in Investments and NSW
+Search questions in Investments, property and NSW
 
-Search these 10 questions by keyword. The search is kept in the page address, so a filtered view can be shared or reloaded. Your browser history keeps that address, and a referrer can carry it within this site; other sites receive only the domain. Do not enter names, taxpayer identifiers or client details.
+Search these 17 questions by keyword. The search is kept in the page address, so a filtered view can be shared or reloaded. Your browser history keeps that address, and a referrer can carry it within this site; other sites receive only the domain. Do not enter names, taxpayer identifiers or client details.
 
 Clear filters Download selected checklist Print selected checklist Clear selection
 
-10 questions. 0 selected.
+17 questions. 0 selected.
 
 Selections remain when you filter. They clear on reload. The downloaded checklist includes your selected questions, steps, limits and links.
 
-All 10 answers are available below. JavaScript adds search, selection and checklist downloads.
+All 17 answers are available below. JavaScript adds search, selection and checklist downloads.
 
 91.
 
@@ -198,9 +198,128 @@ The bold answer was checked on 27 September 2026.
 
 Link to question 100
 
-Reviewed 11 September 2026. Use the relevant disposal, income or NSW assessment year. Tax guidance must match your year and circumstances.
+119.
 
-One of 10 topics in the 101 Australian accounting questions.
+### Do first home buyers pay stamp duty in NSW?
+
+No, an eligible first home buyer pays no transfer (stamp) duty in 2026-27 on a new or existing NSW home worth up to $800,000. A reduced rate applies above $800,000 and below $1 million. Full duty applies from $1 million. For vacant land you will build on, the exemption covers land worth up to $350,000 and the reduced rate land below $450,000.
+
+1. Check that neither you nor your spouse or partner has owned residential property in Australia or used the scheme before.
+2. Plan to move in within 12 months of settlement and to live there for at least 12 continuous months.
+
+The scheme is for people, not companies or trusts, and at least one buyer must be an Australian citizen or permanent resident. A foreign person, including some permanent residents, may still owe surcharge purchaser duty. Other states have different limits.
+
+Transfer duty calculator · First Home Buyers Assistance Scheme, Revenue NSW
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 119
+
+120.
+
+### How much is the first home owner grant in each state?
+
+For a new home contract signed on 24 December 2026, the grant is $10,000 in New South Wales and Victoria, up to $10,000 in Western Australia, up to $15,000 in South Australia, $20,000 in Tasmania and $30,000 in Queensland. The Northern Territory pays $50,000 through its HomeGrown Territory Grant, and the ACT has no grant. Value limits apply in some states: $600,000 to buy or $750,000 to build in NSW, up to $750,000 in Victoria and less than $750,000 in Queensland. South Australia, Tasmania and the Northern Territory have no price limit.
+
+1. Check the limit for your state against the total of land, building contract and variations.
+2. Apply through your lender or the revenue office, and keep evidence of when you moved in.
+
+The grant is for new homes and, in the mainland states, some substantially renovated ones. It is generally for people who have not owned a home in Australia. Western Australia’s value limit depends on the location. Amounts and end dates change.
+
+First home owner grant calculator · First Home Owner (New Homes) Grant, Revenue NSW · First Home Owner Grant current rates, SRO Victoria · First home owner grant eligibility, Queensland Revenue Office · First home owner grant fact sheet, WA Government · First home owner grant details, RevenueSA · First Home Owner Grant, SRO Tasmania · HomeGrown Territory Grant, NT Government · First Home Owner Grant, ACT Revenue Office
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 120
+
+121.
+
+### What is the income limit for the Help to Buy scheme?
+
+The Help to Buy income limit for 2026-27 is $103,000 of taxable income for a single buyer and $165,000 for a single parent or 2 joint buyers. The scheme uses the taxable income on your 2025-26 notice of assessment. You need a deposit of at least 2%. The government contributes up to 30% of the price of an existing home, or 40% of a new one, and shares in any gain or loss in the same proportion.
+
+1. Check the price cap for the area where you want to buy, as well as your income.
+2. Have your notice of assessment ready and apply through a participating lender.
+
+The scheme is for Australian citizens aged 18 or over who own no property here or overseas, with limited exceptions for single parents. It has 10,000 places each year, so meeting the tests does not guarantee one.
+
+Help to Buy calculator · Help to Buy scheme, Australian Government
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 121
+
+122.
+
+### Can I buy my first home with a 5% deposit and no lenders mortgage insurance?
+
+Yes, as at 24 December 2026 the Australian Government 5% Deposit Scheme lets an eligible first home buyer borrow with a 5% deposit, and a single parent or legal guardian with 2%. It has had no income limit and no lenders mortgage insurance since 1 October 2025. The home must be within the area’s price cap. For capital cities, and for the regional centres the scheme lists, such as Newcastle, Geelong and the Gold Coast, the cap is $1.5 million in New South Wales, $950,000 in Victoria, $1 million in Queensland, $850,000 in Western Australia, $900,000 in South Australia and $700,000 in Tasmania. Elsewhere in those states it is $500,000 to $800,000. It is $1 million in the ACT, $750,000 in Darwin and $600,000 in the rest of the Northern Territory.
+
+1. Check the price cap for the suburb and postcode, and confirm it with the lender.
+2. Apply through a participating lender, then find a home within 90 days of pre-approval.
+
+You must be an Australian citizen or permanent resident aged 18 or over, and live in the home. The guarantee protects the lender, not you, and you still repay the whole loan.
+
+5% deposit and Home Guarantee calculator · 5% Deposit Scheme, Australian Government · 5% Deposit Scheme property price caps · 5% Deposit Scheme information guide
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 122
+
+123.
+
+### How much can I take out of super for a first home deposit?
+
+Under the first home super saver scheme, you can count up to $50,000 of voluntary contributions made since 1 July 2017, and no more than $15,000 from any one year, as at 24 December 2026. You can release all of the after-tax contributions counted and 85% of the before-tax ones, plus associated earnings. The ATO withholds tax from the before-tax contributions and earnings before it pays you. Each buyer is assessed separately, so a couple can each release their own contributions for the same home.
+
+1. Ask your fund which contributions were voluntary, as compulsory employer super does not count.
+2. Request an ATO determination before you become the owner of any Australian property, including the home you are buying.
+
+You must be at least 18 when you request the determination and generally never have owned property in Australia, including an investment property or vacant land.
+
+First home super saver calculator · About FHSS release amounts · Eligibility for the FHSS scheme · Receiving your FHSS amount
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 123
+
+124.
+
+### When do I have to pay land tax in Victoria?
+
+For the 2027 land tax year, you pay Victorian land tax if your taxable land there is worth $50,000 or more in total at midnight on 31 December 2026. Assessments generally issue between January and June, and payment is due 12 weeks after the issue date. The tax is $500 from $50,000, $975 from $100,000 and $1,350 plus 0.3% of the value over $300,000 from there to $600,000, with higher rates above that. It is based on the site value set by the Valuer-General, not the price you paid. Your principal place of residence may be exempt.
+
+1. List all the Victorian land you own on 31 December and leave out any exempt land.
+2. Check the site values and exemptions on the assessment, and tell the State Revenue Office about changes.
+
+The rates above are the general ones. Trusts generally pay from $25,000, absentee owners pay a surcharge and vacant residential land tax is separate.
+
+Land tax calculator · Land tax current rates, SRO Victoria · Land tax exemptions and concessions, SRO Victoria · Understanding land tax, SRO Victoria
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 124
+
+125.
+
+### Do I need an ATO clearance certificate to sell my house?
+
+Yes, if you are an Australian resident selling property under a contract signed since 1 January 2025, you need a clearance certificate whatever the price. Without one by settlement, the buyer must withhold 15% of that owner’s share of the sale price and pay it to the ATO. The certificate is free, can take up to 28 days to issue and is valid for 12 months. The rule applies to your home as well, even if no capital gains tax is due.
+
+1. Apply as soon as you think of selling, with a separate certificate for each owner on the title.
+2. Give the certificate to the buyer at or before settlement.
+
+A foreign resident cannot use a clearance certificate but can ask the ATO to vary the rate. A few transactions do not need a certificate.
+
+Foreign resident capital gains withholding calculator · Australian residents and clearance certificates · Foreign resident capital gains withholding overview
+
+The bold answer was checked on 24 December 2026.
+
+Link to question 125
+
+Reviewed 11 September 2026. Use the relevant disposal, income or land tax year, or the contract date. Tax guidance must match your year and circumstances.
+
+One of 10 topics in the 125 Australian accounting questions.
 
 - Tax returns
 - Deductions
@@ -255,7 +374,41 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 99: https://duguid.com.au/tools/accounting-questions/investments-local/#q99
 - TPB register of tax and BAS agents: https://www.tpb.gov.au/public-register
 - Link to question 100: https://duguid.com.au/tools/accounting-questions/investments-local/#q100
-- 101 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
+- Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
+- First Home Buyers Assistance Scheme, Revenue NSW: https://www.revenue.nsw.gov.au/grants-schemes/assistance-scheme
+- Link to question 119: https://duguid.com.au/tools/accounting-questions/investments-local/#q119
+- First home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
+- First Home Owner (New Homes) Grant, Revenue NSW: https://www.revenue.nsw.gov.au/grants-schemes/first-home-owner-new-homes-grant
+- First Home Owner Grant current rates, SRO Victoria: https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/first-home-owner-grant-current-rates
+- First home owner grant eligibility, Queensland Revenue Office: https://qro.qld.gov.au/property-concessions-grants/first-home-grant/eligibility/
+- First home owner grant fact sheet, WA Government: https://www.wa.gov.au/system/files/2026-10/first-home-owner-grant.pdf
+- First home owner grant details, RevenueSA: https://www.revenuesa.sa.gov.au/FHOG/grant-details
+- First Home Owner Grant, SRO Tasmania: https://www.sro.tas.gov.au/first-home-owner/eligibility
+- HomeGrown Territory Grant, NT Government: https://nt.gov.au/property/home-owner-assistance/buy-build-new-home
+- First Home Owner Grant, ACT Revenue Office: https://www.revenue.act.gov.au/home-buyer-assistance/first-home-owner-grant
+- Link to question 120: https://duguid.com.au/tools/accounting-questions/investments-local/#q120
+- Help to Buy calculator: https://duguid.com.au/tools/business-calculators/help-to-buy/
+- Help to Buy scheme, Australian Government: https://firsthomebuyers.gov.au/australian-government-help-buy-scheme
+- Link to question 121: https://duguid.com.au/tools/accounting-questions/investments-local/#q121
+- 5% deposit and Home Guarantee calculator: https://duguid.com.au/tools/business-calculators/home-guarantee/
+- 5% Deposit Scheme, Australian Government: https://firsthomebuyers.gov.au/australian-government-5-percent-deposit-scheme
+- 5% Deposit Scheme property price caps: https://firsthomebuyers.gov.au/australian-government-5-percent-deposit-scheme/property-price-caps
+- 5% Deposit Scheme information guide: https://firsthomebuyers.gov.au/sites/default/files/2025-09/Australian%20Government%205%25%20Deposit%20Scheme%20Information%20Guide.pdf
+- Link to question 122: https://duguid.com.au/tools/accounting-questions/investments-local/#q122
+- First home super saver calculator: https://duguid.com.au/tools/individual-tax/fhss/
+- About FHSS release amounts: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-fhss-release-amounts
+- Eligibility for the FHSS scheme: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/eligibility-for-the-fhss-scheme
+- Receiving your FHSS amount: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-4-receiving-your-fhss-amount
+- Link to question 123: https://duguid.com.au/tools/accounting-questions/investments-local/#q123
+- Land tax current rates, SRO Victoria: https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-tax-current-rates
+- Land tax exemptions and concessions, SRO Victoria: https://www.sro.vic.gov.au/owning-property/land-tax/exemptions-and-concessions-land-tax
+- Understanding land tax, SRO Victoria: https://www.sro.vic.gov.au/owning-property/land-tax/understanding-land-tax
+- Link to question 124: https://duguid.com.au/tools/accounting-questions/investments-local/#q124
+- Foreign resident capital gains withholding calculator: https://duguid.com.au/tools/business-calculators/foreign-resident-withholding/
+- Australian residents and clearance certificates: https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/foreign-residents-and-capital-gains-tax/foreign-resident-capital-gains-withholding/australian-residents-and-clearance-certificates
+- Foreign resident capital gains withholding overview: https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/foreign-residents-and-capital-gains-tax/foreign-resident-capital-gains-withholding/foreign-resident-capital-gains-withholding-overview
+- Link to question 125: https://duguid.com.au/tools/accounting-questions/investments-local/#q125
+- 125 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Tax returns: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Deductions: https://duguid.com.au/tools/accounting-questions/deductions/
 - Starting a business: https://duguid.com.au/tools/accounting-questions/business-setup/

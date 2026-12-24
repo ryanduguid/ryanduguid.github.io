@@ -99,34 +99,34 @@
       "a4b67b7b95ed88538540b8bdb6284269cbd56410ff57aae119e47f57f95bdf80"
     ],
     "tools/accounting-questions/business-setup/index.html": [
-      "97bd0828dedfe9d122300b7a1d27134e48a1453b8de219bb240b2d4d46d03ef0"
+      "7e396ea78c44b6940988b2d021ab5ae10e82a76e593d5e4f08c0ac67fb280425"
     ],
     "tools/accounting-questions/cash-flow/index.html": [
       "e68154f980e972d10212c9386446e5bc846e70e821293a14ffda0703d645f8d1"
     ],
     "tools/accounting-questions/company-compliance/index.html": [
-      "261ca45f42050ab2b471391788ef87d80b82e23b2d7cc1778ed36e3527755ac8"
+      "fe10d8c4e89488480aedb3bcf1184f7e1d78fd5643c500b792b538e5b4ec5ac0"
     ],
     "tools/accounting-questions/deductions/index.html": [
-      "ff823a88924e98daa506d55a6303b12ca6dd48b7168640530881f66fb4812578"
+      "ca09affffea46e00a05369d544030856ac23f20372a4568b100575e0c8d78247"
     ],
     "tools/accounting-questions/general-tax/index.html": [
-      "190351de1451452520e0469dce5d06f3d9d01fde4536fa7b8bdad66588ac6a00"
+      "05c80968f5617dea166d1f4e81838b82de5170115a7d592169d697d0130f29fd"
     ],
     "tools/accounting-questions/gst-bas/index.html": [
       "ccf9f4f32a10b276c260b2743c1f6d226afaa087da2d72a8f78fe4ee7cebbd74"
     ],
     "tools/accounting-questions/index.html": [
-      "cb079a6d5400f19a0f992906d417d90ea8b75d99ea11da434b48803be14ddb49"
+      "dfef9169ee2b03e677a0caf2bc15900252559954a7b35a4454b8c6ef32f13642"
     ],
     "tools/accounting-questions/investments-local/index.html": [
-      "ea90ce4e45d7f516520c53ba7b7416798817304cb61a3630da276e642ad8790f"
+      "8137cf1c457b2209e9e876fedc4b94aed806d82866bc2c481eb72d9b5ddf77cd"
     ],
     "tools/accounting-questions/management-reporting/index.html": [
       "166a9a9d6fb6332b7ca544674bf0bac7d08fd4bfe6a72cdcd24efba17d83a0a4"
     ],
     "tools/accounting-questions/payroll-super/index.html": [
-      "4c56b4f6b2ce65936cbe22eb52cfba40d7184f600b6ea10d96cd603db3f8cdc2"
+      "4f9b64bef7a30292cb6507cc281a02b77569945a6f747d7c04e8b782033e0592"
     ],
     "tools/ai-governance-accounting-firms/index.html": [
       "c72e7394820d0181e927f9d37f7512c3f8e33404651bc730a98848e7a1deec87"
@@ -626,7 +626,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "940b36cc36695220614d969b88d893576d06f3606e20e02c6fbfbe69f11a8157"
+    "sitemap.xml": "cf1168cea46558c3994cedd2e5f4649f67f258a0787e2f4d697d0478abed6df5"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

@@ -71,6 +71,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 
 - Do I need to lodge a tax return?
 - Income tax calculator
+- Whether a scholarship or bursary is taxable
 
 Planning estimate. Confirm tax treatment separately.
 
@@ -82,3 +83,4 @@ Planning estimate. Confirm tax treatment separately.
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Do I need to lodge a tax return?: https://duguid.com.au/tools/individual-tax/lodgment-required/
 - Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
+- Whether a scholarship or bursary is taxable: https://duguid.com.au/tools/accounting-questions/general-tax/#q105
