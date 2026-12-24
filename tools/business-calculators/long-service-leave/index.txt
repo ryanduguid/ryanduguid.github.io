@@ -49,6 +49,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+39 boundary cases
+
 Boundary cases: Long service leave calculator
 
 Case | Inputs | Result

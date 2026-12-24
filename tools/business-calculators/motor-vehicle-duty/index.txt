@@ -60,6 +60,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+3 boundary cases
+
 Boundary cases: Motor vehicle duty calculator
 
 Case | Inputs | Result

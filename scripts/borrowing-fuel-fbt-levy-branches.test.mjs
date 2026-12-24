@@ -92,7 +92,8 @@ for (const [name, include] of [['FBT loan', fbtLoanForm], ['FBT meal entertainme
   test(`the ${name} form opens on the result its calculation gives`, () => {
     const value = formReader(include);
     const r = fbtBenefitResult(pageForm(include), calculations, { aud, value, money: (field) => aud(Number(value(field))) });
-    assert.deepEqual({ inputs: r.inputs, rows: r.rows, principal: r.principal }, openingExample(include));
+    // The page puts the form's data-period before the inputs.
+    assert.deepEqual({ inputs: `${pageForm(include).dataset.period}, ${r.inputs}`, rows: r.rows, principal: r.principal }, openingExample(include));
   });
 }
 

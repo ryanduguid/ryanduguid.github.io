@@ -176,6 +176,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+8 boundary cases
+
 Boundary cases: Concessional catch-up calculator
 
 Case | Inputs | Result
@@ -380,6 +382,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+33 boundary cases
+
 Boundary cases: Income tax calculator
 
 Case | Inputs | Result
@@ -557,6 +561,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+16 boundary cases
+
 Boundary cases: Take-home pay calculator
 
 Case | Inputs | Result
@@ -677,6 +683,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+9 boundary cases
+
 Boundary cases: Lump sum in arrears tax offset calculator
 
 Case | Inputs | Result
@@ -767,6 +775,8 @@ In 2026-27, $86,380.00 of repayment income, $60,470.00 of it taxable income, giv
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+15 boundary cases
 
 Boundary cases: Study and training loan calculator
 
@@ -900,6 +910,8 @@ An Australian resident sole trader claiming the small business income tax offset
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+7 boundary cases
 
 Boundary cases: Sole trader tax set-aside calculator
 

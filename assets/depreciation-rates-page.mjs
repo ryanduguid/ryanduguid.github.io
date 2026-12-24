@@ -237,10 +237,14 @@ function recordSearch() {
   history.replaceState(null, '', address);
 }
 
+const phone = matchMedia('(max-width: 40rem), (pointer: coarse)');
 finder.addEventListener('submit', (event) => {
   event.preventDefault();
   drawResults();
   recordSearch();
+  // On a phone the form fills the screen, so a search sent brings its count and results to the top.
+  // Focus stays where it was, and typing alone moves nothing.
+  if (phone.matches && queryInput.value.trim()) statusLine.scrollIntoView({ behavior: 'instant', block: 'start' });
 });
 queryInput.addEventListener('input', () => {
   clearTimeout(waiting);

@@ -61,7 +61,6 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 ## Links
 
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
-- source determination: https://duguid.com.au/tools/depreciation-rates/compare/forklifts/#source
 - Forklifts (Solid waste collection services): https://duguid.com.au/tools/depreciation-rates/industry/solid-waste-collection-services/forklifts/
 - Forklifts (Materials recovery facility (MRF) assets): https://duguid.com.au/tools/depreciation-rates/industry/waste-remediation-and-materials-recovery/forklifts/
 - Forklifts (CONSTRUCTION): https://duguid.com.au/tools/depreciation-rates/industry/construction/forklifts/

@@ -381,7 +381,7 @@ The footer holds the site's one advice disclaimer: a single small line, `.site-f
 - numerical columns use Spline Sans Mono and tabular numbers
 - rules appear between rows, not around every cell
 - the first and current rates receive typographic emphasis, not a coloured progress bar
-- every table sits in a labelled, keyboard-focusable horizontal scroll region and keeps its columns on phones; only the changelog's rows stack there, date above change (14 November 2026)
+- every table sits in a labelled, keyboard-focusable horizontal scroll region and keeps its columns on phones; only the changelog's rows, date above change, and the effective life tables' rows, description above figures, stack there (24 December 2026)
 - scroll regions with hidden columns show a caption-style scroll cue in browsers that support scroll timelines; in Firefox, which has none, a strong rule in the cue's colour marks the right edge until the table's end is in view
 - no statutory value, date, source or citation changes in this redesign
 
@@ -656,8 +656,22 @@ only after a successful calculation, including the existing recalculation
 before printing or adding an employee. The empty notice remains a live
 region so its first update can be announced.
 
-Each business calculator shows a Print working button in its sources panel
-once a result exists; an edit hides the panel and the button with it. The
+Each calculator in Business and Individual tax shows Copy result and Print
+working in its sources panel once a result exists; an edit hides the panel and
+the buttons with it. Copy result writes plain text: the calculator's name, the
+inputs with their year, the rows and notes, any result tables, the source
+addresses and the share link, or the page address where no link can hold the
+inputs. The share link never holds a label the visitor typed. Print working
+prints the title, the date, the inputs, the result, its sources and the
+sections that limit the result, on about 1 or 2 A4 pages; a long schedule takes
+more. The browser's own print command still prints the whole page. A form whose
+result does not name its year sets it in `data-period`. A source line for one
+year, place or choice carries `data-applies-field`, which can name 2 fields: the
+page always shows it, and the copy and the working leave it out when it does not
+apply. Give each place or choice its own line. Questions
+that apply only to some answers sit in a fieldset with `data-show-field` and
+`data-show-values`. A form marked `data-share-shown` also keeps a hidden answer
+out of its links and files. The
 business calculator note and the Coal LSL method list invite readers to
 disconnect once the page has loaded and calculate. The browser suite runs
 every calculator offline to keep that invitation true.
@@ -698,10 +712,14 @@ heading; `field--top` starts a lone field level with a tall group beside it. A
 note between fields has its own row. So does an error, which goes after every
 field on the row that failed, so none of them moves. Calculator, directory, question and
 depreciation pages start their content on the title's left edge. 'Sources
-applied' folds, and the page opens it to print. The form's own income year
+applied' folds, and the page opens it to print. The boundary cases table folds
+the same way, with its heading, the sentence about its tests and any official
+comparison left open. The form's own income year
 field is the only year picker: a note under it names the years that carry
 across calculators on the device, and a change needs Calculate like any other
-edit.
+edit. The stylesheet holds the space of the example and share buttons until the
+script adds them, and the loading line shows in that space, so the page does not
+move. A form near the top of its page can also hold its year note in its markup.
 
 Tools uses smaller gaps around its introduction and supporting sections to
 keep the task chooser and delivery labels within the existing page-length

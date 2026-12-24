@@ -404,6 +404,132 @@ test('business calculators print only a current result', async ({ page }) => {
   await expect(print).toBeHidden();
 });
 
+test('Copy result gives the name, year, inputs, rows, sources and share link of a current result', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async text => { window.__copied = text; } } });
+  });
+  await page.goto('/tools/business-calculators/fbt-car/');
+  const form = page.locator('#fbt-car form');
+  await waitForCalculator(form);
+  const copy = form.getByRole('button', { name: 'Copy result', exact: true });
+  await expect(copy).toBeHidden();
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await copy.focus();
+  await page.keyboard.press('Enter');
+  await expect(form.getByRole('status').filter({ hasText: 'Result copied, with this page’s address and any source links.' })).toBeVisible();
+  const copied = await page.evaluate(() => window.__copied);
+  expect(copied).toMatch(/^FBT car calculator\n\nInputs: FBT year ending 31 March 2027, statutory formula, cost price \$60,000\.00, /);
+  expect(copied).toContain('\nTaxable value: $4,983.56\n');
+  expect(copied).toContain('FBT at 47%: $4,872.43');
+  expect(copied).toMatch(/\n\nSources:\nFringe Benefits Tax Assessment Act 1986: https:\/\/www\.legislation\.gov\.au\//);
+  expect(copied.split('\n\n').at(-1)).toMatch(/\/tools\/business-calculators\/fbt-car\/#v=1&calc=fbt-car&/);
+  await form.getByLabel('Days used or available for private use').fill('100');
+  await expect(copy).toBeHidden();
+  await expect(form.getByText('Result copied')).toHaveCount(0);
+});
+
+test('Copy result lists only the sources that apply and says when the clipboard is blocked', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async text => { window.__copied = text; } } });
+  });
+  await page.goto('/tools/business-calculators/land-tax/');
+  const form = page.locator('#land-tax form');
+  await waitForCalculator(form);
+  await form.getByLabel('Tasmania', { exact: true }).check();
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  const copy = form.getByRole('button', { name: 'Copy result', exact: true });
+  await copy.click();
+  await expect(form.getByText('Result copied')).toBeVisible();
+  const copied = await page.evaluate(() => window.__copied);
+  expect(copied).toContain('Inputs: 2026-27, Tasmania, ');
+  expect(copied).toContain('https://www.sro.tas.gov.au/land-tax/rates-of-land-tax');
+  expect(copied).not.toContain('sro.vic.gov.au');
+  // Every source a line gives is copied: Queensland's trust rates are the second in its line.
+  await form.getByLabel('Queensland', { exact: true }).check();
+  await form.getByRole('radio', { name: /^Trust rates/ }).check();
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await copy.click();
+  await expect.poll(() => page.evaluate(() => window.__copied)).toContain('/land-tax/calculate/company-trust/');
+  // The page itself still lists every state's source.
+  await form.locator('.sources-applied summary').click();
+  await expect(form.locator('.sources-applied li', { hasText: 'Victoria:' })).toBeVisible();
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  await copy.click();
+  await expect(form.getByText('Copying is not available here. Select the result above and copy it.')).toBeVisible();
+});
+
+test('Copy result for a Victorian foreign company lists no other state’s source', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async text => { window.__copied = text; } } });
+  });
+  await page.goto('/tools/business-calculators/transfer-duty/');
+  const form = page.locator('#transfer-duty form');
+  await waitForCalculator(form);
+  await form.getByLabel('Victoria', { exact: true }).check();
+  await form.getByLabel('Company', { exact: true }).check();
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await form.getByRole('button', { name: 'Copy result', exact: true }).click();
+  await expect(form.getByText('Result copied')).toBeVisible();
+  const copied = await page.evaluate(() => window.__copied);
+  expect(copied).toContain('https://www.sro.vic.gov.au/buying-property/foreign-purchasers-property/understanding-foreign-purchaser-additional-duty');
+  expect(copied).not.toContain('revenue.nsw.gov.au');
+  expect(copied).not.toContain('qro.qld.gov.au');
+});
+
+test('a label the visitor typed goes in the copied result and not in its link', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async text => { window.__copied = text; } } });
+  });
+  await page.goto('/tools/business-calculators/debt-forgiveness/');
+  const form = page.locator('#debt-forgiveness form');
+  await waitForCalculator(form);
+  await form.locator('[name="debt-label-1"]').fill('Fictional quokka loan');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await form.getByRole('button', { name: 'Copy result', exact: true }).click();
+  await expect(form.getByText('Result copied')).toBeVisible();
+  const blocks = (await page.evaluate(() => window.__copied)).split('\n\n');
+  expect(blocks.slice(0, -1).join('\n')).toContain('Fictional quokka loan');
+  expect(blocks.at(-1)).toMatch(/\/debt-forgiveness\/#v=1&/);
+  expect(decodeURIComponent(blocks.at(-1))).not.toContain('quokka');
+});
+
+for (const [path, name, hidden, kept, sentence] of [
+  ['/tools/business-calculators/fbt-car/', 'FBT car calculator', 'How the FBT car calculator works', 'What the FBT car calculator does not cover'],
+  ['/tools/individual-tax/income-tax/', 'Income tax calculator', 'How the income tax calculator works', 'What the income tax calculator does not compute'],
+  ['/tools/business-calculators/unused-leave/', 'Unused leave on termination', 'How the unused leave calculator works', 'What the unused leave calculator does not cover',
+    'it does not estimate the tax assessed on their return'],
+]) {
+  test(`Print working prints only the result and its sources: ${name}`, async ({ page, browserName }) => {
+    await page.addInitScript(() => { window.print = () => window.dispatchEvent(new Event('beforeprint')); });
+    await page.goto(path);
+    const form = page.locator('form[data-calculator]').first();
+    await waitForCalculator(form);
+    await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+    await form.getByRole('button', { name: 'Print working', exact: true }).click();
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+    await expect(page.getByText(/^Printed \d{1,2} [A-Z][a-z]+ \d{4}\.$/)).toBeVisible();
+    await expect(form.locator('output .result-inputs')).toBeVisible();
+    await expect(form.locator('.sources-applied li').first()).toBeVisible();
+    // What the calculator leaves out qualifies the result, so it prints with it.
+    await expect(page.getByRole('heading', { name: kept })).toBeVisible();
+    if (sentence) await expect(page.getByText(sentence)).toBeVisible();
+    await expect(page.locator('.site-footer__legal')).toBeVisible();
+    await expect(page.getByRole('heading', { name: hidden })).toBeHidden();
+    await expect(page.getByRole('heading', { name: 'Boundary cases' })).toBeHidden();
+    await expect(form.locator('input:visible, select:visible')).toHaveCount(0);
+    // Chromium alone makes a PDF here; its page tree counts the sheets.
+    const sheets = async () => (await page.pdf({ format: 'A4' })).toString('latin1').match(/\/Type\s*\/Page\b/g).length;
+    if (browserName === 'chromium') expect(await sheets()).toBeLessThanOrEqual(3);
+    await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+    // The browser's own print command still prints the whole page.
+    await expect(page.getByText(/^Printed \d/)).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Boundary cases' })).toBeVisible();
+    await expect(form.locator('input:visible').first()).toBeVisible();
+    if (browserName === 'chromium') expect(await sheets()).toBeGreaterThan(4);
+  });
+}
+
 test('printed business calculator working keeps the boundary and a blank sign-off', async ({ page }) => {
   await page.goto('/tools/business-calculators/gst/');
   const form = page.locator('#gst form');
@@ -699,18 +825,18 @@ test('FBT car works the operating cost method at the Type 2 gross-up offline', a
   await form.getByLabel('Operating cost, elected, with log book records').check();
   await form.getByLabel('Cost price, including GST, dealer delivery and accessories fitted at purchase (AUD)').fill('50000');
   await form.getByLabel('Days used or available for private use').fill('365');
-  await form.getByLabel('Operating costs for the year, operating cost method only (AUD)').fill('19580');
-  await form.getByLabel('Business use percentage, operating cost method only').fill('75');
+  await form.getByLabel('Operating costs for the year (AUD)').fill('19580');
+  await form.getByLabel('Business use percentage').fill('75');
   await form.getByLabel('Employee contributions for the year (AUD)').fill('2000');
   await form.getByLabel('No: Type 2 gross-up, 1.8868').check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   expect(await resultText(form.locator('output'))).toBe(
-    'Inputs: operating cost method, cost price $50,000.00, later non-business accessories $0.00, first held on or after 1 April 2022, '
+    'Inputs: FBT year ending 31 March 2027, operating cost method, cost price $50,000.00, later non-business accessories $0.00, first held on or after 1 April 2022, '
     + '365 days of 365 available for private use, operating costs $19,580.00 at 75% business use, employee contributions $2,000.00, '
     + 'Type 2 gross-up. Base value: $50,000.00. Statutory formula taxable value: $8,000.00. Operating cost taxable value: $2,895.00. '
     + 'Taxable value: $2,895.00. Grossed-up taxable value: $5,462.26. FBT at 47%: $2,567.26.');
   // A percentage limit reads as a figure, not as dollars.
-  await form.getByLabel('Business use percentage, operating cost method only').fill('101');
+  await form.getByLabel('Business use percentage').fill('101');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('.field-error')).toHaveText('Enter 100 or less.');
 });
@@ -724,7 +850,7 @@ test('FBT property values goods bought for the business and takes the in-house r
   await form.getByLabel('In-house rules other than salary packaging').fill('1000');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   expect(await form.locator('output').evaluate((element) => element.textContent)).toBe(
-    'Inputs: in-house bought for the business, the lesser of the arm’s length purchase price and the notional value, arm’s length '
+    'Inputs: FBT year ending 31 March 2027, in-house bought for the business, the lesser of the arm’s length purchase price and the notional value, arm’s length '
     + 'purchase price $500.00, notional value $750.00, employee contribution $400.00, 0% income use, deduction for the contribution '
     + '$0.00, in-house reduction left $1,000.00. Value before the contribution: $500.00. Employee contribution applied: $400.00. '
     + 'Excess contribution: $0.00. Value after the contribution: $100.00. Gross deduction: $0.00. Deduction for the contribution '
@@ -906,7 +1032,7 @@ test('FBT expense payment refuses the otherwise deductible rule in-house, then w
   await form.getByLabel('External only: employee’s deduction').fill('0');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   expect(await resultText(form.locator('output'))).toBe(
-    'Inputs: in-house bought for the business, the lesser of the arm’s length purchase price and the notional value, '
+    'Inputs: FBT year ending 31 March 2027, in-house bought for the business, the lesser of the arm’s length purchase price and the notional value, '
     + 'arm’s length purchase price $800.00, notional value $1,000.00, expenditure $1,000.00, '
     + 'paid or reimbursed $250.00, employee contribution $0.00, in-house reduction left $0.00. In-house value: $800.00. '
     + 'Recipient’s portion: $750.00. Recipient’s portion applied: $750.00. Excess portion: $0.00. Value after the portion: $50.00. '
@@ -917,11 +1043,11 @@ test('FBT expense payment refuses the otherwise deductible rule in-house, then w
 test('FBT car exempts an eligible electric car and keeps its value reportable offline', async ({ page, context }) => {
   const form = await openOffline(page, context, 'fbt-car');
   await form.getByLabel('Battery electric').check();
-  await form.getByLabel('Electric cars only: first day held and used').fill('2026-07-01');
-  await form.getByLabel('Electric cars only: first retail sale').fill('2026-07-01');
+  await form.getByLabel('First day held and used').fill('2026-07-01');
+  await form.getByLabel('First retail sale').fill('2026-07-01');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   expect(await resultText(form.locator('output'))).toBe(
-    'Inputs: statutory formula, cost price $60,000.00, later non-business accessories $0.00, first held on or after 1 April 2022, '
+    'Inputs: FBT year ending 31 March 2027, statutory formula, cost price $60,000.00, later non-business accessories $0.00, first held on or after 1 April 2022, '
     + '182 days of 365 available for private use, employee contributions $1,000.00, Type 1 gross-up, battery electric car for a '
     + 'current employee, first held and used 1 July 2026, first sold at retail 1 July 2026 at a luxury car tax value of $60,000.00 against '
     + 'the 2026-27 fuel-efficient threshold of $91,661.00, no luxury car tax on another sale or an import before the benefit. '
@@ -942,12 +1068,79 @@ test('FBT car exempts an eligible electric car and keeps its value reportable of
   await expect(form.locator('output')).toContainText('FBT at 47%: $4,872.43.');
   // A first retail sale after the FBT year comes after every benefit in it, whatever its luxury car tax value (s 8A(1)(c)).
   await form.getByLabel('Battery electric').check();
-  await form.getByLabel('Electric cars only: first retail sale').fill('2027-04-01');
-  await form.getByLabel('Electric cars only: luxury car tax value').fill('150000');
+  await form.getByLabel('First retail sale').fill('2027-04-01');
+  await form.getByLabel('Luxury car tax value at that sale').fill('150000');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output')).toContainText('first sold at retail 1 April 2027 after the FBT year, so after every benefit in it, ');
   await expect(form.locator('output')).toContainText('Electric cars exemption, section 8A: applies.');
   await expect(form.locator('output')).toContainText('FBT at 47%: $0.00.');
+});
+
+test('FBT car asks a phone only the questions for its car and method, and a hidden answer changes nothing', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async text => { window.__copied = text; } } });
+  });
+  const path = '/tools/business-calculators/fbt-car/';
+  await page.goto(path);
+  const form = page.locator('#fbt-car form');
+  await waitForCalculator(form);
+  const asked = () => form.evaluate(node => new Set([...node.elements].filter(control => control.name && control.checkVisibility()).map(control => control.name)).size);
+  const calculate = async () => {
+    await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+    return resultText(form.locator('output'));
+  };
+  const copied = async button => {
+    await page.evaluate(() => { window.__copied = ''; });
+    await form.getByRole('button', { name: button, exact: true }).click();
+    await expect.poll(() => page.evaluate(() => window.__copied)).not.toBe('');
+    return page.evaluate(() => window.__copied);
+  };
+  const petrol = await calculate();
+  expect(petrol).toContain('FBT at 47%: $4,872.43.');
+  expect(await asked()).toBe(8);
+  const [petrolCopy, petrolLink] = [await copied('Copy result'), await copied('Copy share link')];
+  expect(petrolCopy).not.toContain('https://www.ato.gov.au/tax-rates-and-codes/luxury-car-tax-rate-and-thresholds');
+  expect(petrolLink).not.toMatch(/f\.(?:costs|business-use|current-employee|first-|lct-value|other-supply|hybrid-)/);
+
+  await form.getByLabel('Battery electric').check();
+  expect(await asked()).toBe(13);
+  await form.getByLabel('Luxury car tax value at that sale').fill('250000');
+  await form.getByLabel('Plug-in hybrid electric').check();
+  expect(await asked()).toBe(16);
+  await form.getByRole('group', { name: /^A new commitment made from 1 April 2025/ }).getByLabel('Yes').check();
+  await form.getByLabel('Operating cost, elected').check();
+  expect(await asked()).toBe(18);
+  await form.getByLabel('Operating costs for the year (AUD)').fill('5555');
+
+  // Back to a petrol car by the statutory formula: the result, copy and link are the first ones again.
+  await form.getByLabel('Statutory formula').check();
+  await form.getByLabel('Petrol, diesel or other').check();
+  expect(await asked()).toBe(8);
+  expect((await calculate()).split(' Example values still')[0]).toBe(petrol);
+  expect((await copied('Copy result')).replace(/Example values still in the form: .*\n\n/, '')).toBe(petrolCopy);
+  expect(await copied('Copy share link')).toBe(petrolLink);
+  // An answer given earlier is kept for a visitor who changes back.
+  await form.getByLabel('Battery electric').check();
+  await expect(form.getByLabel('Luxury car tax value at that sale')).toHaveValue('250000');
+  expect(await calculate()).toContain('Electric cars exemption, section 8A: does not apply.');
+
+  // A link and a file made when every question was on show hold all 18 answers and still give their result.
+  const inputs = { method: 'statutory', cost: '60000', accessories: '0', reduced: 'no', days: '182', costs: '5555', 'business-use': '33',
+    contribution: '1000', type: '1', kind: 'other', 'current-employee': 'no', 'first-used': '2020-01-01', 'first-sale': '2020-01-01',
+    'lct-value': '250000', 'other-supply': 'yes', 'hybrid-committed': 'yes', 'hybrid-new': 'yes', 'hybrid-exempt-before': 'yes' };
+  const link = new URLSearchParams({ v: '1', calc: 'fbt-car', ...Object.fromEntries(Object.entries(inputs).map(([name, text]) => [`f.${name}`, text])) });
+  await page.goto('/tools/business-calculators/fbt-car-parking/');
+  await page.goto(`${path}#${link}`);
+  await expect(form.getByText('Shared scenario loaded and calculated.')).toBeVisible();
+  expect(await resultText(form.locator('output'))).toContain(petrol.slice(0, petrol.indexOf('FBT at 47%: $4,872.43.')));
+  await form.getByLabel('Import JSON').setInputFiles({ name: 'fbt-car-scenario.json', mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({ schemaVersion: 1, calculator: 'fbt-car', inputs })) });
+  await expect(form.getByText('Scenario loaded and calculated.', { exact: true })).toBeVisible();
+  expect(await resultText(form.locator('output'))).toContain('FBT at 47%: $4,872.43.');
+  expect(await copied('Copy share link')).toBe(petrolLink);
+  await page.getByRole('link', { name: 'FBT car parking calculator' }).click();
+  await expect(page).toHaveURL(/\/fbt-car-parking\/$/);
 });
 
 test('fixed fee takes its rounding step from a radio and shows one payment for one instalment', async ({ page }) => {
@@ -1973,7 +2166,7 @@ test('transfer duty takes a first home buyer chosen by keyboard and says where t
   await form.getByLabel('Dutiable value (whole dollars)').fill('730000');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   expect(await form.locator('output').evaluate((element) => element.textContent)).toBe(
-    'Inputs: Queensland, dutiable value $730,000.00, eligible first home buyer, established home. '
+    'Inputs: 2026-27 rates, Queensland, dutiable value $730,000.00, eligible first home buyer, established home. '
     + 'Duty for an eligible first home buyer: $6,555.00. General transfer duty, residential land: $25,875.00. '
     + 'Rate applied: $17,325 plus $4.50 for every $100, or part of $100, over $540,000.');
   await form.getByLabel('Tasmania').check();
@@ -2232,6 +2425,24 @@ test.describe('before any script runs', () => {
       await expect(output.locator('.result-row strong').first(), id).toHaveText(VERDICT_PAGES.has(id) ? /\S/ : /\d/);
     }
   });
+  test('the boundary cases table folds, and opens, closes and prints without a script', async ({ page }) => {
+    await page.goto('/tools/business-calculators/loan/');
+    const section = page.locator('section[aria-labelledby="boundary-cases"]');
+    const fold = section.locator('details');
+    const table = fold.locator('table');
+    await expect(section.getByRole('heading', { name: 'Boundary cases' })).toBeVisible();
+    await expect(section.getByText('Official comparison on')).toBeVisible();
+    await expect(table).toBeHidden();
+    await fold.locator('summary').click();
+    await expect(table).toBeVisible();
+    await fold.locator('summary').click();
+    await expect(table).toBeHidden();
+    // Paper cannot open a fold, so print shows the table inside a closed one.
+    await page.emulateMedia({ media: 'print' });
+    const height = locator => locator.evaluate(element => element.getBoundingClientRect().height);
+    expect(await height(table)).toBeGreaterThan(100);
+    expect(await height(fold)).toBeGreaterThan(await height(table));
+  });
 });
 
 for (const id of CALCULATORS) {
@@ -2276,7 +2487,7 @@ for (const id of CALCULATORS) {
     await page.reload();
     await waitForCalculator(form);
     // The objection deadline form has dates and choices only.
-    const edit = form.locator('input[type=number], input[type=date]').first();
+    const edit = form.locator('input[type=number]:visible, input[type=date]:visible').first();
     // A form of choices alone (the endorsement review) or with a text box (the ABN check) is edited by choosing the second option.
     if (VERDICT_PAGES.has(id)) await form.getByRole('radio').nth(1).check();
     else await edit.fill(await edit.getAttribute('type') === 'date' ? '2027-01-01' : '1');
@@ -2426,7 +2637,7 @@ test('land tax adds the ACT fixed charge and names the band it applied, offline'
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   // Worked by hand from DI2026-152: $1,778 + $1,610 + 1.24% of $325,000.
   expect(await form.locator('output').evaluate((element) => element.textContent)).toBe(
-    'Inputs: Australian Capital Territory, total taxable land value $600,000.00. Land tax for the year: $7,418.00. '
+    'Inputs: 2026-27, Australian Capital Territory, total taxable land value $600,000.00. Land tax for the year: $7,418.00. '
     + 'Rate applied: the $1,778 fixed charge plus $1,610 plus 1.24% of the value over $275,000.');
 });
 
@@ -2438,7 +2649,7 @@ test('land tax adds a foreign owner surcharge and MRIT from the radios and check
   await form.getByLabel('Total taxable land value (whole dollars)').fill('1200000');
   await form.getByLabel('Surcharge value, New South Wales and Tasmania only (whole dollars)').fill('1200000');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  expect(await text()).toBe('Inputs: New South Wales, foreign or absentee owner, total taxable land value $1,200,000.00, '
+  expect(await text()).toBe('Inputs: 2026 land tax year, New South Wales, foreign or absentee owner, total taxable land value $1,200,000.00, '
     + 'surcharge value $1,200,000.00. Land tax for the year: $2,100.00. Rate applied: $100 plus 1.6% of the value over $1,075,000. '
     + 'Foreign or absentee owner surcharge: $60,000.00. Total for the year: $62,100.00.');
   // Western Australia has no surcharge here, so the choice is refused rather than ignored.
@@ -2450,7 +2661,7 @@ test('land tax adds a foreign owner surcharge and MRIT from the radios and check
   await form.getByLabel('Total taxable land value (whole dollars)').fill('1500000');
   await form.getByLabel('All the land is in the Perth metropolitan region (Western Australia)').check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  expect(await text()).toBe('Inputs: Western Australia, total taxable land value $1,500,000.00, all in the Perth metropolitan region. '
+  expect(await text()).toBe('Inputs: 2026-27, Western Australia, total taxable land value $1,500,000.00, all in the Perth metropolitan region. '
     + 'Land tax for the year: $6,250.00. Rate applied: $1,750 plus 0.9% of the value over $1,000,000. '
     + 'Metropolitan region improvement tax: $1,680.00. Total for the year: $7,930.00.');
 });

@@ -57,6 +57,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+14 boundary cases
+
 Boundary cases: Division 293 tax calculator
 
 Case | Inputs | Result

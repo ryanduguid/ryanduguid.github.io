@@ -19,6 +19,10 @@ Date | Change
 24 December 2026 | Accounting questions answers whether an unpaid trust distribution to a company is a Division 7A loan after the High Court’s decision in Bendel, making 101 questions.
 24 December 2026 | Investments and NSW questions, the rental property calculator and the CGT calculator explain the changes from 1 July 2027 to rental losses and to splitting a capital gain, with the ATO’s pages. The calculators cover the same years as before.
 24 December 2026 | Individual income tax rates and the general interest charge rate lead with the period in force, with the next one beside it, and the take-home pay calculator opens on 2026-27. Links already shared keep their own year.
+24 December 2026 | The FBT car calculator now asks only the questions for your car and valuation method: 8 for a petrol car valued by the statutory formula. Its links, files and copied results leave out answers that do not apply, and earlier links and files give the same result. It also links to the FBT car parking calculator.
+24 December 2026 | On a phone, a search of the depreciation rates now moves to the number of matches and the first results. The pages for each industry, asset and comparison show both rates under each asset, with no sideways scrolling.
+24 December 2026 | The business calculators and individual tax calculators now copy a result as text, with its inputs, sources and page address. Print working prints the result, its sources and what it leaves out, most often on 1 or 2 pages. Your browser’s own print command still prints the whole page.
+24 December 2026 | Results from the calculators for FBT on each kind of benefit, land tax, transfer duty, foreign purchaser surcharges, unused leave, company tax and income tests now name the year or years they apply to. The boundary cases table on each calculator page now opens when you select it.
 24 December 2026 | Each asset page in depreciation rates now opens the calculator with that asset’s effective life filled in, says when a capped life may replace it, and links to the instant asset write-off and depreciation pools calculators.
 23 December 2026 | The Claude Code and Codex commands in the AI tools installation guide name release 0.17.2 of Aus Accounting MCP. Without a version, uvx can run an older copy that is already installed.
 23 December 2026 | The small business roll-over in CGT roll-overs shows the gain that comes back, and when, if no replacement asset is listed and nothing qualifies in time. The tool for a browser’s AI assistant now returns the roll-over’s warnings too.
@@ -388,7 +392,19 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - Individual income tax rates: https://duguid.com.au/rates/individual-income-tax/
 - general interest charge rate: https://duguid.com.au/rates/general-interest-charge/
 - take-home pay calculator: https://duguid.com.au/tools/individual-tax/take-home-pay/
+- FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
+- FBT car parking calculator: https://duguid.com.au/tools/business-calculators/fbt-car-parking/
 - depreciation rates: https://duguid.com.au/tools/depreciation-rates/
+- industry: https://duguid.com.au/tools/depreciation-rates/industry/
+- comparison: https://duguid.com.au/tools/depreciation-rates/compare/
+- business calculators: https://duguid.com.au/tools/business-calculators/
+- individual tax calculators: https://duguid.com.au/tools/individual-tax/
+- land tax: https://duguid.com.au/tools/business-calculators/land-tax/
+- transfer duty: https://duguid.com.au/tools/business-calculators/transfer-duty/
+- foreign purchaser surcharges: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
+- unused leave: https://duguid.com.au/tools/business-calculators/unused-leave/
+- company tax: https://duguid.com.au/tools/business-calculators/company-tax/
+- income tests: https://duguid.com.au/tools/individual-tax/income-tests/
 - instant asset write-off: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 - depreciation pools: https://duguid.com.au/tools/business-calculators/depreciation-pools/
 - AI tools installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
@@ -400,7 +416,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - concessional catch-up: https://duguid.com.au/tools/individual-tax/concessional-catch-up/
 - Division 293: https://duguid.com.au/tools/individual-tax/division-293/
 - income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
-- transfer duty: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - privacy page: https://duguid.com.au/privacy/
 - Monthly payroll tax: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
 - thin capitalisation for financial entities: https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/
@@ -408,12 +423,9 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - accounting answers: https://duguid.com.au/tools/accounting-questions/
 - how figures are checked: https://duguid.com.au/evidence/#how-figures-are-checked
 - homepage: https://duguid.com.au/
-- Business calculators: https://duguid.com.au/tools/business-calculators/
-- Individual tax: https://duguid.com.au/tools/individual-tax/
 - Tools: https://duguid.com.au/tools/
 - age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
 - JobSeeker payment calculator: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
-- 427 pages that each compare one asset name across industries and tables: https://duguid.com.au/tools/depreciation-rates/compare/
 - forklifts: https://duguid.com.au/tools/depreciation-rates/compare/forklifts/
 - carpets: https://duguid.com.au/tools/depreciation-rates/compare/carpets/
 - hot water systems: https://duguid.com.au/tools/depreciation-rates/compare/hot-water-systems/
@@ -458,7 +470,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - portable LSL levy: https://duguid.com.au/tools/business-calculators/portable-lsl-levy/
 - employee share scheme discount calculator: https://duguid.com.au/tools/individual-tax/ess-discount/
 - depreciation register data file: https://duguid.com.au/tools/depreciation-rates/effective-life.json
-- company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
 - blackhole expenditure: https://duguid.com.au/tools/business-calculators/blackhole-expenditure/
 - leave provisions: https://duguid.com.au/tools/business-calculators/leave-provisions/
 - super lump sum tax calculator: https://duguid.com.au/tools/business-calculators/super-benefit-tax/

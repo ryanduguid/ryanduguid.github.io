@@ -610,6 +610,7 @@
     {"name":"too many Family Tax Benefit children is not tied to its field","file":"assets/tax-estimate.mjs","test":"scripts/family-levy.test.mjs","find":"{ field: 'ftb-children' }","replace":"{}"},
     {"name":"the income tax tool ignores sole care with no dependent children","file":"assets/webmcp-individual-pay.mjs","test":"scripts/family-levy.test.mjs","find":"if (soleCare === true && dependentChildren === 0) throw","replace":"if (false) throw"},
     {"name":"an invalid value in a hidden field blocks a link or file","file":"assets/calculator-state.mjs","test":"scripts/calculator-state.test.mjs","find":"|| !isValidValue(spec, el.value))","replace":"|| false)"},
+    {"name":"an answer out of use goes in a link that leaves it out","file":"assets/calculator-state.mjs","test":"scripts/calculator-state.test.mjs","find":"if (unused?.has(name)) continue;","replace":""},
     {"name":"a leading zero hides a conditional question","file":"assets/calculator-state.mjs","test":"scripts/calculator-state.test.mjs","find":"? String(Number(value)) : value","replace":"? value : value"},
     {"name":"a study loan is repaid though the family reduction applies","file":"assets/tax-estimate.mjs","test":"scripts/family-levy.test.mjs","find":"tax.familyReduction ? 0 : loan?.repayment ?? 0","replace":"loan?.repayment ?? 0"},
     {"name":"the income tax page hides the family reduction","file":"assets/individual-income-tax-result.mjs","test":"scripts/family-levy.test.mjs","find":"const levy = family ? [","replace":"const levy = false ? ["},

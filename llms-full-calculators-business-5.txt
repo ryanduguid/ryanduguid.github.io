@@ -64,6 +64,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+13 boundary cases
+
 Boundary cases: Division 7A loan schedule calculator
 
 Case | Inputs | Result
@@ -179,6 +181,8 @@ An individual carrying on a business, with aggregated turnover of $2,150,000 the
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+32 boundary cases
 
 Boundary cases: Small business CGT concessions checker
 
@@ -305,6 +309,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+23 boundary cases
+
 Boundary cases: PSI rules checker
 
 Case | Inputs | Result
@@ -424,6 +430,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+11 boundary cases
+
 Boundary cases: Casual and overtime pay calculator
 
 Case | Inputs | Result
@@ -505,6 +513,8 @@ Wages of $51.30 a year, with no super and no other costs, come to $51.30 a year,
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+2 boundary cases
 
 Boundary cases: Staff cost calculator
 
@@ -603,6 +613,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+8 boundary cases
+
 Boundary cases: Consolidation eliminations calculator
 
 Case | Inputs | Result
@@ -688,6 +700,8 @@ A dividend of $10,000 paid to a foreign resident in 2025-26, $5,000 of it franke
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+4 boundary cases
 
 Boundary cases: Non-resident withholding calculator
 

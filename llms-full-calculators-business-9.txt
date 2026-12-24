@@ -98,6 +98,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+10 boundary cases
+
 Boundary cases: Leave provisions calculator
 
 Case | Inputs | Result
@@ -210,6 +212,8 @@ For 2026-27, a wine producer with no associated producer reports $11,890 of wine
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+16 boundary cases
 
 Boundary cases: Wine equalisation tax calculator
 
@@ -327,6 +331,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+12 boundary cases
+
 Boundary cases: Fuel tax credit calculator
 
 Case | Inputs | Result
@@ -441,6 +447,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+7 boundary cases
+
 Boundary cases: Luxury car tax calculator
 
 Case | Inputs | Result
@@ -497,7 +505,7 @@ Unused annual leave (AUD) Leave loading on it (AUD) Unused long service leave (A
 
 Leave the parts blank when the leave began to accrue after their dates. A genuine redundancy, early retirement scheme or invalidity needs only the part before 16 August 1978. Earnings and the pay period are not needed without a TFN.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: annual leave $0.00, leave loading $0.00, long service leave $22,020.00, accrued from 1 January 1977, a normal termination, TFN given, tax-free threshold claimed (scale 2), normal gross earnings $1,155.00 a week. Capped at 30%: lump sum A, type T $6,420.00 Long service leave before 16 August 1978: lump sum B $780.00 5% of it, assessable at marginal rates $39.00 At marginal rates: unused leave on termination (paid leave type U) $14,820.00 Assessable income $21,279.00 Withheld at 32% from lump sum A, to the nearest dollar $2,054.00 Withheld from $14,859.00 at marginal rates $4,732.00 Total to withhold from the leave $6,786.00 Marginal rate calculation: $14,859.00 over 52 pays is $285.00 a pay with cents ignored; Schedule 1 withholds $188.00 from $1,155.00 and $279.00 with it added, so $91.00 × 52 is $4,732.00.
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: paid in 2026-27, annual leave $0.00, leave loading $0.00, long service leave $22,020.00, accrued from 1 January 1977, a normal termination, TFN given, tax-free threshold claimed (scale 2), normal gross earnings $1,155.00 a week. Capped at 30%: lump sum A, type T $6,420.00 Long service leave before 16 August 1978: lump sum B $780.00 5% of it, assessable at marginal rates $39.00 At marginal rates: unused leave on termination (paid leave type U) $14,820.00 Assessable income $21,279.00 Withheld at 32% from lump sum A, to the nearest dollar $2,054.00 Withheld from $14,859.00 at marginal rates $4,732.00 Total to withhold from the leave $6,786.00 Marginal rate calculation: $14,859.00 over 52 pays is $285.00 a pay with cents ignored; Schedule 1 withholds $188.00 from $1,155.00 and $279.00 with it added, so $91.00 × 52 is $4,732.00.
 
 This is the payer’s withholding under Schedule 7 and the labels for the employee’s income statement; it does not estimate the tax assessed on their return.
 
@@ -530,6 +538,8 @@ On a normal termination, $22,020 of unused long service leave accrued from 1 Jan
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+19 boundary cases
 
 Boundary cases: Unused leave on termination
 
@@ -632,6 +642,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+4 boundary cases
+
 Boundary cases: Portable long service leave levy calculator
 
 Case | Inputs | Result
@@ -714,6 +726,8 @@ In the Northern Territory, an employer estimating $400,000 of wages at the insur
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+25 boundary cases
 
 Boundary cases: Workers compensation premium calculator
 

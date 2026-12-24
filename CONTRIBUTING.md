@@ -674,7 +674,9 @@ software, official public resources or free developer interfaces.
    Match the existing family’s WebMCP descriptor and registration.
 3. Add the form to `_includes/calculators/`, its page under `tools/`, the
    directory entry and relevant links in `_data/calculator_related.yml`.
-   Check labels, field notes, keyboard access, print and which inputs can be shared.
+   Check labels, field notes, keyboard access, Copy result, Print working and which
+   inputs can be shared. A result that does not name its year or period sets it in
+   the form's `data-period`, and its served example starts with the same words.
 4. Cover the calculation, its refusal cases and the WebMCP result in the Node
    tests. Record the upstream revision for differential fixtures. Add meaningful
    mutations in `scripts/src/mutation_check/table.json` and browser coverage.

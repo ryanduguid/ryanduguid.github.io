@@ -134,6 +134,8 @@ fbt-car:
     url: /tools/business-calculators/vehicle-class/
   - label: Novated lease calculator
     url: /tools/individual-tax/novated-lease/
+  - label: FBT car parking calculator
+    url: /tools/business-calculators/fbt-car-parking/
 fbt-car-parking:
   - label: FBT rate and gross-up rates
     url: /rates/fbt-rate/

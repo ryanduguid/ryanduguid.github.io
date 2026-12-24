@@ -50,6 +50,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+4 boundary cases
+
 Boundary cases: SMSF member allocation calculator
 
 Case | Inputs | Result

@@ -34,7 +34,7 @@ Tick each buyer to include a foreign purchaser surcharge on the whole value wher
 
 Company Trustee of a trust SMSF trustee
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, dutiable value $1,350,000.00. General transfer duty, residential land $55,537.00 Rate applied $52,237 plus $5.50 for every $100, or part of $100, over $1,290,000
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27 rates, New South Wales, dutiable value $1,350,000.00. General transfer duty, residential land $55,537.00 Rate applied $52,237 plus $5.50 for every $100, or part of $100, over $1,290,000
 
 ## How the transfer duty calculator works
 
@@ -104,6 +104,8 @@ As at 23 December 2026, general transfer duty on a $1,350,000 residential purcha
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+26 boundary cases
 
 Boundary cases: Transfer duty calculator
 

@@ -359,6 +359,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+3 boundary cases
+
 Boundary cases: GST calculator
 
 Case | Inputs | Result
@@ -441,6 +443,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+3 boundary cases
+
 Boundary cases: Business use share calculator
 
 Case | Inputs | Result
@@ -512,6 +516,8 @@ Selling for $100 something that cost $80 makes $20 of profit: a 20% margin on sa
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+3 boundary cases
 
 Boundary cases: Margin and markup calculator
 
@@ -590,6 +596,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+2 boundary cases
+
 Boundary cases: Break-even sales calculator
 
 Case | Inputs | Result
@@ -662,6 +670,8 @@ Costs of $20.15 over 2 hours, with no profit added, need an hourly rate of $10.0
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+2 boundary cases
 
 Boundary cases: Hourly pricing calculator
 
@@ -758,6 +768,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+4 boundary cases
+
 Boundary cases: Fixed fee pricing calculator
 
 Case | Inputs | Result
@@ -837,6 +849,8 @@ Actual income of $110 against a $100 budget is a $10 variance, 10% of the budget
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+3 boundary cases
 
 Boundary cases: Budget variance calculator
 
@@ -929,6 +943,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+11 boundary cases
+
 Boundary cases: Loan repayment schedule calculator
 
 Case | Inputs | Result
@@ -1020,6 +1036,8 @@ A $60,000.00 hire purchase at 7.5% a year, repaid by 60 monthly payments in arre
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+5 boundary cases
 
 Boundary cases: Hire purchase and chattel mortgage schedule
 

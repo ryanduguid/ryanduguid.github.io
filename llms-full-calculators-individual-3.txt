@@ -62,6 +62,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+5 boundary cases
+
 Boundary cases: Scholarship exemption check
 
 Case | Inputs | Result
@@ -140,6 +142,8 @@ At the end of 2006-07, a super interest of $500,000.00 with eligible service fro
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+5 boundary cases
 
 Boundary cases: Super crystallisation calculator
 
@@ -223,6 +227,8 @@ A HELP debt of $30,000 at the previous indexation, with no new debts, voluntary 
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+6 boundary cases
 
 Boundary cases: HELP indexation calculator
 
@@ -321,6 +327,8 @@ An employee who pays $0 on 1 September 2025 for a share worth $2,500 has a $2,50
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+4 boundary cases
 
 Boundary cases: Employee share scheme discount calculator
 
@@ -436,6 +444,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+2 boundary cases
+
 Boundary cases: First home super saver calculator
 
 Case | Inputs | Result
@@ -536,6 +546,8 @@ In 2025-26, 843 hours of working from home, with the running expenses borne by t
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+20 boundary cases
 
 Boundary cases: Work expenses calculator
 
@@ -656,6 +668,8 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
+14 boundary cases
+
 Boundary cases: Bonus withholding calculator
 
 Case | Inputs | Result
@@ -760,6 +774,8 @@ A resident employee of a public benevolent institution or health promotion chari
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+12 boundary cases
 
 Boundary cases: Salary packaging calculator
 
@@ -883,6 +899,8 @@ A resident with no study loan on $100,000.00 who novates an FBT-exempt $60,000.0
 Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+13 boundary cases
 
 Boundary cases: Novated lease calculator
 

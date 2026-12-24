@@ -906,7 +906,9 @@ for (const page of Object.keys(shownCases)) {
       : page === 'help-indexation' ? helpIndexationResult(value, aud)
       : page === 'ess-discount' ? essDiscountResult(value, aud)
       : individualResult(page, value, aud);
-    assert.equal(result.inputs, example[1]);
+    // The page puts a form's data-period before the inputs.
+    const period = html.match(/<form [^>]*data-period="([^"]+)"/)?.[1];
+    assert.equal(period ? `${period}, ${result.inputs}` : result.inputs, example[1]);
     assert.equal(result.rows.map((row) => row.join('|')).join(';'), example[2]);
     assert.equal(String(result.principal), example[3]);
     assert.equal(result.callout, example[4]);

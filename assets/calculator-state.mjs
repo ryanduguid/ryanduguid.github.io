@@ -508,6 +508,7 @@ function isValidValue(spec, value) {
 /**
  * Reads current field values from a calculator form into a Map. A field out of use is left out if it holds pasted rows,
  * or a value its limits refuse: neither the calculation nor the visitor sees it, so it must not stop a link or file.
+ * A form marked data-share-shown leaves out every field of a set that is not on show.
  * @param {HTMLFormElement} form
  * @param {FormSchema} schema
  * @returns {Map<string, string | boolean>}
@@ -515,7 +516,10 @@ function isValidValue(spec, value) {
 export function readFormValues(form, schema) {
   /** @type {Map<string, string | boolean>} */
   const values = new Map();
+  const unused = form.dataset.shareShown === undefined ? null
+    : new Set([...form.querySelectorAll('[data-show-field][hidden] [name]')].map(el => el.getAttribute('name')));
   for (const [name, spec] of schema.fields) {
+    if (unused?.has(name)) continue;
     if (spec.kind === 'radio') {
       const checked = form.querySelector(`input[type="radio"][name="${CSS.escape(name)}"]:checked`);
       if (checked instanceof HTMLInputElement) values.set(name, checked.value);
