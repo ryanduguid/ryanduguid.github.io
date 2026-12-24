@@ -528,14 +528,31 @@ fn malformed_records_and_incomplete_pagination_fail() {
     }
 }
 
+/// The condition for publishing: a push to main with deployment enabled.
+const MAIN_PUSH: &str = "github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_VALIDATED_DEPLOYMENT == 'true'";
+
+fn checks_workflow() -> String {
+    let repository = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    std::fs::read_to_string(repository.join(".github/workflows/checks.yml")).unwrap()
+}
+
+/// The lines of the workflow's job `name`, from its header to the next job or its comment.
+fn job(workflow: &str, name: &str) -> String {
+    let header = format!("  {name}:");
+    let mut lines = workflow.lines().skip_while(|line| *line != header);
+    let first = lines.next().unwrap_or_else(|| panic!("no job {name}"));
+    std::iter::once(first)
+        .chain(lines.take_while(|line| line.is_empty() || line.starts_with("    ")))
+        .flat_map(|line| [line, "\n"])
+        .collect()
+}
+
 /// Rerunning only a failed deploy job raises the run attempt but keeps the artifact the
 /// first attempt uploaded, so the upload, the download and the deploy name it by SHA alone,
 /// and a rerun of the packaging job replaces it.
 #[test]
 fn the_pages_artifact_survives_a_rerun_of_only_the_failed_jobs() {
-    let repository = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
-    let workflow =
-        std::fs::read_to_string(repository.join(".github/workflows/checks.yml")).unwrap();
+    let workflow = checks_workflow();
     let names: Vec<&str> = workflow
         .lines()
         .map(str::trim)
@@ -549,27 +566,151 @@ fn the_pages_artifact_survives_a_rerun_of_only_the_failed_jobs() {
             "artifact_name: github-pages-${{ github.sha }}",
         ]
     );
-    let upload = workflow
-        .split("- name: Upload this run's validated Pages artifact")
+    let tools = job(&workflow, "tools");
+    let upload = tools
+        .split("- name: Upload this run's Pages artifact\n")
         .nth(1)
-        .and_then(|rest| rest.split("\n\n").next())
         .unwrap();
     assert!(upload.contains("overwrite: true"), "{upload}");
 }
 
+/// The published binary and tree come from main's own `tools` job, which restores no
+/// Rust or gem cache on a push and packages the tree only there.
+#[test]
+fn main_packages_its_own_build_without_a_restored_cache() {
+    let tools = job(&checks_workflow(), "tools");
+    let caches: Vec<&str> = tools
+        .lines()
+        .map(str::trim)
+        .filter(|line| line.starts_with("bundler-cache:"))
+        .collect();
+    assert_eq!(
+        caches,
+        ["bundler-cache: ${{ github.event_name != 'push' }}"]
+    );
+    assert!(tools.contains(
+        "        if: runner.os == 'Linux' && github.event_name == 'push'\n        working-directory: .\n        run: bundle install\n        env:\n          BUNDLE_FROZEN: \"true\"\n"
+    ));
+    let rust_caches: Vec<&str> = tools
+        .split("- uses: Swatinem/rust-cache@")
+        .skip(1)
+        .map(|step| step.lines().nth(1).unwrap().trim())
+        .collect();
+    assert_eq!(
+        rust_caches,
+        [
+            "if: runner.os == 'Windows'",
+            "if: runner.os == 'Linux' && github.event_name == 'pull_request'",
+        ]
+    );
+    for step in ["Package the Pages tree", "Upload this run's Pages artifact"] {
+        assert!(
+            tools.contains(&format!(
+                "      - name: {step}\n        if: ${{{{ runner.os == 'Linux' && {MAIN_PUSH} }}}}\n"
+            )),
+            "{step}"
+        );
+    }
+}
+
+/// `check_tested_tree` takes a run's `served-site` artifact as the record that the
+/// browser and Lighthouse checks ran, so it is uploaded only when they do.
+#[test]
+fn the_served_site_is_uploaded_only_when_the_browser_checks_run() {
+    let workflow = checks_workflow();
+    let full = "steps.metadata.outputs.metadata_only == 'false'";
+    let tools = job(&workflow, "tools");
+    let (before, _) = tools.split_once("          name: served-site\n").unwrap();
+    let (_, step) = before.rsplit_once("      - ").unwrap();
+    assert!(
+        step.contains(&format!("if: ${{{{ runner.os == 'Linux' && {full} }}}}\n")),
+        "{step}"
+    );
+    for (name, step) in [
+        ("browser", "Browser checks"),
+        ("lighthouse", "Lighthouse checks"),
+    ] {
+        assert!(
+            job(&workflow, name)
+                .contains(&format!("- name: {step}\n        if: ${{{{ {full} }}}}\n")),
+            "{step}"
+        );
+    }
+}
+
+/// The early path runs only on a proof, with the same steps and guards as `deploy`,
+/// and any other result of it leaves `publication` and `deploy` to publish.
+#[test]
+fn early_publication_needs_the_proof_and_otherwise_falls_back() {
+    let workflow = checks_workflow();
+    let proof = job(&workflow, "tested-tree");
+    assert!(proof.contains(&format!(
+        "    needs: tools\n    if: ${{{{ {MAIN_PUSH} }}}}\n"
+    )));
+    assert!(proof.contains("      tested: ${{ steps.proof.outputs.tested }}\n"));
+    assert!(proof.contains(" check_tested_tree --repository \"$GITHUB_REPOSITORY\" --commit \"$GITHUB_SHA\" >> \"$GITHUB_OUTPUT\""));
+    assert!(!proof.contains(": write"));
+
+    let early = job(&workflow, "deploy-tested");
+    assert!(early.contains(&format!(
+        "    needs: [tools, tested-tree]\n    if: ${{{{ {MAIN_PUSH} && needs.tested-tree.outputs.tested == 'true' }}}}\n"
+    )));
+    let deploy = job(&workflow, "deploy");
+    for key in ["permissions", "environment", "concurrency", "steps"] {
+        assert!(
+            deploy.contains(&format!("\n    {key}: &deploy-{key}\n")),
+            "{key}"
+        );
+        assert!(
+            early.contains(&format!("\n    {key}: *deploy-{key}\n")),
+            "{key}"
+        );
+    }
+    assert!(deploy.contains("      group: pages-main\n      cancel-in-progress: false\n"));
+    let guard = deploy.find(" check_publication --repository \"$GITHUB_REPOSITORY\" --commit \"$GITHUB_SHA\" --wait-seconds 600\n");
+    let publish = deploy.find("uses: actions/deploy-pages@");
+    assert!(guard.is_some() && guard < publish, "{guard:?} {publish:?}");
+
+    let gated = "github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.checks-gates.result == 'success'";
+    assert!(job(&workflow, "publication").contains(&format!(
+        "    needs: [checks-gates, deploy-tested]\n    if: ${{{{ !cancelled() && needs.deploy-tested.result != 'success' && {gated} && vars.PAGES_VALIDATED_DEPLOYMENT == 'true' }}}}\n"
+    )));
+    assert!(deploy.contains("    needs: [checks-gates, publication]\n"));
+    assert!(deploy.contains(&format!(
+        "    if: ${{{{ !cancelled() && {gated} && needs.publication.result == 'success' && vars.PAGES_VALIDATED_DEPLOYMENT == 'true' }}}}\n"
+    )));
+}
+
+/// Early publication removes no check from main, and a late failure is reported.
+#[test]
+fn every_check_still_gates_main_and_every_publishing_job_is_reported() {
+    let workflow = checks_workflow();
+    let checks = "coal-lsl-service, lint, check-llms, tools, rust-windows, checks, rust-coverage, browser, lighthouse";
+    assert!(
+        job(&workflow, "checks-gates")
+            .contains(&format!("    needs: [{checks}]\n    if: always()\n"))
+    );
+    // The other jobs run on every event, whatever the early path answers.
+    for name in checks.split(", ") {
+        assert!(!job(&workflow, name).contains("\n    if:"), "{name}");
+    }
+    assert!(job(&workflow, "report-failure").contains(&format!(
+        "    needs: [{checks}, checks-gates, codecov, cross-browser, fuzzing, tested-tree, deploy-tested, publication, deploy]\n"
+    )));
+}
+
 /// Fuzzing and the cross-browser suite never run on pull requests.
-/// `publication` runs after the aggregate, on main
-/// pushes only, and `report-failure` after them all, on main. `codecov` only
+/// `tested-tree` and `deploy-tested` publish a tree a pull request run tested, before
+/// the aggregate; `publication` otherwise runs after it. All are for main pushes
+/// only, and `report-failure` runs after them all, on main. `codecov` only
 /// uploads coverage, and Codecov reports its own statuses. The aggregate runs
 /// the pinned `release-policy check-gates`, which checks the job list itself on
 /// every run.
 #[test]
 fn the_aggregate_exempts_only_publication_uploads_and_scheduled_checks() {
-    let repository = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
-    let workflow =
-        std::fs::read_to_string(repository.join(".github/workflows/checks.yml")).unwrap();
+    let workflow = checks_workflow();
     assert!(workflow.contains(
-        "\"$RUNNER_TEMP/release-policy\" check-gates .github/workflows/checks.yml checks-gates --exempt deploy --exempt fuzzing --exempt publication --exempt codecov --exempt cross-browser --exempt report-failure\n"
+        "\"$RUNNER_TEMP/release-policy\" check-gates .github/workflows/checks.yml checks-gates --exempt deploy --exempt fuzzing --exempt publication --exempt codecov --exempt cross-browser --exempt report-failure --exempt tested-tree --exempt deploy-tested\n"
     ));
     // The runner tests hold these 3 parts of check_site to the whole list of checks.
     assert!(workflow.contains("        part: [rest, links, mutations]\n"));

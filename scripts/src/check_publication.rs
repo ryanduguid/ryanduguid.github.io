@@ -15,10 +15,27 @@ pub const AUDIT_WORKFLOW: &str = ".github/workflows/no-ai-attribution.yml";
 pub const AUDIT_JOB: &str = "Attribution policy / Attribution policy runner";
 /// The run CodeQL default setup makes for each push to main.
 pub const CODEQL_WORKFLOW: &str = "dynamic/github-code-scanning/codeql";
-const SHA: &str = "[0-9a-f]{40}";
+pub(crate) const SHA: &str = "[0-9a-f]{40}";
 const REPOSITORY: &str = "[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+";
-const USAGE: &str = include_str!("help/check_publication.usage");
-const HELP: &str = include_str!("help/check_publication.txt");
+
+/// A publication gate's command line: `--repository`, `--commit` and any `--wait-seconds`.
+pub(crate) struct Cli {
+    pub(crate) command: &'static str,
+    pub(crate) usage: &'static str,
+    pub(crate) help: &'static str,
+    /// Every option, with the 2 required ones first.
+    pub(crate) options: &'static [&'static str],
+    /// The error for a value outside its format or range.
+    pub(crate) invalid: &'static str,
+}
+
+const CLI: Cli = Cli {
+    command: "check_publication",
+    usage: include_str!("help/check_publication.usage"),
+    help: include_str!("help/check_publication.txt"),
+    options: &["--repository", "--commit", "--wait-seconds"],
+    invalid: "Invalid publication identity or wait",
+};
 
 /// Why verification stopped: a ValueError whose text is safe to print, or an API,
 /// process or JSON failure whose details may hold private response data.
@@ -30,22 +47,22 @@ pub enum Refusal {
 
 type Result<T> = std::result::Result<T, Refusal>;
 
-fn refuse<T>(message: &str) -> Result<T> {
+pub(crate) fn refuse<T>(message: &str) -> Result<T> {
     Err(Refusal::Value(message.into()))
 }
 
-fn int(value: Option<&Json>) -> Option<&BigInt> {
+pub(crate) fn int(value: Option<&Json>) -> Option<&BigInt> {
     match value {
         Some(Json::Int(i)) => Some(i),
         _ => None,
     }
 }
 
-fn text<'a>(value: &'a Json, key: &str) -> Option<&'a str> {
+pub(crate) fn text<'a>(value: &'a Json, key: &str) -> Option<&'a str> {
     value.get(key).and_then(Json::as_str)
 }
 
-fn is(value: &Json, key: &str, expected: &str) -> bool {
+pub(crate) fn is(value: &Json, key: &str, expected: &str) -> bool {
     text(value, key) == Some(expected)
 }
 
@@ -231,7 +248,7 @@ pub fn evaluate(repository: &str, commit: &str, fetch: &mut Fetch) -> Result<boo
 }
 
 /// The records of a `gh api --paginate --slurp` listing that returns a bare array.
-fn array_items(payload: &Json, what: &str) -> Result<Vec<Json>> {
+pub(crate) fn array_items(payload: &Json, what: &str) -> Result<Vec<Json>> {
     let unreadable = || refuse(&format!("Unreadable {what} listing"));
     let Json::Array(pages) = payload else {
         return unreadable();
@@ -409,7 +426,7 @@ fn analyses_pass(
 }
 
 /// The JSON array at `key`, or None.
-fn array_at<'a>(value: Option<&'a Json>, key: &str) -> Option<&'a [Json]> {
+pub(crate) fn array_at<'a>(value: Option<&'a Json>, key: &str) -> Option<&'a [Json]> {
     match value?.get(key)? {
         Json::Array(items) => Some(items),
         _ => None,
@@ -581,7 +598,7 @@ fn alert_levels(listing: &Json) -> Result<Vec<AlertLevel>> {
 }
 
 /// `gh api <endpoint> [--paginate --slurp]` with check=True and a 60-second timeout.
-fn gh_json(endpoint: &str, paginate: bool) -> Result<Json> {
+pub(crate) fn gh_json(endpoint: &str, paginate: bool) -> Result<Json> {
     api_json("gh", Duration::from_secs(60), endpoint, paginate)
 }
 
@@ -662,31 +679,62 @@ impl Clock for SystemClock {
     }
 }
 
-/// argparse for `--repository`, `--commit` and `--wait-seconds`: abbreviations, `=`
-/// values, the int conversion and the required options. `Err` is the exit code.
-fn parse(args: &[String]) -> std::result::Result<(String, String, i64), u8> {
-    let options = ["--repository", "--commit", "--wait-seconds"];
-    let error = |message: &str| {
+impl Cli {
+    /// Prints argparse's error and gives its exit code.
+    fn error(&self, message: &str) -> u8 {
         let _ = crate::print_text(
-            &format!("{USAGE}site-tools check_publication: error: {message}\n"),
+            &format!(
+                "{}site-tools {}: error: {message}\n",
+                self.usage, self.command
+            ),
             true,
         );
-        Err(2)
-    };
-    let looks_negative = |arg: &str| fullmatch(r"-\d+|-\d*\.\d+", 0, arg);
-    let mut values: [Option<String>; 3] = [None, None, None];
+        2
+    }
+
+    /// The option a name or its abbreviation stands for. No 2 options share a prefix
+    /// past `--`, so an abbreviation names at most one.
+    fn option(&self, name: &str) -> Option<&'static str> {
+        if name == "-h" {
+            return Some("--help");
+        }
+        if name.len() <= 2 || !name.starts_with("--") {
+            return None;
+        }
+        std::iter::once("--help")
+            .chain(self.options.iter().copied())
+            .find(|o| o.starts_with(name))
+    }
+
+    /// Prints the help, or the error for a value given to it, and gives the exit code.
+    fn show_help(&self, explicit: Option<String>) -> u8 {
+        if let Some(value) = explicit {
+            return self.error(&format!(
+                "argument -h/--help: ignored explicit argument {}",
+                py::repr_str(&value)
+            ));
+        }
+        let _ = crate::print_text(self.help, false);
+        0
+    }
+}
+
+/// Whether argparse reads this argument as a value rather than an option.
+fn is_value(arg: &str) -> bool {
+    !arg.starts_with('-') || arg == "-" || fullmatch(r"-\d+|-\d*\.\d+", 0, arg)
+}
+
+/// The value of each option in order, and the arguments that belong to none.
+type Collected<'a> = ([Option<String>; 3], Vec<&'a str>);
+
+fn collect<'a>(cli: &Cli, args: &'a [String]) -> std::result::Result<Collected<'a>, u8> {
+    let mut values = [None, None, None];
     let mut unrecognized: Vec<&str> = Vec::new();
     let mut positional_only = false;
-    let mut i = 0;
-    while i < args.len() {
-        let arg = &args[i];
-        i += 1;
-        if positional_only || !arg.starts_with('-') || arg == "-" || looks_negative(arg) {
-            unrecognized.push(arg);
-            continue;
-        }
-        if arg == "--" {
-            positional_only = true;
+    let mut args = args.iter().peekable();
+    while let Some(arg) = args.next() {
+        if positional_only || is_value(arg) || arg == "--" {
+            positional_only |= arg == "--";
             unrecognized.push(arg);
             continue;
         }
@@ -694,69 +742,49 @@ fn parse(args: &[String]) -> std::result::Result<(String, String, i64), u8> {
             Some((name, value)) if arg.starts_with("--") => (name, Some(value.to_owned())),
             _ => (arg.as_str(), None),
         };
-        let option = if name == "-h" {
-            Some("--help")
-        } else if name.len() > 2 && name.starts_with("--") {
-            // No 2 options share a prefix past `--`, so an abbreviation names at most one.
-            std::iter::once("--help")
-                .chain(options)
-                .find(|o| o.starts_with(name))
-        } else {
-            None
-        };
-        let Some(option) = option else {
+        let Some(option) = cli.option(name) else {
             unrecognized.push(arg);
             continue;
         };
         if option == "--help" {
-            if let Some(value) = explicit {
-                return error(&format!(
-                    "argument -h/--help: ignored explicit argument {}",
-                    py::repr_str(&value)
-                ));
-            }
-            let _ = crate::print_text(HELP, false);
-            return Err(0);
+            return Err(cli.show_help(explicit));
         }
-        let value = match explicit {
-            Some(value) => value,
-            None => match args.get(i) {
-                Some(next) if !(next.starts_with('-') && next != "-" && !looks_negative(next)) => {
-                    i += 1;
-                    next.clone()
-                }
-                _ => return error(&format!("argument {option}: expected one argument")),
-            },
+        let Some(value) = explicit.or_else(|| args.next_if(|next| is_value(next)).cloned()) else {
+            return Err(cli.error(&format!("argument {option}: expected one argument")));
         };
-        let slot = options
-            .iter()
-            .position(|o| *o == option)
-            .expect("an option");
         if option == "--wait-seconds" && py::parse_int(&value, 10).is_err() {
-            return error(&format!(
+            return Err(cli.error(&format!(
                 "argument --wait-seconds: invalid int value: {}",
                 py::repr_str(&value)
-            ));
+            )));
         }
-        values[slot] = Some(value);
+        let slot = cli.options.iter().position(|o| *o == option);
+        values[slot.expect("an option")] = Some(value);
     }
-    let missing: Vec<&str> = options[..2]
+    Ok((values, unrecognized))
+}
+
+/// argparse for `--repository`, `--commit` and `--wait-seconds`: abbreviations, `=`
+/// values, the int conversion and the required options. `Err` is the exit code.
+pub(crate) fn parse(cli: &Cli, args: &[String]) -> std::result::Result<(String, String, i64), u8> {
+    let (values, unrecognized) = collect(cli, args)?;
+    let missing: Vec<&str> = cli.options[..2]
         .iter()
         .zip(&values)
         .filter(|(_, v)| v.is_none())
         .map(|(o, _)| *o)
         .collect();
     let [Some(repository), Some(commit), wait] = values else {
-        return error(&format!(
+        return Err(cli.error(&format!(
             "the following arguments are required: {}",
             missing.join(", ")
-        ));
+        )));
     };
     if !unrecognized.is_empty() {
-        return error(&format!(
+        return Err(cli.error(&format!(
             "unrecognized arguments: {}",
             unrecognized.join(" ")
-        ));
+        )));
     }
     let wait = match wait {
         Some(text) => py::parse_int(&text, 10)
@@ -769,7 +797,7 @@ fn parse(args: &[String]) -> std::result::Result<(String, String, i64), u8> {
         || !fullmatch(SHA, 0, &commit)
         || !(0..=600).contains(&wait)
     {
-        return error("Invalid publication identity or wait");
+        return Err(cli.error(cli.invalid));
     }
     Ok((repository, commit, wait))
 }
@@ -780,7 +808,7 @@ pub fn main_with(
     evaluate_fn: &mut dyn FnMut(&str, &str) -> Result<bool>,
     clock: &mut dyn Clock,
 ) -> u8 {
-    let (repository, commit, wait) = match parse(args) {
+    let (repository, commit, wait) = match parse(&CLI, args) {
         Ok(parsed) => parsed,
         Err(code) => return code,
     };
@@ -998,14 +1026,14 @@ mod tests {
     fn unknown_and_single_dash_options_are_unrecognised_and_abbreviations_are_accepted() {
         let c = sha();
         let full = |extra: &str| strings(&["--repository", REPO, "--commit", &c, extra]);
-        assert_eq!(parse(&full("--zzz")), Err(2));
-        assert_eq!(parse(&full("-x")), Err(2));
-        assert_eq!(parse(&full("--commit")), Err(2));
+        assert_eq!(parse(&CLI, &full("--zzz")), Err(2));
+        assert_eq!(parse(&CLI, &full("-x")), Err(2));
+        assert_eq!(parse(&CLI, &full("--commit")), Err(2));
         assert_eq!(
-            parse(&strings(&["--rep", REPO, "--co", &c, "--wait", "5"])),
+            parse(&CLI, &strings(&["--rep", REPO, "--co", &c, "--wait", "5"])),
             Ok((REPO.into(), c.clone(), 5))
         );
-        assert_eq!(parse(&strings(&["--repository", REPO, "-x"])), Err(2));
+        assert_eq!(parse(&CLI, &strings(&["--repository", REPO, "-x"])), Err(2));
     }
 
     #[test]

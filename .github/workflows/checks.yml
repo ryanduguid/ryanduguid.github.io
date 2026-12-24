@@ -175,8 +175,9 @@ jobs:
     # minifies _site once on Linux for the browser and Lighthouse shards. The
     # browser and Lighthouse jobs serve that prebuilt tree without running
     # Jekyll again, and the jobs that publish run site-tools without compiling.
-    # Because the deploy job runs the Linux binary on main pushes, main builds
-    # it without a restored Rust cache; pull requests reuse main's cache in the
+    # Main pushes also package that tree for Pages here. Because the jobs that
+    # publish use the Linux binary and this tree, main builds both without a
+    # restored Rust or gem cache; pull requests reuse main's Rust cache in the
     # dev profile (whose dependencies are optimised). The Windows binary only
     # serves the browser tests, so it restores the Windows cache this job saves
     # on main.
@@ -236,8 +237,14 @@ jobs:
         if: ${{ runner.os == 'Linux' && steps.metadata.outputs.metadata_only == 'false' }}
         with:
           ruby-version: "3.3"
-          bundler-cache: true
+          bundler-cache: ${{ github.event_name != 'push' }}
           working-directory: .
+      - name: Install locked gems without restoring a build cache
+        if: runner.os == 'Linux' && github.event_name == 'push'
+        working-directory: .
+        run: bundle install
+        env:
+          BUNDLE_FROZEN: "true"
       - name: Check that the effective life pages are reproducible
         if: ${{ runner.os == 'Linux' && steps.metadata.outputs.metadata_only == 'false' }}
         working-directory: .
@@ -276,6 +283,28 @@ jobs:
         with:
           name: served-site
           path: ${{ runner.temp }}/served-site.tar
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+      - name: Package the Pages tree
+        if: ${{ runner.os == 'Linux' && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_VALIDATED_DEPLOYMENT == 'true' }}
+        working-directory: .
+        run: |
+          set -euo pipefail
+          # Already minified above. The jobs that publish decide whether it is checked.
+          test -f _site/index.html
+          test -f _site/.well-known/llms.txt
+          printf '{"sha":"%s"}\n' "$GITHUB_SHA" > _site/.well-known/deployment.json
+          # Preserve .well-known, which upload-pages-artifact excludes.
+          tar --dereference --hard-dereference --directory _site -cf "$RUNNER_TEMP/artifact.tar" .
+      - name: Upload this run's Pages artifact
+        if: ${{ runner.os == 'Linux' && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_VALIDATED_DEPLOYMENT == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          # Named by SHA alone, so a rerun of only the failed deploy finds it; a rerun
+          # of this job replaces it.
+          name: github-pages-${{ github.sha }}
+          path: ${{ runner.temp }}/artifact.tar
           if-no-files-found: error
           overwrite: true
           retention-days: 7
@@ -424,31 +453,6 @@ jobs:
         run: |
           cp scripts/target/debug/site-tools "$RUNNER_TEMP/site-tools"
           "$RUNNER_TEMP/site-tools" check_site --ci "--$PART"
-
-      - name: Package the validated Pages tree
-        if: ${{ matrix.part == 'rest' && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_VALIDATED_DEPLOYMENT == 'true' }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -f _site/index.html
-          test -f _site/.well-known/llms.txt
-          # The checks above read the readable build; the browser and Lighthouse
-          # jobs' server minifies the same way (site-tools serve_site).
-          "$RUNNER_TEMP/site-tools" minify_site _site
-          printf '{"sha":"%s"}\n' "$GITHUB_SHA" > _site/.well-known/deployment.json
-          # Preserve .well-known, which upload-pages-artifact excludes.
-          tar --dereference --hard-dereference --directory _site -cf "$RUNNER_TEMP/artifact.tar" .
-      - name: Upload this run's validated Pages artifact
-        if: ${{ matrix.part == 'rest' && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_VALIDATED_DEPLOYMENT == 'true' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          # Named by SHA alone, so a rerun of only the failed deploy finds it; a rerun
-          # of this job replaces it.
-          name: github-pages-${{ github.sha }}
-          path: ${{ runner.temp }}/artifact.tar
-          if-no-files-found: error
-          overwrite: true
-          retention-days: 7
 
   rust-coverage:
     # Runs in parallel with checks so llvm-cov instrumentation and the suites
@@ -947,13 +951,47 @@ jobs:
             "https://github.com/ryanduguid/release-policy/releases/download/v${POLICY_VERSION}/release-policy-${POLICY_VERSION}-x86_64-unknown-linux-musl.tar.gz"
           printf '%s  %s\n' "$POLICY_SHA256" "$archive" | sha256sum --check
           tar -xzf "$archive" -C "$RUNNER_TEMP" release-policy
-          "$RUNNER_TEMP/release-policy" check-gates .github/workflows/checks.yml checks-gates --exempt deploy --exempt fuzzing --exempt publication --exempt codecov --exempt cross-browser --exempt report-failure
+          "$RUNNER_TEMP/release-policy" check-gates .github/workflows/checks.yml checks-gates --exempt deploy --exempt fuzzing --exempt publication --exempt codecov --exempt cross-browser --exempt report-failure --exempt tested-tree --exempt deploy-tested
+
+  tested-tree:
+    # Proves from GitHub's records that a successful pull request run tested this
+    # commit's exact tree, so deploy-tested may publish before main repeats the
+    # checks. Any other answer leaves publication and deploy to publish after them.
+    needs: tools
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_VALIDATED_DEPLOYMENT == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      tested: ${{ steps.proof.outputs.tested }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: site-tools-Linux
+          path: ${{ runner.temp }}/site-tools
+      - name: Prove that a pull request run tested this tree
+        id: proof
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          chmod +x "$RUNNER_TEMP/site-tools/site-tools"
+          # The answer is the step's output. The reason for a false one is on standard error.
+          reason=$({ "$RUNNER_TEMP/site-tools/site-tools" check_tested_tree --repository "$GITHUB_REPOSITORY" --commit "$GITHUB_SHA" >> "$GITHUB_OUTPUT"; } 2>&1) || { echo "$reason" >&2; exit 1; }
+          if [ -n "$reason" ]; then
+            echo "::notice::Publication waits for all of main's checks: $reason"
+          fi
 
   publication:
     # Its own job so that only main pushes, never pull request code, get the
     # token that reads code scanning alerts (check_publication reads main's).
-    needs: checks-gates
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.checks-gates.result == 'success' && vars.PAGES_VALIDATED_DEPLOYMENT == 'true' }}
+    # It and deploy are the fallback when deploy-tested failed or was skipped.
+    needs: [checks-gates, deploy-tested]
+    if: ${{ !cancelled() && needs.deploy-tested.result != 'success' && github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.checks-gates.result == 'success' && vars.PAGES_VALIDATED_DEPLOYMENT == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -975,23 +1013,24 @@ jobs:
 
   deploy:
     needs: [checks-gates, publication]
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.checks-gates.result == 'success' && needs.publication.result == 'success' && vars.PAGES_VALIDATED_DEPLOYMENT == 'true' }}
+    # A skipped deploy-tested would otherwise skip this job too.
+    if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.checks-gates.result == 'success' && needs.publication.result == 'success' && vars.PAGES_VALIDATED_DEPLOYMENT == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    permissions:
+    permissions: &deploy-permissions
       contents: read
       actions: read
       checks: read
       security-events: read
       pages: write
       id-token: write
-    environment:
+    environment: &deploy-environment
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    concurrency:
+    concurrency: &deploy-concurrency
       group: pages-main
       cancel-in-progress: false
-    steps:
+    steps: &deploy-steps
       # Built by the read-only tools job; this job compiles nothing.
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
@@ -1068,11 +1107,24 @@ jobs:
             fi
           done
 
+  deploy-tested:
+    # Publishes main's own build whilst main repeats the checks its tree has passed.
+    # The shared steps still wait for CodeQL and the attribution audit, and refuse a
+    # commit that is no longer main.
+    needs: [tools, tested-tree]
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_VALIDATED_DEPLOYMENT == 'true' && needs.tested-tree.outputs.tested == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions: *deploy-permissions
+    environment: *deploy-environment
+    concurrency: *deploy-concurrency
+    steps: *deploy-steps
+
   # A red run on main notifies nobody, so a failed weekly run and a failed main push
   # each open one issue or comment on the open one, and the next clean run of the same
   # kind closes it. Holds the only issue permission and runs no repository code.
   report-failure:
-    needs: [coal-lsl-service, lint, check-llms, tools, rust-windows, checks, rust-coverage, browser, lighthouse, checks-gates, codecov, cross-browser, fuzzing, publication, deploy]
+    needs: [coal-lsl-service, lint, check-llms, tools, rust-windows, checks, rust-coverage, browser, lighthouse, checks-gates, codecov, cross-browser, fuzzing, tested-tree, deploy-tested, publication, deploy]
     if: ${{ !cancelled() && github.repository == 'ryanduguid/ryanduguid.github.io' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'push') }}
     timeout-minutes: 5
     runs-on: ubuntu-24.04
