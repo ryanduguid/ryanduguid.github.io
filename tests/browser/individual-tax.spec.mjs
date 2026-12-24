@@ -664,7 +664,7 @@ test('take-home pay uses the supplied salary dates for super', async ({ page }) 
   await page.goto('/tools/individual-tax/take-home-pay/');
   const form = page.locator('#take-home-pay form');
   await waitForCalculator(form);
-  await form.getByLabel('2025-26').check();
+  await form.getByLabel('2025-26', { exact: true }).check();
   await form.getByLabel(/^Salary for each pay period/).fill('260000');
   const calculate = form.getByRole('button', { name: 'Calculate', exact: true });
   await calculate.click();
@@ -822,7 +822,7 @@ test('a 2025-26 fortnightly pay with a loan shows both Schedule 8 components', a
   await page.goto('/tools/individual-tax/take-home-pay/');
   const form = page.locator('#take-home-pay form');
   await waitForCalculator(form);
-  await form.getByLabel('2025-26').check();
+  await form.getByLabel('2025-26', { exact: true }).check();
   await form.getByLabel('A fortnight').check();
   await form.getByLabel(/^Salary for each pay period/).fill('3000');
   await form.locator('input[name="study-loan"][value="yes"]').check();
@@ -1058,7 +1058,7 @@ test('the income tax embed route computes the same tax, stays unindexed, omits s
   expect(await sources.count()).toBeGreaterThan(0);
   await expect(sources.and(page.locator(':not([target="_blank"][rel~="noopener"][rel~="noreferrer"])'))).toHaveCount(0);
   const related = page.locator('#income-tax a[href^="https://duguid.com.au/"]');
-  await expect(related).toHaveCount(3);
+  await expect(related).toHaveCount(4);
   await expect(related.and(page.locator(':not([target="_top"][rel~="noopener"])'))).toHaveCount(0);
   await expect(canonicalLink).toHaveAttribute('target', '_top');
   await expect(canonicalLink).toHaveAttribute('rel', /\bnoopener\b/);
