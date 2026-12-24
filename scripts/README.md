@@ -44,6 +44,7 @@ directory holding `_config.yml` or `scripts/`, or `SITE_ROOT` when set.
 | `check_rates_register` | the rates register, and each rate CSV row's source and check date |
 | `check_seo` | metadata, structured data (against the pinned schema.org vocabulary in `schemaorg/`), sitemap and site contracts |
 | `check_site [--offline] [--ci] [--ci-metadata-only]` | every check, in order |
+| `check_tested_tree --repository R --commit C` | whether a successful pull request run tested the exact tree of a main commit |
 | `extract_xero_badge [certificate.pdf]` | the Xero badge from its certificate |
 | `favicon_render` | the favicon rasters from `assets/favicon.svg` |
 | `indexnow_batches DIR` | Compare previous and validated sitemaps and write request files for changed URLs |

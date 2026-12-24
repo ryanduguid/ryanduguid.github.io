@@ -1,0 +1,2 @@
+usage: site-tools check_tested_tree [-h] --repository REPOSITORY
+                                    --commit COMMIT

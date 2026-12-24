@@ -3,7 +3,7 @@
 
 use std::process::ExitCode;
 
-const USAGE: &str = "usage: site-tools <command> [arguments]\n\ncommands: build_agent_skills_manifest, build_calculator_examples, build_effective_life, build_effective_life_pages, build_feed, build_licence_page, build_llms_full, build_ozzit_reference, build_rates_changelog, build_rates_json, build_site, check_agent_files, check_ato_sources, check_deployment, check_design, check_links, check_passages, check_production, check_publication, check_rates_register, check_seo, check_site, extract_xero_badge, favicon_render, indexnow_batches, merge_driver, minify_site, mutation_check, mutation_report, pin_rates_dataset, release_record, render_about_portrait, search_console, serve_site, stamp_source_freshness, visibility_benchmark\n";
+const USAGE: &str = "usage: site-tools <command> [arguments]\n\ncommands: build_agent_skills_manifest, build_calculator_examples, build_effective_life, build_effective_life_pages, build_feed, build_licence_page, build_llms_full, build_ozzit_reference, build_rates_changelog, build_rates_json, build_site, check_agent_files, check_ato_sources, check_deployment, check_design, check_links, check_passages, check_production, check_publication, check_rates_register, check_seo, check_site, check_tested_tree, extract_xero_badge, favicon_render, indexnow_batches, merge_driver, minify_site, mutation_check, mutation_report, pin_rates_dataset, release_record, render_about_portrait, search_console, serve_site, stamp_source_freshness, visibility_benchmark\n";
 
 /// Commands that write files whatever their arguments, besides the `build_*` commands.
 const WRITING_COMMANDS: [&str; 7] = [
@@ -89,11 +89,11 @@ fn in_checkout(root: &std::path::Path, command: &str, rest: &[String]) -> Result
 
 fn run(command: &str, rest: &[String]) -> Result<u8, String> {
     // An installed binary older than the checkout would write with outdated rules.
-    // The publication gate needs no checkout. The merge driver is left alone because a
+    // The publication gates need no checkout. The merge driver is left alone because a
     // refusal would only make Git fall back to its own text merge (CONTRIBUTING.md).
     if !matches!(
         command,
-        "check_publication" | "merge_driver" | "search_console"
+        "check_publication" | "check_tested_tree" | "merge_driver" | "search_console"
     ) && let Ok(root) = site_tools::root()
         && let Some(warning) = site_tools::source_identity::check(
             &root,
@@ -104,8 +104,9 @@ fn run(command: &str, rest: &[String]) -> Result<u8, String> {
         let _ = site_tools::print_text(&format!("{warning}\n"), true);
     }
     match command {
-        // The publication gate reads GitHub only; it needs no site root.
+        // The publication gates read GitHub only; they need no site root.
         "check_publication" => site_tools::check_publication::run(rest),
+        "check_tested_tree" => site_tools::check_tested_tree::run(rest),
         "check_deployment" => site_tools::deployment::check(rest),
         "indexnow_batches" => site_tools::deployment::batches(rest),
         // Git runs the merge driver on temporary files; it needs no site root either.
