@@ -61,7 +61,7 @@ where something needs action. Its rules:
   and `#fabricated-inputs` still resolve. `check_fictional_wording` enforces
   this, including the social-card alt text, now that the evaluations card
   reads 'Fictional inputs'.
-- The 9 social cards (the `-20261204` set) match the social previews of
+- The 9 social cards (the `-20261204` set, the questions card redrawn as `-20261224`) match the social previews of
   Ryan's GitHub repositories: a double dark gold (`#9B7735`) frame whose
   tabs carry the page address and Ryan Duguid between crimson brackets, the
   laptop emblem of the README banner, the context label in `#DADADA`, a gold
