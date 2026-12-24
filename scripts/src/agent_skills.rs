@@ -17,7 +17,7 @@ use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 const REPOSITORY: &str = "ryanduguid/australian-accounting-skills";
-const RELEASE: &str = "v0.15.0";
+const RELEASE: &str = "v0.17.0";
 const SKILLS_DIR: &str = ".claude/skills";
 const FORMAT: &str = "duguid.com.au/agent-skills-index/1";
 /// The `$schema` identifier of Agent Skills Discovery v0.2.0
@@ -549,7 +549,7 @@ mod tests {
             (r#"{"sha": 7}"#, "TypeError: expected string, got int"),
             ("{}", "KeyError: 'sha'"),
             (
-                r#"{"sha": "v0.15.0"}"#,
+                r#"{"sha": "v0.17.0"}"#,
                 "ValueError: v0.15.0 did not resolve to a commit: 'v0.15.0'",
             ),
         ];
