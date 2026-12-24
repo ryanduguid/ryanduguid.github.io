@@ -31,6 +31,12 @@ The preview selects query Q-368abd6aff22 and reproduces its control, tenant,
 account, question and evidence request. These are drafts for a preparer to
 review; an answer does not clear an exception or approve the close.
 
+Reproduced on 23 December 2026 with close-control 1.9.0 (`close-control demo`):
+exit 2, REVIEW, 9 exceptions and 6 draft queries. The ninth row says the
+year-to-date roll-forward check was not run, because the 2 report dates fall in
+different financial years. The website carries that run's exceptions.csv;
+client-queries.csv is unchanged.
+
 Workpaper Review Gate source: tag review-ready-gate/v0.1.3, commit
 2de565b3ce3916afe718b2b895d5474930030aee, packages/review-ready-gate,
 captured on 17 October 2026 using Python 3.15.0:

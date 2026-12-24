@@ -60,7 +60,7 @@ tool: trust-distributions
         <div class="article-intro">
           <h1>{{ tool.name }}</h1>
           <p class="lead-note">The software compares supplied flags with its implemented PCG 2022/2 zone criteria and calculates conditional Division 6 and section 99B amounts.</p>
-    {% include tool-meta.html published="24 August 2026" reviewed="23 November 2026" %}
+    {% include tool-meta.html published="24 August 2026" reviewed="23 December 2026" %}
 {% include tool-facts.html %}
           <div class="article-actions">
             <a class="button" href="#get-it">Install solomons-sword</a>
@@ -69,9 +69,9 @@ tool: trust-distributions
         </div>
         <section class="article-preview" aria-labelledby="s99b-preview-title">
           <h2 id="s99b-preview-title">Check a section 99B receipt</h2>
-          <pre class="copyable" tabindex="0" role="region" aria-label="Section 99B check preview command"><code>uvx --from solomons-sword==0.1.9 solomons-sword s99b-check --beneficiary "Fabricated Beneficiary" --gross 150000 --corpus 50000 --resident-during-year</code></pre>
+          <pre class="copyable" tabindex="0" role="region" aria-label="Section 99B check preview command"><code>uvx --from solomons-sword==1.1.2 solomons-sword s99b-check --beneficiary "Fabricated Beneficiary" --gross 150000 --corpus 50000 --resident-during-year</code></pre>
           <p class="preview-result"><strong>$100,000.00</strong> assessable under s99B</p>
-          <p>Fictional $150,000 gross receipt less $50,000 corpus exemption in v0.1.9. <a href="#worked-example">See the full output and refusal check</a>.</p>
+          <p>Fictional $150,000 gross receipt less $50,000 corpus exemption in v1.1.2. <a href="#worked-example">See the full output and refusal check</a>.</p>
         </section>
       </header>
       <div class="article-layout site-shell">
@@ -93,7 +93,7 @@ tool: trust-distributions
     </p>
     <p>
       The white zone, for income years ending before 1 July 2014, is out of
-      scope because the tool does not take an income year. Division 6 shares
+      scope because the section 100A check does not take an income year. Division 6 shares
       follow the High Court’s decision in <em>Bamford</em>.
     </p>
     <p>
@@ -107,21 +107,23 @@ tool: trust-distributions
       <li>Classifies a trust distribution against the ATO’s section 100A green and red risk zones under PCG 2022/2, from facts you supply.</li>
       <li>Works out each beneficiary’s proportionate share of trust income under Division 6, following the Bamford case.</li>
       <li>Calculates the assessable amount on a foreign trust distribution under section 99B, after corpus and previously taxed income deductions.</li>
+      <li>For 2024-25 to 2026-27, splits partnership net income or loss between partners, works out the tax assessed to a resident trust’s trustee before offsets and credits, with the section 99A Medicare levy shown separately, and reports which trust loss tests apply to a prior-year tax loss.</li>
     </ul>
+    <p>The section 100A and section 99B checks take command-line options. The other worksheets read a JSON object, set out in the release instructions under <a href="#get-it">Get it</a>. The trustee assessment refuses non-resident trusts, beneficiaries under 18, capital gains and franked distributions.</p>
     </section>
     <section id="get-it" class="install-panel">
     <h2>Get it</h2>
-    <p class="install-needs">Needs Python 3.10 or later. The command installs v0.1.9 under the <a href="https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v0.1.9/packages/solomons-sword/LICENSE">MIT License</a>.</p>
-    <pre tabindex="0" role="region" aria-label="Trust checker installation command"><code>python -m pip install "solomons-sword==0.1.9"</code></pre>
-    <p><a href="https://pypi.org/project/solomons-sword/0.1.9/">Published package</a> and <a href="https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v0.1.9/packages/solomons-sword/README.md#quickstart">release instructions</a>.</p>
-    <p>The current release, <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v1.0.0">solomons-sword/v1.0.0</a>, published on 25 November 2026, replaces the Python package with an executable for Linux x86_64 and Windows x86_64, with provenance attestations, under the <a href="https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v1.0.0/packages/solomons-sword/LICENSE">GNU Affero General Public License v3.0 or later</a>. It needs no Python. Run on 26 November 2026, it printed this page’s assessment figures and its refusal for this page’s inputs with the same message and exit code as the pinned release. The command above stays pinned to the Python release so the example stays reproducible.</p>
+    <p class="install-needs">Needs Rust 1.99 or later to build from crates.io. The command installs v1.1.2 under the <a href="https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v1.1.2/packages/solomons-sword/LICENSE">GNU Affero General Public License v3.0 or later</a>.</p>
+    <pre tabindex="0" role="region" aria-label="Trust checker installation command"><code>cargo install solomons-sword --locked --version 1.1.2</code></pre>
+    <p><a href="https://crates.io/crates/solomons-sword/1.1.2">Published package</a> and <a href="https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v1.1.2/packages/solomons-sword/README.md">release instructions</a>.</p>
+    <p>To skip the build, download the executable for Windows, Linux or macOS on x86_64 or aarch64 from the current release, <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v1.1.2">solomons-sword/v1.1.2</a>, published on 23 December 2026 with provenance attestations. It needs no Python or Rust. The worked example runs the same version from PyPI. That is the final PyPI release: new versions go to crates.io and GitHub only.</p>
     </section>
     <section id="worked-example">
     <h2>Fictional worked example</h2>
     <p>With <a href="https://docs.astral.sh/uv/">uv installed</a>, run this pinned package directly. No clone or input file is needed.</p>
-    <p>This section 99B example assumes a beneficiary who was resident during the income year, a gross receipt of $150,000 and $50,000 of qualifying corpus. It assumes no corpus attributable to notionally assessable income and no other exclusions. The name and amounts are fictional. The command states residency with <code>--resident-during-year</code> because release 0.1.9 refuses a run that states neither residency flag.</p>
-    <pre tabindex="0" role="region" aria-label="Fictional trust checker command"><code>uvx --from solomons-sword==0.1.9 solomons-sword s99b-check --beneficiary "Fabricated Beneficiary" --gross 150000 --corpus 50000 --resident-during-year</code></pre>
-    <p>Selected output from release 0.1.9, verified on 27 September 2026. The command exits 0 and also prints its statutory basis, a caveat naming the amounts left at nil and its review boundaries.</p>
+    <p>This section 99B example assumes a beneficiary who was resident during the income year, a gross receipt of $150,000 and $50,000 of qualifying corpus. It assumes no corpus attributable to notionally assessable income and no other exclusions. The name and amounts are fictional. The command states residency with <code>--resident-during-year</code> because release 1.1.2 refuses a run that states neither residency flag.</p>
+    <pre tabindex="0" role="region" aria-label="Fictional trust checker command"><code>uvx --from solomons-sword==1.1.2 solomons-sword s99b-check --beneficiary "Fabricated Beneficiary" --gross 150000 --corpus 50000 --resident-during-year</code></pre>
+    <p>Selected output from release 1.1.2, verified on 23 December 2026. The command exits 0 and also prints its statutory basis, a caveat naming the amounts left at nil and its review boundaries.</p>
     <pre tabindex="0" role="region" aria-label="Expected trust checker output"><code>Gross Receipt:           $150,000.00
 Corpus Exemption:        $50,000.00
 Assessable under s99B:   $100,000.00</code></pre>
@@ -152,7 +154,7 @@ Assessable under s99B:   $100,000.00</code></pre>
       <h3>Is there a blue zone in PCG 2022/2?</h3>
       <p>No. The blue zone appeared only in the draft, PCG 2022/D1. The finalised PCG 2022/2 has white, green and red zones only.</p>
       <h3>What is the white zone?</h3>
-      <p>The white zone covers arrangements in income years ending before 1 July 2014. This tool does not take an income year, so the white zone is out of scope here.</p>
+      <p>The white zone covers arrangements in income years ending before 1 July 2014. The section 100A check does not take an income year, so the white zone is out of scope here.</p>
       <h3>How is each beneficiary’s share of trust income worked out?</h3>
       <p>Proportionately, following the High Court’s decision in Bamford: a beneficiary’s share of trust income sets the proportion of the trust’s taxable income assessed to them.</p>
       <h3>What will this tool refuse to calculate?</h3>
@@ -186,7 +188,7 @@ Assessable under s99B:   $100,000.00</code></pre>
       "description": "Inspect section 100A, Division 6 and section 99B worksheets from supplied facts. Have a registered tax agent review the arrangement before relying on a result.",
       "inLanguage": "en-AU",
       "datePublished": "2026-08-24",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-23",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"
@@ -241,7 +243,7 @@ Assessable under s99B:   $100,000.00</code></pre>
       "name": "Trust distribution worksheets for professional review",
       "description": "Inspect section 100A, Division 6 and section 99B worksheets from supplied facts. Have a registered tax agent review the arrangement before relying on a result.",
       "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Windows x86_64, Linux x86_64",
+      "operatingSystem": "Windows, Linux, macOS on x86_64 and aarch64",
       "url": "https://duguid.com.au/tools/trust-distributions/",
       "@id": "https://duguid.com.au/tools/trust-distributions/#software",
       "author": {
@@ -253,15 +255,15 @@ Assessable under s99B:   $100,000.00</code></pre>
       "isAccessibleForFree": true,
       "inLanguage": "en-AU",
       "datePublished": "2026-08-24",
-      "dateModified": "2026-11-25",
+      "dateModified": "2026-12-23",
       "alternateName": [
         "Section 100A trust distribution checker",
         "solomons-sword",
         "Trust distribution checks"
       ],
-      "softwareVersion": "1.0.0",
+      "softwareVersion": "1.1.2",
       "codeRepository": "https://github.com/ryanduguid/australian-accounting/tree/main/packages/solomons-sword",
-      "license": "https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v1.0.0/packages/solomons-sword/LICENSE",
+      "license": "https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v1.1.2/packages/solomons-sword/LICENSE",
       "sameAs": [
         "https://pypi.org/project/solomons-sword/"
       ],
@@ -288,7 +290,7 @@ Assessable under s99B:   $100,000.00</code></pre>
           "name": "What is the white zone?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The white zone covers arrangements in income years ending before 1 July 2014. This tool does not take an income year, so the white zone is out of scope here."
+            "text": "The white zone covers arrangements in income years ending before 1 July 2014. The section 100A check does not take an income year, so the white zone is out of scope here."
           }
         },
         {

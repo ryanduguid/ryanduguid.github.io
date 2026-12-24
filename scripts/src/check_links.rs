@@ -711,7 +711,11 @@ impl<'a> Checker<'a> {
     }
 
     fn fetch_with_retries(&mut self, url: &str) -> Fetched {
-        let headers = [("User-Agent", USER_AGENT.to_owned())];
+        // crates.io answers 404 to a request that does not accept a web page.
+        let headers = [
+            ("User-Agent", USER_AGENT.to_owned()),
+            ("Accept", "text/html,*/*;q=0.8".to_owned()),
+        ];
         let mut target = url.to_owned();
         let mut waited = 0.0;
         // retry_error refuses the last attempt, so the loop ends by returning.

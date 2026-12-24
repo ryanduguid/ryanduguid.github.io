@@ -57,7 +57,7 @@
         <p class="short-answer">Explore a profit-and-cash workbook built with fictional data. Then reproduce 3 accounting tool evaluations at fixed releases, using fictional inputs and expected results recorded by hand.</p>
         <p class="byline">An evaluation shows what one version did on declared fixtures. It does not prove completeness, suitability or a professional conclusion.</p>
         <p>For identity, source and release assurance, see the <a href="/evidence/">Evidence register</a>. Each evaluated tool is listed on the <a href="/tools/">Tools page</a>. <a href="#example-routes">Choose an example for any tool</a>.</p>
-        <p class="page-meta">Last reviewed 26 September 2026.</p>
+        <p class="page-meta">Last reviewed 23 December 2026.</p>
       </header>
       <div class="site-shell">
           <section class="article-body" id="profit-and-cash" aria-labelledby="profit-and-cash-title">
@@ -94,7 +94,7 @@
                   <tr><th scope="row"><a href="/tools/trust-distributions/#worked-example">Trust distribution checks</a></th><td>Pinned package trial</td><td>$100,000 on the declared section 99B assumptions, plus a refusal case.</td></tr>
                   <tr><th scope="row"><a href="/tools/company-tax-franking/#worked-example">Company tax and franking checks</a></th><td>Pinned package trial</td><td>25.0% on the declared base rate entity inputs, plus an unsupported-year refusal.</td></tr>
                   <tr><th scope="row"><a href="/evaluate/manager-review-gate/">Workpaper Review Gate</a></th><td>Fixed-release evaluation</td><td>NOT_READY findings, then READY after the stated corrections.</td></tr>
-                  <tr><th scope="row"><a href="/tools/monthly-close-controls/#worked-example">Monthly Close Controls</a></th><td>Pinned source case</td><td>REVIEW with 8 exceptions in the supplied July close.</td></tr>
+                  <tr><th scope="row"><a href="/tools/monthly-close-controls/#worked-example">Monthly Close Controls</a></th><td>Pinned release case</td><td>REVIEW with 9 exceptions in the supplied July close.</td></tr>
                   <tr><th scope="row"><a href="/tools/australian-tax-ai-agents/#try-example">Australian tax tools for AI agents</a></th><td>Pinned package demonstration</td><td>Two tool calls with fictional facts, without an agent session or credentials.</td></tr>
                   <tr><th scope="row"><a href="/tools/ozzit/#download">Ozzit Excel LAMBDA library</a></th><td>Pinned workbook</td><td>Download release v3.8.0, check the published SHA-256 and confirm one LAMBDA result in desktop Excel.</td></tr>
                 </tbody>
@@ -110,10 +110,10 @@
             <p>Start with a review question and inspect the fictional inputs, command and output. These are maintainer-prepared examples, not independent firm evaluations.</p>
             <div id="month-end-preview">
               <h3>Balanced trial balance, unfinished review</h3>
-              <p>The fictional July close returns <code>REVIEW</code>: 8 exceptions, none blocked. Three findings explain why the balanced trial balance still needs attention.</p>
+              <p>The fictional July close returns <code>REVIEW</code> in release 1.9.0: 9 exceptions, none blocked. Three findings explain why the balanced trial balance still needs attention.</p>
               <div class="table-scroll" tabindex="0" role="region" aria-label="Fictional month-end exception excerpt">
                 <table class="facts rate-table--wide">
-                  <caption>Three findings from the supplied case. The 8 exceptions are not 8 accounting errors.</caption>
+                  <caption>Three findings from the supplied case. The 9 exceptions are not 9 accounting errors.</caption>
                   <thead><tr><th scope="col">Finding</th><th scope="col">Evidence</th><th scope="col">Reviewer action</th></tr></thead>
                   <tbody>
                     <tr><th scope="row">Creditors reconciliation</th><td>Trial balance less supplied subledger: <span class="nowrap">−$250</span>.</td><td>Trace the difference and document its cause.</td></tr>
@@ -123,12 +123,12 @@
                 </table>
               </div>
               <p><a href="/tools/monthly-close-controls/">Monthly Close Controls guide: inputs, exception report and reproducible command</a>.</p>
-              <p><a href="https://github.com/ryanduguid/accounting-review-pipeline/blob/1ce98d50f1c81d9f9873d47986a33a42f40f4e96/packages/monthly-close-control-plane/docs/manager-case-study.md">Inspect the case, files and reproduction command at the captured source commit</a>. The source records reproduction on 6 September 2026. A person must resolve the evidence before signing off.</p>
+              <p><a href="https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.9.0/packages/monthly-close-control-plane/docs/manager-case-study.md">Inspect the case, files and reproduction command at the v1.9.0 tag</a>. The result was reproduced with release 1.9.0 on 23 December 2026. A person must resolve the evidence before signing off.</p>
             </div>
             <ul>
               <li><a href="https://github.com/ryanduguid/australian-accounting/blob/f10086d0c99c77bb3dabd3a0fc08b9e5ab1b939a/packages/payday-super-checker/docs/manager-case-study.md">Payday Super: sent before the deadline, received when?</a> A remittance record and a fund receipt support different conclusions.</li>
               <li><a href="https://github.com/ryanduguid/australian-accounting/blob/f10086d0c99c77bb3dabd3a0fc08b9e5ab1b939a/packages/div7a-loan-review/docs/manager-case-study.md">Division 7A: does the repayment count?</a> Inspect a $10,000 change in the repayment assertion without treating the arithmetic as repayment classification.</li>
-              <li><a href="https://github.com/ryanduguid/accounting-review-pipeline/blob/1ce98d50f1c81d9f9873d47986a33a42f40f4e96/packages/monthly-close-control-plane/docs/manager-case-study.md">Month-end close: balanced trial balance, unfinished review.</a> Trace a $250 creditors difference and the June-to-July comparison warning.</li>
+              <li><a href="https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.9.0/packages/monthly-close-control-plane/docs/manager-case-study.md">Month-end close: balanced trial balance, unfinished review.</a> Trace a $250 creditors difference and the June-to-July comparison warning.</li>
             </ul>
           </section>
           <section class="collection-entry">
@@ -181,7 +181,7 @@
         "description": "Reproduce three fixed accounting tool evaluations with fictional inputs, expected results, versioned releases and explicit limits.",
         "inLanguage": "en-AU",
         "datePublished": "2026-08-29",
-        "dateModified": "2026-09-26",
+        "dateModified": "2026-12-23",
         "license": "https://duguid.com.au/privacy/#licences",
         "isPartOf": { "@id": "https://duguid.com.au/#website" },
         "author": { "@id": "https://duguid.com.au/about/#person" },

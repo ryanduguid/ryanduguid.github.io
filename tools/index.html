@@ -55,7 +55,7 @@
         </nav>
         <h1>Tools</h1>
         <p class="short-answer"><a href="#tools-spotlight-title">Browse collections</a> or <a href="/tools/business-calculators/">find a business calculator</a>. Each tool links to its version’s licence.</p>
-        <p class="page-meta">Last reviewed 20 December 2026.</p>
+        <p class="page-meta">Last reviewed 23 December 2026.</p>
       </header>
       <form class="site-shell tool-filter" id="tool-filter" method="dialog" role="search" aria-label="Search the site" hidden>
         <label class="field" for="tool-search">Search tools, calculators, questions and rates<input type="search" id="tool-search" name="q" maxlength="100" autocomplete="off" placeholder="Try HECS, Div7A or payroll tax" /></label>
@@ -64,7 +64,6 @@
           <label><input type="radio" name="delivery" value="" checked /> All</label>
           <label><input type="radio" name="delivery" value="Browser|Calculator" /> Browser</label>
           <label><input type="radio" name="delivery" value="Excel workbook" /> Excel</label>
-          <label><input type="radio" name="delivery" value="Python" /> Python</label>
           <label><input type="radio" name="delivery" value="Rust" /> Rust</label>
           <label><input type="radio" name="delivery" value="MCP|Agent skills" /> AI agents</label>
         </fieldset>
@@ -78,7 +77,7 @@
         <div class="adoption-links">
           <a href="/examples/profit-vs-cash-flow/"><strong>Understand why profit and cash differ</strong><span>A delayed receipt creates a cash shortfall. Read in your browser; Excel optional.</span></a>
           <a href="/tools/ozzit/"><strong>Use accounting functions in Excel</strong><span>Download Ozzit and try ten worked formulas. Microsoft 365 or Excel 2024 or later.</span></a>
-          <a href="/tools/monthly-close-controls/"><strong>Review a month-end close</strong><span>Inspect eight exceptions in a fictional close. Read in your browser; Git and Rust to rerun.</span></a>
+          <a href="/tools/monthly-close-controls/"><strong>Review a month-end close</strong><span>Inspect 9 exceptions in a fictional close. Read in your browser; the close-control program to rerun.</span></a>
           <a href="/tools/coal-lsl-levy/"><strong>Calculate a Coal LSL levy</strong><span>Calculate eligible wages with the formula visible. Browser; nothing to install.</span></a>
           <a href="/tools/workpaper-review-gate/"><strong>Check a BAS pack before manager review</strong><span>See missing work and unresolved items in a sample pack. Executable runs without Python or Rust.</span></a>
         </div>
@@ -143,10 +142,10 @@
               <h3 data-keywords="wip construction revenue aasb 15 contract asset liability"><a class="collection-entry__title" href="/tools/wip-schedule/">TheWIPTally construction WIP schedule</a></h3>
               <p>Calculates cost-to-cost revenue, contract assets or liabilities and profit fade flags by contract.</p>
               <dl>
-                <div><dt>Delivery</dt><dd>Python</dd></div>
+                <div><dt>Delivery</dt><dd>Rust</dd></div>
                 <div><dt>Boundary</dt><dd>Review aid under AASB 15, not an accounting determination.</dd></div>
               </dl>
-              <p class="collection-entry__links"><a href="/tools/wip-schedule/#worked-example">Try an example<span class="visually-hidden">, Construction WIP schedule</span></a><a href="https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-wip-tally">Source code<span class="visually-hidden">, Construction WIP schedule</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-21">21 December 2026</time></span></p>
+              <p class="collection-entry__links"><a href="/tools/wip-schedule/#worked-example">Try an example<span class="visually-hidden">, Construction WIP schedule</span></a><a href="https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-wip-tally">Source code<span class="visually-hidden">, Construction WIP schedule</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-23">23 December 2026</time></span></p>
             </div>
           </section>
 
@@ -159,19 +158,19 @@
               <h3 data-keywords="payroll super superannuation sgc payday contributions late"><a class="collection-entry__title" href="/tools/payday-super/">Payday Super receipt evidence</a></h3>
               <p>Classifies supplied receipt evidence against the ordinary deadline of 7 business days and estimates exposure from late contributions.</p>
               <dl>
-                <div><dt>Delivery</dt><dd>Python</dd></div>
+                <div><dt>Delivery</dt><dd>Rust</dd></div>
                 <div><dt>Boundary</dt><dd>Missing receipt evidence stays at risk; the tool does not infer payment.</dd></div>
               </dl>
-              <p class="collection-entry__links"><a href="/tools/payday-super/#try-example">Try an example<span class="visually-hidden">, Payday Super receipt evidence</span></a><a href="https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker">Source code<span class="visually-hidden">, Payday Super receipt evidence</span></a><a href="/evaluate/payday-super-evidence/">Reproduce the evaluation<span class="visually-hidden">, Payday Super receipt evidence</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-22">22 December 2026</time></span></p>
+              <p class="collection-entry__links"><a href="/tools/payday-super/#try-example">Try an example<span class="visually-hidden">, Payday Super receipt evidence</span></a><a href="https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker">Source code<span class="visually-hidden">, Payday Super receipt evidence</span></a><a href="/evaluate/payday-super-evidence/">Reproduce the evaluation<span class="visually-hidden">, Payday Super receipt evidence</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-23">23 December 2026</time></span></p>
             </div>
             <div class="collection-entry">
               <h3 data-keywords="ato small business benchmarks ratios profit and loss"><a class="collection-entry__title" href="/tools/ato-benchmarks/">ATO small business benchmark comparison tool</a></h3>
               <p>Maps a profit and loss to published ATO categories and shows each ratio beside the published range.</p>
               <dl>
-                <div><dt>Delivery</dt><dd>Python</dd></div>
+                <div><dt>Delivery</dt><dd>Rust</dd></div>
                 <div><dt>Boundary</dt><dd>A comparison is not an audit finding or compliance conclusion.</dd></div>
               </dl>
-              <p class="collection-entry__links"><a href="/tools/ato-benchmarks/#worked-example">Try an example<span class="visually-hidden">, ATO benchmark comparison</span></a><a href="https://github.com/ryanduguid/australian-accounting/tree/main/packages/ato-benchmark-compare">Source code<span class="visually-hidden">, ATO benchmark comparison</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-21">21 December 2026</time></span></p>
+              <p class="collection-entry__links"><a href="/tools/ato-benchmarks/#worked-example">Try an example<span class="visually-hidden">, ATO benchmark comparison</span></a><a href="https://github.com/ryanduguid/australian-accounting/tree/main/packages/ato-benchmark-compare">Source code<span class="visually-hidden">, ATO benchmark comparison</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-23">23 December 2026</time></span></p>
             </div>
             <div class="collection-entry">
               <h3 data-keywords="payroll coal long service leave lsl levy mining browser calculator"><a class="collection-entry__title" href="/tools/coal-lsl-levy/">Coal LSL levy calculator</a></h3>
@@ -190,7 +189,7 @@
                 <div><dt>Delivery</dt><dd>Rust</dd></div>
                 <div><dt>Boundary</dt><dd>Does not invent arrangements, intentions or beneficiary facts.</dd></div>
               </dl>
-              <p class="collection-entry__links"><a href="/tools/trust-distributions/#worked-example">Try an example<span class="visually-hidden">, Trust distribution checks</span></a><a href="https://github.com/ryanduguid/australian-accounting/tree/main/packages/solomons-sword">Source code<span class="visually-hidden">, Trust distribution checks</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-16">16 December 2026</time></span></p>
+              <p class="collection-entry__links"><a href="/tools/trust-distributions/#worked-example">Try an example<span class="visually-hidden">, Trust distribution checks</span></a><a href="https://github.com/ryanduguid/australian-accounting/tree/main/packages/solomons-sword">Source code<span class="visually-hidden">, Trust distribution checks</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-23">23 December 2026</time></span></p>
             </div>
             <div class="collection-entry">
               <h3 data-keywords="company tax franking credits base rate entity dividend"><a class="collection-entry__title" href="/tools/company-tax-franking/">Company tax and franking worksheets</a></h3>
@@ -199,7 +198,7 @@
                 <div><dt>Delivery</dt><dd>Rust</dd></div>
                 <div><dt>Boundary</dt><dd>Requires verified income composition, distributions and ledger inputs.</dd></div>
               </dl>
-              <p class="collection-entry__links"><a href="/tools/company-tax-franking/#worked-example">Try an example<span class="visually-hidden">, Company tax and franking checks</span></a><a href="https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-exchequer-tally">Source code<span class="visually-hidden">, Company tax and franking checks</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-16">16 December 2026</time></span></p>
+              <p class="collection-entry__links"><a href="/tools/company-tax-franking/#worked-example">Try an example<span class="visually-hidden">, Company tax and franking checks</span></a><a href="https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-exchequer-tally">Source code<span class="visually-hidden">, Company tax and franking checks</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-23">23 December 2026</time></span></p>
             </div>
             <div class="collection-entry">
               <h3 data-keywords="excel lambda gst depreciation cash flow payg loan lease amortisation"><a class="collection-entry__title" href="/tools/ozzit/">Ozzit</a></h3>
@@ -233,7 +232,7 @@
                 <div><dt>Delivery</dt><dd>Rust</dd></div>
                 <div><dt>Boundary</dt><dd>PASS applies to the configured checks. A human approves the close.</dd></div>
               </dl>
-              <p class="collection-entry__links"><a href="/tools/monthly-close-controls/#worked-example">Try an example<span class="visually-hidden">, Monthly Close Controls</span></a><a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/monthly-close-control-plane">Source code<span class="visually-hidden">, Monthly Close Controls</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-21">21 December 2026</time></span></p>
+              <p class="collection-entry__links"><a href="/tools/monthly-close-controls/#worked-example">Try an example<span class="visually-hidden">, Monthly Close Controls</span></a><a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/monthly-close-control-plane">Source code<span class="visually-hidden">, Monthly Close Controls</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-23">23 December 2026</time></span></p>
             </div>
           </section>
 
@@ -259,7 +258,7 @@
       </div>
       <section class="more-index site-shell" aria-labelledby="tool-guidance-title">
         <h2 id="tool-guidance-title">Before using a tool</h2>
-        <p>Delivery ranges from browser tools to Python packages, an MCP server and agent skills. An MCP server is a standard way to hand an AI assistant a fixed set of tools. Start with fictional data and keep the stated boundary in view.</p>
+        <p>Delivery ranges from browser tools to command-line programs, an MCP server and agent skills. An MCP server is a standard way to hand an AI assistant a fixed set of tools. Start with fictional data and keep the stated boundary in view.</p>
         <p>Three tools carry <a href="/evaluate/">reproducible evaluations</a> against fixed releases. See <a href="/tools/refusals/">what these tools refuse</a>, <a href="/tools/limitations/">known limitations</a> and <a href="/tools/ai-governance-accounting-firms/">AI governance for accounting firms</a> before adopting a workflow.</p>
       </section>
       <nav class="more-index site-shell" aria-labelledby="distributions-title">
@@ -307,7 +306,7 @@
       "description": "Browse twelve accounting controls for payroll, Xero, workpapers, ledgers, tax calculations and fixed-scope AI workflows.",
       "inLanguage": "en-AU",
       "datePublished": "2026-08-29",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-23",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"

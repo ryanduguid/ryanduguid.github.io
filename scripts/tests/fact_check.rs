@@ -3137,7 +3137,7 @@ fn evidence_results_name_published_releases_and_limits() {
         ),
         "12,800 fictional cases with no repayments".to_owned(),
         "covers the repayment figure only".to_owned(),
-        "not rerun on later releases or the unreleased Rust port".to_owned(),
+        "not rerun on later releases or the Rust release, 1.0.2".to_owned(),
     ] {
         assert!(text.contains(&claim), "{claim}");
     }

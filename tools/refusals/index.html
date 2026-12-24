@@ -64,7 +64,7 @@
         <p class="lead-note">
           Each refusal below is recorded against the release named beside it. Where a newer release exists, the refusal was not rechecked against it; the <a href="/changelog/">changelog</a> lists current releases.
         </p>
-        <p class="page-meta">Published 4 September 2026. Last reviewed 23 November 2026.</p>
+        <p class="page-meta">Published 4 September 2026. Last reviewed 23 December 2026.</p>
       </header>
       <div class="article-layout site-shell">
         <nav class="article-toc" aria-label="On this page">
@@ -83,7 +83,7 @@
           <section id="fabricated-inputs">
             <h2>Fictional inputs</h2>
             <p>
-              Every run below used repository fixtures or a 2-row file written for this page. None of it is client, taxpayer, payroll or credential data. Each command was run on 4 September 2026 against the tagged release commit named in its section, so the output can be reproduced from that commit.
+              Every run below used repository fixtures or a 2-row file written for this page. None of it is client, taxpayer, payroll or credential data. Unless a section gives another date, each command was run on 4 September 2026 against the tagged release commit named in its section, so the output can be reproduced from that commit.
             </p>
             <p>
               A refusal never decides the matter. It returns the file, the pack or the question to a person with the reason attached.
@@ -215,6 +215,7 @@ EMP009,2026-08-20,100.00,2026-08-21,2026-09-03,no,no,,no</code></pre>
               </tbody>
             </table>
             </div>
+            <p>Release <code>payday-super-checker/v1.0.2</code>, run on 23 December 2026 with separate fictional files, returns <code>UNKNOWN</code> in 2 more cases. One is a deadline that turns on whether 28 September, 3 November, 24 December or 31 December 2026 is a <a href="/tools/payday-super/business-days/#unresolved-days">business day</a>; the row lists the possible due dates. The other is a contribution marked <code>returned_by_fund</code> with no dated events showing what came back. Neither row carries SG charge figures. Both runs exit 2. Confirm the holiday’s status, or supply the dated return with <code>--events</code>, then rerun.</p>
           </section>
 
           <section id="aus-accounting-mcp">
@@ -461,7 +462,7 @@ exit=0</code></pre>
         "description": "Each refusal the accounting tools give, with exact command output from fictional fixtures where a command exists, and the human step that follows.",
         "inLanguage": "en-AU",
         "datePublished": "2026-09-04",
-        "dateModified": "2026-11-23",
+        "dateModified": "2026-12-23",
         "license": "https://duguid.com.au/privacy/#licences",
         "author": { "@type": "Person", "@id": "https://duguid.com.au/about/#person", "name": "Ryan Duguid" },
         "publisher": { "@type": "Person", "@id": "https://duguid.com.au/about/#person", "name": "Ryan Duguid" },
