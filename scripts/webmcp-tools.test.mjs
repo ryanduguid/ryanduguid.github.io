@@ -4241,7 +4241,11 @@ test('the JobSeeker payment tool works the rate from every argument it takes and
   assert.equal((await tool.execute({ ...base, situation: 'partnered', partner: 'pension', ordinaryIncome: '300', partnerIncome: '500' })).rate, '623.60');
   assert.equal((await tool.execute({ ...base, situation: 'single_55_after_9_months', pharmaceuticalAllowance: true, ordinaryIncome: '1660' })).rate, '7.00');
   assert.match(tool.description, /at least that allowance \(Social Security \(Administration\) Act 1999 s 43\(4\)\)/);
-  await assert.rejects(tool.execute({ ...base, date: '2027-01-01', pharmaceuticalAllowance: true }), /pharmaceutical allowance is indexed on 1 January/);
+  for (const [date, single, partnered] of [['2026-12-31', '840.70', '766.50'], ['2027-01-01', '840.90', '766.60']]) {
+    const input = { ...base, date, pharmaceuticalAllowance: true, ordinaryIncome: '0' };
+    assert.equal((await tool.execute(input)).rate, single, date);
+    assert.equal((await tool.execute({ ...input, situation: 'partnered', partner: 'not_receiving' })).rate, partnered, date);
+  }
   await assert.rejects(tool.execute({ ...base, scopeConfirmed: false }), /scope/);
   await assert.rejects(tool.execute(Object.fromEntries(Object.entries(base).filter(([k]) => k !== 'scopeConfirmed'))), /scopeConfirmed is required/);
   const { energyFortnightly, ...withoutFact } = base;

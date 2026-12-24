@@ -315,7 +315,7 @@
       "14b4376ba74840a4692232dc518d5608dba2531e232d1704e4c9b40cb0d3e4c4"
     ],
     "tools/business-calculators/index.html": [
-      "2e5ee90ba800f271fbec2c78c838070871acb45c3e95d54e29d323d2649b180e"
+      "a60cfe78b15d9ee6d575efc6ff03e8da37b8ffa03f18feff98f2c47ccc9b3c34"
     ],
     "tools/business-calculators/instant-asset-write-off/index.html": [
       "6971df28b7445bbd839771159f0183fc5e366f38b8cb99da111046e975215889"
@@ -324,7 +324,7 @@
       "d99174b6126771198fe0117e3e68b21cca32999f7742b69a092eb7c903c0ab20"
     ],
     "tools/business-calculators/jobseeker-payment/index.html": [
-      "3c4612d4bee36b1721d5737a662f0513ffac45d15e7cdbf42c46b93ea7c9ef20"
+      "a023b2394b5a32423e04a7767f23e09d660051c48c61e9a88956679105052322"
     ],
     "tools/business-calculators/land-tax/index.html": [
       "b45bc769c78c7833c47f785adc2b9ef3fdb9aa7399ef480e4d297f0ac022f627"
@@ -626,7 +626,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "dae684891cce7560416989d6012e88c035f68bc3948ef6ac3d07badacc7cc617"
+    "sitemap.xml": "5ea0f1f96583397e4fa682c38afbe927f7e572db39d7a139bb5cbfb62b698ccc"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
