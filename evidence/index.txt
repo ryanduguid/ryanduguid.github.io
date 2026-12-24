@@ -151,7 +151,7 @@ Install commands are under Adopt. The package, release, compatibility and licenc
 - Aus Accounting MCP: MCP Registry, PyPI, repository, releases, engine compatibility source and GNU Affero General Public License v3.0 or later (v0.17.2).
 - payday-super-checker: crates.io, PyPI (v1.0.2 is the final version there), repository, releases, release records and GNU Affero General Public License v3.0 or later, AGPL (v1.0.2).
 - ATO benchmarks, trust distributions and company tax: ato-benchmark-compare repository, releases and AGPL v3.0 or later (v1.0.3); Solomon’s Sword repository, releases and AGPL v3.0 or later (v1.1.2); The Exchequer Tally repository, releases and AGPL v3.0 or later (v1.0.3).
-- Agent skills and construction WIP: Australian Accounting Skills, releases and Apache License 2.0 (v0.17.0); Hardhat Ledger, releases and Apache License 2.0 (v0.17.0); TheWIPTally repository and AGPL v3.0 or later (v1.0.2).
+- Agent skills and construction WIP: Australian Accounting Skills, releases and Apache License 2.0 (v0.18.0); Hardhat Ledger, releases and Apache License 2.0 (v0.18.0); TheWIPTally repository and AGPL v3.0 or later (v1.0.2).
 - Division 7A, GST review, lodgment dates and month-end close: div7a-loan-review repository, crates.io and AGPL v3.0 or later (v1.0.2); gst-review repository, crates.io and AGPL v3.0 or later (v1.2.1); lodgment-calendar repository, crates.io and AGPL v3.0 or later (v1.0.3); Monthly Close Controls repository, crates.io and AGPL v3.0 or later (v1.9.0).
 - Xero export and Workpaper Review Gate: xero-trial-balance-export repository, releases, release and compatibility record and AGPL v3.0 or later (v1.0.3); Workpaper Review Gate repository, release record and AGPL v3.0 or later (v1.4.2).
 - Coal LSL calculator: site repository and Apache License 2.0 (be0f154).
@@ -286,7 +286,7 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - AGPL v3.0 or later (v1.0.3): https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.3/packages/the-exchequer-tally/LICENSE
 - Australian Accounting Skills: https://github.com/ryanduguid/australian-accounting-skills
 - releases: https://github.com/ryanduguid/australian-accounting-skills/releases
-- Apache License 2.0 (v0.17.0): https://github.com/ryanduguid/australian-accounting-skills/blob/v0.17.0/LICENSE
+- Apache License 2.0 (v0.18.0): https://github.com/ryanduguid/australian-accounting-skills/blob/v0.18.0/LICENSE
 - TheWIPTally repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-wip-tally
 - AGPL v3.0 or later (v1.0.2): https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v1.0.2/packages/the-wip-tally/LICENSE
 - div7a-loan-review repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/div7a-loan-review

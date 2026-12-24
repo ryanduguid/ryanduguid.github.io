@@ -787,7 +787,7 @@ Deterministic local tools separate statutory arithmetic from language-model draf
 - Works with Claude: hosted Streamable HTTP evaluation route for fictional inputs alongside local stdio setup and cloud-model boundary notes.
 - Monthly Close Controls: deterministic month-end close checks and exception outputs designed for human sign-off.
 - Reproducible evaluations and Evidence and Assurance: pinned test cases, release provenance and explicit review boundaries.
-- au-ai-governance-tpb-privacy skill: structured governance workflow in tagged release v0.17.0 of australian-accounting-skills.
+- au-ai-governance-tpb-privacy skill: structured governance workflow in tagged release v0.18.0 of australian-accounting-skills.
 
 ## Links
 
@@ -799,7 +799,7 @@ Deterministic local tools separate statutory arithmetic from language-model draf
 - Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
 - Reproducible evaluations: https://duguid.com.au/evaluate/
 - Evidence and Assurance: https://duguid.com.au/evidence/
-- au-ai-governance-tpb-privacy skill: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.17.0/.claude/skills/au-ai-governance-tpb-privacy/SKILL.md
+- au-ai-governance-tpb-privacy skill: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.18.0/.claude/skills/au-ai-governance-tpb-privacy/SKILL.md
 
 ---
 
