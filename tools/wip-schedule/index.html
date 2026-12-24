@@ -131,7 +131,7 @@ cd australian-accounting
 git checkout the-wip-tally/v0.1.2
 cd packages/the-wip-tally
 uv run --locked --extra dev --python 3.12 pytest -q tests/test_schedule.py::test_clean_cost_to_cost_underbilling</code></pre>
-    <p>Expected: one passing test and exit 0. The test asserts the figures above. The broader sample under Get it contains different inputs. The test is pinned to the-wip-tally/v0.1.2 so its figures stay reproducible. v1.0.2 gives the same contract asset.</p>
+    <p>Expected: one passing test and exit 0. The test asserts the figures above. The broader sample under Get it contains different inputs. The test is pinned to the-wip-tally/v0.1.2 so its figures stay reproducible. v{{ tool.example.version }} gives the same contract asset.</p>
     </section>
     <section id="limits">
     <h2>Limits</h2>
@@ -144,14 +144,14 @@ uv run --locked --extra dev --python 3.12 pytest -q tests/test_schedule.py::test
         practitioner.
       </p>
     </blockquote>
-    <p>The paragraph references were <a href="https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v1.0.2/packages/the-wip-tally/docs/aasb-15-source-notes-2026-08-25.md">checked against AASB 15 compilation F2026C01056</a>, which applies to annual periods beginning on or after 1 July 2026 and before 1 January 2027.</p>
+    <p>The paragraph references were <a href="https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v{{ tool.example.version }}/packages/the-wip-tally/docs/aasb-15-source-notes-2026-08-25.md">checked against AASB 15 compilation F2026C01056</a>, which applies to annual periods beginning on or after 1 July 2026 and before 1 January 2027.</p>
     </section>
     <section id="get-it" class="install-panel">
     <h2>Get it</h2>
-    <p class="install-needs">A command-line tool. These commands need Git and Rust 1.99 or later. They install v1.0.2 from crates.io under the <a href="https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v1.0.2/packages/the-wip-tally/LICENSE">GNU Affero General Public License v3.0 or later</a>, then build a schedule from 5 fictional contracts. To do without Rust, download the executable for Windows, macOS or Linux (x86-64 or ARM64) from the <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v1.0.2">v1.0.2 release</a> and check it against <code>SHA256SUMS</code>.</p>
-    <pre tabindex="0" role="region" aria-label="Installation commands"><code>cargo install the-wip-tally --locked --version 1.0.2
+    <p class="install-needs">A command-line tool. These commands need Git and Rust 1.99 or later. They install v{{ tool.example.version }} from crates.io under the <a href="https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v{{ tool.example.version }}/packages/the-wip-tally/LICENSE">GNU Affero General Public License v3.0 or later</a>, then build a schedule from 5 fictional contracts. To do without Rust, download the executable for Windows, macOS or Linux (x86-64 or ARM64) from the <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v{{ tool.example.version }}">v{{ tool.example.version }} release</a> and check it against <code>SHA256SUMS</code>.</p>
+    <pre tabindex="0" role="region" aria-label="Installation commands"><code>cargo install the-wip-tally --locked --version {{ tool.example.version }}
 git clone https://github.com/ryanduguid/australian-accounting.git
-git -C australian-accounting checkout the-wip-tally/v1.0.2
+git -C australian-accounting checkout the-wip-tally/v{{ tool.example.version }}
 cd australian-accounting/packages/the-wip-tally
 wip-tally schedule examples/sample_contracts.csv --as-at 2026-08-31</code></pre>
     <p>

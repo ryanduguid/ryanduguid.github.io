@@ -126,6 +126,22 @@ fn link_changing_merges() -> Vec<(&'static str, String, String)> {
             "{{ site.asset_version }}{{ x }}",
             "{{ site.asset_version }}{{ x }}",
         ),
+        (
+            r#"{{ site.data.tool_releases["wip-schedule"].version }}"#,
+            r#"{{ site.data.tool_releases["other-tool"].version }}"#,
+        ),
+        (
+            r#"{{ site.data.tool_releases["wip-schedule"].url }}"#,
+            r#"{{ site.data.tool_releases["wip-schedule"].url }}"#,
+        ),
+        (
+            r#"{{ site.data.tool_releases["wip-schedule"].version | escape }}"#,
+            r#"{{ site.data.tool_releases["wip-schedule"].version | escape }}"#,
+        ),
+        (
+            r#"{{{ site.data.tool_releases["wip-schedule"].version }}}"#,
+            r#"{{{ site.data.tool_releases["wip-schedule"].version }}}"#,
+        ),
     ] {
         merges.push((
             "index.html",

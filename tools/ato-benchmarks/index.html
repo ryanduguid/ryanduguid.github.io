@@ -132,7 +132,7 @@ cd australian-accounting
 git checkout ato-benchmark-compare/v0.1.6
 cd packages/ato-benchmark-compare
 uv run --locked --extra dev --python 3.12 pytest -q tests/test_ratios.py::test_cost_of_sales_ratio_excludes_wages_inside_cost_of_sales</code></pre>
-    <p>Expected: one passing test and exit 0. The test asserts the figures above, and v1.0.3 gives the same 30%. The broader sample under Get it contains different inputs.</p>
+    <p>Expected: one passing test and exit 0. The test asserts the figures above, and v{{ tool.example.version }} gives the same 30%. The broader sample under Get it contains different inputs.</p>
     </section>
     <section id="limits">
     <h2>Limits</h2>
@@ -145,10 +145,10 @@ uv run --locked --extra dev --python 3.12 pytest -q tests/test_ratios.py::test_c
     </section>
     <section id="get-it" class="install-panel">
     <h2>Get it</h2>
-    <p class="install-needs">A command-line tool. These commands need Git and Rust 1.99 or later. They install v1.0.3 from crates.io under the <a href="https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v1.0.3/packages/ato-benchmark-compare/LICENSE">GNU Affero General Public License v3.0 or later</a>, then compare a fictional bakery. To do without Rust, download the executable for Windows, macOS or Linux (x86-64 or ARM64) from the <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.3">v1.0.3 release</a> and check it against <code>SHA256SUMS</code>.</p>
-    <pre tabindex="0" role="region" aria-label="Installation commands"><code>cargo install ato-benchmark-compare --locked --version 1.0.3
+    <p class="install-needs">A command-line tool. These commands need Git and Rust 1.99 or later. They install v{{ tool.example.version }} from crates.io under the <a href="https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v{{ tool.example.version }}/packages/ato-benchmark-compare/LICENSE">GNU Affero General Public License v3.0 or later</a>, then compare a fictional bakery. To do without Rust, download the executable for Windows, macOS or Linux (x86-64 or ARM64) from the <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v{{ tool.example.version }}">v{{ tool.example.version }} release</a> and check it against <code>SHA256SUMS</code>.</p>
+    <pre tabindex="0" role="region" aria-label="Installation commands"><code>cargo install ato-benchmark-compare --locked --version {{ tool.example.version }}
 git clone https://github.com/ryanduguid/australian-accounting.git
-git -C australian-accounting checkout ato-benchmark-compare/v1.0.3
+git -C australian-accounting checkout ato-benchmark-compare/v{{ tool.example.version }}
 cd australian-accounting/packages/ato-benchmark-compare
 ato-benchmark-compare compare --profit-and-loss examples/bakery-pnl.csv --mapping examples/bakery-mapping.csv --industry "Bakeries and hot bread shops"</code></pre>
     <p>The sample shows cost of sales at 31.76% of $850,000 turnover, inside the ATO’s 29% to 36% for 2023-24. Its mapping is already reviewed. For your own export, run <code>ato-benchmark-compare map</code> first and correct the mapping it writes.</p>
