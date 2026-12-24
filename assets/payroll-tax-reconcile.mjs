@@ -346,6 +346,28 @@ function settlePair(annual, paid, smallThreshold, otherRefunds) {
   return { payable, refund };
 }
 
+/** What is left to pay or get back, after the periodic amounts.
+ * @param {string} place @param {ReturnType<typeof workYear>} worked @param {NonNullable<ReturnType<typeof readPeriodic>>} periodic
+ * @returns {Record<string, string>} */
+function settlement(place, worked, periodic) {
+  if (place === 'qld') {
+    const taxSettle = settlePair(worked.taxCents, periodic.tax, null, 0n);
+    const levySettle = settlePair(/** @type {bigint} */ (worked.levyCents), periodic.levy, null, 0n);
+    return {
+      periodic_tax: centsText(periodic.tax), adjustment_payable: centsText(taxSettle.payable),
+      adjustment_refund: centsText(taxSettle.refund), annual_levy_amount: centsText(/** @type {bigint} */ (worked.levyCents)),
+      periodic_levy: centsText(periodic.levy), levy_adjustment_payable: centsText(levySettle.payable),
+      levy_adjustment_refund: centsText(levySettle.refund),
+    };
+  }
+  const s = settlePair(worked.totalCents, periodic.tax, place === 'act' ? 2000n : null, periodic.otherRefunds);
+  return {
+    periodic_tax: centsText(periodic.tax),
+    adjustment_payable: centsText(s.payable),
+    adjustment_refund: centsText(s.refund),
+  };
+}
+
 /** @param {Record<string, unknown>} call */
 export function payrollTaxReconcile(call) {
   const fields = readFields(call, 'payroll-tax', PARAMS, OPTIONAL);
@@ -380,22 +402,6 @@ export function payrollTaxReconcile(call) {
     ...worked.amounts,
   };
   if (!periodic) return { period: year, amounts, rates: worked.rates };
-  if (place === 'qld') {
-    const taxSettle = settlePair(worked.taxCents, periodic.tax, null, 0n);
-    const levySettle = settlePair(/** @type {bigint} */ (worked.levyCents), periodic.levy, null, 0n);
-    Object.assign(amounts, {
-      periodic_tax: centsText(periodic.tax), adjustment_payable: centsText(taxSettle.payable),
-      adjustment_refund: centsText(taxSettle.refund), annual_levy_amount: centsText(/** @type {bigint} */ (worked.levyCents)),
-      periodic_levy: centsText(periodic.levy), levy_adjustment_payable: centsText(levySettle.payable),
-      levy_adjustment_refund: centsText(levySettle.refund),
-    });
-  } else {
-    const s = settlePair(worked.totalCents, periodic.tax, place === 'act' ? 2000n : null, periodic.otherRefunds);
-    Object.assign(amounts, {
-      periodic_tax: centsText(periodic.tax),
-      adjustment_payable: centsText(s.payable),
-      adjustment_refund: centsText(s.refund),
-    });
-  }
+  Object.assign(amounts, settlement(place, worked, periodic));
   return { period: year, amounts, rates: worked.rates };
 }
