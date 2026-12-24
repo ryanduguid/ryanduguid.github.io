@@ -77,14 +77,13 @@ function compound(rate, years) {
   return out;
 }
 
-/** A value to 60 places, half-even, which puts back an exact half cent that a recurring rate left just under it.
+/** A value to 60 places, which puts back an exact half cent that a recurring rate left just under it.
  * @param {Dec} v @returns {Dec} */
 function settled(v) {
   if (v.e >= -60) return v;
   const unit = pow10(-60 - v.e);
   const c = v.c / unit;
-  const twice = 2n * (v.c % unit);
-  return { c: c + (twice > unit || (twice === unit && c % 2n === 1n) ? 1n : 0n), e: -60 };
+  return { c: c + (2n * (v.c % unit) >= unit ? 1n : 0n), e: -60 };
 }
 
 /** The command refuses an amount or a total past 40 digits. @param {bigint} amount */

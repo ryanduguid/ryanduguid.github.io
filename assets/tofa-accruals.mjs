@@ -169,14 +169,14 @@ function openings(net, rate) {
   return [first, ...net.slice(1, -1).map((c) => { balance = sub(mul(balance, growth), c); return balance; })];
 }
 
-/** A value to 60 places, a half to even, which puts back an exact half cent that a recurring rate or share left just under
+/** A value to 60 places, which puts back an exact half cent that a recurring rate or share left just under
  * it. @param {Q} v */
 function settled(v) {
   const s = 10n ** 60n;
   const n = (v.p < 0n ? -v.p : v.p) * s;
   let r = n / v.q;
   const rest = 2n * (n - r * v.q);
-  if (rest > v.q || (rest === v.q && r % 2n === 1n)) r += 1n;
+  if (rest >= v.q) r += 1n;
   return q(v.p < 0n ? -r : r, s);
 }
 
