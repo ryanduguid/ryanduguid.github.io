@@ -320,7 +320,7 @@ Keep the original renderer record until the published images change.
 | `assets/social-card-calculators-20261204.png` | `d62de9b90267856cbfdc2f474645ee927504b6dc56d51aaf68e41161a739ee32` |
 | `assets/social-card-individual-tax-20261204.png` | `864f6e38555b293dfdca63d369d64ccd76aa98f91d438321be576062b0ae5610` |
 | `assets/social-card-depreciation-20261204.png` | `e29a776cb2bbc535873b3ff77eacc147ee51f3ecbeb87bcc063346a8447d5d6d` |
-| `assets/social-card-questions-20261225.png` | `86612e49a7a3fa02d9b491f9d4e1081a9d17c621240d97e03410aa137d176018` |
+| `assets/social-card-questions-20261225.png` | `0b81a705ee77e7592e5c9cef82ebc6ac914e49635a6db0b58fa8b9893593931b` |
 | `assets/social-card-reformed-agent-20261207.png` | `b9495e65ebe7164f338e0139fd578e753e27234c7f9280b8bcc86b3109bb8681` |
 
 ## Favicon provenance
