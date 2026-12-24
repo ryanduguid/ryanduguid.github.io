@@ -44,13 +44,14 @@ export function dec(text) {
 /** @param {number | bigint} n @returns {Q} */
 export const int = (n) => q(BigInt(n));
 /** The crate's 40-digit working context: a result rounded to 40 significant digits, a half to even, as
- * Python's decimal module does (17 ÷ 6 × 3 is 8.4999…, not 8.5). @param {Q} a @returns {Q} */
-export function context(a, reduce = true) {
+ * Python's decimal module does (17 ÷ 6 × 3 is 8.4999…, not 8.5). @param {Q} a @param {boolean} [reduce]
+ * @param {number} [digits] @returns {Q} */
+export function context(a, reduce = true, digits = 40) {
   if (a.p === 0n) return { p: 0n, q: 1n };
   const n = a.p < 0n ? -a.p : a.p;
   let e = String(n).length - String(a.q).length;
   if (e >= 0 ? n < a.q * 10n ** BigInt(e) : n * 10n ** BigInt(-e) < a.q) e -= 1;
-  const shift = 39 - e;
+  const shift = digits - 1 - e;
   const [num, den] = shift >= 0 ? [n * 10n ** BigInt(shift), a.q] : [n, a.q * 10n ** BigInt(-shift)];
   let r = num / den;
   const rest = 2n * (num - r * den);

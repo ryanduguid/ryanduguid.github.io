@@ -17,8 +17,9 @@ const SHORT = ['label', 'leave', 'hours', 'hourly_rate', 'probability', 'settled
 const LONG = ['years_to_settlement', 'salary_growth', 'discount_rate', 'can_defer_settlement'];
 const MOST = 500;
 const MOST_YEARS = 50;
-/** The command's working precision: 40 significant digits, half-even. */
-const PRECISION = 40;
+/** The command settles each amount from 120 significant digits, half-even, and refuses one of more than 40. */
+const PRECISION = 120;
+const MOST_DIGITS = 40;
 
 export const LEAVE_DEFINED_BENEFIT = 'A defined benefit plan or other post-employment benefit is measured under AASB 119 paras 26 to 152, which this worksheet does not apply.';
 export const LEAVE_ASSUMPTIONS = "The discount rate, salary growth, probabilities, settlement expectations and rights to defer are the preparer's stated assumptions and judgements (AASB 119 paras 75 to 87; AASB 101 para 69); the worksheet applies them and does not test them.";
@@ -38,8 +39,8 @@ const invalid = (why) => refuse('leave_provisions.line_invalid', why);
 const digits = (/** @type {bigint} */ c) => c.toString().length;
 const pow10 = (/** @type {number} */ n) => 10n ** BigInt(n);
 
-/** `c` times 10^`e` rounded half-even to 40 significant digits; `sticky` marks a non-zero remainder already dropped.
- * A carry to 10^40 is left as 41 digits: it is the same number as 10^39 at the next exponent, and every step after
+/** `c` times 10^`e` rounded half-even to 120 significant digits; `sticky` marks a non-zero remainder already dropped.
+ * A carry to 10^120 is left as 121 digits: it is the same number as 10^119 at the next exponent, and every step after
  * reads values, not digit counts of the coefficient, so the result is the command's either way.
  * @param {bigint} c @param {number} e @param {boolean} [sticky] @returns {Dec} */
 function round(c, e, sticky = false) {
@@ -59,7 +60,7 @@ const add = (/** @type {Dec} */ a, /** @type {Dec} */ b) => {
 /** The sign of a zero product or quotient, as Python's Decimal gives it. @param {Dec} a @param {Dec} b */
 const neg = (a, b) => !a.neg !== !b.neg;
 const mul = (/** @type {Dec} */ a, /** @type {Dec} */ b) => ({ ...round(a.c * b.c, a.e + b.e), neg: neg(a, b) });
-/** `a / b`, correctly rounded to 40 digits. @param {Dec} a @param {Dec} b */
+/** `a / b`, correctly rounded to 120 digits. @param {Dec} a @param {Dec} b */
 function div(a, b) {
   if (a.c === 0n) return { c: 0n, e: a.e - b.e, neg: neg(a, b) };
   const shift = Math.max(0, PRECISION + 2 + digits(b.c) - digits(a.c));
@@ -76,15 +77,26 @@ function compound(rate, years) {
   return out;
 }
 
-/** Cents, rounded half-up; the command's quantize refuses a result of more than 40 digits. @param {Dec} v @returns {bigint} */
-function cents(v) {
+/** A value to 60 places, half-even, which puts back an exact half cent that a recurring rate left just under it.
+ * @param {Dec} v @returns {Dec} */
+function settled(v) {
+  if (v.e >= -60) return v;
+  const unit = pow10(-60 - v.e);
+  const c = v.c / unit;
+  const twice = 2n * (v.c % unit);
+  return { c: c + (twice > unit || (twice === unit && c % 2n === 1n) ? 1n : 0n), e: -60 };
+}
+
+/** Cents, rounded half-up; the command's quantize refuses a result of more than 40 digits. @param {Dec} value @returns {bigint} */
+function cents(value) {
+  const v = settled(value);
   let out;
   if (v.e >= -2) out = v.c * pow10(v.e + 2);
   else {
     const unit = pow10(-2 - v.e);
     out = v.c / unit + (2n * (v.c % unit) >= unit ? 1n : 0n);
   }
-  if (digits(out) > PRECISION) refuse('decimal.invalid_operation', 'The amounts are too large to work out to 40 significant digits.');
+  if (digits(out) > MOST_DIGITS) refuse('decimal.invalid_operation', 'The amounts are too large to work out to 40 significant digits.');
   return out;
 }
 

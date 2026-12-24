@@ -5,12 +5,12 @@
 // the accruals method applies to a sufficiently certain overall gain or loss (s 230-100(2)), that gain or loss
 // spread over the arrangement's life (s 230-130(1)) by compounding accruals (s 230-135(2)(a)), or by straight line
 // over days where its results are stated to approximate them (s 230-135(2)(b)), then allocated to income years
-// (s 230-170): the `tofa-accruals` command of ryanduguid/australian-accounting (main at 709311b) ported line for
-// line, with its inputs, 40-digit arithmetic, rounding and refusal codes in the order the command checks them. The
+// (s 230-170): the `tofa-accruals` command of ryanduguid/australian-accounting (version 2.3.6) ported line for
+// line, with its inputs, 120-digit arithmetic, rounding and refusal codes in the order the command checks them. The
 // command read ITAA 1997 compilation 268 (1 October 2026) on 26 November 2026.
 
 import { dateArg, field, flag, formatDay, money, monthsEnd, parseDecimal, parseDate, readFields, refuse, scope } from './aa-command.mjs';
-import { add, cmp, context, dec, div, halfUp, int, mul, pyDecimal, sub } from './withholding-decimal.mjs';
+import { cmp, context, dec, exact, halfUp, int, pyDecimal, q } from './withholding-decimal.mjs';
 
 /** @typedef {import('./withholding-decimal.mjs').Q} Q */
 
@@ -21,7 +21,12 @@ const PARAMS = /** @type {const} */ ([['start', 'raw'], ['end', 'raw'], ['interv
 const OPTIONAL = /** @type {const} */ ([['aggregated_turnover', 'dec'], ['assets', 'dec'], ['financial_assets', 'dec']]);
 const MOST_INTERVALS = 360;
 const MOST_BENEFITS = 361;
-const BISECTIONS = 200;
+/** Digits to work in: a rate found by halving is right only to the last few, and `settled` drops them. */
+const DIGITS = 120;
+/** Halvings that take the rate past the last of those digits. */
+const BISECTIONS = 400;
+const [add, sub, mul, div] = [exact.add, exact.sub, exact.mul, exact.div]
+  .map((step) => (/** @type {Q} */ a, /** @type {Q} */ b) => context(step(a, b), true, DIGITS));
 export const TOFA_ELECTIONS = ['fair_value', 'foreign_exchange_retranslation', 'hedging', 'financial_reports', 'portfolio_fees'];
 export const TOFA_ENTITIES = ['individual', 'super_or_scheme', 'adi_or_securitisation', 'other'];
 const ZERO = int(0);
@@ -112,13 +117,20 @@ function benefits(given, t) {
   return net;
 }
 
-/** The net benefits times (1 + rate) to the power of the intervals left: nil at the rate of return. @param {Q[]} net @param {Q} x */
-const horner = (net, x) => net.reduce((acc, c) => {
-  // Only the sign matters. Keep the same two 40-digit roundings without reducing
-  // thousands of temporary fractions to lowest terms at every bisection.
-  const product = context({ p: acc.p * x.p, q: acc.q * x.q }, false);
-  return c.p === 0n ? product : context({ p: product.p * c.q + c.p * product.q, q: product.q * c.q }, false);
-}, ZERO);
+/** The sign of the net benefits times `x`, 1 + rate, to the power of the intervals left: nil at the rate of return. Whole
+ * numbers of 10^-130 keep hundreds of halvings quick, and intervals after the last benefit cannot change the sign.
+ * @param {Q[]} net @param {Q} x */
+function balanceSign(net, x) {
+  const unit = 10n ** 130n;
+  const growth = (x.p * unit) / x.q;
+  let left = 0n;
+  let last = 0;
+  for (const c of net) {
+    left = (left * growth) / unit + (c.p * unit) / c.q;
+    if (c.p !== 0n) last = left < 0n ? -1 : Number(left > 0n);
+  }
+  return last;
+}
 
 /** The rate of return per interval: one change of sign among the net benefits gives exactly one, found by bisection on 1 + rate.
  * @param {Q[]} net */
@@ -130,16 +142,42 @@ function rateOfReturn(net) {
   }
   const [lead, tail] = [signs[0], signs.at(-1)];
   let [lo, hi] = [dec('0.25'), dec('4')];
-  if (sign(horner(net, lo)) !== tail || sign(horner(net, hi)) !== lead) {
-    refuse('tofa_accruals.rate_out_of_range', 'The rate of return per interval falls outside -75% to 300%, the bounds of this worksheet.');
+  if (balanceSign(net, lo) !== tail || balanceSign(net, hi) !== lead) {
+    refuse('tofa_accruals.rate_out_of_range', 'The rate of return per interval is -75% or less, or 300% or more, beyond the '
+      + 'bounds of this worksheet.');
   }
   for (let i = 0; i < BISECTIONS; i += 1) {
     const mid = div(add(lo, hi), int(2));
     if (cmp(mid, lo) === 0 || cmp(mid, hi) === 0) break;
-    if (sign(horner(net, mid)) === lead) hi = mid;
+    if (balanceSign(net, mid) === lead) hi = mid;
     else lo = mid;
   }
   return sub(div(add(lo, hi), int(2)), int(1));
+}
+
+/** Each interval's opening balance. A rate above nil is worked back from the last benefit and any other forward from the
+ * first, so an error in the rate's last digit shrinks with each interval instead of growing. @param {Q[]} net @param {Q} rate */
+function openings(net, rate) {
+  const growth = add(rate, int(1));
+  const later = net.slice(2);
+  const first = sub(ZERO, /** @type {Q} */ (net[0]));
+  if (sign(rate) > 0) {
+    let after = ZERO;
+    return [first, ...later.reverse().map((c) => { after = div(add(after, c), growth); return after; }).reverse()];
+  }
+  let balance = first;
+  return [first, ...net.slice(1, -1).map((c) => { balance = sub(mul(balance, growth), c); return balance; })];
+}
+
+/** A value to 60 places, a half to even, which puts back an exact half cent that a recurring rate or share left just under
+ * it. @param {Q} v */
+function settled(v) {
+  const s = 10n ** 60n;
+  const n = (v.p < 0n ? -v.p : v.p) * s;
+  let r = n / v.q;
+  const rest = 2n * (n - r * v.q);
+  if (rest > v.q || (rest === v.q && r % 2n === 1n)) r += 1n;
+  return q(v.p < 0n ? -r : r, s);
 }
 
 /** A value rounded half up to cents, as cents. @param {Q} v */
@@ -156,7 +194,7 @@ function rounded(parts) {
   let [sum, before, beforeNegative] = [ZERO, 0n, false];
   return parts.map((p) => {
     sum = add(sum, p);
-    const now = toCents(sum);
+    const now = toCents(settled(sum));
     const nowNegative = now === 0n && sign(sum) < 0;
     const text = centsText(now - before, now === before && nowNegative && !beforeNegative);
     [before, beforeNegative] = [now, nowNegative];
@@ -199,13 +237,13 @@ function spread(t, net, straight) {
   }
   const rate = rateOfReturn(net);
   // Each interval's exact accrual: the opening balance times the rate, the last taking what remains (s 230-135(5) and (7)).
-  let [balance, soFar] = [sub(ZERO, /** @type {Q} */ (net[0])), ZERO];
-  const parts = net.slice(1).map((c, i) => {
-    const accrual = i === net.length - 2 ? sub(gain, soFar) : mul(balance, rate);
+  let soFar = ZERO;
+  const parts = openings(net, rate).map((opening, i) => {
+    const accrual = i === net.length - 2 ? sub(gain, soFar) : mul(opening, rate);
     soFar = add(soFar, accrual);
-    balance = sub(add(balance, accrual), c);
     return accrual;
   });
+
   const shown = rounded(parts).map((text) => ({ text, cents: BigInt(text.replace('.', '')) }));
   // Each interval's accrual allocated to income years by days: the stated reasonable basis for an interval straddling 2 (s 230-170(2)).
   const compounding = byYear(parts.flatMap((part, i) => {

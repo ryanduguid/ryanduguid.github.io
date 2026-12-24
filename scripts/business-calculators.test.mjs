@@ -10099,9 +10099,9 @@ test('the leave provisions page opens on its example and dates its sources', () 
 
 test('the leave provisions agree with the australian-accounting command on every differential case', () => {
   const { engine, cases } = JSON.parse(readFileSync(new URL('./leave-provisions-engine-differential.json', import.meta.url), 'utf8'));
-  assert.match(engine, /77796dbe6fb93a0970502fb9223a87a37d1355f1/);
+  assert.match(engine, /^australian-tax-calculators 2\.3\.6 /);
   assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 47);
-  assert.equal(cases.length, 347);
+  assert.equal(cases.length, 350);
   assert.ok(provisionsHtml.includes(`command of Ryan Duguid’s <a href="https://github.com/ryanduguid/australian-accounting">australian-accounting</a> calculators on ${cases.length} test cases`));
   let refused = 0;
   for (const { source, call, amounts, rates, lines, warnings, refused: code } of cases) {
@@ -10114,6 +10114,21 @@ test('the leave provisions agree with the australian-accounting command on every
     assert.deepEqual({ amounts: r.amounts, rates: r.rates, lines: r.lines, warnings: r.warnings }, { amounts, rates, lines, warnings }, source);
   }
   assert.equal(refused, 55);
+});
+
+test('the leave and TOFA engines round an exact half cent up after a recurring rate, and hold a long term', () => {
+  const stored = (name, source) => JSON.parse(readFileSync(new URL(`./${name}-engine-differential.json`, import.meta.url), 'utf8'))
+    .cases.find((c) => c.source === `2.3.6 ${source}`).call;
+  // Half of $1,928.85 is $964.425, whatever 3.5% growth and a 3.5% discount do over 15 years.
+  const leave = (source) => calculations.leaveProvisions(stored('leave-provisions', source)).amounts.total_provision;
+  assert.deepEqual(['1 line', '40 years', '10 lines'].map((x) => leave(`half cent, ${x}`)), ['964.43', '964.43', '9644.30']);
+  // $100.02 over 1,096 days: the 822 days to 30 June 2028 are $75.015.
+  const tofa = (source) => calculations.tofaAccruals(stored('tofa-accruals', source));
+  assert.deepEqual(tofa('half cent, straight line').income_years.map((y) => y.straight_line), ['8.30', '33.31', '33.41', '25.00']);
+  for (const [source, each] of [['long term, $300 a month on $900', '300.00'], ['long term, $1,399.99 a month on $700', '1399.99']]) {
+    const { intervals } = tofa(source);
+    assert.deepEqual([intervals.length, new Set(intervals.map((i) => i.accrual)).size, intervals.at(-1).accrual], [360, 1, each], source);
+  }
 });
 
 test('the leave provisions form drops blank lines and sends a short-term line without long-term fields', () => {
@@ -12494,7 +12509,7 @@ test('the debt forgiveness page cites Division 245 and says what it does not dec
 });
 
 // The TOFA accruals page: ITAA 1997 ss 230-100, 230-130, 230-135, 230-170 and 230-455, ported from the
-// australian-accounting `tofa-accruals` command (main at 709311b). Its rows read as the command's amounts; its
+// australian-accounting `tofa-accruals` command (version 2.3.6). Its rows read as the command's amounts; its
 // INPUTS, ENGINE_LABELS and FORM_CALLS entries are registered beside the other pages', before the generic case tests.
 
 // A refusal read as a value, so a rule broken in the engine fails an assertion and does not crash the test.
@@ -12505,8 +12520,8 @@ const TOFA_CODES = ['entity_type_invalid', 'threshold_input', 'elections_invalid
 
 test('the TOFA accruals engine agrees with the australian-accounting command on every differential case', () => {
   const { engine, cases } = JSON.parse(readFileSync(new URL('./tofa-accruals-engine-differential.json', import.meta.url), 'utf8'));
-  assert.match(engine, /at 709311b/);
-  assert.deepEqual([cases.length, cases.filter((c) => c.source.startsWith('AA test')).length, cases.filter((c) => c.refused).length], [823, 67, 202]);
+  assert.match(engine, /^australian-tax-calculators 2\.3\.6 /);
+  assert.deepEqual([cases.length, cases.filter((c) => c.source.startsWith('AA test')).length, cases.filter((c) => c.refused).length], [827, 67, 202]);
   const codes = new Set();
   for (const { source, call, refused, message, command: _command, ...want } of cases) {
     if (refused) {
