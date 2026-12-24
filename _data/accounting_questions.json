@@ -578,10 +578,6 @@
       "label": "Employers information, TasBuild",
       "url": "https://tasbuild.com.au/employers-information/"
     },
-    "lsl-act": {
-      "label": "Building and construction levy determination 2024, ACT",
-      "url": "https://www.legislation.act.gov.au/View/di/2024-12/current/html/2024-12.html"
-    },
     "fbt-ato-rates": {
       "label": "Fringe benefits tax rates and thresholds",
       "url": "https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds"
@@ -689,6 +685,46 @@
     "gov-contributions": {
       "label": "Government super contributions",
       "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/government-contributions"
+    },
+    "study-loan-compulsory": {
+      "label": "Compulsory repayments",
+      "url": "https://www.ato.gov.au/individuals-and-families/study-and-training-support-loans/compulsory-repayments"
+    },
+    "mls-paying": {
+      "label": "Paying the Medicare levy surcharge",
+      "url": "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/paying-the-medicare-levy-surcharge"
+    },
+    "interest-free-plans": {
+      "label": "Alternative payment plans",
+      "url": "https://www.ato.gov.au/individuals-and-families/paying-the-ato/help-with-paying/payment-plans/alternative-payment-plans"
+    },
+    "lsl-act": {
+      "label": "Building and construction employers, ACT Leave",
+      "url": "https://actleave.act.gov.au/construction/employers/"
+    },
+    "lsl-qld-payer": {
+      "label": "Notify new work, QLeave",
+      "url": "https://www.qleave.qld.gov.au/building-and-construction/levy-payers/notify-qleave-of-new-work"
+    },
+    "concessional-cap": {
+      "label": "Concessional contributions cap",
+      "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap"
+    },
+    "non-concessional-cap": {
+      "label": "Non-concessional contributions cap",
+      "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/non-concessional-contributions-cap"
+    },
+    "fhss-receiving": {
+      "label": "Receiving your FHSS amount",
+      "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-4-receiving-your-fhss-amount"
+    },
+    "land-vic-understanding": {
+      "label": "Understanding land tax, SRO Victoria",
+      "url": "https://www.sro.vic.gov.au/owning-property/land-tax/understanding-land-tax"
+    },
+    "five-percent-guide": {
+      "label": "5% Deposit Scheme information guide",
+      "url": "https://firsthomebuyers.gov.au/sites/default/files/2025-09/Australian%20Government%205%25%20Deposit%20Scheme%20Information%20Guide.pdf"
     }
   },
   "tools": {
@@ -1018,9 +1054,9 @@
     },
     {
       "id": "investments-local",
-      "label": "Investments and NSW",
+      "label": "Investments, property and NSW",
       "reviewed": "2026-09-11",
-      "period": "Use the relevant disposal, income or NSW assessment year."
+      "period": "Use the relevant disposal, income or land tax year, or the contract date."
     }
   ],
   "questions": [
@@ -1219,13 +1255,14 @@
         "Add your taxable income, reportable fringe benefits, net investment losses, reportable super contributions and exempt foreign employment income.",
         "Compare the total, not your salary alone, with the thresholds, and tell your employer about the loan so tax is withheld for it."
       ],
-      "boundary": "These thresholds are for 2026-27 only; the 2025-26 threshold was $67,000. They do not say whether a voluntary repayment suits you.",
+      "boundary": "These thresholds are for 2026-27 only; the 2025-26 threshold was $67,000. No repayment is compulsory if you have a spouse or dependants and low family income reduces or removes your Medicare levy.",
       "source": "study-loan-rates",
       "tool": "study-loan",
       "fact": "You can have repayment income of up to $69,528 in 2026-27 before a compulsory repayment applies. Above that, you repay 15 cents for each dollar over $69,528 up to $129,717, then $9,028 plus 17 cents for each dollar over $129,717. From $186,051, the repayment is 10% of your whole repayment income.",
       "fact_checked": "2026-12-24",
       "fact_sources": [
-        "study-loan-indexation"
+        "study-loan-indexation",
+        "study-loan-compulsory"
       ],
       "keywords": "HECS HELP student loan debt repayment threshold indexation VSL university"
     },
@@ -1235,15 +1272,17 @@
       "question": "At what income do I pay the Medicare levy surcharge if I have no private hospital cover?",
       "answer": "The family limits rise by $1,500 for each dependent child after the first. The surcharge is in addition to the 2% Medicare levy.",
       "steps": [
-        "Add your taxable income, reportable fringe benefits, net investment losses and reportable super contributions; if you have a spouse, include theirs.",
+        "Add your taxable income, any exempt foreign employment income, reportable fringe benefits, net investment losses and reportable super contributions; if you have a spouse, include theirs.",
         "Check your health insurer’s statement for the days you held hospital cover, as extras cover alone does not count."
       ],
-      "boundary": "The thresholds do not decide whether a policy is appropriate cover, or whether you are exempt from the Medicare levy.",
+      "boundary": "The thresholds do not decide whether a policy is appropriate cover. A spouse whose own income is very low does not pay the surcharge, even if the family is over the limit.",
       "source": "mls-rates",
       "tool": "income-tax",
       "fact": "The Medicare levy surcharge starts above $105,000 of income for a single person in 2026-27, or $210,000 for a family, without appropriate private hospital cover. The rate is 1% up to $123,000 for a single person, 1.25% up to $164,000 and 1.5% above that. The family limits are double those amounts.",
       "fact_checked": "2026-12-24",
-      "fact_sources": [],
+      "fact_sources": [
+        "mls-paying"
+      ],
       "keywords": "MLS private health insurance hospital cover high income"
     },
     {
@@ -1293,14 +1332,15 @@
         "Enter the debt, the instalments and the start date in the calculator to compare a plan with paying now.",
         "When you prepare a tax return, leave out ATO interest incurred on or after 1 July 2025."
       ],
-      "boundary": "An entity with a substituted accounting period loses the deduction from its next period starting after 1 July 2025. Interest incurred before 1 July 2025 stays deductible for 2024-25 and earlier years.",
+      "boundary": "Interest incurred before 1 July 2025 stays deductible for 2024-25 and earlier years, and the change starts later for an entity with a substituted accounting period. Some small businesses can get an interest-free plan for activity statement debts.",
       "source": "gic-rates",
       "tool": "payment-plan",
       "fact": "The ATO charges the general interest charge on a payment plan, at 11.51% a year for October to December 2026 and 11.93% for January to March 2027, compounding daily. You cannot deduct interest incurred on or after 1 July 2025, even if the tax debt is for an earlier year.",
       "fact_checked": "2026-12-24",
       "fact_sources": [
         "gic-no-deduction",
-        "payment-plans"
+        "payment-plans",
+        "interest-free-plans"
       ],
       "keywords": "GIC general interest charge tax debt instalments deductible"
     },
@@ -1313,7 +1353,7 @@
         "Lodge the overdue return first, even if you cannot pay the tax yet.",
         "If a penalty notice arrives, check the dates and ask the ATO for remission with evidence of what delayed you."
       ],
-      "boundary": "These amounts are for individuals and small withholders. The penalty is multiplied by 2 for a medium withholder, 5 for a large withholder and 500 for a significant global entity.",
+      "boundary": "These amounts are for individuals and small withholders. The penalty is multiplied by 2 for a medium withholder, or for assessable income or GST turnover over $1 million and under $20 million, and by 5 for a large withholder or from $20 million. It is multiplied by 500 for a significant global entity.",
       "source": "late-lodgment",
       "tool": "penalties",
       "fact": "The penalty for an individual’s return due on or after 1 July 2026 is $364 for each 28 days, or part of 28 days, that it is overdue, up to $1,820. That is one penalty unit for each period, to a maximum of 5.",
@@ -1696,7 +1736,7 @@
       "question": "Do I need a director ID before I start a company?",
       "answer": "ASIC charges a separate fee to register the company: $636 from 1 July 2026 for a proprietary company with share capital.",
       "steps": [
-        "Set up a Digital ID such as myID to at least Standard strength, then apply through ABRS online.",
+        "Set up a Digital ID such as myID to at least Standard strength and apply through ABRS online, which closes at times, including until 4 January 2027. If you cannot get a Digital ID, apply by phone or on paper.",
         "Give your director ID to the person who keeps the company’s records, and store it securely."
       ],
       "boundary": "A sole trader or partner who is not a company director does not need one for that role. The ID identifies a person, so it is not the same as an ABN, ACN or tax file number.",
@@ -2071,15 +2111,15 @@
       "id": 110,
       "topic": "payroll-super",
       "question": "Who pays the building and construction long service levy, and what is the rate in each state?",
-      "answer": "In NSW the applicant for the building approval, or the person the work is for, pays. In the NT it is generally the person the work is for. Queensland’s rate combines 0.35% for long service leave with 2 other industry levies.",
+      "answer": "In NSW and Queensland, the applicant for the building approval or development permit pays, or otherwise the person the work is for. In the NT, it is generally the person the work is for, and a single detached house is not levied. Queensland’s rate combines 0.35% for long service leave with 2 other industry levies.",
       "steps": [
         "Check whether the project or your workers are within the scheme in the state where the work is done.",
-        "For a project levy, pay before work starts; for a wage levy, register with the fund and lodge its returns on time."
+        "For a project levy, pay before the building approval is issued, or before work starts if none is needed; for a wage levy, register with the fund and lodge its returns on time."
       ],
       "boundary": "The rates above are for construction schemes only. Cleaning, community services and security schemes have other rates, and exemptions can apply. The calculator does not decide who is covered.",
       "source": "lsl-nsw",
       "tool": "portable-lsl",
-      "fact": "For 2026-27, New South Wales, Queensland and the Northern Territory charge the levy on the cost of a project, whilst the other states and the ACT charge employers a percentage of wages. The project rates are 0.25% in NSW on work of $250,000 or more including GST, 0.575% in Queensland on $150,000 or more excluding GST and 0.1% in the NT from $1 million to $5 billion. Employers pay 2.7% in Victoria, 2% in South Australia, 0.75% in Western Australia, 2.75% in the ACT and 2.5% in Tasmania, or 1.8% there if they lodge and pay on time.",
+      "fact": "For 2026-27, New South Wales, Queensland and the Northern Territory charge the levy on the cost of a project, whilst the other states and the ACT charge employers a percentage of wages. The project rates are 0.25% in NSW on work of $250,000 or more including GST, 0.575% in Queensland on $150,000 or more excluding GST and 0.1% in the NT from $1 million to $5 billion including GST. Employers pay 2.7% in Victoria, 2% in South Australia, 0.75% in Western Australia, 2.75% in the ACT and 2.5% in Tasmania, or 1.8% there if they lodge and pay on time.",
       "fact_checked": "2026-12-24",
       "fact_sources": [
         "lsl-qld",
@@ -2088,7 +2128,8 @@
         "lsl-sa",
         "lsl-wa",
         "lsl-act",
-        "lsl-tas"
+        "lsl-tas",
+        "lsl-qld-payer"
       ],
       "keywords": "portable long service leave LSL levy QLeave LeavePlus TasBuild MyLeave NT Build builder"
     },
@@ -2113,17 +2154,20 @@
       "id": 112,
       "topic": "payroll-super",
       "question": "How much can I put into super in 2026-27 without paying extra tax?",
-      "answer": "You may be able to use unused concessional cap from the previous 5 years if your total super balance was under $500,000 on 30 June 2026. If you are under 75, you may also be able to bring forward up to 3 years of the non-concessional cap, depending on your balance.",
+      "answer": "You may be able to use unused concessional cap from the previous 5 years if your total super balance was under $500,000 on 30 June 2026. If you are under 75, you may also be able to use up to 3 years of the non-concessional cap at once, depending on your balance.",
       "steps": [
-        "Add up what every fund has received since 1 July, including employer contributions still to come.",
+        "Add up what every fund has received since 1 July and employer contributions still to come, but leave out compulsory employer super for April to June 2026 that reached your fund between 1 and 28 July 2026.",
         "Check your total super balance and unused cap in ATO online services before you contribute more."
       ],
-      "boundary": "Your non-concessional cap is nil if your total super balance on 30 June 2026 was at or above the general transfer balance cap. High earners can also pay Division 293 tax within the cap.",
+      "boundary": "Your non-concessional cap is nil if your total super balance on 30 June 2026 was $2.1 million or more. High earners can also pay Division 293 tax within the cap. The calculator covers concessional contributions only.",
       "source": "contribution-caps",
       "tool": "super-caps",
       "fact": "The general cap on concessional (before-tax) contributions is $32,500 for 2026-27, and the cap on non-concessional (after-tax) contributions is $130,000. Employer contributions, salary sacrifice and personal contributions you deduct all count towards the $32,500.",
       "fact_checked": "2026-12-24",
-      "fact_sources": [],
+      "fact_sources": [
+        "concessional-cap",
+        "non-concessional-cap"
+      ],
       "keywords": "superannuation contributions cap concessional non-concessional salary sacrifice carry forward bring forward"
     },
     {
@@ -2135,7 +2179,7 @@
         "Add up your balances in every fund, and ask an SMSF’s accountant how its earnings will be reported.",
         "When an assessment arrives, choose within 60 days if you want your fund to release the money to pay it."
       ],
-      "boundary": "For 2027-28 and later years, the test looks at the balance at both the start and the end of the year. Child recipients of a super income stream, people with a structured settlement contribution and those who die in 2026-27 are excepted.",
+      "boundary": "For 2027-28 and later years, the tax can apply if the balance is over the threshold at either the start or the end of the year. Child recipients of a super income stream, people with a structured settlement contribution and those who die in 2026-27 are excepted.",
       "source": "div296-ato",
       "tool": "div296",
       "fact": "Yes, Division 296 tax generally applies for 2026-27 if your total super balance is over $3 million on 30 June 2027. The tax is an extra 15% on the share of your super earnings that relates to the balance above $3 million, and a further 10% on the share that relates to any balance above $10 million.",
@@ -2817,7 +2861,7 @@
       "answer": "Registration, insurance, repairs and charging costs for an eligible car are exempt too. The benefit is still reportable, so it can affect income tests such as study loan repayments.",
       "steps": [
         "Check the first sale price and date against the luxury car tax threshold for that year, including for a used car.",
-        "Compare the lease with buying the car from after-tax pay, using the calculator."
+        "Use the calculator to compare 1 year of the lease with paying the same car costs from after-tax pay."
       ],
       "boundary": "A plug-in hybrid has not qualified since 1 April 2025, except in certain conditions. The government has proposed smaller concessions for cars over $75,000 from 1 April 2027 and for all electric cars from 1 April 2029, with existing leases not affected. That was not law on 24 December 2026.",
       "source": "ev-exemption",
@@ -2834,7 +2878,7 @@
       "id": 118,
       "topic": "company-compliance",
       "question": "Can I reduce capital gains tax when I sell my small business?",
-      "answer": "The 15-year exemption can remove the whole gain. The retirement exemption has a lifetime limit of $500,000 a person, and someone under 55 must pay the exempt amount into super.",
+      "answer": "The 15-year exemption can remove the whole gain if you are 55 or older and retiring, or permanently incapacitated. The retirement exemption has a lifetime limit of $500,000 a person, and someone under 55 must pay the exempt amount into super.",
       "steps": [
         "List the business assets and how long each was owned and used in the business, and value everything you, your affiliates and connected entities own.",
         "Test the basic conditions before the sale contract is signed, then the extra conditions for each concession."
@@ -3042,24 +3086,24 @@
         "Check that neither you nor your spouse or partner has owned residential property in Australia or used the scheme before.",
         "Plan to move in within 12 months of settlement and to live there for at least 12 continuous months."
       ],
-      "boundary": "The scheme is for people, not companies or trusts, and at least one buyer must be an Australian citizen or permanent resident. Other states have different limits, which the calculator covers.",
+      "boundary": "The scheme is for people, not companies or trusts, and at least one buyer must be an Australian citizen or permanent resident. A foreign person, including some permanent residents, may still owe surcharge purchaser duty. Other states have different limits.",
       "source": "first-home-duty-nsw",
       "tool": "duty",
       "fact": "No, an eligible first home buyer pays no transfer (stamp) duty in 2026-27 on a new or existing NSW home worth up to $800,000. A reduced rate applies above $800,000 and below $1 million. Full duty applies from $1 million.",
       "fact_checked": "2026-12-24",
       "fact_sources": [],
-      "keywords": "First Home Buyers Assistance Scheme transfer duty stamp duty exemption concession New South Wales Newcastle"
+      "keywords": "First Home Buyers Assistance Scheme transfer duty stamp duty exemption concession New South Wales"
     },
     {
       "id": 120,
       "topic": "investments-local",
       "question": "How much is the first home owner grant in each state?",
-      "answer": "Value limits apply in some states: $600,000 to buy or $750,000 to build in NSW, up to $750,000 in Victoria and less than $750,000 in Queensland. The Northern Territory has no price limit.",
+      "answer": "Value limits apply in some states: $600,000 to buy or $750,000 to build in NSW, up to $750,000 in Victoria and less than $750,000 in Queensland. South Australia, Tasmania and the Northern Territory have no price limit.",
       "steps": [
         "Check the limit for your state against the total of land, building contract and variations.",
         "Apply through your lender or the revenue office, and keep evidence of when you moved in."
       ],
-      "boundary": "The grant is for new homes, not established ones, and generally for people who have not owned a home in Australia. Western Australia’s value limit depends on the location. Amounts and end dates change.",
+      "boundary": "The grant is for new homes and, in the mainland states, some substantially renovated ones. It is generally for people who have not owned a home in Australia. Western Australia’s value limit depends on the location. Amounts and end dates change.",
       "source": "fhog-nsw",
       "tool": "home-grant",
       "fact": "For a new home contract signed on 24 December 2026, the grant is $10,000 in New South Wales and Victoria, up to $10,000 in Western Australia, up to $15,000 in South Australia, $20,000 in Tasmania and $30,000 in Queensland. The Northern Territory pays $50,000 through its HomeGrown Territory Grant, and the ACT has no grant.",
@@ -3096,18 +3140,19 @@
       "id": 122,
       "topic": "investments-local",
       "question": "Can I buy my first home with a 5% deposit and no lenders mortgage insurance?",
-      "answer": "The home must be within the area’s price cap. For capital cities and regional centres, the cap is $1.5 million in New South Wales, $950,000 in Victoria, $1 million in Queensland, $850,000 in Western Australia, $900,000 in South Australia and $700,000 in Tasmania.",
+      "answer": "The home must be within the area’s price cap. For capital cities, and for the regional centres the scheme lists, such as Newcastle, Geelong and the Gold Coast, the cap is $1.5 million in New South Wales, $950,000 in Victoria, $1 million in Queensland, $850,000 in Western Australia, $900,000 in South Australia and $700,000 in Tasmania. Elsewhere in those states it is $500,000 to $800,000. It is $1 million in the ACT, $750,000 in Darwin and $600,000 in the rest of the Northern Territory.",
       "steps": [
         "Check the price cap for the suburb and postcode, and confirm it with the lender.",
         "Apply through a participating lender, then find a home within 90 days of pre-approval."
       ],
-      "boundary": "The guarantee protects the lender, not you, and you still repay the whole loan. You must live in the home, as an investment property does not qualify.",
+      "boundary": "You must be an Australian citizen or permanent resident aged 18 or over, and live in the home. The guarantee protects the lender, not you, and you still repay the whole loan.",
       "source": "five-percent",
       "tool": "home-guarantee",
       "fact": "Yes, as at 24 December 2026 the Australian Government 5% Deposit Scheme lets an eligible first home buyer borrow with a 5% deposit, and a single parent or legal guardian with 2%. It has had no income limit and no lenders mortgage insurance since 1 October 2025.",
       "fact_checked": "2026-12-24",
       "fact_sources": [
-        "five-percent-caps"
+        "five-percent-caps",
+        "five-percent-guide"
       ],
       "keywords": "First Home Guarantee Home Guarantee Scheme LMI low deposit price cap single parent"
     },
@@ -3115,7 +3160,7 @@
       "id": 123,
       "topic": "investments-local",
       "question": "How much can I take out of super for a first home deposit?",
-      "answer": "Each buyer is assessed separately, so a couple can each release their own contributions for the same home.",
+      "answer": "The ATO withholds tax from the before-tax contributions and earnings before it pays you. Each buyer is assessed separately, so a couple can each release their own contributions for the same home.",
       "steps": [
         "Ask your fund which contributions were voluntary, as compulsory employer super does not count.",
         "Request an ATO determination before you become the owner of any Australian property, including the home you are buying."
@@ -3126,7 +3171,8 @@
       "fact": "Under the first home super saver scheme, you can count up to $50,000 of voluntary contributions made since 1 July 2017, and no more than $15,000 from any one year, as at 24 December 2026. You can release all of the after-tax contributions counted and 85% of the before-tax ones, plus associated earnings.",
       "fact_checked": "2026-12-24",
       "fact_sources": [
-        "fhss-eligibility"
+        "fhss-eligibility",
+        "fhss-receiving"
       ],
       "keywords": "FHSS FHSSS first home super saver scheme superannuation deposit release"
     },
@@ -3134,7 +3180,7 @@
       "id": 124,
       "topic": "investments-local",
       "question": "When do I have to pay land tax in Victoria?",
-      "answer": "The value is the land’s site value, set by the Valuer-General, not the price you paid or the value of the building. Your principal place of residence may be exempt.",
+      "answer": "The tax is $500 from $50,000, $975 from $100,000 and $1,350 plus 0.3% of the value over $300,000 from there to $600,000, with higher rates above that. It is based on the site value set by the Valuer-General, not the price you paid. Your principal place of residence may be exempt.",
       "steps": [
         "List all the Victorian land you own on 31 December and leave out any exempt land.",
         "Check the site values and exemptions on the assessment, and tell the State Revenue Office about changes."
@@ -3142,10 +3188,11 @@
       "boundary": "The rates above are the general ones. Trusts generally pay from $25,000, absentee owners pay a surcharge and vacant residential land tax is separate.",
       "source": "land-vic",
       "tool": "land-tax",
-      "fact": "For the 2027 land tax year, you pay Victorian land tax if your taxable land there is worth $50,000 or more in total at midnight on 31 December 2026. The tax is $500 from $50,000, $975 from $100,000 and $1,350 plus 0.3% of the value over $300,000 from there to $600,000, with higher rates above that.",
+      "fact": "For the 2027 land tax year, you pay Victorian land tax if your taxable land there is worth $50,000 or more in total at midnight on 31 December 2026. Assessments generally issue between January and June, and payment is due 12 weeks after the issue date.",
       "fact_checked": "2026-12-24",
       "fact_sources": [
-        "land-vic-exempt"
+        "land-vic-exempt",
+        "land-vic-understanding"
       ],
       "keywords": "Victorian land tax threshold investment property 2027 Melbourne SRO"
     },
@@ -3161,7 +3208,7 @@
       "boundary": "A foreign resident cannot use a clearance certificate but can ask the ATO to vary the rate. A few transactions do not need a certificate.",
       "source": "clearance",
       "tool": "foreign-withholding",
-      "fact": "Yes, if you are an Australian resident selling property under a contract signed since 1 January 2025, you need a clearance certificate whatever the price. Without one by settlement, the buyer must withhold 15% of the sale price and pay it to the ATO.",
+      "fact": "Yes, if you are an Australian resident selling property under a contract signed since 1 January 2025, you need a clearance certificate whatever the price. Without one by settlement, the buyer must withhold 15% of that owner’s share of the sale price and pay it to the ATO.",
       "fact_checked": "2026-12-24",
       "fact_sources": [
         "frcgw"

@@ -323,7 +323,7 @@ test('search, topic selection and a direct link can reveal the last question', a
   await page.getByText('Search or build a checklist').click();
   await page.getByLabel('Search questions').fill('Newcastle');
   await expect(page.locator('#clear-filters')).toBeEnabled();
-  await expect(page.locator('details.question:visible')).toHaveCount(2);
+  await expect(page.locator('details.question:visible')).toHaveCount(3);
   await expect(page.locator('#q99')).toBeVisible();
   await page.getByLabel('Search questions').fill('payroll tax');
   await expect(page.locator('#question-count')).toContainText('0 questions');
