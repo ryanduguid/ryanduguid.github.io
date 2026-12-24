@@ -94,7 +94,7 @@ test('each limit has a calculator page, and each source is linked on that page',
 
 test('limits that end before 30 June are read', () => {
   const names = all.map(limit => limit.name);
-  for (const name of ['PHARMACEUTICAL_UNTIL', 'JOBSEEKER_LAST', 'AGE_PENSION_LAST', 'RENT_ASSISTANCE_LAST', 'FTC_LAST_DAY', 'ALCOHOL_PERIODS',
+  for (const name of ['JOBSEEKER_LAST', 'AGE_PENSION_LAST', 'RENT_ASSISTANCE_LAST', 'FTC_LAST_DAY', 'ALCOHOL_PERIODS',
     'GIC_PUBLISHED_THROUGH', 'LAST_SIC_DAY', 'FHOG_LAST', 'VIC_PROPERTY_YEARS']) assert.ok(names.includes(name), name);
 });
 

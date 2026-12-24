@@ -7037,6 +7037,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+25 December 2026 | The JobSeeker payment calculator now works pharmaceutical allowance from 1 January 2027, at $7.20 a fortnight single and $3.60 partnered. Before, it stopped the allowance at 31 December 2026. Days in 2026 keep $7.00 and $3.50.
 24 December 2026 | The pages for ATO benchmarks, company tax and franking, trust distributions, Payday Super timing, construction WIP and Monthly Close Controls describe the 23 December releases.
 24 December 2026 | Australian Accounting Skills v0.18.0 replaces v0.17.0 in the installation guide, the pages that name it and the agent skills manifest. Its Claude Code plugin starts Aus Accounting MCP 0.17.2 and, on x86-64 Windows and Linux, installs the calculators with it.
 24 December 2026 | The Workpaper Review Gate example is rerun on v1.4.2 with the same result. The Xero trial balance export names both read-only scopes it requests.
@@ -7291,6 +7292,7 @@ Selected tool releases: each row names a tool’s current tagged release at the 
 
 Date | Tool | Release
 24 December 2026 | Subcontractor ledger skills for construction and mining | v0.18.0
+24 December 2026 | Reformed Agent | v0.25.7
 24 December 2026 | Reformed Agent | v0.25.6
 23 December 2026 | ATO benchmark comparison | ato-benchmark-compare/v1.0.3
 23 December 2026 | Company tax and franking checks | the-exchequer-tally/v1.0.3
@@ -7426,6 +7428,7 @@ Published 30 August 2026. Last reviewed 24 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- JobSeeker payment calculator: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
 - ATO benchmarks: https://duguid.com.au/tools/ato-benchmarks/
 - company tax and franking: https://duguid.com.au/tools/company-tax-franking/
 - trust distributions: https://duguid.com.au/tools/trust-distributions/
@@ -7493,7 +7496,6 @@ Published 30 August 2026. Last reviewed 24 December 2026.
 - homepage: https://duguid.com.au/
 - Tools: https://duguid.com.au/tools/
 - age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
-- JobSeeker payment calculator: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
 - forklifts: https://duguid.com.au/tools/depreciation-rates/compare/forklifts/
 - carpets: https://duguid.com.au/tools/depreciation-rates/compare/carpets/
 - hot water systems: https://duguid.com.au/tools/depreciation-rates/compare/hot-water-systems/
@@ -7562,6 +7564,7 @@ Published 30 August 2026. Last reviewed 24 December 2026.
 - ASIC fees: https://duguid.com.au/tools/business-calculators/asic-fees/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- v0.25.7: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.7
 - v0.25.6: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.6
 - ato-benchmark-compare/v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.3
 - the-exchequer-tally/v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.3
@@ -26098,7 +26101,7 @@ Source: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
 
 One fortnight’s JobSeeker payment under Benefit Rate Calculator B, at the rates in force on the day.
 
-Published 2 December 2026. Last checked 22 December 2026.
+Published 2 December 2026. Last checked 24 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -26138,11 +26141,11 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 ## How the JobSeeker payment calculator works
 
-The JobSeeker payment calculator works one fortnight’s JobSeeker payment under Benefit Rate Calculator B. Starting from the maximum payment rate in force on the day entered, the calculator adds the maximum basic rate, the annual energy supplement divided by 26, and pharmaceutical allowance where eligible. Ordinary income up to $150 a fortnight reduces the rate by nothing. Above $150 a fortnight, a standard claimant’s rate falls by 50 cents for each dollar up to $256 and 60 cents for each dollar over $256, whilst a single principal carer’s rate falls by 40 cents for each dollar over $150. When partnered, a partner aged 22 or over and under Age Pension age, receiving no payment, has 60 cents of each dollar over the partner income free area added as a reduction, whereas a pensioner partner halves combined ordinary income instead. Where pharmaceutical allowance is in the rate, a rate still above nil is raised to at least that allowance: $7.00 a fortnight single and $3.50 partnered.
+The JobSeeker payment calculator works one fortnight’s JobSeeker payment under Benefit Rate Calculator B. Starting from the maximum payment rate in force on the day entered, the calculator adds the maximum basic rate, the annual energy supplement divided by 26, and pharmaceutical allowance where eligible. Ordinary income up to $150 a fortnight reduces the rate by nothing. Above $150 a fortnight, a standard claimant’s rate falls by 50 cents for each dollar up to $256 and 60 cents for each dollar over $256, whilst a single principal carer’s rate falls by 40 cents for each dollar over $150. When partnered, a partner aged 22 or over and under Age Pension age, receiving no payment, has 60 cents of each dollar over the partner income free area added as a reduction, whereas a pensioner partner halves combined ordinary income instead. Where pharmaceutical allowance is in the rate, a rate still above nil is raised to at least that allowance: $7.00 a fortnight single and $3.50 partnered to 31 December 2026, then $7.20 and $3.60.
 
 ## What the JobSeeker payment calculator does not cover
 
-The JobSeeker payment calculator does not establish qualification, age, Australian residence, waiting periods or assets test limits, which are for Services Australia. Days run from 1 July 2026 to 19 March 2027, because rates indexed on 20 March 2027 are not yet published, and pharmaceutical allowance is refused from 1 January 2027 because it indexes each 1 January. Excluded cases include the higher exempt single principal carer rate under point 1068-B5, youth rates under 22, illness separated or respite care couples, a partner receiving a social security benefit, aged under 22 or of Age Pension age and receiving no payment (the $1,440 partner free area is Services Australia’s figure for a partner between 22 and Age Pension age), a partner in gaol, the working credit under Part 3.1A, rent assistance, quarterly energy supplement elections, pension supplement over pension age, advance deductions, compensation preclusion and remote area allowance. This is general information, not financial advice: confirm any payment rate with Services Australia.
+The JobSeeker payment calculator does not establish qualification, age, Australian residence, waiting periods or assets test limits, which are for Services Australia. Days run from 1 July 2026 to 19 March 2027, because rates indexed on 20 March 2027 are not yet published. Excluded cases include the higher exempt single principal carer rate under point 1068-B5, youth rates under 22, illness separated or respite care couples, a partner receiving a social security benefit, aged under 22 or of Age Pension age and receiving no payment (the $1,440 partner free area is Services Australia’s figure for a partner between 22 and Age Pension age), a partner in gaol, the working credit under Part 3.1A, rent assistance, quarterly energy supplement elections, pension supplement over pension age, advance deductions, compensation preclusion and remote area allowance. This is general information, not financial advice: confirm any payment rate with Services Australia.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
@@ -26156,7 +26159,7 @@ Sources & method
 
 The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
 
-10 boundary cases
+12 boundary cases
 
 Boundary cases: JobSeeker payment calculator
 
@@ -26166,7 +26169,9 @@ Single principal carer with pharmaceutical allowance and $400 ordinary income (4
 Partnered with partner aged 22 or over not receiving a payment and $1,540 income | Partnered, 1 October 2026; own ordinary income $0.00 a fortnight, partner not receiving a payment with income $1,540.00 a fortnight | Rate $703.00, maximum $763.00, partner free area $1,440.00, partner reduction $60.00, ordinary income reduction $0.00
 Partnered with a pensioner partner: combined ordinary income is halved | Partnered, 1 October 2026; own ordinary income $300.00 a fortnight, partner receiving a pension with income $500.00 a fortnight | Rate $623.60, maximum $763.00, halved combined income $400.00, ordinary income reduction $139.40
 On 19 September 2026, before indexation on 20 September 2026 | Single, no dependent children, 19 September 2026; own ordinary income $0.00 a fortnight | Rate $817.50, maximum $817.50, ordinary income reduction $0.00
-Pharmaceutical allowance on 1 January 2027 is refused after 31 December 2026 | Single, no dependent children, pharmaceutical allowance, 1 January 2027; own ordinary income $0.00 a fortnight | Refused: not computed: pharmaceutical allowance is indexed on 1 January and its rate was read for days to 31 December 2026 only
+Pharmaceutical allowance on 31 December 2026, the last day at $7.00 | Single, no dependent children, pharmaceutical allowance, 31 December 2026; own ordinary income $0.00 a fortnight | Rate $840.70, maximum $840.70
+Pharmaceutical allowance on 1 January 2027, the first day at $7.20 | Single, no dependent children, pharmaceutical allowance, 1 January 2027; own ordinary income $0.00 a fortnight | Rate $840.90, maximum $840.90
+Pharmaceutical allowance for a partnered person on 1 January 2027: $3.60 | Partnered, pharmaceutical allowance, 1 January 2027; own ordinary income $0.00 a fortnight, partner not receiving a payment with income $0.00 a fortnight | Rate $766.60, maximum $766.60
 The minimum rate with pharmaceutical allowance: $4.40 is raised to the $7.00 allowance | Single, 55 or over after 9 months on payment, pharmaceutical allowance, 1 October 2026; own ordinary income $1,660.00 a fortnight | Rate $7.00, before the minimum $4.40
 A nil rate stays nil, with pharmaceutical allowance or without | Single, 55 or over after 9 months on payment, pharmaceutical allowance, 1 October 2026; own ordinary income $1,667.34 a fortnight | Rate $0.00
 The minimum rate for a partnered person with pharmaceutical allowance: $3.50 | Partnered, pharmaceutical allowance, 1 October 2026; own ordinary income $1,440.00 a fortnight, partner not receiving a payment with income $0.00 a fortnight | Rate $3.50, before the minimum $3.10

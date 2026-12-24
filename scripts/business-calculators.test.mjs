@@ -11835,8 +11835,8 @@ test('the age pension form derives the year from the day and states only the cir
   assert.throws(() => result({ 'advance-deduction': 'yes' }), { code: 'age_pension.case_not_built' });
 });
 
-// ryanduguid/australian-accounting packages/australian-tax-calculators/tests/centrelink.rs at 415d87b, DSS Social Security Guide
-// and Services Australia JobSeeker payment pages, read 2 December 2026.
+// ryanduguid/australian-accounting packages/australian-tax-calculators/tests/centrelink.rs at 2.3.6, DSS Social Security Guide
+// and Services Australia JobSeeker payment pages, read 2 December 2026, and DSS's 1 January 2027 rates, read 24 December 2026.
 const jsHtml = readFileSync(new URL('../_includes/calculators/jobseeker-payment.html', import.meta.url), 'utf8');
 const jsAud = aud;
 const jsBase = () => structuredClone(shownCases['jobseeker-payment'].rows[0].call[0]);
@@ -11851,6 +11851,7 @@ test('the JobSeeker payment page opens on its example and dates its rates and so
   for (const cited of ['C2004A04121/2026-09-20/text', 'compilation 234, in force from 20 September 2026',
     'social-security-guide/5/1/8/20', 'social-security-guide/5/1/10/20', 'how-much-jobseeker-payment-you-can-get',
     'income-and-assets-tests-for-jobseeker-payment', 'guide-to-australian-government-payments', 'read 2 December 2026',
+    'resource/indexation-rates-january-2027',
     '$824.90 basic or $833.70 typical']) {
     assert.ok(jsHtml.includes(cited), cited);
   }
@@ -11858,8 +11859,8 @@ test('the JobSeeker payment page opens on its example and dates its rates and so
 
 test('the JobSeeker payment agrees with the australian-accounting command on every differential case', () => {
   const { engine, cases } = JSON.parse(readFileSync(new URL('./jobseeker-payment-engine-differential.json', import.meta.url), 'utf8'));
-  assert.match(engine, /australian-accounting at 415d87b/);
-  assert.equal(cases.length, 683);
+  assert.match(engine, /^australian-tax-calculators 2\.3\.6 /);
+  assert.equal(cases.length, 815);
   let refused = 0;
   for (const { source, call, refused: code, ...want } of cases) {
     if (code) {
@@ -11870,8 +11871,8 @@ test('the JobSeeker payment agrees with the australian-accounting command on eve
     const { date: _date, situation: _situation, partner: _partner, rates_from: _from, rates: _rates, ...got } = calculations.jobseekerPayment(call);
     assert.deepEqual(got, want, source);
   }
-  assert.equal(refused, 38);
-  assert.equal(cases.filter((c) => c.rate_before_minimum).length, 73);
+  assert.equal(refused, 35);
+  assert.equal(cases.filter((c) => c.rate_before_minimum).length, 120);
 });
 
 test('the JobSeeker payment reproduces every published limit, taper and partner income rule', () => {
@@ -11896,7 +11897,11 @@ test('the JobSeeker payment reproduces every published limit, taper and partner 
     ordinary_income: '0.00', partner_income: '0.00' });
   assert.deepEqual([aug.partner_income_free_area, aug.rate], ['1415.00', '748.20']);
   assert.equal(paid({ situation: 'partnered', partner: 'pension', pharmaceutical_allowance: true, ordinary_income: '0.00', partner_income: '0.00' }), '766.50');
-  assert.equal(paid({ date: '2026-12-31', pharmaceutical_allowance: true, ordinary_income: '0.00' }), '840.70');
+  for (const [date, single, partnered] of [['2026-12-31', '840.70', '766.50'], ['2027-01-01', '840.90', '766.60'], ['2027-03-19', '840.90', '766.60']]) {
+    const allowance = { date, pharmaceutical_allowance: true, ordinary_income: '0.00' };
+    assert.equal(paid(allowance), single, date);
+    assert.equal(paid({ ...allowance, situation: 'partnered', partner: 'not_receiving' }), partnered, date);
+  }
   assert.equal(paid({ date: '2027-03-19', ordinary_income: '0.00' }), '833.70');
 });
 
@@ -11913,13 +11918,15 @@ test('the JobSeeker payment raises a rate above nil that includes pharmaceutical
     [{ ...older, ordinary_income: '1655.33', pharmaceutical_allowance: false }, [undefined, '0.20']],
     [{ ...partnered, ordinary_income: '1440' }, ['3.10', '3.50']],
     [{ ...partnered, ordinary_income: '1445.17' }, [undefined, '0.00']],
+    [{ ...older, date: '2027-01-01', ordinary_income: '1660' }, ['4.60', '7.20']],
+    [{ ...partnered, date: '2027-01-01', ordinary_income: '1440' }, ['3.20', '3.60']],
   ]) assert.deepEqual(work(more), want, JSON.stringify(more));
   const form = formDefaults(jsHtml);
   const shown = calculations.jobseekerResult((name) => ({ ...form, situation: 'single_55_after_9_months', 'pharmaceutical-allowance': 'yes',
     'ordinary-income': '1660' })[name] ?? '', jsAud);
   assert.deepEqual([shown.rows[0], shown.rows[3]], [['JobSeeker payment a fortnight', '$7.00'], ['Rate before the minimum', '$4.40']]);
   assert.deepEqual(shown.tables.working.at(-1), ['Minimum rate a fortnight', 'Social Security (Administration) Act 1999 s 43(4) and (5)', '$7.00']);
-  for (const stated of ['C2004A00580/2026-09-19/text', 'section 43(4) and (5)', '$7.00 a fortnight single and $3.50 partnered']) assert.ok(jsHtml.includes(stated), stated);
+  for (const stated of ['C2004A00580/2026-09-19/text', 'section 43(4) and (5)', '$7.00 a fortnight single and $3.50 partnered to 31 December 2026, then $7.20 and $3.60']) assert.ok(jsHtml.includes(stated), stated);
 });
 
 test('the JobSeeker payment refuses each case the command refuses and builds each form row', () => {
@@ -11935,7 +11942,6 @@ test('the JobSeeker payment refuses each case the command refuses and builds eac
     [{ ...c(), date: 20261001 }, 'jobseeker_payment.date_uncovered'],
     [{ ...c(), situation: 'single_exempt_principal_carer' }, 'jobseeker_payment.situation_invalid'],
     [{ ...c(), pharmaceutical_allowance: 'yes' }, 'input.flag_invalid'],
-    [{ ...c(), date: '2027-01-01', pharmaceutical_allowance: true }, 'jobseeker_payment.pharmaceutical_uncovered'],
     [{ ...c(), situation: 'partnered', partner: 'benefit' }, 'jobseeker_payment.partner_invalid'],
     [{ ...c(), situation: 'partnered', partner: 7 }, 'jobseeker_payment.partner_invalid'],
     [{ ...c(), partner: 'not_receiving' }, 'jobseeker_payment.partner_inconsistent'],
