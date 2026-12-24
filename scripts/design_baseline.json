@@ -18,7 +18,7 @@
       "82d37a3fdd2ab6bf2be6f219bf293144e039c995a32373b630bf56e92fd32b8a"
     ],
     "changelog/index.html": [
-      "33bdb8e80f8938095c4e18d44d31b7527f57b118753f048627e4b3a6b053e6bd"
+      "d9fd82852854362db8fc3ddadb3426edc5b9b3080aeddffa0ca8964d6464361f"
     ],
     "contact/index.html": [
       "42f19d9deb91c027b0c9c2a50b4501e42ac317d3a6069c7f98d4281aa31b0112"
@@ -129,7 +129,7 @@
       "4f9b64bef7a30292cb6507cc281a02b77569945a6f747d7c04e8b782033e0592"
     ],
     "tools/ai-governance-accounting-firms/index.html": [
-      "c72e7394820d0181e927f9d37f7512c3f8e33404651bc730a98848e7a1deec87"
+      "3378c93f8a02b12e90b7ddb4482ce5f894a0d64fcad3f8719b5e57f800c478a7"
     ],
     "tools/ato-benchmarks/index.html": [
       "8953757611d42a2bce7db1cea8aefc4224909b3853da7a41f972c0fc43145eac"
@@ -600,7 +600,7 @@
       "e89b5e47093339ea5d8a9caa342b99a6473de0e6ada1dc64ffa21e0cae70a3ea"
     ],
     "tools/subcontractor-ledgers/index.html": [
-      "17aafa650ae449c0bda2c7e9dda72cd1ff0f3e2f58923fc8dc952480d257e196"
+      "97dfa5329be530e8db0be92c32b3fc88ba38b1c2c672a4d6d9ce12f64f4f19a1"
     ],
     "tools/trust-distributions/index.html": [
       "00419ae2aae19a41c62339b27de8f0583110986657f3918757512d2e9a354fbe"
@@ -609,10 +609,10 @@
       "426ac0222fa4fa318d3e53d8fb7783deb05a5fffd0f2f9ce6a96320bc07a2069"
     ],
     "tools/workpaper-review-gate/index.html": [
-      "92ccc3fc4e2b960108499f1cfca767f9bbb06fd0bd6ead3e8b4f764e82b3f0d8"
+      "6bad772977b42f948b7fc818edbdd9d983f938c8bdd679b53d09bb5b846a89a9"
     ],
     "tools/xero-trial-balance/index.html": [
-      "20fcb26810bf544967c4059edb46b49aa1481e114ab27c5e56978837664fa377"
+      "1f19a9e064f74c884c0040cb64c8dfe4258f5d3cc105f531e46c88d5098a008c"
     ],
     "works-with/claude/index.html": [
       "e194a8222d23268529bc5dca78d2830c7cec822bc08d7a0e83a6b4e06ec48780"
@@ -621,12 +621,12 @@
       "4d0c8e4cfd0ed687587c6511c722226ab9d61071cefbd4fafb25e3843edd2ab5"
     ],
     "works-with/xero/index.html": [
-      "57d4ba76c74c07f5bc90d1830d1f328c5dc7f6ae1026bb1248c1628ff43b266f"
+      "169fcb092952726db4d323868adb43718833203749492c41091836e336ca5107"
     ]
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "46360485a6b0af4687f1b8bc4b421dc9de42982157ecbd2bca7977e9f153cbf6"
+    "sitemap.xml": "d00c531849afaaa4ab60e07110b30b80e585b6dd4297e16802a8f0e74d19e88f"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

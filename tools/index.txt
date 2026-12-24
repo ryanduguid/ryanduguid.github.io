@@ -42,7 +42,7 @@ Rust
 
 Boundary
 
-Read-only Xero scope; no ledger writes.
+Read-only Xero scopes; no ledger writes.
 
 Try an example Source code Last commit 22 December 2026
 

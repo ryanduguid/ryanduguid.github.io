@@ -297,7 +297,7 @@ The Workpaper Review Gate inspects a folder of workpapers and answers READY, NOT
 
 Inspect the fictional BAS pack Get the local review tool
 
-Current release review-ready-gate v1.4.2, 23 December 2026, from the accounting-review-pipeline repository. Release licence: Licence for this version. Published 25 August 2026. Last reviewed 24 December 2026.
+Current release review-ready-gate v1.4.2, 23 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 24 December 2026.
 
 Delivery
 
@@ -408,7 +408,7 @@ No. It reads local files and writes a readiness pack. It cannot post, pay, lodge
 - Get the local review tool: https://duguid.com.au/tools/workpaper-review-gate/#get-it
 - v1.4.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.4.2
 - accounting-review-pipeline: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/review-ready-gate
-- Licence for this version: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.4.2/packages/review-ready-gate/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.4.2/packages/review-ready-gate/LICENSE
 - Fixtures: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.4.2/packages/review-ready-gate/examples/bas-not-ready
 - findings.csv: https://duguid.com.au/assets/examples/review-gate/findings.csv
 - Fixtures: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.4.2/packages/review-ready-gate/examples/bas-ready

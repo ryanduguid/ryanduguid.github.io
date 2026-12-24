@@ -8,7 +8,7 @@ Source: https://duguid.com.au/works-with/xero/
 
 Export a Xero trial balance to a local CSV for review in Excel, Power BI or pandas. Both monthly movement and year-to-date totals must balance before the exporter writes the file.
 
-Published 25 October 2026. Last reviewed 20 December 2026.
+Published 25 October 2026. Last reviewed 24 December 2026.
 
 ## Export a trial balance
 

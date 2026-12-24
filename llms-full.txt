@@ -803,7 +803,7 @@ Source: https://duguid.com.au/works-with/xero/
 
 Export a Xero trial balance to a local CSV for review in Excel, Power BI or pandas. Both monthly movement and year-to-date totals must balance before the exporter writes the file.
 
-Published 25 October 2026. Last reviewed 20 December 2026.
+Published 25 October 2026. Last reviewed 24 December 2026.
 
 ## Export a trial balance
 
@@ -989,7 +989,7 @@ Last reviewed 23 December 2026.
 
 ## Results you can check
 
-Australian Accounting’s Division 7A, Payday Super and MCP results below each carry a date, because sources and releases move. The repository README gives commands for the last 2. Its Payday Super command uses 0.2.3; change the version to 1.0.2 to repeat the result below.
+Australian Accounting’s Division 7A, Payday Super and MCP results below each carry a date, because sources and releases move. The repository README gives commands for the last 2. Its commands use payday-super-checker 0.2.3 and aus-accounting-mcp 0.16.0; change them to 1.0.2 and 0.17.2 to repeat the results below.
 
 - Division 7A. On 7 October 2026 the minimum yearly repayment function of the ATO’s Division 7A calculator and decision tool and the div7a-loan-review Python 0.2.0 source agreed to the cent on 12,800 fictional cases with no repayments, for 2019-20 to 2026-27. Its repayment code and rate table are unchanged to the published 0.3.2, but the comparison was not rerun on later releases or the Rust release, 1.0.2. It covers the repayment figure only, not the calculator’s interest or closing balance (record and limits).
 - Payday Super. For wages paid on 30 July 2026, payday-super-check 1.0.2 gives a due date of 11 August 2026, because NT Picnic Day on 3 August is not a business day. The ATO’s worked example gives the same date on the usual 7 business day path. Run 23 December 2026; ATO example read 5 November 2026.
@@ -1128,7 +1128,7 @@ Install commands are under Adopt. The package, release, compatibility and licenc
 - ATO benchmarks, trust distributions and company tax: ato-benchmark-compare repository, releases and GNU Affero General Public License v3.0 or later (v1.0.3); Solomon’s Sword repository, releases and GNU Affero General Public License v3.0 or later (v1.1.2); The Exchequer Tally repository, releases and GNU Affero General Public License v3.0 or later (v1.0.3).
 - Agent skills and construction WIP: Australian Accounting Skills, releases and Apache License 2.0 (v0.17.0); Hardhat Ledger, releases and Apache License 2.0 (v0.17.0); TheWIPTally repository and GNU Affero General Public License v3.0 or later (v1.0.2).
 - Division 7A, GST review, lodgment dates and month-end close: div7a-loan-review repository, crates.io and GNU Affero General Public License v3.0 or later (v1.0.2); gst-review repository, crates.io and GNU Affero General Public License v3.0 or later (v1.2.1); lodgment-calendar repository, crates.io and GNU Affero General Public License v3.0 or later (v1.0.3); Monthly Close Controls repository, crates.io and GNU Affero General Public License v3.0 or later (v1.9.0).
-- Xero export and Workpaper Review Gate: xero-trial-balance-export repository, releases, release and compatibility record and GNU Affero General Public License v3.0 or later (v1.0.1); Workpaper Review Gate repository, release record and GNU Affero General Public License v3.0 or later (v1.1.0).
+- Xero export and Workpaper Review Gate: xero-trial-balance-export repository, releases, release and compatibility record and GNU Affero General Public License v3.0 or later (v1.0.3); Workpaper Review Gate repository, release record and GNU Affero General Public License v3.0 or later (v1.4.2).
 - Coal LSL calculator: site repository and Apache License 2.0 (be0f154).
 
 ## Sources and review dates
@@ -1178,7 +1178,7 @@ Published products expose release assets through the release pages linked above.
 
 - australian-accounting: attestations; release workflows for Aus Accounting MCP, Payday Super, ATO benchmarks, trust distributions and company tax. The engines moved to Rust, so the earlier workflow definitions are kept at each last Python release: Payday Super at payday-super-checker/v0.2.3, ATO benchmarks at ato-benchmark-compare/v0.2.2, trust distributions at solomons-sword/v0.3.2 and company tax at the-exchequer-tally/v0.2.0
 - australian-accounting-skills (Hardhat Ledger included): attestations; release workflow
-- accounting-review-pipeline (Xero export): attestations; the Python release workflow was removed when the exporter moved to Rust. Its definition is preserved at the last Python release: Xero trial balance export at xero-trial-balance-export/v0.1.15
+- accounting-review-pipeline (Xero export): attestations; the release workflow now builds the Rust exporter. The Python definition is preserved at the last Python release: Xero trial balance export at xero-trial-balance-export/v0.1.15
 - Shared across repositories: Release Policy workflows for releases, provenance attestations and Python package checks
 
 Passing tests proves only the specified behaviour under the tested conditions. It does not prove a real-world accounting conclusion or a client outcome.
@@ -1279,10 +1279,10 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - xero-trial-balance-export repository: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export
 - releases: https://github.com/ryanduguid/accounting-review-pipeline/releases
 - release and compatibility record: https://github.com/ryanduguid/accounting-review-pipeline/blob/main/packages/xero-trial-balance-export/RELEASE_NOTES.md
-- GNU Affero General Public License v3.0 or later (v1.0.1): https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.3/packages/xero-trial-balance-export/LICENSE
+- GNU Affero General Public License v3.0 or later (v1.0.3): https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.3/packages/xero-trial-balance-export/LICENSE
 - Workpaper Review Gate repository: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/review-ready-gate
 - release record: https://github.com/ryanduguid/accounting-review-pipeline/blob/main/packages/review-ready-gate/RELEASE_NOTES.md
-- GNU Affero General Public License v3.0 or later (v1.1.0): https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.1.0/packages/review-ready-gate/LICENSE
+- GNU Affero General Public License v3.0 or later (v1.4.2): https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.4.2/packages/review-ready-gate/LICENSE
 - site repository: https://github.com/ryanduguid/ryanduguid.github.io
 - Apache License 2.0 (be0f154): https://github.com/ryanduguid/ryanduguid.github.io/blob/be0f1542a47049ea0c833879eec1c48c2950bc5e/LICENSE
 - Income Tax Assessment Act 1997: https://www.legislation.gov.au/C2004A05138/latest/text
@@ -1336,6 +1336,7 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - attestations: https://github.com/ryanduguid/australian-accounting-skills/attestations
 - release workflow: https://github.com/ryanduguid/australian-accounting-skills/actions/workflows/release.yml
 - attestations: https://github.com/ryanduguid/accounting-review-pipeline/attestations
+- release workflow: https://github.com/ryanduguid/accounting-review-pipeline/actions/workflows/release-xero-trial-balance-export.yml
 - Xero trial balance export at xero-trial-balance-export/v0.1.15: https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v0.1.15/.github/workflows/release-xero-trial-balance-export.yml
 - Release Policy: https://github.com/ryanduguid/release-policy
 - Guidance for AI Adoption: https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices/guidance-ai-adoption-implementation-guidance
@@ -1426,7 +1427,7 @@ Inspect the case, files and reproduction command at the v1.9.0 tag. The result w
 
 ## Workpaper Review Gate evaluation
 
-The Workpaper Review Gate evaluation runs 2 fictional BAS packs through the gate, fixes the stated failures and reproduces the READY result. It is the historical run of v0.1.3 from source; the native v1.1.0 demonstration runs the release executable on the packs as they stand at that release.
+The Workpaper Review Gate evaluation runs 2 fictional BAS packs through the gate, fixes the stated failures and reproduces the READY result. It is the historical run of v0.1.3 from source; the native v1.4.2 demonstration runs the release executable on the packs as they stand at that release.
 
 Fictional input
 
@@ -1513,7 +1514,7 @@ Evaluation source · Primary source: Superannuation Guarantee (Administration) A
 - Inspect the case, files and reproduction command at the v1.9.0 tag: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.9.0/packages/monthly-close-control-plane/docs/manager-case-study.md
 - Payday Super: sent before the deadline, received when?: https://github.com/ryanduguid/australian-accounting/blob/f10086d0c99c77bb3dabd3a0fc08b9e5ab1b939a/packages/payday-super-checker/docs/manager-case-study.md
 - Division 7A: does the repayment count?: https://github.com/ryanduguid/australian-accounting/blob/f10086d0c99c77bb3dabd3a0fc08b9e5ab1b939a/packages/div7a-loan-review/docs/manager-case-study.md
-- native v1.1.0 demonstration: https://duguid.com.au/tools/workpaper-review-gate/#worked-example
+- native v1.4.2 demonstration: https://duguid.com.au/tools/workpaper-review-gate/#worked-example
 - Evaluation source: https://github.com/ryanduguid/accounting-review-pipeline/tree/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/evaluation/manager_review_gate
 - Australian Taxation Office, Business activity statements: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas
 - Evaluation source: https://github.com/ryanduguid/accounting-review-pipeline/tree/3ae854911bf36f00bd3cc3eeafd1855848896629/packages/xero-trial-balance-export/evaluation/xero_tb_integrity
@@ -4285,7 +4286,7 @@ Rust
 
 Boundary
 
-Read-only Xero scope; no ledger writes.
+Read-only Xero scopes; no ledger writes.
 
 Try an example Source code Last commit 22 December 2026
 
@@ -4834,13 +4835,13 @@ Field | Detail
 Trigger | Any day in the notional earnings period falls after the last quarter recorded in the tool’s general interest charge table, and the run was started with --allow-stale-gic. Without that flag the row keeps its verdict, its days late and its shortfall and carries no SG charge estimate at all, with a caveat naming the day, the last quarter on record and the file to update. The MCP server has no equivalent option. The published server, aus-accounting-mcp 0.17.2, pins checker 0.2.3, so a result it returns never carries an extrapolated figure. The tagged 0.1.6 Excel workbook differs: it extrapolates after 31 December 2026. The workbook version note records the 0.1.7 correction and verification scope.
 Effect | With the flag, the last known quarterly rate is carried forward, so the notional earnings component under SGAA 1992 s 19A compounds at a rate the ATO has not published for that quarter. The administrative uplift under s 19B(1) is a percentage of shortfalls plus notional earnings, so every scenario with a non-zero uplift moves with the extrapolated figure. The percentage is not fixed: it spans 0% for the low estimate (clean 24-month history with a voluntary disclosure inside 30 days) to 60% for the high estimate (prior history, no disclosure). Both exposure totals move, including the low one: the notional earnings are added into each total before the uplift, so only the low estimate’s uplift component is unmoved, because 0% of a larger base is still nil. Do not read the low estimate as a rate-independent floor.
 Unaffected by this rate issue | The verdict calculation does not use the GIC table. All 6 verdicts, ON_TIME, AT_RISK, LATE, UNPAID, UNKNOWN and SKIPPED, are decided by the deadline and fund receipt tests, which never read the rate table. Deadlines, business-day arithmetic, matched and remitted amounts, and the SG shortfall itself are unaffected. The exposure estimate is the only consumer of the rate. Separately, the receipt amount limitation and the matching limitations below can affect a verdict. A sound verdict does not make the row’s figures sound: a LATE or UNPAID row carries the exposure estimate this entry qualifies when the run asked for it, and shows none on a default run past the table; a SKIPPED row has no estimate to qualify.
-Declared at runtime | Asking for the estimate is the first signal. A caveat on the result then names the table’s end date, the rate carried forward and the file to update. On a default run the caveat instead says the notional earnings and the SG charge estimate were not assessed for that row, and the five charge columns of report.csv are empty rather than nil. In 1.0.2, when no late or unpaid row has an estimate, the console total and the review and evidence packs also say the SG charge is not assessed.
+Declared at runtime | Asking for the estimate is the first signal. A caveat on the result then names the table’s end date, the rate carried forward and the file to update. On a default run the caveat instead says the notional earnings and the SG charge estimate were not assessed for that row, and the 5 charge columns of report.csv are empty rather than nil. In 1.0.2, when no late or unpaid row has an estimate, the console total and the review and evidence packs also say the SG charge is not assessed.
 Human step | Use a later release whose rate table covers the day, from crates.io or GitHub Releases, rather than passing --allow-stale-gic. The table is compiled into the program, so if you add a rate from the ATO general interest charge rates page yourself, rebuild it. Rerun and confirm the caveat is gone before relying on an exposure figure.
 Status | Narrowed in v0.1.6. The extrapolation used to run behind a caveat the reader had to notice, which put an unpublished rate into both exposure totals by default. It is now an opt-in, so a default run either has a published rate for every day of the period or withholds the estimate for that row. The shortfall figure is reported either way; its reliability still depends on the supplied amounts and matching evidence.
 
 ## Payday Super: the payroll-to-super join degrades in four declared ways
 
-Recorded as PSC-2 against release payday-super-checker/v0.1.4. Each condition weakens the join that every verdict rests on, so a verdict can be wrong without any arithmetic being wrong. Release payday-super-checker/v0.1.5 (20 September 2026) carries each warning into the report’s caveats column and the evidence pack; the four conditions are unchanged, and are the same in 1.0.2.
+Recorded as PSC-2 against release payday-super-checker/v0.1.4. Each condition weakens the join that every verdict rests on, so a verdict can be wrong without any arithmetic being wrong. Release payday-super-checker/v0.1.5 (20 September 2026) carries each warning into the report’s caveats column and the evidence pack; the 4 conditions are unchanged, and are the same in 1.0.2.
 
 Condition in the supplied exports | Effect on matching
 Either file has a blank employee id on any row | Matching falls back to employee name. Two employees sharing a name are merged.
@@ -4858,11 +4859,11 @@ Human step. Re-export with an employee id column on both files, a pay-period-end
 
 Recorded as ABC-1 against release ato-benchmark-compare/v0.1.7. Release ato-benchmark-compare/v0.1.8 (20 September 2026) gates the command line text, JSON and exit code on the buckets the mapping supplied. A bucket no account was mapped to reads not_supplied on both paths, and the key ratio stays the ATO’s published one where cost of sales was not supplied. The entry below describes 0.1.7.
 
-Release ato-benchmark-compare/v1.0.3 (23 December 2026) keeps that gate, and JSON commands take the place of the Python library. A mapping row that matches no account in the export, or whose account has no readable amount, leaves its whole bucket out, so the ratios that need it read not_supplied. The command can still exit 0, so read each result, not the exit code alone.
+Release ato-benchmark-compare/v1.0.3 (23 December 2026) keeps that gate. A mapping row that matches no account in the export, or whose account has no readable amount, leaves its whole bucket out, so the ratios that need it read not_supplied. The command can still exit 0, so read each result, not the exit code alone.
 
-A bucket a ratio needs is absent from the supplied totals, and reaches the comparison as exactly the nil that a genuine zero produces. Where that bucket is cost of sales and the business type’s key ratio is cost of sales to turnover, the ATO’s own fallback to total expenses triggers on that nil, so the effect also reaches which ratio is marked key. The two output paths resolve this differently, on purpose, for the same comparison.
+A bucket a ratio needs is absent from the supplied totals, and reaches the comparison as exactly the nil that a genuine zero produces. Where that bucket is cost of sales and the business type’s key ratio is cost of sales to turnover, the ATO’s own fallback to total expenses triggers on that nil, so the effect also reaches which ratio is marked key. The 2 output paths resolve this differently, on purpose.
 
-This is not the same as a profit and loss account with no mapping entry. The tool raises a mapping error listing the first 20 unmapped rows and a count of any beyond that, and the command line exits before any comparison happens, so that input reaches neither output path. The trigger here is a bucket that no account was mapped to: the mapping is complete, the bucket simply has nothing in it.
+This is not the same as a profit and loss account with no mapping entry. The tool raises a mapping error listing the first 20 unmapped rows and counting the rest, and the command line exits before any comparison, so that input reaches neither output path. Here the mapping is complete, but a bucket has nothing mapped to it.
 
 Behaviour | Command line text and JSON | Python library payload
 A ratio whose buckets were not supplied | Emitted as a computed figure, typically 0.0000, with no marker separating it from an established nil. | Value withheld as null, status not_supplied.
@@ -4942,7 +4943,7 @@ Source: https://duguid.com.au/tools/ai-governance-accounting-firms/
 
 Deterministic calculations, documented human oversight and reproducible evidence support compliance with applicable professional and statutory obligations. This guide maps Australian legislation, professional standards, regulator guidance and voluntary governance controls for accounting firms adopting AI in 2026-27; it is not legal advice.
 
-Published 9 December 2026. Last reviewed 19 December 2026. Covers APP 1.7-1.9 commencing from 10 December 2026, TPB(GS) 55/2026 (issued 22 July 2026) and ATO 25 November 2026 draft AI guidance (consultation closing 15 January 2027).
+Published 9 December 2026. Last reviewed 24 December 2026. Covers APP 1.7-1.9 commencing from 10 December 2026, TPB(GS) 55/2026 (issued 22 July 2026) and ATO 25 November 2026 draft AI guidance (consultation closing 15 January 2027).
 
 ## Four levels of authority
 
@@ -6148,7 +6149,7 @@ Source: https://duguid.com.au/tools/subcontractor-ledgers/
 
 The subcontractor ledger skills for Claude Code cover progress claims, retention schedules, work in progress and overbilling and underbilling under AASB 15, fuel tax credits, the Coal LSL levy, payroll tax on contractors, and plant and equipment costing.
 
-Current release australian-accounting-skills v0.17.0, 22 December 2026, from the australian-accounting-skills repository. Release licence: Licence for this version. Published 24 August 2026. Last reviewed 19 December 2026.
+Current release australian-accounting-skills v0.17.0, 22 December 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 24 December 2026.
 
 Delivery
 
@@ -6203,7 +6204,7 @@ This method measures adherence to visible instructions. It does not test indepen
 
 Needs an AI coding agent such as Claude Code or Codex, and Node.
 
-Release v0.3.1 contains 65 skills, including these 10 subcontractor workflows; 72 of its 76 validation cards have confirmed results from a whole-card model run; the four core failure cards it adds have no recorded live verdict. Release v0.5.0 has 76 skills and moves the pack from Apache-2.0 to FSL-1.1-ALv2, with Apache-2.0 as the future licence. The installation guide pins v0.17.0 (commit 42fafbb2), published on 22 December 2026. It has 130 skills, including these 10 workflows, under the Apache License 2.0, with 284 validation cards and Python behavioural tests covering all 130 skills. Its Claude Code plugin pins Aus Accounting MCP 0.15.0 and pairs with calculators 2.1.1, whilst the copy-only install and Codex plugin carry the skills only and start no MCP server. In v0.5.0, contractor-super-tpar points to the provision or ATO page for figures that change instead of stating them, so its cards need a rerun at the revised commit, and wip-over-under-billing gains steps for verifying and citing a local AASB corpus snapshot. Use Adopt for the v0.17.0 installation under the Apache License 2.0 or its separate development option. The v0.4.0 installation guide covers that historical tag. The contracting workflows are included in this unified pack.
+Release v0.3.1 contains 65 skills, including these 10 subcontractor workflows; 72 of its 76 validation cards have confirmed results from a whole-card model run; the 4 core failure cards it adds have no recorded live verdict. Release v0.5.0 has 76 skills and moves the pack from Apache-2.0 to FSL-1.1-ALv2, with Apache-2.0 as the future licence. The installation guide pins v0.17.0 (commit 42fafbb2), published on 22 December 2026. It has 130 skills, including these 10 workflows, under the Apache License 2.0, with 284 validation cards and Python behavioural tests covering all 130 skills. Its Claude Code plugin pins Aus Accounting MCP 0.15.0 and pairs with calculators 2.1.1, whilst the copy-only install and Codex plugin carry the skills only and start no MCP server. In v0.5.0, contractor-super-tpar points to the provision or ATO page for figures that change instead of stating them, so its cards need a rerun at the revised commit, and wip-over-under-billing gains steps for verifying and citing a local AASB corpus snapshot. Use Adopt for the v0.17.0 installation under the Apache License 2.0 or its separate development option. The v0.4.0 installation guide covers that historical tag. The contracting workflows are included in this unified pack.
 
 Source on GitHub
 
@@ -6236,7 +6237,7 @@ Not as working figures. Each skill encodes the workflow, the tie-outs and the ex
 
 - v0.17.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.17.0
 - australian-accounting-skills: https://github.com/ryanduguid/australian-accounting-skills/tree/main
-- Licence for this version: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.17.0/LICENSE
+- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.17.0/LICENSE
 - Get the skill pack: https://duguid.com.au/tools/subcontractor-ledgers/#get-it
 - Repeat the evaluation: https://duguid.com.au/tools/subcontractor-ledgers/#reproduce
 - TheWIPTally: https://duguid.com.au/tools/wip-schedule/
@@ -6418,7 +6419,7 @@ Source: https://duguid.com.au/tools/xero-trial-balance/
 
 The Xero trial balance export pulls the trial balance from Xero’s own reporting API and refuses to write the CSV unless both the month’s movement and the year-to-date figures balance.
 
-Current release xero-trial-balance-export v1.0.3, 23 December 2026, from the accounting-review-pipeline repository. Release licence: Licence for this version. Published 24 August 2026. Last reviewed 20 December 2026.
+Current release xero-trial-balance-export v1.0.3, 23 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 24 December 2026.
 
 Delivery
 
@@ -6430,7 +6431,7 @@ A native executable and a Xero developer app (free Starter plan: up to 5 connect
 
 Boundary
 
-Read-only Xero scope; no ledger writes.
+Read-only Xero scopes; no ledger writes.
 
 Install the exporter Read the worked example
 
@@ -6483,7 +6484,7 @@ export-tb --date 2026-06-30
 # writes a CSV such as demo-company-au-...-tb-2026-06-30-accrual.csv, only when both balance checks pass
 ```
 
-The commands above install the current release, v1.0.3 (its source). The native commands replace the Python scripts. The CSV columns and token cache carry over. The fictional worked example stays pinned to v0.1.6, the release its evaluation tests.
+The commands above install the current release, v1.0.3 (its source). The native commands replace the Python scripts. The CSV columns and token cache carry over. If you used the Python version, run xero-tb-auth once more, because the export now also needs accounting.settings.read. The fictional worked example stays pinned to v0.1.6, the release its evaluation tests.
 
 Source on GitHub
 
@@ -6531,7 +6532,7 @@ No file is written. The balance check runs before anything reaches disk, and bot
 
 - v1.0.3: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.3
 - accounting-review-pipeline: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export
-- Licence for this version: https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.3/packages/xero-trial-balance-export/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.3/packages/xero-trial-balance-export/LICENSE
 - Install the exporter: https://duguid.com.au/tools/xero-trial-balance/#get-it
 - Read the worked example: https://duguid.com.au/tools/xero-trial-balance/#synthetic-worked-example
 - XeroAPI accepted my correction to its command-line report flags: https://github.com/XeroAPI/xero-command-line/pull/44
@@ -6845,7 +6846,7 @@ The Workpaper Review Gate inspects a folder of workpapers and answers READY, NOT
 
 Inspect the fictional BAS pack Get the local review tool
 
-Current release review-ready-gate v1.4.2, 23 December 2026, from the accounting-review-pipeline repository. Release licence: Licence for this version. Published 25 August 2026. Last reviewed 24 December 2026.
+Current release review-ready-gate v1.4.2, 23 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 24 December 2026.
 
 Delivery
 
@@ -6956,7 +6957,7 @@ No. It reads local files and writes a readiness pack. It cannot post, pay, lodge
 - Get the local review tool: https://duguid.com.au/tools/workpaper-review-gate/#get-it
 - v1.4.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.4.2
 - accounting-review-pipeline: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/review-ready-gate
-- Licence for this version: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.4.2/packages/review-ready-gate/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.4.2/packages/review-ready-gate/LICENSE
 - Fixtures: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.4.2/packages/review-ready-gate/examples/bas-not-ready
 - findings.csv: https://duguid.com.au/assets/examples/review-gate/findings.csv
 - Fixtures: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.4.2/packages/review-ready-gate/examples/bas-ready
@@ -7289,6 +7290,7 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+24 December 2026 | Reformed Agent | v0.25.6
 23 December 2026 | ATO benchmark comparison | ato-benchmark-compare/v1.0.3
 23 December 2026 | Company tax and franking checks | the-exchequer-tally/v1.0.3
 23 December 2026 | Trust distribution checks | solomons-sword/v1.1.2
@@ -7298,9 +7300,8 @@ Date | Tool | Release
 23 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.9.0
 23 December 2026 | Workpaper Review Gate | review-ready-gate/v1.4.2
 23 December 2026 | Xero trial balance CSV export tool | xero-trial-balance-export/v1.0.3
-23 December 2026 | Reformed Agent | v0.25.6
-22 December 2026 | Subcontractor ledger skills for construction and mining | v0.17.0
 23 December 2026 | Aus Accounting MCP | aus-accounting-mcp/v0.17.2
+22 December 2026 | Subcontractor ledger skills for construction and mining | v0.17.0
 21 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.7.1
 21 December 2026 | Workpaper Review Gate | review-ready-gate/v1.3.2
 20 December 2026 | Xero trial balance CSV export tool | xero-trial-balance-export/v1.0.1
@@ -7419,7 +7420,7 @@ Date | Tool | Release
 
 Each release links its tagged source. The evaluations record which releases were tested against fictional inputs, and the evidence register records identity, source and release assurance.
 
-Published 30 August 2026. Last reviewed 20 December 2026.
+Published 30 August 2026. Last reviewed 24 December 2026.
 
 ## Links
 
@@ -7558,6 +7559,7 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - ASIC fees: https://duguid.com.au/tools/business-calculators/asic-fees/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- v0.25.6: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.6
 - ato-benchmark-compare/v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.3
 - the-exchequer-tally/v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.3
 - solomons-sword/v1.1.2: https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v1.1.2
@@ -7567,7 +7569,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - monthly-close-control-plane/v1.9.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.9.0
 - review-ready-gate/v1.4.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.4.2
 - xero-trial-balance-export/v1.0.3: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.3
-- v0.25.6: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.6
 - aus-accounting-mcp/v0.17.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.17.2
 - monthly-close-control-plane/v1.7.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.7.1
 - review-ready-gate/v1.3.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.3.2

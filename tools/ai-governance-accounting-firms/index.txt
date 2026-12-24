@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/ai-governance-accounting-firms/
 
 Deterministic calculations, documented human oversight and reproducible evidence support compliance with applicable professional and statutory obligations. This guide maps Australian legislation, professional standards, regulator guidance and voluntary governance controls for accounting firms adopting AI in 2026-27; it is not legal advice.
 
-Published 9 December 2026. Last reviewed 19 December 2026. Covers APP 1.7-1.9 commencing from 10 December 2026, TPB(GS) 55/2026 (issued 22 July 2026) and ATO 25 November 2026 draft AI guidance (consultation closing 15 January 2027).
+Published 9 December 2026. Last reviewed 24 December 2026. Covers APP 1.7-1.9 commencing from 10 December 2026, TPB(GS) 55/2026 (issued 22 July 2026) and ATO 25 November 2026 draft AI guidance (consultation closing 15 January 2027).
 
 ## Four levels of authority
 

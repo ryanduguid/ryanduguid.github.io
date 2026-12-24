@@ -22,7 +22,7 @@ Last reviewed 23 December 2026.
 
 ## Results you can check
 
-Australian Accounting’s Division 7A, Payday Super and MCP results below each carry a date, because sources and releases move. The repository README gives commands for the last 2. Its Payday Super command uses 0.2.3; change the version to 1.0.2 to repeat the result below.
+Australian Accounting’s Division 7A, Payday Super and MCP results below each carry a date, because sources and releases move. The repository README gives commands for the last 2. Its commands use payday-super-checker 0.2.3 and aus-accounting-mcp 0.16.0; change them to 1.0.2 and 0.17.2 to repeat the results below.
 
 - Division 7A. On 7 October 2026 the minimum yearly repayment function of the ATO’s Division 7A calculator and decision tool and the div7a-loan-review Python 0.2.0 source agreed to the cent on 12,800 fictional cases with no repayments, for 2019-20 to 2026-27. Its repayment code and rate table are unchanged to the published 0.3.2, but the comparison was not rerun on later releases or the Rust release, 1.0.2. It covers the repayment figure only, not the calculator’s interest or closing balance (record and limits).
 - Payday Super. For wages paid on 30 July 2026, payday-super-check 1.0.2 gives a due date of 11 August 2026, because NT Picnic Day on 3 August is not a business day. The ATO’s worked example gives the same date on the usual 7 business day path. Run 23 December 2026; ATO example read 5 November 2026.
@@ -161,7 +161,7 @@ Install commands are under Adopt. The package, release, compatibility and licenc
 - ATO benchmarks, trust distributions and company tax: ato-benchmark-compare repository, releases and GNU Affero General Public License v3.0 or later (v1.0.3); Solomon’s Sword repository, releases and GNU Affero General Public License v3.0 or later (v1.1.2); The Exchequer Tally repository, releases and GNU Affero General Public License v3.0 or later (v1.0.3).
 - Agent skills and construction WIP: Australian Accounting Skills, releases and Apache License 2.0 (v0.17.0); Hardhat Ledger, releases and Apache License 2.0 (v0.17.0); TheWIPTally repository and GNU Affero General Public License v3.0 or later (v1.0.2).
 - Division 7A, GST review, lodgment dates and month-end close: div7a-loan-review repository, crates.io and GNU Affero General Public License v3.0 or later (v1.0.2); gst-review repository, crates.io and GNU Affero General Public License v3.0 or later (v1.2.1); lodgment-calendar repository, crates.io and GNU Affero General Public License v3.0 or later (v1.0.3); Monthly Close Controls repository, crates.io and GNU Affero General Public License v3.0 or later (v1.9.0).
-- Xero export and Workpaper Review Gate: xero-trial-balance-export repository, releases, release and compatibility record and GNU Affero General Public License v3.0 or later (v1.0.1); Workpaper Review Gate repository, release record and GNU Affero General Public License v3.0 or later (v1.1.0).
+- Xero export and Workpaper Review Gate: xero-trial-balance-export repository, releases, release and compatibility record and GNU Affero General Public License v3.0 or later (v1.0.3); Workpaper Review Gate repository, release record and GNU Affero General Public License v3.0 or later (v1.4.2).
 - Coal LSL calculator: site repository and Apache License 2.0 (be0f154).
 
 ## Sources and review dates
@@ -211,7 +211,7 @@ Published products expose release assets through the release pages linked above.
 
 - australian-accounting: attestations; release workflows for Aus Accounting MCP, Payday Super, ATO benchmarks, trust distributions and company tax. The engines moved to Rust, so the earlier workflow definitions are kept at each last Python release: Payday Super at payday-super-checker/v0.2.3, ATO benchmarks at ato-benchmark-compare/v0.2.2, trust distributions at solomons-sword/v0.3.2 and company tax at the-exchequer-tally/v0.2.0
 - australian-accounting-skills (Hardhat Ledger included): attestations; release workflow
-- accounting-review-pipeline (Xero export): attestations; the Python release workflow was removed when the exporter moved to Rust. Its definition is preserved at the last Python release: Xero trial balance export at xero-trial-balance-export/v0.1.15
+- accounting-review-pipeline (Xero export): attestations; the release workflow now builds the Rust exporter. The Python definition is preserved at the last Python release: Xero trial balance export at xero-trial-balance-export/v0.1.15
 - Shared across repositories: Release Policy workflows for releases, provenance attestations and Python package checks
 
 Passing tests proves only the specified behaviour under the tested conditions. It does not prove a real-world accounting conclusion or a client outcome.
@@ -312,10 +312,10 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - xero-trial-balance-export repository: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export
 - releases: https://github.com/ryanduguid/accounting-review-pipeline/releases
 - release and compatibility record: https://github.com/ryanduguid/accounting-review-pipeline/blob/main/packages/xero-trial-balance-export/RELEASE_NOTES.md
-- GNU Affero General Public License v3.0 or later (v1.0.1): https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.3/packages/xero-trial-balance-export/LICENSE
+- GNU Affero General Public License v3.0 or later (v1.0.3): https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.3/packages/xero-trial-balance-export/LICENSE
 - Workpaper Review Gate repository: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/review-ready-gate
 - release record: https://github.com/ryanduguid/accounting-review-pipeline/blob/main/packages/review-ready-gate/RELEASE_NOTES.md
-- GNU Affero General Public License v3.0 or later (v1.1.0): https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.1.0/packages/review-ready-gate/LICENSE
+- GNU Affero General Public License v3.0 or later (v1.4.2): https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.4.2/packages/review-ready-gate/LICENSE
 - site repository: https://github.com/ryanduguid/ryanduguid.github.io
 - Apache License 2.0 (be0f154): https://github.com/ryanduguid/ryanduguid.github.io/blob/be0f1542a47049ea0c833879eec1c48c2950bc5e/LICENSE
 - Income Tax Assessment Act 1997: https://www.legislation.gov.au/C2004A05138/latest/text
@@ -369,6 +369,7 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - attestations: https://github.com/ryanduguid/australian-accounting-skills/attestations
 - release workflow: https://github.com/ryanduguid/australian-accounting-skills/actions/workflows/release.yml
 - attestations: https://github.com/ryanduguid/accounting-review-pipeline/attestations
+- release workflow: https://github.com/ryanduguid/accounting-review-pipeline/actions/workflows/release-xero-trial-balance-export.yml
 - Xero trial balance export at xero-trial-balance-export/v0.1.15: https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v0.1.15/.github/workflows/release-xero-trial-balance-export.yml
 - Release Policy: https://github.com/ryanduguid/release-policy
 - Guidance for AI Adoption: https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices/guidance-ai-adoption-implementation-guidance

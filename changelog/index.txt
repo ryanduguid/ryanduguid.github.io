@@ -264,6 +264,7 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+24 December 2026 | Reformed Agent | v0.25.6
 23 December 2026 | ATO benchmark comparison | ato-benchmark-compare/v1.0.3
 23 December 2026 | Company tax and franking checks | the-exchequer-tally/v1.0.3
 23 December 2026 | Trust distribution checks | solomons-sword/v1.1.2
@@ -273,9 +274,8 @@ Date | Tool | Release
 23 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.9.0
 23 December 2026 | Workpaper Review Gate | review-ready-gate/v1.4.2
 23 December 2026 | Xero trial balance CSV export tool | xero-trial-balance-export/v1.0.3
-23 December 2026 | Reformed Agent | v0.25.6
-22 December 2026 | Subcontractor ledger skills for construction and mining | v0.17.0
 23 December 2026 | Aus Accounting MCP | aus-accounting-mcp/v0.17.2
+22 December 2026 | Subcontractor ledger skills for construction and mining | v0.17.0
 21 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.7.1
 21 December 2026 | Workpaper Review Gate | review-ready-gate/v1.3.2
 20 December 2026 | Xero trial balance CSV export tool | xero-trial-balance-export/v1.0.1
@@ -394,7 +394,7 @@ Date | Tool | Release
 
 Each release links its tagged source. The evaluations record which releases were tested against fictional inputs, and the evidence register records identity, source and release assurance.
 
-Published 30 August 2026. Last reviewed 20 December 2026.
+Published 30 August 2026. Last reviewed 24 December 2026.
 
 ## Links
 
@@ -533,6 +533,7 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - ASIC fees: https://duguid.com.au/tools/business-calculators/asic-fees/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- v0.25.6: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.6
 - ato-benchmark-compare/v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.3
 - the-exchequer-tally/v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.3
 - solomons-sword/v1.1.2: https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v1.1.2
@@ -542,7 +543,6 @@ Published 30 August 2026. Last reviewed 20 December 2026.
 - monthly-close-control-plane/v1.9.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.9.0
 - review-ready-gate/v1.4.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.4.2
 - xero-trial-balance-export/v1.0.3: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.3
-- v0.25.6: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.6
 - aus-accounting-mcp/v0.17.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.17.2
 - monthly-close-control-plane/v1.7.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.7.1
 - review-ready-gate/v1.3.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.3.2
