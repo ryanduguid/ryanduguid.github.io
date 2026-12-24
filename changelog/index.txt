@@ -268,8 +268,8 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
-24 December 2026 | Subcontractor ledger skills for construction and mining | v0.18.0
 25 December 2026 | Reformed Agent | v0.25.8
+24 December 2026 | Subcontractor ledger skills for construction and mining | v0.18.0
 24 December 2026 | Reformed Agent | v0.25.7
 24 December 2026 | Reformed Agent | v0.25.6
 23 December 2026 | ATO benchmark comparison | ato-benchmark-compare/v1.0.3
