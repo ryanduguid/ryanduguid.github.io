@@ -396,7 +396,7 @@
     ]
   },
   "land-tax": {
-    "checked": "2026-11-16",
+    "checked": "2026-12-24",
     "function": "landTaxYear",
     "example": "As at {checked}, New South Wales land tax at the general rates on a {call.0} land value, averaged over three years, is {result.tax} for the land tax year.",
     "rows": [
@@ -703,7 +703,7 @@
     ]
   },
   "payroll-tax-group": {
-    "checked": "2026-11-30",
+    "checked": "2026-12-24",
     "function": "payrollGroupAmounts",
     "example": "Company {call.0.employer=A:A}, with {call.0.persons.0.taxable_wages} of taxable wages in {call.0.jurisdiction=nsw:New South Wales} and {call.0.persons.0.interstate_wages} in other states, and company {call.0.persons.1.id=B:B}, with {call.0.persons.1.taxable_wages} there and {call.0.persons.1.interstate_wages} in other states, are {call.0.related_bodies_corporate.0.1=B:related bodies corporate}, each {call.0.employed_all_year=true:paying wages for the whole of} {call.0.year}. {call.0.designated_group_employers.0=A:A, the designated group employer,} alone deducts the group’s {result.group_deduction}: the {result.australian_deduction} threshold on the group’s Australian wages, shared by its {result.taxable_wages} of New South Wales wages over its {result.australian_wages} of Australian wages.",
     "rows": [
@@ -722,7 +722,7 @@
     ]
   },
   "payroll-tax-monthly": {
-    "checked": "2026-12-02",
+    "checked": "2026-12-24",
     "function": "payrollMonthlyAmounts",
     "example": "As at {checked}, a {call.0.jurisdiction=nsw:New South Wales} employer outside a group paying wages all of {call.0.year} has {call.0.taxable_wages} of taxable wages in {call.0.month=2026-08:August} and {call.0.interstate_wages} interstate. Annualised to {result.annualised_wages}, payroll tax is {result.payroll_tax} on {result.taxable_amount} above the threshold.",
     "rows": [
@@ -748,7 +748,7 @@
     ]
   },
   "payroll-tax-reconcile": {
-    "checked": "2026-12-02",
+    "checked": "2026-12-24",
     "function": "payrollReconcileAmounts",
     "example": "In {call.0.year}, a {call.0.regional_employer=false:non-regional} {call.0.jurisdiction=vic:Victorian} employer ({call.0.group_member=false:ungrouped}, {call.0.employed_all_year=true:employing all year}) with taxable wages of {call.0.taxable_wages} in Victoria and {call.0.australian_wages} across Australia deducts {result.deduction} for {result.payroll_tax} payroll tax; against {result.periodic_tax} paid periodically and {call.0.other_refunds} earlier refunded, {result.adjustment_payable} remains payable.",
     "rows": [
@@ -761,7 +761,7 @@
     ]
   },
   "payroll-tax": {
-    "checked": "2026-11-20",
+    "checked": "2026-12-24",
     "function": "payrollTax",
     "example": "As at {checked}, a New South Wales employer outside a group, paying {call.0} of wages for the full year, all of them in New South Wales, deducts {result.deduction} and pays {result.tax} of payroll tax on the {result.taxable} left.",
     "rows": [
