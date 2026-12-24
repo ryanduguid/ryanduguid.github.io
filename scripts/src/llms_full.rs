@@ -22,6 +22,10 @@ const MAIN_PATTERN: &str = r"<main\b[^>]*>(.*?)</main>";
 // workbook and source-project links) stays in the text.
 const WAYFINDING_NAV_PATTERN: &str =
     r#"<nav\b[^>]*\bclass="[^"]*\barticle-(?:crumb|toc)\b[^"]*"[^>]*>.*?</nav>"#;
+// Script-only calculator year notes are hidden under @media (scripting: none)
+// and @media print, so they are omitted from static text and Markdown editions.
+const CALC_YEAR_NOTE_PATTERN: &str =
+    r#"<p\b[^>]*\bclass="[^"]*\bcalc-year-note\b[^"]*"[^>]*>.*?</p>"#;
 const PRE_PATTERN: &str = r"<pre\b[^>]*>(.*?)</pre>";
 const HEADING_PATTERN: &str = r"<h([1-4])\b[^>]*>(.*?)</h\1>";
 const BLOCK_PATTERN: &str = concat!(
@@ -149,9 +153,9 @@ pub(crate) fn visible_main(html: &str) -> Result<String, String> {
     if matches.len() != 1 {
         return Err("llms-full: page must have exactly one <main>".into());
     }
-    Ok(core::visible_html(
-        &re(WAYFINDING_NAV_PATTERN, S | I).sub(" ", &matches[0]),
-    ))
+    let stripped = re(WAYFINDING_NAV_PATTERN, S | I).sub(" ", &matches[0]);
+    let stripped = re(CALC_YEAR_NOTE_PATTERN, S | I).sub(" ", &stripped);
+    Ok(core::visible_html(&stripped))
 }
 
 fn page_links(body: &str, page_url: &str) -> Result<Vec<(String, String)>, String> {

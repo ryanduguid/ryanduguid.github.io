@@ -47,6 +47,8 @@ fn llms_full_extraction() {
     <ul><li>one</li><li>two</li></ul>
     <ol><li>alpha</li><li>beta</li></ol>
     <ol start="4"><li>fourth</li><li>fifth</li></ol>
+    <p class="field-note calc-year-note">A choice of 2025-26 or 2026-27 carries across calculators on this device.</p>
+    <p class="field-note">Keep this note.</p>
     </main>"##;
     let text = main_text(html, SITE).unwrap();
     assert!(
@@ -62,6 +64,8 @@ fn llms_full_extraction() {
     assert!(text.contains("- one\n- two"), "{text}");
     assert!(text.contains("1. alpha\n2. beta"), "{text}");
     assert!(text.contains("4. fourth\n5. fifth"), "{text}");
+    assert!(!text.contains("carries across calculators"), "{text}");
+    assert!(text.contains("Keep this note."), "{text}");
     let card = main_text(
         concat!(
             "<main><a href=\"/e/\"><strong>Payday Super timing</strong>\n",
