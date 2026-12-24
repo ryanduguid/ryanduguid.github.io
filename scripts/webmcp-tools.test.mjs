@@ -2516,6 +2516,40 @@ test('land tax tool returns worked examples, matches form scales 1:1 and refuses
   await assert.rejects(tool.execute({ place: 'AU-NSW', taxableLandValue: 1100000, extra: 1 }), /extra is not an input of this tool/);
 });
 
+// The rates are the same for 2026 and 2027. Each figure is worked from the revenue offices' tables read on 24 December 2026.
+test('land tax covers 2026 and 2027 in New South Wales and Victoria, on the page and in WebMCP, with the same result at each bracket edge', async () => {
+  const tool = tools['land-tax'];
+  assert.match(tool.description, /\(2026 and 2027 land tax years in NSW and Victoria; 2026-27 financial year in Queensland, WA, SA, Tasmania and ACT;/);
+  const formText = readFileSync('_includes/calculators/land-tax.html', 'utf8');
+  for (const [place, rates, edges] of [
+    ['AU-NSW', 'general', [[1075000, '0.00'], [1075001, '100.02'], [6571000, '88036.00'], [6571001, '88036.02']]],
+    ['AU-NSW', 'trust', [[1, '0.02'], [6571000, '105136.00'], [6571001, '105136.02']]],
+    ['AU-VIC', 'general', [[49999, '0.00'], [50000, '500.00'], [99999, '500.00'], [100000, '975.00'], [299999, '975.00'], [300000, '1350.00'],
+      [599999, '2250.00'], [600000, '2250.00'], [999999, '4649.99'], [1000000, '4650.00'], [1799999, '11849.99'], [1800000, '11850.00'],
+      [2999999, '31649.98'], [3000000, '31650.00']]],
+    ['AU-VIC', 'trust', [[24999, '0.00'], [25000, '82.00'], [49999, '175.75'], [50000, '676.00'], [99999, '863.50'], [100000, '1338.00'],
+      [249999, '1900.50'], [250000, '1901.00'], [599999, '4263.49'], [600000, '4263.00'], [999999, '8162.99'], [1000000, '8163.00'],
+      [1799999, '18362.99'], [1800000, '18363.00'], [2999999, '31649.39'], [3000000, '31650.00']]],
+  ]) {
+    const radio = formText.split('\n').find((line) => line.includes(`name="jurisdiction" value="${place}"`));
+    const attribute = (name) => radio.split(` data-${name}="`)[1].split('"')[0];
+    assert.equal(attribute('period'), '2026 and 2027 land tax years', place);
+    const data = { name: attribute('name'), scale: attribute('scale'), trustScale: attribute('trust-scale') };
+    for (const [value, expected] of edges) {
+      assert.equal(calculate.landTaxYear(String(value), data, { trust: rates === 'trust' }).tax.toFixed(2), expected, `page: ${place} ${rates} ${value}`);
+      assert.equal((await tool.execute({ place, taxableLandValue: value, rates })).landTax, expected, `tool: ${place} ${rates} ${value}`);
+    }
+  }
+  // The surcharges: 5% from the first dollar in New South Wales, and 4% of the whole value from $50,000 in Victoria.
+  for (const [input, expected] of [
+    [{ place: 'AU-NSW', taxableLandValue: 0, surchargeLandValue: 1 }, '0.05'],
+    [{ place: 'AU-VIC', taxableLandValue: 49999 }, '0.00'], [{ place: 'AU-VIC', taxableLandValue: 50000 }, '2000.00'],
+  ]) assert.equal((await tool.execute({ ...input, foreignOrAbsentee: true })).foreignSurcharge, expected, JSON.stringify(input));
+  // A Victorian absentee trust is still refused, by the attribute on the page and in the tool.
+  assert.match(formText, /value="AU-VIC"[^>]+data-absentee-trust="unsupported"/);
+  await assert.rejects(tool.execute({ place: 'AU-VIC', taxableLandValue: 1000000, rates: 'trust', foreignOrAbsentee: true }), /section 46IA/);
+});
+
 test('termination payment tool returns Schedule 11 example 4, matches form attributes and refuses invalid or unknown inputs', async () => {
   const tool = tools['termination-payment'];
   const formText = readFileSync('_includes/calculators/termination-payment.html', 'utf8');
