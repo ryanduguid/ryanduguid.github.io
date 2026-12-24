@@ -40,7 +40,6 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 
 ## Links
 
-- source determination: https://duguid.com.au/tools/depreciation-rates/asset/computers-and-computer-equipment/#source
 - Computers and computer equipment (not specified elsewhere below): https://duguid.com.au/tools/depreciation-rates/asset/computers-and-computer-equipment/computers-and-computer-equipment/
 - Computer monitors: https://duguid.com.au/tools/depreciation-rates/asset/computers-and-computer-equipment/computer-monitors/
 - Desktop computers (including personal computers): https://duguid.com.au/tools/depreciation-rates/asset/computers-and-computer-equipment/desktop-computers/
