@@ -4,10 +4,6 @@ export {
   type ChartTooltipProps,
 } from "./chart-tooltip";
 export {
-  CursorTooltipBox,
-  type CursorTooltipBoxProps,
-} from "./cursor-tooltip-box";
-export {
   DATE_TICKER_PILL_CLASS,
   DateTicker,
   type DateTickerAnimation,
