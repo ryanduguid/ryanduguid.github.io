@@ -1,0 +1,161 @@
+---
+---
+{% assign release = site.data.tool_releases["payday-super"] %}
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+{% include site-head.html title="Works with MYOB: Payday Super CSV timing checks" description="Check MYOB AccountRight and MYOB Business payroll and super CSV exports for Payday Super timing locally. See flags, access boundaries and limits." og_type="website" card="tools" %}
+  <link rel="stylesheet" href="/assets/tokens.css?v={{ site.asset_version }}" />
+  <link rel="stylesheet" href="/assets/site.css?v={{ site.asset_version }}" />
+  <title>Works with MYOB: Payday Super CSV timing checks</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+{% include site-header.html %}
+  <main id="main" class="site-main">
+    <article class="article">
+      <header class="article-header site-shell">
+        <nav class="article-crumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li><a href="/tools/">Tools</a></li>
+            <li><a href="/works-with/">Works with</a></li>
+            <li aria-current="page">Works with MYOB</li>
+          </ol>
+        </nav>
+        <h1>Works with MYOB</h1>
+        <p class="short-answer">Check MYOB AccountRight and MYOB Business payroll and super CSV exports for Payday Super timing locally. No MYOB API connection or login is required, and MYOB Paid Date (or Payment date in MYOB Business) stays remittance-only until fund receipt evidence is supplied.</p>
+        <p class="page-meta">Published 25 December 2026. Last reviewed 25 December 2026.</p>
+      </header>
+      <div class="article-layout site-shell">
+        <nav class="article-toc" aria-label="On this page">
+          <p>On this page</p>
+          <a href="#tool">Check Payday Super CSVs</a>
+          <a href="#setup">What you need</a>
+          <a href="#access">Read and write access</a>
+          <a href="#limits">Limits and evidence</a>
+        </nav>
+        <div class="article-body">
+          <section id="tool">
+            <h2>Check Payday Super CSVs</h2>
+            <p><a href="/tools/payday-super/">Payday Super receipt evidence</a> (<code>payday-super-checker</code> v{{ release.version }}, command <code>payday-super-check</code>) ships compiled CSV import profiles for MYOB AccountRight and MYOB Business, covering both the payroll activity report and the super payments report.</p>
+            <p>Run <code>payday-super-check import</code> to detect a profile per file by scoring column headings, or force one with <code>--vendor myob-ar</code> for MYOB AccountRight or <code>--vendor myob-business</code> for MYOB Business. Each super profile reads only contribution types listed as super guarantee, and selecting a vendor cannot turn a grouped report into flat rows.</p>
+            <p>For single-employee due dates and super guarantee charge estimates in your browser, use the <a href="/tools/business-calculators/sgc-payday/">SGC and Payday Super calculator</a>.</p>
+            <p><a href="/tools/payday-super/#try-example">Open the Payday Super installation and CSV example guide</a></p>
+          </section>
+          <section id="setup">
+            <h2>What you need</h2>
+            <ol>
+              <li>The <code>payday-super-check</code> executable from the <a href="{{ release.url }}">released <code>payday-super-checker</code> v{{ release.version }}</a> on GitHub Releases (verified against <code>SHA256SUMS</code>), or Rust 1.99 or later to install from crates.io via Cargo.</li>
+              <li>Flat CSV exports from MYOB AccountRight or MYOB Business for both the payroll activity report and the super payments report, kept on your own machine. MYOB Business exports to Excel, so save those sheets as flat CSV first.</li>
+              <li>Separate super fund or clearing house confirmation records showing actual fund receipt dates and matched amounts before treating any contribution as <code>ON_TIME</code>.</li>
+              <li>An as-at review date and confirmation of the statutory allocation order under ATO LCR 2026/2 whenever an employee allocation group contains more than 1 positive payday in the imported exports (<code>--confirm-statutory-allocation</code>).</li>
+            </ol>
+            <p>To test the checker without live MYOB exports, <a href="/evaluate/payday-super-evidence/">reproduce the Payday Super timing evaluation</a> or run the <a href="/tools/payday-super/#try-example">fictional CSV example</a>. Neither requires MYOB credentials or client data.</p>
+          </section>
+          <section id="access">
+            <h2>Read and write access</h2>
+            <div class="table-scroll" role="region" aria-label="MYOB CSV checker access" tabindex="0">
+              <table class="tool-table--wide">
+                <caption>Access used by the local Payday Super checker. Scroll sideways on small screens.</caption>
+                <thead><tr><th scope="col">Resource</th><th scope="col">Read</th><th scope="col">Write</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">MYOB organisation</th><td>No live MYOB API access or sign-in; you export flat CSV reports from MYOB yourself.</td><td>No ledger or payroll write access.</td></tr>
+                  <tr><th scope="row">Local CSV exports</th><td>The payroll activity and super payments CSV files you pass to the importer.</td><td>Writes the joined CSV, report CSV or evidence pack directory you request locally.</td></tr>
+                  <tr><th scope="row">Network</th><td>Calendars, rate tables and vendor profiles are compiled into the binary; nothing is fetched at run time.</td><td>No outbound network calls during import or assessment.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Payroll and super CSV exports contain employee dates, amounts and identifiers. Keep source exports and generated workpapers in your firm’s private storage.</p>
+          </section>
+          <section id="limits">
+            <h2>Limits and evidence</h2>
+            <blockquote><p><strong>Boundary:</strong> MYOB Paid Date (or Payment date in MYOB Business) is a remittance date, not a fund receipt date. The checker never connects to MYOB, never writes to payroll and never lodges SGC statements.</p></blockquote>
+            <p>The MYOB AccountRight and MYOB Business profiles in <code>payday-super-checker</code> v{{ release.version }} remain unverified against live MYOB payroll exports. Compare the column headings the importer reports with your source export before relying on any row.</p>
+            <p>Because vendor exports do not prove when a super fund received money, the importer leaves <code>fund_received_date</code> blank on every row and the checker marks timely remittances <code>AT_RISK</code> until you supply receipt dates and matched amounts from your fund or clearing house. Check <a href="/tools/limitations/">Known limitations</a> and the <a href="/tools/payday-super/#receipt-amount">receipt date and amount rules</a> before relying on a verdict.</p>
+            <p>Return to <a href="/works-with/">Works with</a> for Xero and Claude routes.</p>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+{% include site-footer.html %}
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://duguid.com.au/works-with/myob/#webpage",
+      "url": "https://duguid.com.au/works-with/myob/",
+      "name": "Works with MYOB: Payday Super CSV timing checks",
+      "description": "Check MYOB AccountRight and MYOB Business payroll and super CSV exports for Payday Super timing locally. See flags, access boundaries and limits.",
+      "inLanguage": "en-AU",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "license": "https://duguid.com.au/privacy/#licences",
+      "isPartOf": {
+        "@id": "https://duguid.com.au/#website"
+      },
+      "author": {
+        "@id": "https://duguid.com.au/about/#person"
+      },
+      "publisher": {
+        "@id": "https://duguid.com.au/about/#person"
+      },
+      "breadcrumb": {
+        "@id": "https://duguid.com.au/works-with/myob/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://duguid.com.au/works-with/myob/#list"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://duguid.com.au/works-with/myob/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://duguid.com.au/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://duguid.com.au/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Works with",
+          "item": "https://duguid.com.au/works-with/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Works with MYOB",
+          "item": "https://duguid.com.au/works-with/myob/"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://duguid.com.au/works-with/myob/#list",
+      "name": "Works with MYOB",
+      "numberOfItems": 1,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Payday Super receipt evidence",
+          "url": "https://duguid.com.au/tools/payday-super/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</body>
+</html>
