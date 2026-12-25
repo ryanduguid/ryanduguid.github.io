@@ -4480,7 +4480,8 @@ output.is-stale > strong:first-child {
   .example-values > span {
     display: none;
   }
-  :is(.sources-applied, .example-values) details::details-content {
+  :is(.sources-applied, .example-values) details::details-content,
+  details.function-reference::details-content {
     content-visibility: visible;
     block-size: auto;
   }
