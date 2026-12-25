@@ -16,7 +16,7 @@ Amounts for one income year
 
 Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
 
-Personal contributions not deducted, received by your fund in the year Concessional contributions: employer, salary sacrifice and deducted personal Income from employment or a business, such as salary, director fees and business income before deductions Income from your return (whole dollars) Assessable income Taxable income Deductions against business income Reportable employer super contributions, IT2 Personal super contributions you deduct, D12 Reportable fringe benefits, other employers, IT1 W Reportable fringe benefits, section 57A employers, IT1 N Assessable FHSS released amount Excess concessional contributions for the year Net financial investment loss, IT5 Net rental property loss, IT6 Target foreign income, IT4 Tax-free government pensions, IT7 Child support you paid, IT8
+Personal contributions not deducted, received by your fund in the year Concessional contributions: employer, salary sacrifice and deducted personal Income from employment or a business, such as salary, director fees and business income before deductions Income from your return (whole dollars) Assessable income Taxable income Deductions against business income Reportable employer super contributions, IT2 Personal super contributions you deduct, D12 Reportable fringe benefits, other employers, IT1 W Reportable fringe benefits, section 57A employers, IT1 N Assessable FHSS released amount Excess concessional contributions for the year Net financial investment loss, IT5 Net rental property loss, IT6 Target foreign income, IT4 Tax-free government pensions or benefits, IT3 Child support you paid, IT7
 
 An Australian resident for the whole year Yes No
 

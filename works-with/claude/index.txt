@@ -77,6 +77,16 @@ Division 7A support is experimental. The server provides benchmark interest rate
 
 For Xero report access, use the separate Xero exporter guide. Return to Works with for the hub.
 
+## Common questions
+
+### What is the difference between the hosted connector and local Aus Accounting MCP?
+
+The hosted connector at https://duguid.com.au/mcp serves 8 stateless tools without an API key for public or fictional checks only. Local aus-accounting-mcp runs over stdio on your machine with all 181 worksheets, though your Claude client may still send context to its model provider.
+
+### Do Claude Code accounting skills prevent an agent from accessing other tools or files?
+
+No. Accounting skills are workflow instructions for Claude Code and do not disable other tools or enforce runtime permissions. Review the agent’s file, command and external-service access separately before using project material.
+
 ## Links
 
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/

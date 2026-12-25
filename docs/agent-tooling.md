@@ -1,10 +1,11 @@
 # Local agent tooling
 
 GitHub Pages serves the static site. Ryan Duguid also publishes the
-[Aus Accounting connector](https://github.com/ryanduguid/australian-accounting/tree/4569d3865540332522b6376dab25af999badd968/tools/aus-accounting-connector)
+[Aus Accounting connector](https://github.com/ryanduguid/australian-accounting/tree/fa3575cb0bd5b50cb2d91cba46a088f25b26893f/tools/aus-accounting-connector)
 as a Cloudflare Worker at `https://duguid.com.au/mcp`. That link pins the
-source for `aus-accounting-connector/v0.2.0`. It accepts keyless Streamable
-HTTP calls with public, non-confidential inputs only. The release refuses
+source for `aus-accounting-connector/v0.3.0` (release `aus-accounting-connector/v0.4.0`
+is published on GitHub Releases awaiting production deploy). It accepts keyless Streamable
+HTTP calls with public, non-confidential inputs only. Live `v0.3.0` refuses
 tool calls from 31 March 2027 at 00:00 UTC. Verify the deployed release,
 commit and cut-off in the `x-connector-release` header before relying on it.
 See [Works with Claude](https://duguid.com.au/works-with/claude/) for setup.

@@ -13,6 +13,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+25 December 2026 | Corrected ATO return labels in the government super calculator (IT3 and IT7, replacing IT7 and IT8), clarified the 2027-28 projection note in the borrowing expenses calculator, updated Privacy and docs/agent-tooling.md from aus-accounting-connector/v0.2.0 to live v0.3.0 (noting published v0.4.0 awaiting deploy in docs/agent-tooling.md) and added Common questions and matching FAQPage structured data to all 3 Works with guides.
 25 December 2026 | Added Common questions and matching FAQPage structured data to 40 more calculators (adding the final 18 individual tax calculators to complete all 25, plus 22 more business calculators, bringing total FAQ coverage to 77 calculators), recorded published aus-accounting-connector/v0.4.0 as awaiting production deploy on Works with Claude and llms.txt (whilst live /mcp remains v0.3.0) and updated Evidence for Release Policy v0.20.0.
 25 December 2026 | Added Works with MYOB for local Payday Super CSV checks (--vendor myob-ar and --vendor myob-business), listed Monthly Close Controls in /.well-known/mcp.json and updated llms.txt to name the study loan repayment and transfer duty tables amongst the source-quoted rate tables.
 25 December 2026 | Added Common questions and matching FAQPage structured data to 30 calculators across business calculators and individual tax calculators, covering GST, Payday Super, payroll tax, land tax, company tax, franking, FBT, Division 7A, rental property, CGT concessions, trusts, PSI, professional firm profits, leases, instant asset write-off, depreciation pools, SMSFs, business structures, termination payments, contractors, fuel tax credits, R&D, Division 293, Division 296, super caps, study loans, novated leases and work expenses.
@@ -421,6 +422,10 @@ Published 30 August 2026. Last reviewed 25 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- government super calculator: https://duguid.com.au/tools/individual-tax/government-super/
+- borrowing expenses calculator: https://duguid.com.au/tools/business-calculators/borrowing-expenses/
+- Privacy: https://duguid.com.au/privacy/
+- Works with: https://duguid.com.au/works-with/
 - individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - business calculators: https://duguid.com.au/tools/business-calculators/
 - aus-accounting-connector/v0.4.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.0
@@ -504,7 +509,6 @@ Published 30 August 2026. Last reviewed 25 December 2026.
 - concessional catch-up: https://duguid.com.au/tools/individual-tax/concessional-catch-up/
 - Division 293: https://duguid.com.au/tools/individual-tax/division-293/
 - income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
-- privacy page: https://duguid.com.au/privacy/
 - thin capitalisation for financial entities: https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/
 - thin capitalisation: https://duguid.com.au/tools/business-calculators/thin-capitalisation/
 - how figures are checked: https://duguid.com.au/evidence/#how-figures-are-checked
@@ -570,7 +574,6 @@ Published 30 August 2026. Last reviewed 25 December 2026.
 - GST adjustments: https://duguid.com.au/tools/business-calculators/gst-adjustments/
 - R&D tax offset: https://duguid.com.au/tools/business-calculators/rd-tax-offset/
 - company and trust question 86: https://duguid.com.au/tools/accounting-questions/company-compliance/
-- super co-contribution, LISTO and spouse offset: https://duguid.com.au/tools/individual-tax/government-super/
 - ATO penalties and interest: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
 - work expenses: https://duguid.com.au/tools/individual-tax/work-expenses/
 - ASIC fees: https://duguid.com.au/tools/business-calculators/asic-fees/

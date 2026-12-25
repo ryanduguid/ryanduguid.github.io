@@ -8,6 +8,13 @@
   <updated>2026-12-25T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
   <entry>
+    <title>Corrected ATO return labels in the government super calculator (IT3 and IT7…</title>
+    <link href="https://duguid.com.au/changelog/#entry-fa1e294477500aac" />
+    <id>https://duguid.com.au/changelog/#entry-fa1e294477500aac</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Corrected ATO return labels in the government super calculator (IT3 and IT7, replacing IT7 and IT8), clarified the 2027-28 projection note in the borrowing expenses calculator, updated Privacy and docs/agent-tooling.md from aus-accounting-connector/v0.2.0 to live v0.3.0 (noting published v0.4.0 awaiting deploy in docs/agent-tooling.md) and added Common questions and matching FAQPage structured data to all 3 Works with guides.</summary>
+  </entry>
+  <entry>
     <title>Added Common questions and matching FAQPage structured data to 40 more…</title>
     <link href="https://duguid.com.au/changelog/#entry-da2c25d3e8d26697" />
     <id>https://duguid.com.au/changelog/#entry-da2c25d3e8d26697</id>

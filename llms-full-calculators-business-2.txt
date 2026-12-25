@@ -330,7 +330,7 @@ For the same-lender test, enter the part of the borrowing expenses paid to the l
 
 ## What the borrowing expenses calculator does not cover
 
-The calculator does not decide which costs are borrowing expenses rather than interest or a capital cost of the property, or how much of the money is used to produce income: you state those. It refuses a loan first drawn before 1 July 2017, an income year after 2027-28, a holiday home or other leisure facility unless subsection 26-50(3) applies all year (whether the anti-avoidance rule in subsection 26-50(7) stops it applying is yours to decide), and a refinancing whose dates do not meet. It works years after 2027-28 under section 25-25 as read and marks them projected. It does not apply the vacant land or residential loss limits, interest deductions, redraws, Division 7A loans or debt forgiveness.
+The calculator does not decide which costs are borrowing expenses rather than interest or a capital cost of the property, or how much of the money is used to produce income: you state those. It refuses a loan first drawn before 1 July 2017, a claimed income year after 2027-28, a holiday home or other leisure facility unless subsection 26-50(3) applies all year (whether the anti-avoidance rule in subsection 26-50(7) stops it applying is yours to decide) and a refinancing whose dates do not meet. When the claimed income year is 2027-28 or earlier, it works later schedule rows after 2027-28 under section 25-25 as read and marks them projected. It does not apply the vacant land or residential loss limits, interest deductions, redraws, Division 7A loans or debt forgiveness.
 
 ### Vacant land and residential loss limits
 

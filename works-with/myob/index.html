@@ -34,6 +34,7 @@
           <a href="#setup">What you need</a>
           <a href="#access">Read and write access</a>
           <a href="#limits">Limits and evidence</a>
+          <a href="#common-questions">Common questions</a>
         </nav>
         <div class="article-body">
           <section id="tool">
@@ -74,6 +75,15 @@
             <p>The MYOB AccountRight and MYOB Business profiles in <code>payday-super-checker</code> v{{ release.version }} remain unverified against live MYOB payroll exports. Compare the column headings the importer reports with your source export before relying on any row.</p>
             <p>Because vendor exports do not prove when a super fund received money, the importer leaves <code>fund_received_date</code> blank on every row and the checker marks timely remittances <code>AT_RISK</code> until you supply receipt dates and matched amounts from your fund or clearing house. Check <a href="/tools/limitations/">Known limitations</a> and the <a href="/tools/payday-super/#receipt-amount">receipt date and amount rules</a> before relying on a verdict.</p>
             <p>Return to <a href="/works-with/">Works with</a> for Xero and Claude routes.</p>
+          </section>
+          <section id="common-questions" aria-labelledby="common-questions-heading">
+            <h2 id="common-questions-heading">Common questions</h2>
+            <div class="faq">
+              <h3>Does the MYOB Payday Super checker connect to the MYOB API or require a login?</h3>
+              <p>No. The <code>payday-super-check</code> command reads flat CSV exports of MYOB AccountRight or MYOB Business payroll activity and super payments reports locally with no API connection, login or outbound network calls. MYOB Business Excel exports must be saved as flat CSV first.</p>
+              <h3>Why do timely MYOB super remittances stay marked AT_RISK?</h3>
+              <p>MYOB Paid Date (or Payment date in MYOB Business) records remittance rather than when a super fund received the money. The importer leaves <code>fund_received_date</code> blank, so rows stay <code>AT_RISK</code> until you supply fund or clearing house receipt dates and matched amounts.</p>
+            </div>
           </section>
         </div>
       </div>
@@ -151,6 +161,28 @@
           "position": 1,
           "name": "Payday Super receipt evidence",
           "url": "https://duguid.com.au/tools/payday-super/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://duguid.com.au/works-with/myob/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the MYOB Payday Super checker connect to the MYOB API or require a login?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The payday-super-check command reads flat CSV exports of MYOB AccountRight or MYOB Business payroll activity and super payments reports locally with no API connection, login or outbound network calls. MYOB Business Excel exports must be saved as flat CSV first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do timely MYOB super remittances stay marked AT_RISK?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MYOB Paid Date (or Payment date in MYOB Business) records remittance rather than when a super fund received the money. The importer leaves fund_received_date blank, so rows stay AT_RISK until you supply fund or clearing house receipt dates and matched amounts."
+          }
         }
       ]
     }

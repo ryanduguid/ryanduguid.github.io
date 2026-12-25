@@ -160,6 +160,16 @@ Check the release record, the worked outcomes and the fixed-release evaluation b
 
 Return to Works with for the other supported software routes.
 
+## Common questions
+
+### Can the Xero trial balance CSV exporter write to or change a Xero ledger?
+
+No. The exporter requests only the read-only accounting.reports.trialbalance.read and accounting.settings.read scopes and cannot post journals, edit transactions or lodge returns. Both monthly movement and year-to-date debit and credit pairs must balance before any CSV file is written.
+
+### How does this exporter differ from Xero’s Developer Remote MCP Server?
+
+The Xero trial balance CSV exporter reads an as-at trial balance to a local CSV with read-only scopes. Xero’s hosted Remote MCP Server at api.xero.com/mcp/v1 can read and write authorised organisations when write scopes are granted, and Xero says its version 1 tools do not ask before writing.
+
 ## Links
 
 - Xero trial balance CSV export: https://duguid.com.au/tools/xero-trial-balance/
@@ -228,6 +238,16 @@ The MYOB AccountRight and MYOB Business profiles in payday-super-checker v1.0.2 
 Because vendor exports do not prove when a super fund received money, the importer leaves fund_received_date blank on every row and the checker marks timely remittances AT_RISK until you supply receipt dates and matched amounts from your fund or clearing house. Check Known limitations and the receipt date and amount rules before relying on a verdict.
 
 Return to Works with for Xero and Claude routes.
+
+## Common questions
+
+### Does the MYOB Payday Super checker connect to the MYOB API or require a login?
+
+No. The payday-super-check command reads flat CSV exports of MYOB AccountRight or MYOB Business payroll activity and super payments reports locally with no API connection, login or outbound network calls. MYOB Business Excel exports must be saved as flat CSV first.
+
+### Why do timely MYOB super remittances stay marked AT_RISK?
+
+MYOB Paid Date (or Payment date in MYOB Business) records remittance rather than when a super fund received the money. The importer leaves fund_received_date blank, so rows stay AT_RISK until you supply fund or clearing house receipt dates and matched amounts.
 
 ## Links
 
@@ -320,6 +340,16 @@ Aus Accounting MCP is not a hosted ATO retrieval service. It ships no ATO docume
 Division 7A support is experimental. The server provides benchmark interest rate lookup and reviews s 109N loan terms and s 109E minimum yearly repayments for one supplied amalgamated loan. It refuses loan formation, s 109R repayment classification, unpaid present entitlements and distributable surplus. Read the refusal register and the tool’s period and scope checks with each result.
 
 For Xero report access, use the separate Xero exporter guide. Return to Works with for the hub.
+
+## Common questions
+
+### What is the difference between the hosted connector and local Aus Accounting MCP?
+
+The hosted connector at https://duguid.com.au/mcp serves 8 stateless tools without an API key for public or fictional checks only. Local aus-accounting-mcp runs over stdio on your machine with all 181 worksheets, though your Claude client may still send context to its model provider.
+
+### Do Claude Code accounting skills prevent an agent from accessing other tools or files?
+
+No. Accounting skills are workflow instructions for Claude Code and do not disable other tools or enforce runtime permissions. Review the agent’s file, command and external-service access separately before using project material.
 
 ## Links
 
