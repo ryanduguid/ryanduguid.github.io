@@ -52,7 +52,7 @@ Boundary
 
 Read-only Xero scopes; no ledger writes.
 
-Try an example Source code Last commit 22 December 2026
+Try an example Source code Last commit 25 December 2026
 
 ### Subcontractor ledger skills for construction and mining
 
@@ -66,7 +66,7 @@ Boundary
 
 Requires human review of contracts, classifications and source records.
 
-Evaluation procedure Source code Last commit 21 December 2026
+Evaluation procedure Source code Last commit 25 December 2026
 
 ### TheWIPTally construction WIP schedule
 
@@ -80,7 +80,7 @@ Boundary
 
 Review aid under AASB 15, not an accounting determination.
 
-Try an example Source code Last commit 23 December 2026
+Try an example Source code Last commit 25 December 2026
 
 Calculate
 
@@ -98,7 +98,7 @@ Boundary
 
 Missing receipt evidence stays at risk; the tool does not infer payment.
 
-Try an example Source code Reproduce the evaluation Last commit 23 December 2026
+Try an example Source code Reproduce the evaluation Last commit 25 December 2026
 
 ### ATO small business benchmark comparison tool
 
@@ -112,7 +112,7 @@ Boundary
 
 A comparison is not an audit finding or compliance conclusion.
 
-Try an example Source code Last commit 23 December 2026
+Try an example Source code Last commit 25 December 2026
 
 ### Coal LSL levy calculator
 
@@ -142,7 +142,7 @@ Boundary
 
 Does not invent arrangements, intentions or beneficiary facts.
 
-Try an example Source code Last commit 23 December 2026
+Try an example Source code Last commit 25 December 2026
 
 ### Company tax and franking worksheets
 
@@ -156,7 +156,7 @@ Boundary
 
 Requires verified income composition, distributions and ledger inputs.
 
-Try an example Source code Last commit 23 December 2026
+Try an example Source code Last commit 24 December 2026
 
 ### Ozzit
 
@@ -170,7 +170,7 @@ Boundary
 
 Calculates only. The reviewer decides the accounting treatment and the tax position.
 
-Try an example Source code Last commit 21 December 2026
+Try an example Source code Last commit 25 December 2026
 
 Control
 
@@ -188,7 +188,7 @@ Boundary
 
 READY means ready for human review, not approved or signed off.
 
-Try an example Source code Last commit 21 December 2026
+Try an example Source code Last commit 25 December 2026
 
 ### Monthly Close Controls
 
@@ -202,7 +202,7 @@ Boundary
 
 PASS applies to the configured checks. A human approves the close.
 
-Try an example Source code Last commit 23 December 2026
+Try an example Source code Last commit 25 December 2026
 
 Inspect
 
@@ -220,7 +220,7 @@ Boundary
 
 Human review required. Optional local library excerpts enter the assistant’s context; Division 7A scope stays limited.
 
-Try an example Source code Last commit 22 December 2026
+Try an example Source code Last commit 25 December 2026
 
 ## Contributions to other projects
 
@@ -576,7 +576,7 @@ A refusal is a question handed back. A limitation is an answer you should not re
 
 Each entry names the trigger, what it affects, what stays correct and the step that settles it.
 
-Published 16 September 2026. Last reviewed 23 December 2026. The 22 September review qualified PSC-1 and PSC-2 and recorded the published workbook difference. The 23 December review reran the triggers on payday-super-checker 1.0.2 and ato-benchmark-compare 1.0.3.
+Published 16 September 2026. Last reviewed 25 December 2026. The 22 September review qualified PSC-1 and PSC-2 and recorded the published workbook difference. The 23 December review reran the triggers on payday-super-checker 1.0.2 and ato-benchmark-compare 1.0.3, and the 25 December review updated the MCP server checker pin for aus-accounting-mcp 1.0.1.
 
 ## What belongs here
 
@@ -596,7 +596,7 @@ The released files hold 3 more entries. payday-super-checker 1.0.2 records PSC-3
 Recorded as PSC-1 against release payday-super-checker/v0.1.4. Release payday-super-checker/v0.1.6 (20 September 2026) makes the extrapolation an opt-in: a default run withholds the estimate for the row instead. Release payday-super-checker/v1.0.2 (23 December 2026) keeps the opt-in, and its rate table ends on 31 March 2027.
 
 Field | Detail
-Trigger | Any day in the notional earnings period falls after the last quarter recorded in the tool’s general interest charge table, and the run was started with --allow-stale-gic. Without that flag the row keeps its verdict, its days late and its shortfall and carries no SG charge estimate at all, with a caveat naming the day, the last quarter on record and the file to update. The MCP server has no equivalent option. The published server, aus-accounting-mcp 0.17.2, pins checker 0.2.3, so a result it returns never carries an extrapolated figure. The tagged 0.1.6 Excel workbook differs: it extrapolates after 31 December 2026. The workbook version note records the 0.1.7 correction and verification scope.
+Trigger | Any day in the notional earnings period falls after the last quarter recorded in the tool’s general interest charge table, and the run was started with --allow-stale-gic. Without that flag the row keeps its verdict, its days late and its shortfall and carries no SG charge estimate at all, with a caveat naming the day, the last quarter on record and the file to update. The MCP server has no equivalent option. The published server, aus-accounting-mcp 1.0.1, pins checker 1.0.2, so a result it returns never carries an extrapolated figure. The tagged 0.1.6 Excel workbook differs: it extrapolates after 31 December 2026. The workbook version note records the 0.1.7 correction and verification scope.
 Effect | With the flag, the last known quarterly rate is carried forward, so the notional earnings component under SGAA 1992 s 19A compounds at a rate the ATO has not published for that quarter. The administrative uplift under s 19B(1) is a percentage of shortfalls plus notional earnings, so every scenario with a non-zero uplift moves with the extrapolated figure. The percentage is not fixed: it spans 0% for the low estimate (clean 24-month history with a voluntary disclosure inside 30 days) to 60% for the high estimate (prior history, no disclosure). Both exposure totals move, including the low one: the notional earnings are added into each total before the uplift, so only the low estimate’s uplift component is unmoved, because 0% of a larger base is still nil. Do not read the low estimate as a rate-independent floor.
 Unaffected by this rate issue | The verdict calculation does not use the GIC table. All 6 verdicts, ON_TIME, AT_RISK, LATE, UNPAID, UNKNOWN and SKIPPED, are decided by the deadline and fund receipt tests, which never read the rate table. Deadlines, business-day arithmetic, matched and remitted amounts, and the SG shortfall itself are unaffected. The exposure estimate is the only consumer of the rate. Separately, the receipt amount limitation and the matching limitations below can affect a verdict. A sound verdict does not make the row’s figures sound: a LATE or UNPAID row carries the exposure estimate this entry qualifies when the run asked for it, and shows none on a default run past the table; a SKIPPED row has no estimate to qualify.
 Declared at runtime | Asking for the estimate is the first signal. A caveat on the result then names the table’s end date, the rate carried forward and the file to update. On a default run the caveat instead says the notional earnings and the SG charge estimate were not assessed for that row, and the 5 charge columns of report.csv are empty rather than nil. In 1.0.2, when no late or unpaid row has an estimate, the console total and the review and evidence packs also say the SG charge is not assessed.

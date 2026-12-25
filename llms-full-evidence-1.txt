@@ -156,11 +156,11 @@ View certificate (PDF) Xero trial balance export and review workflow
 
 Install commands are under Adopt. The package, release, compatibility and licence links below point to maintained records.
 
-- Aus Accounting MCP: MCP Registry, PyPI, repository, releases, engine compatibility source and GNU Affero General Public License v3.0 or later (v0.17.2).
+- Aus Accounting MCP: MCP Registry, PyPI, repository, releases, engine compatibility source and GNU Affero General Public License v3.0 or later (v1.0.1).
 - payday-super-checker: crates.io, PyPI (v1.0.2 is the final version there), repository, releases, release records and GNU Affero General Public License v3.0 or later, AGPL (v1.0.2).
 - ATO benchmarks, trust distributions and company tax: ato-benchmark-compare repository, releases and AGPL v3.0 or later (v1.0.3); Solomon’s Sword repository, releases and AGPL v3.0 or later (v1.1.2); The Exchequer Tally repository, releases and AGPL v3.0 or later (v1.0.3).
 - Agent skills and construction WIP: Australian Accounting Skills, releases and Apache License 2.0 (v0.18.0); Hardhat Ledger, releases and Apache License 2.0 (v0.18.0); TheWIPTally repository and AGPL v3.0 or later (v1.0.2).
-- Division 7A, GST review, lodgment dates and month-end close: div7a-loan-review repository, crates.io and AGPL v3.0 or later (v1.0.2); gst-review repository, crates.io and AGPL v3.0 or later (v1.2.1); lodgment-calendar repository, crates.io and AGPL v3.0 or later (v1.0.3); Monthly Close Controls repository, crates.io and AGPL v3.0 or later (v1.9.0).
+- Division 7A, GST review, lodgment dates and month-end close: div7a-loan-review repository, crates.io and AGPL v3.0 or later (v1.0.2); gst-review repository, crates.io and AGPL v3.0 or later (v1.2.1); lodgment-calendar repository, crates.io and AGPL v3.0 or later (v1.0.3); Monthly Close Controls repository, crates.io and AGPL v3.0 or later (v2.0.0).
 - Xero export and Workpaper Review Gate: xero-trial-balance-export repository, releases, release and compatibility record and AGPL v3.0 or later (v1.0.3); Workpaper Review Gate repository, release record and AGPL v3.0 or later (v1.4.2).
 - Coal LSL calculator: site repository and Apache License 2.0 (be0f154).
 
@@ -280,7 +280,7 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - repository: https://github.com/ryanduguid/australian-accounting
 - releases: https://github.com/ryanduguid/australian-accounting/releases
 - engine compatibility source: https://github.com/ryanduguid/australian-accounting/blob/main/apps/aus-accounting-mcp/pyproject.toml
-- GNU Affero General Public License v3.0 or later (v0.17.2): https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.17.2/apps/aus-accounting-mcp/LICENSE
+- GNU Affero General Public License v3.0 or later (v1.0.1): https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v1.0.1/apps/aus-accounting-mcp/LICENSE
 - crates.io: https://crates.io/crates/payday-super-checker
 - PyPI: https://pypi.org/project/payday-super-checker/
 - repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker
@@ -308,7 +308,7 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - AGPL v3.0 or later (v1.0.3): https://github.com/ryanduguid/australian-accounting/blob/lodgment-calendar/v1.0.3/packages/lodgment-calendar/LICENSE
 - Monthly Close Controls repository: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/monthly-close-control-plane
 - crates.io: https://crates.io/crates/monthly-close-control-plane
-- AGPL v3.0 or later (v1.9.0): https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.9.0/packages/monthly-close-control-plane/LICENSE
+- AGPL v3.0 or later (v2.0.0): https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v2.0.0/packages/monthly-close-control-plane/LICENSE
 - xero-trial-balance-export repository: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export
 - releases: https://github.com/ryanduguid/accounting-review-pipeline/releases
 - release and compatibility record: https://github.com/ryanduguid/accounting-review-pipeline/blob/main/packages/xero-trial-balance-export/RELEASE_NOTES.md

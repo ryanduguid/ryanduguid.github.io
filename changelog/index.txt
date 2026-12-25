@@ -13,6 +13,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+25 December 2026 | Updated the Aus Accounting MCP guide, Works with Claude, MCP Server Card, Monthly Close Controls, known limitations, release record and machine indexes for aus-accounting-mcp/v1.0.1 (native executable linking australian-tax-calculators/v2.3.7 and gst-review/v1.3.0, fixing unknown-field refusals on all 181 worksheets and unwritable --audit-log startup exit 2; 1.0.0 remains the final PyPI release), aus-accounting-connector/v0.3.0, monthly-close-control-plane/v2.0.0 (keyed HMAC-SHA256 payment-check digests) and PaulGoodman v0.17.0 (cite-check short and Act-first forms and exit codes 3 and 4).
 25 December 2026 | Updated the Reformed Agent page and llms.txt from v0.25.2 to v0.25.8, covering the v0.25.7 settings, local-only and encrypted mail fixes and v0.25.8’s approval checks on input sent to shells and interpreters.
 25 December 2026 | The JobSeeker payment calculator now works pharmaceutical allowance from 1 January 2027, at $7.20 a fortnight single and $3.60 partnered. Before, it stopped the allowance at 31 December 2026. Days in 2026 keep $7.00 and $3.50.
 24 December 2026 | The pages for ATO benchmarks, company tax and franking, trust distributions, Payday Super timing, construction WIP and Monthly Close Controls describe the 23 December releases.
@@ -268,7 +269,13 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+25 December 2026 | Monthly Close Controls | monthly-close-control-plane/v2.0.0
+25 December 2026 | Aus Accounting MCP | aus-accounting-mcp/v1.0.1
+25 December 2026 | Australian Tax Calculators | australian-tax-calculators/v2.3.7
+25 December 2026 | GST Review | gst-review/v1.3.0
+25 December 2026 | PaulGoodman | v0.17.0
 25 December 2026 | Reformed Agent | v0.25.8
+24 December 2026 | Aus Accounting Hosted Connector | aus-accounting-connector/v0.3.0
 24 December 2026 | Subcontractor ledger skills for construction and mining | v0.18.0
 24 December 2026 | Reformed Agent | v0.25.7
 24 December 2026 | Reformed Agent | v0.25.6
@@ -406,6 +413,17 @@ Published 30 August 2026. Last reviewed 24 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- Aus Accounting MCP guide: https://duguid.com.au/tools/australian-tax-ai-agents/
+- Works with Claude: https://duguid.com.au/works-with/claude/
+- MCP Server Card: https://duguid.com.au/.well-known/mcp/server-card.json
+- Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
+- known limitations: https://duguid.com.au/tools/limitations/
+- aus-accounting-mcp/v1.0.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v1.0.1
+- australian-tax-calculators/v2.3.7: https://github.com/ryanduguid/australian-accounting/releases/tag/australian-tax-calculators/v2.3.7
+- gst-review/v1.3.0: https://github.com/ryanduguid/australian-accounting/releases/tag/gst-review/v1.3.0
+- aus-accounting-connector/v0.3.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.3.0
+- monthly-close-control-plane/v2.0.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v2.0.0
+- PaulGoodman v0.17.0: https://github.com/ryanduguid/PaulGoodman/releases/tag/v0.17.0
 - Reformed Agent page: https://duguid.com.au/reformed-agent/
 - llms.txt: https://duguid.com.au/llms.txt
 - v0.25.8: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.8
@@ -415,7 +433,6 @@ Published 30 August 2026. Last reviewed 24 December 2026.
 - trust distributions: https://duguid.com.au/tools/trust-distributions/
 - Payday Super timing: https://duguid.com.au/tools/payday-super/
 - construction WIP: https://duguid.com.au/tools/wip-schedule/
-- Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
 - Australian Accounting Skills v0.18.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.18.0
 - installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - agent skills manifest: https://duguid.com.au/.well-known/agent-skills/index.json
@@ -526,7 +543,6 @@ Published 30 August 2026. Last reviewed 24 December 2026.
 - Do I need to lodge a tax return?: https://duguid.com.au/tools/individual-tax/lodgment-required/
 - aus-accounting-mcp v0.13.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.13.0
 - contractor against employee: https://duguid.com.au/tools/business-calculators/contractor-employee/
-- Aus Accounting MCP guide: https://duguid.com.au/tools/australian-tax-ai-agents/
 - aus-accounting-mcp v0.12.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.12.0
 - Ozzit v3.8.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.8.0
 - Homebrew tap: https://github.com/ryanduguid/homebrew-tap

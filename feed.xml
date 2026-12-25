@@ -8,6 +8,13 @@
   <updated>2026-12-25T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
   <entry>
+    <title>Updated the Aus Accounting MCP guide, Works with Claude, MCP Server Card…</title>
+    <link href="https://duguid.com.au/changelog/#entry-2acfed3330a97880" />
+    <id>https://duguid.com.au/changelog/#entry-2acfed3330a97880</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Updated the Aus Accounting MCP guide, Works with Claude, MCP Server Card, Monthly Close Controls, known limitations, release record and machine indexes for aus-accounting-mcp/v1.0.1 (native executable linking australian-tax-calculators/v2.3.7 and gst-review/v1.3.0, fixing unknown-field refusals on all 181 worksheets and unwritable --audit-log startup exit 2; 1.0.0 remains the final PyPI release), aus-accounting-connector/v0.3.0, monthly-close-control-plane/v2.0.0 (keyed HMAC-SHA256 payment-check digests) and PaulGoodman v0.17.0 (cite-check short and Act-first forms and exit codes 3 and 4).</summary>
+  </entry>
+  <entry>
     <title>Updated the Reformed Agent page and llms.txt from v0.25.2 to v0.25.8, covering…</title>
     <link href="https://duguid.com.au/changelog/#entry-1f0f5d1578d8c63f" />
     <id>https://duguid.com.au/changelog/#entry-1f0f5d1578d8c63f</id>
@@ -20,6 +27,41 @@
     <id>https://duguid.com.au/changelog/#entry-a779dded94f2ea19</id>
     <updated>2026-12-25T00:00:00Z</updated>
     <summary>The JobSeeker payment calculator now works pharmaceutical allowance from 1 January 2027, at $7.20 a fortnight single and $3.60 partnered. Before, it stopped the allowance at 31 December 2026. Days in 2026 keep $7.00 and $3.50.</summary>
+  </entry>
+  <entry>
+    <title>Monthly Close Controls monthly-close-control-plane/v2.0.0</title>
+    <link href="https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v2.0.0" />
+    <id>https://duguid.com.au/changelog/#entry-24869907a90a03a8</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Monthly Close Controls: release monthly-close-control-plane/v2.0.0.</summary>
+  </entry>
+  <entry>
+    <title>Aus Accounting MCP aus-accounting-mcp/v1.0.1</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v1.0.1" />
+    <id>https://duguid.com.au/changelog/#entry-c01e3092997fc405</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Aus Accounting MCP: release aus-accounting-mcp/v1.0.1.</summary>
+  </entry>
+  <entry>
+    <title>Australian Tax Calculators australian-tax-calculators/v2.3.7</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/australian-tax-calculators/v2.3.7" />
+    <id>https://duguid.com.au/changelog/#entry-8439449cf671dbb8</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Australian Tax Calculators: release australian-tax-calculators/v2.3.7.</summary>
+  </entry>
+  <entry>
+    <title>GST Review gst-review/v1.3.0</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/gst-review/v1.3.0" />
+    <id>https://duguid.com.au/changelog/#entry-5c7098c1447c3b5c</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>GST Review: release gst-review/v1.3.0.</summary>
+  </entry>
+  <entry>
+    <title>PaulGoodman v0.17.0</title>
+    <link href="https://github.com/ryanduguid/PaulGoodman/releases/tag/v0.17.0" />
+    <id>https://duguid.com.au/changelog/#entry-79996a46834368b6</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>PaulGoodman: release v0.17.0.</summary>
   </entry>
   <entry>
     <title>Reformed Agent v0.25.8</title>
@@ -160,6 +202,13 @@
     <id>https://duguid.com.au/changelog/#entry-8d06fa4288d67f4b</id>
     <updated>2026-12-24T00:00:00Z</updated>
     <summary>Each asset page in depreciation rates now opens the calculator with that asset’s effective life filled in, says when a capped life may replace it, and links to the instant asset write-off and depreciation pools calculators.</summary>
+  </entry>
+  <entry>
+    <title>Aus Accounting Hosted Connector aus-accounting-connector/v0.3.0</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.3.0" />
+    <id>https://duguid.com.au/changelog/#entry-756592f66f5b9b34</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>Aus Accounting Hosted Connector: release aus-accounting-connector/v0.3.0.</summary>
   </entry>
   <entry>
     <title>Subcontractor ledger skills for construction and mining v0.18.0</title>
