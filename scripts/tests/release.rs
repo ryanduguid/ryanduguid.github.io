@@ -422,22 +422,9 @@ fn release_claims() {
         ) = pins;
         // Both pages name the real published release and its engine pins; rewrite
         // those mentions to match the documented 0.9.0 release for this check.
-        let engine_pin = |engine: &str| {
-            record
-                .get("components")
-                .and_then(|c| c.get(MCP))
-                .and_then(|m| m.get("pinned_engines"))
-                .and_then(|p| p.get(engine))
-                .and_then(|v| match v {
-                    Json::Str(s) => Some(s.as_str()),
-                    _ => None,
-                })
-                .unwrap()
-                .to_owned()
-        };
-        let checker = engine_pin("payday-super-checker");
-        let calculators = engine_pin("australian-tax-calculators");
-        let gst = engine_pin("gst-review");
+        let checker = engine_pin(&record, "payday-super-checker");
+        let calculators = engine_pin(&record, "australian-tax-calculators");
+        let gst = engine_pin(&record, "gst-review");
         for (page, from, to) in [
             (
                 "tools/limitations/index.html",
@@ -990,16 +977,20 @@ fn published(record: &Json, key: &str) -> String {
     }
 }
 
-fn checker_pin(record: &Json) -> String {
+fn engine_pin(record: &Json, engine: &str) -> String {
     match record
         .get("components")
         .and_then(|c| c.get(MCP))
         .and_then(|c| c.get("pinned_engines"))
-        .and_then(|p| p.get("payday-super-checker"))
+        .and_then(|p| p.get(engine))
     {
         Some(Json::Str(pin)) => pin.clone(),
-        other => panic!("payday-super-checker pin: {other:?}"),
+        other => panic!("{engine} pin: {other:?}"),
     }
+}
+
+fn checker_pin(record: &Json) -> String {
+    engine_pin(record, "payday-super-checker")
 }
 
 /// The wording the MCP page kept after the registry caught up on 15 November 2026.

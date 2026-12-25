@@ -86,7 +86,7 @@
       "notes": [
         "GitHub Releases holds 1.0.1 as a self-contained native executable for Windows, macOS and Linux (x86-64 and ARM64) with no Python runtime or separate calculator binary required; 1.0.0 remains the final PyPI release and is still listed by the official MCP Registry. Older Python releases 0.3.0 (Python 3.11 to 3.13) and 0.2.12 (Python 3.10) remain available.",
         "0.6.0 adds GST coding review and BAS reconciliation through gst-review 0.1.0 and pins the Apache-2.0 releases of the payday, benchmark and Division 7A engines, which change no check, comparison or review.",
-        "The guide retains the 0.9.0 release history and the demonstration pinned to 0.2.8. The published 0.17.2 overview records how each install route gets its calculators.",
+        "The guide retains the 0.9.0 release history and the demonstration pinned to 0.2.8. The published 1.0.1 overview records how each install route runs the native executable.",
         "0.7.0 adds lodgment due-date lookup through lodgment-calendar 0.1.0 and a bundled-data freshness report. Missing facts or recorded periods remain UNKNOWN.",
         "0.7.1 pins payday-super-checker 0.2.3, whose only change is to its Employment Hero export profile. The server imports no vendor export, so no tool output changes except engine_version, now 0.2.3 for the payday tools.",
         "0.8.0 moves to the Ryan Duguid Public Attribution Licence 1.0 and lists 25 tools, up from 22, adding get_reviewed_rate, validate_abn and validate_acn. Its searches match whole words only and search_tax_rates leaves out superseded rows by default, both breaking changes. Engine pins are unchanged.",

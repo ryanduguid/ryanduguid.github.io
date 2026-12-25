@@ -82,7 +82,7 @@ Use the sample files to check what each tool accepts, refuses and explains befor
 
 Set up AI tools
 
-Last reviewed 23 December 2026.
+Last reviewed 25 December 2026.
 
 ### Latest tool releases
 
