@@ -7,6 +7,7 @@ use crate::s;
 use site_tools::{pin_rates, release_record};
 #[cfg(target_os = "linux")]
 use std::path::Path;
+#[cfg(target_os = "linux")]
 use std::process::Command;
 
 /// `site-tools build_effective_life` in `root` with its stdout or stderr on /dev/full.
@@ -41,38 +42,7 @@ fn a_usage_message_that_cannot_be_written_fails_the_command() {
 
 #[test]
 fn a_pinned_extract_that_cannot_be_written_names_the_file() {
-    let repo = tempfile::tempdir().unwrap();
-    let git = |args: &[&str]| {
-        let status = Command::new("git")
-            .current_dir(repo.path())
-            .args(args)
-            .env("GIT_AUTHOR_NAME", "Test")
-            .env("GIT_AUTHOR_EMAIL", "test@example.com")
-            .env("GIT_COMMITTER_NAME", "Test")
-            .env("GIT_COMMITTER_EMAIL", "test@example.com")
-            .status()
-            .unwrap();
-        assert!(status.success(), "git {args:?}");
-    };
-    git(&["init", "-q"]);
-    let data = repo.path().join("packages/au-tax-rates-data/data");
-    std::fs::create_dir_all(&data).unwrap();
-    for name in [
-        "car-limit-2026-27",
-        "cents-per-km-2026-27",
-        "div7a-benchmark-rate-2026-27",
-        "fbt-rate",
-        "gst-registration-threshold",
-        "instant-asset-write-off-threshold",
-        "instant-asset-write-off-threshold-from-2026-07-01",
-        "medicare-levy-rate",
-        "resident-tax-rates-2026-27",
-        "super-guarantee-rate-2026-27",
-    ] {
-        std::fs::write(data.join(format!("{name}.json")), r#"{"value": 1}"#).unwrap();
-    }
-    git(&["add", "."]);
-    git(&["commit", "-q", "-m", "seed", "--no-gpg-sign"]);
+    let repo = crate::rates_checkout(1);
     // The site root has no scripts/ folder, so the extract has nowhere to go.
     let site = tempfile::tempdir().unwrap();
     let error = pin_rates::run(site.path(), &s(&[repo.path().to_str().unwrap()])).unwrap_err();
