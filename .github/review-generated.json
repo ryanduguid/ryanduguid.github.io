@@ -256,6 +256,7 @@
     "tools/xero-trial-balance/index.txt",
     "works-with/claude/index.txt",
     "works-with/index.txt",
+    "works-with/myob/index.txt",
     "works-with/xero/index.txt"
   ],
   "build": [
