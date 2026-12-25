@@ -3117,7 +3117,14 @@ fn evidence_results_name_published_releases_and_limits() {
     let record = json("scripts/release_record.json");
     let components = get(&record, "components");
     let published = |name: &str| text_of(get(get(get(components, name), "published"), "version"));
-    let div7a = text_of(get(
+    let div7a_python = text_of(get(
+        get(
+            get(get(components, "aus-accounting-mcp"), "documented"),
+            "pinned_engines",
+        ),
+        "div7a-loan-review",
+    ));
+    let div7a_rust = text_of(get(
         get(get(components, "aus-accounting-mcp"), "pinned_engines"),
         "div7a-loan-review",
     ));
@@ -3128,7 +3135,7 @@ fn evidence_results_name_published_releases_and_limits() {
             "Aus Accounting MCP {}, the published release",
             published("aus-accounting-mcp")
         ),
-        format!("Its repayment code and rate table are unchanged to the published {div7a}"),
+        format!("Its repayment code and rate table are unchanged to the published {div7a_python}"),
         // Tree::text joins text nodes with a space, so the comma after </code> follows one.
         "listed 25 local tools on 13 November 2026, including get_reviewed_rate , validate_abn and validate_acn".to_owned(),
         format!(
@@ -3137,7 +3144,7 @@ fn evidence_results_name_published_releases_and_limits() {
         ),
         "12,800 fictional cases with no repayments".to_owned(),
         "covers the repayment figure only".to_owned(),
-        "not rerun on later releases or the Rust release, 1.0.2".to_owned(),
+        format!("not rerun on later releases or the Rust release, {div7a_rust}"),
     ] {
         assert!(text.contains(&claim), "{claim}");
     }
