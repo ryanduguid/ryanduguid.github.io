@@ -132,3 +132,43 @@ pub(crate) fn run_in_isolated_child(
         "isolated child {test_name} did not run exactly one test:\nstdout:\n{stdout}\nstderr:\n{stderr}",
     );
 }
+
+/// A git checkout holding the 10 records `pin_rates_dataset` pins.
+pub(crate) fn rates_checkout(value: i64) -> tempfile::TempDir {
+    let dir = tempfile::tempdir().unwrap();
+    for name in [
+        "car-limit-2026-27",
+        "cents-per-km-2026-27",
+        "div7a-benchmark-rate-2026-27",
+        "fbt-rate",
+        "gst-registration-threshold",
+        "instant-asset-write-off-threshold",
+        "instant-asset-write-off-threshold-from-2026-07-01",
+        "medicare-levy-rate",
+        "resident-tax-rates-2026-27",
+        "super-guarantee-rate-2026-27",
+    ] {
+        let path = dir
+            .path()
+            .join(format!("packages/au-tax-rates-data/data/{name}.json"));
+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+        std::fs::write(path, format!(r#"{{"value": {value}}}"#)).unwrap();
+    }
+    for args in [
+        &["init", "-q"][..],
+        &["add", "."],
+        &["commit", "-q", "-m", "seed", "--no-gpg-sign"],
+    ] {
+        let status = std::process::Command::new("git")
+            .current_dir(dir.path())
+            .args(args)
+            .env("GIT_AUTHOR_NAME", "Test")
+            .env("GIT_AUTHOR_EMAIL", "test@example.com")
+            .env("GIT_COMMITTER_NAME", "Test")
+            .env("GIT_COMMITTER_EMAIL", "test@example.com")
+            .status()
+            .unwrap();
+        assert!(status.success(), "git {args:?}");
+    }
+    dir
+}
