@@ -216,6 +216,20 @@ pub(crate) fn copy_tree(
     destination: &Path,
     skip: &dyn Fn(&Path) -> bool,
 ) -> Result<(), String> {
+    copy_tree_with(source, destination, skip, &mut None)
+}
+
+type LinkFn<'a> = &'a dyn Fn(&Path, &Path) -> std::io::Result<()>;
+
+/// Shared tree copier; when `link` holds `Some`, files are hard-linked until the first
+/// link failure, after which the rest of the tree is copied. Callers passing `Some` must
+/// treat `destination` as read-only (as `SITE_CHECKED` is).
+fn copy_tree_with(
+    source: &Path,
+    destination: &Path,
+    skip: &dyn Fn(&Path) -> bool,
+    link: &mut Option<LinkFn<'_>>,
+) -> Result<(), String> {
     let os = |e: std::io::Error, path: &Path| {
         crate::py::oserror_str(&e, &path.to_string_lossy(), crate::py::OsStyle::Native)
     };
@@ -229,8 +243,9 @@ pub(crate) fn copy_tree(
         }
         let target = destination.join(entry.file_name());
         if path.is_dir() {
-            copy_tree(&path, &target, skip)?;
-        } else {
+            copy_tree_with(&path, &target, skip, link)?;
+        } else if !link.is_some_and(|f| f(&path, &target).is_ok()) {
+            *link = None;
             std::fs::copy(&path, &target).map_err(|e| os(e, &path))?;
         }
     }
@@ -262,7 +277,11 @@ impl Host for System<'_> {
         self.temporary = Some(temporary);
         // Add only the tooling and fixtures the checks need beside the built files.
         // Copying public source files here would hide omissions from Jekyll's output.
-        copy_tree(rendered, &checked, &|_| false)?;
+        // Hard-link the rendered output when the filesystem allows it; SITE_CHECKED is
+        // read-only, and any link failure (such as cross-device temp dirs) falls back
+        // to copying for the rest of the tree.
+        let mut link: Option<LinkFn<'_>> = Some(&|from, to| std::fs::hard_link(from, to));
+        copy_tree_with(rendered, &checked, &|_| false, &mut link)?;
         let crate_target = self.root.join("scripts").join("target");
         let skip = |path: &Path| {
             path.file_name().is_some_and(|n| n == "__pycache__") || path == crate_target
@@ -286,6 +305,19 @@ impl Host for System<'_> {
             if source.is_dir() {
                 copy_tree(&source, &target, &skip)?;
             } else {
+                // Unlink before copying so an overlay file can never overwrite a
+                // hard-linked file inside `rendered` if one ever appeared there.
+                match std::fs::remove_file(&target) {
+                    Ok(()) => {}
+                    Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+                    Err(e) => {
+                        return Err(crate::py::oserror_str(
+                            &e,
+                            &target.to_string_lossy(),
+                            crate::py::OsStyle::Errno,
+                        ));
+                    }
+                }
                 std::fs::copy(&source, &target).map_err(|e| {
                     crate::py::oserror_str(&e, &source.to_string_lossy(), crate::py::OsStyle::Errno)
                 })?;
@@ -504,11 +536,202 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
 #[cfg(test)]
 mod tests {
     use super::selection::paragraph_spans;
+    use super::{Host, LinkFn, System, copy_tree, copy_tree_with};
+    use std::cell::Cell;
+    use std::path::Path;
 
     #[test]
     fn paragraph_masking_refuses_offsets_that_point_at_different_text() {
         let source: Vec<char> = "<p>cost</p>".chars().collect();
         assert_eq!(paragraph_spans(&source, "<p>cost</p>"), Some(vec![(3, 7)]));
         assert_eq!(paragraph_spans(&source, "<p>date</p>"), None);
+    }
+
+    #[test]
+    fn copy_tree_copies_independent_files_so_mutation_and_removal_preserve_source() {
+        let dir = tempfile::tempdir().unwrap();
+        let src = dir.path().join("src");
+        let dst = dir.path().join("dst");
+        std::fs::create_dir_all(src.join("a")).unwrap();
+        std::fs::create_dir_all(src.join("skip")).unwrap();
+        std::fs::write(src.join("a/one.txt"), "original").unwrap();
+        std::fs::write(src.join("skip/ignored.txt"), "ignored").unwrap();
+
+        copy_tree(&src, &dst, &|p| p.file_name().is_some_and(|n| n == "skip")).unwrap();
+
+        assert!(!dst.join("skip").exists());
+        assert_eq!(
+            std::fs::read_to_string(dst.join("a/one.txt")).unwrap(),
+            "original"
+        );
+        std::fs::write(dst.join("a/one.txt"), "mutated").unwrap();
+        std::fs::remove_file(dst.join("a/one.txt")).unwrap();
+        assert_eq!(
+            std::fs::read_to_string(src.join("a/one.txt")).unwrap(),
+            "original"
+        );
+    }
+
+    #[test]
+    fn copy_tree_with_hard_links_and_removing_destination_preserves_source() {
+        let dir = tempfile::tempdir().unwrap();
+        let src = dir.path().join("src");
+        let dst = dir.path().join("dst");
+        std::fs::create_dir_all(src.join("sub")).unwrap();
+        std::fs::write(src.join("index.html"), "home").unwrap();
+        std::fs::write(src.join("sub/page.html"), "page").unwrap();
+
+        let calls = Cell::new(0usize);
+        let link_fn = |from: &Path, to: &Path| {
+            calls.set(calls.get() + 1);
+            std::fs::hard_link(from, to)
+        };
+        let mut link: Option<LinkFn<'_>> = Some(&link_fn);
+        copy_tree_with(&src, &dst, &|_| false, &mut link).unwrap();
+
+        assert_eq!(calls.get(), 2);
+        assert!(link.is_some());
+        assert_eq!(
+            std::fs::read_to_string(dst.join("index.html")).unwrap(),
+            "home"
+        );
+        assert_eq!(
+            std::fs::read_to_string(dst.join("sub/page.html")).unwrap(),
+            "page"
+        );
+        std::fs::remove_file(dst.join("index.html")).unwrap();
+        std::fs::remove_dir_all(&dst).unwrap();
+        assert_eq!(
+            std::fs::read_to_string(src.join("index.html")).unwrap(),
+            "home"
+        );
+        assert_eq!(
+            std::fs::read_to_string(src.join("sub/page.html")).unwrap(),
+            "page"
+        );
+    }
+
+    #[test]
+    fn copy_tree_with_falls_back_to_copy_for_rest_of_tree_after_link_error() {
+        let dir = tempfile::tempdir().unwrap();
+        let src = dir.path().join("src");
+        let dst = dir.path().join("dst");
+        std::fs::create_dir_all(src.join("a")).unwrap();
+        std::fs::create_dir_all(src.join("b")).unwrap();
+        std::fs::write(src.join("a/one.txt"), "one").unwrap();
+        std::fs::write(src.join("b/two.txt"), "two").unwrap();
+        std::fs::write(src.join("three.txt"), "three").unwrap();
+
+        let calls = Cell::new(0usize);
+        let fail_link = |_: &Path, _: &Path| {
+            calls.set(calls.get() + 1);
+            Err(std::io::Error::from(std::io::ErrorKind::CrossesDevices))
+        };
+        let mut link: Option<LinkFn<'_>> = Some(&fail_link);
+        copy_tree_with(&src, &dst, &|_| false, &mut link).unwrap();
+
+        assert_eq!(calls.get(), 1);
+        assert!(link.is_none());
+        for (rel, expected) in [
+            ("a/one.txt", "one"),
+            ("b/two.txt", "two"),
+            ("three.txt", "three"),
+        ] {
+            assert_eq!(std::fs::read_to_string(dst.join(rel)).unwrap(), expected);
+            std::fs::write(dst.join(rel), "changed").unwrap();
+            std::fs::remove_file(dst.join(rel)).unwrap();
+            assert_eq!(std::fs::read_to_string(src.join(rel)).unwrap(), expected);
+        }
+    }
+
+    #[test]
+    fn system_checked_overlay_unlinks_before_copy_so_rendered_file_is_preserved() {
+        let dir = tempfile::tempdir().unwrap();
+        let rendered = dir.path().join("_site");
+        std::fs::create_dir_all(rendered.join("assets")).unwrap();
+        std::fs::write(rendered.join("index.html"), "<html></html>").unwrap();
+        std::fs::write(
+            rendered.join("assets/social-card-template.svg"),
+            "rendered-content",
+        )
+        .unwrap();
+        for d in [
+            "scripts",
+            "_data",
+            "_includes",
+            "_layouts",
+            ".agents",
+            "docs",
+            "assets",
+        ] {
+            std::fs::create_dir_all(dir.path().join(d)).unwrap();
+        }
+        std::fs::write(dir.path().join("README.md"), "readme").unwrap();
+        std::fs::write(dir.path().join("_config.yml"), "config").unwrap();
+        std::fs::write(
+            dir.path().join("assets/social-card-template.svg"),
+            "source-content",
+        )
+        .unwrap();
+
+        let mut sys = System::new(dir.path());
+        let checked = sys.checked(&rendered).unwrap();
+
+        assert_eq!(
+            std::fs::read_to_string(checked.join("assets/social-card-template.svg")).unwrap(),
+            "source-content"
+        );
+        assert_eq!(
+            std::fs::read_to_string(rendered.join("assets/social-card-template.svg")).unwrap(),
+            "rendered-content"
+        );
+        std::fs::write(
+            checked.join("assets/social-card-template.svg"),
+            "overwritten",
+        )
+        .unwrap();
+        assert_eq!(
+            std::fs::read_to_string(rendered.join("assets/social-card-template.svg")).unwrap(),
+            "rendered-content"
+        );
+        assert_eq!(
+            std::fs::read_to_string(dir.path().join("assets/social-card-template.svg")).unwrap(),
+            "source-content"
+        );
+        std::fs::remove_file(checked.join("index.html")).unwrap();
+        assert_eq!(
+            std::fs::read_to_string(rendered.join("index.html")).unwrap(),
+            "<html></html>"
+        );
+    }
+
+    #[test]
+    fn system_checked_propagates_non_not_found_unlink_error() {
+        let dir = tempfile::tempdir().unwrap();
+        let rendered = dir.path().join("_site");
+        std::fs::create_dir_all(rendered.join("README.md")).unwrap();
+        for d in [
+            "scripts",
+            "_data",
+            "_includes",
+            "_layouts",
+            ".agents",
+            "docs",
+            "assets",
+        ] {
+            std::fs::create_dir_all(dir.path().join(d)).unwrap();
+        }
+        std::fs::write(dir.path().join("README.md"), "readme").unwrap();
+        std::fs::write(dir.path().join("_config.yml"), "config").unwrap();
+        std::fs::write(
+            dir.path().join("assets/social-card-template.svg"),
+            "source-content",
+        )
+        .unwrap();
+
+        let mut sys = System::new(dir.path());
+        let err = sys.checked(&rendered).unwrap_err();
+        assert!(err.contains("README.md"), "{err}");
+        assert!(rendered.join("README.md").is_dir());
     }
 }
