@@ -64,6 +64,16 @@ At 95 or more, 14% | 2026-27, balance $500,000.00, age 95, 365 days | Before rou
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What percentage factors set the minimum annual payment from an account-based pension?
+
+Under Schedule 7 of the SIS Regulations 1994 for 2024-25 to 2027-28, the factor on the 1 July balance is 4% under 65, 5% for 65 to 74, 6% for 75 to 79 and 7% for 80 to 84. Higher age tiers are 9% (85 to 89), 11% (90 to 94) and 14% (95 or over), rounded to the nearest $10 ($5 up).
+
+### Is a minimum pension payment required in the first year if the pension starts in June?
+
+No. A pension starting on or after 1 June requires no minimum payment for that income year; earlier start dates pro-rate the minimum by days to 30 June, whilst a transition to retirement pension keeps a 10% maximum that is not pro-rated.
+
 ## Related
 
 - Transfer balance calculator

@@ -66,6 +66,16 @@ A repayment made on 31 May 2026 comes off before indexation; cents are dropped (
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What are the HELP indexation rates for 1 June 2025 and 1 June 2026?
+
+Under section 140-5 of the Higher Education Support Act 2003 and ATO rates, HELP debt indexed by 3.2% on 1 June 2025 (after the 20% reduction under sections 140-26 and 137-19A) and by 2.8% on 1 June 2026, with cents dropped.
+
+### Does making a voluntary HELP repayment before 1 June reduce indexation?
+
+Yes. Voluntary repayments received from the previous 1 June to 31 May are subtracted before indexation is applied on 1 June, whereas a repayment made on or after 1 June comes off the already indexed balance.
+
 ## Related
 
 - Study and training loan calculator

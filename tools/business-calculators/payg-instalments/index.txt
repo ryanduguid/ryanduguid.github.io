@@ -66,6 +66,16 @@ A credit for the second instalment is refused | Varied amount, instalment 2; est
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What is the difference between PAYG instalment Option 1 (amount) and Option 2 (rate)?
+
+Option 1 pays the quarterly instalment amount at label T7 (including the 2026-27 5% GDP adjustment, or 4% for early balancers whose income year starts 1 January, 1 February or 1 March 2026) or a varied amount. Option 2 multiplies quarterly instalment income (T1) by the instalment rate (T2 or varied T3).
+
+### How are cents rounded on BAS PAYG instalment labels?
+
+Under ATO activity statement instructions, no intermediate step rounds and final BAS instalment and variation credit figures are dropped to whole dollars, whilst varied instalment rates keep 2 decimal places.
+
 ## Related
 
 - 2026-27 BAS due dates

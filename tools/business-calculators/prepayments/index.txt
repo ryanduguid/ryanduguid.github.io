@@ -67,6 +67,16 @@ An individual’s non-business prepayment for 2 years: apportioned | 2025-26; an
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When is a prepaid business expense immediately deductible under the 12-month rule?
+
+For 2020-21 to 2026-27 under section 82KZM of the ITAA 1936, an entity with aggregated turnover under $50 million (not opting into section 82KZMD) or an individual’s non-business expense can deduct a prepayment immediately. It must not be a section 82KZME tax shelter arrangement, and the eligible service period must be 12 months or less ending by the next income year.
+
+### Which prepaid amounts count as excluded expenditure deducted when incurred?
+
+Under section 82KZL(1), expenditure under $1,000, amounts required by a law or court order and salary or wages under a contract of service are excluded expenditure and deductible in full when incurred.
+
 ## Related
 
 - Borrowing expenses calculator

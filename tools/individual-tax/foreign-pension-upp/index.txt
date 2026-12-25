@@ -76,6 +76,16 @@ Dutch SVB pension with no deductible amount worked out: 25% | 2025-26, dutch svb
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does section 27H calculate the deductible undeducted purchase price of a foreign pension?
+
+Under section 27H of the ITAA 1936, the annual deductible amount excluded from assessable income is your share of the annuity times the undeducted purchase price less any residual capital value, divided by the relevant number. The exclusion cannot exceed the pension received.
+
+### Does the calculator include the ATO’s UK State Pension and Dutch SVB shortcuts?
+
+Yes. For 2025-26 under the ATO’s question D11 instructions, the calculator also computes 8% for a UK State Pension in category A or category B (widow’s), nil for category C or D and 25% for a Dutch SVB pension whose deductible amount cannot be worked out.
+
 ## Related
 
 - 183-day residency day count

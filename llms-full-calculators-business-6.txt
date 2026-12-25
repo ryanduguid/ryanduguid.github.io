@@ -588,6 +588,16 @@ A credit for the second instalment is refused | Varied amount, instalment 2; est
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What is the difference between PAYG instalment Option 1 (amount) and Option 2 (rate)?
+
+Option 1 pays the quarterly instalment amount at label T7 (including the 2026-27 5% GDP adjustment, or 4% for early balancers whose income year starts 1 January, 1 February or 1 March 2026) or a varied amount. Option 2 multiplies quarterly instalment income (T1) by the instalment rate (T2 or varied T3).
+
+### How are cents rounded on BAS PAYG instalment labels?
+
+Under ATO activity statement instructions, no intermediate step rounds and final BAS instalment and variation credit figures are dropped to whole dollars, whilst varied instalment rates keep 2 decimal places.
+
 ## Related
 
 - 2026-27 BAS due dates
@@ -719,6 +729,16 @@ Other lump sums in the same year share the low rate cap, which the page does not
 2027-28’s untaxed plan cap is not yet published | 2027-28; member; paid 1 October 2027; lump sum $300,000.00 from an interest of $300,000.00 with $30,000.00 tax free; untaxed element $80,000.00; born 1 May 1964; no service before 1 July 1983; untaxed plan cap used $0.00 | Refused: choose an income year from 2020-21 to 2026-27; the untaxed plan cap for 2027-28 is not yet published
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### Which super benefit tax and withholding calculations does this calculator cover?
+
+For a complying super fund, the super lump sum tax calculator works out maximum income tax before Medicare levy on lump sums (2020-21 to 2026-27) and Schedule 12 withholding (from 13 October 2020). It also calculates Schedule 13, Part A income stream withholding (2024-25 to 2026-27) and departing Australia superannuation payment tax (2025-26 to 2027-28).
+
+### How does the proportioning rule split a super lump sum into tax-free and taxable components?
+
+A lump sum’s tax-free component matches the tax-free proportion of the super interest just before payment (rounded to the cent), whilst the remainder is the taxable component (element taxed or untaxed in the fund).
 
 ## Related
 
@@ -927,84 +947,3 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Luxury car tax calculator: https://duguid.com.au/tools/business-calculators/luxury-car-tax/
 - Vehicle classifier: https://duguid.com.au/tools/business-calculators/vehicle-class/
 - Insurance duty calculator for the duty in a car insurance premium: https://duguid.com.au/tools/business-calculators/insurance-duty/
-
----
-
-# Insurance duty calculator: every state, 2026-27
-
-Source: https://duguid.com.au/tools/business-calculators/insurance-duty/
-
-> Insurance duty on one general insurance premium in each state and territory for 2026-27, by the class each Act sets, with the exact figure and the cent amount.
-
-# Insurance duty calculator
-
-Duty on one general insurance premium in any state or territory, for 2026-27.
-
-Published 27 November 2026. Last checked 24 November 2026.
-
-JavaScript runs the calculator; formulas and sources follow below.
-
-Duty on one general insurance premium
-
-Premium (AUD)
-
-State or territory and class of insurance New South Wales: Type A: general insurance other than Type B or C New South Wales: Type B: motor vehicle, aviation, disability income, occupational indemnity or health insurance New South Wales: Type C: crop and livestock insurance Victoria: General insurance other than business insurance Victoria: Business insurance Queensland: Class 1 general insurance Queensland: Class 2 general insurance Queensland: CTP insurance Western Australia: General insurance South Australia: Insurance other than life insurance Tasmania: General insurance Australian Capital Territory: General insurance Northern Territory: General insurance for one year or less
-
-Day the contract was effected or renewed, in 2026-27
-
-Northern Territory only: issued or renewed for more than one year No Yes
-
-New South Wales Type C only: day the policy was taken out
-
-Calculate
-
-Enter the premium the duty is charged on, as the insurer states it. Only the questions for the chosen state or territory are used.
-
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: VIC General insurance other than business insurance; premium $1,000.00; effected 2026-09-01. Premium $1,000.00 Rate 10% Insurance duty $100.00 Duties Act 2000 (Vic) s 179(1): 10% of the premium.
-
-## How the insurance duty calculator works
-
-The calculator works out the duty on one general insurance premium for a contract effected or renewed in 2026-27, at the rate each state’s Act sets for the class you choose. New South Wales charges 9% (Type A) or 5% (Type B), and Type C at 2.5% only for a policy taken out by 31 December 2017; Victoria 10%, or 7% for business insurance; Queensland 9% for class 1 and class 2, and 10 cents on each CTP premium; Western Australia, Tasmania and the Northern Territory 10%; South Australia 11%; and nil in the ACT, whose duty ended on 1 July 2017. The duty is rounded to the cent, half up, with the exact figure kept. It is a port of the insurance-duty command in the australian-accounting repository, checked against that command case by case.
-
-## What the insurance duty calculator does not cover
-
-The calculator does not decide which class a policy falls in, what the premium includes, or whether an exemption applies: you state those facts. It does not work life insurance, Queensland accident insurance or CTP insurance outside Queensland, and it refuses a Northern Territory policy for more than one year, whose charge on a whole-term premium the Act leaves unsettled. It does not add GST, the fire services levy or other charges. Results are planning estimates: check them against the insurer’s notice.
-
-Wrong figure or missing case? Report it on GitHub, without client details.
-
-## Worked example
-
-In Victoria, a general insurance premium of $1,000 on a contract effected on 1 September 2026 carries $100 of insurance duty in 2026-27. The calculator above opens on this case.
-
-## Boundary cases
-
-Sources & method
-
-The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
-
-3 boundary cases
-
-Boundary cases: Insurance duty calculator
-
-Case | Inputs | Result
-Victoria, general insurance: 10% of the premium | VIC General insurance other than business insurance; premium $1,000.00; effected 2026-09-01 | Duty $100.00
-South Australia: 11%, rounded to the cent | SA Insurance other than life insurance; premium $1,234.56; effected 2026-09-01 | Duty $135.80
-New South Wales Type C taken out before 2018: 2.5% | NSW Type C; premium $2,000.00; effected 2026-09-01; policy taken out 2017-06-30 | Duty $50.00
-
-One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
-
-## Related
-
-- GST calculator
-- Workers compensation premium calculator
-
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
-
-## Links
-
-- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/insurance-duty/
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 110 business calculators: https://duguid.com.au/tools/business-calculators/
-- GST calculator: https://duguid.com.au/tools/business-calculators/gst/
-- Workers compensation premium calculator: https://duguid.com.au/tools/business-calculators/workers-compensation/

@@ -260,7 +260,7 @@ Published 25 October 2026. Last reviewed 25 December 2026.
 
 Aus Accounting MCP gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing, BAS reconciliation and 181 tax worksheets. GitHub Releases holds v1.0.1; PyPI holds 1.0.0 as its final release and the official MCP Registry still lists 1.0.0.
 
-For quick checks in Claude’s web app, the hosted connector v0.3.0 offers 8 stateless tools at https://duguid.com.au/mcp (serving 159 of 181 worksheet kinds). It runs without an API key until 31 March 2027 00:00 UTC (11 am AEDT). For the full tool set, run the local stdio server in Claude Code or Claude Desktop. The v1.0.1 client integration guide covers manual setup.
+For quick checks in Claude’s web app, the hosted connector v0.3.0 offers 8 stateless tools at https://duguid.com.au/mcp (serving 159 of 181 worksheet kinds). It runs without an API key until 31 March 2027 00:00 UTC (11 am AEDT). Release v0.4.0 is published on GitHub Releases (linking australian-tax-calculators 2.3.7 and scoping the 31 March 2027 00:00 UTC GIC cutoff to calc_payday_super_deadline whilst serving the other 7 tools through 29 June 2027 UTC and stopping on 30 June 2027 00:00 UTC; from 31 March 2027 UTC the 3 interest-bearing worksheet kinds inside calculate_tax_worksheet still fail closed and get_data_freshness reports OUTSIDE_RECORDED_PERIOD), awaiting production deploy; verify x-connector-release before use. For the full tool set, run the local stdio server in Claude Code or Claude Desktop. The v1.0.1 client integration guide covers manual setup.
 
 ### Preparation through accounting skills
 
@@ -326,6 +326,7 @@ For Xero report access, use the separate Xero exporter guide. Return to Works wi
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
 - v1.0.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v1.0.1
 - hosted connector v0.3.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.3.0
+- v0.4.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.0
 - v1.0.1 client integration guide: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v1.0.1/apps/aus-accounting-mcp/README.md#client-integration
 - Australian Accounting Skills v0.18.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.18.0
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/

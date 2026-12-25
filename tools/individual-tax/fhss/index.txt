@@ -94,6 +94,16 @@ Partial release in the income year after determination | ATO determination: conc
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How are concessional and non-concessional voluntary contributions released under the FHSS scheme?
+
+Under Schedule 1 to the Taxation Administration Act 1953 (sections 138-30 to 138-40), an FHSS release includes 85% of eligible concessional contributions, 100% of eligible non-concessional contributions and deemed associated earnings calculated at the shortfall interest charge rate.
+
+### How is an assessable FHSS release taxed and what offset applies?
+
+Under Division 313 of the ITAA 1997, the concessional component and associated earnings (or, on a partial release, gross released less the non-concessional component, floored at zero) form your assessable FHSS released amount in the release request year. You receive a 30% non-refundable offset, with 17% fallback PAYG withholding under Taxation Administration Regulations 2017 (regs 26 and 53A) if the ATO cannot estimate your rate.
+
 ## Related
 
 - First home owner grant calculator

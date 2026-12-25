@@ -87,6 +87,16 @@ Pre-CGT asset on relationship breakdown: refused (s 126-5(6)) | 2025-26; Subdivi
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which 3 CGT roll-overs does this calculator model for 2020-21 to 2026-27?
+
+The CGT roll-overs calculator models marriage or relationship breakdown roll-overs (Subdivision 126-A), small business roll-overs including replacement asset periods and CGT events J5 and J6 (Subdivision 152-E) and disposals to a wholly-owned company (Subdivision 122-A).
+
+### Under a Subdivision 126-A marriage breakdown roll-over, what cost base does the transferee inherit?
+
+When Subdivision 126-A conditions are met for CGT event A1 or B1, the transferor’s capital gain or loss is disregarded. Under section 126-5(5), the first element of the transferee’s cost base and reduced cost base equals the transferor’s, and the original acquisition date carries over for the CGT discount.
+
 ## Related
 
 - Small business CGT concessions checker

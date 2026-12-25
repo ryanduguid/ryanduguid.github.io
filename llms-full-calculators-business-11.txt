@@ -229,6 +229,16 @@ An amount forgone above the provisional net forgiven amount is refused | 2025-26
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### In what order does Division 245 apply a net forgiven commercial debt?
+
+Under Division 245 of the ITAA 1997, the total net forgiven amount reduces deductible tax losses first (section 245-115), then earlier net capital losses (section 245-130), then listed deductible expenditure (section 245-145) and finally CGT asset cost bases.
+
+### Which forgiven debts are excluded from Division 245 under section 245-40?
+
+Section 245-40 excludes fringe benefit debt waivers, amounts already assessable under another provision, bankruptcy, wills, debts forgiven for natural love and affection, tax-related liabilities and Division 290 civil penalties.
+
 ## Related
 
 - Book-to-tax calculator
@@ -338,6 +348,16 @@ Pre-CGT asset on relationship breakdown: refused (s 126-5(6)) | 2025-26; Subdivi
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which 3 CGT roll-overs does this calculator model for 2020-21 to 2026-27?
+
+The CGT roll-overs calculator models marriage or relationship breakdown roll-overs (Subdivision 126-A), small business roll-overs including replacement asset periods and CGT events J5 and J6 (Subdivision 152-E) and disposals to a wholly-owned company (Subdivision 122-A).
+
+### Under a Subdivision 126-A marriage breakdown roll-over, what cost base does the transferee inherit?
+
+When Subdivision 126-A conditions are met for CGT event A1 or B1, the transferor’s capital gain or loss is disregarded. Under section 126-5(5), the first element of the transferee’s cost base and reduced cost base equals the transferor’s, and the original acquisition date carries over for the CGT discount.
+
 ## Related
 
 - Small business CGT concessions checker
@@ -431,6 +451,16 @@ Net exempt income of $8,000 absorbs $8,000 of the earlier losses before any choi
 Choosing a nil amount leaves every earlier loss to carry forward | 2025-26; accounting profit $40,000.00; Fines (permanent, add) $1,500.00; net exempt income $0.00; earlier tax losses $25,000.00; tax losses chosen $0.00 | Permanent additions $1,500.00, permanent subtractions $0.00, temporary additions $0.00, temporary subtractions $0.00, net income before tax losses $41,500.00, excess deductions $0.00, net exempt income left $0.00, losses against net exempt income $0.00, taxable income $41,500.00, tax loss for the year $0.00, losses carried forward $25,000.00, temporary difference change $0.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does the book-to-tax calculator move from accounting profit to taxable income?
+
+Starting from accounting profit before tax (AASB 112 paragraph 5) for 2020-21 to 2026-27, the calculator adds or subtracts permanent and temporary reconciling items, applies net exempt income and deducts eligible earlier tax losses under section 36-17 of the ITAA 1997.
+
+### Does the calculator test continuity of ownership or business continuity for prior losses?
+
+No. Enter only earlier tax losses already verified as eligible under Subdivision 165-A; the worksheet refuses companies that fail Subdivision 165-B, carry losses back, have excess franking offsets or belong to a consolidated group.
 
 ## Related
 

@@ -975,7 +975,7 @@ Published 25 October 2026. Last reviewed 25 December 2026.
 
 Aus Accounting MCP gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing, BAS reconciliation and 181 tax worksheets. GitHub Releases holds v1.0.1; PyPI holds 1.0.0 as its final release and the official MCP Registry still lists 1.0.0.
 
-For quick checks in Claude’s web app, the hosted connector v0.3.0 offers 8 stateless tools at https://duguid.com.au/mcp (serving 159 of 181 worksheet kinds). It runs without an API key until 31 March 2027 00:00 UTC (11 am AEDT). For the full tool set, run the local stdio server in Claude Code or Claude Desktop. The v1.0.1 client integration guide covers manual setup.
+For quick checks in Claude’s web app, the hosted connector v0.3.0 offers 8 stateless tools at https://duguid.com.au/mcp (serving 159 of 181 worksheet kinds). It runs without an API key until 31 March 2027 00:00 UTC (11 am AEDT). Release v0.4.0 is published on GitHub Releases (linking australian-tax-calculators 2.3.7 and scoping the 31 March 2027 00:00 UTC GIC cutoff to calc_payday_super_deadline whilst serving the other 7 tools through 29 June 2027 UTC and stopping on 30 June 2027 00:00 UTC; from 31 March 2027 UTC the 3 interest-bearing worksheet kinds inside calculate_tax_worksheet still fail closed and get_data_freshness reports OUTSIDE_RECORDED_PERIOD), awaiting production deploy; verify x-connector-release before use. For the full tool set, run the local stdio server in Claude Code or Claude Desktop. The v1.0.1 client integration guide covers manual setup.
 
 ### Preparation through accounting skills
 
@@ -1041,6 +1041,7 @@ For Xero report access, use the separate Xero exporter guide. Return to Works wi
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
 - v1.0.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v1.0.1
 - hosted connector v0.3.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.3.0
+- v0.4.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.0
 - v1.0.1 client integration guide: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v1.0.1/apps/aus-accounting-mcp/README.md#client-integration
 - Australian Accounting Skills v0.18.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.18.0
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
@@ -1262,7 +1263,7 @@ Published products expose release assets through the release pages linked above.
 - australian-accounting: attestations; release workflows for Aus Accounting MCP, Payday Super, ATO benchmarks, trust distributions and company tax. Earlier definitions are at each last Python release: Payday Super at payday-super-checker/v0.2.3, ATO benchmarks at ato-benchmark-compare/v0.2.2, trust distributions at solomons-sword/v0.3.2 and company tax at the-exchequer-tally/v0.2.0
 - australian-accounting-skills (Hardhat Ledger included): attestations; release workflow
 - accounting-review-pipeline (Xero export): attestations; the release workflow and its last Python definition: Xero trial balance export at xero-trial-balance-export/v0.1.15
-- Shared across repositories: Release Policy workflows for releases, provenance attestations and Python package checks
+- Shared across repositories: Release Policy (v0.20.0) workflows for releasing Python packages, Rust binaries, source archives and skill packs with checksums, provenance attestations and attribution checks
 
 Passing tests proves only the specified behaviour under the tested conditions. It does not prove a real-world accounting conclusion or a client outcome.
 
@@ -1422,6 +1423,7 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - release workflow: https://github.com/ryanduguid/accounting-review-pipeline/actions/workflows/release-xero-trial-balance-export.yml
 - Xero trial balance export at xero-trial-balance-export/v0.1.15: https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v0.1.15/.github/workflows/release-xero-trial-balance-export.yml
 - Release Policy: https://github.com/ryanduguid/release-policy
+- v0.20.0: https://github.com/ryanduguid/release-policy/releases/tag/v0.20.0
 - Guidance for AI Adoption: https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices/guidance-ai-adoption-implementation-guidance
 - AI register template: https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices/ai-systems-register
 - Aus Accounting MCP: https://github.com/ryanduguid/australian-accounting/blob/main/apps/aus-accounting-mcp/docs/firm-assessment.md
@@ -7128,6 +7130,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+25 December 2026 | Added Common questions and matching FAQPage structured data to 40 more calculators (adding the final 18 individual tax calculators to complete all 25, plus 22 more business calculators, bringing total FAQ coverage to 77 calculators), recorded published aus-accounting-connector/v0.4.0 as awaiting production deploy on Works with Claude and llms.txt (whilst live /mcp remains v0.3.0) and updated Evidence for Release Policy v0.20.0.
 25 December 2026 | Added Works with MYOB for local Payday Super CSV checks (--vendor myob-ar and --vendor myob-business), listed Monthly Close Controls in /.well-known/mcp.json and updated llms.txt to name the study loan repayment and transfer duty tables amongst the source-quoted rate tables.
 25 December 2026 | Added Common questions and matching FAQPage structured data to 30 calculators across business calculators and individual tax calculators, covering GST, Payday Super, payroll tax, land tax, company tax, franking, FBT, Division 7A, rental property, CGT concessions, trusts, PSI, professional firm profits, leases, instant asset write-off, depreciation pools, SMSFs, business structures, termination payments, contractors, fuel tax credits, R&D, Division 293, Division 296, super caps, study loans, novated leases and work expenses.
 25 December 2026 | Updated the Reformed Agent page and llms.txt from v0.25.8 to v0.25.9, which hardens shell-input approval and command-policy checks and drops a cut trailing chunk during background output truncation when no safe newline, space or tab boundary remains so a cut secret suffix cannot bypass redaction.
@@ -7535,12 +7538,16 @@ Published 30 August 2026. Last reviewed 25 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- individual tax calculators: https://duguid.com.au/tools/individual-tax/
+- business calculators: https://duguid.com.au/tools/business-calculators/
+- aus-accounting-connector/v0.4.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.0
+- Works with Claude: https://duguid.com.au/works-with/claude/
+- llms.txt: https://duguid.com.au/llms.txt
+- Evidence: https://duguid.com.au/evidence/
+- Release Policy v0.20.0: https://github.com/ryanduguid/release-policy/releases/tag/v0.20.0
 - Works with MYOB: https://duguid.com.au/works-with/myob/
 - Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
 - /.well-known/mcp.json: https://duguid.com.au/.well-known/mcp.json
-- llms.txt: https://duguid.com.au/llms.txt
-- business calculators: https://duguid.com.au/tools/business-calculators/
-- individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Reformed Agent page: https://duguid.com.au/reformed-agent/
 - v0.25.9: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.9
 - Workpaper Review Gate: https://duguid.com.au/tools/workpaper-review-gate/
@@ -7548,7 +7555,6 @@ Published 30 August 2026. Last reviewed 25 December 2026.
 - monthly-close-control-plane/v2.1.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v2.1.0
 - review-ready-gate/v1.5.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.5.0
 - Aus Accounting MCP guide: https://duguid.com.au/tools/australian-tax-ai-agents/
-- Works with Claude: https://duguid.com.au/works-with/claude/
 - MCP Server Card: https://duguid.com.au/.well-known/mcp/server-card.json
 - known limitations: https://duguid.com.au/tools/limitations/
 - aus-accounting-mcp/v1.0.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v1.0.1
@@ -7627,7 +7633,6 @@ Published 30 August 2026. Last reviewed 25 December 2026.
 - hot water systems: https://duguid.com.au/tools/depreciation-rates/compare/hot-water-systems/
 - Ozzit reference: https://duguid.com.au/tools/ozzit/
 - Ozzit v3.15.1: https://github.com/ryanduguid/Ozzit/releases/tag/v3.15.1
-- evidence register: https://duguid.com.au/evidence/
 - Australian Accounting Skills v0.15.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.15.0
 - profit vs cash flow case: https://duguid.com.au/examples/profit-vs-cash-flow/
 - au-fpa-pack v0.14.0: https://github.com/ryanduguid/OzFPA/releases/tag/v0.14.0
@@ -13676,6 +13681,16 @@ An income year after 2027-28 | 2028-29; loan 1: $1,600.00 of borrowing expenses 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Over what period are section 25-25 borrowing expenses deducted?
+
+Under section 25-25 of the ITAA 1997 (2017-18 to 2027-28), borrowing expenses over $100 are apportioned by days (for the income-producing share) over the shortest of the loan contract, the period until repayment or refinancing and 5 years. If all income-use borrowing expenses incurred in a year total $100 or less, they are deductible in full that year.
+
+### Does the borrowing expenses calculator also model AASB 9 accounting amortisation?
+
+Yes. Alongside the tax deduction for up to 3 loans (including refinancing chains and income-use proportions), an optional AASB 9 column computes accounting amortisation, including same-lender versus new-lender refinancings and AASB 123 qualifying assets.
+
 ## Related
 
 - Rental property calculator
@@ -15560,6 +15575,16 @@ Remission is the Commissioner’s discretion | Remission of a charge or penalty 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which ATO interest charges and administrative penalties does this calculator cover?
+
+The ATO penalties and interest calculator works out daily compounding general interest charge (GIC), shortfall interest charge (SIC), failure to lodge on time penalties and ATO credit interest. It also models false or misleading statement penalties with 20% increases and voluntary disclosure reductions.
+
+### Does the calculator model Commissioner remission or scheme penalties?
+
+No. All figures are worked out before any discretionary remission by the Commissioner, and both remission decisions and scheme penalties are explicitly left out.
+
 ## Related
 
 - General interest charge rate
@@ -17014,6 +17039,16 @@ A credit for the second instalment is refused | Varied amount, instalment 2; est
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What is the difference between PAYG instalment Option 1 (amount) and Option 2 (rate)?
+
+Option 1 pays the quarterly instalment amount at label T7 (including the 2026-27 5% GDP adjustment, or 4% for early balancers whose income year starts 1 January, 1 February or 1 March 2026) or a varied amount. Option 2 multiplies quarterly instalment income (T1) by the instalment rate (T2 or varied T3).
+
+### How are cents rounded on BAS PAYG instalment labels?
+
+Under ATO activity statement instructions, no intermediate step rounds and final BAS instalment and variation credit figures are dropped to whole dollars, whilst varied instalment rates keep 2 decimal places.
+
 ## Related
 
 - 2026-27 BAS due dates
@@ -17145,6 +17180,16 @@ Other lump sums in the same year share the low rate cap, which the page does not
 2027-28’s untaxed plan cap is not yet published | 2027-28; member; paid 1 October 2027; lump sum $300,000.00 from an interest of $300,000.00 with $30,000.00 tax free; untaxed element $80,000.00; born 1 May 1964; no service before 1 July 1983; untaxed plan cap used $0.00 | Refused: choose an income year from 2020-21 to 2026-27; the untaxed plan cap for 2027-28 is not yet published
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### Which super benefit tax and withholding calculations does this calculator cover?
+
+For a complying super fund, the super lump sum tax calculator works out maximum income tax before Medicare levy on lump sums (2020-21 to 2026-27) and Schedule 12 withholding (from 13 October 2020). It also calculates Schedule 13, Part A income stream withholding (2024-25 to 2026-27) and departing Australia superannuation payment tax (2025-26 to 2027-28).
+
+### How does the proportioning rule split a super lump sum into tax-free and taxable components?
+
+A lump sum’s tax-free component matches the tax-free proportion of the super interest just before payment (rounded to the cent), whilst the remainder is the taxable component (element taxed or untaxed in the fund).
 
 ## Related
 
@@ -18972,6 +19017,16 @@ A recent year that was a rebate year itself is adjusted both ways | 2025-26, tax
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When do you qualify for the lump sum payment in arrears (LSPIA) tax offset?
+
+Under paragraph 159ZRA(1)(b) of the ITAA 1936, the offset applies when total arrears received in the income year are at least 10% of normal taxable income (excluding net capital gains) less those arrears.
+
+### How are recent and distant accrual years taxed in the LSPIA calculation?
+
+For 3 or more accrual years, each of the 2 latest accrual years takes the extra tax its arrears would have added to that year’s taxable income under section 159ZRC. Earlier distant years take the average of those recent-year rates under section 159ZRD.
+
 ## Related
 
 - Income tax calculator
@@ -19208,6 +19263,16 @@ No offset: $20,000 of profit on $70,000 of wages adds 30% tax and 2% Medicare le
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the sole trader tax set-aside calculator treat wages from a separate job?
+
+The sole trader calculator works out total income tax, Medicare levy, any Medicare levy surcharge and HELP repayment on combined wages and net business profit, then subtracts the amounts attributable to wages alone to show the extra tax to set aside.
+
+### When does a sole trader qualify for the small business income tax offset?
+
+Under sections 328-355 to 328-375 of the ITAA 1997, a sole trader with aggregated turnover under $5 million whose income is not personal services income outside a personal services business qualifies for the offset. From 2021-22, the non-refundable offset is 16% of basic tax on net small business income, capped at $1,000.
+
 ## Related
 
 - Income tax calculator
@@ -19413,6 +19478,16 @@ Business deductions come off co-contribution total income only | Resident all ye
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which 6 income measures does the income tests calculator produce from a tax return?
+
+For 2024-25 to 2026-27, the income tests calculator works out income for surcharge purposes, Division 293 income, rebate income, study loan repayment income, adjusted taxable income and super co-contribution total income from the individual return’s IT1 to IT7 labels.
+
+### How do assessable FHSS released amounts affect income tests?
+
+The calculator removes any assessable first home super saver released amount from taxable income (or assessable income for co-contribution total income) before working out income for surcharge purposes and the other income test measures that exclude FHSS releases.
+
 ## Related
 
 - Income tax calculator
@@ -19525,6 +19600,16 @@ A higher-fee fund: $150 and 0.85% | Age 30 to 67, balance $50,000.00, salary $80
 No insurance | Age 30 to 67, balance $50,000.00, salary $80,000 at 12%, return 6.1%, fees $59.00 and 0.11%, premiums $0.00, growth 3.7%, present value at 3.7% | 37 years: $2,178,481.86, present value $567,989.05
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What default assumptions does the super projection calculator use for today’s dollars?
+
+Using ASIC Instrument 2022/603 (age 67 retirement and 3.7% a year discounting to today’s dollars), ASIC’s balanced-option return default (6.1% a year after investment fees and tax) and the 12% super guarantee, the default model projects real retirement balances.
+
+### Can you change the return, fee, insurance and wage growth assumptions?
+
+Yes. Every non-statutory assumption is editable so you can enter figures from your fund statement. Results are a planning model on those assumptions, not a prediction or financial product advice.
 
 ## Related
 
@@ -19643,6 +19728,16 @@ LISTO at adjusted taxable income $37,001: nil (s 12C(1)(b)) | 2025-26, assessabl
 Spouse income $39,999: 18% of $1 (s 290-235(1)) | 2025-26, assessable income $90,000, eligible income $90,000.00, personal contributions $0.00, concessional contributions $0.00, spouse income $39,999.00, spouse contributions $3,000.00 | Co-contribution $0.00, LISTO $0.00, spouse offset $0.18
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### Which 3 government super concessions does this calculator test for 2020-21 to 2026-27?
+
+The government super calculator tests the super co-contribution on personal non-deducted contributions, the low income super tax offset (LISTO) on concessional contributions and the spouse contribution tax offset under sections 290-230 and 290-235 of the ITAA 1997.
+
+### Do downsizer contributions qualify for the super co-contribution?
+
+No. Downsizer contributions do not count as eligible personal contributions for the super co-contribution. Under section 290-230, spouse contributions qualify only where made to a complying fund whilst spouses, both Australian residents not living separately and apart permanently, and not deductible.
 
 ## Related
 
@@ -19766,6 +19861,16 @@ Releasing a $50,000 excess for 2020-21, determined 30 November 2021 | 2020-21 re
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What transfer balance and excess contribution calculations does this page support?
+
+The transfer balance calculator tracks a member’s transfer balance account credits and debits from 1 July 2017 (indexed personal cap to 30 June 2027; excess transfer balance earnings and tax through 31 March 2027). It also covers the 2013-14 to 2020-21 excess concessional contributions charge and 2013-14 to 2025-26 excess non-concessional releases.
+
+### Does the calculator process ATO determinations or commutation authorities?
+
+No. Each output estimates what an ATO determination or assessment would show from the events you enter; it does not take an issued determination, commutation authority or Commissioner’s notice.
+
 ## Related
 
 - Defined benefit income cap calculator
@@ -19849,6 +19954,16 @@ At 95 or more, 14% | 2026-27, balance $500,000.00, age 95, 365 days | Before rou
 2027-28 has 366 days, with 29 February 2028 | 2027-28, balance $300,000.00, age 80, 366 days | Before rounding $21,000.00, minimum $21,000.00
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What percentage factors set the minimum annual payment from an account-based pension?
+
+Under Schedule 7 of the SIS Regulations 1994 for 2024-25 to 2027-28, the factor on the 1 July balance is 4% under 65, 5% for 65 to 74, 6% for 75 to 79 and 7% for 80 to 84. Higher age tiers are 9% (85 to 89), 11% (90 to 94) and 14% (95 or over), rounded to the nearest $10 ($5 up).
+
+### Is a minimum pension payment required in the first year if the pension starts in June?
+
+No. A pension starting on or after 1 June requires no minimum payment for that income year; earlier start dates pro-rate the minimum by days to 30 June, whilst a transition to retirement pension keeps a 10% maximum that is not pro-rated.
 
 ## Related
 
@@ -19948,6 +20063,16 @@ Under 18 with $416.01 of income not from work: required by paragraph 6(2)(i) | 2
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### If my taxable income is under $18,200, do I still need to lodge a tax return?
+
+Often yes. For 2020-21 to 2025-26, unless an exception applies, the annual lodgment instrument still requires a return if PAYG tax was withheld (other than from excluded payments), you carried on a business, paid PAYG instalments, had a tax or capital loss or triggered another listed condition.
+
+### Which income years and self-lodgment due date does this test apply?
+
+The lodgment checker applies the published annual legislative instruments for 2020-21 to 2025-26 and states the 31 October self-lodgment due date (for example, 31 October 2026 for 2025-26); tax agent due dates are listed separately.
+
 ## Related
 
 - Income tax calculator
@@ -20040,6 +20165,16 @@ A stay from 1 January 2024 to 31 July 2024 counted in 2024-25: only 1 to 31 July
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How many days in Australia meet the 183-day tax residency test in a leap year?
+
+Under section 6(1) of the ITAA 1936 and TR 2023/1, more than one-half of the 1 July to 30 June income year requires 183 days in a 365-day year or 184 days in a leap year with 29 February. Both arrival and departure days count as whole days.
+
+### Does spending 183 days in Australia automatically make you a tax resident under this test?
+
+No. Even with 183 or more days in Australia, the 183-day test is not met where the Commissioner is satisfied that your usual place of abode is outside Australia and you do not intend to take up residence in Australia.
+
 ## Related
 
 - Do I need to lodge a tax return?
@@ -20126,6 +20261,16 @@ Untaxed elements of $50,000 under the cap keep the full $5,000 offset | 2025-26,
 Other defined benefit income above the cap reduces it to nil | 2025-26, tax free and taxed $10,000.00, untaxed $10,000.00, other $200,000.00 | Cap $0.00, assessable $5,000.00, offset $0.00
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What is the defined benefit income cap for 2025-26 and 2026-27?
+
+Under section 303-4 of the ITAA 1997, the defined benefit income cap is the general transfer balance cap divided by 16 (rounded up to the dollar): $125,000 for 2025-26 and $131,250 for 2026-27, pro-rated if concessional treatment starts mid-year.
+
+### How are concessional defined benefit amounts above the cap taxed?
+
+Under sections 303-2 and 303-3, 50% of tax-free and taxed amounts above the cap is included in assessable income with no tax offset. Any 10% untaxed element offset is reduced by 10% of the total concessional amount exceeding the cap.
 
 ## Related
 
@@ -20225,6 +20370,16 @@ Dutch SVB pension with no deductible amount worked out: 25% | 2025-26, dutch svb
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does section 27H calculate the deductible undeducted purchase price of a foreign pension?
+
+Under section 27H of the ITAA 1936, the annual deductible amount excluded from assessable income is your share of the annuity times the undeducted purchase price less any residual capital value, divided by the relevant number. The exclusion cannot exceed the pension received.
+
+### Does the calculator include the ATO’s UK State Pension and Dutch SVB shortcuts?
+
+Yes. For 2025-26 under the ATO’s question D11 instructions, the calculator also computes 8% for a UK State Pension in category A or category B (widow’s), nil for category C or D and 25% for a Dutch SVB pension whose deductible amount cannot be worked out.
+
 ## Related
 
 - 183-day residency day count
@@ -20314,6 +20469,16 @@ Not provided principally for education: not exempt (s 51-35(e)) | 2025-26, bursa
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When is a scholarship or bursary exempt income under section 51-10 item 2.1A?
+
+A scholarship, bursary, educational allowance or educational assistance paid to a full-time student at a school, college or university is exempt income for 2017-18 to 2026-27 unless a section 51-35 exception applies.
+
+### Which scholarship conditions remove the tax exemption under section 51-35?
+
+Section 51-35 removes the exemption if the payment requires you to become or stay the payer’s employee, enter a contract wholly or principally for your labour or is not provided principally for educational purposes. Commonwealth education payments and friendly society plans are excluded separately.
+
 ## Related
 
 - Do I need to lodge a tax return?
@@ -20396,6 +20561,16 @@ The day count would give more than the base less undeducted contributions: the l
 A CGT exempt component comes off the base and adds to the segment | service from 1990-01-01, value $250,000.00, undeducted $0.00, CGT exempt $50,000.00 | Pre-July 83 $0.00, segment $50,000.00
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What makes up the crystallised segment of a super interest at 30 June 2007?
+
+Under section 307-225 of the ITAA 1997, the crystallised segment (which remains in the tax-free component) is the sum of the concessional, post-June 1994 invalidity and CGT exempt components, undeducted contributions and the pre-July 83 component.
+
+### How is the pre-July 83 component calculated at 30 June 2007?
+
+Following former section 27AA(1)(d) of the ITAA 1936, the pre-July 83 component multiplies the interest value less concessional, invalidity and CGT exempt components by eligible service days before 1 July 1983 over total service days to 30 June 2007. It cannot exceed that base less undeducted contributions.
 
 ## Related
 
@@ -20482,6 +20657,16 @@ A repayment made on 31 May 2026 comes off before indexation; cents are dropped (
 2023 used the lower of CPI and WPI: 3.2%, not the 7.1% first published | 2022-23, debt $20,000.00 | Indexation $640.00, debt on 1 June $20,640.00
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What are the HELP indexation rates for 1 June 2025 and 1 June 2026?
+
+Under section 140-5 of the Higher Education Support Act 2003 and ATO rates, HELP debt indexed by 3.2% on 1 June 2025 (after the 20% reduction under sections 140-26 and 137-19A) and by 2.8% on 1 June 2026, with cents dropped.
+
+### Does making a voluntary HELP repayment before 1 June reduce indexation?
+
+Yes. Voluntary repayments received from the previous 1 June to 31 May are subtracted before indexation is applied on 1 June, whereas a repayment made on or after 1 June comes off the already indexed balance.
 
 ## Related
 
@@ -20582,6 +20767,16 @@ At a real risk of forfeiture the discount waits for the taxing point: restrictio
 A start-up’s shares at a 10% discount include nothing (s 83A-33) | 2025-26, share acquired 2025-09-01 worth $100.00 | Labels D $0.00, E $0.00, F $0.00, reduction $0.00, B $0.00
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### Which employee share scheme taxing rules does this calculator cover under Division 83A?
+
+For 2020-21 to 2026-27, the ESS calculator works out upfront taxation (section 83A-25), the $1,000 upfront reduction (section 83A-35), the start-up concession (section 83A-33), deferred taxing points (Subdivision 83A-C) and statutory table values for unlisted rights.
+
+### Does leaving your employer still trigger a deferred ESS taxing point?
+
+No for interests acquired on or after 1 July 2022. Under Act No. 8 of 2022 Schedule 10, cessation of employment remains a deferred taxing point only for interests acquired before 1 July 2022.
 
 ## Related
 
@@ -20696,6 +20891,16 @@ Sue: ATO GN 2024/1 example 11, with a fictional determination date | ATO determi
 Partial release in the income year after determination | ATO determination: concessional $8,500.00, non-concessional $10,000.00, earnings $1,500.00, requested $15,000.00 on 2025-07-01, gross released $12,000.00 | Maximum release $20,000.00, assessable $2,000.00, PAYG $340.00, after withholding $11,660.00, offset $600.00
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How are concessional and non-concessional voluntary contributions released under the FHSS scheme?
+
+Under Schedule 1 to the Taxation Administration Act 1953 (sections 138-30 to 138-40), an FHSS release includes 85% of eligible concessional contributions, 100% of eligible non-concessional contributions and deemed associated earnings calculated at the shortfall interest charge rate.
+
+### How is an assessable FHSS release taxed and what offset applies?
+
+Under Division 313 of the ITAA 1997, the concessional component and associated earnings (or, on a partial release, gross released less the non-concessional component, floored at zero) form your assessable FHSS released amount in the release request year. You receive a 30% non-refundable offset, with 17% fallback PAYG withholding under Taxation Administration Regulations 2017 (regs 26 and 53A) if the ATO cannot estimate your rate.
 
 ## Related
 
@@ -20943,6 +21148,16 @@ ATO example 4: Bradley’s back pay over 2 years by B(i) and B(ii), with a Finan
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When should payroll use Schedule 5 Method A versus Method B(i) and B(ii)?
+
+Use Method A to spread a bonus, commission or back payment evenly over the pay periods in a year (or a shorter defined period under 12 months). Use Method B(i) for back pay of earlier pays this year and Method B(ii) for other additional payments.
+
+### Does Schedule 5 cap the PAYG withholding on a bonus or back payment?
+
+Yes. Under ATO Schedule 5 for 2026-27, withholding on the additional payment (including any Schedule 8 study loan component) is capped at 47% under Method A and Method B(ii), cents ignored, whilst Method B(i) has no cap.
+
 ## Related
 
 - Take-home pay calculator
@@ -21047,6 +21262,16 @@ A foreign resident | 2026-27, charity, foreign, salary $70,000, Type 2 $15,899.9
 2022-23, before the standard deduction | 2022-23, charity, resident, salary $70,000, Type 2 $15,899.93 | Gain $5,674.00: tax saved $5,674.00, FBT $0.00, reportable $29,999
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What are the FBT exemption caps for charities, hospitals and ambulance services?
+
+Under sections 57A and 5B of the FBTAA 1986 for FBT years ending 31 March 2023 to 2027, the grossed-up cap is $30,000 for a public benevolent institution or health promotion charity. It is $17,000 for a public or not-for-profit hospital or public ambulance service, plus a $5,000 grossed-up cap for meal entertainment and venue hire.
+
+### Does FBT-exempt salary packaging affect HELP repayments or the Medicare levy surcharge?
+
+Yes. Salary-packaged benefits above $2,000 in taxable value (unless excluded) still create a reportable fringe benefits amount on your income statement under sections 135P and 135Q, which is not taxed directly but counts for study loan repayments, Medicare levy surcharge and other income tests.
 
 ## Related
 
@@ -21428,6 +21653,16 @@ The ACT: a designated group employer with less than its deduction is refused | t
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which business relationships create a payroll tax group across Australian states and territories?
+
+For 2026-27, the payroll tax grouping calculator tests related bodies corporate, shared employees, common control (over 50% voting, director, partnership or trust interests, board control or discretionary trust objects) and traced voting interests through corporate chains.
+
+### How does grouping change the payroll tax threshold deduction?
+
+Grouped employers share a single threshold deduction claimed by the designated group employer based on combined Australian wages, rather than each business claiming a separate threshold.
+
 ## Related
 
 - Payroll tax calculator
@@ -21531,6 +21766,16 @@ Employer that is a member of a group is refused | New South Wales, August 2026, 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What does the monthly payroll tax calculator cover for 2026-27 periodic returns?
+
+The monthly payroll tax calculator works out 2026-27 monthly periodic payroll tax across all 8 Australian states and territories for one non-grouped employer paying wages all year, including Victorian surcharges and Queensland mental health levies.
+
+### Are June returns calculated separately in New South Wales and Queensland?
+
+No. In New South Wales June is incorporated into the annual return, and Queensland has nil periodic liability for June, with final liability reconciled in the annual return.
+
 ## Related
 
 - Payroll tax calculator
@@ -21627,6 +21872,16 @@ Queensland ss 30 to 31 and 43J to 43K: payroll tax and mental health levy settle
 Group member: refused (must be calculated under grouping) | New South Wales, 2026-27, group member, wages all year; taxable wages $1,500,000.00; Australian wages $1,500,000.00; periodic tax $16,000.00; other refunds $0.00 | Refused: a member of a group is not worked: each jurisdiction tests its threshold, rate and any surcharge or levy on the group's Australian wages, and only one member claims the deduction (Revenue NSW: 'Only one group member can claim the payroll tax threshold in NSW'; the Queensland Revenue Office: 'only the designated group employer (DGE) can claim a deduction')
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does the annual payroll tax reconciliation calculator work out the adjustment?
+
+For 2026-27 across all 8 Australian states and territories, the reconciliation calculator works out a non-grouped full-year employer’s annual payroll tax, surcharges and levies. It then compares that liability with periodic tax paid and earlier refunds to report the adjustment payable or refundable.
+
+### Can a grouped or part-year employer use this annual reconciliation calculator?
+
+No. The annual reconciliation calculator refuses payroll tax group members (use the payroll tax grouping calculator instead) and part-year employers.
 
 ## Related
 
@@ -21859,6 +22114,16 @@ Earnings whose 12% rounds to nil are refused | July to September 2026, paid fort
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the Payday Super cashflow calculator measure extra working capital needed?
+
+For each quarter of 2026-27 across weekly, fortnightly or monthly cycles, the Payday Super cashflow calculator compares each payday’s 7-business-day due date against the former 28-days-after-quarter due date to report weighted average days earlier and peak extra working capital.
+
+### How does it handle 2026 public holidays with unresolved Payday Super business-day status?
+
+Where a payday’s deadline turns on 28 September, 3 November, 24 December or 31 December 2026, the calculator displays the earliest possible due date so working capital estimates stay conservative.
+
 ## Related
 
 - SGC and Payday Super calculator
@@ -21977,6 +22242,16 @@ Excluded days that use up the service are refused | New South Wales, 1 July 2026
 More leave taken than the entitlement is refused | New South Wales, 1 February 2014 to 31 July 2026, ends by redundancy or another dismissal not about the employee’s conduct, capacity or performance, 11 weeks taken, pay $1,500.00 a week | Refused: leave taken or paid is more than this entitlement: the Acts treat leave taken in advance differently, and this calculator does not cover it
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How do long service leave qualifying periods differ between NSW, Victoria and Queensland?
+
+Under each state’s Act, Victoria grants pro rata leave after 7 years (1/60th of continuous service) on any termination. New South Wales and Queensland grant full leave after 10 years (2 months in NSW; 8.6667 weeks in Queensland), with conditional pro rata leave from 5 to 10 years in NSW.
+
+### Does the long service leave calculator work out PAYG withholding on termination?
+
+No. The long service leave calculator works out continuous service counted, weeks of leave accrued or payable on termination and gross payment at ordinary weekly pay; calculate Schedule 7 withholding separately in the unused leave on termination calculator.
 
 ## Related
 
@@ -22569,6 +22844,16 @@ Under $300 with pre-16 August 1978 leave is refused | Annual leave $100.00 ($0.0
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When is unused leave on termination capped at 32% withholding (30% tax rate cap)?
+
+Under ITAA 1997 sections 83-10, 83-15 and 83-85 and ATO Schedule 7 for 2026-27, lump sum A (32% withholding) covers unused annual leave, leave loading and long service leave from 16 August 1978 on genuine redundancy, early retirement scheme or invalidity. On normal termination it covers annual leave and leave loading before 18 August 1993 and long service leave from 16 August 1978 to 17 August 1993.
+
+### How is long service leave accrued before 16 August 1978 taxed on termination?
+
+Under section 83-80, 95% of pre-16 August 1978 long service leave (lump sum B) is neither assessable nor exempt income; only 5% is assessable and withheld at marginal rates under Schedule 7.
+
 ## Related
 
 - Redundancy and ETP withholding
@@ -22764,6 +23049,16 @@ Tasmania with apprentice wages: refused, as no discount applies there | Tasmania
 New South Wales, actual wages that take the premium over $30,000: refused | New South Wales, wages $1,000,000.00 at 2%, dust diseases 0%, reward 0%, actual wages $1,600,000.00 | Refused: on the actual wages, the average performance premium of $32,000.00 is more than $30,000, so icare experience-rates the premium on its claims model (Market Practice and Premiums Guidelines 2026, clause 6.7): use the renewal notice
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### Does the workers compensation calculator store insurer industry rate tables?
+
+No. For 2026-27 across all 8 Australian states and territories, enter your insurer’s industry or premium rate. The calculator applies each scheme’s supported formula (NSW and Vic small or new employers, Qld new 2026-27 policies, SA formula and privately underwritten rate-times-wages elsewhere), GST, Queensland’s 5% insurance duty, eligible discounts and actual-wages adjustment (except Queensland).
+
+### What is the NSW small employer basic tariff premium threshold for 2026-27?
+
+Under SIRA’s 2026 Market Practice and Premiums Guidelines, a NSW employer is treated as a small employer when its unrounded basic tariff premium (wages times WIC rate) is $30,000 or less for a 12-month policy; above $30,000 it is experience rated.
 
 ## Related
 
@@ -23266,6 +23561,16 @@ A GR group EBITDA of nil or less is refused | 2025-26; group ratio test; a gener
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which 3 earnings-based thin capitalisation tests apply to general class investors from 2023-24?
+
+Under Subdivision 820-AA of the ITAA 1997 for 2023-24 to 2026-27, a general class investor uses the default fixed ratio test (30% of tax EBITDA) unless it elects the group ratio test (section 820-46(3)) or the third party debt test (section 820-46(4)).
+
+### Which exemptions does the thin capitalisation calculator check before disallowing debt deductions?
+
+The thin capitalisation calculator checks the $2 million associate-inclusive debt deduction threshold, the 90% Australian assets threshold for outward-only investors (section 820-37) and special purpose entity status (section 820-39(3)). It also applies fixed ratio test disallowed amount carry-forwards under section 820-56.
+
 ## Related
 
 - Financial and ADI thin capitalisation
@@ -23507,6 +23812,16 @@ An amount forgone above the provisional net forgiven amount is refused | 2025-26
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### In what order does Division 245 apply a net forgiven commercial debt?
+
+Under Division 245 of the ITAA 1997, the total net forgiven amount reduces deductible tax losses first (section 245-115), then earlier net capital losses (section 245-130), then listed deductible expenditure (section 245-145) and finally CGT asset cost bases.
+
+### Which forgiven debts are excluded from Division 245 under section 245-40?
+
+Section 245-40 excludes fringe benefit debt waivers, amounts already assessable under another provision, bankruptcy, wills, debts forgiven for natural love and affection, tax-related liabilities and Division 290 civil penalties.
+
 ## Related
 
 - Book-to-tax calculator
@@ -23616,6 +23931,16 @@ Pre-CGT asset on relationship breakdown: refused (s 126-5(6)) | 2025-26; Subdivi
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which 3 CGT roll-overs does this calculator model for 2020-21 to 2026-27?
+
+The CGT roll-overs calculator models marriage or relationship breakdown roll-overs (Subdivision 126-A), small business roll-overs including replacement asset periods and CGT events J5 and J6 (Subdivision 152-E) and disposals to a wholly-owned company (Subdivision 122-A).
+
+### Under a Subdivision 126-A marriage breakdown roll-over, what cost base does the transferee inherit?
+
+When Subdivision 126-A conditions are met for CGT event A1 or B1, the transferor’s capital gain or loss is disregarded. Under section 126-5(5), the first element of the transferee’s cost base and reduced cost base equals the transferor’s, and the original acquisition date carries over for the CGT discount.
+
 ## Related
 
 - Small business CGT concessions checker
@@ -23709,6 +24034,16 @@ Net exempt income of $8,000 absorbs $8,000 of the earlier losses before any choi
 Choosing a nil amount leaves every earlier loss to carry forward | 2025-26; accounting profit $40,000.00; Fines (permanent, add) $1,500.00; net exempt income $0.00; earlier tax losses $25,000.00; tax losses chosen $0.00 | Permanent additions $1,500.00, permanent subtractions $0.00, temporary additions $0.00, temporary subtractions $0.00, net income before tax losses $41,500.00, excess deductions $0.00, net exempt income left $0.00, losses against net exempt income $0.00, taxable income $41,500.00, tax loss for the year $0.00, losses carried forward $25,000.00, temporary difference change $0.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does the book-to-tax calculator move from accounting profit to taxable income?
+
+Starting from accounting profit before tax (AASB 112 paragraph 5) for 2020-21 to 2026-27, the calculator adds or subtracts permanent and temporary reconciling items, applies net exempt income and deducts eligible earlier tax losses under section 36-17 of the ITAA 1997.
+
+### Does the calculator test continuity of ownership or business continuity for prior losses?
+
+No. Enter only earlier tax losses already verified as eligible under Subdivision 165-A; the worksheet refuses companies that fail Subdivision 165-B, carry losses back, have excess franking offsets or belong to a consolidated group.
 
 ## Related
 
@@ -24301,6 +24636,16 @@ The same company not a base rate entity: the year’s 30% is not the closing 25%
 Deferred tax arising in a business combination is refused | 2025-26, not a base rate entity, rates 30% (opening 30%); Plant (asset) $70,000.00 on $50,000.00, opening $80,000.00 on $65,000.00; Leave provision (liability) $12,000.00 on $0.00, opening $10,000.00 on $0.00; Prepayment (asset) $3,000.00 on $0.00, opening $2,000.00 on $0.00; profit $100,000.00, taxable income $100,000.00, non-deductible $4,000.00, a business combination | Refused: deferred tax arising in a business combination follows AASB 112 paras 19 and 66 to 68 and AASB 3, which this worksheet does not apply
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What does the AASB 112 deferred tax calculator compute for a company?
+
+For 2020-21 to 2026-27, the deferred tax calculator computes closing deferred tax liabilities and assets from each item’s carrying amount and tax base, plus net deferred tax movement. It also works out current tax at 25%, 26% (2020-21 base rate entity) or 30%, income tax expense and the effective tax rate.
+
+### Which AASB 112 scenarios does the deferred tax worksheet refuse?
+
+The worksheet refuses business combinations, uncertain tax treatments, tax-consolidated group members and tax recognised outside profit or loss (such as directly in equity or other comprehensive income).
 
 ## Related
 
@@ -24905,6 +25250,16 @@ An obsolescence value below all 3: an increase | 2025-26; a small business entit
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When can a business use the $5,000 simplified trading stock rule?
+
+Under section 328-285 of the ITAA 1997 (extended to entities under $50 million aggregated turnover from 1 July 2021), an eligible business can skip a stocktake if its reasonable estimate of closing stock differs from opening stock by $5,000 or less.
+
+### Which valuation methods can be elected for each item of closing trading stock?
+
+Under sections 70-45 and 70-50, each item or class on hand at 30 June can be valued separately at cost, market selling value, replacement value or a lower obsolescence value where special circumstances warrant it.
+
 ## Related
 
 - Book-to-tax calculator
@@ -24993,6 +25348,16 @@ A small business entity: the 12-month rule allows it all now | 2025-26; a small 
 An individual’s non-business prepayment for 2 years: apportioned | 2025-26; an individual; $3,000.00 non-business expenditure incurred 2026-03-01 for services from 2026-03-01 to 2028-02-29 | Deduction in the expenditure year $500.68, deduction in later years $2,499.32
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### When is a prepaid business expense immediately deductible under the 12-month rule?
+
+For 2020-21 to 2026-27 under section 82KZM of the ITAA 1936, an entity with aggregated turnover under $50 million (not opting into section 82KZMD) or an individual’s non-business expense can deduct a prepayment immediately. It must not be a section 82KZME tax shelter arrangement, and the eligible service period must be 12 months or less ending by the next income year.
+
+### Which prepaid amounts count as excluded expenditure deducted when incurred?
+
+Under section 82KZL(1), expenditure under $1,000, amounts required by a law or court order and salary or wages under a contract of service are excluded expenditure and deductible in full when incurred.
 
 ## Related
 
@@ -25954,6 +26319,16 @@ Assessed the day after the 4 years: the credit has lapsed | 2025-26 credit time 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When can you correct a GST debit error in a later BAS instead of revising the earlier period?
+
+Under the Correcting GST Errors Determination 2023 (F2023L01284), a debit error can be corrected in a later GST return only within the period of review and the turnover-based time and value limits. The error must not be reckless, intentional or (unless the Commissioner agrees in writing) subject to notified compliance activity.
+
+### Does this calculator also check the 4-year time limit for claiming an input tax credit?
+
+Yes. For 2024-25 to 2026-27, it tests the Division 93 entitlement rules and tax invoice holding requirements under sections 29-10 and 93-5 to 93-15 of the GST Act 1999.
+
 ## Related
 
 - GST adjustments calculator
@@ -26381,6 +26756,16 @@ A valuation for property acquired after 1 July 2000 is refused | Freehold, bough
 A part larger than the whole is refused | Freehold, bought under the margin scheme; price $190,000.00 GST-inclusive, cost $400,000.00, 2,000,001 of 2,000,000 | Refused: this sale’s part cannot be more than the whole it is part of
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### When can a property seller use the GST margin scheme under section 75-5?
+
+Under section 75-5 of the GST Act 1999, the margin scheme can apply to a taxable sale of freehold land, a stratum unit or a lease of at least 50 years. Seller and buyer must agree in writing, and the seller must not have acquired the property with full GST.
+
+### How is GST worked out under the margin scheme and can the buyer claim GST?
+
+GST under section 75-10 is 1/11 of the margin (the GST-inclusive sale price less acquisition consideration or an approved valuation; post-acquisition building improvements, duty and fees are excluded from that cost under section 75-14). Under section 75-20, the buyer cannot claim an input tax credit.
 
 ## Related
 
@@ -26921,6 +27306,16 @@ A margin scheme supply is refused: Subdivision 136-B | 2025-26 bad debt; supplie
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which 6 GST adjustments and tests does this calculator cover?
+
+For 2020-21 to 2026-27, the GST adjustments calculator covers Division 129 changes in creditable purpose, Division 131 annual apportionment, the Division 189 financial acquisitions threshold, section 38-325 going concern supplies, Subdivision 66-A second-hand goods and Division 21 bad debts.
+
+### Does the going concern check verify the written agreement and GST registration rules?
+
+Yes. Under section 38-325, the going concern check tests consideration, whether the recipient is registered or required to be registered, written agreement (on or before the day of supply under GSTR 2002/5, paragraph 182) and whether the supplier supplies all things necessary and carries on the enterprise until supply.
+
 ## Related
 
 - GST corrections calculator
@@ -27160,6 +27555,16 @@ RCTI: both ABNs (the recipient’s from ASIC’s worked example ACN), GST payabl
 RCTI without confirming the Determination allows it is refused | Issued by the recipient on 2026-11-26; 1 line, prices including GST, the total invoice rule | Refused: to be a recipient created tax invoice, enter confirmation that the Recipient Created Tax Invoice Determination 2023 allows this RCTI
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What extra detail is required on an Australian tax invoice of $1,000 or more?
+
+Under section 29-70(1) of the GST Act 1999 and ATO rules, a tax invoice for a total price of $1,000 or more must also include the buyer’s identity or ABN alongside the supplier’s identity, ABN, issue date, description, prices and GST details.
+
+### Does the tax invoice generator check whether an ABN is active and GST-registered?
+
+No. The generator runs locally in your browser and verifies the ABN check-digit algorithm only; confirm active status and GST registration separately on ABN Lookup.
 
 ## Related
 

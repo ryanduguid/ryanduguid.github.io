@@ -67,6 +67,16 @@ Not provided principally for education: not exempt (s 51-35(e)) | 2025-26, bursa
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When is a scholarship or bursary exempt income under section 51-10 item 2.1A?
+
+A scholarship, bursary, educational allowance or educational assistance paid to a full-time student at a school, college or university is exempt income for 2017-18 to 2026-27 unless a section 51-35 exception applies.
+
+### Which scholarship conditions remove the tax exemption under section 51-35?
+
+Section 51-35 removes the exemption if the payment requires you to become or stay the payer’s employee, enter a contract wholly or principally for your labour or is not provided principally for educational purposes. Commonwealth education payments and friendly society plans are excluded separately.
+
 ## Related
 
 - Do I need to lodge a tax return?

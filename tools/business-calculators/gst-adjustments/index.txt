@@ -86,6 +86,16 @@ A margin scheme supply is refused: Subdivision 136-B | 2025-26 bad debt; supplie
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which 6 GST adjustments and tests does this calculator cover?
+
+For 2020-21 to 2026-27, the GST adjustments calculator covers Division 129 changes in creditable purpose, Division 131 annual apportionment, the Division 189 financial acquisitions threshold, section 38-325 going concern supplies, Subdivision 66-A second-hand goods and Division 21 bad debts.
+
+### Does the going concern check verify the written agreement and GST registration rules?
+
+Yes. Under section 38-325, the going concern check tests consideration, whether the recipient is registered or required to be registered, written agreement (on or before the day of supply under GSTR 2002/5, paragraph 182) and whether the supplier supplies all things necessary and carries on the enterprise until supply.
+
 ## Related
 
 - GST corrections calculator

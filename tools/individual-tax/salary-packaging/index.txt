@@ -82,6 +82,16 @@ A foreign resident | 2026-27, charity, foreign, salary $70,000, Type 2 $15,899.9
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What are the FBT exemption caps for charities, hospitals and ambulance services?
+
+Under sections 57A and 5B of the FBTAA 1986 for FBT years ending 31 March 2023 to 2027, the grossed-up cap is $30,000 for a public benevolent institution or health promotion charity. It is $17,000 for a public or not-for-profit hospital or public ambulance service, plus a $5,000 grossed-up cap for meal entertainment and venue hire.
+
+### Does FBT-exempt salary packaging affect HELP repayments or the Medicare levy surcharge?
+
+Yes. Salary-packaged benefits above $2,000 in taxable value (unless excluded) still create a reportable fringe benefits amount on your income statement under sections 135P and 135Q, which is not taxed directly but counts for study loan repayments, Medicare levy surcharge and other income tests.
+
 ## Related
 
 - FBT rate and gross-up rates

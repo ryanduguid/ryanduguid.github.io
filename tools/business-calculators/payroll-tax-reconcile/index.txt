@@ -76,6 +76,16 @@ Group member: refused (must be calculated under grouping) | New South Wales, 202
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the annual payroll tax reconciliation calculator work out the adjustment?
+
+For 2026-27 across all 8 Australian states and territories, the reconciliation calculator works out a non-grouped full-year employer’s annual payroll tax, surcharges and levies. It then compares that liability with periodic tax paid and earlier refunds to report the adjustment payable or refundable.
+
+### Can a grouped or part-year employer use this annual reconciliation calculator?
+
+No. The annual reconciliation calculator refuses payroll tax group members (use the payroll tax grouping calculator instead) and part-year employers.
+
 ## Related
 
 - Payroll tax calculator
