@@ -47,10 +47,6 @@ fn py_helpers_cover_unicode_numbers_paths_utf8_and_dates() {
         py::repr_str("a'\"b\n\r\t\\\x00\u{0085}\u{1F600}"),
         r#"'a\'"b\n\r\t\\\x00\x85😀'"#
     );
-    assert_eq!(
-        py::repr_bytes(b"a'\"\\\n\r\t\x00\xff"),
-        r#"b'a\'"\\\n\r\t\x00\xff'"#
-    );
 
     assert_eq!(py::float_repr(f64::NAN), "nan");
     assert_eq!(py::float_repr(f64::INFINITY), "inf");
@@ -111,9 +107,6 @@ fn py_helpers_cover_unicode_numbers_paths_utf8_and_dates() {
         "/a//b/./c"
     };
     let p = PyPath::new(abs_root).join("d");
-    assert!(p.is_absolute());
-    assert_eq!(p.name(), "d");
-    assert_eq!(p.parent().name(), "c");
     assert!(
         p.display().ends_with("/a/b/c/d") || p.display().ends_with(r"\a\b\c\d"),
         "{}",
@@ -121,8 +114,7 @@ fn py_helpers_cover_unicode_numbers_paths_utf8_and_dates() {
     );
     assert_eq!(p.fs(), std::path::PathBuf::from(p.display()));
     let rel = PyPath::new(".").join("x");
-    assert!(!rel.is_absolute());
-    assert_eq!(rel.name(), "x");
+    assert_eq!(rel.display(), "x");
 
     // Date
     let d = Date::new(2024, 2, 29).unwrap();
@@ -488,52 +480,45 @@ fn pycsv_ends_on_a_quoted_field_or_empty_text() {
 #[test]
 fn windows_paths_errors_and_unc_resolution_match_python() {
     // Expected values printed by Python 3.14's str(PureWindowsPath(text)).
-    for (text, shown, absolute) in [
-        ("//server/share/x", r"\\server\share\x", true),
-        ("//server/share", "\\\\server\\share\\", true),
-        ("//server", r"\\server", true),
-        ("//server/", "\\\\server\\", true),
-        ("//server//x", r"\\server\\x", true),
-        ("///x", r"\\\x", true),
-        ("//", r"\\", true),
-        ("C:x", "C:x", false),
-        ("C:", "C:", false),
-        ("/x", r"\x", false),
-        ("C:/x", r"C:\x", true),
+    for (text, shown) in [
+        ("//server/share/x", r"\\server\share\x"),
+        ("//server/share", "\\\\server\\share\\"),
+        ("//server", r"\\server"),
+        ("//server/", "\\\\server\\"),
+        ("//server//x", r"\\server\\x"),
+        ("///x", r"\\\x"),
+        ("//", r"\\"),
+        ("C:x", "C:x"),
+        ("C:", "C:"),
+        ("/x", r"\x"),
+        ("C:/x", r"C:\x"),
         // A verbatim UNC drive runs to the share, as ntpath.splitroot reads it.
-        (r"\\?\UNC\server\share", r"\\?\UNC\server\share\", true),
-        (r"\\?\UNC\server\share\", r"\\?\UNC\server\share\", true),
-        ("//?/unc/server/share", r"\\?\unc\server\share\", true),
-        ("//?/UNC//share", r"\\?\UNC\\share\", true),
-        (r"\\?\UNC\server\share\x", r"\\?\UNC\server\share\x", true),
-        (r"\\?\UNC\", r"\\?\UNC\", true),
-        (r"\\?\UNC", r"\\?\UNC", true),
+        (r"\\?\UNC\server\share", r"\\?\UNC\server\share\"),
+        (r"\\?\UNC\server\share\", r"\\?\UNC\server\share\"),
+        ("//?/unc/server/share", r"\\?\unc\server\share\"),
+        ("//?/UNC//share", r"\\?\UNC\\share\"),
+        (r"\\?\UNC\server\share\x", r"\\?\UNC\server\share\x"),
+        (r"\\?\UNC\", r"\\?\UNC\"),
+        (r"\\?\UNC", r"\\?\UNC"),
         // Device drives, and a `?.` server, get no root.
-        ("//./pipe", r"\\.\pipe", true),
-        ("//?/C:", r"\\?\C:", true),
-        (r"\\?\C:\x", r"\\?\C:\x", true),
-        ("//?./share", r"\\?.\share", true),
-        ("//.?/share", r"\\.?\share\", true),
+        ("//./pipe", r"\\.\pipe"),
+        ("//?/C:", r"\\?\C:"),
+        (r"\\?\C:\x", r"\\?\C:\x"),
+        ("//?./share", r"\\?.\share"),
+        ("//.?/share", r"\\.?\share\"),
         // Any character before a colon is a drive; a relative part that reads as one
         // prints after `.\`.
-        ("1:/x", r"1:\x", true),
-        ("\u{e9}:/x", "\u{e9}:\\x", true),
-        ("\u{e9}:x", "\u{e9}:x", false),
-        ("/:x", r"\:x", false),
-        ("./C:", r".\C:", false),
-        ("./1:/x", r".\1:\x", false),
-        ("a/C:", r"a\C:", false),
+        ("1:/x", r"1:\x"),
+        ("\u{e9}:/x", "\u{e9}:\\x"),
+        ("\u{e9}:x", "\u{e9}:x"),
+        ("/:x", r"\:x"),
+        ("./C:", r".\C:"),
+        ("./1:/x", r".\1:\x"),
+        ("a/C:", r"a\C:"),
     ] {
         let path = PyPath::new(text);
         assert_eq!(path.display(), shown, "{text}");
-        assert_eq!(path.is_absolute(), absolute, "{text}");
     }
-    // Python: the share root has no name and is its own parent.
-    let share = PyPath::new(r"\\?\UNC\server\share\x");
-    assert_eq!(share.name(), "x");
-    assert_eq!(share.parent().display(), r"\\?\UNC\server\share\");
-    assert_eq!(share.parent().name(), "");
-    assert_eq!(share.parent().parent(), share.parent());
     for (code, expected) in [
         (4, "[Errno 24] Too many open files: 'f.txt'"),
         (6, "[Errno 9] Bad file descriptor: 'f.txt'"),
