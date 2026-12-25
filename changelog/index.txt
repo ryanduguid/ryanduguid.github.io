@@ -13,6 +13,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+25 December 2026 | Updated the Reformed Agent page and llms.txt from v0.25.8 to v0.25.9, which hardens shell-input approval and command-policy checks and drops a cut trailing chunk during background output truncation when no safe newline, space or tab boundary remains so a cut secret suffix cannot bypass redaction.
 25 December 2026 | Updated Monthly Close Controls, Workpaper Review Gate, Evaluations and machine indexes for paired releases monthly-close-control-plane/v2.1.0 (refusing BLOCKED sign-offs, extending exception-ledger approval coverage across 5 more task fields and rejecting status mismatches and control or formatting characters across pack commands) and review-ready-gate/v1.5.0 (verifying the extended approvals, refusing control or formatting characters in view, queue and compare whilst gate replaces them with U+FFFD, recording ledger or explicit entity IDs in audit logs with a key of at least 16 bytes and accepting --audit-key-env), and reproduced the Workpaper Review Gate fictional BAS example on the v1.5.0 Windows executable.
 25 December 2026 | Updated the Aus Accounting MCP guide, Works with Claude, MCP Server Card, Monthly Close Controls, known limitations, release record and machine indexes for aus-accounting-mcp/v1.0.1 (native executable linking australian-tax-calculators/v2.3.7 and gst-review/v1.3.0, fixing unknown-field refusals on all 181 worksheets and unwritable --audit-log startup exit 2; 1.0.0 remains the final PyPI release), aus-accounting-connector/v0.3.0, monthly-close-control-plane/v2.0.0 (keyed HMAC-SHA256 payment-check digests) and PaulGoodman v0.17.0 (cite-check short and Act-first forms and exit codes 3 and 4).
 25 December 2026 | Updated the Reformed Agent page and llms.txt from v0.25.2 to v0.25.8, covering the v0.25.7 settings, local-only and encrypted mail fixes and v0.25.8’s approval checks on input sent to shells and interpreters.
@@ -270,6 +271,7 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+25 December 2026 | Reformed Agent | v0.25.9
 25 December 2026 | Workpaper Review Gate | review-ready-gate/v1.5.0
 25 December 2026 | Monthly Close Controls | monthly-close-control-plane/v2.1.0
 25 December 2026 | Monthly Close Controls | monthly-close-control-plane/v2.0.0
@@ -416,6 +418,9 @@ Published 30 August 2026. Last reviewed 25 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- Reformed Agent page: https://duguid.com.au/reformed-agent/
+- llms.txt: https://duguid.com.au/llms.txt
+- v0.25.9: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.9
 - Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
 - Workpaper Review Gate: https://duguid.com.au/tools/workpaper-review-gate/
 - Evaluations: https://duguid.com.au/evaluate/
@@ -431,8 +436,6 @@ Published 30 August 2026. Last reviewed 25 December 2026.
 - aus-accounting-connector/v0.3.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.3.0
 - monthly-close-control-plane/v2.0.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v2.0.0
 - PaulGoodman v0.17.0: https://github.com/ryanduguid/PaulGoodman/releases/tag/v0.17.0
-- Reformed Agent page: https://duguid.com.au/reformed-agent/
-- llms.txt: https://duguid.com.au/llms.txt
 - v0.25.8: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.8
 - JobSeeker payment calculator: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
 - ATO benchmarks: https://duguid.com.au/tools/ato-benchmarks/
