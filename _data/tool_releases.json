@@ -21,11 +21,11 @@
     "url": "https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.3"
   },
   "monthly-close-controls": {
-    "version": "2.0.0",
-    "tag": "monthly-close-control-plane/v2.0.0",
+    "version": "2.1.0",
+    "tag": "monthly-close-control-plane/v2.1.0",
     "date": "2026-12-25",
     "dateLabel": "25 December 2026",
-    "url": "https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v2.0.0"
+    "url": "https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v2.1.0"
   },
   "ozzit": {
     "version": "3.16.0",
@@ -63,11 +63,11 @@
     "url": "https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v1.0.2"
   },
   "workpaper-review-gate": {
-    "version": "1.4.2",
-    "tag": "review-ready-gate/v1.4.2",
-    "date": "2026-12-23",
-    "dateLabel": "23 December 2026",
-    "url": "https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.4.2"
+    "version": "1.5.0",
+    "tag": "review-ready-gate/v1.5.0",
+    "date": "2026-12-25",
+    "dateLabel": "25 December 2026",
+    "url": "https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.5.0"
   },
   "xero-trial-balance": {
     "version": "1.0.3",
