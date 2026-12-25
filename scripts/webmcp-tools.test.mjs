@@ -4368,9 +4368,9 @@ test('the payroll tax grouping tool works the page example, and every argument i
   assert.deepEqual([qld.amounts.group_deduction, qld.excess_shares], ['1285714.00', [{ person: 'B', share: '285714.00' }]]);
   assert.equal((await run({ jurisdiction: 'nt', annualCalculationAllowed: true })).period, '2026-27');
   assert.equal(await codeOf({ jurisdiction: 'nt' }), 'payroll_tax_group.nt_annual_unallowed');
-  // A member's interstate wages are required in every place, Victoria included, where the command takes a blank as nil.
+  // A member's interstate wages are required in every place, Victoria included.
   await assert.rejects(run({ jurisdiction: 'vic', persons: [ptgCall.persons[0], { id: 'B', taxableWages: '1000000' }] }),
-    { code: 'payroll_tax_group.fact_invalid', message: /^B's taxable wages in other states and territories are not stated: Payroll Tax Act 2007 \(Vic\)/ });
+    { code: 'payroll_tax_group.fact_invalid', message: 'B\'s interstate_wages is not stated: Payroll Tax Act 2007 (Vic) Sch 1 cl 1 counts the group\'s actual interstate wages (GIW), so state "0.00" where a member paid none.' });
 });
 
 // An agent's arguments are arbitrary JSON: each malformed, missing, wrong-typed or unknown one is refused with a plain
