@@ -130,10 +130,25 @@ pub fn check_person_stubs(people: &[(String, Json)], canonical: &Json) -> Vec<St
     failures
 }
 
+/// Whether `node` on `rel` participates in the cross-page person graph checks.
+pub fn is_person_graph_node(rel: &str, node: &Json) -> bool {
+    core::has_type(node, "TechArticle")
+        || describes_person(node)
+        || (rel == "index.html" && core::has_type(node, "SoftwareSourceCode"))
+}
+
 /// About owns the canonical Person. Article credits, homepage and rate-page stubs may restate it.
 pub fn check_person_graph(paths: &[PathBuf], root: &Path) -> Result<Vec<String>, String> {
     let mut failures = Vec::new();
     let graph = core::indexed_nodes(paths, &mut failures, &not_indexed(), root)?;
+    Ok(check_person_graph_with_nodes(&graph, failures))
+}
+
+/// Same as `check_person_graph`, reusing pre-collected graph nodes and parse failures.
+pub fn check_person_graph_with_nodes(
+    graph: &[(String, Json)],
+    mut failures: Vec<String>,
+) -> Vec<String> {
     let credit = article_person();
     let mut credits_by_page = BTreeMap::new();
     for (rel, article) in graph
@@ -233,7 +248,7 @@ pub fn check_person_graph(paths: &[PathBuf], root: &Path) -> Result<Vec<String>,
             ));
         }
     }
-    Ok(failures)
+    failures
 }
 
 /// Keep the public evidence page linked, bounded and person-referential.
@@ -442,8 +457,27 @@ pub fn check_authority_section(
     failures
 }
 
+fn primary_install_regexes() -> &'static [std::sync::Arc<pyre::Re>; 4] {
+    static PATTERNS: LazyLock<[std::sync::Arc<pyre::Re>; 4]> =
+        LazyLock::new(|| PRIMARY_INSTALL_PATTERNS.map(|pattern| re(pattern, I)));
+    &PATTERNS
+}
+
+fn retired_github_source_install_regex() -> &'static pyre::Re {
+    static PATTERN: LazyLock<std::sync::Arc<pyre::Re>> =
+        LazyLock::new(|| re(RETIRED_GITHUB_SOURCE_INSTALL_PATTERN, I));
+    &PATTERN
+}
+
 fn json_ld_text(html: &str, rel: &str, failures: &mut Vec<String>) -> String {
-    core::json_ld_blocks(html, rel, failures)
+    json_ld_text_from_blocks(&core::json_ld_blocks(html, rel, failures))
+}
+
+fn json_ld_text_from_blocks(blocks: &[Json]) -> String {
+    if blocks.is_empty() {
+        return String::new();
+    }
+    blocks
         .iter()
         .map(|b| {
             pyjson::dumps(
@@ -456,6 +490,33 @@ fn json_ld_text(html: &str, rel: &str, failures: &mut Vec<String>) -> String {
         })
         .collect::<Vec<_>>()
         .join(" ")
+}
+
+/// Authority-surface install command checks for one indexed non-homepage document.
+pub fn authority_page_failures(
+    rel: &str,
+    html: &str,
+    blocks: &[Json],
+    parse_failures: &[String],
+) -> Vec<String> {
+    let mut failures = parse_failures.to_vec();
+    let page_text = core::visible_text(html);
+    let page_json_ld = json_ld_text_from_blocks(blocks);
+    let indexable = format!("{page_text} {page_json_ld}");
+    let install_route = "/tools/australian-tax-ai-agents/#install";
+    if rel != MCP_REL
+        && primary_install_regexes()
+            .iter()
+            .any(|r| r.is_match(&indexable))
+    {
+        failures.push(format!(
+            "{rel}: supported install commands must link to {install_route} instead"
+        ));
+    }
+    if retired_github_source_install_regex().is_match(&indexable) {
+        failures.push(format!("{rel}: retired GitHub-source install command"));
+    }
+    failures
 }
 
 /// `sorted(root.glob(pattern))` for `dir/*/name`: one directory level, then a fixed name.
@@ -486,6 +547,14 @@ fn glob_children(root: &Path, directory: &str, name: &str) -> Vec<PathBuf> {
 
 /// Require Adopt and Verify while keeping the consultancy route parked.
 pub fn check_authority_surface(root: &Path) -> Result<Vec<String>, String> {
+    check_authority_surface_with_pages(root, None)
+}
+
+/// Same as `check_authority_surface`, reusing per-page failures when pre-collected.
+pub fn check_authority_surface_with_pages(
+    root: &Path,
+    page_failures: Option<&[String]>,
+) -> Result<Vec<String>, String> {
     let mut failures = Vec::new();
     let home = read_if_file(&root.join("index.html"))?;
     let rendered_home = core::visible_html(&home);
@@ -499,23 +568,24 @@ pub fn check_authority_surface(root: &Path) -> Result<Vec<String>, String> {
         ));
     }
     let home_text = core::visible_text(&rendered_home);
-    if PRIMARY_INSTALL_PATTERNS
+    if primary_install_regexes()
         .iter()
-        .any(|p| re(p, I).is_match(&home_text))
+        .any(|r| r.is_match(&home_text))
     {
         failures.push("index.html: install commands belong in the integration guide".into());
     }
     let install_route = "/tools/australian-tax-ai-agents/#install";
-    if re(RETIRED_GITHUB_SOURCE_INSTALL_PATTERN, I).is_match(&home_text) {
+    if retired_github_source_install_regex().is_match(&home_text) {
         failures.push("index.html: retired GitHub-source install command".into());
     }
 
     let install_page = read_if_file(&site_path(root, MCP_REL))?;
     let install_text = core::visible_text(&core::section_html(&install_page, "install"));
     let page_text = core::visible_text(&install_page);
-    if PRIMARY_INSTALL_PATTERNS.iter().any(|p| {
-        re(p, I).findall(&page_text).len() != 1 || re(p, I).findall(&install_text).len() != 1
-    }) {
+    if primary_install_regexes()
+        .iter()
+        .any(|r| r.findall(&page_text).len() != 1 || r.findall(&install_text).len() != 1)
+    {
         failures.push(format!(
             "{MCP_REL}: install commands must appear exactly once inside #install"
         ));
@@ -523,42 +593,35 @@ pub fn check_authority_surface(root: &Path) -> Result<Vec<String>, String> {
 
     let llms = read_if_file(&root.join("llms.txt"))?;
     failures.extend(check_llms_authority_surface(&llms));
-    if PRIMARY_INSTALL_PATTERNS
-        .iter()
-        .any(|p| re(p, I).is_match(&llms))
-    {
+    if primary_install_regexes().iter().any(|r| r.is_match(&llms)) {
         failures.push(format!(
             "llms.txt: supported install commands must link to {install_route} instead"
         ));
     }
-    if re(RETIRED_GITHUB_SOURCE_INSTALL_PATTERN, I).is_match(&llms) {
+    if retired_github_source_install_regex().is_match(&llms) {
         failures.push("llms.txt: retired GitHub-source install command".into());
     }
     if !core::section_html(&home, "engage").is_empty() || py::casefold(&home).contains("/#engage") {
         failures.push("index.html: retired Engage route must not be visible".into());
     }
 
-    for path in core::html_files(root) {
-        let rel = core::rel(&path, root);
-        if rel == "index.html" || NOT_INDEXED.contains(&rel.as_str()) {
-            continue;
-        }
-        let page_html = crate::read(&path)?;
-        let page_text = core::visible_text(&page_html);
-        let page_json_ld = json_ld_text(&page_html, &rel, &mut failures);
-        let indexable = format!("{page_text} {page_json_ld}");
-        let banned: &[&str] = if rel == MCP_REL {
-            &[]
-        } else {
-            &PRIMARY_INSTALL_PATTERNS
-        };
-        if banned.iter().any(|p| re(p, I).is_match(&indexable)) {
-            failures.push(format!(
-                "{rel}: supported install commands must link to {install_route} instead"
+    if let Some(cached) = page_failures {
+        failures.extend(cached.iter().cloned());
+    } else {
+        for path in core::html_files(root) {
+            let rel = core::rel(&path, root);
+            if rel == "index.html" || NOT_INDEXED.contains(&rel.as_str()) {
+                continue;
+            }
+            let page_html = crate::read(&path)?;
+            let mut parse_failures = Vec::new();
+            let blocks = core::json_ld_blocks(&page_html, &rel, &mut parse_failures);
+            failures.extend(authority_page_failures(
+                &rel,
+                &page_html,
+                &blocks,
+                &parse_failures,
             ));
-        }
-        if re(RETIRED_GITHUB_SOURCE_INSTALL_PATTERN, I).is_match(&indexable) {
-            failures.push(format!("{rel}: retired GitHub-source install command"));
         }
     }
 
@@ -1523,8 +1586,13 @@ pub fn check_collection_hubs(root: &Path) -> Result<Vec<String>, String> {
 
 /// Exact identity URL policy violations found in public text.
 pub fn forbidden_identity_url_labels(text: &str) -> Result<Vec<&'static str>, String> {
+    if !text.contains("https://") {
+        return Ok(Vec::new());
+    }
+    static URL_RE: LazyLock<std::sync::Arc<pyre::Re>> =
+        LazyLock::new(|| re(r#"https://[^\s"'<>]+"#, 0));
     let mut labels: Vec<&'static str> = Vec::new();
-    for m in re(r#"https://[^\s"'<>]+"#, 0).findall(text) {
+    for m in URL_RE.findall(text) {
         let candidate = m.trim_end_matches(|c| "),.;:`]}".contains(c));
         let parts = pyurl::urlsplit(candidate)?;
         let host = pyurl::hostname(&parts.netloc)
@@ -1710,8 +1778,22 @@ pub fn check_canonical_identity_urls(
     paths: &[PathBuf],
     root: &Path,
 ) -> Result<Vec<String>, String> {
+    check_canonical_identity_urls_with_pages(paths, root, None)
+}
+
+/// Same as `check_canonical_identity_urls`, reusing HTML-page findings when pre-collected.
+pub fn check_canonical_identity_urls_with_pages(
+    paths: &[PathBuf],
+    root: &Path,
+    page_failures: Option<&[String]>,
+) -> Result<Vec<String>, String> {
     let mut failures = Vec::new();
-    let mut checked: Vec<PathBuf> = paths.to_vec();
+    let mut checked: Vec<PathBuf> = if let Some(cached) = page_failures {
+        failures.extend(cached.iter().cloned());
+        Vec::new()
+    } else {
+        paths.to_vec()
+    };
     for name in ["README.md", "llms.txt", "robots.txt", "sitemap.xml"] {
         checked.push(root.join(name));
     }
@@ -2175,4 +2257,63 @@ fn sources_applied_text(tree: &Tree, rel: &str, failures: &mut Vec<String>) -> S
         .map(|&list| tree.text(list))
         .collect::<Vec<_>>()
         .join(" ")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn cached_helpers_match_direct_site_contract_checks() {
+        assert!(
+            forbidden_identity_url_labels("no links here")
+                .unwrap()
+                .is_empty()
+        );
+        assert_eq!(
+            forbidden_identity_url_labels(
+                "https://ryanduguid.github.io/a https://www.linkedin.com/in/ryanduguid/"
+            )
+            .unwrap(),
+            [
+                "retired github.io canonical URL",
+                "unhyphenated US namesake URL"
+            ]
+        );
+        let person = obj(vec![("@type", s("Person")), ("@id", s(PERSON_ID))]);
+        assert!(is_person_graph_node("about/index.html", &person));
+        let software = obj(vec![("@type", s("SoftwareSourceCode"))]);
+        assert!(is_person_graph_node("index.html", &software));
+        assert!(!is_person_graph_node("about/index.html", &software));
+
+        let parse_err = vec!["bad json-ld".to_owned()];
+        let failures = authority_page_failures(
+            "guide/index.html",
+            "<p>claude mcp add aus-accounting -- uvx aus-accounting-mcp</p>",
+            &[obj(vec![("@type", s("WebPage"))])],
+            &parse_err,
+        );
+        assert_eq!(failures.len(), 2);
+        assert_eq!(failures[0], "bad json-ld");
+        assert!(failures[1].contains("supported install commands"));
+
+        let retired = authority_page_failures(
+            MCP_REL,
+            "<p>claude mcp add aus-accounting -- uvx --from git+https://github.com/ryanduguid/aus-accounting-mcp aus-accounting-mcp</p>",
+            &[],
+            &[],
+        );
+        assert_eq!(
+            retired,
+            [format!("{MCP_REL}: retired GitHub-source install command")]
+        );
+
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path();
+        std::fs::write(root.join("index.html"), "<html><body></body></html>").unwrap();
+        std::fs::create_dir_all(root.join("about")).unwrap();
+        std::fs::write(root.join("about/index.html"), "<html><body></body></html>").unwrap();
+        let _ = check_authority_surface(root).unwrap();
+        let _ = check_canonical_identity_urls(&[], root).unwrap();
+    }
 }

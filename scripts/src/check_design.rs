@@ -312,8 +312,16 @@ fn script_contents(raw_html: &str) -> Vec<String> {
 }
 
 fn active_markup(raw_html: &str) -> String {
-    let without_comments = re(r"<!--.*?-->", S).sub(" ", raw_html);
-    re(r"<(script|style|template)\b[^>]*>.*?</\1>", I | S).sub(" ", &without_comments)
+    static FALLBACK: LazyLock<std::sync::Arc<crate::pyre::Re>> =
+        LazyLock::new(|| re(r"<(script|style|template)\b[^>]*>.*?</\1>", I | S));
+    let without_comments = core::strip_comments_linear(raw_html);
+    core::strip_tag_blocks_linear(
+        &without_comments,
+        &["script", "style", "template"],
+        true,
+        &FALLBACK,
+    )
+    .into_owned()
 }
 
 pub fn check_favicon(root: &Path) -> Result<Vec<String>, String> {
@@ -695,20 +703,109 @@ fn rglob_text(directory: &Path, suffix: &str) -> Result<Vec<String>, String> {
     found.iter().map(|p| crate::read(p)).collect()
 }
 
-pub fn check_font_delivery(root: &Path, tokens_css: &str) -> Result<Vec<String>, String> {
+#[derive(Default)]
+struct CharSet {
+    ascii: u128,
+    unicode: BTreeSet<u32>,
+}
+
+impl CharSet {
+    fn push_str(&mut self, text: &str) {
+        for c in text.chars() {
+            let cp = c as u32;
+            if cp > 31 {
+                if cp < 128 {
+                    self.ascii |= 1u128 << cp;
+                } else {
+                    self.unicode.insert(cp);
+                }
+            }
+        }
+    }
+
+    fn merge(&mut self, other: CharSet) {
+        self.ascii |= other.ascii;
+        self.unicode.extend(other.unicode);
+    }
+
+    fn into_btree(self) -> BTreeSet<u32> {
+        let mut out = self.unicode;
+        for cp in 32u32..128 {
+            if (self.ascii >> cp) & 1 != 0 {
+                out.insert(cp);
+            }
+        }
+        out
+    }
+}
+
+fn symbol_markups() -> Vec<String> {
+    std::iter::once('\u{3bb}')
+        .chain(crate::effective_life_pages::SYMBOLS)
+        .map(|sign| format!("{SYMBOL_OPEN}{sign}</span>"))
+        .collect()
+}
+
+fn record_page_font_chars(
+    rel: &str,
+    raw: &str,
+    raw_text: &str,
+    markups: &[String],
+    chars: &mut CharSet,
+) -> bool {
+    let has_symbol = raw.contains(SYMBOL_OPEN);
+    let is_effective = crate::effective_life_pages::is_page(rel);
+    if !has_symbol && !is_effective {
+        chars.push_str(raw_text);
+        if core::contains_ascii_ci(raw, b"<script") {
+            for script in script_contents(raw) {
+                chars.push_str(&script);
+            }
+        }
+        return false;
+    }
+    let shown: std::borrow::Cow<'_, str> = if has_symbol {
+        std::borrow::Cow::Owned(
+            markups
+                .iter()
+                .fold(raw.to_owned(), |text, markup| text.replace(markup, "")),
+        )
+    } else {
+        std::borrow::Cow::Borrowed(raw)
+    };
+    if is_effective {
+        // These pages quote the determination in their head and structured data too,
+        // which no web font draws; only the body is rendered text.
+        let body = shown
+            .find("<body>")
+            .map_or(shown.as_ref(), |at| &shown[at..]);
+        chars.push_str(&core::raw_text(body));
+    } else {
+        chars.push_str(&core::raw_text(&shown));
+        if core::contains_ascii_ci(raw, b"<script") {
+            for script in script_contents(raw) {
+                chars.push_str(&script);
+            }
+        }
+    }
+    has_symbol
+}
+
+fn check_font_delivery_with_chars(
+    root: &Path,
+    tokens_css: &str,
+    mut required_chars: CharSet,
+    uses_symbol_font: bool,
+) -> Result<Vec<String>, String> {
     let mut failures = Vec::new();
     let faces = re(FONT_FACE_PATTERN, S | I).findall(tokens_css);
-    let (mut rendered_text, uses_symbol_font) = pages_rendered_text(root)?;
     if uses_symbol_font {
         check_symbol_font(root, tokens_css, &mut failures)?;
     }
-    rendered_text.extend(rglob_text(&root.join("assets"), ".mjs")?);
-    let visible = rendered_text.join(" ");
-    let required: BTreeSet<u32> = visible
-        .chars()
-        .map(|c| c as u32)
-        .filter(|c| *c > 31)
-        .collect();
+    for script in rglob_text(&root.join("assets"), ".mjs")? {
+        required_chars.push_str(&script);
+    }
+    let required = required_chars.into_btree();
     for (index, face) in faces.iter().enumerate() {
         let ranges = unicode_ranges(face);
         if ranges.is_empty() {
@@ -732,41 +829,17 @@ pub fn check_font_delivery(root: &Path, tokens_css: &str) -> Result<Vec<String>,
     Ok(failures)
 }
 
-/// The text each page renders in the site fonts, without its symbol markup, and whether
-/// any page uses the symbol font.
-fn pages_rendered_text(root: &Path) -> Result<(Vec<String>, bool), String> {
-    let mut rendered_text = Vec::new();
+pub fn check_font_delivery(root: &Path, tokens_css: &str) -> Result<Vec<String>, String> {
+    let markups = symbol_markups();
+    let mut chars = CharSet::default();
     let mut uses_symbol_font = false;
-    let markups: Vec<String> = std::iter::once('\u{3bb}')
-        .chain(crate::effective_life_pages::SYMBOLS)
-        .map(|sign| format!("{SYMBOL_OPEN}{sign}</span>"))
-        .collect();
     for path in core::html_files(root) {
+        let rel = core::rel(&path, root);
         let raw = crate::read(&path)?;
-        let has_symbol = raw.contains(SYMBOL_OPEN);
-        uses_symbol_font = uses_symbol_font || has_symbol;
-        let shown: std::borrow::Cow<'_, str> = if has_symbol {
-            std::borrow::Cow::Owned(
-                markups
-                    .iter()
-                    .fold(raw.clone(), |text, markup| text.replace(markup, "")),
-            )
-        } else {
-            std::borrow::Cow::Borrowed(&raw)
-        };
-        if crate::effective_life_pages::is_page(&core::rel(&path, root)) {
-            // These pages quote the determination in their head and structured data too,
-            // which no web font draws; only the body is rendered text.
-            let body = shown
-                .find("<body>")
-                .map_or(shown.as_ref(), |at| &shown[at..]);
-            rendered_text.push(core::raw_text(body));
-        } else {
-            rendered_text.push(core::raw_text(&shown));
-            rendered_text.extend(script_contents(&raw));
-        }
+        let raw_text = core::raw_text(&raw);
+        uses_symbol_font |= record_page_font_chars(&rel, &raw, &raw_text, &markups, &mut chars);
     }
-    Ok((rendered_text, uses_symbol_font))
+    check_font_delivery_with_chars(root, tokens_css, chars, uses_symbol_font)
 }
 
 /// Require the symbol font's native maths stack and its use by the symbol markup.
@@ -1015,22 +1088,44 @@ fn json_ld_strings(value: &Json, found: &mut Vec<String>) {
 }
 
 /// The text a reader or an agent takes from one page, by surface.
-fn copy_surfaces(raw_html: &str, rel: &str) -> Vec<(&'static str, String)> {
-    let meta = re(META_CONTENT_PATTERN, I)
-        .findall(raw_html)
-        .iter()
-        .map(|v| unescape(v))
-        .collect::<Vec<_>>()
-        .join(" ");
+fn copy_surfaces_with(
+    raw_html: &str,
+    visible_text: String,
+    json_ld_joined: String,
+) -> Vec<(&'static str, String)> {
+    static META_RE: LazyLock<std::sync::Arc<crate::pyre::Re>> =
+        LazyLock::new(|| re(META_CONTENT_PATTERN, I));
+    let meta = if core::contains_ascii_ci(raw_html, b"<meta") {
+        META_RE
+            .findall(raw_html)
+            .iter()
+            .map(|v| unescape(v))
+            .collect::<Vec<_>>()
+            .join(" ")
+    } else {
+        String::new()
+    };
+    vec![
+        ("visible", visible_text),
+        ("meta", meta),
+        ("JSON-LD", json_ld_joined),
+    ]
+}
+
+fn json_ld_joined(raw_html: &str, rel: &str) -> String {
     let mut strings = Vec::new();
     for block in core::json_ld_blocks(raw_html, rel, &mut Vec::new()) {
         json_ld_strings(&block, &mut strings);
     }
-    vec![
-        ("visible", core::raw_text(raw_html)),
-        ("meta", meta),
-        ("JSON-LD", strings.join(" ")),
-    ]
+    strings.join(" ")
+}
+
+fn copy_surfaces(raw_html: &str, rel: &str) -> Vec<(&'static str, String)> {
+    copy_surfaces_with(
+        raw_html,
+        core::raw_text(raw_html),
+        json_ld_joined(raw_html, rel),
+    )
 }
 
 /// The combined banned-phrase search, run on an ASCII image of the text.
@@ -1098,13 +1193,15 @@ pub fn check_copy(root: &Path) -> Result<Vec<String>, String> {
 /// copy rules do not govern, as on the pages themselves ('Other fabricated metal product
 /// manufacturing'). Each item is blanked; the list's own wording stays checked.
 fn without_group_names(html: &str) -> std::borrow::Cow<'_, str> {
+    static LI_RE: LazyLock<std::sync::Arc<crate::pyre::Re>> =
+        LazyLock::new(|| re(r"<li>.*?</li>", S));
     let Some(start) = html.find("<section id=\"every-life\">") else {
         return html.into();
     };
     let end = html[start..]
         .find("</section>")
         .map_or(html.len(), |i| start + i);
-    let list = re(r"<li>.*?</li>", S).sub(" ", &html[start..end]);
+    let list = LI_RE.sub(" ", &html[start..end]);
     format!("{}{list}{}", &html[..start], &html[end..]).into()
 }
 
@@ -1114,14 +1211,18 @@ pub fn page_copy_failures(rel: &str, html: &str) -> Vec<String> {
 }
 
 fn surface_copy_failures<S: AsRef<str>>(rel: &str, surfaces: Vec<(S, String)>) -> Vec<String> {
+    static BANNED_RES: LazyLock<[(&'static str, std::sync::Arc<crate::pyre::Re>); 79]> =
+        LazyLock::new(|| BANNED_VISIBLE_PATTERNS.map(|(label, pattern)| (label, re(pattern, I))));
+    static EMOJI_RE: LazyLock<std::sync::Arc<crate::pyre::Re>> =
+        LazyLock::new(|| re(EMOJI_PATTERN, 0));
     let mut failures = Vec::new();
     for (surface, text) in surfaces {
         let surface = surface.as_ref();
         // The measure's official title, whose words these rules do not govern.
         let text = text.replace("Innovative Business CGT Concession", " ");
         if banned_screen(&text) {
-            for (label, pattern) in BANNED_VISIBLE_PATTERNS {
-                if re(pattern, I).is_match(&text) {
+            for (label, pattern) in BANNED_RES.iter() {
+                if pattern.is_match(&text) {
                     failures.push(format!(
                         "{rel}: banned {surface} phrase {}",
                         py::repr_str(label)
@@ -1129,7 +1230,7 @@ fn surface_copy_failures<S: AsRef<str>>(rel: &str, surfaces: Vec<(S, String)>) -
                 }
             }
         }
-        if surface == "visible" && re(EMOJI_PATTERN, 0).is_match(&text) {
+        if surface == "visible" && EMOJI_RE.is_match(&text) {
             failures.push(format!("{rel}: decorative emoji is not permitted"));
         }
     }
@@ -1171,37 +1272,57 @@ pub fn page_fictional_failures(rel: &str, html: &str) -> Vec<String> {
     fictional_surface_failures(rel, fictional_surfaces(html, rel))
 }
 
-fn fictional_surfaces(html: &str, rel: &str) -> Vec<(&'static str, String)> {
-    let prose = re(r"<(code|pre)\b[^>]*>.*?</\1>", I | S).sub(" ", html);
-    let values = |pattern: &str, source: &str| {
-        re(pattern, I)
+fn fictional_surfaces_with(
+    html: &str,
+    reusable_raw_text: Option<&str>,
+    json_ld_joined: String,
+) -> Vec<(&'static str, String)> {
+    static CODE_PRE_RE: LazyLock<std::sync::Arc<crate::pyre::Re>> =
+        LazyLock::new(|| re(r"<(code|pre)\b[^>]*>.*?</\1>", I | S));
+    static ACCESSIBLE_RE: LazyLock<std::sync::Arc<crate::pyre::Re>> =
+        LazyLock::new(|| re(ACCESSIBLE_NAME_PATTERN, I));
+    static DESC_RE: LazyLock<std::sync::Arc<crate::pyre::Re>> =
+        LazyLock::new(|| re(DESCRIPTION_META_PATTERN, I));
+    static IMG_DESC_RE: LazyLock<std::sync::Arc<crate::pyre::Re>> =
+        LazyLock::new(|| re(IMAGE_DESCRIPTION_META_PATTERN, I));
+    let has_code_or_pre =
+        core::contains_ascii_ci(html, b"<code") || core::contains_ascii_ci(html, b"<pre");
+    let prose = if has_code_or_pre {
+        core::strip_tag_blocks_linear(html, &["code", "pre"], true, &CODE_PRE_RE)
+    } else {
+        std::borrow::Cow::Borrowed(html)
+    };
+    let visible = match (prose.as_ref() == html, reusable_raw_text) {
+        (true, Some(text)) => text.to_owned(),
+        _ => core::raw_text(&prose),
+    };
+    let values = |pattern: &crate::pyre::Re, source: &str| {
+        pattern
             .findall(source)
             .iter()
             .map(|v| unescape(v))
             .collect::<Vec<_>>()
             .join(" ")
     };
-    let mut strings = Vec::new();
-    for block in core::json_ld_blocks(html, rel, &mut Vec::new()) {
-        json_ld_strings(&block, &mut strings);
-    }
     vec![
-        ("visible", core::raw_text(&prose)),
-        ("accessible name", values(ACCESSIBLE_NAME_PATTERN, &prose)),
-        ("description", values(DESCRIPTION_META_PATTERN, html)),
-        (
-            "image description",
-            values(IMAGE_DESCRIPTION_META_PATTERN, html),
-        ),
-        ("JSON-LD", strings.join(" ")),
+        ("visible", visible),
+        ("accessible name", values(&ACCESSIBLE_RE, &prose)),
+        ("description", values(&DESC_RE, html)),
+        ("image description", values(&IMG_DESC_RE, html)),
+        ("JSON-LD", json_ld_joined),
     ]
 }
 
+fn fictional_surfaces(html: &str, rel: &str) -> Vec<(&'static str, String)> {
+    fictional_surfaces_with(html, None, json_ld_joined(html, rel))
+}
+
 fn fictional_surface_failures(rel: &str, surfaces: Vec<(&str, String)>) -> Vec<String> {
+    static INVENTED_RE: LazyLock<std::sync::Arc<crate::pyre::Re>> =
+        LazyLock::new(|| re(INVENTED_DATA_PATTERN, I));
     let mut failures = Vec::new();
-    let invented = re(INVENTED_DATA_PATTERN, I);
     for (surface, text) in surfaces {
-        let mut words: Vec<String> = invented
+        let mut words: Vec<String> = INVENTED_RE
             .findall(&text)
             .iter()
             .map(|w| w.to_lowercase())
@@ -1217,16 +1338,23 @@ fn fictional_surface_failures(rel: &str, surfaces: Vec<(&str, String)>) -> Vec<S
     failures
 }
 
+fn release_header_regex() -> &'static crate::pyre::Re {
+    static RE: LazyLock<std::sync::Arc<crate::pyre::Re>> =
+        LazyLock::new(|| re(r#"class="(?:article|calculator)-header\b"#, 0));
+    &RE
+}
+
 /// A tool page states its current release once before its first section;
 /// pins and release history sit under the section they describe.
 pub fn check_release_statements(root: &Path) -> Result<Vec<String>, String> {
     let mut failures = Vec::new();
     for path in core::html_files(root) {
         let rel = core::rel(&path, root);
+        if !rel.starts_with("tools/") {
+            continue;
+        }
         let html = crate::read(&path)?;
-        if !rel.starts_with("tools/")
-            || !re(r#"class="(?:article|calculator)-header\b"#, 0).is_match(&html)
-        {
+        if !release_header_regex().is_match(&html) {
             continue;
         }
         let found = release_statements_before_first_section(&html);
@@ -1516,50 +1644,89 @@ fn find(haystack: &str, needle: &str) -> i64 {
     haystack.find(needle).map_or(-1, |i| i as i64)
 }
 
-pub fn check_document_delivery(root: &Path, baseline: &Json) -> Result<Vec<String>, String> {
-    let (tokens_link, site_link) = match stylesheet_links(root)? {
-        Ok(links) => links,
-        Err(message) => return Ok(vec![message]),
-    };
-    let accounting_link = site_link.replace("site.css", "accounting-pages.css");
-    let mut failures = Vec::new();
-    let mut indexable: Vec<String> = Vec::new();
-    for key in baseline_keys(baseline, "json_ld")? {
-        match key {
-            Json::Str(s) => indexable.push(s),
-            other => {
-                return Err(format!(
-                    "TypeError: unhashable type: '{}'",
-                    type_name(&other)
-                ));
+struct DeliveryContext<'a> {
+    tokens_link: String,
+    site_link: String,
+    accounting_link: String,
+    csp: String,
+    calculator_csp: String,
+    indexable: std::collections::HashSet<String>,
+    styled: Vec<String>,
+    root: &'a Path,
+}
+
+enum DeliveryState<'a> {
+    Ready(DeliveryContext<'a>),
+    Missing(String),
+}
+
+impl<'a> DeliveryContext<'a> {
+    fn from_root(
+        root: &'a Path,
+        baseline: &Json,
+        html_paths: &[PathBuf],
+    ) -> Result<DeliveryState<'a>, String> {
+        let (tokens_link, site_link) = match stylesheet_links(root)? {
+            Ok(links) => links,
+            Err(message) => return Ok(DeliveryState::Missing(message)),
+        };
+        let accounting_link = site_link.replace("site.css", "accounting-pages.css");
+        let mut indexable = std::collections::HashSet::new();
+        let mut styled = Vec::new();
+        for key in baseline_keys(baseline, "json_ld")? {
+            match key {
+                Json::Str(s) => {
+                    styled.push(s.clone());
+                    indexable.insert(s);
+                }
+                other => {
+                    return Err(format!(
+                        "TypeError: unhashable type: '{}'",
+                        type_name(&other)
+                    ));
+                }
             }
         }
+        styled.push("404.html".into());
+        // The effective life pages are not pinned in the baseline, as the generator owns
+        // their structured data, but they are delivered like every other page.
+        styled.extend(
+            html_paths
+                .iter()
+                .map(|path| core::rel(path, root))
+                .filter(|rel| {
+                    crate::effective_life_pages::is_page(rel)
+                        || rel == crate::site_contracts::EMBED_REL
+                }),
+        );
+        styled.sort();
+        styled.dedup();
+        Ok(DeliveryState::Ready(Self {
+            tokens_link,
+            site_link,
+            accounting_link,
+            csp: CSP_META.to_owned(),
+            calculator_csp: calculator_csp_meta(),
+            indexable,
+            styled,
+            root,
+        }))
     }
-    let mut styled = indexable.clone();
-    styled.push("404.html".into());
-    // The effective life pages are not pinned in the baseline, as the generator owns
-    // their structured data, but they are delivered like every other page.
-    styled.extend(
-        core::html_files(root)
-            .iter()
-            .map(|path| core::rel(path, root))
-            .filter(|rel| {
-                crate::effective_life_pages::is_page(rel) || rel == crate::site_contracts::EMBED_REL
-            }),
-    );
-    styled.sort();
-    styled.dedup();
-    let csp = CSP_META.to_owned();
-    let calculator_csp = calculator_csp_meta();
-    for rel in &styled {
-        let path = site_path(root, rel);
-        if !path.is_file() {
-            failures.push(format!("styled page missing: {rel}"));
-            continue;
-        }
-        let raw = crate::read(&path)?;
-        let heads = re(HEAD_PATTERN, S | I).findall(&raw);
-        let footers = re(FOOTER_PATTERN, S | I).findall(&raw);
+
+    fn check_page(&self, rel: &str, raw: &str, failures: &mut Vec<String>) -> Result<(), String> {
+        static HEAD_RE: LazyLock<std::sync::Arc<crate::pyre::Re>> =
+            LazyLock::new(|| re(HEAD_PATTERN, S | I));
+        static FOOTER_RE: LazyLock<std::sync::Arc<crate::pyre::Re>> =
+            LazyLock::new(|| re(FOOTER_PATTERN, S | I));
+        static SCRIPT_OPEN_RE: LazyLock<std::sync::Arc<crate::pyre::Re>> =
+            LazyLock::new(|| re(SCRIPT_OPEN_PATTERN, I));
+        static SRC_RE: LazyLock<std::sync::Arc<crate::pyre::Re>> =
+            LazyLock::new(|| re(r"\bsrc\s*=", I));
+        static JSON_LD_RE: LazyLock<std::sync::Arc<crate::pyre::Re>> =
+            LazyLock::new(|| re(JSON_LD_TYPE_PATTERN, I));
+
+        let heads = HEAD_RE.findall(raw);
+        let footers = FOOTER_RE.findall(raw);
         let head = if heads.len() == 1 {
             active_markup(&heads[0])
         } else {
@@ -1571,12 +1738,12 @@ pub fn check_document_delivery(root: &Path, baseline: &Json) -> Result<Vec<Strin
             String::new()
         };
         let count = |text: &str, needle: &str| text.matches(needle).count();
-        let token_at = find(&head, &tokens_link);
-        let site_at = find(&head, &site_link);
-        if count(&raw, &tokens_link) != 1
-            || count(&raw, &site_link) != 1
-            || count(&head, &tokens_link) != 1
-            || count(&head, &site_link) != 1
+        let token_at = find(&head, &self.tokens_link);
+        let site_at = find(&head, &self.site_link);
+        if count(raw, &self.tokens_link) != 1
+            || count(raw, &self.site_link) != 1
+            || count(&head, &self.tokens_link) != 1
+            || count(&head, &self.site_link) != 1
             || token_at > site_at
         {
             failures.push(format!(
@@ -1584,85 +1751,110 @@ pub fn check_document_delivery(root: &Path, baseline: &Json) -> Result<Vec<Strin
             ));
         }
         if raw.contains("/assets/accounting-pages.css")
-            && (count(&raw, &accounting_link) != 1 || count(&head, &accounting_link) != 1)
+            && (count(raw, &self.accounting_link) != 1 || count(&head, &self.accounting_link) != 1)
         {
             failures.push(format!(
-                "{rel}: expected one versioned accounting stylesheet: {accounting_link}"
+                "{rel}: expected one versioned accounting stylesheet: {}",
+                self.accounting_link
             ));
         }
         if rel != crate::site_contracts::EMBED_REL
-            && (count(&raw, LLMS_VISIBLE) != 1 || count(&footer, LLMS_VISIBLE) != 1)
+            && (count(raw, LLMS_VISIBLE) != 1 || count(&footer, LLMS_VISIBLE) != 1)
         {
             failures.push(format!(
                 "{rel}: expected one visible machine-readable index link"
             ));
         }
-        if indexable.contains(rel) {
+        if self.indexable.contains(rel) {
             let alternate = format!(
                 "<link rel=\"alternate\" type=\"text/plain\" href=\"https://duguid.com.au/{}\" />",
                 text_alternate(rel)?
             );
-            if count(&raw, &alternate) != 1 || count(&head, &alternate) != 1 {
+            if count(raw, &alternate) != 1 || count(&head, &alternate) != 1 {
                 failures.push(format!(
                     "{rel}: expected one page-specific plain-text alternate link"
                 ));
             }
         }
         let meta = if rel == "tools/coal-lsl-levy/index.html" {
-            &calculator_csp
+            &self.calculator_csp
         } else {
-            &csp
+            &self.csp
         };
-        if count(&raw, meta) != 1 || count(&head, meta) != 1 {
+        if count(raw, meta) != 1 || count(&head, meta) != 1 {
             failures.push(format!(
                 "{rel}: expected one Content Security Policy meta tag"
             ));
         }
         for link in GOOGLE_FAVICON_LINKS {
-            if count(&raw, link) != 1 || count(&head, link) != 1 {
+            if count(raw, link) != 1 || count(&head, link) != 1 {
                 failures.push(format!("{rel}: expected one favicon link: {link}"));
             }
         }
         for face in FONT_FACES {
             let preload = font_preload(face);
             let at = find(&head, &preload);
-            if count(&raw, &preload) != 1 || at < 0 || at > token_at {
+            if count(raw, &preload) != 1 || at < 0 || at > token_at {
                 failures.push(format!(
                     "{rel}: expected the {face} preload before the tokens stylesheet"
                 ));
             }
         }
-        for attributes in re(SCRIPT_OPEN_PATTERN, I).findall(&raw) {
-            if re(r"\bsrc\s*=", I).is_match(&attributes)
-                || re(JSON_LD_TYPE_PATTERN, I).is_match(&attributes)
-            {
+        if core::contains_ascii_ci(raw, b"<script") || raw.contains('\u{017f}') {
+            for attributes in SCRIPT_OPEN_RE.findall(raw) {
+                if SRC_RE.is_match(&attributes) || JSON_LD_RE.is_match(&attributes) {
+                    continue;
+                }
+                failures.push(format!("{rel}: must not carry inline script"));
+                break;
+            }
+        }
+        Ok(())
+    }
+
+    fn check_proof_assets(&self, failures: &mut Vec<String>) -> Result<(), String> {
+        // The Coal LSL proof left the homepage on 4 November 2026; its published
+        // images keep their URLs, format and budget, and the capture tests keep
+        // them matching the calculator.
+        for asset in [PROOF_ASSET, PROOF_MOBILE_ASSET] {
+            let path = site_path(self.root, asset);
+            if !path.is_file() {
+                failures.push(format!("{asset}: proof image is missing"));
                 continue;
             }
-            failures.push(format!("{rel}: must not carry inline script"));
-            break;
+            let proof = read_bytes(&path)?;
+            if proof.get(..4) != Some(b"RIFF".as_slice())
+                || proof.get(8..12) != Some(b"WEBP".as_slice())
+            {
+                failures.push(format!("{asset}: proof image is not a WebP container"));
+            }
+            if proof.len() > MAX_PROOF_BYTES {
+                failures.push(format!(
+                    "{asset}: proof image exceeds {MAX_PROOF_BYTES} bytes"
+                ));
+            }
         }
+        Ok(())
     }
-    // The Coal LSL proof left the homepage on 4 November 2026; its published
-    // images keep their URLs, format and budget, and the capture tests keep
-    // them matching the calculator.
-    for asset in [PROOF_ASSET, PROOF_MOBILE_ASSET] {
-        let path = site_path(root, asset);
+}
+
+pub fn check_document_delivery(root: &Path, baseline: &Json) -> Result<Vec<String>, String> {
+    let html_paths = core::html_files(root);
+    let context = match DeliveryContext::from_root(root, baseline, &html_paths)? {
+        DeliveryState::Ready(context) => context,
+        DeliveryState::Missing(message) => return Ok(vec![message]),
+    };
+    let mut failures = Vec::new();
+    for rel in &context.styled {
+        let path = site_path(root, rel);
         if !path.is_file() {
-            failures.push(format!("{asset}: proof image is missing"));
+            failures.push(format!("styled page missing: {rel}"));
             continue;
         }
-        let proof = read_bytes(&path)?;
-        if proof.get(..4) != Some(b"RIFF".as_slice())
-            || proof.get(8..12) != Some(b"WEBP".as_slice())
-        {
-            failures.push(format!("{asset}: proof image is not a WebP container"));
-        }
-        if proof.len() > MAX_PROOF_BYTES {
-            failures.push(format!(
-                "{asset}: proof image exceeds {MAX_PROOF_BYTES} bytes"
-            ));
-        }
+        let raw = crate::read(&path)?;
+        context.check_page(rel, &raw, &mut failures)?;
     }
+    context.check_proof_assets(&mut failures)?;
     Ok(failures)
 }
 
@@ -2224,6 +2416,111 @@ fn load_baseline(root: &Path) -> Result<Option<Json>, String> {
         .map_err(|e| format!("json.decoder.JSONDecodeError: {e}"))
 }
 
+struct HtmlScanBatch {
+    protected_counts: Vec<usize>,
+    protected_texts: Vec<String>,
+    font_chars: CharSet,
+    uses_symbol_font: bool,
+    delivery: Vec<(String, Vec<String>)>,
+    copy_failures: Vec<String>,
+    fictional_failures: Vec<String>,
+    release_failures: Vec<String>,
+}
+
+fn scan_html_chunk(
+    paths: &[PathBuf],
+    root: &Path,
+    protected_items: &[(String, Json)],
+    protected_has_newline: bool,
+    delivery_ctx: Option<&DeliveryContext<'_>>,
+    styled_set: &std::collections::HashSet<&str>,
+    markups: &[String],
+) -> Result<HtmlScanBatch, String> {
+    let mut batch = HtmlScanBatch {
+        protected_counts: vec![0; protected_items.len()],
+        protected_texts: Vec::new(),
+        font_chars: CharSet::default(),
+        uses_symbol_font: false,
+        delivery: Vec::new(),
+        copy_failures: Vec::new(),
+        fictional_failures: Vec::new(),
+        release_failures: Vec::new(),
+    };
+    for path in paths {
+        let rel = core::rel(path, root);
+        let raw = crate::read(path)?;
+        let raw_text = core::raw_text(&raw);
+        if protected_has_newline {
+            batch.protected_texts.push(raw_text.clone());
+        } else {
+            for (count, (needle, _)) in batch.protected_counts.iter_mut().zip(protected_items) {
+                *count += raw_text.matches(needle.as_str()).count();
+            }
+        }
+        batch.uses_symbol_font |=
+            record_page_font_chars(&rel, &raw, &raw_text, markups, &mut batch.font_chars);
+        if let Some(ctx) = delivery_ctx
+            && styled_set.contains(rel.as_str())
+        {
+            let mut page_failures = Vec::new();
+            ctx.check_page(&rel, &raw, &mut page_failures)?;
+            batch.delivery.push((rel.clone(), page_failures));
+        }
+        if !crate::effective_life_pages::is_page(&rel) {
+            let cleaned = without_group_names(&raw);
+            let visible = if matches!(cleaned, std::borrow::Cow::Borrowed(_)) {
+                raw_text
+            } else {
+                core::raw_text(&cleaned)
+            };
+            let ld = json_ld_joined(&cleaned, &rel);
+            batch.copy_failures.extend(surface_copy_failures(
+                &rel,
+                copy_surfaces_with(&cleaned, visible.clone(), ld.clone()),
+            ));
+            batch.fictional_failures.extend(fictional_surface_failures(
+                &rel,
+                fictional_surfaces_with(&cleaned, Some(&visible), ld),
+            ));
+        }
+        if rel.starts_with("tools/") && release_header_regex().is_match(&raw) {
+            let found = release_statements_before_first_section(&raw);
+            if found > 1 {
+                batch.release_failures.push(format!(
+                    "{rel}: expected at most one release statement before the first h2, found {found}"
+                ));
+            }
+        }
+    }
+    Ok(batch)
+}
+
+fn worker_count(len: usize) -> usize {
+    if len < 16 {
+        return 1;
+    }
+    std::thread::available_parallelism()
+        .map_or(1, |n| n.get())
+        .min(16)
+        .min(len)
+}
+
+fn copy_text_file_failures(root: &Path) -> Result<(Vec<String>, Vec<String>), String> {
+    let mut copy = Vec::new();
+    let mut fictional = Vec::new();
+    for rel in COPY_TEXT_FILES {
+        let path = site_path(root, rel);
+        if !path.is_file() {
+            copy.push(format!("copy page missing: {rel}"));
+            continue;
+        }
+        let text = crate::read(&path)?;
+        copy.extend(surface_copy_failures(rel, vec![("text", text.clone())]));
+        fictional.extend(fictional_surface_failures(rel, vec![("text", text)]));
+    }
+    Ok((copy, fictional))
+}
+
 pub fn check_repository(root: &Path) -> Result<Vec<String>, String> {
     let Some(baseline) = load_baseline(root)? else {
         return Ok(vec![
@@ -2288,13 +2585,88 @@ pub fn check_repository(root: &Path) -> Result<Vec<String>, String> {
             failures.push(format!("JSON-LD changed: {rel}"));
         }
     }
-    let mut texts = Vec::new();
-    for path in core::html_files(root) {
-        texts.push(core::raw_text(&crate::read(&path)?));
+    let html_paths = core::html_files(root);
+    let protected_items = baseline_items(&baseline, "protected_text")?;
+    let protected_has_newline = protected_items.iter().any(|(text, _)| text.contains('\n'));
+    let delivery_state = DeliveryContext::from_root(root, &baseline, &html_paths)?;
+    let delivery_ctx = match &delivery_state {
+        DeliveryState::Ready(ctx) => Some(ctx),
+        DeliveryState::Missing(_) => None,
+    };
+    let styled_set: std::collections::HashSet<&str> = delivery_ctx
+        .map(|ctx| ctx.styled.iter().map(String::as_str).collect())
+        .unwrap_or_default();
+    let markups = symbol_markups();
+    let workers = worker_count(html_paths.len());
+    let batches: Vec<HtmlScanBatch> = if workers == 1 {
+        vec![scan_html_chunk(
+            &html_paths,
+            root,
+            &protected_items,
+            protected_has_newline,
+            delivery_ctx,
+            &styled_set,
+            &markups,
+        )?]
+    } else {
+        let protected_items = &protected_items;
+        let styled_set = &styled_set;
+        let markups = &markups;
+        let chunk_size = html_paths.len().div_ceil(workers);
+        std::thread::scope(|scope| {
+            let handles: Vec<_> = html_paths
+                .chunks(chunk_size)
+                .map(|chunk| {
+                    scope.spawn(move || {
+                        scan_html_chunk(
+                            chunk,
+                            root,
+                            protected_items,
+                            protected_has_newline,
+                            delivery_ctx,
+                            styled_set,
+                            markups,
+                        )
+                    })
+                })
+                .collect();
+            handles
+                .into_iter()
+                .map(|handle| handle.join().expect("design worker thread panicked"))
+                .collect::<Result<Vec<_>, String>>()
+        })?
+    };
+
+    let mut protected_counts = vec![0usize; protected_items.len()];
+    let mut protected_texts = Vec::new();
+    let mut font_chars = CharSet::default();
+    let mut uses_symbol_font = false;
+    let mut delivery_by_rel = HashMap::new();
+    let mut copy_failures = Vec::new();
+    let mut fictional_failures = Vec::new();
+    let mut release_failures = Vec::new();
+    for batch in batches {
+        for (total, part) in protected_counts.iter_mut().zip(batch.protected_counts) {
+            *total += part;
+        }
+        protected_texts.extend(batch.protected_texts);
+        font_chars.merge(batch.font_chars);
+        uses_symbol_font |= batch.uses_symbol_font;
+        for (rel, page_failures) in batch.delivery {
+            delivery_by_rel.insert(rel, page_failures);
+        }
+        copy_failures.extend(batch.copy_failures);
+        fictional_failures.extend(batch.fictional_failures);
+        release_failures.extend(batch.release_failures);
     }
-    let html_text = texts.join("\n");
-    for (protected, expected) in baseline_items(&baseline, "protected_text")? {
-        let actual = html_text.matches(protected.as_str()).count();
+
+    if protected_has_newline {
+        let html_text = protected_texts.join("\n");
+        for (total, (protected, _)) in protected_counts.iter_mut().zip(&protected_items) {
+            *total = html_text.matches(protected.as_str()).count();
+        }
+    }
+    for (actual, (protected, expected)) in protected_counts.into_iter().zip(protected_items) {
         let actual_json = Json::Int(num_bigint::BigInt::from(actual));
         if !actual_json.py_eq(&expected) {
             failures.push(format!(
@@ -2311,7 +2683,25 @@ pub fn check_repository(root: &Path) -> Result<Vec<String>, String> {
             failures.push(format!("protected font changed: {rel}"));
         }
     }
-    failures.extend(check_document_delivery(root, &baseline)?);
+    match delivery_state {
+        DeliveryState::Missing(message) => failures.push(message),
+        DeliveryState::Ready(ctx) => {
+            for rel in &ctx.styled {
+                if let Some(page_failures) = delivery_by_rel.remove(rel) {
+                    failures.extend(page_failures);
+                } else {
+                    let path = site_path(root, rel);
+                    if !path.is_file() {
+                        failures.push(format!("styled page missing: {rel}"));
+                        continue;
+                    }
+                    let raw = crate::read(&path)?;
+                    ctx.check_page(rel, &raw, &mut failures)?;
+                }
+            }
+            ctx.check_proof_assets(&mut failures)?;
+        }
+    }
     failures.extend(check_security_txt(root)?);
     failures.extend(check_canary_txt(root)?);
     failures.extend(check_favicon(root)?);
@@ -2319,13 +2709,21 @@ pub fn check_repository(root: &Path) -> Result<Vec<String>, String> {
     failures.extend(check_stylesheets(root, &baseline)?);
     let tokens_path = root.join("assets").join("tokens.css");
     if tokens_path.is_file() {
-        failures.extend(check_font_delivery(root, &crate::read(&tokens_path)?)?);
+        failures.extend(check_font_delivery_with_chars(
+            root,
+            &crate::read(&tokens_path)?,
+            font_chars,
+            uses_symbol_font,
+        )?);
     }
     failures.extend(check_homepage_refinement(root)?);
-    failures.extend(check_copy(root)?);
-    failures.extend(check_fictional_wording(root)?);
+    let (copy_text, fictional_text) = copy_text_file_failures(root)?;
+    failures.extend(copy_failures);
+    failures.extend(copy_text);
+    failures.extend(fictional_failures);
+    failures.extend(fictional_text);
     failures.extend(check_opening_review_dates(root)?);
-    failures.extend(check_release_statements(root)?);
+    failures.extend(release_failures);
     Ok(failures)
 }
 
@@ -2800,5 +3198,219 @@ mod tests {
         assert!(banned_screen("unloc\u{212a} it"));
         assert!(banned_screen("del\u{131}ve? no: delve"));
         assert!(!banned_screen("plain, careful words"));
+    }
+
+    #[test]
+    fn active_markup_matches_comment_and_raw_block_stripping() {
+        let sample = concat!(
+            "<head><!-- comment --><script type=\"x\">a<b>c</script>",
+            "<STYLE>.x{}</STYLE><template>hidden</template><link rel=\"x\"></head>",
+        );
+        let old = {
+            let no_comments = re(r"<!--.*?-->", S).sub(" ", sample);
+            re(r"<(script|style|template)\b[^>]*>.*?</\1>", I | S).sub(" ", &no_comments)
+        };
+        assert_eq!(active_markup(sample), old);
+    }
+
+    #[test]
+    fn parallel_check_repository_covers_newline_protected_text_and_delivery_branches() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path();
+        std::fs::create_dir_all(root.join("assets")).unwrap();
+        std::fs::write(root.join("assets/tokens.css"), ":root { --x: 1; }\n").unwrap();
+        std::fs::write(root.join("assets/site.css"), "body { color: #fff; }\n").unwrap();
+        std::fs::write(root.join("llms.txt"), "# Site\n> Summary\n").unwrap();
+        std::fs::create_dir_all(root.join("tools/sample")).unwrap();
+        std::fs::write(
+            root.join("tools/sample/index.html"),
+            concat!(
+                "<html><head><meta name=\"description\" content=\"ok\"></head>",
+                "<body><main class=\"article-header\"><p>Released v1.0.0. Pinned v1.0.0.</p></main>",
+                "<code>synthetic</code><section id=\"every-life\"><ul><li>seamless</li></ul></section>",
+                "<span class=\"function-symbol\">\u{3bb}</span></body></html>",
+            ),
+        )
+        .unwrap();
+        let eff = root.join("tools/depreciation-rates/asset/sample");
+        std::fs::create_dir_all(&eff).unwrap();
+        std::fs::write(
+            eff.join("index.html"),
+            "<html><head></head><body><p>Alpha</p></body></html>",
+        )
+        .unwrap();
+        for i in 0..16 {
+            let dir_i = root.join(format!("p{i:02}"));
+            std::fs::create_dir_all(&dir_i).unwrap();
+            std::fs::write(
+                dir_i.join("index.html"),
+                format!("<html><head></head><body><p>Page {i}</p></body></html>"),
+            )
+            .unwrap();
+        }
+        std::fs::create_dir_all(root.join("scripts")).unwrap();
+        std::fs::write(
+            root.join("scripts/design_baseline.json"),
+            r#"{"protected_text":{"Alpha\nPage 0":1}}"#,
+        )
+        .unwrap();
+        let failures = check_repository(root).unwrap();
+        assert!(
+            failures
+                .iter()
+                .any(|f| f.contains("expected at most one release statement")),
+            "{failures:?}"
+        );
+        assert!(
+            failures
+                .iter()
+                .any(|f| f.contains("Alpha\\nPage 0") || f.contains("Alpha\nPage 0")),
+            "{failures:?}"
+        );
+    }
+
+    #[test]
+    fn check_repository_reports_missing_styled_page_when_delivery_ready() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path();
+        for rel in VERSIONED_ASSETS {
+            let path = root.join(rel);
+            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+            std::fs::write(&path, "").unwrap();
+        }
+        let version = asset_version(root).unwrap();
+        std::fs::write(
+            root.join("_config.yml"),
+            format!("asset_version: \"{version}\"\n"),
+        )
+        .unwrap();
+        std::fs::write(root.join("llms.txt"), "# Site\n").unwrap();
+        std::fs::create_dir_all(root.join("scripts")).unwrap();
+        std::fs::write(
+            root.join("scripts/design_baseline.json"),
+            r#"{"json_ld":{"missing/index.html":[]}}"#,
+        )
+        .unwrap();
+        let failures = check_repository(root).unwrap();
+        assert!(
+            failures
+                .iter()
+                .any(|f| f == "styled page missing: missing/index.html"),
+            "{failures:?}"
+        );
+    }
+
+    #[test]
+    fn delivery_font_and_release_edge_branches_report_expected_failures() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path();
+        for rel in VERSIONED_ASSETS {
+            let path = root.join(rel);
+            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+            std::fs::write(&path, "").unwrap();
+        }
+        let version = asset_version(root).unwrap();
+        std::fs::write(
+            root.join("_config.yml"),
+            format!("asset_version: \"{version}\"\n"),
+        )
+        .unwrap();
+        let bad_proof = root.join(PROOF_ASSET);
+        std::fs::create_dir_all(bad_proof.parent().unwrap()).unwrap();
+        std::fs::write(&bad_proof, b"notwebp").unwrap();
+        let big_proof = root.join(PROOF_MOBILE_ASSET);
+        let mut oversized = Vec::with_capacity(MAX_PROOF_BYTES + 1);
+        oversized.extend_from_slice(b"RIFF\x00\x00\x00\x00WEBP");
+        oversized.resize(MAX_PROOF_BYTES + 1, 0);
+        std::fs::write(&big_proof, oversized).unwrap();
+
+        let embed = root.join(crate::site_contracts::EMBED_REL);
+        std::fs::create_dir_all(embed.parent().unwrap()).unwrap();
+        std::fs::write(
+            &embed,
+            format!(
+                "<html><head><link rel=\"stylesheet\" href=\"/assets/site.css?v={version}\" /><link rel=\"stylesheet\" href=\"/assets/accounting-pages.css\"></head><body><link rel=\"stylesheet\" href=\"/assets/tokens.css?v={version}\" /><script src=\"/a.js\"></script><script>1</script></body></html>"
+            ),
+        )
+        .unwrap();
+        let hidden = root.join(".hidden/index.html");
+        std::fs::create_dir_all(hidden.parent().unwrap()).unwrap();
+        std::fs::write(&hidden, "<html><head></head><body>hidden</body></html>").unwrap();
+        let calc = root.join("tools/coal-lsl-levy/index.html");
+        std::fs::create_dir_all(calc.parent().unwrap()).unwrap();
+        std::fs::write(
+            &calc,
+            format!(
+                "<html><head><link rel=\"stylesheet\" href=\"/assets/tokens.css?v={version}\" /></head><body><link rel=\"stylesheet\" href=\"/assets/site.css?v={version}\" /><span class=\"function-symbol\">\u{3bb}</span><script>alert(1)</script></body></html>"
+            ),
+        )
+        .unwrap();
+        let plain = root.join("about/index.html");
+        std::fs::create_dir_all(plain.parent().unwrap()).unwrap();
+        std::fs::write(&plain, "<html><head></head><body>plain</body></html>").unwrap();
+        std::fs::write(
+            root.join("tools/plain.html"),
+            "<html><body>no header</body></html>",
+        )
+        .unwrap();
+        std::fs::create_dir_all(root.join("scripts")).unwrap();
+        std::fs::write(
+            root.join("scripts/design_baseline.json"),
+            r#"{"protected_text":{"plain":1},"json_ld":{"tools/coal-lsl-levy/index.html":[],".hidden/index.html":[],"missing/index.html":[]}}"#,
+        )
+        .unwrap();
+
+        let failures = check_repository(root).unwrap();
+        assert!(failures.iter().any(|f| f.contains("accounting stylesheet")));
+        assert!(
+            failures
+                .iter()
+                .any(|f| f.contains("must not carry inline script"))
+        );
+        assert!(failures.iter().any(|f| f.contains("not a WebP container")));
+        assert!(failures.iter().any(|f| f.contains("exceeds")));
+        assert!(failures.iter().any(|f| f == "copy page missing: llms.txt"));
+        assert!(
+            failures
+                .iter()
+                .any(|f| f == "styled page missing: missing/index.html")
+        );
+        let _ = check_release_statements(root).unwrap();
+
+        let missing_cfg = tempfile::tempdir().unwrap();
+        let base = pyjson::loads("{}").unwrap();
+        let miss = check_document_delivery(missing_cfg.path(), &base).unwrap();
+        assert_eq!(miss.len(), 1);
+    }
+
+    #[test]
+    fn delivery_check_flags_unicode_long_s_script_tag() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path();
+        for rel in VERSIONED_ASSETS {
+            let path = root.join(rel);
+            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+            std::fs::write(&path, "").unwrap();
+        }
+        let version = asset_version(root).unwrap();
+        std::fs::write(
+            root.join("_config.yml"),
+            format!("asset_version: \"{version}\"\n"),
+        )
+        .unwrap();
+        let page = root.join("404.html");
+        std::fs::write(
+            &page,
+            "<html><head></head><body><\u{017f}cript>x</\u{017f}cript></body></html>",
+        )
+        .unwrap();
+        let base = pyjson::loads("{}").unwrap();
+        let failures = check_document_delivery(root, &base).unwrap();
+        assert!(
+            failures
+                .iter()
+                .any(|f| f == "404.html: must not carry inline script"),
+            "{failures:?}"
+        );
     }
 }
