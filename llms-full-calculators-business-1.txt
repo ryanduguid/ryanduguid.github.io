@@ -372,6 +372,16 @@ Official comparison on 5 November 2026, on one fictional input: for $20.15 exclu
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How do you calculate the GST component from a GST-inclusive price in Australia?
+
+For a wholly taxable supply at 10% GST, divide the GST-inclusive amount by 11 and round once to cents. For example, a $110.00 GST-inclusive price contains $10.00 of GST and a $100.00 GST-exclusive amount.
+
+### Does the GST calculator handle mixed, GST-free or input-taxed supplies?
+
+No. It calculates GST at 10% for a wholly taxable supply only. Classify mixed, GST-free and input-taxed supplies separately before entering taxable amounts.
+
 ## Related
 
 - GST and BAS questions

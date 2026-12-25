@@ -101,6 +101,16 @@ Distributions out of date order are refused | 2025-26, not a private company, 30
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When does franking deficit tax arise and how is the 30% offset reduction triggered?
+
+A franking account in deficit at 30 June incurs franking deficit tax. Its income tax offset is reduced by 30% of the deficit caused by the company’s own distributions and refunds where that deficit exceeds 10% of the year’s franking credits.
+
+### Which income years and checks does the franking account calculator cover?
+
+The franking account calculator models 2025-26 and 2026-27 franking accounts, calculating closing balances, franking deficit tax, the offset reduction, over-franking tax under the benchmark rule and the franking return labels.
+
 ## Related
 
 - Company tax and franking calculator

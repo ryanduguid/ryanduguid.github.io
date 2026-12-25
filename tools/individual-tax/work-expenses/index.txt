@@ -90,6 +90,16 @@ Wendy: study for new employment is not deductible (ATO self-education page) | 20
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What working from home and car expense methods does the work expenses calculator compare?
+
+For 2020-21 to 2026-27, it compares the ATO fixed rate working from home method (such as 70 cents per recorded hour in 2025-26) against actual costs, and calculates car expenses (cents per kilometre or logbook) and self-education deductions.
+
+### Does the calculator apportion private use or verify receipts?
+
+No. It applies the statutory rates, caps and reductions to the figures you enter; you still keep records and establish work-related use proportions separately.
+
 ## Related
 
 - Cents per kilometre rate

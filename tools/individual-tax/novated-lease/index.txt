@@ -102,6 +102,16 @@ The reportable amount brings on the surcharge | 2026-27, bev, first held and use
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When is an electric car exempt from FBT under a novated lease?
+
+A battery electric or hydrogen fuel cell car is FBT-exempt where it was first held and used on or after 1 July 2022 and no luxury car tax had become payable on a supply or importation before the benefit. That test compares against the fuel-efficient luxury car tax threshold for the financial year of first retail sale (such as $91,387 in 2025-26 or $91,661 in 2026-27). Plug-in hybrids are exempt from 1 April 2025 only under a binding commitment in place and used before that date.
+
+### Does an FBT-exempt electric car still create a reportable fringe benefit amount?
+
+Yes. Even when the employer pays nil FBT on an exempt electric car, the calculator works out the reportable fringe benefits amount, which still counts for the Medicare levy surcharge, study loan repayments and other income tests.
+
 ## Related
 
 - FBT car calculator

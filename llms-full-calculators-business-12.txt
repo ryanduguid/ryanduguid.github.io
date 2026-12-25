@@ -113,6 +113,16 @@ Franking credits above 30/70 of the distributions: refused | other trust income 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the trust streaming calculator allocate capital gains and franked distributions?
+
+The trust streaming calculator applies Subdivision 115-C (section 115-228) for streamed capital gains and Subdivision 207-B (section 207-58) for streamed franked distributions. It then shares remaining unstreamed net income by adjusted Division 6 percentages under section 95(1) of the ITAA 1936.
+
+### How is trust income with no presently entitled beneficiary taxed?
+
+The trustee is assessed under section 99A of the ITAA 1936 at 45% (before Medicare levy under section 251S(1)(c)), reduced by the trustee’s share of franking credit tax offsets.
+
 ## Related
 
 - Trust loss tests checker
@@ -337,6 +347,16 @@ A salary whose super guarantee the profit cannot pay is refused | 2026-27, profi
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What does the salary against dividends calculator compare for a company owner?
+
+For 2025-26 and 2026-27, it compares paying a director-shareholder by salary and 12% super guarantee, fully franked dividends or a split, accounting for 25% or 30% company tax, franking credits, resident income tax, Medicare levy, super contributions tax and Division 293.
+
+### Does it identify the split that keeps the most after tax?
+
+Yes. It compares your chosen split against all salary and all dividends and reports the salary level that maximises combined cash and after-tax superannuation kept under the stated assumptions.
+
 ## Related
 
 - Company tax and franking calculator
@@ -425,6 +445,16 @@ A salary whose super guarantee the profit cannot pay is refused | 2026-27, profi
 Taking out more than the salary and the profit after company tax is refused | 2025-26, profit $80,000.00, taken out $80,000.00, salary $0.00, 30% company, with the offset | Refused: enter an amount taken out of no more than $56,000.00: the salary and the profit left after company tax
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does the sole trader vs company calculator treat retained profits and offsets?
+
+For 2025-26 and 2026-27, the sole trader side taxes the full business profit at resident rates with Medicare levy and the small business income tax offset (capped at $1,000 under subsection 328-360(2)). The company side taxes salary, super guarantee, franked dividends and retained company profits separately.
+
+### Does retaining profit inside a company eliminate personal tax permanently?
+
+No. Profit retained in the company is taxed at the company rate initially, and distributing it later as a franked dividend can trigger shareholder top-up tax or a franking credit refund.
 
 ## Related
 
@@ -644,6 +674,16 @@ Non-arm’s length income taxed at 45%, a newly registered fund paying the levy 
 A fund wholly in pension phase with franking credits: a refund | 2025-26; other income $120,000.00, refundable offsets $3,000.00; actuary’s proportion 1 | Taxable income $0.00, tax payable $0.00, amount due or refundable -$2,741.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How are complying income, ECPI and NALI taxed in the SMSF tax calculator?
+
+For 2020-21 to 2026-27, it calculates item 13 of the SMSF annual return: exempt current pension income (segregated assets plus the actuary’s section 295-390 proportion), taxable income taxed at 15%, non-arm’s length income taxed at 45%, refundable offsets, PAYG instalments and the $259 supervisory levy.
+
+### How does the supervisory levy change for a newly registered SMSF?
+
+A newly registered fund pays the supervisory levy twice in its first return year ($518), whilst an established fund pays $259. An established fund wound up in the year pays none for the next (label M offsets the $259 levy), and a fund both newly registered and wound up in the same year pays $259.
 
 ## Related
 

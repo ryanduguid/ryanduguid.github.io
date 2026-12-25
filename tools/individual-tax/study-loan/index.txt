@@ -77,6 +77,16 @@ ATO example 4: Branson, 2024-25, at 5.5% by section 154-20 | 2024-25: taxable in
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What is the compulsory HELP repayment threshold for 2026-27?
+
+For 2026-27 under section 154-20 of the Higher Education Support Act 2003, compulsory repayments start above $69,528 of repayment income at 15 cents per dollar up to $129,717, then 17 cents per dollar, capped at 10% of total repayment income.
+
+### What components are included in HELP repayment income?
+
+Repayment income is taxable income plus reportable fringe benefits, total net investment losses, reportable super contributions and exempt foreign employment income.
+
 ## Related
 
 - Study loan repayment thresholds

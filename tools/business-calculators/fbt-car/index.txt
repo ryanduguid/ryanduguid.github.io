@@ -75,6 +75,16 @@ A first retail sale after the FBT year comes after every benefit in it, so its l
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the FBT car calculator compare the statutory formula and operating cost methods?
+
+For the FBT year ending 31 March 2027 (365 days), the statutory formula applies 20% to the base value pro-rated by days available less employee contributions; the operating cost method multiplies operating costs by the private-use share less contributions.
+
+### Does it check the electric car FBT exemption and gross-up rates?
+
+Yes. It tests the electric car exemption conditions and applies the Type 1 (2.0802) or Type 2 (1.8868) gross-up rate and 47% FBT rate for non-exempt cars.
+
 ## Related
 
 - FBT rate and gross-up rates

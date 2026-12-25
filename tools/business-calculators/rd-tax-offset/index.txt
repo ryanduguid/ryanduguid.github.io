@@ -79,6 +79,16 @@ The ATO’s feedstock example: a clawback leaving $13,000 is refused | 2024-25; 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What are the refundable and non-refundable R&D tax offset rates under section 355-100?
+
+For 2021-22 to 2026-27, an R&D entity with aggregated turnover under $20 million (not controlled by exempt entities) receives a refundable offset at its corporate tax rate plus 18.5 percentage points (43.5% or 48.5%). Larger entities receive a non-refundable offset at their corporate rate plus 8.5% or 16.5% intensity tiers.
+
+### Does the calculator handle the $20,000 minimum expenditure rule and grant clawbacks?
+
+Yes. Below $20,000 of notional R&D deductions it counts only research service provider and CRC expenditure under subsection 355-100(2), and it calculates assessable income adjustments for recoupment and feedstock clawbacks.
+
 ## Related
 
 - Company tax and franking calculator

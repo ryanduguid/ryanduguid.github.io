@@ -79,6 +79,16 @@ Unused cap covers part of the excess | 2026-27: taxable income $210,000, fringe 
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When does the extra 15% Division 293 super tax apply?
+
+For 2021-22 to 2026-27, Division 293 imposes an extra 15% tax on low tax super contributions to the extent Division 293 income plus low tax contributions exceed $250,000.
+
+### How are June 2026 quarter super contributions paid in July 2026 treated?
+
+For 2026-27, qualifying April to June 2026 quarter employer SG, award or agreement contributions paid between 1 and 28 July 2026 can be excluded from the concessional cap excess under section 291-25 of the Income Tax (Transitional Provisions) Act 1997. They still count as low tax contributions for Division 293.
+
 ## Related
 
 - Concessional catch-up calculator

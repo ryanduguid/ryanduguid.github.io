@@ -71,6 +71,16 @@ Acquired on budget day 6 October 2020 is refused: the result turns on the time |
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What is the instant asset write-off threshold for 2025-26 and 2026-27?
+
+For a small business entity with aggregated turnover under $10 million using simplified depreciation, an eligible asset costing less than $20,000 first used or installed ready for use in 2025-26 or 2026-27 is written off in full to its taxable purpose proportion.
+
+### What happens if an asset costs $20,000 or more?
+
+The asset does not qualify for the instant asset write-off and is allocated to the general small business pool instead, even if the taxable purpose proportion is below $20,000.
+
 ## Related
 
 - Depreciation pools and capital works calculator

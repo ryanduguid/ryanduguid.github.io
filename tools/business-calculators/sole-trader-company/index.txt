@@ -63,6 +63,16 @@ Taking out more than the salary and the profit after company tax is refused | 20
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the sole trader vs company calculator treat retained profits and offsets?
+
+For 2025-26 and 2026-27, the sole trader side taxes the full business profit at resident rates with Medicare levy and the small business income tax offset (capped at $1,000 under subsection 328-360(2)). The company side taxes salary, super guarantee, franked dividends and retained company profits separately.
+
+### Does retaining profit inside a company eliminate personal tax permanently?
+
+No. Profit retained in the company is taxed at the company rate initially, and distributing it later as a franked dividend can trigger shareholder top-up tax or a franking credit refund.
+
 ## Related
 
 - Sole trader tax set-aside calculator
