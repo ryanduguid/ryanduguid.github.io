@@ -668,14 +668,14 @@ test('a source line for 1 state or territory is marked for it, and each choice h
 let ozzitRun = 0;
 
 /** Loads assets/ozzit-tools.mjs against a minimal DOM stand-in, runs `fn` with globals active and restores globals. */
-async function withOzzitTools({ hash = '', byId = new Map(), closedDetails = [], scriptRef = null, register = null, fetchImpl = null } = {}, fn) {
+function withOzzitTools({ hash = '', byId = new Map(), closedDetails = [], scriptRef = null, register = null, fetchImpl = null } = {}, fn) {
   const saved = { document: globalThis.document, window: globalThis.window, Element: globalThis.Element, fetch: globalThis.fetch };
   const winListeners = new Map();
   const docListeners = new Map();
   class FakeElement {
     constructor(opts = {}) { Object.assign(this, opts); }
     closest(selector) { return this._closest?.(selector) ?? null; }
-    getAttribute(name) { return this._attrs?.[name] ?? null; }
+    getAttribute(name) { return this._attrs?.get(name) ?? null; }
   }
   globalThis.Element = FakeElement;
   globalThis.window = {
@@ -696,17 +696,16 @@ async function withOzzitTools({ hash = '', byId = new Map(), closedDetails = [],
     },
   };
   if (fetchImpl) globalThis.fetch = fetchImpl;
-  try {
-    ozzitRun += 1;
-    await import(`../assets/ozzit-tools.mjs?run=${ozzitRun}`); // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this run's cache suffix
-    await new Promise(resolve => setImmediate(resolve));
-    if (fn) await fn({ FakeElement, winListeners, docListeners, win: globalThis.window });
-  } finally {
-    globalThis.document = saved.document;
-    globalThis.window = saved.window;
-    globalThis.Element = saved.Element;
-    globalThis.fetch = saved.fetch;
-  }
+  ozzitRun += 1;
+  return import(`../assets/ozzit-tools.mjs?run=${ozzitRun}`) // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this run's cache suffix
+    .then(() => new Promise(resolve => setImmediate(resolve)))
+    .then(() => fn?.({ FakeElement, winListeners, docListeners, win: globalThis.window }))
+    .finally(() => {
+      globalThis.document = saved.document;
+      globalThis.window = saved.window;
+      globalThis.Element = saved.Element;
+      globalThis.fetch = saved.fetch;
+    });
 }
 
 test('ozzit-tools opens target disclosures on load, hashchange, link click and print without breaking guards', async () => {
@@ -732,9 +731,10 @@ test('ozzit-tools opens target disclosures on load, hashchange, link click and p
 
     // Click handling: ignores prevented, non-primary, modified, non-Element, non-hash and non-_self links; opens without scrolling for same-page links.
     const click = docListeners.get('click');
-    const linkB = new FakeElement({ target: '', _attrs: { href: '#oz-b' }, _closest(s) { return s === 'a[href^="#"]' ? this : null; } });
-    const linkBlank = new FakeElement({ target: '_blank', _attrs: { href: '#oz-b' }, _closest(s) { return s === 'a[href^="#"]' ? this : null; } });
-    const linkSelf = new FakeElement({ target: '_self', _attrs: { href: '#oz-b' }, _closest(s) { return s === 'a[href^="#"]' ? this : null; } });
+    const hrefB = new Map([['href', '#oz-b']]);
+    const linkB = new FakeElement({ target: '', _attrs: hrefB, _closest(s) { return s === 'a[href^="#"]' ? this : null; } });
+    const linkBlank = new FakeElement({ target: '_blank', _attrs: hrefB, _closest(s) { return s === 'a[href^="#"]' ? this : null; } });
+    const linkSelf = new FakeElement({ target: '_self', _attrs: hrefB, _closest(s) { return s === 'a[href^="#"]' ? this : null; } });
     const nonLink = new FakeElement({ _closest: () => null });
     for (const bad of [
       { defaultPrevented: true, button: 0, target: linkB },
@@ -794,14 +794,12 @@ test('ozzit-tools registers WebMCP lookup, retries after a failed fetch and warn
     assert.equal(attempts, 2);
   });
 
-  const warn = mock.method(console, 'warn', () => {});
-  try {
-    await withOzzitTools({
-      scriptRef: '/assets/ozzit-function-reference-test.json',
-      register() { throw new Error('register denied'); },
-    });
-    assert.equal(warn.mock.calls.length, 1);
-  } finally {
-    warn.mock.restore();
-  }
+  const warnings = [];
+  const warn = mock.method(console, 'warn', (msg) => { warnings.push(msg); });
+  await withOzzitTools({
+    scriptRef: '/assets/ozzit-function-reference-test.json',
+    register() { throw new Error('register denied'); },
+  }).finally(() => warn.mock.restore());
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /WebMCP tool registration failed/);
 });
