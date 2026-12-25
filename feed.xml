@@ -8,6 +8,13 @@
   <updated>2026-12-25T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
   <entry>
+    <title>Added Works with MYOB for local Payday Super CSV checks (--vendor myob-ar and…</title>
+    <link href="https://duguid.com.au/changelog/#entry-23ddf83770702346" />
+    <id>https://duguid.com.au/changelog/#entry-23ddf83770702346</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Added Works with MYOB for local Payday Super CSV checks (--vendor myob-ar and --vendor myob-business), listed Monthly Close Controls in /.well-known/mcp.json and updated llms.txt to name the study loan repayment and transfer duty tables amongst the source-quoted rate tables.</summary>
+  </entry>
+  <entry>
     <title>Added Common questions and matching FAQPage structured data to 30 calculators…</title>
     <link href="https://duguid.com.au/changelog/#entry-e4770ab012ecac34" />
     <id>https://duguid.com.au/changelog/#entry-e4770ab012ecac34</id>

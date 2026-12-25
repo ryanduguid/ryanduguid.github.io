@@ -1,14 +1,14 @@
-# Accounting tools that work with Xero and Claude
+# Accounting tools that work with Xero, MYOB and Claude
 
 Source: https://duguid.com.au/works-with/
 
-> Find accounting tools for Xero and Claude, with setup requirements, read and write access, reproducible examples and human review boundaries.
+> Find accounting tools for Xero, MYOB and Claude, with setup requirements, read and write access, reproducible examples and human review boundaries.
 
 # Works with
 
-Find a tool for the software you already use. Start with a read-only Xero export or accounting tools and workflows for Claude.
+Find a tool for the software you already use. Start with a read-only Xero export, local MYOB Payday Super CSV checks or accounting tools and workflows for Claude.
 
-Published 25 October 2026. Last reviewed 20 December 2026.
+Published 25 October 2026. Last reviewed 25 December 2026.
 
 ## Xero
 
@@ -27,6 +27,24 @@ Try first
 The fictional CSV evaluation needs no Xero account; a live API trial can use Xero’s Demo Company.
 
 See Xero setup and access
+
+## MYOB
+
+Check MYOB AccountRight and MYOB Business payroll activity and super payments CSV exports locally for Payday Super timing. No MYOB API access is requested, and MYOB Paid Date (or Payment date in MYOB Business) stays remittance-only until fund receipt evidence is added.
+
+Tool
+
+Payday Super receipt evidence
+
+Needs
+
+The local payday-super-check executable (from payday-super-checker) and flat MYOB payroll and super CSV exports (--vendor myob-ar or --vendor myob-business).
+
+Try first
+
+The fictional CSV example and evaluation need no MYOB account or client payroll files.
+
+See MYOB setup and access
 
 ## Claude
 
@@ -58,6 +76,8 @@ For other delivery forms, browse the full tool register. For fixed inputs and ex
 
 - Xero trial balance CSV export: https://duguid.com.au/tools/xero-trial-balance/
 - See Xero setup and access: https://duguid.com.au/works-with/xero/
+- Payday Super receipt evidence: https://duguid.com.au/tools/payday-super/
+- See MYOB setup and access: https://duguid.com.au/works-with/myob/
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
 - accounting skills: https://duguid.com.au/tools/subcontractor-ledgers/
 - See Claude setup and access: https://duguid.com.au/works-with/claude/

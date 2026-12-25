@@ -721,17 +721,17 @@ Documentation | Quickstart, MCP guide, local backends and how a turn runs.
 
 ---
 
-# Accounting tools that work with Xero and Claude
+# Accounting tools that work with Xero, MYOB and Claude
 
 Source: https://duguid.com.au/works-with/
 
-> Find accounting tools for Xero and Claude, with setup requirements, read and write access, reproducible examples and human review boundaries.
+> Find accounting tools for Xero, MYOB and Claude, with setup requirements, read and write access, reproducible examples and human review boundaries.
 
 # Works with
 
-Find a tool for the software you already use. Start with a read-only Xero export or accounting tools and workflows for Claude.
+Find a tool for the software you already use. Start with a read-only Xero export, local MYOB Payday Super CSV checks or accounting tools and workflows for Claude.
 
-Published 25 October 2026. Last reviewed 20 December 2026.
+Published 25 October 2026. Last reviewed 25 December 2026.
 
 ## Xero
 
@@ -750,6 +750,24 @@ Try first
 The fictional CSV evaluation needs no Xero account; a live API trial can use Xero’s Demo Company.
 
 See Xero setup and access
+
+## MYOB
+
+Check MYOB AccountRight and MYOB Business payroll activity and super payments CSV exports locally for Payday Super timing. No MYOB API access is requested, and MYOB Paid Date (or Payment date in MYOB Business) stays remittance-only until fund receipt evidence is added.
+
+Tool
+
+Payday Super receipt evidence
+
+Needs
+
+The local payday-super-check executable (from payday-super-checker) and flat MYOB payroll and super CSV exports (--vendor myob-ar or --vendor myob-business).
+
+Try first
+
+The fictional CSV example and evaluation need no MYOB account or client payroll files.
+
+See MYOB setup and access
 
 ## Claude
 
@@ -781,6 +799,8 @@ For other delivery forms, browse the full tool register. For fixed inputs and ex
 
 - Xero trial balance CSV export: https://duguid.com.au/tools/xero-trial-balance/
 - See Xero setup and access: https://duguid.com.au/works-with/xero/
+- Payday Super receipt evidence: https://duguid.com.au/tools/payday-super/
+- See MYOB setup and access: https://duguid.com.au/works-with/myob/
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
 - accounting skills: https://duguid.com.au/tools/subcontractor-ledgers/
 - See Claude setup and access: https://duguid.com.au/works-with/claude/
@@ -801,7 +821,7 @@ Source: https://duguid.com.au/works-with/xero/
 
 Export a Xero trial balance to a local CSV for review in Excel, Power BI or pandas. Both monthly movement and year-to-date totals must balance before the exporter writes the file.
 
-Published 25 October 2026. Last reviewed 24 December 2026.
+Published 25 October 2026. Last reviewed 25 December 2026.
 
 ## Export a trial balance
 
@@ -853,7 +873,7 @@ The date is an as-at date. The API does not reproduce Xero’s separate Trial Ba
 
 Check the release record, the worked outcomes and the fixed-release evaluation before relying on an export. The evaluation’s version differs from the current installation.
 
-Return to Works with for the other supported software route.
+Return to Works with for the other supported software routes.
 
 ## Links
 
@@ -868,6 +888,71 @@ Return to Works with for the other supported software route.
 - connector in Claude: https://www.xero.com/au/ai-in-accounting/claude/
 - exporter’s refusals: https://duguid.com.au/tools/refusals/#xero-trial-balance
 - worked outcomes: https://duguid.com.au/tools/xero-trial-balance/#synthetic-worked-example
+- Works with: https://duguid.com.au/works-with/
+
+---
+
+# Works with MYOB: Payday Super CSV timing checks
+
+Source: https://duguid.com.au/works-with/myob/
+
+> Check MYOB AccountRight and MYOB Business payroll and super CSV exports for Payday Super timing locally. See flags, access boundaries and limits.
+
+# Works with MYOB
+
+Check MYOB AccountRight and MYOB Business payroll and super CSV exports for Payday Super timing locally. No MYOB API connection or login is required, and MYOB Paid Date (or Payment date in MYOB Business) stays remittance-only until fund receipt evidence is supplied.
+
+Published 25 December 2026. Last reviewed 25 December 2026.
+
+## Check Payday Super CSVs
+
+Payday Super receipt evidence (payday-super-checker v1.0.2, command payday-super-check) ships compiled CSV import profiles for MYOB AccountRight and MYOB Business, covering both the payroll activity report and the super payments report.
+
+Run payday-super-check import to detect a profile per file by scoring column headings, or force one with --vendor myob-ar for MYOB AccountRight or --vendor myob-business for MYOB Business. Each super profile reads only contribution types listed as super guarantee, and selecting a vendor cannot turn a grouped report into flat rows.
+
+For single-employee due dates and super guarantee charge estimates in your browser, use the SGC and Payday Super calculator.
+
+Open the Payday Super installation and CSV example guide
+
+## What you need
+
+1. The payday-super-check executable from the released payday-super-checker v1.0.2 on GitHub Releases (verified against SHA256SUMS), or Rust 1.99 or later to install from crates.io via Cargo.
+2. Flat CSV exports from MYOB AccountRight or MYOB Business for both the payroll activity report and the super payments report, kept on your own machine. MYOB Business exports to Excel, so save those sheets as flat CSV first.
+3. Separate super fund or clearing house confirmation records showing actual fund receipt dates and matched amounts before treating any contribution as ON_TIME.
+4. An as-at review date and confirmation of the statutory allocation order under ATO LCR 2026/2 whenever an employee allocation group contains more than 1 positive payday in the imported exports (--confirm-statutory-allocation).
+
+To test the checker without live MYOB exports, reproduce the Payday Super timing evaluation or run the fictional CSV example. Neither requires MYOB credentials or client data.
+
+## Read and write access
+
+Access used by the local Payday Super checker. Scroll sideways on small screens.
+
+Resource | Read | Write
+MYOB organisation | No live MYOB API access or sign-in; you export flat CSV reports from MYOB yourself. | No ledger or payroll write access.
+Local CSV exports | The payroll activity and super payments CSV files you pass to the importer. | Writes the joined CSV, report CSV or evidence pack directory you request locally.
+Network | Calendars, rate tables and vendor profiles are compiled into the binary; nothing is fetched at run time. | No outbound network calls during import or assessment.
+
+Payroll and super CSV exports contain employee dates, amounts and identifiers. Keep source exports and generated workpapers in your firm’s private storage.
+
+## Limits and evidence
+
+Boundary: MYOB Paid Date (or Payment date in MYOB Business) is a remittance date, not a fund receipt date. The checker never connects to MYOB, never writes to payroll and never lodges SGC statements.
+
+The MYOB AccountRight and MYOB Business profiles in payday-super-checker v1.0.2 remain unverified against live MYOB payroll exports. Compare the column headings the importer reports with your source export before relying on any row.
+
+Because vendor exports do not prove when a super fund received money, the importer leaves fund_received_date blank on every row and the checker marks timely remittances AT_RISK until you supply receipt dates and matched amounts from your fund or clearing house. Check Known limitations and the receipt date and amount rules before relying on a verdict.
+
+Return to Works with for Xero and Claude routes.
+
+## Links
+
+- Payday Super receipt evidence: https://duguid.com.au/tools/payday-super/
+- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- Open the Payday Super installation and CSV example guide: https://duguid.com.au/tools/payday-super/#try-example
+- released payday-super-checker v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.2
+- reproduce the Payday Super timing evaluation: https://duguid.com.au/evaluate/payday-super-evidence/
+- Known limitations: https://duguid.com.au/tools/limitations/
+- receipt date and amount rules: https://duguid.com.au/tools/payday-super/#receipt-amount
 - Works with: https://duguid.com.au/works-with/
 
 ---
@@ -4250,7 +4335,7 @@ Source: https://duguid.com.au/tools/
 
 Browse collections or find a business calculator. Each tool links to its version’s licence.
 
-Last reviewed 23 December 2026.
+Last reviewed 25 December 2026.
 
 ## Try a worked example
 
@@ -4268,7 +4353,7 @@ Understand why profit and cash differ: A delayed receipt creates a cash shortfal
 
 199 functions Ozzit Excel LAMBDA library: Native Excel LAMBDA functions for GST, financial years, depreciation, loans and AASB 16 leases.
 
-Also in your browser: Coal LSL levy calculator and 2026-27 BAS due dates. Software: Works with Xero and Claude.
+Also in your browser: Coal LSL levy calculator and 2026-27 BAS due dates. Software: Works with Xero, MYOB and Claude.
 
 Extract
 
@@ -4496,7 +4581,7 @@ OpenAccountants tax guides for coding agents Xero Python SDK (official) Xero Nod
 - 7,430 assets Depreciation effective lives: Schedule 2 effective lives by industry and asset, with diminishing value and prime cost.: https://duguid.com.au/tools/depreciation-rates/
 - 125 prompts Accounting questions: Review prompts across 10 topics with legislative citations and explicit refusal boundaries.: https://duguid.com.au/tools/accounting-questions/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
-- Works with Xero and Claude: https://duguid.com.au/works-with/
+- Works with Xero, MYOB and Claude: https://duguid.com.au/works-with/
 - Xero trial balance CSV export tool: https://duguid.com.au/tools/xero-trial-balance/
 - Try an example: https://duguid.com.au/evaluate/xero-trial-balance-integrity/
 - Source code: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export
@@ -5236,7 +5321,7 @@ Source: https://duguid.com.au/tools/payday-super/
 
 The checker keeps each super contribution at risk until its fund receipt evidence proves it arrived on time.
 
-Current release payday-super-checker v1.0.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
+Current release payday-super-checker v1.0.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 25 December 2026.
 
 ## Fictional worked example
 
@@ -5338,6 +5423,8 @@ Wheel SHA-256: 0228da4c60681396ab38d10857d7e23dd978585588e8071ce85892f7fba11e78
 
 Reproduction record
 
+Works with MYOB: Payday Super CSV profiles and access boundaries
+
 ## Links
 
 - v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.2
@@ -5363,6 +5450,7 @@ Reproduction record
 - Open an issue: https://github.com/ryanduguid/australian-accounting/issues
 - limitations file: https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.2/packages/payday-super-checker/LIMITATIONS.md
 - Reproduction record: https://duguid.com.au/tools/payday-super/example-provenance.json
+- Works with MYOB: Payday Super CSV profiles and access boundaries: https://duguid.com.au/works-with/myob/
 
 ---
 
@@ -7040,6 +7128,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+25 December 2026 | Added Works with MYOB for local Payday Super CSV checks (--vendor myob-ar and --vendor myob-business), listed Monthly Close Controls in /.well-known/mcp.json and updated llms.txt to name the study loan repayment and transfer duty tables amongst the source-quoted rate tables.
 25 December 2026 | Added Common questions and matching FAQPage structured data to 30 calculators across business calculators and individual tax calculators, covering GST, Payday Super, payroll tax, land tax, company tax, franking, FBT, Division 7A, rental property, CGT concessions, trusts, PSI, professional firm profits, leases, instant asset write-off, depreciation pools, SMSFs, business structures, termination payments, contractors, fuel tax credits, R&D, Division 293, Division 296, super caps, study loans, novated leases and work expenses.
 25 December 2026 | Updated the Reformed Agent page and llms.txt from v0.25.8 to v0.25.9, which hardens shell-input approval and command-policy checks and drops a cut trailing chunk during background output truncation when no safe newline, space or tab boundary remains so a cut secret suffix cannot bypass redaction.
 25 December 2026 | Updated Monthly Close Controls, Workpaper Review Gate, Evaluations and machine indexes for paired releases monthly-close-control-plane/v2.1.0 (refusing BLOCKED sign-offs, extending exception-ledger approval coverage across 5 more task fields and rejecting status mismatches and control or formatting characters across pack commands) and review-ready-gate/v1.5.0 (verifying the extended approvals, refusing control or formatting characters in view, queue and compare whilst gate replaces them with U+FFFD, recording ledger or explicit entity IDs in audit logs with a key of at least 16 bytes and accepting --audit-key-env), and reproduced the Workpaper Review Gate fictional BAS example on the v1.5.0 Windows executable.
@@ -7446,12 +7535,14 @@ Published 30 August 2026. Last reviewed 25 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- Works with MYOB: https://duguid.com.au/works-with/myob/
+- Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
+- /.well-known/mcp.json: https://duguid.com.au/.well-known/mcp.json
+- llms.txt: https://duguid.com.au/llms.txt
 - business calculators: https://duguid.com.au/tools/business-calculators/
 - individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Reformed Agent page: https://duguid.com.au/reformed-agent/
-- llms.txt: https://duguid.com.au/llms.txt
 - v0.25.9: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.9
-- Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
 - Workpaper Review Gate: https://duguid.com.au/tools/workpaper-review-gate/
 - Evaluations: https://duguid.com.au/evaluate/
 - monthly-close-control-plane/v2.1.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v2.1.0

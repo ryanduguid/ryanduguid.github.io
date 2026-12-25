@@ -6,7 +6,7 @@ import { expect, test } from '@playwright/test';
 test('software guides reflow and access tables can scroll at narrow widths', async ({ page }) => {
   for (const width of [320, 360, 768]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const route of ['/works-with/', '/works-with/xero/', '/works-with/claude/']) {
+    for (const route of ['/works-with/', '/works-with/xero/', '/works-with/myob/', '/works-with/claude/']) {
       await page.goto(route);
       await expect(page.locator('h1')).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${route} at ${width}px`).toBeLessThanOrEqual(1);
@@ -26,7 +26,7 @@ test('software guides reflow and access tables can scroll at narrow widths', asy
 
 test('software discovery leads from Tools to the Xero setup and credential-free evaluation', async ({ page }) => {
   await page.goto('/tools/');
-  await page.getByRole('link', { name: 'Works with Xero and Claude', exact: true }).click();
+  await page.getByRole('link', { name: 'Works with Xero, MYOB and Claude', exact: true }).click();
   await expect(page).toHaveURL('/works-with/');
   await page.getByRole('link', { name: 'See Xero setup and access', exact: true }).click();
   await expect(page).toHaveURL('/works-with/xero/');
@@ -37,6 +37,24 @@ test('software discovery leads from Tools to the Xero setup and credential-free 
   await page.getByRole('link', { name: 'Works with Xero: setup and access', exact: true }).click();
   await page.getByRole('link', { name: 'reproduce the trial balance integrity evaluation', exact: true }).click();
   await expect(page).toHaveURL('/evaluate/xero-trial-balance-integrity/');
+  await expect(page.locator('main')).toContainText('fictional');
+});
+
+test('MYOB discovery explains local Payday Super CSV profiles, remittance limits and access boundaries', async ({ page }) => {
+  await page.goto('/works-with/');
+  await page.getByRole('link', { name: 'See MYOB setup and access', exact: true }).click();
+  await expect(page).toHaveURL('/works-with/myob/');
+  await expect(page.getByRole('region', { name: 'MYOB CSV checker access' })).toContainText('No live MYOB API access');
+  await expect(page.locator('#tool')).toContainText('--vendor myob-ar');
+  await expect(page.locator('#tool')).toContainText('--vendor myob-business');
+  await expect(page.locator('#limits')).toContainText('AT_RISK');
+  await expect(page.locator('#limits')).toContainText('unverified against live MYOB payroll exports');
+  await page.getByRole('link', { name: 'Open the Payday Super installation and CSV example guide', exact: true }).click();
+  await expect(page).toHaveURL('/tools/payday-super/#try-example');
+  await page.getByRole('link', { name: 'Works with MYOB: Payday Super CSV profiles and access boundaries', exact: true }).click();
+  await expect(page).toHaveURL('/works-with/myob/');
+  await page.getByRole('link', { name: 'reproduce the Payday Super timing evaluation', exact: true }).click();
+  await expect(page).toHaveURL('/evaluate/payday-super-evidence/');
   await expect(page.locator('main')).toContainText('fictional');
 });
 
@@ -144,6 +162,7 @@ test('software guides and setup links remain available without JavaScript', asyn
     await page.goto('/works-with/');
     for (const [label, route, setupLabel] of [
       ['See Xero setup and access', '/works-with/xero/', 'Open the Xero installation and first run guide'],
+      ['See MYOB setup and access', '/works-with/myob/', 'Open the Payday Super installation and CSV example guide'],
       ['See Claude setup and access', '/works-with/claude/', 'installation guide'],
     ]) {
       await page.getByRole('link', { name: label, exact: true }).click();

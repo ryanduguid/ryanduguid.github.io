@@ -1,0 +1,62 @@
+# Works with MYOB: Payday Super CSV timing checks
+
+Source: https://duguid.com.au/works-with/myob/
+
+> Check MYOB AccountRight and MYOB Business payroll and super CSV exports for Payday Super timing locally. See flags, access boundaries and limits.
+
+# Works with MYOB
+
+Check MYOB AccountRight and MYOB Business payroll and super CSV exports for Payday Super timing locally. No MYOB API connection or login is required, and MYOB Paid Date (or Payment date in MYOB Business) stays remittance-only until fund receipt evidence is supplied.
+
+Published 25 December 2026. Last reviewed 25 December 2026.
+
+## Check Payday Super CSVs
+
+Payday Super receipt evidence (payday-super-checker v1.0.2, command payday-super-check) ships compiled CSV import profiles for MYOB AccountRight and MYOB Business, covering both the payroll activity report and the super payments report.
+
+Run payday-super-check import to detect a profile per file by scoring column headings, or force one with --vendor myob-ar for MYOB AccountRight or --vendor myob-business for MYOB Business. Each super profile reads only contribution types listed as super guarantee, and selecting a vendor cannot turn a grouped report into flat rows.
+
+For single-employee due dates and super guarantee charge estimates in your browser, use the SGC and Payday Super calculator.
+
+Open the Payday Super installation and CSV example guide
+
+## What you need
+
+1. The payday-super-check executable from the released payday-super-checker v1.0.2 on GitHub Releases (verified against SHA256SUMS), or Rust 1.99 or later to install from crates.io via Cargo.
+2. Flat CSV exports from MYOB AccountRight or MYOB Business for both the payroll activity report and the super payments report, kept on your own machine. MYOB Business exports to Excel, so save those sheets as flat CSV first.
+3. Separate super fund or clearing house confirmation records showing actual fund receipt dates and matched amounts before treating any contribution as ON_TIME.
+4. An as-at review date and confirmation of the statutory allocation order under ATO LCR 2026/2 whenever an employee allocation group contains more than 1 positive payday in the imported exports (--confirm-statutory-allocation).
+
+To test the checker without live MYOB exports, reproduce the Payday Super timing evaluation or run the fictional CSV example. Neither requires MYOB credentials or client data.
+
+## Read and write access
+
+Access used by the local Payday Super checker. Scroll sideways on small screens.
+
+Resource | Read | Write
+MYOB organisation | No live MYOB API access or sign-in; you export flat CSV reports from MYOB yourself. | No ledger or payroll write access.
+Local CSV exports | The payroll activity and super payments CSV files you pass to the importer. | Writes the joined CSV, report CSV or evidence pack directory you request locally.
+Network | Calendars, rate tables and vendor profiles are compiled into the binary; nothing is fetched at run time. | No outbound network calls during import or assessment.
+
+Payroll and super CSV exports contain employee dates, amounts and identifiers. Keep source exports and generated workpapers in your firm’s private storage.
+
+## Limits and evidence
+
+Boundary: MYOB Paid Date (or Payment date in MYOB Business) is a remittance date, not a fund receipt date. The checker never connects to MYOB, never writes to payroll and never lodges SGC statements.
+
+The MYOB AccountRight and MYOB Business profiles in payday-super-checker v1.0.2 remain unverified against live MYOB payroll exports. Compare the column headings the importer reports with your source export before relying on any row.
+
+Because vendor exports do not prove when a super fund received money, the importer leaves fund_received_date blank on every row and the checker marks timely remittances AT_RISK until you supply receipt dates and matched amounts from your fund or clearing house. Check Known limitations and the receipt date and amount rules before relying on a verdict.
+
+Return to Works with for Xero and Claude routes.
+
+## Links
+
+- Payday Super receipt evidence: https://duguid.com.au/tools/payday-super/
+- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- Open the Payday Super installation and CSV example guide: https://duguid.com.au/tools/payday-super/#try-example
+- released payday-super-checker v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.2
+- reproduce the Payday Super timing evaluation: https://duguid.com.au/evaluate/payday-super-evidence/
+- Known limitations: https://duguid.com.au/tools/limitations/
+- receipt date and amount rules: https://duguid.com.au/tools/payday-super/#receipt-amount
+- Works with: https://duguid.com.au/works-with/
