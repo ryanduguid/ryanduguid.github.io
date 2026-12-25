@@ -181,17 +181,17 @@
   <li><a href="#oz-annualrate"><code>oz.AnnualRate<span class="function-symbol">λ</span></code></a></li>
   <li><a href="#oz-daycountrate"><code>oz.DayCountRate<span class="function-symbol">λ</span></code></a></li>
 </ul>
-  <section id="oz-aboutfinancial" aria-labelledby="oz-aboutfinancial-name">
-    <h3 id="oz-aboutfinancial-name"><code>oz.AboutFinancial<span class="function-symbol">λ</span></code></h3>
+  <details class="function-reference" id="oz-aboutfinancial">
+    <summary><h3 id="oz-aboutfinancial-name"><code>oz.AboutFinancial<span class="function-symbol">λ</span></code></h3></summary>
     <p>Displays this module's repository URL and function list</p>
     <p class="field-note">Previous name: <code>nabla.f.About<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-aboutfinancialmore" aria-labelledby="oz-aboutfinancialmore-name">
-    <h3 id="oz-aboutfinancialmore-name"><code>oz.AboutFinancialMore<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-aboutfinancialmore">
+    <summary><h3 id="oz-aboutfinancialmore-name"><code>oz.AboutFinancialMore<span class="function-symbol">λ</span></code></h3></summary>
     <p>Displays the second half of the Financial module's function list</p>
-  </section>
-  <section id="oz-fbtloan" aria-labelledby="oz-fbtloan-name">
-    <h3 id="oz-fbtloan-name"><code>oz.FBTLoan<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-fbtloan">
+    <summary><h3 id="oz-fbtloan-name"><code>oz.FBTLoan<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.FBTLoan<span class="function-symbol">λ</span>(DailyBalanceSum, AccruedInterest, StatutoryRate, [FBTYear], [IncomeUse], [AccruedDeduction])</code></p>
     <p>Loan fringe benefit taxable value under FBTAA 1986 Division 4 (ss 18 and 19) with otherwise deductible rule, unrounded</p>
     <p>Loan fringe benefit taxable value under FBTAA 1986 Division 4 (ss 18 and 19).</p>
@@ -207,9 +207,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.FBTLoanλ"><code>=TAKE(oz.FBTLoan<span class="function-symbol">λ</span>(18250000, 2000, 0.0827, 2027, 0.6, 1200), -1, -1)</code></pre>
     <p>The workbook help shows <code>854</code>.</p>
-  </section>
-  <section id="oz-fbtexpense" aria-labelledby="oz-fbtexpense-name">
-    <h3 id="oz-fbtexpense-name"><code>oz.FBTExpense<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-fbtexpense">
+    <summary><h3 id="oz-fbtexpense-name"><code>oz.FBTExpense<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.FBTExpense<span class="function-symbol">λ</span>(Expenditure, Paid, [EmployeeContribution], [IncomeUse], [PortionDeduction])</code></p>
     <p>External expense payment fringe benefit taxable value under FBTAA 1986 Division 5 (ss 20, 23 and 24(1)), unrounded</p>
     <p>External expense payment fringe benefit taxable value under FBTAA ss 20, 23 and 24(1).</p>
@@ -224,9 +224,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.FBTExpenseλ"><code>=TAKE(oz.FBTExpense<span class="function-symbol">λ</span>(1200, 1000, 100, 0.75, 225), -1, -1)</code></pre>
     <p>The workbook help shows <code>225</code>.</p>
-  </section>
-  <section id="oz-fbtdebtwaiver" aria-labelledby="oz-fbtdebtwaiver-name">
-    <h3 id="oz-fbtdebtwaiver-name"><code>oz.FBTDebtWaiver<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-fbtdebtwaiver">
+    <summary><h3 id="oz-fbtdebtwaiver-name"><code>oz.FBTDebtWaiver<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.FBTDebtWaiver<span class="function-symbol">λ</span>(WaivedAmount, [CommercialBadDebt])</code></p>
     <p>Debt waiver fringe benefit taxable value, Type 2 gross-up, 47% FBT and RFBA under FBTAA 1986 Division 3 (ss 14, 15 and 135P)</p>
     <p>Debt waiver fringe benefit taxable value, Type 2 gross-up, FBT and RFBA.</p>
@@ -238,9 +238,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.FBTDebtWaiverλ"><code>=TAKE(oz.FBTDebtWaiver<span class="function-symbol">λ</span>(5300), -4, -1)</code></pre>
     <p>The workbook help shows <code>5300; 10000; 4700; 10000</code>.</p>
-  </section>
-  <section id="oz-salarypackage" aria-labelledby="oz-salarypackage-name">
-    <h3 id="oz-salarypackage-name"><code>oz.SalaryPackage<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-salarypackage">
+    <summary><h3 id="oz-salarypackage-name"><code>oz.SalaryPackage<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.SalaryPackage<span class="function-symbol">λ</span>(Salary, Type2Benefits, [Type1Benefits], [MealEntertainment], [EmployerType], [IncomeYear], [MealsType1], [HasHELP], [PrivateCover], [Resident])</code></p>
     <p>Annual salary packaging comparison for s 57A FBT-exempt and s 65J rebatable employers, composing IndividualTaxTotal<span class="function-symbol">λ</span></p>
     <p>Salary packaging FBT cap, RFBA, tax saving and net gain for s 57A and s 65J employers.</p>
@@ -260,9 +260,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.SalaryPackageλ"><code>=TAKE(oz.SalaryPackage<span class="function-symbol">λ</span>(100000, 15900), -1, -1)</code></pre>
     <p>The workbook help shows <code>5088</code>.</p>
-  </section>
-  <section id="oz-novatedlease" aria-labelledby="oz-novatedlease-name">
-    <h3 id="oz-novatedlease-name"><code>oz.NovatedLease<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-novatedlease">
+    <summary><h3 id="oz-novatedlease-name"><code>oz.NovatedLease<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.NovatedLease<span class="function-symbol">λ</span>(Salary, CarPrice, GSTCosts, OtherCosts, [ElectricExempt], [IncomeYear], [DaysAvailable], [FBTYear], [ReducedBase], [HasHELP], [PrivateCover], [Resident])</code></p>
     <p>Annual novated car lease comparison under FBTAA s 8A EV exemption or s 9 ECM, composing FBTCarStatutory<span class="function-symbol">λ</span> and IndividualTaxTotal<span class="function-symbol">λ</span></p>
     <p>Annual novated car lease saving under FBTAA s 8A EV exemption or s 9 ECM.</p>
@@ -284,9 +284,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.NovatedLeaseλ"><code>=TAKE(oz.NovatedLease<span class="function-symbol">λ</span>(120000, 55000, 16500, 1000, TRUE, 2027), -1, -1)</code></pre>
     <p>The workbook help shows <code>6620</code>.</p>
-  </section>
-  <section id="oz-cpifactor" aria-labelledby="oz-cpifactor-name">
-    <h3 id="oz-cpifactor-name"><code>oz.CPIFactor<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-cpifactor">
+    <summary><h3 id="oz-cpifactor-name"><code>oz.CPIFactor<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.CPIFactor<span class="function-symbol">λ</span>(CurrentCPI, BaseCPI, [FloorAtOne])</code></p>
     <p>Australian CPI indexation factor rounded to 3 decimal places half up under ITAA 1997 Subdivision 960-M (ss 960-270(2) and 960-275(1A) and (5))</p>
     <p>Australian CPI indexation factor under ITAA 1997 Subdivision 960-M.</p>
@@ -299,9 +299,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.CPIFactorλ"><code>=oz.CPIFactor<span class="function-symbol">λ</span>({137.4,138.8,139.1,139.4}, {133.7,135.3,136.1,137.4})</code></pre>
     <p>The workbook help shows <code>1.022</code>.</p>
-  </section>
-  <section id="oz-realrate" aria-labelledby="oz-realrate-name">
-    <h3 id="oz-realrate-name"><code>oz.RealRate<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-realrate">
+    <summary><h3 id="oz-realrate-name"><code>oz.RealRate<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.RealRate<span class="function-symbol">λ</span>(NominalRate, InflationRate)</code></p>
     <p>Exact Fisher real rate: (1 + NominalRate) / (1 + InflationRate) - 1, unrounded</p>
     <p>Exact Fisher real rate from nominal and inflation rates.</p>
@@ -313,9 +313,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.RealRateλ"><code>=oz.RealRate<span class="function-symbol">λ</span>(0.0712, 0.03)</code></pre>
     <p>The workbook help shows <code>0.04</code>.</p>
-  </section>
-  <section id="oz-nominalrate" aria-labelledby="oz-nominalrate-name">
-    <h3 id="oz-nominalrate-name"><code>oz.NominalRate<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-nominalrate">
+    <summary><h3 id="oz-nominalrate-name"><code>oz.NominalRate<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.NominalRate<span class="function-symbol">λ</span>(RealRate, InflationRate)</code></p>
     <p>Exact Fisher nominal rate: (1 + RealRate) * (1 + InflationRate) - 1, unrounded</p>
     <p>Exact Fisher nominal rate from real and inflation rates.</p>
@@ -327,9 +327,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.NominalRateλ"><code>=oz.NominalRate<span class="function-symbol">λ</span>(0.04, 0.03)</code></pre>
     <p>The workbook help shows <code>0.0712</code>.</p>
-  </section>
-  <section id="oz-realvalue" aria-labelledby="oz-realvalue-name">
-    <h3 id="oz-realvalue-name"><code>oz.RealValue<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-realvalue">
+    <summary><h3 id="oz-realvalue-name"><code>oz.RealValue<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.RealValue<span class="function-symbol">λ</span>(Amounts, IndexSeries, [BaseIndex])</code></p>
     <p>Deflates a row of nominal amounts to constant-dollar real terms using a matching CPI or index series and optional base index, unrounded</p>
     <p>Deflates a row of nominal amounts to constant-dollar real terms.</p>
@@ -342,9 +342,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.RealValueλ"><code>=oz.RealValue<span class="function-symbol">λ</span>({100,105,110.25}, {100,105,110.25})</code></pre>
     <p>The workbook help shows <code>100, 100, 100</code>.</p>
-  </section>
-  <section id="oz-leaseescalation" aria-labelledby="oz-leaseescalation-name">
-    <h3 id="oz-leaseescalation-name"><code>oz.LeaseEscalation<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-leaseescalation">
+    <summary><h3 id="oz-leaseescalation-name"><code>oz.LeaseEscalation<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.LeaseEscalation<span class="function-symbol">λ</span>(BasePayment, Periods, ReviewEvery, EscalationRates, [Cap], [Collar], [Ratchet])</code></p>
     <p>Escalated periodic lease payment row stepped every ReviewEvery periods by EscalationRates with optional Cap, Collar and downward Ratchet, unrounded</p>
     <p>Row of escalated lease payments with optional cap, collar and ratchet.</p>
@@ -361,9 +361,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.LeaseEscalationλ"><code>=oz.LeaseEscalation<span class="function-symbol">λ</span>(1000, 6, 2, 0.05)</code></pre>
     <p>The workbook help shows <code>1000, 1000, 1050, 1050, 1102.5, 1102.5</code>.</p>
-  </section>
-  <section id="oz-supercatchup" aria-labelledby="oz-supercatchup-name">
-    <h3 id="oz-supercatchup-name"><code>oz.SuperCatchUp<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-supercatchup">
+    <summary><h3 id="oz-supercatchup-name"><code>oz.SuperCatchUp<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.SuperCatchUp<span class="function-symbol">λ</span>(IncomeYear, PriorTSB, Contributions, UnusedCaps)</code></p>
     <p>Superannuation 5-year carry-forward concessional contributions cap under ITAA 1997 s 291-20(3) to (7), 2019-20 to 2026-27, unrounded</p>
     <p>Superannuation 5-year carry-forward concessional cap, ITAA 1997 s 291-20(3)-(7).</p>
@@ -377,9 +377,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.SuperCatchUpλ"><code>=DROP(TAKE(oz.SuperCatchUp<span class="function-symbol">λ</span>(2025, 200000, 97500, {2020,14000;2021,13000;2022,14500;2023,13500;2024,12500}), 8, 2), 2, 1)</code></pre>
     <p>The workbook help shows <code>30000; 67500; 97500; 67500; 0; 0</code>.</p>
-  </section>
-  <section id="oz-bonuswithholding" aria-labelledby="oz-bonuswithholding-name">
-    <h3 id="oz-bonuswithholding-name"><code>oz.BonusWithholding<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-bonuswithholding">
+    <summary><h3 id="oz-bonuswithholding-name"><code>oz.BonusWithholding<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.BonusWithholding<span class="function-symbol">λ</span>(Earnings, Bonus, Coefficients, [Period], [Method], [Periods], [AverageEarnings], [PriorAdditional], [PriorWithheld])</code></p>
     <p>PAYG withholding on a bonus, commission or back payment under the ATO's Schedule 5 (Method A or Method B(ii)), reusing Schedule 1 formulas</p>
     <p>PAYG withholding on a bonus, commission or back payment under ATO Schedule 5 (Method A or B(ii)).</p>
@@ -398,9 +398,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.BonusWithholdingλ"><code>=oz.BonusWithholding<span class="function-symbol">λ</span>(1400, 900, {362,0,0;538,0.15,54.3462;673,0.25,108.2135;721,0.17,54.3473;865,0.179,60.8377;1282,0.3227,185.1935;2596,0.32,181.7319;3653,0.39,363.4627;3653,0.47,655.7704})</code></pre>
     <p>The workbook help shows <code>267; 260; 527</code>.</p>
-  </section>
-  <section id="oz-bonuspool" aria-labelledby="oz-bonuspool-name">
-    <h3 id="oz-bonuspool-name"><code>oz.BonusPool<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-bonuspool">
+    <summary><h3 id="oz-bonuspool-name"><code>oz.BonusPool<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.BonusPool<span class="function-symbol">λ</span>(Pool, Weights, [Modifiers])</code></p>
     <p>Weighted or pro-rata bonus pool allocation with exact largest-remainder cent reconciliation so allocated amounts sum to the pool exactly</p>
     <p>Weighted or pro-rata bonus pool allocation with exact cent rounding reconciliation.</p>
@@ -415,9 +415,9 @@
     <p>The workbook help shows <code>33.34; 33.33; 33.33</code>.</p>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example 2: oz.BonusPoolλ"><code>=oz.BonusPool<span class="function-symbol">λ</span>(10000, {80000;100000;120000}, {1;0.5;1.25})</code></pre>
     <p>The workbook help shows <code>2857.14; 1785.72; 5357.14</code>.</p>
-  </section>
-  <section id="oz-individualtaxtotal" aria-labelledby="oz-individualtaxtotal-name">
-    <h3 id="oz-individualtaxtotal-name"><code>oz.IndividualTaxTotal<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-individualtaxtotal">
+    <summary><h3 id="oz-individualtaxtotal-name"><code>oz.IndividualTaxTotal<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.IndividualTaxTotal<span class="function-symbol">λ</span>(TaxableIncome, IncomeYear, [Resident], [PrivateCover], [HasHELP], [SurchargeIncome], [MLSBase], [Family], [Dependants], [RepaymentIncome])</code></p>
     <p>Combined individual income tax, 2% Medicare levy, Medicare levy surcharge and compulsory study and training loan repayment for 2024-25 to 2026-27, and income tax and Medicare levy for 2027-28, unrounded</p>
     <p>Income tax and 2% Medicare levy, 2024-25 to 2027-28; MLS and HELP to 2026-27.</p>
@@ -437,9 +437,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.IndividualTaxTotalλ"><code>=TAKE(oz.IndividualTaxTotal<span class="function-symbol">λ</span>(90000, 2027, TRUE, FALSE, FALSE, 117000, 117000), -5, -1)</code></pre>
     <p>The workbook help shows <code>17520; 1800; 1170; 0; 20490</code>.</p>
-  </section>
-  <section id="oz-corkscrew" aria-labelledby="oz-corkscrew-name">
-    <h3 id="oz-corkscrew-name"><code>oz.Corkscrew<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-corkscrew">
+    <summary><h3 id="oz-corkscrew-name"><code>oz.Corkscrew<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.Corkscrew<span class="function-symbol">λ</span>( Opening, Flow1, [Flow2], [Flow3], [Flow4])</code></p>
     <p>Create a corkscrew section that sums the opening balance and up to 4 independent flows.</p>
     <p>Create a corkscrew section that sums the opening balance and up to 4 independent flows</p>
@@ -455,9 +455,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.Corkscrewλ"><code>=oz.Corkscrew<span class="function-symbol">λ</span>(0, Sequence(1,5))</code></pre>
     <p>The workbook help shows <code>00, 01, 03, 06, 10; 01, 02, 03, 04, 05; 01, 03, 06, 10, 15</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.Corkscrew<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-corkscrewreversal" aria-labelledby="oz-corkscrewreversal-name">
-    <h3 id="oz-corkscrewreversal-name"><code>oz.CorkScrewReversal<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-corkscrewreversal">
+    <summary><h3 id="oz-corkscrewreversal-name"><code>oz.CorkScrewReversal<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.CorkScrewReversal<span class="function-symbol">λ</span>( Opening, ReversalFlags, Flow1, [Flow2], [Flow3], [Flow4])</code></p>
     <p>Create a corkscrew where the opening balance is reversed in the next period based on a timing parameter.</p>
     <p>Create a corkscrew where the opening balance is reversed in the next period based on a timing parameter</p>
@@ -474,9 +474,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.CorkScrewReversalλ"><code>=oz.CorkScrewReversal<span class="function-symbol">λ</span>(100, {0,1,0,1}, {10,20,30,40})</code></pre>
     <p>The workbook help shows <code>100, 110, 20, 50; 0, -110, 0, -50; 10, 20, 30, 40; 110, 20, 50, 40</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.CorkScrewReversal<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-intonint" aria-labelledby="oz-intonint-name">
-    <h3 id="oz-intonint-name"><code>oz.IntOnInt<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-intonint">
+    <summary><h3 id="oz-intonint-name"><code>oz.IntOnInt<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.IntOnInt<span class="function-symbol">λ</span>( Principal, Rate)</code></p>
     <p>Calculate Interest on Interest. Use to determine amount needed to cover debt plus interest on debt</p>
     <p>Calculate Interest on Interest (Interest only). Use to determine amount needed to cover borrowed interest</p>
@@ -488,9 +488,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.IntOnIntλ"><code>=oz.IntOnInt<span class="function-symbol">λ</span>( 1000, 5%)</code></pre>
     <p>The workbook help shows <code>52.63</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.IntOnInt<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-irr" aria-labelledby="oz-irr-name">
-    <h3 id="oz-irr-name"><code>oz.IRR<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-irr">
+    <summary><h3 id="oz-irr-name"><code>oz.IRR<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.IRR<span class="function-symbol">λ</span>( Values, Dates)</code></p>
     <p>Calculates IRR, correcting for when the first investment is not in the first period</p>
     <p>Parameters:</p>
@@ -505,9 +505,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example 3: oz.IRRλ"><code>=oz.IRR<span class="function-symbol">λ</span>( Values, Dates)</code></pre>
     <p>The workbook help shows <code>25%</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.IRR<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-movement" aria-labelledby="oz-movement-name">
-    <h3 id="oz-movement-name"><code>oz.Movement<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-movement">
+    <summary><h3 id="oz-movement-name"><code>oz.Movement<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.Movement<span class="function-symbol">λ</span>( [BeginningValues], Values)</code></p>
     <p>Create a row of differences from column to column</p>
     <p>Parameters:</p>
@@ -518,9 +518,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.Movementλ"><code>=oz.Movement<span class="function-symbol">λ</span>(,{100,110,130,100})</code></pre>
     <p>The workbook help shows <code>100,10,20,-30</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.Movement<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-reversal" aria-labelledby="oz-reversal-name">
-    <h3 id="oz-reversal-name"><code>oz.Reversal<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-reversal">
+    <summary><h3 id="oz-reversal-name"><code>oz.Reversal<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.Reversal<span class="function-symbol">λ</span>( [OpeningValue], RowToReverse)</code></p>
     <p>Create a row that reverses input values in the next period.</p>
     <p>Parameters:</p>
@@ -531,9 +531,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.Reversalλ"><code>=oz.Reversal<span class="function-symbol">λ</span>( , {100,110,130})</code></pre>
     <p>The workbook help shows <code>0,-100,-110</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.Reversal<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-cumulative" aria-labelledby="oz-cumulative-name">
-    <h3 id="oz-cumulative-name"><code>oz.Cumulative<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-cumulative">
+    <summary><h3 id="oz-cumulative-name"><code>oz.Cumulative<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.Cumulative<span class="function-symbol">λ</span>( Totals, [OpeningBalance])</code></p>
     <p>Creates a row or column of cumulative totals from a total row or column</p>
     <p>Parameters:</p>
@@ -544,9 +544,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.Cumulativeλ"><code>=oz.Cumulative<span class="function-symbol">λ</span>(Sequence(,3))</code></pre>
     <p>The workbook help shows <code>1,3,6</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.Cumulative<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-rollingavg" aria-labelledby="oz-rollingavg-name">
-    <h3 id="oz-rollingavg-name"><code>oz.RollingAvg<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-rollingavg">
+    <summary><h3 id="oz-rollingavg-name"><code>oz.RollingAvg<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.RollingAvg<span class="function-symbol">λ</span>( Values, Size)</code></p>
     <p>Creates Averages for preceding values of a set size moving from beginning to end over a row of values.</p>
     <p>Creates averages for preceding values of a set size moving from beginning to end over a row of values</p>
@@ -558,9 +558,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.RollingAvgλ"><code>=oz.RollingAvg<span class="function-symbol">λ</span>(SEQUENCE(, 5), 3)</code></pre>
     <p>The workbook help shows <code>1,1.5,2,3,4</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.RollingAvg<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-rollingmax" aria-labelledby="oz-rollingmax-name">
-    <h3 id="oz-rollingmax-name"><code>oz.RollingMax<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-rollingmax">
+    <summary><h3 id="oz-rollingmax-name"><code>oz.RollingMax<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.RollingMax<span class="function-symbol">λ</span>( Values, Size)</code></p>
     <p>Creates the maximum for preceding values of a set size moving from beginning to end over a row of values.</p>
     <p>Creates the maximum for preceding values of a set size moving from beginning to end over a row of values</p>
@@ -572,9 +572,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.RollingMaxλ"><code>=oz.RollingMax<span class="function-symbol">λ</span>({5,3,4,6,3,7}, 3)</code></pre>
     <p>The workbook help shows <code>5,5,5,6,6,7</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.RollingMax<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-rollingmin" aria-labelledby="oz-rollingmin-name">
-    <h3 id="oz-rollingmin-name"><code>oz.RollingMin<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-rollingmin">
+    <summary><h3 id="oz-rollingmin-name"><code>oz.RollingMin<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.RollingMin<span class="function-symbol">λ</span>( Values, Size)</code></p>
     <p>Creates the Minimum for preceding values of a set size moving from beginning to end over a row of values.</p>
     <p>Creates the minimum for preceding values of a set size moving from beginning to end over a row of values</p>
@@ -586,9 +586,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.RollingMinλ"><code>=oz.RollingMin<span class="function-symbol">λ</span>({5,3,4,6,2,7}, 3)</code></pre>
     <p>The workbook help shows <code>5,3,3,3,2,2</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.RollingMin<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-rollingsum" aria-labelledby="oz-rollingsum-name">
-    <h3 id="oz-rollingsum-name"><code>oz.RollingSum<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-rollingsum">
+    <summary><h3 id="oz-rollingsum-name"><code>oz.RollingSum<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.RollingSum<span class="function-symbol">λ</span>( Values, Size)</code></p>
     <p>Creates totals for preceding values of a set size moving from beginning to end over a row of values.</p>
     <p>Creates totals for preceding values of a set size moving from beginning to end over a row of values</p>
@@ -600,9 +600,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.RollingSumλ"><code>=oz.RollingSum<span class="function-symbol">λ</span>(SEQUENCE(, 5), 3)</code></pre>
     <p>The workbook help shows <code>1,3,6,9,12</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.RollingSum<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-sumcontains" aria-labelledby="oz-sumcontains-name">
-    <h3 id="oz-sumcontains-name"><code>oz.SumContains<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-sumcontains">
+    <summary><h3 id="oz-sumcontains-name"><code>oz.SumContains<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.SumContains<span class="function-symbol">λ</span>(ValuesToFilter, ValueLabels, FilterByText, [IgnoreCase?])</code></p>
     <p>Creates a row of totals for each row in an array where its labels contain a letter, word, or phrase</p>
     <p>Creates a row of column totals for each row in an array where its labels contain a unique letter, word, or phrase.</p>
@@ -616,9 +616,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.SumContainsλ"><code>=oz.SumContains<span class="function-symbol">λ</span>( Array, Labels, "CAPEX" )</code></pre>
     <p class="field-note">Previous name: <code>nabla.f.SumContains<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-sumperiods" aria-labelledby="oz-sumperiods-name">
-    <h3 id="oz-sumperiods-name"><code>oz.SumPeriods<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-sumperiods">
+    <summary><h3 id="oz-sumperiods-name"><code>oz.SumPeriods<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.SumPeriods<span class="function-symbol">λ</span>( Values, Dates, PeriodStarts)</code></p>
     <p>Groups and totals all columns in a Values array by period resulting in one column for each period</p>
     <p>Summarises values where each value column is for one day into one column for each period.</p>
@@ -633,9 +633,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.SumPeriodsλ"><code>=oz.SumPeriods<span class="function-symbol">λ</span>({1,2,3,4;4,3,2,1;10,20,30,40}, {1,2,3,4}, {1,3})</code></pre>
     <p>The workbook help shows <code>03, 07</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.SumPeriods<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-amortise" aria-labelledby="oz-amortise-name">
-    <h3 id="oz-amortise-name"><code>oz.Amortise<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-amortise">
+    <summary><h3 id="oz-amortise-name"><code>oz.Amortise<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.Amortise<span class="function-symbol">λ</span>( Principals, APRs, Terms, StartDates, [Timeline], [FinalPeriodEnd])</code></p>
     <p>Creates a corkscrew amortisation schedule</p>
     <p>Creates an amortisation schedule array for one or more loans. Payments are assumed monthly. Each month lands in the period holding its start. Flows add up; balances show the first opening and last closing. Periods without a loan month are nil. Use LabelAmortise<span class="function-symbol">λ</span>() to apply labels to this function's results: Use SumAmortise<span class="function-symbol">λ</span>() to apply totals to this function's results:</p>
@@ -650,9 +650,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.Amortiseλ"><code>=oz.Amortise<span class="function-symbol">λ</span>(10000, 5%, 4 * 12, "2026-07-01")</code></pre>
     <p class="field-note">Previous name: <code>nabla.f.Amortise<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-labelamortise" aria-labelledby="oz-labelamortise-name">
-    <h3 id="oz-labelamortise-name"><code>oz.LabelAmortise<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-labelamortise">
+    <summary><h3 id="oz-labelamortise-name"><code>oz.LabelAmortise<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.LabelAmortise<span class="function-symbol">λ</span>(LoanNames, [LoanAmounts], [LoanAPRs], [LoanTerms])</code></p>
     <p>Create labels for Amortise<span class="function-symbol">λ</span></p>
     <p>Create row labels for the amortisation schedule array produced by Amortise<span class="function-symbol">λ</span></p>
@@ -665,9 +665,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.LabelAmortiseλ"><code>=oz.LabelAmortise<span class="function-symbol">λ</span>(tblLoans[Loan Name])</code></pre>
     <p class="field-note">Previous name: <code>nabla.f.LabelAmortise<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-sumamortise" aria-labelledby="oz-sumamortise-name">
-    <h3 id="oz-sumamortise-name"><code>oz.SumAmortise<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-sumamortise">
+    <summary><h3 id="oz-sumamortise-name"><code>oz.SumAmortise<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.SumAmortise<span class="function-symbol">λ</span>(AmortisationSchedule)</code></p>
     <p>Create row totals for Amortise<span class="function-symbol">λ</span></p>
     <p>Parameters:</p>
@@ -676,9 +676,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.SumAmortiseλ"><code>=oz.SumAmortise<span class="function-symbol">λ</span>(AmortisationSchedule)</code></pre>
     <p class="field-note">Previous name: <code>nabla.f.SumAmortise<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-depreciate" aria-labelledby="oz-depreciate-name">
-    <h3 id="oz-depreciate-name"><code>oz.Depreciate<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-depreciate">
+    <summary><h3 id="oz-depreciate-name"><code>oz.Depreciate<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.Depreciate<span class="function-symbol">λ</span>(InitialValues, InServiceDates, LifeInYears, Timeline, [SalvageValues], [DisposalDates], [DisposalCosts], [Methods], [Factors])</code></p>
     <p>Create a block of CAPEX, Opening Balance, Depreciation Values, and Book Value for each asset</p>
     <p>Creates an array of CAPEX, depreciation, and book values for a model's timeline</p>
@@ -698,9 +698,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.Depreciateλ"><code>=oz.Depreciate<span class="function-symbol">λ</span>(1200, DATE(2026,7,1), 2, DATE({2026,2027},7,1))</code></pre>
     <p>The workbook help shows <code>1200,0; 1200,600; 600,600; 600,0; 0,0; 0,0</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.Depreciate<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-labeldepreciate" aria-labelledby="oz-labeldepreciate-name">
-    <h3 id="oz-labeldepreciate-name"><code>oz.LabelDepreciate<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-labeldepreciate">
+    <summary><h3 id="oz-labeldepreciate-name"><code>oz.LabelDepreciate<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.LabelDepreciate<span class="function-symbol">λ</span>( AssetNames)</code></p>
     <p>Create labels for Depreciate<span class="function-symbol">λ</span></p>
     <p>Create row labels for the depreciation schedule array produced by Depreciate<span class="function-symbol">λ</span></p>
@@ -710,9 +710,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.LabelDepreciateλ"><code>=oz.LabelDepreciate<span class="function-symbol">λ</span>(tblAssets[Asset Name])</code></pre>
     <p class="field-note">Previous name: <code>nabla.f.LabelDepreciate<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-sumdepreciate" aria-labelledby="oz-sumdepreciate-name">
-    <h3 id="oz-sumdepreciate-name"><code>oz.SumDepreciate<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-sumdepreciate">
+    <summary><h3 id="oz-sumdepreciate-name"><code>oz.SumDepreciate<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.SumDepreciate<span class="function-symbol">λ</span>(DepreciationSchedule)</code></p>
     <p>Create row totals for Depreciate<span class="function-symbol">λ</span></p>
     <p>Parameters:</p>
@@ -721,9 +721,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.SumDepreciateλ"><code>=oz.SumDepreciate<span class="function-symbol">λ</span>(DepreciationSchedule)</code></pre>
     <p class="field-note">Previous name: <code>nabla.f.SumDepreciate<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-allocate" aria-labelledby="oz-allocate-name">
-    <h3 id="oz-allocate-name"><code>oz.Allocate<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-allocate">
+    <summary><h3 id="oz-allocate-name"><code>oz.Allocate<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.Allocate<span class="function-symbol">λ</span>(Amounts, [FromInterval], [ToInterval])</code></p>
     <p>Divide one or more amounts equally across smaller periods</p>
     <p class="field-note">Note: When a From Period's amount does not divide evenly to the 1/100 for all To Periods', the last To Period contains the necessary adjustment.</p>
@@ -736,9 +736,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.Allocateλ"><code>=oz.Allocate<span class="function-symbol">λ</span>({999.99, 2000}, "Y", "Q")</code></pre>
     <p>The workbook help shows <code>250,250,250,249.99,500,500,500,500</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.Allocate<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-perioddiff" aria-labelledby="oz-perioddiff-name">
-    <h3 id="oz-perioddiff-name"><code>oz.PeriodDiff<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-perioddiff">
+    <summary><h3 id="oz-perioddiff-name"><code>oz.PeriodDiff<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.PeriodDiff<span class="function-symbol">λ</span>(StartDate, EndDate, Interval)</code></p>
     <p>Determine the number of periods between two dates.</p>
     <p class="field-note">Note: This improves on, and corrects problems w/Excel's deprecated DATEDIF() function.</p>
@@ -751,9 +751,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.PeriodDiffλ"><code>=oz.PeriodDiff<span class="function-symbol">λ</span>("2026-01-01", "2026-04-15", "Q")</code></pre>
     <p>The workbook help shows <code>2</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.PeriodDiff<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-sln" aria-labelledby="oz-sln-name">
-    <h3 id="oz-sln-name"><code>oz.SLN<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-sln">
+    <summary><h3 id="oz-sln-name"><code>oz.SLN<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.SLN<span class="function-symbol">λ</span>(Cost, Salvage, Life)</code></p>
     <p>Straight Line depreciation method for one asset or asset class.</p>
     <p>Straight Line Depreciation Method for one asset or asset class.</p>
@@ -766,9 +766,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.SLNλ"><code>=oz.SLN<span class="function-symbol">λ</span>(1000, 100, 5)</code></pre>
     <p>The workbook help shows <code>180,180,180,180,180</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.SLN<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-syd" aria-labelledby="oz-syd-name">
-    <h3 id="oz-syd-name"><code>oz.SYD<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-syd">
+    <summary><h3 id="oz-syd-name"><code>oz.SYD<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.SYD<span class="function-symbol">λ</span>(Cost, Salvage, Life)</code></p>
     <p>Sum-of-years' digits depreciation method for one asset or asset class.</p>
     <p>Parameters:</p>
@@ -780,9 +780,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.SYDλ"><code>=oz.SYD<span class="function-symbol">λ</span>(1000, 100, 5)</code></pre>
     <p>The workbook help shows <code>300,240,180,120,60</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.SYD<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-db" aria-labelledby="oz-db-name">
-    <h3 id="oz-db-name"><code>oz.DB<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-db">
+    <summary><h3 id="oz-db-name"><code>oz.DB<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.DB<span class="function-symbol">λ</span>(Cost, Salvage, Life, [Months])</code></p>
     <p>Fixed declining balance depreciation method for one asset or asset class.</p>
     <p>Fixed declining balance depreciation method for one asset or asset class</p>
@@ -797,9 +797,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.DBλ"><code>=oz.DB<span class="function-symbol">λ</span>(1000, 100, 5)</code></pre>
     <p>The workbook help shows <code>369.00,232.84,146.92,92.71,58.53</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.DB<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-ddb" aria-labelledby="oz-ddb-name">
-    <h3 id="oz-ddb-name"><code>oz.DDB<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-ddb">
+    <summary><h3 id="oz-ddb-name"><code>oz.DDB<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.DDB<span class="function-symbol">λ</span>(Cost, Salvage, Life, [Factor])</code></p>
     <p>Double-declining balance depreciation method for one asset or asset class.</p>
     <p class="field-note">Note: For a positive whole-number Life, returns Life schedule values. The first Life-1 values use Excel's DDB calculation. The final value makes total depreciation equal Cost minus Salvage. A one-year life returns Cost minus Salvage, regardless of Factor.</p>
@@ -813,9 +813,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.DDBλ"><code>=oz.DDB<span class="function-symbol">λ</span>(1000, 100, 5)</code></pre>
     <p>The workbook help shows <code>400.00,240.00,144.00,86.40,29.60</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.DDB<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-vdb" aria-labelledby="oz-vdb-name">
-    <h3 id="oz-vdb-name"><code>oz.VDB<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-vdb">
+    <summary><h3 id="oz-vdb-name"><code>oz.VDB<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.VDB<span class="function-symbol">λ</span>(Cost, Salvage, Life, [Factor], [No_Switch])</code></p>
     <p>Variable declining balance depreciation method for one asset or asset class.</p>
     <p>Parameters:</p>
@@ -829,24 +829,24 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.VDBλ"><code>=oz.VDB<span class="function-symbol">λ</span>(1000, 100, 5, 1.5, TRUE)</code></pre>
     <p>The workbook help shows <code>300.00,210.00,147.00,102.90,72.03</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.VDB<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-amortisedv" aria-labelledby="oz-amortisedv-name">
-    <h3 id="oz-amortisedv-name"><code>oz.Amortise<span class="function-symbol">λ</span>DV</code></h3>
+  </details>
+  <details class="function-reference" id="oz-amortisedv">
+    <summary><h3 id="oz-amortisedv-name"><code>oz.Amortise<span class="function-symbol">λ</span>DV</code></h3></summary>
     <p>Provides extended data validation of arguments for Amortise<span class="function-symbol">λ</span>()</p>
     <p class="field-note">Previous name: <code>nabla.f.Amortise<span class="function-symbol">λ</span>DV</code>.</p>
-  </section>
-  <section id="oz-corkscrewdv" aria-labelledby="oz-corkscrewdv-name">
-    <h3 id="oz-corkscrewdv-name"><code>oz.Corkscrew<span class="function-symbol">λ</span>DV</code></h3>
+  </details>
+  <details class="function-reference" id="oz-corkscrewdv">
+    <summary><h3 id="oz-corkscrewdv-name"><code>oz.Corkscrew<span class="function-symbol">λ</span>DV</code></h3></summary>
     <p>Provides extended data validation of arguments for Corkscrew<span class="function-symbol">λ</span>.</p>
     <p class="field-note">Previous name: <code>nabla.f.Corkscrew<span class="function-symbol">λ</span>DV</code>.</p>
-  </section>
-  <section id="oz-depreciatedv" aria-labelledby="oz-depreciatedv-name">
-    <h3 id="oz-depreciatedv-name"><code>oz.Depreciate<span class="function-symbol">λ</span>DV</code></h3>
+  </details>
+  <details class="function-reference" id="oz-depreciatedv">
+    <summary><h3 id="oz-depreciatedv-name"><code>oz.Depreciate<span class="function-symbol">λ</span>DV</code></h3></summary>
     <p>Provides extended data validation of arguments for Depreciate<span class="function-symbol">λ</span></p>
     <p class="field-note">Previous name: <code>nabla.f.Depreciate<span class="function-symbol">λ</span>DV</code>.</p>
-  </section>
-  <section id="oz-timelineoffset" aria-labelledby="oz-timelineoffset-name">
-    <h3 id="oz-timelineoffset-name"><code>oz.TimelineOffset<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-timelineoffset">
+    <summary><h3 id="oz-timelineoffset-name"><code>oz.TimelineOffset<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.TimelineOffset<span class="function-symbol">λ</span>(Date, Timeline)</code></p>
     <p>Determines how many periods one array is offset from the timeline</p>
     <p>Determines in which period, relative to the timeline's start and interval, a date falls within.</p>
@@ -860,9 +860,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example 2: oz.TimelineOffsetλ"><code>=oz.TimelineOffset<span class="function-symbol">λ</span>("15/8/2025", EDATE("1/7/2026", SEQUENCE( , 12, 0)))</code></pre>
     <p>The workbook help shows <code>-11</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.TimelineOffset<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-timelineposition" aria-labelledby="oz-timelineposition-name">
-    <h3 id="oz-timelineposition-name"><code>oz.TimelinePosition<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-timelineposition">
+    <summary><h3 id="oz-timelineposition-name"><code>oz.TimelinePosition<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.TimelinePosition<span class="function-symbol">λ</span>(Array, Timeline, Offset)</code></p>
     <p>Crops an array based on a model's timeline</p>
     <p>Position an array relative to the model's timeline</p>
@@ -875,9 +875,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.TimelinePositionλ"><code>=oz.TimelinePosition<span class="function-symbol">λ</span>(SEQUENCE(3,3), EDATE("1/7/2026", SEQUENCE( , 12, 0)), 12)</code></pre>
     <p class="field-note">Previous name: <code>nabla.f.TimelinePosition<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-filtercontains" aria-labelledby="oz-filtercontains-name">
-    <h3 id="oz-filtercontains-name"><code>oz.FilterContains<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-filtercontains">
+    <summary><h3 id="oz-filtercontains-name"><code>oz.FilterContains<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.FilterContains<span class="function-symbol">λ</span>( ArrayToFilter, FilterByArray, FilterByText, [IgnoreCase?] )</code></p>
     <p>Filter an array by another array that contains specific text</p>
     <p>Filter an array by another array that contains specific text.</p>
@@ -892,9 +892,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.FilterContainsλ"><code>=oz.FilterContains<span class="function-symbol">λ</span>( {"Joe", "Sally", "Cat"}, {"H1", "H2", "A1"}, "A" )</code></pre>
     <p>The workbook help shows <code>"Cat"</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.FilterContains<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-rangetoda" aria-labelledby="oz-rangetoda-name">
-    <h3 id="oz-rangetoda-name"><code>oz.RangeToDA<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-rangetoda">
+    <summary><h3 id="oz-rangetoda-name"><code>oz.RangeToDA<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.RangeToDA<span class="function-symbol">λ</span>( Cell, [Rows], [Columns])</code></p>
     <p>Create a dynamic array from a static range</p>
     <p class="field-note">See also: Excel 365 now has TRIMRANGE and trim references (.:.) for this.</p>
@@ -906,9 +906,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.RangeToDAλ"><code>=oz.RangeToDA<span class="function-symbol">λ</span>( A1, , 12)</code></pre>
     <p class="field-note">Previous name: <code>nabla.f.RangeToDA<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-periodstart" aria-labelledby="oz-periodstart-name">
-    <h3 id="oz-periodstart-name"><code>oz.PeriodStart<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-periodstart">
+    <summary><h3 id="oz-periodstart-name"><code>oz.PeriodStart<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.PeriodStart<span class="function-symbol">λ</span>(AnyPeriodStart, MonthsPerPeriod, DateOfInterest)</code></p>
     <p>Determine when the period containing a date of interest starts</p>
     <p>Determine when the period containing a date of interest starts.</p>
@@ -921,9 +921,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.PeriodStartλ"><code>=oz.PeriodStart<span class="function-symbol">λ</span>("2026-07-01", 3, "2026-10-15")</code></pre>
     <p>The workbook help shows <code>2026-10-01</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.PeriodStart<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-diminishingvalue" aria-labelledby="oz-diminishingvalue-name">
-    <h3 id="oz-diminishingvalue-name"><code>oz.DiminishingValue<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-diminishingvalue">
+    <summary><h3 id="oz-diminishingvalue-name"><code>oz.DiminishingValue<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.DiminishingValue<span class="function-symbol">λ</span>(Cost, Life)</code></p>
     <p>Diminishing-balance depreciation schedule at 200% of the straight-line rate, writing the residual off in the final period. A modelling schedule, not a tax calculation.</p>
     <p>Parameters:</p>
@@ -934,9 +934,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.DiminishingValueλ"><code>=oz.DiminishingValue<span class="function-symbol">λ</span>(1000, 5)</code></pre>
     <p>The workbook help shows <code>400.00,240.00,144.00,86.40,129.60</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.DiminishingValue<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-primecost" aria-labelledby="oz-primecost-name">
-    <h3 id="oz-primecost-name"><code>oz.PrimeCost<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-primecost">
+    <summary><h3 id="oz-primecost-name"><code>oz.PrimeCost<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.PrimeCost<span class="function-symbol">λ</span>(Cost, Life)</code></p>
     <p>Straight-line depreciation schedule for one asset or asset class, in whole years. A modelling schedule, not a tax calculation.</p>
     <p>Straight-line depreciation schedule for one asset or class, in whole years. A modelling schedule, not a tax calculation.</p>
@@ -948,9 +948,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.PrimeCostλ"><code>=oz.PrimeCost<span class="function-symbol">λ</span>(1000, 5)</code></pre>
     <p>The workbook help shows <code>200.00,200.00,200.00,200.00,200.00</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.PrimeCost<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-gstadd" aria-labelledby="oz-gstadd-name">
-    <h3 id="oz-gstadd-name"><code>oz.GSTAdd<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-gstadd">
+    <summary><h3 id="oz-gstadd-name"><code>oz.GSTAdd<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.GSTAdd<span class="function-symbol">λ</span>(Amounts, [Rate])</code></p>
     <p>Adds GST to one or more GST-exclusive amounts.</p>
     <p class="field-note">Note: The 10% default and one-eleventh extraction reflect the basic rule for a taxable supply in A New Tax System (Goods and Services Tax) Act 1999 ss 9-70 and 9-75 (source checked 20 August 2026). Recheck the current Act. These helpers apply arithmetic only: they do not decide whether a supply is taxable, GST-free, input taxed, outside the GST system, or subject to a special rule.</p>
@@ -962,9 +962,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.GSTAddλ"><code>=oz.GSTAdd<span class="function-symbol">λ</span>(100)</code></pre>
     <p>The workbook help shows <code>110</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.GSTAdd<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-gstextract" aria-labelledby="oz-gstextract-name">
-    <h3 id="oz-gstextract-name"><code>oz.GSTExtract<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-gstextract">
+    <summary><h3 id="oz-gstextract-name"><code>oz.GSTExtract<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.GSTExtract<span class="function-symbol">λ</span>(Amounts, [Rate])</code></p>
     <p>Returns the GST contained in one or more GST-inclusive amounts.</p>
     <p class="field-note">Note: The 10% default and one-eleventh extraction reflect the basic rule for a taxable supply in A New Tax System (Goods and Services Tax) Act 1999 ss 9-70 and 9-75 (source checked 20 August 2026). Recheck the current Act. These helpers apply arithmetic only: they do not decide whether a supply is taxable, GST-free, input taxed, outside the GST system, or subject to a special rule.</p>
@@ -976,9 +976,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.GSTExtractλ"><code>=oz.GSTExtract<span class="function-symbol">λ</span>(110)</code></pre>
     <p>The workbook help shows <code>10</code>.</p>
     <p class="field-note">Previous name: <code>nabla.f.GSTExtract<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-leaseliability" aria-labelledby="oz-leaseliability-name">
-    <h3 id="oz-leaseliability-name"><code>oz.LeaseLiability<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-leaseliability">
+    <summary><h3 id="oz-leaseliability-name"><code>oz.LeaseLiability<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.LeaseLiability<span class="function-symbol">λ</span>(Payments, Rate, [InAdvance])</code></p>
     <p>Present value of the lease payments that are not paid at the commencement date</p>
     <p>Present value of the lease payments that are not paid at the commencement date.</p>
@@ -991,9 +991,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.LeaseLiabilityλ"><code>=oz.LeaseLiability<span class="function-symbol">λ</span>({100,100,100}, 0.05)</code></pre>
     <p>The workbook help shows <code>272.32</code>.</p>
-  </section>
-  <section id="oz-leaseschedule" aria-labelledby="oz-leaseschedule-name">
-    <h3 id="oz-leaseschedule-name"><code>oz.LeaseSchedule<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-leaseschedule">
+    <summary><h3 id="oz-leaseschedule-name"><code>oz.LeaseSchedule<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.LeaseSchedule<span class="function-symbol">λ</span>(Payments, Rate, [InAdvance])</code></p>
     <p>Unwinds an AASB 16 lease liability: opening, payment, interest and closing for each period</p>
     <p>Unwinds an AASB 16 lease liability over its term.</p>
@@ -1006,9 +1006,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.LeaseScheduleλ"><code>=oz.LeaseSchedule<span class="function-symbol">λ</span>({100,100,100}, 0.05)</code></pre>
     <p>The workbook help shows <code>272.32, 185.94,  95.24; 100.00, 100.00, 100.00; 13.62,   9.30,   4.76; 185.94,  95.24,   0.00</code>.</p>
-  </section>
-  <section id="oz-leaseremeasure" aria-labelledby="oz-leaseremeasure-name">
-    <h3 id="oz-leaseremeasure-name"><code>oz.LeaseRemeasure<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-leaseremeasure">
+    <summary><h3 id="oz-leaseremeasure-name"><code>oz.LeaseRemeasure<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.LeaseRemeasure<span class="function-symbol">λ</span>(RevisedPayments, Rate, CarryingLiability, CarryingROU, [InAdvance])</code></p>
     <p>Remeasures an AASB 16 lease liability for revised payments and adjusts the right-of-use asset</p>
     <p>Remeasures a lease liability for revised payments and adjusts the asset.</p>
@@ -1023,9 +1023,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.LeaseRemeasureλ"><code>=oz.LeaseRemeasure<span class="function-symbol">λ</span>({110,110}, 0.05, 185.94, 181.55)</code></pre>
     <p>The workbook help shows <code>204.54; 18.60; 200.15; 0.00</code>.</p>
-  </section>
-  <section id="oz-rouschedule" aria-labelledby="oz-rouschedule-name">
-    <h3 id="oz-rouschedule-name"><code>oz.ROUSchedule<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-rouschedule">
+    <summary><h3 id="oz-rouschedule-name"><code>oz.ROUSchedule<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.ROUSchedule<span class="function-symbol">λ</span>(Cost, Periods)</code></p>
     <p>Straight-line right-of-use asset schedule: opening, depreciation and closing for each period</p>
     <p>Depreciates a right-of-use asset in a straight line over the lease term.</p>
@@ -1037,9 +1037,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.ROUScheduleλ"><code>=oz.ROUSchedule<span class="function-symbol">λ</span>(300, 3)</code></pre>
     <p>The workbook help shows <code>300, 200, 100; 100, 100, 100; 200, 100,   0</code>.</p>
-  </section>
-  <section id="oz-variance" aria-labelledby="oz-variance-name">
-    <h3 id="oz-variance-name"><code>oz.Variance<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-variance">
+    <summary><h3 id="oz-variance-name"><code>oz.Variance<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.Variance<span class="function-symbol">λ</span>(Actual, Budget, [Type])</code></p>
     <p>Actual less budget, signed so a favourable variance is positive for income and expense lines alike</p>
     <p>Actual less budget, signed so a favourable variance is positive for income and expense lines alike.</p>
@@ -1052,9 +1052,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.Varianceλ"><code>=oz.Variance<span class="function-symbol">λ</span>({120;90}, {100;100}, {1;-1})</code></pre>
     <p>The workbook help shows <code>20, 10</code>.</p>
-  </section>
-  <section id="oz-variancepct" aria-labelledby="oz-variancepct-name">
-    <h3 id="oz-variancepct-name"><code>oz.VariancePct<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-variancepct">
+    <summary><h3 id="oz-variancepct-name"><code>oz.VariancePct<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.VariancePct<span class="function-symbol">λ</span>(Actual, Budget, [Type])</code></p>
     <p>Variance as a fraction of the budget's size, so its sign always matches the variance even when the budget is negative</p>
     <p>The variance from Variance<span class="function-symbol">λ</span>() as a fraction of the budget's size.</p>
@@ -1067,9 +1067,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.VariancePctλ"><code>=oz.VariancePct<span class="function-symbol">λ</span>(-30, -20)</code></pre>
     <p>The workbook help shows <code>-50%</code>.</p>
-  </section>
-  <section id="oz-yeartodate" aria-labelledby="oz-yeartodate-name">
-    <h3 id="oz-yeartodate-name"><code>oz.YearToDate<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-yeartodate">
+    <summary><h3 id="oz-yeartodate-name"><code>oz.YearToDate<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.YearToDate<span class="function-symbol">λ</span>(Values, Dates, AsAt, [StartMonth])</code></p>
     <p>Totals each row of values from the start of the financial year to an as-at date</p>
     <p>Totals each row of Values from the start of AsAt's financial year to AsAt.</p>
@@ -1083,9 +1083,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.YearToDateλ"><code>=oz.YearToDate<span class="function-symbol">λ</span>({10,20,30,40;1,2,3,4}, DATE(2026,{5,6,7,8},1), DATE(2026,8,31))</code></pre>
     <p>The workbook help shows <code>70, 7</code>.</p>
-  </section>
-  <section id="oz-incometest" aria-labelledby="oz-incometest-name">
-    <h3 id="oz-incometest-name"><code>oz.IncomeTest<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-incometest">
+    <summary><h3 id="oz-incometest-name"><code>oz.IncomeTest<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.IncomeTest<span class="function-symbol">λ</span>(Measure, Components, IncomeYear)</code></p>
     <p>Income test measures for 2024-25 to 2026-27: income for surcharge purposes, Division 293 income, rebate income, repayment income, adjusted taxable income, co-contribution total income and spouse income, unrounded</p>
     <p>Income test measures from taxable income and the amounts each definition adds.</p>
@@ -1098,9 +1098,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.IncomeTestλ"><code>=oz.IncomeTest<span class="function-symbol">λ</span>("rebate", {85000;0;0;0;0;0;5000;0;2000;0;0;0;0;0;0;0}, 2026)</code></pre>
     <p>The workbook help shows <code>92000</code>.</p>
-  </section>
-  <section id="oz-lumpsumarrearsoffset" aria-labelledby="oz-lumpsumarrearsoffset-name">
-    <h3 id="oz-lumpsumarrearsoffset-name"><code>oz.LumpSumArrearsOffset<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-lumpsumarrearsoffset">
+    <summary><h3 id="oz-lumpsumarrearsoffset-name"><code>oz.LumpSumArrearsOffset<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.LumpSumArrearsOffset<span class="function-symbol">λ</span>(TaxableIncome, IncomeYear, AccrualYears, Arrears, AccrualIncomes, [NormalTaxableIncome], [AccrualNormalIncomes])</code></p>
     <p>Tax offset for lump sum payments in arrears, ITAA 1936 ss 159ZR to 159ZRD, for a resident individual's income year of receipt from 2012-13 to 2026-27, unrounded</p>
     <p>Tax offset for lump sum payments in arrears, ITAA 1936 ss 159ZR to 159ZRD.</p>
@@ -1117,9 +1117,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.LumpSumArrearsOffsetλ"><code>=oz.LumpSumArrearsOffset<span class="function-symbol">λ</span>(314166, 2026, 2017, 43979, 100000, 202935)</code></pre>
     <p>The workbook help shows <code>3518.32</code>.</p>
-  </section>
-  <section id="oz-division296tax" aria-labelledby="oz-division296tax-name">
-    <h3 id="oz-division296tax-name"><code>oz.Division296Tax<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-division296tax">
+    <summary><h3 id="oz-division296tax-name"><code>oz.Division296Tax<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.Division296Tax<span class="function-symbol">λ</span>(TotalSuperEarnings, TotalSuperBalance, IncomeYear)</code></p>
     <p>Division 296 tax on superannuation earnings for an individual with a total superannuation balance above $3 million, 2026-27, unrounded</p>
     <p>Division 296 tax on superannuation earnings, ITAA 1997 Subdivision 296-B, 2026-27.</p>
@@ -1132,9 +1132,9 @@
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.Division296Taxλ"><code>=oz.Division296Tax<span class="function-symbol">λ</span>({200000;500000;70000;100000}, {4000000;12500000;3500000;2900000}, 2027)</code></pre>
     <p>The workbook help shows <code>7500; 67000; 1500.45; 0</code>.</p>
-  </section>
-  <section id="oz-division296projection" aria-labelledby="oz-division296projection-name">
-    <h3 id="oz-division296projection-name"><code>oz.Division296Projection<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-division296projection">
+    <summary><h3 id="oz-division296projection-name"><code>oz.Division296Projection<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.Division296Projection<span class="function-symbol">λ</span>(TotalSuperEarnings, OpeningBalance, ClosingBalance, IncomeYear, [DecemberCPI], [BaseCPI])</code></p>
     <p>Division 296 tax for each income year from 2026-27, the thresholds after 2026-27 indexed from the CPI index numbers given, unrounded</p>
     <p>Division 296 tax by income year from 2026-27, later thresholds from the CPI given.</p>
@@ -1152,9 +1152,9 @@
 Result (the tax for 2026-27 and 2027-28)
 3750
 1500</code></pre>
-  </section>
-  <section id="oz-balancingadjustment" aria-labelledby="oz-balancingadjustment-name">
-    <h3 id="oz-balancingadjustment-name"><code>oz.BalancingAdjustment<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-balancingadjustment">
+    <summary><h3 id="oz-balancingadjustment-name"><code>oz.BalancingAdjustment<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.BalancingAdjustment<span class="function-symbol">λ</span>(TerminationValue, AdjustableValue, [SumOfReductions], [TotalDecline])</code></p>
     <p>Balancing adjustment on a depreciating asset, ITAA 1997 s 40-285, reduced for non-taxable use under s 40-290, unrounded</p>
     <p>Balancing adjustment on a depreciating asset, ITAA 1997 s 40-285 and s 40-290.</p>
@@ -1168,9 +1168,9 @@ Result (the tax for 2026-27 and 2027-28)
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.BalancingAdjustmentλ"><code>=oz.BalancingAdjustment<span class="function-symbol">λ</span>({1300;1000;600}, {1200;1200;700}, {0;0;120}, {0;0;300})</code></pre>
     <p>The workbook help shows <code>100; -200; -60</code>.</p>
-  </section>
-  <section id="oz-agedebtors" aria-labelledby="oz-agedebtors-name">
-    <h3 id="oz-agedebtors-name"><code>oz.AgeDebtors<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-agedebtors">
+    <summary><h3 id="oz-agedebtors-name"><code>oz.AgeDebtors<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.AgeDebtors<span class="function-symbol">λ</span>(Amounts, DueDates, AsAt, [Debtors], [Days])</code></p>
     <p>Ages amounts owed into buckets by days overdue as at a date, with a row for each debtor when debtors are given</p>
     <p>Age amounts owed into buckets by days overdue as at a date.</p>
@@ -1187,9 +1187,9 @@ Result (the tax for 2026-27 and 2027-28)
     <p>The workbook help shows <code>Total row: Current 40, 1-30 days 100, 31-60 days 250, Total 390</code>.</p>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example 2: oz.AgeDebtorsλ"><code>=oz.AgeDebtors<span class="function-symbol">λ</span>({100;250;40}, DATE(2026, {6;5;7}, {1;15;31}), DATE(2026, 6, 30), {"Ash";"Bay";"Ash"})</code></pre>
     <p>The workbook help shows <code>Ash: Current 40, 1-30 days 100; Bay: 31-60 days 250</code>.</p>
-  </section>
-  <section id="oz-differencecheck" aria-labelledby="oz-differencecheck-name">
-    <h3 id="oz-differencecheck-name"><code>oz.DifferenceCheck<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-differencecheck">
+    <summary><h3 id="oz-differencecheck-name"><code>oz.DifferenceCheck<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.DifferenceCheck<span class="function-symbol">λ</span>(Difference, [Amounts], [Tolerance])</code></p>
     <p>Tests a difference for the usual causes: divisible by 9 for a transposition or slide, and half the difference posted on the wrong side</p>
     <p>Test a difference, such as an out-of-balance trial balance, for its usual causes.</p>
@@ -1204,9 +1204,9 @@ Result (the tax for 2026-27 and 2027-28)
     <p>The workbook help shows <code>Divisible by 9: TRUE; half the difference: 135</code>.</p>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example 2: oz.DifferenceCheckλ"><code>=oz.DifferenceCheck<span class="function-symbol">λ</span>(-300, {1200;150;-75})</code></pre>
     <p>The workbook help shows <code>Amounts equal to the difference: 0; amounts equal to half: 1</code>.</p>
-  </section>
-  <section id="oz-fcffbridge" aria-labelledby="oz-fcffbridge-name">
-    <h3 id="oz-fcffbridge-name"><code>oz.FCFFBridge<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-fcffbridge">
+    <summary><h3 id="oz-fcffbridge-name"><code>oz.FCFFBridge<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.FCFFBridge<span class="function-symbol">λ</span>(EBIT, TaxRate, Depreciation, CapitalExpenditure, WorkingCapitalChange)</code></p>
     <p>Free cash flow to the firm for each period: EBIT less tax on it, plus depreciation, less capital expenditure and the increase in working capital, unrounded</p>
     <p>Free cash flow to the firm: EBIT, tax, NOPAT, the adjustments and FCFF rows.</p>
@@ -1221,9 +1221,9 @@ Result (the tax for 2026-27 and 2027-28)
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.FCFFBridgeλ"><code>=oz.FCFFBridge<span class="function-symbol">λ</span>({1600,1680}, 0.4, {90,94.5}, {200,210}, {150,17.5})</code></pre>
     <p>The workbook help shows <code>1600, 1680; 640,  672; 960, 1008; 90, 94.5; 200,  210; 150, 17.5; 700,  875</code>.</p>
-  </section>
-  <section id="oz-wacc" aria-labelledby="oz-wacc-name">
-    <h3 id="oz-wacc-name"><code>oz.WACC<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-wacc">
+    <summary><h3 id="oz-wacc-name"><code>oz.WACC<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.WACC<span class="function-symbol">λ</span>(EquityValue, DebtValue, RiskFreeRate, Beta, EquityRiskPremium, CostOfDebt, TaxRate)</code></p>
     <p>Weighted average cost of capital from market values, a CAPM cost of equity and an after-tax cost of debt, unrounded</p>
     <p>Weighted average cost of capital with a CAPM cost of equity.</p>
@@ -1240,9 +1240,9 @@ Result (the tax for 2026-27 and 2027-28)
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.WACCλ"><code>=oz.WACC<span class="function-symbol">λ</span>(600, 400, 0.04, 1.2, 0.06, 0.07, 0.3)</code></pre>
     <p>The workbook help shows <code>0.0868</code>.</p>
-  </section>
-  <section id="oz-sensitivitygrid" aria-labelledby="oz-sensitivitygrid-name">
-    <h3 id="oz-sensitivitygrid-name"><code>oz.SensitivityGrid<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-sensitivitygrid">
+    <summary><h3 id="oz-sensitivitygrid-name"><code>oz.SensitivityGrid<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.SensitivityGrid<span class="function-symbol">λ</span>(Calculation, RowValues, ColumnValues)</code></p>
     <p>Two-way sensitivity grid: a calculation's result for each pair of row and column values, recalculated with the workbook and without a Data Table</p>
     <p>Two-way sensitivity grid: a result for each pair of row and column values.</p>
@@ -1255,9 +1255,9 @@ Result (the tax for 2026-27 and 2027-28)
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.SensitivityGridλ"><code>=oz.SensitivityGrid<span class="function-symbol">λ</span>(LAMBDA(Rate, Growth, 100 / (Rate - Growth)), {0.08;0.1}, {0.02,0.03})</code></pre>
     <p>The workbook help shows <code>1666.6667, 2000; 1250, 1428.5714</code>.</p>
-  </section>
-  <section id="oz-indexfactor" aria-labelledby="oz-indexfactor-name">
-    <h3 id="oz-indexfactor-name"><code>oz.IndexFactor<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-indexfactor">
+    <summary><h3 id="oz-indexfactor-name"><code>oz.IndexFactor<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.IndexFactor<span class="function-symbol">λ</span>(Rates, [Periods])</code></p>
     <p>Cumulative index factor for each period from a row of period rates, or one rate over a number of periods, unrounded</p>
     <p>Cumulative index factor at the end of each period.</p>
@@ -1269,9 +1269,9 @@ Result (the tax for 2026-27 and 2027-28)
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.IndexFactorλ"><code>=oz.IndexFactor<span class="function-symbol">λ</span>(0.03, 3)</code></pre>
     <p>The workbook help shows <code>1.03, 1.0609, 1.092727</code>.</p>
-  </section>
-  <section id="oz-bulletloan" aria-labelledby="oz-bulletloan-name">
-    <h3 id="oz-bulletloan-name"><code>oz.BulletLoan<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-bulletloan">
+    <summary><h3 id="oz-bulletloan-name"><code>oz.BulletLoan<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.BulletLoan<span class="function-symbol">λ</span>(Principal, Rates, [CashInterest])</code></p>
     <p>Bullet loan schedule with cash, capitalised (payment in kind) or split interest, one period in each column, unrounded</p>
     <p>Bullet loan: opening, interest, cash, capitalised, repayment and closing rows.</p>
@@ -1284,9 +1284,9 @@ Result (the tax for 2026-27 and 2027-28)
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.BulletLoanλ"><code>=oz.BulletLoan<span class="function-symbol">λ</span>(1000, {0.1,0.1}, 0)</code></pre>
     <p>The workbook help shows <code>1000, 1100; 100,  110; 0,    0; 100,  110; 0, 1210; 1100,    0</code>.</p>
-  </section>
-  <section id="oz-lowvaluepool" aria-labelledby="oz-lowvaluepool-name">
-    <h3 id="oz-lowvaluepool-name"><code>oz.LowValuePool<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-lowvaluepool">
+    <summary><h3 id="oz-lowvaluepool-name"><code>oz.LowValuePool<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.LowValuePool<span class="function-symbol">λ</span>(OpeningBalance, LowCostAssets, [LowValueAssets], [TerminationValues])</code></p>
     <p>Low-value pool roll-forward under ITAA 1997 s 40-440 and s 40-445, one income year in each column, unrounded</p>
     <p>Low-value pool: opening, decline in value, closing and assessable rows for each income year.</p>
@@ -1300,9 +1300,9 @@ Result (the tax for 2026-27 and 2027-28)
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.LowValuePoolλ"><code>=oz.LowValuePool<span class="function-symbol">λ</span>(5000, {594,0})</code></pre>
     <p>The workbook help shows <code>5000, 3607.625; 1986.375, 1352.859375; 3607.625, 2254.765625; 0, 0</code>.</p>
-  </section>
-  <section id="oz-smallbusinesspool" aria-labelledby="oz-smallbusinesspool-name">
-    <h3 id="oz-smallbusinesspool-name"><code>oz.SmallBusinessPool<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-smallbusinesspool">
+    <summary><h3 id="oz-smallbusinesspool-name"><code>oz.SmallBusinessPool<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.SmallBusinessPool<span class="function-symbol">λ</span>(OpeningBalance, Additions, [CostAdditions], [TerminationValues])</code></p>
     <p>General small business pool roll-forward under ITAA 1997 Subdivision 328-D, one income year in each column, unrounded</p>
     <p>General small business pool: opening, deduction, closing and assessable rows for each income year.</p>
@@ -1316,9 +1316,9 @@ Result (the tax for 2026-27 and 2027-28)
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.SmallBusinessPoolλ"><code>=oz.SmallBusinessPool<span class="function-symbol">λ</span>(100000, {28000,0}, 0, {8000,0})</code></pre>
     <p>The workbook help shows <code>100000, 85800; 34200, 25740; 85800, 60060; 0, 0</code>.</p>
-  </section>
-  <section id="oz-fbtgrossup" aria-labelledby="oz-fbtgrossup-name">
-    <h3 id="oz-fbtgrossup-name"><code>oz.FBTGrossUp<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-fbtgrossup">
+    <summary><h3 id="oz-fbtgrossup-name"><code>oz.FBTGrossUp<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.FBTGrossUp<span class="function-symbol">λ</span>(TaxableValues, Type)</code></p>
     <p>Grossed-up taxable value of type 1 or type 2 fringe benefits, FBTAA s 5B, at the 47% FBT rate and 10% GST rate, unrounded</p>
     <p>Grossed-up taxable value of type 1 or type 2 fringe benefits, FBTAA s 5B.</p>
@@ -1330,9 +1330,9 @@ Result (the tax for 2026-27 and 2027-28)
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.FBTGrossUpλ"><code>=oz.FBTGrossUp<span class="function-symbol">λ</span>({16500;6000}, {1;2})</code></pre>
     <p>The workbook help shows <code>34323.5648; 11320.7547</code>.</p>
-  </section>
-  <section id="oz-fbtcarstatutory" aria-labelledby="oz-fbtcarstatutory-name">
-    <h3 id="oz-fbtcarstatutory-name"><code>oz.FBTCarStatutory<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-fbtcarstatutory">
+    <summary><h3 id="oz-fbtcarstatutory-name"><code>oz.FBTCarStatutory<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.FBTCarStatutory<span class="function-symbol">λ</span>(BaseValue, DaysAvailable, FBTYear, [EmployeeContribution])</code></p>
     <p>Taxable value of a car fringe benefit by the statutory formula method, FBTAA s 9: base value x 20% x days available / days in the FBT year, less the employee's contribution, unrounded</p>
     <p>Taxable value of a car fringe benefit, statutory formula method, FBTAA s 9.</p>
@@ -1348,9 +1348,9 @@ Result (the tax for 2026-27 and 2027-28)
     <p>The workbook help shows <code>4900</code>.</p>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example 2: oz.FBTCarStatutoryλ"><code>=oz.FBTCarStatutory<span class="function-symbol">λ</span>(36600, 100, 2028)</code></pre>
     <p>The workbook help shows <code>2000</code>.</p>
-  </section>
-  <section id="oz-fbtcarcost" aria-labelledby="oz-fbtcarcost-name">
-    <h3 id="oz-fbtcarcost-name"><code>oz.FBTCarCost<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-fbtcarcost">
+    <summary><h3 id="oz-fbtcarcost-name"><code>oz.FBTCarCost<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.FBTCarCost<span class="function-symbol">λ</span>(OperatingCost, BusinessUse, [EmployeeContribution])</code></p>
     <p>Taxable value of a car fringe benefit by the operating cost method, FBTAA s 10: operating cost x (1 - business use percentage), less the employee's contribution, unrounded</p>
     <p>Taxable value of a car fringe benefit, operating cost method, FBTAA s 10.</p>
@@ -1365,9 +1365,9 @@ Result (the tax for 2026-27 and 2027-28)
     <p>The workbook help shows <code>2895</code>.</p>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example 2: oz.FBTCarCostλ"><code>=oz.FBTCarCost<span class="function-symbol">λ</span>(11480, 75%, 1100)</code></pre>
     <p>The workbook help shows <code>1770</code>.</p>
-  </section>
-  <section id="oz-redundancytaxfree" aria-labelledby="oz-redundancytaxfree-name">
-    <h3 id="oz-redundancytaxfree-name"><code>oz.RedundancyTaxFree<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-redundancytaxfree">
+    <summary><h3 id="oz-redundancytaxfree-name"><code>oz.RedundancyTaxFree<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.RedundancyTaxFree<span class="function-symbol">λ</span>(Payment, YearsOfService, IncomeYear, [TaxFreeUsed])</code></p>
     <p>Tax-free part of a genuine redundancy or early retirement scheme payment, ITAA 1997 s 83-170: the payment, or if less the base amount plus the service amount x whole years of service, unrounded</p>
     <p>Tax-free part of a genuine redundancy or early retirement scheme payment, ITAA 1997 s 83-170.</p>
@@ -1385,9 +1385,9 @@ Result (the tax for 2026-27 and 2027-28)
     <pre class="copyable" tabindex="0" role="region" aria-label="Example 3: oz.RedundancyTaxFreeλ"><code>=oz.RedundancyTaxFree<span class="function-symbol">λ</span>(10000, 0, 2025, 10000)</code></pre>
     <p>The workbook help shows <code>2524</code>.</p>
     <p class="field-note">Part of this function’s help text is not reproduced here. <a href="https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Financial.txt">Read it in the released source<span class="visually-hidden">, oz.RedundancyTaxFree<span class="function-symbol">λ</span></span></a>.</p>
-  </section>
-  <section id="oz-etptax" aria-labelledby="oz-etptax-name">
-    <h3 id="oz-etptax-name"><code>oz.ETPTax<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-etptax">
+    <summary><h3 id="oz-etptax-name"><code>oz.ETPTax<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.ETPTax<span class="function-symbol">λ</span>(Taxable, IncomeYear, AtPreservationAge, OtherTaxableIncome, [Excluded], [CapUsed])</code></p>
     <p>Split of a life benefit employment termination payment's taxable component at the ETP cap and the whole-of-income cap, ITAA 1997 s 82-10, with the most tax at 15% or 30% and 45%, unrounded</p>
     <p>Split of an employment termination payment at the ETP cap and whole-of-income cap, ITAA 1997 s 82-10.</p>
@@ -1405,9 +1405,9 @@ Result (the tax for 2026-27 and 2027-28)
     <pre class="copyable" tabindex="0" role="region" aria-label="Example 2: oz.ETPTaxλ"><code>=oz.ETPTax<span class="function-symbol">λ</span>(300000, 2026, TRUE, 0, TRUE)</code></pre>
     <p>The workbook help shows <code>260000; 40000; 57000</code>.</p>
     <p class="field-note">Part of this function’s help text is not reproduced here. <a href="https://github.com/ryanduguid/Ozzit/blob/v3.16.0/src/Financial.txt">Read it in the released source<span class="visually-hidden">, oz.ETPTax<span class="function-symbol">λ</span></span></a>.</p>
-  </section>
-  <section id="oz-fbtmealsplit" aria-labelledby="oz-fbtmealsplit-name">
-    <h3 id="oz-fbtmealsplit-name"><code>oz.FBTMealSplit<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-fbtmealsplit">
+    <summary><h3 id="oz-fbtmealsplit-name"><code>oz.FBTMealSplit<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.FBTMealSplit<span class="function-symbol">λ</span>(Expense, ExpenseGST)</code></p>
     <p>Meal entertainment under the 50/50 split method: the FBT taxable value, the amount with no income tax deduction and the GST credit lost, FBTAA s 37BA, ITAA 1936 s 51AEA, GST Act s 69-5(3A), unrounded</p>
     <p>Meal entertainment under the 50/50 split method: FBT taxable value, non-deductible amount and GST credit lost.</p>
@@ -1421,9 +1421,9 @@ Result (the tax for 2026-27 and 2027-28)
     <p>The workbook help shows <code>2750; 2750; 250</code>.</p>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example 2: oz.FBTMealSplitλ"><code>=oz.FBTMealSplit<span class="function-symbol">λ</span>(9900, 900)</code></pre>
     <p>The workbook help shows <code>4950; 4950; 450</code>.</p>
-  </section>
-  <section id="oz-fbtmealactual" aria-labelledby="oz-fbtmealactual-name">
-    <h3 id="oz-fbtmealactual-name"><code>oz.FBTMealActual<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-fbtmealactual">
+    <summary><h3 id="oz-fbtmealactual-name"><code>oz.FBTMealActual<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.FBTMealActual<span class="function-symbol">λ</span>(FBTExpense, FBTGST, OtherExpense, OtherGST)</code></p>
     <p>Meal entertainment on actual cost: the FBT taxable value, the amount with no income tax deduction and the GST credit lost, ITAA 1997 ss 32-5 and 32-20, GST Act s 69-5(3)(f), unrounded</p>
     <p>Meal entertainment on actual cost: FBT taxable value, non-deductible amount and GST credit lost.</p>
@@ -1439,9 +1439,9 @@ Result (the tax for 2026-27 and 2027-28)
     <p>The workbook help shows <code>5500; 4400; 400</code>.</p>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example 2: oz.FBTMealActualλ"><code>=oz.FBTMealActual<span class="function-symbol">λ</span>(0, 0, 1100, 100)</code></pre>
     <p>The workbook help shows <code>0; 1100; 100</code>.</p>
-  </section>
-  <section id="oz-marginschemegst" aria-labelledby="oz-marginschemegst-name">
-    <h3 id="oz-marginschemegst-name"><code>oz.MarginSchemeGST<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-marginschemegst">
+    <summary><h3 id="oz-marginschemegst-name"><code>oz.MarginSchemeGST<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.MarginSchemeGST<span class="function-symbol">λ</span>(Consideration, MarginBase)</code></p>
     <p>GST on a taxable supply of real property under the margin scheme, GST Act s 75-10, unrounded</p>
     <p>GST on a sale of real property under the margin scheme, GST Act s 75-10.</p>
@@ -1453,9 +1453,9 @@ Result (the tax for 2026-27 and 2027-28)
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.MarginSchemeGSTλ"><code>=oz.MarginSchemeGST<span class="function-symbol">λ</span>({640000;180000}, {448000;200000})</code></pre>
     <p>The workbook help shows <code>17454.5455; 0</code>.</p>
-  </section>
-  <section id="oz-div7aminrepayment" aria-labelledby="oz-div7aminrepayment-name">
-    <h3 id="oz-div7aminrepayment-name"><code>oz.Div7AMinRepayment<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-div7aminrepayment">
+    <summary><h3 id="oz-div7aminrepayment-name"><code>oz.Div7AMinRepayment<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.Div7AMinRepayment<span class="function-symbol">λ</span>(OpeningBalance, BenchmarkRate, RemainingTerm)</code></p>
     <p>Minimum yearly repayment of a Division 7A amalgamated loan under ITAA 1936 s 109E(6), unrounded</p>
     <p>Division 7A minimum yearly repayment of an amalgamated loan, ITAA 1936 s 109E(6).</p>
@@ -1468,9 +1468,9 @@ Result (the tax for 2026-27 and 2027-28)
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.Div7AMinRepaymentλ"><code>=oz.Div7AMinRepayment<span class="function-symbol">λ</span>({100000;60000}, 8.77%, {5;6})</code></pre>
     <p>The workbook help shows <code>25556.00; 13283.60</code>.</p>
-  </section>
-  <section id="oz-div7aschedule" aria-labelledby="oz-div7aschedule-name">
-    <h3 id="oz-div7aschedule-name"><code>oz.Div7ASchedule<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-div7aschedule">
+    <summary><h3 id="oz-div7aschedule-name"><code>oz.Div7ASchedule<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.Div7ASchedule<span class="function-symbol">λ</span>(LoanAmount, LoanYear, Term, [Repayments], [LodgmentDay], [Rates])</code></p>
     <p>Division 7A complying loan schedule by income year under ITAA 1936 s 109E: minimum yearly repayment, interest, principal, shortfall and closing balance, to the cent as the ATO calculator rounds</p>
     <p>Division 7A loan schedule by income year, ITAA 1936 s 109E.</p>
@@ -1488,9 +1488,9 @@ Result (the tax for 2026-27 and 2027-28)
 Result (columns 1, 6, 8 and 11)
 2015,  9834.92, 3429.64, 50429.64
 2016, 10078.96, 2748.42, 50429.64</code></pre>
-  </section>
-  <section id="oz-incometax" aria-labelledby="oz-incometax-name">
-    <h3 id="oz-incometax-name"><code>oz.IncomeTax<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-incometax">
+    <summary><h3 id="oz-incometax-name"><code>oz.IncomeTax<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.IncomeTax<span class="function-symbol">λ</span>(TaxableIncome, IncomeYear, [Resident])</code></p>
     <p>Tax on taxable income at the general rates for a full-year resident or foreign resident individual, 2024-25 to 2027-28, before the Medicare levy and offsets</p>
     <p>Tax on taxable income at the general rates, before the Medicare levy and offsets.</p>
@@ -1503,9 +1503,9 @@ Result (columns 1, 6, 8 and 11)
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.IncomeTaxλ"><code>=oz.IncomeTax<span class="function-symbol">λ</span>({31130;39000}, 2026)</code></pre>
     <p>The workbook help shows <code>2068.8; 3328</code>.</p>
-  </section>
-  <section id="oz-profitallocation" aria-labelledby="oz-profitallocation-name">
-    <h3 id="oz-profitallocation-name"><code>oz.ProfitAllocation<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-profitallocation">
+    <summary><h3 id="oz-profitallocation-name"><code>oz.ProfitAllocation<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.ProfitAllocation<span class="function-symbol">λ</span>(Returned, Entitlement, TaxPaid, [Benchmark], [Remuneration])</code></p>
     <p>PCG 2021/4 risk assessment of a professional firm profit allocation: each risk assessment factor's score, the aggregate and the risk zone, the gateways left to the practitioner</p>
     <p>PCG 2021/4 risk scores and zone for a professional firm profit allocation.</p>
@@ -1524,9 +1524,9 @@ Result (the 3 scores and the aggregate)
 3
 3
 10</code></pre>
-  </section>
-  <section id="oz-cgtparcels" aria-labelledby="oz-cgtparcels-name">
-    <h3 id="oz-cgtparcels-name"><code>oz.CGTParcels<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-cgtparcels">
+    <summary><h3 id="oz-cgtparcels-name"><code>oz.CGTParcels<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.CGTParcels<span class="function-symbol">λ</span>(Parcels, Sales)</code></p>
     <p>Capital gain or loss on each parcel of shares or units a sale takes, first in, first out, and whether the parcel was held 12 months for the CGT discount</p>
     <p>Capital gain or loss on each parcel a sale takes, first in, first out.</p>
@@ -1538,9 +1538,9 @@ Result (the 3 scores and the aggregate)
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.CGTParcelsλ"><code>=oz.CGTParcels<span class="function-symbol">λ</span>(VSTACK(HSTACK(DATE(2024,3,1), 1000, 5000), HSTACK(DATE(2025,3,3), 3000, 30000)), HSTACK(DATE(2026,3,2), 1500, 12000))</code></pre>
     <p>The workbook help shows <code>Sold, Acquired, Units, Proceeds, Cost base, Gain, Loss, 12 months; 2/03/2026, 1/03/2024, 1000, 8000.00, 5000.00, 3000.00, 0.00, TRUE; 2/03/2026, 3/03/2025,  500, 4000.00, 5000.00,    0.00, 1000.00, FALSE</code>.</p>
-  </section>
-  <section id="oz-netcapitalgain" aria-labelledby="oz-netcapitalgain-name">
-    <h3 id="oz-netcapitalgain-name"><code>oz.NetCapitalGain<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-netcapitalgain">
+    <summary><h3 id="oz-netcapitalgain-name"><code>oz.NetCapitalGain<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.NetCapitalGain<span class="function-symbol">λ</span>(IncomeYear, Gains, [Discountable], [Losses], [PriorLosses], [Entity])</code></p>
     <p>Net capital gain for 2025-26 or 2026-27: capital losses reduce the gains, then the CGT discount applies</p>
     <p>Net capital gain after capital losses and the CGT discount.</p>
@@ -1556,9 +1556,9 @@ Result (the 3 scores and the aggregate)
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.NetCapitalGainλ"><code>=oz.NetCapitalGain<span class="function-symbol">λ</span>(2026, {3000;520}, {TRUE;FALSE}, 600, 400)</code></pre>
     <p>The workbook help shows <code>Net capital gain, Discount, Losses carried forward; 1260, 1260, 0</code>.</p>
-  </section>
-  <section id="oz-leasejournal" aria-labelledby="oz-leasejournal-name">
-    <h3 id="oz-leasejournal-name"><code>oz.LeaseJournal<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-leasejournal">
+    <summary><h3 id="oz-leasejournal-name"><code>oz.LeaseJournal<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.LeaseJournal<span class="function-symbol">λ</span>(LeaseSchedule, ROUSchedule, [Accounts])</code></p>
     <p>Journal lines for an AASB 16 lease: initial recognition, interest, payments and depreciation, from the lease and right-of-use schedules</p>
     <p>Journal lines for an AASB 16 lease from its liability and right-of-use schedules.</p>
@@ -1571,9 +1571,9 @@ Result (the 3 scores and the aggregate)
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.LeaseJournalλ"><code>=oz.LeaseJournal<span class="function-symbol">λ</span>(oz.LeaseSchedule<span class="function-symbol">λ</span>({105}, 0.05), oz.ROUSchedule<span class="function-symbol">λ</span>(100, 1))</code></pre>
     <p>The workbook help shows <code>Period, Account, Debit, Credit, Narration; 0, Right-of-use asset, 100, , Lease liability recognised at commencement; 0, Lease liability, , 100, Lease liability recognised at commencement; 1, Interest expense, 5, , Interest on the lease liability; 1, Lease liability, , 5, Interest on the lease liability; 1, Lease liability, 105, , Lease payment; 1, Cash, , 105, Lease payment; 1, Depreciation expense, 100, , Depreciation of the right-of-use asset; 1, Accumulated depreciation, , 100, Depreciation of the right-of-use asset</code>.</p>
-  </section>
-  <section id="oz-hpschedule" aria-labelledby="oz-hpschedule-name">
-    <h3 id="oz-hpschedule-name"><code>oz.HPSchedule<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-hpschedule">
+    <summary><h3 id="oz-hpschedule-name"><code>oz.HPSchedule<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.HPSchedule<span class="function-symbol">λ</span>(Financed, AnnualRate, Periods, [PeriodsPerYear], [InAdvance], [Balloon])</code></p>
     <p>Hire purchase or chattel mortgage schedule in cents: opening, payment, interest, principal and closing for each period</p>
     <p>Schedule of a hire purchase or chattel mortgage, in cents.</p>
@@ -1589,9 +1589,9 @@ Result (the 3 scores and the aggregate)
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.HPScheduleλ"><code>=oz.HPSchedule<span class="function-symbol">λ</span>(1000, 0.1, 3, 1)</code></pre>
     <p>The workbook help shows <code>1000.00, 697.89, 365.57; 402.11, 402.11, 402.13; 100.00,  69.79,  36.56; 302.11, 332.32, 365.57; 697.89, 365.57,   0.00</code>.</p>
-  </section>
-  <section id="oz-hpjournal" aria-labelledby="oz-hpjournal-name">
-    <h3 id="oz-hpjournal-name"><code>oz.HPJournal<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-hpjournal">
+    <summary><h3 id="oz-hpjournal-name"><code>oz.HPJournal<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.HPJournal<span class="function-symbol">λ</span>(HPSchedule, [Accounts])</code></p>
     <p>Journal lines for a hire purchase or chattel mortgage from its HPSchedule<span class="function-symbol">λ</span> schedule: amount financed, interest, instalments and balloon</p>
     <p>Journal lines for a hire purchase or chattel mortgage from its schedule.</p>
@@ -1603,9 +1603,9 @@ Result (the 3 scores and the aggregate)
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.HPJournalλ"><code>=oz.HPJournal<span class="function-symbol">λ</span>(oz.HPSchedule<span class="function-symbol">λ</span>(1000, 0.1, 1, 1, , 500))</code></pre>
     <p>The workbook help shows <code>Period, Account, Debit, Credit, Narration; 0, Asset at cost, 1000, , Amount financed; 0, Hire purchase liability, , 1000, Amount financed; 1, Interest expense, 100, , Interest on the agreement; 1, Hire purchase liability, , 100, Interest on the agreement; 1, Hire purchase liability, 600, , Instalment; 1, Cash, , 600, Instalment; 1, Hire purchase liability, 500, , Balloon; 1, Cash, , 500, Balloon</code>.</p>
-  </section>
-  <section id="oz-financecompare" aria-labelledby="oz-financecompare-name">
-    <h3 id="oz-financecompare-name"><code>oz.FinanceCompare<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-financecompare">
+    <summary><h3 id="oz-financecompare-name"><code>oz.FinanceCompare<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.FinanceCompare<span class="function-symbol">λ</span>(CashFlows, DiscountRate, [PeriodsPerYear], [Labels])</code></p>
     <p>Present value of each option's cash flows, such as a lease, hire purchase, loan or cash purchase, at one discount rate, pre-tax</p>
     <p>Present value of each option's cash flows at one discount rate, before tax.</p>
@@ -1619,9 +1619,9 @@ Result (the 3 scores and the aggregate)
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.FinanceCompareλ"><code>=oz.FinanceCompare<span class="function-symbol">λ</span>({1000,0,0,0;0,350,350,350}, 0.05, 1, {"Cash";"Lease"})</code></pre>
     <p>The workbook help shows <code>Option, Undiscounted total, Present value (pre-tax); Cash, 1000, 1000.00; Lease, 1050, 953.14</code>.</p>
-  </section>
-  <section id="oz-paygwithholding" aria-labelledby="oz-paygwithholding-name">
-    <h3 id="oz-paygwithholding-name"><code>oz.PAYGWithholding<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-paygwithholding">
+    <summary><h3 id="oz-paygwithholding-name"><code>oz.PAYGWithholding<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.PAYGWithholding<span class="function-symbol">λ</span>(Earnings, Coefficients, [Period])</code></p>
     <p>Amount to withhold from a weekly, fortnightly, monthly or quarterly payment under the ATO's Schedule 1 formulas, from a coefficient table the caller supplies</p>
     <p>Amount to withhold from a payment under the ATO's Schedule 1 formulas.</p>
@@ -1634,9 +1634,9 @@ Result (the 3 scores and the aggregate)
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.PAYGWithholdingλ"><code>=oz.PAYGWithholding<span class="function-symbol">λ</span>(1333.45, {362,0,0;538,0.15,54.3462;673,0.25,108.2135;721,0.17,54.3473;865,0.179,60.8377;1282,0.3227,185.1935;2596,0.32,181.7319;3653,0.39,363.4627;3653,0.47,655.7704})</code></pre>
     <p>The workbook help shows <code>245</code>.</p>
-  </section>
-  <section id="oz-levelpayment" aria-labelledby="oz-levelpayment-name">
-    <h3 id="oz-levelpayment-name"><code>oz.LevelPayment<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-levelpayment">
+    <summary><h3 id="oz-levelpayment-name"><code>oz.LevelPayment<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.LevelPayment<span class="function-symbol">λ</span>(Principal, Rates, [Balloon])</code></p>
     <p>The level payment at the end of each period that repays a loan over a row of period rates, which may differ from period to period</p>
     <p>The level payment at the end of each period that repays a loan over a row of period rates.</p>
@@ -1649,9 +1649,9 @@ Result (the 3 scores and the aggregate)
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.LevelPaymentλ"><code>=oz.LevelPayment<span class="function-symbol">λ</span>(1000, {0.01,0.01,0.01})</code></pre>
     <p>The workbook help shows <code>340.02</code>.</p>
-  </section>
-  <section id="oz-corkscrewrate" aria-labelledby="oz-corkscrewrate-name">
-    <h3 id="oz-corkscrewrate-name"><code>oz.CorkscrewRate<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-corkscrewrate">
+    <summary><h3 id="oz-corkscrewrate-name"><code>oz.CorkscrewRate<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.CorkscrewRate<span class="function-symbol">λ</span>(Opening, Rates, Flow1, [Flow2], [Flow3], [Flow4])</code></p>
     <p>Create a corkscrew whose interest is charged on the average of each period's opening and closing balances and added to the balance</p>
     <p>Create a corkscrew whose interest is charged on the average balance and added to it.</p>
@@ -1668,9 +1668,9 @@ Result (the 3 scores and the aggregate)
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.CorkscrewRateλ"><code>=oz.CorkscrewRate<span class="function-symbol">λ</span>(1000, 0.01, {100,100})</code></pre>
     <p>The workbook help shows <code>1000.00, 1110.55; 100.00, 100.00; 10.55, 11.66; 1110.55, 1222.22</code>.</p>
-  </section>
-  <section id="oz-periodrate" aria-labelledby="oz-periodrate-name">
-    <h3 id="oz-periodrate-name"><code>oz.PeriodRate<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-periodrate">
+    <summary><h3 id="oz-periodrate-name"><code>oz.PeriodRate<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.PeriodRate<span class="function-symbol">λ</span>(AnnualRate, [PeriodsPerYear])</code></p>
     <p>Converts an effective annual rate to the equivalent rate per period, the rate the lease functions take</p>
     <p>Converts an effective annual rate to the equivalent rate per period.</p>
@@ -1682,9 +1682,9 @@ Result (the 3 scores and the aggregate)
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.PeriodRateλ"><code>=oz.PeriodRate<span class="function-symbol">λ</span>(0.05)</code></pre>
     <p>The workbook help shows <code>0.004074</code>.</p>
-  </section>
-  <section id="oz-annualrate" aria-labelledby="oz-annualrate-name">
-    <h3 id="oz-annualrate-name"><code>oz.AnnualRate<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-annualrate">
+    <summary><h3 id="oz-annualrate-name"><code>oz.AnnualRate<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.AnnualRate<span class="function-symbol">λ</span>(PeriodRate, [PeriodsPerYear])</code></p>
     <p>Converts a rate per period to the effective annual rate, the inverse of PeriodRate<span class="function-symbol">λ</span></p>
     <p>Converts a rate per period to the effective annual rate.</p>
@@ -1696,9 +1696,9 @@ Result (the 3 scores and the aggregate)
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.AnnualRateλ"><code>=oz.AnnualRate<span class="function-symbol">λ</span>(0.01)</code></pre>
     <p>The workbook help shows <code>0.126825</code>.</p>
-  </section>
-  <section id="oz-daycountrate" aria-labelledby="oz-daycountrate-name">
-    <h3 id="oz-daycountrate-name"><code>oz.DayCountRate<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-daycountrate">
+    <summary><h3 id="oz-daycountrate-name"><code>oz.DayCountRate<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.DayCountRate<span class="function-symbol">λ</span>(Timeline, APR, [Convention], [EndDates])</code></p>
     <p>Interest rate for each period of a timeline under a day count convention: 30/360, Actual/360, Actual/365 or Actual/Actual</p>
     <p>Interest rate for each period of a timeline under a day count convention.</p>
@@ -1712,7 +1712,7 @@ Result (the 3 scores and the aggregate)
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.DayCountRateλ"><code>=oz.DayCountRate<span class="function-symbol">λ</span>(EDATE(DATE(2026,7,1), {0,1,2}), 0.073)</code></pre>
     <p>The workbook help shows <code>0.0062, 0.0062, 0.0060</code>.</p>
-  </section>
+  </details>
           </section>
 
           <section id="modules">

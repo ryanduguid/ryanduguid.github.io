@@ -153,8 +153,12 @@ function inputMessage(error) {
   return error.message.replace(/between (-?\d+) and (-?\d+)\.$/, (_, low, high) =>
     `between ${Number(low).toLocaleString('en-AU')} and ${Number(high).toLocaleString('en-AU')}.`);
 }
-function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualResult, engines }, fhssMod, workExpensesMod, transferBalanceMod,
-  pensionMinimumMod, governmentSuperMod, residencyDaysMod, lodgmentMod, dbIncomeCapMod, foreignPensionMod, scholarshipMod, crystallisationMod, helpIndexationMod, essDiscountMod]) {
+function initialiseCalculators({
+  calculate, fieldErrors, fbtForms, individual: { individualResult, engines },
+  fhssMod, workExpensesMod, transferBalanceMod, pensionMinimumMod, governmentSuperMod,
+  residencyDaysMod, lodgmentMod, dbIncomeCapMod, foreignPensionMod, scholarshipMod,
+  crystallisationMod, helpIndexationMod, essDiscountMod,
+}) {
   const { fhssResult } = fhssMod;
   const { workExpensesResult } = workExpensesMod;
   const { transferBalanceResult } = transferBalanceMod;
@@ -337,7 +341,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
     let exampleCleared = false;
     let yearFromStorage = false;
     let zeroRefused = false;
-    function invalidate(event) { // eslint-disable-line no-inner-declarations -- event handlers share this form's current state
+    const invalidate = (event) => {
       if (event?.target.type === 'file') return;
       if (event) {
         example.hidden = true;
@@ -370,7 +374,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
         /** @type {HTMLFormElement & { __duguidChartDirty?: boolean }} */ (form).__duguidChartDirty = true;
         form.dispatchEvent(new CustomEvent('duguid:calculator-dirty'));
       }
-    }
+    };
     const emitChart = (type, detail) => {
       const cachedForm = /** @type {HTMLFormElement & { __duguidLastChartDetail?: unknown, __duguidChartDirty?: boolean }} */ (form);
       cachedForm.__duguidLastChartDetail = detail;
@@ -1486,21 +1490,31 @@ function loadCalculators(retryForm) {
       for (const fieldset of form.querySelectorAll('fieldset')) fieldset.disabled = false;
     }
   }
-  Promise.all([loadBusinessCalculators(forms.map(form => form.dataset.calculator), suffix), import(`./field-errors.mjs${suffix}`), forms.some((f) => (f.dataset.calculator ?? '').startsWith('fbt-')) ? import(`./fbt-benefit-forms.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
-    loadIndividualCalculators(forms.map(form => form.dataset.calculator), suffix),
-    forms.some((f) => f.dataset.calculator === 'fhss') ? import(`./fhss-result.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
-    forms.some((f) => f.dataset.calculator === 'work-expenses') ? import(`./work-expenses-result.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
-    forms.some((f) => f.dataset.calculator === 'transfer-balance') ? import(`./transfer-balance-result.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
-    forms.some((f) => f.dataset.calculator === 'pension-minimum') ? import(`./pension-minimum.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
-    forms.some((f) => f.dataset.calculator === 'government-super') ? import(`./government-super-result.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
-    forms.some((f) => f.dataset.calculator === 'residency-days') ? import(`./residency-days.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
-    forms.some((f) => f.dataset.calculator === 'lodgment-required') ? import(`./lodgment-required.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
-    forms.some((f) => f.dataset.calculator === 'defined-benefit-income-cap') ? import(`./defined-benefit-income-cap.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
-    forms.some((f) => f.dataset.calculator === 'foreign-pension-upp') ? import(`./foreign-pension-upp.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
-    forms.some((f) => f.dataset.calculator === 'scholarship-exemption') ? import(`./scholarship-exemption.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
-    forms.some((f) => f.dataset.calculator === 'super-crystallisation') ? import(`./super-crystallisation.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
-    forms.some((f) => f.dataset.calculator === 'help-indexation') ? import(`./help-indexation.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
-    forms.some((f) => f.dataset.calculator === 'ess-discount') ? import(`./ess-discount.mjs${suffix}`) : {}]).finally(finishLoading).then(initialiseCalculators) // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
+  const kinds = forms.map(form => form.dataset.calculator);
+  const has = kind => kinds.includes(kind);
+  const pending = {
+    calculate: loadBusinessCalculators(kinds, suffix),
+    fieldErrors: import(`./field-errors.mjs${suffix}`), // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
+    fbtForms: kinds.some((kind) => (kind ?? '').startsWith('fbt-')) ? import(`./fbt-benefit-forms.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
+    individual: loadIndividualCalculators(kinds, suffix),
+    fhssMod: has('fhss') ? import(`./fhss-result.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
+    workExpensesMod: has('work-expenses') ? import(`./work-expenses-result.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
+    transferBalanceMod: has('transfer-balance') ? import(`./transfer-balance-result.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
+    pensionMinimumMod: has('pension-minimum') ? import(`./pension-minimum.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
+    governmentSuperMod: has('government-super') ? import(`./government-super-result.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
+    residencyDaysMod: has('residency-days') ? import(`./residency-days.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
+    lodgmentMod: has('lodgment-required') ? import(`./lodgment-required.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
+    dbIncomeCapMod: has('defined-benefit-income-cap') ? import(`./defined-benefit-income-cap.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
+    foreignPensionMod: has('foreign-pension-upp') ? import(`./foreign-pension-upp.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
+    scholarshipMod: has('scholarship-exemption') ? import(`./scholarship-exemption.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
+    crystallisationMod: has('super-crystallisation') ? import(`./super-crystallisation.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
+    helpIndexationMod: has('help-indexation') ? import(`./help-indexation.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
+    essDiscountMod: has('ess-discount') ? import(`./ess-discount.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
+  };
+  Promise.all(Object.entries(pending).map(async ([key, mod]) => [key, await mod]))
+    .then(Object.fromEntries)
+    .finally(finishLoading)
+    .then(initialiseCalculators)
     .then(() => { if (retryForm) retryForm.querySelector('input, select').focus(); })
     .catch(() => {
       for (const form of forms) {

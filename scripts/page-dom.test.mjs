@@ -664,3 +664,142 @@ test('a source line for 1 state or territory is marked for it, and each choice h
   assert.match(stateLineFaults(duty.replaceAll('data-applies-values="AU-VIC"', 'data-applies-values="AU-NSW"'))[0], /^marked NSW: /);
   assert.deepEqual(stateLineFaults(forms['payroll-tax.html'].replace('AU-VIC AU-VIC-REGIONAL', 'AU-VIC')), ['no line for AU-VIC-REGIONAL']);
 });
+
+let ozzitRun = 0;
+
+/** Loads assets/ozzit-tools.mjs against a minimal DOM stand-in, runs `fn` with globals active and restores globals. */
+function withOzzitTools({ hash = '', byId = new Map(), closedDetails = [], scriptRef = null, register = null, fetchImpl = null } = {}, fn) {
+  const saved = { document: globalThis.document, window: globalThis.window, Element: globalThis.Element, fetch: globalThis.fetch };
+  const winListeners = new Map();
+  const docListeners = new Map();
+  class FakeElement {
+    constructor(opts = {}) { Object.assign(this, opts); }
+    closest(selector) { return this._closest?.(selector) ?? null; }
+    getAttribute(name) { return this._attrs?.get(name) ?? null; }
+  }
+  globalThis.Element = FakeElement;
+  globalThis.window = {
+    location: { hash },
+    addEventListener(type, listener) { winListeners.set(type, listener); },
+    navigator: register ? { modelContext: { registerTool: register } } : {},
+  };
+  globalThis.document = {
+    getElementById(id) { return byId.get(id) ?? null; },
+    addEventListener(type, listener) { docListeners.set(type, listener); },
+    querySelectorAll(selector) {
+      if (selector === 'details.function-reference:not([open])') return closedDetails.filter(d => !d.open);
+      return [];
+    },
+    querySelector(selector) {
+      if (selector === 'script[data-ozzit-reference]' && scriptRef) return { dataset: { ozzitReference: scriptRef } };
+      return null;
+    },
+  };
+  if (fetchImpl) globalThis.fetch = fetchImpl;
+  ozzitRun += 1;
+  return import(`../assets/ozzit-tools.mjs?run=${ozzitRun}`) // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this run's cache suffix
+    .then(() => new Promise(resolve => setImmediate(resolve)))
+    .then(() => fn?.({ FakeElement, winListeners, docListeners, win: globalThis.window }))
+    .finally(() => {
+      globalThis.document = saved.document;
+      globalThis.window = saved.window;
+      globalThis.Element = saved.Element;
+      globalThis.fetch = saved.fetch;
+    });
+}
+
+test('ozzit-tools opens target disclosures on load, hashchange, link click and print without breaking guards', async () => {
+  let scrolled = 0;
+  const foldA = { open: false };
+  const foldB = { open: false };
+  const foldOpen = { open: true };
+  const targetA = { closest: s => (s === 'details.function-reference' ? foldA : null), scrollIntoView() { scrolled += 1; } };
+  const targetB = { closest: s => (s === 'details.function-reference' ? foldB : null), scrollIntoView() { scrolled += 1; } };
+  const plain = { closest: () => null, scrollIntoView() { scrolled += 1; } };
+  const byId = new Map([['oz-a', targetA], ['oz-b', targetB], ['plain', plain]]);
+
+  await withOzzitTools({ hash: '#oz-a', byId, closedDetails: [foldA, foldB, foldOpen] }, async ({ FakeElement, winListeners, docListeners, win }) => {
+    assert.equal(foldA.open, true);
+    assert.equal(scrolled, 1);
+
+    // Re-triggering hashchange on an already open disclosure does not scroll again; empty, malformed, missing and non-details hashes are ignored.
+    for (const h of ['#oz-a', '', '#', '#%E0%A4%A', '#missing', '#plain']) {
+      win.location.hash = h;
+      winListeners.get('hashchange')();
+    }
+    assert.equal(scrolled, 1);
+
+    // Click handling: ignores prevented, non-primary, modified, non-Element, non-hash and non-_self links; opens without scrolling for same-page links.
+    const click = docListeners.get('click');
+    const hrefB = new Map([['href', '#oz-b']]);
+    const linkB = new FakeElement({ target: '', _attrs: hrefB, _closest(s) { return s === 'a[href^="#"]' ? this : null; } });
+    const linkBlank = new FakeElement({ target: '_blank', _attrs: hrefB, _closest(s) { return s === 'a[href^="#"]' ? this : null; } });
+    const linkSelf = new FakeElement({ target: '_self', _attrs: hrefB, _closest(s) { return s === 'a[href^="#"]' ? this : null; } });
+    const nonLink = new FakeElement({ _closest: () => null });
+    for (const bad of [
+      { defaultPrevented: true, button: 0, target: linkB },
+      { button: 1, target: linkB },
+      { button: 0, metaKey: true, target: linkB },
+      { button: 0, ctrlKey: true, target: linkB },
+      { button: 0, shiftKey: true, target: linkB },
+      { button: 0, altKey: true, target: linkB },
+      { button: 0, target: {} },
+      { button: 0, target: nonLink },
+      { button: 0, target: linkBlank },
+    ]) {
+      click(bad);
+      assert.equal(foldB.open, false);
+    }
+    click({ button: 0, target: linkSelf });
+    assert.equal(foldB.open, true);
+    assert.equal(scrolled, 1);
+    foldB.open = false;
+    click({ button: 0, target: linkB });
+    assert.equal(foldB.open, true);
+    assert.equal(scrolled, 1);
+
+    // Print handling: stray afterprint is ignored; repeated beforeprint preserves the original closed set; afterprint closes only unfolded items.
+    foldB.open = false;
+    winListeners.get('afterprint')();
+    assert.equal(foldA.open, true);
+    winListeners.get('beforeprint')();
+    assert.equal(foldB.open, true);
+    winListeners.get('beforeprint')();
+    winListeners.get('afterprint')();
+    assert.equal(foldB.open, false);
+    assert.equal(foldA.open, true);
+    assert.equal(foldOpen.open, true);
+  });
+});
+
+test('ozzit-tools registers WebMCP lookup, retries after a failed fetch and warns on registration failure', async () => {
+  const registered = [];
+  let attempts = 0;
+  await withOzzitTools({
+    scriptRef: '/assets/ozzit-function-reference-test.json',
+    register(tool) { registered.push(tool); },
+    async fetchImpl() {
+      attempts += 1;
+      if (attempts === 1) return { ok: false, status: 503 };
+      return { ok: true, async json() { return { modules: [{ module: 'Financial', functions: [{ name: 'oz.Amortiseλ', signature: 'oz.Amortiseλ()', description: 'Demo', parameters: [], notes: [], examples: [] }] }] }; } };
+    },
+  }, async () => {
+    assert.equal(registered.length, 1);
+    await assert.rejects(() => registered[0].execute({ name: 'oz.Amortiseλ' }), /HTTP 503/);
+    const ok = await registered[0].execute({ name: 'oz.Amortiseλ' });
+    assert.equal(attempts, 2);
+    assert.match(JSON.stringify(ok), /Amortise/);
+    // Second call uses the cached reference rather than fetching again.
+    await registered[0].execute({ name: 'oz.Amortiseλ' });
+    assert.equal(attempts, 2);
+  });
+
+  const warnings = [];
+  const warn = mock.method(console, 'warn', (msg) => { warnings.push(msg); });
+  await withOzzitTools({
+    scriptRef: '/assets/ozzit-function-reference-test.json',
+    register() { throw new Error('register denied'); },
+  }).finally(() => warn.mock.restore());
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /WebMCP tool registration failed/);
+});
