@@ -106,6 +106,16 @@ Other lump sums in the same year share the low rate cap, which the page does not
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which super benefit tax and withholding calculations does this calculator cover?
+
+For a complying super fund, the super lump sum tax calculator works out maximum income tax before Medicare levy on lump sums (2020-21 to 2026-27) and Schedule 12 withholding (from 13 October 2020). It also calculates Schedule 13, Part A income stream withholding (2024-25 to 2026-27) and departing Australia superannuation payment tax (2025-26 to 2027-28).
+
+### How does the proportioning rule split a super lump sum into tax-free and taxable components?
+
+A lump sum’s tax-free component matches the tax-free proportion of the super interest just before payment (rounded to the cent), whilst the remainder is the taxable component (element taxed or untaxed in the fund).
+
 ## Related
 
 - Super projection calculator

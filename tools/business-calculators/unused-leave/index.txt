@@ -79,6 +79,16 @@ Under $300 with pre-16 August 1978 leave is refused | Annual leave $100.00 ($0.0
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When is unused leave on termination capped at 32% withholding (30% tax rate cap)?
+
+Under ITAA 1997 sections 83-10, 83-15 and 83-85 and ATO Schedule 7 for 2026-27, lump sum A (32% withholding) covers unused annual leave, leave loading and long service leave from 16 August 1978 on genuine redundancy, early retirement scheme or invalidity. On normal termination it covers annual leave and leave loading before 18 August 1993 and long service leave from 16 August 1978 to 17 August 1993.
+
+### How is long service leave accrued before 16 August 1978 taxed on termination?
+
+Under section 83-80, 95% of pre-16 August 1978 long service leave (lump sum B) is neither assessable nor exempt income; only 5% is assessable and withheld at marginal rates under Schedule 7.
+
 ## Related
 
 - Redundancy and ETP withholding

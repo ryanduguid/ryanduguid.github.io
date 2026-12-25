@@ -96,6 +96,16 @@ More leave taken than the entitlement is refused | New South Wales, 1 February 2
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How do long service leave qualifying periods differ between NSW, Victoria and Queensland?
+
+Under each state’s Act, Victoria grants pro rata leave after 7 years (1/60th of continuous service) on any termination. New South Wales and Queensland grant full leave after 10 years (2 months in NSW; 8.6667 weeks in Queensland), with conditional pro rata leave from 5 to 10 years in NSW.
+
+### Does the long service leave calculator work out PAYG withholding on termination?
+
+No. The long service leave calculator works out continuous service counted, weeks of leave accrued or payable on termination and gross payment at ordinary weekly pay; calculate Schedule 7 withholding separately in the unused leave on termination calculator.
+
 ## Related
 
 - Coal LSL levy calculator

@@ -8,6 +8,13 @@
   <updated>2026-12-25T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
   <entry>
+    <title>Added Common questions and matching FAQPage structured data to 40 more…</title>
+    <link href="https://duguid.com.au/changelog/#entry-da2c25d3e8d26697" />
+    <id>https://duguid.com.au/changelog/#entry-da2c25d3e8d26697</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Added Common questions and matching FAQPage structured data to 40 more calculators (adding the final 18 individual tax calculators to complete all 25, plus 22 more business calculators, bringing total FAQ coverage to 77 calculators), recorded published aus-accounting-connector/v0.4.0 as awaiting production deploy on Works with Claude and llms.txt (whilst live /mcp remains v0.3.0) and updated Evidence for Release Policy v0.20.0.</summary>
+  </entry>
+  <entry>
     <title>Added Works with MYOB for local Payday Super CSV checks (--vendor myob-ar and…</title>
     <link href="https://duguid.com.au/changelog/#entry-23ddf83770702346" />
     <id>https://duguid.com.au/changelog/#entry-23ddf83770702346</id>

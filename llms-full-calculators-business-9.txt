@@ -104,6 +104,16 @@ More leave taken than the entitlement is refused | New South Wales, 1 February 2
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How do long service leave qualifying periods differ between NSW, Victoria and Queensland?
+
+Under each state’s Act, Victoria grants pro rata leave after 7 years (1/60th of continuous service) on any termination. New South Wales and Queensland grant full leave after 10 years (2 months in NSW; 8.6667 weeks in Queensland), with conditional pro rata leave from 5 to 10 years in NSW.
+
+### Does the long service leave calculator work out PAYG withholding on termination?
+
+No. The long service leave calculator works out continuous service counted, weeks of leave accrued or payable on termination and gross payment at ordinary weekly pay; calculate Schedule 7 withholding separately in the unused leave on termination calculator.
+
 ## Related
 
 - Coal LSL levy calculator
@@ -694,6 +704,16 @@ A part above its total is refused | Annual leave $0.00 ($0.00 before 18 August 1
 Under $300 with pre-16 August 1978 leave is refused | Annual leave $100.00 ($0.00 before 18 August 1993), loading $0.00 ($0.00 before 18 August 1993), long service leave $1,000.00 ($1,000.00 before 16 August 1978) ($0.00 16 August 1978 to 17 August 1993), accrued from 1 January 1970, normal termination, TFN, scale 2, $1,155.00 a week | Refused: a post-17 August 1993 payment under $300 has at most 32% of it withheld, and Schedule 7 does not say how to apply that limit when pre-16 August 1978 long service leave joins it in the marginal rate calculation
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### When is unused leave on termination capped at 32% withholding (30% tax rate cap)?
+
+Under ITAA 1997 sections 83-10, 83-15 and 83-85 and ATO Schedule 7 for 2026-27, lump sum A (32% withholding) covers unused annual leave, leave loading and long service leave from 16 August 1978 on genuine redundancy, early retirement scheme or invalidity. On normal termination it covers annual leave and leave loading before 18 August 1993 and long service leave from 16 August 1978 to 17 August 1993.
+
+### How is long service leave accrued before 16 August 1978 taxed on termination?
+
+Under section 83-80, 95% of pre-16 August 1978 long service leave (lump sum B) is neither assessable nor exempt income; only 5% is assessable and withheld at marginal rates under Schedule 7.
 
 ## Related
 

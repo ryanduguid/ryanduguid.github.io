@@ -100,6 +100,16 @@ An amount forgone above the provisional net forgiven amount is refused | 2025-26
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### In what order does Division 245 apply a net forgiven commercial debt?
+
+Under Division 245 of the ITAA 1997, the total net forgiven amount reduces deductible tax losses first (section 245-115), then earlier net capital losses (section 245-130), then listed deductible expenditure (section 245-145) and finally CGT asset cost bases.
+
+### Which forgiven debts are excluded from Division 245 under section 245-40?
+
+Section 245-40 excludes fringe benefit debt waivers, amounts already assessable under another provision, bankruptcy, wills, debts forgiven for natural love and affection, tax-related liabilities and Division 290 civil penalties.
+
 ## Related
 
 - Book-to-tax calculator

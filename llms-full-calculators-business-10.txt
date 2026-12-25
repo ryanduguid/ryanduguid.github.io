@@ -180,6 +180,16 @@ New South Wales, actual wages that take the premium over $30,000: refused | New 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Does the workers compensation calculator store insurer industry rate tables?
+
+No. For 2026-27 across all 8 Australian states and territories, enter your insurer’s industry or premium rate. The calculator applies each scheme’s supported formula (NSW and Vic small or new employers, Qld new 2026-27 policies, SA formula and privately underwritten rate-times-wages elsewhere), GST, Queensland’s 5% insurance duty, eligible discounts and actual-wages adjustment (except Queensland).
+
+### What is the NSW small employer basic tariff premium threshold for 2026-27?
+
+Under SIRA’s 2026 Market Practice and Premiums Guidelines, a NSW employer is treated as a small employer when its unrounded basic tariff premium (wages times WIC rate) is $30,000 or less for a 12-month policy; above $30,000 it is experience rated.
+
 ## Related
 
 - Staff cost calculator
@@ -680,6 +690,16 @@ The third party debt test: deductions on other debt are disallowed | 2025-26; th
 A GR group EBITDA of nil or less is refused | 2025-26; group ratio test; a general class investor; not a special purpose entity; not an outward investor only; debt deductions Interest $4,000,000.00, Guarantee fee $1,500,000.00; debt deductions with associates $5,500,000.00; interest income $0.00; taxable income $5,000,000.00; Division 40 and 43 deductions $0.00; franking credits $0.00; associate dividends $0.00; R&D notional deductions $0.00; forestry deductions $0.00; section 70-120 deductions $0.00; GR group net third party interest expense $30,000,000.00; GR group net profit -$25,000,000.00; adjusted net third party interest expense $20,000,000.00; GR group depreciation and amortisation $5,000,000.00 | Refused: the GR group EBITDA is nil or less, so the group ratio test cannot be chosen (s 820-46(3)(b))
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### Which 3 earnings-based thin capitalisation tests apply to general class investors from 2023-24?
+
+Under Subdivision 820-AA of the ITAA 1997 for 2023-24 to 2026-27, a general class investor uses the default fixed ratio test (30% of tax EBITDA) unless it elects the group ratio test (section 820-46(3)) or the third party debt test (section 820-46(4)).
+
+### Which exemptions does the thin capitalisation calculator check before disallowing debt deductions?
+
+The thin capitalisation calculator checks the $2 million associate-inclusive debt deduction threshold, the 90% Australian assets threshold for outward-only investors (section 820-37) and special purpose entity status (section 820-39(3)). It also applies fixed ratio test disallowed amount carry-forwards under section 820-56.
 
 ## Related
 

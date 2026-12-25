@@ -67,6 +67,16 @@ Remission is the Commissioner’s discretion | Remission of a charge or penalty 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which ATO interest charges and administrative penalties does this calculator cover?
+
+The ATO penalties and interest calculator works out daily compounding general interest charge (GIC), shortfall interest charge (SIC), failure to lodge on time penalties and ATO credit interest. It also models false or misleading statement penalties with 20% increases and voluntary disclosure reductions.
+
+### Does the calculator model Commissioner remission or scheme penalties?
+
+No. All figures are worked out before any discretionary remission by the Commissioner, and both remission decisions and scheme penalties are explicitly left out.
+
 ## Related
 
 - General interest charge rate

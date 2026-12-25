@@ -61,6 +61,16 @@ A CGT exempt component comes off the base and adds to the segment | service from
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What makes up the crystallised segment of a super interest at 30 June 2007?
+
+Under section 307-225 of the ITAA 1997, the crystallised segment (which remains in the tax-free component) is the sum of the concessional, post-June 1994 invalidity and CGT exempt components, undeducted contributions and the pre-July 83 component.
+
+### How is the pre-July 83 component calculated at 30 June 2007?
+
+Following former section 27AA(1)(d) of the ITAA 1936, the pre-July 83 component multiplies the interest value less concessional, invalidity and CGT exempt components by eligible service days before 1 July 1983 over total service days to 30 June 2007. It cannot exceed that base less undeducted contributions.
+
 ## Related
 
 - Super lump sum tax calculator

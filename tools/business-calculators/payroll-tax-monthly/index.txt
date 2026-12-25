@@ -83,6 +83,16 @@ Employer that is a member of a group is refused | New South Wales, August 2026, 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What does the monthly payroll tax calculator cover for 2026-27 periodic returns?
+
+The monthly payroll tax calculator works out 2026-27 monthly periodic payroll tax across all 8 Australian states and territories for one non-grouped employer paying wages all year, including Victorian surcharges and Queensland mental health levies.
+
+### Are June returns calculated separately in New South Wales and Queensland?
+
+No. In New South Wales June is incorporated into the annual return, and Queensland has nil periodic liability for June, with final liability reconciled in the annual return.
+
 ## Related
 
 - Payroll tax calculator

@@ -114,6 +114,16 @@ Deferred tax arising in a business combination is refused | 2025-26, not a base 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What does the AASB 112 deferred tax calculator compute for a company?
+
+For 2020-21 to 2026-27, the deferred tax calculator computes closing deferred tax liabilities and assets from each item’s carrying amount and tax base, plus net deferred tax movement. It also works out current tax at 25%, 26% (2020-21 base rate entity) or 30%, income tax expense and the effective tax rate.
+
+### Which AASB 112 scenarios does the deferred tax worksheet refuse?
+
+The worksheet refuses business combinations, uncertain tax treatments, tax-consolidated group members and tax recognised outside profit or loss (such as directly in equity or other comprehensive income).
+
 ## Related
 
 - Book-to-tax calculator

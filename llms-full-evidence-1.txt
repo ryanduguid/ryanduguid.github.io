@@ -212,7 +212,7 @@ Published products expose release assets through the release pages linked above.
 - australian-accounting: attestations; release workflows for Aus Accounting MCP, Payday Super, ATO benchmarks, trust distributions and company tax. Earlier definitions are at each last Python release: Payday Super at payday-super-checker/v0.2.3, ATO benchmarks at ato-benchmark-compare/v0.2.2, trust distributions at solomons-sword/v0.3.2 and company tax at the-exchequer-tally/v0.2.0
 - australian-accounting-skills (Hardhat Ledger included): attestations; release workflow
 - accounting-review-pipeline (Xero export): attestations; the release workflow and its last Python definition: Xero trial balance export at xero-trial-balance-export/v0.1.15
-- Shared across repositories: Release Policy workflows for releases, provenance attestations and Python package checks
+- Shared across repositories: Release Policy (v0.20.0) workflows for releasing Python packages, Rust binaries, source archives and skill packs with checksums, provenance attestations and attribution checks
 
 Passing tests proves only the specified behaviour under the tested conditions. It does not prove a real-world accounting conclusion or a client outcome.
 
@@ -372,6 +372,7 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - release workflow: https://github.com/ryanduguid/accounting-review-pipeline/actions/workflows/release-xero-trial-balance-export.yml
 - Xero trial balance export at xero-trial-balance-export/v0.1.15: https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v0.1.15/.github/workflows/release-xero-trial-balance-export.yml
 - Release Policy: https://github.com/ryanduguid/release-policy
+- v0.20.0: https://github.com/ryanduguid/release-policy/releases/tag/v0.20.0
 - Guidance for AI Adoption: https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices/guidance-ai-adoption-implementation-guidance
 - AI register template: https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices/ai-systems-register
 - Aus Accounting MCP: https://github.com/ryanduguid/australian-accounting/blob/main/apps/aus-accounting-mcp/docs/firm-assessment.md
