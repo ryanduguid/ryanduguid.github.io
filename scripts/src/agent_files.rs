@@ -999,7 +999,8 @@ mod tests {
     #[test]
     fn parallel_check_with_count_preserves_order_and_single_walk_results() {
         let dir = tempfile::tempdir().unwrap();
-        let root = dir.path();
+        let resolved = py::resolve(dir.path());
+        let root = resolved.as_path();
         let well_known = root.join(".well-known");
         std::fs::create_dir_all(&well_known).unwrap();
         for i in 0..16 {
@@ -1036,10 +1037,10 @@ mod tests {
         )
         .unwrap();
         std::fs::write(root.join("llms.txt"), "plain text\n").unwrap();
-        assert_eq!(run(root, &[]).unwrap(), 0);
+        assert_eq!(run(&root.join("."), &[]).unwrap(), 0);
         std::fs::write(root.join("llms.txt"), "pip install some-pkg==1.0.0\n").unwrap();
         let policy = load_policy(root).unwrap();
-        let found = check(root, &policy).unwrap();
+        let found = check(&py::resolve(root), &policy).unwrap();
         assert_eq!(found.len(), 1);
         assert!(found[0].what.contains("not in the reviewed record"));
     }
