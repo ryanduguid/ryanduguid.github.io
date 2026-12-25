@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  FIRST_START, SYNONYMS, below, compareEntries, flatten, formatCents, lifeFromMonths, parseCents,
+  FIRST_START, SYNONYMS, below, compareEntries, flatten, fold, formatCents, lifeFromMonths, parseCents,
   parseLife, parseUse, rates, schedule, search, searchCompare,
 } from '../assets/depreciation-rates.mjs';
 import {
@@ -531,4 +531,113 @@ test('committed effective-life-names.json indexes all 427 asset-name compare pag
   const hits = searchCompare(indexed, 'forklift');
   assert.equal(hits[0].label, 'Forklifts');
   assert.equal(hits[0].url, '/tools/depreciation-rates/compare/forklifts/');
+});
+
+test('depreciation-rates interns terms and inverted-index search matches brute force across all rows', () => {
+  const uniqueTerms = new Set();
+  const uniqueAbove = new Set();
+  for (const entry of entries) {
+    uniqueAbove.add(entry.above);
+    for (const term of entry.own) uniqueTerms.add(term);
+    for (const term of entry.above) uniqueTerms.add(term);
+    for (const term of entry.around) uniqueTerms.add(term);
+  }
+  assert.ok(uniqueTerms.size < 6000, `Expected interned terms < 6000, got ${uniqueTerms.size}`);
+  assert.ok(uniqueAbove.size < entries.length / 4, `Expected shared above arrays, got ${uniqueAbove.size}`);
+
+  /** @param {string} word */
+  const refSingular = (word) => {
+    if (word.endsWith('sses')) return word.slice(0, -2);
+    if (word.length > 4 && word.endsWith('ies')) return `${word.slice(0, -3)}y`;
+    return word.length > 3 && word.endsWith('s') && !word.endsWith('ss') ? word.slice(0, -1) : word;
+  };
+  /** @param {string} word */
+  const refStem = (word) => {
+    const one = refSingular(word);
+    const ending = ['ing', 'er', 'ed'].find((end) => one.endsWith(end) && one.length - end.length > 3);
+    return ending ? one.slice(0, -ending.length) : one;
+  };
+  /** @param {string} text */
+  const refTerms = (text) => (fold(text).match(/[a-z0-9]+/g) ?? []).map((word) => ({
+    word, one: refSingular(word), stem: refStem(word),
+  }));
+  /** @param {{word: string, one: string, stem: string}} query @param {{word: string, one: string, stem: string}[]} list */
+  const refTermScore = (query, list) => {
+    let best = 0;
+    for (const term of list) {
+      if (term.one === query.one) return 4;
+      if (term.stem === query.stem) best = Math.max(best, 3);
+      else if (term.word.startsWith(query.one)) best = Math.max(best, 2);
+      else if (query.one.length > 3 && term.word.includes(query.one)) best = Math.max(best, 1);
+    }
+    return best;
+  };
+  /** @param {typeof entries} pool @param {string} query */
+  const referenceSearch = (pool, query) => {
+    const wanted = refTerms((fold(query).match(/[a-z0-9]+/g) ?? []).join(' '))
+      .filter((term, index, all) => all.findIndex((t) => t.one === term.one) === index)
+      .map((term) => {
+        const key = [term.word, term.word.replace(/s$/, '')].find((word) => Object.hasOwn(SYNONYMS, word));
+        return key ? [refTerms(key), refTerms(SYNONYMS[key])] : [[term]];
+      });
+    if (!wanted.length) return [];
+    const sought = wanted.flat(2);
+    const found = [];
+    for (const entry of pool) {
+      let score = 0;
+      for (const ways of wanted) {
+        let best = 0;
+        for (const way of ways) {
+          let sum = 0;
+          for (const term of way) {
+            const part = refTermScore(term, entry.own) * 5 || refTermScore(term, entry.above) * 3 || refTermScore(term, entry.around);
+            sum = part ? sum + part : -1;
+            if (sum < 0) break;
+          }
+          best = Math.max(best, sum);
+        }
+        if (best <= 0) {
+          score = -1;
+          break;
+        }
+        score += best;
+      }
+      if (score < 0) continue;
+      if (sought.some((term) => term.one === entry.own[0]?.one)) score += 2;
+      found.push({ entry, score: score * 100 - Math.min(entry.size, 99) });
+    }
+    return found.sort((a, b) => b.score - a.score || a.entry.id - b.entry.id).map(({ entry }) => entry.id);
+  };
+
+  const queries = [
+    '', '  ,; ', 'car', 'motor vehicle', 'pumps', 'a', 'solar hot water system',
+    'air conditioner', 'air conditioning', 'photocopier', 'laptop', 'office furniture',
+    'dairy pumps', 'tractor baggage', 'storage battery', 'fridge', 'xyzzy',
+    'tv', 'coolroom', 'self-propelled', 'monumental masons’ plant', 'tractor xyzzy',
+    'conditioner', 'ute', 'constructor', 'laptop tractor',
+  ];
+  for (const query of queries) {
+    assert.deepEqual(search(entries, query).map((e) => e.id), referenceSearch(entries, query), `Query mismatch: ${query}`);
+  }
+
+  const div = data.table_a[0].heading;
+  const pool = entries.filter((e) => e.table === 'B' || e.division === div);
+  for (const query of ['tractor', 'pumps', 'car', 'a', 'solar']) {
+    assert.deepEqual(
+      search(entries, query).filter((e) => e.table === 'B' || e.division === div).map((e) => e.id),
+      referenceSearch(pool, query),
+      `Filtered pool mismatch: ${query}`,
+    );
+  }
+
+  assert.deepEqual(search([], 'car'), []);
+
+  const growing = entries.slice(0, 5);
+  assert.equal(search(growing, entries[5].own[0].word).some((e) => e.id === entries[5].id),
+    referenceSearch(growing, entries[5].own[0].word).includes(entries[5].id));
+  growing.push(entries[5]);
+  assert.deepEqual(
+    search(growing, entries[5].own[0].word).map((e) => e.id),
+    referenceSearch(growing, entries[5].own[0].word),
+  );
 });
