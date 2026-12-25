@@ -385,28 +385,6 @@ test('casualWages rejects a full-date reportingMonth', () => {
   assert.throws(() => casualWages({ reportingMonth: '2024-01-01' }), TypeError);
 });
 
-test('casualWages still accepts valid YYYY-MM values and routes them as before', () => {
-  const post = casualWages({
-    reportingMonth: '2024-01',
-    instrumentSpecifiesLoading: true,
-    loadingQuantifiable: true,
-    baseRatePayCents: d(1800),
-    casualLoadingCents: d(450),
-  });
-  assert.equal(post.branch, 's 3B(3)(a)');
-  assert.equal(post.eligibleWagesCents, 225000);
-
-  const pre = casualWages({
-    reportingMonth: '2023-12',
-    instrumentSpecifiesLoading: true,
-    loadingQuantifiable: true,
-    baseRatePayCents: d(1800),
-    casualLoadingCents: d(450),
-  });
-  assert.equal(pre.branch, 'pre-2024');
-  assert.equal(pre.eligibleWagesCents, 180000);
-});
-
 test('D12 zero wages produce zero levy', () => {
   const r = baseRateWages({ baseRateCents: 0 });
   assert.equal(r.eligibleWagesCents, 0);

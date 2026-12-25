@@ -38,6 +38,8 @@ import { LAND_TAX_PLACES } from '../assets/webmcp-business-d-property.mjs';
 import { allocationYears, readCalculatorInclude } from './form-fields.mjs';
 
 const readInclude = (name) => readCalculatorInclude(name, (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
+const without = (/** @type {Record<string, unknown>} */ object, /** @type {string} */ key) =>
+  Object.fromEntries(Object.entries(object).filter(([k]) => k !== key));
 
 const tool = calculatorTools(calculate).gst;
 
@@ -3342,7 +3344,6 @@ test('crypto CGT tool refuses malformed, missing, null, wrong-typed, negative an
   const parcel = { parcel: 'P1', asset: 'Coin A', acquired: '2025-07-05', units: '100', how: 'purchase', acquisitionCost: '15000' };
   const sale = { event: 'sale', asset: 'Coin A', date: '2025-11-15', units: '20', capitalProceeds: '6000' };
   const valid = { incomeYear: '2025-26', entity: 'individual', parcels: [parcel], disposals: [sale] };
-  const without = (object, key) => Object.fromEntries(Object.entries(object).filter(([k]) => k !== key));
   const withParcel = (fields) => ({ ...valid, parcels: [{ ...parcel, ...fields }] });
   const withSale = (fields) => ({ ...valid, disposals: [{ ...sale, ...fields }] });
   const selected = (fields) => ({ ...withSale(fields), identification: 'selected' });
@@ -3442,7 +3443,6 @@ test('the GST corrections tool refuses every malformed argument with a plain mes
     earlierReturnDue: '2025-02-28', lodged: '2025-12-28', currentGstTurnover: '1500000', netDebitErrors: '4000', withinPeriodOfReview: true };
   const credit = { worksheet: 'credit-time-limit', year: '2025-26', supplyValue: '500', returnDue: '2025-10-28',
     taxInvoiceHeldFrom: '2025-09-15', returnGiven: '2025-10-20', assessmentDate: '2025-10-20' };
-  const without = (base, key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
   assert.equal((await tool.execute(debit)).may_correct, true);
   assert.equal((await tool.execute(credit)).claimable, true);
   const rows = [
@@ -3517,7 +3517,6 @@ test('the tourist refund tool works the page example and its failing conditions'
 test('the tourist refund tool refuses every malformed argument with a plain message', async () => {
   const tool = tools['tourist-refund'];
   const [general, wine] = trsCall.items;
-  const without = (base, key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
   const withItem = (item) => ({ ...trsCall, items: [item] });
   const rows = [
     [null, /input must be an object/], [[], /input must be an object/], ['trs', /input must be an object/], [7, /input must be an object/],
@@ -3721,7 +3720,6 @@ test('every consolidation eliminations tool input changes the result or is refus
 // refused with a plain Error naming what is wrong, never a TypeError from inside the calculator.
 test('the consolidation eliminations tool refuses every malformed argument with a plain message', async () => {
   const tool = tools['consolidation-eliminations'];
-  const without = (base, key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
   const [s] = consolArgs.subsidiaries;
   const [line] = consolArgs.parent.lines;
   const parentLine = (change) => ({ ...consolArgs, parent: { ...consolArgs.parent, lines: [{ ...line, ...change }, ...consolArgs.parent.lines.slice(1)] } });
@@ -3854,7 +3852,6 @@ test('the thin capitalisation tool works s 820-37 and describes each input as th
 // test does not use, is refused with a plain Error naming what is wrong.
 test('the thin capitalisation tool refuses every malformed or unused argument with a plain message', async () => {
   const tool = tools['thin-capitalisation'];
-  const without = (base, key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
   const rows = [
     [null, /input must be an object/], [[], /input must be an object/], [7, /input must be an object/],
     [{ ...tcCall, extra: 1 }, /extra is not an input/],
@@ -4030,7 +4027,6 @@ test('each thin capitalisation financial and ADI tool input changes the result o
 
 test('the thin capitalisation financial and ADI tool refuses malformed, wrong-class or unused arguments', async () => {
   const tool = tools['thin-capitalisation-financial-adi'];
-  const without = (base, key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
   const rows = [
     [null, /input must be an object/], [[], /input must be an object/], [7, /input must be an object/],
     [{ ...tcFinGlm, extra: 1 }, /extra is not an input/],
@@ -4131,7 +4127,6 @@ test('the food retailer tool works the page example and reads every input it is 
 // plain Error naming what is wrong, and an input the chosen method does not read is refused, not ignored.
 test('the food retailer tool refuses every malformed argument with a plain message', async () => {
   const tool = tools['gst-food-retailer'];
-  const without = (base, key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
   const sample = { start: '2025-07-04', end: '2025-07-31', gstFree: '29400.00', total: '60000.00' };
   const rows = [
     [null, /input must be an object/], [[], /input must be an object/], ['sam', /input must be an object/],
@@ -4207,11 +4202,10 @@ test('the age pension tool refuses every malformed argument with a plain message
   const tool = tools['age-pension'];
   const good = { date: '2026-10-01', relationship: 'single', homeowner: true, ordinaryIncome: '300', financialAssets: '100000', assets: '400000',
     inAustralia: true, notBlind: true, notTransitional: true, noRentAssistance: true };
-  const without = (key) => Object.fromEntries(Object.entries(good).filter(([k]) => k !== key));
   const rows = [
     [null, /input must be an object/], [[], /input must be an object/], [{}, /date is required/], [{ ...good, extra: 1 }, /extra is not an input/],
     [{ ...good, facts: {} }, /facts is not an input/],
-    ...['date', 'relationship', 'homeowner', 'ordinaryIncome', 'financialAssets', 'assets'].map((key) => [without(key), new RegExp(`${key} is required`)]),
+    ...['date', 'relationship', 'homeowner', 'ordinaryIncome', 'financialAssets', 'assets'].map((key) => [without(good, key), new RegExp(`${key} is required`)]),
     ...[null, 7, 'other', ''].map((value) => [{ ...good, relationship: value }, /relationship does not match/]),
     ...['date', 'ordinaryIncome', 'financialAssets', 'assets'].flatMap((key) => [null, 300, '-1', 'abc', [], '1e3']
       .map((value) => [{ ...good, [key]: value }, new RegExp(`${key} does not match`)])),
@@ -4247,7 +4241,7 @@ test('the JobSeeker payment tool works the rate from every argument it takes and
     assert.equal((await tool.execute({ ...input, situation: 'partnered', partner: 'not_receiving' })).rate, partnered, date);
   }
   await assert.rejects(tool.execute({ ...base, scopeConfirmed: false }), /scope/);
-  await assert.rejects(tool.execute(Object.fromEntries(Object.entries(base).filter(([k]) => k !== 'scopeConfirmed'))), /scopeConfirmed is required/);
+  await assert.rejects(tool.execute(without(base, 'scopeConfirmed')), /scopeConfirmed is required/);
   const { energyFortnightly, ...withoutFact } = base;
   assert.equal(energyFortnightly, true);
   await assert.rejects(tool.execute(withoutFact), /not stated: the person resides and is in Australia/);
@@ -4295,14 +4289,13 @@ test('the Help to Buy tool refuses every malformed argument with a plain message
     lenderValuation: '700000', deposit: '14000', agreedPercentage: '30', applicants: 'single', taxableIncome: '95000', citizen: true,
     financialCapacity: true, principalResidence: true, noOtherAssistance: true, noPropertyInterest: true, costsCovered: true,
     soleOwners: true, participatingJurisdiction: true };
-  const without = (key) => Object.fromEntries(Object.entries(good).filter(([k]) => k !== key));
   assert.equal((await tool.execute(good)).contribution, '210000.00');
   const required = ['year', 'applicationDate', 'area', 'property', 'purchasePrice', 'lenderValuation', 'deposit', 'agreedPercentage',
     'applicants', 'taxableIncome'];
   const rows = [
     [null, /input must be an object/], [[], /input must be an object/], ['help', /input must be an object/], [7, /input must be an object/],
     [{}, /year is required/], [{ ...good, extra: 1 }, /extra is not an input/], [{ ...good, facts: {} }, /facts is not an input/],
-    ...required.map((key) => [without(key), new RegExp(`${key} is required`)]),
+    ...required.map((key) => [without(good, key), new RegExp(`${key} is required`)]),
     ...['year', 'area', 'property', 'applicants'].flatMap((key) => [null, 7, 'other', '', true]
       .map((value) => [{ ...good, [key]: value }, new RegExp(`${key} does not match`)])),
     ...['applicationDate', 'purchasePrice', 'lenderValuation', 'deposit', 'agreedPercentage', 'taxableIncome'].flatMap((key) =>
@@ -4377,7 +4370,6 @@ test('the payroll tax grouping tool works the page example, and every argument i
 // Error naming what is wrong, never a TypeError from inside the calculator.
 test('the payroll tax grouping tool refuses every malformed argument with a plain message', async () => {
   const tool = tools['payroll-tax-group'];
-  const without = (/** @type {Record<string, unknown>} */ base, /** @type {string} */ key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
   /** @type {[unknown, RegExp][]} */
   const rows = [
     [null, /input must be an object/], [[], /input must be an object/], ['x', /input must be an object/],
@@ -4551,7 +4543,6 @@ test('every TOFA accruals tool input changes the result or is refused', async ()
 // refused with a plain Error naming what is wrong, never a TypeError from inside the calculator.
 test('the TOFA accruals tool refuses every malformed argument with a plain message', async () => {
   const tool = tools['tofa-accruals'];
-  const without = (base, key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
   const withFlow = (item) => ({ ...tofaArgs, financialBenefits: [tofaArgs.financialBenefits[0], item] });
   const rows = [
     [null, /input must be an object/], [[], /input must be an object/], ['tofa', /input must be an object/], [7, /input must be an object/],
@@ -4900,7 +4891,6 @@ test('every monthly payroll tax tool input moves the result or refuses', async (
 
 test('the monthly payroll tax tool refuses invalid or unknown arguments cleanly', async () => {
   const tool = tools['payroll-tax-monthly'];
-  const without = (base, key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
   const rows = [
     [null, /input must be an object/], [[], /input must be an object/], ['nsw', /input must be an object/],
     [{}, /year is required/], [{ ...ptmArgs, extra: 1 }, /extra is not an input/],
@@ -5063,19 +5053,18 @@ test('the annual payroll tax reconciliation WebMCP tool matches the engine and e
 
 test('the annual payroll tax reconciliation tool refuses every malformed or out-of-scope input', async () => {
   const tool = tools['payroll-tax-reconcile'];
-  const without = (k) => Object.fromEntries(Object.entries(prArgs).filter(([name]) => name !== k));
   const rows = [
     [null, /input must be an object/], [[], /input must be an object/], ['vic', /input must be an object/],
     [{}, /jurisdiction is required/], [{ ...prArgs, extra: 1 }, /extra is not an input/],
     [JSON.parse(`{"__proto__": {"polluted": true}, ${JSON.stringify(prArgs).slice(1)}`), /__proto__ is not an input/],
-    ...['jurisdiction', 'taxableWages', 'australianWages', 'groupMember', 'employedAllYear'].map((k) => [without(k), new RegExp(`${k} is required`)]),
+    ...['jurisdiction', 'taxableWages', 'australianWages', 'groupMember', 'employedAllYear'].map((k) => [without(prArgs, k), new RegExp(`${k} is required`)]),
     ...['taxableWages', 'australianWages', 'periodicTax', 'otherRefunds'].flatMap((k) =>
       [null, 100, '-1', '1.001', '1e3', '99999999999999'].map((v) => [{ ...prArgs, [k]: v }, new RegExp(`${k} does not match`)])),
     [{ ...prArgs, jurisdiction: 'nz' }, /jurisdiction does not match/],
     [{ ...prArgs, year: '2025-26' }, /year does not match/],
     ...['groupMember', 'employedAllYear', 'scopeConfirmed', 'regionalEmployer'].flatMap((k) =>
       [null, 'yes', 1].map((v) => [{ ...prArgs, [k]: v }, new RegExp(`${k} must be true or false`)])),
-    [without('regionalEmployer'), /regional_employer is required for Victoria/],
+    [without(prArgs, 'regionalEmployer'), /regional_employer is required for Victoria/],
     [{ ...prArgs, jurisdiction: 'nsw' }, /regional_employer is an input only for Victoria/],
     [{ jurisdiction: 'qld', taxableWages: '1500000', australianWages: '1500000', groupMember: false, employedAllYear: true,
       periodicTax: '1000' }, /periodic_levy is required for Queensland/],
@@ -5109,7 +5098,7 @@ test('the rent assistance tool works all situations and refuses uncovered or mal
   await assert.rejects(tool.execute({ ...base, noDependentChildren: false }), /not stated: the person has no dependent child/);
   await assert.rejects(tool.execute({ date: '2026-10-01', situation: 'single', fortnightlyRent: '400.00', scopeConfirmed: true }), /not stated:/);
   await assert.rejects(tool.execute({ ...base, scopeConfirmed: false }), /scope/);
-  await assert.rejects(tool.execute(Object.fromEntries(Object.entries(base).filter(([k]) => k !== 'scopeConfirmed'))), /scopeConfirmed is required/);
+  await assert.rejects(tool.execute(without(base, 'scopeConfirmed')), /scopeConfirmed is required/);
   await assert.rejects(tool.execute({ ...base, date: '2026-06-30' }), /from 1 July 2026 to 19 March 2027/);
   for (const [bad, msg] of [
     [null, /input must be an object/],

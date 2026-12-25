@@ -1792,14 +1792,15 @@ const calculatorForm = (page, name) => {
   assert.ok(form, `Missing calculator form for ${name}`);
   return form[0];
 };
-const incomeTaxPage = (fields) => {
-  const form = { ...formDefaults(incomeTaxHtml), ...fields };
+const calculatorPage = (kind, formHtml, label) => (fields = {}) => {
+  const form = { ...formDefaults(formHtml), ...fields };
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
-  return individualResult('income-tax', (name) => {
-    assert.ok(Object.hasOwn(form, name), `the income tax form has no ${name}`);
+  return individualResult(kind, (name) => {
+    assert.ok(Object.hasOwn(form, name), `the ${label} form has no ${name}`);
     return form[name] ?? '';
   }, aud);
 };
+const incomeTaxPage = calculatorPage('income-tax', incomeTaxHtml, 'income tax');
 const pageRow = (result, label) => result.rows.find(([name]) => name === label)?.[1];
 
 test('the net medical expenses form opens on the values its tests use and states its differential count', () => {
@@ -1807,36 +1808,15 @@ test('the net medical expenses form opens on the values its tests use and states
   assert.match(incomeTaxHtml, new RegExp(`net-medical-expenses-tax-offset on ${netMedicalFixture.cases.length.toLocaleString('en-AU')} cases`));
 });
 
-const conversionPage = (fields = {}) => {
-  const form = { ...formDefaults(calculatorForm(incomeTaxHtml, 'foreign-income-conversion')), ...fields };
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
-  return individualResult('foreign-income-conversion', (name) => {
-    assert.ok(Object.hasOwn(form, name), `the foreign income conversion form has no ${name}`);
-    return form[name] ?? '';
-  }, aud);
-};
+const conversionPage = calculatorPage('foreign-income-conversion', calculatorForm(incomeTaxHtml, 'foreign-income-conversion'), 'foreign income conversion');
 foreignIncomeFormTests(incomeTaxPage, conversionPage);
 partYearFormTests(incomeTaxPage, incomeTaxHtml);
 
-const minorsPage = (fields = {}) => {
-  const form = { ...formDefaults(calculatorForm(incomeTaxHtml, 'minors-income')), ...fields };
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
-  return individualResult('minors-income', (name) => {
-    assert.ok(Object.hasOwn(form, name), `the minors’ income form has no ${name}`);
-    return form[name] ?? '';
-  }, aud);
-};
+const minorsPage = calculatorPage('minors-income', calculatorForm(incomeTaxHtml, 'minors-income'), 'minors’ income');
 minorsFormTests(minorsPage);
 
 const soleTraderHtml = readFileSync(new URL('../_includes/calculators/sole-trader.html', import.meta.url), 'utf8');
-const nonCommercialPage = (fields = {}) => {
-  const form = { ...formDefaults(calculatorForm(soleTraderHtml, 'non-commercial-losses')), ...fields };
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
-  return individualResult('non-commercial-losses', (name) => {
-    assert.ok(Object.hasOwn(form, name), `the non-commercial losses form has no ${name}`);
-    return form[name] ?? '';
-  }, aud);
-};
+const nonCommercialPage = calculatorPage('non-commercial-losses', calculatorForm(soleTraderHtml, 'non-commercial-losses'), 'non-commercial losses');
 nonCommercialFormTests(nonCommercialPage);
 
 test('the net medical offset rejects non-object inputs before checking fields', () => {
