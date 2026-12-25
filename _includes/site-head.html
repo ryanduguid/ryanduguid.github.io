@@ -4,10 +4,9 @@
   <meta name="theme-color" content="#000000" />
   <meta name="color-scheme" content="dark" />
 {% if include.robots %}  <meta name="robots" content="{{ include.robots }}" />
-{% endif %}{% assign head_title = include.title | default: page.title %}{% assign head_desc = include.description | default: page.description %}  <title>{{ head_title | escape_once }}</title>
-  <meta name="description" content="{{ head_desc | escape_once }}" />
+{% endif %}{% assign head_desc = include.description | default: page.description %}  <meta name="description" content="{{ head_desc | escape_once }}" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-{% if include.og_type %}{% assign head_card = site.data.social_cards[include.card] %}  <meta property="og:title" content="{{ head_title | escape_once }}" />
+{% if include.og_type %}{% assign head_title = include.title | default: page.title %}{% assign head_card = site.data.social_cards[include.card] %}  <meta property="og:title" content="{{ head_title | escape_once }}" />
   <meta property="og:description" content="{{ head_desc | escape_once }}" />
   <meta property="og:type" content="{{ include.og_type }}" />
   <meta property="og:site_name" content="Ryan Duguid" />

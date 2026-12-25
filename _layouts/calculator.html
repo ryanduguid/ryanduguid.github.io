@@ -16,7 +16,8 @@
 {% endif %}  <script type="module" src="/assets/accounting-pages.mjs?v={{ site.asset_version }}"></script>
 {% if page.chart %}  <script type="module" src="/assets/charts/loader.mjs?v={{ site.asset_version }}"></script>
 {% endif %}{% assign embed_url_prefix = page.embed_url | slice: 0, 22 %}{% assign embed_allowed = false %}{% if page.embed_url and embed_url_prefix == "https://duguid.com.au/" %}{% assign embed_allowed = true %}{% endif %}{% if embed_allowed %}  <script type="module" src="/assets/copy-commands.mjs"></script>
-{% endif %}</head>
+{% endif %}  <title>{{ page.title | escape_once }}</title>
+</head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 {% include site-header.html %}

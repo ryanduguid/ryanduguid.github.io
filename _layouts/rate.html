@@ -6,7 +6,8 @@
   <link rel="stylesheet" href="/assets/site.css?v={{ site.asset_version }}" />
 {% if page.rate_chart %}  <link rel="stylesheet" href="/assets/charts/bklit-charts.css?v={{ site.asset_version }}" />
   <link rel="modulepreload" href="/assets/charts/loader.mjs?v={{ site.asset_version }}" />
-{% endif %}</head>
+{% endif %}  <title>{{ page.title | escape_once }}</title>
+</head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 {% include site-header.html %}

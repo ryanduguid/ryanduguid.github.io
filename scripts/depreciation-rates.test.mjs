@@ -237,10 +237,7 @@ test('the page states the counts and dates the data file records', () => {
   assert.ok(page.includes(`<p class="lead-note">The ${data.source.title} (${cited}), registered on ${long(data.source.registered)}`
     + ` and unamended on ${long(data.source.read)}, sets the ${lives.toLocaleString('en-AU')} effective lives this page searches,`));
   assert.ok(page.includes(`(${cited}), made on ${long(data.source.made)} and registered on ${long(data.source.registered)}`));
-  assert.ok(
-    page.includes(`<title>Depreciation rates: ATO effective lives in ${number}</title>`)
-    || page.includes(`title="Depreciation rates: ATO effective lives in ${number}"`),
-  );
+  assert.ok(page.includes(`<title>Depreciation rates: ATO effective lives in ${number}</title>`));
   assert.ok(
     page.includes(`content="Every effective life in ${number} (${data.source.register_id})`)
     || page.includes(`description="Every effective life in ${number} (${data.source.register_id})`),

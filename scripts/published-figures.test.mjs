@@ -290,7 +290,7 @@ const FIGURES = {
 };
 
 const FIELDS = /^(?:title|heading|lead|description): (.*)$/gm;
-const HEAD_ATTRS = /\s(?:title|description)="([^"]*)"/g;
+const HEAD_DESCRIPTION = /\sdescription="([^"]*)"/g;
 const TAGS = /<title>([^<]*)<\/title>|<meta name="description" content="([^"]*)"|<p class="lead-note">([^<]*)<\/p>|<h1>([^<]*)<\/h1>/g;
 /** A page's title, heading, lead and description: from its front matter, or its HTML where it has none there (a
  * standalone tool page, or the built page check_site runs this in). */
@@ -300,7 +300,7 @@ const stated = (page) => {
   if (fields.length) return fields.map(([, value]) => value);
   const start = body.indexOf('{% include site-head.html ');
   const end = start === -1 ? -1 : body.indexOf('%}', start);
-  const head = end === -1 ? [] : [...body.slice(start, end).matchAll(HEAD_ATTRS)].map(([, value]) => value);
+  const head = end === -1 ? [] : [...body.slice(start, end).matchAll(HEAD_DESCRIPTION)].map(([, value]) => value);
   return [...head, ...[...body.matchAll(TAGS)].map(([, ...parts]) => parts.find((part) => part !== undefined))];
 };
 
@@ -533,8 +533,8 @@ test('a page states its title, heading, lead and description, from its front mat
     ['"T $1"', '"H $4"', '"L $3"']);
   assert.deepEqual(stated('---\ntool: x\n---\n<title>T $1</title><h1>H $4</h1>'), ['T $1', 'H $4']);
   assert.deepEqual(
-    stated('---\ntool: x\n---\n{% include site-head.html title="T $1" description="D 2.7% $2" %}<h1>H $4</h1><input title="X $9" />'),
-    ['T $1', 'D 2.7% $2', 'H $4'],
+    stated('---\ntool: x\n---\n{% include site-head.html title="T $1" description="D 2.7% $2" %}<title>T $1</title><h1>H $4</h1><input title="X $9" />'),
+    ['D 2.7% $2', 'T $1', 'H $4'],
   );
 });
 
