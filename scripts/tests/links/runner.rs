@@ -12,8 +12,10 @@ struct Recorder {
     /// The first command replaces the binary, as `cargo test` replaces
     /// `target/debug/site-tools`; Linux then names it '<path> (deleted)'.
     replaced: bool,
-    /// Commands ending with these fail, with exit codes 3, 4 and so on in this order.
+    /// Commands ending with these fail, with exit codes 3, 4 and so on in this order
+    /// (or `exit_code` when set).
     failing: &'static [&'static str],
+    exit_code: Option<i32>,
     said: String,
 }
 
@@ -54,7 +56,7 @@ impl site_tools::check_site::Host for Recorder {
             .failing
             .iter()
             .position(|end| line.ends_with(end))
-            .map_or(0, |index| index as i32 + 3))
+            .map_or(0, |index| self.exit_code.unwrap_or(index as i32 + 3)))
     }
     fn say(&mut self, text: &str) {
         self.said.push_str(text);
@@ -122,6 +124,34 @@ fn site_runner_reports_every_failed_check_in_one_run() {
         "exit 5: site-tools check_passages\n",
     ] {
         assert!(summary.contains(line), "{summary}");
+    }
+}
+
+#[test]
+fn site_runner_never_wraps_zero_low_byte_failure_to_success() {
+    use site_tools::check_site::main_with;
+    for (code, expected) in [
+        (256_i32, 1_u8),
+        (-256_i32, 1_u8),
+        (0xc000_0100_u32 as i32, 1_u8),
+        (-9_i32, 247_u8),
+    ] {
+        let mut host = Recorder {
+            failing: &["site-tools check_passages"],
+            exit_code: Some(code),
+            ..Recorder::default()
+        };
+        assert_eq!(
+            main_with(Path::new("."), &["--rest".into()], &mut host),
+            Ok(expected),
+            "child exit {code} should map to {expected}"
+        );
+        assert!(
+            host.said
+                .contains(&format!("exit {code}: site-tools check_passages\n")),
+            "{}",
+            host.said
+        );
     }
 }
 
