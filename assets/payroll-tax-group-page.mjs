@@ -4,28 +4,12 @@
 // The payroll tax grouping page's layer over assets/payroll-tax-group.mjs: the command's input from the form,
 // how the page writes that input, and the result it shows.
 
-import { refuse } from './aa-command.mjs';
-import { ACTS, FACT_TESTS, payrollTaxGroup } from './payroll-tax-group.mjs';
+import { FACT_TESTS, payrollTaxGroup } from './payroll-tax-group.mjs';
 import { PLACE_NAMES } from './payroll-tax-monthly.mjs';
 import { CENTS_CLAUSES } from './payroll-tax.mjs';
 
 const PERSONS_ON_PAGE = ['A', 'B', 'C', 'D'];
 const LINKS_ON_PAGE = 4;
-
-/**
- * The command's result, refusing a member of the group whose interstate wages are not stated. Every Act's deduction
- * turns on the group's Australian wages (its taxable wages plus its interstate wages), so a blank taken as nil can
- * free a liable group; the command refuses the blank only in New South Wales, Tasmania and the Northern Territory.
- * @param {Record<string, any>} call
- */
-export function payrollTaxGroupStated(call) {
-  const r = /** @type {any} */ (payrollTaxGroup(call));
-  const blank = call.persons.find((/** @type {any} */ p) => r.group.includes(p.id) && p.interstate_wages === undefined);
-  if (blank) {
-    refuse('payroll_tax_group.fact_invalid', `${blank.id}'s taxable wages in other states and territories are not stated: ${ACTS[call.jurisdiction].name} works the group's deduction on its Australian wages, its taxable wages plus its interstate wages, so enter 0 where ${blank.id} paid none.`);
-  }
-  return r;
-}
 
 /** The command's input from the page's form. @param {(name: string) => string} value */
 export function payrollGroupFormInput(value) {
@@ -88,13 +72,13 @@ const ROWS = new Map([['taxable_wages', 'Group taxable wages in the jurisdiction
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function payrollGroupResult(value, aud) {
   const input = payrollGroupFormInput(value);
-  const r = payrollTaxGroupStated(input);
+  const r = payrollTaxGroup(input);
   /** @type {[string, string][]} */
   const rows = Object.entries(r.amounts).map(([id, amount]) => [`${ROWS.get(id)}${id.startsWith('whole_')
     ? ` (${CENTS_CLAUSES.get(/** @type {string} */ (input.jurisdiction))})` : ''}`, aud(Number(amount))]);
   for (const { person, share } of r.excess_shares ?? []) rows.push([`Excess taken by ${person} (s 48(2))`, aud(Number(share))]);
   const principal = rows.findIndex(([label]) => label === ROWS.get('group_deduction'));
-  const bases = r.bases.map((/** @type {any} */ b) => `${b.persons.join(', ')} by ${b.basis} (${b.provision})`).join('; ');
+  const bases = r.bases.map((b) => `${b.persons.join(', ')} by ${b.basis} (${b.provision})`).join('; ');
   const claim = r.designated_group_employer === null ? (input.jurisdiction === 'wa' ? 'the group deducts it (s 17(3A))' : 'no designated group employer, so no member deducts')
     : `${r.designated_group_employer} is the designated group employer and alone deducts it`;
   const liable = r.members_liable === false ? '; no member is liable for the year' : '';

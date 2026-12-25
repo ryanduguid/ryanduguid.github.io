@@ -12183,7 +12183,8 @@ test('the payroll tax grouping page gives the command’s own test answers', () 
   assert.equal(amounts(ptgPair('tas', '1500000.00', '500000.00')).top_bracket_deduction, undefined);
   // Tracing (s 78(3)): 40% direct and 30% x 50% indirect is 55%; 35% and 15% is exactly 50%, not more.
   const traced = (/** @type {string} */ direct) => ({ jurisdiction: 'vic', employer: 'B', employed_all_year: true, year: '2026-27', scope_confirmed: true,
-    persons: [{ id: 'E', taxable_wages: '0' }, { id: 'A', taxable_wages: '300000' }, { id: 'B', taxable_wages: '900000' }],
+    persons: [{ id: 'E', taxable_wages: '0', interstate_wages: '0' }, { id: 'A', taxable_wages: '300000', interstate_wages: '0' },
+      { id: 'B', taxable_wages: '900000', interstate_wages: '0' }],
     voting_interests: [{ holders: ['E'], corporation: 'B', percent: direct }, { holders: ['E'], corporation: 'A', percent: '30' },
       { holders: ['A'], corporation: 'B', percent: '50' }] });
   assert.deepEqual(ptg(traced('40')).group, ['E', 'B']);
@@ -12206,9 +12207,12 @@ test('the payroll tax grouping page frees a Victorian, South Australian or ACT g
   assert.deepEqual(freed(ptgPair('sa', '300000.00', '900000.00')), ['0.00', false]);
   assert.deepEqual(freed(ptgPair('sa', '1000000.00', '400000.00')), ['0.00', false]);
   assert.deepEqual(freed(ptgPair('vic', '0.00', '0.00')), ['0.00', false]);
-  // An interstate figure left out counts as nil here; the page and the command refuse it.
+  // A group member's interstate wages left out (or explicitly undefined) is refused in every jurisdiction.
   const blank = { ...ptgPair('vic', '500000.00', '400000.00'), persons: [{ id: 'A', taxable_wages: '500000.00' }, { id: 'B', taxable_wages: '400000.00' }] };
-  assert.equal(ptg(blank).members_liable, false);
+  assert.equal(ptgCode(() => ptg(blank)), 'payroll_tax_group.fact_invalid');
+  const explicitUndefined = { ...ptgPair('vic', '500000.00', '400000.00'),
+    persons: [{ id: 'A', taxable_wages: '500000.00', interstate_wages: '0.00' }, { id: 'B', taxable_wages: '400000.00', interstate_wages: undefined }] };
+  assert.equal(ptgCode(() => ptg(explicitUndefined)), 'payroll_tax_group.fact_invalid');
   // Without a designated group employer the Part (Sch 1 Part 3; ACT Part 1.3) does not apply.
   assert.equal(ptg(ptgPair('vic', '500000.00', '400000.00', '0.00', { designated_group_employers: [] })).members_liable, true);
 });
@@ -12323,25 +12327,35 @@ test('the payroll tax grouping page’s worked example is the form’s first cas
     /, C \$0\.00 \(and \$5\.00 interstate\);/);
 });
 
-// Every Act's deduction turns on the group's Australian wages, so a blank taken as nil can free a liable group: the
-// command refuses the blank only in New South Wales, Tasmania and the Northern Territory, and the page in every place.
-test('the payroll tax grouping page refuses a group member whose interstate wages are blank, in every place', () => {
+// Every Act's deduction turns on the group's Australian wages, so a blank taken as nil can free a liable group: both the
+// engine and the page refuse a group member whose interstate wages are blank in every place, citing that Act's clause.
+test('the payroll tax grouping engine and page refuse a group member whose interstate wages are blank, in every place', () => {
   const result = (/** @type {Record<string, string>} */ form) => calculations.payrollGroupResult((/** @type {string} */ name) => (
     { employer: 'A', 'link-1': 'related', 'from-1': 'A', 'to-1': 'B', dge: 'A', 'interstate-a': '0', ...form })[name] ?? '', aud);
   // Victoria, A $600,000 and B $300,000: taken as nil, B's blank frees the group; B's $5,000,000 elsewhere leaves it
   // liable with a nil deduction. South Australia, the ACT and Western Australia likewise.
-  for (const [jurisdiction, a, b, deduction] of [['vic', '600000', '300000', '$0.00'], ['sa', '900000', '500000', '$131,250.00'],
-    ['act', '1000000', '700000', '$444,029.85'], ['wa', '900000', '500000', '$37,019.23']]) {
+  for (const [jurisdiction, a, b, deduction, clause] of [
+    ['vic', '600000', '300000', '$0.00', "Payroll Tax Act 2007 (Vic) Sch 1 cl 1 counts the group's actual interstate wages (GIW)"],
+    ['sa', '900000', '500000', '$131,250.00', "Payroll Tax Act 2009 (SA) Sch 1 cl 7 counts the group's actual interstate wages (GIW)"],
+    ['act', '1000000', '700000', '$444,029.85', "Payroll Tax Act 2011 (ACT) Sch 1 s 1.7 counts the group's actual interstate wages (GIW)"],
+    ['wa', '900000', '500000', '$37,019.23', "Pay-roll Tax Assessment Act 2002 (WA) s 17(2) works the group's tax on its Australian taxable wages, its taxable and interstate wages"],
+  ]) {
     const form = { jurisdiction, 'taxable-a': a, 'taxable-b': b };
-    assert.throws(() => result(form), { code: 'payroll_tax_group.fact_invalid',
-      message: /^B's taxable wages in other states and territories are not stated: [^:]+ works the group's deduction on its Australian wages, its taxable wages plus its interstate wages, so enter 0 where B paid none\.$/ }, jurisdiction);
+    const message = `B's interstate_wages is not stated: ${clause}, so state "0.00" where a member paid none.`;
+    assert.throws(() => result(form), { code: 'payroll_tax_group.fact_invalid', message }, jurisdiction);
     const r = result({ ...form, 'interstate-b': '5000000' });
     assert.equal(r.rows[r.principal][1], deduction, jurisdiction);
     assert.doesNotMatch(r.note, /no member is liable/, jurisdiction);
   }
-  for (const jurisdiction of ['nsw', 'qld', 'tas', 'nt']) {
+  for (const [jurisdiction, clause] of [
+    ['nsw', "Payroll Tax Act 2007 (NSW) Sch 1 cl 7 counts the group's actual interstate wages (GIW)"],
+    ['qld', "Payroll Tax Act 1971 (Qld) s 33 works the annual deduction on the group's taxable and interstate wages"],
+    ['tas', "Payroll Tax Act 2008 (Tas) Sch 1 cl 7 counts the group's actual interstate wages (GIW)"],
+    ['nt', "Payroll Tax Act 2009 (NT) Sch 1 cl 7 counts the group's actual interstate wages (GIW)"],
+  ]) {
+    const message = `B's interstate_wages is not stated: ${clause}, so state "0.00" where a member paid none.`;
     assert.throws(() => result({ jurisdiction, 'taxable-a': '900000', 'taxable-b': '300000', order: 'B', allowed: 'yes' }),
-      { code: 'payroll_tax_group.fact_invalid', message: /^B's / }, jurisdiction);
+      { code: 'payroll_tax_group.fact_invalid', message }, jurisdiction);
   }
   // A business outside the group needs no figure.
   assert.equal(result({ jurisdiction: 'vic', 'taxable-a': '600000', 'taxable-b': '300000', 'interstate-b': '0', 'taxable-c': '1' }).rows[0][1],
