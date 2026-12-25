@@ -190,7 +190,7 @@ fn open_with_agent(
     }
     match send_request(agent, url, headers, true, false) {
         Err(NetError::Http {
-            code: 400 | 403 | 405 | 501,
+            code: 400 | 403 | 404 | 405 | 501,
             ..
         }) => send_request(agent, url, headers, false, false),
         other => other,
@@ -1606,15 +1606,9 @@ mod tests {
 
     impl MockServer {
         fn start(handler: impl Fn(&str, &str, &mut TcpStream) + Send + Sync + 'static) -> Self {
-            let listener = match TcpListener::bind(("127.0.0.1", 0)) {
-                Ok(l) => l,
-                Err(e) => panic!("bind mock server: {e}"),
-            };
+            let listener = TcpListener::bind(("127.0.0.1", 0)).expect("bind mock server");
             let _ = listener.set_nonblocking(true);
-            let port = match listener.local_addr() {
-                Ok(addr) => addr.port(),
-                Err(e) => panic!("local_addr: {e}"),
-            };
+            let port = listener.local_addr().expect("local_addr").port();
             let accepts = Arc::new(AtomicUsize::new(0));
             let requests = Arc::new(std::sync::Mutex::new(Vec::new()));
             let stop = Arc::new(AtomicBool::new(false));
@@ -1645,9 +1639,7 @@ mod tests {
     impl Drop for MockServer {
         fn drop(&mut self) {
             self.stop.store(true, Ordering::SeqCst);
-            if let Some(handle) = self.handle.take() {
-                let _ = handle.join();
-            }
+            let _ = self.handle.take().map(std::thread::JoinHandle::join);
         }
     }
 
@@ -1659,20 +1651,19 @@ mod tests {
     ) {
         let _ = stream.set_nonblocking(false);
         let _ = stream.set_read_timeout(Some(Duration::from_secs(2)));
-        let Ok(reader_stream) = stream.try_clone() else {
-            return;
-        };
+        let reader_stream = stream.try_clone().expect("clone stream");
         let mut reader = BufReader::new(reader_stream);
         while !stop.load(Ordering::SeqCst) {
             let mut line = String::new();
-            let Ok(n) = reader.read_line(&mut line) else {
-                break;
-            };
-            if n == 0 {
-                break;
-            }
-            let mut parts = line.split_whitespace();
-            let (Some(method), Some(path)) = (parts.next(), parts.next()) else {
+            let Some((method, path)) = reader
+                .read_line(&mut line)
+                .ok()
+                .filter(|&n| n > 0)
+                .and_then(|_| {
+                    let mut parts = line.split_whitespace();
+                    parts.next().zip(parts.next())
+                })
+            else {
                 break;
             };
             loop {
@@ -1684,9 +1675,10 @@ mod tests {
                     break;
                 }
             }
-            if let Ok(mut list) = requests.lock() {
-                list.push((method.to_owned(), path.to_owned()));
-            }
+            requests
+                .lock()
+                .expect("lock requests")
+                .push((method.to_owned(), path.to_owned()));
             handler(method, path, &mut stream);
             if path == "/drop" {
                 break;
@@ -1730,6 +1722,7 @@ mod tests {
             "/missing" => write_resp(stream, 404, "Not Found", &[], &[], is_head),
             "/h400" if is_head => write_resp(stream, 400, "Bad Request", &[], &[], true),
             "/h403" if is_head => write_resp(stream, 403, "Forbidden", &[], &[], true),
+            "/h404" if is_head => write_resp(stream, 404, "Not Found", &[], &[], true),
             "/h405" if is_head => write_resp(stream, 405, "Not Allowed", &[], &[], true),
             "/h501" if is_head => write_resp(stream, 501, "Not Implemented", &[], &[], true),
             "/body" => write_resp(stream, 200, "OK", &[], &big, is_head),
@@ -1765,7 +1758,7 @@ mod tests {
         let base = format!("http://localhost:{}", server.port);
         let mut net = PooledNetwork(build_agent());
 
-        for path in ["/h400", "/h403", "/h405", "/h501"] {
+        for path in ["/h400", "/h403", "/h404", "/h405", "/h501"] {
             let res = net.open_head(&format!("{base}{path}"), &[]);
             assert!(
                 matches!(res, Ok(ref o) if o.status == 200 && o.body.is_empty()),
@@ -1777,13 +1770,18 @@ mod tests {
 
         let missing = net.open_head(&format!("{base}/missing"), &[]);
         assert!(matches!(missing, Err(NetError::Http { code: 404, .. })));
-        let reqs = server.requests.lock().ok();
-        let missing_gets = reqs.map_or(0, |list| {
-            list.iter()
-                .filter(|(m, p)| m == "GET" && p == "/missing")
-                .count()
-        });
-        assert_eq!(missing_gets, 0, "404 on HEAD must not fall back to GET");
+        let reqs = server.requests.lock().expect("lock requests");
+        let h404_gets = reqs
+            .iter()
+            .filter(|(m, p)| m == "GET" && p == "/h404")
+            .count();
+        let missing_gets = reqs
+            .iter()
+            .filter(|(m, p)| m == "GET" && p == "/missing")
+            .count();
+        assert_eq!(h404_gets, 1, "404 on HEAD must fall back to GET");
+        assert_eq!(missing_gets, 1, "404 on HEAD retries GET once then fails");
+        drop(reqs);
 
         let retry = net.open_head(&format!("{base}/retry"), &[]);
         assert!(matches!(
@@ -1853,12 +1851,14 @@ mod tests {
     fn check_pages_online_reuses_single_scan_and_reports_read_error() {
         let server = MockServer::start(sample_handler);
         let base = format!("http://localhost:{}", server.port);
-        let Ok(dir) = tempfile::tempdir() else {
-            panic!("tempdir");
-        };
+        let dir = tempfile::tempdir().expect("tempdir");
+        let manual = CI_MANUAL_URLS[0];
         let _ = std::fs::write(
             dir.path().join("index.html"),
-            format!("<html><body><a href=\"{base}/ok\">ok</a><a href=\"\">empty</a></body></html>"),
+            format!(
+                "<html><body><a href=\"{base}/ok\">ok</a>\
+                 <a href=\"{manual}\">m</a><a href=\"\">empty</a></body></html>"
+            ),
         );
         let _ = std::fs::write(dir.path().join("404.html"), "<html><body>404</body></html>");
         let _ = std::fs::write(dir.path().join("llms.txt"), format!("[ok]({base}/ok)\n"));
@@ -1870,10 +1870,13 @@ mod tests {
         let mut lines = Vec::new();
         let mut out = |line: &str| lines.push(line.to_owned());
         let mut checker = Checker::new(dir.path().to_path_buf(), &mut opener, &mut clock, &mut out);
+        checker.actions = true;
         let failures = check_pages(&mut checker, &pages, &agent, false);
         assert!(matches!(failures, Ok(ref list) if list.len() == 1 && list[0].contains("empty")));
 
         let missing = vec![dir.path().join("absent.html")];
         assert!(scan_pages(&checker, &missing).is_err());
+        drop(checker);
+        assert!(!lines.is_empty(), "manual URL logs output line");
     }
 }
