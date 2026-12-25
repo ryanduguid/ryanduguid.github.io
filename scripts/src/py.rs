@@ -238,34 +238,6 @@ pub fn repr_str(s: &str) -> String {
     out
 }
 
-/// `repr(b)` for `bytes`.
-pub fn repr_bytes(b: &[u8]) -> String {
-    let quote = if b.contains(&b'\'') && !b.contains(&b'"') {
-        b'"'
-    } else {
-        b'\''
-    };
-    let mut out = String::from("b");
-    out.push(quote as char);
-    for &byte in b {
-        match byte {
-            _ if byte == quote || byte == b'\\' => {
-                out.push('\\');
-                out.push(byte as char);
-            }
-            b'\t' => out.push_str("\\t"),
-            b'\n' => out.push_str("\\n"),
-            b'\r' => out.push_str("\\r"),
-            0x20..=0x7e => out.push(byte as char),
-            _ => {
-                let _ = write!(out, "\\x{byte:02x}");
-            }
-        }
-    }
-    out.push(quote as char);
-    out
-}
-
 /// The shortest round-tripping digits of a finite `a >= 0` and the decimal point position,
 /// as CPython's dtoa mode 0 gives them. Among equally short candidates dtoa takes the one
 /// nearest the exact value, ties to even; Rust's shortest form rounds such a tie up
@@ -765,34 +737,6 @@ impl PyPath {
     pub fn fs(&self) -> PathBuf {
         PathBuf::from(self.display())
     }
-
-    /// `path.name`.
-    pub fn name(&self) -> &str {
-        self.parts.last().map_or("", String::as_str)
-    }
-
-    /// `path.parent`.
-    pub fn parent(&self) -> Self {
-        let mut out = self.clone();
-        out.parts.pop();
-        out
-    }
-
-    #[cfg(windows)]
-    pub fn is_absolute(&self) -> bool {
-        self.anchor.chars().count() > 2 || self.anchor.starts_with("\\\\")
-    }
-
-    #[cfg(not(windows))]
-    pub fn is_absolute(&self) -> bool {
-        !self.anchor.is_empty()
-    }
-}
-
-impl std::fmt::Display for PyPath {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str(&self.display())
-    }
 }
 
 /// `Path.resolve()`, without Windows' verbatim `\\?\` prefix.
@@ -1013,7 +957,6 @@ mod tests {
             repr_str("\t\u{0}\u{7f}é\u{a0}\u{2028}\u{1F600}"),
             "'\\t\\x00\\x7fé\\xa0\\u2028\u{1F600}'"
         );
-        assert_eq!(repr_bytes(b"a'\x00\xff"), "b\"a'\\x00\\xff\"");
     }
 
     #[test]
@@ -1165,8 +1108,6 @@ mod edge_tests {
     fn posix_keeps_a_double_slash_anchor_and_an_absolute_join_replaces_the_path() {
         let path = PyPath::new("//srv/a");
         assert_eq!(path.display(), "//srv/a");
-        assert_eq!(format!("{path}"), "//srv/a");
-        assert!(path.is_absolute());
         assert_eq!(PyPath::new("a/b").join("/etc").display(), "/etc");
     }
 
