@@ -18,15 +18,15 @@ Check the records behind each tool, from its published release to the tests you 
 
 Verify a release Inspect a source Reproduce a result
 
-Last reviewed 23 December 2026.
+Last reviewed 25 December 2026.
 
 ## Results you can check
 
-Australian Accounting’s Division 7A, Payday Super and MCP results below each carry a date, because sources and releases move. The repository README gives commands for the last 2. Change payday-super-checker there to 1.0.2 and aus-accounting-mcp to 0.17.2.
+Australian Accounting’s Division 7A, Payday Super and MCP results below each carry a date, because sources and releases move. The repository README gives commands for the last 2. Change payday-super-checker there to 1.0.2 and aus-accounting-mcp to 1.0.1 (or 1.0.0 on PyPI).
 
 - Division 7A. On 7 October 2026 the minimum yearly repayment function of the ATO’s Division 7A calculator and decision tool and the div7a-loan-review Python 0.2.0 source agreed to the cent on 12,800 fictional cases with no repayments, for 2019-20 to 2026-27. Its repayment code and rate table are unchanged to the published 0.3.2, but the comparison was not rerun on later releases or the Rust release, 1.0.2. It covers the repayment figure only, not the calculator’s interest or closing balance (record and limits).
 - Payday Super. For wages paid on 30 July 2026, payday-super-check 1.0.2 gives a due date of 11 August 2026, because NT Picnic Day on 3 August is not a business day. The ATO’s worked example gives the same date on the usual 7 business day path. Run 23 December 2026; ATO example read 5 November 2026.
-- MCP tools. Aus Accounting MCP 0.17.2, the published release, lists 29 tools and serves 181 worksheet kinds with the 2.3.2 calculators executable. Release 0.13.0 served 148 kinds with calculators 1.4.0 and added find_citing_provisions and itr_label. Release 0.12.0 served 102 worksheet kinds with calculators 1.2.0 and 0.11.0 served 66 with calculators 1.1.0. Release 0.10.0 added validate_bsb_format and validate_account_number_format. 0.9.0 added no tool to 0.8.0, which listed 25 local tools on 13 November 2026, including get_reviewed_rate, validate_abn and validate_acn.
+- MCP tools. Aus Accounting MCP 1.0.1, the published release, lists 33 tools and serves 181 worksheet kinds compiled with calculator release 2.3.7 and GST review release 1.3.0 (v1.0.1 README). Release 0.13.0 served 148 kinds with calculators 1.4.0 and added find_citing_provisions and itr_label. Release 0.12.0 served 102 worksheet kinds with calculators 1.2.0 and 0.11.0 served 66 with calculators 1.1.0. Release 0.10.0 added validate_bsb_format and validate_account_number_format. 0.9.0 added no tool to 0.8.0, which listed 25 local tools on 13 November 2026, including get_reviewed_rate, validate_abn and validate_acn.
 
 ### Worked-example verification matrix
 
@@ -156,11 +156,11 @@ View certificate (PDF) Xero trial balance export and review workflow
 
 Install commands are under Adopt. The package, release, compatibility and licence links below point to maintained records.
 
-- Aus Accounting MCP: MCP Registry, PyPI, repository, releases, engine compatibility source and GNU Affero General Public License v3.0 or later (v0.17.2).
+- Aus Accounting MCP: MCP Registry, PyPI, repository, releases, engine compatibility source and GNU Affero General Public License v3.0 or later (v1.0.1).
 - payday-super-checker: crates.io, PyPI (v1.0.2 is the final version there), repository, releases, release records and GNU Affero General Public License v3.0 or later, AGPL (v1.0.2).
 - ATO benchmarks, trust distributions and company tax: ato-benchmark-compare repository, releases and AGPL v3.0 or later (v1.0.3); Solomon’s Sword repository, releases and AGPL v3.0 or later (v1.1.2); The Exchequer Tally repository, releases and AGPL v3.0 or later (v1.0.3).
 - Agent skills and construction WIP: Australian Accounting Skills, releases and Apache License 2.0 (v0.18.0); Hardhat Ledger, releases and Apache License 2.0 (v0.18.0); TheWIPTally repository and AGPL v3.0 or later (v1.0.2).
-- Division 7A, GST review, lodgment dates and month-end close: div7a-loan-review repository, crates.io and AGPL v3.0 or later (v1.0.2); gst-review repository, crates.io and AGPL v3.0 or later (v1.2.1); lodgment-calendar repository, crates.io and AGPL v3.0 or later (v1.0.3); Monthly Close Controls repository, crates.io and AGPL v3.0 or later (v1.9.0).
+- Division 7A, GST review, lodgment dates and month-end close: div7a-loan-review repository, crates.io and AGPL v3.0 or later (v1.0.2); gst-review repository, crates.io and AGPL v3.0 or later (v1.3.0); lodgment-calendar repository, crates.io and AGPL v3.0 or later (v1.0.3); Monthly Close Controls repository, crates.io and AGPL v3.0 or later (v2.0.0).
 - Xero export and Workpaper Review Gate: xero-trial-balance-export repository, releases, release and compatibility record and AGPL v3.0 or later (v1.0.3); Workpaper Review Gate repository, release record and AGPL v3.0 or later (v1.4.2).
 - Coal LSL calculator: site repository and Apache License 2.0 (be0f154).
 
@@ -245,7 +245,7 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - Division 7A calculator and decision tool: https://www.ato.gov.au/calculators-and-tools/division-7a-calculator-and-decision-tool
 - record and limits: https://github.com/ryanduguid/australian-accounting/blob/main/packages/div7a-loan-review/docs/ato-calculator-comparison-2026-10-07.md
 - ATO’s worked example: https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/payment-deadlines-for-payday-super
-- 2.3.2 calculators executable: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.17.2/apps/aus-accounting-mcp/README.md
+- v1.0.1 README: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v1.0.1/apps/aus-accounting-mcp/README.md
 - scripts/business-calculators.test.mjs: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - scripts/depreciation-rates.test.mjs: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/depreciation-rates.test.mjs
 - scripts/work-expenses.test.mjs: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/work-expenses.test.mjs
@@ -280,7 +280,7 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - repository: https://github.com/ryanduguid/australian-accounting
 - releases: https://github.com/ryanduguid/australian-accounting/releases
 - engine compatibility source: https://github.com/ryanduguid/australian-accounting/blob/main/apps/aus-accounting-mcp/pyproject.toml
-- GNU Affero General Public License v3.0 or later (v0.17.2): https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.17.2/apps/aus-accounting-mcp/LICENSE
+- GNU Affero General Public License v3.0 or later (v1.0.1): https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v1.0.1/apps/aus-accounting-mcp/LICENSE
 - crates.io: https://crates.io/crates/payday-super-checker
 - PyPI: https://pypi.org/project/payday-super-checker/
 - repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker
@@ -302,13 +302,13 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - AGPL v3.0 or later (v1.0.2): https://github.com/ryanduguid/australian-accounting/blob/div7a-loan-review/v1.0.2/packages/div7a-loan-review/LICENSE
 - gst-review repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/gst-review
 - crates.io: https://crates.io/crates/gst-review
-- AGPL v3.0 or later (v1.2.1): https://github.com/ryanduguid/australian-accounting/blob/gst-review/v1.2.1/packages/gst-review/LICENSE
+- AGPL v3.0 or later (v1.3.0): https://github.com/ryanduguid/australian-accounting/blob/gst-review/v1.3.0/packages/gst-review/LICENSE
 - lodgment-calendar repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/lodgment-calendar
 - crates.io: https://crates.io/crates/lodgment-calendar
 - AGPL v3.0 or later (v1.0.3): https://github.com/ryanduguid/australian-accounting/blob/lodgment-calendar/v1.0.3/packages/lodgment-calendar/LICENSE
 - Monthly Close Controls repository: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/monthly-close-control-plane
 - crates.io: https://crates.io/crates/monthly-close-control-plane
-- AGPL v3.0 or later (v1.9.0): https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.9.0/packages/monthly-close-control-plane/LICENSE
+- AGPL v3.0 or later (v2.0.0): https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v2.0.0/packages/monthly-close-control-plane/LICENSE
 - xero-trial-balance-export repository: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export
 - releases: https://github.com/ryanduguid/accounting-review-pipeline/releases
 - release and compatibility record: https://github.com/ryanduguid/accounting-review-pipeline/blob/main/packages/xero-trial-balance-export/RELEASE_NOTES.md

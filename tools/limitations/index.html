@@ -28,7 +28,7 @@
         <p class="lead-note">
           Each entry names the trigger, what it affects, what stays correct and the step that settles it.
         </p>
-        <p class="page-meta">Published 16 September 2026. Last reviewed 23 December 2026. The 22 September review qualified PSC-1 and PSC-2 and recorded the published workbook difference. The 23 December review reran the triggers on payday-super-checker 1.0.2 and ato-benchmark-compare 1.0.3.</p>
+        <p class="page-meta">Published 16 September 2026. Last reviewed 25 December 2026. The 22 September review qualified PSC-1 and PSC-2 and recorded the published workbook difference. The 23 December review reran the triggers on payday-super-checker 1.0.2 and ato-benchmark-compare 1.0.3, and the 25 December review updated the MCP server checker pin for aus-accounting-mcp 1.0.1.</p>
       </header>
       <div class="article-layout site-shell">
         <nav class="article-toc" aria-label="On this page">
@@ -99,7 +99,7 @@
               <tbody>
                 <tr>
                   <th scope="row">Trigger</th>
-                  <td>Any day in the notional earnings period falls after the last quarter recorded in the tool’s general interest charge table, and the run was started with <code>--allow-stale-gic</code>. Without that flag the row keeps its verdict, its days late and its shortfall and carries no SG charge estimate at all, with a caveat naming the day, the last quarter on record and the file to update. The MCP server has no equivalent option. The published server, aus-accounting-mcp {{ site.data.tool_releases["australian-tax-ai-agents"].version }}, pins checker 0.2.3, so a result it returns never carries an extrapolated figure. The tagged 0.1.6 Excel workbook differs: it extrapolates after 31 December 2026. The <a href="/tools/payday-super/#workbook-versions">workbook version note</a> records the 0.1.7 correction and verification scope.</td>
+                  <td>Any day in the notional earnings period falls after the last quarter recorded in the tool’s general interest charge table, and the run was started with <code>--allow-stale-gic</code>. Without that flag the row keeps its verdict, its days late and its shortfall and carries no SG charge estimate at all, with a caveat naming the day, the last quarter on record and the file to update. The MCP server has no equivalent option. The published server, aus-accounting-mcp {{ site.data.tool_releases["australian-tax-ai-agents"].version }}, pins checker 1.0.2, so a result it returns never carries an extrapolated figure. The tagged 0.1.6 Excel workbook differs: it extrapolates after 31 December 2026. The <a href="/tools/payday-super/#workbook-versions">workbook version note</a> records the 0.1.7 correction and verification scope.</td>
                 </tr>
                 <tr>
                   <th scope="row">Effect</th>
@@ -311,7 +311,7 @@
         "description": "Cases where these accounting tools return a figure you should not read at face value, with the trigger and what stays correct.",
         "inLanguage": "en-AU",
         "datePublished": "2026-09-16",
-        "dateModified": "2026-12-23",
+        "dateModified": "2026-12-25",
         "license": "https://duguid.com.au/privacy/#licences",
         "author": { "@type": "Person", "@id": "https://duguid.com.au/about/#person", "name": "Ryan Duguid" },
         "publisher": { "@type": "Person", "@id": "https://duguid.com.au/about/#person", "name": "Ryan Duguid" },

@@ -114,7 +114,7 @@ test('hosted GST quickstart fixture verifies 2025-26 output and 2026-27 refusal 
       },
     });
     expect(okRes.status()).toBe(200);
-    expect(okRes.headers()['x-connector-release']).toContain('aus-accounting-connector/v0.2.0');
+    expect(okRes.headers()['x-connector-release']).toContain('aus-accounting-connector/v0.3.0');
     expect(okRes.headers()['x-connector-release']).toContain('serve-until=2027-03-31');
     const okPayload = JSON.parse((await okRes.json()).result.content[0].text);
     expect(okPayload.ok).toBe(true);
