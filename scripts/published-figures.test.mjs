@@ -290,13 +290,18 @@ const FIGURES = {
 };
 
 const FIELDS = /^(?:title|heading|lead|description): (.*)$/gm;
+const HEAD_ATTRS = /\s(?:title|description)="([^"]*)"/g;
 const TAGS = /<title>([^<]*)<\/title>|<meta name="description" content="([^"]*)"|<p class="lead-note">([^<]*)<\/p>|<h1>([^<]*)<\/h1>/g;
 /** A page's title, heading, lead and description: from its front matter, or its HTML where it has none there (a
  * standalone tool page, or the built page check_site runs this in). */
 const stated = (page) => {
   const [, front = '', body = page] = page.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/) ?? [];
   const fields = [...front.matchAll(FIELDS)];
-  return (fields.length ? fields : [...body.matchAll(TAGS)]).map(([, ...parts]) => parts.find((part) => part !== undefined));
+  if (fields.length) return fields.map(([, value]) => value);
+  const start = body.indexOf('{% include site-head.html ');
+  const end = start === -1 ? -1 : body.indexOf('%}', start);
+  const head = end === -1 ? [] : [...body.slice(start, end).matchAll(HEAD_ATTRS)].map(([, value]) => value);
+  return [...head, ...[...body.matchAll(TAGS)].map(([, ...parts]) => parts.find((part) => part !== undefined))];
 };
 
 /** Each page with a worked example, as build_calculator_examples finds them: its id and the text whose
@@ -527,6 +532,10 @@ test('a page states its title, heading, lead and description, from its front mat
   assert.deepEqual(stated('---\nlayout: calculator\ntitle: "T $1"\nheading: "H $4"\nlead: "L $3"\n---\n<p>$5</p>'),
     ['"T $1"', '"H $4"', '"L $3"']);
   assert.deepEqual(stated('---\ntool: x\n---\n<title>T $1</title><h1>H $4</h1>'), ['T $1', 'H $4']);
+  assert.deepEqual(
+    stated('---\ntool: x\n---\n{% include site-head.html title="T $1" description="D 2.7% $2" %}<h1>H $4</h1><input title="X $9" />'),
+    ['T $1', 'D 2.7% $2', 'H $4'],
+  );
 });
 
 test('each published rule figure matches its engine by value, label, income year and unit', (t) => {
