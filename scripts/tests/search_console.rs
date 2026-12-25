@@ -974,43 +974,6 @@ fn cli_reads_negative_number_tokens_as_values_as_argparse_does() {
     }
 }
 
-struct MockHttp {
-    forms: RefCell<VecDeque<Result<HttpResponse, String>>>,
-    posts: RefCell<VecDeque<Result<HttpResponse, String>>>,
-    gets: RefCell<VecDeque<Result<HttpResponse, String>>>,
-    seen: RefCell<Vec<String>>,
-}
-
-impl MockHttp {
-    fn new() -> Self {
-        Self {
-            forms: RefCell::new(VecDeque::new()),
-            posts: RefCell::new(VecDeque::new()),
-            gets: RefCell::new(VecDeque::new()),
-            seen: RefCell::new(Vec::new()),
-        }
-    }
-}
-
-impl HttpTransport for MockHttp {
-    fn post_form(&self, url: &str, _form: &[(&str, &str)]) -> Result<HttpResponse, String> {
-        self.seen.borrow_mut().push(format!("FORM {url}"));
-        self.forms.borrow_mut().pop_front().unwrap()
-    }
-
-    fn post_json(&self, url: &str, bearer: &str, _body: &Value) -> Result<HttpResponse, String> {
-        self.seen
-            .borrow_mut()
-            .push(format!("POST {url} [{bearer}]"));
-        self.posts.borrow_mut().pop_front().unwrap()
-    }
-
-    fn get(&self, url: &str, bearer: &str) -> Result<HttpResponse, String> {
-        self.seen.borrow_mut().push(format!("GET {url} [{bearer}]"));
-        self.gets.borrow_mut().pop_front().unwrap()
-    }
-}
-
 struct MockBrowser {
     reply: RefCell<Option<String>>,
     opened: RefCell<Vec<String>>,
@@ -1069,38 +1032,39 @@ fn cli_runtime_commands_work_with_injected_boundaries() {
     )
     .unwrap();
     let store = MemoryCredentialStore::new();
-    let http = MockHttp::new();
-    http.forms.borrow_mut().push_back(Ok(HttpResponse {
-        status: 200,
-        body: json!({
-            "access_token": "fab-access-1",
-            "refresh_token": "fab-refresh-1",
-            "token_type": "Bearer",
-            "scope": SCOPE,
-            "expires_in": 3600
-        })
-        .to_string(),
-    }));
-    http.posts.borrow_mut().push_back(Ok(HttpResponse {
-        status: 200,
-        body:
-            r#"{"rows":[{"keys":["https://duguid.com.au/","levy"],"clicks":5,"impressions":50}]}"#
-                .into(),
-    }));
-    http.posts.borrow_mut().push_back(Ok(HttpResponse {
-        status: 200,
-        body:
-            r#"{"rows":[{"keys":["https://duguid.com.au/","levy"],"clicks":2,"impressions":20}]}"#
-                .into(),
-    }));
-    http.posts.borrow_mut().push_back(Ok(HttpResponse {
-        status: 200,
-        body: r#"{"inspectionResult":{"indexStatusResult":{"verdict":"PASS"}}}"#.into(),
-    }));
-    http.gets.borrow_mut().push_back(Ok(HttpResponse {
-        status: 200,
-        body: r#"{"sitemap":[{"path":"https://duguid.com.au/sitemap.xml"}]}"#.into(),
-    }));
+    let http = AuthFakeHttp::with(vec![
+        Ok(HttpResponse {
+            status: 200,
+            body: json!({
+                "access_token": "fab-access-1",
+                "refresh_token": "fab-refresh-1",
+                "token_type": "Bearer",
+                "scope": SCOPE,
+                "expires_in": 3600
+            })
+            .to_string(),
+        }),
+        Ok(HttpResponse {
+            status: 200,
+            body:
+                r#"{"rows":[{"keys":["https://duguid.com.au/","levy"],"clicks":5,"impressions":50}]}"#
+                    .into(),
+        }),
+        Ok(HttpResponse {
+            status: 200,
+            body:
+                r#"{"rows":[{"keys":["https://duguid.com.au/","levy"],"clicks":2,"impressions":20}]}"#
+                    .into(),
+        }),
+        Ok(HttpResponse {
+            status: 200,
+            body: r#"{"inspectionResult":{"indexStatusResult":{"verdict":"PASS"}}}"#.into(),
+        }),
+        Ok(HttpResponse {
+            status: 200,
+            body: r#"{"sitemap":[{"path":"https://duguid.com.au/sitemap.xml"}]}"#.into(),
+        }),
+    ]);
     let browser = MockBrowser {
         reply: RefCell::new(None),
         opened: RefCell::new(Vec::new()),
@@ -1159,7 +1123,7 @@ fn cli_validation_blocks_before_credentials_or_http_and_defaults_fail_safely() {
     use site_tools::search_console as sc;
 
     let store = seeded_store();
-    let http = MockHttp::new();
+    let http = AuthFakeHttp::with(vec![]);
     let browser = MockBrowser {
         reply: RefCell::new(None),
         opened: RefCell::new(Vec::new()),
@@ -1185,7 +1149,7 @@ fn cli_validation_blocks_before_credentials_or_http_and_defaults_fail_safely() {
         .is_err()
     );
     assert!(sc::cli::run_with(&s(&["inspect_url", "http://duguid.com.au/"]), &deps).is_err());
-    assert!(http.seen.borrow().is_empty());
+    assert!(http.calls.borrow().is_empty());
     assert!(browser.opened.borrow().is_empty());
     assert_eq!(sc::cli::run_with(&s(&["auth"]), &deps).unwrap(), 2);
 
