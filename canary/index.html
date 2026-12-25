@@ -3,41 +3,7 @@
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
-  <meta charset="utf-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#000000" />
-  <meta name="color-scheme" content="dark" />
-  <title>ATO correspondence canary</title>
-  <meta name="description" content="Voluntary OpenPGP-signed ATO correspondence transparency canary for duguid.com.au, with canary.txt endpoints, scope exclusions and verification steps." />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta property="og:title" content="ATO correspondence canary" />
-  <meta property="og:description" content="Voluntary OpenPGP-signed ATO correspondence transparency canary for duguid.com.au, with canary.txt endpoints, scope exclusions and verification steps." />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Ryan Duguid" />
-  <meta property="og:locale" content="en_AU" />
-  <meta property="og:url" content="https://duguid.com.au/canary/" />
-  <meta property="og:image" content="https://duguid.com.au/assets/{{ site.data.social_cards.site.output }}" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="{{ site.data.social_cards.site.alt }}" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ATO correspondence canary" />
-  <meta name="twitter:description" content="Voluntary OpenPGP-signed ATO correspondence transparency canary for duguid.com.au, with canary.txt endpoints, scope exclusions and verification steps." />
-  <meta name="twitter:image" content="https://duguid.com.au/assets/{{ site.data.social_cards.site.output }}" />
-  <meta name="twitter:image:alt" content="{{ site.data.social_cards.site.alt }}" />
-  <link rel="canonical" href="https://duguid.com.au/canary/" />
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
-  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
-  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
-  <link rel="apple-touch-icon" href="/assets/favicon-180.png" />
-  <link rel="alternate" type="text/plain" href="https://duguid.com.au/canary/index.txt" />
-  <link rel="preload" href="/assets/fonts/Besley-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/SplineSansMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/PublicSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+{% include site-head.html title="ATO correspondence canary" description="Voluntary OpenPGP-signed ATO correspondence transparency canary for duguid.com.au, with canary.txt endpoints, scope exclusions and verification steps." og_type="website" card="site" %}
   <link rel="stylesheet" href="/assets/tokens.css?v={{ site.asset_version }}" />
   <link rel="stylesheet" href="/assets/site.css?v={{ site.asset_version }}" />
 </head>
