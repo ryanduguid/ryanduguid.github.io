@@ -441,3 +441,27 @@ test('WebMCP rejects unknown constraints, oversized calls and oversized results'
   schema.items.type = 'date';
   await assert.rejects(sample.execute(['a']), /Unsupported input type/);
 });
+
+test('split WebMCP modules preserve re-exports and drop static dependency on webmcp-core.mjs', async () => {
+  const { depreciationTools: coreDep, levyTools: coreLevy, ozzitTools: coreOzzit } = await import('../assets/webmcp-core.mjs');
+  const { depreciationTools } = await import('../assets/webmcp-depreciation.mjs');
+  const { levyTools } = await import('../assets/webmcp-levy.mjs');
+  const { ozzitTools } = await import('../assets/webmcp-ozzit.mjs');
+  assert.equal(coreDep, depreciationTools);
+  assert.equal(coreLevy, levyTools);
+  assert.equal(coreOzzit, ozzitTools);
+
+  for (const rel of [
+    '../assets/webmcp-depreciation.mjs',
+    '../assets/webmcp-levy.mjs',
+    '../assets/webmcp-ozzit.mjs',
+    '../assets/webmcp-business.mjs',
+    '../assets/webmcp-business-base.mjs',
+    '../assets/ozzit-tools.mjs',
+    '../assets/levy-page.mjs',
+    '../assets/depreciation-calculator-page.mjs',
+  ]) {
+    const src = readFileSync(new URL(rel, import.meta.url), 'utf8');
+    assert.equal(/webmcp-core\.mjs/.test(src), false, `${rel} must not import webmcp-core.mjs`);
+  }
+});
