@@ -124,7 +124,7 @@ tool: monthly-close-controls
           </section>
           <section id="get-it" class="install-panel">
             <h2>Run the example</h2>
-            <p class="install-needs">The worked example below runs version {{ tool.example.version }} (currently served on crates.io, needing Rust 1.99 or later to build). The current GitHub release, <a href="https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v{{ release.version }}">v{{ release.version }} (25 December 2026)</a>, ships prebuilt executables for Linux, macOS and Windows on x86_64 and arm64 without a Rust toolchain and switches <code>payment-check</code> digests to keyed HMAC-SHA256 (<code>digest_key</code>) so account numbers cannot be recovered from a baseline digest. Existing 1.9.0 payment-check baselines must be regenerated under the v{{ release.version }} release notes. The example needs no Xero account, API access or client files.</p>
+            <p class="install-needs">The worked example below runs version {{ tool.example.version }} (currently served on crates.io, needing Rust 1.99 or later to build). The current GitHub release, <a href="https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v{{ release.version }}">v{{ release.version }} ({{ release.dateLabel }})</a>, ships prebuilt executables for Linux, macOS and Windows on x86_64 and arm64 without a Rust toolchain. Install v{{ release.version }} together with <code>review-ready-gate</code> 1.5.0 or later (<code>review-ready</code> 1.4.2 and earlier refuses v{{ release.version }} exception-ledger approvals): <code>signoff</code> now refuses <code>BLOCKED</code> packs or artefacts with a <code>BLOCKED</code> exception or finding, <code>exceptions</code> approvals cover 5 more task fields, and <code>view</code>, <code>queue</code>, <code>compare</code>, <code>drivers</code>, <code>render</code> and the binder refuse status mismatches and control or formatting characters. From v2.0.0, <code>payment-check</code> digests also use keyed HMAC-SHA256 (<code>digest_key</code>), so 1.9.0 payment-check baselines must be regenerated. The example needs no Xero account, API access or client files.</p>
             <pre tabindex="0" role="region" aria-label="Install Monthly Close Controls from crates.io"><code><span class="cmd">cargo install monthly-close-control-plane --locked --version {{ tool.example.version }}</span></code></pre>
             <pre tabindex="0" role="region" aria-label="Run the fictional monthly close review"><code><span class="cmd">close-control demo --output close-control-demo</span></code></pre>
             <p>Expect exit code 2 and <code>close-control: REVIEW; 9 exception(s); 6 client query(ies) drafted</code>, followed by the absolute path of each of the 4 pack files. The command writes the fictional files to <code>inputs</code> and the pack to <code>pack</code>. Choose a new or empty directory; the command refuses one inside a checkout. Keep review packs outside version control.</p>
@@ -256,9 +256,9 @@ tool: monthly-close-controls
         "What needs review before a Xero month-end close?",
         "monthly-close-control-plane"
       ],
-      "softwareVersion": "2.0.0",
+      "softwareVersion": "2.1.0",
       "codeRepository": "https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/monthly-close-control-plane",
-      "license": "https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v2.0.0/packages/monthly-close-control-plane/LICENSE",
+      "license": "https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v2.1.0/packages/monthly-close-control-plane/LICENSE",
       "sameAs": [
         "https://crates.io/crates/monthly-close-control-plane",
         "https://pypi.org/project/monthly-close-control-plane/"

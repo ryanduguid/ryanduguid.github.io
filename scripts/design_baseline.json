@@ -18,13 +18,13 @@
       "82d37a3fdd2ab6bf2be6f219bf293144e039c995a32373b630bf56e92fd32b8a"
     ],
     "changelog/index.html": [
-      "d9fd82852854362db8fc3ddadb3426edc5b9b3080aeddffa0ca8964d6464361f"
+      "a3173f684b967bf1690d26d6e84fa23757104f072693516974fe6e8f411d6766"
     ],
     "contact/index.html": [
       "42f19d9deb91c027b0c9c2a50b4501e42ac317d3a6069c7f98d4281aa31b0112"
     ],
     "evaluate/index.html": [
-      "b28c6002a9d7007a6b4cd6f7ba26d45efea9e78fbbdc10738417f1eabfe0d36d"
+      "ad145a4cbd0c8a8a9d0d2947944d6f8e70f26647d45664be4048ca820b13128a"
     ],
     "evaluate/manager-review-gate/index.html": [
       "8d3c79172ca14f5e2b104898a3cfecf470436330f19185cc592687904707bcfe"
@@ -567,7 +567,7 @@
       "24883d676f37c8af6ec9795d33123a3beb7bb2a94c7b65462f86e62d8db555b0"
     ],
     "tools/monthly-close-controls/index.html": [
-      "6238b9a86f6ffd2697393188813ee5499e876b1a95c3118c28040441f7c396a7"
+      "dcd3bb6af098fc6220f43699eb9cc494e95af53240f6bef62c0f16dd3101283d"
     ],
     "tools/ozzit/functions/dates/index.html": [
       "05378ea3093a83cd3c37ad9d3d05d2fc8c23c179caa21f891bd9f2dda282aeeb"
@@ -609,7 +609,7 @@
       "426ac0222fa4fa318d3e53d8fb7783deb05a5fffd0f2f9ce6a96320bc07a2069"
     ],
     "tools/workpaper-review-gate/index.html": [
-      "6bad772977b42f948b7fc818edbdd9d983f938c8bdd679b53d09bb5b846a89a9"
+      "8f5b68d867103ecab46d0c861681187d16586155e5d50c5ab102b964a336c065"
     ],
     "tools/xero-trial-balance/index.html": [
       "1f19a9e064f74c884c0040cb64c8dfe4258f5d3cc105f531e46c88d5098a008c"
@@ -626,7 +626,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "1e37b36921a2f5c6bba8b8c8c11f03307d5da330d636f50f4987b81617eb2d66"
+    "sitemap.xml": "79299a3b16f574c903ff54bfc6ed3d3b32dcfb4fa6840f4bca461b83b55a8b32"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

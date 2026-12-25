@@ -86,9 +86,9 @@ Last reviewed 25 December 2026.
 
 ### Latest tool releases
 
-- Monthly Close Controls v2.0.0 25 December 2026
+- Workpaper Review Gate v1.5.0 25 December 2026
+- Monthly Close Controls v2.1.0 25 December 2026
 - Aus Accounting MCP v1.0.1 25 December 2026
-- Subcontractor ledger skills for construction and mining v0.18.0 24 December 2026
 
 ## Contributions to other projects
 

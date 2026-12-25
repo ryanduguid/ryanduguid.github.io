@@ -148,7 +148,7 @@ Boundary
 
 Requires verified income composition, distributions and ledger inputs.
 
-Try an example Source code Last commit 24 December 2026
+Try an example Source code Last commit 25 December 2026
 
 ### Ozzit
 

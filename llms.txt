@@ -4,7 +4,7 @@
 
 Canonical machine index: https://duguid.com.au/llms.txt
 
-Last reviewed 24 December 2026. Page and source-review dates are recorded on the linked pages; this index date does not renew an engine's legal review.
+Last reviewed 25 December 2026. Page and source-review dates are recorded on the linked pages; this index date does not renew an engine's legal review.
 
 Licence: Ryan Duguid’s code for this website uses Apache-2.0 (https://github.com/ryanduguid/ryanduguid.github.io/blob/main/LICENSE). His original page prose uses CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Data compilations and artwork retain their existing terms (https://duguid.com.au/licence/, plain text at https://duguid.com.au/LICENSE-DATA-AND-ARTWORK). Each tool page identifies the licence for its release or source revision. Earlier releases and third-party material keep their own terms.
 
@@ -267,9 +267,9 @@ Scope: duguid.com.au is a personal index of accounting tools. Ryan Duguid is not
 - [Ozzit Debt functions](https://duguid.com.au/tools/ozzit/functions/debt/): the same reference for the Debt module.
 - [Ozzit function reference data](https://duguid.com.au/assets/ozzit-function-reference-v3.16.0.json): the same reference as JSON.
 
-- [Monthly Close Controls](https://duguid.com.au/tools/monthly-close-controls/): compares current and prior Xero-shaped trial balance CSVs and prepares an exception report for human review. Current GitHub release v2.0.0 (25 December 2026) switches payment-check digests to keyed HMAC-SHA256; the fictional example at release 1.9.0 returns REVIEW with 9 exceptions and 6 draft client queries. It reads local files and cannot approve a close.
+- [Monthly Close Controls](https://duguid.com.au/tools/monthly-close-controls/): compares current and prior Xero-shaped trial balance CSVs and prepares an exception report for human review. Current GitHub release v2.1.0 (25 December 2026; install together with review-ready-gate 1.5.0 or later) refuses BLOCKED sign-offs, extends exception-ledger approvals across 5 more task fields, rejects status mismatches and control or formatting characters across pack commands and keeps v2.0.0 keyed HMAC-SHA256 payment-check digests; the fictional example at release 1.9.0 returns REVIEW with 9 exceptions and 6 draft client queries. It reads local files and cannot approve a close.
 
-- [Workpaper Review Gate](https://duguid.com.au/tools/workpaper-review-gate/): local readiness gate for BAS, month-end and year-end folders. Flags a missing artefact, incomplete self-review or unbalanced trial balance before manager review; it cannot stop a pack being forwarded. READY is not sign-off.
+- [Workpaper Review Gate](https://duguid.com.au/tools/workpaper-review-gate/): local readiness gate for BAS, month-end and year-end folders. Current GitHub release v1.5.0 (25 December 2026; install together with monthly-close-control-plane 2.1.0 or later; 1.4.2 is the final PyPI release) verifies extended exception-ledger approvals, refuses control or formatting characters in view, queue and compare (gate writes U+FFFD) and records entity IDs in audit logs. Flags a missing artefact, incomplete self-review or unbalanced trial balance before manager review; it cannot stop a pack being forwarded. READY is not sign-off.
 - [Xero trial balance CSV export tool](https://duguid.com.au/tools/xero-trial-balance/): pulls the trial balance from the Xero reporting API and refuses to write a file unless the month movement and the year-to-date figures both balance. Read-only scopes.
 - [ATO small business benchmark comparison tool](https://duguid.com.au/tools/ato-benchmarks/): maps a profit and loss to the ATO benchmark categories and shows whether each ratio falls inside the published range. Runs offline with no network call.
 - [TheWIPTally construction WIP schedule](https://duguid.com.au/tools/wip-schedule/): deterministic AASB 15 cost-to-cost WIP from a contract CSV. Contract assets and liabilities are per contract and never netted. Review aid, not a determination.
