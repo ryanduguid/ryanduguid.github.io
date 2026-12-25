@@ -451,8 +451,10 @@ fn run_checks(
             summary.push_str(&format!("  exit {code}: {line}\n"));
         }
         host.say(&summary);
-        // sys.exit(code) with the first failure's code: the platform keeps the low byte.
-        return Ok(code as u8);
+        // Match sys.exit(code)'s low-byte mapping, but never wrap a non-zero child
+        // code whose low byte is 0 (such as 256 or Windows NTSTATUS 0xc0000100) to 0.
+        let exit = code as u8;
+        return Ok(if exit == 0 { 1 } else { exit });
     }
     host.say(if offline {
         "site checks passed (external links skipped)\n"
