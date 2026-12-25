@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { TOOL_KIT, checked } from './webmcp-kit.mjs';
+import { TOOL_KIT } from './webmcp-kit.mjs';
 import { incomeTaxTool, takeHomePayTool, salaryPackagingTool, novatedLeaseTool, bonusWithholdingTool } from './webmcp-individual-pay.mjs';
 import {
   concessionalCatchUpTool, fhssTool, governmentSuperTool, lumpSumArrearsTool, studyLoanTool, workExpensesTool,
@@ -17,157 +17,13 @@ import { helpIndexationTool } from './webmcp-individual-help.mjs';
 import { essDiscountTool } from './webmcp-individual-ess.mjs';
 
 export { TOOL_KIT };
+export { depreciationTools } from './webmcp-depreciation.mjs';
+export { levyTools } from './webmcp-levy.mjs';
+export { ozzitTools } from './webmcp-ozzit.mjs';
 /** @typedef {import('./webmcp-kit.mjs').Schema} Schema */
 /** @typedef {import('./webmcp-kit.mjs').ToolKit} ToolKit */
 
-const { text, choice, whole, record, tool, dollars, dollarsOnly, centsText, INDIVIDUAL, INCOME_TEST_INPUTS } = TOOL_KIT;
-
-/**
- * WebMCP descriptor for the depreciation rates page's decline in value calculator.
- * @param {Pick<typeof import('./depreciation-rates.mjs'), 'parseCents' | 'parseLife' | 'parseUse' | 'rates' | 'schedule'>} depreciation
- */
-export function depreciationTools({ parseCents, parseLife, parseUse, rates, schedule }) {
-  return {
-    declineInValue: tool({
-      name: 'calculate_decline_in_value',
-      title: 'Depreciating asset decline in value calculator',
-      description: 'Decline in value in AUD of one depreciating asset for each income year from the year it was first used '
-        + 'or installed ready for use to the year asked for, by prime cost (section 40-75 ITAA 1997) or diminishing '
-        + 'value (section 40-72, 200%), and the deduction for its taxable use, each rounded half up to the cent. '
-        + 'Income years end on 30 June. It assumes the asset is held all of each later year with no second element '
-        + 'of cost, and does not cover assets first held before 10 May 2006, pools or immediate write-offs.',
-      inputSchema: record({
-        cost: text('cost', 'Cost in AUD with at most 2 decimal places, for example "1500".'),
-        effectiveLife: text('life', 'Effective life in years: whole years, a decimal or a fraction as the determination prints it, for example "10", "7.5" or "6 2/3".'),
-        startDate: text('date', 'Day the asset was first used or installed ready for use, as YYYY-MM-DD, on or after 2006-05-10.'),
-        incomeYearEnding: whole(2007, 2300, 'Last income year to work out, by the year in which it ends on 30 June, for example 2027 for 2026-27.'),
-        method: choice(['prime-cost', 'diminishing-value'], 'prime-cost or diminishing-value.'),
-        taxableUse: text('percent', 'Taxable use in per cent from 0 to 100 with at most 2 decimal places; "100" when omitted.'),
-      }, ['cost', 'effectiveLife', 'startDate', 'incomeYearEnding', 'method']),
-      run({ cost, effectiveLife, startDate, incomeYearEnding, method, taxableUse = '100' }) {
-        const life = parseLife(effectiveLife);
-        const lines = schedule({
-          cost: parseCents(cost), life, start: startDate, yearEnd: incomeYearEnding, method, use: parseUse(taxableUse),
-        });
-        return {
-          method, rate: method === 'prime-cost' ? rates(life).primeCost : rates(life).diminishingValue,
-          years: lines.map((line) => ({
-            incomeYear: `${line.yearEnd - 1}-${String(line.yearEnd % 100).padStart(2, '0')}`, daysHeld: line.days,
-            openingValue: centsText(line.opening), declineInValue: centsText(line.decline), deduction: centsText(line.deduction),
-            closingValue: centsText(line.closing),
-          })),
-          currency: 'AUD', source: 'https://duguid.com.au/tools/depreciation-rates/#deduction',
-        };
-      },
-    }),
-  };
-}
-
-const BONUS = record({
-  amount: text('amount', 'Bonus or incentive amount paid in the month, in AUD.'),
-  frequency: choice(['weekly', 'fortnightly', 'monthly', 'quarterly', 'halfYearly', 'annually'], 'How often the bonus is paid.'),
-}, ['amount', 'frequency']);
-
-const LEVY_MONEY = 'in AUD with at most 2 decimal places; "0" when omitted.';
-
-/** The levy tool's inputs: the page form's fields, by the same names. */
-const LEVY_INPUTS = record({
-  reportingMonth: text('month', 'Month the wages were paid, as YYYY-MM, from 2023-07.'),
-  branch: choice(['baseRate', 'annual', 'casual'], 'How the employee is paid: baseRate (section 3B(1)), annual (an annual salary, section 3B(2)) or casual (section 3B(3)).'),
-  baseRate: text('amount', `Base rate of pay for the month (baseRate branch), ${LEVY_MONEY}`),
-  overtime: text('amount', `Overtime and penalty rates for the month (baseRate branch), ${LEVY_MONEY}`),
-  allowances: text('amount', `Allowances for the month (baseRate branch), ${LEVY_MONEY}`),
-  annualSalary: text('amount', `Annual salary paid for the month (annual branch), ${LEVY_MONEY}`),
-  casualBasePay: text('amount', `Casual base rate pay for the month (casual branch), ${LEVY_MONEY}`),
-  casualLoading: text('amount', `Casual loading for the month (casual branch), ${LEVY_MONEY}`),
-  ordinaryPay: text('amount', `All-in ordinary rate pay for the month (casual branch), ${LEVY_MONEY}`),
-  sacrificed: text('amount', `Salary sacrificed in the month, ${LEVY_MONEY}`),
-  instrumentSpecifiesLoading: { type: 'boolean', description: 'Casual branch: an industrial instrument specifies a casual loading.' },
-  loadingQuantifiable: { type: 'boolean', description: 'Casual branch: that loading can be quantified separately from the ordinary rate.' },
-  bonuses: { type: 'array', maxItems: 20, items: BONUS, description: 'Bonuses and incentive payments in the month, with how often each is paid.' },
-}, ['reportingMonth', 'branch']);
-
-/**
- * WebMCP descriptor for the Coal LSL levy calculator.
- * @param {{computeEntry: (entry: Record<string, unknown>) => {branch: string, eligibleWagesCents: number,
- *   formulaA?: number, formulaB?: number, winner?: string, ignored?: string[]}, levyCents: (cents: number) => number}} levy
- */
-export function levyTools({ computeEntry, levyCents }) {
-  return {
-    levy: tool({
-      name: 'calculate_coal_lsl_levy',
-      title: 'Coal LSL levy calculator',
-      description: 'Eligible wages in AUD for one employee\'s month under section 3B of the Coal Mining Industry (Long '
-        + 'Service Leave) Payroll Levy Collection Act 1992 and the 2.7% payroll levy on them, rounded half up to '
-        + 'the cent at the last step. The 2.7% rate applies to wages paid from July 2023; earlier months are '
-        + 'refused. Bonuses count only where paid at least monthly. It does not decide whether '
-        + 'the employer or employee is in the coal mining industry.',
-      inputSchema: LEVY_INPUTS,
-      run({ bonuses = [], ...fields }) {
-        const result = computeEntry({
-          ...fields, bonuses: bonuses.map((/** @type {{amount: string, frequency: string}} */ b) => ({ ...b, amount: Number(b.amount) })),
-          ...Object.fromEntries(['baseRate', 'overtime', 'allowances', 'annualSalary', 'casualBasePay', 'casualLoading',
-            'ordinaryPay', 'sacrificed'].map((name) => [name, Number(fields[name] ?? '0')])), // eslint-disable-line security/detect-object-injection -- name is one of the fixed field names listed here
-        });
-        // Formula B keeps quarter cents for the levy; shown, a figure is rounded half up to the cent as on the page.
-        const cent = (/** @type {number} */ cents) => dollars(Math.round(cents) / 100);
-        return {
-          section: result.branch, reportingMonth: fields.reportingMonth,
-          eligibleWages: cent(result.eligibleWagesCents), levy: dollars(levyCents(result.eligibleWagesCents) / 100),
-          // computeEntry sets formulaA, formulaB and winner together, so Number() never sees undefined here.
-          ...(result.winner ? { formulaA: cent(Number(result.formulaA)), formulaB: cent(Number(result.formulaB)), greaterOf: result.winner } : {}),
-          ...(result.ignored?.length ? { ignored: result.ignored } : {}),
-          rate: '2.7%', currency: 'AUD', source: 'https://duguid.com.au/tools/coal-lsl-levy/',
-        };
-      },
-    }),
-  };
-}
-
-// Lambda is written as \u03bb in this file: the site's font checks treat a
-// literal character in a page script as text that page can show.
-/** A function name as people type it: no `oz.` prefix, no lambda, no case.
- * @param {unknown} name */
-const functionKey = name => String(name).trim().replace(/^oz\./i, '').replace(/\u03bb/g, '').toLowerCase();
-
-/**
- * WebMCP descriptor that looks up one Ozzit formula in the published function reference.
- * @param {() => Promise<{modules: Array<{module: string, functions: Array<Record<string, any>>}>}>} loadReference
- * @param {string} pageBase the module pages' path, ending in a slash
- */
-export function ozzitTools(loadReference, pageBase = '/tools/ozzit/functions/') {
-  const inputSchema = record({ name: { type: 'string', minLength: 1, maxLength: 80, description: 'Function name, for example "oz.Amortise\u03bb", "Amortise" or "GSTExtract".' } }, ['name']);
-  return {
-    lookup: {
-      name: 'ozzit_function',
-      title: 'Ozzit function reference',
-      description: 'Look up one Ozzit Excel LAMBDA function by name and return its signature, parameters, notes '
-        + 'and worked examples from the released workbook help. Reference only: it calculates nothing and does '
-        + 'not decide an accounting treatment. General information only, not advice.',
-      inputSchema,
-      annotations: { readOnlyHint: true, untrustedContentHint: true },
-      /** @param {{name?: unknown}} [input] */
-      async execute(input = {}) {
-        const name = input?.name;
-        if (typeof name !== 'string' || !name.trim()) throw new Error('name must be a function name.');
-        checked(input, inputSchema, 'input');
-        const key = functionKey(name);
-        const reference = await loadReference();
-        for (const { module, functions } of reference.modules) {
-          const found = functions.find(f => functionKey(f.name) === key);
-          if (!found) continue;
-          const anchor = 'oz-' + key.replace(/[^a-z0-9]/g, '');
-          return {
-            name: found.name, module, signature: 'oz.' + found.signature, summary: found.summary,
-            description: found.description, parameters: found.parameters, notes: found.notes,
-            examples: found.examples, source: `https://duguid.com.au${pageBase}${module.toLowerCase()}/#${anchor}`,
-          };
-        }
-        throw new Error(`No Ozzit function is named ${name.trim()}.`);
-      },
-    },
-  };
-}
+const { text, choice, whole, record, tool, dollars, dollarsOnly, INDIVIDUAL, INCOME_TEST_INPUTS } = TOOL_KIT;
 
 const SOLE_TRADER_DESCRIPTION = 'What an Australian resident sole trader sets aside in AUD for a full income year: the income '
   + 'tax, Medicare levy, any Medicare levy surcharge and study loan repayment that the business profit adds to any wages, '

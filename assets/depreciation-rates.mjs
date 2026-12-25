@@ -54,16 +54,27 @@ function singular(word) {
 }
 
 /** A singular word without the ending that makes it an action or a doer, so that
- * 'conditioner' and 'conditioning' meet. At least 4 letters stay. @param {string} word */
-function stem(word) {
-  const one = singular(word);
+ * 'conditioner' and 'conditioning' meet. At least 4 letters stay. @param {string} one */
+function stemOf(one) {
   const ending = ['ing', 'er', 'ed'].find((end) => one.endsWith(end) && one.length - end.length > 3);
   return ending ? one.slice(0, -ending.length) : one;
 }
 
-/** @param {string} text @returns {Term[]} */
-function terms(text) {
-  return words(text).map((word) => ({ word, one: singular(word), stem: stem(word) }));
+/** @type {Term[]} */
+const EMPTY_TERMS = [];
+
+/** @param {string} text @param {Map<string, Term>} [cache] @returns {Term[]} */
+function terms(text, cache) {
+  const list = words(text);
+  if (!list.length) return EMPTY_TERMS;
+  return list.map((word) => {
+    const cached = cache?.get(word);
+    if (cached) return cached;
+    const one = singular(word);
+    const term = { word, one, stem: stemOf(one) };
+    cache?.set(word, term);
+    return term;
+  });
 }
 
 /** Everyday words and the instrument's words for the same thing. Plain synonyms only: a
@@ -95,24 +106,33 @@ function outsideBrackets(text) {
  */
 export function* tableEntries(tables) {
   let id = 0;
+  /** @type {Map<string, Term>} */
+  const cache = new Map();
   /** @param {'A' | 'B'} table @param {string} division @param {SourceSection} section */
   function* sectionEntries(table, division, section) {
     /** @type {string[]} */
     const path = [];
+    /** @type {Term[][]} */
+    const aboveStack = [];
     const name = section.heading ?? '';
-    const around = terms(`${name} ${division}`);
+    const around = terms(`${name} ${division}`, cache);
     for (const [index, [asset, depth, life, months, flags, updated]] of section.rows.entries()) {
       path.length = depth;
+      aboveStack.length = depth;
+      const own = terms(asset, cache);
+      const above = depth === 0 ? EMPTY_TERMS : (aboveStack[depth - 1] ?? EMPTY_TERMS);
       const below = index + 1 < section.rows.length ? section.rows[index + 1][1] : 0;
       yield {
         id: id++, table, division, section: name,
-        note: section.note, path: [...path], asset, depth, life, months,
+        note: section.note, path: [...path], asset, depth,
+        life, months,
         capped: flags.includes('#'), updated,
         heading: life === null && below > depth,
-        own: terms(asset), above: terms(path.join(' ')), around,
-        size: words(outsideBrackets(asset)).length,
+        own, above, around,
+        size: asset.includes('(') ? words(outsideBrackets(asset)).length : own.length,
       };
       path[depth] = asset.replace(/:$/, '');
+      aboveStack[depth] = depth === 0 ? own : [...above, ...own];
     }
   }
   for (const division of tables.table_a) {
@@ -170,6 +190,203 @@ function queryTerms(query) {
 }
 
 /**
+ * @typedef {{
+ *   length: number,
+ *   dictWords: string[],
+ *   dictOnes: string[],
+ *   dictStems: string[],
+ *   dictPostings: number[][],
+ *   groupMarks: Int32Array,
+ *   groupStamp: number,
+ *   wayMarks: Int32Array,
+ *   wayStamp: number,
+ * }} SearchIndex
+ */
+
+/** @type {WeakMap<Entry[], SearchIndex>} */
+const searchIndexes = new WeakMap();
+
+/** Builds an inverted index mapping each unique word to the entry indices containing it.
+ * @param {Entry[]} entries @returns {SearchIndex} */
+function buildSearchIndex(entries) {
+  /** @type {Map<string, {one: string, stem: string, postings: number[]}>} */
+  const byWord = new Map();
+  /** @param {Term[]} list @param {number} entryIndex */
+  const addTerms = (list, entryIndex) => {
+    for (const term of list) {
+      let bucket = byWord.get(term.word);
+      if (!bucket) {
+        bucket = { one: term.one, stem: term.stem, postings: [entryIndex] };
+        byWord.set(term.word, bucket);
+      } else if (bucket.postings[bucket.postings.length - 1] !== entryIndex) {
+        bucket.postings.push(entryIndex);
+      }
+    }
+  };
+  for (let i = 0; i < entries.length; i += 1) {
+    const entry = entries[i];
+    addTerms(entry.own, i);
+    addTerms(entry.above, i);
+    addTerms(entry.around, i);
+  }
+  const count = byWord.size;
+  /** @type {string[]} */
+  const dictWords = new Array(count);
+  /** @type {string[]} */
+  const dictOnes = new Array(count);
+  /** @type {string[]} */
+  const dictStems = new Array(count);
+  /** @type {number[][]} */
+  const dictPostings = new Array(count);
+  let at = 0;
+  for (const [word, bucket] of byWord) {
+    dictWords[at] = word;
+    dictOnes[at] = bucket.one;
+    dictStems[at] = bucket.stem;
+    dictPostings[at] = bucket.postings;
+    at += 1;
+  }
+  return {
+    length: entries.length,
+    dictWords, dictOnes, dictStems, dictPostings,
+    groupMarks: new Int32Array(entries.length), groupStamp: 0,
+    wayMarks: new Int32Array(entries.length), wayStamp: 0,
+  };
+}
+
+/** @param {Entry[]} entries @returns {SearchIndex} */
+function searchIndex(entries) {
+  let index = searchIndexes.get(entries);
+  if (!index || index.length !== entries.length) {
+    index = buildSearchIndex(entries);
+    searchIndexes.set(entries, index);
+  }
+  return index;
+}
+
+/** Matching posting lists in the dictionary for one query term.
+ * @param {SearchIndex} index @param {Term} term */
+function matchTermLists(index, term) {
+  const { dictWords, dictOnes, dictStems, dictPostings } = index;
+  const qOne = term.one;
+  const qStem = term.stem;
+  const checkInside = qOne.length > 3;
+  /** @type {number[][]} */
+  const lists = [];
+  let est = 0;
+  for (let w = 0; w < dictWords.length; w += 1) {
+    if (
+      dictOnes[w] === qOne
+      || dictStems[w] === qStem
+      || dictWords[w].startsWith(qOne)
+      || (checkInside && dictWords[w].includes(qOne))
+    ) {
+      const postings = dictPostings[w];
+      lists.push(postings);
+      est += postings.length;
+    }
+  }
+  return { lists, est };
+}
+
+/** Intersects posting lists for a multi-term synonym phrase.
+ * @param {SearchIndex} index @param {{lists: number[][], est: number}[]} parts @returns {number[]} */
+function intersectWay(index, parts) {
+  const sorted = [...parts].sort((a, b) => a.est - b.est);
+  const { wayMarks } = index;
+  let stamp = (index.wayStamp += 1);
+  /** @type {number[]} */
+  let hits = [];
+  for (const list of sorted[0].lists) {
+    for (const idx of list) {
+      if (wayMarks[idx] !== stamp) {
+        wayMarks[idx] = stamp;
+        hits.push(idx);
+      }
+    }
+  }
+  for (let k = 1; k < sorted.length; k += 1) {
+    if (!hits.length) return hits;
+    const prev = stamp;
+    stamp = (index.wayStamp += 1);
+    /** @type {number[]} */
+    const next = [];
+    for (const list of sorted[k].lists) {
+      for (const idx of list) {
+        if (wayMarks[idx] === prev) {
+          wayMarks[idx] = stamp;
+          next.push(idx);
+        }
+      }
+    }
+    hits = next;
+  }
+  return hits;
+}
+
+/** Candidate entry indices that match every query group through at least one synonym path.
+ * @param {Entry[]} entries @param {Term[][][]} wanted @returns {number[]} */
+function candidateIndices(entries, wanted) {
+  const index = searchIndex(entries);
+  /** @type {{ways: number[][][], est: number}[]} */
+  const groups = [];
+  for (const ways of wanted) {
+    /** @type {number[][][]} */
+    const surviving = [];
+    let groupEst = 0;
+    for (const way of ways) {
+      const matched = way.map((term) => matchTermLists(index, term));
+      if (matched.some((part) => !part.lists.length)) continue;
+      if (matched.length === 1) {
+        surviving.push(matched[0].lists);
+        groupEst += matched[0].est;
+      } else {
+        const hits = intersectWay(index, matched);
+        if (!hits.length) continue;
+        surviving.push([hits]);
+        groupEst += hits.length;
+      }
+    }
+    if (!surviving.length) return [];
+    groups.push({ ways: surviving, est: groupEst });
+  }
+  groups.sort((a, b) => a.est - b.est);
+  const { groupMarks } = index;
+  let stamp = (index.groupStamp += 1);
+  /** @type {number[]} */
+  let candidates = [];
+  for (const wayLists of groups[0].ways) {
+    for (const list of wayLists) {
+      for (const idx of list) {
+        if (groupMarks[idx] !== stamp) {
+          groupMarks[idx] = stamp;
+          candidates.push(idx);
+        }
+      }
+    }
+  }
+  for (let g = 1; g < groups.length; g += 1) {
+    if (!candidates.length) return [];
+    const prev = stamp;
+    stamp = (index.groupStamp += 1);
+    /** @type {number[]} */
+    const next = [];
+    for (const wayLists of groups[g].ways) {
+      for (const list of wayLists) {
+        for (const idx of list) {
+          if (groupMarks[idx] === prev) {
+            groupMarks[idx] = stamp;
+            next.push(idx);
+          }
+        }
+      }
+    }
+    candidates = next;
+  }
+  return candidates;
+}
+
+/**
  * The entries that hold every word of the query, best first. A word found in the asset's
  * own description counts for more than one found in the headings above it, and that for
  * more than one found in the name of its industry. A description that starts with a query
@@ -180,11 +397,14 @@ function queryTerms(query) {
  */
 export function search(entries, query) {
   const wanted = queryTerms(query);
-  if (!wanted.length) return [];
+  if (!wanted.length || !entries.length) return [];
+  const candidates = candidateIndices(entries, wanted);
+  if (!candidates.length) return [];
   const sought = wanted.flat(2);
   /** @type {{entry: Entry, score: number}[]} */
   const found = [];
-  for (const entry of entries) {
+  for (const idx of candidates) {
+    const entry = entries[idx];
     let score = 0;
     for (const ways of wanted) {
       let best = 0;
@@ -216,9 +436,12 @@ export function search(entries, query) {
  * @returns {CompareName[]}
  */
 export function compareEntries(rows) {
-  return rows.map(([label, url, count]) => ({
-    label, url, rows: count, own: terms(label), size: words(label).length,
-  }));
+  /** @type {Map<string, Term>} */
+  const cache = new Map();
+  return rows.map(([label, url, count]) => {
+    const own = terms(label, cache);
+    return { label, url, rows: count, own, size: own.length };
+  });
 }
 
 /**

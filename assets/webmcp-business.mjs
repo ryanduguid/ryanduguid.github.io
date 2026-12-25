@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { TOOL_KIT } from './webmcp-core.mjs';
+import { TOOL_KIT } from './webmcp-kit.mjs';
 
 const loaders = new Map();
 function cohort(names, load) {
