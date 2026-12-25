@@ -61,6 +61,16 @@ Part years of service are refused | Redundancy payment $48,000.00 after 5.5 year
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What is the tax-free limit for a genuine redundancy payment in 2026-27?
+
+For 2026-27, a genuine redundancy or early retirement scheme payment is tax-free up to $13,598 plus $6,801 for each completed year of service. Amounts above that limit are treated as a code R employment termination payment.
+
+### Are unused annual leave and long service leave withheld under Schedule 11?
+
+No. Unused leave on termination is withheld separately under Schedule 7, though lump-sum leave payments still count in other taxable payments when working out the whole-of-income cap for code O ETPs.
+
 ## Related
 
 - Unused leave on termination

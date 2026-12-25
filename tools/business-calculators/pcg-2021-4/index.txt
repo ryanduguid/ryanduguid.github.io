@@ -59,6 +59,16 @@ A failed Gateway 2 is refused | Gateway 2 failed; entitlement $600,000.00, retur
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What are the 2 gateways required before scoring under PCG 2021/4?
+
+The arrangement must be commercially driven (Gateway 1) and have no high-risk features (Gateway 2). If either gateway fails, paragraph 12 makes the risk assessment framework unavailable and the scorer returns no score.
+
+### Which risk factors determine the green, amber and red risk zones?
+
+The PCG 2021/4 risk scorer rates up to 3 factors from 1 to 6 under Table 1 at paragraph 76. The factors are the share of firm profit returned personally, the total effective tax rate across the group and, where practical to benchmark, remuneration against commercial benchmark remuneration.
+
 ## Related
 
 - PCG 2021/4 allocation calculator

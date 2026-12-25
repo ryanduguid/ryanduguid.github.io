@@ -85,6 +85,16 @@ More repayments than years of the term | Made 2022-10-01, $100,000.00, 7 years, 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the Division 7A loan schedule handle 7-year and 25-year complying loans?
+
+The Division 7A loan schedule models each income year from the year after the loan was made to maturity, calculating each minimum yearly repayment under subsection 109E(6), annual interest at the ATO benchmark rate, principal reduction and closing balance at 30 June.
+
+### What happens if an entered repayment is below the minimum yearly repayment?
+
+The calculator reports the shortfall taken to be a dividend for that income year (limited by section 109Y to distributable surplus) and stops the complying schedule at that year.
+
 ## Related
 
 - Division 7A benchmark interest rate
@@ -222,6 +232,16 @@ Owned more than 15 years and active for 2,738 days is refused | Individual; boug
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which Division 152 basic conditions and concessions does this checker test?
+
+The CGT small business concessions checker tests the subsection 152-10(1) basic conditions: CGT small business entity under $2 million turnover, maximum net asset value test or passively held asset, plus the active asset test. It then reports eligibility for the 15-year exemption, 50% active asset reduction, $500,000 retirement exemption and small business roll-over.
+
+### Does it tell you whether a retirement exemption amount must be paid to super?
+
+Yes. For an individual under age 55 just before the choice, it notes that the exempt amount must be contributed to a complying superannuation fund or RSA.
+
 ## Related
 
 - Capital gains tax calculator
@@ -339,6 +359,16 @@ A payer entered in 2 rows is one source and one unrelated client | Sole trader; 
 An agent’s payments are checked before a determination settles the question | Sole trader; determination in force; payers $100.00; agent, $100.01 commission of $100.00 | Refused: enter the principal’s payments and the part of them that is commission or performance fees
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### In what order does the PSI rules checker apply Divisions 84 to 87?
+
+The PSI rules checker checks whether income is personal services income under section 84-5, excludes employees and section 85-35(2) religious practitioners and applies any personal services business determination in force. It then tests the results test (subsection 87-18(1)), the 80% rule and the unrelated clients, employment and business premises tests.
+
+### What if 80% or more of personal services income comes from one payer?
+
+Unless the individual passes the results test or holds a personal services business determination from the Commissioner, the other 3 personal services business tests cannot self-assess an exclusion and Divisions 85 and 86 apply.
 
 ## Related
 

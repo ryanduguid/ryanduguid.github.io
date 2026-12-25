@@ -120,6 +120,16 @@ Leave of 52 weeks: refused | 2026-27; 38 hours a week; salary $100,000.00, 50 we
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When does a contractor attract 12% super guarantee under section 12(3)?
+
+Under section 12(3) of the Superannuation Guarantee (Administration) Act 1992, an individual contractor is treated as an employee for super guarantee when 4 conditions hold. The contract must be with the person, give no right to delegate, not pay for a result and have labour above half the fee.
+
+### What on-costs are included in the employee versus contractor comparison?
+
+For 2021-22 to 2026-27, it compares annual employer cost (including salary, leave and leave loading, super guarantee, payroll tax, workers compensation and GST credits) with individual after-tax take-home pay.
+
 ## Related
 
 - Staff cost calculator
@@ -795,6 +805,16 @@ Withholding of exactly $8.50 rounds up to the next dollar | Redundancy payment $
 Part years of service are refused | Redundancy payment $48,000.00 after 5.5 years, other code R $0.00, code O $0.00, other payments $0.00, born 1 August 1996 | Refused: enter a whole number between 0 and 150
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What is the tax-free limit for a genuine redundancy payment in 2026-27?
+
+For 2026-27, a genuine redundancy or early retirement scheme payment is tax-free up to $13,598 plus $6,801 for each completed year of service. Amounts above that limit are treated as a code R employment termination payment.
+
+### Are unused annual leave and long service leave withheld under Schedule 11?
+
+No. Unused leave on termination is withheld separately under Schedule 7, though lump-sum leave payments still count in other taxable payments when working out the whole-of-income cap for code O ETPs.
 
 ## Related
 

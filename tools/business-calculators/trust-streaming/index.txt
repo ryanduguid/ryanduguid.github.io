@@ -105,6 +105,16 @@ Franking credits above 30/70 of the distributions: refused | other trust income 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the trust streaming calculator allocate capital gains and franked distributions?
+
+The trust streaming calculator applies Subdivision 115-C (section 115-228) for streamed capital gains and Subdivision 207-B (section 207-58) for streamed franked distributions. It then shares remaining unstreamed net income by adjusted Division 6 percentages under section 95(1) of the ITAA 1936.
+
+### How is trust income with no presently entitled beneficiary taxed?
+
+The trustee is assessed under section 99A of the ITAA 1936 at 45% (before Medicare levy under section 251S(1)(c)), reduced by the trustee’s share of franking credit tax offsets.
+
 ## Related
 
 - Trust loss tests checker

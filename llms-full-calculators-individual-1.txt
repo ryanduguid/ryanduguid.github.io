@@ -194,6 +194,16 @@ At a $500,000 balance nothing is carried forward and $10,000 is excess | 2024-25
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Who can use carry-forward unused concessional super contributions?
+
+Under section 291-20, a member whose total superannuation balance at 30 June of the previous income year was under $500,000 can apply unused concessional cap amounts from the previous 5 years, oldest year first. Those amounts sit on top of that year’s general concessional cap ($30,000 for 2024-25 and 2025-26, $32,500 for 2026-27).
+
+### Does this calculator cover the July 2026 transitional super relief and downsizer test?
+
+Yes. For 2026-27 it accounts for qualifying June 2026 quarter employer super paid between 1 and 28 July 2026 under section 291-25 of the Income Tax (Transitional Provisions) Act 1997 and includes an optional section 292-102 ITAA 1997 downsizer contribution eligibility test.
+
 ## Related
 
 - Division 293 tax calculator
@@ -802,6 +812,16 @@ ATO example 4: Branson, 2024-25, at 5.5% by section 154-20 | 2024-25: taxable in
 2020-21 a dollar below 10% | 2020-21: taxable income $136,739 | Repayment income $136,739.00, repayment $12,990.21
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What is the compulsory HELP repayment threshold for 2026-27?
+
+For 2026-27 under section 154-20 of the Higher Education Support Act 2003, compulsory repayments start above $69,528 of repayment income at 15 cents per dollar up to $129,717, then 17 cents per dollar, capped at 10% of total repayment income.
+
+### What components are included in HELP repayment income?
+
+Repayment income is taxable income plus reportable fringe benefits, total net investment losses, reportable super contributions and exempt foreign employment income.
 
 ## Related
 

@@ -80,6 +80,16 @@ Ownership transferring without a useful life is refused | 60 monthly payments of
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How are the AASB 16 lease liability and right-of-use asset measured at commencement?
+
+Under paragraph 26, the lease liability is the present value of unpaid lease payments plus expected residual value guarantees or reasonably certain purchase options. Under paragraph 24, the right-of-use asset adds payments at or before commencement and initial direct costs, less incentives received, plus restoration costs.
+
+### Does the calculator compare leasing with hire purchase and buying outright?
+
+Yes. Alongside annual AASB 16 interest, depreciation and journal entries, it compares the lease against hire purchase and an outright purchase after GST and income tax.
+
 ## Related
 
 - Hire purchase and chattel mortgage schedule
@@ -234,6 +244,16 @@ The effect on tax before 2024-25 is refused | 2023-24; legal interest 1; held fr
 2027-28 is refused | 2027-28; legal interest 1; held from 1 July 2020; 365 days let or available; rental income $0.00; expenses apportioned by days $0.00; expenses solely for renting $0.00; borrowing expenses $0.00 | Refused: choose an income year from 2020-21 to 2026-27. From 2027-28 s 26-155 can limit residential rental deductions, which this calculator does not work out
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does the rental property calculator apportion expenses and mixed-use loans?
+
+General holding expenses are apportioned by days let or available over days held, whilst solely rental costs are claimed in full for your legal interest. Mixed-use loan interest is apportioned by both the rental share of principal and the time-based share, and the calculator refuses loans with redraws or further drawings in the year.
+
+### Which income years and ATO rules does it cover?
+
+The rental property calculator models one residential rental property and one owner for 2020-21 to 2026-27 across the ATO worksheet lines, including Division 43 capital works, section 40-27 second-hand assets, denied residential travel and the effect on tax from 2024-25.
 
 ## Related
 
@@ -449,6 +469,16 @@ Works begun on 15 September 1987 are refused | 2025-26 capital works; constructi
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What rates apply to a low-value pool versus a general small business pool?
+
+Under section 40-440, a low-value pool declines at 18.75% for low-cost assets and second-element costs added during the year and 37.5% for the opening balance and added low-value assets. A general small business pool uses 15% for current-year additions and 30% for the opening balance, plus the low pool value write-off.
+
+### Does this page also calculate Division 43 capital works deductions?
+
+Yes. For 2020-21 to 2026-27 it calculates Division 43 capital works at 2.5% or 4% pro-rated by days used (up to 365, or 366 in 2023-24) over 365.
+
 ## Related
 
 - Depreciation rates and effective lives
@@ -541,6 +571,16 @@ A medium sized business’s asset first used after 30 June 2021 is not written o
 Acquired on budget day 6 October 2020 is refused: the result turns on the time | 2020-21; a small business entity using simplified depreciation; first acquired 6 October 2020, first used 1 January 2021; cost $50,000.00, taxable use 100% | Refused: the result turns on whether the asset was first acquired before or after 7.30 pm on 6 October 2020 (legal time in the ACT), and the calculator takes dates only
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What is the instant asset write-off threshold for 2025-26 and 2026-27?
+
+For a small business entity with aggregated turnover under $10 million using simplified depreciation, an eligible asset costing less than $20,000 first used or installed ready for use in 2025-26 or 2026-27 is written off in full to its taxable purpose proportion.
+
+### What happens if an asset costs $20,000 or more?
+
+The asset does not qualify for the instant asset write-off and is allocated to the general small business pool instead, even if the taxable purpose proportion is below $20,000.
 
 ## Related
 
@@ -732,6 +772,16 @@ The ATO’s example: Tony’s break in the novation from 1 May 2025 is a new com
 A first retail sale after the FBT year comes after every benefit in it, so its luxury car tax does not count | Battery electric, current employee, first held and used 2026-04-01, first retail sale 2027-04-01 at $100,000.00; FBT year ending 31 March 2027 | Exempt, sale in 2026-27, after the FBT year
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does the FBT car calculator compare the statutory formula and operating cost methods?
+
+For the FBT year ending 31 March 2027 (365 days), the statutory formula applies 20% to the base value pro-rated by days available less employee contributions; the operating cost method multiplies operating costs by the private-use share less contributions.
+
+### Does it check the electric car FBT exemption and gross-up rates?
+
+Yes. It tests the electric car exemption conditions and applies the Type 1 (2.0802) or Type 2 (1.8868) gross-up rate and 47% FBT rate for non-exempt cars.
 
 ## Related
 

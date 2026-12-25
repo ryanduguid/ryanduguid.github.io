@@ -7040,6 +7040,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+25 December 2026 | Added Common questions and matching FAQPage structured data to 30 calculators across business calculators and individual tax calculators, covering GST, Payday Super, payroll tax, land tax, company tax, franking, FBT, Division 7A, rental property, CGT concessions, trusts, PSI, professional firm profits, leases, instant asset write-off, depreciation pools, SMSFs, business structures, termination payments, contractors, fuel tax credits, R&D, Division 293, Division 296, super caps, study loans, novated leases and work expenses.
 25 December 2026 | Updated the Reformed Agent page and llms.txt from v0.25.8 to v0.25.9, which hardens shell-input approval and command-policy checks and drops a cut trailing chunk during background output truncation when no safe newline, space or tab boundary remains so a cut secret suffix cannot bypass redaction.
 25 December 2026 | Updated Monthly Close Controls, Workpaper Review Gate, Evaluations and machine indexes for paired releases monthly-close-control-plane/v2.1.0 (refusing BLOCKED sign-offs, extending exception-ledger approval coverage across 5 more task fields and rejecting status mismatches and control or formatting characters across pack commands) and review-ready-gate/v1.5.0 (verifying the extended approvals, refusing control or formatting characters in view, queue and compare whilst gate replaces them with U+FFFD, recording ledger or explicit entity IDs in audit logs with a key of at least 16 bytes and accepting --audit-key-env), and reproduced the Workpaper Review Gate fictional BAS example on the v1.5.0 Windows executable.
 25 December 2026 | Updated the Aus Accounting MCP guide, Works with Claude, MCP Server Card, Monthly Close Controls, known limitations, release record and machine indexes for aus-accounting-mcp/v1.0.1 (native executable linking australian-tax-calculators/v2.3.7 and gst-review/v1.3.0, fixing unknown-field refusals on all 181 worksheets and unwritable --audit-log startup exit 2; 1.0.0 remains the final PyPI release), aus-accounting-connector/v0.3.0, monthly-close-control-plane/v2.0.0 (keyed HMAC-SHA256 payment-check digests) and PaulGoodman v0.17.0 (cite-check short and Act-first forms and exit codes 3 and 4).
@@ -7445,6 +7446,8 @@ Published 30 August 2026. Last reviewed 25 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- business calculators: https://duguid.com.au/tools/business-calculators/
+- individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Reformed Agent page: https://duguid.com.au/reformed-agent/
 - llms.txt: https://duguid.com.au/llms.txt
 - v0.25.9: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.9
@@ -7506,8 +7509,6 @@ Published 30 August 2026. Last reviewed 25 December 2026.
 - depreciation rates: https://duguid.com.au/tools/depreciation-rates/
 - industry: https://duguid.com.au/tools/depreciation-rates/industry/
 - comparison: https://duguid.com.au/tools/depreciation-rates/compare/
-- business calculators: https://duguid.com.au/tools/business-calculators/
-- individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - transfer duty: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - foreign purchaser surcharges: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
 - unused leave: https://duguid.com.au/tools/business-calculators/unused-leave/
@@ -12513,6 +12514,16 @@ Official comparison on 5 November 2026, on one fictional input: for $20.15 exclu
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How do you calculate the GST component from a GST-inclusive price in Australia?
+
+For a wholly taxable supply at 10% GST, divide the GST-inclusive amount by 11 and round once to cents. For example, a $110.00 GST-inclusive price contains $10.00 of GST and a $100.00 GST-exclusive amount.
+
+### Does the GST calculator handle mixed, GST-free or input-taxed supplies?
+
+No. It calculates GST at 10% for a wholly taxable supply only. Classify mixed, GST-free and input-taxed supplies separately before entering taxable amounts.
+
 ## Related
 
 - GST and BAS questions
@@ -13288,6 +13299,16 @@ Ownership transferring without a useful life is refused | 60 monthly payments of
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How are the AASB 16 lease liability and right-of-use asset measured at commencement?
+
+Under paragraph 26, the lease liability is the present value of unpaid lease payments plus expected residual value guarantees or reasonably certain purchase options. Under paragraph 24, the right-of-use asset adds payments at or before commencement and initial direct costs, less incentives received, plus restoration costs.
+
+### Does the calculator compare leasing with hire purchase and buying outright?
+
+Yes. Alongside annual AASB 16 interest, depreciation and journal entries, it compares the lease against hire purchase and an outright purchase after GST and income tax.
+
 ## Related
 
 - Hire purchase and chattel mortgage schedule
@@ -13442,6 +13463,16 @@ The effect on tax before 2024-25 is refused | 2023-24; legal interest 1; held fr
 2027-28 is refused | 2027-28; legal interest 1; held from 1 July 2020; 365 days let or available; rental income $0.00; expenses apportioned by days $0.00; expenses solely for renting $0.00; borrowing expenses $0.00 | Refused: choose an income year from 2020-21 to 2026-27. From 2027-28 s 26-155 can limit residential rental deductions, which this calculator does not work out
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does the rental property calculator apportion expenses and mixed-use loans?
+
+General holding expenses are apportioned by days let or available over days held, whilst solely rental costs are claimed in full for your legal interest. Mixed-use loan interest is apportioned by both the rental share of principal and the time-based share, and the calculator refuses loans with redraws or further drawings in the year.
+
+### Which income years and ATO rules does it cover?
+
+The rental property calculator models one residential rental property and one owner for 2020-21 to 2026-27 across the ATO worksheet lines, including Division 43 capital works, section 40-27 second-hand assets, denied residential travel and the effect on tax from 2024-25.
 
 ## Related
 
@@ -13657,6 +13688,16 @@ Works begun on 15 September 1987 are refused | 2025-26 capital works; constructi
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What rates apply to a low-value pool versus a general small business pool?
+
+Under section 40-440, a low-value pool declines at 18.75% for low-cost assets and second-element costs added during the year and 37.5% for the opening balance and added low-value assets. A general small business pool uses 15% for current-year additions and 30% for the opening balance, plus the low pool value write-off.
+
+### Does this page also calculate Division 43 capital works deductions?
+
+Yes. For 2020-21 to 2026-27 it calculates Division 43 capital works at 2.5% or 4% pro-rated by days used (up to 365, or 366 in 2023-24) over 365.
+
 ## Related
 
 - Depreciation rates and effective lives
@@ -13749,6 +13790,16 @@ A medium sized business’s asset first used after 30 June 2021 is not written o
 Acquired on budget day 6 October 2020 is refused: the result turns on the time | 2020-21; a small business entity using simplified depreciation; first acquired 6 October 2020, first used 1 January 2021; cost $50,000.00, taxable use 100% | Refused: the result turns on whether the asset was first acquired before or after 7.30 pm on 6 October 2020 (legal time in the ACT), and the calculator takes dates only
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What is the instant asset write-off threshold for 2025-26 and 2026-27?
+
+For a small business entity with aggregated turnover under $10 million using simplified depreciation, an eligible asset costing less than $20,000 first used or installed ready for use in 2025-26 or 2026-27 is written off in full to its taxable purpose proportion.
+
+### What happens if an asset costs $20,000 or more?
+
+The asset does not qualify for the instant asset write-off and is allocated to the general small business pool instead, even if the taxable purpose proportion is below $20,000.
 
 ## Related
 
@@ -13940,6 +13991,16 @@ The ATO’s example: Tony’s break in the novation from 1 May 2025 is a new com
 A first retail sale after the FBT year comes after every benefit in it, so its luxury car tax does not count | Battery electric, current employee, first held and used 2026-04-01, first retail sale 2027-04-01 at $100,000.00; FBT year ending 31 March 2027 | Exempt, sale in 2026-27, after the FBT year
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does the FBT car calculator compare the statutory formula and operating cost methods?
+
+For the FBT year ending 31 March 2027 (365 days), the statutory formula applies 20% to the base value pro-rated by days available less employee contributions; the operating cost method multiplies operating costs by the private-use share less contributions.
+
+### Does it check the electric car FBT exemption and gross-up rates?
+
+Yes. It tests the electric car exemption conditions and applies the Type 1 (2.0802) or Type 2 (1.8868) gross-up rate and 47% FBT rate for non-exempt cars.
 
 ## Related
 
@@ -14761,6 +14822,16 @@ Instalments above the year’s FBT: a credit at item 22 | FBT year ended 31 Marc
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What does the FBT return calculator produce for taxable, rebatable and capped employers?
+
+For the FBT years ended 31 March 2026 and 31 March 2027, the FBT return calculator combines Type 1 and Type 2 benefits into items 14 to 23 and reportable fringe benefits amounts. It also works out section 65J rebates, section 57A $30,000 and $17,000 caps with the $5,000 entertainment cap and FBT instalments.
+
+### Does it value individual car or meal benefits from raw receipts?
+
+No. Enter each benefit’s taxable value from the separate FBT benefit calculators first; this page composes the employer return from those taxable values.
+
 ## Related
 
 - FBT car calculator
@@ -15119,6 +15190,16 @@ A failed Gateway 2 is refused | Gateway 2 failed; entitlement $600,000.00, retur
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What are the 2 gateways required before scoring under PCG 2021/4?
+
+The arrangement must be commercially driven (Gateway 1) and have no high-risk features (Gateway 2). If either gateway fails, paragraph 12 makes the risk assessment framework unavailable and the scorer returns no score.
+
+### Which risk factors determine the green, amber and red risk zones?
+
+The PCG 2021/4 risk scorer rates up to 3 factors from 1 to 6 under Table 1 at paragraph 76. The factors are the share of firm profit returned personally, the total effective tax rate across the group and, where practical to benchmark, remuneration against commercial benchmark remuneration.
+
 ## Related
 
 - PCG 2021/4 allocation calculator
@@ -15473,6 +15554,16 @@ A negative balance is refused | Balance -$1.00, earnings $100,000.00 | Refused: 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How do the $3 million and $10 million thresholds work for Division 296 tax in 2026-27?
+
+Division 296 tax applies when a member’s total superannuation balance at 30 June 2027 exceeds $3,000,000 and total super earnings exceed nil: the share of balance above $3,000,000 times earnings is taxed at 15%, plus a further 10% on the share above $10,000,000.
+
+### Is a member with a balance of exactly $3,000,000 liable for Division 296 tax?
+
+No. Liability arises only where the total superannuation balance at 30 June 2027 is strictly greater than $3,000,000.
+
 ## Related
 
 - Announced tax measures and enacted law
@@ -15571,6 +15662,16 @@ Repayments after the loan is repaid | Made 2022-10-01, $100,000.00, 7 years, 8.7
 More repayments than years of the term | Made 2022-10-01, $100,000.00, 7 years, 8.77% assumed, repayments '1;1;1;1;1;1;1;1' | Refused: enter no more than 7 repayments, one for each year of the term
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does the Division 7A loan schedule handle 7-year and 25-year complying loans?
+
+The Division 7A loan schedule models each income year from the year after the loan was made to maturity, calculating each minimum yearly repayment under subsection 109E(6), annual interest at the ATO benchmark rate, principal reduction and closing balance at 30 June.
+
+### What happens if an entered repayment is below the minimum yearly repayment?
+
+The calculator reports the shortfall taken to be a dividend for that income year (limited by section 109Y to distributable surplus) and stops the complying schedule at that year.
 
 ## Related
 
@@ -15709,6 +15810,16 @@ Owned more than 15 years and active for 2,738 days is refused | Individual; boug
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which Division 152 basic conditions and concessions does this checker test?
+
+The CGT small business concessions checker tests the subsection 152-10(1) basic conditions: CGT small business entity under $2 million turnover, maximum net asset value test or passively held asset, plus the active asset test. It then reports eligibility for the 15-year exemption, 50% active asset reduction, $500,000 retirement exemption and small business roll-over.
+
+### Does it tell you whether a retirement exemption amount must be paid to super?
+
+Yes. For an individual under age 55 just before the choice, it notes that the exempt amount must be contributed to a complying superannuation fund or RSA.
+
 ## Related
 
 - Capital gains tax calculator
@@ -15826,6 +15937,16 @@ A payer entered in 2 rows is one source and one unrelated client | Sole trader; 
 An agent’s payments are checked before a determination settles the question | Sole trader; determination in force; payers $100.00; agent, $100.01 commission of $100.00 | Refused: enter the principal’s payments and the part of them that is commission or performance fees
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### In what order does the PSI rules checker apply Divisions 84 to 87?
+
+The PSI rules checker checks whether income is personal services income under section 84-5, excludes employees and section 85-35(2) religious practitioners and applies any personal services business determination in force. It then tests the results test (subsection 87-18(1)), the 80% rule and the unrelated clients, employment and business premises tests.
+
+### What if 80% or more of personal services income comes from one payer?
+
+Unless the individual passes the results test or holds a personal services business determination from the Commissioner, the other 3 personal services business tests cannot self-assess an exclusion and Divisions 85 and 86 apply.
 
 ## Related
 
@@ -16333,6 +16454,16 @@ Own super above the concessional cap with the super guarantee: refused | 2026-27
 Leave of 52 weeks: refused | 2026-27; 38 hours a week; salary $100,000.00, 50 weeks annual leave, 0% loading, 2 weeks other leave; payroll tax 5.45% with super, workers compensation 1.5% without super; contractor $70.00 an hour, non-labour $0.00, expenses $2,000.00, own super $0.00, GST registered, credit claimed; with the person, no delegation, not for a result; contractor not in payroll tax, not in workers compensation, no small business offset; hospital cover, no study loan | Refused: enter leave of fewer than 52 weeks in all
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### When does a contractor attract 12% super guarantee under section 12(3)?
+
+Under section 12(3) of the Superannuation Guarantee (Administration) Act 1992, an individual contractor is treated as an employee for super guarantee when 4 conditions hold. The contract must be with the person, give no right to delegate, not pay for a result and have labour above half the fee.
+
+### What on-costs are included in the employee versus contractor comparison?
+
+For 2021-22 to 2026-27, it compares annual employer cost (including salary, leave and leave loading, super guarantee, payroll tax, workers compensation and GST credits) with individual after-tax take-home pay.
 
 ## Related
 
@@ -17010,6 +17141,16 @@ Part years of service are refused | Redundancy payment $48,000.00 after 5.5 year
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What is the tax-free limit for a genuine redundancy payment in 2026-27?
+
+For 2026-27, a genuine redundancy or early retirement scheme payment is tax-free up to $13,598 plus $6,801 for each completed year of service. Amounts above that limit are treated as a code R employment termination payment.
+
+### Are unused annual leave and long service leave withheld under Schedule 11?
+
+No. Unused leave on termination is withheld separately under Schedule 7, though lump-sum leave payments still count in other taxable payments when working out the whole-of-income cap for code O ETPs.
+
 ## Related
 
 - Unused leave on termination
@@ -17409,6 +17550,16 @@ Western Australia has no trust rates here | Western Australia, trust rates, $1,5
 Cents are refused | New South Wales, $1,100,000.50 | Refused: enter a whole number between 0 and 1000000000
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### Which years and jurisdictions does the land tax calculator support?
+
+The land tax calculator covers the 2026 and 2027 land tax years in New South Wales and Victoria, and 2026-27 in Queensland, Western Australia, South Australia, Tasmania and the ACT. The Northern Territory levies no land tax.
+
+### Does it include trust rates and foreign owner land tax surcharges?
+
+Yes, where the calculator holds those scales: trust rates for NSW special trusts, Victoria, Queensland and South Australia, plus applicable foreign or absentee owner surcharges for jurisdictions that levy them.
 
 ## Related
 
@@ -18210,6 +18361,16 @@ At a $500,000 balance nothing is carried forward and $10,000 is excess | 2024-25
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Who can use carry-forward unused concessional super contributions?
+
+Under section 291-20, a member whose total superannuation balance at 30 June of the previous income year was under $500,000 can apply unused concessional cap amounts from the previous 5 years, oldest year first. Those amounts sit on top of that year’s general concessional cap ($30,000 for 2024-25 and 2025-26, $32,500 for 2026-27).
+
+### Does this calculator cover the July 2026 transitional super relief and downsizer test?
+
+Yes. For 2026-27 it accounts for qualifying June 2026 quarter employer super paid between 1 and 28 July 2026 under section 291-25 of the Income Tax (Transitional Provisions) Act 1997 and includes an optional section 292-102 ITAA 1997 downsizer contribution eligibility test.
+
 ## Related
 
 - Division 293 tax calculator
@@ -18819,6 +18980,16 @@ ATO example 4: Branson, 2024-25, at 5.5% by section 154-20 | 2024-25: taxable in
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What is the compulsory HELP repayment threshold for 2026-27?
+
+For 2026-27 under section 154-20 of the Higher Education Support Act 2003, compulsory repayments start above $69,528 of repayment income at 15 cents per dollar up to $129,717, then 17 cents per dollar, capped at 10% of total repayment income.
+
+### What components are included in HELP repayment income?
+
+Repayment income is taxable income plus reportable fringe benefits, total net investment losses, reportable super contributions and exempt foreign employment income.
+
 ## Related
 
 - Study loan repayment thresholds
@@ -19048,6 +19219,16 @@ Unused cap covers part of the excess | 2026-27: taxable income $210,000, fringe 
 2021-22: a lump sum taxed at the zero rate comes off | 2021-22: taxable income $260,000, less zero-rate lump sum $30,000; contributions $27,500.00 | Division 293 income $230,000.00, low tax contributions $27,500.00, taxable contributions $7,500.00, tax $1,125.00
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### When does the extra 15% Division 293 super tax apply?
+
+For 2021-22 to 2026-27, Division 293 imposes an extra 15% tax on low tax super contributions to the extent Division 293 income plus low tax contributions exceed $250,000.
+
+### How are June 2026 quarter super contributions paid in July 2026 treated?
+
+For 2026-27, qualifying April to June 2026 quarter employer SG, award or agreement contributions paid between 1 and 28 July 2026 can be excluded from the concessional cap excess under section 291-25 of the Income Tax (Transitional Provisions) Act 1997. They still count as low tax contributions for Division 293.
 
 ## Related
 
@@ -20546,6 +20727,16 @@ Wendy: study for new employment is not deductible (ATO self-education page) | 20
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What working from home and car expense methods does the work expenses calculator compare?
+
+For 2020-21 to 2026-27, it compares the ATO fixed rate working from home method (such as 70 cents per recorded hour in 2025-26) against actual costs, and calculates car expenses (cents per kilometre or logbook) and self-education deductions.
+
+### Does the calculator apportion private use or verify receipts?
+
+No. It applies the statutory rates, caps and reductions to the figures you enter; you still keep records and establish work-related use proportions separately.
+
 ## Related
 
 - Cents per kilometre rate
@@ -20892,6 +21083,16 @@ The reportable amount brings on the surcharge | 2026-27, bev, first held and use
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When is an electric car exempt from FBT under a novated lease?
+
+A battery electric or hydrogen fuel cell car is FBT-exempt where it was first held and used on or after 1 July 2022 and no luxury car tax had become payable on a supply or importation before the benefit. That test compares against the fuel-efficient luxury car tax threshold for the financial year of first retail sale (such as $91,387 in 2025-26 or $91,661 in 2026-27). Plug-in hybrids are exempt from 1 April 2025 only under a binding commitment in place and used before that date.
+
+### Does an FBT-exempt electric car still create a reportable fringe benefit amount?
+
+Yes. Even when the employer pays nil FBT on an exempt electric car, the calculator works out the reportable fringe benefits amount, which still counts for the Medicare levy surcharge, study loan repayments and other income tests.
+
 ## Related
 
 - FBT car calculator
@@ -20988,6 +21189,16 @@ Australian wages below the state’s wages are refused | New South Wales, wages 
 Negative wages are refused | New South Wales, wages -$1.00, Australian wages -$1.00 | Refused: enter an amount between 0 and 100000000000
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### Which jurisdictions and years does the payroll tax calculator cover?
+
+The payroll tax calculator works out annual 2026-27 payroll tax for one employer outside a group across all 8 Australian states and territories, showing each threshold, deduction, rate, surcharge and levy with its statutory citation.
+
+### How are interstate Australian wages handled in the threshold deduction?
+
+Each jurisdiction apportions its deduction by the share of Australian wages paid in that state or territory, and Victoria, Queensland, Western Australia and the Northern Territory phase out the deduction as Australian wages rise.
 
 ## Related
 
@@ -21446,6 +21657,16 @@ Contributions with no ordinary time earnings | Quarter 1 of 2025-26; salary or w
 A statement lodged by the contribution due date | Quarter 1 of 2025-26; salary or wages $12,000.00; ordinary time earnings $10,000.00; contributions $0.00; lodged 28 October 2025 | Refused: enter the day the statement was or will be lodged from 29 October 2025 to 30 June 2031
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### When is super guarantee due under Payday Super from 1 July 2026?
+
+From 1 July 2026, an employee’s super fund must receive the 12% super guarantee contribution within 7 business days after payday, or 20 business days for a first contribution to a fund under subsection 18C(2) item 1.
+
+### What does the Payday Super SGC calculator include when a payment is late?
+
+The Payday Super SGC calculator finds the due date from the Payday Super business days calendar, which excludes weekends and public holidays applying across any whole State, the ACT or the NT. It then calculates the super guarantee charge for one employee: final shortfall, daily general interest charge notional earnings and any applicable uplift.
 
 ## Related
 
@@ -22032,6 +22253,16 @@ Fuel acquired outside the income year chosen | 2025-26; line 1: 100 litres of di
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which fuel tax credit rates and methods does this calculator support?
+
+The fuel tax credits calculator applies every ATO rate by acquisition date from 1 July 2022 for heavy vehicles on public roads and off-road business uses. It calculates BAS label 7D (dropping cents) and supports the small claimant basic method and PCG 2016/2 methods.
+
+### Can light vehicles of 4.5 tonnes or less claim fuel tax credits on public roads?
+
+No. Under section 41-20 of the Fuel Tax Act 2006, fuel used in a vehicle of 4.5 tonnes GVM or less travelling on a public road earns no fuel tax credit.
+
 ## Related
 
 - 2026-27 BAS due dates
@@ -22568,6 +22799,16 @@ Distributions out of date order are refused | 2025-26, not a private company, 30
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When does franking deficit tax arise and how is the 30% offset reduction triggered?
+
+A franking account in deficit at 30 June incurs franking deficit tax. Its income tax offset is reduced by 30% of the deficit caused by the company’s own distributions and refunds where that deficit exceeds 10% of the year’s franking credits.
+
+### Which income years and checks does the franking account calculator cover?
+
+The franking account calculator models 2025-26 and 2026-27 franking accounts, calculating closing balances, franking deficit tax, the offset reduction, over-franking tax under the benchmark rule and the franking return labels.
+
 ## Related
 
 - Company tax and franking calculator
@@ -22699,6 +22940,16 @@ Passive income above assessable income is refused | Turnover $100,000.00, passiv
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When does an Australian company qualify for the 25% base rate entity tax rate?
+
+Under section 23AA of the Income Tax Rates Act 1986, a company pays 25% if its aggregated turnover is under $50 million and no more than 80% of its assessable income is base rate entity passive income; otherwise the rate is 30%.
+
+### Can a company pay tax at 30% and frank dividends at 25%?
+
+Yes. Section 995-1 of the ITAA 1997 determines the corporate tax rate for imputation using the previous income year’s turnover, passive income and assessable income, so the franking rate can differ from the current year’s tax rate.
+
 ## Related
 
 - Franking account calculator
@@ -22804,6 +23055,16 @@ The ATO’s feedstock example: a clawback leaving $13,000 is refused | 2024-25; 
 2020-21 is refused: the earlier rates and clawback rules | 2020-21; notional deductions $100,000.00, aggregated turnover $10,000,000.00, a base rate entity, total expenses $0.00 | Refused: choose an income year from 2021-22 to 2026-27. Income years starting before 1 July 2021 used the earlier R&D offset rates, cap and clawback rules, replaced by Act No. 92 of 2020 (Sch 4 item 14, Sch 5 item 56(3)); this calculator does not hold them
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What are the refundable and non-refundable R&D tax offset rates under section 355-100?
+
+For 2021-22 to 2026-27, an R&D entity with aggregated turnover under $20 million (not controlled by exempt entities) receives a refundable offset at its corporate tax rate plus 18.5 percentage points (43.5% or 48.5%). Larger entities receive a non-refundable offset at their corporate rate plus 8.5% or 16.5% intensity tiers.
+
+### Does the calculator handle the $20,000 minimum expenditure rule and grant clawbacks?
+
+Yes. Below $20,000 of notional R&D deductions it counts only research service provider and CRC expenditure under subsection 355-100(2), and it calculates assessable income adjustments for recoupment and feedstock clawbacks.
 
 ## Related
 
@@ -23806,6 +24067,16 @@ Franking credits above 30/70 of the distributions: refused | other trust income 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the trust streaming calculator allocate capital gains and franked distributions?
+
+The trust streaming calculator applies Subdivision 115-C (section 115-228) for streamed capital gains and Subdivision 207-B (section 207-58) for streamed franked distributions. It then shares remaining unstreamed net income by adjusted Division 6 percentages under section 95(1) of the ITAA 1936.
+
+### How is trust income with no presently entitled beneficiary taxed?
+
+The trustee is assessed under section 99A of the ITAA 1936 at 45% (before Medicare levy under section 251S(1)(c)), reduced by the trustee’s share of franking credit tax offsets.
+
 ## Related
 
 - Trust loss tests checker
@@ -24030,6 +24301,16 @@ A salary whose super guarantee the profit cannot pay is refused | 2026-27, profi
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What does the salary against dividends calculator compare for a company owner?
+
+For 2025-26 and 2026-27, it compares paying a director-shareholder by salary and 12% super guarantee, fully franked dividends or a split, accounting for 25% or 30% company tax, franking credits, resident income tax, Medicare levy, super contributions tax and Division 293.
+
+### Does it identify the split that keeps the most after tax?
+
+Yes. It compares your chosen split against all salary and all dividends and reports the salary level that maximises combined cash and after-tax superannuation kept under the stated assumptions.
+
 ## Related
 
 - Company tax and franking calculator
@@ -24118,6 +24399,16 @@ A salary whose super guarantee the profit cannot pay is refused | 2026-27, profi
 Taking out more than the salary and the profit after company tax is refused | 2025-26, profit $80,000.00, taken out $80,000.00, salary $0.00, 30% company, with the offset | Refused: enter an amount taken out of no more than $56,000.00: the salary and the profit left after company tax
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does the sole trader vs company calculator treat retained profits and offsets?
+
+For 2025-26 and 2026-27, the sole trader side taxes the full business profit at resident rates with Medicare levy and the small business income tax offset (capped at $1,000 under subsection 328-360(2)). The company side taxes salary, super guarantee, franked dividends and retained company profits separately.
+
+### Does retaining profit inside a company eliminate personal tax permanently?
+
+No. Profit retained in the company is taxed at the company rate initially, and distributing it later as a franked dividend can trigger shareholder top-up tax or a franking credit refund.
 
 ## Related
 
@@ -24337,6 +24628,16 @@ Non-arm’s length income taxed at 45%, a newly registered fund paying the levy 
 A fund wholly in pension phase with franking credits: a refund | 2025-26; other income $120,000.00, refundable offsets $3,000.00; actuary’s proportion 1 | Taxable income $0.00, tax payable $0.00, amount due or refundable -$2,741.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How are complying income, ECPI and NALI taxed in the SMSF tax calculator?
+
+For 2020-21 to 2026-27, it calculates item 13 of the SMSF annual return: exempt current pension income (segregated assets plus the actuary’s section 295-390 proportion), taxable income taxed at 15%, non-arm’s length income taxed at 45%, refundable offsets, PAYG instalments and the $259 supervisory levy.
+
+### How does the supervisory levy change for a newly registered SMSF?
+
+A newly registered fund pays the supervisory levy twice in its first return year ($518), whilst an established fund pays $259. An established fund wound up in the year pays none for the next (label M offsets the $259 levy), and a fund both newly registered and wound up in the same year pays $259.
 
 ## Related
 
