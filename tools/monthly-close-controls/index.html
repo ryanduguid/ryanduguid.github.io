@@ -27,7 +27,7 @@ tool: monthly-close-controls
         <div class="article-intro">
           <h1>{{ tool.name }}</h1>
           <p class="lead-note">Monthly Close Controls compares current and prior Xero-shaped trial balance CSVs and writes an exception report for a human reviewer.</p>
-    {% include tool-meta.html published="11 September 2026" reviewed="23 December 2026" %}
+    {% include tool-meta.html published="11 September 2026" reviewed="25 December 2026" %}
 {% include tool-facts.html %}
           <div class="article-actions">
             <a class="button" href="#worked-example">Inspect the 9 exceptions</a>
@@ -124,12 +124,12 @@ tool: monthly-close-controls
           </section>
           <section id="get-it" class="install-panel">
             <h2>Run the example</h2>
-            <p class="install-needs">The example needs only the <code>close-control</code> program, version {{ tool.example.version }}. Installing it from crates.io needs Rust 1.99 or later. The <a href="https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v{{ tool.example.version }}">23 December 2026 release (v{{ tool.example.version }})</a> also has executables for Linux, macOS and Windows on x86_64 and arm64, which run without a Rust toolchain. The example needs no Xero account, API access or client files.</p>
+            <p class="install-needs">The worked example below runs version {{ tool.example.version }} (currently served on crates.io, needing Rust 1.99 or later to build). The current GitHub release, <a href="https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v{{ release.version }}">v{{ release.version }} (25 December 2026)</a>, ships prebuilt executables for Linux, macOS and Windows on x86_64 and arm64 without a Rust toolchain and switches <code>payment-check</code> digests to keyed HMAC-SHA256 (<code>digest_key</code>) so account numbers cannot be recovered from a baseline digest. Existing 1.9.0 payment-check baselines must be regenerated under the v{{ release.version }} release notes. The example needs no Xero account, API access or client files.</p>
             <pre tabindex="0" role="region" aria-label="Install Monthly Close Controls from crates.io"><code><span class="cmd">cargo install monthly-close-control-plane --locked --version {{ tool.example.version }}</span></code></pre>
             <pre tabindex="0" role="region" aria-label="Run the fictional monthly close review"><code><span class="cmd">close-control demo --output close-control-demo</span></code></pre>
             <p>Expect exit code 2 and <code>close-control: REVIEW; 9 exception(s); 6 client query(ies) drafted</code>, followed by the absolute path of each of the 4 pack files. The command writes the fictional files to <code>inputs</code> and the pack to <code>pack</code>. Choose a new or empty directory; the command refuses one inside a checkout. Keep review packs outside version control.</p>
-            <p>The release includes <code>monthly-close-control-plane.mcpb</code> for x86_64 Linux and Windows. The bundle runs the read-only MCP server, which gives an assistant 24 review tools. Check the bundle against <code>SHA256SUMS</code> and verify its provenance before opening it in a compatible client. Choose the folder the server may read. On macOS or arm64, configure the executable instead.</p>
-            <p>Use <code>close-control bas --source-ledger</code> to compare workpaper rows with an independent ledger by line ID. It flags missing, extra and changed rows without changing the draft. This option is available on the command line only. The <code>close-control signoff</code> command records review decisions locally and flags workpapers that have changed since review or approval. Use <code>close-control clearing-tieout</code> for quarterly and year-end clearing account checks. The executables include signed provenance. The release uses the <a href="https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v{{ tool.example.version }}/packages/monthly-close-control-plane/LICENSE">GNU Affero General Public License v3.0 or later</a>. Its <a href="https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v{{ tool.example.version }}/packages/monthly-close-control-plane/RELEASING.md">release guide</a> shows how to verify a download.</p>
+            <p>The v{{ release.version }} GitHub release includes <code>monthly-close-control-plane.mcpb</code> for x86_64 Linux and Windows. The bundle runs the read-only MCP server, which gives an assistant 24 review tools. Check the bundle against <code>SHA256SUMS</code> and verify its provenance before opening it in a compatible client. Choose the folder the server may read. On macOS or arm64, configure the executable instead.</p>
+            <p>Use <code>close-control bas --source-ledger</code> to compare workpaper rows with an independent ledger by line ID. It flags missing, extra and changed rows without changing the draft. This option is available on the command line only. The <code>close-control signoff</code> command records review decisions locally and flags workpapers that have changed since review or approval. Use <code>close-control clearing-tieout</code> for quarterly and year-end clearing account checks. The executables include signed provenance. Release v{{ release.version }} uses the <a href="https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v{{ release.version }}/packages/monthly-close-control-plane/LICENSE">GNU Affero General Public License v3.0 or later</a>. Its <a href="https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v{{ release.version }}/packages/monthly-close-control-plane/RELEASING.md">release guide</a> shows how to verify a download.</p>
             <p><a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/monthly-close-control-plane">Source on GitHub</a></p>
             <p>Software issue using fictional data? <a href="https://github.com/ryanduguid/accounting-review-pipeline/issues">Open an issue</a>. Wrong rate, date or rule on this page? <a href="https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml">Report a correction</a>.</p>
           </section>
@@ -184,7 +184,7 @@ tool: monthly-close-controls
       "description": "Compare Xero trial balance CSVs, flag monthly close exceptions and prepare a review pack. Includes a fictional example, exact results and source.",
       "inLanguage": "en-AU",
       "datePublished": "2026-09-11",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-25",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"
@@ -250,15 +250,15 @@ tool: monthly-close-controls
       "isAccessibleForFree": true,
       "inLanguage": "en-AU",
       "datePublished": "2026-09-11",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-25",
       "operatingSystem": "Windows, macOS, Linux",
       "alternateName": [
         "What needs review before a Xero month-end close?",
         "monthly-close-control-plane"
       ],
-      "softwareVersion": "1.9.0",
+      "softwareVersion": "2.0.0",
       "codeRepository": "https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/monthly-close-control-plane",
-      "license": "https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.9.0/packages/monthly-close-control-plane/LICENSE",
+      "license": "https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v2.0.0/packages/monthly-close-control-plane/LICENSE",
       "sameAs": [
         "https://crates.io/crates/monthly-close-control-plane",
         "https://pypi.org/project/monthly-close-control-plane/"

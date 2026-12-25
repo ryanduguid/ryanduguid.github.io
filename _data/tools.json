@@ -40,7 +40,7 @@
       "https://pypi.org/project/aus-accounting-mcp/"
     ],
     "delivery": "MCP",
-    "needs": "64-bit Python 3.14 or later and uv",
+    "needs": "Windows, Linux or macOS on x86_64 or aarch64. The executable runs without Python or Rust; v1.0.0 also runs via uvx.",
     "boundary": "Human review required. Optional local library excerpts enter the assistant’s context; Division 7A scope stays limited.",
     "licences": {
       "0.13.0": "GNU Affero General Public License v3.0 or later",
@@ -49,7 +49,8 @@
       "0.15.0": "GNU Affero General Public License v3.0 or later",
       "0.15.1": "GNU Affero General Public License v3.0 or later",
       "0.16.0": "GNU Affero General Public License v3.0 or later",
-      "0.17.2": "GNU Affero General Public License v3.0 or later"
+      "0.17.2": "GNU Affero General Public License v3.0 or later",
+      "1.0.1": "GNU Affero General Public License v3.0 or later"
     }
   },
   "coal-lsl-levy": {
@@ -133,7 +134,8 @@
       "1.6.1": "GNU Affero General Public License v3.0 or later",
       "1.7.0": "GNU Affero General Public License v3.0 or later",
       "1.7.1": "GNU Affero General Public License v3.0 or later",
-      "1.9.0": "GNU Affero General Public License v3.0 or later"
+      "1.9.0": "GNU Affero General Public License v3.0 or later",
+      "2.0.0": "GNU Affero General Public License v3.0 or later"
     }
   },
   "ozzit": {
