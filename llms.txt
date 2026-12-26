@@ -4,7 +4,7 @@
 
 Canonical machine index: https://duguid.com.au/llms.txt
 
-Last reviewed 25 December 2026. Page and source-review dates are recorded on the linked pages; this index date does not renew an engine's legal review.
+Last reviewed 26 December 2026. Page and source-review dates are recorded on the linked pages; this index date does not renew an engine's legal review.
 
 Licence: Ryan Duguid’s code for this website uses Apache-2.0 (https://github.com/ryanduguid/ryanduguid.github.io/blob/main/LICENSE). His original page prose uses CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Data compilations and artwork retain their existing terms (https://duguid.com.au/licence/, plain text at https://duguid.com.au/LICENSE-DATA-AND-ARTWORK). Each tool page identifies the licence for its release or source revision. Earlier releases and third-party material keep their own terms.
 
@@ -43,7 +43,7 @@ Scope: duguid.com.au is a personal index of accounting tools. Ryan Duguid is not
 - [Works with Xero](https://duguid.com.au/works-with/xero/): read-only trial balance report export to a local CSV, developer app and consent requirements, fictional evaluation and ledger write refusal.
 - [Works with MYOB](https://duguid.com.au/works-with/myob/): local Payday Super CSV timing checks via `payday-super-check import` for MYOB AccountRight (`--vendor myob-ar`) and MYOB Business (`--vendor myob-business`, saved from Excel to flat CSV), no live MYOB API access, remittance-only Paid Date or Payment date limit and unverified live-export caveat.
 - [Works with Claude](https://duguid.com.au/works-with/claude/): hosted Aus Accounting MCP for public checks, local Aus Accounting MCP in Claude Code or Claude Desktop, preparation skills in Claude Code, runtime requirements and model provider disclosure.
-- [Hosted connector](https://duguid.com.au/works-with/claude/#quickstart): keyless Streamable HTTP at `https://duguid.com.au/mcp`. Use public or fictional inputs only. Live production runs v0.3.0 (serving 159 of 181 worksheets; refuses tool calls from 31 March 2027 at 00:00 UTC). Release v0.4.0 is published on GitHub Releases (calculators 2.3.7; 31 March 2027 00:00 UTC GIC expiry scoped to `calc_payday_super_deadline`, other 7 tools served through 29 June 2027 UTC and refused from 30 June 2027 00:00 UTC; from 31 March 2027 UTC the 3 interest-bearing worksheet kinds inside `calculate_tax_worksheet` still fail closed and `get_data_freshness` reports `OUTSIDE_RECORDED_PERIOD`), awaiting production deploy. Verify the `x-connector-release` header before use.
+- [Hosted connector](https://duguid.com.au/works-with/claude/#quickstart): keyless Streamable HTTP at `https://duguid.com.au/mcp`. Use public or fictional inputs only. Live production runs `aus-accounting-connector/v0.4.0` (calculators 2.3.7; 8 stateless tools, 159 of 181 worksheets; 31 March 2027 00:00 UTC GIC expiry scoped to `calc_payday_super_deadline`, other 7 tools served through 29 June 2027 UTC and refused from 30 June 2027 00:00 UTC, `serve-until=2027-06-30`; from 31 March 2027 UTC the 3 interest-bearing worksheet kinds inside `calculate_tax_worksheet` still fail closed and `get_data_freshness` reports `OUTSIDE_RECORDED_PERIOD`). Verify the `x-connector-release` header before use.
 
 ## For AI agents
 

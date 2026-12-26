@@ -987,7 +987,7 @@ Source: https://duguid.com.au/works-with/claude/
 
 Use https://duguid.com.au/mcp for public stateless checks, local aus-accounting-mcp stdio to run the engine on your machine (subject to your Claude client’s cloud model and data-handling policies) and released accounting skills in Claude Code.
 
-Published 25 October 2026. Last reviewed 25 December 2026.
+Published 25 October 2026. Last reviewed 26 December 2026.
 
 ## Choose a route
 
@@ -995,7 +995,7 @@ Published 25 October 2026. Last reviewed 25 December 2026.
 
 Aus Accounting MCP gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing, BAS reconciliation and 181 tax worksheets. GitHub Releases holds v1.0.1; PyPI holds 1.0.0 as its final release and the official MCP Registry still lists 1.0.0.
 
-For quick checks in Claude’s web app, the hosted connector v0.3.0 offers 8 stateless tools at https://duguid.com.au/mcp (serving 159 of 181 worksheet kinds). It runs without an API key until 31 March 2027 00:00 UTC (11 am AEDT). Release v0.4.0 is published on GitHub Releases (linking australian-tax-calculators 2.3.7 and scoping the 31 March 2027 00:00 UTC GIC cutoff to calc_payday_super_deadline whilst serving the other 7 tools through 29 June 2027 UTC and stopping on 30 June 2027 00:00 UTC; from 31 March 2027 UTC the 3 interest-bearing worksheet kinds inside calculate_tax_worksheet still fail closed and get_data_freshness reports OUTSIDE_RECORDED_PERIOD), awaiting production deploy; verify x-connector-release before use. For the full tool set, run the local stdio server in Claude Code or Claude Desktop. The v1.0.1 client integration guide covers manual setup.
+For quick checks in Claude’s web app, the live hosted connector v0.4.0 offers 8 stateless tools at https://duguid.com.au/mcp (linking australian-tax-calculators 2.3.7 and serving 159 of 181 worksheet kinds). It runs without an API key; the 31 March 2027 00:00 UTC (11 am AEDT) GIC cut-off is scoped to calc_payday_super_deadline whilst the other 7 tools run through 29 June 2027 UTC and stop on 30 June 2027 00:00 UTC (10 am AEST, serve-until=2027-06-30). From 31 March 2027 UTC the 3 interest-bearing worksheet kinds inside calculate_tax_worksheet still fail closed and get_data_freshness reports OUTSIDE_RECORDED_PERIOD. Verify x-connector-release before use. For the full tool set, run the local stdio server in Claude Code or Claude Desktop. The v1.0.1 client integration guide covers manual setup.
 
 ### Preparation through accounting skills
 
@@ -1010,7 +1010,7 @@ Verify the live hosted connector with a fictional, non-confidential GST check be
 1. Add the remote connector: in Claude’s custom connector settings, add https://duguid.com.au/mcp (Streamable HTTP, no API key required).
 2. Inspect scope first: ask Claude to call describe_tax_worksheet for kind gst and confirm the supported period, required inputs and caveats.
 3. Run the pinned fictional 2025-26 GST fixture: ask Claude to call calculate_tax_worksheet with the facts argument (arguments.facts) set to {"kind":"gst","scope_confirmed":true,"year":"2025-26","amount":"1100.00","gst_inclusive":true} and check that it returns GST A$100.00, GST-exclusive A$1,000.00 and its ATO GST Fast Facts source link (sources). Sending the identical arguments.facts payload with "year":"2026-27" returns a validation refusal rather than guessing an unsupported year.
-4. Verify release metadata: direct HTTP inspection or a diagnostic client can read the x-connector-release HTTP response header (serve-until=2027-03-31); Claude’s ordinary connector interface does not expose raw HTTP response headers to users or the model. The endpoint serves until 31 March 2027 00:00 UTC (11 am AEDT), and from 31 March 2027 00:00 UTC (11 am AEDT), it stops serving rather than returning stale rates.
+4. Verify release metadata: direct HTTP inspection or a diagnostic client can read the x-connector-release HTTP response header (serve-until=2027-06-30); Claude’s ordinary connector interface does not expose raw HTTP response headers to users or the model. From 31 March 2027 00:00 UTC (11 am AEDT, end of published GIC rates), calc_payday_super_deadline refuses, the 3 interest-bearing worksheet kinds inside calculate_tax_worksheet still fail closed and get_data_freshness reports OUTSIDE_RECORDED_PERIOD; the other 7 tools serve through 29 June 2027 UTC and stop serving from 30 June 2027 00:00 UTC (10 am AEST, serve-until=2027-06-30) rather than returning stale rates.
 
 ## Set up and try
 
@@ -1030,7 +1030,7 @@ Each layer has a distinct data boundary and responsibility. Scroll sideways on s
 
 Layer | Role | Data boundary
 Authorised ledger MCP or CSV export | Xero MCP configured with verified read-only scopes/tool access, or an authorised CSV export. Official Xero remote MCP can write when authorised, so being official does not make it read-only; CSV remains a first-class alternative with no live API token. | Operates only within the firm’s verified scopes and export controls.
-Hosted Australian MCP (https://duguid.com.au/mcp) | Public statutory rates, dates and explicitly supported stateless calculations (8 tools, aus-accounting-connector/v0.3.0). | Public and non-confidential inputs only. Never send confidential client records or identifying numbers.
+Hosted Australian MCP (https://duguid.com.au/mcp) | Public statutory rates, dates and explicitly supported stateless calculations (8 tools, aus-accounting-connector/v0.4.0). | Public and non-confidential inputs only. Never send confidential client records or identifying numbers.
 Local Australian engines (aus-accounting-mcp stdio) | Benchmark checks, Payday Super timing and full worksheet runs executed on your machine. | The calculation engine runs locally under practitioner device controls. This does not guarantee end-to-end local processing. Verify the Claude client’s model, data-handling, retention and tool-access policies before supplying confidential inputs, files, tool arguments or outputs.
 Accounting review pipeline | Deterministic workpaper preparation, exception reports and readiness checks before manager review. | Local files only; writes draft workpapers outside version control and cannot post or lodge.
 Accountant or registered practitioner | Independent verification, professional judgement, client advice and final approval. | Retains sole responsibility for competence, supervision and sign-off under TPB(GS) 55/2026.
@@ -1070,8 +1070,7 @@ No. Accounting skills are workflow instructions for Claude Code and do not disab
 
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
 - v1.0.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v1.0.1
-- hosted connector v0.3.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.3.0
-- v0.4.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.0
+- hosted connector v0.4.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.0
 - v1.0.1 client integration guide: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v1.0.1/apps/aus-accounting-mcp/README.md#client-integration
 - Australian Accounting Skills v0.18.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.18.0
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
@@ -7160,7 +7159,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
-25 December 2026 | Corrected ATO return labels in the government super calculator (IT3 and IT7, replacing IT7 and IT8), clarified the 2027-28 projection note in the borrowing expenses calculator, updated Privacy and docs/agent-tooling.md from aus-accounting-connector/v0.2.0 to live v0.3.0 (noting published v0.4.0 awaiting deploy in docs/agent-tooling.md) and added Common questions and matching FAQPage structured data to all 3 Works with guides.
+26 December 2026 | Corrected ATO return labels in the government super calculator (IT3 and IT7, replacing IT7 and IT8), clarified the 2027-28 projection note in the borrowing expenses calculator, updated Privacy, docs/agent-tooling.md, Works with Claude, the MCP Server Card and llms.txt for live aus-accounting-connector/v0.4.0 (serve-until=2027-06-30, with the 31 March 2027 00:00 UTC GIC cut-off scoped to calc_payday_super_deadline, the 3 interest-bearing worksheet kinds inside calculate_tax_worksheet failing closed and get_data_freshness reporting OUTSIDE_RECORDED_PERIOD) and added Common questions and matching FAQPage structured data to all 3 Works with guides.
 25 December 2026 | Added Common questions and matching FAQPage structured data to 40 more calculators (adding the final 18 individual tax calculators to complete all 25, plus 22 more business calculators, bringing total FAQ coverage to 77 calculators), recorded published aus-accounting-connector/v0.4.0 as awaiting production deploy on Works with Claude and llms.txt (whilst live /mcp remains v0.3.0) and updated Evidence for Release Policy v0.20.0.
 25 December 2026 | Added Works with MYOB for local Payday Super CSV checks (--vendor myob-ar and --vendor myob-business), listed Monthly Close Controls in /.well-known/mcp.json and updated llms.txt to name the study loan repayment and transfer duty tables amongst the source-quoted rate tables.
 25 December 2026 | Added Common questions and matching FAQPage structured data to 30 calculators across business calculators and individual tax calculators, covering GST, Payday Super, payroll tax, land tax, company tax, franking, FBT, Division 7A, rental property, CGT concessions, trusts, PSI, professional firm profits, leases, instant asset write-off, depreciation pools, SMSFs, business structures, termination payments, contractors, fuel tax credits, R&D, Division 293, Division 296, super caps, study loans, novated leases and work expenses.
@@ -7422,6 +7421,7 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+26 December 2026 | Aus Accounting Hosted Connector | aus-accounting-connector/v0.4.0
 25 December 2026 | Reformed Agent | v0.25.9
 25 December 2026 | Workpaper Review Gate | review-ready-gate/v1.5.0
 25 December 2026 | Monthly Close Controls | monthly-close-control-plane/v2.1.0
@@ -7564,7 +7564,7 @@ Date | Tool | Release
 
 Each release links its tagged source. The evaluations record which releases were tested against fictional inputs, and the evidence register records identity, source and release assurance.
 
-Published 30 August 2026. Last reviewed 25 December 2026.
+Published 30 August 2026. Last reviewed 26 December 2026.
 
 ## Links
 
@@ -7572,12 +7572,13 @@ Published 30 August 2026. Last reviewed 25 December 2026.
 - government super calculator: https://duguid.com.au/tools/individual-tax/government-super/
 - borrowing expenses calculator: https://duguid.com.au/tools/business-calculators/borrowing-expenses/
 - Privacy: https://duguid.com.au/privacy/
+- Works with Claude: https://duguid.com.au/works-with/claude/
+- MCP Server Card: https://duguid.com.au/.well-known/mcp/server-card.json
+- llms.txt: https://duguid.com.au/llms.txt
+- aus-accounting-connector/v0.4.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.0
 - Works with: https://duguid.com.au/works-with/
 - individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - business calculators: https://duguid.com.au/tools/business-calculators/
-- aus-accounting-connector/v0.4.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.0
-- Works with Claude: https://duguid.com.au/works-with/claude/
-- llms.txt: https://duguid.com.au/llms.txt
 - Evidence: https://duguid.com.au/evidence/
 - Release Policy v0.20.0: https://github.com/ryanduguid/release-policy/releases/tag/v0.20.0
 - Works with MYOB: https://duguid.com.au/works-with/myob/
@@ -7590,7 +7591,6 @@ Published 30 August 2026. Last reviewed 25 December 2026.
 - monthly-close-control-plane/v2.1.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v2.1.0
 - review-ready-gate/v1.5.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.5.0
 - Aus Accounting MCP guide: https://duguid.com.au/tools/australian-tax-ai-agents/
-- MCP Server Card: https://duguid.com.au/.well-known/mcp/server-card.json
 - known limitations: https://duguid.com.au/tools/limitations/
 - aus-accounting-mcp/v1.0.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v1.0.1
 - australian-tax-calculators/v2.3.7: https://github.com/ryanduguid/australian-accounting/releases/tag/australian-tax-calculators/v2.3.7
@@ -27807,7 +27807,7 @@ Source: https://duguid.com.au/privacy/
 
 The duguid.com.au privacy notice explains how the site handles browser calculations, hosting and feedback.
 
-Published 12 September 2026. Last reviewed 25 December 2026.
+Published 12 September 2026. Last reviewed 26 December 2026.
 
 ## Browser calculations
 
@@ -27825,7 +27825,7 @@ If you connect a local tool to a cloud AI app, the app may send your prompt, too
 
 ## Hosted accounting connector
 
-When you use the hosted connector at https://duguid.com.au/mcp, your app sends the tool name and arguments to a Cloudflare Worker. It processes them to return a result. The v0.3.0 Worker does not save or log those arguments. Cloudflare processes network information including your IP address for rate limits. Your app or model provider may keep its own records. Use only public or fictional data. Never send client records or identifying numbers.
+When you use the hosted connector at https://duguid.com.au/mcp, your app sends the tool name and arguments to a Cloudflare Worker. It processes them to return a result. The v0.4.0 Worker does not save or log those arguments. Cloudflare processes network information including your IP address for rate limits. Your app or model provider may keep its own records. Use only public or fictional data. Never send client records or identifying numbers.
 
 ## Cookies and analytics
 
@@ -27882,7 +27882,7 @@ Automated checks find only some barriers. I have not tested the site with screen
 - Xero exporter: https://duguid.com.au/tools/xero-trial-balance/
 - data and privacy boundary: https://duguid.com.au/evidence/#data-and-privacy-boundary
 - hosted connector: https://duguid.com.au/works-with/claude/
-- v0.3.0 Worker: https://github.com/ryanduguid/australian-accounting/tree/fa3575cb0bd5b50cb2d91cba46a088f25b26893f/tools/aus-accounting-connector
+- v0.4.0 Worker: https://github.com/ryanduguid/australian-accounting/tree/ab6902d1585554c8fa4240dd48cb6853d0fa8006/tools/aus-accounting-connector
 - contact page: https://duguid.com.au/contact/
 - security cookie: https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/
 - GitHub Privacy Statement: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement

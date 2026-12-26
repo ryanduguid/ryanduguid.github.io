@@ -5,14 +5,21 @@
   <link href="https://duguid.com.au/feed.xml" rel="self" />
   <link href="https://duguid.com.au/changelog/" />
   <id>https://duguid.com.au/changelog/</id>
-  <updated>2026-12-25T00:00:00Z</updated>
+  <updated>2026-12-26T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
   <entry>
     <title>Corrected ATO return labels in the government super calculator (IT3 and IT7…</title>
-    <link href="https://duguid.com.au/changelog/#entry-fa1e294477500aac" />
-    <id>https://duguid.com.au/changelog/#entry-fa1e294477500aac</id>
-    <updated>2026-12-25T00:00:00Z</updated>
-    <summary>Corrected ATO return labels in the government super calculator (IT3 and IT7, replacing IT7 and IT8), clarified the 2027-28 projection note in the borrowing expenses calculator, updated Privacy and docs/agent-tooling.md from aus-accounting-connector/v0.2.0 to live v0.3.0 (noting published v0.4.0 awaiting deploy in docs/agent-tooling.md) and added Common questions and matching FAQPage structured data to all 3 Works with guides.</summary>
+    <link href="https://duguid.com.au/changelog/#entry-29900d25e016b0d3" />
+    <id>https://duguid.com.au/changelog/#entry-29900d25e016b0d3</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>Corrected ATO return labels in the government super calculator (IT3 and IT7, replacing IT7 and IT8), clarified the 2027-28 projection note in the borrowing expenses calculator, updated Privacy, docs/agent-tooling.md, Works with Claude, the MCP Server Card and llms.txt for live aus-accounting-connector/v0.4.0 (serve-until=2027-06-30, with the 31 March 2027 00:00 UTC GIC cut-off scoped to calc_payday_super_deadline, the 3 interest-bearing worksheet kinds inside calculate_tax_worksheet failing closed and get_data_freshness reporting OUTSIDE_RECORDED_PERIOD) and added Common questions and matching FAQPage structured data to all 3 Works with guides.</summary>
+  </entry>
+  <entry>
+    <title>Aus Accounting Hosted Connector aus-accounting-connector/v0.4.0</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.0" />
+    <id>https://duguid.com.au/changelog/#entry-b4d4278782160716</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>Aus Accounting Hosted Connector: release aus-accounting-connector/v0.4.0.</summary>
   </entry>
   <entry>
     <title>Added Common questions and matching FAQPage structured data to 40 more…</title>
