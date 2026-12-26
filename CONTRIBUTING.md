@@ -175,7 +175,9 @@ with `GITHUB_TOKEN` for approval, and an unapproved run ends as a failed run wit
 no jobs; App-raised runs start normally. The App is installed on this repository
 only, with Contents and Pull requests read and write and no Workflows permission.
 Its client ID is the repository variable `SOURCE_FRESHNESS_APP_CLIENT_ID` and its
-private key the secret `SOURCE_FRESHNESS_APP_PRIVATE_KEY`; the job requests a
+private key the secret `SOURCE_FRESHNESS_APP_PRIVATE_KEY`. The 3 jobs that read the
+key run in the `source-freshness` environment, which accepts only `main` and has no
+reviewers, so scheduled runs do not pause. The job requests a
 token limited to those 2 permissions. The job then enables squash auto-merge, so
 the pull request lands once the required checks pass and the branch is up to date
 with `main`; it refuses a patch that changes anything but `tools/index.html`,
