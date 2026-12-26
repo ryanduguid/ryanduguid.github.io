@@ -50,6 +50,16 @@ Because vendor exports do not prove when a super fund received money, the import
 
 Return to Works with for Xero and Claude routes.
 
+## Common questions
+
+### Does the MYOB Payday Super checker connect to the MYOB API or require a login?
+
+No. The payday-super-check command reads flat CSV exports of MYOB AccountRight or MYOB Business payroll activity and super payments reports locally with no API connection, login or outbound network calls. MYOB Business Excel exports must be saved as flat CSV first.
+
+### Why do timely MYOB super remittances stay marked AT_RISK?
+
+MYOB Paid Date (or Payment date in MYOB Business) records remittance rather than when a super fund received the money. The importer leaves fund_received_date blank, so rows stay AT_RISK until you supply fund or clearing house receipt dates and matched amounts.
+
 ## Links
 
 - Payday Super receipt evidence: https://duguid.com.au/tools/payday-super/

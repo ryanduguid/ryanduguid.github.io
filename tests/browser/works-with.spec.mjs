@@ -64,7 +64,8 @@ test('Claude discovery distinguishes local MCP from skills and reaches the exist
   await expect(page).toHaveURL('/works-with/claude/');
   await expect(page.getByRole('region', { name: 'Claude accounting routes and access' })).toContainText('It has no Xero connection');
   await expect(page.locator('#choose')).toContainText('https://duguid.com.au/mcp');
-  await expect(page.locator('#choose')).toContainText('until 31 March 2027 00:00 UTC (11 am AEDT)');
+  await expect(page.locator('#choose')).toContainText('31 March 2027 00:00 UTC (11 am AEDT) GIC cut-off is scoped to calc_payday_super_deadline');
+  await expect(page.locator('#choose')).toContainText('stop on 30 June 2027 00:00 UTC (10 am AEST, serve-until=2027-06-30)');
   await expect(page.locator('#choose')).toContainText('local stdio server');
   await expect(page.locator('#choose')).toContainText('do not disable the agent’s other tools');
   await expect(page.locator('#quickstart')).toContainText('arguments.facts');
@@ -75,7 +76,7 @@ test('Claude discovery distinguishes local MCP from skills and reaches the exist
   await expect(page.locator('#quickstart')).toContainText('"year":"2026-27"');
   await expect(page.locator('#quickstart')).toContainText('validation refusal');
   await expect(page.locator('#quickstart')).toContainText('direct HTTP inspection');
-  await expect(page.locator('#quickstart')).toContainText('from 31 March 2027 00:00 UTC (11 am AEDT), it stops serving');
+  await expect(page.locator('#quickstart')).toContainText('stop serving from 30 June 2027 00:00 UTC (10 am AEST, serve-until=2027-06-30)');
   const fixtureText = await page.locator('#gst-quickstart-fixture').textContent();
   const fixture = JSON.parse(fixtureText ?? '{}');
   expect(fixture).toEqual({
@@ -132,8 +133,9 @@ test('hosted GST quickstart fixture verifies 2025-26 output and 2026-27 refusal 
       },
     });
     expect(okRes.status()).toBe(200);
-    expect(okRes.headers()['x-connector-release']).toContain('aus-accounting-connector/v0.3.0');
-    expect(okRes.headers()['x-connector-release']).toContain('serve-until=2027-03-31');
+    expect(okRes.headers()['x-connector-release']).toContain('aus-accounting-connector/v0.4.0');
+    expect(okRes.headers()['x-connector-release']).toContain('commit=ab6902d1585554c8fa4240dd48cb6853d0fa8006');
+    expect(okRes.headers()['x-connector-release']).toContain('serve-until=2027-06-30');
     const okPayload = JSON.parse((await okRes.json()).result.content[0].text);
     expect(okPayload.ok).toBe(true);
     expect(okPayload.amounts).toEqual({ gst: '100.00', exclusive: '1000.00', inclusive: '1100.00' });
