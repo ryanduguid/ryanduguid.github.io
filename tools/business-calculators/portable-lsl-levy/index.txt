@@ -64,6 +64,16 @@ NSW construction with a partial exemption: refused, as exemptions are outside th
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which state construction portable LSL levies are based on project cost rather than wages?
+
+New South Wales charges 0.25% from $250,000 including GST (rounded down to the dollar) and Northern Territory charges 0.1% from $1 million to $5 billion including GST (50 cents down). Queensland charges 0.575% from $150,000 excluding GST in 3 separately rounded parts (0.35% leave, 0.1% CSQ and 0.125% WHSQ, 50 cents down); all other schemes charge ordinary wages rounded half up to the cent.
+
+### Does this calculator cover the national Coal LSL levy?
+
+No. The portable LSL levy calculator covers state and territory construction, community services, contract cleaning and security schemes only; use the separate Coal LSL levy calculator for eligible black coal mining employees.
+
 ## Related
 
 - Long service leave calculator

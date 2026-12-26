@@ -3,43 +3,10 @@
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
-  <meta charset="utf-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#000000" />
-  <meta name="color-scheme" content="dark" />
-  <title>Privacy, browser data and site use</title>
-  <meta name="description" content="How duguid.com.au handles browser calculations, cookies, hosting and feedback, with the site’s advice boundaries and software licence links." />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta property="og:title" content="Privacy, browser data and site use" />
-  <meta property="og:description" content="How duguid.com.au handles browser calculations, cookies, hosting and feedback, with the site’s advice boundaries and software licence links." />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Ryan Duguid" />
-  <meta property="og:locale" content="en_AU" />
-  <meta property="og:url" content="https://duguid.com.au/privacy/" />
-  <meta property="og:image" content="https://duguid.com.au/assets/{{ site.data.social_cards.site.output }}" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="{{ site.data.social_cards.site.alt }}" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Privacy, browser data and site use" />
-  <meta name="twitter:description" content="How duguid.com.au handles browser calculations, cookies, hosting and feedback, with the site’s advice boundaries and software licence links." />
-  <meta name="twitter:image" content="https://duguid.com.au/assets/{{ site.data.social_cards.site.output }}" />
-  <meta name="twitter:image:alt" content="{{ site.data.social_cards.site.alt }}" />
-  <link rel="canonical" href="https://duguid.com.au/privacy/" />
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
-  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
-  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
-  <link rel="apple-touch-icon" href="/assets/favicon-180.png" />
-  <link rel="alternate" type="text/plain" href="https://duguid.com.au/privacy/index.txt" />
-  <link rel="preload" href="/assets/fonts/Besley-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/SplineSansMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/PublicSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+{% include site-head.html title="Privacy, browser data and site use" description="How duguid.com.au handles browser calculations, cookies, hosting and feedback, with the site’s advice boundaries and software licence links." og_type="website" card="site" %}
   <link rel="stylesheet" href="/assets/tokens.css?v={{ site.asset_version }}" />
   <link rel="stylesheet" href="/assets/site.css?v={{ site.asset_version }}" />
+  <title>Privacy, browser data and site use</title>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -55,7 +22,7 @@
         </nav>
         <h1>Privacy and site use</h1>
         <p class="short-answer">The duguid.com.au privacy notice explains how the site handles browser calculations, hosting and feedback.</p>
-        <p class="page-meta">Published 12 September 2026. Last reviewed 23 December 2026.</p>
+        <p class="page-meta">Published 12 September 2026. Last reviewed 26 December 2026.</p>
       </header>
       <div class="article-layout site-shell">
         <nav class="article-toc" aria-label="On this page">
@@ -84,7 +51,7 @@
           </section>
           <section id="hosted-connector">
             <h2>Hosted accounting connector</h2>
-            <p>When you use the <a href="/works-with/claude/">hosted connector</a> at <code>https://duguid.com.au/mcp</code>, your app sends the tool name and arguments to a Cloudflare Worker. It processes them to return a result. The <a href="https://github.com/ryanduguid/australian-accounting/tree/4569d3865540332522b6376dab25af999badd968/tools/aus-accounting-connector">v0.2.0 Worker</a> does not save or log those arguments. Cloudflare processes network information including your IP address for rate limits. Your app or model provider may keep its own records. Use only public or fictional data. Never send client records or identifying numbers.</p>
+            <p>When you use the <a href="/works-with/claude/">hosted connector</a> at <code>https://duguid.com.au/mcp</code>, your app sends the tool name and arguments to a Cloudflare Worker. It processes them to return a result. The <a href="https://github.com/ryanduguid/australian-accounting/tree/ab6902d1585554c8fa4240dd48cb6853d0fa8006/tools/aus-accounting-connector">v0.4.0 Worker</a> does not save or log those arguments. Cloudflare processes network information including your IP address for rate limits. Your app or model provider may keep its own records. Use only public or fictional data. Never send client records or identifying numbers.</p>
           </section>
           <section id="cookies">
             <h2>Cookies and analytics</h2>
@@ -142,7 +109,7 @@
       "description": "How duguid.com.au handles browser calculations, cookies, hosting and feedback, with the site’s advice boundaries and software licence links.",
       "inLanguage": "en-AU",
       "datePublished": "2026-09-12",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-26",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"

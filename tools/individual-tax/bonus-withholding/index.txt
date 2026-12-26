@@ -93,6 +93,16 @@ ATO example 4: Bradley’s back pay over 2 years by B(i) and B(ii), with a Finan
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When should payroll use Schedule 5 Method A versus Method B(i) and B(ii)?
+
+Use Method A to spread a bonus, commission or back payment evenly over the pay periods in a year (or a shorter defined period under 12 months). Use Method B(i) for back pay of earlier pays this year and Method B(ii) for other additional payments.
+
+### Does Schedule 5 cap the PAYG withholding on a bonus or back payment?
+
+Yes. Under ATO Schedule 5 for 2026-27, withholding on the additional payment (including any Schedule 8 study loan component) is capped at 47% under Method A and Method B(ii), cents ignored, whilst Method B(i) has no cap.
+
 ## Related
 
 - Take-home pay calculator

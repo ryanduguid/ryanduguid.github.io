@@ -76,6 +76,16 @@ A margin of 100% is refused | 10 hours at $100.00 an hour, 100% margin, rounded 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Why does a 40% margin produce a higher hourly rate than a 40% markup?
+
+A margin is a share of the final fee, so per-occurrence fee equals hours times complexity factor times rate divided by (1 − margin) times (1 + scope buffer), before rounding up to the chosen step. On a $95 cost, a 40% margin yields $158.33 an hour rather than $133.00.
+
+### How are monthly instalments rounded so they match the total fee?
+
+Each instalment divides the GST-inclusive total evenly and rounds down to the cent, adding any leftover cents to the first instalment. Instalments therefore sum exactly to the total fee.
+
 ## Related
 
 - Hourly pricing calculator

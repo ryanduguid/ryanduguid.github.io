@@ -289,6 +289,12 @@ test('the business days page counts on and back in words, for any state, and nam
     { days: 1, date: null, skipped: [{ date: '2026-03-03', name: 'First' }] });
 });
 
+test('an impossible holiday date cannot displace a real holiday in March', () => {
+  const rows = [null, '2026-02-30', '2026-03-02'].map(date => ({ date, name: String(date), jurisdictions: ['NSW'] }));
+  const question = { mode: 'count', place: 'NSW', start: '2026-02-27', end: '2026-03-03', count: '' };
+  assert.deepEqual(businessDays(question, rows), { days: 1, date: null, skipped: [{ date: '2026-03-02', name: '2026-03-02' }] });
+});
+
 // The super guarantee is 12% from 1 July 2025 (the ATO's 'Super guarantee',
 // https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee). At $30 an hour,
 // paid 30 June 2026 under the quarterly rules: $30 ordinary, $45 at 150%, $30 of leave and its 17.5% loading of $5.25 for lost

@@ -102,6 +102,16 @@ No offset: $20,000 of profit on $70,000 of wages adds 30% tax and 2% Medicare le
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the sole trader tax set-aside calculator treat wages from a separate job?
+
+The sole trader calculator works out total income tax, Medicare levy, any Medicare levy surcharge and HELP repayment on combined wages and net business profit, then subtracts the amounts attributable to wages alone to show the extra tax to set aside.
+
+### When does a sole trader qualify for the small business income tax offset?
+
+Under sections 328-355 to 328-375 of the ITAA 1997, a sole trader with aggregated turnover under $5 million whose income is not personal services income outside a personal services business qualifies for the offset. From 2021-22, the non-refundable offset is 16% of basic tax on net small business income, capped at $1,000.
+
 ## Related
 
 - Income tax calculator

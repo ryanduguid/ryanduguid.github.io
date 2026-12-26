@@ -88,6 +88,16 @@ No insurance | Age 30 to 67, balance $50,000.00, salary $80,000 at 12%, return 6
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What default assumptions does the super projection calculator use for today’s dollars?
+
+Using ASIC Instrument 2022/603 (age 67 retirement and 3.7% a year discounting to today’s dollars), ASIC’s balanced-option return default (6.1% a year after investment fees and tax) and the 12% super guarantee, the default model projects real retirement balances.
+
+### Can you change the return, fee, insurance and wage growth assumptions?
+
+Yes. Every non-statutory assumption is editable so you can enter figures from your fund statement. Results are a planning model on those assumptions, not a prediction or financial product advice.
+
 ## Related
 
 - Super guarantee rate history

@@ -79,6 +79,16 @@ Works begun on 15 September 1987 are refused | 2025-26 capital works; constructi
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What rates apply to a low-value pool versus a general small business pool?
+
+Under section 40-440, a low-value pool declines at 18.75% for low-cost assets and second-element costs added during the year and 37.5% for the opening balance and added low-value assets. A general small business pool uses 15% for current-year additions and 30% for the opening balance, plus the low pool value write-off.
+
+### Does this page also calculate Division 43 capital works deductions?
+
+Yes. For 2020-21 to 2026-27 it calculates Division 43 capital works at 2.5% or 4% pro-rated by days used (up to 365, or 366 in 2023-24) over 365.
+
 ## Related
 
 - Depreciation rates and effective lives

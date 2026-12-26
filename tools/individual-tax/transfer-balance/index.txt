@@ -100,6 +100,16 @@ Releasing a $50,000 excess for 2020-21, determined 30 November 2021 | 2020-21 re
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What transfer balance and excess contribution calculations does this page support?
+
+The transfer balance calculator tracks a member’s transfer balance account credits and debits from 1 July 2017 (indexed personal cap to 30 June 2027; excess transfer balance earnings and tax through 31 March 2027). It also covers the 2013-14 to 2020-21 excess concessional contributions charge and 2013-14 to 2025-26 excess non-concessional releases.
+
+### Does the calculator process ATO determinations or commutation authorities?
+
+No. Each output estimates what an ATO determination or assessment would show from the events you enter; it does not take an issued determination, commutation authority or Commissioner’s notice.
+
 ## Related
 
 - Defined benefit income cap calculator

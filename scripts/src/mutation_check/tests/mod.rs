@@ -765,9 +765,77 @@ fn main_with_stops_on_a_failing_baseline_a_runner_error_or_bad_settings() {
 }
 
 #[test]
-fn run_refuses_arguments_and_reports_a_site_without_engines() {
+fn shared_inputs_use_the_rendered_site_and_the_original_test_fixtures() {
+    let (source, table) = site(vec![], vec![]);
+    let root = source.path();
+    for name in [
+        "_includes/form",
+        "_layouts/calculator.html",
+        ".agents/fixture",
+        "docs/fixture",
+        "README.md",
+        "_config.yml",
+        "assets/social-card-template.svg",
+    ] {
+        write(&root.join(name), "source");
+    }
+    let rendered = root.join("_site");
+    write(&rendered.join(CALC), "rendered engine");
+    let series = "rates/register/series/a.json";
+    write(&rendered.join(series), "[1]");
+    let output = root.join("inputs");
+    assert_eq!(write_inputs(root, &output, &table), Ok(0));
+    for (name, expected) in [
+        (CALC, "rendered engine"),
+        (CALC_TEST, "// suite"),
+        (series, "[1]"),
+        ("_data/cases.json", "{}"),
+    ] {
+        assert_eq!(
+            std::fs::read_to_string(output.join(name)).unwrap(),
+            expected
+        );
+    }
+    assert!(write_inputs(root, &output, &table).is_err());
+    write(&rendered.join("README.md"), "leaked metadata");
+    let args = ["--write".into(), root.join("new").display().to_string()];
+    assert!(run(root, &args).unwrap_err().contains("CI metadata path"));
+    assert!(!root.join("new").exists());
+}
+
+#[test]
+fn shards_cover_each_mutation_once_and_repeat_the_controls() {
+    let full = Table::embedded();
+    let mut seen = HashSet::new();
+    for index in 1..=4 {
+        let mut table = Table::embedded();
+        table.select_shard(&format!("{index}/4")).unwrap();
+        assert_eq!(table.controls, full.controls);
+        assert_eq!(
+            table.mutations,
+            full.mutations
+                .iter()
+                .skip(index - 1)
+                .step_by(4)
+                .cloned()
+                .collect::<Vec<_>>()
+        );
+        for mutation in table.mutations {
+            assert!(seen.insert(mutation.name));
+        }
+    }
+    assert_eq!(seen.len(), full.mutations.len());
+}
+
+#[test]
+fn run_refuses_invalid_shards_and_reports_a_site_without_engines() {
     let empty = tempfile::tempdir().unwrap();
     assert_eq!(run(empty.path(), &["--help".into()]), Ok(2));
+    for bad in ["1", "a/2", "1/b", "0/2", "1/0", "3/2", "1/999999", "1/2/3"] {
+        assert_eq!(run(empty.path(), &["--shard".into(), bad.into()]), Ok(2));
+    }
+    let error = run(empty.path(), &["--shard".into(), "2/4".into()]).unwrap_err();
+    assert!(error.contains("assets"), "{error}");
     let error = run(empty.path(), &[]).unwrap_err();
     assert!(error.contains("assets"), "{error}");
 }

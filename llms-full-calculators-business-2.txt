@@ -80,6 +80,16 @@ Ownership transferring without a useful life is refused | 60 monthly payments of
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How are the AASB 16 lease liability and right-of-use asset measured at commencement?
+
+Under paragraph 26, the lease liability is the present value of unpaid lease payments plus expected residual value guarantees or reasonably certain purchase options. Under paragraph 24, the right-of-use asset adds payments at or before commencement and initial direct costs, less incentives received, plus restoration costs.
+
+### Does the calculator compare leasing with hire purchase and buying outright?
+
+Yes. Alongside annual AASB 16 interest, depreciation and journal entries, it compares the lease against hire purchase and an outright purchase after GST and income tax.
+
 ## Related
 
 - Hire purchase and chattel mortgage schedule
@@ -235,6 +245,16 @@ The effect on tax before 2024-25 is refused | 2023-24; legal interest 1; held fr
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the rental property calculator apportion expenses and mixed-use loans?
+
+General holding expenses are apportioned by days let or available over days held, whilst solely rental costs are claimed in full for your legal interest. Mixed-use loan interest is apportioned by both the rental share of principal and the time-based share, and the calculator refuses loans with redraws or further drawings in the year.
+
+### Which income years and ATO rules does it cover?
+
+The rental property calculator models one residential rental property and one owner for 2020-21 to 2026-27 across the ATO worksheet lines, including Division 43 capital works, section 40-27 second-hand assets, denied residential travel and the effect on tax from 2024-25.
+
 ## Related
 
 - Depreciation pools and capital works calculator
@@ -310,7 +330,7 @@ For the same-lender test, enter the part of the borrowing expenses paid to the l
 
 ## What the borrowing expenses calculator does not cover
 
-The calculator does not decide which costs are borrowing expenses rather than interest or a capital cost of the property, or how much of the money is used to produce income: you state those. It refuses a loan first drawn before 1 July 2017, an income year after 2027-28, a holiday home or other leisure facility unless subsection 26-50(3) applies all year (whether the anti-avoidance rule in subsection 26-50(7) stops it applying is yours to decide), and a refinancing whose dates do not meet. It works years after 2027-28 under section 25-25 as read and marks them projected. It does not apply the vacant land or residential loss limits, interest deductions, redraws, Division 7A loans or debt forgiveness.
+The calculator does not decide which costs are borrowing expenses rather than interest or a capital cost of the property, or how much of the money is used to produce income: you state those. It refuses a loan first drawn before 1 July 2017, a claimed income year after 2027-28, a holiday home or other leisure facility unless subsection 26-50(3) applies all year (whether the anti-avoidance rule in subsection 26-50(7) stops it applying is yours to decide) and a refinancing whose dates do not meet. When the claimed income year is 2027-28 or earlier, it works later schedule rows after 2027-28 under section 25-25 as read and marks them projected. It does not apply the vacant land or residential loss limits, interest deductions, redraws, Division 7A loans or debt forgiveness.
 
 ### Vacant land and residential loss limits
 
@@ -345,6 +365,16 @@ A refinancing that does not start on the day the earlier loan was repaid | 2026-
 An income year after 2027-28 | 2028-29; loan 1: $1,600.00 of borrowing expenses from 3 July 2020, contract to 2 July 2045, 100% income use | Refused: choose an income year from 2017-18 to 2027-28
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### Over what period are section 25-25 borrowing expenses deducted?
+
+Under section 25-25 of the ITAA 1997 (2017-18 to 2027-28), borrowing expenses over $100 are apportioned by days (for the income-producing share) over the shortest of the loan contract, the period until repayment or refinancing and 5 years. If all income-use borrowing expenses incurred in a year total $100 or less, they are deductible in full that year.
+
+### Does the borrowing expenses calculator also model AASB 9 accounting amortisation?
+
+Yes. Alongside the tax deduction for up to 3 loans (including refinancing chains and income-use proportions), an optional AASB 9 column computes accounting amortisation, including same-lender versus new-lender refinancings and AASB 123 qualifying assets.
 
 ## Related
 
@@ -449,6 +479,16 @@ Works begun on 15 September 1987 are refused | 2025-26 capital works; constructi
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What rates apply to a low-value pool versus a general small business pool?
+
+Under section 40-440, a low-value pool declines at 18.75% for low-cost assets and second-element costs added during the year and 37.5% for the opening balance and added low-value assets. A general small business pool uses 15% for current-year additions and 30% for the opening balance, plus the low pool value write-off.
+
+### Does this page also calculate Division 43 capital works deductions?
+
+Yes. For 2020-21 to 2026-27 it calculates Division 43 capital works at 2.5% or 4% pro-rated by days used (up to 365, or 366 in 2023-24) over 365.
+
 ## Related
 
 - Depreciation rates and effective lives
@@ -541,6 +581,16 @@ A medium sized business’s asset first used after 30 June 2021 is not written o
 Acquired on budget day 6 October 2020 is refused: the result turns on the time | 2020-21; a small business entity using simplified depreciation; first acquired 6 October 2020, first used 1 January 2021; cost $50,000.00, taxable use 100% | Refused: the result turns on whether the asset was first acquired before or after 7.30 pm on 6 October 2020 (legal time in the ACT), and the calculator takes dates only
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What is the instant asset write-off threshold for 2025-26 and 2026-27?
+
+For a small business entity with aggregated turnover under $10 million using simplified depreciation, an eligible asset costing less than $20,000 first used or installed ready for use in 2025-26 or 2026-27 is written off in full to its taxable purpose proportion.
+
+### What happens if an asset costs $20,000 or more?
+
+The asset does not qualify for the instant asset write-off and is allocated to the general small business pool instead, even if the taxable purpose proportion is below $20,000.
 
 ## Related
 
@@ -732,6 +782,16 @@ The ATO’s example: Tony’s break in the novation from 1 May 2025 is a new com
 A first retail sale after the FBT year comes after every benefit in it, so its luxury car tax does not count | Battery electric, current employee, first held and used 2026-04-01, first retail sale 2027-04-01 at $100,000.00; FBT year ending 31 March 2027 | Exempt, sale in 2026-27, after the FBT year
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does the FBT car calculator compare the statutory formula and operating cost methods?
+
+For the FBT year ending 31 March 2027 (365 days), the statutory formula applies 20% to the base value pro-rated by days available less employee contributions; the operating cost method multiplies operating costs by the private-use share less contributions.
+
+### Does it check the electric car FBT exemption and gross-up rates?
+
+Yes. It tests the electric car exemption conditions and applies the Type 1 (2.0802) or Type 2 (1.8868) gross-up rate and 47% FBT rate for non-exempt cars.
 
 ## Related
 

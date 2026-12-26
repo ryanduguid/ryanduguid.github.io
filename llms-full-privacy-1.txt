@@ -16,7 +16,7 @@ Source: https://duguid.com.au/privacy/
 
 The duguid.com.au privacy notice explains how the site handles browser calculations, hosting and feedback.
 
-Published 12 September 2026. Last reviewed 23 December 2026.
+Published 12 September 2026. Last reviewed 26 December 2026.
 
 ## Browser calculations
 
@@ -34,7 +34,7 @@ If you connect a local tool to a cloud AI app, the app may send your prompt, too
 
 ## Hosted accounting connector
 
-When you use the hosted connector at https://duguid.com.au/mcp, your app sends the tool name and arguments to a Cloudflare Worker. It processes them to return a result. The v0.2.0 Worker does not save or log those arguments. Cloudflare processes network information including your IP address for rate limits. Your app or model provider may keep its own records. Use only public or fictional data. Never send client records or identifying numbers.
+When you use the hosted connector at https://duguid.com.au/mcp, your app sends the tool name and arguments to a Cloudflare Worker. It processes them to return a result. The v0.4.0 Worker does not save or log those arguments. Cloudflare processes network information including your IP address for rate limits. Your app or model provider may keep its own records. Use only public or fictional data. Never send client records or identifying numbers.
 
 ## Cookies and analytics
 
@@ -91,7 +91,7 @@ Automated checks find only some barriers. I have not tested the site with screen
 - Xero exporter: https://duguid.com.au/tools/xero-trial-balance/
 - data and privacy boundary: https://duguid.com.au/evidence/#data-and-privacy-boundary
 - hosted connector: https://duguid.com.au/works-with/claude/
-- v0.2.0 Worker: https://github.com/ryanduguid/australian-accounting/tree/4569d3865540332522b6376dab25af999badd968/tools/aus-accounting-connector
+- v0.4.0 Worker: https://github.com/ryanduguid/australian-accounting/tree/ab6902d1585554c8fa4240dd48cb6853d0fa8006/tools/aus-accounting-connector
 - contact page: https://duguid.com.au/contact/
 - security cookie: https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/
 - GitHub Privacy Statement: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement

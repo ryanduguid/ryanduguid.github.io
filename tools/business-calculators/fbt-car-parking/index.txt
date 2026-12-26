@@ -63,6 +63,16 @@ A register first valid 5 years back has lapsed | Register, $2,500.00 over 183 da
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What is the car parking threshold for the FBT year ending 31 March 2027?
+
+Under section 39A(1)(a)(iii) of the FBTAA 1986, a car parking fringe benefit arises only if a commercial parking station within 1 km charged a lowest all-day fee above $11.48 on Wednesday 1 April 2026. Fees of $11.48 or less produce nil taxable value (refused under the spaces method).
+
+### Which 5 FBT car parking valuation methods does this calculator support?
+
+The calculator supports the commercial parking station, market value, average cost, 12-week register (valid for its first year plus 4 more) and spaces methods for 1 April 2026 to 31 March 2027, subtracting employee contributions where applicable.
+
 ## Related
 
 - FBT rate and gross-up rates

@@ -198,23 +198,9 @@ pub fn load(root: &Path) -> Result<Json> {
 
 // ------------------------------------------------------------------ Python helpers
 
-fn not_subscriptable(value: &Json) -> String {
-    format!(
-        "TypeError: '{}' object is not subscriptable",
-        type_name(value)
-    )
-}
-
 /// `value[key]` for a dict value; other kinds raise as Python would.
 fn item<'a>(value: &'a Json, key: &str) -> Result<&'a Json> {
-    match value {
-        Json::Object(_) => value
-            .get(key)
-            .ok_or_else(|| format!("KeyError: {}", py::repr_str(key))),
-        Json::Array(_) => Err("TypeError: list indices must be integers or slices, not str".into()),
-        Json::Str(_) => Err("TypeError: string indices must be integers, not 'str'".into()),
-        other => Err(not_subscriptable(other)),
-    }
+    live_item(value, key).map_err(|error| error.detail())
 }
 
 fn text(value: &Json) -> Result<&str> {
@@ -309,7 +295,9 @@ fn check_component(root: &Path, name: &str, component: &Json) -> Result<Vec<Stri
         }
     }
     // A registry lag is recorded data, so the page's sentence about it cannot outlive it.
-    match registry_lag(published)? {
+    // `published.registry_lag`: the older version the MCP registry still lists, and the
+    // sentence in which the documented page says so.
+    match lag(published, "registry_lag")? {
         Some((_, sentence)) if !visible.contains(&sentence) => failures.push(format!(
             "{rel}: does not state the recorded MCP registry lag {}",
             py::repr_str(&sentence)
@@ -324,7 +312,9 @@ fn check_component(root: &Path, name: &str, component: &Json) -> Result<Vec<Stri
         }
         _ => {}
     }
-    if let Some((_, sentence)) = pypi_lag(published)?
+    // `published.pypi_lag`: the older version PyPI still serves whilst GitHub holds the
+    // newer release, and the sentence in which the documented page says so.
+    if let Some((_, sentence)) = lag(published, "pypi_lag")?
         && !visible.contains(&sentence)
     {
         failures.push(format!(
@@ -575,18 +565,6 @@ pub fn registry_claims(published: &Json) -> Result<std::result::Result<Vec<Strin
         )));
     }
     Ok(Ok(claims))
-}
-
-/// `published.registry_lag`: the older version the MCP registry still lists, and the
-/// sentence in which the documented page says so.
-fn registry_lag(published: &Json) -> Result<Option<(String, String)>> {
-    lag(published, "registry_lag")
-}
-
-/// `published.pypi_lag`: the older version PyPI still serves whilst GitHub holds the
-/// newer release, and the sentence in which the documented page says so.
-fn pypi_lag(published: &Json) -> Result<Option<(String, String)>> {
-    lag(published, "pypi_lag")
 }
 
 fn lag(published: &Json, key: &str) -> Result<Option<(String, String)>> {
@@ -1056,9 +1034,9 @@ pub fn verify_live(
             // A recorded registry lag is what the registry should report; the registry
             // catching up is drift, so the page's lag sentence is removed with it.
             let lag = match source.as_str() {
-                "registry" => registry_lag(item(component, "published")?)?
+                "registry" => lag(item(component, "published")?, "registry_lag")?
                     .map(|l| (l, "the registry lags at {} per registry_lag")),
-                "pypi" => pypi_lag(item(component, "published")?)?
+                "pypi" => lag(item(component, "published")?, "pypi_lag")?
                     .map(|l| (l, "PyPI lags at {} per pypi_lag")),
                 _ => None,
             };

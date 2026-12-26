@@ -108,6 +108,16 @@ Passive income above assessable income is refused | Turnover $100,000.00, passiv
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When does an Australian company qualify for the 25% base rate entity tax rate?
+
+Under section 23AA of the Income Tax Rates Act 1986, a company pays 25% if its aggregated turnover is under $50 million and no more than 80% of its assessable income is base rate entity passive income; otherwise the rate is 30%.
+
+### Can a company pay tax at 30% and frank dividends at 25%?
+
+Yes. Section 995-1 of the ITAA 1997 determines the corporate tax rate for imputation using the previous income year’s turnover, passive income and assessable income, so the franking rate can differ from the current year’s tax rate.
+
 ## Related
 
 - Franking account calculator

@@ -58,11 +58,11 @@
         },
         {
           "id": "F5-tools",
-          "fact": "The current published release, v0.17.2, covers ATO small-business benchmark comparison, Payday Super timing, limited Division 7A review, GST coding and BAS reconciliation review, 181 worksheet kinds with the 2.3.2 calculators executable and optional search of a local Markdown library or a configured ATO rulings copy. The guide's reproducible v0.2.8 example has 7 worksheets.",
+          "fact": "The current published release, v1.0.1, is a native executable covering ATO small-business benchmark comparison, Payday Super timing, limited Division 7A review, GST coding and whole-activity-statement BAS reconciliation review (gst-review 1.3.0), 181 worksheet kinds (australian-tax-calculators 2.3.7) and optional search of a local Markdown library or a configured ATO rulings copy; 1.0.0 remains the final PyPI release. The guide's reproducible v0.2.8 example has 7 worksheets.",
           "source": "https://duguid.com.au/tools/australian-tax-ai-agents/",
           "release_basis": {
             "component": "aus-accounting-mcp",
-            "version": "0.17.2"
+            "version": "1.0.1"
           }
         },
         {

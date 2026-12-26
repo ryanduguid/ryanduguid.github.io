@@ -53,6 +53,16 @@ A share over 100% is refused | $100.00 at 100.01% | Refused: enter an amount bet
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the business use share calculator apportion a cost?
+
+The calculator multiplies an eligible cost by your stated business use percentage divided by 100, rounded to the cent. No statutory rate or cents-per-kilometre table is applied.
+
+### Does this calculator decide deductibility or record adequacy?
+
+No. The business use share calculator splits one entered cost only; it does not test deductibility, depreciation or whether your records substantiate the percentage.
+
 ## Related
 
 - Deductions questions

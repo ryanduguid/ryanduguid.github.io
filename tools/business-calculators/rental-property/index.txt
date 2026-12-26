@@ -130,6 +130,16 @@ The effect on tax before 2024-25 is refused | 2023-24; legal interest 1; held fr
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the rental property calculator apportion expenses and mixed-use loans?
+
+General holding expenses are apportioned by days let or available over days held, whilst solely rental costs are claimed in full for your legal interest. Mixed-use loan interest is apportioned by both the rental share of principal and the time-based share, and the calculator refuses loans with redraws or further drawings in the year.
+
+### Which income years and ATO rules does it cover?
+
+The rental property calculator models one residential rental property and one owner for 2020-21 to 2026-27 across the ATO worksheet lines, including Division 43 capital works, section 40-27 second-hand assets, denied residential travel and the effect on tax from 2024-25.
+
 ## Related
 
 - Depreciation pools and capital works calculator

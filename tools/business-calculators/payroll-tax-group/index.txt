@@ -110,6 +110,16 @@ The ACT: a designated group employer with less than its deduction is refused | t
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which business relationships create a payroll tax group across Australian states and territories?
+
+For 2026-27, the payroll tax grouping calculator tests related bodies corporate, shared employees, common control (over 50% voting, director, partnership or trust interests, board control or discretionary trust objects) and traced voting interests through corporate chains.
+
+### How does grouping change the payroll tax threshold deduction?
+
+Grouped employers share a single threshold deduction claimed by the designated group employer based on combined Australian wages, rather than each business claiming a separate threshold.
+
 ## Related
 
 - Payroll tax calculator

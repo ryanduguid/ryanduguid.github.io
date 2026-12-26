@@ -124,14 +124,15 @@ pub fn paragraph_structure(source: &str) -> Option<String> {
         let end = source[3..].find("\n---\n")? + 3;
         (prefix, source) = source.split_at(end + 5);
     }
-    // The site's header/footer are balanced includes. The exact stylesheet version expression
-    // reads only _config.yml, the social-card expressions only _data/social_cards.json and
-    // the tool release version expressions only _data/tool_releases.json, whose changes keep
-    // live checks; all stay in the compared structure, so base and candidate must match.
-    // Other Liquid stays conservative.
+    // The site's head (literal arguments only), header and footer are balanced includes.
+    // The exact stylesheet version expression reads only _config.yml, the social-card
+    // expressions only _data/social_cards.json and the tool release version expressions only
+    // _data/tool_releases.json, whose changes keep live checks; all stay in the compared
+    // structure, so base and candidate must match. Other Liquid stays conservative.
     let templates = re(
         concat!(
             r"\{%\s*include\s+site-(?:header|footer)\.html\s*%\}",
+            r#"|\{%\s*include\s+site-head\.html(?:\s+[a-z_]+=(?:"[^"%{}]*"|true|false))*\s*%\}"#,
             r"|(?<!\{)\{\{ site\.asset_version \}\}(?!\})",
             r"|(?<!\{)\{\{ site\.data\.social_cards(?:\.[a-z]+|\['individual-tax'\])\.(?:output|alt) \}\}(?!\})",
             r#"|(?<!\{)\{\{ site\.data\.tool_releases\["[a-z]+(?:-[a-z]+)*"\]\.version \}\}(?!\})"#

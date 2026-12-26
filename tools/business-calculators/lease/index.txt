@@ -72,6 +72,16 @@ Ownership transferring without a useful life is refused | 60 monthly payments of
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How are the AASB 16 lease liability and right-of-use asset measured at commencement?
+
+Under paragraph 26, the lease liability is the present value of unpaid lease payments plus expected residual value guarantees or reasonably certain purchase options. Under paragraph 24, the right-of-use asset adds payments at or before commencement and initial direct costs, less incentives received, plus restoration costs.
+
+### Does the calculator compare leasing with hire purchase and buying outright?
+
+Yes. Alongside annual AASB 16 interest, depreciation and journal entries, it compares the lease against hire purchase and an outright purchase after GST and income tax.
+
 ## Related
 
 - Hire purchase and chattel mortgage schedule

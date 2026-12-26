@@ -187,6 +187,16 @@ Instalments above the year’s FBT: a credit at item 22 | FBT year ended 31 Marc
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What does the FBT return calculator produce for taxable, rebatable and capped employers?
+
+For the FBT years ended 31 March 2026 and 31 March 2027, the FBT return calculator combines Type 1 and Type 2 benefits into items 14 to 23 and reportable fringe benefits amounts. It also works out section 65J rebates, section 57A $30,000 and $17,000 caps with the $5,000 entertainment cap and FBT instalments.
+
+### Does it value individual car or meal benefits from raw receipts?
+
+No. Enter each benefit’s taxable value from the separate FBT benefit calculators first; this page composes the employer return from those taxable values.
+
 ## Related
 
 - FBT car calculator

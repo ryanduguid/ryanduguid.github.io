@@ -52,6 +52,16 @@ Annual costs add before spreading | Wages $80,000.00, super $9,600.00, other $1,
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the staff cost calculator compute annual and monthly cost?
+
+Annual cost adds wages, your entered super amount and other annual costs such as insurance, payroll tax, relief staff and equipment; monthly average divides that total by 12. Exclude paid leave already included in salary.
+
+### Does this calculator compute the 12% super guarantee or payroll tax?
+
+No. The staff cost calculator sums the figures you enter only and applies no statutory super guarantee, payroll tax or award rate.
+
 ## Related
 
 - Super guarantee rate history

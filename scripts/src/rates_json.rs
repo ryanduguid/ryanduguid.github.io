@@ -47,10 +47,6 @@ fn path(root: &Path) -> PathBuf {
     py::resolve(root).join(RATES_JSON_REL)
 }
 
-fn text(value: &str) -> Json {
-    Json::Str(value.to_owned())
-}
-
 /// Header columns and non-empty data rows from one CSV, rejecting missing headers,
 /// duplicate columns and ragged rows.
 fn csv_records(csv: &str, name: &str) -> Result<(Vec<String>, Vec<Vec<String>>)> {
@@ -101,7 +97,7 @@ fn table_rows(csv: &str, name: &str) -> Result<Vec<Json>> {
             .zip(row.into_iter().map(Json::Str))
             .collect();
         if status_col.is_none() {
-            pairs.push(("status".into(), text("legislated")));
+            pairs.push(("status".into(), Json::str_obj("legislated")));
         }
         out.push(Json::Object(pairs));
     }
@@ -181,13 +177,13 @@ fn measure_row(header: &[String], row: &[String], legal_status: &str, stage_url:
     let mut pairs = Vec::with_capacity(header.len() + 2);
     for (col, val) in header.iter().zip(row.iter()) {
         if col == "status" {
-            pairs.push(("status".into(), text(legal_status)));
-            pairs.push(("ato_status".into(), text(val)));
+            pairs.push(("status".into(), Json::str_obj(legal_status)));
+            pairs.push(("ato_status".into(), Json::str_obj(val)));
         } else if col == "checked_at" {
-            pairs.push(("source_url".into(), text(stage_url)));
-            pairs.push(("checked_at".into(), text(val)));
+            pairs.push(("source_url".into(), Json::str_obj(stage_url)));
+            pairs.push(("checked_at".into(), Json::str_obj(val)));
         } else {
-            pairs.push((col.clone(), text(val)));
+            pairs.push((col.clone(), Json::str_obj(val)));
         }
     }
     Json::Object(pairs)
@@ -224,19 +220,22 @@ fn announced_measures(csv: &str) -> Result<Json> {
         .into_iter()
         .map(|(Reverse(date), count)| {
             Json::Object(vec![
-                ("checked_at".into(), text(&date)),
+                ("checked_at".into(), Json::str_obj(&date)),
                 ("row_count".into(), Json::Int(BigInt::from(count))),
             ])
         })
         .collect();
 
     Ok(Json::Object(vec![
-        ("table".into(), text("announced-not-yet-law")),
+        ("table".into(), Json::str_obj("announced-not-yet-law")),
         (
             "page".into(),
-            text(&format!("{SITE}/rates/announced-not-yet-law/")),
+            Json::str_obj(&format!("{SITE}/rates/announced-not-yet-law/")),
         ),
-        ("csv".into(), text(&format!("{SITE}/rates/{ANNOUNCED_REL}"))),
+        (
+            "csv".into(),
+            Json::str_obj(&format!("{SITE}/rates/{ANNOUNCED_REL}")),
+        ),
         ("checks".into(), Json::Array(checks_json)),
         ("rows".into(), Json::Array(rows)),
     ]))
@@ -540,7 +539,7 @@ fn build_tables(rates: &Path) -> Result<(Vec<Json>, Vec<Json>)> {
         let rows = table_rows(&crate::read(&csv)?, &rel)?;
         count_checks(&mut checks, &table, &rows);
         tables.push(Json::Object(vec![
-            ("table".into(), text(&table)),
+            ("table".into(), Json::str_obj(&table)),
             ("page".into(), Json::Str(format!("{SITE}/rates/{table}/"))),
             ("csv".into(), Json::Str(format!("{SITE}/rates/{rel}"))),
             ("rows".into(), Json::Array(rows)),
@@ -556,13 +555,13 @@ fn build_document(root: &Path) -> Result<(Json, String)> {
         ("schema_version".into(), Json::Int(BigInt::from(1))),
         (
             "description".into(),
-            text(
+            Json::str_obj(
                 "Every row of the 12 CSVs (11 enacted rate tables and 1 announced-measures table) under https://duguid.com.au/rates/, built from their CSVs. Each row carries status ('announced' or 'legislated'), its source_url and checked_at. checks lists the dates each table's current rows were last checked, newest first; it is not a history of changes.",
             ),
         ),
-        ("licence".into(), text(LICENCE)),
-        ("licence_url".into(), text(LICENCE_URL)),
-        ("advice_status".into(), text(ADVICE_STATUS)),
+        ("licence".into(), Json::str_obj(LICENCE)),
+        ("licence_url".into(), Json::str_obj(LICENCE_URL)),
+        ("advice_status".into(), Json::str_obj(ADVICE_STATUS)),
         ("checks".into(), Json::Array(checks)),
         ("tables".into(), Json::Array(tables)),
     ];

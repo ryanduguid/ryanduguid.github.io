@@ -70,6 +70,16 @@ Choosing a nil amount leaves every earlier loss to carry forward | 2025-26; acco
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the book-to-tax calculator move from accounting profit to taxable income?
+
+Starting from accounting profit before tax (AASB 112 paragraph 5) for 2020-21 to 2026-27, the calculator adds or subtracts permanent and temporary reconciling items, applies net exempt income and deducts eligible earlier tax losses under section 36-17 of the ITAA 1997.
+
+### Does the calculator test continuity of ownership or business continuity for prior losses?
+
+No. Enter only earlier tax losses already verified as eligible under Subdivision 165-A; the worksheet refuses companies that fail Subdivision 165-B, carry losses back, have excess franking offsets or belong to a consolidated group.
+
 ## Related
 
 - Deferred tax calculator

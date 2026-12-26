@@ -69,6 +69,16 @@ A stay from 1 January 2024 to 31 July 2024 counted in 2024-25: only 1 to 31 July
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How many days in Australia meet the 183-day tax residency test in a leap year?
+
+Under section 6(1) of the ITAA 1936 and TR 2023/1, more than one-half of the 1 July to 30 June income year requires 183 days in a 365-day year or 184 days in a leap year with 29 February. Both arrival and departure days count as whole days.
+
+### Does spending 183 days in Australia automatically make you a tax resident under this test?
+
+No. Even with 183 or more days in Australia, the 183-day test is not met where the Commissioner is satisfied that your usual place of abode is outside Australia and you do not intend to take up residence in Australia.
+
 ## Related
 
 - Do I need to lodge a tax return?

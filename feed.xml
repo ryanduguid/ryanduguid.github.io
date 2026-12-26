@@ -5,8 +5,71 @@
   <link href="https://duguid.com.au/feed.xml" rel="self" />
   <link href="https://duguid.com.au/changelog/" />
   <id>https://duguid.com.au/changelog/</id>
-  <updated>2026-12-25T00:00:00Z</updated>
+  <updated>2026-12-26T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
+  <entry>
+    <title>Added Common questions and matching FAQPage structured data to the remaining 58…</title>
+    <link href="https://duguid.com.au/changelog/#entry-dcbcc060b84d24f9" />
+    <id>https://duguid.com.au/changelog/#entry-dcbcc060b84d24f9</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>Added Common questions and matching FAQPage structured data to the remaining 58 business calculators, completing FAQ coverage across all 135 calculators (25 individual tax calculators and 110 business calculators).</summary>
+  </entry>
+  <entry>
+    <title>Corrected ATO return labels in the government super calculator (IT3 and IT7…</title>
+    <link href="https://duguid.com.au/changelog/#entry-29900d25e016b0d3" />
+    <id>https://duguid.com.au/changelog/#entry-29900d25e016b0d3</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>Corrected ATO return labels in the government super calculator (IT3 and IT7, replacing IT7 and IT8), clarified the 2027-28 projection note in the borrowing expenses calculator, updated Privacy, docs/agent-tooling.md, Works with Claude, the MCP Server Card and llms.txt for live aus-accounting-connector/v0.4.0 (serve-until=2027-06-30, with the 31 March 2027 00:00 UTC GIC cut-off scoped to calc_payday_super_deadline, the 3 interest-bearing worksheet kinds inside calculate_tax_worksheet failing closed and get_data_freshness reporting OUTSIDE_RECORDED_PERIOD) and added Common questions and matching FAQPage structured data to all 3 Works with guides.</summary>
+  </entry>
+  <entry>
+    <title>Aus Accounting Hosted Connector aus-accounting-connector/v0.4.0</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.0" />
+    <id>https://duguid.com.au/changelog/#entry-b4d4278782160716</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>Aus Accounting Hosted Connector: release aus-accounting-connector/v0.4.0.</summary>
+  </entry>
+  <entry>
+    <title>Added Common questions and matching FAQPage structured data to 40 more…</title>
+    <link href="https://duguid.com.au/changelog/#entry-da2c25d3e8d26697" />
+    <id>https://duguid.com.au/changelog/#entry-da2c25d3e8d26697</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Added Common questions and matching FAQPage structured data to 40 more calculators (adding the final 18 individual tax calculators to complete all 25, plus 22 more business calculators, bringing total FAQ coverage to 77 calculators), recorded published aus-accounting-connector/v0.4.0 as awaiting production deploy on Works with Claude and llms.txt (whilst live /mcp remains v0.3.0) and updated Evidence for Release Policy v0.20.0.</summary>
+  </entry>
+  <entry>
+    <title>Added Works with MYOB for local Payday Super CSV checks (--vendor myob-ar and…</title>
+    <link href="https://duguid.com.au/changelog/#entry-23ddf83770702346" />
+    <id>https://duguid.com.au/changelog/#entry-23ddf83770702346</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Added Works with MYOB for local Payday Super CSV checks (--vendor myob-ar and --vendor myob-business), listed Monthly Close Controls in /.well-known/mcp.json and updated llms.txt to name the study loan repayment and transfer duty tables amongst the source-quoted rate tables.</summary>
+  </entry>
+  <entry>
+    <title>Added Common questions and matching FAQPage structured data to 30 calculators…</title>
+    <link href="https://duguid.com.au/changelog/#entry-e4770ab012ecac34" />
+    <id>https://duguid.com.au/changelog/#entry-e4770ab012ecac34</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Added Common questions and matching FAQPage structured data to 30 calculators across business calculators and individual tax calculators, covering GST, Payday Super, payroll tax, land tax, company tax, franking, FBT, Division 7A, rental property, CGT concessions, trusts, PSI, professional firm profits, leases, instant asset write-off, depreciation pools, SMSFs, business structures, termination payments, contractors, fuel tax credits, R&amp;D, Division 293, Division 296, super caps, study loans, novated leases and work expenses.</summary>
+  </entry>
+  <entry>
+    <title>Updated the Reformed Agent page and llms.txt from v0.25.8 to v0.25.9, which…</title>
+    <link href="https://duguid.com.au/changelog/#entry-dac66863199a1f11" />
+    <id>https://duguid.com.au/changelog/#entry-dac66863199a1f11</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Updated the Reformed Agent page and llms.txt from v0.25.8 to v0.25.9, which hardens shell-input approval and command-policy checks and drops a cut trailing chunk during background output truncation when no safe newline, space or tab boundary remains so a cut secret suffix cannot bypass redaction.</summary>
+  </entry>
+  <entry>
+    <title>Updated Monthly Close Controls, Workpaper Review Gate, Evaluations and machine…</title>
+    <link href="https://duguid.com.au/changelog/#entry-f63f655d182fc42c" />
+    <id>https://duguid.com.au/changelog/#entry-f63f655d182fc42c</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Updated Monthly Close Controls, Workpaper Review Gate, Evaluations and machine indexes for paired releases monthly-close-control-plane/v2.1.0 (refusing BLOCKED sign-offs, extending exception-ledger approval coverage across 5 more task fields and rejecting status mismatches and control or formatting characters across pack commands) and review-ready-gate/v1.5.0 (verifying the extended approvals, refusing control or formatting characters in view, queue and compare whilst gate replaces them with U+FFFD, recording ledger or explicit entity IDs in audit logs with a key of at least 16 bytes and accepting --audit-key-env), and reproduced the Workpaper Review Gate fictional BAS example on the v1.5.0 Windows executable.</summary>
+  </entry>
+  <entry>
+    <title>Updated the Aus Accounting MCP guide, Works with Claude, MCP Server Card…</title>
+    <link href="https://duguid.com.au/changelog/#entry-2acfed3330a97880" />
+    <id>https://duguid.com.au/changelog/#entry-2acfed3330a97880</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Updated the Aus Accounting MCP guide, Works with Claude, MCP Server Card, Monthly Close Controls, known limitations, release record and machine indexes for aus-accounting-mcp/v1.0.1 (native executable linking australian-tax-calculators/v2.3.7 and gst-review/v1.3.0, fixing unknown-field refusals on all 181 worksheets and unwritable --audit-log startup exit 2; 1.0.0 remains the final PyPI release), aus-accounting-connector/v0.3.0, monthly-close-control-plane/v2.0.0 (keyed HMAC-SHA256 payment-check digests) and PaulGoodman v0.17.0 (cite-check short and Act-first forms and exit codes 3 and 4).</summary>
+  </entry>
   <entry>
     <title>Updated the Reformed Agent page and llms.txt from v0.25.2 to v0.25.8, covering…</title>
     <link href="https://duguid.com.au/changelog/#entry-1f0f5d1578d8c63f" />
@@ -20,6 +83,62 @@
     <id>https://duguid.com.au/changelog/#entry-a779dded94f2ea19</id>
     <updated>2026-12-25T00:00:00Z</updated>
     <summary>The JobSeeker payment calculator now works pharmaceutical allowance from 1 January 2027, at $7.20 a fortnight single and $3.60 partnered. Before, it stopped the allowance at 31 December 2026. Days in 2026 keep $7.00 and $3.50.</summary>
+  </entry>
+  <entry>
+    <title>Reformed Agent v0.25.9</title>
+    <link href="https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.9" />
+    <id>https://duguid.com.au/changelog/#entry-e2227ab658d7f637</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Reformed Agent: release v0.25.9.</summary>
+  </entry>
+  <entry>
+    <title>Workpaper Review Gate review-ready-gate/v1.5.0</title>
+    <link href="https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.5.0" />
+    <id>https://duguid.com.au/changelog/#entry-15d2052143cd4152</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Workpaper Review Gate: release review-ready-gate/v1.5.0.</summary>
+  </entry>
+  <entry>
+    <title>Monthly Close Controls monthly-close-control-plane/v2.1.0</title>
+    <link href="https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v2.1.0" />
+    <id>https://duguid.com.au/changelog/#entry-27693351782cecb9</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Monthly Close Controls: release monthly-close-control-plane/v2.1.0.</summary>
+  </entry>
+  <entry>
+    <title>Monthly Close Controls monthly-close-control-plane/v2.0.0</title>
+    <link href="https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v2.0.0" />
+    <id>https://duguid.com.au/changelog/#entry-24869907a90a03a8</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Monthly Close Controls: release monthly-close-control-plane/v2.0.0.</summary>
+  </entry>
+  <entry>
+    <title>Aus Accounting MCP aus-accounting-mcp/v1.0.1</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v1.0.1" />
+    <id>https://duguid.com.au/changelog/#entry-c01e3092997fc405</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Aus Accounting MCP: release aus-accounting-mcp/v1.0.1.</summary>
+  </entry>
+  <entry>
+    <title>Australian Tax Calculators australian-tax-calculators/v2.3.7</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/australian-tax-calculators/v2.3.7" />
+    <id>https://duguid.com.au/changelog/#entry-8439449cf671dbb8</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Australian Tax Calculators: release australian-tax-calculators/v2.3.7.</summary>
+  </entry>
+  <entry>
+    <title>GST Review gst-review/v1.3.0</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/gst-review/v1.3.0" />
+    <id>https://duguid.com.au/changelog/#entry-5c7098c1447c3b5c</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>GST Review: release gst-review/v1.3.0.</summary>
+  </entry>
+  <entry>
+    <title>PaulGoodman v0.17.0</title>
+    <link href="https://github.com/ryanduguid/PaulGoodman/releases/tag/v0.17.0" />
+    <id>https://duguid.com.au/changelog/#entry-79996a46834368b6</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>PaulGoodman: release v0.17.0.</summary>
   </entry>
   <entry>
     <title>Reformed Agent v0.25.8</title>
@@ -160,6 +279,13 @@
     <id>https://duguid.com.au/changelog/#entry-8d06fa4288d67f4b</id>
     <updated>2026-12-24T00:00:00Z</updated>
     <summary>Each asset page in depreciation rates now opens the calculator with that asset’s effective life filled in, says when a capped life may replace it, and links to the instant asset write-off and depreciation pools calculators.</summary>
+  </entry>
+  <entry>
+    <title>Aus Accounting Hosted Connector aus-accounting-connector/v0.3.0</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.3.0" />
+    <id>https://duguid.com.au/changelog/#entry-756592f66f5b9b34</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>Aus Accounting Hosted Connector: release aus-accounting-connector/v0.3.0.</summary>
   </entry>
   <entry>
     <title>Subcontractor ledger skills for construction and mining v0.18.0</title>

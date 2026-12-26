@@ -94,6 +94,16 @@ An agent’s payments are checked before a determination settles the question | 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### In what order does the PSI rules checker apply Divisions 84 to 87?
+
+The PSI rules checker checks whether income is personal services income under section 84-5, excludes employees and section 85-35(2) religious practitioners and applies any personal services business determination in force. It then tests the results test (subsection 87-18(1)), the 80% rule and the unrelated clients, employment and business premises tests.
+
+### What if 80% or more of personal services income comes from one payer?
+
+Unless the individual passes the results test or holds a personal services business determination from the Commissioner, the other 3 personal services business tests cannot self-assess an exclusion and Divisions 85 and 86 apply.
+
 ## Related
 
 - PCG 2021/4 risk scorer

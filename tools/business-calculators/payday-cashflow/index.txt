@@ -76,6 +76,16 @@ Earnings whose 12% rounds to nil are refused | July to September 2026, paid fort
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the Payday Super cashflow calculator measure extra working capital needed?
+
+For each quarter of 2026-27 across weekly, fortnightly or monthly cycles, the Payday Super cashflow calculator compares each payday’s 7-business-day due date against the former 28-days-after-quarter due date to report weighted average days earlier and peak extra working capital.
+
+### How does it handle 2026 public holidays with unresolved Payday Super business-day status?
+
+Where a payday’s deadline turns on 28 September, 3 November, 24 December or 31 December 2026, the calculator displays the earliest possible due date so working capital estimates stay conservative.
+
 ## Related
 
 - SGC and Payday Super calculator
