@@ -93,6 +93,11 @@ pub struct Opened {
 /// `urlopen(Request(url, headers=...), timeout=30)`.
 pub trait Opener {
     fn open(&mut self, url: &str, headers: &[(&str, String)]) -> Result<Opened, NetError>;
+
+    /// Like [`Self::open`], except the response body is not needed.
+    fn open_head(&mut self, url: &str, headers: &[(&str, String)]) -> Result<Opened, NetError> {
+        self.open(url, headers)
+    }
 }
 
 /// time.sleep and time.time.
@@ -101,54 +106,120 @@ pub trait Clock {
     fn now(&mut self) -> f64;
 }
 
-pub struct Network;
+/// Idle connection pool cap for the checker's shared `ureq::Agent`.
+const MAX_IDLE_CONNECTIONS: usize = 64;
 
-impl Opener for Network {
-    fn open(&mut self, url: &str, headers: &[(&str, String)]) -> Result<Opened, NetError> {
-        let scheme = pyurl::urlsplit(url).map(|s| s.scheme).unwrap_or_default();
-        if scheme != "http" && scheme != "https" {
-            return Err(NetError::Url(format!("unknown url type: {scheme}")));
-        }
-        let agent: ureq::Agent = ureq::Agent::config_builder()
-            .timeout_global(Some(Duration::from_secs(30)))
-            .http_status_as_error(false)
-            .build()
-            .into();
-        let mut request = agent.get(url);
-        for (name, value) in headers {
-            request = request.header(*name, value);
-        }
-        let mut response = request.call().map_err(net_error)?;
-        let status = response.status().as_u16();
-        let final_url = ureq::ResponseExt::get_uri(&response).to_string();
-        if status >= 400 {
-            let reason = response
-                .status()
-                .canonical_reason()
-                .unwrap_or("")
-                .to_owned();
-            let retry_after = response
-                .headers()
-                .get("Retry-After")
-                .and_then(|v| v.to_str().ok())
-                .map(str::to_owned);
-            return Err(NetError::Http {
-                code: status,
-                reason,
-                retry_after,
-            });
-        }
-        let body = response
+thread_local! {
+    static THREAD_AGENT: std::cell::OnceCell<ureq::Agent> = const { std::cell::OnceCell::new() };
+}
+
+fn build_agent() -> ureq::Agent {
+    ureq::Agent::config_builder()
+        .timeout_global(Some(Duration::from_secs(30)))
+        .http_status_as_error(false)
+        .max_idle_connections(MAX_IDLE_CONNECTIONS)
+        .max_idle_connections_per_host(PER_HOST)
+        .build()
+        .into()
+}
+
+fn send_request(
+    agent: &ureq::Agent,
+    url: &str,
+    headers: &[(&str, String)],
+    is_head: bool,
+    read_body: bool,
+) -> Result<Opened, NetError> {
+    let mut request = if is_head {
+        agent.head(url)
+    } else {
+        agent.get(url)
+    };
+    for (name, value) in headers {
+        request = request.header(*name, value);
+    }
+    let mut response = request.call().map_err(net_error)?;
+    let status = response.status().as_u16();
+    let final_url = ureq::ResponseExt::get_uri(&response).to_string();
+    if status >= 400 {
+        let reason = response
+            .status()
+            .canonical_reason()
+            .unwrap_or("")
+            .to_owned();
+        let retry_after = response
+            .headers()
+            .get("Retry-After")
+            .and_then(|v| v.to_str().ok())
+            .map(str::to_owned);
+        return Err(NetError::Http {
+            code: status,
+            reason,
+            retry_after,
+        });
+    }
+    let body = if read_body {
+        response
             .body_mut()
             .with_config()
             .limit(crate::fetch::MAX_BODY_BYTES)
             .read_to_vec()
-            .map_err(net_error)?;
-        Ok(Opened {
-            status,
-            url: final_url,
-            body,
-        })
+            .map_err(net_error)?
+    } else {
+        Vec::new()
+    };
+    Ok(Opened {
+        status,
+        url: final_url,
+        body,
+    })
+}
+
+fn open_with_agent(
+    agent: &ureq::Agent,
+    url: &str,
+    headers: &[(&str, String)],
+    head_first: bool,
+) -> Result<Opened, NetError> {
+    let scheme = pyurl::urlsplit(url).map(|s| s.scheme).unwrap_or_default();
+    if scheme != "http" && scheme != "https" {
+        return Err(NetError::Url(format!("unknown url type: {scheme}")));
+    }
+    if !head_first {
+        return send_request(agent, url, headers, false, true);
+    }
+    match send_request(agent, url, headers, true, false) {
+        Err(NetError::Http {
+            code: 400 | 403 | 404 | 405 | 501,
+            ..
+        }) => send_request(agent, url, headers, false, false),
+        other => other,
+    }
+}
+
+pub struct Network;
+
+impl Opener for Network {
+    fn open(&mut self, url: &str, headers: &[(&str, String)]) -> Result<Opened, NetError> {
+        let agent = THREAD_AGENT.with(|cell| cell.get_or_init(build_agent).clone());
+        open_with_agent(&agent, url, headers, false)
+    }
+
+    fn open_head(&mut self, url: &str, headers: &[(&str, String)]) -> Result<Opened, NetError> {
+        let agent = THREAD_AGENT.with(|cell| cell.get_or_init(build_agent).clone());
+        open_with_agent(&agent, url, headers, true)
+    }
+}
+
+struct PooledNetwork(ureq::Agent);
+
+impl Opener for PooledNetwork {
+    fn open(&mut self, url: &str, headers: &[(&str, String)]) -> Result<Opened, NetError> {
+        open_with_agent(&self.0, url, headers, false)
+    }
+
+    fn open_head(&mut self, url: &str, headers: &[(&str, String)]) -> Result<Opened, NetError> {
+        open_with_agent(&self.0, url, headers, true)
     }
 }
 
@@ -364,7 +435,13 @@ const SILENT_AFTER: usize = PER_HOST + 1;
 /// written `http` or `https` link (scheme in any case) that is not same-origin and, on
 /// CI, not left to manual verification.
 pub fn fetch_targets(hrefs: &[String], actions: bool) -> Vec<String> {
+    fetch_targets_iter(hrefs.iter().map(String::as_str), actions)
+}
+
+fn fetch_targets_iter<'a>(hrefs: impl IntoIterator<Item = &'a str>, actions: bool) -> Vec<String> {
     let mut targets: Vec<String> = Vec::new();
+    let mut seen: HashSet<String> = HashSet::new();
+    let origin = format!("{SELF_ORIGIN}/");
     for href in hrefs {
         // A refused spelling is reported by the link pass, never fetched.
         if !pyurl::urlsplit(href)
@@ -375,12 +452,15 @@ pub fn fetch_targets(hrefs: &[String], actions: bool) -> Vec<String> {
         // A scheme-relative link takes the site's https; a relative one stays on the site.
         // urljoin and urlsplit refuse only a netloc, and the join keeps the href's netloc,
         // which urlsplit accepted above, or takes the site's.
-        let href = pyurl::urljoin(&format!("{SELF_ORIGIN}/"), href)
-            .expect("urljoin refuses only what urlsplit refused");
-        if (actions && CI_MANUAL_URLS.contains(&href.as_str())) || targets.contains(&href) {
+        let Ok(href) = pyurl::urljoin(&origin, href) else {
+            continue; // LCOV_EXCL_LINE: urljoin refuses only what urlsplit refused above
+        };
+        if (actions && CI_MANUAL_URLS.contains(&href.as_str())) || !seen.insert(href.clone()) {
             continue;
         }
-        let parts = pyurl::urlsplit(&href).expect("a joined href has an accepted netloc");
+        let Ok(parts) = pyurl::urlsplit(&href) else {
+            continue; // LCOV_EXCL_LINE: a joined href has an accepted netloc
+        };
         // A malformed port is reported by the link pass, never fetched.
         if is_self_origin(&parts) == Ok(false) {
             targets.push(href);
@@ -466,18 +546,17 @@ fn is_self_origin(parts: &Split) -> Result<bool, String> {
 pub fn prefetch(root: &Path, urls: Vec<String>, transport: &Transport<'_>) -> Prefetched {
     let timeouts = std::sync::Mutex::new(HashMap::<String, usize>::new());
     let counts = || timeouts.lock().expect("no worker panics whilst counting");
-    prefetch_each(root, urls, transport, &|checker, url| {
-        let host = HostQueue::host(url);
-        if counts().get(&host).is_some_and(|n| *n >= SILENT_AFTER) {
+    prefetch_each(root, urls, transport, &|checker, url, host| {
+        if counts().get(host).is_some_and(|n| *n >= SILENT_AFTER) {
             return Err(NetError::Timeout(format!(
                 "not asked: {host} did not answer the links before it"
             )));
         }
         let outcome = checker.fetch_final_url(url);
         if outcome.as_ref().is_err_and(|e| gov_timeout(url, e)) {
-            *counts().entry(host).or_insert(0) += 1;
+            *counts().entry(host.to_owned()).or_insert(0) += 1;
         } else {
-            counts().remove(&host);
+            counts().remove(host);
         }
         outcome
     })
@@ -491,7 +570,7 @@ pub fn prefetch_verdicts(
     transport: &Transport<'_>,
     token: Option<String>,
 ) -> PrefetchedVerdicts {
-    prefetch_each(root, names, transport, &|checker, name| {
+    prefetch_each(root, names, transport, &|checker, name, _| {
         checker.token = token.clone();
         checker.fetch_repository_archived(name)
     })
@@ -503,7 +582,7 @@ fn prefetch_each<T: Send>(
     root: &Path,
     keys: Vec<String>,
     transport: &Transport<'_>,
-    work: &(dyn Fn(&mut Checker<'_>, &str) -> T + Sync),
+    work: &(dyn Fn(&mut Checker<'_>, &str, &str) -> T + Sync),
 ) -> HashMap<String, (T, Vec<String>)> {
     let queue = HostQueue::new(keys);
     let results = std::sync::Mutex::new(HashMap::new());
@@ -511,18 +590,18 @@ fn prefetch_each<T: Send>(
         for _ in 0..WORKERS {
             scope.spawn(|| {
                 let (mut opener, mut clock) = transport();
-                while let Some(key) = queue.take() {
+                while let Some((key, host)) = queue.take() {
                     let mut lines = Vec::new();
                     let mut out = |line: &str| lines.push(line.to_owned());
                     let mut checker =
                         Checker::new(root.to_path_buf(), &mut *opener, &mut *clock, &mut out);
-                    let outcome = work(&mut checker, &key);
+                    let outcome = work(&mut checker, &key, &host);
                     drop(checker);
                     results
                         .lock()
                         .unwrap_or_else(|e| e.into_inner()) // LCOV_EXCL_LINE: cannot run in a passing suite: a poisoned mutex needs a worker that panicked
-                        .insert(key.clone(), (outcome, lines));
-                    queue.done(&key);
+                        .insert(key, (outcome, lines));
+                    queue.done(&host);
                 }
             });
         }
@@ -530,17 +609,32 @@ fn prefetch_each<T: Send>(
     results.into_inner().unwrap_or_else(|e| e.into_inner())
 }
 
+struct HostQueueState {
+    queue: std::collections::VecDeque<(String, String)>,
+    in_flight: HashMap<String, usize>,
+}
+
 /// URLs waiting to be fetched, handed out so no host has more than [`PER_HOST`]
-/// requests in flight.
+/// requests in flight. Each queued entry caches `(url, host)` to avoid re-parsing.
 struct HostQueue {
-    state: std::sync::Mutex<(std::collections::VecDeque<String>, HashMap<String, usize>)>,
+    state: std::sync::Mutex<HostQueueState>,
     changed: std::sync::Condvar,
 }
 
 impl HostQueue {
     fn new(urls: Vec<String>) -> Self {
+        let queue = urls
+            .into_iter()
+            .map(|url| {
+                let host = Self::host(&url);
+                (url, host)
+            })
+            .collect();
         HostQueue {
-            state: std::sync::Mutex::new((urls.into(), HashMap::new())),
+            state: std::sync::Mutex::new(HostQueueState {
+                queue,
+                in_flight: HashMap::new(),
+            }),
             changed: std::sync::Condvar::new(),
         }
     }
@@ -551,30 +645,31 @@ impl HostQueue {
             .unwrap_or_default()
     }
 
-    /// The next URL whose host has room, waiting while every host is busy; None once
-    /// the queue is empty.
-    fn take(&self) -> Option<String> {
+    /// The next `(url, host)` whose host has room, waiting while every host is busy;
+    /// `None` once the queue is empty.
+    fn take(&self) -> Option<(String, String)> {
         let mut state = self.state.lock().unwrap_or_else(|e| e.into_inner());
         loop {
-            let (queue, in_flight) = &mut *state;
-            if queue.is_empty() {
+            if state.queue.is_empty() {
                 return None;
             }
-            let ready = queue
+            let ready = state
+                .queue
                 .iter()
-                .position(|u| in_flight.get(&Self::host(u)).copied().unwrap_or(0) < PER_HOST);
-            if let Some(index) = ready {
-                let url = queue.remove(index).expect("index in range");
-                *in_flight.entry(Self::host(&url)).or_insert(0) += 1;
-                return Some(url);
+                .position(|(_, host)| state.in_flight.get(host).copied().unwrap_or(0) < PER_HOST);
+            if let Some(index) = ready
+                && let Some((url, host)) = state.queue.remove(index)
+            {
+                *state.in_flight.entry(host.clone()).or_insert(0) += 1;
+                return Some((url, host));
             }
             state = self.changed.wait(state).unwrap_or_else(|e| e.into_inner());
         }
     }
 
-    fn done(&self, url: &str) {
+    fn done(&self, host: &str) {
         let mut state = self.state.lock().unwrap_or_else(|e| e.into_inner());
-        if let Some(count) = state.1.get_mut(&Self::host(url)) {
+        if let Some(count) = state.in_flight.get_mut(host) {
             *count -= 1;
         } // LCOV_EXCL_LINE: cannot run in a passing suite: done follows take for the same host, so the host is in the map
         self.changed.notify_all();
@@ -722,7 +817,7 @@ impl<'a> Checker<'a> {
         let mut attempt = 0;
         loop {
             attempt += 1;
-            match self.opener.open(&target, &headers) {
+            match self.opener.open_head(&target, &headers) {
                 Ok(response) => {
                     if target != url
                         && (!(200..300).contains(&response.status) || response.url != target)
@@ -1043,29 +1138,41 @@ impl<'a> Checker<'a> {
     pub fn check_file(&mut self, path: &Path, offline: bool) -> Result<Vec<String>, String> {
         let rel = self.rel_to_root(path);
         let html = crate::read(path)?;
-        let (hrefs, empty) = page_hrefs(&html);
-        let mut failures = Vec::new();
-        if empty > 0 {
-            failures.push(format!("{rel}: {empty} empty href/src attribute(s)"));
-        }
-        for name in RETIRED_NAMES {
-            if html.contains(name) {
-                failures.push(format!("{rel}: retired repository name: {name}"));
-            }
-        }
-        // The effective life pages quote the determination, whose dashes are its own; the
-        // generator's tests hold the pages' own wording to this rule.
-        if !crate::effective_life_pages::is_page(&rel) {
-            let own = uncited(&html);
-            for (c, label) in [('\u{2014}', "em dash"), ('\u{2013}', "en dash")] {
-                if own.contains(c) {
-                    failures.push(format!("{rel}: {label} present"));
-                }
-            }
-        }
+        let (hrefs, mut failures) = scan_page(&rel, &html);
         failures.extend(self.check_hrefs(&rel, &hrefs, offline)?);
         Ok(failures)
     }
+}
+
+struct ScannedPage {
+    rel: String,
+    hrefs: Vec<String>,
+    failures: Vec<String>,
+}
+
+/// Extract links and content failures from one HTML file without touching the network.
+fn scan_page(rel: &str, html: &str) -> (Vec<String>, Vec<String>) {
+    let (hrefs, empty) = page_hrefs(html);
+    let mut failures = Vec::new();
+    if empty > 0 {
+        failures.push(format!("{rel}: {empty} empty href/src attribute(s)"));
+    }
+    for name in RETIRED_NAMES {
+        if html.contains(name) {
+            failures.push(format!("{rel}: retired repository name: {name}"));
+        }
+    }
+    // The effective life pages quote the determination, whose dashes are its own; the
+    // generator's tests hold the pages' own wording to this rule.
+    if !crate::effective_life_pages::is_page(rel) {
+        let own = uncited(html);
+        for (c, label) in [('\u{2014}', "em dash"), ('\u{2013}', "en dash")] {
+            if own.contains(c) {
+                failures.push(format!("{rel}: {label} present"));
+            }
+        }
+    }
+    (hrefs, failures)
 }
 
 const CITE_PHRASING: [&str; 29] = [
@@ -1245,26 +1352,41 @@ fn fragment_targets(target: &Path) -> Result<Option<HashSet<String>>, String> {
     Ok(Some(targets))
 }
 
-/// Every link and own-repository verdict the pass over `pages` and llms.txt will
-/// need, fetched over the network ahead of it.
-fn prefetch_all(
+/// Read and parse every page once, returning its extracted links and content failures.
+fn scan_pages(checker: &Checker<'_>, pages: &[PathBuf]) -> Result<Vec<ScannedPage>, String> {
+    let mut scanned = Vec::with_capacity(pages.len());
+    for path in pages {
+        let rel = checker.rel_to_root(path);
+        let html = crate::read(path)?;
+        let (hrefs, failures) = scan_page(&rel, &html);
+        scanned.push(ScannedPage {
+            rel,
+            hrefs,
+            failures,
+        });
+    }
+    Ok(scanned)
+}
+
+/// Every link and own-repository verdict needed by `scanned` and `llms`, fetched
+/// concurrently through `agent`.
+fn prefetch_scanned(
     root: &Path,
-    pages: &[PathBuf],
+    scanned: &[ScannedPage],
+    llms: &[String],
     actions: bool,
     token: Option<String>,
+    agent: &ureq::Agent,
 ) -> (Prefetched, PrefetchedVerdicts) {
-    // A file that cannot be read is skipped here; the pass reports it in order.
-    let mut hrefs: Vec<String> = pages
+    let hrefs = scanned
         .iter()
-        .filter_map(|path| crate::read(path).ok())
-        .flat_map(|html| page_hrefs(&html).0)
-        .collect();
-    hrefs.extend(llms_hrefs(root).unwrap_or_default());
-    let targets = fetch_targets(&hrefs, actions);
+        .flat_map(|page| page.hrefs.iter().map(String::as_str))
+        .chain(llms.iter().map(String::as_str));
+    let targets = fetch_targets_iter(hrefs, actions);
     let names = own_repositories(&targets);
     let transport = || {
         (
-            Box::new(Network) as Box<dyn Opener>,
+            Box::new(PooledNetwork(agent.clone())) as Box<dyn Opener>,
             Box::new(SystemClock) as Box<dyn Clock>,
         )
     };
@@ -1275,8 +1397,9 @@ fn prefetch_all(
 /// The own repositories the targets name, each once, in first-use order.
 pub fn own_repositories(targets: &[String]) -> Vec<String> {
     let mut names: Vec<String> = Vec::new();
+    let mut seen: HashSet<String> = HashSet::new();
     for name in targets.iter().filter_map(|t| own_repository(t)) {
-        if !names.contains(&name) {
+        if seen.insert(name.clone()) {
             names.push(name);
         }
     }
@@ -1288,8 +1411,7 @@ pub fn llms_hrefs(root: &Path) -> Result<Vec<String>, String> {
     Ok(re(MARKDOWN_LINK, 0).findall(&crate::read(&root.join("llms.txt"))?))
 }
 
-fn self_check(root: &Path, say: &mut dyn FnMut(&str)) -> Result<(), String> {
-    let found = crate::seo_core::html_files(root);
+fn self_check(found: &[PathBuf], root: &Path, say: &mut dyn FnMut(&str)) -> Result<(), String> {
     let names: Vec<String> = found
         .iter()
         .map(|p| crate::seo_core::rel(p, root))
@@ -1331,6 +1453,39 @@ pub fn annotation(message: &str) -> String {
         .replace('\n', "%0A")
 }
 
+fn check_pages(
+    checker: &mut Checker<'_>,
+    pages: &[PathBuf],
+    agent: &ureq::Agent,
+    offline: bool,
+) -> Result<Vec<String>, String> {
+    let mut failures = Vec::new();
+    let llms = if offline {
+        for path in pages {
+            failures.extend(checker.check_file(path, true)?);
+        }
+        llms_hrefs(&checker.root)?
+    } else {
+        let scanned = scan_pages(checker, pages)?;
+        let llms = llms_hrefs(&checker.root)?;
+        (checker.prefetched, checker.prefetched_verdicts) = prefetch_scanned(
+            &checker.root,
+            &scanned,
+            &llms,
+            checker.actions,
+            checker.token.clone(),
+            agent,
+        );
+        for page in scanned {
+            failures.extend(page.failures);
+            failures.extend(checker.check_hrefs(&page.rel, &page.hrefs, false)?);
+        }
+        llms
+    };
+    failures.extend(checker.check_hrefs("llms.txt", &llms, offline)?);
+    Ok(failures)
+}
+
 pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
     let parser = crate::pyargs::Parser {
         prog: "site-tools check_links",
@@ -1351,24 +1506,16 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
     let mut say = |line: &str| {
         let _ = crate::print_text(&format!("{}\n", log_line(line)), false);
     };
-    self_check(&root, &mut say)?;
-    let mut opener = Network;
+    let pages = crate::seo_core::html_files(&root);
+    self_check(&pages, &root, &mut say)?;
+    let agent = build_agent();
+    let mut opener = PooledNetwork(agent.clone());
     let mut clock = SystemClock;
     let mut checker = Checker::new(root.clone(), &mut opener, &mut clock, &mut say);
     checker.actions = std::env::var("GITHUB_ACTIONS").is_ok_and(|v| v == "true");
     checker.token = std::env::var("GITHUB_TOKEN").ok();
     checker.transient_warnings = transient_warnings;
-    let pages = crate::seo_core::html_files(&root);
-    if !offline {
-        (checker.prefetched, checker.prefetched_verdicts) =
-            prefetch_all(&root, &pages, checker.actions, checker.token.clone());
-    }
-    let mut failures = Vec::new();
-    for path in pages {
-        failures.extend(checker.check_file(&path, offline)?);
-    }
-    let llms = llms_hrefs(&root)?;
-    failures.extend(checker.check_hrefs("llms.txt", &llms, offline)?);
+    let failures = check_pages(&mut checker, &pages, &agent, offline)?;
     let tally = checker.tally();
     let (text, code) = summary(
         &checker.refusals,
@@ -1439,4 +1586,297 @@ pub fn summary(
         text.push_str(&format!("  FAIL {}\n", log_line(failure)));
     }
     (text, 1)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::io::{BufRead, BufReader, Write};
+    use std::net::{TcpListener, TcpStream};
+    use std::sync::Arc;
+    use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+
+    struct MockServer {
+        port: u16,
+        accepts: Arc<AtomicUsize>,
+        requests: Arc<std::sync::Mutex<Vec<(String, String)>>>,
+        stop: Arc<AtomicBool>,
+        handle: Option<std::thread::JoinHandle<()>>,
+    }
+
+    impl MockServer {
+        fn start(handler: impl Fn(&str, &str, &mut TcpStream) + Send + Sync + 'static) -> Self {
+            let listener = TcpListener::bind(("127.0.0.1", 0)).expect("bind mock server");
+            let _ = listener.set_nonblocking(true);
+            let port = listener.local_addr().expect("local_addr").port();
+            let accepts = Arc::new(AtomicUsize::new(0));
+            let requests = Arc::new(std::sync::Mutex::new(Vec::new()));
+            let stop = Arc::new(AtomicBool::new(false));
+            let handler = Arc::new(handler);
+
+            let (a, r, s) = (accepts.clone(), requests.clone(), stop.clone());
+            let handle = std::thread::spawn(move || {
+                while !s.load(Ordering::SeqCst) {
+                    let Ok((stream, _)) = listener.accept() else {
+                        std::thread::sleep(Duration::from_millis(5));
+                        continue;
+                    };
+                    a.fetch_add(1, Ordering::SeqCst);
+                    let (r, h, s) = (r.clone(), handler.clone(), s.clone());
+                    std::thread::spawn(move || serve_conn(stream, &r, &*h, &s));
+                }
+            });
+            MockServer {
+                port,
+                accepts,
+                requests,
+                stop,
+                handle: Some(handle),
+            }
+        }
+    }
+
+    impl Drop for MockServer {
+        fn drop(&mut self) {
+            self.stop.store(true, Ordering::SeqCst);
+            let _ = self.handle.take().map(std::thread::JoinHandle::join);
+        }
+    }
+
+    fn serve_conn(
+        mut stream: TcpStream,
+        requests: &std::sync::Mutex<Vec<(String, String)>>,
+        handler: &(dyn Fn(&str, &str, &mut TcpStream) + Sync),
+        stop: &AtomicBool,
+    ) {
+        let _ = stream.set_nonblocking(false);
+        let _ = stream.set_read_timeout(Some(Duration::from_secs(2)));
+        let reader_stream = stream.try_clone().expect("clone stream");
+        let mut reader = BufReader::new(reader_stream);
+        while !stop.load(Ordering::SeqCst) {
+            let mut line = String::new();
+            let Some((method, path)) = reader
+                .read_line(&mut line)
+                .ok()
+                .filter(|&n| n > 0)
+                .and_then(|_| {
+                    let mut parts = line.split_whitespace();
+                    parts.next().zip(parts.next())
+                })
+            else {
+                break;
+            };
+            loop {
+                let mut hdr = String::new();
+                if !matches!(reader.read_line(&mut hdr), Ok(len) if len > 0)
+                    || hdr == "\r\n"
+                    || hdr == "\n"
+                {
+                    break;
+                }
+            }
+            requests
+                .lock()
+                .expect("lock requests")
+                .push((method.to_owned(), path.to_owned()));
+            handler(method, path, &mut stream);
+            if path == "/drop" {
+                break;
+            }
+        }
+    }
+
+    fn write_resp(
+        stream: &mut TcpStream,
+        status: u16,
+        reason: &str,
+        extra_headers: &[(&str, &str)],
+        body: &[u8],
+        is_head: bool,
+    ) {
+        use std::fmt::Write as _;
+        let mut buf = format!("HTTP/1.1 {status} {reason}\r\n");
+        for (name, value) in extra_headers {
+            let _ = write!(buf, "{name}: {value}\r\n");
+        }
+        let _ = write!(
+            buf,
+            "Content-Length: {}\r\nConnection: keep-alive\r\n\r\n",
+            body.len()
+        );
+        let _ = stream.write_all(buf.as_bytes());
+        if !is_head && !body.is_empty() {
+            let _ = stream.write_all(body);
+        }
+        let _ = stream.flush();
+    }
+
+    fn sample_handler(method: &str, path: &str, stream: &mut TcpStream) {
+        let is_head = method == "HEAD";
+        let big = vec![b'x'; 65_536];
+        match path {
+            "/drop" => {}
+            "/r1" => write_resp(stream, 301, "Moved", &[("Location", "/r2")], &[], is_head),
+            "/r2" => write_resp(stream, 302, "Found", &[("Location", "/ok")], &[], is_head),
+            "/retry" => write_resp(stream, 429, "Too Many", &[("Retry-After", "7")], &[], true),
+            "/missing" => write_resp(stream, 404, "Not Found", &[], &[], is_head),
+            "/h400" if is_head => write_resp(stream, 400, "Bad Request", &[], &[], true),
+            "/h403" if is_head => write_resp(stream, 403, "Forbidden", &[], &[], true),
+            "/h404" if is_head => write_resp(stream, 404, "Not Found", &[], &[], true),
+            "/h405" if is_head => write_resp(stream, 405, "Not Allowed", &[], &[], true),
+            "/h501" if is_head => write_resp(stream, 501, "Not Implemented", &[], &[], true),
+            "/body" => write_resp(stream, 200, "OK", &[], &big, is_head),
+            _ => write_resp(stream, 200, "OK", &[], b"ok", is_head),
+        }
+    }
+
+    #[test]
+    fn pooled_network_reuses_keep_alive_and_skips_head_bodies() {
+        let server = MockServer::start(sample_handler);
+        let base = format!("http://localhost:{}", server.port);
+        let mut net = PooledNetwork(build_agent());
+        for _ in 0..5 {
+            let res = net.open_head(&format!("{base}/body"), &[]);
+            assert!(matches!(res, Ok(ref o) if o.status == 200 && o.body.is_empty()));
+        }
+        assert_eq!(server.accepts.load(Ordering::SeqCst), 1);
+
+        let full = net.open(&format!("{base}/body"), &[]);
+        assert!(matches!(full, Ok(ref o) if o.status == 200 && o.body.len() == 65_536));
+        assert_eq!(server.accepts.load(Ordering::SeqCst), 1);
+
+        let mut thread_net = Network;
+        let head = thread_net.open_head(&format!("{base}/ok"), &[]);
+        assert!(matches!(head, Ok(ref o) if o.status == 200 && o.body.is_empty()));
+        let get = thread_net.open(&format!("{base}/ok"), &[]);
+        assert!(matches!(get, Ok(ref o) if o.status == 200 && o.body == b"ok"));
+    }
+
+    #[test]
+    fn open_head_falls_back_on_rejected_methods_and_preserves_errors() {
+        let server = MockServer::start(sample_handler);
+        let base = format!("http://localhost:{}", server.port);
+        let mut net = PooledNetwork(build_agent());
+
+        for path in ["/h400", "/h403", "/h404", "/h405", "/h501"] {
+            let res = net.open_head(&format!("{base}{path}"), &[]);
+            assert!(
+                matches!(res, Ok(ref o) if o.status == 200 && o.body.is_empty()),
+                "{path}: {res:?}"
+            );
+        }
+        let redir = net.open_head(&format!("{base}/r1"), &[]);
+        assert!(matches!(redir, Ok(ref o) if o.status == 200 && o.url == format!("{base}/ok")));
+
+        let missing = net.open_head(&format!("{base}/missing"), &[]);
+        assert!(matches!(missing, Err(NetError::Http { code: 404, .. })));
+        let reqs = server.requests.lock().expect("lock requests");
+        let h404_gets = reqs
+            .iter()
+            .filter(|(m, p)| m == "GET" && p == "/h404")
+            .count();
+        let missing_gets = reqs
+            .iter()
+            .filter(|(m, p)| m == "GET" && p == "/missing")
+            .count();
+        assert_eq!(h404_gets, 1, "404 on HEAD must fall back to GET");
+        assert_eq!(missing_gets, 1, "404 on HEAD retries GET once then fails");
+        drop(reqs);
+
+        let retry = net.open_head(&format!("{base}/retry"), &[]);
+        assert!(matches!(
+            retry,
+            Err(NetError::Http {
+                code: 429,
+                retry_after: Some(ref ra),
+                ..
+            }) if ra == "7"
+        ));
+        assert!(matches!(
+            net.open_head(&format!("{base}/drop"), &[]),
+            Err(NetError::Url(_))
+        ));
+        assert!(matches!(
+            net.open_head("ftp://example.com/x", &[]),
+            Err(NetError::Url(_))
+        ));
+    }
+
+    #[test]
+    fn default_opener_open_head_delegates_to_open() {
+        struct OnlyOpen;
+        impl Opener for OnlyOpen {
+            fn open(&mut self, url: &str, _: &[(&str, String)]) -> Result<Opened, NetError> {
+                Ok(Opened {
+                    status: 200,
+                    url: url.to_owned(),
+                    body: b"body".to_vec(),
+                })
+            }
+        }
+        let mut opener = OnlyOpen;
+        let res = opener.open_head("https://example.com/", &[]);
+        assert!(matches!(res, Ok(ref o) if o.body == b"body"));
+    }
+
+    #[test]
+    fn target_and_repo_dedup_and_host_queue_cache_hosts() {
+        let hrefs = vec![
+            "https://example.com/a".to_owned(),
+            "https://example.com/b".to_owned(),
+            "https://example.com/a".to_owned(),
+            "https://github.com/ryanduguid/Ozzit".to_owned(),
+            "https://github.com/ryanduguid/ozzit/issues".to_owned(),
+            "https://github.com/ryanduguid/other".to_owned(),
+        ];
+        let targets = fetch_targets(&hrefs, false);
+        assert_eq!(targets.len(), 5);
+        assert_eq!(targets[0], "https://example.com/a");
+        assert_eq!(targets[1], "https://example.com/b");
+        assert_eq!(own_repositories(&targets), vec!["ozzit", "other"]);
+
+        let queue = HostQueue::new(vec![
+            "https://Example.COM/1".to_owned(),
+            "https://example.com/2".to_owned(),
+        ]);
+        let first = queue.take();
+        assert_eq!(
+            first,
+            Some(("https://Example.COM/1".to_owned(), "example.com".to_owned()))
+        );
+        queue.done("example.com");
+    }
+
+    #[test]
+    fn check_pages_online_reuses_single_scan_and_reports_read_error() {
+        let server = MockServer::start(sample_handler);
+        let base = format!("http://localhost:{}", server.port);
+        let dir = tempfile::tempdir().expect("tempdir");
+        let manual = CI_MANUAL_URLS[0];
+        let _ = std::fs::write(
+            dir.path().join("index.html"),
+            format!(
+                "<html><body><a href=\"{base}/ok\">ok</a>\
+                 <a href=\"{manual}\">m</a><a href=\"\">empty</a></body></html>"
+            ),
+        );
+        let _ = std::fs::write(dir.path().join("404.html"), "<html><body>404</body></html>");
+        let _ = std::fs::write(dir.path().join("llms.txt"), format!("[ok]({base}/ok)\n"));
+
+        let pages = crate::seo_core::html_files(dir.path());
+        let agent = build_agent();
+        let mut opener = PooledNetwork(agent.clone());
+        let mut clock = SystemClock;
+        let mut lines = Vec::new();
+        let mut out = |line: &str| lines.push(line.to_owned());
+        let mut checker = Checker::new(dir.path().to_path_buf(), &mut opener, &mut clock, &mut out);
+        checker.actions = true;
+        let failures = check_pages(&mut checker, &pages, &agent, false);
+        assert!(matches!(failures, Ok(ref list) if list.len() == 1 && list[0].contains("empty")));
+
+        let missing = vec![dir.path().join("absent.html")];
+        assert!(scan_pages(&checker, &missing).is_err());
+        drop(checker);
+        assert!(!lines.is_empty(), "manual URL logs output line");
+    }
 }
