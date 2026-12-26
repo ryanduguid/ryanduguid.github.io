@@ -73,6 +73,16 @@ A failed Gateway 2 is refused | 2020-21 rates; Gateway 2 failed; IPP $330,000.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does paragraph 85 of PCG 2021/4 measure tax paid on professional firm income?
+
+Each recipient’s counted tax is the larger of tax on firm income less firm deductions alone and incremental tax (tax on all income less tax without firm amounts), excluding levies and offsets. Individuals use the resident scale; companies use 26% (2020-21) or 25% (from 2022-23) for base rate entities and 30% otherwise.
+
+### What are the 3 risk factors scored by this calculator?
+
+Factor 1 measures the IPP’s share of collective firm income; Factor 2 measures total counted tax divided by collective firm income (effective tax rate); optional Factor 3 compares the IPP’s firm income against your chosen benchmark. Individual scores follow Table 1 and combined scores map to Table 2 zones (100% returned is green).
+
 ## Related
 
 - PCG 2021/4 risk scorer

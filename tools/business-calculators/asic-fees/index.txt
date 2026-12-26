@@ -104,6 +104,16 @@ ASIC code BZB or BZD | Register or renew a business name for 3 years | Fee $108.
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What are ASIC’s standard 2026-27 company registration and annual review fees?
+
+From 1 July 2026 (no GST applies), registering a company costs $636 with share capital or $524 without. Annual review fees are $342 for a non-special-purpose proprietary company, $1,591 for a non-special-purpose public company (excluding small transferring financial institutions), $70 for a proprietary special purpose company and $65 for other special purpose companies.
+
+### When do the $102 and $428 ASIC late fees apply in 2026-27?
+
+Under the Corporations (Review Fees) Regulations 2003 and Corporations (Fees) Regulations 2001, late payment of a review fee or late lodgment attracts $102 within 1 month after the due date or prescribed time and $428 after more than 1 month. The calculator requires both dates in 2026-27, refuses weekend-affected tiers and does not check public holidays.
+
 ## Related
 
 - Starting a business questions

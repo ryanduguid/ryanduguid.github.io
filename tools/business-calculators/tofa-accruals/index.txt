@@ -91,6 +91,16 @@ A rate of return of exactly 300% an interval: refused | 2021-22; another entity 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When does Division 230 exclude an individual or smaller entity from TOFA?
+
+Under section 230-455(1) to (4) (2020-21 to 2026-27), individuals and smaller entities below asset or turnover limits are excluded for arrangements ending within 12 months or that are not qualifying securities. The exclusion does not apply if a section 230-455(7) election covers it or (for an entity) the limit was failed earlier.
+
+### How does the TOFA accruals calculator spread a sufficiently certain gain or loss?
+
+The calculator finds 1 constant rate of return per interval (at most 12 months) that balances all financial benefits, applies compounding accruals to each opening balance (or confirmed straight line) and splits straddling 30 June intervals by days. Running-total cent rounding ensures parts sum to the total.
+
 ## Related
 
 - Loan repayment schedule calculator

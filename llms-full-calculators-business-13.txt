@@ -176,6 +176,16 @@ The cap almost used: $1 of remission left | 2026-27; 400 litres of spirits at 40
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What is the alcohol manufacturer remission cap in 2026-27?
+
+Under section 8 and Schedule 1 of the Excise Regulation 2015, the yearly alcohol manufacturer remission cap is $350,000 for 2022-23 to 2025-26 and $400,000 from 2026-27. Manufacturers starting part way through a year have the cap reduced by days.
+
+### How are litres of alcohol calculated for beer and spirits?
+
+For 2022-23 to 2026-27 (to 31 January 2027), litres of alcohol equal volume times strength, counting only strength above 1.15% for beer and the higher labelled strength under Excise Act 1901 section 77FA (subitem-changing labels are refused). Return lines truncate alcohol to 0.1 litre and duty to the cent.
+
 ## Related
 
 - Wine equalisation tax calculator
@@ -286,6 +296,16 @@ Variable consideration: refused | 2025-26; $12,000.00 from 1 July 2025 to 30 Jun
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the deferred revenue calculator determine contract liabilities and contract assets?
+
+Under AASB 15 (2020-21 to 2026-27), the larger of cumulative amounts due and payments received is compared against revenue recognised to date (by day, whole month or milestone). An excess of consideration is a contract liability, and an excess of revenue is a contract asset.
+
+### Which AASB 15 contract features are refused?
+
+The calculator refuses variable consideration, significant financing components, changes in progress measure or estimates, consideration above contract price (needing a refund liability), periods over 120 months and starts outside the chosen year.
+
 ## Related
 
 - Prepaid expenses calculator
@@ -381,6 +401,16 @@ A revalued asset: refused | 2025-26; cash flows $100.00 at 10%; fair value less 
 Goodwill with a non-controlling interest: refused | 2025-26; cash flows $100.00 at 10%; fair value less costs of disposal $700.00; Goodwill (goodwill) $200.00; Plant $600.00 floor $550.00; Building $400.00 | Refused: a unit with goodwill and a non-controlling interest is tested under AASB 136 Appendix C (goodwill grossed up where the non-controlling interest is measured at its proportionate share, and the loss allocated between the parent and that interest), which this worksheet does not apply
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### In what order does AASB 136 allocate an impairment loss across a cash-generating unit?
+
+Under paragraphs 104 and 105 of AASB 136 (2020-21 to 2026-27), an impairment loss reduces goodwill first, then remaining assets pro rata by carrying amount without pushing any asset below its floor. Any unallocated excess is shown separately and recognised as a liability only if another Standard requires it (paragraph 108; paragraph 62 for a single asset).
+
+### Which assets or units does the impairment test calculator refuse?
+
+The calculator refuses assets carried at a revalued amount (paragraph 60 revaluation decreases), units holding goodwill with any non-controlling interest (Appendix C) and goodwill on its own (paragraph 81). It also refuses discount rates of nil or above 100%, more than 50 cash-flow years, more than 200 assets and a floor on goodwill.
 
 ## Related
 
@@ -598,6 +628,16 @@ A variation whose maximum sale price is below the sale price gives the full rate
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What rate and threshold apply to foreign resident capital gains withholding from 1 January 2025?
+
+Under Act No. 135 of 2024 amending sections 14-200 and 14-215 of Schedule 1 to the TAA 1953, contracts entered from 1 January 2025 attract 15% withholding with no dollar threshold. Contracts from 1 July 2017 to 31 December 2024 used 12.5% with a $750,000 market value threshold (calculator covers to 30 June 2027).
+
+### When does a purchaser pay nothing at settlement under section 14-210?
+
+No amount is withheld if every vendor supplies a valid clearance certificate, an exclusion under section 14-215 applies or a class variation reduces withholding to nil. Multiple vendors with different documents are each calculated on their interest share.
+
 ## Related
 
 - Capital gains tax calculator
@@ -698,6 +738,16 @@ Deductions above the assessable income: a partnership loss | 2025-26; assessable
 Excluded deductions turn a loss into net income | 2025-26; assessable income $100,000.00, deductions $110,000.00 ($15,000.00 under s 290-150 or Division 36); partners: Alex 50%, Sam 30%, Jo 20% | Deductions counted $95,000.00, net income $5,000.00, partnership loss $0.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### Which deductions are excluded when working out partnership net income under section 90?
+
+For 2024-25 to 2026-27, net income is assessable income less deductions calculated as if a resident taxpayer, excluding personal super contributions (section 290-150) and tax losses (Division 36). Partners include or deduct their share of the partnership result under section 92 and claim those excluded deductions individually.
+
+### Which partnerships and partners does the calculator refuse?
+
+The calculator refuses part-year resident partners, foreign resident partners where any income is non-Australian-sourced, partner salaries or interest, corporate limited partnerships, venture capital partnerships, foreign hybrids, section 94 uncontrolled shares and section 92(2A) segregated or pension asset interests. Rounding cents go to the largest share first.
 
 ## Related
 
@@ -807,6 +857,16 @@ A family trust with the income injection question unanswered | 2025-26; a non-fi
 A deceased estate: outside every test, including income injection | 2025-26; a non-fixed trust deducting a tax loss from 2022-23; excepted trust: deceased estate | Prior-year loss deductible
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### Which Schedule 2F tests apply to fixed and non-fixed trusts deducting prior-year losses?
+
+For 2024-25 to 2026-27, fixed trusts face the 50% stake test (or section 266-45) and non-fixed trusts face the pattern of distributions, 50% stake (where individuals held over 50%) and control tests, unless excepted (such as a family trust). All trusts except complying super funds, complying approved deposit funds, pooled superannuation trusts, deceased estates and exempt entity unit trusts also face the income injection test.
+
+### How does the checker treat an unknown fact in a trust loss test?
+
+Unknown facts stay unknown rather than being assumed true or false, so a test reports not established; a prior-year loss is deductible only when every applicable test passes.
 
 ## Related
 
@@ -934,6 +994,16 @@ Under $75,000 the lower fee applies | Residential land without an established dw
 Above $40 million the fee stops at its maximum | Residential land without an established dwelling, consideration $40,000,001.00 | Fee $1,245,500.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### Which states charge foreign purchaser duty surcharges?
+
+On residential property, New South Wales charges 9%; Victoria, Queensland and Tasmania charge 8% (plus 1.5% on Tasmanian primary production land); Western Australia and South Australia charge 7%. The ACT and Northern Territory charge no foreign purchaser duty surcharge.
+
+### Which states and territories charge foreign owner land tax surcharges?
+
+On residential land, New South Wales charges 5%, Tasmania 2% and the ACT 0.75%. On all taxable land, Victoria charges 4% from $50,000 ($25,000 for trusts) and Queensland 3% of the value above $349,999; Western Australia and South Australia charge none, and the Northern Territory has no land tax.
 
 ## Related
 
