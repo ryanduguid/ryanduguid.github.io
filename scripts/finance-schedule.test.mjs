@@ -25,8 +25,8 @@ test('the schedule and journal show each payment, including the adjusted last pa
     for (const [i, row] of [...rows, balloonRow].entries()) {
       const label = row === balloonRow ? 'Balloon' : String(row.period);
       const date = shortDate(row.date);
-      assert.deepEqual(schedule[i], [label, date, aud(row.opening), aud(row.payment), aud(row.interest), aud(row.principal), aud(row.closing)]);
-      assert.deepEqual(journal[i], [date, label, aud(row.principal), aud(row.interest), aud(row.payment)]);
+      assert.deepEqual(schedule.at(i), [label, date, aud(row.opening), aud(row.payment), aud(row.interest), aud(row.principal), aud(row.closing)]);
+      assert.deepEqual(journal.at(i), [date, label, aud(row.principal), aud(row.interest), aud(row.payment)]);
     }
   }
 });
