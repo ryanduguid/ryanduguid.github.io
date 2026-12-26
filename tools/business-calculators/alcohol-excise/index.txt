@@ -40,11 +40,11 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 ## How the alcohol excise calculator works
 
-The calculator works the excise duty on beer, spirits, brandy and other excisable beverages entered for home consumption in a financial year from 2022-23 to 2026-27, up to 31 January 2027. Each line is classified to its Schedule subitem by product, strength and, for beer, the container: over 48 litres, or 8 to 48 litres designed for a pressurised gas or pump system, takes the draught rate. Litres of alcohol are the volume times the strength, and for beer only the strength above 1.15%. Where the label states a higher strength, duty is on the labelled one (section 77FA). Each line takes the rate in force on the day it is entered. Goods of one subitem at one rate are one return line: their litres of alcohol are truncated to 0.1 litre and the duty to the cent, as the ATO’s guidelines allow. The alcohol manufacturer remission is applied to the lines that claim it, up to the cap left for the year: $350,000 to 2025-26 and $400,000 from 2026-27, reduced by days for a manufacturer that started during the year. Where the duty was already paid, the remission is a refund on application.
+The calculator works the excise duty on beer, spirits, brandy and other excisable beverages entered for home consumption from 1 July 2022 to 31 January 2027. For draught beer under subitems 1.2, 1.6 and 1.11, the calculator also covers entries to 30 June 2027. The draught beer rates stay fixed under section 6L of the Excise Tariff Act 1921. Each line is classified to its Schedule subitem by product, strength and, for beer, the container: over 48 litres, or 8 to 48 litres designed for a pressurised gas or pump system, takes the draught rate. Litres of alcohol are the volume times the strength, and for beer only the strength above 1.15%. Where the label states a higher strength, duty is on the labelled one (section 77FA). Each line takes the rate in force on the day it is entered. Goods of one subitem at one rate are one return line: their litres of alcohol are truncated to 0.1 litre and the duty to the cent, as the ATO’s guidelines allow. The alcohol manufacturer remission is applied to the lines that claim it, up to the cap left for the year: $350,000 to 2025-26 and $400,000 from 2026-27, reduced by days for a manufacturer that started during the year. Where the duty was already paid, the remission is a refund on application.
 
 ## What the alcohol excise calculator does not cover
 
-The calculator does not cover wine, which bears wine equalisation tax, imported goods, which bear customs duty, tobacco, fuel, concessional spirit under subitems 3.5 to 3.8, or liquor made for non-commercial purposes. It does not decide whether a manufacturer meets the remission’s independence, 70% and still tests, or whether a business holds a licence or periodic settlement permission. It holds no rate for goods entered after 31 January 2027, before the next indexation was published, and refuses a labelled strength that would move the goods to another subitem. It takes up to 3 lines on this page and up to 1,000 through its tool. Results are planning estimates: check them against your excise returns and the ATO’s guidance.
+The calculator does not cover wine, which bears wine equalisation tax, imported goods, which bear customs duty, tobacco, fuel, concessional spirit under subitems 3.5 to 3.8, or liquor made for non-commercial purposes. It does not decide whether a manufacturer meets the remission’s independence, 70% and still tests, or whether a business holds a licence or periodic settlement permission. For goods other than draught beer, the rates stop on 31 January 2027. The calculator refuses a labelled strength that would move the goods to another subitem. It takes up to 3 lines on this page and up to 1,000 through its tool. Results are planning estimates: check them against your excise returns and the ATO’s guidance.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
@@ -77,7 +77,7 @@ Under section 8 and Schedule 1 of the Excise Regulation 2015, the yearly alcohol
 
 ### How are litres of alcohol calculated for beer and spirits?
 
-For 2022-23 to 2026-27 (to 31 January 2027), litres of alcohol equal volume times strength, counting only strength above 1.15% for beer and the higher labelled strength under Excise Act 1901 section 77FA (subitem-changing labels are refused). Return lines truncate alcohol to 0.1 litre and duty to the cent.
+Litres of alcohol equal volume times strength, counting only strength above 1.15% for beer and the higher labelled strength under Excise Act 1901 section 77FA (subitem-changing labels are refused). Return lines truncate alcohol to 0.1 litre and duty to the cent.
 
 ## Related
 
@@ -88,6 +88,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- draught beer rates: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/excise-on-alcohol/excise-duty-rates-for-alcohol
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/alcohol-excise/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
