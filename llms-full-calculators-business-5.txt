@@ -479,6 +479,16 @@ A payday before 1 July 2025 is refused | payday 30 June 2025; base rate $30.00 a
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Does the 12% super guarantee apply to overtime hours?
+
+No. Under the Superannuation Guarantee (Administration) Act 1992, the 12% rate applies to ordinary time earnings (including casual loading, shift loading on ordinary hours and paid leave) and excludes overtime hours. This calculator covers paydays from 1 July 2025 to 30 June 2027 (as qualifying earnings from 1 July 2026).
+
+### How does the calculator handle leave loading when calculating super?
+
+Annual leave loading is included in ordinary time earnings unless the entire loading compensates for lost overtime; a loading paid only partly for lost overtime is counted in full.
+
 ## Related
 
 - Staff cost calculator
@@ -553,6 +563,16 @@ A month’s share rounds half up | Wages $51.30, super $0.00, other $0.00 | Annu
 Annual costs add before spreading | Wages $80,000.00, super $9,600.00, other $1,000.00 | Annual $90,600.00, monthly $7,550.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does the staff cost calculator compute annual and monthly cost?
+
+Annual cost adds wages, your entered super amount and other annual costs such as insurance, payroll tax, relief staff and equipment; monthly average divides that total by 12. Exclude paid leave already included in salary.
+
+### Does this calculator compute the 12% super guarantee or payroll tax?
+
+No. The staff cost calculator sums the figures you enter only and applies no statutory super guarantee, payroll tax or award rate.
 
 ## Related
 
@@ -659,6 +679,16 @@ One cent more than the inventory: refused | 2025-26; P Ltd holds 80% of S Ltd, b
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which accounting standards govern the consolidation eliminations calculator?
+
+For 2020-21 to 2026-27, the calculator applies AASB 10 (intra-group eliminations and unrealised profit), AASB 3 (goodwill and non-controlling interest at acquisition) and AASB 112 (deferred tax on eliminated unrealised profit). The JSON output records each journal’s authority (AASB 112 carries no paragraph on unrealised profit); the page table omits that column.
+
+### Does this calculator model ITAA 1997 Part 3-90 tax consolidation?
+
+No. The consolidation eliminations calculator produces accounting consolidation journals under AASB 10, AASB 3 and AASB 112 only; it does not perform income tax consolidation under Part 3-90 of the ITAA 1997.
+
 ## Related
 
 - Deferred tax calculator
@@ -742,6 +772,16 @@ A royalty under $1 is disregarded | 2024-25; royalty of $0.99; no treaty rate | 
 Section 12-300 caps interest at a 5% treaty rate less $40 already withheld | 2026-27; interest of $1,000.00; treaty rate 5%; already withheld $40.00 | Withholding base $1,000.00, amount to withhold $10.00, net payment $950.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What withholding rates apply to dividends, interest and royalties under Subdivision 12-F?
+
+For 2024-25 to 2026-27, the calculator drops cents from the base (under $1 is nil) and applies 30% to royalties and the unfranked, non-conduit-foreign-income part of dividends (or a stated treaty rate), or always 10% to interest, again dropping cents. A treaty rate on interest lowers only the section 12-300 cap.
+
+### Which foreign payments are outside this calculator?
+
+The calculator excludes managed investment trust fund payments (Subdivision 12-H), casino gaming junkets, entertainment or sports payments, construction payments, foreign resident capital gains withholding and non-cash benefits.
 
 ## Related
 

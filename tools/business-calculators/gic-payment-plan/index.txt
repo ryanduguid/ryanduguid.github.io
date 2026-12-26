@@ -61,6 +61,16 @@ More than 120 instalments | $1,000.00 from 2026-10-01, 121 weekly instalments, 1
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does general interest charge compound on an ATO payment plan?
+
+Under sections 8AAC and 8AAD of the Taxation Administration Act 1953, GIC compounds daily on unpaid tax plus earlier unpaid GIC at each quarter’s annual rate divided by 365 (or 366 in a leap year). Published quarterly rates run through March 2027 (11.51% for October to December 2026 and 11.93% for January to March 2027); later days use your assumed rate.
+
+### How are equal instalments rounded in the payment plan calculator?
+
+Equal weekly, fortnightly or monthly instalments round down to the cent, leaving any rounding balance in the final instalment so total payments clear the debt and accrued GIC exactly.
+
 ## Related
 
 - General interest charge rate

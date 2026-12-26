@@ -69,6 +69,16 @@ New South Wales Type C taken out before 2018: 2.5% | NSW Type C; premium $2,000.
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What general insurance duty rates apply across Australian states and territories in 2026-27?
+
+NSW charges 9% (Type A), 5% (Type B) or 2.5% (pre-2018 Type C); Victoria 10% (7% business); Queensland 9% (10 cents CTP); WA, Tasmania and NT 10%; South Australia 11%; and ACT nil (abolished 1 July 2017). Duty rounds half up to the cent.
+
+### Why does the calculator refuse a Northern Territory policy longer than one year?
+
+Schedule 1 clause 6(3) of the Stamp Duty Act 1978 (NT) leaves the charge on a whole-term premium over one year unsettled, so the calculator refuses multi-year NT policies. It also excludes GST and fire services levy.
+
 ## Related
 
 - GST calculator
@@ -172,6 +182,16 @@ Windfall gains tax on a $400,000 uplift: 62.5% over $100,000 | 2026 windfall gai
 2027 windfall gains tax on a $500,000 uplift: 50% of the whole uplift | 2027 windfall gains tax; $1,000,000.00 to $1,500,000.00 | Total $250,000.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What rates apply to Victorian vacant residential land tax in 2025, 2026 and 2027?
+
+Under section 35(3) of the Land Tax Act 2005 (Vic), vacant residential land tax is 1% of capital improved value in the first liable year, 2% in a second consecutive year and 3% from the third. Undeveloped residential land and section 88EB concessions pay 1% from 2026; owners must notify the State Revenue Office by 15 February 2027 (section 34G(1) says before 15 February) for land vacant in 2026.
+
+### What are the Victorian windfall gains tax bands and why is CIPT nil from 2025 to 2027?
+
+Windfall gains tax ignores negative uplifts per title and charges nil up to $100,000 taxable uplift, 62.5% of the uplift over $100,000 below $500,000 and 50% of the whole uplift from $500,000. Commercial and industrial property tax is nil for 2025 to 2027 because no land entered before 1 July 2024 and the 10-year transition has not ended.
 
 ## Related
 
@@ -787,6 +807,16 @@ One applicant with $100,001 in 2025-26, at the unindexed $100,000: not eligible 
 An application on 30 June 2027, the last day of 2026-27, at the 2026-27 caps and thresholds: eligible | 2026-27 single applicant; existing home in Victoria: capital city and regional centre, price $700,000.00, lender’s valuation $700,000.00, deposit $14,000.00, agreed share 30%, taxable income $95,000.00, applied 30 June 2027 | Contribution $210,000.00, eligible
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What are the Help to Buy equity share, deposit and income limits for 2026-27?
+
+Under the Help to Buy Program Directions 2025, the Commonwealth contributes 5% to 30% for existing homes (5% to 40% new), requiring a 2% minimum deposit of purchase price and 20% combined against the lender’s valuation. Indexed 2026-27 income caps are $103,000 single and $165,000 single parent or joint ($100,000 and $160,000 in 2025-26).
+
+### What happens if the lender’s valuation is lower than the purchase price?
+
+Under section 25(3) of the Directions, Housing Australia may increase the Commonwealth’s percentage share at settlement so its equity keeps the dollar value of its contribution.
 
 ## Related
 

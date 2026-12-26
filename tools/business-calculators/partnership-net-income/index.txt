@@ -79,6 +79,16 @@ Excluded deductions turn a loss into net income | 2025-26; assessable income $10
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which deductions are excluded when working out partnership net income under section 90?
+
+For 2024-25 to 2026-27, net income is assessable income less deductions calculated as if a resident taxpayer, excluding personal super contributions (section 290-150) and tax losses (Division 36). Partners include or deduct their share of the partnership result under section 92 and claim those excluded deductions individually.
+
+### Which partnerships and partners does the calculator refuse?
+
+The calculator refuses part-year resident partners, foreign resident partners where any income is non-Australian-sourced, partner salaries or interest, corporate limited partnerships, venture capital partnerships, foreign hybrids, section 94 uncontrolled shares and section 92(2A) segregated or pension asset interests. Rounding cents go to the largest share first.
+
 ## Related
 
 - Book-to-tax calculator

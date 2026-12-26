@@ -61,6 +61,16 @@ An unsupported FBT year is refused | 2016-17, waived $5,000.00, employment-relat
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How is a debt waiver fringe benefit grossed up and taxed?
+
+Under sections 14, 15 and 149A of the FBTAA 1986 (2017-18 to 2026-27), taxable value equals the waived payment or repayment with no recipient contribution or otherwise deductible reduction. GST does not affect the taxable value, so it always uses the exact Type 2 gross-up (1 ÷ 0.53, published as 1.8868) and 47% FBT.
+
+### Is a genuine commercial bad debt write-off subject to FBT?
+
+No. A bad debt written off solely for commercial reasons after reasonable recovery attempts, as for a non-employee debtor, is not provided in respect of employment and returns nil taxable value and nil FBT.
+
 ## Related
 
 - FBT rate and gross-up rates

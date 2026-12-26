@@ -203,6 +203,16 @@ An established dwelling notified from 9 April 2024: the fee tripled, then double
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When must a foreign owner pay the annual residential vacancy fee?
+
+Under Part 6A of the Foreign Acquisitions and Takeovers Act 1975 (2020-21 to 2026-27), a fee applies if a foreign owner holds a dwelling all vacancy year and occupies or makes it genuinely available to rent for fewer than 183 days. Section 43D exemptions remove that vacancy fee, but a late return triggers liability even if occupied or exempt.
+
+### How much is the vacancy fee for vacancy years starting from 9 April 2024?
+
+For vacancy years starting on or after 9 April 2024, the fee is double the foreign investment application fee applicable to the dwelling. The calculator excludes build-to-rent developments, partial waivers and state vacancy taxes.
+
 ## Related
 
 - Foreign buyer surcharge calculator
@@ -327,6 +337,16 @@ ASIC code BZB or BZD | Register or renew a business name for 3 years | Fee $108.
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What are ASIC’s standard 2026-27 company registration and annual review fees?
+
+From 1 July 2026 (no GST applies), registering a company costs $636 with share capital or $524 without. Annual review fees are $342 for a non-special-purpose proprietary company, $1,591 for a non-special-purpose public company (excluding small transferring financial institutions), $70 for a proprietary special purpose company and $65 for other special purpose companies.
+
+### When do the $102 and $428 ASIC late fees apply in 2026-27?
+
+Under the Corporations (Review Fees) Regulations 2003 and Corporations (Fees) Regulations 2001, late payment of a review fee or late lodgment attracts $102 within 1 month after the due date or prescribed time and $428 after more than 1 month. The calculator requires both dates in 2026-27, refuses weekend-affected tiers and does not check public holidays.
+
 ## Related
 
 - Starting a business questions
@@ -412,6 +432,16 @@ Victoria skips the Grand Final holiday | Victoria, Thursday 30 September 2027 to
 Counting past 31 December 2027 is refused | New South Wales, 20 business days after Monday 20 December 2027 | Refused: this page has public holidays from 1 January 2026 to 31 December 2027 for New South Wales; choose dates in that range
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### Which years and jurisdictions does the business days calculator cover?
+
+The calculator covers 1 January 2026 to 31 December 2027 across all 8 Australian states and territories, skipping weekends and each jurisdiction’s confirmed full-day public holidays. Choosing ‘Any state or territory’ flags 4 unresolved 2026 dates (28 September, 3 November and the evenings of 24 and 31 December 2026) when inside the range.
+
+### Are the start and end dates both counted when counting business days between 2 dates?
+
+No. The count includes business days after the start date up to and including the end date, so Friday to the following Monday counts as 1 business day.
 
 ## Related
 
@@ -671,6 +701,16 @@ Financial assets above all assets are refused | Single, homeowner, 1 October 202
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which rates and dates does the age pension calculator cover?
+
+Under Pension Rate Calculator A (Social Security Act 1991, section 1064), the calculator covers 20 September 2025 to 19 March 2027. From 20 September 2026 to 19 March 2027, maximum fortnightly rates are $1,237.70 single and $933.00 each for a couple.
+
+### How do the income and assets tests taper the fortnightly rate?
+
+Ordinary and deemed financial income reduce the rate by 50 cents per dollar over the free area (25 cents of each partner’s rate for a couple on combined income over the combined free area). The assets test deducts $19.50 a year ($0.75 a fortnight) for each whole $250 over the limit (each partner’s half of combined assets against half the limit for a couple), and the larger reduction applies.
+
 ## Related
 
 - Rent assistance calculator
@@ -777,6 +817,16 @@ Without pharmaceutical allowance that minimum does not apply: $1.40 is not raise
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What income test tapers apply to JobSeeker Payment from 1 July 2026 to 19 March 2027?
+
+Under Benefit Rate Calculator B (section 1068), ordinary income up to $150 a fortnight causes nil reduction. Standard claimants lose 50 cents per dollar from $150 to $256 and 60 cents above $256, whilst single principal carers lose 40 cents per dollar above $150.
+
+### How did JobSeeker pharmaceutical allowance change on 1 January 2027?
+
+Where included, pharmaceutical allowance adds to the maximum rate and sets a minimum above-nil payment of $7.00 a fortnight single and $3.50 partnered to 31 December 2026, rising to $7.20 single and $3.60 partnered from 1 January 2027. Days stop at 19 March 2027 pending 20 March 2027 indexation.
+
 ## Related
 
 - Age pension calculator
@@ -794,98 +844,3 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
 - Income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/
 - Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
-
----
-
-# Rent assistance calculator: thresholds and maximum rates
-
-Source: https://duguid.com.au/tools/business-calculators/rent-assistance/
-
-> Work one fortnight’s rent assistance for a single person, sharer or couple from 1 July 2026 to 19 March 2027, with each provision and rate source.
-
-# Rent assistance calculator
-
-One fortnight’s rent assistance without dependent children under Part 3.7 of the Social Security Act 1991, at the rates in force on the day.
-
-Published 2 December 2026. Last checked 2 December 2026.
-
-JavaScript runs the calculator; formulas and sources follow below.
-
-The person and their rent
-
-Day the rate is for
-
-Family situation Single Single, sharing accommodation (not with disability support pension or carer payment) Couple, only one receives rent assistance Couple, both receive rent assistance Member of an illness-separated couple Member of a respite care couple Member of a temporarily separated couple Partner in prison
-
-Fortnightly rent, a couple’s combined (AUD)
-
-Facts you have established
-
-Paid under Pension Rate Calculator A or Benefit Rate Calculator B, meeting ss 1070D and 1070H Yes No
-
-Pays private or community rent in Australia; not aged care or ineligible homeowner (s 1070C) Yes No
-
-Has no dependent child (otherwise Family Tax Benefit Part A applies) Yes No
-
-No partner receives a service pension, income support supplement or veteran payment Yes No
-
-Calculate
-
-Enter each fact as established. Any ‘No’ stops the calculation with the provision that falls outside scope.
-
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Single, 1 October 2026; fortnightly rent $400.00. Rent assistance a fortnight $181.65 Rent threshold a fortnight $157.80 Rate A (over threshold) $181.65 Maximum rate a fortnight $223.80 Provision s 1070L item 1, s 1070Q item 1 Rates applied from 20 September 2026 (2026-27) Services Australia decides whether rent is paid and how much counts; thresholds and rates change on 20 March and 20 September.
-
-## How the rent assistance calculator works
-
-The calculator works one fortnight’s rent assistance on a day from 1 July 2026 to 19 March 2027 under Part 3.7 of the Social Security Act 1991. It covers a person without dependent children whose primary payment uses Pension Rate Calculator A (section 1070L: age pension, disability support pension from age 21 or carer payment) or Benefit Rate Calculator B (section 1070Q: jobseeker payment). Rate A is 75 cents for each dollar of fortnightly rent above the rent threshold for the family situation, capped at Rate B. For a single person sharing accommodation, sections 1070L(2) and 1070Q(2) set the maximum at two-thirds of Rate B rounded half up to the cent ($149.20 from 20 September 2026). Where both members of a couple receive rent assistance on combined rent under item 3, each receives half (37.5 cents per dollar above threshold up to half of Rate B). Under section 1070A(b), Rate Calculator A multiplies that fortnightly amount by 26 and adds it to the annual maximum basic rate before income and assets tests reduce the pension. From 20 September 2026 to 19 March 2027, the thresholds and maximum rates are $157.80 and $223.80 single ($149.20 sharer), $255.80 and $211.00 couple, $157.80 and $223.80 illness-separated, respite care or partner in prison, and $157.80 and $211.00 temporarily separated.
-
-## What the rent assistance calculator does not cover
-
-Services Australia decides qualification, what counts as rent (such as lodging rules where two-thirds of board and lodging counts) and whether the income or assets test on the primary payment reduces the total paid. The single sharer rate does not apply to a person who pays board and lodging, lives in exempt accommodation (a boarding house, hostel or similar premises) or a nursing home, or receives disability support pension or carer payment (section 5A(2)); the calculator does not ask for the payment, so choose that situation only where the rate applies. Services Australia lists the sharer rate for ABSTUDY Living Allowance, Age Pension, Austudy, Farm Household Allowance, JobSeeker Payment, Special Benefit and Youth Allowance (read 4 December 2026). The calculator covers days from 1 July 2026 to 19 March 2027 only; rates indexed on 20 March 2027 are not yet known. It does not cover families with dependent children receiving rent assistance with family tax benefit Part A under Schedule 1 clauses 38B to 38H of the A New Tax System (Family Assistance) Act 1999, partners receiving a veteran payment or service pension (section 1070L items 4 to 6), Youth Allowance, Austudy, parenting payments, or disability support pensioners aged under 21 (sections 1070N and 1070P). Check any rate with Services Australia before relying on it.
-
-Wrong figure or missing case? Report it on GitHub, without client details.
-
-## Worked example
-
-On 1 October 2026, a single person paying $400.00 of fortnightly rent receives $181.65 of rent assistance a fortnight (Rate A of $181.65 capped at the $223.80 maximum). That assumes a payment under Pension Rate Calculator A or Benefit Rate Calculator B, private rent in Australia, no dependent children and no partner receiving a veteran payment. The calculator above opens on this case.
-
-## Boundary cases
-
-Sources & method
-
-The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
-
-11 boundary cases
-
-Boundary cases: Rent assistance calculator
-
-Case | Inputs | Result
-The opening example: a single renter paying $400 a fortnight | Single, 1 October 2026; fortnightly rent $400.00 | Rent assistance $181.65, Rate A $181.65, maximum $223.80
-Single renter at the $157.80 threshold: $0.00 | Single, 1 October 2026; fortnightly rent $157.80 | Rent assistance $0.00
-Single renter at the $456.20 ceiling: maximum $223.80 | Single, 1 October 2026; fortnightly rent $456.20 | Rent assistance $223.80
-Single sharer from 20 September 2026: two-thirds of Rate B rounds to $149.20 | Single sharer, 1 October 2026; fortnightly rent $356.74 | Rent assistance $149.20
-Single sharer on 1 July 2026: two-thirds of $219.40 rounds to $146.27 | Single sharer, 1 July 2026; fortnightly rent $349.83 | Rent assistance $146.27
-Couple where only one receives rent assistance on $400 a fortnight | Couple (one receives rent assistance), 1 October 2026; fortnightly rent $400.00 | Rent assistance $108.15
-Each member of a couple who both receive rent assistance on $400 a fortnight | Each member of a couple who both receive it, 1 October 2026; fortnightly rent $400.00 | Rent assistance $54.08
-Each member of a couple who both receive it at the ceiling: half of $211.00 | Each member of a couple who both receive it, 1 October 2026; fortnightly rent $900.00 | Rent assistance $105.50
-Temporarily separated member of a couple on 15 August 2026 | Couple temporarily separated, 15 August 2026; fortnightly rent $430.54 | Rent assistance $206.80
-A day before 1 July 2026 is refused | Single, 30 June 2026; fortnightly rent $400.00 | Refused: not computed: date must be a YYYY-MM-DD day from 1 July 2026 to 19 March 2027, the days the indexed rates were read for
-A family with dependent children is refused with Family Tax Benefit Part A | Single, 1 October 2026; fortnightly rent $400.00 | Refused: not computed: the worksheet covers only the stated case; not stated: the person has no dependent child: rent assistance for a family with children is paid with family tax benefit Part A (A New Tax System (Family Assistance) Act 1999 Schedule 1 clauses 38B to 38H)
-
-One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
-
-## Related
-
-- Age pension calculator
-- JobSeeker payment calculator
-
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
-
-## Links
-
-- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/rent-assistance/
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 110 business calculators: https://duguid.com.au/tools/business-calculators/
-- Age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
-- JobSeeker payment calculator: https://duguid.com.au/tools/business-calculators/jobseeker-payment/

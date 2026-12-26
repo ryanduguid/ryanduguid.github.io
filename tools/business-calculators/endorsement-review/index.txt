@@ -68,6 +68,16 @@ Worksheet 2 answered with Worksheet 1’s winding up question in place of the gi
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which 3 ATO endorsement review worksheets does this page implement?
+
+The worksheet covers ATO Worksheet 1 (NAT 11685, DGR endorsed as a whole), Worksheet 2 (NAT 11686, fund, authority or institution) and NAT 74110 (income tax exempt charity). Each question maps to ITAA 1997 entitlement provisions, with ‘No’ actions citing TAA 1953 Schedule 1.
+
+### What happens if a DGR answers No on receipts or a winding up clause?
+
+A ‘No’ on issuing receipts requires immediate correction because the Commissioner may revoke endorsement, whereas a missing winding up clause under section 30-125(1)(c) returns ‘not entitled’ and requires written notice to the ATO. Cancelled ABNs end endorsement without entity notice.
+
 ## Related
 
 - ABN and ACN check digit checker
