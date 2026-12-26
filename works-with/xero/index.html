@@ -35,6 +35,7 @@
           <a href="#access">Read and write access</a>
           <a href="#xero-ai">Xero’s MCP server and Claude connector</a>
           <a href="#limits">Limits and evidence</a>
+          <a href="#common-questions">Common questions</a>
         </nav>
         <div class="article-body">
           <section id="tool">
@@ -83,6 +84,15 @@
             <p>The date is an as-at date. The API does not reproduce Xero’s separate Trial Balance by Date Range report. The guide explains the movement columns and the <a href="/tools/refusals/#xero-trial-balance">exporter’s refusals</a>.</p>
             <p>Check the <a href="{{ release.url }}">release record</a>, the <a href="/tools/xero-trial-balance/#synthetic-worked-example">worked outcomes</a> and the <a href="/evaluate/xero-trial-balance-integrity/">fixed-release evaluation</a> before relying on an export. The evaluation’s version differs from the current installation.</p>
             <p>Return to <a href="/works-with/">Works with</a> for the other supported software routes.</p>
+          </section>
+          <section id="common-questions" aria-labelledby="common-questions-heading">
+            <h2 id="common-questions-heading">Common questions</h2>
+            <div class="faq">
+              <h3>Can the Xero trial balance CSV exporter write to or change a Xero ledger?</h3>
+              <p>No. The exporter requests only the read-only <code>accounting.reports.trialbalance.read</code> and <code>accounting.settings.read</code> scopes and cannot post journals, edit transactions or lodge returns. Both monthly movement and year-to-date debit and credit pairs must balance before any CSV file is written.</p>
+              <h3>How does this exporter differ from Xero’s Developer Remote MCP Server?</h3>
+              <p>The Xero trial balance CSV exporter reads an as-at trial balance to a local CSV with read-only scopes. Xero’s hosted Remote MCP Server at <code>api.xero.com/mcp/v1</code> can read and write authorised organisations when write scopes are granted, and Xero says its version 1 tools do not ask before writing.</p>
+            </div>
           </section>
         </div>
       </div>
@@ -160,6 +170,28 @@
           "position": 1,
           "name": "Xero trial balance CSV export",
           "url": "https://duguid.com.au/tools/xero-trial-balance/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://duguid.com.au/works-with/xero/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can the Xero trial balance CSV exporter write to or change a Xero ledger?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The exporter requests only the read-only accounting.reports.trialbalance.read and accounting.settings.read scopes and cannot post journals, edit transactions or lodge returns. Both monthly movement and year-to-date debit and credit pairs must balance before any CSV file is written."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does this exporter differ from Xero’s Developer Remote MCP Server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Xero trial balance CSV exporter reads an as-at trial balance to a local CSV with read-only scopes. Xero’s hosted Remote MCP Server at api.xero.com/mcp/v1 can read and write authorised organisations when write scopes are granted, and Xero says its version 1 tools do not ask before writing."
+          }
         }
       ]
     }

@@ -26,7 +26,7 @@
         </nav>
         <h1>Works with Claude</h1>
         <p class="short-answer">Use <code>https://duguid.com.au/mcp</code> for public stateless checks, local <code>aus-accounting-mcp</code> stdio to run the engine on your machine (subject to your Claude client’s cloud model and data-handling policies) and released accounting skills in Claude Code.</p>
-        <p class="page-meta">Published 25 October 2026. Last reviewed 25 December 2026.</p>
+        <p class="page-meta">Published 25 October 2026. Last reviewed 26 December 2026.</p>
       </header>
       <div class="article-layout site-shell">
         <nav class="article-toc" aria-label="On this page">
@@ -37,13 +37,14 @@
           <a href="#pairing">Pairing and trust boundaries</a>
           <a href="#access">Read and write access</a>
           <a href="#limits">Refusals and human review</a>
+          <a href="#common-questions">Common questions</a>
         </nav>
         <div class="article-body">
           <section id="choose">
             <h2>Choose a route</h2>
             <h3>Calculations through Aus Accounting MCP</h3>
             <p><a href="/tools/australian-tax-ai-agents/">Aus Accounting MCP</a> gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing, BAS reconciliation and 181 tax worksheets. GitHub Releases holds <a href="{{ mcp.url }}">v{{ mcp.version }}</a>; PyPI holds 1.0.0 as its final release and the official MCP Registry still lists 1.0.0.</p>
-            <p>For quick checks in Claude’s web app, the <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.3.0">hosted connector v0.3.0</a> offers 8 stateless tools at <code>https://duguid.com.au/mcp</code> (serving 159 of 181 worksheet kinds). It runs without an API key until 31 March 2027 00:00 UTC (11 am AEDT). Release <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.0">v0.4.0</a> is published on GitHub Releases (linking <code>australian-tax-calculators</code> 2.3.7 and scoping the 31 March 2027 00:00 UTC GIC cutoff to <code>calc_payday_super_deadline</code> whilst serving the other 7 tools through 29 June 2027 UTC and stopping on 30 June 2027 00:00 UTC; from 31 March 2027 UTC the 3 interest-bearing worksheet kinds inside <code>calculate_tax_worksheet</code> still fail closed and <code>get_data_freshness</code> reports <code>OUTSIDE_RECORDED_PERIOD</code>), awaiting production deploy; verify <code>x-connector-release</code> before use. For the full tool set, run the local stdio server in Claude Code or Claude Desktop. The <a href="https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v{{ mcp.version }}/apps/aus-accounting-mcp/README.md#client-integration">v{{ mcp.version }} client integration guide</a> covers manual setup.</p>
+            <p>For quick checks in Claude’s web app, the live <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.0">hosted connector v0.4.0</a> offers 8 stateless tools at <code>https://duguid.com.au/mcp</code> (linking <code>australian-tax-calculators</code> 2.3.7 and serving 159 of 181 worksheet kinds). It runs without an API key; the 31 March 2027 00:00 UTC (11 am AEDT) GIC cut-off is scoped to <code>calc_payday_super_deadline</code> whilst the other 7 tools run through 29 June 2027 UTC and stop on 30 June 2027 00:00 UTC (10 am AEST, <code>serve-until=2027-06-30</code>). From 31 March 2027 UTC the 3 interest-bearing worksheet kinds inside <code>calculate_tax_worksheet</code> still fail closed and <code>get_data_freshness</code> reports <code>OUTSIDE_RECORDED_PERIOD</code>. Verify <code>x-connector-release</code> before use. For the full tool set, run the local stdio server in Claude Code or Claude Desktop. The <a href="https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v{{ mcp.version }}/apps/aus-accounting-mcp/README.md#client-integration">v{{ mcp.version }} client integration guide</a> covers manual setup.</p>
             <h3>Preparation through accounting skills</h3>
             <p>The released <a href="{{ skills.url }}">Australian Accounting Skills v{{ skills.version }}</a> gives Claude Code workflows for preparing and checking workpapers. The <a href="/tools/subcontractor-ledgers/">subcontract ledger guide</a> covers progress claims, retentions and WIP preparation.</p>
             <p>Skills are instructions used by the agent. They do not disable the agent’s other tools or enforce its permissions. Review the agent’s file, command and external-service access separately.</p>
@@ -55,7 +56,7 @@
               <li><strong>Add the remote connector:</strong> in Claude’s custom connector settings, add <code>https://duguid.com.au/mcp</code> (Streamable HTTP, no API key required).</li>
               <li><strong>Inspect scope first:</strong> ask Claude to call <code>describe_tax_worksheet</code> for kind <code>gst</code> and confirm the supported period, required inputs and caveats.</li>
               <li><strong>Run the pinned fictional 2025-26 GST fixture:</strong> ask Claude to call <code>calculate_tax_worksheet</code> with the <code>facts</code> argument (<code>arguments.facts</code>) set to <code id="gst-quickstart-fixture">{"kind":"gst","scope_confirmed":true,"year":"2025-26","amount":"1100.00","gst_inclusive":true}</code> and check that it returns GST <code>A$100.00</code>, GST-exclusive <code>A$1,000.00</code> and its ATO GST Fast Facts source link (<code>sources</code>). Sending the identical <code>arguments.facts</code> payload with <code>"year":"2026-27"</code> returns a validation refusal rather than guessing an unsupported year.</li>
-              <li><strong>Verify release metadata:</strong> direct HTTP inspection or a diagnostic client can read the <code>x-connector-release</code> HTTP response header (<code>serve-until=2027-03-31</code>); Claude’s ordinary connector interface does not expose raw HTTP response headers to users or the model. The endpoint serves until 31 March 2027 00:00 UTC (11 am AEDT), and from 31 March 2027 00:00 UTC (11 am AEDT), it stops serving rather than returning stale rates.</li>
+              <li><strong>Verify release metadata:</strong> direct HTTP inspection or a diagnostic client can read the <code>x-connector-release</code> HTTP response header (<code>serve-until=2027-06-30</code>); Claude’s ordinary connector interface does not expose raw HTTP response headers to users or the model. From 31 March 2027 00:00 UTC (11 am AEDT, end of published GIC rates), <code>calc_payday_super_deadline</code> refuses, the 3 interest-bearing worksheet kinds inside <code>calculate_tax_worksheet</code> still fail closed and <code>get_data_freshness</code> reports <code>OUTSIDE_RECORDED_PERIOD</code>; the other 7 tools serve through 29 June 2027 UTC and stop serving from 30 June 2027 00:00 UTC (10 am AEST, <code>serve-until=2027-06-30</code>) rather than returning stale rates.</li>
             </ol>
           </section>
           <section id="setup">
@@ -77,7 +78,7 @@
                 <thead><tr><th scope="col">Layer</th><th scope="col">Role</th><th scope="col">Data boundary</th></tr></thead>
                 <tbody>
                   <tr><th scope="row">Authorised ledger MCP or CSV export</th><td>Xero MCP configured with verified read-only scopes/tool access, or an authorised CSV export. Official Xero remote MCP can write when authorised, so being official does not make it read-only; CSV remains a first-class alternative with no live API token.</td><td>Operates only within the firm’s verified scopes and export controls.</td></tr>
-                  <tr><th scope="row">Hosted Australian MCP (<code>https://duguid.com.au/mcp</code>)</th><td>Public statutory rates, dates and explicitly supported stateless calculations (8 tools, <code>aus-accounting-connector/v0.3.0</code>).</td><td>Public and non-confidential inputs only. Never send confidential client records or identifying numbers.</td></tr>
+                  <tr><th scope="row">Hosted Australian MCP (<code>https://duguid.com.au/mcp</code>)</th><td>Public statutory rates, dates and explicitly supported stateless calculations (8 tools, <code>aus-accounting-connector/v0.4.0</code>).</td><td>Public and non-confidential inputs only. Never send confidential client records or identifying numbers.</td></tr>
                   <tr><th scope="row">Local Australian engines (<code>aus-accounting-mcp</code> stdio)</th><td>Benchmark checks, Payday Super timing and full worksheet runs executed on your machine.</td><td>The calculation engine runs locally under practitioner device controls. This does not guarantee end-to-end local processing. Verify the Claude client’s model, data-handling, retention and tool-access policies before supplying confidential inputs, files, tool arguments or outputs.</td></tr>
                   <tr><th scope="row">Accounting review pipeline</th><td>Deterministic workpaper preparation, exception reports and readiness checks before manager review.</td><td>Local files only; writes draft workpapers outside version control and cannot post or lodge.</td></tr>
                   <tr><th scope="row">Accountant or registered practitioner</th><td>Independent verification, professional judgement, client advice and final approval.</td><td>Retains sole responsibility for competence, supervision and sign-off under TPB(GS) 55/2026.</td></tr>
@@ -107,6 +108,15 @@
             <p>Division 7A support is experimental. The server provides benchmark interest rate lookup and reviews s 109N loan terms and s 109E minimum yearly repayments for one supplied amalgamated loan. It refuses loan formation, s 109R repayment classification, unpaid present entitlements and distributable surplus. Read the <a href="/tools/refusals/">refusal register</a> and the tool’s period and scope checks with each result.</p>
             <p>For Xero report access, use the separate <a href="/works-with/xero/">Xero exporter guide</a>. Return to <a href="/works-with/">Works with</a> for the hub.</p>
           </section>
+          <section id="common-questions" aria-labelledby="common-questions-heading">
+            <h2 id="common-questions-heading">Common questions</h2>
+            <div class="faq">
+              <h3>What is the difference between the hosted connector and local Aus Accounting MCP?</h3>
+              <p>The hosted connector at <code>https://duguid.com.au/mcp</code> serves 8 stateless tools without an API key for public or fictional checks only. Local <code>aus-accounting-mcp</code> runs over stdio on your machine with all 181 worksheets, though your Claude client may still send context to its model provider.</p>
+              <h3>Do Claude Code accounting skills prevent an agent from accessing other tools or files?</h3>
+              <p>No. Accounting skills are workflow instructions for Claude Code and do not disable other tools or enforce runtime permissions. Review the agent’s file, command and external-service access separately before using project material.</p>
+            </div>
+          </section>
         </div>
       </div>
     </article>
@@ -124,7 +134,7 @@
       "description": "Connect Claude to Australian accounting tools: keyless hosted MCP at duguid.com.au/mcp, local aus-accounting-mcp stdio server and skills, with trust boundaries.",
       "inLanguage": "en-AU",
       "datePublished": "2026-10-25",
-      "dateModified": "2026-12-25",
+      "dateModified": "2026-12-26",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"
@@ -189,6 +199,28 @@
           "position": 2,
           "name": "Subcontract ledger skills",
           "url": "https://duguid.com.au/tools/subcontractor-ledgers/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://duguid.com.au/works-with/claude/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between the hosted connector and local Aus Accounting MCP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The hosted connector at https://duguid.com.au/mcp serves 8 stateless tools without an API key for public or fictional checks only. Local aus-accounting-mcp runs over stdio on your machine with all 181 worksheets, though your Claude client may still send context to its model provider."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do Claude Code accounting skills prevent an agent from accessing other tools or files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Accounting skills are workflow instructions for Claude Code and do not disable other tools or enforce runtime permissions. Review the agent’s file, command and external-service access separately before using project material."
+          }
         }
       ]
     }

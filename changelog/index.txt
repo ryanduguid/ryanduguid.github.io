@@ -13,6 +13,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+26 December 2026 | Corrected ATO return labels in the government super calculator (IT3 and IT7, replacing IT7 and IT8), clarified the 2027-28 projection note in the borrowing expenses calculator, updated Privacy, docs/agent-tooling.md, Works with Claude, the MCP Server Card and llms.txt for live aus-accounting-connector/v0.4.0 (serve-until=2027-06-30, with the 31 March 2027 00:00 UTC GIC cut-off scoped to calc_payday_super_deadline, the 3 interest-bearing worksheet kinds inside calculate_tax_worksheet failing closed and get_data_freshness reporting OUTSIDE_RECORDED_PERIOD) and added Common questions and matching FAQPage structured data to all 3 Works with guides.
 25 December 2026 | Added Common questions and matching FAQPage structured data to 40 more calculators (adding the final 18 individual tax calculators to complete all 25, plus 22 more business calculators, bringing total FAQ coverage to 77 calculators), recorded published aus-accounting-connector/v0.4.0 as awaiting production deploy on Works with Claude and llms.txt (whilst live /mcp remains v0.3.0) and updated Evidence for Release Policy v0.20.0.
 25 December 2026 | Added Works with MYOB for local Payday Super CSV checks (--vendor myob-ar and --vendor myob-business), listed Monthly Close Controls in /.well-known/mcp.json and updated llms.txt to name the study loan repayment and transfer duty tables amongst the source-quoted rate tables.
 25 December 2026 | Added Common questions and matching FAQPage structured data to 30 calculators across business calculators and individual tax calculators, covering GST, Payday Super, payroll tax, land tax, company tax, franking, FBT, Division 7A, rental property, CGT concessions, trusts, PSI, professional firm profits, leases, instant asset write-off, depreciation pools, SMSFs, business structures, termination payments, contractors, fuel tax credits, R&D, Division 293, Division 296, super caps, study loans, novated leases and work expenses.
@@ -274,6 +275,7 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+26 December 2026 | Aus Accounting Hosted Connector | aus-accounting-connector/v0.4.0
 25 December 2026 | Reformed Agent | v0.25.9
 25 December 2026 | Workpaper Review Gate | review-ready-gate/v1.5.0
 25 December 2026 | Monthly Close Controls | monthly-close-control-plane/v2.1.0
@@ -416,16 +418,21 @@ Date | Tool | Release
 
 Each release links its tagged source. The evaluations record which releases were tested against fictional inputs, and the evidence register records identity, source and release assurance.
 
-Published 30 August 2026. Last reviewed 25 December 2026.
+Published 30 August 2026. Last reviewed 26 December 2026.
 
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- government super calculator: https://duguid.com.au/tools/individual-tax/government-super/
+- borrowing expenses calculator: https://duguid.com.au/tools/business-calculators/borrowing-expenses/
+- Privacy: https://duguid.com.au/privacy/
+- Works with Claude: https://duguid.com.au/works-with/claude/
+- MCP Server Card: https://duguid.com.au/.well-known/mcp/server-card.json
+- llms.txt: https://duguid.com.au/llms.txt
+- aus-accounting-connector/v0.4.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.0
+- Works with: https://duguid.com.au/works-with/
 - individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - business calculators: https://duguid.com.au/tools/business-calculators/
-- aus-accounting-connector/v0.4.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.0
-- Works with Claude: https://duguid.com.au/works-with/claude/
-- llms.txt: https://duguid.com.au/llms.txt
 - Evidence: https://duguid.com.au/evidence/
 - Release Policy v0.20.0: https://github.com/ryanduguid/release-policy/releases/tag/v0.20.0
 - Works with MYOB: https://duguid.com.au/works-with/myob/
@@ -438,7 +445,6 @@ Published 30 August 2026. Last reviewed 25 December 2026.
 - monthly-close-control-plane/v2.1.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v2.1.0
 - review-ready-gate/v1.5.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.5.0
 - Aus Accounting MCP guide: https://duguid.com.au/tools/australian-tax-ai-agents/
-- MCP Server Card: https://duguid.com.au/.well-known/mcp/server-card.json
 - known limitations: https://duguid.com.au/tools/limitations/
 - aus-accounting-mcp/v1.0.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v1.0.1
 - australian-tax-calculators/v2.3.7: https://github.com/ryanduguid/australian-accounting/releases/tag/australian-tax-calculators/v2.3.7
@@ -504,7 +510,6 @@ Published 30 August 2026. Last reviewed 25 December 2026.
 - concessional catch-up: https://duguid.com.au/tools/individual-tax/concessional-catch-up/
 - Division 293: https://duguid.com.au/tools/individual-tax/division-293/
 - income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
-- privacy page: https://duguid.com.au/privacy/
 - thin capitalisation for financial entities: https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/
 - thin capitalisation: https://duguid.com.au/tools/business-calculators/thin-capitalisation/
 - how figures are checked: https://duguid.com.au/evidence/#how-figures-are-checked
@@ -570,7 +575,6 @@ Published 30 August 2026. Last reviewed 25 December 2026.
 - GST adjustments: https://duguid.com.au/tools/business-calculators/gst-adjustments/
 - R&D tax offset: https://duguid.com.au/tools/business-calculators/rd-tax-offset/
 - company and trust question 86: https://duguid.com.au/tools/accounting-questions/company-compliance/
-- super co-contribution, LISTO and spouse offset: https://duguid.com.au/tools/individual-tax/government-super/
 - ATO penalties and interest: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
 - work expenses: https://duguid.com.au/tools/individual-tax/work-expenses/
 - ASIC fees: https://duguid.com.au/tools/business-calculators/asic-fees/
