@@ -56,8 +56,13 @@ const DAY = 86400000;
 const toDay = (iso) => Date.UTC(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10))) / DAY;
 /** @param {number} day */
 const toIso = (day) => new Date(day * DAY).toISOString().slice(0, 10);
+/** @type {Intl.DateTimeFormat | undefined} */
+let dateFormat;
 /** @param {string} iso */
-const longDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+function longDate(iso) {
+  dateFormat ??= new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  return dateFormat.format(toDay(iso) * DAY);
+}
 
 /** A calendar date as YYYY-MM-DD. @param {string} value @param {string} label */
 function dateOf(value, label) {
@@ -77,8 +82,12 @@ export function businessDays(question, holidays) {
   if (!Array.isArray(holidays) || holidays.some(row => typeof row?.name !== 'string' || !row.name.trim()
       || !Array.isArray(row.jurisdictions))) throw new Error('The public holiday table is not usable.');
   const rows = place === 'any' ? holidays : [...holidays, ...STATE_ONLY_HOLIDAYS].filter((row) => row.jurisdictions.includes(place));
-  const names = new Map();
-  for (const row of rows) names.set(row.date, names.has(row.date) ? names.get(row.date) : row.name);
+  const byDay = new Map();
+  for (const { date, name } of rows) {
+    const day = typeof date === 'string' ? toDay(date) : NaN;
+    // Date.UTC normalises impossible dates. Only an exact date can match a day in the count.
+    if (Number.isFinite(day) && toIso(day) === date && !byDay.has(day)) byDay.set(day, { date, name });
+  }
   const [from, until] = [toDay(BUSINESS_DAYS_COVERAGE.from), toDay(BUSINESS_DAYS_COVERAGE.until)];
   const covered = (/** @type {number} */ day) => {
     if (day < from || day > until) {
@@ -89,10 +98,11 @@ export function businessDays(question, holidays) {
   /** @type {{date: string, name: string}[]} */
   const skipped = [];
   const business = (/** @type {number} */ day) => {
-    const weekday = new Date(day * DAY).getUTCDay();
+    const weekday = (day + 4) % 7; // Day 0 was a Thursday.
     if (weekday === 0 || weekday === 6) return false;
-    if (!names.has(toIso(day))) return true;
-    skipped.push({ date: toIso(day), name: names.get(toIso(day)) });
+    const holiday = byDay.get(day);
+    if (!holiday) return true;
+    skipped.push(holiday);
     return false;
   };
   const start = covered(dateOf(question.start, 'start date'));
