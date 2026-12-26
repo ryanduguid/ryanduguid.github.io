@@ -70,7 +70,7 @@ routes, owners, query-bearing URLs, HTTP 4xx and transport errors keep their
 existing handling.
 
 The browser and Lighthouse jobs need `npm ci --ignore-scripts` and Chromium. The README
-describes them. CI splits the browser tests across two Windows jobs with
+describes them. CI splits the browser tests across 4 Windows jobs with
 Playwright's `--shard`, and the first also runs the type check, proof capture and
 dependency audit. Lighthouse runs as three jobs: `LHCI_SHARD=2/3 npm run test:lighthouse`
 runs the second job's pages, and leaving it unset runs every page.

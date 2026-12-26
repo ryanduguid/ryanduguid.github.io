@@ -647,12 +647,12 @@ jobs:
     timeout-minutes: 30
     runs-on: windows-2025
     strategy:
-      # Let every shard finish so a failure keeps the other shard's evidence.
+      # Keep evidence from every shard even if one fails.
       fail-fast: false
       matrix:
         # Playwright's --shard splits the browser tests. Shard 1 also runs the
         # one-off contract, capture and dependency checks.
-        shard: [1, 2]
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
