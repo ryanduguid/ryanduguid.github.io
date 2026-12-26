@@ -149,8 +149,8 @@ function drawResults() {
     statusLine.textContent = entries.length ? `${lifeCount.toLocaleString('en-AU')} effective lives to search.` : '';
     return;
   }
-  const pool = division ? entries.filter((entry) => entry.table === 'B' || entry.division === division) : entries;
-  const found = search(pool, query);
+  const all = search(entries, query);
+  const found = division ? all.filter((entry) => entry.table === 'B' || entry.division === division) : all;
   const inA = found.filter((entry) => entry.table === 'A');
   const inB = found.filter((entry) => entry.table === 'B');
   const where = division ? ` in ${sentence(division)} and Table B` : '';
@@ -269,8 +269,6 @@ try {
   for (const entry of tableEntries(data)) {
     entries.push(entry);
     if (entry.life !== null) lifeCount += 1;
-    // Leave time for input and paint whilst indexing both tables on slower phones.
-    if (entries.length % 400 === 0) await new Promise((resolve) => setTimeout(resolve, 0));
   }
   loaded = true;
   setSource(data.source);

@@ -414,7 +414,7 @@ document.getElementById('export-csv').addEventListener('click', () => {
 // Other browsers skip the import, and a failure leaves the page untouched.
 const register = registrar(window);
 if (register) {
-  import('/assets/webmcp-core.mjs').then(async ({ levyTools }) => {
+  import('/assets/webmcp-levy.mjs').then(async ({ levyTools }) => {
     await register(levyTools({ computeEntry, levyCents }).levy);
   }).catch((error) => console.warn('WebMCP tool registration failed:', error));
 }

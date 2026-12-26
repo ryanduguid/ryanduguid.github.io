@@ -296,7 +296,7 @@ try {
 // Other browsers skip the import, and a failure leaves the page untouched.
 const register = registrar(window);
 if (register) {
-  import('./webmcp-core.mjs').then(async ({ depreciationTools }) => {
+  import('./webmcp-depreciation.mjs').then(async ({ depreciationTools }) => {
     await register(depreciationTools({ parseCents, parseLife, parseUse, rates, schedule }).declineInValue);
   }).catch((error) => console.warn('WebMCP tool registration failed:', error));
 }

@@ -47,7 +47,7 @@ const register = registrar(window);
 const reference = document.querySelector('script[data-ozzit-reference]')?.dataset.ozzitReference;
 
 if (register && reference) {
-  import('./webmcp-core.mjs').then(async ({ ozzitTools }) => {
+  import('./webmcp-ozzit.mjs').then(async ({ ozzitTools }) => {
     let loaded;
     const load = () => (loaded ??= fetch(reference).then(response => {
       if (!response.ok) throw new Error(`Ozzit reference returned HTTP ${response.status}`);
