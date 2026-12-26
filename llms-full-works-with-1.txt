@@ -278,7 +278,7 @@ Published 25 October 2026. Last reviewed 27 December 2026.
 
 ### Calculations through Aus Accounting MCP
 
-Aus Accounting MCP gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing, BAS reconciliation and 181 tax worksheets. GitHub Releases holds v1.0.2; PyPI holds 1.0.0 as its final release and the official MCP Registry lists 1.0.2 as the latest version.
+Aus Accounting MCP gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing, BAS reconciliation and 181 tax worksheets. GitHub Releases holds v1.0.2; PyPI holds 1.0.0 as its final release and the official MCP Registry has 1.0.2 as its latest version.
 
 For quick checks in Claude’s web app, the live hosted connector v0.4.0 offers 8 stateless tools at https://duguid.com.au/mcp (linking australian-tax-calculators 2.3.7 and serving 159 of 181 worksheet kinds). It runs without an API key; the 31 March 2027 00:00 UTC (11 am AEDT) GIC cut-off is scoped to calc_payday_super_deadline whilst the other 7 tools run through 29 June 2027 UTC and stop on 30 June 2027 00:00 UTC (10 am AEST, serve-until=2027-06-30). From 31 March 2027 UTC the 3 interest-bearing worksheet kinds inside calculate_tax_worksheet still fail closed and get_data_freshness reports OUTSIDE_RECORDED_PERIOD. Verify x-connector-release before use. For the full tool set, run the local stdio server in Claude Code or Claude Desktop. The v1.0.2 client integration guide covers manual setup.
 
