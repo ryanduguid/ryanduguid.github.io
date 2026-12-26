@@ -91,8 +91,6 @@ function fraction(text) {
   const num = BigInt(whole) * den + BigInt(part || '0');
   return num <= den ? { num, den, text } : null;
 }
-/** Cents as '318.07'. @param {bigint} cents */
-const shown = (cents) => `${cents < 0n ? '-' : ''}${(cents < 0n ? -cents : cents) / 100n}.${String((cents < 0n ? -cents : cents) % 100n).padStart(2, '0')}`;
 
 /**
  * @typedef {{num: bigint, den: bigint, text: string}} Share

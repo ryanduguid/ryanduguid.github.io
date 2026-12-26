@@ -975,7 +975,6 @@ fn cli_reads_negative_number_tokens_as_values_as_argparse_does() {
 }
 
 struct MockBrowser {
-    reply: RefCell<Option<String>>,
     opened: RefCell<Vec<String>>,
 }
 
@@ -987,15 +986,11 @@ impl BrowserOpener for MockBrowser {
             parsed.query_pairs().into_owned().collect();
         let redirect = pairs.get("redirect_uri").unwrap().clone();
         let state = pairs.get("state").unwrap().clone();
-        let reply_q = self.reply.borrow().clone();
         std::thread::spawn(move || {
             let target = url::Url::parse(&redirect).unwrap();
             let addr = format!("127.0.0.1:{}", target.port().unwrap());
             let mut stream = std::net::TcpStream::connect(addr).unwrap();
-            let req_path = match reply_q {
-                Some(q) => q.replace("{state}", &state),
-                None => format!("/?code=fab-auth-code&state={state}"),
-            };
+            let req_path = format!("/?code=fab-auth-code&state={state}");
             let req = format!("GET {req_path} HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n");
             let _ = std::io::Write::write_all(&mut stream, req.as_bytes());
         });
@@ -1066,7 +1061,6 @@ fn cli_runtime_commands_work_with_injected_boundaries() {
         }),
     ]);
     let browser = MockBrowser {
-        reply: RefCell::new(None),
         opened: RefCell::new(Vec::new()),
     };
     let deps = sc::cli::RuntimeDeps {
@@ -1125,7 +1119,6 @@ fn cli_validation_blocks_before_credentials_or_http_and_defaults_fail_safely() {
     let store = seeded_store();
     let http = AuthFakeHttp::with(vec![]);
     let browser = MockBrowser {
-        reply: RefCell::new(None),
         opened: RefCell::new(Vec::new()),
     };
     let deps = sc::cli::RuntimeDeps {

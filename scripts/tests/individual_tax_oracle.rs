@@ -2872,10 +2872,7 @@ fn gov_text(cents: i128) -> String {
     format!("{sign}{}.{:02}", cents.abs() / 100, cents.abs() % 100)
 }
 
-/// Half up to the cent, from a numerator over a positive denominator in cents.
-fn gov_half_up(numerator: i128, denominator: i128) -> i128 {
-    (2 * numerator + denominator) / (2 * denominator)
-}
+use self::half_up_i as gov_half_up;
 
 /// The oracle's amounts for one seeded case, from the Co-contribution Act ss 6, 8 to 11, 12C and 12E
 /// and ITAA 1997 ss 290-230 and 290-235, in whole cents, the co-contribution in hundred-thousandths of a dollar.

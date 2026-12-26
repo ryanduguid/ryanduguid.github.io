@@ -138,16 +138,9 @@ function extractBracketRate(text: string): number | null {
   return parseUnitNumber(trimmed, "c");
 }
 
-function parseBracketRowBounds(rawRange: string): { lower: number; upper: number | null } | null {
-  const matches = [...rawRange.matchAll(/\$?([\d,]+(?:\.\d+)?)/g)].map((m) =>
-    Number(m[1]!.replace(/,/g, ""))
-  );
-  if (matches.length === 0) {
-    return null;
-  }
-  const lower = matches[0]!;
-  const upper = matches[1] ?? null;
-  return { lower, upper };
+function parseBracketRowBounds(rawRange: string): { lower: number } | null {
+  const match = rawRange.match(/\$?([\d,]+(?:\.\d+)?)/);
+  return match ? { lower: Number(match[1]!.replace(/,/g, "")) } : null;
 }
 
 /** A cell's text without the 'In force today' marker the page script adds to a row header. */

@@ -9,12 +9,6 @@ pub const SOURCE_REL: &str = "LICENSE-DATA-AND-ARTWORK";
 pub const OUTPUT_REL: &str = "licence/index.html";
 const USAGE: &str = "usage: site-tools build_licence_page (--write | --check)\n";
 
-fn escape_html(text: &str) -> String {
-    text.replace('&', "&amp;")
-        .replace('<', "&lt;")
-        .replace('>', "&gt;")
-}
-
 fn linkify_urls(escaped: &str) -> String {
     escaped
         .split(' ')
@@ -41,7 +35,7 @@ fn linkify_urls(escaped: &str) -> String {
 }
 
 fn format_inline(text: &str) -> String {
-    linkify_urls(&escape_html(text))
+    linkify_urls(&crate::html::escape(text, false))
 }
 
 fn parse_ordered_item(line: &str) -> Result<Option<(usize, &str)>, String> {
