@@ -345,6 +345,7 @@ jobs:
     if: ${{ !cancelled() && needs.check-tool-releases.result == 'success' && needs.tool-releases.outputs.changed == 'true' }}
     timeout-minutes: 5
     runs-on: ubuntu-24.04
+    environment: source-freshness
     permissions:
       contents: read
     steps:
@@ -565,6 +566,7 @@ jobs:
     if: needs.pending.outputs.stamps != ''
     timeout-minutes: 5
     runs-on: ubuntu-24.04
+    environment: source-freshness
     permissions: {}
     steps:
       - name: Mint the pull request token
@@ -651,6 +653,7 @@ jobs:
     if: needs.stamp.outputs.changed == 'true'
     timeout-minutes: 10
     runs-on: ubuntu-24.04
+    environment: source-freshness
     # The only job that writes: it pushes the stamp branch and opens the pull request
     # with the App token, so GITHUB_TOKEN stays read-only.
     permissions:
