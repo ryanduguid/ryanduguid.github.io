@@ -126,10 +126,12 @@ function line(v, what) {
 function lines(v, name) {
   if (!Array.isArray(v) || v.length < 1 || v.length > MOST_LINES) bad('item_invalid', `${name}: lines must be a list of 1 to ${MOST_LINES} lines.`);
   const read = v.map((l, i) => line(l, `${name} line ${i + 1}`));
-  read.forEach((l, i) => {
-    if (read.slice(0, i).some((o) => o.account === l.account) || l.account === NCI || l.account === GOODWILL) {
+  const seen = new Set();
+  read.forEach((l) => {
+    if (seen.has(l.account) || l.account === NCI || l.account === GOODWILL) {
       bad('account_invalid', `${name}: ${l.account} appears twice or is a name the worksheet keeps for itself (${NCI}, ${GOODWILL}).`);
     }
+    seen.add(l.account);
   });
   // Debits (assets and expenses) less credits on their natural sides: nil when the trial balance balances.
   const net = read.reduce((sum, l) => (l.cls === 'asset' || l.cls === 'expense' ? add(sum, l.amount) : sub(sum, l.amount)), ZERO);
@@ -347,17 +349,17 @@ function unrealised(g, given, rate) {
 
 /** Para B86(a): like lines combined, then the journals posted, sorted by class. @param {Group} g @returns {Row[]} */
 function rows(g) {
-  /** @type {Row[]} */
-  const out = [];
+  /** @type {Map<string, Row>} */
+  const out = new Map();
   /** @param {string} account @param {string} cls */
   const row = (account, cls) => {
-    let r = out.find((x) => x.account === account);
+    let r = out.get(account);
     if (r && r.cls !== cls) {
       bad('class_conflict', `${account} is given with more than one class; like items combine only with like (AASB 10 para B86(a)).`);
     }
     if (!r) {
       r = { account, cls, combined: ZERO, eliminations: ZERO };
-      out.push(r);
+      out.set(account, r);
     }
     return r;
   };
@@ -369,7 +371,7 @@ function rows(g) {
     const r = row(p.account, p.cls);
     r.eliminations = add(r.eliminations, p.change);
   }
-  return out.sort((a, b) => CLASSES.indexOf(a.cls) - CLASSES.indexOf(b.cls));
+  return [...out.values()].sort((a, b) => CLASSES.indexOf(a.cls) - CLASSES.indexOf(b.cls));
 }
 
 /** Income less expenses. @param {Array<[string, D]>} items */
