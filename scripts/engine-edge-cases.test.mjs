@@ -788,3 +788,20 @@ test('payroll-tax-group traces joint holders through downstream single-holder di
   });
   assert.deepEqual(res.group, ['h1', 'h2', 'top', 'a', 'b', 'm']);
 });
+
+test('payroll-tax-group stops at an excluded corporation and adds the interests of separate chains', () => {
+  const group = (/** @type {string[]} */ ids, /** @type {[string, string, string][]} */ links, /** @type {string[]} */ exclusions = []) =>
+    calculations.payrollTaxGroup({
+      jurisdiction: 'nsw',
+      employer: ids[0],
+      persons: ids.map((id) => ({ id, taxable_wages: '100000.00', interstate_wages: '0.00', carries_on_business: true })),
+      voting_interests: links.map(([holder, corporation, percent]) => ({ holders: [holder], corporation, percent })),
+      exclusions,
+      employed_all_year: true,
+      year: '2026-27',
+      scope_confirmed: true,
+    }).group;
+  assert.deepEqual(group(['a', 'b', 'x'], [['a', 'b', '100'], ['b', 'x', '100']], ['x']), ['a', 'b']);
+  assert.deepEqual(group(['a', 'r', 's', 'p', 'q', 't'], [['a', 'r', '50'], ['a', 's', '50'], ['r', 'p', '40'], ['r', 'q', '40'],
+    ['s', 'p', '40'], ['s', 'q', '40'], ['p', 't', '100'], ['q', 't', '100']]), ['a', 'r', 's', 'p', 'q', 't']);
+});

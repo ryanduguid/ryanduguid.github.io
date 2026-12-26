@@ -22,25 +22,18 @@ const OPTIONAL = ['related_bodies_corporate', 'common_employees', 'controlling_i
   .map((key) => /** @type {const} */ ([key, 'raw']));
 
 /** @typedef {[bigint, bigint]} Q an exact value, numerator over a positive denominator */
-/** @param {bigint} a @param {bigint} b @returns {bigint} */
-const gcd = (a, b) => {
-  while (b !== 0n) [a, b] = [b, a % b];
-  return a;
-};
-/** @param {bigint} n @param {bigint} d @returns {Q} */
-const reduce = (n, d) => {
-  if (n === 0n) return [0n, 1n];
-  const g = gcd(n, d);
-  return g === 1n ? [n, d] : [n / g, d / g];
-};
 /** @param {bigint} c @returns {Q} */
 const ofCents = (c) => [c, 100n];
-/** @param {Q} a @param {Q} b @returns {Q} */
-const add = ([a, b], [c, d]) => (b === d ? reduce(a + c, b) : reduce(a * d + c * b, b * d));
+/** Keeps the larger denominator when the smaller divides it, as powers of 10 do. @param {Q} a @param {Q} b @returns {Q} */
+const add = ([a, b], [c, d]) => {
+  if (d % b === 0n) return [a * (d / b) + c, d];
+  if (b % d === 0n) return [a + c * (b / d), b];
+  return [a * d + c * b, b * d];
+};
 /** @param {Q} a @param {Q} b @returns {Q} */
 const sub = ([a, b], [c, d]) => [a * d - c * b, b * d];
 /** @param {Q} a @param {Q} b @returns {Q} */
-const mul = ([a, b], [c, d]) => (a === 0n || c === 0n ? [0n, 1n] : reduce(a * c, b * d));
+const mul = ([a, b], [c, d]) => [a * c, b * d];
 /** Divides by a positive rational. @param {Q} a @param {Q} b @returns {Q} */
 const div = ([a, b], [c, d]) => [a * d, b * c];
 /** @param {Q} a @param {Q} b */
