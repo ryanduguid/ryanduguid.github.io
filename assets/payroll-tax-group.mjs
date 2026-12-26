@@ -335,7 +335,7 @@ function traced(f, out) {
   /** @type {Map<number, [number, Q][]>} */
   const direct = new Map();
   for (const [holders, next, value] of f.voting) {
-    if (holders.length !== 1 || out[holders[0]] || out[next]) continue;
+    if (holders.length !== 1 || out[holders[0]] || out.at(next)) continue;
     let edges = direct.get(holders[0]);
     if (!edges) {
       edges = [];
