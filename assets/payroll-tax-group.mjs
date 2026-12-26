@@ -24,12 +24,8 @@ const OPTIONAL = ['related_bodies_corporate', 'common_employees', 'controlling_i
 /** @typedef {[bigint, bigint]} Q an exact value, numerator over a positive denominator */
 /** @param {bigint} c @returns {Q} */
 const ofCents = (c) => [c, 100n];
-/** Keeps the larger denominator when the smaller divides it, as powers of 10 do. @param {Q} a @param {Q} b @returns {Q} */
-const add = ([a, b], [c, d]) => {
-  if (d % b === 0n) return [a * (d / b) + c, d];
-  if (b % d === 0n) return [a + c * (b / d), b];
-  return [a * d + c * b, b * d];
-};
+/** Adds wages or percentages. Their denominators are powers of 10, so the larger is a multiple of the smaller. @param {Q} a @param {Q} b @returns {Q} */
+const add = ([a, b], [c, d]) => (b > d ? [a + c * (b / d), b] : [a * (d / b) + c, d]);
 /** @param {Q} a @param {Q} b @returns {Q} */
 const sub = ([a, b], [c, d]) => [a * d - c * b, b * d];
 /** @param {Q} a @param {Q} b @returns {Q} */
