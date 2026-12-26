@@ -26,7 +26,7 @@
         </nav>
         <h1>Works with Claude</h1>
         <p class="short-answer">Use <code>https://duguid.com.au/mcp</code> for public stateless checks, local <code>aus-accounting-mcp</code> stdio to run the engine on your machine (subject to your Claude client’s cloud model and data-handling policies) and released accounting skills in Claude Code.</p>
-        <p class="page-meta">Published 25 October 2026. Last reviewed 26 December 2026.</p>
+        <p class="page-meta">Published 25 October 2026. Last reviewed 27 December 2026.</p>
       </header>
       <div class="article-layout site-shell">
         <nav class="article-toc" aria-label="On this page">
@@ -43,7 +43,7 @@
           <section id="choose">
             <h2>Choose a route</h2>
             <h3>Calculations through Aus Accounting MCP</h3>
-            <p><a href="/tools/australian-tax-ai-agents/">Aus Accounting MCP</a> gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing, BAS reconciliation and 181 tax worksheets. GitHub Releases holds <a href="{{ mcp.url }}">v{{ mcp.version }}</a>; PyPI holds 1.0.0 as its final release and the official MCP Registry still lists 1.0.0.</p>
+            <p><a href="/tools/australian-tax-ai-agents/">Aus Accounting MCP</a> gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing, BAS reconciliation and 181 tax worksheets. GitHub Releases holds <a href="{{ mcp.url }}">v{{ mcp.version }}</a>; PyPI holds 1.0.0 as its final release and the official MCP Registry lists 1.0.2 as the latest version.</p>
             <p>For quick checks in Claude’s web app, the live <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.0">hosted connector v0.4.0</a> offers 8 stateless tools at <code>https://duguid.com.au/mcp</code> (linking <code>australian-tax-calculators</code> 2.3.7 and serving 159 of 181 worksheet kinds). It runs without an API key; the 31 March 2027 00:00 UTC (11 am AEDT) GIC cut-off is scoped to <code>calc_payday_super_deadline</code> whilst the other 7 tools run through 29 June 2027 UTC and stop on 30 June 2027 00:00 UTC (10 am AEST, <code>serve-until=2027-06-30</code>). From 31 March 2027 UTC the 3 interest-bearing worksheet kinds inside <code>calculate_tax_worksheet</code> still fail closed and <code>get_data_freshness</code> reports <code>OUTSIDE_RECORDED_PERIOD</code>. Verify <code>x-connector-release</code> before use. For the full tool set, run the local stdio server in Claude Code or Claude Desktop. The <a href="https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v{{ mcp.version }}/apps/aus-accounting-mcp/README.md#client-integration">v{{ mcp.version }} client integration guide</a> covers manual setup.</p>
             <h3>Preparation through accounting skills</h3>
             <p>The released <a href="{{ skills.url }}">Australian Accounting Skills v{{ skills.version }}</a> gives Claude Code workflows for preparing and checking workpapers. The <a href="/tools/subcontractor-ledgers/">subcontract ledger guide</a> covers progress claims, retentions and WIP preparation.</p>
@@ -134,7 +134,7 @@
       "description": "Connect Claude to Australian accounting tools: keyless hosted MCP at duguid.com.au/mcp, local aus-accounting-mcp stdio server and skills, with trust boundaries.",
       "inLanguage": "en-AU",
       "datePublished": "2026-10-25",
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-12-27",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"
