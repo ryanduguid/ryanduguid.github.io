@@ -37,10 +37,10 @@ const form = (change = {}) => {
   return (name) => fields.get(name) ?? '';
 };
 const withheld = (change) => superWithholding(swhFormInput(form({ calc: 'withholding', ...change }))).withholding;
+const sorted = (o) => Object.fromEntries(Object.entries(o).sort());
 
 test('withholding and DASP tax agree with the australian-accounting commands on every differential case', () => {
   const extra = { 'super-withholding': 'treatment', 'dasp-tax': 'rate_basis' };
-  const sorted = (o) => Object.fromEntries(Object.entries(o).sort());
   const shape = {
     'dasp-tax': (call) => {
       const r = daspTax(call);
@@ -69,7 +69,6 @@ test('withholding and DASP tax agree with the australian-accounting commands on 
 });
 
 test('income stream withholding agrees with the super-withholding command on every differential case', () => {
-  const sorted = (o) => Object.fromEntries(Object.entries(o).sort());
   for (const c of streams.cases) {
     let got;
     try {

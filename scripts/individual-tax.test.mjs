@@ -68,7 +68,7 @@ import { NET_MEDICAL_DEFAULTS, netMedicalFixture } from './net-medical-expenses.
 import { bonusWithholding } from '../assets/bonus-withholding.mjs';
 import { salaryPackaging } from '../assets/salary-packaging.mjs';
 import { FUEL_EFFICIENT_THRESHOLD, novatedLease } from '../assets/novated-lease.mjs';
-import { formReader, readCalculatorInclude } from './form-fields.mjs';
+import { aud, formReader, readCalculatorInclude } from './form-fields.mjs';
 const readInclude = (page) => readCalculatorInclude(page, (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 
 test('calculator controls expose entry instructions and allow the characters they request', () => {
@@ -885,7 +885,6 @@ for (const page of Object.keys(shownCases)) {
   test(`the ${page} page opens on the result its calculation gives for the form’s inputs`, () => {
     const html = readInclude(page);
     const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: callout="([^"]*)")? note="([^"]*)" %\}/);
-    const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
     const defaults = formDefaults(html);
     const fields = page === 'fhss' ? fhssExampleFields(defaults) : page === 'work-expenses' || page === 'government-super' ? { ...defaults, scope: 'yes' } : defaults;
     // The browser reads a field through form.elements, which has no entry for a name the form lacks.
@@ -917,7 +916,6 @@ for (const page of Object.keys(shownCases)) {
 }
 
 test('the take-home and salary packaging results word a study loan, no cover and Type 1 benefits', () => {
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const reader = (page, changes) => {
     const fields = { ...formDefaults(readInclude(page)), ...changes };
     return (name) => fields[name] ?? '';
@@ -1520,7 +1518,6 @@ test('the notes flag GST registration and PAYG instalment entry at the ATO’s t
   assert.equal(sole({ income: '3999.99', expenses: '0' }).instalments, false);
   // $25,000 of profit alone in 2021-22 leaves $163.50 of levy, under the $1,000 test.
   assert.equal(sole({ year: '2021-22', income: '25000', expenses: '0', wages: '0' }).instalments, false);
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const fields = { ...Object.fromEntries(Object.entries(SOLE).map(([k, v]) => [k, typeof v === 'boolean' ? (v ? 'yes' : 'no') : v])),
     'study-loan': 'no', cover: 'yes', income: '80000', wages: '0' };
   const note = individualResult('sole-trader', (name) => fields[name], aud).note;

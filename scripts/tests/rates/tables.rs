@@ -496,19 +496,22 @@ fn year_pinned_csvs_are_recognised_and_skipped_as_rolling_tables() {
     );
 }
 
-fn check_income_tax_quote(figures: &str, quote: &str, digest: &str) -> Vec<String> {
+fn check_quote(dir: &str, file: &str, contents: String, date: &str) -> Vec<String> {
     let rates = tempfile::tempdir().unwrap();
-    std::fs::create_dir(rates.path().join("individual-income-tax")).unwrap();
-    std::fs::write(
-        rates
-            .path()
-            .join("individual-income-tax/individual-income-tax-rates.csv"),
+    std::fs::create_dir(rates.path().join(dir)).unwrap();
+    std::fs::write(rates.path().join(dir).join(file), contents).unwrap();
+    check_tables(rates.path(), Date::fromisoformat(date).unwrap()).unwrap()
+}
+
+fn check_income_tax_quote(figures: &str, quote: &str, digest: &str) -> Vec<String> {
+    check_quote(
+        "individual-income-tax",
+        "individual-income-tax-rates.csv",
         format!(
             "income_year,component,income_from,income_to,base_amount,rate_percent,source_url,checked_at,source_quote,source_quote_sha256,source_quote_read_at\n             {figures},https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-12-21,\"{quote}\",{digest},2026-12-21\n"
         ),
+        "2026-12-21",
     )
-    .unwrap();
-    check_tables(rates.path(), Date::fromisoformat("2026-12-21").unwrap()).unwrap()
 }
 
 #[test]
@@ -577,18 +580,14 @@ fn a_changed_income_tax_quote_invalidates_its_digest_and_refuses_missing_figures
 }
 
 fn check_study_loan_quote(figures: &str, quote: &str, digest: &str) -> Vec<String> {
-    let rates = tempfile::tempdir().unwrap();
-    std::fs::create_dir(rates.path().join("study-loan-repayment")).unwrap();
-    std::fs::write(
-        rates
-            .path()
-            .join("study-loan-repayment/study-loan-repayment-thresholds.csv"),
+    check_quote(
+        "study-loan-repayment",
+        "study-loan-repayment-thresholds.csv",
         format!(
             "income_year,basis,repayment_income_from,repayment_income_to,base_repayment,rate_percent,source_url,checked_at,source_quote,source_quote_sha256,source_quote_read_at\n             {figures},https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates,2026-11-14,\"{quote}\",{digest},2026-12-22\n"
         ),
+        "2026-12-22",
     )
-    .unwrap();
-    check_tables(rates.path(), Date::fromisoformat("2026-12-22").unwrap()).unwrap()
 }
 
 #[test]
@@ -649,17 +648,15 @@ fn a_changed_study_loan_quote_refuses_missing_figures() {
 }
 
 fn check_transfer_duty_quote(figures: &str, quote: &str, digest: &str) -> Vec<String> {
-    let rates = tempfile::tempdir().unwrap();
-    std::fs::create_dir(rates.path().join("transfer-duty")).unwrap();
-    std::fs::write(
-        rates.path().join("transfer-duty/transfer-duty-rates.csv"),
+    check_quote(
+        "transfer-duty",
+        "transfer-duty-rates.csv",
         format!(
             "jurisdiction,in_force_from,value_over,value_to,base_amount,rate_percent,rule,notes,source_url,checked_at,source_quote,source_quote_sha256,source_quote_read_at\n\
              {figures},https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty,2026-11-15,\"{quote}\",{digest},2026-12-22\n"
         ),
+        "2026-12-22",
     )
-    .unwrap();
-    check_tables(rates.path(), Date::fromisoformat("2026-12-22").unwrap()).unwrap()
 }
 
 #[test]

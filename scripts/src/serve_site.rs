@@ -676,7 +676,12 @@ impl<W: Write> Handler<W> {
     fn send_head(&mut self) -> io::Result<Option<Body>> {
         let translated = translate_path(&self.directory, &self.path);
         let mut path: PathBuf = Path::new(&translated).components().collect();
-        if path.is_dir() && split_path(&self.path)?.ends_with('/') {
+        if path.is_dir()
+            && pyurl::urlsplit(&self.path)
+                .map_err(io::Error::other)?
+                .path
+                .ends_with('/')
+        {
             if let Some(index) = ["index.html", "index.htm"]
                 .iter()
                 .map(|name| path.join(name))
@@ -999,10 +1004,6 @@ fn reject_nul(path: &str) -> io::Result<()> {
         return Err(io::Error::other("ValueError: embedded null character"));
     }
     Ok(())
-}
-
-fn split_path(request: &str) -> io::Result<String> {
-    Ok(pyurl::urlsplit(request).map_err(io::Error::other)?.path)
 }
 
 fn name_values<'a>(headers: &'a [(String, String)], name: &str) -> Vec<&'a str> {

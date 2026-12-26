@@ -206,9 +206,7 @@ function AnimatedBar({
   const initial = isHorizontal
     ? { width: 0, height, x: growOrigin, y }
     : { width, height: 0, x, y: growOrigin };
-  const target = isHorizontal
-    ? { width, height, x, y }
-    : { width, height, x, y };
+  const target = { width, height, x, y };
 
   return (
     <g

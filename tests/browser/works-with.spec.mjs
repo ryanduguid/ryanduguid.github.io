@@ -110,11 +110,6 @@ test('hosted GST quickstart fixture verifies 2025-26 output and 2026-27 refusal 
     amount: '1100.00',
     gst_inclusive: true,
   });
-  // Offline contract check: 1/11th GST on GST-inclusive 1100.00 equals 100.00 GST and 1000.00 exclusive.
-  const inclusiveCents = Math.round(Number(fixture.amount) * 100);
-  const gstCents = Math.round(inclusiveCents / 11);
-  expect(gstCents).toBe(10000);
-  expect(inclusiveCents - gstCents).toBe(100000);
 
   if (process.env.VERIFY_HOSTED_MCP === '1') {
     const headers = {

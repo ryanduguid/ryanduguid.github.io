@@ -3568,9 +3568,7 @@ fn income_year(start: i32) -> String {
     format!("{start}-{:02}", (start + 1) % 100)
 }
 
-fn hundredths(rate: u64) -> String {
-    format!("{}.{:02}", rate / 100, rate % 100)
-}
+use self::dollars as hundredths;
 
 /// A year's interest in cents on `opening` at `rate` hundredths of 1% for the income year
 /// starting 1 July of `start`, with `repayment` made on 30 June: the opening balance from 1 July
@@ -4537,10 +4535,7 @@ fn fbt_benefit_figures(
         .collect()
 }
 
-/// A percentage in hundredths of 1% as a form field holds it.
-fn hundredths_field(hundredths: u64) -> String {
-    format!("{}.{:02}", hundredths / 100, hundredths % 100)
-}
+use self::dollars as hundredths_field;
 
 fn fbt_property_case(rng: &mut Seeded) -> (Value, Value) {
     let method = rng.pick(&PROPERTY_METHODS);
@@ -7232,9 +7227,7 @@ fn cgt_factor(day: Date) -> i128 {
     four / 10 + i128::from(four % 10 >= 5)
 }
 
-fn cgt_half_up(numerator: i128, denominator: i128) -> i128 {
-    (2 * numerator + denominator) / (2 * denominator)
-}
+use self::wc_half as cgt_half_up;
 
 /// Dollars as a JavaScript number prints them.
 fn cgt_money(cents: i128) -> String {
@@ -10650,15 +10643,9 @@ fn rd_case(rng: &mut Seeded) -> (Value, Value) {
     )
 }
 
-/// Cents as the page's dollars text.
-fn rd_money(value: u128) -> String {
-    dollars(u64::try_from(value).unwrap())
-}
+use self::pool_money as rd_money;
 
-/// Cents as the engine's number reads as text.
-fn rd_shown(value: u128) -> String {
-    shown(u64::try_from(value).unwrap())
-}
+use self::pool_shown as rd_shown;
 
 #[test]
 fn the_rd_tax_offset_engine_agrees_with_the_oracle_on_every_seeded_case() {
@@ -10699,10 +10686,7 @@ const GST_YEARS: [&str; 7] = [
     "2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26", "2026-27",
 ];
 
-/// Cents as the command's amount text, always to the cent.
-fn gst_cents(value: u128) -> String {
-    dollars(u64::try_from(value).unwrap())
-}
+use self::pool_money as gst_cents;
 
 /// A whole percentage from 1 to 99 that 11 does not divide, so no product is a tie after the 1/11.
 fn gst_percent(rng: &mut Seeded) -> u128 {
