@@ -71,6 +71,16 @@ Western Australia, $40,000: the sliding rate of 5% | WA; passenger vehicle; duti
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the calculator handle Victorian green cars and NT electric vehicles in 2026-27?
+
+Victoria charges $8.40 per $200 (or part) throughout for a green or primary producer’s car, instead of stepping up to $10.40 above $80,809, $14 above $100,000 and $18 above $150,000. The Northern Territory exempts the first $50,000 of an electric vehicle before charging $3 per $100 (or part).
+
+### Which vehicles are excluded from the motor vehicle duty calculator?
+
+The calculator covers whole-dollar passenger vehicles with a 2026-27 duty date only and refuses motorcycles, goods and commercial vehicles, buses, heavy vehicles, trailers and special or conditionally registered vehicles. WA rounds duty down to 5 cents, whilst ACT rates depend on emissions category and DI2026-154 from 1 February 2027.
+
 ## Related
 
 - Luxury car tax calculator

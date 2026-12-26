@@ -13,6 +13,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+26 December 2026 | Added Common questions and matching FAQPage structured data to the remaining 58 business calculators, completing FAQ coverage across all 135 calculators (25 individual tax calculators and 110 business calculators).
 26 December 2026 | Corrected ATO return labels in the government super calculator (IT3 and IT7, replacing IT7 and IT8), clarified the 2027-28 projection note in the borrowing expenses calculator, updated Privacy, docs/agent-tooling.md, Works with Claude, the MCP Server Card and llms.txt for live aus-accounting-connector/v0.4.0 (serve-until=2027-06-30, with the 31 March 2027 00:00 UTC GIC cut-off scoped to calc_payday_super_deadline, the 3 interest-bearing worksheet kinds inside calculate_tax_worksheet failing closed and get_data_freshness reporting OUTSIDE_RECORDED_PERIOD) and added Common questions and matching FAQPage structured data to all 3 Works with guides.
 25 December 2026 | Added Common questions and matching FAQPage structured data to 40 more calculators (adding the final 18 individual tax calculators to complete all 25, plus 22 more business calculators, bringing total FAQ coverage to 77 calculators), recorded published aus-accounting-connector/v0.4.0 as awaiting production deploy on Works with Claude and llms.txt (whilst live /mcp remains v0.3.0) and updated Evidence for Release Policy v0.20.0.
 25 December 2026 | Added Works with MYOB for local Payday Super CSV checks (--vendor myob-ar and --vendor myob-business), listed Monthly Close Controls in /.well-known/mcp.json and updated llms.txt to name the study loan repayment and transfer duty tables amongst the source-quoted rate tables.
@@ -423,6 +424,8 @@ Published 30 August 2026. Last reviewed 26 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- business calculators: https://duguid.com.au/tools/business-calculators/
+- individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - government super calculator: https://duguid.com.au/tools/individual-tax/government-super/
 - borrowing expenses calculator: https://duguid.com.au/tools/business-calculators/borrowing-expenses/
 - Privacy: https://duguid.com.au/privacy/
@@ -431,8 +434,6 @@ Published 30 August 2026. Last reviewed 26 December 2026.
 - llms.txt: https://duguid.com.au/llms.txt
 - aus-accounting-connector/v0.4.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.0
 - Works with: https://duguid.com.au/works-with/
-- individual tax calculators: https://duguid.com.au/tools/individual-tax/
-- business calculators: https://duguid.com.au/tools/business-calculators/
 - Evidence: https://duguid.com.au/evidence/
 - Release Policy v0.20.0: https://github.com/ryanduguid/release-policy/releases/tag/v0.20.0
 - Works with MYOB: https://duguid.com.au/works-with/myob/

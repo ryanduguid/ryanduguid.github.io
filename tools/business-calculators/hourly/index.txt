@@ -50,6 +50,16 @@ A rate rounds up so the hours cover the total | Costs $100.00, profit $0.00, 3 h
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the hourly pricing calculator set a required rate?
+
+The required hourly rate equals (annual costs plus target annual profit) divided by annual billable hours, rounded up to the next cent. Include owner remuneration in costs, exclude non-billable hours and add GST separately.
+
+### Does the hourly pricing calculator check market or award rates?
+
+No. The hourly pricing calculator applies no statutory rate, award minimum or market benchmark and does not test customer demand.
+
 ## Related
 
 - Fixed fee pricing calculator

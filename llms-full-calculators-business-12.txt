@@ -598,6 +598,16 @@ Part of a depreciating asset’s cost is refused: Division 40 deducts it (s 40-8
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Over what period is section 40-880 blackhole expenditure deducted?
+
+Under section 40-880(2) of the ITAA 1997 (2020-21 to 2027-28), eligible capital expenditure is deducted at one fifth in the year incurred and each of the next 4 income years, scaled by taxable purpose. Following TR 2011/6, the fifth is not pro-rated for part-years.
+
+### Which business start-up costs are immediately deductible under section 40-880(2A)?
+
+Eligible advice or services on a proposed business’s structure or operation, and Australian government agency fees, taxes or charges relating to establishing it, are deducted in full in the year incurred. Immediate deduction applies to small business entities, subsection (2B) entities or entities not in business and neither connected with nor an affiliate of a non-qualifying business.
+
 ## Related
 
 - Borrowing expenses calculator
@@ -776,6 +786,16 @@ Stated minimum pension payment exception preserves retirement-phase exemption on
 TRIS member aged 64 on 1 July reaches 65 mid-year: refused | 2025-26; 1 account (Member C (TRIS, $300,000.00)); 1 transaction; net earnings $15,000.00, income tax $2,250.00 | Refused: account 1: a member aged 64 on 1 July reaches 65 during the year (ITAA 1997 s 307-80(3)); work the exempt and taxed parts of the year outside this worksheet
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does the SMSF member allocation calculator share net earnings and income tax?
+
+For 2024-25 to 2026-27 under SISR regulation 5.03(2), net earnings share across up to 30 member accounts by daily weighted balance. The calculator reserves 15% contributions tax on each account’s concessional contributions first, then splits remaining fund tax across taxed accounts only.
+
+### When does an account-based pension lose ECPI status in this worksheet?
+
+An account-based pension must pay at least its opening balance times the Schedule 7 age factor (rounded to the nearest $10, $5 up) or hold a stated exception; otherwise it loses exempt current pension income status and shares remaining fund tax.
 
 ## Related
 

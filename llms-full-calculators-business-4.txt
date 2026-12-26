@@ -72,6 +72,16 @@ More than the $1,000 in-house reduction is refused | in-house-other, price $0.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How are in-house goods you manufacture valued under section 42(1)?
+
+Outside salary packaging (year ending 31 March 2027), manufactured goods use the lowest arm’s length price if sold identically to the trade, 75% of the lowest public price if sold to the public or otherwise 75% of notional value. Salary-packaged in-house property uses notional value with no $1,000 section 62 reduction.
+
+### Does the otherwise deductible rule apply to depreciating property costing $301 or more?
+
+No. ATO FBT guide section 17.5 states the otherwise deductible rule excludes decline-in-value deductions unless the property costs less than $301 (enter 0% income use for depreciating assets costing $301 or more), so only once-only deductions qualify.
+
 ## Related
 
 - FBT rate and gross-up rates
@@ -161,6 +171,16 @@ Period benefit crossing 31 March is explicitly refused (section 46) | external-e
 Airline transport or specialist residual valuation is explicitly refused (ss 48(ab), 49(ab)) | specialist-airline-transport, non-period, amount $1,000.00, contribution $0.00, s 62 left $0.00, Type 1; FBT year ending 31 March 2027 | Refused: this calculator does not value airline transport (paragraphs 48(ab) and 49(ab)) or other specialist residual valuation concessions: value the benefit separately under its specific provision
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### Do all in-house residual fringe benefits take 75% of their value?
+
+No. For the FBT year ending 31 March 2027, salary-packaged in-house residual benefits take 100% of notional value with no $1,000 section 62 reduction. Outside salary packaging, identical public offerings take 75% of lowest arm’s length public price and other items take 75% of notional value.
+
+### How are regular billing-period residual benefits split across 31 March?
+
+Under sections 46(2) and 149(1)(b) of the FBTAA 1986, regular billing-period residual benefits are provided when payment is due and payable, so bills must not be split across 31 March. Use the non-period rule in the FBT year due; continuous non-billing spans crossing 31 March are refused.
 
 ## Related
 
@@ -262,6 +282,16 @@ A modified vehicle without the manufacturer’s figures is refused | Passenger b
 Another body under 1 tonne is refused | Another body, 5 seats, gross vehicle mass 3,000 kg, kerb weight 2,135 kg, 2026-27, price $75,000.00 | Refused: whether this body was designed principally to carry passengers turns on its appearance, marketing and specifications (TD 94/19), which this page does not weigh
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does section 995-1 define a car for income tax, GST and FBT?
+
+A motor vehicle other than a motorcycle is a car if designed to carry under 1 tonne (GVM less kerb weight) and fewer than 9 passengers including the driver. For dual cabs, MT 2024 treats passenger design as met when seats at 68 kg each outweigh remaining load capacity.
+
+### How does the luxury car tax definition of a car differ from the income tax car limit?
+
+Luxury car tax uses its own car definition of under 2 tonnes load and fewer than 9 passengers. For passenger bodies, section 40-230 caps the first element of cost at the car limit, and GST Act section 69-10 caps the GST credit at 1/11 of that limit when price exceeds it; utes and vans are left undecided above the limit.
 
 ## Related
 
@@ -449,6 +479,16 @@ A failed Gateway 2 is refused | 2020-21 rates; Gateway 2 failed; IPP $330,000.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does paragraph 85 of PCG 2021/4 measure tax paid on professional firm income?
+
+Each recipient’s counted tax is the larger of tax on firm income less firm deductions alone and incremental tax (tax on all income less tax without firm amounts), excluding levies and offsets. Individuals use the resident scale; companies use 26% (2020-21) or 25% (from 2022-23) for base rate entities and 30% otherwise.
+
+### What are the 3 risk factors scored by this calculator?
+
+Factor 1 measures the IPP’s share of collective firm income; Factor 2 measures total counted tax divided by collective firm income (effective tax rate); optional Factor 3 compares the IPP’s firm income against your chosen benchmark. Individual scores follow Table 1 and combined scores map to Table 2 zones (100% returned is green).
+
 ## Related
 
 - PCG 2021/4 risk scorer
@@ -531,6 +571,16 @@ A nil debt has nothing to pay by instalments | $0.00 from 2026-10-01, 3 monthly 
 More than 120 instalments | $1,000.00 from 2026-10-01, 121 weekly instalments, 11.93% assumed after the table | Refused: enter a whole number between 1 and 120
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does general interest charge compound on an ATO payment plan?
+
+Under sections 8AAC and 8AAD of the Taxation Administration Act 1953, GIC compounds daily on unpaid tax plus earlier unpaid GIC at each quarter’s annual rate divided by 365 (or 366 in a leap year). Published quarterly rates run through March 2027 (11.51% for October to December 2026 and 11.93% for January to March 2027); later days use your assumed rate.
+
+### How are equal instalments rounded in the payment plan calculator?
+
+Equal weekly, fortnightly or monthly instalments round down to the cent, leaving any rounding balance in the final instalment so total payments clear the debt and accrued GIC exactly.
 
 ## Related
 

@@ -84,6 +84,16 @@ Windfall gains tax on a $400,000 uplift: 62.5% over $100,000 | 2026 windfall gai
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What rates apply to Victorian vacant residential land tax in 2025, 2026 and 2027?
+
+Under section 35(3) of the Land Tax Act 2005 (Vic), vacant residential land tax is 1% of capital improved value in the first liable year, 2% in a second consecutive year and 3% from the third. Undeveloped residential land and section 88EB concessions pay 1% from 2026; owners must notify the State Revenue Office by 15 February 2027 (section 34G(1) says before 15 February) for land vacant in 2026.
+
+### What are the Victorian windfall gains tax bands and why is CIPT nil from 2025 to 2027?
+
+Windfall gains tax ignores negative uplifts per title and charges nil up to $100,000 taxable uplift, 62.5% of the uplift over $100,000 below $500,000 and 50% of the whole uplift from $500,000. Commercial and industrial property tax is nil for 2025 to 2027 because no land entered before 1 July 2024 and the 10-year transition has not ended.
+
 ## Related
 
 - Land tax calculator

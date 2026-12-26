@@ -64,6 +64,16 @@ Counting past 31 December 2027 is refused | New South Wales, 20 business days af
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which years and jurisdictions does the business days calculator cover?
+
+The calculator covers 1 January 2026 to 31 December 2027 across all 8 Australian states and territories, skipping weekends and each jurisdiction’s confirmed full-day public holidays. Choosing ‘Any state or territory’ flags 4 unresolved 2026 dates (28 September, 3 November and the evenings of 24 and 31 December 2026) when inside the range.
+
+### Are the start and end dates both counted when counting business days between 2 dates?
+
+No. The count includes business days after the start date up to and including the end date, so Friday to the following Monday counts as 1 business day.
+
 ## Related
 
 - Payday Super business days

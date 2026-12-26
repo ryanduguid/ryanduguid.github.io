@@ -86,6 +86,16 @@ Items 1 and 3 together: refused | 2025-26; individual investing $100,000.00; com
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What are the key ESIC company tests under section 360-40?
+
+For 2016-17 to 2026-27, the company must be recently incorporated or registered, unlisted and within $1 million expenses and $200,000 assessable income in the prior year. It must also pass the 100-point innovation test or principles-based test, and from 2018-19 cannot be foreign.
+
+### How much is the ESIC tax offset and what annual cap applies?
+
+Under Subdivision 360-A of the ITAA 1997, eligible investors receive a 20% non-refundable tax offset on new share amounts, capped at $200,000 a year across the investor, affiliates and carried-forward offsets. Where offers require a disclosure document, investing more than $50,000 removes entitlement completely.
+
 ## Related
 
 - Capital gains tax calculator

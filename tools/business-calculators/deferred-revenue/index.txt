@@ -90,6 +90,16 @@ Variable consideration: refused | 2025-26; $12,000.00 from 1 July 2025 to 30 Jun
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the deferred revenue calculator determine contract liabilities and contract assets?
+
+Under AASB 15 (2020-21 to 2026-27), the larger of cumulative amounts due and payments received is compared against revenue recognised to date (by day, whole month or milestone). An excess of consideration is a contract liability, and an excess of revenue is a contract asset.
+
+### Which AASB 15 contract features are refused?
+
+The calculator refuses variable consideration, significant financing components, changes in progress measure or estimates, consideration above contract price (needing a refund liability), periods over 120 months and starts outside the chosen year.
+
 ## Related
 
 - Prepaid expenses calculator
