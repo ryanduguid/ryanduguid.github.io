@@ -23,9 +23,10 @@ cargo clippy --manifest-path scripts/Cargo.toml --locked --all-targets -- -D war
 site-tools check_site
 ```
 
-Use `site-tools check_site --offline` to skip external requests while
-checking the built pages and local links. CI runs the checks as 3 jobs side by
-side, `--links`, `--mutations` and `--rest`, which together cover the whole list.
+Use `site-tools check_site --offline` to skip external requests whilst
+checking the built pages and local links. CI runs `--links` and `--rest` alongside
+4 groups of calculator mutations. Run `site-tools mutation_check --shard 1/4`
+for the first group or `site-tools check_site --mutations` for the whole set.
 Before a push, `site-tools check_site --quick` runs the rest without the Rust test suites, so
 a stale feed, text copy or design baseline shows up first.
 CI uses `site-tools check_site --ci`:

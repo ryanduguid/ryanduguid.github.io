@@ -28,7 +28,7 @@ pub use targeting::{
 };
 
 const TABLE: &str = include_str!("mutation_check/table.json");
-const USAGE: &str = "usage: site-tools mutation_check\n";
+const USAGE: &str = "usage: site-tools mutation_check [--shard INDEX/TOTAL]\n";
 
 /// The largest integer JavaScript holds exactly.
 const MAX_SAFE_INTEGER: u64 = (1 << 53) - 1;
@@ -91,6 +91,23 @@ impl Table {
             controls: mutations("controls"),
             mutations: mutations("mutations"),
         }
+    }
+
+    /// Keep every nth mutation, leaving the controls intact on every runner.
+    fn select_shard(&mut self, shard: &str) -> Option<()> {
+        let (index, total) = shard.split_once('/')?;
+        let index = index.parse::<usize>().ok()?;
+        let total = total.parse::<usize>().ok()?;
+        if !(1..=total).contains(&index) || total > self.mutations.len() {
+            return None;
+        }
+        self.mutations = self
+            .mutations
+            .drain(..)
+            .skip(index - 1)
+            .step_by(total)
+            .collect();
+        Some(())
     }
 }
 
@@ -517,15 +534,20 @@ pub fn main_with(
 }
 
 pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
-    if !args.is_empty() {
-        let _ = crate::print_text(USAGE, true);
-        return Ok(2);
+    let mut table = Table::embedded();
+    match args {
+        [] => {}
+        [flag, shard] if flag == "--shard" && table.select_shard(shard).is_some() => {}
+        _ => {
+            let _ = crate::print_text(USAGE, true);
+            return Ok(2);
+        }
     }
     let workers = std::env::var_os("MUTATION_WORKERS").map(|v| v.to_string_lossy().into_owned());
     let parallelism = std::thread::available_parallelism().map_or(1, NonZero::get);
     main_with(
         root,
-        &Table::embedded(),
+        &table,
         &Node,
         workers.as_deref(),
         parallelism,

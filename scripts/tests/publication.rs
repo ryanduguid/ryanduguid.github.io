@@ -685,7 +685,7 @@ fn early_publication_needs_the_proof_and_otherwise_falls_back() {
 #[test]
 fn every_check_still_gates_main_and_every_publishing_job_is_reported() {
     let workflow = checks_workflow();
-    let checks = "coal-lsl-service, lint, check-llms, tools, rust-windows, checks, rust-coverage, browser, lighthouse";
+    let checks = "coal-lsl-service, lint, check-llms, tools, rust-windows, checks, mutations, rust-coverage, browser, lighthouse";
     assert!(
         job(&workflow, "checks-gates")
             .contains(&format!("    needs: [{checks}]\n    if: always()\n"))
@@ -712,8 +712,11 @@ fn the_aggregate_exempts_only_publication_uploads_and_scheduled_checks() {
     assert!(workflow.contains(
         "\"$RUNNER_TEMP/release-policy\" check-gates .github/workflows/checks.yml checks-gates --exempt deploy --exempt fuzzing --exempt publication --exempt codecov --exempt cross-browser --exempt report-failure --exempt tested-tree --exempt deploy-tested\n"
     ));
-    // The runner tests hold these 3 parts of check_site to the whole list of checks.
-    assert!(workflow.contains("        part: [rest, links, mutations]\n"));
+    assert!(job(&workflow, "checks").contains("        part: [rest, links]\n"));
+    let mutations = job(&workflow, "mutations");
+    assert!(mutations.contains("        shard: [1, 2, 3, 4]\n"));
+    assert!(mutations.contains("MUTATION_SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}"));
+    assert!(mutations.contains("mutation_check --shard \"$MUTATION_SHARD\""));
     assert!(workflow.contains("  cross-browser:\n    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'\n"));
 }
 

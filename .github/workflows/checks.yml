@@ -384,14 +384,12 @@ jobs:
           retention-days: 1
 
   checks:
-    # Runs alongside lint rather than after it; checks-gates still requires both.
-    # The link check and the mutation check took 19 of this job's 30 minutes, so each has
-    # its own runner. checks-gates needs all 3 parts, and a test holds them to the whole list.
+    # The mutations job covers the third part of check_site.
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        part: [rest, links, mutations]
+        part: [rest, links]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -453,6 +451,33 @@ jobs:
         run: |
           cp scripts/target/debug/site-tools "$RUNNER_TEMP/site-tools"
           "$RUNNER_TEMP/site-tools" check_site --ci "--$PART"
+
+  mutations:
+    needs: tools
+    timeout-minutes: 30
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: site-tools-Linux
+          path: ${{ runner.temp }}/site-tools
+      - name: Check calculator mutations
+        env:
+          MUTATION_SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
+        run: |
+          tools="$RUNNER_TEMP/site-tools/site-tools"
+          chmod +x "$tools"
+          "$tools" mutation_check --shard "$MUTATION_SHARD"
 
   rust-coverage:
     # Runs in parallel with checks so llvm-cov instrumentation and the suites
@@ -924,7 +949,7 @@ jobs:
     # unless every job it needs succeeded, when a job in this file is missing
     # from needs, or when a pull request removes a job without adding a
     # "# removed-jobs: <job>" comment to this file.
-    needs: [coal-lsl-service, lint, check-llms, tools, rust-windows, checks, rust-coverage, browser, lighthouse]
+    needs: [coal-lsl-service, lint, check-llms, tools, rust-windows, checks, mutations, rust-coverage, browser, lighthouse]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -1124,7 +1149,7 @@ jobs:
   # each open one issue or comment on the open one, and the next clean run of the same
   # kind closes it. Holds the only issue permission and runs no repository code.
   report-failure:
-    needs: [coal-lsl-service, lint, check-llms, tools, rust-windows, checks, rust-coverage, browser, lighthouse, checks-gates, codecov, cross-browser, fuzzing, tested-tree, deploy-tested, publication, deploy]
+    needs: [coal-lsl-service, lint, check-llms, tools, rust-windows, checks, mutations, rust-coverage, browser, lighthouse, checks-gates, codecov, cross-browser, fuzzing, tested-tree, deploy-tested, publication, deploy]
     if: ${{ !cancelled() && github.repository == 'ryanduguid/ryanduguid.github.io' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'push') }}
     timeout-minutes: 5
     runs-on: ubuntu-24.04
