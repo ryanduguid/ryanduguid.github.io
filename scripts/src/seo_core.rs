@@ -11,8 +11,10 @@ use crate::py;
 use crate::pyjson::{self, Json};
 use crate::pyre::{self, I, M, S, re};
 use crate::schema_vocab::Vocabulary;
+use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
+use std::sync::{Arc, LazyLock};
 
 pub const GENERATED_HTML_DIRECTORIES: [&str; 6] = [
     "node_modules",
@@ -89,6 +91,122 @@ pub struct MetadataContext<'a> {
     pub description_limits: Option<(usize, usize)>,
 }
 
+/// ASCII case-insensitive substring check without allocating.
+pub(crate) fn contains_ascii_ci(haystack: &str, needle: &[u8]) -> bool {
+    if needle.is_empty() {
+        return true;
+    }
+    haystack
+        .as_bytes()
+        .windows(needle.len())
+        .any(|window| window.eq_ignore_ascii_case(needle))
+}
+
+/// Pre-extracted `<meta name|property="..." content="..." />` values in source order.
+#[derive(Debug, Default)]
+pub struct MetaMap {
+    by_name: HashMap<String, Vec<String>>,
+    by_property: HashMap<String, Vec<String>>,
+}
+
+impl MetaMap {
+    pub fn first(&self, attr: &str, value: &str) -> Option<&str> {
+        self.values(attr, value).first().map(String::as_str)
+    }
+
+    pub fn values(&self, attr: &str, value: &str) -> &[String] {
+        let map = if attr == "property" {
+            &self.by_property
+        } else {
+            &self.by_name
+        };
+        map.get(value).map_or(&[], Vec::as_slice)
+    }
+}
+
+fn find_meta_content_end(text: &str, start: usize) -> Option<(usize, usize)> {
+    let mut search = start;
+    while let Some(rel_quote) = text[search..].find('"') {
+        let quote_pos = search + rel_quote;
+        let mut after = quote_pos + 1;
+        while let Some(ch) = text[after..].chars().next() {
+            if py::is_space(ch) {
+                after += ch.len_utf8();
+            } else {
+                break;
+            }
+        }
+        let rest = &text[after..];
+        if let Some(after_slash) = rest.strip_prefix('/') {
+            if after_slash.starts_with('>') {
+                return Some((quote_pos, after + 2));
+            }
+        } else if rest.starts_with('>') {
+            return Some((quote_pos, after + 1));
+        }
+        search = quote_pos + 1;
+    }
+    None
+}
+
+/// Extract all `<meta (name|property)="..." content="..."\s*/?>` tags in one pass.
+pub fn extract_meta_map(html: &str) -> MetaMap {
+    let mut map = MetaMap::default();
+    let mut last_end: HashMap<(bool, String), usize> = HashMap::new();
+    let mut pos = 0;
+    while let Some(rel_lt) = html[pos..].find("<meta ") {
+        let lt = pos + rel_lt;
+        let after_meta = &html[lt + 6..];
+        let (is_property, rest) = if let Some(r) = after_meta.strip_prefix("property=\"") {
+            (true, r)
+        } else if let Some(r) = after_meta.strip_prefix("name=\"") {
+            (false, r)
+        } else {
+            pos = lt + 6;
+            continue;
+        };
+        let Some(val_end) = rest.find('"') else {
+            pos = lt + 6;
+            continue;
+        };
+        let value = &rest[..val_end];
+        let Some(content_start_str) = rest[val_end + 1..].strip_prefix(" content=\"") else {
+            pos = lt + 6;
+            continue;
+        };
+        let content_offset = html.len() - content_start_str.len();
+        let Some((content_end, tag_end)) = find_meta_content_end(html, content_offset) else {
+            pos = lt + 6;
+            continue;
+        };
+        let key = (is_property, value.to_owned());
+        if last_end.get(&key).is_some_and(|&end| lt < end) {
+            pos = lt + 6;
+            continue;
+        }
+        last_end.insert(key, tag_end);
+        let cleaned = py::strip(&unescape(&html[content_offset..content_end])).to_owned();
+        let target = if is_property {
+            &mut map.by_property
+        } else {
+            &mut map.by_name
+        };
+        target.entry(value.to_owned()).or_default().push(cleaned);
+        pos = lt + 6;
+    }
+    map
+}
+
+/// Optional pre-parsed per-page data so callers avoid re-reading and re-parsing HTML.
+pub struct ParsedPage<'a> {
+    pub rel: &'a str,
+    pub html: &'a str,
+    pub tree: &'a Tree,
+    pub meta: &'a MetaMap,
+    pub json_ld_blocks: &'a [Json],
+    pub json_ld_failures: &'a [String],
+}
+
 /// Check generic metadata and structured-data contracts for one HTML file.
 pub fn check_file_metadata(
     path: &Path,
@@ -99,16 +217,68 @@ pub fn check_file_metadata(
     vocabulary: &Vocabulary,
     root: &Path,
 ) -> Result<Vec<String>, String> {
-    let mut failures = Vec::new();
     let rel = rel(path, root);
     let html = crate::read(path)?;
+    let meta = extract_meta_map(&html);
     let indexed = !not_indexed.contains(&rel);
+    if !indexed {
+        let empty_tree = Tree {
+            elements: Vec::new(),
+        };
+        let page = ParsedPage {
+            rel: &rel,
+            html: &html,
+            tree: &empty_tree,
+            meta: &meta,
+            json_ld_blocks: &[],
+            json_ld_failures: &[],
+        };
+        return Ok(check_file_metadata_parsed(
+            &page, site, false, warnings, context, vocabulary,
+        ));
+    }
+    let tree = parse_structure(&html);
+    let mut json_ld_failures = Vec::new();
+    let blocks = json_ld_blocks(&html, &rel, &mut json_ld_failures);
+    let page = ParsedPage {
+        rel: &rel,
+        html: &html,
+        tree: &tree,
+        meta: &meta,
+        json_ld_blocks: &blocks,
+        json_ld_failures: &json_ld_failures,
+    };
+    Ok(check_file_metadata_parsed(
+        &page, site, true, warnings, context, vocabulary,
+    ))
+}
 
-    if !re(r#"<html lang="[a-zA-Z-]+""#, 0).is_match(&html) {
+/// Check metadata and structured data using already-read and parsed page state.
+pub fn check_file_metadata_parsed(
+    page: &ParsedPage<'_>,
+    site: &str,
+    indexed: bool,
+    warnings: &mut Vec<String>,
+    context: &MetadataContext<'_>,
+    vocabulary: &Vocabulary,
+) -> Vec<String> {
+    static LANG_RE: LazyLock<Arc<pyre::Re>> = LazyLock::new(|| re(r#"<html lang="[a-zA-Z-]+""#, 0));
+    static TITLE_RE: LazyLock<Arc<pyre::Re>> = LazyLock::new(|| re(r"<title>(.*?)</title>", S));
+    static H1_RE: LazyLock<Arc<pyre::Re>> = LazyLock::new(|| re(r"<h1[^>]*>", 0));
+    static CANONICAL_RE: LazyLock<Arc<pyre::Re>> =
+        LazyLock::new(|| re(r#"<link rel="canonical" href="(.*?)""#, 0));
+    static STYLESHEET_RE: LazyLock<Arc<pyre::Re>> =
+        LazyLock::new(|| re(r#"<link\s+rel="stylesheet"(?:\s|/?>)"#, 0));
+
+    let rel = page.rel;
+    let html = page.html;
+    let mut failures = Vec::new();
+
+    if !LANG_RE.is_match(html) {
         failures.push(format!("{rel}: no lang attribute on <html>"));
     }
 
-    let titles = re(r"<title>(.*?)</title>", S).findall(&html);
+    let titles = TITLE_RE.findall(html);
     if titles.len() != 1 || py::strip(&titles[0]).is_empty() {
         failures.push(format!(
             "{rel}: expected exactly one non-empty <title>, found {}",
@@ -116,7 +286,7 @@ pub fn check_file_metadata(
         ));
     } else {
         let rendered = py::char_len(&unescape(py::strip(&titles[0])));
-        let limit = if crate::effective_life_pages::is_page(&rel) {
+        let limit = if crate::effective_life_pages::is_page(rel) {
             crate::effective_life_pages::TITLE_MAX
         } else {
             TITLE_MAX
@@ -128,8 +298,67 @@ pub fn check_file_metadata(
         }
     }
 
-    let desc = meta(&html, "name", "description");
-    match &desc {
+    let desc = page.meta.first("name", "description");
+    check_description_limits(
+        rel,
+        desc,
+        context.description_limits,
+        warnings,
+        &mut failures,
+    );
+
+    let h1s = H1_RE.findall(html);
+    if h1s.len() != 1 {
+        failures.push(format!(
+            "{rel}: expected exactly one <h1>, found {}",
+            h1s.len()
+        ));
+    }
+
+    let canonical = CANONICAL_RE.search(html).map(|m| m[1].to_owned());
+    if STYLESHEET_RE.is_match(html) {
+        check_referrer_policy_with_map(page.meta, rel, &mut failures);
+    }
+    if !indexed {
+        return failures;
+    }
+
+    check_robots_meta(page.tree, rel, &mut failures);
+    let expected = site_url(rel, site);
+    match &canonical {
+        None => failures.push(format!("{rel}: no canonical link")),
+        Some(c) if *c != expected => {
+            failures.push(format!("{rel}: canonical is {c}, expected {expected}"));
+        }
+        Some(_) => {}
+    }
+
+    match (context.expected_social_image, context.expected_social_alt) {
+        (Some(image), Some(alt)) => check_social_metadata_with_map(
+            page.meta,
+            rel,
+            desc,
+            canonical.as_deref(),
+            image,
+            alt,
+            &mut failures,
+        ),
+        _ => failures.push(format!("{rel}: no configured social-card context")),
+    }
+
+    failures.extend(page.json_ld_failures.iter().cloned());
+    check_json_ld_blocks(page.json_ld_blocks, html, rel, vocabulary, &mut failures);
+    failures
+}
+
+fn check_description_limits(
+    rel: &str,
+    desc: Option<&str>,
+    limits: Option<(usize, usize)>,
+    warnings: &mut Vec<String>,
+    failures: &mut Vec<String>,
+) {
+    match desc {
         None => failures.push(format!("{rel}: no meta description")),
         Some(d) => {
             let length = py::char_len(d);
@@ -144,7 +373,7 @@ pub fn check_file_metadata(
             }
         }
     }
-    if let (Some(d), Some((minimum, maximum))) = (&desc, context.description_limits) {
+    if let (Some(d), Some((minimum, maximum))) = (desc, limits) {
         let length = py::char_len(d);
         if !(minimum..=maximum).contains(&length) {
             failures.push(format!(
@@ -152,26 +381,9 @@ pub fn check_file_metadata(
             ));
         }
     }
+}
 
-    let h1s = re(r"<h1[^>]*>", 0).findall(&html);
-    if h1s.len() != 1 {
-        failures.push(format!(
-            "{rel}: expected exactly one <h1>, found {}",
-            h1s.len()
-        ));
-    }
-
-    let canonical = re(r#"<link rel="canonical" href="(.*?)""#, 0)
-        .search(&html)
-        .map(|m| m[1].to_owned());
-    if re(r#"<link\s+rel="stylesheet"(?:\s|/?>)"#, 0).is_match(&html) {
-        check_referrer_policy(&html, &rel, &mut failures);
-    }
-    if !indexed {
-        return Ok(failures);
-    }
-
-    let tree = parse_structure(&html);
+fn check_robots_meta(tree: &Tree, rel: &str, failures: &mut Vec<String>) {
     for element in tree.descendants(Tree::ROOT, Some("meta"), true) {
         let name = py::casefold(tree.attr(element, "name").unwrap_or(""));
         if !["robots", "googlebot", "googlebot-news", "bingbot"].contains(&name.as_str()) {
@@ -188,35 +400,20 @@ pub fn check_file_metadata(
             ));
         }
     }
+}
 
-    let expected = site_url(&rel, site);
-    match &canonical {
-        None => failures.push(format!("{rel}: no canonical link")),
-        Some(c) if *c != expected => {
-            failures.push(format!("{rel}: canonical is {c}, expected {expected}"));
-        }
-        Some(_) => {}
-    }
-
-    match (context.expected_social_image, context.expected_social_alt) {
-        (Some(image), Some(alt)) => check_social_metadata(
-            &html,
-            &rel,
-            desc.as_deref(),
-            canonical.as_deref(),
-            image,
-            alt,
-            &mut failures,
-        ),
-        _ => failures.push(format!("{rel}: no configured social-card context")),
-    }
-
-    let blocks = json_ld_blocks(&html, &rel, &mut failures);
+fn check_json_ld_blocks(
+    blocks: &[Json],
+    html: &str,
+    rel: &str,
+    vocabulary: &Vocabulary,
+    failures: &mut Vec<String>,
+) {
     if blocks.is_empty() {
         failures.push(format!("{rel}: no JSON-LD structured data"));
     }
     let schema = Json::str_obj("https://schema.org");
-    for block in &blocks {
+    for block in blocks {
         let contexts: Vec<Json> = match block {
             Json::Object(_) => vec![block.get("@context").cloned().unwrap_or(Json::Null)],
             Json::Array(items) => items
@@ -229,20 +426,19 @@ pub fn check_file_metadata(
         if contexts.is_empty() || contexts.iter().any(|c| !c.py_eq(&schema)) {
             failures.push(format!("{rel}: JSON-LD @context is not https://schema.org"));
         }
-        check_item_lists(block, &rel, &mut failures);
-        check_datasets(block, &rel, &mut failures);
-        check_software_apps(block, &rel, &mut failures);
-        vocabulary.check_block(block, &rel, &mut failures);
+        check_item_lists(block, rel, failures);
+        check_datasets(block, rel, failures);
+        check_software_apps(block, rel, failures);
+        vocabulary.check_block(block, rel, failures);
         for node in nodes(block) {
             if node
                 .get("@type")
                 .is_some_and(|t| t.py_eq(&Json::str_obj("FAQPage")))
             {
-                check_faq_visible(node, &html, &rel, &mut failures);
+                check_faq_visible(node, html, rel, failures);
             }
         }
     }
-    Ok(failures)
 }
 
 /// Check the sitemaps, llms.txt coverage and robots sitemap declarations. The effective
@@ -253,6 +449,17 @@ pub fn check_sitemap(
     site: &str,
     not_indexed: &HashSet<String>,
     root: &Path,
+) -> Result<(Vec<String>, usize), String> {
+    check_sitemap_with_dates(paths, site, not_indexed, root, None)
+}
+
+/// Same as `check_sitemap`, reusing precomputed `dateModified` lists when provided.
+pub fn check_sitemap_with_dates(
+    paths: &[PathBuf],
+    site: &str,
+    not_indexed: &HashSet<String>,
+    root: &Path,
+    cached_dates: Option<&HashMap<String, Option<Vec<String>>>>,
 ) -> Result<(Vec<String>, usize), String> {
     let mut failures = Vec::new();
     let (family, others): (Vec<PathBuf>, Vec<PathBuf>) = paths
@@ -265,6 +472,7 @@ pub fn check_sitemap(
         site,
         not_indexed,
         root,
+        cached_dates,
         &mut failures,
     )?;
     let family_sitemap = crate::effective_life_pages::SITEMAP_REL;
@@ -276,6 +484,7 @@ pub fn check_sitemap(
             site,
             not_indexed,
             root,
+            cached_dates,
             &mut failures,
         )?;
         sitemaps.push(family_sitemap);
@@ -321,10 +530,12 @@ fn check_llms(
 
 /// Each `<loc>` of a sitemap with the `<lastmod>` values that immediately follow it.
 fn lastmods_by_url(xml: &str) -> HashMap<String, Vec<String>> {
+    static PATTERN: LazyLock<regex::Regex> = LazyLock::new(|| {
+        regex::Regex::new(r"<loc>(.*?)</loc>\s*<lastmod>(.*?)</lastmod>")
+            .expect("the pattern compiles")
+    });
     let mut out: HashMap<String, Vec<String>> = HashMap::new();
-    let pattern = regex::Regex::new(r"<loc>(.*?)</loc>\s*<lastmod>(.*?)</lastmod>")
-        .expect("the pattern compiles");
-    for found in pattern.captures_iter(xml) {
+    for found in PATTERN.captures_iter(xml) {
         out.entry(found[1].to_owned())
             .or_default()
             .push(found[2].to_owned());
@@ -340,10 +551,12 @@ fn check_one_sitemap(
     site: &str,
     not_indexed: &HashSet<String>,
     root: &Path,
+    cached_dates: Option<&HashMap<String, Option<Vec<String>>>>,
     failures: &mut Vec<String>,
 ) -> Result<usize, String> {
+    static LOC_RE: LazyLock<Arc<pyre::Re>> = LazyLock::new(|| re(r"<loc>(.*?)</loc>", 0));
     let xml = crate::read(&root.join(sitemap_rel))?;
-    let listed = re(r"<loc>(.*?)</loc>", 0).findall(&xml);
+    let listed = LOC_RE.findall(&xml);
     let lastmods = lastmods_by_url(&xml);
     let expected_html: HashSet<String> = paths
         .iter()
@@ -359,11 +572,17 @@ fn check_one_sitemap(
             continue;
         }
         let url = site_url(&rel, site);
-        let html = crate::read(path)?;
-        if html.starts_with("---") && !html.contains("application/ld+json") {
-            continue;
-        }
-        let modified = page_date_modified(&html, &rel);
+        let modified = match cached_dates.and_then(|map| map.get(&rel)) {
+            Some(None) => continue,
+            Some(Some(dates)) => dates.clone(),
+            None => {
+                let html = crate::read(path)?;
+                if html.starts_with("---") && !html.contains("application/ld+json") {
+                    continue;
+                }
+                page_date_modified(&html, &rel)
+            }
+        };
         let lastmods = lastmods.get(&url).cloned().unwrap_or_default();
         if modified.len() != 1 || lastmods != modified {
             failures.push(format!(
@@ -411,8 +630,13 @@ fn check_sitemap_listing(
 /// A page's distinct `dateModified` values, sorted: from its document nodes when it has
 /// any, else from all its nodes, never from software nodes.
 fn page_date_modified(html: &str, rel: &str) -> Vec<String> {
-    let mut modified: Vec<String> = Vec::new();
     let blocks = json_ld_blocks(html, rel, &mut Vec::new());
+    date_modified_from_blocks(&blocks)
+}
+
+/// Same calculation as `page_date_modified` from pre-parsed JSON-LD blocks.
+pub fn date_modified_from_blocks(blocks: &[Json]) -> Vec<String> {
+    let mut modified: Vec<String> = Vec::new();
     let entries: Vec<_> = blocks.iter().flat_map(nodes).collect();
     let document_types = ["WebPage", "TechArticle", "ProfilePage"];
     let has_document = entries
@@ -482,6 +706,28 @@ pub fn required_meta_fields(
     found
 }
 
+fn required_meta_fields_from_map(
+    meta: &MetaMap,
+    rel: &str,
+    attr: &str,
+    fields: &[&str],
+    failures: &mut Vec<String>,
+) -> Vec<(String, String)> {
+    let mut found = Vec::new();
+    for name in fields {
+        let values = meta.values(attr, name);
+        if values.len() != 1 || values[0].is_empty() {
+            failures.push(format!(
+                "{rel}: expected exactly one non-empty {name}, found {}",
+                values.len()
+            ));
+        } else {
+            found.push(((*name).to_owned(), values[0].clone()));
+        }
+    }
+    found
+}
+
 fn lookup<'a>(pairs: &'a [(String, String)], key: &str) -> Option<&'a str> {
     pairs
         .iter()
@@ -499,8 +745,30 @@ pub fn check_social_metadata(
     expected_alt: &str,
     failures: &mut Vec<String>,
 ) {
-    let open_graph = required_meta_fields(html, rel, "property", &OPEN_GRAPH_FIELDS, failures);
-    let twitter = required_meta_fields(html, rel, "name", &TWITTER_FIELDS, failures);
+    let meta = extract_meta_map(html);
+    check_social_metadata_with_map(
+        &meta,
+        rel,
+        description,
+        canonical,
+        expected_image,
+        expected_alt,
+        failures,
+    );
+}
+
+fn check_social_metadata_with_map(
+    meta: &MetaMap,
+    rel: &str,
+    description: Option<&str>,
+    canonical: Option<&str>,
+    expected_image: &str,
+    expected_alt: &str,
+    failures: &mut Vec<String>,
+) {
+    let open_graph =
+        required_meta_fields_from_map(meta, rel, "property", &OPEN_GRAPH_FIELDS, failures);
+    let twitter = required_meta_fields_from_map(meta, rel, "name", &TWITTER_FIELDS, failures);
     let expected_open_graph = [
         ("og:description", description),
         ("og:site_name", Some(SITE_NAME)),
@@ -539,10 +807,18 @@ pub fn check_social_metadata(
 /// Require one explicit privacy-preserving referrer policy on styled pages.
 pub fn check_referrer_policy(html: &str, rel: &str, failures: &mut Vec<String>) {
     let values = meta_values(html, "name", "referrer");
+    check_referrer_values(&values, rel, failures);
+}
+
+fn check_referrer_policy_with_map(meta: &MetaMap, rel: &str, failures: &mut Vec<String>) {
+    check_referrer_values(meta.values("name", "referrer"), rel, failures);
+}
+
+fn check_referrer_values(values: &[String], rel: &str, failures: &mut Vec<String>) {
     if values != [REFERRER_POLICY] {
         failures.push(format!(
             "{rel}: referrer policy is {}, expected exactly [{}]",
-            repr_list(&values),
+            repr_list(values),
             py::repr_str(REFERRER_POLICY)
         ));
     }
@@ -550,46 +826,172 @@ pub fn check_referrer_policy(html: &str, rel: &str, failures: &mut Vec<String>) 
 
 const STYLE_HIDDEN: &str = r"(?:display\s*:\s*none\b|visibility\s*:\s*hidden\b)";
 
+fn has_unicode_tag_fold(html: &str) -> bool {
+    html.contains(['\u{017f}', '\u{0130}', '\u{0131}'])
+}
+
+/// Linear HTML comment removal (`<!--.*?-->` with `DOTALL`), replacing each with `' '`.
+pub(crate) fn strip_comments_linear(html: &str) -> Cow<'_, str> {
+    if !html.contains("<!--") {
+        return Cow::Borrowed(html);
+    }
+    let mut out = String::with_capacity(html.len());
+    let mut pos = 0;
+    while let Some(rel_start) = html[pos..].find("<!--") {
+        let start = pos + rel_start;
+        let Some(rel_end) = html[start + 4..].find("-->") else {
+            break;
+        };
+        out.push_str(&html[pos..start]);
+        out.push(' ');
+        pos = start + 4 + rel_end + 3;
+    }
+    if pos == 0 {
+        return Cow::Borrowed(html);
+    }
+    out.push_str(&html[pos..]);
+    Cow::Owned(out)
+}
+
+fn is_word_boundary_after(text: &str, offset: usize) -> bool {
+    match text[offset..].chars().next() {
+        None => true,
+        Some(ch) if ch.is_ascii() => !ch.is_ascii_alphanumeric() && ch != '_',
+        Some(ch) => !py::is_word(ch),
+    }
+}
+
+fn find_close_tag(text: &str, tag: &str) -> Option<usize> {
+    let tag_bytes = tag.as_bytes();
+    let mut pos = 0;
+    while let Some(rel_lt) = text[pos..].find("</") {
+        let start = pos + rel_lt;
+        let after = start + 2;
+        if let Some(slice) = text.as_bytes().get(after..after + tag_bytes.len())
+            && slice.eq_ignore_ascii_case(tag_bytes)
+            && text.as_bytes().get(after + tag_bytes.len()) == Some(&b'>')
+        {
+            return Some(after + tag_bytes.len() + 1);
+        }
+        pos = after;
+    }
+    None
+}
+
+/// Linear replacement for `<(tag1|tag2|...)\b[^>]*>.*?</\1>` (or without `[^>]*>`).
+/// Falls back to exact `pyre` when `html` holds non-ASCII letters that fold onto ASCII.
+pub(crate) fn strip_tag_blocks_linear<'a>(
+    html: &'a str,
+    tags: &[&str],
+    require_close_gt: bool,
+    fallback: &pyre::Re,
+) -> Cow<'a, str> {
+    if has_unicode_tag_fold(html) {
+        return Cow::Owned(fallback.sub(" ", html));
+    }
+    if !html.contains('<') {
+        return Cow::Borrowed(html);
+    }
+    let mut out: Option<String> = None;
+    let mut emit_from = 0;
+    let mut pos = 0;
+    let mut failed_close = 0u32;
+    while let Some(rel_lt) = html[pos..].find('<') {
+        let lt = pos + rel_lt;
+        let after_lt = lt + 1;
+        let matched = tags.iter().enumerate().find(|(idx, tag)| {
+            failed_close & (1u32 << idx) == 0
+                && html
+                    .as_bytes()
+                    .get(after_lt..after_lt + tag.len())
+                    .is_some_and(|slice| slice.eq_ignore_ascii_case(tag.as_bytes()))
+                && is_word_boundary_after(html, after_lt + tag.len())
+        });
+        let Some((idx, tag)) = matched else {
+            pos = after_lt;
+            continue;
+        };
+        let open_end = if require_close_gt {
+            let Some(rel_gt) = html[after_lt + tag.len()..].find('>') else {
+                failed_close |= 1u32 << idx;
+                pos = after_lt;
+                continue;
+            };
+            after_lt + tag.len() + rel_gt + 1
+        } else {
+            after_lt + tag.len()
+        };
+        let Some(rel_close_end) = find_close_tag(&html[open_end..], tag) else {
+            failed_close |= 1u32 << idx;
+            pos = after_lt;
+            continue;
+        };
+        let buf = out.get_or_insert_with(|| String::with_capacity(html.len()));
+        buf.push_str(&html[emit_from..lt]);
+        buf.push(' ');
+        emit_from = open_end + rel_close_end;
+        pos = emit_from;
+    }
+    match out {
+        Some(mut buf) => {
+            buf.push_str(&html[emit_from..]);
+            Cow::Owned(buf)
+        }
+        None => Cow::Borrowed(html),
+    }
+}
+
 /// HTML without script, style and template elements or comments.
 pub fn strip_non_rendered(html: &str) -> String {
-    let html = re(r"<(script|style|template)\b.*?</\1>", S | I).sub(" ", html);
-    re(r"<!--.*?-->", S).sub(" ", &html)
+    static FALLBACK: LazyLock<Arc<pyre::Re>> =
+        LazyLock::new(|| re(r"<(script|style|template)\b.*?</\1>", S | I));
+    let no_tags = strip_tag_blocks_linear(html, &["script", "style", "template"], false, &FALLBACK);
+    strip_comments_linear(&no_tags).into_owned()
 }
 
 /// HTML with non-rendered, hidden and comment content removed.
 pub fn visible_html(html: &str) -> String {
-    let html = strip_non_rendered(html);
-    let tag_pattern = re(
-        r"<(?P<closing>/)?(?P<name>[a-z][\w:-]*)\b(?P<attrs>[^>]*)>",
-        I,
-    );
-    let hidden_attribute = re(
-        &format!(
-            concat!(
-                r#"(?:^|\s)hidden\b(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?"#,
-                r#"|(?:^|\s)aria-hidden\s*=\s*(?:"true"|'true'|true)"#,
-                r#"|(?:^|\s)style\s*=\s*(?:"[^"]*{0}[^"]*""#,
-                r#"|'[^']*{0}[^']*'"#,
-                r"|[^\s>]*{0}[^\s>]*)",
+    static TAG_RE: LazyLock<Arc<pyre::Re>> = LazyLock::new(|| {
+        re(
+            r"<(?P<closing>/)?(?P<name>[a-z][\w:-]*)\b(?P<attrs>[^>]*)>",
+            I,
+        )
+    });
+    static HIDDEN_RE: LazyLock<Arc<pyre::Re>> = LazyLock::new(|| {
+        re(
+            &format!(
+                concat!(
+                    r#"(?:^|\s)hidden\b(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?"#,
+                    r#"|(?:^|\s)aria-hidden\s*=\s*(?:"true"|'true'|true)"#,
+                    r#"|(?:^|\s)style\s*=\s*(?:"[^"]*{0}[^"]*""#,
+                    r#"|'[^']*{0}[^']*'"#,
+                    r"|[^\s>]*{0}[^\s>]*)",
+                ),
+                STYLE_HIDDEN
             ),
-            STYLE_HIDDEN
-        ),
-        I,
-    );
-    let class_attribute = re(
-        r#"(?:^|\s)class\s*=\s*(?:"(?P<double>[^"]*)"|'(?P<single>[^']*)'|(?P<unquoted>[^\s>]+))"#,
-        I,
-    );
+            I,
+        )
+    });
+    static CLASS_RE: LazyLock<Arc<pyre::Re>> = LazyLock::new(|| {
+        re(
+            r#"(?:^|\s)class\s*=\s*(?:"(?P<double>[^"]*)"|'(?P<single>[^']*)'|(?P<unquoted>[^\s>]+))"#,
+            I,
+        )
+    });
+
+    let html = strip_non_rendered(html);
     let has_visually_hidden_class = |attrs: &str| {
-        class_attribute.search(attrs).is_some_and(|m| {
-            let value = (1..=3).find_map(|g| m.get(g)).expect("one group").as_str();
+        CLASS_RE.search(attrs).is_some_and(|m| {
+            let value = (1..=3)
+                .find_map(|g| m.get(g))
+                .map_or("", |matched| matched.as_str());
             py::split_whitespace(&unescape(value)).contains(&"visually-hidden")
         })
     };
     let mut rendered = String::with_capacity(html.len());
     let mut hidden_stack: Vec<String> = Vec::new();
     let mut position = 0;
-    for tag in tag_pattern.captures_iter(&html) {
+    for tag in TAG_RE.captures_iter(&html) {
         let whole = tag.get(0).expect("group 0");
         if hidden_stack.is_empty() {
             rendered.push_str(&html[position..whole.start()]);
@@ -600,17 +1002,12 @@ pub fn visible_html(html: &str) -> String {
         let self_closing = attrs.trim_end_matches(py::is_space).ends_with('/')
             || VOID_ELEMENTS.contains(&name.as_str());
         if !hidden_stack.is_empty() {
-            if closing && hidden_stack.contains(&name) {
-                let start = hidden_stack
-                    .iter()
-                    .rposition(|n| *n == name)
-                    .expect("present");
+            if closing && let Some(start) = hidden_stack.iter().rposition(|n| *n == name) {
                 hidden_stack.truncate(start);
             } else if !closing && !self_closing {
                 hidden_stack.push(name);
             }
-        } else if !closing && (hidden_attribute.is_match(attrs) || has_visually_hidden_class(attrs))
-        {
+        } else if !closing && (HIDDEN_RE.is_match(attrs) || has_visually_hidden_class(attrs)) {
             rendered.push(' ');
             if !self_closing {
                 hidden_stack.push(name);
@@ -626,10 +1023,66 @@ pub fn visible_html(html: &str) -> String {
     rendered
 }
 
+/// Remove `<[^>]+>` tags, replacing each with a single space.
+fn strip_tags_linear(html: &str) -> Cow<'_, str> {
+    if !html.contains('<') {
+        return Cow::Borrowed(html);
+    }
+    let mut out: Option<String> = None;
+    let mut emit_from = 0;
+    let mut pos = 0;
+    while let Some(rel_lt) = html[pos..].find('<') {
+        let lt = pos + rel_lt;
+        let Some(rel_gt) = html[lt + 1..].find('>') else {
+            break;
+        };
+        if rel_gt == 0 {
+            pos = lt + 2;
+            continue;
+        }
+        let buf = out.get_or_insert_with(|| String::with_capacity(html.len()));
+        buf.push_str(&html[emit_from..lt]);
+        buf.push(' ');
+        emit_from = lt + 1 + rel_gt + 1;
+        pos = emit_from;
+    }
+    match out {
+        Some(mut buf) => {
+            buf.push_str(&html[emit_from..]);
+            Cow::Owned(buf)
+        }
+        None => Cow::Borrowed(html),
+    }
+}
+
+fn collapse_whitespace(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut pending_space = false;
+    for ch in text.chars() {
+        if py::is_space(ch) {
+            if !out.is_empty() {
+                pending_space = true;
+            }
+        } else {
+            if pending_space {
+                out.push(' ');
+                pending_space = false;
+            }
+            out.push(ch);
+        }
+    }
+    out
+}
+
 /// Raw tag strip: tags removed, entities unescaped, whitespace collapsed.
 pub fn stripped_text(html: &str) -> String {
-    let body = re(r"<[^>]+>", 0).sub(" ", html);
-    py::strip(&re(r"\s+", 0).sub(" ", &unescape(&body))).to_owned()
+    let body = strip_tags_linear(html);
+    let unescaped = if body.contains('&') {
+        Cow::Owned(unescape(&body))
+    } else {
+        body
+    };
+    collapse_whitespace(&unescaped)
 }
 
 /// The page with script, style, hidden content and tags stripped.
@@ -639,7 +1092,10 @@ pub fn visible_text(html: &str) -> String {
 
 /// Like visible_text but keeping hidden content, which copy bans must read.
 pub fn raw_text(html: &str) -> String {
-    stripped_text(&re(r"<(script|style)\b[^>]*>.*?</\1>", I | S).sub(" ", html))
+    static FALLBACK: LazyLock<Arc<pyre::Re>> =
+        LazyLock::new(|| re(r"<(script|style)\b[^>]*>.*?</\1>", I | S));
+    let no_raw = strip_tag_blocks_linear(html, &["script", "style"], true, &FALLBACK);
+    stripped_text(&no_raw)
 }
 
 /// A child of an element: another element or a run of text.
@@ -835,8 +1291,13 @@ pub fn parse_structure(html: &str) -> Tree {
 }
 
 pub fn json_ld_blocks(html: &str, rel: &str, failures: &mut Vec<String>) -> Vec<Json> {
+    if !html.contains("application/ld+json") {
+        return Vec::new();
+    }
+    static JSON_LD_RE: LazyLock<Arc<pyre::Re>> =
+        LazyLock::new(|| re(r#"<script type="application/ld\+json">(.*?)</script>"#, S));
     let mut blocks = Vec::new();
-    for raw in re(r#"<script type="application/ld\+json">(.*?)</script>"#, S).findall(html) {
+    for raw in JSON_LD_RE.findall(html) {
         match pyjson::loads(&raw) {
             Ok(value) => blocks.push(value),
             Err(error) => failures.push(format!("{rel}: JSON-LD does not parse: {error}")),
@@ -994,24 +1455,41 @@ pub fn robots_groups(robots: &str) -> Vec<(String, Vec<String>)> {
 /// Plain structured-data text normalised for comparison with visible copy.
 pub fn normalise_claim(value: Option<&Json>) -> String {
     match value {
-        Some(Json::Str(text)) => py::strip(&re(r"\s+", 0).sub(" ", &unescape(text))).to_owned(),
+        Some(Json::Str(text)) => {
+            let unescaped = if text.contains('&') {
+                Cow::Owned(unescape(text))
+            } else {
+                Cow::Borrowed(text.as_str())
+            };
+            collapse_whitespace(&unescaped)
+        }
         _ => String::new(),
     }
 }
 
 /// Ordered question and answer pairs from visible FAQ containers.
 pub fn visible_faq_pairs(html: &str) -> Vec<(String, String)> {
+    static PARAGRAPH_RE: LazyLock<Arc<pyre::Re>> =
+        LazyLock::new(|| re(r"<p\b[^>]*>(.*?)</p\s*>", S | I));
+    static HEADING_RE: LazyLock<Arc<pyre::Re>> =
+        LazyLock::new(|| re(r"<h3\b[^>]*>(.*?)</h3\s*>", S | I));
+    static CONTAINER_RE: LazyLock<Arc<pyre::Re>> = LazyLock::new(|| {
+        re(
+            r#"<div\b(?=[^>]*\bclass\s*=\s*["\'][^"\']*\bfaq\b[^"\']*["\'])[^>]*>(.*?)</div\s*>"#,
+            S | I,
+        )
+    });
+    static DETAILS_RE: LazyLock<Arc<pyre::Re>> = LazyLock::new(|| {
+        re(
+            r#"<details\b(?=[^>]*\bclass\s*=\s*["\']question["\'])[^>]*>(.*?)</details\s*>"#,
+            S | I,
+        )
+    });
     let rendered = visible_html(html);
-    let paragraph = re(r"<p\b[^>]*>(.*?)</p\s*>", S | I);
-    let heading = re(r"<h3\b[^>]*>(.*?)</h3\s*>", S | I);
     let mut pairs = Vec::new();
-    let containers = re(
-        r#"<div\b(?=[^>]*\bclass\s*=\s*["\'][^"\']*\bfaq\b[^"\']*["\'])[^>]*>(.*?)</div\s*>"#,
-        S | I,
-    )
-    .findall(&rendered);
+    let containers = CONTAINER_RE.findall(&rendered);
     for container in &containers {
-        let headings: Vec<_> = heading
+        let headings: Vec<_> = HEADING_RE
             .captures_iter(container)
             .map(|m| {
                 let whole = m.get(0).expect("group 0");
@@ -1020,23 +1498,18 @@ pub fn visible_faq_pairs(html: &str) -> Vec<(String, String)> {
             .collect();
         for (index, (_, end_of_heading, text)) in headings.iter().enumerate() {
             let end = headings.get(index + 1).map_or(container.len(), |h| h.0);
-            let answer = paragraph
+            let answer = PARAGRAPH_RE
                 .search(&container[*end_of_heading..end])
                 .map_or(String::new(), |m| visible_text(&m[1]));
             pairs.push((visible_text(text), answer));
         }
     }
-    for question in re(
-        r#"<details\b(?=[^>]*\bclass\s*=\s*["\']question["\'])[^>]*>(.*?)</details\s*>"#,
-        S | I,
-    )
-    .findall(&rendered)
-    {
-        let Some(title) = heading.search(&question) else {
+    for question in DETAILS_RE.findall(&rendered) {
+        let Some(title) = HEADING_RE.search(&question) else {
             continue;
         };
         let after = title.get(0).expect("group 0").end();
-        let reply = paragraph
+        let reply = PARAGRAPH_RE
             .search(&question[after..])
             .map_or(String::new(), |m| visible_text(&m[1]));
         pairs.push((visible_text(&title[1]), reply));
@@ -1362,5 +1835,249 @@ mod tests {
             failures,
             ["guide/index.html: FAQPage has 0 structured items but 1 visible items"]
         );
+    }
+
+    #[test]
+    fn meta_map_matches_regex_meta_values_including_quotes_and_newlines() {
+        let html = concat!(
+            r#"<meta name="description" content="a &amp; b" />"#,
+            "<meta property=\"og:title\" content=\"line1\nline2\"   >",
+            r#"<meta name="description" content="inner"quote">"#,
+            r#"<meta name="unclosed" content="nope"#,
+            r#"<meta name="after" content="ok">"#,
+        );
+        let map = super::extract_meta_map(html);
+        for (attr, name) in [
+            ("name", "description"),
+            ("property", "og:title"),
+            ("name", "unclosed"),
+            ("name", "after"),
+            ("name", "missing"),
+        ] {
+            assert_eq!(
+                map.values(attr, name),
+                super::meta_values(html, attr, name).as_slice(),
+                "{attr}={name}"
+            );
+        }
+        let nested = r#"<meta name="description" content="<meta name="description" content="x">">"#;
+        let nested_map = super::extract_meta_map(nested);
+        assert_eq!(
+            nested_map.values("name", "description"),
+            super::meta_values(nested, "name", "description").as_slice()
+        );
+        assert_eq!(nested_map.values("name", "description").len(), 1);
+    }
+
+    #[test]
+    fn linear_tag_and_comment_strippers_match_pyre_semantics() {
+        use super::{
+            I, S, raw_text, re, strip_comments_linear, strip_non_rendered, strip_tag_blocks_linear,
+            stripped_text,
+        };
+        let cases = [
+            "<p>Hello  <b>world</b></p>",
+            "<script>x = 1;</script><p>keep</p>",
+            "<SCRIPT type='text/javascript'>a < b</SCRIPT><span>ok</span>",
+            "<style>.a{}</style><!-- comment --><p> &amp; </p>",
+            "<script>unclosed <style>inner</style> tail",
+            "<script <style>a</style></script> after",
+            "<template>hidden</template>shown",
+            "<!-- unclosed comment <p>keep</p>",
+            "<>empty<>",
+            "<p>unicode \u{017f}cript test</p>",
+            "<\u{017f}cript>drop</script>keep",
+        ];
+        let raw_re = re(r"<(script|style)\b[^>]*>.*?</\1>", I | S);
+        let nr_re = re(r"<(script|style|template)\b.*?</\1>", S | I);
+        let cmt_re = re(r"<!--.*?-->", S);
+        for html in cases {
+            assert_eq!(
+                strip_tag_blocks_linear(html, &["script", "style"], true, &raw_re).as_ref(),
+                raw_re.sub(" ", html),
+                "raw block strip: {html}"
+            );
+            assert_eq!(
+                strip_comments_linear(html).as_ref(),
+                cmt_re.sub(" ", html),
+                "comment strip: {html}"
+            );
+            assert_eq!(
+                strip_non_rendered(html),
+                cmt_re.sub(" ", &nr_re.sub(" ", html)),
+                "strip_non_rendered: {html}"
+            );
+            let old_stripped = {
+                let body = re(r"<[^>]+>", 0).sub(" ", html);
+                super::py::strip(&re(r"\s+", 0).sub(" ", &super::unescape(&body))).to_owned()
+            };
+            assert_eq!(stripped_text(html), old_stripped, "stripped_text: {html}");
+            let old_raw = {
+                let stripped = raw_re.sub(" ", html);
+                let body = re(r"<[^>]+>", 0).sub(" ", &stripped);
+                super::py::strip(&re(r"\s+", 0).sub(" ", &super::unescape(&body))).to_owned()
+            };
+            assert_eq!(raw_text(html), old_raw, "raw_text: {html}");
+        }
+        assert!(super::contains_ascii_ci("abc", b""));
+        assert_eq!(
+            super::normalise_claim(Some(&super::Json::str_obj("  a &amp;   b  "))),
+            "a & b"
+        );
+        assert_eq!(
+            super::normalise_claim(Some(&super::Json::str_obj("  plain   text  "))),
+            "plain text"
+        );
+        assert_eq!(super::normalise_claim(None), "");
+
+        // Cover malformed <meta> branches, !indexed metadata, referrer/social/FAQ/canonical,
+        // sitemap date cache branches and linear stripper edge cases.
+        let malformed = concat!(
+            r#"<meta charset="utf-8">"#,
+            r#"<meta name="no-content" x="1">"#,
+            r#"<meta name="slash-miss" content="x"/y>"#,
+            r#"<meta name="eof-content" content="nope"#,
+        );
+        let _ = super::extract_meta_map(malformed);
+        let _ = super::extract_meta_map(r#"<meta name="unterminated"#);
+        let mut s_fail = Vec::new();
+        super::check_social_metadata(
+            r#"<meta property="og:title" content="T"><meta name="twitter:card" content="summary">"#,
+            "p/index.html",
+            Some("D"),
+            Some("https://duguid.com.au/p/"),
+            "https://duguid.com.au/assets/card.png",
+            "Alt",
+            &mut s_fail,
+        );
+        assert!(!s_fail.is_empty());
+        let mut r_fail = Vec::new();
+        super::check_referrer_policy(
+            r#"<meta name="referrer" content="unsafe-url">"#,
+            "p/index.html",
+            &mut r_fail,
+        );
+        assert_eq!(r_fail.len(), 1);
+        assert_eq!(
+            strip_tag_blocks_linear("<script", &["script"], true, &raw_re).as_ref(),
+            "<script"
+        );
+        assert_eq!(
+            strip_tag_blocks_linear("<script\u{00e9}", &["script"], false, &raw_re).as_ref(),
+            "<script\u{00e9}"
+        );
+        assert_eq!(
+            strip_tag_blocks_linear("<script x", &["script"], true, &raw_re).as_ref(),
+            "<script x"
+        );
+        assert_eq!(stripped_text("hello <unclosed"), "hello <unclosed");
+
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path();
+        let schema_dir = root.join("scripts/schemaorg");
+        std::fs::create_dir_all(&schema_dir).unwrap();
+        std::fs::copy(
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("schemaorg/schemaorg-all-https.jsonld"),
+            schema_dir.join("schemaorg-all-https.jsonld"),
+        )
+        .unwrap();
+        let vocab = super::Vocabulary::load(root).unwrap();
+        let p1 = root.join("a/index.html");
+        std::fs::create_dir_all(p1.parent().unwrap()).unwrap();
+        std::fs::write(
+            &p1,
+            r#"<html lang="en-AU"><head><title>A</title><meta name="description" content="desc"><link rel="stylesheet" href="/x.css"><link rel="canonical" href="https://wrong/"></head><body><h1>A</h1><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[]}</script></body></html>"#,
+        )
+        .unwrap();
+        let p2 = root.join("b/index.html");
+        std::fs::create_dir_all(p2.parent().unwrap()).unwrap();
+        std::fs::write(&p2, "---\nlayout: default\n---\n<p>draft</p>").unwrap();
+        let p3 = root.join("c/index.html");
+        std::fs::create_dir_all(p3.parent().unwrap()).unwrap();
+        std::fs::write(
+            &p3,
+            r#"<html lang="en-AU"><head><title>C</title><link rel="canonical" href="https://duguid.com.au/c/"></head><body><h1>C</h1></body></html>"#,
+        )
+        .unwrap();
+        let ctx = super::MetadataContext {
+            expected_social_image: Some("https://duguid.com.au/assets/card.png"),
+            expected_social_alt: Some("Alt"),
+            description_limits: None,
+        };
+        let mut warns = Vec::new();
+        let mut ni = super::HashSet::new();
+        ni.insert("a/index.html".to_owned());
+        let f_ni = super::check_file_metadata(
+            &p1,
+            "https://duguid.com.au",
+            &ni,
+            &mut warns,
+            &ctx,
+            &vocab,
+            root,
+        )
+        .unwrap();
+        assert!(f_ni.iter().any(|f| f.contains("referrer policy")));
+        let f_idx = super::check_file_metadata(
+            &p1,
+            "https://duguid.com.au",
+            &super::HashSet::new(),
+            &mut warns,
+            &ctx,
+            &vocab,
+            root,
+        )
+        .unwrap();
+        assert!(
+            f_idx
+                .iter()
+                .any(|f| f.contains("canonical is https://wrong/"))
+        );
+        let f_ok = super::check_file_metadata(
+            &p3,
+            "https://duguid.com.au",
+            &super::HashSet::new(),
+            &mut warns,
+            &ctx,
+            &vocab,
+            root,
+        )
+        .unwrap();
+        assert!(!f_ok.iter().any(|f| f.contains("canonical")));
+
+        std::fs::write(root.join("robots.txt"), "User-agent: *\nAllow: /\n").unwrap();
+        std::fs::write(root.join("llms.txt"), "# Site\n").unwrap();
+        std::fs::write(
+            root.join("sitemap.xml"),
+            r#"<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>"#,
+        )
+        .unwrap();
+        let eff = root.join("tools/depreciation-rates/asset/a/index.html");
+        std::fs::create_dir_all(eff.parent().unwrap()).unwrap();
+        std::fs::write(&eff, "<html><body></body></html>").unwrap();
+        std::fs::write(
+            root.join(crate::effective_life_pages::SITEMAP_REL),
+            r#"<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>"#,
+        )
+        .unwrap();
+        let mut cached = super::HashMap::new();
+        cached.insert("b/index.html".to_owned(), None);
+        let _ = super::check_sitemap_with_dates(
+            &[p2.clone(), eff],
+            "https://duguid.com.au",
+            &super::HashSet::new(),
+            root,
+            Some(&cached),
+        )
+        .unwrap();
+        let _ = super::check_sitemap_with_dates(
+            std::slice::from_ref(&p2),
+            "https://duguid.com.au",
+            &super::HashSet::new(),
+            root,
+            None,
+        )
+        .unwrap();
     }
 }

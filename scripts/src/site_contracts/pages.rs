@@ -1073,16 +1073,26 @@ pub fn collection_breadcrumb_shape(
     Some(parents)
 }
 
-/// The H1 of the group page above an effective life row page, which its trail names;
-/// empty for any other page, or when the group page is missing (the trail then fails).
-fn effective_life_group(root: &Path, rel: &str) -> String {
-    let Some(group) = rel
-        .strip_suffix("index.html")
+/// The group page path above an effective life row page, if any.
+pub(super) fn effective_life_group_rel(rel: &str) -> Option<String> {
+    rel.strip_suffix("index.html")
         .filter(|_| crate::effective_life_pages::is_page(rel))
         .and_then(|rest| rest.trim_end_matches('/').rsplit_once('/'))
         .map(|(group, _)| format!("{group}/index.html"))
         .filter(|group| group.matches('/').count() == 4)
-    else {
+}
+
+/// The first rendered H1 text in `tree`, or empty when absent.
+pub(super) fn first_h1_in_tree(tree: &Tree) -> String {
+    rendered(tree, Some("h1"))
+        .first()
+        .map_or_else(String::new, |h1| tree.text(*h1))
+}
+
+/// The H1 of the group page above an effective life row page, which its trail names;
+/// empty for any other page, or when the group page is missing (the trail then fails).
+fn effective_life_group(root: &Path, rel: &str) -> String {
+    let Some(group) = effective_life_group_rel(rel) else {
         return String::new();
     };
     let Ok(html) = crate::read(&super::site_path(root, &group)) else {
@@ -1120,6 +1130,8 @@ pub(super) fn collection_breadcrumb(
     root: &Path,
     failures: &mut Vec<String>,
 ) {
+    let group = effective_life_group(root, rel);
+    let mut parse_failures = Vec::new();
     let h1s = rendered(tree, Some("h1"));
     if h1s.len() != 1 {
         failures.push(format!("{rel}: collection breadcrumb needs exactly one H1"));
@@ -1129,12 +1141,37 @@ pub(super) fn collection_breadcrumb(
         .iter()
         .find(|(r, _)| *r == rel)
         .map_or_else(|| tree.text(h1s[0]), |(_, n)| (*n).to_owned());
-    let group = effective_life_group(root, rel);
     let Some(expected) = collection_breadcrumb_shape(rel, &leaf, &group) else {
         return;
     };
     visible_breadcrumb(tree, rel, &expected, failures);
-    structured_breadcrumb(html, rel, &expected, failures);
+    let blocks = core::json_ld_blocks(html, rel, &mut parse_failures);
+    structured_breadcrumb_from_blocks(&blocks, &parse_failures, rel, &expected, failures);
+}
+
+/// Same as `collection_breadcrumb`, reusing pre-parsed JSON-LD blocks and group H1.
+pub(super) fn collection_breadcrumb_parsed(
+    tree: &Tree,
+    rel: &str,
+    group: &str,
+    blocks: &[Json],
+    parse_failures: &[String],
+    failures: &mut Vec<String>,
+) {
+    let h1s = rendered(tree, Some("h1"));
+    if h1s.len() != 1 {
+        failures.push(format!("{rel}: collection breadcrumb needs exactly one H1"));
+        return;
+    }
+    let leaf = BREADCRUMB_LEAF_NAMES
+        .iter()
+        .find(|(r, _)| *r == rel)
+        .map_or_else(|| tree.text(h1s[0]), |(_, n)| (*n).to_owned());
+    let Some(expected) = collection_breadcrumb_shape(rel, &leaf, group) else {
+        return;
+    };
+    visible_breadcrumb(tree, rel, &expected, failures);
+    structured_breadcrumb_from_blocks(blocks, parse_failures, rel, &expected, failures);
 }
 
 /// Require one breadcrumb nav whose items show `expected`'s names.
@@ -1207,20 +1244,19 @@ fn breadcrumb_links(
 }
 
 /// Require exactly one BreadcrumbList, listing `expected`'s names and canonical URLs.
-fn structured_breadcrumb(
-    html: &str,
+fn structured_breadcrumb_from_blocks(
+    blocks: &[Json],
+    parse_failures: &[String],
     rel: &str,
     expected: &[(String, Option<String>, String)],
     failures: &mut Vec<String>,
 ) {
-    let mut parse_failures = Vec::new();
-    let blocks = core::json_ld_blocks(html, rel, &mut parse_failures);
     let structured: Vec<&Json> = blocks
         .iter()
         .flat_map(core::nodes)
         .filter(|n| core::has_type(n, "BreadcrumbList"))
         .collect();
-    failures.extend(parse_failures);
+    failures.extend(parse_failures.iter().cloned());
     if structured.len() != 1 {
         failures.push(format!(
             "{rel}: expected exactly one BreadcrumbList, found {}",

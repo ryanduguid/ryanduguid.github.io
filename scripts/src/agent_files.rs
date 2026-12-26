@@ -13,9 +13,10 @@ use crate::py;
 use crate::pyargs::{Parsed, Parser};
 use crate::pyjson::{self, Json};
 use crate::pyobj::{dict_get as get, type_name};
-use crate::pyre::{fullmatch, re};
+use crate::pyre::{self, fullmatch, re};
 use crate::read;
 use std::path::{Path, PathBuf};
+use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
 const OWNER: &str = "ryanduguid";
@@ -128,11 +129,61 @@ fn invisible(c: char) -> bool {
             | 0xe0000..=0xe007f)
 }
 
-/// Scan published directories, including hidden ones, without following directory links.
-fn glob_recursive(base: &Path, suffix: &str, build: &Path) -> Vec<PathBuf> {
-    let mut found = Vec::new();
-    let mut pending = vec![base.to_path_buf()];
-    while let Some(dir) = pending.pop() {
+fn installer_regexes() -> &'static [(&'static str, Arc<pyre::Re>); 3] {
+    static RES: LazyLock<[(&'static str, Arc<pyre::Re>); 3]> =
+        LazyLock::new(|| INSTALLERS.map(|(registry, pattern)| (registry, re(pattern, 0))));
+    &RES
+}
+
+fn runner_regexes() -> &'static [(&'static str, Arc<pyre::Re>, bool); 5] {
+    static RES: LazyLock<[(&'static str, Arc<pyre::Re>, bool); 5]> = LazyLock::new(|| {
+        RUNNERS.map(|(registry, pattern, command_only)| (registry, re(pattern, 0), command_only))
+    });
+    &RES
+}
+
+fn shell_boundary_regex() -> &'static pyre::Re {
+    static RE: LazyLock<Arc<pyre::Re>> = LazyLock::new(|| re(SHELL_BOUNDARY, 0));
+    &RE
+}
+
+fn command_line_regex() -> &'static pyre::Re {
+    static RE: LazyLock<Arc<pyre::Re>> = LazyLock::new(|| re(COMMAND_LINE, 0));
+    &RE
+}
+
+fn local_regex() -> &'static pyre::Re {
+    static RE: LazyLock<Arc<pyre::Re>> = LazyLock::new(|| re(LOCAL, 0));
+    &RE
+}
+
+fn is_well_known_name(name: &str) -> bool {
+    if cfg!(windows) {
+        name.eq_ignore_ascii_case(".well-known")
+    } else {
+        name == ".well-known"
+    }
+}
+
+/// The machine-readable files an agent is pointed at, resolved, unique and sorted.
+/// Walks `root` once and only canonicalizes `root`, explicit `SCANNED` files and symlinks.
+pub fn scanned_files(root: &Path) -> Vec<PathBuf> {
+    let resolved_root = py::resolve(root);
+    let build = resolved_root.join("scripts/target");
+    let mut files: Vec<PathBuf> = SCANNED
+        .iter()
+        .map(|name| resolved_root.join(name))
+        .filter(|path| path.is_file())
+        .map(|path| py::resolve(&path))
+        .collect();
+    let mut pending = vec![(resolved_root.clone(), false)];
+    let root_well_known = resolved_root.join(".well-known");
+    if std::fs::symlink_metadata(&root_well_known).is_ok_and(|m| m.is_symlink())
+        && root_well_known.is_dir()
+    {
+        pending.push((py::resolve(&root_well_known), true));
+    }
+    while let Some((dir, in_well_known)) = pending.pop() {
         let Ok(entries) = std::fs::read_dir(&dir) else {
             continue;
         };
@@ -145,35 +196,28 @@ fn glob_recursive(base: &Path, suffix: &str, build: &Path) -> Vec<PathBuf> {
             if path == build || UNPUBLISHED.contains(&name.as_ref()) {
                 continue;
             }
-            if entry.file_type().is_ok_and(|t| t.is_dir()) {
-                pending.push(path);
-            } else if crate::glob_suffix(&name, suffix) {
-                found.push(path);
+            if let Ok(file_type) = entry.file_type() {
+                let wanted = crate::glob_suffix(&name, ".txt")
+                    || crate::glob_suffix(&name, ".md")
+                    || (in_well_known && crate::glob_suffix(&name, ".json"));
+                if file_type.is_symlink() {
+                    if wanted && path.is_file() {
+                        files.push(py::resolve(&path));
+                    }
+                } else if file_type.is_dir() {
+                    pending.push((
+                        path,
+                        in_well_known || (dir == resolved_root && is_well_known_name(&name)),
+                    ));
+                } else if wanted && file_type.is_file() {
+                    files.push(path);
+                }
             }
         }
     }
-    found
-}
-
-/// The machine-readable files an agent is pointed at, resolved, unique and sorted.
-pub fn scanned_files(root: &Path) -> Vec<PathBuf> {
-    let build = root.join("scripts/target");
-    let mut files: Vec<PathBuf> = SCANNED.iter().map(|name| root.join(name)).collect();
-    for (base, suffix) in [
-        (root.to_path_buf(), ".txt"),
-        (root.to_path_buf(), ".md"),
-        (root.join(".well-known"), ".json"),
-    ] {
-        files.extend(glob_recursive(&base, suffix, &build));
-    }
-    let mut unique: Vec<_> = files
-        .iter()
-        .filter(|path| path.is_file())
-        .map(|path| py::resolve(path))
-        .collect();
-    crate::sort_paths(&mut unique);
-    unique.dedup();
-    unique
+    crate::sort_paths(&mut files);
+    files.dedup();
+    files
 }
 
 /// `shlex.split(text)`: POSIX quoting and escapes, no comments; Err for an unclosed
@@ -258,8 +302,9 @@ pub fn is_exact_version(registry: &str, version: Option<&str>) -> bool {
     let Some(version) = version.filter(|v| py::char_len(v) <= 256) else {
         return false;
     };
-    let pattern = re(&format!(r"\A(?:{EXACT_NPM_VERSION})\Z"), 0);
-    let Some(found) = pattern.search(version) else {
+    static NPM_RE: LazyLock<Arc<pyre::Re>> =
+        LazyLock::new(|| re(&format!(r"\A(?:{EXACT_NPM_VERSION})\Z"), 0));
+    let Some(found) = NPM_RE.search(version) else {
         return false;
     };
     // npm's semver parser limits core numbers to JavaScript's safe integers.
@@ -291,8 +336,9 @@ pub fn is_exact_version(registry: &str, version: Option<&str>) -> bool {
 
 /// Python spells a pin name==1.2.3, npm and uvx spell it name@1.2.3.
 fn split_version(registry: &str, token: &str) -> (String, Option<String>) {
+    static EXTRAS_RE: LazyLock<Arc<pyre::Re>> = LazyLock::new(|| re(r"\[[^\]]*\]$", 0));
     let token = token.trim_matches(|c| matches!(c, '"' | '\'' | '`' | ','));
-    let token = re(r"\[[^\]]*\]$", 0).sub("", token);
+    let token = EXTRAS_RE.sub("", token);
     let some = |v: &str| (!v.is_empty()).then(|| v.to_owned());
     if registry == "pypi" {
         let (name, version) = token
@@ -352,7 +398,7 @@ fn packages_in(rest: &str, registry: &str, take_all: bool) -> Vec<(String, Optio
             break;
         }
     }
-    let local = re(LOCAL, 0);
+    let local = local_regex();
     let named = if source.is_empty() {
         positional
     } else {
@@ -398,8 +444,8 @@ fn commands_in(text: &str, prose: bool) -> Result<Vec<(String, bool)>> {
         decoded = strings.join("\n");
         &decoded
     };
-    let boundary = re(SHELL_BOUNDARY, 0);
-    let command = re(COMMAND_LINE, 0);
+    let boundary = shell_boundary_regex();
+    let command = command_line_regex();
     let mut found = Vec::new();
     for line in py::splitlines(text) {
         let mut start = 0;
@@ -449,6 +495,13 @@ pub fn installs(text: &str, prose: bool) -> Result<Vec<Install>> {
 }
 
 fn installs_in(commands: &[(String, bool)]) -> Vec<Install> {
+    installs_and_unhashed(commands, None)
+}
+
+fn installs_and_unhashed(
+    commands: &[(String, bool)],
+    mut unhashed_count: Option<&mut usize>,
+) -> Vec<Install> {
     let mut found = Vec::new();
     for (segment, is_command) in commands {
         let (segment, is_command) = (segment.as_str(), *is_command);
@@ -472,19 +525,25 @@ fn installs_in(commands: &[(String, bool)]) -> Vec<Install> {
                 });
             }
         };
-        for (registry, prefix) in INSTALLERS {
-            for m in re(prefix, 0).captures_iter(segment) {
+        for (registry, prefix) in installer_regexes() {
+            for m in prefix.captures_iter(segment) {
                 let end = m.get(0).expect("group 0").end();
-                for (name, version) in packages_in(&segment[end..], registry, is_command) {
+                let rest = &segment[end..];
+                if let Some(count) = unhashed_count.as_deref_mut()
+                    && unhashed_requirements(rest)
+                {
+                    *count += 1;
+                }
+                for (name, version) in packages_in(rest, registry, is_command) {
                     add(&mut found, registry, name, version, false);
                 }
             }
         }
-        for (registry, prefix, command_only) in RUNNERS {
-            if command_only && !is_command {
+        for (registry, prefix, command_only) in runner_regexes() {
+            if *command_only && !is_command {
                 continue;
             }
-            for m in re(prefix, 0).captures_iter(segment) {
+            for m in prefix.captures_iter(segment) {
                 let end = m.get(0).expect("group 0").end();
                 for (name, version) in packages_in(&segment[end..], registry, false) {
                     add(&mut found, registry, name, version, true);
@@ -510,8 +569,72 @@ fn rel_posix(path: &Path, root: &Path) -> Result<String> {
         .join("/"))
 }
 
-/// Every finding for the files below `root` against the reviewed `policy`.
-pub fn check(root: &Path, policy: &Json) -> Result<Vec<Finding>> {
+fn check_file(path: &Path, root: &Path, known: &Json) -> Result<Vec<Finding>> {
+    let mut findings = Vec::new();
+    let location = rel_posix(path, root)?;
+    let text = read(path)?;
+    let prose = crate::suffix(path) != ".json";
+    let mut line = 1;
+    for c in text.chars() {
+        if c == '\n' {
+            line += 1;
+        } else if invisible(c) {
+            findings.push(Finding {
+                location: format!("{location}:{line}"),
+                what: format!("invisible character U+{:04X}", c as u32),
+            });
+        }
+    }
+    let commands = commands_in(&text, prose)?;
+    let mut unhashed = 0usize;
+    let installs = installs_and_unhashed(&commands, Some(&mut unhashed));
+    for _ in 0..unhashed {
+        findings.push(Finding {
+            location: location.clone(),
+            what: format!(
+                "a requirements file is installed without {HASH_PIN}, so the packages inside it are neither listed here nor fixed by a hash"
+            ),
+        });
+    }
+    for install in installs {
+        let registry_entries = get(known, install.registry)?;
+        let entry = match registry_entries {
+            Some(entries) => get(entries, &install.package)?,
+            None => None,
+        };
+        let Some(entry) = entry.filter(|e| !matches!(e, Json::Null)) else {
+            findings.push(Finding {
+                location: location.clone(),
+                what: format!(
+                    "{} package {} is not in the reviewed record, so nobody has checked that the name is published and whose it is",
+                    install.registry,
+                    py::repr_str(&install.package)
+                ),
+            });
+            continue;
+        };
+        // The local_dependency exemption covers the run path only.
+        let exempt = get(entry, "local_dependency")?.is_some_and(Json::truthy)
+            && install.runs_it
+            && install.version.is_none();
+        let owner = get(entry, "owner")?;
+        let ours = owner.is_some_and(|o| o.py_eq(&Json::str_obj(OWNER)));
+        if !ours && !is_exact_version(install.registry, install.version.as_deref()) && !exempt {
+            findings.push(Finding {
+                location: location.clone(),
+                what: format!(
+                    "{} package {} belongs to {} and is installed without a version fixed to an exact release, so it runs what the registry serves when an agent reads this file",
+                    install.registry,
+                    py::repr_str(&install.package),
+                    owner.map_or("None".into(), Json::repr)
+                ),
+            });
+        }
+    }
+    Ok(findings)
+}
+
+fn check_with_count(root: &Path, policy: &Json) -> Result<(Vec<Finding>, usize)> {
     let known = match policy {
         Json::Object(_) => policy.get("packages").ok_or("KeyError: 'packages'")?,
         other => {
@@ -521,75 +644,50 @@ pub fn check(root: &Path, policy: &Json) -> Result<Vec<Finding>> {
             ));
         }
     };
-    let mut findings = Vec::new();
-    for path in scanned_files(root) {
-        let location = rel_posix(&path, root)?;
-        let text = read(&path)?;
-        let prose = crate::suffix(&path) != ".json";
-        let mut line = 1;
-        for c in text.chars() {
-            if c == '\n' {
-                line += 1;
-            } else if invisible(c) {
-                findings.push(Finding {
-                    location: format!("{location}:{line}"),
-                    what: format!("invisible character U+{:04X}", c as u32),
-                });
-            }
+    let files = scanned_files(root);
+    let count = files.len();
+    let workers = if count < 16 {
+        1
+    } else {
+        std::thread::available_parallelism()
+            .map_or(1, |n| n.get())
+            .min(16)
+            .min(count)
+    };
+    let findings = if workers == 1 {
+        let mut all = Vec::new();
+        for path in &files {
+            all.extend(check_file(path, root, known)?);
         }
-        let commands = commands_in(&text, prose)?;
-        for (segment, _) in commands.iter().filter(|(s, _)| may_install(s)) {
-            for (_, prefix) in INSTALLERS {
-                for m in re(prefix, 0).captures_iter(segment) {
-                    let end = m.get(0).expect("group 0").end();
-                    if unhashed_requirements(&segment[end..]) {
-                        findings.push(Finding {
-                            location: location.clone(),
-                            what: format!(
-                                "a requirements file is installed without {HASH_PIN}, so the packages inside it are neither listed here nor fixed by a hash"
-                            ),
-                        });
-                    }
-                }
+        all
+    } else {
+        let chunk_size = count.div_ceil(workers);
+        std::thread::scope(|scope| {
+            let handles: Vec<_> = files
+                .chunks(chunk_size)
+                .map(|chunk| {
+                    scope.spawn(move || {
+                        let mut part = Vec::new();
+                        for path in chunk {
+                            part.extend(check_file(path, root, known)?);
+                        }
+                        Ok::<_, String>(part)
+                    })
+                })
+                .collect();
+            let mut all = Vec::new();
+            for handle in handles {
+                all.extend(handle.join().expect("agent_files worker thread panicked")?);
             }
-        }
-        for install in installs_in(&commands) {
-            let registry_entries = get(known, install.registry)?;
-            let entry = match registry_entries {
-                Some(entries) => get(entries, &install.package)?,
-                None => None,
-            };
-            let Some(entry) = entry.filter(|e| !matches!(e, Json::Null)) else {
-                findings.push(Finding {
-                    location: location.clone(),
-                    what: format!(
-                        "{} package {} is not in the reviewed record, so nobody has checked that the name is published and whose it is",
-                        install.registry,
-                        py::repr_str(&install.package)
-                    ),
-                });
-                continue;
-            };
-            // The local_dependency exemption covers the run path only.
-            let exempt = get(entry, "local_dependency")?.is_some_and(Json::truthy)
-                && install.runs_it
-                && install.version.is_none();
-            let owner = get(entry, "owner")?;
-            let ours = owner.is_some_and(|o| o.py_eq(&Json::str_obj(OWNER)));
-            if !ours && !is_exact_version(install.registry, install.version.as_deref()) && !exempt {
-                findings.push(Finding {
-                    location: location.clone(),
-                    what: format!(
-                        "{} package {} belongs to {} and is installed without a version fixed to an exact release, so it runs what the registry serves when an agent reads this file",
-                        install.registry,
-                        py::repr_str(&install.package),
-                        owner.map_or("None".into(), Json::repr)
-                    ),
-                });
-            }
-        }
-    }
-    Ok(findings)
+            Ok::<_, String>(all)
+        })?
+    };
+    Ok((findings, count))
+}
+
+/// Every finding for the files below `root` against the reviewed `policy`.
+pub fn check(root: &Path, policy: &Json) -> Result<Vec<Finding>> {
+    Ok(check_with_count(root, policy)?.0)
 }
 
 pub fn load_policy(root: &Path) -> Result<Json> {
@@ -690,7 +788,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
         return verify_live(root, &live_status);
     }
     let root = py::resolve(root);
-    let findings = check(&root, &load_policy(&root)?)?;
+    let (findings, scanned_count) = check_with_count(&root, &load_policy(&root)?)?;
     if !findings.is_empty() {
         let mut text = "agent-file policy failures:\n".to_owned();
         for finding in &findings {
@@ -700,10 +798,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
         return Ok(1);
     }
     crate::print_text(
-        &format!(
-            "agent-file checks passed ({} machine-readable files)\n",
-            scanned_files(&root).len()
-        ),
+        &format!("agent-file checks passed ({scanned_count} machine-readable files)\n"),
         false,
     )
     .map_err(|e| e.to_string())?;
@@ -899,5 +994,97 @@ mod tests {
             Err("could not reach https://registry.npmjs.org/@scope%2ftool: timed out".into())
         );
         std::fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn parallel_check_with_count_preserves_order_and_single_walk_results() {
+        let dir = tempfile::tempdir().unwrap();
+        let resolved = py::resolve(dir.path());
+        let root = resolved.as_path();
+        let well_known = root.join(".well-known");
+        std::fs::create_dir_all(&well_known).unwrap();
+        for i in 0..16 {
+            let name = format!("doc-{i:02}.md");
+            let body = if i == 3 {
+                "pip install -r requirements.txt\n"
+            } else if i == 7 {
+                "hidden\u{200b}text\n"
+            } else {
+                "plain guide\n"
+            };
+            std::fs::write(root.join(name), body).unwrap();
+        }
+        std::fs::write(well_known.join("agent.json"), r#"{"cmd":"npx foo@1.2.3"}"#).unwrap();
+        std::fs::write(root.join("notes.txt"), "safe note\n").unwrap();
+        let policy = pyjson::loads(r#"{"packages":{"pypi":{},"npm":{}}}"#).unwrap();
+        let (findings, count) = check_with_count(root, &policy).unwrap();
+        assert_eq!(count, 18);
+        let locations: Vec<&str> = findings.iter().map(|f| f.location.as_str()).collect();
+        assert_eq!(
+            locations,
+            [".well-known/agent.json", "doc-03.md", "doc-07.md:1"]
+        );
+    }
+
+    #[test]
+    fn run_passes_on_clean_tree_and_handles_missing_registry_entry() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path();
+        std::fs::create_dir_all(root.join("scripts")).unwrap();
+        std::fs::write(
+            root.join("scripts/agent_file_policy.json"),
+            r#"{"packages":{"npm":{}}}"#,
+        )
+        .unwrap();
+        std::fs::write(root.join("llms.txt"), "plain text\n").unwrap();
+        assert_eq!(run(&root.join("."), &[]).unwrap(), 0);
+        std::fs::write(root.join("llms.txt"), "pip install some-pkg==1.0.0\n").unwrap();
+        let policy = load_policy(root).unwrap();
+        let found = check(&py::resolve(root), &policy).unwrap();
+        assert_eq!(found.len(), 1);
+        assert!(found[0].what.contains("not in the reviewed record"));
+    }
+
+    #[test]
+    fn scanned_files_limits_well_known_json_to_root_directory() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path();
+        let top_wk = root.join(".well-known");
+        let nested_wk = root.join("docs/.well-known");
+        std::fs::create_dir_all(&top_wk).unwrap();
+        std::fs::create_dir_all(&nested_wk).unwrap();
+        let top_json = top_wk.join("foo.json");
+        let nested_json = nested_wk.join("extra.json");
+        std::fs::write(&top_json, "{}").unwrap();
+        std::fs::write(&nested_json, "{}").unwrap();
+        let found = scanned_files(root);
+        assert_eq!(found, vec![py::resolve(&top_json)]);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn scanned_files_resolves_symlinked_text_files_and_skips_symlinked_dirs() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path();
+        let outside = tempfile::tempdir().unwrap();
+        let target = outside.path().join("linked.txt");
+        std::fs::write(&target, "ok\n").unwrap();
+        std::os::unix::fs::symlink(&target, root.join("link.txt")).unwrap();
+        std::os::unix::fs::symlink(outside.path(), root.join("linked-dir")).unwrap();
+        let found = scanned_files(root);
+        assert_eq!(found, vec![py::resolve(&target)]);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn scanned_files_walks_symlinked_root_well_known_directory() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path();
+        let outside = tempfile::tempdir().unwrap();
+        let target = outside.path().join("agent.json");
+        std::fs::write(&target, "{}").unwrap();
+        std::os::unix::fs::symlink(outside.path(), root.join(".well-known")).unwrap();
+        let found = scanned_files(root);
+        assert_eq!(found, vec![py::resolve(&target)]);
     }
 }
