@@ -5,8 +5,15 @@
   <link href="https://duguid.com.au/feed.xml" rel="self" />
   <link href="https://duguid.com.au/changelog/" />
   <id>https://duguid.com.au/changelog/</id>
-  <updated>2026-12-26T00:00:00Z</updated>
+  <updated>2026-12-27T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
+  <entry>
+    <title>Aus Accounting MCP aus-accounting-mcp/v1.0.2</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v1.0.2" />
+    <id>https://duguid.com.au/changelog/#entry-a7942663a3eae6fb</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Aus Accounting MCP: release aus-accounting-mcp/v1.0.2.</summary>
+  </entry>
   <entry>
     <title>Added Common questions and matching FAQPage structured data to the remaining 58…</title>
     <link href="https://duguid.com.au/changelog/#entry-dcbcc060b84d24f9" />
