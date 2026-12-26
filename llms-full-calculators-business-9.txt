@@ -245,6 +245,16 @@ A defined benefit plan is refused | 2025-26; Annual leave: annual leave, 152 hou
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How are short-term and long-term leave provisions measured under AASB 119?
+
+For 2020-21 to 2026-27, short-term leave lines multiply hours, hourly rate and payment probability undiscounted. Other long-term lines project value forward by salary growth, apply probability and discount back over whole years to settlement using 120 significant digits before half-up cent rounding.
+
+### How does AASB 101 split leave provisions between current and non-current?
+
+Under AASB 101 paragraph 69, any leave liability where the entity lacks the right at reporting date to defer settlement for at least 12 months is current, and all other lines are non-current. Before 1 January 2024 that right had to be unconditional unless amended early; state statutory entitlements are calculated separately.
+
 ## Related
 
 - Long service leave calculator
@@ -365,6 +375,16 @@ A rebate on own use of wine bought under quote is refused | 2026-27; dealing 1: 
 2022-23 is refused | 2022-23; dealing 1: wholesale sale at $1.00 excluding WET and GST | Refused: choose a financial year from 2023-24 to 2027-28: earlier years carry the transitional producer rebate rules for 2017 and earlier vintage wine, which this calculator does not work out
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What is the WET rate and 2026-27 producer rebate cap?
+
+Under the A New Tax System (Wine Equalisation Tax) Act 1999 (2023-24 to 2027-28), WET is 29% of taxable value and eligible producers receive a 29% rebate. From 1 July 2026, the yearly producer rebate cap (shared across associated producers) rose from $350,000 to $400,000 under Schedule 6 of the Treasury Laws Amendment (Supporting Choice in Superannuation and Other Measures) Act 2026.
+
+### When can a retailer use the average wholesale price method instead of half retail price?
+
+Only grape wine may use the weighted average wholesale price method under section 9-40, and at least 10% by value of the tax period’s sales of that vintage and variety or blend must be wholesale sales under section 9-25(3). Non-grape wine must use the 50% half retail price method, and quoted sales bear no WET.
 
 ## Related
 
@@ -600,6 +620,16 @@ A primary producer is refunded for one car a financial year (section 18-5(4)) | 
 2027-28’s thresholds are not yet published | 2027-28; line 1: sale, value $90,000.00, no fuel consumption rating | Refused: choose a tax period in a financial year from 2019-20 to 2026-27
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What are the 2026-27 luxury car tax thresholds and fuel-efficiency test?
+
+For 2026-27, the luxury car tax rate is 33% of GST-exclusive value above $80,809 (or $91,661 for fuel-efficient cars). From 1 July 2025, the fuel-efficient limit requires combined consumption of 3.5 litres per 100 km or less (7 litres continues for cars already supplied or imported and used non-quotably before then).
+
+### What cap applies to primary producer and tourism operator LCT refunds?
+
+Eligible primary producers (1 car a year) and tourism operators can claim a refund, capped at $10,000, of LCT borne on a qualifying car supplied or imported from 1 July 2019, shown separately from BAS labels 1E and 1F. The calculator covers 2019-20 to 2026-27 and refuses 2027-28.
 
 ## Related
 

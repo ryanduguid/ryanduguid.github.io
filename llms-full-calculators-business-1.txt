@@ -464,6 +464,16 @@ A share over 100% is refused | $100.00 at 100.01% | Refused: enter an amount bet
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the business use share calculator apportion a cost?
+
+The calculator multiplies an eligible cost by your stated business use percentage divided by 100, rounded to the cent. No statutory rate or cents-per-kilometre table is applied.
+
+### Does this calculator decide deductibility or record adequacy?
+
+No. The business use share calculator splits one entered cost only; it does not test deductibility, depreciation or whether your records substantiate the percentage.
+
 ## Related
 
 - Deductions questions
@@ -539,6 +549,16 @@ Nil cost gives no markup | Sales $50.00, cost $0.00 | Profit $50.00, margin 100.
 Official comparison on 13 November 2026, on one fictional input: for $450,000 total revenue and $300,000 cost of goods sold, the Business Queensland gross profit and gross profit margin calculators gave a gross profit of $150,000 and a gross profit margin of 33.33%, and this calculator gave profit $150,000.00, margin 33.33%. Business Queensland ignored the cents in amounts entered, so this input is in whole dollars; the 2 agree on it. This records that date only and is not a standing match.
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What is the difference between gross profit margin and markup?
+
+Gross profit equals sales less direct cost. Margin divides gross profit by sales (times 100), whereas markup divides gross profit by direct cost (times 100), using a consistent GST basis for both figures.
+
+### What happens when sales or direct cost is zero?
+
+A zero denominator leaves the corresponding percentage undefined rather than returning zero or infinity.
 
 ## Related
 
@@ -618,6 +638,16 @@ Official comparison on 13 November 2026, on one fictional input: for $1,000 fixe
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How are break-even units and sales calculated?
+
+Break-even units equal fixed costs divided by contribution per unit (price less variable cost per unit), rounded up to a whole unit. Break-even sales multiply those whole units by the selling price.
+
+### What happens if the selling price is at or below variable cost per unit?
+
+No break-even point exists because each unit generates zero or negative contribution towards fixed costs. Keep price and variable cost on a consistent GST basis and product mix.
+
 ## Related
 
 - Margin and markup calculator
@@ -690,6 +720,16 @@ An exact half cent rounds up | Costs $20.15, profit $0.00, 2 hours | Rate $10.08
 A rate rounds up so the hours cover the total | Costs $100.00, profit $0.00, 3 hours | Rate $33.34
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does the hourly pricing calculator set a required rate?
+
+The required hourly rate equals (annual costs plus target annual profit) divided by annual billable hours, rounded up to the next cent. Include owner remuneration in costs, exclude non-billable hours and add GST separately.
+
+### Does the hourly pricing calculator check market or award rates?
+
+No. The hourly pricing calculator applies no statutory rate, award minimum or market benchmark and does not test customer demand.
 
 ## Related
 
@@ -790,6 +830,16 @@ A margin of 100% is refused | 10 hours at $100.00 an hour, 100% margin, rounded 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Why does a 40% margin produce a higher hourly rate than a 40% markup?
+
+A margin is a share of the final fee, so per-occurrence fee equals hours times complexity factor times rate divided by (1 − margin) times (1 + scope buffer), before rounding up to the chosen step. On a $95 cost, a 40% margin yields $158.33 an hour rather than $133.00.
+
+### How are monthly instalments rounded so they match the total fee?
+
+Each instalment divides the GST-inclusive total evenly and rounds down to the cent, adding any leftover cents to the first instalment. Instalments therefore sum exactly to the total fee.
+
 ## Related
 
 - Hourly pricing calculator
@@ -870,6 +920,16 @@ Cost above budget is unfavourable | Actual $110.00, budget $100.00, cost | Diffe
 A nil budget has no percentage | Actual $10.00, budget $0.00, income | Difference $10.00, no percentage, Favourable
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### When is a budget variance marked favourable or unfavourable?
+
+Variance equals actual less budget, and percentage equals variance divided by absolute budget times 100. Positive income variances and negative cost variances are favourable; negative income and positive cost variances are unfavourable.
+
+### What happens when the budget line equals zero?
+
+A zero budget leaves the variance percentage undefined because division by zero has no valid percentage comparison.
 
 ## Related
 
@@ -974,6 +1034,16 @@ Official comparison on 5 November 2026, on one fictional input: for $100,000 at 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the loan repayment schedule handle payments in advance versus arrears?
+
+Arrears payments fall at each period’s end, with a balloon due alongside the last payment. Advance payments fall at each period’s start (so payment 1 carries no interest), with the balloon due one period after the last payment.
+
+### Why does the final loan payment differ slightly from earlier payments?
+
+Each regular payment and each period’s interest round half up to the cent once. The final payment absorbs any leftover rounding cents so an arrears schedule closes on the balloon (or, in advance, on the balloon’s rounded value 1 period earlier).
+
 ## Related
 
 - Hire purchase and chattel mortgage schedule
@@ -1059,6 +1129,16 @@ A residual equal to the amount financed leaves interest only | $1,000.00 finance
 A payment that does not cover the interest never reaches the residual | $60,000.00 financed, 7.5% a year, monthly payments, $375.00 each, balloon $18,000.00, from 2026-07-01; working out the number of payments | Refused: the payment does not cover a period’s interest, so the balance never falls to the balloon
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does Division 240 treat a hire purchase agreement for income tax?
+
+Under Division 240 of the ITAA 1997, the hirer is treated as owning the goods under a notional loan equal to the price less amounts paid at or before the start. Each payment’s notional interest accrues at the implicit rate; the calculator sums it across 1 July to 30 June income years, splitting straddling periods by days.
+
+### Why can this page differ by a few cents from the hire-purchase-schedule CLI command?
+
+The browser calculator keeps each period’s interest rounded on its own, puts rounding cents in the final payment and splits straddling 30 June periods by days. The CLI command runs monthly, adjusts each month’s interest for rounding and reports straddling months separately.
 
 ## Related
 

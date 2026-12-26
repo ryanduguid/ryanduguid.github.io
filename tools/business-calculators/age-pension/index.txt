@@ -106,6 +106,16 @@ Financial assets above all assets are refused | Single, homeowner, 1 October 202
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which rates and dates does the age pension calculator cover?
+
+Under Pension Rate Calculator A (Social Security Act 1991, section 1064), the calculator covers 20 September 2025 to 19 March 2027. From 20 September 2026 to 19 March 2027, maximum fortnightly rates are $1,237.70 single and $933.00 each for a couple.
+
+### How do the income and assets tests taper the fortnightly rate?
+
+Ordinary and deemed financial income reduce the rate by 50 cents per dollar over the free area (25 cents of each partner’s rate for a couple on combined income over the combined free area). The assets test deducts $19.50 a year ($0.75 a fortnight) for each whole $250 over the limit (each partner’s half of combined assets against half the limit for a couple), and the larger reduction applies.
+
 ## Related
 
 - Rent assistance calculator

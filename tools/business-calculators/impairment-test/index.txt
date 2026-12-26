@@ -76,6 +76,16 @@ Goodwill with a non-controlling interest: refused | 2025-26; cash flows $100.00 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### In what order does AASB 136 allocate an impairment loss across a cash-generating unit?
+
+Under paragraphs 104 and 105 of AASB 136 (2020-21 to 2026-27), an impairment loss reduces goodwill first, then remaining assets pro rata by carrying amount without pushing any asset below its floor. Any unallocated excess is shown separately and recognised as a liability only if another Standard requires it (paragraph 108; paragraph 62 for a single asset).
+
+### Which assets or units does the impairment test calculator refuse?
+
+The calculator refuses assets carried at a revalued amount (paragraph 60 revaluation decreases), units holding goodwill with any non-controlling interest (Appendix C) and goodwill on its own (paragraph 81). It also refuses discount rates of nil or above 100%, more than 50 cash-flow years, more than 200 assets and a floor on goodwill.
+
 ## Related
 
 - Deferred tax calculator

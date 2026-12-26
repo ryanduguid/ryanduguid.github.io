@@ -221,6 +221,16 @@ Worksheet 2 answered with Worksheet 1’s winding up question in place of the gi
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which 3 ATO endorsement review worksheets does this page implement?
+
+The worksheet covers ATO Worksheet 1 (NAT 11685, DGR endorsed as a whole), Worksheet 2 (NAT 11686, fund, authority or institution) and NAT 74110 (income tax exempt charity). Each question maps to ITAA 1997 entitlement provisions, with ‘No’ actions citing TAA 1953 Schedule 1.
+
+### What happens if a DGR answers No on receipts or a winding up clause?
+
+A ‘No’ on issuing receipts requires immediate correction because the Commissioner may revoke endorsement, whereas a missing winding up clause under section 30-125(1)(c) returns ‘not entitled’ and requires written notice to the ATO. Cancelled ABNs end endorsement without entity notice.
+
 ## Related
 
 - ABN and ACN check digit checker
@@ -304,6 +314,16 @@ The same ACN with its last digit one higher fails | ACN (9 digits) ‘004 085 61
 Eight digits are not an ACN | ACN (9 digits) ‘00408561’ | MALFORMED, not formatted
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does the ABN check digit algorithm work?
+
+ABN Lookup’s modulus 89 rule subtracts 1 from the first digit of the 11-digit number, weights the digits 10, 1, 3, 5, 7, 9, 11, 13, 15, 17 and 19, and checks whether the sum divides evenly by 89. A leading zero fails automatically.
+
+### Does a passing ABN or ACN check digit prove a business is active or GST-registered?
+
+No. The check is arithmetic only and calls no external register; unissued numbers can still pass. Search ABN Lookup for ABN status, entity name and GST registration, or ASIC’s registers for a company.
 
 ## Related
 
@@ -415,6 +435,16 @@ A receipt delayed into week 13 is not deferred | Opening -$50.00, buffer $100.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate. Use Save inputs to download a local scenario file, then Load inputs to resume it.
 
+## Common questions
+
+### How does the 13-week cash forecast calculate the funding gap?
+
+Weekly closing cash equals opening cash plus receipts less payments, rolling into the next week. The funding gap equals your target minimum buffer less the lowest opening or weekly closing cash balance, floored at zero.
+
+### What happens when a delayed receipt falls after week 13?
+
+A receipt delayed past week 13 is reported separately and excluded from weekly closing balances. Weekly totals can also conceal shortages occurring inside a week.
+
 ## Related
 
 - Profit vs cash flow worked example
@@ -499,6 +529,16 @@ A second amendment counts subsection (1BA) from the assessment amended | Amended
 Subsection (1C) counts subsection (1B) from the first assessment | Amended income tax assessment, 4 years, notice 1 June 2028, notice of the assessment amended 10 January 2028, first notice 1 March 2024 | Subsection 14ZW(1B), 60 days after the amended notice Monday 31 July 2028, original period ends Wednesday 1 March 2028, period ends Monday 31 July 2028, last day Monday 31 July 2028
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What objection periods apply under section 14ZW of the Taxation Administration Act 1953?
+
+Income tax assessments allow 2 years under ITAA 1936 subsection 170(1) items 1, 2, 3 or 3A and 4 years otherwise; FBT assessments allow 4 years; other decisions allow 60 days. Amended assessments allow the later of 60 days after the amendment notice and the original period (from the first assessment for 4-year periods, or the assessment amended for 2-year periods).
+
+### What happens if an objection deadline lands on a weekend or public holiday?
+
+Under section 36(2) and (3) of the Acts Interpretation Act 1901, the deadline moves to the next day that is not a Saturday, Sunday, public holiday in the relevant place or whole-day office closure. Each period starts the day after notice is given; this checker adjusts weekends only and leaves public holidays for you to check.
 
 ## Related
 
@@ -929,6 +969,16 @@ Victoria, $85,000 above the luxury car threshold: $10.40 for every $200 | VIC; p
 Western Australia, $40,000: the sliding rate of 5% | WA; passenger vehicle; dutiable value $40,000.00; duty date 2026-09-01 | Duty $2,000.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does the calculator handle Victorian green cars and NT electric vehicles in 2026-27?
+
+Victoria charges $8.40 per $200 (or part) throughout for a green or primary producer’s car, instead of stepping up to $10.40 above $80,809, $14 above $100,000 and $18 above $150,000. The Northern Territory exempts the first $50,000 of an electric vehicle before charging $3 per $100 (or part).
+
+### Which vehicles are excluded from the motor vehicle duty calculator?
+
+The calculator covers whole-dollar passenger vehicles with a 2026-27 duty date only and refuses motorcycles, goods and commercial vehicles, buses, heavy vehicles, trailers and special or conditionally registered vehicles. WA rounds duty down to 5 cents, whilst ACT rates depend on emissions category and DI2026-154 from 1 February 2027.
 
 ## Related
 

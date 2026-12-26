@@ -61,6 +61,16 @@ New South Wales Type C taken out before 2018: 2.5% | NSW Type C; premium $2,000.
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What general insurance duty rates apply across Australian states and territories in 2026-27?
+
+NSW charges 9% (Type A), 5% (Type B) or 2.5% (pre-2018 Type C); Victoria 10% (7% business); Queensland 9% (10 cents CTP); WA, Tasmania and NT 10%; South Australia 11%; and ACT nil (abolished 1 July 2017). Duty rounds half up to the cent.
+
+### Why does the calculator refuse a Northern Territory policy longer than one year?
+
+Schedule 1 clause 6(3) of the Stamp Duty Act 1978 (NT) leaves the charge on a whole-term premium over one year unsettled, so the calculator refuses multi-year NT policies. It also excludes GST and fire services levy.
+
 ## Related
 
 - GST calculator

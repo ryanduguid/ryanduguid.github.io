@@ -8,5 +8,10 @@ heading: "Loan repayment schedule calculator"
 lead: "A loan payment by payment, weekly to yearly, in arrears or in advance, with an optional balloon: work out the payment, the amount, the term or the rate."
 title: "Loan repayment schedule: weekly to yearly, with a balloon"
 description: "A loan schedule weekly to yearly, in arrears or in advance, with a balloon: work out the payment, amount, term or rate, and save it as CSV."
-date_modified: "2026-11-18"
+date_modified: "2026-12-26"
+faq:
+  - q: "How does the loan repayment schedule handle payments in advance versus arrears?"
+    a: "Arrears payments fall at each period’s end, with a balloon due alongside the last payment. Advance payments fall at each period’s start (so payment 1 carries no interest), with the balloon due one period after the last payment."
+  - q: "Why does the final loan payment differ slightly from earlier payments?"
+    a: "Each regular payment and each period’s interest round half up to the cent once. The final payment absorbs any leftover rounding cents so an arrears schedule closes on the balloon (or, in advance, on the balloon’s rounded value 1 period earlier)."
 ---
