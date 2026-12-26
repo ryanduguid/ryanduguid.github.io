@@ -10178,10 +10178,10 @@ const s5Shown = {
 const s5Engines = { 'smsf-tax': calculations.smsfTax, 'trading-stock': calculations.tradingStock, prepayments: calculations.prepayments,
   'alcohol-excise': calculations.alcoholExcise };
 for (const [command, tests, total, refusals] of [['smsf-tax', 91, 391, 103], ['trading-stock', 49, 349, 193], ['prepayments', 77, 377, 168],
-  ['alcohol-excise', 102, 402, 113]]) {
+  ['alcohol-excise', 102, 402, 106]]) {
   test(`the ${command} page agrees with the australian-accounting command on every differential case`, () => {
     const { engine, cases } = JSON.parse(readFileSync(new URL(`./${command}-engine-differential.json`, import.meta.url), 'utf8'));
-    assert.match(engine, /at e1f5bee /);
+    assert.match(engine, command === 'alcohol-excise' ? /australian-tax-calculators\/v2\.3\.7 / : /at e1f5bee /);
     assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, tests);
     assert.equal(cases.length, total);
     let refused = 0;
@@ -10269,6 +10269,17 @@ test('the alcohol excise page classifies beer by strength and container and caps
   const late = calculations.alcoholExcise({ lines: [spirit], year: '2026-27', scope_confirmed: true, remission_used_this_year: '0',
     manufacturer_from: '2026-08-01' });
   assert.deepEqual([late.rates.remission_cap, late.part_year_cap], ['366027.39', { manufacturer_from: '2026-08-01', eligible_days: 334 }]);
+  for (const [strength, subitem, rate] of [['2.15', '1.2', '10.57'], ['3.5', '1.6', '33.11'], ['4.7', '1.11', '43.39']]) {
+    for (const date of ['2027-01-31', '2027-02-01', '2027-06-30']) {
+      const result = duty({ date, container_litres: '50', strength_percent: strength });
+      const [line] = result.return_lines;
+      assert.deepEqual([line.subitem, line.rate_per_litre_of_alcohol], [subitem, rate]);
+      assert.equal(result.rates.draught_beer_rates_to, '2027-07-31');
+      if (date > '2027-01-31') {
+        assert.equal(s5Code(() => duty({ date, container_litres: '1', strength_percent: strength })), 'alcohol_excise.rate_unpublished');
+      }
+    }
+  }
   assert.equal(s5Code(() => duty({ product: 'wine' })), 'alcohol_excise.not_excisable');
   assert.equal(s5Code(() => duty({ container_litres: '1', date: '2027-02-01' })), 'alcohol_excise.rate_unpublished');
   assert.equal(s5Code(() => duty({ container_litres: '1' }, { duty_paid: true })), 'input.field_unknown');

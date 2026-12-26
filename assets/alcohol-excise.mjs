@@ -4,7 +4,7 @@
 // Excise duty on beer, spirits and other excisable beverages entered for home consumption from 1 July 2022,
 // line by line at the rate in force on the day, with the remission for alcohol manufacturers under its
 // financial year cap and the refund of duty paid where that remission was available: the `alcohol-excise`
-// command of ryanduguid/australian-accounting (main at e1f5bee) ported line for line, with its inputs, rates,
+// command of ryanduguid/australian-accounting (originally at e1f5bee, checked against v2.3.7) ported, with its inputs, rates,
 // rounding and refusal codes in the order the command checks them. The command read, on 22 November 2026, the
 // Excise Tariff Act 1921 compilation 58 (1 July 2026), the Excise Act 1901 compilation 69 (27 August 2026), the
 // Excise Regulation 2015 compilations 4, 5 and 6, the ATO's Excise guidelines for the alcohol industry
@@ -36,6 +36,12 @@ export const ALCOHOL_PERIODS = [
 ].map(([from, to, notice, row]) => ({ from: /** @type {number} */ (parseDate(from)), to: /** @type {number} */ (parseDate(to)),
   notice, rates: new Map(row.split(' ').map((rate, i) => [/** @type {string} */ (SUBITEMS.at(i)), rate])) }));
 const LAST = ALCOHOL_PERIODS[ALCOHOL_PERIODS.length - 1].to;
+// Excise Tariff Act 1921 s 6L. These 3 rates stay fixed across the February 2027 indexation.
+// The financial year check still limits this calculator to 30 June 2027.
+export const DRAUGHT_BEER_LAST_DAY = '2027-07-31';
+const DRAUGHT_END = /** @type {number} */ (parseDate(DRAUGHT_BEER_LAST_DAY));
+const DRAUGHT = new Set(['1.2', '1.6', '1.11']);
+const DRAUGHT_PERIOD = { ...ALCOHOL_PERIODS[ALCOHOL_PERIODS.length - 1], from: LAST + 1, to: DRAUGHT_END };
 
 const PRODUCTS = ['beer', 'brandy', 'spirit', 'other_excisable_beverage'];
 const REFUSED = new Map([
@@ -181,8 +187,8 @@ export function alcoholExcise(call) {
       refuse('alcohol_excise.date_outside_year', `line ${i + 1}: date is outside the financial year ${year}; work each financial year apart, as the `
         + 'remission cap is yearly.');
     }
-    if (line.date > LAST) {
-      refuse('alcohol_excise.rate_unpublished', `line ${i + 1}: no rate is held for goods entered after ${formatDay(LAST)}; the rates are replaced `
+    if (line.date > LAST && (line.date > DRAUGHT_END || !DRAUGHT.has(line.subitem))) {
+      refuse('alcohol_excise.rate_unpublished', `line ${i + 1}: no rate is held for subitem ${line.subitem} after ${formatDay(LAST)}; the rates are replaced `
         + `on the February 2027 indexation day (Excise Tariff Act 1921 s 6A) and had not been published when this was checked on ${RATES_READ}.`);
     }
   }
@@ -191,7 +197,7 @@ export function alcoholExcise(call) {
   const worked = lines.map((line, i) => {
     // Beer's rate is on the alcohol above 1.15% (Schedule item 1): litres of alcohol = volume x (strength - 1.15) / 100.
     const lal = line.volume * (line.product === 'beer' ? line.strength - 1150n : line.strength);
-    const period = periodOn(line.date);
+    const period = line.date > LAST ? DRAUGHT_PERIOD : periodOn(line.date);
     const rate = rateOf(period, line.subitem);
     const g = groups.find((x) => x.subitem === line.subitem && x.remission === line.remission && rateOf(x.periods[0], x.subitem) === rate);
     if (g) {
@@ -214,7 +220,8 @@ export function alcoholExcise(call) {
       litres_of_alcohol_truncated: `${tenths / 10n}.${tenths % 10n}`, duty: shownCents(amount), remission: g.remission, lines: g.lines,
       notices: g.periods.map((p) => p.notice) };
   });
-  const rates = { rates_read: RATES_READ, rates_from: '2022-07-01', rates_to: formatDay(LAST) };
+  const rates = { rates_read: RATES_READ, rates_from: '2022-07-01', rates_to: formatDay(LAST),
+    draught_beer_rates_to: DRAUGHT_BEER_LAST_DAY };
   const facts = remissionFacts(fields, lines, bounds, year);
   if (!facts) {
     return { year, exciseDuty: Number(shownCents(duty)), netDuty: Number(shownCents(duty)),
@@ -320,6 +327,6 @@ export function alcoholExciseResult(value, aud) {
   }
   const principal = rows.push(['Net duty payable', a(r.amounts.net_duty)]) - 1;
   const note = r.rates.remission_cap ? `Remission cap ${a(r.rates.remission_cap)} for the year, ${a(r.rates.remission_cap_left)} left before these goods`
-    : 'Rates from the Commissioner’s notice in force on the day the goods are entered for home consumption';
+    : 'Rates from the Commissioner’s notices, including the draught beer freeze under section 6L';
   return { inputs: alcoholInputsText(input, aud), rows, principal, note };
 }
