@@ -713,7 +713,15 @@ fn the_aggregate_exempts_only_publication_uploads_and_scheduled_checks() {
         "\"$RUNNER_TEMP/release-policy\" check-gates .github/workflows/checks.yml checks-gates --exempt deploy --exempt fuzzing --exempt publication --exempt codecov --exempt cross-browser --exempt report-failure --exempt tested-tree --exempt deploy-tested\n"
     ));
     assert!(job(&workflow, "checks").contains("        part: [rest, links]\n"));
+    let tools = job(&workflow, "tools");
+    let render = tools.find("site-tools build_site\n").unwrap();
+    let inputs = tools.find("site-tools mutation_check --write ").unwrap();
+    let minify = tools.find("site-tools minify_site _site").unwrap();
+    assert!(render < inputs && inputs < minify);
     let mutations = job(&workflow, "mutations");
+    assert!(mutations.contains("          name: mutation-inputs\n"));
+    assert!(mutations.contains("          name: site-tools-Linux\n"));
+    assert!(mutations.contains("tar -xf \"$RUNNER_TEMP/mutation-inputs.tar\""));
     assert!(mutations.contains("        shard: [1, 2, 3, 4]\n"));
     assert!(mutations.contains("MUTATION_SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}"));
     assert!(mutations.contains("mutation_check --shard \"$MUTATION_SHARD\""));

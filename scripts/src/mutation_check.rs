@@ -28,7 +28,7 @@ pub use targeting::{
 };
 
 const TABLE: &str = include_str!("mutation_check/table.json");
-const USAGE: &str = "usage: site-tools mutation_check [--shard INDEX/TOTAL]\n";
+const USAGE: &str = "usage: site-tools mutation_check [--shard INDEX/TOTAL | --write INPUT_DIR]\n";
 
 /// The largest integer JavaScript holds exactly.
 const MAX_SAFE_INTEGER: u64 = (1 << 53) - 1;
@@ -302,12 +302,12 @@ impl Run<'_> {
     }
 }
 
-/// Copies the engines, their tests and the files they read into `work/template`.
-fn prepare_template(root: &Path, work: &Path, table: &Table) -> Result<PathBuf, String> {
-    let template = work.join("template");
+/// Copies the engines, their tests and the files they read into a new directory.
+fn prepare_template(root: &Path, template: PathBuf, table: &Table) -> Result<PathBuf, String> {
+    std::fs::create_dir(&template).map_err(io_error(&template))?;
     for folder in ["assets", "scripts"] {
         let path = template.join(folder);
-        std::fs::create_dir_all(&path).map_err(io_error(&path))?;
+        std::fs::create_dir(&path).map_err(io_error(&path))?;
     }
     let assets = root.join("assets");
     for entry in std::fs::read_dir(&assets).map_err(io_error(&assets))? {
@@ -497,7 +497,7 @@ pub fn main_with(
     builder.prefix("mutation-check-");
     let work = builder.tempdir().map_err(|e| e.to_string())?;
     let work = work.path();
-    let template = prepare_template(root, work, table)?;
+    let template = prepare_template(root, work.join("template"), table)?;
     let suites = run_baselines(runner, &template, table)?;
     let sources = read_sources(root, table)?;
     let (results, ready) = find_stale(table, &sources);
@@ -533,10 +533,25 @@ pub fn main_with(
     Ok(u8::from(failures > 0))
 }
 
+/// Share exactly the inputs used by check_site before the browser build minifies them.
+fn write_inputs(root: &Path, output: &Path, table: &Table) -> Result<u8, String> {
+    use crate::check_site::{Host, System, check_metadata_excluded};
+
+    let rendered = root.join("_site");
+    check_metadata_excluded(&rendered)?;
+    let mut host = System::new(root);
+    let checked = host.checked(&rendered)?;
+    prepare_template(&checked, output.to_path_buf(), table)?;
+    Ok(0)
+}
+
 pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
     let mut table = Table::embedded();
     match args {
         [] => {}
+        [flag, output] if flag == "--write" => {
+            return write_inputs(root, Path::new(output), &table);
+        }
         [flag, shard] if flag == "--shard" && table.select_shard(shard).is_some() => {}
         _ => {
             let _ = crate::print_text(USAGE, true);
