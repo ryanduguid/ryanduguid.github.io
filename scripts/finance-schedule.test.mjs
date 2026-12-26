@@ -1,0 +1,32 @@
+// Copyright 2026 Ryan Duguid
+// SPDX-License-Identifier: Apache-2.0
+
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { financeResult, financeSchedule, longDate, shortDate } from '../assets/finance-schedule.mjs';
+
+test('finance dates keep Australian month names and the UTC calendar day', () => {
+  assert.equal(shortDate('2028-02-29'), '29 Feb 2028');
+  assert.equal(longDate('2028-02-29'), '29 February 2028');
+  assert.equal(shortDate('invalid'), 'Invalid Date');
+  assert.equal(longDate(''), 'Invalid Date');
+});
+
+test('the schedule and journal show each payment, including the adjusted last payment and the balloon', () => {
+  const aud = (value) => `$${value.toFixed(2)}`;
+  for (const timing of ['advance', 'arrears']) {
+    const terms = { solve: 'payment', amount: '500000', rate: '6.5', payments: '260', payment: '', balloon: '10000',
+      balloonKind: 'amount', frequency: 'weekly', timing, start: '2026-07-01' };
+    const { rows, balloonRow, payment, finalPayment } = financeSchedule(terms);
+    assert.notEqual(finalPayment, payment);
+    const { schedule, journal } = financeResult(terms, aud, 'chattel-mortgage').tables;
+    assert.equal(schedule.length, rows.length + 1);
+    assert.equal(journal.length, schedule.length + 1);
+    for (const [i, row] of [...rows, balloonRow].entries()) {
+      const label = row === balloonRow ? 'Balloon' : String(row.period);
+      const date = shortDate(row.date);
+      assert.deepEqual(schedule[i], [label, date, aud(row.opening), aud(row.payment), aud(row.interest), aud(row.principal), aud(row.closing)]);
+      assert.deepEqual(journal[i], [date, label, aud(row.principal), aud(row.interest), aud(row.payment)]);
+    }
+  }
+});

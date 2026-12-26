@@ -267,10 +267,16 @@ export function interestByIncomeYear(terms, schedule = financeSchedule(terms)) {
 const SOLVED = { payment: 'the payment', amount: 'the amount financed', term: 'the number of payments', rate: 'the rate' };
 /** The agreement types the hire purchase page takes, and the account its payments reduce. */
 const AGREEMENTS = { 'hire-purchase': ['hire purchase', 'Hire purchase liability'], 'chattel-mortgage': ['chattel mortgage', 'Chattel mortgage loan'] };
-/** A date as the tables write it: '1 Aug 2026'. @param {string} iso */
-export const shortDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-/** A date as a sentence writes it: '1 August 2026'. @param {string} iso */
-export const longDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+/** @param {'short' | 'long'} month */
+function dateFormatter(month) {
+  const format = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month, year: 'numeric', timeZone: 'UTC' });
+  return (/** @type {string} */ iso) => {
+    const time = Date.parse(`${iso}T00:00:00Z`);
+    return Number.isNaN(time) ? 'Invalid Date' : format.format(time);
+  };
+}
+export const shortDate = dateFormatter('short');
+export const longDate = dateFormatter('long');
 
 /** The page's result for one schedule: its inputs sentence, summary rows with the solved figure
  * emphasised, a note, the tables and a CSV. On the hire purchase page `agreement` names the
@@ -297,9 +303,17 @@ export function financeResult(terms, aud, agreement = null) {
     .filter(Boolean);
   // The balloon's own row, last, labelled in place of a payment number.
   const all = [...r.rows.map((row) => ({ ...row, label: String(row.period) })), ...(r.balloonRow ? [{ ...r.balloonRow, label: 'Balloon' }] : [])];
+  // Each payment opens at the previous closing balance, including the balloon.
+  let opening = aud(r.amount);
+  const regular = aud(r.payment);
   /** @type {Record<string, string[][]>} */
-  const tables = { schedule: all.map((row) => [row.label, shortDate(row.date), aud(row.opening), aud(row.payment),
-    aud(row.interest), aud(row.principal), aud(row.closing)]) };
+  const tables = { schedule: all.map((row) => {
+    const closing = aud(row.closing);
+    const payment = row.payment === r.payment ? regular : aud(row.payment);
+    const cells = [row.label, shortDate(row.date), opening, payment, aud(row.interest), aud(row.principal), closing];
+    opening = closing;
+    return cells;
+  }) };
   const money = (/** @type {number} */ value) => value.toFixed(2);
   const csv = ['Currency,AUD', 'Planning estimate; interest rounded half up to the cent each period; the last payment takes the rounding',
     ...(agreement ? [`Agreement,${AGREEMENTS[agreement][0]}`] : []),
@@ -312,7 +326,7 @@ export function financeResult(terms, aud, agreement = null) {
     const years = Object.entries(interestByIncomeYear(terms, r));
     tables.years = years.map(([year, interest]) => [year, aud(interest)]);
     const account = AGREEMENTS[agreement][1];
-    tables.journal = [...all.map((row) => [shortDate(row.date), row.label, aud(row.principal), aud(row.interest), aud(row.payment)]),
+    tables.journal = [...tables.schedule.map(([label, date, , payment, interest, principal]) => [date, label, principal, interest, payment]),
       ['Total', '', aud(r.amount), aud(r.totalInterest), aud(r.totalPaid)]];
     csv.push('', 'Income year,Interest', ...years.map(([year, interest]) => `${year},${money(interest)}`), '',
       `Date,Payment,Debit ${account},Debit interest expense,Credit bank`,
