@@ -52,6 +52,16 @@ Official comparison on 13 November 2026, on one fictional input: for $1,000 fixe
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How are break-even units and sales calculated?
+
+Break-even units equal fixed costs divided by contribution per unit (price less variable cost per unit), rounded up to a whole unit. Break-even sales multiply those whole units by the selling price.
+
+### What happens if the selling price is at or below variable cost per unit?
+
+No break-even point exists because each unit generates zero or negative contribution towards fixed costs. Keep price and variable cost on a consistent GST basis and product mix.
+
 ## Related
 
 - Margin and markup calculator

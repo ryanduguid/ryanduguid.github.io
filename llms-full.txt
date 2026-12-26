@@ -7159,6 +7159,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+26 December 2026 | Added Common questions and matching FAQPage structured data to the remaining 58 business calculators, completing FAQ coverage across all 135 calculators (25 individual tax calculators and 110 business calculators).
 26 December 2026 | Corrected ATO return labels in the government super calculator (IT3 and IT7, replacing IT7 and IT8), clarified the 2027-28 projection note in the borrowing expenses calculator, updated Privacy, docs/agent-tooling.md, Works with Claude, the MCP Server Card and llms.txt for live aus-accounting-connector/v0.4.0 (serve-until=2027-06-30, with the 31 March 2027 00:00 UTC GIC cut-off scoped to calc_payday_super_deadline, the 3 interest-bearing worksheet kinds inside calculate_tax_worksheet failing closed and get_data_freshness reporting OUTSIDE_RECORDED_PERIOD) and added Common questions and matching FAQPage structured data to all 3 Works with guides.
 25 December 2026 | Added Common questions and matching FAQPage structured data to 40 more calculators (adding the final 18 individual tax calculators to complete all 25, plus 22 more business calculators, bringing total FAQ coverage to 77 calculators), recorded published aus-accounting-connector/v0.4.0 as awaiting production deploy on Works with Claude and llms.txt (whilst live /mcp remains v0.3.0) and updated Evidence for Release Policy v0.20.0.
 25 December 2026 | Added Works with MYOB for local Payday Super CSV checks (--vendor myob-ar and --vendor myob-business), listed Monthly Close Controls in /.well-known/mcp.json and updated llms.txt to name the study loan repayment and transfer duty tables amongst the source-quoted rate tables.
@@ -7569,6 +7570,8 @@ Published 30 August 2026. Last reviewed 26 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- business calculators: https://duguid.com.au/tools/business-calculators/
+- individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - government super calculator: https://duguid.com.au/tools/individual-tax/government-super/
 - borrowing expenses calculator: https://duguid.com.au/tools/business-calculators/borrowing-expenses/
 - Privacy: https://duguid.com.au/privacy/
@@ -7577,8 +7580,6 @@ Published 30 August 2026. Last reviewed 26 December 2026.
 - llms.txt: https://duguid.com.au/llms.txt
 - aus-accounting-connector/v0.4.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.0
 - Works with: https://duguid.com.au/works-with/
-- individual tax calculators: https://duguid.com.au/tools/individual-tax/
-- business calculators: https://duguid.com.au/tools/business-calculators/
 - Evidence: https://duguid.com.au/evidence/
 - Release Policy v0.20.0: https://github.com/ryanduguid/release-policy/releases/tag/v0.20.0
 - Works with MYOB: https://duguid.com.au/works-with/myob/
@@ -12735,6 +12736,16 @@ A share over 100% is refused | $100.00 at 100.01% | Refused: enter an amount bet
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the business use share calculator apportion a cost?
+
+The calculator multiplies an eligible cost by your stated business use percentage divided by 100, rounded to the cent. No statutory rate or cents-per-kilometre table is applied.
+
+### Does this calculator decide deductibility or record adequacy?
+
+No. The business use share calculator splits one entered cost only; it does not test deductibility, depreciation or whether your records substantiate the percentage.
+
 ## Related
 
 - Deductions questions
@@ -12810,6 +12821,16 @@ Nil cost gives no markup | Sales $50.00, cost $0.00 | Profit $50.00, margin 100.
 Official comparison on 13 November 2026, on one fictional input: for $450,000 total revenue and $300,000 cost of goods sold, the Business Queensland gross profit and gross profit margin calculators gave a gross profit of $150,000 and a gross profit margin of 33.33%, and this calculator gave profit $150,000.00, margin 33.33%. Business Queensland ignored the cents in amounts entered, so this input is in whole dollars; the 2 agree on it. This records that date only and is not a standing match.
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What is the difference between gross profit margin and markup?
+
+Gross profit equals sales less direct cost. Margin divides gross profit by sales (times 100), whereas markup divides gross profit by direct cost (times 100), using a consistent GST basis for both figures.
+
+### What happens when sales or direct cost is zero?
+
+A zero denominator leaves the corresponding percentage undefined rather than returning zero or infinity.
 
 ## Related
 
@@ -12889,6 +12910,16 @@ Official comparison on 13 November 2026, on one fictional input: for $1,000 fixe
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How are break-even units and sales calculated?
+
+Break-even units equal fixed costs divided by contribution per unit (price less variable cost per unit), rounded up to a whole unit. Break-even sales multiply those whole units by the selling price.
+
+### What happens if the selling price is at or below variable cost per unit?
+
+No break-even point exists because each unit generates zero or negative contribution towards fixed costs. Keep price and variable cost on a consistent GST basis and product mix.
+
 ## Related
 
 - Margin and markup calculator
@@ -12961,6 +12992,16 @@ An exact half cent rounds up | Costs $20.15, profit $0.00, 2 hours | Rate $10.08
 A rate rounds up so the hours cover the total | Costs $100.00, profit $0.00, 3 hours | Rate $33.34
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does the hourly pricing calculator set a required rate?
+
+The required hourly rate equals (annual costs plus target annual profit) divided by annual billable hours, rounded up to the next cent. Include owner remuneration in costs, exclude non-billable hours and add GST separately.
+
+### Does the hourly pricing calculator check market or award rates?
+
+No. The hourly pricing calculator applies no statutory rate, award minimum or market benchmark and does not test customer demand.
 
 ## Related
 
@@ -13061,6 +13102,16 @@ A margin of 100% is refused | 10 hours at $100.00 an hour, 100% margin, rounded 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Why does a 40% margin produce a higher hourly rate than a 40% markup?
+
+A margin is a share of the final fee, so per-occurrence fee equals hours times complexity factor times rate divided by (1 − margin) times (1 + scope buffer), before rounding up to the chosen step. On a $95 cost, a 40% margin yields $158.33 an hour rather than $133.00.
+
+### How are monthly instalments rounded so they match the total fee?
+
+Each instalment divides the GST-inclusive total evenly and rounds down to the cent, adding any leftover cents to the first instalment. Instalments therefore sum exactly to the total fee.
+
 ## Related
 
 - Hourly pricing calculator
@@ -13141,6 +13192,16 @@ Cost above budget is unfavourable | Actual $110.00, budget $100.00, cost | Diffe
 A nil budget has no percentage | Actual $10.00, budget $0.00, income | Difference $10.00, no percentage, Favourable
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### When is a budget variance marked favourable or unfavourable?
+
+Variance equals actual less budget, and percentage equals variance divided by absolute budget times 100. Positive income variances and negative cost variances are favourable; negative income and positive cost variances are unfavourable.
+
+### What happens when the budget line equals zero?
+
+A zero budget leaves the variance percentage undefined because division by zero has no valid percentage comparison.
 
 ## Related
 
@@ -13245,6 +13306,16 @@ Official comparison on 5 November 2026, on one fictional input: for $100,000 at 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the loan repayment schedule handle payments in advance versus arrears?
+
+Arrears payments fall at each period’s end, with a balloon due alongside the last payment. Advance payments fall at each period’s start (so payment 1 carries no interest), with the balloon due one period after the last payment.
+
+### Why does the final loan payment differ slightly from earlier payments?
+
+Each regular payment and each period’s interest round half up to the cent once. The final payment absorbs any leftover rounding cents so an arrears schedule closes on the balloon (or, in advance, on the balloon’s rounded value 1 period earlier).
+
 ## Related
 
 - Hire purchase and chattel mortgage schedule
@@ -13330,6 +13401,16 @@ A residual equal to the amount financed leaves interest only | $1,000.00 finance
 A payment that does not cover the interest never reaches the residual | $60,000.00 financed, 7.5% a year, monthly payments, $375.00 each, balloon $18,000.00, from 2026-07-01; working out the number of payments | Refused: the payment does not cover a period’s interest, so the balance never falls to the balloon
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does Division 240 treat a hire purchase agreement for income tax?
+
+Under Division 240 of the ITAA 1997, the hirer is treated as owning the goods under a notional loan equal to the price less amounts paid at or before the start. Each payment’s notional interest accrues at the implicit rate; the calculator sums it across 1 July to 30 June income years, splitting straddling periods by days.
+
+### Why can this page differ by a few cents from the hire-purchase-schedule CLI command?
+
+The browser calculator keeps each period’s interest rounded on its own, puts rounding cents in the final payment and splits straddling 30 June periods by days. The CLI command runs monthly, adjusts each month’s interest for rounding and reports straddling months separately.
 
 ## Related
 
@@ -14233,6 +14314,16 @@ A register first valid 5 years back has lapsed | Register, $2,500.00 over 183 da
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What is the car parking threshold for the FBT year ending 31 March 2027?
+
+Under section 39A(1)(a)(iii) of the FBTAA 1986, a car parking fringe benefit arises only if a commercial parking station within 1 km charged a lowest all-day fee above $11.48 on Wednesday 1 April 2026. Fees of $11.48 or less produce nil taxable value (refused under the spaces method).
+
+### Which 5 FBT car parking valuation methods does this calculator support?
+
+The calculator supports the commercial parking station, market value, average cost, 12-week register (valid for its first year plus 4 more) and spaces methods for 1 April 2026 to 31 March 2027, subtracting employee contributions where applicable.
+
 ## Related
 
 - FBT rate and gross-up rates
@@ -14317,6 +14408,16 @@ An unsupported FBT year is refused | 2016-17, waived $5,000.00, employment-relat
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How is a debt waiver fringe benefit grossed up and taxed?
+
+Under sections 14, 15 and 149A of the FBTAA 1986 (2017-18 to 2026-27), taxable value equals the waived payment or repayment with no recipient contribution or otherwise deductible reduction. GST does not affect the taxable value, so it always uses the exact Type 2 gross-up (1 ÷ 0.53, published as 1.8868) and 47% FBT.
+
+### Is a genuine commercial bad debt write-off subject to FBT?
+
+No. A bad debt written off solely for commercial reasons after reasonable recovery attempts, as for a non-employee debtor, is not provided in respect of employment and returns nil taxable value and nil FBT.
+
 ## Related
 
 - FBT rate and gross-up rates
@@ -14399,6 +14500,16 @@ A deduction above the part the employee bore is refused | external, expenditure 
 The otherwise deductible rule for an in-house expense payment is refused, not applied | in-house-other, expenditure $100.00, paid $100.00, contribution $0.00, income use 50%, deduction $0.00, price $0.00, notional value $100.00, in-house reduction left $0.00 | Refused: this calculator does not apply the otherwise deductible rule to an in-house expense payment (subparagraph 24(1)(b)(i)): enter 0% income use and no deduction
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does the otherwise deductible rule apply to external expense payments?
+
+Under section 24(1) of the FBTAA 1986 (year ending 31 March 2027), the notional deduction equals the once-only deduction the employee could have claimed unreimbursed less any deduction for the part they bore. Taxable value is payment less contribution and notional deduction, floored at zero.
+
+### Does the $1,000 in-house reduction apply to salary-packaged expense payments?
+
+No. Section 62(2) excludes benefits provided under a salary packaging arrangement from the employee’s $1,000 annual in-house fringe benefit reduction.
 
 ## Related
 
@@ -14494,6 +14605,16 @@ Invalid state code under indexed rule is refused with section 28(5) territory ma
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How is a non-remote housing fringe benefit indexed after its base year?
+
+Under Division 6 for the FBT year ending 31 March 2027, a base year annualises market rent across 365 days. For up to 9 following years, Table 11 state factors index that value (NSW 1.040, VIC 1.044, QLD 1.051, SA 1.051, WA 1.073, TAS 0.999, NT 1.029 and ACT 1.007). A rent change of 10% or more from a material alteration starts a new base year.
+
+### How are caravans or hotel units provided by an accommodation business valued?
+
+Under paragraph 26(1)(b) of the FBTAA 1986, caravans, mobile homes and hotel, motel, hostel or guesthouse units provided by an accommodation business are valued at 75% of market rent if the benefit would otherwise be an in-house residual benefit, or 100% otherwise.
+
 ## Related
 
 - FBT rate and gross-up rates
@@ -14585,6 +14706,16 @@ One cent above the reporting threshold | other, year ending 31 March 2027, allow
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What are the statutory normal food costs and 2026-27 reasonable food amounts for LAFHA?
+
+Under section 136 and Division 7 of the FBTAA 1986, statutory normal food costs are $42 per adult and $21 per child each week, less any normal food costs already deducted when setting the allowance (floored at zero). That balance comes off the food component (floored at zero) and exempt food is capped at substantiated food expenses. For the FBT year ending 31 March 2027, TD 2026/2 sets weekly Australian substantiation amounts of $353 for 1 adult, $177 per extra adult and $89 per child.
+
+### Do qualifying FIFO and DIDO employees need to maintain an Australian home for 12 months?
+
+No. Section 31A sets separate rules for qualifying fly-in fly-out and drive-in drive-out employees, so the section 31 Australian home maintenance and 12-month location tests do not apply. Other non-qualifying periods fall under section 31B and tax the full allowance.
+
 ## Related
 
 - FBT rate and gross-up rates
@@ -14664,6 +14795,16 @@ A $20,000 loan owed for 100 days accrues by the day | Daily balances $2,000,000.
 A deduction above the interest accrued is refused | Daily balances $18,250,000.00, accrued $1,000.00, income use 60%, deduction $1,000.01, at 8.27% | Refused: the deduction for the interest accrued cannot be more than that interest
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What is the statutory FBT benchmark interest rate for the year ending 31 March 2027?
+
+ATO FBT rates and thresholds Table 10 sets the statutory interest rate at 8.27% for 1 April 2026 to 31 March 2027. Notional interest equals the sum of daily closing balances times 8.27% divided by 365; gross taxable value is notional interest less interest actually accrued, floored at nil.
+
+### How does the otherwise deductible rule reduce a loan fringe benefit?
+
+Under section 19 of the FBTAA 1986, where the employee (not an associate) uses part of the loan to produce assessable income, the notional deduction equals notional interest times the income-use share less the deduction for interest accrued, floored at nil.
 
 ## Related
 
@@ -14750,6 +14891,16 @@ A nil first year is refused as unsupported, not let through the 20% rule | Regis
 A register first valid 5 years back has lapsed | Register, expenses $1,500.00, $400.00 of $1,000.00, first valid 2022, earlier years $1,000.00 and $1,000.00 and $1,000.00 and $1,000.00 and $1,000.00 | Refused: the register must have been first valid for an FBT year ending 31 March 2023 to 2027
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How do the 50/50 split and 12-week register methods differ under Division 9A?
+
+For 1 April 2026 to 31 March 2027, both methods start from total meal entertainment expenses for employees, associates and clients less unreimbursed contributions by employees and their associates. Section 37BA sets taxable value at 50%, whilst section 37CB multiplies expenses by the register’s employee-and-associate benefit share.
+
+### When does a 12-week meal entertainment register expire?
+
+Under subsection 37CD(1), a register is valid for its first FBT year and the 4 years after it (so a register first valid before the year ending 31 March 2023 is refused). Under subsection 37CD(3), a register also expires at the end of any year whose expenses exceed those of its first valid year by more than 20%.
 
 ## Related
 
@@ -15057,6 +15208,16 @@ More than the $1,000 in-house reduction is refused | in-house-other, price $0.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How are in-house goods you manufacture valued under section 42(1)?
+
+Outside salary packaging (year ending 31 March 2027), manufactured goods use the lowest arm’s length price if sold identically to the trade, 75% of the lowest public price if sold to the public or otherwise 75% of notional value. Salary-packaged in-house property uses notional value with no $1,000 section 62 reduction.
+
+### Does the otherwise deductible rule apply to depreciating property costing $301 or more?
+
+No. ATO FBT guide section 17.5 states the otherwise deductible rule excludes decline-in-value deductions unless the property costs less than $301 (enter 0% income use for depreciating assets costing $301 or more), so only once-only deductions qualify.
+
 ## Related
 
 - FBT rate and gross-up rates
@@ -15146,6 +15307,16 @@ Period benefit crossing 31 March is explicitly refused (section 46) | external-e
 Airline transport or specialist residual valuation is explicitly refused (ss 48(ab), 49(ab)) | specialist-airline-transport, non-period, amount $1,000.00, contribution $0.00, s 62 left $0.00, Type 1; FBT year ending 31 March 2027 | Refused: this calculator does not value airline transport (paragraphs 48(ab) and 49(ab)) or other specialist residual valuation concessions: value the benefit separately under its specific provision
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### Do all in-house residual fringe benefits take 75% of their value?
+
+No. For the FBT year ending 31 March 2027, salary-packaged in-house residual benefits take 100% of notional value with no $1,000 section 62 reduction. Outside salary packaging, identical public offerings take 75% of lowest arm’s length public price and other items take 75% of notional value.
+
+### How are regular billing-period residual benefits split across 31 March?
+
+Under sections 46(2) and 149(1)(b) of the FBTAA 1986, regular billing-period residual benefits are provided when payment is due and payable, so bills must not be split across 31 March. Use the non-period rule in the FBT year due; continuous non-billing spans crossing 31 March are refused.
 
 ## Related
 
@@ -15247,6 +15418,16 @@ A modified vehicle without the manufacturer’s figures is refused | Passenger b
 Another body under 1 tonne is refused | Another body, 5 seats, gross vehicle mass 3,000 kg, kerb weight 2,135 kg, 2026-27, price $75,000.00 | Refused: whether this body was designed principally to carry passengers turns on its appearance, marketing and specifications (TD 94/19), which this page does not weigh
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does section 995-1 define a car for income tax, GST and FBT?
+
+A motor vehicle other than a motorcycle is a car if designed to carry under 1 tonne (GVM less kerb weight) and fewer than 9 passengers including the driver. For dual cabs, MT 2024 treats passenger design as met when seats at 68 kg each outweigh remaining load capacity.
+
+### How does the luxury car tax definition of a car differ from the income tax car limit?
+
+Luxury car tax uses its own car definition of under 2 tonnes load and fewer than 9 passengers. For passenger bodies, section 40-230 caps the first element of cost at the car limit, and GST Act section 69-10 caps the GST credit at 1/11 of that limit when price exceeds it; utes and vans are left undecided above the limit.
 
 ## Related
 
@@ -15434,6 +15615,16 @@ A failed Gateway 2 is refused | 2020-21 rates; Gateway 2 failed; IPP $330,000.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does paragraph 85 of PCG 2021/4 measure tax paid on professional firm income?
+
+Each recipient’s counted tax is the larger of tax on firm income less firm deductions alone and incremental tax (tax on all income less tax without firm amounts), excluding levies and offsets. Individuals use the resident scale; companies use 26% (2020-21) or 25% (from 2022-23) for base rate entities and 30% otherwise.
+
+### What are the 3 risk factors scored by this calculator?
+
+Factor 1 measures the IPP’s share of collective firm income; Factor 2 measures total counted tax divided by collective firm income (effective tax rate); optional Factor 3 compares the IPP’s firm income against your chosen benchmark. Individual scores follow Table 1 and combined scores map to Table 2 zones (100% returned is green).
+
 ## Related
 
 - PCG 2021/4 risk scorer
@@ -15516,6 +15707,16 @@ A nil debt has nothing to pay by instalments | $0.00 from 2026-10-01, 3 monthly 
 More than 120 instalments | $1,000.00 from 2026-10-01, 121 weekly instalments, 11.93% assumed after the table | Refused: enter a whole number between 1 and 120
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does general interest charge compound on an ATO payment plan?
+
+Under sections 8AAC and 8AAD of the Taxation Administration Act 1953, GIC compounds daily on unpaid tax plus earlier unpaid GIC at each quarter’s annual rate divided by 365 (or 366 in a leap year). Published quarterly rates run through March 2027 (11.51% for October to December 2026 and 11.93% for January to March 2027); later days use your assumed rate.
+
+### How are equal instalments rounded in the payment plan calculator?
+
+Equal weekly, fortnightly or monthly instalments round down to the cent, leaving any rounding balance in the final instalment so total payments clear the debt and accrued GIC exactly.
 
 ## Related
 
@@ -16206,6 +16407,16 @@ A payday before 1 July 2025 is refused | payday 30 June 2025; base rate $30.00 a
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Does the 12% super guarantee apply to overtime hours?
+
+No. Under the Superannuation Guarantee (Administration) Act 1992, the 12% rate applies to ordinary time earnings (including casual loading, shift loading on ordinary hours and paid leave) and excludes overtime hours. This calculator covers paydays from 1 July 2025 to 30 June 2027 (as qualifying earnings from 1 July 2026).
+
+### How does the calculator handle leave loading when calculating super?
+
+Annual leave loading is included in ordinary time earnings unless the entire loading compensates for lost overtime; a loading paid only partly for lost overtime is counted in full.
+
 ## Related
 
 - Staff cost calculator
@@ -16280,6 +16491,16 @@ A month’s share rounds half up | Wages $51.30, super $0.00, other $0.00 | Annu
 Annual costs add before spreading | Wages $80,000.00, super $9,600.00, other $1,000.00 | Annual $90,600.00, monthly $7,550.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does the staff cost calculator compute annual and monthly cost?
+
+Annual cost adds wages, your entered super amount and other annual costs such as insurance, payroll tax, relief staff and equipment; monthly average divides that total by 12. Exclude paid leave already included in salary.
+
+### Does this calculator compute the 12% super guarantee or payroll tax?
+
+No. The staff cost calculator sums the figures you enter only and applies no statutory super guarantee, payroll tax or award rate.
 
 ## Related
 
@@ -16386,6 +16607,16 @@ One cent more than the inventory: refused | 2025-26; P Ltd holds 80% of S Ltd, b
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which accounting standards govern the consolidation eliminations calculator?
+
+For 2020-21 to 2026-27, the calculator applies AASB 10 (intra-group eliminations and unrealised profit), AASB 3 (goodwill and non-controlling interest at acquisition) and AASB 112 (deferred tax on eliminated unrealised profit). The JSON output records each journal’s authority (AASB 112 carries no paragraph on unrealised profit); the page table omits that column.
+
+### Does this calculator model ITAA 1997 Part 3-90 tax consolidation?
+
+No. The consolidation eliminations calculator produces accounting consolidation journals under AASB 10, AASB 3 and AASB 112 only; it does not perform income tax consolidation under Part 3-90 of the ITAA 1997.
+
 ## Related
 
 - Deferred tax calculator
@@ -16469,6 +16700,16 @@ A royalty under $1 is disregarded | 2024-25; royalty of $0.99; no treaty rate | 
 Section 12-300 caps interest at a 5% treaty rate less $40 already withheld | 2026-27; interest of $1,000.00; treaty rate 5%; already withheld $40.00 | Withholding base $1,000.00, amount to withhold $10.00, net payment $950.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What withholding rates apply to dividends, interest and royalties under Subdivision 12-F?
+
+For 2024-25 to 2026-27, the calculator drops cents from the base (under $1 is nil) and applies 30% to royalties and the unfranked, non-conduit-foreign-income part of dividends (or a stated treaty rate), or always 10% to interest, again dropping cents. A treaty rate on interest lowers only the section 12-300 cap.
+
+### Which foreign payments are outside this calculator?
+
+The calculator excludes managed investment trust fund payments (Subdivision 12-H), casino gaming junkets, entertainment or sports payments, construction payments, foreign resident capital gains withholding and non-cash benefits.
 
 ## Related
 
@@ -16705,6 +16946,16 @@ Worksheet 2 answered with Worksheet 1’s winding up question in place of the gi
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which 3 ATO endorsement review worksheets does this page implement?
+
+The worksheet covers ATO Worksheet 1 (NAT 11685, DGR endorsed as a whole), Worksheet 2 (NAT 11686, fund, authority or institution) and NAT 74110 (income tax exempt charity). Each question maps to ITAA 1997 entitlement provisions, with ‘No’ actions citing TAA 1953 Schedule 1.
+
+### What happens if a DGR answers No on receipts or a winding up clause?
+
+A ‘No’ on issuing receipts requires immediate correction because the Commissioner may revoke endorsement, whereas a missing winding up clause under section 30-125(1)(c) returns ‘not entitled’ and requires written notice to the ATO. Cancelled ABNs end endorsement without entity notice.
+
 ## Related
 
 - ABN and ACN check digit checker
@@ -16788,6 +17039,16 @@ The same ACN with its last digit one higher fails | ACN (9 digits) ‘004 085 61
 Eight digits are not an ACN | ACN (9 digits) ‘00408561’ | MALFORMED, not formatted
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does the ABN check digit algorithm work?
+
+ABN Lookup’s modulus 89 rule subtracts 1 from the first digit of the 11-digit number, weights the digits 10, 1, 3, 5, 7, 9, 11, 13, 15, 17 and 19, and checks whether the sum divides evenly by 89. A leading zero fails automatically.
+
+### Does a passing ABN or ACN check digit prove a business is active or GST-registered?
+
+No. The check is arithmetic only and calls no external register; unissued numbers can still pass. Search ABN Lookup for ABN status, entity name and GST registration, or ASIC’s registers for a company.
 
 ## Related
 
@@ -16899,6 +17160,16 @@ A receipt delayed into week 13 is not deferred | Opening -$50.00, buffer $100.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate. Use Save inputs to download a local scenario file, then Load inputs to resume it.
 
+## Common questions
+
+### How does the 13-week cash forecast calculate the funding gap?
+
+Weekly closing cash equals opening cash plus receipts less payments, rolling into the next week. The funding gap equals your target minimum buffer less the lowest opening or weekly closing cash balance, floored at zero.
+
+### What happens when a delayed receipt falls after week 13?
+
+A receipt delayed past week 13 is reported separately and excluded from weekly closing balances. Weekly totals can also conceal shortages occurring inside a week.
+
 ## Related
 
 - Profit vs cash flow worked example
@@ -16983,6 +17254,16 @@ A second amendment counts subsection (1BA) from the assessment amended | Amended
 Subsection (1C) counts subsection (1B) from the first assessment | Amended income tax assessment, 4 years, notice 1 June 2028, notice of the assessment amended 10 January 2028, first notice 1 March 2024 | Subsection 14ZW(1B), 60 days after the amended notice Monday 31 July 2028, original period ends Wednesday 1 March 2028, period ends Monday 31 July 2028, last day Monday 31 July 2028
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What objection periods apply under section 14ZW of the Taxation Administration Act 1953?
+
+Income tax assessments allow 2 years under ITAA 1936 subsection 170(1) items 1, 2, 3 or 3A and 4 years otherwise; FBT assessments allow 4 years; other decisions allow 60 days. Amended assessments allow the later of 60 days after the amendment notice and the original period (from the first assessment for 4-year periods, or the assessment amended for 2-year periods).
+
+### What happens if an objection deadline lands on a weekend or public holiday?
+
+Under section 36(2) and (3) of the Acts Interpretation Act 1901, the deadline moves to the next day that is not a Saturday, Sunday, public holiday in the relevant place or whole-day office closure. Each period starts the day after notice is given; this checker adjusts weekends only and leaves public holidays for you to check.
 
 ## Related
 
@@ -17414,6 +17695,16 @@ Western Australia, $40,000: the sliding rate of 5% | WA; passenger vehicle; duti
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the calculator handle Victorian green cars and NT electric vehicles in 2026-27?
+
+Victoria charges $8.40 per $200 (or part) throughout for a green or primary producer’s car, instead of stepping up to $10.40 above $80,809, $14 above $100,000 and $18 above $150,000. The Northern Territory exempts the first $50,000 of an electric vehicle before charging $3 per $100 (or part).
+
+### Which vehicles are excluded from the motor vehicle duty calculator?
+
+The calculator covers whole-dollar passenger vehicles with a 2026-27 duty date only and refuses motorcycles, goods and commercial vehicles, buses, heavy vehicles, trailers and special or conditionally registered vehicles. WA rounds duty down to 5 cents, whilst ACT rates depend on emissions category and DI2026-154 from 1 February 2027.
+
 ## Related
 
 - Luxury car tax calculator
@@ -17496,6 +17787,16 @@ South Australia: 11%, rounded to the cent | SA Insurance other than life insuran
 New South Wales Type C taken out before 2018: 2.5% | NSW Type C; premium $2,000.00; effected 2026-09-01; policy taken out 2017-06-30 | Duty $50.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What general insurance duty rates apply across Australian states and territories in 2026-27?
+
+NSW charges 9% (Type A), 5% (Type B) or 2.5% (pre-2018 Type C); Victoria 10% (7% business); Queensland 9% (10 cents CTP); WA, Tasmania and NT 10%; South Australia 11%; and ACT nil (abolished 1 July 2017). Duty rounds half up to the cent.
+
+### Why does the calculator refuse a Northern Territory policy longer than one year?
+
+Schedule 1 clause 6(3) of the Stamp Duty Act 1978 (NT) leaves the charge on a whole-term premium over one year unsettled, so the calculator refuses multi-year NT policies. It also excludes GST and fire services levy.
 
 ## Related
 
@@ -17600,6 +17901,16 @@ Windfall gains tax on a $400,000 uplift: 62.5% over $100,000 | 2026 windfall gai
 2027 windfall gains tax on a $500,000 uplift: 50% of the whole uplift | 2027 windfall gains tax; $1,000,000.00 to $1,500,000.00 | Total $250,000.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What rates apply to Victorian vacant residential land tax in 2025, 2026 and 2027?
+
+Under section 35(3) of the Land Tax Act 2005 (Vic), vacant residential land tax is 1% of capital improved value in the first liable year, 2% in a second consecutive year and 3% from the third. Undeveloped residential land and section 88EB concessions pay 1% from 2026; owners must notify the State Revenue Office by 15 February 2027 (section 34G(1) says before 15 February) for land vacant in 2026.
+
+### What are the Victorian windfall gains tax bands and why is CIPT nil from 2025 to 2027?
+
+Windfall gains tax ignores negative uplifts per title and charges nil up to $100,000 taxable uplift, 62.5% of the uplift over $100,000 below $500,000 and 50% of the whole uplift from $500,000. Commercial and industrial property tax is nil for 2025 to 2027 because no land entered before 1 July 2024 and the 10-year transition has not ended.
 
 ## Related
 
@@ -18216,6 +18527,16 @@ An application on 30 June 2027, the last day of 2026-27, at the 2026-27 caps and
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What are the Help to Buy equity share, deposit and income limits for 2026-27?
+
+Under the Help to Buy Program Directions 2025, the Commonwealth contributes 5% to 30% for existing homes (5% to 40% new), requiring a 2% minimum deposit of purchase price and 20% combined against the lender’s valuation. Indexed 2026-27 income caps are $103,000 single and $165,000 single parent or joint ($100,000 and $160,000 in 2025-26).
+
+### What happens if the lender’s valuation is lower than the purchase price?
+
+Under section 25(3) of the Directions, Housing Australia may increase the Commonwealth’s percentage share at settlement so its equity keeps the dollar value of its contribution.
+
 ## Related
 
 - Home Guarantee Scheme calculator
@@ -18321,6 +18642,16 @@ Northern Territory capital city $700,000 home from 1 July 2026: within the $750,
 Exact 95% ratio before 1 July 2026: refused under the earlier ‘between’ wording | 2025-26 First Home Guarantee; New South Wales: capital city and regional centre, property value $1,500,000.00, loan $1,425,000.00, 2 borrowers, issued 2 March 2026 | Refused: not computed: before 1 July 2026 s 29C(2)(i) and (2B)(c) required a ratio 'between' 80 and 95 per cent, which does not settle a ratio of exactly 95
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What loan-to-value ratios apply to the First Home and Family Home Guarantees?
+
+Under Part 5A of the Housing Australia Investment Mandate Direction 2018 (from 1 October 2025), unrounded LVR must exceed 80%, up to 95% for the First Home Guarantee (up to 2 borrowers) and 98% for the Family Home Guarantee (1 borrower). Before 1 July 2026, the calculator refuses exact 80%, 95% or 98% ratios because subsections 29C(2)(i) and 29C(2B)(c) required a ratio ‘between’ those bounds.
+
+### When did the Northern Territory price caps split under the Home Guarantee Scheme?
+
+From 1 July 2026 under F2026L00542 section 46, the Northern Territory split into capital city ($750,000) and other areas ($600,000). The calculator covers First Home and Family Home Guarantees only, excluding New Home Guarantee and the closed Regional stream.
 
 ## Related
 
@@ -22417,6 +22748,16 @@ A defined benefit plan is refused | 2025-26; Annual leave: annual leave, 152 hou
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How are short-term and long-term leave provisions measured under AASB 119?
+
+For 2020-21 to 2026-27, short-term leave lines multiply hours, hourly rate and payment probability undiscounted. Other long-term lines project value forward by salary growth, apply probability and discount back over whole years to settlement using 120 significant digits before half-up cent rounding.
+
+### How does AASB 101 split leave provisions between current and non-current?
+
+Under AASB 101 paragraph 69, any leave liability where the entity lacks the right at reporting date to defer settlement for at least 12 months is current, and all other lines are non-current. Before 1 January 2024 that right had to be unconditional unless amended early; state statutory entitlements are calculated separately.
+
 ## Related
 
 - Long service leave calculator
@@ -22537,6 +22878,16 @@ A rebate on own use of wine bought under quote is refused | 2026-27; dealing 1: 
 2022-23 is refused | 2022-23; dealing 1: wholesale sale at $1.00 excluding WET and GST | Refused: choose a financial year from 2023-24 to 2027-28: earlier years carry the transitional producer rebate rules for 2017 and earlier vintage wine, which this calculator does not work out
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What is the WET rate and 2026-27 producer rebate cap?
+
+Under the A New Tax System (Wine Equalisation Tax) Act 1999 (2023-24 to 2027-28), WET is 29% of taxable value and eligible producers receive a 29% rebate. From 1 July 2026, the yearly producer rebate cap (shared across associated producers) rose from $350,000 to $400,000 under Schedule 6 of the Treasury Laws Amendment (Supporting Choice in Superannuation and Other Measures) Act 2026.
+
+### When can a retailer use the average wholesale price method instead of half retail price?
+
+Only grape wine may use the weighted average wholesale price method under section 9-40, and at least 10% by value of the tax period’s sales of that vintage and variety or blend must be wholesale sales under section 9-25(3). Non-grape wine must use the 50% half retail price method, and quoted sales bear no WET.
 
 ## Related
 
@@ -22773,6 +23124,16 @@ A primary producer is refunded for one car a financial year (section 18-5(4)) | 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What are the 2026-27 luxury car tax thresholds and fuel-efficiency test?
+
+For 2026-27, the luxury car tax rate is 33% of GST-exclusive value above $80,809 (or $91,661 for fuel-efficient cars). From 1 July 2025, the fuel-efficient limit requires combined consumption of 3.5 litres per 100 km or less (7 litres continues for cars already supplied or imported and used non-quotably before then).
+
+### What cap applies to primary producer and tourism operator LCT refunds?
+
+Eligible primary producers (1 car a year) and tourism operators can claim a refund, capped at $10,000, of LCT borne on a qualifying car supplied or imported from 1 July 2019, shown separately from BAS labels 1E and 1F. The calculator covers 2019-20 to 2026-27 and refuses 2027-28.
+
 ## Related
 
 - Car limit for depreciation
@@ -22974,6 +23335,16 @@ NSW construction at $249,999.99: under the $250,000 threshold, no levy | 2026-27
 NSW construction with a partial exemption: refused, as exemptions are outside the calculator | 2026-27; New South Wales construction; project cost $500,000.00; partial exemption | Refused: partial or special exemptions (owner-builder, non-profit, church, Crown or local government reductions) are outside NSW building and construction levy
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### Which state construction portable LSL levies are based on project cost rather than wages?
+
+New South Wales charges 0.25% from $250,000 including GST (rounded down to the dollar) and Northern Territory charges 0.1% from $1 million to $5 billion including GST (50 cents down). Queensland charges 0.575% from $150,000 excluding GST in 3 separately rounded parts (0.35% leave, 0.1% CSQ and 0.125% WHSQ, 50 cents down); all other schemes charge ordinary wages rounded half up to the cent.
+
+### Does this calculator cover the national Coal LSL levy?
+
+No. The portable LSL levy calculator covers state and territory construction, community services, contract cleaning and security schemes only; use the separate Coal LSL levy calculator for eligible black coal mining employees.
 
 ## Related
 
@@ -23723,6 +24094,16 @@ Part-year entity: refused | 2025-26; maximum allowable debt test; an outward inv
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which entities and years does the financial and ADI thin capitalisation calculator cover?
+
+The calculator covers Subdivisions 820-B to 820-E of the ITAA 1997 for non-ADI financial entities and authorised deposit-taking institutions for full income years starting on or after 1 July 2023 (2023-24 to 2026-27), excluding plantation forestry entities. General class investors use the separate thin capitalisation calculator.
+
+### When is thin capitalisation debt deduction disallowance nil under the exemptions?
+
+Disallowance is nil if associate-inclusive debt deductions are $2 million or less (section 820-35) or an entity is a qualifying special purpose entity all year (section 820-39). It is also nil when an outward-only investor’s average Australian assets reach 90% of average total assets including associates (section 820-37).
+
 ## Related
 
 - Thin capitalisation calculator
@@ -24193,6 +24574,16 @@ A rate of return of exactly 300% an interval: refused | 2021-22; another entity 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When does Division 230 exclude an individual or smaller entity from TOFA?
+
+Under section 230-455(1) to (4) (2020-21 to 2026-27), individuals and smaller entities below asset or turnover limits are excluded for arrangements ending within 12 months or that are not qualifying securities. The exclusion does not apply if a section 230-455(7) election covers it or (for an entity) the limit was failed earlier.
+
+### How does the TOFA accruals calculator spread a sufficiently certain gain or loss?
+
+The calculator finds 1 constant rate of return per interval (at most 12 months) that balances all financial benefits, applies compounding accruals to each opening balance (or confirmed straight line) and splits straddling 30 June intervals by days. Running-total cent rounding ensures parts sum to the total.
+
 ## Related
 
 - Loan repayment schedule calculator
@@ -24294,6 +24685,16 @@ Verified 29 minutes before a flight: too late | 2025-26; leaving by aircraft on 
 Verified 59 minutes before a ship sails: too late | 2025-26; leaving by ship on 20 March 2026, at the TRS facility 59 minutes before departure; item 1 general bought 10 March 2026, $330.00 with $30.00 GST; item 2 wine bought 10 March 2026, $100.00 with $9.09 GST | Not eligible, total refund $0.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What minimum spend and timing rules apply to a Tourist Refund Scheme claim?
+
+For departures from 1 November 2025 to the end of 2026-27, qualifying goods bought from 1 registered supplier must total at least $300 including GST, bought within 60 days before departure and accompanied by a tax invoice. Verification must finish at least 30 minutes before a flight or 60 minutes before a ship is scheduled to depart.
+
+### How much GST and wine tax does the TRS refund on qualifying wine?
+
+Eligible claims refund the GST shown on each tax invoice (items exceeding 1/11 of price are refused) plus deemed wine equalisation tax of 29% of half the GST-inclusive price for wine on which WET was borne and not refunded or credited. Tobacco, other alcohol and services are excluded.
 
 ## Related
 
@@ -24400,6 +24801,16 @@ Expenses of $1,000,000.01 in the previous year: not an ESIC, no offset | 2025-26
 Items 1 and 3 together: refused | 2025-26; individual investing $100,000.00; company incorporated 2024-25, expenses $300,000.00, income $20,000.00; items 1, 3 | Refused: items 1 (at least 50% of total expenses) and 3 (at least 15% but less than 50%) cannot both apply
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What are the key ESIC company tests under section 360-40?
+
+For 2016-17 to 2026-27, the company must be recently incorporated or registered, unlisted and within $1 million expenses and $200,000 assessable income in the prior year. It must also pass the 100-point innovation test or principles-based test, and from 2018-19 cannot be foreign.
+
+### How much is the ESIC tax offset and what annual cap applies?
+
+Under Subdivision 360-A of the ITAA 1997, eligible investors receive a 20% non-refundable tax offset on new share amounts, capped at $200,000 a year across the investor, affiliates and carried-forward offsets. Where offers require a disclosure document, investing more than $50,000 removes entitlement completely.
 
 ## Related
 
@@ -25011,6 +25422,16 @@ Part of a depreciating asset’s cost is refused: Division 40 deducts it (s 40-8
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Over what period is section 40-880 blackhole expenditure deducted?
+
+Under section 40-880(2) of the ITAA 1997 (2020-21 to 2027-28), eligible capital expenditure is deducted at one fifth in the year incurred and each of the next 4 income years, scaled by taxable purpose. Following TR 2011/6, the fifth is not pro-rated for part-years.
+
+### Which business start-up costs are immediately deductible under section 40-880(2A)?
+
+Eligible advice or services on a proposed business’s structure or operation, and Australian government agency fees, taxes or charges relating to establishing it, are deducted in full in the year incurred. Immediate deduction applies to small business entities, subsection (2B) entities or entities not in business and neither connected with nor an affiliate of a non-qualifying business.
+
 ## Related
 
 - Borrowing expenses calculator
@@ -25189,6 +25610,16 @@ Stated minimum pension payment exception preserves retirement-phase exemption on
 TRIS member aged 64 on 1 July reaches 65 mid-year: refused | 2025-26; 1 account (Member C (TRIS, $300,000.00)); 1 transaction; net earnings $15,000.00, income tax $2,250.00 | Refused: account 1: a member aged 64 on 1 July reaches 65 during the year (ITAA 1997 s 307-80(3)); work the exempt and taxed parts of the year outside this worksheet
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does the SMSF member allocation calculator share net earnings and income tax?
+
+For 2024-25 to 2026-27 under SISR regulation 5.03(2), net earnings share across up to 30 member accounts by daily weighted balance. The calculator reserves 15% contributions tax on each account’s concessional contributions first, then splits remaining fund tax across taxed accounts only.
+
+### When does an account-based pension lose ECPI status in this worksheet?
+
+An account-based pension must pay at least its opening balance times the Schedule 7 age factor (rounded to the nearest $10, $5 up) or hold a stated exception; otherwise it loses exempt current pension income status and shares remaining fund tax.
 
 ## Related
 
@@ -25483,6 +25914,16 @@ The cap almost used: $1 of remission left | 2026-27; 400 litres of spirits at 40
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What is the alcohol manufacturer remission cap in 2026-27?
+
+Under section 8 and Schedule 1 of the Excise Regulation 2015, the yearly alcohol manufacturer remission cap is $350,000 for 2022-23 to 2025-26 and $400,000 from 2026-27. Manufacturers starting part way through a year have the cap reduced by days.
+
+### How are litres of alcohol calculated for beer and spirits?
+
+For 2022-23 to 2026-27 (to 31 January 2027), litres of alcohol equal volume times strength, counting only strength above 1.15% for beer and the higher labelled strength under Excise Act 1901 section 77FA (subitem-changing labels are refused). Return lines truncate alcohol to 0.1 litre and duty to the cent.
+
 ## Related
 
 - Wine equalisation tax calculator
@@ -25593,6 +26034,16 @@ Variable consideration: refused | 2025-26; $12,000.00 from 1 July 2025 to 30 Jun
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the deferred revenue calculator determine contract liabilities and contract assets?
+
+Under AASB 15 (2020-21 to 2026-27), the larger of cumulative amounts due and payments received is compared against revenue recognised to date (by day, whole month or milestone). An excess of consideration is a contract liability, and an excess of revenue is a contract asset.
+
+### Which AASB 15 contract features are refused?
+
+The calculator refuses variable consideration, significant financing components, changes in progress measure or estimates, consideration above contract price (needing a refund liability), periods over 120 months and starts outside the chosen year.
+
 ## Related
 
 - Prepaid expenses calculator
@@ -25688,6 +26139,16 @@ A revalued asset: refused | 2025-26; cash flows $100.00 at 10%; fair value less 
 Goodwill with a non-controlling interest: refused | 2025-26; cash flows $100.00 at 10%; fair value less costs of disposal $700.00; Goodwill (goodwill) $200.00; Plant $600.00 floor $550.00; Building $400.00 | Refused: a unit with goodwill and a non-controlling interest is tested under AASB 136 Appendix C (goodwill grossed up where the non-controlling interest is measured at its proportionate share, and the loss allocated between the parent and that interest), which this worksheet does not apply
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### In what order does AASB 136 allocate an impairment loss across a cash-generating unit?
+
+Under paragraphs 104 and 105 of AASB 136 (2020-21 to 2026-27), an impairment loss reduces goodwill first, then remaining assets pro rata by carrying amount without pushing any asset below its floor. Any unallocated excess is shown separately and recognised as a liability only if another Standard requires it (paragraph 108; paragraph 62 for a single asset).
+
+### Which assets or units does the impairment test calculator refuse?
+
+The calculator refuses assets carried at a revalued amount (paragraph 60 revaluation decreases), units holding goodwill with any non-controlling interest (Appendix C) and goodwill on its own (paragraph 81). It also refuses discount rates of nil or above 100%, more than 50 cash-flow years, more than 200 assets and a floor on goodwill.
 
 ## Related
 
@@ -25905,6 +26366,16 @@ A variation whose maximum sale price is below the sale price gives the full rate
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What rate and threshold apply to foreign resident capital gains withholding from 1 January 2025?
+
+Under Act No. 135 of 2024 amending sections 14-200 and 14-215 of Schedule 1 to the TAA 1953, contracts entered from 1 January 2025 attract 15% withholding with no dollar threshold. Contracts from 1 July 2017 to 31 December 2024 used 12.5% with a $750,000 market value threshold (calculator covers to 30 June 2027).
+
+### When does a purchaser pay nothing at settlement under section 14-210?
+
+No amount is withheld if every vendor supplies a valid clearance certificate, an exclusion under section 14-215 applies or a class variation reduces withholding to nil. Multiple vendors with different documents are each calculated on their interest share.
+
 ## Related
 
 - Capital gains tax calculator
@@ -26005,6 +26476,16 @@ Deductions above the assessable income: a partnership loss | 2025-26; assessable
 Excluded deductions turn a loss into net income | 2025-26; assessable income $100,000.00, deductions $110,000.00 ($15,000.00 under s 290-150 or Division 36); partners: Alex 50%, Sam 30%, Jo 20% | Deductions counted $95,000.00, net income $5,000.00, partnership loss $0.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### Which deductions are excluded when working out partnership net income under section 90?
+
+For 2024-25 to 2026-27, net income is assessable income less deductions calculated as if a resident taxpayer, excluding personal super contributions (section 290-150) and tax losses (Division 36). Partners include or deduct their share of the partnership result under section 92 and claim those excluded deductions individually.
+
+### Which partnerships and partners does the calculator refuse?
+
+The calculator refuses part-year resident partners, foreign resident partners where any income is non-Australian-sourced, partner salaries or interest, corporate limited partnerships, venture capital partnerships, foreign hybrids, section 94 uncontrolled shares and section 92(2A) segregated or pension asset interests. Rounding cents go to the largest share first.
 
 ## Related
 
@@ -26114,6 +26595,16 @@ A family trust with the income injection question unanswered | 2025-26; a non-fi
 A deceased estate: outside every test, including income injection | 2025-26; a non-fixed trust deducting a tax loss from 2022-23; excepted trust: deceased estate | Prior-year loss deductible
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### Which Schedule 2F tests apply to fixed and non-fixed trusts deducting prior-year losses?
+
+For 2024-25 to 2026-27, fixed trusts face the 50% stake test (or section 266-45) and non-fixed trusts face the pattern of distributions, 50% stake (where individuals held over 50%) and control tests, unless excepted (such as a family trust). All trusts except complying super funds, complying approved deposit funds, pooled superannuation trusts, deceased estates and exempt entity unit trusts also face the income injection test.
+
+### How does the checker treat an unknown fact in a trust loss test?
+
+Unknown facts stay unknown rather than being assumed true or false, so a test reports not established; a prior-year loss is deductible only when every applicable test passes.
 
 ## Related
 
@@ -26241,6 +26732,16 @@ Under $75,000 the lower fee applies | Residential land without an established dw
 Above $40 million the fee stops at its maximum | Residential land without an established dwelling, consideration $40,000,001.00 | Fee $1,245,500.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### Which states charge foreign purchaser duty surcharges?
+
+On residential property, New South Wales charges 9%; Victoria, Queensland and Tasmania charge 8% (plus 1.5% on Tasmanian primary production land); Western Australia and South Australia charge 7%. The ACT and Northern Territory charge no foreign purchaser duty surcharge.
+
+### Which states and territories charge foreign owner land tax surcharges?
+
+On residential land, New South Wales charges 5%, Tasmania 2% and the ACT 0.75%. On all taxable land, Victoria charges 4% from $50,000 ($25,000 for trusts) and Queensland 3% of the value above $349,999; Western Australia and South Australia charge none, and the Northern Territory has no land tax.
 
 ## Related
 
@@ -26460,6 +26961,16 @@ An established dwelling notified from 9 April 2024: the fee tripled, then double
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When must a foreign owner pay the annual residential vacancy fee?
+
+Under Part 6A of the Foreign Acquisitions and Takeovers Act 1975 (2020-21 to 2026-27), a fee applies if a foreign owner holds a dwelling all vacancy year and occupies or makes it genuinely available to rent for fewer than 183 days. Section 43D exemptions remove that vacancy fee, but a late return triggers liability even if occupied or exempt.
+
+### How much is the vacancy fee for vacancy years starting from 9 April 2024?
+
+For vacancy years starting on or after 9 April 2024, the fee is double the foreign investment application fee applicable to the dwelling. The calculator excludes build-to-rent developments, partial waivers and state vacancy taxes.
+
 ## Related
 
 - Foreign buyer surcharge calculator
@@ -26584,6 +27095,16 @@ ASIC code BZB or BZD | Register or renew a business name for 3 years | Fee $108.
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What are ASIC’s standard 2026-27 company registration and annual review fees?
+
+From 1 July 2026 (no GST applies), registering a company costs $636 with share capital or $524 without. Annual review fees are $342 for a non-special-purpose proprietary company, $1,591 for a non-special-purpose public company (excluding small transferring financial institutions), $70 for a proprietary special purpose company and $65 for other special purpose companies.
+
+### When do the $102 and $428 ASIC late fees apply in 2026-27?
+
+Under the Corporations (Review Fees) Regulations 2003 and Corporations (Fees) Regulations 2001, late payment of a review fee or late lodgment attracts $102 within 1 month after the due date or prescribed time and $428 after more than 1 month. The calculator requires both dates in 2026-27, refuses weekend-affected tiers and does not check public holidays.
+
 ## Related
 
 - Starting a business questions
@@ -26669,6 +27190,16 @@ Victoria skips the Grand Final holiday | Victoria, Thursday 30 September 2027 to
 Counting past 31 December 2027 is refused | New South Wales, 20 business days after Monday 20 December 2027 | Refused: this page has public holidays from 1 January 2026 to 31 December 2027 for New South Wales; choose dates in that range
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### Which years and jurisdictions does the business days calculator cover?
+
+The calculator covers 1 January 2026 to 31 December 2027 across all 8 Australian states and territories, skipping weekends and each jurisdiction’s confirmed full-day public holidays. Choosing ‘Any state or territory’ flags 4 unresolved 2026 dates (28 September, 3 November and the evenings of 24 and 31 December 2026) when inside the range.
+
+### Are the start and end dates both counted when counting business days between 2 dates?
+
+No. The count includes business days after the start date up to and including the end date, so Friday to the following Monday counts as 1 business day.
 
 ## Related
 
@@ -26928,6 +27459,16 @@ Financial assets above all assets are refused | Single, homeowner, 1 October 202
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which rates and dates does the age pension calculator cover?
+
+Under Pension Rate Calculator A (Social Security Act 1991, section 1064), the calculator covers 20 September 2025 to 19 March 2027. From 20 September 2026 to 19 March 2027, maximum fortnightly rates are $1,237.70 single and $933.00 each for a couple.
+
+### How do the income and assets tests taper the fortnightly rate?
+
+Ordinary and deemed financial income reduce the rate by 50 cents per dollar over the free area (25 cents of each partner’s rate for a couple on combined income over the combined free area). The assets test deducts $19.50 a year ($0.75 a fortnight) for each whole $250 over the limit (each partner’s half of combined assets against half the limit for a couple), and the larger reduction applies.
+
 ## Related
 
 - Rent assistance calculator
@@ -27034,6 +27575,16 @@ Without pharmaceutical allowance that minimum does not apply: $1.40 is not raise
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What income test tapers apply to JobSeeker Payment from 1 July 2026 to 19 March 2027?
+
+Under Benefit Rate Calculator B (section 1068), ordinary income up to $150 a fortnight causes nil reduction. Standard claimants lose 50 cents per dollar from $150 to $256 and 60 cents above $256, whilst single principal carers lose 40 cents per dollar above $150.
+
+### How did JobSeeker pharmaceutical allowance change on 1 January 2027?
+
+Where included, pharmaceutical allowance adds to the maximum rate and sets a minimum above-nil payment of $7.00 a fortnight single and $3.50 partnered to 31 December 2026, rising to $7.20 single and $3.60 partnered from 1 January 2027. Days stop at 19 March 2027 pending 20 March 2027 indexation.
+
 ## Related
 
 - Age pension calculator
@@ -27130,6 +27681,16 @@ A day before 1 July 2026 is refused | Single, 30 June 2026; fortnightly rent $40
 A family with dependent children is refused with Family Tax Benefit Part A | Single, 1 October 2026; fortnightly rent $400.00 | Refused: not computed: the worksheet covers only the stated case; not stated: the person has no dependent child: rent assistance for a family with children is paid with family tax benefit Part A (A New Tax System (Family Assistance) Act 1999 Schedule 1 clauses 38B to 38H)
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What are the rent assistance thresholds and maximum rates from 20 September 2026 to 19 March 2027?
+
+Under Part 3.7 of the Social Security Act 1991 (no dependent children), thresholds and fortnightly maximums are $157.80 and $223.80 single ($149.20 sharer), $255.80 and $211.00 couple and $157.80 and $223.80 illness-separated (or $211.00 temporarily separated).
+
+### How is fortnightly rent assistance calculated above the threshold?
+
+Rent assistance equals 75 cents for each dollar of fortnightly rent above the threshold up to the maximum (2/3 of the single maximum, rounded half up to the cent, for sharers). Where both partners receive rent assistance on combined rent, each gets half (37.5 cents per dollar up to half the couple maximum).
 
 ## Related
 
@@ -27232,6 +27793,16 @@ Couple grandparent with youngest aged 16 (senior secondary) and energy supplemen
 Aged 16 without senior secondary school confirmation: refused | 2026-27; youngest FTB child age 16; single, adjusted taxable income $0.00; no income support, not grandparent | Refused: not computed: the worksheet covers only the stated case; not stated: the youngest FTB child, aged 16 or over, is a senior secondary school child (clause 29(3))
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What are the Family Tax Benefit Part B income limits for 2025-26 and 2026-27?
+
+Where neither member receives an income support payment, the higher earner’s adjusted taxable income must not exceed $120,007 in 2025-26 or $124,327 in 2026-27. A couple’s rate also falls by 20 cents per dollar of the lower earner’s income over $6,935 (2025-26) or $7,154 (2026-27).
+
+### What are the maximum standard FTB Part B rates for 2026-27?
+
+Under Schedule 1 Part 4 of the Family Assistance Act 1999, the 2026-27 standard rate is $5,223.15 (youngest child under 5) or $3,646.35 (aged 5 to 18), plus the $478.15 supplement. Energy supplement applies only if entitled continuously since 19 September 2016; couples with a youngest child aged 13 or over get nil unless grandparents or great-grandparents.
 
 ## Related
 
@@ -27448,6 +28019,16 @@ A 4-week purchases sample ending 31 July qualifies | 2025-26; stock purchases, 2
 A 4-week purchases sample ending 1 August is refused | 2025-26; stock purchases, 2 samples a year, 1 July 2025 to 30 September 2025; trading stock purchases $203,000.00; total sales $219,000.00; reseller; purchases sample 5 July 2025 to 1 August 2025, $29,400.00 GST-free of $60,000.00; eligibility: same premises taxable and GST-free food yes, SAM turnover $600,000.00, adequate point of sale equipment no | Refused: purchases_sample: the sample must fall within 2025-06-01 to 2025-07-31
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### What turnover threshold applies to food retailer GST simplified accounting methods?
+
+Under Division 123 of the GST Act 1999 (2017-18 to 2026-27), SAM or GST turnover must be $2 million or less. Under business norms, pharmacies exclude PBS prescription sales and rural convenience stores exclude fuel and Australia Post agency sales when testing turnover.
+
+### Which simplified methods require or exclude adequate point-of-sale equipment?
+
+Business norms, stock purchases and snapshot methods (F2017L01274) apply only to retailers without adequate point-of-sale equipment, whereas the supermarket sales percentage method (F2025L01055) requires it. The restaurant purchases snapshot method (F2026L01275, from 24 September 2026) sets no point-of-sale condition.
 
 ## Related
 

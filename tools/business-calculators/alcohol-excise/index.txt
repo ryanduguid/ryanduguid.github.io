@@ -69,6 +69,16 @@ The cap almost used: $1 of remission left | 2026-27; 400 litres of spirits at 40
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What is the alcohol manufacturer remission cap in 2026-27?
+
+Under section 8 and Schedule 1 of the Excise Regulation 2015, the yearly alcohol manufacturer remission cap is $350,000 for 2022-23 to 2025-26 and $400,000 from 2026-27. Manufacturers starting part way through a year have the cap reduced by days.
+
+### How are litres of alcohol calculated for beer and spirits?
+
+For 2022-23 to 2026-27 (to 31 January 2027), litres of alcohol equal volume times strength, counting only strength above 1.15% for beer and the higher labelled strength under Excise Act 1901 section 77FA (subitem-changing labels are refused). Return lines truncate alcohol to 0.1 litre and duty to the cent.
+
 ## Related
 
 - Wine equalisation tax calculator

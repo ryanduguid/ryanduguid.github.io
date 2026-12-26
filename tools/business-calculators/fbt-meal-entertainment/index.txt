@@ -61,6 +61,16 @@ A register first valid 5 years back has lapsed | Register, expenses $1,500.00, $
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How do the 50/50 split and 12-week register methods differ under Division 9A?
+
+For 1 April 2026 to 31 March 2027, both methods start from total meal entertainment expenses for employees, associates and clients less unreimbursed contributions by employees and their associates. Section 37BA sets taxable value at 50%, whilst section 37CB multiplies expenses by the register’s employee-and-associate benefit share.
+
+### When does a 12-week meal entertainment register expire?
+
+Under subsection 37CD(1), a register is valid for its first FBT year and the 4 years after it (so a register first valid before the year ending 31 March 2023 is refused). Under subsection 37CD(3), a register also expires at the end of any year whose expenses exceed those of its first valid year by more than 20%.
+
 ## Related
 
 - FBT rate and gross-up rates

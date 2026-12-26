@@ -82,6 +82,16 @@ Aged 16 without senior secondary school confirmation: refused | 2026-27; younges
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What are the Family Tax Benefit Part B income limits for 2025-26 and 2026-27?
+
+Where neither member receives an income support payment, the higher earner’s adjusted taxable income must not exceed $120,007 in 2025-26 or $124,327 in 2026-27. A couple’s rate also falls by 20 cents per dollar of the lower earner’s income over $6,935 (2025-26) or $7,154 (2026-27).
+
+### What are the maximum standard FTB Part B rates for 2026-27?
+
+Under Schedule 1 Part 4 of the Family Assistance Act 1999, the 2026-27 standard rate is $5,223.15 (youngest child under 5) or $3,646.35 (aged 5 to 18), plus the $478.15 supplement. Energy supplement applies only if entitled continuously since 19 September 2016; couples with a youngest child aged 13 or over get nil unless grandparents or great-grandparents.
+
 ## Related
 
 - Rent assistance calculator
