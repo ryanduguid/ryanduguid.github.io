@@ -749,7 +749,7 @@ jobs:
         shell: pwsh
         env:
           BROWSER_SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
-        run: npm run test:browser -- --shard="$env:BROWSER_SHARD"
+        run: npm run test:browser -- --workers=4 --shard="$env:BROWSER_SHARD"
       - name: Upload browser evidence
         if: ${{ !cancelled() && steps.metadata.outputs.metadata_only == 'false' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
