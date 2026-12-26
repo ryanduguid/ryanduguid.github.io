@@ -512,6 +512,7 @@ jobs:
           node_modules/.bin/c8 --reporter=lcovonly --reports-dir=coverage-js --include='assets/**/*.mjs' --include=scripts/rate-limits.mjs --exclude='assets/charts/bklit-charts.mjs' \
           node --test --test-reporter=dot \
           scripts/calculator-state.test.mjs scripts/example-values.test.mjs scripts/levy.test.mjs scripts/business-calculators.test.mjs \
+          scripts/finance-schedule.test.mjs \
           scripts/first-home-grant.test.mjs scripts/individual-tax.test.mjs \
           scripts/field-errors.test.mjs scripts/webmcp-tools.test.mjs \
           scripts/rate-tables.test.mjs scripts/depreciation-rates.test.mjs \
