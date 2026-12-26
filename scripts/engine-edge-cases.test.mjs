@@ -10,7 +10,8 @@
 // page's other places, modes and refusals; the casual and overtime pay page's leave and quarterly rows; and the FBT
 // forms' electric car inputs line, missing register fields and unknown valuation rules.
 // Then the last branches of other engines: refusals, inputs lines and notes, and the table facts that make
-// removed fallbacks unreachable (each first home owner grant date has a rule, each study loan table's first band).
+// removed fallbacks unreachable (each first home owner grant date has a rule, each study loan table's first band);
+// and payroll tax grouping through shared ownership, circular interests and joint holders.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -26,7 +27,7 @@ import { businessDays, businessDaysResult, parseHolidays } from '../assets/busin
 import { casualOvertime, casualOvertimeResult } from '../assets/casual-overtime.mjs';
 import { RULES, fbtBenefitResult, fbtEvResult } from '../assets/fbt-benefit-forms.mjs';
 import { PROPERTY_RULES, RESIDUAL_RULES } from '../assets/fbt-benefits.mjs';
-import { allocationYears, aud, formReader } from './form-fields.mjs';
+import { allocationYears, aud, code, formReader } from './form-fields.mjs';
 
 test('an income variance of zero is on budget', () => {
   assert.deepEqual(calculations.variance('100', '100', 'income'), { difference: 0, percent: 0, effect: 'On budget' });
@@ -651,4 +652,156 @@ test('medical and foreign income offsets require decimal strings', async () => {
     assert.throws(() => foreignTaxOffset({ year: '2025-26', foreign_tax_paid: value, nane_foreign_tax: '0', limit_method: 'default' }),
       { code: 'input.decimal_unreadable' });
   }
+});
+
+/** @param {number} depth @param {string} lowerPct */
+function ptgDiamondCall(depth, lowerPct) {
+  const persons = [{ id: 'top', taxable_wages: '100000.00', interstate_wages: '0.00', carries_on_business: true }];
+  const voting = [];
+  for (let i = 0; i < depth; i += 1) {
+    const a = `a${i}`;
+    const b = `b${i}`;
+    const m = `m${i}`;
+    persons.push(
+      { id: a, taxable_wages: '100000.00', interstate_wages: '0.00', carries_on_business: true },
+      { id: b, taxable_wages: '100000.00', interstate_wages: '0.00', carries_on_business: true },
+      { id: m, taxable_wages: '100000.00', interstate_wages: '0.00', carries_on_business: true },
+    );
+    const prev = i === 0 ? 'top' : `m${i - 1}`;
+    voting.push(
+      { holders: [prev], corporation: a, percent: '60' },
+      { holders: [prev], corporation: b, percent: '60' },
+      { holders: [a], corporation: m, percent: lowerPct },
+      { holders: [b], corporation: m, percent: lowerPct },
+    );
+  }
+  return {
+    jurisdiction: 'nsw',
+    employer: 'top',
+    persons,
+    voting_interests: voting,
+    employed_all_year: true,
+    year: '2026-27',
+    scope_confirmed: true,
+  };
+}
+
+test('payroll-tax-group handles deep diamond voting DAGs without exponential blowup', () => {
+  for (const depth of [14, 16, 25]) {
+    const under = calculations.payrollTaxGroup(ptgDiamondCall(depth, '40'));
+    assert.deepEqual(under.group, ['top', 'a0', 'b0']);
+
+    const over = calculations.payrollTaxGroup(ptgDiamondCall(depth, '45'));
+    assert.equal(over.group.length, 3 * depth + 1);
+    assert.equal(over.amounts.taxable_wages, `${(3 * depth + 1) * 100000}.00`);
+  }
+});
+
+test('payroll-tax-group keeps exact rational boundary around 50% indirect voting interest', () => {
+  const base = {
+    jurisdiction: 'nsw',
+    employer: 'top',
+    persons: ['top', 'a', 'b', 'target'].map((id) => ({
+      id, taxable_wages: '100000.00', interstate_wages: '0.00', carries_on_business: true,
+    })),
+    employed_all_year: true,
+    year: '2026-27',
+    scope_confirmed: true,
+  };
+  const exactHalf = calculations.payrollTaxGroup({
+    ...base,
+    voting_interests: [
+      { holders: ['top'], corporation: 'a', percent: '100' },
+      { holders: ['top'], corporation: 'b', percent: '100' },
+      { holders: ['a'], corporation: 'target', percent: '25' },
+      { holders: ['b'], corporation: 'target', percent: '25' },
+    ],
+  });
+  assert.deepEqual(exactHalf.group, ['top', 'a', 'b']);
+
+  const justOverHalf = calculations.payrollTaxGroup({
+    ...base,
+    voting_interests: [
+      { holders: ['top'], corporation: 'a', percent: '100' },
+      { holders: ['top'], corporation: 'b', percent: '100' },
+      { holders: ['a'], corporation: 'target', percent: '25' },
+      { holders: ['b'], corporation: 'target', percent: '25.01' },
+    ],
+  });
+  assert.deepEqual(justOverHalf.group, ['top', 'a', 'b', 'target']);
+});
+
+test('payroll-tax-group preserves cycle errors across self-loops, disconnected cycles and exclusions', () => {
+  const make = (/** @type {string[]} */ ids, /** @type {Record<string, unknown>[]} */ voting, /** @type {string[]} */ exclusions = []) => ({
+    jurisdiction: 'nsw',
+    employer: ids[0],
+    persons: ids.map((id) => ({
+      id, taxable_wages: '100000.00', interstate_wages: '0.00', carries_on_business: true,
+    })),
+    voting_interests: voting,
+    exclusions,
+    employed_all_year: true,
+    year: '2026-27',
+    scope_confirmed: true,
+  });
+
+  assert.equal(code(() => calculations.payrollTaxGroup(make(['a', 'b'], [{ holders: ['a'], corporation: 'a', percent: '60' }]))), 'payroll_tax_group.interest_cycle');
+  assert.equal(code(() => calculations.payrollTaxGroup(make(
+    ['a', 'b', 'x', 'y'],
+    [
+      { holders: ['a'], corporation: 'b', percent: '60' },
+      { holders: ['x'], corporation: 'y', percent: '60' },
+      { holders: ['y'], corporation: 'x', percent: '60' },
+    ],
+  ))), 'payroll_tax_group.interest_cycle');
+
+  const broken = calculations.payrollTaxGroup(make(
+    ['a', 'b', 'x'],
+    [
+      { holders: ['a'], corporation: 'b', percent: '60' },
+      { holders: ['b'], corporation: 'x', percent: '60' },
+      { holders: ['x'], corporation: 'b', percent: '60' },
+    ],
+    ['x'],
+  ));
+  assert.deepEqual(broken.group, ['a', 'b']);
+  assert.deepEqual(broken.excluded, ['x']);
+});
+
+test('payroll-tax-group traces joint holders through downstream single-holder diamonds', () => {
+  const res = calculations.payrollTaxGroup({
+    jurisdiction: 'nsw',
+    employer: 'top',
+    persons: ['h1', 'h2', 'top', 'a', 'b', 'm'].map((id) => ({
+      id, taxable_wages: '100000.00', interstate_wages: '0.00', carries_on_business: true,
+    })),
+    voting_interests: [
+      { holders: ['h1', 'h2'], corporation: 'top', percent: '60' },
+      { holders: ['top'], corporation: 'a', percent: '60' },
+      { holders: ['top'], corporation: 'b', percent: '60' },
+      { holders: ['a'], corporation: 'm', percent: '45' },
+      { holders: ['b'], corporation: 'm', percent: '45' },
+    ],
+    employed_all_year: true,
+    year: '2026-27',
+    scope_confirmed: true,
+  });
+  assert.deepEqual(res.group, ['h1', 'h2', 'top', 'a', 'b', 'm']);
+});
+
+test('payroll-tax-group stops at an excluded corporation and adds the interests of separate chains', () => {
+  const group = (/** @type {string[]} */ ids, /** @type {[string, string, string][]} */ links, /** @type {string[]} */ exclusions = []) =>
+    calculations.payrollTaxGroup({
+      jurisdiction: 'nsw',
+      employer: ids[0],
+      persons: ids.map((id) => ({ id, taxable_wages: '100000.00', interstate_wages: '0.00', carries_on_business: true })),
+      voting_interests: links.map(([holder, corporation, percent]) => ({ holders: [holder], corporation, percent })),
+      exclusions,
+      employed_all_year: true,
+      year: '2026-27',
+      scope_confirmed: true,
+    }).group;
+  assert.deepEqual(group(['a', 'b', 'x'], [['a', 'b', '100'], ['b', 'x', '100']], ['x']), ['a', 'b']);
+  assert.deepEqual(group(['a', 'r', 's', 'p', 'q', 't'], [['a', 'r', '50'], ['a', 's', '50'], ['r', 'p', '40'], ['r', 'q', '40'],
+    ['s', 'p', '40'], ['s', 'q', '40'], ['p', 't', '100'], ['q', 't', '100']]), ['a', 'r', 's', 'p', 'q', 't']);
 });
