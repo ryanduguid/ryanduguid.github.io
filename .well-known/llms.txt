@@ -43,7 +43,7 @@ Scope: duguid.com.au is a personal index of accounting tools. Ryan Duguid is not
 - [Works with Xero](https://duguid.com.au/works-with/xero/): read-only trial balance report export to a local CSV, developer app and consent requirements, fictional evaluation and ledger write refusal.
 - [Works with MYOB](https://duguid.com.au/works-with/myob/): local Payday Super CSV timing checks via `payday-super-check import` for MYOB AccountRight (`--vendor myob-ar`) and MYOB Business (`--vendor myob-business`, saved from Excel to flat CSV), no live MYOB API access, remittance-only Paid Date or Payment date limit and unverified live-export caveat.
 - [Works with Claude](https://duguid.com.au/works-with/claude/): hosted Aus Accounting MCP for public checks, local Aus Accounting MCP in Claude Code or Claude Desktop, preparation skills in Claude Code, runtime requirements and model provider disclosure.
-- [Hosted connector](https://duguid.com.au/works-with/claude/#quickstart): keyless Streamable HTTP at `https://duguid.com.au/mcp`. Use public or fictional inputs only. It has 8 stateless tools and serves 159 of 181 worksheets. The [stop dates](https://duguid.com.au/works-with/claude/#connector-dates) say when each tool stops answering, from 31 March 2027. Verify the `x-connector-release` header before use.
+- [Hosted connector](https://duguid.com.au/works-with/claude/#quickstart): keyless Streamable HTTP at `https://duguid.com.au/mcp`. Use public or fictional inputs only. It has 8 stateless tools and serves 159 of 181 worksheets. The [stop dates](https://duguid.com.au/works-with/claude/#connector-dates) say when each tool stops answering. Verify the `x-connector-release` header before use.
 
 ## For AI agents
 

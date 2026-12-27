@@ -38,9 +38,9 @@ Verify the live hosted connector with a fictional, non-confidential GST check be
 The connector refuses rather than returning stale rates. The general interest charge (GIC) and shortfall interest rates it holds end on 31 March 2027.
 
 - Payday Super check: calc_payday_super_deadline refuses from 31 March 2027 00:00 UTC (11 am AEDT).
-- Interest worksheets: interest-bearing worksheets inside calculate_tax_worksheet refuse any calculation that needs a published GIC or shortfall interest rate after 31 March 2027.
+- Interest worksheets: interest-bearing worksheets inside calculate_tax_worksheet refuse any calculation that needs a published GIC or shortfall interest rate after 31 March 2027. ato_interest_penalties can still project GIC for later days from a rate you give in assumed_annual_rate. fhss refuses any determination dated after 31 March 2027.
 - Data periods: get_data_freshness reports the GIC rates as OUTSIDE_RECORDED_PERIOD when as_at is 1 April 2027 or later.
-- Every tool: all 8 tools stop serving from 30 June 2027 00:00 UTC (10 am AEST, serve-until=2027-06-30).
+- Everything else: the other 7 tools keep answering until 30 June 2027 00:00 UTC (10 am AEST, serve-until=2027-06-30), when all 8 stop.
 
 ## Set up and try
 

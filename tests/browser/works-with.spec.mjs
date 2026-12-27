@@ -79,7 +79,7 @@ test('Claude discovery distinguishes local MCP from skills and reaches the exist
   await expect(page.locator('#quickstart')).toContainText('validation refusal');
   await expect(page.locator('#quickstart')).toContainText('direct HTTP inspection');
   await expect(page.locator('#quickstart')).toContainText('calc_payday_super_deadline refuses from 31 March 2027 00:00 UTC (11 am AEDT)');
-  await expect(page.locator('#quickstart')).toContainText('stop serving from 30 June 2027 00:00 UTC (10 am AEST, serve-until=2027-06-30)');
+  await expect(page.locator('#quickstart')).toContainText('the other 7 tools keep answering until 30 June 2027 00:00 UTC (10 am AEST, serve-until=2027-06-30), when all 8 stop');
   const fixtureText = await page.locator('#gst-quickstart-fixture').textContent();
   const fixture = JSON.parse(fixtureText ?? '{}');
   expect(fixture).toEqual({

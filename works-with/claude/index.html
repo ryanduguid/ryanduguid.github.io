@@ -62,9 +62,9 @@
             <p>The connector refuses rather than returning stale rates. The general interest charge (GIC) and shortfall interest rates it holds end on 31 March 2027.</p>
             <ul>
               <li><strong>Payday Super check:</strong> <code>calc_payday_super_deadline</code> refuses from 31 March 2027 00:00 UTC (11 am AEDT).</li>
-              <li><strong>Interest worksheets:</strong> interest-bearing worksheets inside <code>calculate_tax_worksheet</code> refuse any calculation that needs a published GIC or shortfall interest rate after 31 March 2027.</li>
+              <li><strong>Interest worksheets:</strong> interest-bearing worksheets inside <code>calculate_tax_worksheet</code> refuse any calculation that needs a published GIC or shortfall interest rate after 31 March 2027. <code>ato_interest_penalties</code> can still project GIC for later days from a rate you give in <code>assumed_annual_rate</code>. <code>fhss</code> refuses any determination dated after 31 March 2027.</li>
               <li><strong>Data periods:</strong> <code>get_data_freshness</code> reports the GIC rates as <code>OUTSIDE_RECORDED_PERIOD</code> when <code>as_at</code> is 1 April 2027 or later.</li>
-              <li><strong>Every tool:</strong> all 8 tools stop serving from 30 June 2027 00:00 UTC (10 am AEST, <code>serve-until=2027-06-30</code>).</li>
+              <li><strong>Everything else:</strong> the other 7 tools keep answering until 30 June 2027 00:00 UTC (10 am AEST, <code>serve-until=2027-06-30</code>), when all 8 stop.</li>
             </ul>
           </section>
           <section id="setup">
