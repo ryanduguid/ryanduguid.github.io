@@ -685,11 +685,25 @@ fn early_publication_needs_the_proof_and_otherwise_falls_back() {
 #[test]
 fn every_check_still_gates_main_and_every_publishing_job_is_reported() {
     let workflow = checks_workflow();
-    let checks = "coal-lsl-service, lint, check-llms, tools, rust-windows, checks, mutations, rust-coverage, browser, lighthouse";
+    let checks = "coal-lsl-service, lint, check-llms, tools, rust-windows, rust-windows-site, checks, mutations, rust-coverage, browser, lighthouse";
     assert!(
         job(&workflow, "checks-gates")
             .contains(&format!("    needs: [{checks}]\n    if: always()\n"))
     );
+    let codecov = job(&workflow, "codecov");
+    let (uploads, _) = codecov
+        .split_once("run_command: send-notifications")
+        .unwrap();
+    assert!(
+        uploads
+            .contains("needs: [rust-coverage, rust-windows, rust-windows-site, coal-lsl-service]")
+    );
+    for name in ["rust-windows", "rust-windows-site"] {
+        assert!(uploads.contains(&format!("name: coverage-{name}\n")));
+        assert!(uploads.contains(&format!(
+            "files: coverage-{name}.lcov\n          flags: windows\n"
+        )));
+    }
     // The other jobs run on every event, whatever the early path answers.
     for name in checks.split(", ") {
         assert!(!job(&workflow, name).contains("\n    if:"), "{name}");

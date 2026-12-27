@@ -327,17 +327,15 @@ jobs:
           retention-days: 7
 
   rust-windows:
-    # The site checks run every Rust suite on Linux against the rendered site.
-    # This runs them on Windows too, with the locked Jekyll; the suites render
-    # the site once and share it. It measures line coverage there as well, so
-    # Codecov merges the Windows-only branches with the Linux report.
+    # The 3 slow site suites take about as long as building and testing the
+    # remaining targets. Both jobs render their own site and check their profiles.
     timeout-minutes: 45
     runs-on: windows-2025
-    defaults:
+    defaults: &windows-defaults
       run:
         shell: bash
         working-directory: scripts
-    steps:
+    steps: &windows-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -380,10 +378,27 @@ jobs:
       - name: Rust tests with line coverage
         run: |
           set -euo pipefail
-          report="$GITHUB_WORKSPACE/coverage-rust-windows.lcov"
+          report="$GITHUB_WORKSPACE/coverage-$GITHUB_JOB.lcov"
+          # Assign new integration targets to the general job automatically.
+          cargo metadata --locked --no-deps --format-version 1 |
+            jq -bre '.packages[].targets[] | select(.kind == ["test"] and .test) | .name' > "$RUNNER_TEMP/suites"
+          args=()
+          if [[ "$GITHUB_JOB" == rust-windows ]]; then
+            args=(--lib --bins --examples)
+          fi
+          while read -r suite; do
+            case "$suite" in
+              contracts|design|effective_life_pages) job=rust-windows-site ;;
+              *) job=rust-windows ;;
+            esac
+            if [[ "$job" == "$GITHUB_JOB" ]]; then
+              args+=(--test "$suite")
+            fi
+          done < "$RUNNER_TEMP/suites"
+          (( ${#args[@]} > 0 )) || { echo "::error::No Windows suites selected"; exit 1; }
           # Through a file, as a Git Bash pipe can abort the test processes that write to it.
           log="$RUNNER_TEMP/llvm-cov.log"
-          cargo llvm-cov --locked --no-report > "$log" 2>&1 || { cat "$log"; exit 1; }
+          cargo llvm-cov --locked --no-report "${args[@]}" > "$log" 2>&1 || { cat "$log"; exit 1; }
           cat "$log"
           # A suite that cannot write its profile still passes. Only this message shows the loss.
           if grep -q 'LLVM Profile Error' "$log"; then
@@ -406,10 +421,16 @@ jobs:
       - name: Keep the Windows coverage report for the Codecov upload
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: coverage-codecov-windows
-          path: coverage-rust-windows.lcov
+          name: coverage-${{ github.job }}
+          path: coverage-${{ github.job }}.lcov
           if-no-files-found: error
           retention-days: 1
+
+  rust-windows-site:
+    timeout-minutes: 45
+    runs-on: windows-2025
+    defaults: *windows-defaults
+    steps: *windows-steps
 
   checks:
     # The mutations job covers the third part of check_site.
@@ -607,7 +628,7 @@ jobs:
   # project and patch statuses against codecov.yml.
   codecov:
     name: upload coverage to Codecov
-    needs: [rust-coverage, rust-windows, coal-lsl-service]
+    needs: [rust-coverage, rust-windows, rust-windows-site, coal-lsl-service]
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -626,7 +647,7 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: coverage-service
-      # One upload per flag, so codecov.yml can hold each part to its own floor.
+      # Keep the flags separate so codecov.yml can hold each part to its own floor.
       - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           use_oidc: true
@@ -659,17 +680,26 @@ jobs:
           flags: coal-lsl-service
           disable_search: true
           fail_ci_if_error: true
-      # The Windows run is its own upload under the windows flag; Codecov merges
-      # it with the Linux upload for the commit, so a line either run executes
-      # counts as covered.
+      # Both reports contribute to the same Windows flag before notification.
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
-          name: coverage-codecov-windows
+          name: coverage-rust-windows
       - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           use_oidc: true
           version: ${{ env.CODECOV_CLI_VERSION }}
           files: coverage-rust-windows.lcov
+          flags: windows
+          disable_search: true
+          fail_ci_if_error: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: coverage-rust-windows-site
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
+        with:
+          use_oidc: true
+          version: ${{ env.CODECOV_CLI_VERSION }}
+          files: coverage-rust-windows-site.lcov
           flags: windows
           disable_search: true
           fail_ci_if_error: true
@@ -691,8 +721,7 @@ jobs:
       # Keep evidence from every shard even if one fails.
       fail-fast: false
       matrix:
-        # Playwright's --shard splits the browser tests. Shard 1 also runs the
-        # one-off contract, capture and dependency checks.
+        # Shard 1 also runs the one-off contract, capture and dependency checks.
         shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -768,8 +797,22 @@ jobs:
         if: ${{ steps.metadata.outputs.metadata_only == 'false' }}
         shell: pwsh
         env:
-          BROWSER_SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
-        run: npm run test:browser -- --shard="$env:BROWSER_SHARD"
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ strategy.job-total }}
+        run: |
+          # Deal tests round-robin so each shard gets both devices and a share
+          # of the slower site-quality cases. Playwright lists one test per line.
+          $tests = node node_modules/playwright/cli.js test --list --reporter=list
+          if ($LASTEXITCODE -ne 0 -or $tests[-1] -notmatch '^Total: (\d+) tests? in ' -or
+              $tests.Count -ne [int]$Matches[1] + 2 -or $tests[0] -ne 'Listing tests:') {
+            throw 'Could not list every browser test'
+          }
+          $list = Join-Path $env:RUNNER_TEMP 'browser-tests.txt'
+          $selected = for ($i = [int]$env:SHARD; $i -lt $tests.Count - 1; $i += [int]$env:SHARDS) {
+            $tests[$i]
+          }
+          $selected | Set-Content -LiteralPath $list
+          npm run test:browser -- --test-list="$list"
       - name: Upload browser evidence
         if: ${{ !cancelled() && steps.metadata.outputs.metadata_only == 'false' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -990,7 +1033,7 @@ jobs:
     # unless every job it needs succeeded, when a job in this file is missing
     # from needs, or when a pull request removes a job without adding a
     # "# removed-jobs: <job>" comment to this file.
-    needs: [coal-lsl-service, lint, check-llms, tools, rust-windows, checks, mutations, rust-coverage, browser, lighthouse]
+    needs: [coal-lsl-service, lint, check-llms, tools, rust-windows, rust-windows-site, checks, mutations, rust-coverage, browser, lighthouse]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -1190,7 +1233,7 @@ jobs:
   # each open one issue or comment on the open one, and the next clean run of the same
   # kind closes it. Holds the only issue permission and runs no repository code.
   report-failure:
-    needs: [coal-lsl-service, lint, check-llms, tools, rust-windows, checks, mutations, rust-coverage, browser, lighthouse, checks-gates, codecov, cross-browser, fuzzing, tested-tree, deploy-tested, publication, deploy]
+    needs: [coal-lsl-service, lint, check-llms, tools, rust-windows, rust-windows-site, checks, mutations, rust-coverage, browser, lighthouse, checks-gates, codecov, cross-browser, fuzzing, tested-tree, deploy-tested, publication, deploy]
     if: ${{ !cancelled() && github.repository == 'ryanduguid/ryanduguid.github.io' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'push') }}
     timeout-minutes: 5
     runs-on: ubuntu-24.04
