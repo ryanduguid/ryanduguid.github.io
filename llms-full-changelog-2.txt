@@ -63,6 +63,7 @@ Selected tool releases: each row names a tool’s current tagged release at the 
 
 Date | Tool | Release
 27 December 2026 | PaulGoodman | v0.18.0
+27 December 2026 | Aus Accounting Hosted Connector | aus-accounting-connector/v0.4.3
 27 December 2026 | Aus Accounting Hosted Connector | aus-accounting-connector/v0.4.2
 27 December 2026 | Aus Accounting Hosted Connector | aus-accounting-connector/v0.4.1
 27 December 2026 | Aus Accounting MCP | aus-accounting-mcp/v1.0.2
@@ -214,7 +215,7 @@ Published 30 August 2026. Last reviewed 27 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
-- aus-accounting-connector/v0.4.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.2
+- aus-accounting-connector/v0.4.3: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.3
 - Privacy: https://duguid.com.au/privacy/
 - Works with Claude: https://duguid.com.au/works-with/claude/
 - MCP Server Card: https://duguid.com.au/.well-known/mcp/server-card.json
@@ -375,6 +376,7 @@ Published 30 August 2026. Last reviewed 27 December 2026.
 - ASIC fees: https://duguid.com.au/tools/business-calculators/asic-fees/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- aus-accounting-connector/v0.4.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.2
 - v0.25.7: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.7
 - v0.25.6: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.6
 - ato-benchmark-compare/v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.3

@@ -51,7 +51,7 @@
           </section>
           <section id="hosted-connector">
             <h2>Hosted accounting connector</h2>
-            <p>When you use the <a href="/works-with/claude/">hosted connector</a> at <code>https://duguid.com.au/mcp</code>, your app sends the tool name and arguments to a Cloudflare Worker. It processes them to return a result. The <a href="https://github.com/ryanduguid/australian-accounting/tree/3d39ab85c6f25f71e220fcf2d2b48730d6c7b6b5/tools/aus-accounting-connector">v0.4.2 Worker</a> does not save or log those arguments. Cloudflare processes network information including your IP address for rate limits. Your app or model provider may keep its own records. Use only public or fictional data. Never send client records or identifying numbers.</p>
+            <p>When you use the <a href="/works-with/claude/">hosted connector</a> at <code>https://duguid.com.au/mcp</code>, your app sends the tool name and arguments to a Cloudflare Worker. It processes them to return a result. The <a href="https://github.com/ryanduguid/australian-accounting/tree/main/tools/aus-accounting-connector">Worker</a> does not save or log those arguments. The <code>x-connector-release</code> header on each reply names the release and commit in use. Cloudflare processes network information including your IP address for rate limits. Your app or model provider may keep its own records. Use only public or fictional data. Never send client records or identifying numbers.</p>
           </section>
           <section id="cookies">
             <h2>Cookies and analytics</h2>

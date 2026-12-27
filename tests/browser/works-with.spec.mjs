@@ -1,6 +1,8 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
+import { readFileSync } from 'node:fs';
+
 import { expect, test } from '@playwright/test';
 
 test('software guides reflow and access tables can scroll at narrow widths', async ({ page }) => {
@@ -128,8 +130,9 @@ test('hosted GST quickstart fixture verifies 2025-26 output and 2026-27 refusal 
       },
     });
     expect(okRes.status()).toBe(200);
-    expect(okRes.headers()['x-connector-release']).toContain('aus-accounting-connector/v0.4.2');
-    expect(okRes.headers()['x-connector-release']).toContain('commit=3d39ab85c6f25f71e220fcf2d2b48730d6c7b6b5');
+    const { version } = JSON.parse(readFileSync('.well-known/mcp/server-card.json', 'utf8'));
+    expect(okRes.headers()['x-connector-release']).toContain(`aus-accounting-connector/v${version};`);
+    expect(okRes.headers()['x-connector-release']).toMatch(/commit=[0-9a-f]{40};/);
     expect(okRes.headers()['x-connector-release']).toContain('serve-until=2027-06-30');
     const okPayload = JSON.parse((await okRes.json()).result.content[0].text);
     expect(okPayload.ok).toBe(true);
