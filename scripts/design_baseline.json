@@ -18,7 +18,7 @@
       "82d37a3fdd2ab6bf2be6f219bf293144e039c995a32373b630bf56e92fd32b8a"
     ],
     "changelog/index.html": [
-      "c1024b8c9b33cede2a404767603ef3c506cc701274bef0557a8050cce766bc57"
+      "e577207d910363b0744f1cb3d146499c766f39745b5534b9f4374249c27ef6cf"
     ],
     "contact/index.html": [
       "42f19d9deb91c027b0c9c2a50b4501e42ac317d3a6069c7f98d4281aa31b0112"
@@ -36,7 +36,7 @@
       "6a78072d3636169935318ccde794011b712d3d21503c0ecb2725510dd905197f"
     ],
     "evidence/index.html": [
-      "5a6f9a61a4a405d17d74ed184a5738f0023b293f99f96ddaa0b3daa6fc4afb0c"
+      "b8121139f7293174e768a8a4f85c5714286674ab5efc8abb709250445448650e"
     ],
     "examples/profit-vs-cash-flow/index.html": [
       "20ac1d4e68d00fd912e9ad877c7a19f887d19682cb126fed5cd7c8f7c2a277b3"
@@ -135,7 +135,7 @@
       "8953757611d42a2bce7db1cea8aefc4224909b3853da7a41f972c0fc43145eac"
     ],
     "tools/australian-tax-ai-agents/index.html": [
-      "351d52ae677713a6f75a76638ad80c8819bfb27f0499903c66b326f54bd61b52"
+      "60aa632627d727def9db0c9dffcb52456ff2fe99b4c713373f5e5e820c88a608"
     ],
     "tools/bas-due-dates/index.html": [
       "59762c9d905fbed518f89f1b29646fffb48071c11051f641bb7c3a7589448193"
@@ -564,7 +564,7 @@
       "c0561f68fb06dec186c5c203878f02d07434ac194895c1db1435f41dfee0b20a"
     ],
     "tools/limitations/index.html": [
-      "24883d676f37c8af6ec9795d33123a3beb7bb2a94c7b65462f86e62d8db555b0"
+      "d6c963d473c26c9cc4759ccb8bdbb548401f5fb372b756edd494fd1bf9bcf311"
     ],
     "tools/monthly-close-controls/index.html": [
       "dcd3bb6af098fc6220f43699eb9cc494e95af53240f6bef62c0f16dd3101283d"
@@ -615,7 +615,7 @@
       "1f19a9e064f74c884c0040cb64c8dfe4258f5d3cc105f531e46c88d5098a008c"
     ],
     "works-with/claude/index.html": [
-      "5d6d1aecc000f26d60f054dde92663635a3238ab5f11e55988b4f890b14d556d"
+      "e568dcbd484e9a99dd1272bce177f3e4012d79c4ea7adfe599ec3cf2e193760f"
     ],
     "works-with/index.html": [
       "37ac863762f0668d465439c819135219cf35d657039cf5177a8c930a4fd31943"
@@ -629,7 +629,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "09937df4b76b3a8d3f41d02d89bfec6ee2f337788fe7983db982eae7345f6f27"
+    "sitemap.xml": "558ae0972ea92078f1f91e001f5a7c892576f3020047d2993f84e6b2b6a4c033"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
