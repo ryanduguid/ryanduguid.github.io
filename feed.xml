@@ -8,6 +8,13 @@
   <updated>2026-12-27T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
   <entry>
+    <title>The live hosted connector is now aus-accounting-connector/v0.4.2. Updated…</title>
+    <link href="https://duguid.com.au/changelog/#entry-824395d6677f180e" />
+    <id>https://duguid.com.au/changelog/#entry-824395d6677f180e</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>The live hosted connector is now aus-accounting-connector/v0.4.2. Updated Privacy, Works with Claude, docs/agent-tooling.md, the MCP Server Card and llms.txt to match. get_data_freshness now returns a short summary by default and complete records on request, and its tool filter lists the 8 hosted tools. The tool descriptions say that calculations run on a Cloudflare Worker. Results from the other 7 tools are unchanged from v0.4.1.</summary>
+  </entry>
+  <entry>
     <title>Updated llms.txt from PaulGoodman v0.17.0 to PaulGoodman v0.18.0, which keeps…</title>
     <link href="https://duguid.com.au/changelog/#entry-0678e5ef1150128c" />
     <id>https://duguid.com.au/changelog/#entry-0678e5ef1150128c</id>
@@ -34,6 +41,13 @@
     <id>https://duguid.com.au/changelog/#entry-0188bf1575c87c4e</id>
     <updated>2026-12-27T00:00:00Z</updated>
     <summary>PaulGoodman: release v0.18.0.</summary>
+  </entry>
+  <entry>
+    <title>Aus Accounting Hosted Connector aus-accounting-connector/v0.4.2</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.2" />
+    <id>https://duguid.com.au/changelog/#entry-45f35a6274ca8206</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Aus Accounting Hosted Connector: release aus-accounting-connector/v0.4.2.</summary>
   </entry>
   <entry>
     <title>Aus Accounting Hosted Connector aus-accounting-connector/v0.4.1</title>
