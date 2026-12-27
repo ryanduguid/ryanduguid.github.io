@@ -6,8 +6,9 @@
 # main's measured line coverage reached it; it is never lowered. Every change
 # must test each line it adds or changes. Codecov posts no comments.
 #
-# Codecov waits for the last step of checks.yml's codecov job. Without that it
-# can judge a commit before every report arrives and call covered lines missed.
+# Uploads send no statuses: the last step of checks.yml's codecov job does.
+# Otherwise Codecov can judge a commit before every report arrives and call
+# covered lines missed.
 codecov:
   notify:
     manual_trigger: true
