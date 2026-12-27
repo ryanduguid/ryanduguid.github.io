@@ -128,8 +128,8 @@ test('hosted GST quickstart fixture verifies 2025-26 output and 2026-27 refusal 
       },
     });
     expect(okRes.status()).toBe(200);
-    expect(okRes.headers()['x-connector-release']).toContain('aus-accounting-connector/v0.4.0');
-    expect(okRes.headers()['x-connector-release']).toContain('commit=ab6902d1585554c8fa4240dd48cb6853d0fa8006');
+    expect(okRes.headers()['x-connector-release']).toContain('aus-accounting-connector/v0.4.1');
+    expect(okRes.headers()['x-connector-release']).toContain('commit=b22f956952f2f7a508e8f921543d89b2fa97b653');
     expect(okRes.headers()['x-connector-release']).toContain('serve-until=2027-06-30');
     const okPayload = JSON.parse((await okRes.json()).result.content[0].text);
     expect(okPayload.ok).toBe(true);

@@ -1,9 +1,9 @@
 # Local agent tooling
 
 GitHub Pages serves the static site. Ryan Duguid also publishes the
-[Aus Accounting connector](https://github.com/ryanduguid/australian-accounting/tree/ab6902d1585554c8fa4240dd48cb6853d0fa8006/tools/aus-accounting-connector)
+[Aus Accounting connector](https://github.com/ryanduguid/australian-accounting/tree/b22f956952f2f7a508e8f921543d89b2fa97b653/tools/aus-accounting-connector)
 as a Cloudflare Worker at `https://duguid.com.au/mcp`. That link pins the
-source for live `aus-accounting-connector/v0.4.0`. It accepts keyless Streamable
+source for live `aus-accounting-connector/v0.4.1`. It accepts keyless Streamable
 HTTP calls with public, non-confidential inputs only. From 31 March 2027 at
 00:00 UTC (11 am AEDT, end of published General Interest Charge rates),
 `calc_payday_super_deadline` refuses, the 3 interest-bearing worksheet kinds

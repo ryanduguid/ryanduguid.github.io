@@ -8,11 +8,25 @@
   <updated>2026-12-27T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
   <entry>
+    <title>Updated Privacy, Works with Claude, docs/agent-tooling.md, the MCP Server Card…</title>
+    <link href="https://duguid.com.au/changelog/#entry-b44871aa83d542dc" />
+    <id>https://duguid.com.au/changelog/#entry-b44871aa83d542dc</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Updated Privacy, Works with Claude, docs/agent-tooling.md, the MCP Server Card and llms.txt for live aus-accounting-connector/v0.4.1, which adds a title to each tool’s annotations and a declared type for frequency in upcoming_super_deadlines. Tool answers are unchanged from v0.4.0.</summary>
+  </entry>
+  <entry>
     <title>Updated the Aus Accounting MCP guide, Claude setup page and evidence page from…</title>
     <link href="https://duguid.com.au/changelog/#entry-81b6264c93ba6954" />
     <id>https://duguid.com.au/changelog/#entry-81b6264c93ba6954</id>
     <updated>2026-12-27T00:00:00Z</updated>
     <summary>Updated the Aus Accounting MCP guide, Claude setup page and evidence page from v1.0.1 to aus-accounting-mcp/v1.0.2, which can search and read an earlier compilation held in your local corpus. The official MCP Registry now lists 1.0.2 as the latest version.</summary>
+  </entry>
+  <entry>
+    <title>Aus Accounting Hosted Connector aus-accounting-connector/v0.4.1</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.1" />
+    <id>https://duguid.com.au/changelog/#entry-ca4e8549f5a88677</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Aus Accounting Hosted Connector: release aus-accounting-connector/v0.4.1.</summary>
   </entry>
   <entry>
     <title>Aus Accounting MCP aus-accounting-mcp/v1.0.2</title>
