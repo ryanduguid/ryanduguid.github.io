@@ -8,6 +8,13 @@
   <updated>2026-12-27T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
   <entry>
+    <title>Works with Claude now lists when each hosted connector tool stops answering in…</title>
+    <link href="https://duguid.com.au/changelog/#entry-c56d71bd18a0e8b9" />
+    <id>https://duguid.com.au/changelog/#entry-c56d71bd18a0e8b9</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Works with Claude now lists when each hosted connector tool stops answering in one place, including the shortfall interest rates. llms.txt and docs/agent-tooling.md link to that list.</summary>
+  </entry>
+  <entry>
     <title>The live hosted connector is now aus-accounting-connector/v0.4.3. Hire…</title>
     <link href="https://duguid.com.au/changelog/#entry-62ed4e0073f3c6c8" />
     <id>https://duguid.com.au/changelog/#entry-62ed4e0073f3c6c8</id>

@@ -215,11 +215,12 @@ Published 30 August 2026. Last reviewed 27 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- Works with Claude: https://duguid.com.au/works-with/claude/#connector-dates
+- llms.txt: https://duguid.com.au/llms.txt
 - aus-accounting-connector/v0.4.3: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.3
 - Privacy: https://duguid.com.au/privacy/
 - Works with Claude: https://duguid.com.au/works-with/claude/
 - MCP Server Card: https://duguid.com.au/.well-known/mcp/server-card.json
-- llms.txt: https://duguid.com.au/llms.txt
 - PaulGoodman v0.18.0: https://github.com/ryanduguid/PaulGoodman/releases/tag/v0.18.0
 - aus-accounting-connector/v0.4.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.1
 - Aus Accounting MCP guide: https://duguid.com.au/tools/australian-tax-ai-agents/

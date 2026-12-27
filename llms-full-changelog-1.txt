@@ -21,6 +21,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+27 December 2026 | Works with Claude now lists when each hosted connector tool stops answering in one place, including the shortfall interest rates. llms.txt and docs/agent-tooling.md link to that list.
 27 December 2026 | The live hosted connector is now aus-accounting-connector/v0.4.3. Hire purchase, chattel mortgage, loan and lease schedules now give totals and yearly figures first, and page through the rows on request. get_data_freshness now returns a short summary by default and complete records on request. The calculations are unchanged from v0.4.1. Updated Privacy, Works with Claude, docs/agent-tooling.md, the MCP Server Card and llms.txt to match.
 27 December 2026 | Updated llms.txt from PaulGoodman v0.17.0 to PaulGoodman v0.18.0, which keeps regulation numbers such as 1.01, and million or billion in amounts, when it extracts legislation. Rebuild the search index after extracting regulations, because the row IDs of those provisions change. The release also distinguishes a date before a title’s first version from an unpublished compilation.
 27 December 2026 | Updated Privacy, Works with Claude, docs/agent-tooling.md, the MCP Server Card and llms.txt for live aus-accounting-connector/v0.4.1, which adds a title to each tool’s annotations and a declared type for frequency in upcoming_super_deadlines. Tool answers are unchanged from v0.4.0.
