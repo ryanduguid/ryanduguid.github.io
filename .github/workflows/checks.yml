@@ -389,6 +389,9 @@ jobs:
           if grep -q 'LLVM Profile Error' "$log"; then
             echo "::error::A test process lost its coverage profile, so the report would be short"
             exit 1
+          elif [[ $? -ne 1 ]]; then
+            echo "::error::Could not check the test log for lost coverage profiles"
+            exit 1
           fi
           cargo llvm-cov report --lcov --output-path "$report"
           # Codecov needs repository paths with forward slashes, not the runner's.
