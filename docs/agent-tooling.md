@@ -7,9 +7,9 @@ HTTP calls with public, non-confidential inputs only. From 31 March 2027 at
 00:00 UTC (11 am AEDT, end of published General Interest Charge rates),
 `calc_payday_super_deadline` refuses, the 3 interest-bearing worksheet kinds
 inside `calculate_tax_worksheet` still fail closed and `get_data_freshness`
-reports `OUTSIDE_RECORDED_PERIOD`; the other 7 tools serve through 29 June
-2027 UTC and stop serving from 30 June 2027 at 00:00 UTC (10 am AEST,
-`serve-until=2027-06-30`).
+reports those rates as `OUTSIDE_RECORDED_PERIOD` when `as_at` is 1 April 2027 or
+later; the other 7 tools serve through 29 June 2027 UTC and stop serving from
+30 June 2027 at 00:00 UTC (10 am AEST, `serve-until=2027-06-30`).
 Verify the deployed release, commit and cut-off in the `x-connector-release`
 header before relying on it.
 See [Works with Claude](https://duguid.com.au/works-with/claude/) for setup.
