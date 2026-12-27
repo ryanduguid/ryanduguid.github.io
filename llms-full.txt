@@ -995,7 +995,7 @@ Published 25 October 2026. Last reviewed 27 December 2026.
 
 Aus Accounting MCP gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing, BAS reconciliation and 181 tax worksheets. GitHub Releases holds v1.0.2; PyPI holds 1.0.0 as its final release and the official MCP Registry has 1.0.2 as its latest version.
 
-For quick checks in Claude’s web app, the live hosted connector v0.4.3 offers 8 stateless tools at https://duguid.com.au/mcp (linking australian-tax-calculators 2.3.7 and serving 159 of 181 worksheet kinds). It runs without an API key; the 31 March 2027 00:00 UTC (11 am AEDT) GIC cut-off is scoped to calc_payday_super_deadline whilst the other 7 tools run through 29 June 2027 UTC and stop on 30 June 2027 00:00 UTC (10 am AEST, serve-until=2027-06-30). Interest-bearing worksheets inside calculate_tax_worksheet refuse any calculation that needs a published GIC rate after 31 March 2027, and get_data_freshness reports the GIC rates as OUTSIDE_RECORDED_PERIOD when as_at is 1 April 2027 or later. Verify x-connector-release before use. For the full tool set, run the local stdio server in Claude Code or Claude Desktop. The v1.0.2 client integration guide covers manual setup.
+For quick checks in Claude’s web app, the live hosted connector v0.4.3 offers 8 stateless tools at https://duguid.com.au/mcp (linking australian-tax-calculators 2.3.7 and serving 159 of 181 worksheet kinds). It runs without an API key. Check when it stops answering before you rely on it. For the full tool set, run the local stdio server in Claude Code or Claude Desktop. The v1.0.2 client integration guide covers manual setup.
 
 ### Preparation through accounting skills
 
@@ -1010,7 +1010,16 @@ Verify the live hosted connector with a fictional, non-confidential GST check be
 1. Add the remote connector: in Claude’s custom connector settings, add https://duguid.com.au/mcp (Streamable HTTP, no API key required).
 2. Inspect scope first: ask Claude to call describe_tax_worksheet for kind gst and confirm the supported period, required inputs and caveats.
 3. Run the pinned fictional 2025-26 GST fixture: ask Claude to call calculate_tax_worksheet with the facts argument (arguments.facts) set to {"kind":"gst","scope_confirmed":true,"year":"2025-26","amount":"1100.00","gst_inclusive":true} and check that it returns GST A$100.00, GST-exclusive A$1,000.00 and its ATO GST Fast Facts source link (sources). Sending the identical arguments.facts payload with "year":"2026-27" returns a validation refusal rather than guessing an unsupported year.
-4. Verify release metadata: direct HTTP inspection or a diagnostic client can read the x-connector-release HTTP response header (serve-until=2027-06-30); Claude’s ordinary connector interface does not expose raw HTTP response headers to users or the model. From 31 March 2027 00:00 UTC (11 am AEDT, end of published GIC rates), calc_payday_super_deadline refuses, interest-bearing worksheets inside calculate_tax_worksheet refuse any calculation that needs a published GIC rate after 31 March 2027, and get_data_freshness reports the GIC rates as OUTSIDE_RECORDED_PERIOD when as_at is 1 April 2027 or later; the other 7 tools serve through 29 June 2027 UTC and stop serving from 30 June 2027 00:00 UTC (10 am AEST, serve-until=2027-06-30) rather than returning stale rates.
+4. Verify release metadata: direct HTTP inspection or a diagnostic client can read the x-connector-release HTTP response header, which names the release, commit and final stop date. Claude’s ordinary connector interface does not expose raw HTTP response headers to users or the model.
+
+### When the connector stops answering
+
+The connector refuses rather than returning stale rates. The general interest charge (GIC) and shortfall interest rates it holds end on 31 March 2027.
+
+- Payday Super check: calc_payday_super_deadline refuses from 31 March 2027 00:00 UTC (11 am AEDT).
+- Interest worksheets: interest-bearing worksheets inside calculate_tax_worksheet refuse any calculation that needs a published GIC or shortfall interest rate after 31 March 2027.
+- Data periods: get_data_freshness reports the GIC rates as OUTSIDE_RECORDED_PERIOD when as_at is 1 April 2027 or later.
+- Every tool: all 8 tools stop serving from 30 June 2027 00:00 UTC (10 am AEST, serve-until=2027-06-30).
 
 ## Set up and try
 
@@ -1071,6 +1080,7 @@ No. Accounting skills are workflow instructions for Claude Code and do not disab
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
 - v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v1.0.2
 - hosted connector v0.4.3: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.3
+- when it stops answering: https://duguid.com.au/works-with/claude/#connector-dates
 - v1.0.2 client integration guide: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v1.0.2/apps/aus-accounting-mcp/README.md#client-integration
 - Australian Accounting Skills v0.18.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.18.0
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
@@ -7157,6 +7167,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+27 December 2026 | Works with Claude now lists when each hosted connector tool stops answering in one place, including the shortfall interest rates. llms.txt and docs/agent-tooling.md link to that list.
 27 December 2026 | The live hosted connector is now aus-accounting-connector/v0.4.3. Hire purchase, chattel mortgage, loan and lease schedules now give totals and yearly figures first, and page through the rows on request. get_data_freshness now returns a short summary by default and complete records on request. The calculations are unchanged from v0.4.1. Updated Privacy, Works with Claude, docs/agent-tooling.md, the MCP Server Card and llms.txt to match.
 27 December 2026 | Updated llms.txt from PaulGoodman v0.17.0 to PaulGoodman v0.18.0, which keeps regulation numbers such as 1.01, and million or billion in amounts, when it extracts legislation. Rebuild the search index after extracting regulations, because the row IDs of those provisions change. The release also distinguishes a date before a title’s first version from an unpublished compilation.
 27 December 2026 | Updated Privacy, Works with Claude, docs/agent-tooling.md, the MCP Server Card and llms.txt for live aus-accounting-connector/v0.4.1, which adds a title to each tool’s annotations and a declared type for frequency in upcoming_super_deadlines. Tool answers are unchanged from v0.4.0.
@@ -7577,11 +7588,12 @@ Published 30 August 2026. Last reviewed 27 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- Works with Claude: https://duguid.com.au/works-with/claude/#connector-dates
+- llms.txt: https://duguid.com.au/llms.txt
 - aus-accounting-connector/v0.4.3: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.3
 - Privacy: https://duguid.com.au/privacy/
 - Works with Claude: https://duguid.com.au/works-with/claude/
 - MCP Server Card: https://duguid.com.au/.well-known/mcp/server-card.json
-- llms.txt: https://duguid.com.au/llms.txt
 - PaulGoodman v0.18.0: https://github.com/ryanduguid/PaulGoodman/releases/tag/v0.18.0
 - aus-accounting-connector/v0.4.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.1
 - Aus Accounting MCP guide: https://duguid.com.au/tools/australian-tax-ai-agents/
