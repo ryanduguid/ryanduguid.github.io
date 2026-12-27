@@ -703,6 +703,17 @@ jobs:
           flags: windows
           disable_search: true
           fail_ci_if_error: true
+      # The pinned SonarCloud reader requires this archive on main and merges
+      # every LCOV file in it. Keep both original reports for that import.
+      - name: Keep both Windows reports for SonarCloud
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-codecov-windows
+          path: |
+            coverage-rust-windows.lcov
+            coverage-rust-windows-site.lcov
+          if-no-files-found: error
+          retention-days: 1
       # codecov.yml's manual_trigger stops uploads from sending statuses. This
       # step sends them, so keep it after the last upload. It does not run if an
       # upload fails, but another commit status can still make Codecov report.
