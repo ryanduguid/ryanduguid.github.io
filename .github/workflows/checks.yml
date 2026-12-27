@@ -355,7 +355,7 @@ jobs:
       - name: Install the pinned cargo-llvm-cov
         uses: taiki-e/install-action@22bcfa50df7492e061fabef284e558f934ac863e # v2.91.9
         with:
-          tool: cargo-llvm-cov@0.9.1
+          tool: cargo-llvm-cov@0.9.4
           fallback: none
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
@@ -381,7 +381,18 @@ jobs:
         run: |
           set -euo pipefail
           report="$GITHUB_WORKSPACE/coverage-rust-windows.lcov"
-          cargo llvm-cov --locked --no-report
+          # Through a file, as a Git Bash pipe can abort the test processes that write to it.
+          log="$RUNNER_TEMP/llvm-cov.log"
+          cargo llvm-cov --locked --no-report > "$log" 2>&1 || { cat "$log"; exit 1; }
+          cat "$log"
+          # A suite that cannot write its profile still passes. Only this message shows the loss.
+          if grep -q 'LLVM Profile Error' "$log"; then
+            echo "::error::A test process lost its coverage profile, so the report would be short"
+            exit 1
+          elif [[ $? -ne 1 ]]; then
+            echo "::error::Could not check the test log for lost coverage profiles"
+            exit 1
+          fi
           cargo llvm-cov report --lcov --output-path "$report"
           # Codecov needs repository paths with forward slashes, not the runner's.
           workspace="$(cygpath -m "$GITHUB_WORKSPACE")"
