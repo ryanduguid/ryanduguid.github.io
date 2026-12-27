@@ -704,6 +704,10 @@ fn every_check_still_gates_main_and_every_publishing_job_is_reported() {
             "files: coverage-{name}.lcov\n          flags: windows\n"
         )));
     }
+    // The pinned SonarCloud reader requires one archive with both reports on main.
+    assert!(uploads.contains(
+        "name: coverage-codecov-windows\n          path: |\n            coverage-rust-windows.lcov\n            coverage-rust-windows-site.lcov\n"
+    ));
     // The other jobs run on every event, whatever the early path answers.
     for name in checks.split(", ") {
         assert!(!job(&workflow, name).contains("\n    if:"), "{name}");
