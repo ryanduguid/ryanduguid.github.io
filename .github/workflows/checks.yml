@@ -662,6 +662,14 @@ jobs:
           flags: windows
           disable_search: true
           fail_ci_if_error: true
+      # codecov.yml's manual_trigger holds every status until this step, so keep
+      # it after the last upload. If an upload fails, no status is sent.
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
+        with:
+          use_oidc: true
+          version: ${{ env.CODECOV_CLI_VERSION }}
+          run_command: send-notifications
+          fail_ci_if_error: true
 
   browser:
     needs: tools
