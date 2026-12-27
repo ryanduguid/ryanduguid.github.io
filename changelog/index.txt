@@ -13,6 +13,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+27 December 2026 | Updated llms.txt from PaulGoodman v0.17.0 to PaulGoodman v0.18.0, which keeps regulation numbers such as 1.01, and million or billion in amounts, when it extracts legislation. Rebuild the search index after extracting regulations, because the row IDs of those provisions change. The release also distinguishes a date before a title’s first version from an unpublished compilation.
 27 December 2026 | Updated Privacy, Works with Claude, docs/agent-tooling.md, the MCP Server Card and llms.txt for live aus-accounting-connector/v0.4.1, which adds a title to each tool’s annotations and a declared type for frequency in upcoming_super_deadlines. Tool answers are unchanged from v0.4.0.
 27 December 2026 | Updated the Aus Accounting MCP guide, Claude setup page and evidence page from v1.0.1 to aus-accounting-mcp/v1.0.2, which can search and read an earlier compilation held in your local corpus. The official MCP Registry now lists 1.0.2 as the latest version.
 26 December 2026 | Added Common questions and matching FAQPage structured data to the remaining 58 business calculators, completing FAQ coverage across all 135 calculators (25 individual tax calculators and 110 business calculators).
@@ -278,6 +279,7 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+27 December 2026 | PaulGoodman | v0.18.0
 27 December 2026 | Aus Accounting Hosted Connector | aus-accounting-connector/v0.4.1
 27 December 2026 | Aus Accounting MCP | aus-accounting-mcp/v1.0.2
 26 December 2026 | Aus Accounting Hosted Connector | aus-accounting-connector/v0.4.0
@@ -428,10 +430,11 @@ Published 30 August 2026. Last reviewed 27 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- llms.txt: https://duguid.com.au/llms.txt
+- PaulGoodman v0.18.0: https://github.com/ryanduguid/PaulGoodman/releases/tag/v0.18.0
 - Privacy: https://duguid.com.au/privacy/
 - Works with Claude: https://duguid.com.au/works-with/claude/
 - MCP Server Card: https://duguid.com.au/.well-known/mcp/server-card.json
-- llms.txt: https://duguid.com.au/llms.txt
 - aus-accounting-connector/v0.4.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.1
 - Aus Accounting MCP guide: https://duguid.com.au/tools/australian-tax-ai-agents/
 - evidence page: https://duguid.com.au/evidence/
