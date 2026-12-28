@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/business-calculators/div7a/
 
 # Division 7A loan calculator
 
-Free, no sign-up: the minimum yearly repayment, interest and principal for one income year on one amalgamated Division 7A (Div 7A) loan.
+Free, no sign-up: the minimum yearly repayment, interest and principal on one amalgamated Div 7A loan.
 
 Published 13 November 2026. Last checked 13 November 2026.
 
