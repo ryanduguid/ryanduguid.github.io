@@ -1378,7 +1378,11 @@ const CUSTOM_HANDLERS = new Map([
     return { result: calculate.firstHomeOwnerGrantResult(value, (name) => form.elements.namedItem(name).checked,
       place.dataset.scale.split(';').map(row => row.split(',')), calculate.firstHomeDuty, aud) };
   }],
-  ['payroll-tax', ({ calculate, value }) => ({ result: calculate.payrollTaxResult(value('wages'), value('australian'), value('jurisdiction'), aud) })],
+  ['payroll-tax', ({ calculate, value, showTables }) => {
+    const result = calculate.payrollTaxResult(value('wages'), value('australian'), value('jurisdiction'), aud);
+    showTables(result.tables);
+    return { result };
+  }],
   ['franking-account', ({ form, calculate, value }) => {
     const result = calculate.frankingAccountResult(value, aud);
     const tables = new Map(Object.entries(result.tables));

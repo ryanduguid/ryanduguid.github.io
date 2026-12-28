@@ -2401,6 +2401,26 @@ test('foreign purchaser surcharges add the FIRB fee, compare every state offline
   await expect(form.locator('table[data-results="places"]')).toBeHidden();
 });
 
+test('payroll tax compares the same wages in every state and territory offline', async ({ page, context }) => {
+  const form = await openOffline(page, context, 'payroll-tax');
+  const compared = form.getByRole('region', { name: 'Each state and territory' });
+  const rows = compared.getByRole('row');
+  await expect(compared).toBeHidden();
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(rows).toHaveCount(9);
+  await expect(rows.nth(1)).toHaveText('New South Wales$1,200,000.00$16,350.00$0.00$16,350.00');
+  await expect(rows.last()).toHaveText('Northern Territory$1,500,000.00$0.00$0.00$0.00');
+  await form.getByLabel(/^Victoria, regional employer/).check();
+  await form.getByLabel(/^Taxable wages in the state or territory/).fill('80000000');
+  await form.getByLabel(/^Total Australian wages/).fill('150000000');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(rows.nth(2)).toHaveText('Victoria$0.00$3,880,000.00$1,013,332.00$4,893,332.00');
+  await form.getByLabel(/^Total Australian wages/).fill('1');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output')).toHaveText('Enter total Australian wages of at least the wages in the state or territory.');
+  await expect(compared).toBeHidden();
+});
+
 // Business Victoria lists Melbourne Cup Day, Tuesday 3 November 2026, for all of Victoria; the WA
 // Government's page lists no such day, so the same dates give 1 business day in Victoria and 2 in WA.
 test('business days skip Melbourne Cup Day and the Grand Final holiday offline', async ({ page, context }) => {
