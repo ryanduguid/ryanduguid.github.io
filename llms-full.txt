@@ -86,9 +86,9 @@ Last reviewed 25 December 2026.
 
 ### Latest tool releases
 
+- Subcontractor ledger skills for construction and mining v0.19.0 28 December 2026
 - Aus Accounting MCP v1.0.2 27 December 2026
 - Workpaper Review Gate v1.5.0 25 December 2026
-- Monthly Close Controls v2.1.0 25 December 2026
 
 ## Contributions to other projects
 
@@ -999,7 +999,7 @@ For quick checks in Claude’s web app, the live hosted connector v0.4.3 offers 
 
 ### Preparation through accounting skills
 
-The released Australian Accounting Skills v0.18.0 gives Claude Code workflows for preparing and checking workpapers. The subcontract ledger guide covers progress claims, retentions and WIP preparation.
+The released Australian Accounting Skills v0.19.0 gives Claude Code workflows for preparing and checking workpapers. The subcontract ledger guide covers progress claims, retentions and WIP preparation.
 
 Skills are instructions used by the agent. They do not disable the agent’s other tools or enforce its permissions. Review the agent’s file, command and external-service access separately.
 
@@ -1082,7 +1082,7 @@ No. Accounting skills are workflow instructions for Claude Code and do not disab
 - hosted connector v0.4.3: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.3
 - when it stops answering: https://duguid.com.au/works-with/claude/#connector-dates
 - v1.0.2 client integration guide: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v1.0.2/apps/aus-accounting-mcp/README.md#client-integration
-- Australian Accounting Skills v0.18.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.18.0
+- Australian Accounting Skills v0.19.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.19.0
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
 - Aus Accounting in Claude’s directory: https://claude.ai/directory/connectors/aus-accounting
 - installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
@@ -6278,7 +6278,7 @@ Source: https://duguid.com.au/tools/subcontractor-ledgers/
 
 The subcontractor ledger skills for Claude Code cover progress claims, retention schedules, work in progress and overbilling and underbilling under AASB 15, fuel tax credits, the Coal LSL levy, payroll tax on contractors, and plant and equipment costing.
 
-Current release australian-accounting-skills v0.18.0, 24 December 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 24 December 2026.
+Current release australian-accounting-skills v0.19.0, 28 December 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 24 December 2026.
 
 Delivery
 
@@ -6364,13 +6364,15 @@ Not as working figures. Each skill encodes the workflow, the tie-outs and the ex
 
 ## Links
 
-- v0.18.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.18.0
+- v0.19.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.19.0
 - australian-accounting-skills: https://github.com/ryanduguid/australian-accounting-skills/tree/main
-- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.18.0/LICENSE
+- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.19.0/LICENSE
 - Get the skill pack: https://duguid.com.au/tools/subcontractor-ledgers/#get-it
 - Repeat the evaluation: https://duguid.com.au/tools/subcontractor-ledgers/#reproduce
 - TheWIPTally: https://duguid.com.au/tools/wip-schedule/
 - evaluation method: https://github.com/ryanduguid/australian-accounting-skills/blob/e152a3acf1b5daf59eecc52cbf8503b4d9fac31f/docs/EVAL.md
+- v0.18.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.18.0
+- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.18.0/LICENSE
 - Adopt: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - v0.4.0 installation guide: https://github.com/ryanduguid/australian-accounting-skills/blob/2e16e47016c6451c0fe8fc8af8a47cf7e7fc3034/docs/installation.md#tagged-65-workflow-release
 - Source on GitHub: https://github.com/ryanduguid/australian-accounting-skills
@@ -7444,6 +7446,7 @@ Selected tool releases: each row names a tool’s current tagged release at the 
 
 Date | Tool | Release
 29 December 2026 | Reformed Agent | v0.25.10
+28 December 2026 | Subcontractor ledger skills for construction and mining | v0.19.0
 27 December 2026 | PaulGoodman | v0.18.0
 27 December 2026 | Aus Accounting Hosted Connector | aus-accounting-connector/v0.4.3
 27 December 2026 | Aus Accounting Hosted Connector | aus-accounting-connector/v0.4.2
@@ -7768,6 +7771,7 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - ASIC fees: https://duguid.com.au/tools/business-calculators/asic-fees/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- v0.19.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.19.0
 - aus-accounting-connector/v0.4.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.2
 - v0.25.7: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.7
 - v0.25.6: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.6

@@ -57,6 +57,13 @@
     <summary>Privacy now describes the anonymous usage counts planned for hosted connector releases after aus-accounting-connector/v0.4.3: what they will record, what they will leave out and how long they are kept.</summary>
   </entry>
   <entry>
+    <title>Subcontractor ledger skills for construction and mining v0.19.0</title>
+    <link href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.19.0" />
+    <id>https://duguid.com.au/changelog/#entry-c006349a36c4dba5</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Subcontractor ledger skills for construction and mining: release v0.19.0.</summary>
+  </entry>
+  <entry>
     <title>Works with Claude now lists when each hosted connector tool stops answering in…</title>
     <link href="https://duguid.com.au/changelog/#entry-c56d71bd18a0e8b9" />
     <id>https://duguid.com.au/changelog/#entry-c56d71bd18a0e8b9</id>
