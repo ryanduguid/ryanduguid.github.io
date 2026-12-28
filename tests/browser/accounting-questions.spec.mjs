@@ -2410,7 +2410,7 @@ test('payroll tax compares the same wages in every state and territory offline',
   await expect(rows).toHaveCount(9);
   await expect(rows.nth(1)).toHaveText('New South Wales$1,200,000.00$16,350.00$0.00$16,350.00');
   await expect(rows.last()).toHaveText('Northern Territory$1,500,000.00$0.00$0.00$0.00');
-  await form.getByLabel(/^Victoria, regional employer/).check();
+  await form.getByLabel('Victoria, regional employer').check();
   await form.getByLabel(/^Taxable wages in the state or territory/).fill('80000000');
   await form.getByLabel(/^Total Australian wages/).fill('150000000');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
