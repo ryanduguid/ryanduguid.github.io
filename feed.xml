@@ -8,6 +8,13 @@
   <updated>2026-12-28T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
   <entry>
+    <title>The FBT car calculator now shows the statutory formula and operating cost…</title>
+    <link href="https://duguid.com.au/changelog/#entry-af794ef64d1852c8" />
+    <id>https://duguid.com.au/changelog/#entry-af794ef64d1852c8</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>The FBT car calculator now shows the statutory formula and operating cost methods side by side, with the FBT on each and the one that applies. The ATO payment plan calculator, called the GIC payment plan calculator until now, opens on a $20,000 debt paid in 6 monthly instalments. The ETP and redundancy tax calculator has a plainer name. No rate or formula changed.</summary>
+  </entry>
+  <entry>
     <title>Aus Accounting is now in Claude’s directory. Works with Claude and llms.txt…</title>
     <link href="https://duguid.com.au/changelog/#entry-1754fc1f68c9c243" />
     <id>https://duguid.com.au/changelog/#entry-1754fc1f68c9c243</id>
