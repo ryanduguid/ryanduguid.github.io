@@ -2,10 +2,15 @@
 layout: calculator
 calculator: cash
 date_published: "2026-09-20"
-date_modified: "2026-12-16"
+date_modified: "2026-12-26"
 chart: true
 heading: "13-week cash forecast"
 lead: "Weekly closing cash from opening cash, receipts and payments, with one delayed receipt and a funding gap against a buffer. Save, load and export as CSV."
 title: "13-week cash forecast calculator with CSV export"
 description: "Build a 13-week cash forecast in your browser: weekly closing cash, one delayed receipt, the funding gap against a buffer, CSV export and saved inputs."
+faq:
+  - q: "How does the 13-week cash forecast calculate the funding gap?"
+    a: "Weekly closing cash equals opening cash plus receipts less payments, rolling into the next week. The funding gap equals your target minimum buffer less the lowest opening or weekly closing cash balance, floored at zero."
+  - q: "What happens when a delayed receipt falls after week 13?"
+    a: "A receipt delayed past week 13 is reported separately and excluded from weekly closing balances. Weekly totals can also conceal shortages occurring inside a week."
 ---

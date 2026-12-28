@@ -61,6 +61,16 @@ A payment that does not cover the interest never reaches the residual | $60,000.
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does Division 240 treat a hire purchase agreement for income tax?
+
+Under Division 240 of the ITAA 1997, the hirer is treated as owning the goods under a notional loan equal to the price less amounts paid at or before the start. Each payment’s notional interest accrues at the implicit rate; the calculator sums it across 1 July to 30 June income years, splitting straddling periods by days.
+
+### Why can this page differ by a few cents from the hire-purchase-schedule CLI command?
+
+The browser calculator keeps each period’s interest rounded on its own, puts rounding cents in the final payment and splits straddling 30 June periods by days. The CLI command runs monthly, adjusts each month’s interest for rounding and reports straddling months separately.
+
 ## Related
 
 - Loan repayment schedule calculator

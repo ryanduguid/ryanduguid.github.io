@@ -177,7 +177,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Victoria: https://www.sro.vic.gov.au/first-home-owner
 - Queensland: https://qro.qld.gov.au/property-concessions-grants/first-home-grant/
 - Western Australia: https://www.wa.gov.au/government/publications/about-the-first-home-owner-grant
-- South Australia: https://www.revenuesa.sa.gov.au/grants-and-concessions/first-home-owners
+- South Australia: https://www.revenuesa.sa.gov.au/FHOG
 - Tasmania: https://www.sro.tas.gov.au/first-home-owner
 - HomeGrown Territory Grant: https://nt.gov.au/property/home-owner-assistance/buy-build-new-home
 - First Home Owner Grant: https://www.revenue.act.gov.au/home-buyer-assistance/first-home-owner-grant

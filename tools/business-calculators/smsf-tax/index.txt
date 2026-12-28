@@ -67,6 +67,16 @@ A fund wholly in pension phase with franking credits: a refund | 2025-26; other 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How are complying income, ECPI and NALI taxed in the SMSF tax calculator?
+
+For 2020-21 to 2026-27, it calculates item 13 of the SMSF annual return: exempt current pension income (segregated assets plus the actuary’s section 295-390 proportion), taxable income taxed at 15%, non-arm’s length income taxed at 45%, refundable offsets, PAYG instalments and the $259 supervisory levy.
+
+### How does the supervisory levy change for a newly registered SMSF?
+
+A newly registered fund pays the supervisory levy twice in its first return year ($518), whilst an established fund pays $259. An established fund wound up in the year pays none for the next (label M offsets the $259 levy), and a fund both newly registered and wound up in the same year pays $259.
+
 ## Related
 
 - SMSF member allocation calculator

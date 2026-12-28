@@ -58,6 +58,16 @@ A deduction above the interest accrued is refused | Daily balances $18,250,000.0
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What is the statutory FBT benchmark interest rate for the year ending 31 March 2027?
+
+ATO FBT rates and thresholds Table 10 sets the statutory interest rate at 8.27% for 1 April 2026 to 31 March 2027. Notional interest equals the sum of daily closing balances times 8.27% divided by 365; gross taxable value is notional interest less interest actually accrued, floored at nil.
+
+### How does the otherwise deductible rule reduce a loan fringe benefit?
+
+Under section 19 of the FBTAA 1986, where the employee (not an associate) uses part of the loan to produce assessable income, the notional deduction equals notional interest times the income-use share less the deduction for interest accrued, floored at nil.
+
 ## Related
 
 - FBT rate and gross-up rates

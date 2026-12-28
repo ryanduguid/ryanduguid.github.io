@@ -87,6 +87,16 @@ A primary producer is refunded for one car a financial year (section 18-5(4)) | 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What are the 2026-27 luxury car tax thresholds and fuel-efficiency test?
+
+For 2026-27, the luxury car tax rate is 33% of GST-exclusive value above $80,809 (or $91,661 for fuel-efficient cars). From 1 July 2025, the fuel-efficient limit requires combined consumption of 3.5 litres per 100 km or less (7 litres continues for cars already supplied or imported and used non-quotably before then).
+
+### What cap applies to primary producer and tourism operator LCT refunds?
+
+Eligible primary producers (1 car a year) and tourism operators can claim a refund, capped at $10,000, of LCT borne on a qualifying car supplied or imported from 1 July 2019, shown separately from BAS labels 1E and 1F. The calculator covers 2019-20 to 2026-27 and refuses 2027-28.
+
 ## Related
 
 - Car limit for depreciation

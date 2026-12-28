@@ -18,7 +18,7 @@ GST & BAS Pricing & loans FBT Div 7A & GIC Company tax Accounts & structures Tru
 
 Checks and publication dates
 
-Published 11 September 2026. Last checked 24 December 2026, the newest of the calculators’ source checks.
+Published 11 September 2026. Last checked 28 December 2026, the newest of the calculators’ source checks.
 
 ## GST and BAS
 
@@ -46,7 +46,7 @@ Published 11 September 2026. Last checked 24 December 2026, the newest of the ca
 
 ## Fringe benefits tax
 
-- FBT car calculator Taxable value and FBT on one car for the FBT year ending 31 March 2027, by the statutory formula or operating cost method.
+- FBT car calculator Compare the statutory formula and operating cost method: taxable value and FBT on one car for the FBT year ending 31 March 2027.
 - FBT car parking calculator Whether car parking fringe benefits arise against the $11.48 threshold, and their taxable value by any of the 5 methods, for the FBT year ending 31 March 2027.
 - FBT debt waiver calculator Taxable value, Type 2 gross-up and 47% FBT on a waived employee debt under sections 14 and 15, with the genuine commercial bad debt exclusion.
 - FBT expense payment calculator Taxable value of an expense payment fringe benefit, external with the otherwise deductible rule or in-house by the in-house rules, for the FBT year ending 31 March 2027.
@@ -64,7 +64,7 @@ Published 11 September 2026. Last checked 24 December 2026, the newest of the ca
 - Check this year’s Division 7A minimum repayment Division 7A loan calculator: interest and principal on one amalgamated loan.
 - Score a profit allocation’s risk zone PCG 2021/4 risk scorer: the ATO’s zone after both gateways.
 - Work out each recipient’s tax on a firm’s profit PCG 2021/4 allocation: also the effective tax rate and the ATO’s risk zone.
-- GIC payment plan calculator What a tax debt costs by equal instalments, against paying it now, with GIC compounding daily.
+- ATO payment plan calculator What an ATO tax debt costs by equal instalments, against paying it now, with GIC compounding daily.
 - Model a Division 7A loan’s full schedule Division 7A loan schedule calculator: a complying loan over 7 or 25 years, with minimum repayments, interest, extra repayments and any shortfall taken to be a dividend.
 
 ## Company tax
@@ -120,7 +120,7 @@ Published 11 September 2026. Last checked 24 December 2026, the newest of the ca
 - Leave provisions calculator Annual and long service leave provisions under AASB 119, line by line, split current and non-current under AASB 101.
 - Portable LSL levy calculator An employer’s or project owner’s portable long service leave levy in each state and territory: construction, community services, contract cleaning and security, with each board’s rate, threshold and rounding.
 - Workers compensation premium calculator A 2026-27 premium from the declared wages and the insurer’s rate under each state and territory’s scheme, with GST, duty and the actual wages adjustment, each step cited.
-- Redundancy and ETP withholding The tax-free part of a genuine redundancy payment and the amount to withhold from an ETP under Schedule 11, for 2026-27.
+- ETP and redundancy tax calculator The tax-free part of a genuine redundancy payment and the amount to withhold from an ETP under Schedule 11, for 2026-27.
 - Unused leave on termination Schedule 7 withholding and the lump sum A, B and type U amounts for unused leave paid on termination, for 2026-27.
 
 ## Retirement income
@@ -225,7 +225,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Check this year’s Division 7A minimum repayment: https://duguid.com.au/tools/business-calculators/div7a/
 - Score a profit allocation’s risk zone: https://duguid.com.au/tools/business-calculators/pcg-2021-4/
 - Work out each recipient’s tax on a firm’s profit: https://duguid.com.au/tools/business-calculators/pcg-2021-4-allocation/
-- GIC payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
+- ATO payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
 - Model a Division 7A loan’s full schedule: https://duguid.com.au/tools/business-calculators/div7a-schedule/
 - PSI rules checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - Franking account calculator: https://duguid.com.au/tools/business-calculators/franking-account/
@@ -266,7 +266,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Leave provisions calculator: https://duguid.com.au/tools/business-calculators/leave-provisions/
 - Portable LSL levy calculator: https://duguid.com.au/tools/business-calculators/portable-lsl-levy/
 - Workers compensation premium calculator: https://duguid.com.au/tools/business-calculators/workers-compensation/
-- Redundancy and ETP withholding: https://duguid.com.au/tools/business-calculators/termination-payment/
+- ETP and redundancy tax calculator: https://duguid.com.au/tools/business-calculators/termination-payment/
 - Unused leave on termination: https://duguid.com.au/tools/business-calculators/unused-leave/
 - Division 296 tax calculator: https://duguid.com.au/tools/business-calculators/division-296/
 - Age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/

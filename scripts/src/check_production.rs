@@ -110,11 +110,6 @@ static LOC: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"<loc>https://duguid\.com\.au([^<]*)</loc>").expect("valid pattern")
 });
 
-fn parse_base(base: Option<&str>) -> Result<Url, String> {
-    base.and_then(|b| Url::parse(b).ok())
-        .ok_or_else(|| "Invalid URL".to_owned())
-}
-
 /// Every script source on a page, resolved as a browser would fetch it, so
 /// "/assets/../x.js" is read as "/x.js". An unparseable source comes back None.
 pub fn script_sources(html: &str, page: &Url) -> Vec<Option<Url>> {
@@ -212,7 +207,9 @@ pub fn inspect_html(
     if delivered_html.contains("rocket-loader.min.js") || RETYPED.is_match(delivered_html) {
         findings.failures.push(format!("{path}: Cloudflare Rocket Loader rewrites the page's scripts; switch it off under Speed, Optimization"));
     }
-    let site = parse_base(base)?;
+    let site = base
+        .and_then(|b| Url::parse(b).ok())
+        .ok_or_else(|| "Invalid URL".to_owned())?;
     let page = site.join(path).map_err(|_| "Invalid URL".to_owned())?;
     for url in script_sources(delivered_html, &page) {
         if !allowed_script(url.as_ref(), &site, source_root) {

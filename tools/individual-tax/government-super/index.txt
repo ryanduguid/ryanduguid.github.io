@@ -16,7 +16,7 @@ Amounts for one income year
 
 Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
 
-Personal contributions not deducted, received by your fund in the year Concessional contributions: employer, salary sacrifice and deducted personal Income from employment or a business, such as salary, director fees and business income before deductions Income from your return (whole dollars) Assessable income Taxable income Deductions against business income Reportable employer super contributions, IT2 Personal super contributions you deduct, D12 Reportable fringe benefits, other employers, IT1 W Reportable fringe benefits, section 57A employers, IT1 N Assessable FHSS released amount Excess concessional contributions for the year Net financial investment loss, IT5 Net rental property loss, IT6 Target foreign income, IT4 Tax-free government pensions, IT7 Child support you paid, IT8
+Personal contributions not deducted, received by your fund in the year Concessional contributions: employer, salary sacrifice and deducted personal Income from employment or a business, such as salary, director fees and business income before deductions Income from your return (whole dollars) Assessable income Taxable income Deductions against business income Reportable employer super contributions, IT2 Personal super contributions you deduct, D12 Reportable fringe benefits, other employers, IT1 W Reportable fringe benefits, section 57A employers, IT1 N Assessable FHSS released amount Excess concessional contributions for the year Net financial investment loss, IT5 Net rental property loss, IT6 Target foreign income, IT4 Tax-free government pensions or benefits, IT3 Child support you paid, IT7
 
 An Australian resident for the whole year Yes No
 
@@ -93,6 +93,16 @@ LISTO at adjusted taxable income $37,001: nil (s 12C(1)(b)) | 2025-26, assessabl
 Spouse income $39,999: 18% of $1 (s 290-235(1)) | 2025-26, assessable income $90,000, eligible income $90,000.00, personal contributions $0.00, concessional contributions $0.00, spouse income $39,999.00, spouse contributions $3,000.00 | Co-contribution $0.00, LISTO $0.00, spouse offset $0.18
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### Which 3 government super concessions does this calculator test for 2020-21 to 2026-27?
+
+The government super calculator tests the super co-contribution on personal non-deducted contributions, the low income super tax offset (LISTO) on concessional contributions and the spouse contribution tax offset under sections 290-230 and 290-235 of the ITAA 1997.
+
+### Do downsizer contributions qualify for the super co-contribution?
+
+No. Downsizer contributions do not count as eligible personal contributions for the super co-contribution. Under section 290-230, spouse contributions qualify only where made to a complying fund whilst spouses, both Australian residents not living separately and apart permanently, and not deductible.
 
 ## Related
 

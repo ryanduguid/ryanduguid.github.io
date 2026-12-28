@@ -64,6 +64,16 @@ Section 12-300 caps interest at a 5% treaty rate less $40 already withheld | 202
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What withholding rates apply to dividends, interest and royalties under Subdivision 12-F?
+
+For 2024-25 to 2026-27, the calculator drops cents from the base (under $1 is nil) and applies 30% to royalties and the unfranked, non-conduit-foreign-income part of dividends (or a stated treaty rate), or always 10% to interest, again dropping cents. A treaty rate on interest lowers only the section 12-300 cap.
+
+### Which foreign payments are outside this calculator?
+
+The calculator excludes managed investment trust fund payments (Subdivision 12-H), casino gaming junkets, entertainment or sports payments, construction payments, foreign resident capital gains withholding and non-cash benefits.
+
 ## Related
 
 - 183-day residency day count

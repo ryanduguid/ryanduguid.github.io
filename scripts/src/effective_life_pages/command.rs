@@ -72,95 +72,33 @@ fn sitemap(records: &[Record]) -> String {
 }
 
 /// The page with its own dates in place of the sentinels.
-fn dated(
-    html: &str,
-    published: &str,
-    modified: &str,
-    sentinel_published_long: &str,
-    sentinel_modified_long: &str,
-) -> String {
+fn dated(html: &str, published: &str, modified: &str) -> String {
     html.replace(SENTINEL_PUBLISHED, published)
         .replace(SENTINEL_MODIFIED, modified)
-        .replace(sentinel_published_long, &date(published))
-        .replace(sentinel_modified_long, &date(modified))
+        .replace(&date(SENTINEL_PUBLISHED), &date(published))
+        .replace(&date(SENTINEL_MODIFIED), &date(modified))
 }
 
 /// A page's dates: kept from the map while its content is unchanged, else `today`.
-fn dates(map: &AddressMap, page: &Page, hash: &str, today: Option<&str>) -> (String, String, bool) {
+fn dates(
+    build: &mut Build,
+    map: &AddressMap,
+    page: &Page,
+    hash: &str,
+    today: Option<&str>,
+) -> (String, String) {
     let kept = map.get(&page.key);
     if let Some(record) = kept.filter(|record| record.sha256 == hash) {
-        return (record.published.clone(), record.modified.clone(), false);
+        return (record.published.clone(), record.modified.clone());
     }
-    let (today, undated) = match today {
-        Some(today) => (today, false),
-        None => (SENTINEL_MODIFIED, true),
-    };
+    let today = today.unwrap_or_else(|| {
+        build.undated.push(page.url.clone());
+        SENTINEL_MODIFIED
+    });
     (
         kept.map_or_else(|| today.to_owned(), |record| record.published.clone()),
         today.to_owned(),
-        undated,
     )
-}
-
-fn worker_count(len: usize) -> usize {
-    if len < 16 {
-        return 1;
-    }
-    std::thread::available_parallelism()
-        .map_or(1, |n| n.get())
-        .min(16)
-        .min(len)
-}
-
-struct RenderedPage {
-    html_rel: String,
-    html: String,
-    txt_rel: String,
-    mirror: String,
-    mirror_hash: String,
-    record: Record,
-    undated: bool,
-}
-
-fn render_pages(
-    site: &Site,
-    map: &AddressMap,
-    pages: &[Page],
-    today: Option<&str>,
-    sentinel_published_long: &str,
-    sentinel_modified_long: &str,
-) -> Result<Vec<RenderedPage>> {
-    let mut rendered = Vec::with_capacity(pages.len());
-    for page in pages {
-        let html = render(site, page);
-        let hash = crate::sha256(&html);
-        let (published, modified, undated) = dates(map, page, &hash, today);
-        let html = dated(
-            &html,
-            &published,
-            &modified,
-            sentinel_published_long,
-            sentinel_modified_long,
-        );
-        let mirror = crate::llms_full::entry(&html, &format!("{ORIGIN}{}", page.url))?;
-        let mirror_hash = crate::sha256(&mirror);
-        rendered.push(RenderedPage {
-            html_rel: file_rel(&page.url, "index.html"),
-            html,
-            txt_rel: file_rel(&page.url, "index.txt"),
-            mirror,
-            mirror_hash,
-            record: Record {
-                key: page.key.clone(),
-                url: page.url.clone(),
-                published,
-                modified,
-                sha256: hash,
-            },
-            undated,
-        });
-    }
-    Ok(rendered)
 }
 
 /// The section `llms.txt`: the 2 index pages, every group page and the data file.
@@ -303,63 +241,24 @@ pub fn files(data_text: &str, map_text: Option<&str>, today: Option<&str>) -> Re
         gone,
         undated: Vec::new(),
     };
-    let sentinel_published_long = date(SENTINEL_PUBLISHED);
-    let sentinel_modified_long = date(SENTINEL_MODIFIED);
-    let workers = worker_count(plan.pages.len());
-    let batches = if workers == 1 {
-        vec![render_pages(
-            &site,
-            &map,
-            &plan.pages,
-            today,
-            &sentinel_published_long,
-            &sentinel_modified_long,
-        )?]
-    } else {
-        let site = &site;
-        let map = &map;
-        let sentinel_published_long = sentinel_published_long.as_str();
-        let sentinel_modified_long = sentinel_modified_long.as_str();
-        let chunk_size = plan.pages.len().div_ceil(workers);
-        std::thread::scope(|scope| {
-            let handles: Vec<_> = plan
-                .pages
-                .chunks(chunk_size)
-                .map(|chunk| {
-                    scope.spawn(move || {
-                        render_pages(
-                            site,
-                            map,
-                            chunk,
-                            today,
-                            sentinel_published_long,
-                            sentinel_modified_long,
-                        )
-                    })
-                })
-                .collect();
-            handles
-                .into_iter()
-                .map(|handle| {
-                    handle
-                        .join()
-                        .expect("effective_life render thread panicked")
-                })
-                .collect::<Result<Vec<_>>>()
-        })?
-    };
     let mut records = Vec::with_capacity(plan.pages.len());
     let mut mirrors = String::new();
-    for batch in batches {
-        for item in batch {
-            if item.undated {
-                build.undated.push(item.record.url.clone());
-            }
-            mirrors.push_str(&item.mirror_hash);
-            build.files.insert(item.html_rel, item.html);
-            build.files.insert(item.txt_rel, item.mirror);
-            records.push(item.record);
-        }
+    for page in &plan.pages {
+        let html = render(&site, page);
+        let hash = crate::sha256(&html);
+        let (published, modified) = dates(&mut build, &map, page, &hash, today);
+        let html = dated(&html, &published, &modified);
+        let mirror = crate::llms_full::entry(&html, &format!("{ORIGIN}{}", page.url))?;
+        mirrors.push_str(&crate::sha256(&mirror));
+        build.files.insert(file_rel(&page.url, "index.html"), html);
+        build.files.insert(file_rel(&page.url, "index.txt"), mirror);
+        records.push(Record {
+            key: page.key.clone(),
+            url: page.url.clone(),
+            published,
+            modified,
+            sha256: hash,
+        });
     }
     build
         .files
@@ -489,19 +388,6 @@ fn generate(root: &Path, build: &Build) -> Result<u8> {
     check(root, build, &present(root)?)
 }
 
-fn check_page_chunk(root: &Path, chunk: &[(&String, &String)]) -> Result<Vec<String>> {
-    let mut diff = Vec::new();
-    for (rel, text) in chunk {
-        let path = root.join(rel);
-        if !path.is_file() {
-            diff.push(format!("{rel} is missing"));
-        } else if crate::read(&path)? != **text {
-            diff.push(format!("{rel} differs from a rebuild"));
-        }
-    }
-    Ok(diff)
-}
-
 fn check(root: &Path, build: &Build, present: &[String]) -> Result<u8> {
     if !build.gone.is_empty() {
         return refuse_gone(&build.gone);
@@ -511,24 +397,12 @@ fn check(root: &Path, build: &Build, present: &[String]) -> Result<u8> {
         .iter()
         .map(|url| format!("{url} is new or changed"))
         .collect();
-    let entries: Vec<(&String, &String)> = build.files.iter().collect();
-    let workers = worker_count(entries.len());
-    if workers == 1 {
-        failures.extend(check_page_chunk(root, &entries)?);
-    } else {
-        let chunk_size = entries.len().div_ceil(workers);
-        let batches = std::thread::scope(|scope| {
-            let handles: Vec<_> = entries
-                .chunks(chunk_size)
-                .map(|chunk| scope.spawn(move || check_page_chunk(root, chunk)))
-                .collect();
-            handles
-                .into_iter()
-                .map(|handle| handle.join().expect("effective_life check thread panicked"))
-                .collect::<Result<Vec<_>>>()
-        })?;
-        for batch in batches {
-            failures.extend(batch);
+    for (rel, text) in &build.files {
+        let path = root.join(rel);
+        if !path.is_file() {
+            failures.push(format!("{rel} is missing"));
+        } else if crate::read(&path)? != *text {
+            failures.push(format!("{rel} differs from a rebuild"));
         }
     }
     failures.extend(
@@ -634,26 +508,5 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
         generate(&root, &build)
     } else {
         check(&root, &build, &present(&root)?)
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn check_reports_missing_and_modified_pages_single_worker() {
-        let dir = tempfile::tempdir().unwrap();
-        let root = dir.path();
-        std::fs::write(root.join("changed.html"), "old").unwrap();
-        let mut files = BTreeMap::new();
-        files.insert("missing.html".to_owned(), "expected".to_owned());
-        files.insert("changed.html".to_owned(), "new".to_owned());
-        let build = Build {
-            files,
-            gone: Vec::new(),
-            undated: Vec::new(),
-        };
-        assert_eq!(check(root, &build, &[]).unwrap(), 1);
     }
 }

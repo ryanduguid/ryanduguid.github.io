@@ -87,6 +87,16 @@ A payday before 1 July 2025 is refused | payday 30 June 2025; base rate $30.00 a
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Does the 12% super guarantee apply to overtime hours?
+
+No. Under the Superannuation Guarantee (Administration) Act 1992, the 12% rate applies to ordinary time earnings (including casual loading, shift loading on ordinary hours and paid leave) and excludes overtime hours. This calculator covers paydays from 1 July 2025 to 30 June 2027 (as qualifying earnings from 1 July 2026).
+
+### How does the calculator handle leave loading when calculating super?
+
+Annual leave loading is included in ordinary time earnings unless the entire loading compensates for lost overtime; a loading paid only partly for lost overtime is counted in full.
+
 ## Related
 
 - Staff cost calculator

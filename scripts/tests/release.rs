@@ -274,23 +274,19 @@ fn release_claims() {
         );
     }
 
-    // Without a version uvx can run an older copy that is already installed, so each
-    // install command names the published release.
+    // Each published mention on the MCP guide must stay pinned to the published release.
     {
         let _saved = SavedFile::capture(site.path(), MCP_REL);
         replace_file(
             site.path(),
             MCP_REL,
-            &format!(
-                "codex mcp add aus-accounting -- uvx {MCP}@{}",
-                published(&record, "version")
-            ),
-            &format!("codex mcp add aus-accounting -- uvx {MCP}@0.17.0"),
+            &format!(">{MCP}-bundle-v{}</a>", published(&record, "version")),
+            &format!(">{MCP}-bundle-v0.17.0</a>"),
         );
         expect_failure(
-            "install command left on an older release",
+            "bundle release left on an older version",
             &check(site.path(), &record),
-            "does not show 'codex mcp add aus-accounting",
+            "does not show 'aus-accounting-mcp-bundle-v",
         );
     }
 
@@ -424,23 +420,39 @@ fn release_claims() {
             &mut current,
             &["components", "aus-accounting-mcp", "pinned_engines"],
         ) = pins;
-        // Both pages name the real published release; name the documented one.
-        for (page, before, after) in [
+        // Both pages name the real published release and its engine pins; rewrite
+        // those mentions to match the documented 0.9.0 release for this check.
+        let checker = engine_pin(&record, "payday-super-checker");
+        let calculators = engine_pin(&record, "australian-tax-calculators");
+        let gst = engine_pin(&record, "gst-review");
+        for (page, from, to) in [
             (
                 "tools/limitations/index.html",
-                "aus-accounting-mcp ",
-                ", pins",
+                format!("aus-accounting-mcp {mcp_version}, pins checker {checker}"),
+                "aus-accounting-mcp 0.9.0, pins checker 0.2.3".to_owned(),
             ),
-            (MCP_REL, "start server ", " from PyPI"),
-            (MCP_REL, "commands above name release ", ""),
-            (MCP_REL, "uvx aus-accounting-mcp@", ""),
+            (
+                MCP_REL,
+                format!("aus-accounting-mcp/v{mcp_version}"),
+                "aus-accounting-mcp/v0.9.0".to_owned(),
+            ),
+            (
+                MCP_REL,
+                format!("aus-accounting-mcp-bundle-v{mcp_version}"),
+                "aus-accounting-mcp-bundle-v0.9.0".to_owned(),
+            ),
+            (
+                MCP_REL,
+                format!("calculator release {calculators}"),
+                "calculator release 0.2.0".to_owned(),
+            ),
+            (
+                MCP_REL,
+                format!("GST review release {gst}"),
+                "GST review release 0.1.0".to_owned(),
+            ),
         ] {
-            rewrite(site.path(), page, |t| {
-                t.replace(
-                    &format!("{before}{mcp_version}{after}"),
-                    &format!("{before}0.9.0{after}"),
-                )
-            });
+            rewrite(site.path(), page, |t| t.replace(&from, &to));
         }
         assert_clean("matching engine pins", &check(site.path(), &current));
         replace_file(
@@ -965,16 +977,20 @@ fn published(record: &Json, key: &str) -> String {
     }
 }
 
-fn checker_pin(record: &Json) -> String {
+fn engine_pin(record: &Json, engine: &str) -> String {
     match record
         .get("components")
         .and_then(|c| c.get(MCP))
         .and_then(|c| c.get("pinned_engines"))
-        .and_then(|p| p.get("payday-super-checker"))
+        .and_then(|p| p.get(engine))
     {
         Some(Json::Str(pin)) => pin.clone(),
-        other => panic!("payday-super-checker pin: {other:?}"),
+        other => panic!("{engine} pin: {other:?}"),
     }
+}
+
+fn checker_pin(record: &Json) -> String {
+    engine_pin(record, "payday-super-checker")
 }
 
 /// The wording the MCP page kept after the registry caught up on 15 November 2026.

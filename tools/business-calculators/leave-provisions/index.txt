@@ -108,6 +108,16 @@ A defined benefit plan is refused | 2025-26; Annual leave: annual leave, 152 hou
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How are short-term and long-term leave provisions measured under AASB 119?
+
+For 2020-21 to 2026-27, short-term leave lines multiply hours, hourly rate and payment probability undiscounted. Other long-term lines project value forward by salary growth, apply probability and discount back over whole years to settlement using 120 significant digits before half-up cent rounding.
+
+### How does AASB 101 split leave provisions between current and non-current?
+
+Under AASB 101 paragraph 69, any leave liability where the entity lacks the right at reporting date to defer settlement for at least 12 months is current, and all other lines are non-current. Before 1 January 2024 that right had to be unconditional unless amended early; state statutory entitlements are calculated separately.
+
 ## Related
 
 - Long service leave calculator

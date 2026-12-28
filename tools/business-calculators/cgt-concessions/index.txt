@@ -112,6 +112,16 @@ Owned more than 15 years and active for 2,738 days is refused | Individual; boug
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which Division 152 basic conditions and concessions does this checker test?
+
+The CGT small business concessions checker tests the subsection 152-10(1) basic conditions: CGT small business entity under $2 million turnover, maximum net asset value test or passively held asset, plus the active asset test. It then reports eligibility for the 15-year exemption, 50% active asset reduction, $500,000 retirement exemption and small business roll-over.
+
+### Does it tell you whether a retirement exemption amount must be paid to super?
+
+Yes. For an individual under age 55 just before the choice, it notes that the exempt amount must be contributed to a complying superannuation fund or RSA.
+
 ## Related
 
 - Capital gains tax calculator

@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/business-calculators/franking-account/
 
 # Franking account calculator
 
-A company’s franking account for 2025-26 or 2026-27: franking deficit tax and its offset, the benchmark rule and the franking return’s labels and due date.
+Free, no sign-up: work out a company’s franking account balance for 2025-26 or 2026-27, its franking deficit tax and offset, the benchmark rule and the franking return’s labels and due date.
 
 Published 20 November 2026. Last checked 19 November 2026.
 
@@ -100,6 +100,16 @@ A private company whose offset would be reduced needs its income tax | 2025-26, 
 Distributions out of date order are refused | 2025-26, not a private company, 30%, opening $0.00, 1 September 2025 distribution $1.00 franked $0.00, 1 August 2025 distribution $1.00 franked $0.00 | Refused: distribution 2: enter the distributions in date order; the first in a franking period sets its benchmark (s 203-30)
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### When does franking deficit tax arise and how is the 30% offset reduction triggered?
+
+A franking account in deficit at 30 June incurs franking deficit tax. Its income tax offset is reduced by 30% of the deficit caused by the company’s own distributions and refunds where that deficit exceeds 10% of the year’s franking credits.
+
+### Which income years and checks does the franking account calculator cover?
+
+The franking account calculator models 2025-26 and 2026-27 franking accounts, calculating closing balances, franking deficit tax, the offset reduction, over-franking tax under the benchmark rule and the franking return labels.
 
 ## Related
 

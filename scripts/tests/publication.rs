@@ -685,11 +685,29 @@ fn early_publication_needs_the_proof_and_otherwise_falls_back() {
 #[test]
 fn every_check_still_gates_main_and_every_publishing_job_is_reported() {
     let workflow = checks_workflow();
-    let checks = "coal-lsl-service, lint, check-llms, tools, rust-windows, checks, rust-coverage, browser, lighthouse";
+    let checks = "coal-lsl-service, lint, check-llms, tools, rust-windows, rust-windows-site, checks, mutations, rust-coverage, browser, lighthouse";
     assert!(
         job(&workflow, "checks-gates")
             .contains(&format!("    needs: [{checks}]\n    if: always()\n"))
     );
+    let codecov = job(&workflow, "codecov");
+    let (uploads, _) = codecov
+        .split_once("run_command: send-notifications")
+        .unwrap();
+    assert!(
+        uploads
+            .contains("needs: [rust-coverage, rust-windows, rust-windows-site, coal-lsl-service]")
+    );
+    for name in ["rust-windows", "rust-windows-site"] {
+        assert!(uploads.contains(&format!("name: coverage-{name}\n")));
+        assert!(uploads.contains(&format!(
+            "files: coverage-{name}.lcov\n          flags: windows\n"
+        )));
+    }
+    // The pinned SonarCloud reader requires one archive with both reports on main.
+    assert!(uploads.contains(
+        "name: coverage-codecov-windows\n          path: |\n            coverage-rust-windows.lcov\n            coverage-rust-windows-site.lcov\n"
+    ));
     // The other jobs run on every event, whatever the early path answers.
     for name in checks.split(", ") {
         assert!(!job(&workflow, name).contains("\n    if:"), "{name}");
@@ -712,8 +730,19 @@ fn the_aggregate_exempts_only_publication_uploads_and_scheduled_checks() {
     assert!(workflow.contains(
         "\"$RUNNER_TEMP/release-policy\" check-gates .github/workflows/checks.yml checks-gates --exempt deploy --exempt fuzzing --exempt publication --exempt codecov --exempt cross-browser --exempt report-failure --exempt tested-tree --exempt deploy-tested\n"
     ));
-    // The runner tests hold these 3 parts of check_site to the whole list of checks.
-    assert!(workflow.contains("        part: [rest, links, mutations]\n"));
+    assert!(job(&workflow, "checks").contains("        part: [rest, links]\n"));
+    let tools = job(&workflow, "tools");
+    let render = tools.find("site-tools build_site\n").unwrap();
+    let inputs = tools.find("site-tools mutation_check --write ").unwrap();
+    let minify = tools.find("site-tools minify_site _site").unwrap();
+    assert!(render < inputs && inputs < minify);
+    let mutations = job(&workflow, "mutations");
+    assert!(mutations.contains("          name: mutation-inputs\n"));
+    assert!(mutations.contains("          name: site-tools-Linux\n"));
+    assert!(mutations.contains("tar -xf \"$RUNNER_TEMP/mutation-inputs.tar\""));
+    assert!(mutations.contains("        shard: [1, 2, 3, 4]\n"));
+    assert!(mutations.contains("MUTATION_SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}"));
+    assert!(mutations.contains("mutation_check --shard \"$MUTATION_SHARD\""));
     assert!(workflow.contains("  cross-browser:\n    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'\n"));
 }
 

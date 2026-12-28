@@ -62,6 +62,16 @@ Subsection (1C) counts subsection (1B) from the first assessment | Amended incom
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What objection periods apply under section 14ZW of the Taxation Administration Act 1953?
+
+Income tax assessments allow 2 years under ITAA 1936 subsection 170(1) items 1, 2, 3 or 3A and 4 years otherwise; FBT assessments allow 4 years; other decisions allow 60 days. Amended assessments allow the later of 60 days after the amendment notice and the original period (from the first assessment for 4-year periods, or the assessment amended for 2-year periods).
+
+### What happens if an objection deadline lands on a weekend or public holiday?
+
+Under section 36(2) and (3) of the Acts Interpretation Act 1901, the deadline moves to the next day that is not a Saturday, Sunday, public holiday in the relevant place or whole-day office closure. Each period starts the day after notice is given; this checker adjusts weekends only and leaves public holidays for you to check.
+
 ## Related
 
 - ATO penalties and interest calculator

@@ -106,6 +106,16 @@ Part of a depreciating asset’s cost is refused: Division 40 deducts it (s 40-8
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Over what period is section 40-880 blackhole expenditure deducted?
+
+Under section 40-880(2) of the ITAA 1997 (2020-21 to 2027-28), eligible capital expenditure is deducted at one fifth in the year incurred and each of the next 4 income years, scaled by taxable purpose. Following TR 2011/6, the fifth is not pro-rated for part-years.
+
+### Which business start-up costs are immediately deductible under section 40-880(2A)?
+
+Eligible advice or services on a proposed business’s structure or operation, and Australian government agency fees, taxes or charges relating to establishing it, are deducted in full in the year incurred. Immediate deduction applies to small business entities, subsection (2B) entities or entities not in business and neither connected with nor an affiliate of a non-qualifying business.
+
 ## Related
 
 - Borrowing expenses calculator

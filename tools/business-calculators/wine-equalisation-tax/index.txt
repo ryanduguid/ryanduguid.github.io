@@ -100,6 +100,16 @@ A rebate on own use of wine bought under quote is refused | 2026-27; dealing 1: 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What is the WET rate and 2026-27 producer rebate cap?
+
+Under the A New Tax System (Wine Equalisation Tax) Act 1999 (2023-24 to 2027-28), WET is 29% of taxable value and eligible producers receive a 29% rebate. From 1 July 2026, the yearly producer rebate cap (shared across associated producers) rose from $350,000 to $400,000 under Schedule 6 of the Treasury Laws Amendment (Supporting Choice in Superannuation and Other Measures) Act 2026.
+
+### When can a retailer use the average wholesale price method instead of half retail price?
+
+Only grape wine may use the weighted average wholesale price method under section 9-40, and at least 10% by value of the tax period’s sales of that vintage and variety or blend must be wholesale sales under section 9-25(3). Non-grape wine must use the 50% half retail price method, and quoted sales bear no WET.
+
 ## Related
 
 - GST calculator

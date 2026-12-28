@@ -88,6 +88,16 @@ Fuel acquired outside the income year chosen | 2025-26; line 1: 100 litres of di
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which fuel tax credit rates and methods does this calculator support?
+
+The fuel tax credits calculator applies every ATO rate by acquisition date from 1 July 2022 for heavy vehicles on public roads and off-road business uses. It calculates BAS label 7D (dropping cents) and supports the small claimant basic method and PCG 2016/2 methods.
+
+### Can light vehicles of 4.5 tonnes or less claim fuel tax credits on public roads?
+
+No. Under section 41-20 of the Fuel Tax Act 2006, fuel used in a vehicle of 4.5 tonnes GVM or less travelling on a public road earns no fuel tax credit.
+
 ## Related
 
 - 2026-27 BAS due dates

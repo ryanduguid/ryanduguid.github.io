@@ -14,16 +14,8 @@ use site_tools::{
 };
 use std::io::{Read, Write};
 use std::net::TcpListener;
-use std::path::Path;
 use std::process::Command;
 use std::time::Duration;
-
-fn copy_file(src: &Path, dst: &Path) {
-    if let Some(parent) = dst.parent() {
-        std::fs::create_dir_all(parent).unwrap();
-    }
-    std::fs::copy(src, dst).unwrap();
-}
 
 #[test]
 fn fetch_rejects_an_oversized_response_instead_of_returning_a_prefix() {
@@ -554,10 +546,9 @@ fn rates_json_ozzit_favicon_badge_build_site_and_effective_life_pages_commands()
     // favicon_render: run on missing svg (=1) and valid svg (=0)
     let fdir = tempfile::tempdir().unwrap();
     assert_eq!(favicon_render::run(fdir.path()).unwrap(), 1);
-    copy_file(
-        &repo.join("assets/favicon.svg"),
-        &fdir.path().join("assets/favicon.svg"),
-    );
+    let assets = fdir.path().join("assets");
+    std::fs::create_dir_all(&assets).unwrap();
+    std::fs::copy(repo.join("assets/favicon.svg"), assets.join("favicon.svg")).unwrap();
     assert_eq!(favicon_render::run(fdir.path()).unwrap(), 0);
     assert!(fdir.path().join("favicon.ico").is_file());
 

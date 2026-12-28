@@ -89,6 +89,16 @@ A deceased estate: outside every test, including income injection | 2025-26; a n
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which Schedule 2F tests apply to fixed and non-fixed trusts deducting prior-year losses?
+
+For 2024-25 to 2026-27, fixed trusts face the 50% stake test (or section 266-45) and non-fixed trusts face the pattern of distributions, 50% stake (where individuals held over 50%) and control tests, unless excepted (such as a family trust). All trusts except complying super funds, complying approved deposit funds, pooled superannuation trusts, deceased estates and exempt entity unit trusts also face the income injection test.
+
+### How does the checker treat an unknown fact in a trust loss test?
+
+Unknown facts stay unknown rather than being assumed true or false, so a test reports not established; a prior-year loss is deductible only when every applicable test passes.
+
 ## Related
 
 - Trust streaming calculator

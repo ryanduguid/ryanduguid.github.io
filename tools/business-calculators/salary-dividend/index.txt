@@ -66,6 +66,16 @@ A salary whose super guarantee the profit cannot pay is refused | 2026-27, profi
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What does the salary against dividends calculator compare for a company owner?
+
+For 2025-26 and 2026-27, it compares paying a director-shareholder by salary and 12% super guarantee, fully franked dividends or a split, accounting for 25% or 30% company tax, franking credits, resident income tax, Medicare levy, super contributions tax and Division 293.
+
+### Does it identify the split that keeps the most after tax?
+
+Yes. It compares your chosen split against all salary and all dividends and reports the salary level that maximises combined cash and after-tax superannuation kept under the stated assumptions.
+
 ## Related
 
 - Company tax and franking calculator

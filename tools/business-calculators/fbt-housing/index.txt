@@ -71,6 +71,16 @@ Invalid state code under indexed rule is refused with section 28(5) territory ma
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How is a non-remote housing fringe benefit indexed after its base year?
+
+Under Division 6 for the FBT year ending 31 March 2027, a base year annualises market rent across 365 days. For up to 9 following years, Table 11 state factors index that value (NSW 1.040, VIC 1.044, QLD 1.051, SA 1.051, WA 1.073, TAS 0.999, NT 1.029 and ACT 1.007). A rent change of 10% or more from a material alteration starts a new base year.
+
+### How are caravans or hotel units provided by an accommodation business valued?
+
+Under paragraph 26(1)(b) of the FBTAA 1986, caravans, mobile homes and hotel, motel, hostel or guesthouse units provided by an accommodation business are valued at 75% of market rent if the benefit would otherwise be an in-house residual benefit, or 100% otherwise.
+
 ## Related
 
 - FBT rate and gross-up rates
