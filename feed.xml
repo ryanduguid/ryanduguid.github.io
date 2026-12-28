@@ -5,8 +5,22 @@
   <link href="https://duguid.com.au/feed.xml" rel="self" />
   <link href="https://duguid.com.au/changelog/" />
   <id>https://duguid.com.au/changelog/</id>
-  <updated>2026-12-28T00:00:00Z</updated>
+  <updated>2026-12-29T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
+  <entry>
+    <title>Updated the Reformed Agent page and llms.txt from v0.25.9 to v0.25.10, which…</title>
+    <link href="https://duguid.com.au/changelog/#entry-af92c7144a804a1d" />
+    <id>https://duguid.com.au/changelog/#entry-af92c7144a804a1d</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Updated the Reformed Agent page and llms.txt from v0.25.9 to v0.25.10, which asks before it runs a skill’s setup commands, copies databases safely in backups and shows Telegram formatting.</summary>
+  </entry>
+  <entry>
+    <title>Reformed Agent v0.25.10</title>
+    <link href="https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.10" />
+    <id>https://duguid.com.au/changelog/#entry-51a50c5cabdf19f5</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Reformed Agent: release v0.25.10.</summary>
+  </entry>
   <entry>
     <title>The live hosted connector is now aus-accounting-connector/v0.5.0, with 14…</title>
     <link href="https://duguid.com.au/changelog/#entry-9baf397b77dfb483" />
