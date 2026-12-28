@@ -62,7 +62,7 @@ Layer | Role | Data boundary
 Authorised ledger MCP or CSV export | Xero MCP configured with verified read-only scopes/tool access, or an authorised CSV export. Official Xero remote MCP can write when authorised, so being official does not make it read-only; CSV remains a first-class alternative with no live API token. | Operates only within the firm’s verified scopes and export controls.
 Hosted Australian MCP (https://duguid.com.au/mcp) | Public statutory rates, dates and explicitly supported stateless calculations (8 tools). | Public and non-confidential inputs only. Never send confidential client records or identifying numbers.
 Local Australian engines (aus-accounting-mcp stdio) | Benchmark checks, Payday Super timing and full worksheet runs executed on your machine. | The calculation engine runs locally under practitioner device controls. This does not guarantee end-to-end local processing. Verify the Claude client’s model, data-handling, retention and tool-access policies before supplying confidential inputs, files, tool arguments or outputs.
-Accounting review pipeline | Deterministic workpaper preparation, exception reports and readiness checks before manager review. | Local files only; writes draft workpapers outside version control and cannot post or lodge.
+MonthEndgame | Deterministic workpaper preparation, exception reports and readiness checks before manager review. | Local files only; writes draft workpapers outside version control and cannot post or lodge.
 Accountant or registered practitioner | Independent verification, professional judgement, client advice and final approval. | Retains sole responsibility for competence, supervision and sign-off under TPB(GS) 55/2026.
 
 ## Read and write access

@@ -25,7 +25,7 @@
     "tag": "monthly-close-control-plane/v2.1.0",
     "date": "2026-12-25",
     "dateLabel": "25 December 2026",
-    "url": "https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v2.1.0"
+    "url": "https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v2.1.0"
   },
   "ozzit": {
     "version": "3.16.0",
@@ -67,14 +67,14 @@
     "tag": "review-ready-gate/v1.5.0",
     "date": "2026-12-25",
     "dateLabel": "25 December 2026",
-    "url": "https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.5.0"
+    "url": "https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.5.0"
   },
   "xero-trial-balance": {
     "version": "1.0.3",
     "tag": "xero-trial-balance-export/v1.0.3",
     "date": "2026-12-23",
     "dateLabel": "23 December 2026",
-    "url": "https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.3"
+    "url": "https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v1.0.3"
   },
   "coal-lsl-levy": {
     "version": "7dde1f41cf6e86144420a6de47bfe1a6fbdd04e9",
