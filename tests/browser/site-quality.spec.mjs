@@ -664,6 +664,11 @@ const supportsCue = (page) => page.evaluate(() =>
   CSS.supports('(scroll-timeline: --table-scroll inline) and (animation-timeline: --table-scroll)'));
 
 const cueStates = (page) => page.evaluate(() => new Promise((resolve) => {
+  // Firefox 162 does not run a cue inside a closed section, so open each one
+  // that holds a table, as a reader would.
+  for (const section of document.querySelectorAll('main details:has(.table-scroll, .employee-table-scroll)')) {
+    section.open = true;
+  }
   // The scroll timeline settles after layout.
   requestAnimationFrame(() => requestAnimationFrame(() => resolve(
     [...document.querySelectorAll('main :is(.table-scroll, .employee-table-scroll)')].map((region) => {

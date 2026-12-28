@@ -10,7 +10,7 @@
 // command read ITAA 1997 compilation 268 (1 October 2026) on 26 November 2026.
 
 import { dateArg, field, flag, formatDay, money, monthsEnd, parseDecimal, parseDate, readFields, refuse, scope } from './aa-command.mjs';
-import { cmp, context, dec, exact, halfUp, int, pyDecimal, q } from './withholding-decimal.mjs';
+import { cmp, context, dec, halfUp, int, pyDecimal, q } from './withholding-decimal.mjs';
 
 /** @typedef {import('./withholding-decimal.mjs').Q} Q */
 
@@ -25,8 +25,14 @@ const MOST_BENEFITS = 361;
 const DIGITS = 120;
 /** Halvings that take the rate past the last of those digits. */
 const BISECTIONS = 400;
-const [add, sub, mul, div] = [exact.add, exact.sub, exact.mul, exact.div]
-  .map((step) => (/** @type {Q} */ a, /** @type {Q} */ b) => context(step(a, b), true, DIGITS));
+/** The 4 operations, each rounded to those digits. Fractions stay unreduced, as reducing them takes time and changes no
+ * value. A divisor here is always above nil. @type {((a: Q, b: Q) => Q)[]} */
+const [add, sub, mul, div] = [
+  (a, b) => context({ p: a.p * b.q + b.p * a.q, q: a.q * b.q }, false, DIGITS),
+  (a, b) => context({ p: a.p * b.q - b.p * a.q, q: a.q * b.q }, false, DIGITS),
+  (a, b) => context({ p: a.p * b.p, q: a.q * b.q }, false, DIGITS),
+  (a, b) => context({ p: a.p * b.q, q: a.q * b.p }, false, DIGITS),
+];
 export const TOFA_ELECTIONS = ['fair_value', 'foreign_exchange_retranslation', 'hedging', 'financial_reports', 'portfolio_fees'];
 export const TOFA_ENTITIES = ['individual', 'super_or_scheme', 'adi_or_securitisation', 'other'];
 const ZERO = int(0);
@@ -124,9 +130,9 @@ function balanceSign(net, x) {
   let left = ZERO;
   let last = 0;
   for (const c of net) {
-    left = context({ p: left.p * x.p, q: left.q * x.q }, false, DIGITS);
+    left = mul(left, x);
     if (c.p === 0n) continue;
-    left = context({ p: left.p * c.q + c.p * left.q, q: left.q * c.q }, false, DIGITS);
+    left = add(left, c);
     last = sign(left);
   }
   return last;

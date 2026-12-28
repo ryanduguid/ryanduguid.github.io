@@ -21,6 +21,8 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+29 December 2026 | Updated the Reformed Agent page and llms.txt from v0.25.9 to v0.25.10, which asks before it runs a skill’s setup commands, copies databases safely in backups and shows Telegram formatting.
+28 December 2026 | The accounting review pipeline is now MonthEndgame. Every link, clone command and worked example here uses the new repository name, and links to the old one redirect. Its components, commands and versions keep their names.
 28 December 2026 | Privacy and llms.txt now say when you may use de-identified client figures in the local tools, and when to get the client’s permission first. Evidence links to the rule.
 28 December 2026 | The FBT car calculator now shows the statutory formula and operating cost methods side by side, with the FBT on each and the one that applies. The ATO payment plan calculator, called the GIC payment plan calculator until now, opens on a $20,000 debt paid in 6 monthly instalments. The ETP and redundancy tax calculator has a plainer name. No rate or formula changed.
 28 December 2026 | Aus Accounting is now in Claude’s directory. Works with Claude and llms.txt link to the listing.

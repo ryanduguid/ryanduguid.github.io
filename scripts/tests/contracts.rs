@@ -1956,27 +1956,27 @@ fn current_component_metadata() {
         ),
         (
             "xero-trial-balance-export",
-            "accounting-review-pipeline",
+            "MonthEndgame",
             "packages/xero-trial-balance-export",
         ),
         (
             "accounting-excel-toolkit",
-            "accounting-review-pipeline",
+            "MonthEndgame",
             "adapters/accounting-excel-toolkit",
         ),
         (
             "review-ready-gate",
-            "accounting-review-pipeline",
+            "MonthEndgame",
             "packages/review-ready-gate",
         ),
         (
             "monthly-close-control-plane",
-            "accounting-review-pipeline",
+            "MonthEndgame",
             "packages/monthly-close-control-plane",
         ),
         (
             "australian-accounting-power-bi",
-            "accounting-review-pipeline",
+            "MonthEndgame",
             "apps/australian-accounting-power-bi",
         ),
     ] {

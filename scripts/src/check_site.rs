@@ -246,6 +246,9 @@ fn copy_tree_with(
             copy_tree_with(&path, &target, skip, link)?;
         } else if !link.is_some_and(|f| f(&path, &target).is_ok()) {
             *link = None;
+            // A case collision can point at an earlier hard link. Reserve a new file
+            // in this private tree before copying so we never truncate the original.
+            std::fs::File::create_new(&target).map_err(|e| os(e, &target))?;
             std::fs::copy(&path, &target).map_err(|e| os(e, &path))?;
         }
     }
@@ -574,6 +577,12 @@ mod tests {
         );
     }
 
+    fn supports_links(root: &Path, destination: &Path) -> bool {
+        let probe = root.join("probe");
+        std::fs::write(&probe, []).unwrap();
+        std::fs::hard_link(probe, destination.join("linked-probe")).is_ok()
+    }
+
     #[test]
     fn copy_tree_with_hard_links_and_removing_destination_preserves_source() {
         let dir = tempfile::tempdir().unwrap();
@@ -583,6 +592,7 @@ mod tests {
         std::fs::write(src.join("index.html"), "home").unwrap();
         std::fs::write(src.join("sub/page.html"), "page").unwrap();
 
+        let supported = supports_links(dir.path(), dir.path());
         let calls = Cell::new(0usize);
         let link_fn = |from: &Path, to: &Path| {
             calls.set(calls.get() + 1);
@@ -591,8 +601,8 @@ mod tests {
         let mut link: Option<LinkFn<'_>> = Some(&link_fn);
         copy_tree_with(&src, &dst, &|_| false, &mut link).unwrap();
 
-        assert_eq!(calls.get(), 2);
-        assert!(link.is_some());
+        assert_eq!(calls.get(), 1 + usize::from(supported));
+        assert_eq!(link.is_some(), supported);
         assert_eq!(
             std::fs::read_to_string(dst.join("index.html")).unwrap(),
             "home"
@@ -610,6 +620,28 @@ mod tests {
         assert_eq!(
             std::fs::read_to_string(src.join("sub/page.html")).unwrap(),
             "page"
+        );
+    }
+
+    #[test]
+    fn link_collision_never_overwrites_the_first_file() {
+        let dir = tempfile::tempdir().unwrap();
+        let src = dir.path().join("src");
+        let dst = dir.path().join("dst");
+        std::fs::create_dir(&src).unwrap();
+        std::fs::write(src.join("page.html"), "second").unwrap();
+
+        // Simulate a case-insensitive destination aliasing an earlier link.
+        let collide = |_: &Path, target: &Path| {
+            std::fs::write(target, "first").unwrap();
+            Err(std::io::ErrorKind::AlreadyExists.into())
+        };
+        let mut link: Option<LinkFn<'_>> = Some(&collide);
+        let error = copy_tree_with(&src, &dst, &|_| false, &mut link).unwrap_err();
+        assert!(error.contains("page.html"), "{error}");
+        assert_eq!(
+            std::fs::read_to_string(dst.join("page.html")).unwrap(),
+            "first"
         );
     }
 
@@ -704,11 +736,18 @@ mod tests {
             std::fs::read_to_string(dir.path().join("assets/social-card-template.svg")).unwrap(),
             "source-content"
         );
-        std::fs::remove_file(checked.join("index.html")).unwrap();
-        assert_eq!(
-            std::fs::read_to_string(rendered.join("index.html")).unwrap(),
+        let original = rendered.join("index.html");
+        let page = checked.join("index.html");
+        let supported = supports_links(dir.path(), &checked);
+        std::fs::write(&original, "updated").unwrap();
+        let expected = if supported {
+            "updated"
+        } else {
             "<html></html>"
-        );
+        };
+        assert_eq!(std::fs::read_to_string(&page).unwrap(), expected);
+        std::fs::remove_file(page).unwrap();
+        assert_eq!(std::fs::read_to_string(original).unwrap(), "updated");
     }
 
     #[test]
