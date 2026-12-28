@@ -784,7 +784,7 @@ partnership-net-income:
   - label: Income tax calculator
     url: /tools/individual-tax/income-tax/
 payday-cashflow:
-  - label: SGC and Payday Super calculator
+  - label: Payday Super due date and SGC calculator
     url: /tools/business-calculators/sgc-payday/
   - label: 13-week cash forecast
     url: /tools/business-calculators/cash/
