@@ -24,13 +24,14 @@ fn offline_mode_still_checks_local_links_without_external_requests() {
 
 #[test]
 fn a_source_refusing_the_runner_is_reported_not_failed() {
-    // Any HTTP 403 from a .gov.au host, listed or not, developer.xero.com or
-    // www.workcoverqld.com.au, and LinkedIn's 999: the answer says nothing of the page.
+    // Any HTTP 403 from a .gov.au host, listed or not, developer.xero.com,
+    // www.workcoverqld.com.au or claude.ai, and LinkedIn's 999: the answer says nothing of the page.
     for (href, code) in [
         ("https://www.ato.gov.au/a-page-never-checked-before", 403),
         ("https://www.sro.tas.gov.au/land-tax", 403),
         ("https://developer.xero.com/pricing", 403),
         ("https://www.workcoverqld.com.au/insurance-and-premium", 403),
+        ("https://claude.ai/directory/connectors/aus-accounting", 403),
         ("https://www.linkedin.com/in/ryan-duguid", 999),
     ] {
         let harness = Harness::new(vec![http(code)]);
@@ -65,6 +66,9 @@ fn a_missing_or_moved_page_still_fails_beside_refusals() {
         ("https://central.xero.com/s/article", 403),
         ("https://developer.xero.com/withdrawn", 404),
         ("https://www.workcoverqld.com.au/withdrawn", 404),
+        ("https://claude.ai/directory/connectors/withdrawn", 404),
+        // Only claude.ai itself: its other hosts' 403s still fail.
+        ("https://docs.claude.ai/page", 403),
         // An own repository's identity check stays strict.
         ("https://github.com/ryanduguid/Ozzit", 403),
         ("https://www.example.com/profile", 999),
