@@ -3,43 +3,10 @@
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
-  <meta charset="utf-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#000000" />
-  <meta name="color-scheme" content="dark" />
-  <title>Australian accounting tools by task</title>
-  <meta name="description" content="Find accounting tools by task, from payroll and Xero reconciliation to workpaper review. Each entry links to its inputs, examples and source." />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta property="og:title" content="Australian accounting tools by task" />
-  <meta property="og:description" content="Find accounting tools by task, from payroll and Xero reconciliation to workpaper review. Each entry links to its inputs, examples and source." />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Ryan Duguid" />
-  <meta property="og:locale" content="en_AU" />
-  <meta property="og:url" content="https://duguid.com.au/tools/" />
-  <meta property="og:image" content="https://duguid.com.au/assets/{{ site.data.social_cards.tools.output }}" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="{{ site.data.social_cards.tools.alt }}" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Australian accounting tools by task" />
-  <meta name="twitter:description" content="Find accounting tools by task, from payroll and Xero reconciliation to workpaper review. Each entry links to its inputs, examples and source." />
-  <meta name="twitter:image" content="https://duguid.com.au/assets/{{ site.data.social_cards.tools.output }}" />
-  <meta name="twitter:image:alt" content="{{ site.data.social_cards.tools.alt }}" />
-  <link rel="canonical" href="https://duguid.com.au/tools/" />
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
-  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
-  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
-  <link rel="apple-touch-icon" href="/assets/favicon-180.png" />
-  <link rel="alternate" type="text/plain" href="https://duguid.com.au/tools/index.txt" />
-  <link rel="preload" href="/assets/fonts/Besley-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/SplineSansMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/PublicSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+{% include site-head.html title="Australian accounting tools by task" description="Find accounting tools by task, from payroll and Xero reconciliation to workpaper review. Each entry links to its inputs, examples and source." og_type="website" card="tools" %}
   <link rel="stylesheet" href="/assets/tokens.css?v={{ site.asset_version }}" />
   <link rel="stylesheet" href="/assets/site.css?v={{ site.asset_version }}" />
+  <title>Australian accounting tools by task</title>
 </head>
 <body class="page-tools">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -55,7 +22,7 @@
         </nav>
         <h1>Tools</h1>
         <p class="short-answer"><a href="#tools-spotlight-title">Browse collections</a> or <a href="/tools/business-calculators/">find a business calculator</a>. Each tool links to its version’s licence.</p>
-        <p class="page-meta">Last reviewed 23 December 2026.</p>
+        <p class="page-meta">Last reviewed 25 December 2026.</p>
       </header>
       <form class="site-shell tool-filter" id="tool-filter" method="dialog" role="search" aria-label="Search the site" hidden>
         <label class="field" for="tool-search">Search tools, calculators, questions and rates<input type="search" id="tool-search" name="q" maxlength="100" autocomplete="off" placeholder="Try HECS, Div7A or payroll tax" /></label>
@@ -111,7 +78,7 @@
             <span>Native Excel LAMBDA functions for GST, financial years, depreciation, loans and AASB 16 leases.</span>
           </a>
         </div>
-        <p class="tools-spotlight__more">Also in your browser: <a href="/tools/coal-lsl-levy/">Coal LSL levy calculator</a> and <a href="/tools/bas-due-dates/">2026-27 BAS due dates</a>. Software: <a href="/works-with/">Works with Xero and Claude</a>.</p>
+        <p class="tools-spotlight__more">Also in your browser: <a href="/tools/coal-lsl-levy/">Coal LSL levy calculator</a> and <a href="/tools/bas-due-dates/">2026-27 BAS due dates</a>. Software: <a href="/works-with/">Works with Xero, MYOB and Claude</a>.</p>
       </section>
       <div class="site-shell collection-layout">
         <div class="collection-register">
@@ -127,7 +94,7 @@
                 <div><dt>Delivery</dt><dd>Rust</dd></div>
                 <div><dt>Boundary</dt><dd>Read-only Xero scopes; no ledger writes.</dd></div>
               </dl>
-              <p class="collection-entry__links"><a href="/evaluate/xero-trial-balance-integrity/">Try an example<span class="visually-hidden">, Xero trial balance CSV export</span></a><a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export">Source code<span class="visually-hidden">, Xero trial balance CSV export</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-22">22 December 2026</time></span></p>
+              <p class="collection-entry__links"><a href="/evaluate/xero-trial-balance-integrity/">Try an example<span class="visually-hidden">, Xero trial balance CSV export</span></a><a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export">Source code<span class="visually-hidden">, Xero trial balance CSV export</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-26">26 December 2026</time></span></p>
             </div>
             <div class="collection-entry">
               <h3 data-keywords="claude codex skills construction mining payroll tax fuel credits subcontractors"><a class="collection-entry__title" href="/tools/subcontractor-ledgers/">Subcontractor ledger skills for construction and mining</a></h3>
@@ -136,7 +103,7 @@
                 <div><dt>Delivery</dt><dd>Agent skills</dd></div>
                 <div><dt>Boundary</dt><dd>Requires human review of contracts, classifications and source records.</dd></div>
               </dl>
-              <p class="collection-entry__links"><a href="/tools/subcontractor-ledgers/#reproduce">Evaluation procedure<span class="visually-hidden">, Subcontract ledger skills</span></a><a href="https://github.com/ryanduguid/australian-accounting-skills">Source code<span class="visually-hidden">, Subcontract ledger skills</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-21">21 December 2026</time></span></p>
+              <p class="collection-entry__links"><a href="/tools/subcontractor-ledgers/#reproduce">Evaluation procedure<span class="visually-hidden">, Subcontract ledger skills</span></a><a href="https://github.com/ryanduguid/australian-accounting-skills">Source code<span class="visually-hidden">, Subcontract ledger skills</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-27">27 December 2026</time></span></p>
             </div>
             <div class="collection-entry">
               <h3 data-keywords="wip construction revenue aasb 15 contract asset liability"><a class="collection-entry__title" href="/tools/wip-schedule/">TheWIPTally construction WIP schedule</a></h3>
@@ -145,7 +112,7 @@
                 <div><dt>Delivery</dt><dd>Rust</dd></div>
                 <div><dt>Boundary</dt><dd>Review aid under AASB 15, not an accounting determination.</dd></div>
               </dl>
-              <p class="collection-entry__links"><a href="/tools/wip-schedule/#worked-example">Try an example<span class="visually-hidden">, Construction WIP schedule</span></a><a href="https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-wip-tally">Source code<span class="visually-hidden">, Construction WIP schedule</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-23">23 December 2026</time></span></p>
+              <p class="collection-entry__links"><a href="/tools/wip-schedule/#worked-example">Try an example<span class="visually-hidden">, Construction WIP schedule</span></a><a href="https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-wip-tally">Source code<span class="visually-hidden">, Construction WIP schedule</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-25">25 December 2026</time></span></p>
             </div>
           </section>
 
@@ -161,7 +128,7 @@
                 <div><dt>Delivery</dt><dd>Rust</dd></div>
                 <div><dt>Boundary</dt><dd>Missing receipt evidence stays at risk; the tool does not infer payment.</dd></div>
               </dl>
-              <p class="collection-entry__links"><a href="/tools/payday-super/#try-example">Try an example<span class="visually-hidden">, Payday Super receipt evidence</span></a><a href="https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker">Source code<span class="visually-hidden">, Payday Super receipt evidence</span></a><a href="/evaluate/payday-super-evidence/">Reproduce the evaluation<span class="visually-hidden">, Payday Super receipt evidence</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-23">23 December 2026</time></span></p>
+              <p class="collection-entry__links"><a href="/tools/payday-super/#try-example">Try an example<span class="visually-hidden">, Payday Super receipt evidence</span></a><a href="https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker">Source code<span class="visually-hidden">, Payday Super receipt evidence</span></a><a href="/evaluate/payday-super-evidence/">Reproduce the evaluation<span class="visually-hidden">, Payday Super receipt evidence</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-26">26 December 2026</time></span></p>
             </div>
             <div class="collection-entry">
               <h3 data-keywords="ato small business benchmarks ratios profit and loss"><a class="collection-entry__title" href="/tools/ato-benchmarks/">ATO small business benchmark comparison tool</a></h3>
@@ -170,7 +137,7 @@
                 <div><dt>Delivery</dt><dd>Rust</dd></div>
                 <div><dt>Boundary</dt><dd>A comparison is not an audit finding or compliance conclusion.</dd></div>
               </dl>
-              <p class="collection-entry__links"><a href="/tools/ato-benchmarks/#worked-example">Try an example<span class="visually-hidden">, ATO benchmark comparison</span></a><a href="https://github.com/ryanduguid/australian-accounting/tree/main/packages/ato-benchmark-compare">Source code<span class="visually-hidden">, ATO benchmark comparison</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-23">23 December 2026</time></span></p>
+              <p class="collection-entry__links"><a href="/tools/ato-benchmarks/#worked-example">Try an example<span class="visually-hidden">, ATO benchmark comparison</span></a><a href="https://github.com/ryanduguid/australian-accounting/tree/main/packages/ato-benchmark-compare">Source code<span class="visually-hidden">, ATO benchmark comparison</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-25">25 December 2026</time></span></p>
             </div>
             <div class="collection-entry">
               <h3 data-keywords="payroll coal long service leave lsl levy mining browser calculator"><a class="collection-entry__title" href="/tools/coal-lsl-levy/">Coal LSL levy calculator</a></h3>
@@ -189,7 +156,7 @@
                 <div><dt>Delivery</dt><dd>Rust</dd></div>
                 <div><dt>Boundary</dt><dd>Does not invent arrangements, intentions or beneficiary facts.</dd></div>
               </dl>
-              <p class="collection-entry__links"><a href="/tools/trust-distributions/#worked-example">Try an example<span class="visually-hidden">, Trust distribution checks</span></a><a href="https://github.com/ryanduguid/australian-accounting/tree/main/packages/solomons-sword">Source code<span class="visually-hidden">, Trust distribution checks</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-23">23 December 2026</time></span></p>
+              <p class="collection-entry__links"><a href="/tools/trust-distributions/#worked-example">Try an example<span class="visually-hidden">, Trust distribution checks</span></a><a href="https://github.com/ryanduguid/australian-accounting/tree/main/packages/solomons-sword">Source code<span class="visually-hidden">, Trust distribution checks</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-25">25 December 2026</time></span></p>
             </div>
             <div class="collection-entry">
               <h3 data-keywords="company tax franking credits base rate entity dividend"><a class="collection-entry__title" href="/tools/company-tax-franking/">Company tax and franking worksheets</a></h3>
@@ -198,7 +165,7 @@
                 <div><dt>Delivery</dt><dd>Rust</dd></div>
                 <div><dt>Boundary</dt><dd>Requires verified income composition, distributions and ledger inputs.</dd></div>
               </dl>
-              <p class="collection-entry__links"><a href="/tools/company-tax-franking/#worked-example">Try an example<span class="visually-hidden">, Company tax and franking checks</span></a><a href="https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-exchequer-tally">Source code<span class="visually-hidden">, Company tax and franking checks</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-23">23 December 2026</time></span></p>
+              <p class="collection-entry__links"><a href="/tools/company-tax-franking/#worked-example">Try an example<span class="visually-hidden">, Company tax and franking checks</span></a><a href="https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-exchequer-tally">Source code<span class="visually-hidden">, Company tax and franking checks</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-25">25 December 2026</time></span></p>
             </div>
             <div class="collection-entry">
               <h3 data-keywords="excel lambda gst depreciation cash flow payg loan lease amortisation"><a class="collection-entry__title" href="/tools/ozzit/">Ozzit</a></h3>
@@ -207,7 +174,7 @@
                 <div><dt>Delivery</dt><dd>Excel workbook</dd></div>
                 <div><dt>Boundary</dt><dd>Calculates only. The reviewer decides the accounting treatment and the tax position.</dd></div>
               </dl>
-              <p class="collection-entry__links"><a href="/tools/ozzit/#worked-example">Try an example<span class="visually-hidden">, Ozzit Excel LAMBDA library</span></a><a href="https://github.com/ryanduguid/Ozzit">Source code<span class="visually-hidden">, Ozzit Excel LAMBDA library</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-21">21 December 2026</time></span></p>
+              <p class="collection-entry__links"><a href="/tools/ozzit/#worked-example">Try an example<span class="visually-hidden">, Ozzit Excel LAMBDA library</span></a><a href="https://github.com/ryanduguid/Ozzit">Source code<span class="visually-hidden">, Ozzit Excel LAMBDA library</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-27">27 December 2026</time></span></p>
             </div>
           </section>
 
@@ -223,7 +190,7 @@
                 <div><dt>Delivery</dt><dd>Rust</dd></div>
                 <div><dt>Boundary</dt><dd>READY means ready for human review, not approved or signed off.</dd></div>
               </dl>
-              <p class="collection-entry__links"><a href="/evaluate/manager-review-gate/">Try an example<span class="visually-hidden">, Workpaper Review Gate</span></a><a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/review-ready-gate">Source code<span class="visually-hidden">, Workpaper Review Gate</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-21">21 December 2026</time></span></p>
+              <p class="collection-entry__links"><a href="/evaluate/manager-review-gate/">Try an example<span class="visually-hidden">, Workpaper Review Gate</span></a><a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/review-ready-gate">Source code<span class="visually-hidden">, Workpaper Review Gate</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-27">27 December 2026</time></span></p>
             </div>
             <div class="collection-entry">
               <h3 data-keywords="cash close month end xero trial balance creditors debtors variance"><a class="collection-entry__title" href="/tools/monthly-close-controls/">Monthly Close Controls</a></h3>
@@ -232,7 +199,7 @@
                 <div><dt>Delivery</dt><dd>Rust</dd></div>
                 <div><dt>Boundary</dt><dd>PASS applies to the configured checks. A human approves the close.</dd></div>
               </dl>
-              <p class="collection-entry__links"><a href="/tools/monthly-close-controls/#worked-example">Try an example<span class="visually-hidden">, Monthly Close Controls</span></a><a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/monthly-close-control-plane">Source code<span class="visually-hidden">, Monthly Close Controls</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-23">23 December 2026</time></span></p>
+              <p class="collection-entry__links"><a href="/tools/monthly-close-controls/#worked-example">Try an example<span class="visually-hidden">, Monthly Close Controls</span></a><a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/monthly-close-control-plane">Source code<span class="visually-hidden">, Monthly Close Controls</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-26">26 December 2026</time></span></p>
             </div>
           </section>
 
@@ -248,7 +215,7 @@
                 <div><dt>Delivery</dt><dd>MCP</dd></div>
                 <div><dt>Boundary</dt><dd>Human review required. Optional local library excerpts enter the assistant’s context; Division 7A scope stays limited.</dd></div>
               </dl>
-              <p class="collection-entry__links"><a href="/tools/australian-tax-ai-agents/#try-example">Try an example<span class="visually-hidden">, Australian tax tools for AI agents</span></a><a href="https://github.com/ryanduguid/australian-accounting/tree/main/apps/aus-accounting-mcp">Source code<span class="visually-hidden">, Australian tax tools for AI agents</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-22">22 December 2026</time></span></p>
+              <p class="collection-entry__links"><a href="/tools/australian-tax-ai-agents/#try-example">Try an example<span class="visually-hidden">, Australian tax tools for AI agents</span></a><a href="https://github.com/ryanduguid/australian-accounting/tree/main/apps/aus-accounting-mcp">Source code<span class="visually-hidden">, Australian tax tools for AI agents</span></a><span class="collection-entry__stamp">Last commit <time datetime="2026-12-27">27 December 2026</time></span></p>
             </div>
           </section>
         </div>
@@ -306,7 +273,7 @@
       "description": "Browse twelve accounting controls for payroll, Xero, workpapers, ledgers, tax calculations and fixed-scope AI workflows.",
       "inLanguage": "en-AU",
       "datePublished": "2026-08-29",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-25",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"

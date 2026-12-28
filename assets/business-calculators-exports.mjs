@@ -44,7 +44,7 @@ export { payrollTax, payrollTaxResult } from './payroll-tax.mjs';
 export { payrollTaxGroup, payrollGroupAmounts, saPhased, PAYROLL_GROUP_YEARS } from './payroll-tax-group.mjs';
 export { payrollTaxMonthly, payrollMonthlyAmounts, payrollMonthlyFormInput, payrollMonthlyInputsText, payrollMonthlyResult,
   PAYROLL_MONTHLY_YEARS, PAYROLL_MONTHLY_PLACES, PAYROLL_MONTHLY_MONTHS } from './payroll-tax-monthly.mjs';
-export { payrollGroupResult, payrollGroupFormInput, payrollGroupInputsText, payrollTaxGroupStated } from './payroll-tax-group-page.mjs';
+export { payrollGroupResult, payrollGroupFormInput, payrollGroupInputsText } from './payroll-tax-group-page.mjs';
 export {
   payrollTaxReconcile, PAYROLL_RECONCILE_YEAR, PAYROLL_RECONCILE_YEARS, PAYROLL_RECONCILE_PLACES, PAYROLL_RECONCILE_REDUCED,
 } from './payroll-tax-reconcile.mjs';

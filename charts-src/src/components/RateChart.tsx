@@ -55,18 +55,6 @@ function formatRateAxisTick(value: number, unit: RateUnit): string {
   return formatPercent(value);
 }
 
-function parseRateMode(raw: string | undefined): RateChartMode {
-  return raw === "brackets" ? "brackets" : "time-series";
-}
-
-function parseRateUnit(raw: string | undefined): RateUnit {
-  return raw === "aud" || raw === "cents" ? raw : "percent";
-}
-
-function parseRateStyle(raw: string | undefined): RateChartStyle {
-  return raw === "bar" || raw === "line" ? raw : "area";
-}
-
 function buildRateTooltipRows(
   point: Record<string, unknown>,
   seriesLabel: string,
@@ -167,9 +155,10 @@ export function RateChart({
   figureEl,
   animationDuration = 650,
 }: RateChartProps) {
-  const mode = parseRateMode(figureEl.dataset.rateMode);
-  const unit = parseRateUnit(figureEl.dataset.rateUnit);
-  const style = parseRateStyle(figureEl.dataset.rateStyle);
+  const { rateMode, rateUnit, rateStyle } = figureEl.dataset;
+  const mode: RateChartMode = rateMode === "brackets" ? "brackets" : "time-series";
+  const unit: RateUnit = rateUnit === "aud" || rateUnit === "cents" ? rateUnit : "percent";
+  const style: RateChartStyle = rateStyle === "bar" || rateStyle === "line" ? rateStyle : "area";
   const tableIndex = Number(figureEl.dataset.rateTableIndex ?? "0");
   const valueColumn = Number(figureEl.dataset.rateValueCol ?? "1");
   const labelColumn = Number(figureEl.dataset.rateLabelCol ?? "0");

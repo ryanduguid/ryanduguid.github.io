@@ -79,6 +79,16 @@ Official comparison on 5 November 2026, on one fictional input: for $100,000 at 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the loan repayment schedule handle payments in advance versus arrears?
+
+Arrears payments fall at each period’s end, with a balloon due alongside the last payment. Advance payments fall at each period’s start (so payment 1 carries no interest), with the balloon due one period after the last payment.
+
+### Why does the final loan payment differ slightly from earlier payments?
+
+Each regular payment and each period’s interest round half up to the cent once. The final payment absorbs any leftover rounding cents so an arrears schedule closes on the balloon (or, in advance, on the balloon’s rounded value 1 period earlier).
+
 ## Related
 
 - Hire purchase and chattel mortgage schedule

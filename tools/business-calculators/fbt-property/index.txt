@@ -64,6 +64,16 @@ More than the $1,000 in-house reduction is refused | in-house-other, price $0.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How are in-house goods you manufacture valued under section 42(1)?
+
+Outside salary packaging (year ending 31 March 2027), manufactured goods use the lowest arm’s length price if sold identically to the trade, 75% of the lowest public price if sold to the public or otherwise 75% of notional value. Salary-packaged in-house property uses notional value with no $1,000 section 62 reduction.
+
+### Does the otherwise deductible rule apply to depreciating property costing $301 or more?
+
+No. ATO FBT guide section 17.5 states the otherwise deductible rule excludes decline-in-value deductions unless the property costs less than $301 (enter 0% income use for depreciating assets costing $301 or more), so only once-only deductions qualify.
+
 ## Related
 
 - FBT rate and gross-up rates

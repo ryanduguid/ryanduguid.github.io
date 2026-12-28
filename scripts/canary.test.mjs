@@ -270,6 +270,7 @@ function renderCanaryTemplate(template, meta) {
   const aliveArt = readUtf8(join(sourceRoot, '_includes', 'canary-alive.txt'));
   const deadArt = readUtf8(join(sourceRoot, '_includes', 'canary-dead.txt'));
   let out = template.replace(/^---\r?\n---\r?\n/, '');
+  out = out.replace(/\{%\s*include site-head\.html\b[^%]*%\}/g, '');
   out = out.replace(/\{%\s*include site-header\.html\s*%\}/g, '');
   out = out.replace(/\{%\s*include site-footer\.html\s*%\}/g, '');
   out = out.replace(

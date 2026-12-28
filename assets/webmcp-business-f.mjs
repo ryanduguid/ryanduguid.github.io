@@ -170,7 +170,7 @@ export function alcoholExciseTool(kit, alcoholExcise, years) {
     name: 'calculate_alcohol_excise',
     title: 'Alcohol excise calculator',
     description: 'Excise duty on beer, spirits and other excisable beverages entered for home consumption from 1 July 2022 to 31 January '
-      + '2027 (Excise Tariff Act 1921 Schedule items 1 to 3): each line\'s subitem and litres of alcohol (beer on the strength above 1.15%), '
+      + '2027 (30 June 2027 for draught beer under s 6L of the Excise Tariff Act 1921): each line\'s subitem and litres of alcohol (beer on the strength above 1.15%), '
       + 'the rate in force on the day from the Commissioner\'s notices, return lines truncated to 0.1 litre and the cent, and the alcohol '
       + 'manufacturer remission under its $350,000 (to 2025-26) or $400,000 (from 2026-27) financial year cap, part-year cap and refund. '
       + 'It does not cover imported goods, wine, concessional spirit or licensing. Amounts in AUD.',

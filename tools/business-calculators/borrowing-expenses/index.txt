@@ -52,7 +52,7 @@ For the same-lender test, enter the part of the borrowing expenses paid to the l
 
 ## What the borrowing expenses calculator does not cover
 
-The calculator does not decide which costs are borrowing expenses rather than interest or a capital cost of the property, or how much of the money is used to produce income: you state those. It refuses a loan first drawn before 1 July 2017, an income year after 2027-28, a holiday home or other leisure facility unless subsection 26-50(3) applies all year (whether the anti-avoidance rule in subsection 26-50(7) stops it applying is yours to decide), and a refinancing whose dates do not meet. It works years after 2027-28 under section 25-25 as read and marks them projected. It does not apply the vacant land or residential loss limits, interest deductions, redraws, Division 7A loans or debt forgiveness.
+The calculator does not decide which costs are borrowing expenses rather than interest or a capital cost of the property, or how much of the money is used to produce income: you state those. It refuses a loan first drawn before 1 July 2017, a claimed income year after 2027-28, a holiday home or other leisure facility unless subsection 26-50(3) applies all year (whether the anti-avoidance rule in subsection 26-50(7) stops it applying is yours to decide) and a refinancing whose dates do not meet. When the claimed income year is 2027-28 or earlier, it works later schedule rows after 2027-28 under section 25-25 as read and marks them projected. It does not apply the vacant land or residential loss limits, interest deductions, redraws, Division 7A loans or debt forgiveness.
 
 ### Vacant land and residential loss limits
 
@@ -87,6 +87,16 @@ A refinancing that does not start on the day the earlier loan was repaid | 2026-
 An income year after 2027-28 | 2028-29; loan 1: $1,600.00 of borrowing expenses from 3 July 2020, contract to 2 July 2045, 100% income use | Refused: choose an income year from 2017-18 to 2027-28
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### Over what period are section 25-25 borrowing expenses deducted?
+
+Under section 25-25 of the ITAA 1997 (2017-18 to 2027-28), borrowing expenses over $100 are apportioned by days (for the income-producing share) over the shortest of the loan contract, the period until repayment or refinancing and 5 years. If all income-use borrowing expenses incurred in a year total $100 or less, they are deductible in full that year.
+
+### Does the borrowing expenses calculator also model AASB 9 accounting amortisation?
+
+Yes. Alongside the tax deduction for up to 3 loans (including refinancing chains and income-use proportions), an optional AASB 9 column computes accounting amortisation, including same-lender versus new-lender refinancings and AASB 123 qualifying assets.
 
 ## Related
 

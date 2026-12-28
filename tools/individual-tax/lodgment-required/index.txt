@@ -74,6 +74,16 @@ Under 18 with $416.01 of income not from work: required by paragraph 6(2)(i) | 2
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### If my taxable income is under $18,200, do I still need to lodge a tax return?
+
+Often yes. For 2020-21 to 2025-26, unless an exception applies, the annual lodgment instrument still requires a return if PAYG tax was withheld (other than from excluded payments), you carried on a business, paid PAYG instalments, had a tax or capital loss or triggered another listed condition.
+
+### Which income years and self-lodgment due date does this test apply?
+
+The lodgment checker applies the published annual legislative instruments for 2020-21 to 2025-26 and states the 31 October self-lodgment due date (for example, 31 October 2026 for 2025-26); tax agent due dates are listed separately.
+
 ## Related
 
 - Income tax calculator

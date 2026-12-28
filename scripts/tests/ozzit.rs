@@ -611,7 +611,10 @@ fn module_pages_document_every_named_formula_once() {
     for row in rows() {
         let id = anchor(get(&row, "function"));
         assert_eq!(
-            all.matches(&format!("<section id=\"{id}\"")).count(),
+            all.matches(&format!(
+                "<details class=\"function-reference\" id=\"{id}\""
+            ))
+            .count(),
             1,
             "{id}"
         );
@@ -620,6 +623,10 @@ fn module_pages_document_every_named_formula_once() {
         assert!(rel.starts_with("tools/ozzit/functions/"), "{rel}");
         assert!(html.starts_with("---\n---\n<!DOCTYPE html>"), "{rel}");
         assert_eq!(html.matches("<h1>").count(), 1, "{rel}");
+        assert!(
+            !html.contains("<details class=\"function-reference\" open"),
+            "{rel}"
+        );
     }
 }
 
@@ -638,7 +645,10 @@ fn every_index_entry_links_to_its_module_page_entry() {
             .expect("a module page")
             .1;
         assert!(
-            page.contains(&format!("<section id=\"{}\"", &link[2])),
+            page.contains(&format!(
+                "<details class=\"function-reference\" id=\"{}\"",
+                &link[2]
+            )),
             "{}",
             &link[2]
         );
@@ -675,8 +685,11 @@ fn excluded_vocabulary_is_left_out_with_a_pointer_to_the_source() {
         .unwrap()
         .1;
     assert!(!ratios.to_lowercase().contains("leverage"));
-    let entry = ratios.split("<section id=\"oz-debtratio\"").nth(1).unwrap();
-    let entry = entry.split("</section>").next().unwrap();
+    let entry = ratios
+        .split("<details class=\"function-reference\" id=\"oz-debtratio\"")
+        .nth(1)
+        .unwrap();
+    let entry = entry.split("</details>").next().unwrap();
     assert!(entry.contains("Part of this function’s help text is not reproduced here."));
     assert!(entry.contains(&format!(
         "href=\"https://github.com/ryanduguid/Ozzit/blob/{}/src/Ratios.txt\"",
@@ -787,10 +800,10 @@ fn hostile_help_text_is_escaped_on_every_path() {
         .unwrap()
         .1;
     let entry = financial
-        .split("<section id=\"oz-amortise\"")
+        .split("<details class=\"function-reference\" id=\"oz-amortise\"")
         .nth(1)
         .unwrap();
-    let entry = entry.split("</section>").next().unwrap();
+    let entry = entry.split("</details>").next().unwrap();
     assert!(!entry.contains("<b>"), "{entry}");
     assert!(entry.contains("&lt;b&gt;&amp;"));
     // Visible text only: attributes such as aria-label may carry a bare λ.

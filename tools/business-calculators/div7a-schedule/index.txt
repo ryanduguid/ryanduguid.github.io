@@ -77,6 +77,16 @@ More repayments than years of the term | Made 2022-10-01, $100,000.00, 7 years, 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the Division 7A loan schedule handle 7-year and 25-year complying loans?
+
+The Division 7A loan schedule models each income year from the year after the loan was made to maturity, calculating each minimum yearly repayment under subsection 109E(6), annual interest at the ATO benchmark rate, principal reduction and closing balance at 30 June.
+
+### What happens if an entered repayment is below the minimum yearly repayment?
+
+The calculator reports the shortfall taken to be a dividend for that income year (limited by section 109Y to distributable surplus) and stops the complying schedule at that year.
+
 ## Related
 
 - Division 7A benchmark interest rate

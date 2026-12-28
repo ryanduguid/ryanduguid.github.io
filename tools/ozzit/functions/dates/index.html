@@ -99,13 +99,13 @@
   <li><a href="#oz-rateatdate"><code>oz.RateAtDate<span class="function-symbol">λ</span></code></a></li>
   <li><a href="#oz-datedif"><code>oz.DateDif<span class="function-symbol">λ</span></code></a></li>
 </ul>
-  <section id="oz-aboutdates" aria-labelledby="oz-aboutdates-name">
-    <h3 id="oz-aboutdates-name"><code>oz.AboutDates<span class="function-symbol">λ</span></code></h3>
+  <details class="function-reference" id="oz-aboutdates">
+    <summary><h3 id="oz-aboutdates-name"><code>oz.AboutDates<span class="function-symbol">λ</span></code></h3></summary>
     <p>Displays this module's repository URL and function list</p>
     <p class="field-note">Previous name: <code>nabla.d.About<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-countdow" aria-labelledby="oz-countdow-name">
-    <h3 id="oz-countdow-name"><code>oz.CountDOW<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-countdow">
+    <summary><h3 id="oz-countdow-name"><code>oz.CountDOW<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.CountDOW<span class="function-symbol">λ</span>(Starts, Ends, DayOfWeek)</code></p>
     <p>Count instances of a specific day of the week between two dates.</p>
     <p>Parameters:</p>
@@ -117,9 +117,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.CountDOWλ"><code>=oz.CountDOW<span class="function-symbol">λ</span>("23/7/2026", "11/8/2026",  1)</code></pre>
     <p>The workbook help shows <code>3</code>.</p>
     <p class="field-note">Previous name: <code>nabla.d.CountDOW<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-isbetween" aria-labelledby="oz-isbetween-name">
-    <h3 id="oz-isbetween-name"><code>oz.IsBetween<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-isbetween">
+    <summary><h3 id="oz-isbetween-name"><code>oz.IsBetween<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.IsBetween<span class="function-symbol">λ</span>(Values, Low, High, [Inclusive])</code></p>
     <p>Determine if a value is between a lower and upper limit</p>
     <p>Determine if a value is between a lower and upper limit.</p>
@@ -137,9 +137,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example 3: oz.IsBetweenλ"><code>=oz.IsBetween<span class="function-symbol">λ</span>("B", "B", "D", FALSE)</code></pre>
     <p>The workbook help shows <code>FALSE</code>.</p>
     <p class="field-note">Previous name: <code>nabla.d.IsBetween<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-isoccurrencedate" aria-labelledby="oz-isoccurrencedate-name">
-    <h3 id="oz-isoccurrencedate-name"><code>oz.IsOccurrenceDate<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-isoccurrencedate">
+    <summary><h3 id="oz-isoccurrencedate-name"><code>oz.IsOccurrenceDate<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.IsOccurrenceDate<span class="function-symbol">λ</span>(Dates, FirstOccurrence, [LastOccurrence], [Repeats])</code></p>
     <p>Returns TRUE if Date passed is when something happens. This was developed for budgeting where we have expenses that start, and sometimes repeat at regular intervals.</p>
     <p>Returns TRUE if a Date is when something happens. Developed for budgeting, where expenses start and sometimes repeat at regular intervals.</p>
@@ -158,9 +158,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example 3: oz.IsOccurrenceDateλ"><code>=SUM(N(oz.IsOccurrenceDate<span class="function-symbol">λ</span>(SEQUENCE(,90,"1/7/2026"), "1/7/2026", "10/9/2026", "W")))</code></pre>
     <p>The workbook help shows <code>11</code>.</p>
     <p class="field-note">Previous name: <code>nabla.d.IsOccurrenceDate<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-overlapdays" aria-labelledby="oz-overlapdays-name">
-    <h3 id="oz-overlapdays-name"><code>oz.OverLapDays<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-overlapdays">
+    <summary><h3 id="oz-overlapdays-name"><code>oz.OverLapDays<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.OverLapDays<span class="function-symbol">λ</span>(Period1Start, Period1End, Period2Start, Period2End)</code></p>
     <p>Return how many days overlap two period ranges.</p>
     <p>Count days shared between two sets of periods.</p>
@@ -178,9 +178,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example 3: oz.OverLapDaysλ"><code>=oz.OverLapDays<span class="function-symbol">λ</span>("17/7/2026", "25/7/2026", "7/7/2026", "18/7/2026")</code></pre>
     <p>The workbook help shows <code>2</code>.</p>
     <p class="field-note">Previous name: <code>nabla.d.OverLapDays<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-periodlabel" aria-labelledby="oz-periodlabel-name">
-    <h3 id="oz-periodlabel-name"><code>oz.PeriodLabel<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-periodlabel">
+    <summary><h3 id="oz-periodlabel-name"><code>oz.PeriodLabel<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.PeriodLabel<span class="function-symbol">λ</span>(Date, [Interval])</code></p>
     <p>Creates a label for a date based on period interval</p>
     <p>Parameters:</p>
@@ -197,9 +197,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example 4: oz.PeriodLabelλ"><code>=oz.PeriodLabel<span class="function-symbol">λ</span>(DATEVALUE("26/8/2026"), "Y")</code></pre>
     <p>The workbook help shows <code>2026</code>.</p>
     <p class="field-note">Previous name: <code>nabla.d.PeriodLabel<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-periods" aria-labelledby="oz-periods-name">
-    <h3 id="oz-periods-name"><code>oz.Periods<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-periods">
+    <summary><h3 id="oz-periods-name"><code>oz.Periods<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.Periods<span class="function-symbol">λ</span>(Starts, Ends, [Intervals])</code></p>
     <p>Determine the number of periods from Starts to Date2 in Days, Weeks, Months, Quarters, or Years.</p>
     <p>Determine the number of periods from Starts to Ends inclusive. Differences to Excel's DATEDIF are: * Interval includes Weeks &amp; Quarters * Counts the period starts crossed, so a part period at the end counts * Returns negative values if Starts is after Ends</p>
@@ -218,9 +218,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example 4: oz.Periodsλ"><code>=oz.Periods<span class="function-symbol">λ</span>("15/7/2027", "16/7/2026", "W")</code></pre>
     <p>The workbook help shows <code>-52</code>.</p>
     <p class="field-note">Previous name: <code>nabla.d.Periods<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-schedulerates" aria-labelledby="oz-schedulerates-name">
-    <h3 id="oz-schedulerates-name"><code>oz.ScheduleRates<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-schedulerates">
+    <summary><h3 id="oz-schedulerates-name"><code>oz.ScheduleRates<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.ScheduleRates<span class="function-symbol">λ</span>(PeriodEnds, RateStarts, Rates)</code></p>
     <p>Schedule rates that persist until replaced in a timeline.</p>
     <p>Schedules rates that persist until replaced in a timeline from a schedule in a table.</p>
@@ -234,9 +234,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.ScheduleRatesλ"><code>=oz.ScheduleRates<span class="function-symbol">λ</span>(Timeline<span class="function-symbol">λ</span>("1/7/2026",5,"W"),{46208; 46216; 46222}, {10; 20; 30})</code></pre>
     <p>The workbook help shows <code>_,10,20,30,30</code>.</p>
     <p class="field-note">Previous name: <code>nabla.d.ScheduleRates<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-scheduleratesbyitems" aria-labelledby="oz-scheduleratesbyitems-name">
-    <h3 id="oz-scheduleratesbyitems-name"><code>oz.ScheduleRatesByItems<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-scheduleratesbyitems">
+    <summary><h3 id="oz-scheduleratesbyitems-name"><code>oz.ScheduleRatesByItems<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.ScheduleRatesByItems<span class="function-symbol">λ</span>(PeriodEnds, ItemFilter, ItemList, EffectiveList, RateList)</code></p>
     <p>Schedule rates that persist until replaced in a timeline for each item in a list.</p>
     <p>Schedules each item's rates by period until another rate takes effect.</p>
@@ -252,9 +252,9 @@
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.ScheduleRatesByItemsλ"><code>=oz.ScheduleRatesByItems<span class="function-symbol">λ</span>( oz.Timeline<span class="function-symbol">λ</span>( "1/7/2026"), UNIQUE( tblRates[Unit]),
 tblRates[Unit], tblRates[Effective], tblRates[Rent])</code></pre>
     <p class="field-note">Previous name: <code>nabla.d.ScheduleRatesByItems<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-schedulevalues" aria-labelledby="oz-schedulevalues-name">
-    <h3 id="oz-schedulevalues-name"><code>oz.ScheduleValues<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-schedulevalues">
+    <summary><h3 id="oz-schedulevalues-name"><code>oz.ScheduleValues<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.ScheduleValues<span class="function-symbol">λ</span>(PeriodStarts, PeriodEnds, Values, EffectiveDates)</code></p>
     <p>Schedules values in a timeline from a schedule in a table.</p>
     <p>Place values from a table into a timeline's appropriate period.</p>
@@ -267,9 +267,9 @@ tblRates[Unit], tblRates[Effective], tblRates[Rent])</code></pre>
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.ScheduleValuesλ"><code>=oz.ScheduleValues<span class="function-symbol">λ</span>(Timeline<span class="function-symbol">λ</span>("1/7/2026"), Timeline<span class="function-symbol">λ</span>("1/7/2026",,,FALSE), {1;3}, {"1/7/2026"; "15/8/2026"})</code></pre>
     <p class="field-note">Previous name: <code>nabla.d.ScheduleValues<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-schedulevaluesbyitems" aria-labelledby="oz-schedulevaluesbyitems-name">
-    <h3 id="oz-schedulevaluesbyitems-name"><code>oz.ScheduleValuesByItems<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-schedulevaluesbyitems">
+    <summary><h3 id="oz-schedulevaluesbyitems-name"><code>oz.ScheduleValuesByItems<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.ScheduleValuesByItems<span class="function-symbol">λ</span>(PeriodStarts, PeriodEnds, ItemFilter, ItemList, EffectiveList, ValueList)</code></p>
     <p>Schedule and sum values in a timeline for each item.</p>
     <p>Parameters:</p>
@@ -284,9 +284,9 @@ tblRates[Unit], tblRates[Effective], tblRates[Rent])</code></pre>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.ScheduleValuesByItemsλ"><code>=oz.ScheduleValuesByItems<span class="function-symbol">λ</span>( oz.Timeline<span class="function-symbol">λ</span>( "1/7/2026"),  oz.Timeline<span class="function-symbol">λ</span>( "1/7/2026",,,FALSE),
 UNIQUE( tblExp[Items]), tblExp[Items], tblExp[Dates], tblExp[Amount])</code></pre>
     <p class="field-note">Previous name: <code>nabla.d.ScheduleValuesByItems<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-timeline" aria-labelledby="oz-timeline-name">
-    <h3 id="oz-timeline-name"><code>oz.Timeline<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-timeline">
+    <summary><h3 id="oz-timeline-name"><code>oz.Timeline<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.Timeline<span class="function-symbol">λ</span>(StartDate, Periods, Interval, PeriodStarts?)</code></p>
     <p>Create a horizontal list of period dates</p>
     <p>Creates a horizontal list of period dates.</p>
@@ -302,9 +302,9 @@ UNIQUE( tblExp[Items]), tblExp[Items], tblExp[Dates], tblExp[Amount])</code></pr
     <pre class="copyable" tabindex="0" role="region" aria-label="Example 2: oz.Timelineλ"><code>=oz.Timeline<span class="function-symbol">λ</span>(TODAY(), , "Q", FALSE)</code></pre>
     <p>The workbook help shows <code>12 qtr, ends</code>.</p>
     <p class="field-note">Previous name: <code>nabla.d.Timeline<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-financialyear" aria-labelledby="oz-financialyear-name">
-    <h3 id="oz-financialyear-name"><code>oz.FinancialYear<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-financialyear">
+    <summary><h3 id="oz-financialyear-name"><code>oz.FinancialYear<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.FinancialYear<span class="function-symbol">λ</span>(Dates, [StartMonth])</code></p>
     <p>Labels dates with their Australian financial year, which starts on 1 July</p>
     <p>Labels dates with their Australian financial year, which starts on 1 July.</p>
@@ -316,9 +316,9 @@ UNIQUE( tblExp[Items]), tblExp[Items], tblExp[Dates], tblExp[Amount])</code></pr
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.FinancialYearλ"><code>=oz.FinancialYear<span class="function-symbol">λ</span>(DATE(2026,8,15))</code></pre>
     <p>The workbook help shows <code>FY2027</code>.</p>
     <p class="field-note">Previous name: <code>nabla.d.FinancialYear<span class="function-symbol">λ</span></code>.</p>
-  </section>
-  <section id="oz-financialmonth" aria-labelledby="oz-financialmonth-name">
-    <h3 id="oz-financialmonth-name"><code>oz.FinancialMonth<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-financialmonth">
+    <summary><h3 id="oz-financialmonth-name"><code>oz.FinancialMonth<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.FinancialMonth<span class="function-symbol">λ</span>(Dates, [StartMonth])</code></p>
     <p>Numbers each date's month within its financial year, so July is month 1 when the year starts on 1 July</p>
     <p>Numbers each date's month within its financial year, from 1 to 12.</p>
@@ -330,9 +330,9 @@ UNIQUE( tblExp[Items]), tblExp[Items], tblExp[Dates], tblExp[Amount])</code></pr
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.FinancialMonthλ"><code>=oz.FinancialMonth<span class="function-symbol">λ</span>(DATE(2026,8,15))</code></pre>
     <p>The workbook help shows <code>2</code>.</p>
-  </section>
-  <section id="oz-financialquarter" aria-labelledby="oz-financialquarter-name">
-    <h3 id="oz-financialquarter-name"><code>oz.FinancialQuarter<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-financialquarter">
+    <summary><h3 id="oz-financialquarter-name"><code>oz.FinancialQuarter<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.FinancialQuarter<span class="function-symbol">λ</span>(Dates, [StartMonth])</code></p>
     <p>Numbers each date's quarter within its financial year, so July to September is quarter 1 when the year starts on 1 July</p>
     <p>Numbers each date's quarter within its financial year, from 1 to 4.</p>
@@ -344,9 +344,9 @@ UNIQUE( tblExp[Items]), tblExp[Items], tblExp[Dates], tblExp[Amount])</code></pr
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.FinancialQuarterλ"><code>=oz.FinancialQuarter<span class="function-symbol">λ</span>(DATE(2026,11,15))</code></pre>
     <p>The workbook help shows <code>2</code>.</p>
-  </section>
-  <section id="oz-rateatdate" aria-labelledby="oz-rateatdate-name">
-    <h3 id="oz-rateatdate-name"><code>oz.RateAtDate<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-rateatdate">
+    <summary><h3 id="oz-rateatdate-name"><code>oz.RateAtDate<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.RateAtDate<span class="function-symbol">λ</span>(EffectiveDates, Rates, Dates)</code></p>
     <p>Returns the rate in effect on each date from a table of effective dates and rates, refusing gaps, unsorted or repeated dates</p>
     <p>Returns the rate in effect on each date from your table of effective dates and rates.</p>
@@ -359,9 +359,9 @@ UNIQUE( tblExp[Items]), tblExp[Items], tblExp[Dates], tblExp[Amount])</code></pr
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.RateAtDateλ"><code>=oz.RateAtDate<span class="function-symbol">λ</span>(DATE(2026, {1;7;10}, 1), {0.04;0.045;0.05}, DATE(2026, 8, 15))</code></pre>
     <p>The workbook help shows <code>0.045</code>.</p>
-  </section>
-  <section id="oz-datedif" aria-labelledby="oz-datedif-name">
-    <h3 id="oz-datedif-name"><code>oz.DateDif<span class="function-symbol">λ</span></code></h3>
+  </details>
+  <details class="function-reference" id="oz-datedif">
+    <summary><h3 id="oz-datedif-name"><code>oz.DateDif<span class="function-symbol">λ</span></code></h3></summary>
     <p><code>oz.DateDif<span class="function-symbol">λ</span>(StartDate, EndDate, [Unit])</code></p>
     <p>Whole years, months or days between two dates, and the remainders DATEDIF gets wrong</p>
     <p>Whole years, months or days between two dates, and the remainders.</p>
@@ -374,7 +374,7 @@ UNIQUE( tblExp[Items]), tblExp[Items], tblExp[Dates], tblExp[Amount])</code></pr
     </dl>
     <pre class="copyable" tabindex="0" role="region" aria-label="Example: oz.DateDifλ"><code>=oz.DateDif<span class="function-symbol">λ</span>(DATE(2026,1,31), DATE(2026,3,1), "MD")</code></pre>
     <p>The workbook help shows <code>1</code>.</p>
-  </section>
+  </details>
           </section>
 
           <section id="modules">

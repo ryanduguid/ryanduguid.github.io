@@ -104,6 +104,21 @@ fn link_changing_merges() -> Vec<(&'static str, String, String)> {
         ),
         (
             "index.html",
+            r#"{% include site-head.html title="A" card="site" %}<p>old</p>"#,
+            r#"{% include site-head.html title="A" card="tools" %}<p>new</p>"#,
+        ),
+        (
+            "index.html",
+            r#"{% include site-head.html description=head_description %}<p>old</p>"#,
+            r#"{% include site-head.html description=head_description %}<p>new</p>"#,
+        ),
+        (
+            "index.html",
+            r#"{% include site-head.html title="{{ x }}" %}<p>old</p>"#,
+            r#"{% include site-head.html title="{{ x }}" %}<p>new</p>"#,
+        ),
+        (
+            "index.html",
             "\u{feff}---\nvalue: '<p>old</p>'\n---\n<p>Text</p>",
             "\u{feff}---\nvalue: '<p>new</p>'\n---\n<p>Text</p>",
         ),

@@ -9,7 +9,6 @@
 /** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'endorsementReview' | 'ENDORSEMENT_WORKSHEETS'>} calculate */
 export function endorsementReviewTool(kit, calculate) {
   const { tool, choice, record, CALCULATORS, flag: answer } = kit;
-  /** @param {string} description */
   return tool({
     name: 'review_dgr_charity_endorsement',
     title: 'DGR and charity endorsement review',

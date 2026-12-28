@@ -71,6 +71,16 @@ An obsolescence value below all 3: an increase | 2025-26; a small business entit
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When can a business use the $5,000 simplified trading stock rule?
+
+Under section 328-285 of the ITAA 1997 (extended to entities under $50 million aggregated turnover from 1 July 2021), an eligible business can skip a stocktake if its reasonable estimate of closing stock differs from opening stock by $5,000 or less.
+
+### Which valuation methods can be elected for each item of closing trading stock?
+
+Under sections 70-45 and 70-50, each item or class on hand at 30 June can be valued separately at cost, market selling value, replacement value or a lower obsolescence value where special circumstances warrant it.
+
 ## Related
 
 - Book-to-tax calculator

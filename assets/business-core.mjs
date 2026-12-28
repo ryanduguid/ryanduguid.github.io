@@ -368,6 +368,24 @@ export function fbtCar(car, year) {
     taxableValue: taxable / 100, grossedUp, fbt };
 }
 
+/** The 2 values fbtCar works out for a car, side by side: a row of each method's name, taxable value
+ * and FBT, both nil for an exempt electric car (s 8A), and the method whose value applies. The lower
+ * value applies, as s 10(5) keeps a statutory value below the operating cost value.
+ * @param {{statutory: number, operating: number}} values fbtCar's result under the operating cost method
+ * @param {FbtYear} year as fbtCar takes it
+ * @param {boolean} exempt
+ * @param {(amount: number) => string} aud */
+export function fbtCarComparison({ statutory, operating }, year, exempt, aud) {
+  const row = (/** @type {string} */ name, /** @type {number} */ value) => {
+    const taxable = exempt ? 0 : value;
+    return [name, aud(taxable), aud(fbtGrossUp(BigInt(Math.round(taxable * 100)), year.type, year.fbtRate).fbt)];
+  };
+  let applies = 'Either, at the same value';
+  if (operating < statutory) applies = 'Operating cost';
+  if (statutory < operating) applies = 'Statutory formula';
+  return { rows: [row('Statutory formula', statutory), row('Operating cost', operating)], applies };
+}
+
 /** @param {string} wages @param {string} superAmount @param {string} other */
 export function staffCost(wages, superAmount, other) {
   const annual = (cents(wages) + cents(superAmount) + cents(other)) / 100;

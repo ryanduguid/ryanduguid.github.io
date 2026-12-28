@@ -6,43 +6,10 @@ tool: payday-super
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
-  <meta charset="utf-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#000000" />
-  <meta name="color-scheme" content="dark" />
-  <title>Payday Super: sent on time, received on time?</title>
-  <meta name="description" content="Current release payday-super-checker v{{ release.version }}. Inspect a fictional $120 contribution, its AT_RISK result and fund receipt evidence. Review aid." />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta property="og:title" content="Payday Super: sent on time, received on time?" />
-  <meta property="og:description" content="Current release payday-super-checker v{{ release.version }}. Inspect a fictional $120 contribution, its AT_RISK result and fund receipt evidence. Review aid." />
-  <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="Ryan Duguid" />
-  <meta property="og:locale" content="en_AU" />
-  <meta property="og:url" content="https://duguid.com.au/tools/payday-super/" />
-  <meta property="og:image" content="https://duguid.com.au/assets/{{ site.data.social_cards.tools.output }}" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="{{ site.data.social_cards.tools.alt }}" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Payday Super: sent on time, received on time?" />
-  <meta name="twitter:description" content="Current release payday-super-checker v{{ release.version }}. Inspect a fictional $120 contribution, its AT_RISK result and fund receipt evidence. Review aid." />
-  <meta name="twitter:image" content="https://duguid.com.au/assets/{{ site.data.social_cards.tools.output }}" />
-  <meta name="twitter:image:alt" content="{{ site.data.social_cards.tools.alt }}" />
-  <link rel="canonical" href="https://duguid.com.au/tools/payday-super/" />
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
-  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
-  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
-  <link rel="apple-touch-icon" href="/assets/favicon-180.png" />
-  <link rel="alternate" type="text/plain" href="https://duguid.com.au/tools/payday-super/index.txt" />
-  <link rel="preload" href="/assets/fonts/Besley-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/SplineSansMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/PublicSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+{% capture head_description %}Current release payday-super-checker v{{ release.version }}. Inspect a fictional $120 contribution, its AT_RISK result and fund receipt evidence. Review aid.{% endcapture %}{% include site-head.html title="Payday Super: sent on time, received on time?" description=head_description og_type="article" card="tools" %}
   <link rel="stylesheet" href="/assets/tokens.css?v={{ site.asset_version }}" />
   <link rel="stylesheet" href="/assets/site.css?v={{ site.asset_version }}" />
+  <title>Payday Super: sent on time, received on time?</title>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -56,7 +23,7 @@ tool: payday-super
         </ol></nav>
         <h1>{{ tool.name }}</h1>
         <p class="lead-note">The checker keeps each super contribution at risk until its fund receipt evidence proves it arrived on time.</p>
-        {% include tool-meta.html published="24 August 2026" reviewed="23 December 2026" %}
+        {% include tool-meta.html published="24 August 2026" reviewed="25 December 2026" %}
       </header>
       <section id="synthetic-worked-example" class="site-shell">
         <h2>Fictional worked example</h2>
@@ -137,6 +104,7 @@ tool: payday-super
               <p>Wheel SHA-256: <code data-example="wheel_sha256">0228da4c60681396ab38d10857d7e23dd978585588e8071ce85892f7fba11e78</code></p>
               <p><a href="example-provenance.json">Reproduction record</a></p>
             </details>
+            <p><a href="/works-with/myob/">Works with MYOB: Payday Super CSV profiles and access boundaries</a></p>
           </section>
         </div>
       </div>
@@ -155,7 +123,7 @@ tool: payday-super
       "description": "See why a fictional $120 super contribution remains AT_RISK despite timely remittance. Read the fixed facts, engine result and fund receipt decision.",
       "inLanguage": "en-AU",
       "datePublished": "2026-08-24",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-25",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"

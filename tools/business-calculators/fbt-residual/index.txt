@@ -67,6 +67,16 @@ Airline transport or specialist residual valuation is explicitly refused (ss 48(
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Do all in-house residual fringe benefits take 75% of their value?
+
+No. For the FBT year ending 31 March 2027, salary-packaged in-house residual benefits take 100% of notional value with no $1,000 section 62 reduction. Outside salary packaging, identical public offerings take 75% of lowest arm’s length public price and other items take 75% of notional value.
+
+### How are regular billing-period residual benefits split across 31 March?
+
+Under sections 46(2) and 149(1)(b) of the FBTAA 1986, regular billing-period residual benefits are provided when payment is due and payable, so bills must not be split across 31 March. Use the non-period rule in the FBT year due; continuous non-billing spans crossing 31 March are refused.
+
 ## Related
 
 - FBT rate and gross-up rates

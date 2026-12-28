@@ -96,6 +96,16 @@ A part larger than the whole is refused | Freehold, bought under the margin sche
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When can a property seller use the GST margin scheme under section 75-5?
+
+Under section 75-5 of the GST Act 1999, the margin scheme can apply to a taxable sale of freehold land, a stratum unit or a lease of at least 50 years. Seller and buyer must agree in writing, and the seller must not have acquired the property with full GST.
+
+### How is GST worked out under the margin scheme and can the buyer claim GST?
+
+GST under section 75-10 is 1/11 of the margin (the GST-inclusive sale price less acquisition consideration or an approved valuation; post-acquisition building improvements, duty and fees are excluded from that cost under section 75-14). Under section 75-20, the buyer cannot claim an input tax credit.
+
 ## Related
 
 - GST calculator

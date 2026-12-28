@@ -23,9 +23,13 @@ cargo clippy --manifest-path scripts/Cargo.toml --locked --all-targets -- -D war
 site-tools check_site
 ```
 
-Use `site-tools check_site --offline` to skip external requests while
-checking the built pages and local links. CI runs the checks as 3 jobs side by
-side, `--links`, `--mutations` and `--rest`, which together cover the whole list.
+Use `site-tools check_site --offline` to skip external requests whilst
+checking the built pages and local links. CI runs `--links` and `--rest` alongside
+4 groups of calculator mutations. Run `site-tools check_site --mutations`
+for the whole set. To reproduce the first group, run `site-tools build_site`
+then `site-tools mutation_check --write inputs` with a new directory name.
+Run `SITE_ROOT="$PWD/inputs" site-tools mutation_check --shard 1/4`.
+CI shares those inputs from the rendered site before minification.
 Before a push, `site-tools check_site --quick` runs the rest without the Rust test suites, so
 a stale feed, text copy or design baseline shows up first.
 CI uses `site-tools check_site --ci`:
@@ -69,8 +73,8 @@ routes, owners, query-bearing URLs, HTTP 4xx and transport errors keep their
 existing handling.
 
 The browser and Lighthouse jobs need `npm ci --ignore-scripts` and Chromium. The README
-describes them. CI splits the browser tests across two Windows jobs with
-Playwright's `--shard`, and the first also runs the type check, proof capture and
+describes them. CI assigns every fourth test in Playwright's `--list` output to
+the same Windows job with `--test-list`. The first job also runs the type check, proof capture and
 dependency audit. Lighthouse runs as three jobs: `LHCI_SHARD=2/3 npm run test:lighthouse`
 runs the second job's pages, and leaving it unset runs every page.
 
@@ -171,7 +175,9 @@ with `GITHUB_TOKEN` for approval, and an unapproved run ends as a failed run wit
 no jobs; App-raised runs start normally. The App is installed on this repository
 only, with Contents and Pull requests read and write and no Workflows permission.
 Its client ID is the repository variable `SOURCE_FRESHNESS_APP_CLIENT_ID` and its
-private key the secret `SOURCE_FRESHNESS_APP_PRIVATE_KEY`; the job requests a
+private key the secret `SOURCE_FRESHNESS_APP_PRIVATE_KEY`. The 3 jobs that read the
+key run in the `source-freshness` environment, which accepts only `main` and has no
+reviewers, so scheduled runs do not pause. The job requests a
 token limited to those 2 permissions. The job then enables squash auto-merge, so
 the pull request lands once the required checks pass and the branch is up to date
 with `main`; it refuses a patch that changes anything but `tools/index.html`,
@@ -472,6 +478,8 @@ Compare the rendered output and run the full offline check, browser suite
 and Lighthouse before changing the pin. Keep committing the feed and text
 mirrors for the source checks and merge drivers.
 
+## npm overrides
+
 The root npm overrides keep Lighthouse CI on a Chrome launcher compatible
 with Lighthouse and replace the old FTP client requested by `get-uri`.
 Both the root and service override `test-exclude` to avoid older `glob` and
@@ -480,52 +488,16 @@ Both the root and service override `test-exclude` to avoid older `glob` and
 Run `npm audit` in the affected package and rerun the browser, capture and
 Lighthouse checks after changing the root overrides.
 
-GitHub runners cannot fetch [SBR](https://www.sbr.gov.au/) or
-[SuperStream standards](https://softwaredevelopers.ato.gov.au/SuperStreamStandard).
-Both returned HTTP 200 locally on 10 September 2026. In
-run 34593410260,
-the runner also timed out on [applying for an ABN](https://www.abr.gov.au/business-super-funds-charities/applying-abn),
-[final pay](https://www.fairwork.gov.au/ending-employment/final-pay) and the
-[TPB register](https://www.tpb.gov.au/public-register). These 3 URLs returned
-HTTP 200 locally on 11 September 2026. In
-run 36531719107
-it timed out on the National AI Centre's
-[implementation guidance](https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices/guidance-ai-adoption-implementation-guidance)
-and [AI systems register](https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices/ai-systems-register)
-pages, which returned HTTP 200 locally on 29 September 2026. In
-run 43794456386
-the runner's connection to Tasmania's
-[rates of duty](https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty)
-ended before a response, which returned HTTP 200 locally on 16 November 2026. In
-run 43966788055 it did the same for 6 more Tasmanian land tax and first home pages
-the land tax and transfer duty calculators cite; each returned HTTP 200 locally
-on 17 November 2026. In
-run 44015978829 it timed out 4 times on the ATO's
-[GDP adjustment](https://softwaredevelopers.ato.gov.au/GDPupliftfactor) page that the
-PAYG instalments calculator cites, which returned HTTP 200 locally on 17 November 2026
-and timed out 4 times again in run 44173032679 on 18 November 2026.
-In run 44229492536 the runner's connection ended before a response for 3
-Tasmanian foreign investor duty surcharge pages the foreign buyer surcharge calculator
-cites; each returned HTTP 200 locally on 18 November 2026.
-In run 45010467606 on 22 November 2026 the connection ended the same way for the
-Tasmanian first home owner grant eligibility page the first home owner grant
-calculator cites, which returned HTTP 200 locally that day.
-In run 45947107085 on 27 November 2026 the runner rejected the certificate chain
-(unknown issuer) of the 2 South Australian portable long service leave pages the
-portable long service leave levy calculator cites; each returned HTTP 200 locally
-that day.
-The link checker
-reports every exact URL in `CI_MANUAL_URLS` as requiring manual verification in
-GitHub Actions. Run `site-tools check_links` locally before changing any
-of them; local runs still fetch them all. Remove the CI exceptions when runner
-access works again.
+## Link checker CI exceptions
 
-Actions run 37219134539 returned HTTP 404 for the LinkedIn profile linked from
-About and Contact. A public browser reached LinkedIn's login wall, and Ryan
-confirmed the profile URL on 5 October 2026. That exact URL now requires manual
-verification in CI. Local checks still fetch it and fail on HTTP 404; other
-LinkedIn URLs receive no CI exception. Remove this exception when runner access
-works again.
+GitHub runners cannot reliably fetch the exact URLs listed in `CI_MANUAL_URLS`
+in `scripts/src/check_links_data.rs` (timeouts, dropped connections, unknown
+certificate issuers and LinkedIn's login wall). The link checker reports every
+exact URL in `CI_MANUAL_URLS` as requiring manual verification in GitHub
+Actions; other URLs on the same hosts, including other LinkedIn URLs, receive
+no CI exception. Run `site-tools check_links` locally before changing any of
+them; local runs still fetch them all and fail on HTTP 404. Remove each CI
+exception when runner access works again.
 
 Government sites often refuse automated requests, GitHub's runners most of all:
 by 19 November 2026 the checker held 209 cited ATO, state revenue, holiday and
@@ -548,7 +520,10 @@ so a 403 from that exact host is reported as refused
 the runner too. Xero's other hosts get no exception. On 24 December 2026
 www.workcoverqld.com.au, Queensland's statutory insurer, did the same on all 3
 links the site makes to it, whose pages each returned HTTP 200 locally that day,
-so it is treated the same way.
+so it is treated the same way. claude.ai answers every script with HTTP 403 and a
+browser check, wherever it runs, so it is treated the same way too. The check
+therefore cannot tell when a listing there is withdrawn. Open the Aus Accounting
+listing in a browser when you edit its link.
 
 ## Release claims
 

@@ -4,7 +4,7 @@
 //! Visibility benchmark tests: the validator, summariser and command line.
 mod common;
 
-use common::json;
+use common::{expect_failure as expect, json};
 use site_tools::pyjson::{self, Json};
 use site_tools::visibility::{
     Named, Prompts, answer_key_sha256, check_capture, check_capture_data, load_capture,
@@ -133,13 +133,6 @@ fn summary_of(captures: &[Json], include_fixtures: bool) -> String {
     let (loaded, failures) = validated(&paths, &prompts()).unwrap();
     assert!(failures.is_empty(), "{failures:?}");
     summarise(&loaded, &prompts(), include_fixtures).unwrap()
-}
-
-fn expect(label: &str, failures: &[String], expected: &str) {
-    assert!(
-        failures.iter().any(|f| f.contains(expected)),
-        "{label}: expected {expected:?}, found {failures:?}"
-    );
 }
 
 fn run_cli(args: &[&str]) -> (Option<i32>, String, String) {

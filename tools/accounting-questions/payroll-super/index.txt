@@ -277,7 +277,7 @@ For 2026-27, a genuine redundancy payment is tax-free up to $13,598 plus $6,801 
 
 The tax-free amount does not apply if you are age pension age or older, leave because your contract ended or are dismissed for disciplinary or inefficiency reasons.
 
-Redundancy and ETP withholding calculator · Genuine redundancy payments · Schedule 11: tax table for employment termination payments
+ETP and redundancy tax calculator · Genuine redundancy payments · Schedule 11: tax table for employment termination payments
 
 The bold answer was checked on 24 December 2026.
 
@@ -354,7 +354,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Division 296 tax calculator: https://duguid.com.au/tools/business-calculators/division-296/
 - Division 296 tax on large super balances: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/division-296-tax/division-296-tax-on-large-super-balances
 - Link to question 113: https://duguid.com.au/tools/accounting-questions/payroll-super/#q113
-- Redundancy and ETP withholding calculator: https://duguid.com.au/tools/business-calculators/termination-payment/
+- ETP and redundancy tax calculator: https://duguid.com.au/tools/business-calculators/termination-payment/
 - Genuine redundancy payments: https://www.ato.gov.au/individuals-and-families/jobs-and-employment-types/working-as-an-employee/leaving-your-job/genuine-redundancy-payments
 - Schedule 11: tax table for employment termination payments: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-11-tax-table-for-employment-termination-payments
 - Link to question 114: https://duguid.com.au/tools/accounting-questions/payroll-super/#q114

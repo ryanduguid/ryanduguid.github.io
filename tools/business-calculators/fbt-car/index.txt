@@ -1,34 +1,46 @@
-# FBT car calculator: statutory formula and operating cost
+# FBT car calculator: compare statutory and operating cost
 
 Source: https://duguid.com.au/tools/business-calculators/fbt-car/
 
-> Taxable value and FBT on one car for the year ending 31 March 2027, by statutory formula or operating cost method, with the electric car exemption checked.
+> Compare taxable value and FBT on one car by statutory formula and operating cost for the year ending 31 March 2027, with the electric car exemption checked.
 
 # FBT car calculator
 
-Taxable value and FBT on one car for the FBT year ending 31 March 2027, by the statutory formula or the operating cost method.
+Free, no sign-up: taxable value and FBT on one car by the statutory formula and the operating cost method, side by side, for the FBT year ending 31 March 2027.
 
-Published 15 November 2026. Last checked 23 December 2026.
+Published 15 November 2026. Last checked 28 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
 FBT car inputs for the FBT year 1 April 2026 to 31 March 2027
 
-Valuation method Statutory formula Operating cost, elected, with log book records
+Valuation method Compare both: operating cost needs an election Statutory formula only
+
+Operating cost method
+
+Operating costs for the year (AUD) Business use percentage
+
+Operating costs include deemed depreciation and deemed interest for a car the employer owns, or the lease charges for a leased car.
 
 Cost price, including GST, dealer delivery and accessories fitted at purchase (AUD) Non-business accessories fitted later (AUD) First held by the employer or an associate before 1 April 2022? No Yes: use two-thirds of the cost price Days used or available for private use Employee contributions for the year (AUD) Is the employer, or another provider, entitled to a GST credit for providing the car? Yes: Type 1 gross-up, 2.0802 No: Type 2 gross-up, 1.8868 Kind of car Petrol, diesel or other Battery electric Hydrogen fuel cell electric Plug-in hybrid electric
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ending 31 March 2027, statutory formula, cost price $60,000.00, later non-business accessories $0.00, first held on or after 1 April 2022, 182 days of 365 available for private use, employee contributions $1,000.00, Type 1 gross-up. Base value $60,000.00 Statutory formula taxable value $4,983.56 Taxable value $4,983.56 Grossed-up taxable value $10,366.88 FBT at 47% $4,872.43
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ending 31 March 2027, both methods compared, cost price $50,000.00, later non-business accessories $0.00, first held on or after 1 April 2022, 365 days of 365 available for private use, operating costs $19,580.00 at 75% business use, employee contributions $2,000.00, Type 1 gross-up. Base value $50,000.00 Statutory formula taxable value $8,000.00 Operating cost taxable value $2,895.00 Statutory formula FBT $7,821.61 Operating cost FBT $2,830.45 Method that applies Operating cost Taxable value $2,895.00 Grossed-up taxable value $6,022.23 FBT at 47% $2,830.45 The operating cost value applies only if the employer elects that method, and without log book and odometer records the business use percentage is nil.
 
 ## How the FBT car calculator works
 
 The FBT car calculator values one car’s fringe benefits for the FBT year from 1 April 2026 to 31 March 2027, which has 365 days. Under the statutory formula, the taxable value is the car’s base value times 20%, times the days it was used or available for an employee’s private use, divided by 365, less what the employee contributed. The base value is the cost price plus non-business accessories fitted later; if the employer or an associate first held the car before 1 April 2022, only two-thirds of the cost price counts.
 
-Under the operating cost method, the taxable value is the year’s operating costs times the private use share, 100% less the business use percentage, less contributions. The method applies only if the employer elected it and kept log book and odometer records; without them the business use percentage is nil. If the statutory formula gives a lower value, the calculator uses that value, as subsection 10(5) of the Act requires.
+Under the operating cost method, the taxable value is the year’s operating costs times the private use share, 100% less the business use percentage, less contributions. The method applies only if the employer elects it. Section 10A requires log book and odometer records only for the business use reduction. If the statutory formula gives a lower value, the calculator uses that value, as subsection 10(5) of the Act requires.
 
 The taxable value is then grossed up: by the Type 1 formula in subsection 5B(1B) of the Act if the employer, or another provider, is entitled to a GST credit for providing the car, or the Type 2 formula in subsection 5B(1C) if not, as section 2.3 of the guide’s chapter 2 sets out. At the 47% FBT rate the Type 1 formula is 0.57 ÷ 0.27401 and the Type 2 formula 1 ÷ 0.53, which the ATO publishes rounded to 2.0802 and 1.8868. The calculator works them at full precision, so its value can differ by a few cents from one worked at the rounded rates. FBT is 47% of the exact grossed-up amount; each rounds half up to the cent. The FBT return for the year ending 31 March 2026, read 15 November 2026, asks for whole dollars at each amount, so a return’s figures can differ from these by the cents.
 
 Example 28 in section 7.8 of the ATO’s guide for employers takes a $60,000 car available for 182 of 365 days, with $1,000 of fuel paid by the employee. It shows $5,983 at step 4, leaving out the cents of $5,983.56, and a taxable value of $4,983; this calculator gives $4,983.56. Example 31 in section 7.9 takes $19,580 of operating costs, 75% business use and a $2,000 contribution, and gives $2,895; this calculator gives $2,895.00 when the statutory formula value is higher.
+
+## Statutory formula or operating cost: which gives less FBT?
+
+The FBT car calculator works out both methods for the same car and shows each one’s taxable value and FBT side by side. The page opens on a $50,000 car available for private use all year, with $19,580 of operating costs, 75% business use and $2,000 of employee contributions. The statutory formula gives a taxable value of $8,000.00 and FBT of $7,821.61. The operating cost method gives $2,895.00 and $2,830.45, so it applies if the employer elects it.
+
+Operating cost tends to give less FBT when business use is high, and the statutory formula when it is low. The statutory formula value applies unless the employer elects the operating cost method, and it still applies after an election if it is lower. The operating cost method does not need a log book. Without log book and odometer records, enter 0% business use; operating cost can still give less FBT.
 
 ## How the FBT car calculator checks the electric cars exemption
 
@@ -44,7 +56,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-A $60,000.00 car, not an exempt electric car, with its base value not yet reduced by a third for age, available for private use on 182 of 365 days, with $1,000.00 of employee contributions and no accessories, has a $4,983.56 statutory formula taxable value. At the type 1 gross-up rate and 47% FBT rate as at 23 December 2026, it carries $4,872.43 of FBT. The calculator above opens on this case.
+A $50,000.00 car, not an exempt electric car, with its base value not yet reduced by a third for age, is available for private use on 365 of 365 days, with $2,000.00 of employee contributions and no accessories. By the statutory formula, its taxable value is $8,000.00. With $19,580.00 of operating costs and 75% business use in log book records, it is $2,895.00 by the operating cost method, which applies if the employer elects it. At the type 1 gross-up rate and 47% FBT rate as at 28 December 2026, that value carries $2,830.45 of FBT. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -57,8 +69,8 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: FBT car calculator
 
 Case | Inputs | Result
+The ATO’s operating cost example 31, beside a fictional $50,000 cost price | Operating cost $19,580.00 at 75% business use; cost price $50,000.00, 365 of 365 days, contributions $2,000.00, Type 1 gross-up | Operating cost value $2,895.00, statutory formula value $8,000.00, taxable value $2,895.00, grossed-up value $6,022.23, FBT $2,830.45
 The ATO’s statutory formula example 28, to the cent | Statutory formula; cost price $60,000.00, 182 of 365 days, contributions $1,000.00, Type 1 gross-up | Statutory formula value $4,983.56, taxable value $4,983.56, grossed-up value $10,366.88, FBT $4,872.43
-The ATO’s operating cost example 31, beside a fictional $50,000 cost price | Operating cost $19,580.00 at 75% business use; cost price $50,000.00, 365 of 365 days, contributions $2,000.00, Type 1 gross-up | Operating cost value $2,895.00, statutory formula value $8,000.00, taxable value $2,895.00
 A lower statutory value replaces the operating cost value | Operating cost $30,000.00 at 0% business use; cost price $20,000.00, 365 of 365 days, contributions $0.00, Type 1 gross-up | Operating cost value $30,000.00, statutory formula value $4,000.00, taxable value $4,000.00
 The ATO’s example 23: a third off the cost price, none off later accessories | Statutory formula; cost price $39,000.00 plus $4,000.00 accessories, held 4 years, 365 of 365 days, contributions $0.00, Type 2 gross-up | Base value $30,000.00, statutory formula value $6,000.00, grossed-up value $11,320.75, FBT $5,320.75
 Contributions above the value leave nil | Statutory formula; cost price $10,000.00, 365 of 365 days, contributions $3,000.00, Type 1 gross-up | Statutory formula value $0.00, taxable value $0.00, FBT $0.00
@@ -74,6 +86,16 @@ The ATO’s example: Tony’s break in the novation from 1 May 2025 is a new com
 A first retail sale after the FBT year comes after every benefit in it, so its luxury car tax does not count | Battery electric, current employee, first held and used 2026-04-01, first retail sale 2027-04-01 at $100,000.00; FBT year ending 31 March 2027 | Exempt, sale in 2026-27, after the FBT year
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### How does the FBT car calculator compare the statutory formula and operating cost methods?
+
+The calculator shows the taxable value and FBT by each method side by side for the FBT year ending 31 March 2027. The statutory formula applies 20% to the base value pro-rated by days available, less employee contributions. The operating cost method multiplies operating costs by the private-use share, less contributions; it needs an election, and the statutory formula value applies instead when it is lower.
+
+### Does it check the electric car FBT exemption and gross-up rates?
+
+Yes. It tests the electric car exemption conditions and applies the Type 1 (2.0802) or Type 2 (1.8868) gross-up rate and 47% FBT rate for non-exempt cars.
 
 ## Related
 

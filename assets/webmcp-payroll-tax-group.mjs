@@ -19,7 +19,7 @@ const DESCRIPTION = 'The payroll tax group an employer belongs to in one Austral
   + 'groups subsumed (s 74), less persons excluded (s 79); Queensland and Western Australia by their own sections. '
   + 'Amounts in AUD. Does not cover part-year employment, the tax itself, exemptions or other years.';
 
-/** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'payrollTaxGroupStated' | 'PAYROLL_GROUP_YEARS'>} calculate */
+/** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'payrollTaxGroup' | 'PAYROLL_GROUP_YEARS'>} calculate */
 export function payrollTaxGroupTool(kit, calculate) {
   const { tool, text, choice, record, CALCULATORS } = kit;
   const id = (/** @type {string} */ description) => /** @type {Schema} */ ({ type: 'string', description });
@@ -80,7 +80,7 @@ export function payrollTaxGroupTool(kit, calculate) {
         ['annualCalculationAllowed', 'annual_calculation_allowed']]) {
         if (input[from] !== undefined) call[to] = input[from];
       }
-      return { ...calculate.payrollTaxGroupStated(call), currency: 'AUD', source: `${CALCULATORS}payroll-tax-group/` };
+      return { ...calculate.payrollTaxGroup(call), currency: 'AUD', source: `${CALCULATORS}payroll-tax-group/` };
     },
   });
 }

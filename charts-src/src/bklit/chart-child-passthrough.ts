@@ -7,6 +7,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
+import { getChartChildComponentName } from "./chart-defs";
 
 /** Marker on wrapper components whose single child should inherit clip classification. */
 export const CHART_CLIP_PASSTHROUGH = "__chartClipPassthrough" as const;
@@ -149,8 +150,6 @@ const UNDERLAY_COMPONENT_NAMES = new Set([
 /** Markers render after the interaction overlay so they stay clickable. */
 export function isPostOverlayComponent(child: ReactElement): boolean {
   const childType = child.type as {
-    displayName?: string;
-    name?: string;
     __isChartMarkers?: boolean;
     __isPostOverlay?: boolean;
   };
@@ -159,10 +158,7 @@ export function isPostOverlayComponent(child: ReactElement): boolean {
     return true;
   }
 
-  const componentName =
-    typeof child.type === "function"
-      ? childType.displayName || childType.name || ""
-      : "";
+  const componentName = getChartChildComponentName(child);
 
   return (
     componentName === "ChartMarkers" ||
@@ -173,12 +169,7 @@ export function isPostOverlayComponent(child: ReactElement): boolean {
 
 /** Renders above grid/axes but below series; excluded from grow-clip reveal. */
 export function isUnderlayComponent(child: ReactElement): boolean {
-  const childType = child.type as { displayName?: string; name?: string };
-  const componentName =
-    typeof child.type === "function"
-      ? childType.displayName || childType.name || ""
-      : "";
-  return UNDERLAY_COMPONENT_NAMES.has(componentName);
+  return UNDERLAY_COMPONENT_NAMES.has(getChartChildComponentName(child));
 }
 
 /** Grid and axes stay visible during series clip reveal (e.g. loading → ready). */

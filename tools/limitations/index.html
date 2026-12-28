@@ -3,43 +3,10 @@
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
-  <meta charset="utf-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#000000" />
-  <meta name="color-scheme" content="dark" />
-  <title>Known limitations in these accounting tools</title>
-  <meta name="description" content="Cases where these accounting tools return a figure you should not read at face value, with the trigger and what stays correct." />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta property="og:title" content="Known limitations in these accounting tools" />
-  <meta property="og:description" content="Cases where these accounting tools return a figure you should not read at face value, with the trigger and what stays correct." />
-  <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="Ryan Duguid" />
-  <meta property="og:locale" content="en_AU" />
-  <meta property="og:url" content="https://duguid.com.au/tools/limitations/" />
-  <meta property="og:image" content="https://duguid.com.au/assets/{{ site.data.social_cards.tools.output }}" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="{{ site.data.social_cards.tools.alt }}" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Known limitations in these accounting tools" />
-  <meta name="twitter:description" content="Cases where these accounting tools return a figure you should not read at face value, with the trigger and what stays correct." />
-  <meta name="twitter:image" content="https://duguid.com.au/assets/{{ site.data.social_cards.tools.output }}" />
-  <meta name="twitter:image:alt" content="{{ site.data.social_cards.tools.alt }}" />
-  <link rel="canonical" href="https://duguid.com.au/tools/limitations/" />
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
-  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
-  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
-  <link rel="apple-touch-icon" href="/assets/favicon-180.png" />
-  <link rel="alternate" type="text/plain" href="https://duguid.com.au/tools/limitations/index.txt" />
-  <link rel="preload" href="/assets/fonts/Besley-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/SplineSansMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/PublicSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+{% include site-head.html title="Known limitations in these accounting tools" description="Cases where these accounting tools return a figure you should not read at face value, with the trigger and what stays correct." og_type="article" card="tools" %}
   <link rel="stylesheet" href="/assets/tokens.css?v={{ site.asset_version }}" />
   <link rel="stylesheet" href="/assets/site.css?v={{ site.asset_version }}" />
+  <title>Known limitations in these accounting tools</title>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -61,7 +28,7 @@
         <p class="lead-note">
           Each entry names the trigger, what it affects, what stays correct and the step that settles it.
         </p>
-        <p class="page-meta">Published 16 September 2026. Last reviewed 23 December 2026. The 22 September review qualified PSC-1 and PSC-2 and recorded the published workbook difference. The 23 December review reran the triggers on payday-super-checker 1.0.2 and ato-benchmark-compare 1.0.3.</p>
+        <p class="page-meta">Published 16 September 2026. Last reviewed 27 December 2026. The 22 September review qualified PSC-1 and PSC-2 and recorded the published workbook difference. The 23 December review reran the triggers on payday-super-checker 1.0.2 and ato-benchmark-compare 1.0.3, and the 27 December review confirmed the MCP server checker pin for aus-accounting-mcp 1.0.2.</p>
       </header>
       <div class="article-layout site-shell">
         <nav class="article-toc" aria-label="On this page">
@@ -132,7 +99,7 @@
               <tbody>
                 <tr>
                   <th scope="row">Trigger</th>
-                  <td>Any day in the notional earnings period falls after the last quarter recorded in the tool’s general interest charge table, and the run was started with <code>--allow-stale-gic</code>. Without that flag the row keeps its verdict, its days late and its shortfall and carries no SG charge estimate at all, with a caveat naming the day, the last quarter on record and the file to update. The MCP server has no equivalent option. The published server, aus-accounting-mcp {{ site.data.tool_releases["australian-tax-ai-agents"].version }}, pins checker 0.2.3, so a result it returns never carries an extrapolated figure. The tagged 0.1.6 Excel workbook differs: it extrapolates after 31 December 2026. The <a href="/tools/payday-super/#workbook-versions">workbook version note</a> records the 0.1.7 correction and verification scope.</td>
+                  <td>Any day in the notional earnings period falls after the last quarter recorded in the tool’s general interest charge table, and the run was started with <code>--allow-stale-gic</code>. Without that flag the row keeps its verdict, its days late and its shortfall and carries no SG charge estimate at all, with a caveat naming the day, the last quarter on record and the file to update. The MCP server has no equivalent option. The published server, aus-accounting-mcp {{ site.data.tool_releases["australian-tax-ai-agents"].version }}, pins checker 1.0.2, so a result it returns never carries an extrapolated figure. The tagged 0.1.6 Excel workbook differs: it extrapolates after 31 December 2026. The <a href="/tools/payday-super/#workbook-versions">workbook version note</a> records the 0.1.7 correction and verification scope.</td>
                 </tr>
                 <tr>
                   <th scope="row">Effect</th>
@@ -344,7 +311,7 @@
         "description": "Cases where these accounting tools return a figure you should not read at face value, with the trigger and what stays correct.",
         "inLanguage": "en-AU",
         "datePublished": "2026-09-16",
-        "dateModified": "2026-12-23",
+        "dateModified": "2026-12-27",
         "license": "https://duguid.com.au/privacy/#licences",
         "author": { "@type": "Person", "@id": "https://duguid.com.au/about/#person", "name": "Ryan Duguid" },
         "publisher": { "@type": "Person", "@id": "https://duguid.com.au/about/#person", "name": "Ryan Duguid" },
