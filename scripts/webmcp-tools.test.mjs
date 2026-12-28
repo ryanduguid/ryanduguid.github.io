@@ -1131,9 +1131,9 @@ test('franking account tool returns the page worked example, handles opening def
 
 test('GIC payment plan tool returns the page worked example and requires assumedAnnualRate after 2026', async () => {
   const tool = tools['gic-payment-plan'];
-  const r = await tool.execute({ debt: '1000', startDate: '2026-10-01', instalments: 3, frequency: 'monthly', assumedAnnualRate: '11.51' });
+  const r = await tool.execute({ debt: '20000', startDate: '2026-10-01', instalments: 6, frequency: 'monthly', assumedAnnualRate: '11.93' });
   assert.deepEqual([r.instalment, r.finalInstalment, r.lastDate, r.totalPaid, r.gic, r.assumedDays, r.currency, r.source],
-    ['336.56', '336.56', '2026-12-01', '1009.68', '9.68', 0, 'AUD', 'https://duguid.com.au/tools/business-calculators/gic-payment-plan/']);
+    ['3414.65', '3414.66', '2027-03-01', '20487.91', '487.91', 0, 'AUD', 'https://duguid.com.au/tools/business-calculators/gic-payment-plan/']);
   assert.doesNotThrow(() => JSON.stringify(r));
   const noAssumed = await tool.execute({ debt: '1000', startDate: '2026-10-01', instalments: 3, frequency: 'monthly' });
   assert.equal(noAssumed.gic, '9.68');

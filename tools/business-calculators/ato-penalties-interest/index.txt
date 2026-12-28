@@ -80,7 +80,7 @@ No. All figures are worked out before any discretionary remission by the Commiss
 ## Related
 
 - General interest charge rate
-- GIC payment plan calculator
+- ATO payment plan calculator
 - Objection deadline checker
 - GST corrections calculator for whether a later return can fix a GST error
 
@@ -93,6 +93,6 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - General interest charge rate: https://duguid.com.au/rates/general-interest-charge/
-- GIC payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
+- ATO payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
 - Objection deadline checker: https://duguid.com.au/tools/business-calculators/objection-deadline/
 - GST corrections calculator for whether a later return can fix a GST error: https://duguid.com.au/tools/business-calculators/gst-corrections/
