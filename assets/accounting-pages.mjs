@@ -894,29 +894,36 @@ function transferDutyHandler({ form, calculate, value, money, showTables }) {
   return { result };
 }
 
-function fbtCarHandler({ form, calculate, fbtForms, value, money }) {
+function fbtCarHandler({ form, calculate, fbtForms, value, money, showTables }) {
   // The gross-up type comes from the checked option and the year's days and FBT rate from
   // the form; the Node tests bind them to the site's FBT rate table.
   const type = form.querySelector('input[name="type"]:checked');
   const operating = value('method') === 'operating';
   const reduced = value('reduced') === 'yes';
+  const year = { days: form.dataset.yearDays, type: type.value, fbtRate: form.dataset.fbtRate };
+  // A nil cost price makes the statutory value nil, so it would always seem to win the comparison.
+  if (operating && Number(value('cost')) === 0) throw Object.assign(new Error('Enter the car’s cost price to compare both methods.'), { field: 'cost' });
   const r = calculate.fbtCar({ method: value('method'), cost: value('cost'), accessories: value('accessories'), reduced,
-    days: value('days'), costs: value('costs'), businessUse: value('business-use'), contribution: value('contribution') },
-  { days: form.dataset.yearDays, type: type.value, fbtRate: form.dataset.fbtRate });
+    days: value('days'), costs: value('costs'), businessUse: value('business-use'), contribution: value('contribution') }, year);
   // An exempt electric car's taxable value is nil (s 8A); its value before the exemption is still reportable.
   const ev = fbtForms.fbtEvResult(form, calculate, { aud, value, money });
   const exempt = ev?.exempt === true;
-  const result = { inputs: `${operating ? 'operating cost method' : 'statutory formula'}, cost price ${money('cost')}, later non-business accessories ${money('accessories')}, `
+  const compared = operating ? calculate.fbtCarComparison(r, year, exempt, aud) : null;
+  if (compared) showTables({ methods: compared.rows });
+  const result = { inputs: `${operating ? 'both methods compared' : 'statutory formula'}, cost price ${money('cost')}, later non-business accessories ${money('accessories')}, `
     + `first held ${reduced ? 'before' : 'on or after'} 1 April 2022, ${count(value('days'), 'day')} of ${form.dataset.yearDays} available for private use, `
     + `${operating ? `operating costs ${money('costs')} at ${value('business-use')}% business use, ` : ''}employee contributions ${money('contribution')}, Type ${type.value} gross-up`
     + `${ev ? `, ${ev.inputs}` : ''}`,
   rows: [...(ev?.rows ?? []), ['Base value', aud(r.baseValue)], ['Statutory formula taxable value', aud(r.statutory)],
-    ...(operating ? [['Operating cost taxable value', aud(r.operating)]] : []),
+    ...(compared ? [['Operating cost taxable value', aud(r.operating)],
+      ...compared.rows.map(([name, , fbt]) => [`${name} FBT`, fbt]), ['Method that applies', compared.applies]] : []),
     ...(exempt ? [['Taxable value before the exemption, for reporting', aud(r.taxableValue)]] : []),
     ['Taxable value', aud(exempt ? 0 : r.taxableValue)], ['Grossed-up taxable value', aud(exempt ? 0 : r.grossedUp)],
     [`FBT at ${form.dataset.fbtRate}%`, aud(exempt ? 0 : r.fbt)]],
-  note: [exempt && fbtForms.EV_EXEMPT_NOTE, operating && r.statutory < r.operating
-    && 'The statutory formula value is lower, so it applies under subsection 10(5)'].filter(Boolean).join('. ') || undefined };
+  note: [exempt && fbtForms.EV_EXEMPT_NOTE, compared && (r.statutory < r.operating
+    ? 'The statutory formula value is lower, so it applies under subsection 10(5)'
+    : 'The operating cost value applies only if the employer elects that method, and without log book and odometer '
+      + 'records the business use percentage is nil')].filter(Boolean).join('. ') || undefined };
   result.principal = result.rows.length - 1;
   return { result };
 }
@@ -1317,8 +1324,8 @@ const CUSTOM_HANDLERS = new Map([
     const plan = { debt: value('debt'), start: value('start'), count: value('count'), frequency: value('frequency'),
       assumedRate: value('assumedRate') };
     const r = calculate.gicPaymentPlan(plan);
-    const result = { inputs: `debt ${money('debt')}, first instalment ${calendarDate(plan.start)}, ${count(plan.count, `${plan.frequency} instalment`)}, `
-      + `${plan.assumedRate}% a year assumed after March 2027`,
+    const result = { inputs: `debt ${money('debt')}, first instalment ${calendarDate(plan.start)}, ${count(plan.count, `${plan.frequency} instalment`)}`
+      + `${r.assumedDays ? `, ${plan.assumedRate}% a year assumed after March 2027` : ''}`,
     rows: [['Paid in full now', money('debt')],
       ...(Number(plan.count) === 1 ? [] : [['Each instalment but the last', aud(r.instalment)]]),
       [`Final instalment, ${calendarDate(r.lastDate)}`, aud(r.final)], ['Total paid on the plan', aud(r.totalPaid)],

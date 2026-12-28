@@ -74,7 +74,7 @@ Its results match the super-benefit-tax command of Ryan Duguid’s australian-ac
 
 The calculator does not work the tax at the person’s own marginal rates, the Medicare levy or the tax on an income stream in the person’s return. Nor does it work withholding from a capped defined benefit income stream to someone 60 or over (Schedule 13 Parts B to E), a commutation of an income stream, the tax on a roll-over or a deceased estate, a tax treaty, or payments from a non-complying or foreign fund. It does not decide dependency, a terminal medical condition, the components or the elements: you state those. It refuses a disability superannuation benefit, an untaxed element from service before 1 July 1983, and other lump sums in the same year that share the low rate cap.
 
-Confirm the result with the fund, the ATO’s guidance on super lump sums or a registered tax agent before relying on it. The redundancy and ETP withholding calculator covers employment termination payments.
+Confirm the result with the fund, the ATO’s guidance on super lump sums or a registered tax agent before relying on it. The ETP and redundancy tax calculator covers employment termination payments.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
@@ -120,7 +120,7 @@ A lump sum’s tax-free component matches the tax-free proportion of the super i
 
 - Super projection calculator
 - Division 296 tax calculator
-- Redundancy and ETP withholding
+- ETP and redundancy tax calculator
 - Super crystallisation calculator for the tax free amount fixed at 30 June 2007
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
@@ -128,7 +128,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - australian-accounting: https://github.com/ryanduguid/australian-accounting
-- redundancy and ETP withholding calculator: https://duguid.com.au/tools/business-calculators/termination-payment/
+- ETP and redundancy tax calculator: https://duguid.com.au/tools/business-calculators/termination-payment/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/super-benefit-tax/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
