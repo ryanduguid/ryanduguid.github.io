@@ -70,6 +70,7 @@ test('Claude discovery distinguishes local MCP from skills and reaches the exist
   await expect(page.getByRole('heading', { name: 'When the connector stops answering' })).toHaveAttribute('id', 'connector-dates');
   await expect(page.locator('#choose')).toContainText('local stdio server');
   await expect(page.locator('#choose')).toContainText('do not disable the agent’s other tools');
+  await expect(page.locator('#quickstart').getByRole('link', { name: 'Aus Accounting in Claude’s directory' })).toHaveAttribute('href', 'https://claude.ai/directory/connectors/aus-accounting');
   await expect(page.locator('#quickstart')).toContainText('arguments.facts');
   await expect(page.locator('#quickstart')).toContainText('calculate_tax_worksheet');
   await expect(page.locator('#quickstart')).toContainText('A$100.00');

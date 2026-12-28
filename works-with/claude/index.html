@@ -26,7 +26,7 @@
         </nav>
         <h1>Works with Claude</h1>
         <p class="short-answer">Use <code>https://duguid.com.au/mcp</code> for public stateless checks, local <code>aus-accounting-mcp</code> stdio to run the engine on your machine (subject to your Claude client’s cloud model and data-handling policies) and released accounting skills in Claude Code.</p>
-        <p class="page-meta">Published 25 October 2026. Last reviewed 27 December 2026.</p>
+        <p class="page-meta">Published 25 October 2026. Last reviewed 28 December 2026.</p>
       </header>
       <div class="article-layout site-shell">
         <nav class="article-toc" aria-label="On this page">
@@ -53,7 +53,7 @@
             <h2>Hosted connection and verification quickstart</h2>
             <p>Verify the live hosted connector with a fictional, non-confidential GST check before connecting any practice workflow. Never send confidential client records to the hosted endpoint.</p>
             <ol>
-              <li><strong>Add the remote connector:</strong> in Claude’s custom connector settings, add <code>https://duguid.com.au/mcp</code> (Streamable HTTP, no API key required).</li>
+              <li><strong>Add the connector:</strong> open <a href="https://claude.ai/directory/connectors/aus-accounting">Aus Accounting in Claude’s directory</a>, sign in to Claude and add it. Or add <code>https://duguid.com.au/mcp</code> (Streamable HTTP) in Claude’s custom connector settings. Neither way needs an API key.</li>
               <li><strong>Inspect scope first:</strong> ask Claude to call <code>describe_tax_worksheet</code> for kind <code>gst</code> and confirm the supported period, required inputs and caveats.</li>
               <li><strong>Run the pinned fictional 2025-26 GST fixture:</strong> ask Claude to call <code>calculate_tax_worksheet</code> with the <code>facts</code> argument (<code>arguments.facts</code>) set to <code id="gst-quickstart-fixture">{"kind":"gst","scope_confirmed":true,"year":"2025-26","amount":"1100.00","gst_inclusive":true}</code> and check that it returns GST <code>A$100.00</code>, GST-exclusive <code>A$1,000.00</code> and its ATO GST Fast Facts source link (<code>sources</code>). Sending the identical <code>arguments.facts</code> payload with <code>"year":"2026-27"</code> returns a validation refusal rather than guessing an unsupported year.</li>
               <li><strong>Verify release metadata:</strong> direct HTTP inspection or a diagnostic client can read the <code>x-connector-release</code> HTTP response header, which names the release, commit and final stop date. Claude’s ordinary connector interface does not expose raw HTTP response headers to users or the model.</li>
@@ -142,7 +142,7 @@
       "description": "Connect Claude to Australian accounting tools: keyless hosted MCP at duguid.com.au/mcp, local aus-accounting-mcp stdio server and skills, with trust boundaries.",
       "inLanguage": "en-AU",
       "datePublished": "2026-10-25",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-28",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"
