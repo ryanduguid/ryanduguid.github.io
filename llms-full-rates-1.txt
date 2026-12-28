@@ -166,9 +166,9 @@ Primary source Download CSV
 
 ## General interest charge rate
 
-11.51%
+11.93%
 
-11.51% a year for October to December 2026, 0.03153425% a day, compounding daily on unpaid tax. From 1 January 2027 it is 11.93%.
+11.93% a year for January to March 2027, 0.03268493% a day, compounding daily on unpaid tax. For October to December 2026 it was 11.51%.
 
 Source checked
 

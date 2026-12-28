@@ -69,10 +69,10 @@
       "8281b5a3bb22ed4867c94c99b9677795ea9186aa4bce90066ee8c54056e202a5"
     ],
     "rates/general-interest-charge/index.html": [
-      "cd92314d6546fdcb7e213611750f2ee68e33ba76e56923772a85b2cd1662e5af"
+      "57ef42d1684a4452fd96e8ea6c7ad2b0df6fcb52b61f606653995062eb3cbc7c"
     ],
     "rates/index.html": [
-      "7af830cc8bafa56123ec40bcd0011dc7d768376d6de0f028e9555a9c90bb327d"
+      "934d86649e41168e04164ec061232bc89c4835201cca84d0ddd5865742414299"
     ],
     "rates/individual-income-tax/index.html": [
       "1d109a1989b83b2bf54af0e952b4033863b39fa0bcc02652dd20c56cd8594898"
@@ -408,7 +408,7 @@
       "04f1700525b054aca693b3427db36160dd5927591f176cb5aa59262787aa5e77"
     ],
     "tools/business-calculators/sgc-payday/index.html": [
-      "d5e44f76201f25f74e779ad0e66bfa117d28b566c93955a9096007728c24b76f"
+      "65c019f707ca50022d58daf318baebf31a8920ce007f44925b12434ff78a6041"
     ],
     "tools/business-calculators/smsf-member-allocation/index.html": [
       "5298838488477f5a1d22a7af90c530f235b46f6d693e985ba55eba21204f43d6"
@@ -629,7 +629,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "3d554ba152f9a30fa23f55b4a6163d692244f8efccc197a9882ef54862aa1058"
+    "sitemap.xml": "e9d27269759bc0f639b32dcbab821812795d293f2e604df2286edef5f5dab530"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
