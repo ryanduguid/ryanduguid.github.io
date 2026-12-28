@@ -14181,7 +14181,7 @@ Source: https://duguid.com.au/tools/business-calculators/fbt-car/
 
 # FBT car calculator
 
-Compare the statutory formula and the operating cost method side by side: taxable value and FBT on one car for the FBT year ending 31 March 2027.
+Free, no sign-up: taxable value and FBT on one car by the statutory formula and the operating cost method, side by side, for the FBT year ending 31 March 2027.
 
 Published 15 November 2026. Last checked 23 December 2026.
 
@@ -14189,7 +14189,7 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 FBT car inputs for the FBT year 1 April 2026 to 31 March 2027
 
-Valuation method Compare both: operating cost needs an election and log book records Statutory formula only
+Valuation method Compare both: operating cost needs an election Statutory formula only
 
 Operating cost method
 
@@ -14199,13 +14199,13 @@ Operating costs include deemed depreciation and deemed interest for a car the em
 
 Cost price, including GST, dealer delivery and accessories fitted at purchase (AUD) Non-business accessories fitted later (AUD) First held by the employer or an associate before 1 April 2022? No Yes: use two-thirds of the cost price Days used or available for private use Employee contributions for the year (AUD) Is the employer, or another provider, entitled to a GST credit for providing the car? Yes: Type 1 gross-up, 2.0802 No: Type 2 gross-up, 1.8868 Kind of car Petrol, diesel or other Battery electric Hydrogen fuel cell electric Plug-in hybrid electric
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ending 31 March 2027, both methods compared, cost price $50,000.00, later non-business accessories $0.00, first held on or after 1 April 2022, 365 days of 365 available for private use, operating costs $19,580.00 at 75% business use, employee contributions $2,000.00, Type 1 gross-up. Base value $50,000.00 Statutory formula taxable value $8,000.00 Operating cost taxable value $2,895.00 Method that applies Operating cost Taxable value $2,895.00 Grossed-up taxable value $6,022.23 FBT at 47% $2,830.45 The operating cost value applies only if the employer elects that method, and without log book and odometer records the business use percentage is nil.
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ending 31 March 2027, both methods compared, cost price $50,000.00, later non-business accessories $0.00, first held on or after 1 April 2022, 365 days of 365 available for private use, operating costs $19,580.00 at 75% business use, employee contributions $2,000.00, Type 1 gross-up. Base value $50,000.00 Statutory formula taxable value $8,000.00 Operating cost taxable value $2,895.00 Statutory formula FBT $7,821.61 Operating cost FBT $2,830.45 Method that applies Operating cost Taxable value $2,895.00 Grossed-up taxable value $6,022.23 FBT at 47% $2,830.45 The operating cost value applies only if the employer elects that method, and without log book and odometer records the business use percentage is nil.
 
 ## How the FBT car calculator works
 
 The FBT car calculator values one car’s fringe benefits for the FBT year from 1 April 2026 to 31 March 2027, which has 365 days. Under the statutory formula, the taxable value is the car’s base value times 20%, times the days it was used or available for an employee’s private use, divided by 365, less what the employee contributed. The base value is the cost price plus non-business accessories fitted later; if the employer or an associate first held the car before 1 April 2022, only two-thirds of the cost price counts.
 
-Under the operating cost method, the taxable value is the year’s operating costs times the private use share, 100% less the business use percentage, less contributions. The method applies only if the employer elected it and kept log book and odometer records; without them the business use percentage is nil. If the statutory formula gives a lower value, the calculator uses that value, as subsection 10(5) of the Act requires.
+Under the operating cost method, the taxable value is the year’s operating costs times the private use share, 100% less the business use percentage, less contributions. The method applies only if the employer elects it. It does not need a log book: section 10A of the Act makes log book and odometer records a condition only of the reduction for business journeys. Without them the business use percentage is 0%, and the operating cost method can still give less FBT than the statutory formula. If the statutory formula gives a lower value, the calculator uses that value, as subsection 10(5) of the Act requires.
 
 The taxable value is then grossed up: by the Type 1 formula in subsection 5B(1B) of the Act if the employer, or another provider, is entitled to a GST credit for providing the car, or the Type 2 formula in subsection 5B(1C) if not, as section 2.3 of the guide’s chapter 2 sets out. At the 47% FBT rate the Type 1 formula is 0.57 ÷ 0.27401 and the Type 2 formula 1 ÷ 0.53, which the ATO publishes rounded to 2.0802 and 1.8868. The calculator works them at full precision, so its value can differ by a few cents from one worked at the rounded rates. FBT is 47% of the exact grossed-up amount; each rounds half up to the cent. The FBT return for the year ending 31 March 2026, read 15 November 2026, asks for whole dollars at each amount, so a return’s figures can differ from these by the cents.
 
@@ -14215,7 +14215,7 @@ Example 28 in section 7.8 of the ATO’s guide for employers takes a $60,000 car
 
 The FBT car calculator works out both methods for the same car and shows each one’s taxable value and FBT side by side. The page opens on a $50,000 car available for private use all year, with $19,580 of operating costs, 75% business use and $2,000 of employee contributions. The statutory formula gives a taxable value of $8,000.00 and FBT of $7,821.61. The operating cost method gives $2,895.00 and $2,830.45, so it applies if the employer elects it.
 
-Operating cost tends to give less FBT when business use is high, and the statutory formula when it is low. The statutory formula value applies unless the employer elects the operating cost method, and it still applies after an election if it is lower. Without log book records, choose the statutory formula only.
+Operating cost tends to give less FBT when business use is high, and the statutory formula when it is low. The statutory formula value applies unless the employer elects the operating cost method, and it still applies after an election if it is lower. Without log book and odometer records, enter 0% business use.
 
 ## How the FBT car calculator checks the electric cars exemption
 
@@ -15703,7 +15703,7 @@ Source: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
 
 # ATO payment plan calculator
 
-What an ATO tax debt costs by equal instalments, against paying it now, with the general interest charge (GIC) compounding daily.
+Free, no sign-up: what an ATO tax debt costs by equal instalments, against paying it now, with the general interest charge (GIC) compounding daily.
 
 Published 15 November 2026. Last checked 12 December 2026.
 
@@ -15715,7 +15715,7 @@ Tax debt on the plan’s first day (AUD) Date of the first instalment Number of 
 
 The rate for each day up to 31 March 2027 comes from the quarterly GIC rate table. The ATO has not yet published a rate for any later day, so a plan running past March 2027 uses the rate you assume for those days. That rate starts at the latest one the ATO has published.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: debt $20,000.00, first instalment 1 Oct 2026, 6 monthly instalments, 11.93% a year assumed after March 2027. Paid in full now $20,000.00 Each instalment but the last $3,414.65 Final instalment, 1 Mar 2027 $3,414.66 Total paid on the plan $20,487.91 GIC on the plan, over paying now $487.91
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: debt $20,000.00, first instalment 1 Oct 2026, 6 monthly instalments. Paid in full now $20,000.00 Each instalment but the last $3,414.65 Final instalment, 1 Mar 2027 $3,414.66 Total paid on the plan $20,487.91 GIC on the plan, over paying now $487.91
 
 ## How the ATO payment plan calculator works
 
@@ -17585,9 +17585,9 @@ Source: https://duguid.com.au/tools/business-calculators/termination-payment/
 
 > The tax-free part of a genuine redundancy payment, the ETP and whole-of-income caps, and the PAYG to withhold from an ETP under Schedule 11, for 2026-27.
 
-# Employment termination payment (ETP) tax calculator
+# ETP and redundancy tax calculator
 
-Tax-free redundancy pay and the tax to withhold from an ETP, for 2026-27.
+Free, no sign-up: the tax-free part of a genuine redundancy payment and the tax to withhold from an employment termination payment (ETP), for 2026-27.
 
 Published 15 November 2026. Last checked 15 November 2026.
 
@@ -17629,7 +17629,7 @@ The calculator tests check the results below using fictional inputs, including v
 
 7 boundary cases
 
-Boundary cases: Employment termination payment (ETP) tax calculator
+Boundary cases: ETP and redundancy tax calculator
 
 Case | Inputs | Result
 Schedule 11’s example 4, Alec: the redundancy payment over its tax-free part first, then the gratuity | Redundancy payment $48,000.00 after 5 years, other code R $0.00, code O $17,678.00, other payments $140,000.00, born 1 August 1996 | Tax-free limit $47,603.00, tax-free part $47,603.00, code R taxable component $397.00, withheld from code R $127.00, whole-of-income cap left $40,000.00, code O cap $40,000.00, withheld from code O $5,657.00, total withheld $5,784.00
@@ -22578,7 +22578,7 @@ Long service leave inputs for one employee
 
 State or territory whose Act applies New South Wales Victoria Queensland Western Australia South Australia Tasmania Australian Capital Territory Northern Territory First day of service Last day of employment, or the day to work it out at Days that do not count as service Employment Ends on the last day Continues: leave the employee can take now Why employment ends Resignation Resignation because of illness, incapacity, or a domestic or other pressing necessity Resignation without the notice the contract requires Retirement at or after the retiring age Redundancy, or another dismissal not about conduct, capacity or performance Dismissal because of illness or injury Dismissal for conduct, capacity or performance short of serious misconduct (serious and wilful misconduct in New South Wales, South Australia, Tasmania and the Australian Capital Territory) Dismissal for serious misconduct (serious and wilful misconduct in New South Wales, South Australia, Tasmania and the Australian Capital Territory) A fixed term ended Death of the employee Long service leave already taken or paid (weeks) Ordinary pay a week (AUD)
 
-Count each calendar day of an absence that keeps service continuous but does not count towards it, such as unpaid leave, as the Act you choose defines it. Each Act sets which pay is ordinary pay and how varied hours are averaged: enter the weekly figure that gives. Tax withheld from a payment on termination is worked out separately, from the termination payment calculator’s page.
+Count each calendar day of an absence that keeps service continuous but does not count towards it, such as unpaid leave, as the Act you choose defines it. Each Act sets which pay is ordinary pay and how varied hours are averaged: enter the weekly figure that gives. Tax withheld from a payment on termination is worked out separately, from the ETP and redundancy tax calculator’s page.
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, Long Service Leave Act 1955 (NSW), service from 1 February 2014 to 31 July 2026, employment ends by redundancy or another dismissal not about the employee’s conduct, capacity or performance, no leave already taken or paid, ordinary pay $1,500.00 a week. Service counted 12 years, 6 months and 0 days (4,564 days) Pro rata on 3 months for 15 years, any reason, subparagraph 4(2)(a)(ii) 10.8333 weeks Weeks to pay on termination 10.8333 weeks Payment at $1,500.00 a week $16,250.00
 
@@ -22678,7 +22678,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- termination payment calculator: https://duguid.com.au/tools/business-calculators/termination-payment/
+- ETP and redundancy tax calculator: https://duguid.com.au/tools/business-calculators/termination-payment/
 - black coal mining industry: https://duguid.com.au/tools/coal-lsl-levy/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/long-service-leave/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates

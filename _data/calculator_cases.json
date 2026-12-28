@@ -154,7 +154,7 @@
     ]
   },
   "fbt-car": {
-    "checked": "2026-12-23",
+    "checked": "2026-12-28",
     "function": "fbtCar",
     "example": "A {call.0.cost} car, not an exempt electric car, {call.0.reduced=false:with its base value not yet reduced by a third for age}, is available for private use on {call.0.days|n} of {call.1.days|n} days, with {call.0.contribution} of employee contributions{call.0.accessories=0: and no accessories}. By the statutory formula, its taxable value is {result.statutory}. With {call.0.costs} of operating costs and {call.0.businessUse|n}% business use in log book records, it is {result.operating} by the operating cost method, which applies if the employer elects it. At the {call.1.type=1:type 1} gross-up rate and {call.1.fbtRate|n}% FBT rate as at {checked}, that value carries {result.fbt} of FBT.",
     "rows": [

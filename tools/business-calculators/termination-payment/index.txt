@@ -4,9 +4,9 @@ Source: https://duguid.com.au/tools/business-calculators/termination-payment/
 
 > The tax-free part of a genuine redundancy payment, the ETP and whole-of-income caps, and the PAYG to withhold from an ETP under Schedule 11, for 2026-27.
 
-# Employment termination payment (ETP) tax calculator
+# ETP and redundancy tax calculator
 
-Tax-free redundancy pay and the tax to withhold from an ETP, for 2026-27.
+Free, no sign-up: the tax-free part of a genuine redundancy payment and the tax to withhold from an employment termination payment (ETP), for 2026-27.
 
 Published 15 November 2026. Last checked 15 November 2026.
 
@@ -48,7 +48,7 @@ The calculator tests check the results below using fictional inputs, including v
 
 7 boundary cases
 
-Boundary cases: Employment termination payment (ETP) tax calculator
+Boundary cases: ETP and redundancy tax calculator
 
 Case | Inputs | Result
 Schedule 11’s example 4, Alec: the redundancy payment over its tax-free part first, then the gratuity | Redundancy payment $48,000.00 after 5 years, other code R $0.00, code O $17,678.00, other payments $140,000.00, born 1 August 1996 | Tax-free limit $47,603.00, tax-free part $47,603.00, code R taxable component $397.00, withheld from code R $127.00, whole-of-income cap left $40,000.00, code O cap $40,000.00, withheld from code O $5,657.00, total withheld $5,784.00

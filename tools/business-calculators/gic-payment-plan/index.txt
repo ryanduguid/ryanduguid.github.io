@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
 
 # ATO payment plan calculator
 
-What an ATO tax debt costs by equal instalments, against paying it now, with the general interest charge (GIC) compounding daily.
+Free, no sign-up: what an ATO tax debt costs by equal instalments, against paying it now, with the general interest charge (GIC) compounding daily.
 
 Published 15 November 2026. Last checked 12 December 2026.
 
@@ -18,7 +18,7 @@ Tax debt on the plan’s first day (AUD) Date of the first instalment Number of 
 
 The rate for each day up to 31 March 2027 comes from the quarterly GIC rate table. The ATO has not yet published a rate for any later day, so a plan running past March 2027 uses the rate you assume for those days. That rate starts at the latest one the ATO has published.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: debt $20,000.00, first instalment 1 Oct 2026, 6 monthly instalments, 11.93% a year assumed after March 2027. Paid in full now $20,000.00 Each instalment but the last $3,414.65 Final instalment, 1 Mar 2027 $3,414.66 Total paid on the plan $20,487.91 GIC on the plan, over paying now $487.91
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: debt $20,000.00, first instalment 1 Oct 2026, 6 monthly instalments. Paid in full now $20,000.00 Each instalment but the last $3,414.65 Final instalment, 1 Mar 2027 $3,414.66 Total paid on the plan $20,487.91 GIC on the plan, over paying now $487.91
 
 ## How the ATO payment plan calculator works
 
