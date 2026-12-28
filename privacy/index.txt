@@ -22,7 +22,9 @@ The accounting questions and depreciation searches put terms and filters in the 
 
 The Excel workbook, file review commands and local accounting server can run on your computer without a model provider. The Xero exporter contacts Xero to read the report you authorise and saves a CSV on your computer.
 
-If you connect a local tool to a cloud AI app, the app may send your prompt, tool inputs, results and excerpts from files to its model provider. Check the app’s sharing and retention settings before connecting it. Use fictional data for trials. See the data and privacy boundary for details.
+If you connect a local tool to a cloud AI app, the app may send your prompt, tool inputs, results and excerpts from files to its model provider. Check the app’s sharing and retention settings before connecting it. See the data and privacy boundary for details.
+
+You may use de-identified client figures in the local tools. If you connect one to a cloud AI app, its provider receives the inputs and results, so get the client’s permission first. Use only public or fictional data with the hosted connector. Never send tax file numbers to either. The permission rule follows TPB(GS) 55/2026, paragraphs 20 to 26, for registered tax practitioners.
 
 ## Hosted accounting connector
 
@@ -84,6 +86,7 @@ Automated checks find only some barriers. I have not tested the site with screen
 
 - Xero exporter: https://duguid.com.au/tools/xero-trial-balance/
 - data and privacy boundary: https://duguid.com.au/evidence/#data-and-privacy-boundary
+- TPB(GS) 55/2026: https://www.tpb.gov.au/tpbgs-552026-use-artificial-intelligence-and-code-professional-conduct
 - hosted connector: https://duguid.com.au/works-with/claude/
 - Worker: https://github.com/ryanduguid/australian-accounting/tree/main/tools/aus-accounting-connector
 - ranges Anthropic publishes for Claude: https://platform.claude.com/docs/en/api/ip-addresses#outbound-ip-addresses

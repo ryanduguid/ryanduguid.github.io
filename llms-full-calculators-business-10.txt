@@ -230,7 +230,7 @@ Source: https://duguid.com.au/tools/business-calculators/franking-account/
 
 # Franking account calculator
 
-A company’s franking account for 2025-26 or 2026-27: franking deficit tax and its offset, the benchmark rule and the franking return’s labels and due date.
+Free, no sign-up: work out a company’s franking account balance for 2025-26 or 2026-27, its franking deficit tax and offset, the benchmark rule and the franking return’s labels and due date.
 
 Published 20 November 2026. Last checked 19 November 2026.
 
