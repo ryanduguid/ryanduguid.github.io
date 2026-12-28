@@ -1287,13 +1287,14 @@ fn fragment_targets(target: &Path) -> Result<Option<HashSet<String>>, String> {
 /// concurrently using the shared connection pool.
 fn prefetch_scanned(
     root: &Path,
-    scanned: &[ScannedPage],
+    scanned: &[Result<ScannedPage, String>],
     llms: &[String],
     actions: bool,
     token: Option<String>,
 ) -> (Prefetched, PrefetchedVerdicts) {
     let hrefs = scanned
         .iter()
+        .flatten()
         .flat_map(|page| page.hrefs.iter().map(String::as_str))
         .chain(llms.iter().map(String::as_str));
     let targets = fetch_targets_iter(hrefs, actions);
@@ -1378,22 +1379,20 @@ fn check_pages(
         }
         llms_hrefs(&checker.root)?
     } else {
-        let scanned = pages
-            .iter()
-            .map(|path| checker.scan_file(path))
-            .collect::<Result<Vec<_>, _>>()?;
-        let llms = llms_hrefs(&checker.root)?;
+        // Prefetch from readable inputs, then report errors in the original page order.
+        let scanned: Vec<_> = pages.iter().map(|path| checker.scan_file(path)).collect();
+        let llms = llms_hrefs(&checker.root);
         (checker.prefetched, checker.prefetched_verdicts) = prefetch_scanned(
             &checker.root,
             &scanned,
-            &llms,
+            llms.as_deref().unwrap_or_default(),
             checker.actions,
             checker.token.clone(),
         );
         for page in scanned {
-            failures.extend(checker.check_scanned(page, false)?);
+            failures.extend(checker.check_scanned(page?, false)?);
         }
-        llms
+        llms?
     };
     failures.extend(checker.check_hrefs("llms.txt", &llms, offline)?);
     Ok(failures)
@@ -1503,6 +1502,38 @@ pub fn summary(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn online_checks_report_the_first_link_error_before_later_read_errors() {
+        let root = tempfile::tempdir().unwrap();
+        let first = root.path().join("index.html");
+        let bad = root.path().join("binary.html");
+        std::fs::write(&first, r#"<a href="/binary.html#section">link</a>"#).unwrap();
+        std::fs::write(&bad, [0xff]).unwrap();
+        let mut say = |_: &str| {};
+        let mut network = Network;
+        let mut clock = SystemClock;
+        let mut checker = Checker::new(root.path().to_owned(), &mut network, &mut clock, &mut say);
+        let expected = crate::read(&bad).unwrap_err();
+        let mut pages = vec![first];
+        assert_eq!(
+            check_pages(&mut checker, &pages, false).unwrap_err(),
+            expected
+        );
+        pages.push(root.path().join("absent.html"));
+        assert_eq!(
+            check_pages(&mut checker, &pages, false).unwrap_err(),
+            expected
+        );
+        assert_eq!(
+            check_pages(&mut checker, &pages[1..], false).unwrap_err(),
+            crate::read(&pages[1]).unwrap_err()
+        );
+        assert_eq!(
+            check_pages(&mut checker, &[], false).unwrap_err(),
+            llms_hrefs(root.path()).unwrap_err()
+        );
+    }
 
     #[test]
     fn replay_uses_the_scanned_content_and_links_without_rereading_the_page() {

@@ -109,9 +109,9 @@
   "monthly-close-controls": {
     "name": "Monthly Close Controls",
     "package": "monthly-close-control-plane",
-    "repository": "ryanduguid/accounting-review-pipeline",
+    "repository": "ryanduguid/MonthEndgame",
     "path": "packages/monthly-close-control-plane",
-    "codeRepository": "https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/monthly-close-control-plane",
+    "codeRepository": "https://github.com/ryanduguid/MonthEndgame/tree/main/packages/monthly-close-control-plane",
     "tagPrefix": "monthly-close-control-plane/v",
     "alternateName": [
       "What needs review before a Xero month-end close?",
@@ -278,9 +278,9 @@
   "workpaper-review-gate": {
     "name": "Workpaper Review Gate",
     "package": "review-ready-gate",
-    "repository": "ryanduguid/accounting-review-pipeline",
+    "repository": "ryanduguid/MonthEndgame",
     "path": "packages/review-ready-gate",
-    "codeRepository": "https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/review-ready-gate",
+    "codeRepository": "https://github.com/ryanduguid/MonthEndgame/tree/main/packages/review-ready-gate",
     "tagPrefix": "review-ready-gate/v",
     "alternateName": [
       "Workpaper Review Gate for manager review packs",
@@ -307,9 +307,9 @@
   "xero-trial-balance": {
     "name": "Xero trial balance CSV export tool",
     "package": "xero-trial-balance-export",
-    "repository": "ryanduguid/accounting-review-pipeline",
+    "repository": "ryanduguid/MonthEndgame",
     "path": "packages/xero-trial-balance-export",
-    "codeRepository": "https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export",
+    "codeRepository": "https://github.com/ryanduguid/MonthEndgame/tree/main/packages/xero-trial-balance-export",
     "tagPrefix": "xero-trial-balance-export/v",
     "alternateName": [
       "How to export a Xero trial balance to CSV that balances",
