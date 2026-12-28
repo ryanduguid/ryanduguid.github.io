@@ -13,6 +13,8 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+28 December 2026 | Privacy and llms.txt now say when you may use de-identified client figures in the local tools, and when to get the client’s permission first. Evidence links to the rule.
+28 December 2026 | The FBT car calculator now shows the statutory formula and operating cost methods side by side, with the FBT on each and the one that applies. The ATO payment plan calculator, called the GIC payment plan calculator until now, opens on a $20,000 debt paid in 6 monthly instalments. The ETP and redundancy tax calculator has a plainer name. No rate or formula changed.
 28 December 2026 | Aus Accounting is now in Claude’s directory. Works with Claude and llms.txt link to the listing.
 28 December 2026 | Privacy now describes the anonymous usage counts planned for hosted connector releases after aus-accounting-connector/v0.4.3: what they will record, what they will leave out and how long they are kept.
 27 December 2026 | Works with Claude now lists when each hosted connector tool stops answering in one place, including the shortfall interest rates. llms.txt and docs/agent-tooling.md link to that list.
@@ -436,9 +438,14 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- Privacy: https://duguid.com.au/privacy/#client-figures
+- llms.txt: https://duguid.com.au/llms.txt
+- Evidence: https://duguid.com.au/evidence/#data-and-privacy-boundary
+- FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
+- ATO payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
+- ETP and redundancy tax calculator: https://duguid.com.au/tools/business-calculators/termination-payment/
 - Claude’s directory: https://claude.ai/directory/connectors/aus-accounting
 - Works with Claude: https://duguid.com.au/works-with/claude/#quickstart
-- llms.txt: https://duguid.com.au/llms.txt
 - Privacy: https://duguid.com.au/privacy/#connector-usage
 - Works with Claude: https://duguid.com.au/works-with/claude/#connector-dates
 - aus-accounting-connector/v0.4.3: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.3
@@ -511,7 +518,6 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - Individual income tax rates: https://duguid.com.au/rates/individual-income-tax/
 - general interest charge rate: https://duguid.com.au/rates/general-interest-charge/
 - take-home pay calculator: https://duguid.com.au/tools/individual-tax/take-home-pay/
-- FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
 - FBT car parking calculator: https://duguid.com.au/tools/business-calculators/fbt-car-parking/
 - depreciation rates: https://duguid.com.au/tools/depreciation-rates/
 - industry: https://duguid.com.au/tools/depreciation-rates/industry/
