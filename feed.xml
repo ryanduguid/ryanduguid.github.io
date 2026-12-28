@@ -5,8 +5,15 @@
   <link href="https://duguid.com.au/feed.xml" rel="self" />
   <link href="https://duguid.com.au/changelog/" />
   <id>https://duguid.com.au/changelog/</id>
-  <updated>2026-12-28T00:00:00Z</updated>
+  <updated>2027-01-01T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
+  <entry>
+    <title>The payroll tax calculator now compares the same wages across all 8 states and…</title>
+    <link href="https://duguid.com.au/changelog/#entry-1f6340e02528b112" />
+    <id>https://duguid.com.au/changelog/#entry-1f6340e02528b112</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>The payroll tax calculator now compares the same wages across all 8 states and territories, and its page shows the 2026-27 tax in each on 4 wage levels. No rate or formula changed.</summary>
+  </entry>
   <entry>
     <title>Privacy and llms.txt now say when you may use de-identified client figures in…</title>
     <link href="https://duguid.com.au/changelog/#entry-d55a8c7a3084bcf3" />

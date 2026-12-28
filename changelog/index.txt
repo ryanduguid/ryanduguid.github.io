@@ -13,6 +13,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+1 January 2027 | The payroll tax calculator now compares the same wages across all 8 states and territories, and its page shows the 2026-27 tax in each on 4 wage levels. No rate or formula changed.
 28 December 2026 | Privacy and llms.txt now say when you may use de-identified client figures in the local tools, and when to get the client’s permission first. Evidence links to the rule.
 28 December 2026 | The FBT car calculator now shows the statutory formula and operating cost methods side by side, with the FBT on each and the one that applies. The ATO payment plan calculator, called the GIC payment plan calculator until now, opens on a $20,000 debt paid in 6 monthly instalments. The ETP and redundancy tax calculator has a plainer name. No rate or formula changed.
 28 December 2026 | Aus Accounting is now in Claude’s directory. Works with Claude and llms.txt link to the listing.
@@ -438,6 +439,7 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - Privacy: https://duguid.com.au/privacy/#client-figures
 - llms.txt: https://duguid.com.au/llms.txt
 - Evidence: https://duguid.com.au/evidence/#data-and-privacy-boundary
@@ -497,7 +499,6 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - leave provisions: https://duguid.com.au/tools/business-calculators/leave-provisions/
 - TOFA accruals: https://duguid.com.au/tools/business-calculators/tofa-accruals/
 - land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
-- payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - group: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 - monthly: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
 - reconciliation: https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/
