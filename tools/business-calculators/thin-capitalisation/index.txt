@@ -89,6 +89,16 @@ A GR group EBITDA of nil or less is refused | 2025-26; group ratio test; a gener
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which 3 earnings-based thin capitalisation tests apply to general class investors from 2023-24?
+
+Under Subdivision 820-AA of the ITAA 1997 for 2023-24 to 2026-27, a general class investor uses the default fixed ratio test (30% of tax EBITDA) unless it elects the group ratio test (section 820-46(3)) or the third party debt test (section 820-46(4)).
+
+### Which exemptions does the thin capitalisation calculator check before disallowing debt deductions?
+
+The thin capitalisation calculator checks the $2 million associate-inclusive debt deduction threshold, the 90% Australian assets threshold for outward-only investors (section 820-37) and special purpose entity status (section 820-39(3)). It also applies fixed ratio test disallowed amount carry-forwards under section 820-56.
+
 ## Related
 
 - Financial and ADI thin capitalisation

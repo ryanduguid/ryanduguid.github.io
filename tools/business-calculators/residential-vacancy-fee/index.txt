@@ -78,6 +78,16 @@ An established dwelling notified from 9 April 2024: the fee tripled, then double
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### When must a foreign owner pay the annual residential vacancy fee?
+
+Under Part 6A of the Foreign Acquisitions and Takeovers Act 1975 (2020-21 to 2026-27), a fee applies if a foreign owner holds a dwelling all vacancy year and occupies or makes it genuinely available to rent for fewer than 183 days. Section 43D exemptions remove that vacancy fee, but a late return triggers liability even if occupied or exempt.
+
+### How much is the vacancy fee for vacancy years starting from 9 April 2024?
+
+For vacancy years starting on or after 9 April 2024, the fee is double the foreign investment application fee applicable to the dwelling. The calculator excludes build-to-rent developments, partial waivers and state vacancy taxes.
+
 ## Related
 
 - Foreign buyer surcharge calculator

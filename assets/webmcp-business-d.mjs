@@ -189,7 +189,7 @@ export function terminationPaymentTool(kit, terminationPayment) {
   const { text, whole, record, tool, dollars, CALCULATORS } = kit;
   return tool({
     name: 'calculate_termination_payment',
-    title: 'Redundancy and ETP withholding calculator',
+    title: 'ETP and redundancy tax calculator',
     description: 'Tax-free genuine redundancy or early retirement scheme limit ($13,598 + $6,801 per completed year '
       + 'of service, ITAA 1997 s 83-170) and PAYG withholding in AUD under ATO Schedule 11 (2026-27) for one life '
       + 'benefit employment termination payment (ETP) to an employee who supplied their TFN: code R (excluded) part '

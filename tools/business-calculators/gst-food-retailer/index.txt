@@ -80,6 +80,16 @@ A 4-week purchases sample ending 1 August is refused | 2025-26; stock purchases,
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What turnover threshold applies to food retailer GST simplified accounting methods?
+
+Under Division 123 of the GST Act 1999 (2017-18 to 2026-27), SAM or GST turnover must be $2 million or less. Under business norms, pharmacies exclude PBS prescription sales and rural convenience stores exclude fuel and Australia Post agency sales when testing turnover.
+
+### Which simplified methods require or exclude adequate point-of-sale equipment?
+
+Business norms, stock purchases and snapshot methods (F2017L01274) apply only to retailers without adequate point-of-sale equipment, whereas the supermarket sales percentage method (F2025L01055) requires it. The restaurant purchases snapshot method (F2026L01275, from 24 September 2026) sets no point-of-sale condition.
+
 ## Related
 
 - GST calculator

@@ -23,9 +23,13 @@ cargo clippy --manifest-path scripts/Cargo.toml --locked --all-targets -- -D war
 site-tools check_site
 ```
 
-Use `site-tools check_site --offline` to skip external requests while
-checking the built pages and local links. CI runs the checks as 3 jobs side by
-side, `--links`, `--mutations` and `--rest`, which together cover the whole list.
+Use `site-tools check_site --offline` to skip external requests whilst
+checking the built pages and local links. CI runs `--links` and `--rest` alongside
+4 groups of calculator mutations. Run `site-tools check_site --mutations`
+for the whole set. To reproduce the first group, run `site-tools build_site`
+then `site-tools mutation_check --write inputs` with a new directory name.
+Run `SITE_ROOT="$PWD/inputs" site-tools mutation_check --shard 1/4`.
+CI shares those inputs from the rendered site before minification.
 Before a push, `site-tools check_site --quick` runs the rest without the Rust test suites, so
 a stale feed, text copy or design baseline shows up first.
 CI uses `site-tools check_site --ci`:
@@ -69,8 +73,8 @@ routes, owners, query-bearing URLs, HTTP 4xx and transport errors keep their
 existing handling.
 
 The browser and Lighthouse jobs need `npm ci --ignore-scripts` and Chromium. The README
-describes them. CI splits the browser tests across two Windows jobs with
-Playwright's `--shard`, and the first also runs the type check, proof capture and
+describes them. CI assigns every fourth test in Playwright's `--list` output to
+the same Windows job with `--test-list`. The first job also runs the type check, proof capture and
 dependency audit. Lighthouse runs as three jobs: `LHCI_SHARD=2/3 npm run test:lighthouse`
 runs the second job's pages, and leaving it unset runs every page.
 
@@ -171,7 +175,9 @@ with `GITHUB_TOKEN` for approval, and an unapproved run ends as a failed run wit
 no jobs; App-raised runs start normally. The App is installed on this repository
 only, with Contents and Pull requests read and write and no Workflows permission.
 Its client ID is the repository variable `SOURCE_FRESHNESS_APP_CLIENT_ID` and its
-private key the secret `SOURCE_FRESHNESS_APP_PRIVATE_KEY`; the job requests a
+private key the secret `SOURCE_FRESHNESS_APP_PRIVATE_KEY`. The 3 jobs that read the
+key run in the `source-freshness` environment, which accepts only `main` and has no
+reviewers, so scheduled runs do not pause. The job requests a
 token limited to those 2 permissions. The job then enables squash auto-merge, so
 the pull request lands once the required checks pass and the branch is up to date
 with `main`; it refuses a patch that changes anything but `tools/index.html`,
@@ -514,7 +520,10 @@ so a 403 from that exact host is reported as refused
 the runner too. Xero's other hosts get no exception. On 24 December 2026
 www.workcoverqld.com.au, Queensland's statutory insurer, did the same on all 3
 links the site makes to it, whose pages each returned HTTP 200 locally that day,
-so it is treated the same way.
+so it is treated the same way. claude.ai answers every script with HTTP 403 and a
+browser check, wherever it runs, so it is treated the same way too. The check
+therefore cannot tell when a listing there is withdrawn. Open the Aus Accounting
+listing in a browser when you edit its link.
 
 ## Release claims
 

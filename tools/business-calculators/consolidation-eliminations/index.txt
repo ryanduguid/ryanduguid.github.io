@@ -82,6 +82,16 @@ One cent more than the inventory: refused | 2025-26; P Ltd holds 80% of S Ltd, b
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### Which accounting standards govern the consolidation eliminations calculator?
+
+For 2020-21 to 2026-27, the calculator applies AASB 10 (intra-group eliminations and unrealised profit), AASB 3 (goodwill and non-controlling interest at acquisition) and AASB 112 (deferred tax on eliminated unrealised profit). The JSON output records each journal’s authority (AASB 112 carries no paragraph on unrealised profit); the page table omits that column.
+
+### Does this calculator model ITAA 1997 Part 3-90 tax consolidation?
+
+No. The consolidation eliminations calculator produces accounting consolidation journals under AASB 10, AASB 3 and AASB 112 only; it does not perform income tax consolidation under Part 3-90 of the ITAA 1997.
+
 ## Related
 
 - Deferred tax calculator

@@ -91,6 +91,16 @@ A variation whose maximum sale price is below the sale price gives the full rate
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What rate and threshold apply to foreign resident capital gains withholding from 1 January 2025?
+
+Under Act No. 135 of 2024 amending sections 14-200 and 14-215 of Schedule 1 to the TAA 1953, contracts entered from 1 January 2025 attract 15% withholding with no dollar threshold. Contracts from 1 July 2017 to 31 December 2024 used 12.5% with a $750,000 market value threshold (calculator covers to 30 June 2027).
+
+### When does a purchaser pay nothing at settlement under section 14-210?
+
+No amount is withheld if every vendor supplies a valid clearance certificate, an exclusion under section 14-215 applies or a class variation reduces withholding to nil. Multiple vendors with different documents are each calculated on their interest share.
+
 ## Related
 
 - Capital gains tax calculator

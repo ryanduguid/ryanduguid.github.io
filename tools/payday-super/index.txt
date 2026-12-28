@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/payday-super/
 
 The checker keeps each super contribution at risk until its fund receipt evidence proves it arrived on time.
 
-Current release payday-super-checker v1.0.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
+Current release payday-super-checker v1.0.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 25 December 2026.
 
 ## Fictional worked example
 
@@ -110,6 +110,8 @@ Wheel SHA-256: 0228da4c60681396ab38d10857d7e23dd978585588e8071ce85892f7fba11e78
 
 Reproduction record
 
+Works with MYOB: Payday Super CSV profiles and access boundaries
+
 ## Links
 
 - v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.2
@@ -135,3 +137,4 @@ Reproduction record
 - Open an issue: https://github.com/ryanduguid/australian-accounting/issues
 - limitations file: https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.2/packages/payday-super-checker/LIMITATIONS.md
 - Reproduction record: https://duguid.com.au/tools/payday-super/example-provenance.json
+- Works with MYOB: Payday Super CSV profiles and access boundaries: https://duguid.com.au/works-with/myob/

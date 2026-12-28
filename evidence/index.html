@@ -27,7 +27,7 @@
           <a href="#sources-and-review-dates">Inspect a source</a>
           <a href="#results-you-can-check">Reproduce a result</a>
         </nav>
-        <p class="page-meta">Last reviewed 25 December 2026.</p>
+        <p class="page-meta">Last reviewed 28 December 2026.</p>
       </header>
       <div class="article-layout site-shell">
         <nav class="article-toc contents-nav" aria-label="On this page">
@@ -49,7 +49,7 @@
 
           <section aria-labelledby="results-you-can-check">
             <h2 id="results-you-can-check">Results you can check</h2>
-            <p>Australian Accounting’s Division 7A, Payday Super and MCP results below each carry a date, because sources and releases move. The <a href="https://github.com/ryanduguid/australian-accounting#readme">repository README</a> gives commands for the last 2. Change payday-super-checker there to 1.0.2 and aus-accounting-mcp to 1.0.1 (or 1.0.0 on PyPI).</p>
+            <p>Australian Accounting’s Division 7A, Payday Super and MCP results below each carry a date, because sources and releases move. The <a href="https://github.com/ryanduguid/australian-accounting#readme">repository README</a> gives commands for the last 2. Change payday-super-checker there to 1.0.2 and aus-accounting-mcp to 1.0.2 (or 1.0.0 on PyPI).</p>
             <ul>
               <li><strong>Division 7A.</strong> On 7 October 2026 the minimum yearly repayment function of the ATO’s <a href="https://www.ato.gov.au/calculators-and-tools/division-7a-calculator-and-decision-tool">Division 7A calculator and decision tool</a> and the <code>div7a-loan-review</code> Python 0.2.0 source agreed to the cent on 12,800 fictional cases with no repayments, for 2019-20 to 2026-27. Its repayment code and rate table are unchanged to the published 0.3.2, but the comparison was not rerun on later releases or the Rust release, 1.0.2. It covers the repayment figure only, not the calculator’s interest or closing balance (<a href="https://github.com/ryanduguid/australian-accounting/blob/main/packages/div7a-loan-review/docs/ato-calculator-comparison-2026-10-07.md">record and limits</a>).</li>
               <li><strong>Payday Super.</strong> For wages paid on 30 July 2026, <code>payday-super-check</code> 1.0.2 gives a due date of 11 August 2026, because NT Picnic Day on 3 August is not a business day. The <a href="https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/payment-deadlines-for-payday-super">ATO’s worked example</a> gives the same date on the usual 7 business day path. Run 23 December 2026; ATO example read 5 November 2026.</li>
@@ -224,7 +224,7 @@
 
           <section>
             <h2 id="data-and-privacy-boundary">Data and privacy boundary</h2>
-            <p>The calculation engines and MCP server run locally. Installation downloads packages. If you use a cloud-backed AI host, supplied arguments, tool results and local library excerpts may be sent to that host’s model provider. Check the host’s configuration and data handling before supplying information.</p>
+            <p>The calculation engines and MCP server run locally. Installation downloads packages. If you use a cloud-backed AI host, supplied arguments, tool results and local library excerpts may be sent to that host’s model provider. Check the host’s configuration and data handling before supplying information. See <a href="/privacy/#client-figures">when you may use client figures</a>.</p>
             <p>The optional <a href="https://github.com/ryanduguid/australian-accounting/tree/19a5824af78cf281ccfc6b8f07f7e21b860ae1a7/apps/lodgeit-calculator-adapter">LodgeiT calculator adapter</a> is separate, unreleased development code and off by default. It makes network calls only with explicit enablement, a configured base URL and an allowed host. The standard MCP server does not use it as a fallback. <a href="/privacy/">Website hosting and browser data handling</a> have their own boundaries.</p>
             <p>
               No client, taxpayer or production-ledger data appears in public examples.
@@ -275,7 +275,7 @@
               <li>australian-accounting: <a href="https://github.com/ryanduguid/australian-accounting/attestations">attestations<span class="visually-hidden">, australian-accounting</span></a>; release workflows for <a href="https://github.com/ryanduguid/australian-accounting/actions/workflows/release-aus-accounting-mcp.yml">Aus Accounting MCP</a>, <a href="https://github.com/ryanduguid/australian-accounting/actions/workflows/release-payday-super-checker.yml">Payday Super</a>, <a href="https://github.com/ryanduguid/australian-accounting/actions/workflows/release-ato-benchmark-compare.yml">ATO benchmarks</a>, <a href="https://github.com/ryanduguid/australian-accounting/actions/workflows/release-solomons-sword.yml">trust distributions</a> and <a href="https://github.com/ryanduguid/australian-accounting/actions/workflows/release-the-exchequer-tally.yml">company tax</a>. Earlier definitions are at each last Python release: <a href="https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v0.2.3/.github/workflows/release-payday-super-checker.yml">Payday Super at payday-super-checker/v0.2.3</a>, <a href="https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v0.2.2/.github/workflows/release-ato-benchmark-compare.yml">ATO benchmarks at ato-benchmark-compare/v0.2.2</a>, <a href="https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v0.3.2/.github/workflows/release-solomons-sword.yml">trust distributions at solomons-sword/v0.3.2</a> and <a href="https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v0.2.0/.github/workflows/release-the-exchequer-tally.yml">company tax at the-exchequer-tally/v0.2.0</a></li>
               <li>australian-accounting-skills (Hardhat Ledger included): <a href="https://github.com/ryanduguid/australian-accounting-skills/attestations">attestations<span class="visually-hidden">, australian-accounting-skills</span></a>; <a href="https://github.com/ryanduguid/australian-accounting-skills/actions/workflows/release.yml">release workflow<span class="visually-hidden">, australian-accounting-skills</span></a></li>
               <li>accounting-review-pipeline (Xero export): <a href="https://github.com/ryanduguid/accounting-review-pipeline/attestations">attestations<span class="visually-hidden">, accounting-review-pipeline</span></a>; the <a href="https://github.com/ryanduguid/accounting-review-pipeline/actions/workflows/release-xero-trial-balance-export.yml">release workflow</a> and its last Python definition: <a href="https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v0.1.15/.github/workflows/release-xero-trial-balance-export.yml">Xero trial balance export at xero-trial-balance-export/v0.1.15</a></li>
-              <li>Shared across repositories: <a href="https://github.com/ryanduguid/release-policy">Release Policy</a> workflows for releases, provenance attestations and Python package checks</li>
+              <li>Shared across repositories: <a href="https://github.com/ryanduguid/release-policy">Release Policy</a> (<a href="https://github.com/ryanduguid/release-policy/releases/tag/v0.20.0">v0.20.0</a>) workflows for releasing Python packages, Rust binaries, source archives and skill packs with checksums, provenance attestations and attribution checks</li>
             </ul>
             <p>
               Passing tests proves only the specified behaviour under the tested
@@ -354,7 +354,7 @@
         "description": "Canonical evidence, assurance boundaries and inspectable records for Australian computational accounting tools.",
         "inLanguage": "en-AU",
         "datePublished": "2026-08-25",
-        "dateModified": "2026-12-25",
+        "dateModified": "2026-12-28",
         "license": "https://duguid.com.au/privacy/#licences",
         "author": { "@type": "Person", "@id": "https://duguid.com.au/about/#person", "name": "Ryan Duguid" },
         "publisher": { "@type": "Person", "@id": "https://duguid.com.au/about/#person", "name": "Ryan Duguid" },

@@ -69,6 +69,16 @@ One cent above the reporting threshold | other, year ending 31 March 2027, allow
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What are the statutory normal food costs and 2026-27 reasonable food amounts for LAFHA?
+
+Under section 136 and Division 7 of the FBTAA 1986, statutory normal food costs are $42 per adult and $21 per child each week, less any normal food costs already deducted when setting the allowance (floored at zero). That balance comes off the food component (floored at zero) and exempt food is capped at substantiated food expenses. For the FBT year ending 31 March 2027, TD 2026/2 sets weekly Australian substantiation amounts of $353 for 1 adult, $177 per extra adult and $89 per child.
+
+### Do qualifying FIFO and DIDO employees need to maintain an Australian home for 12 months?
+
+No. Section 31A sets separate rules for qualifying fly-in fly-out and drive-in drive-out employees, so the section 31 Australian home maintenance and 12-month location tests do not apply. Other non-qualifying periods fall under section 31B and tax the full allowance.
+
 ## Related
 
 - FBT rate and gross-up rates

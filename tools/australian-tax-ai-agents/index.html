@@ -32,7 +32,7 @@ tool: australian-tax-ai-agents
             <a href="#install">Install Aus Accounting MCP</a>
           </div>
           <p>The server runs on your machine, but a cloud-backed AI host may send tool inputs and results to its model provider; see the <a href="#limits">limits</a>.</p>
-    {% include tool-meta.html published="25 August 2026" reviewed="25 December 2026" %}
+    {% include tool-meta.html published="25 August 2026" reviewed="27 December 2026" %}
 {% include tool-facts.html %}
         </div>
         <section class="article-preview" aria-labelledby="mcp-preview-title">
@@ -107,10 +107,6 @@ tool: australian-tax-ai-agents
     </table>
     </div>
     <p>
-      Those other projects are named so an agent can tell them apart. This page
-      does not review them, and it does not speak for their authors.
-    </p>
-    <p>
       The table leaves out one job: researching a technical question across
       rulings, cases and legislation. For that, start from the
       <a href="https://www.ato.gov.au/single-page-applications/legaldatabase">ATO Legal Database</a> and the
@@ -155,12 +151,12 @@ tool: australian-tax-ai-agents
     </section>
     <section id="install" class="install-panel">
     <h2>Adopt</h2>
-    <p>The current published release is <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v{{ release.version }}">aus-accounting-mcp/v{{ release.version }}</a>, published on GitHub on 25 December 2026 as a native executable for Windows, macOS and Linux (x86-64 and ARM64) with no Python runtime or separate calculator binary required. PyPI holds 1.0.0 as its final release. The official MCP Registry still lists 1.0.0. With <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/australian-tax-calculators/v2.3.7">calculator release 2.3.7</a>, the server exposes 181 worksheet kinds. All of those worksheets refuse unknown input fields, <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/gst-review/v1.3.0">GST review release 1.3.0</a> adds whole-activity-statement checks to <code>reconcile_bas</code>, unwritable <code>--audit-log</code> paths exit 2 at startup and <code>find_citing_provisions</code> handles long section lists iteratively. Read <code>aus-accounting://scope</code> for each worksheet’s periods, scope and required inputs. The v0.9.0 release history and v0.2.8 demonstration are preserved below.</p>
+    <p>The current published release is <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v{{ release.version }}">aus-accounting-mcp/v{{ release.version }}</a>, published on GitHub on 27 December 2026 as a native executable for Windows, macOS and Linux (x86-64 and ARM64) with no Python runtime or separate calculator binary required. PyPI holds 1.0.0 as its final release. The official MCP Registry has the same version as its latest. This release lets <code>search_tax_legislation</code> and <code>read_tax_legislation_section</code> retrieve an earlier compilation from your local corpus with <code>as_at</code>. If no edition covers the date, the server withholds the text. It also refreshes cached searches when a file changes without changing its size or modification time. With <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/australian-tax-calculators/v2.3.7">calculator release 2.3.7</a>, the server exposes 181 worksheet kinds. All of those worksheets refuse unknown input fields, <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/gst-review/v1.3.0">GST review release 1.3.0</a> adds whole-activity-statement checks to <code>reconcile_bas</code>, unwritable <code>--audit-log</code> paths have exited 2 at startup since 1.0.1 and <code>find_citing_provisions</code> handles long section lists iteratively. Read <code>aus-accounting://scope</code> for each worksheet’s periods, scope and required inputs. The v0.9.0 release history and v0.2.8 demonstration are preserved below.</p>
     <p>Each route runs its own server version:</p>
     <ul>
       <li><strong>GitHub Releases installer (v{{ release.version }}).</strong> Install the signed v{{ release.version }} executable on macOS, Linux or Windows using the pinned installer in the <a href="https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v{{ release.version }}/apps/aus-accounting-mcp/README.md#install">v{{ release.version }} README</a> (uses the GitHub CLI to verify checksums and attestations, with no GitHub sign-in), then configure your MCP client to run <code>aus-accounting-mcp</code>. No Python, uv or separate calculators download is required; <code>AUS_TAX_CALCULATORS_BIN</code> and <code>AUS_TAX_CALCULATORS_SHA256</code> are no longer read.</li>
       <li><strong>Claude Desktop bundle (v{{ release.version }}).</strong> <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle-v{{ release.version }}">aus-accounting-mcp-bundle-v{{ release.version }}</a> holds <code>aus-accounting-mcp-{{ release.version }}.mcpb</code> with the native executable for x86-64 Windows, x86-64 Linux and macOS on Intel or Apple silicon, needing neither Python nor uv.</li>
-      <li><strong>PyPI via uvx (v1.0.0, final PyPI release).</strong> The Claude Code and Codex <code>uvx</code> commands below start server 1.0.0, which is also a native executable holding the compiled worksheets with no Python code. Upgrading from 0.17.2 or earlier no longer needs <code>--with australian-tax-calculators</code>. PyPI 1.0.0 checks GST labels only in <code>reconcile_bas</code> and precedes the v{{ release.version }} audit-log and unknown-field fixes.</li>
+      <li><strong>PyPI via uvx (v1.0.0, final PyPI release).</strong> The Claude Code and Codex <code>uvx</code> commands below start server 1.0.0, which is also a native executable holding the compiled worksheets with no Python code. Upgrading from 0.17.2 or earlier no longer needs <code>--with australian-tax-calculators</code>. PyPI 1.0.0 checks GST labels only in <code>reconcile_bas</code> and precedes the v1.0.1 audit-log and unknown-field fixes.</li>
       <li><strong>Tagged Claude Code Skills plugin.</strong> The Claude Code plugin in <a href="https://github.com/ryanduguid/australian-accounting-skills/blob/v0.18.0/README.md#install">Skills v0.18.0</a> (commit <code>6228fd90</code>) starts server 0.17.2 from its source commit. On x86-64 Windows and Linux, a 2.3 release of the calculators is installed with it. The Codex plugin in the same release and the copy-only Skills install route below carry the skills only and start no MCP server; add the server with the Codex or Claude Code command below.</li>
     </ul>
     <h3>Release v0.10.0</h3>
@@ -301,10 +297,10 @@ tool: australian-tax-ai-agents
       "image": "https://duguid.com.au/assets/{{ site.data.social_cards.tools.output }}",
       "headline": "Australian tax MCP server: Aus Accounting MCP",
       "name": "Australian tax MCP server: Aus Accounting MCP",
-      "description": "Guide to Aus Accounting MCP v0.2.8 and published v1.0.1, with worksheet scope, BAS review and native installation.",
+      "description": "Guide to Aus Accounting MCP v0.2.8 and published v1.0.2, with worksheet scope, BAS review and native installation.",
       "inLanguage": "en-AU",
       "datePublished": "2026-08-25",
-      "dateModified": "2026-12-25",
+      "dateModified": "2026-12-27",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"
@@ -338,10 +334,10 @@ tool: australian-tax-ai-agents
       "@id": "https://duguid.com.au/tools/australian-tax-ai-agents/#webpage",
       "url": "https://duguid.com.au/tools/australian-tax-ai-agents/",
       "name": "Australian tax MCP server: Aus Accounting MCP",
-      "description": "Guide to Aus Accounting MCP v0.2.8 and published v1.0.1, with worksheet scope, BAS review and native installation.",
+      "description": "Guide to Aus Accounting MCP v0.2.8 and published v1.0.2, with worksheet scope, BAS review and native installation.",
       "inLanguage": "en-AU",
       "datePublished": "2026-08-25",
-      "dateModified": "2026-12-25",
+      "dateModified": "2026-12-27",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"
@@ -405,8 +401,8 @@ tool: australian-tax-ai-agents
       "sameAs": [
         "https://pypi.org/project/aus-accounting-mcp/"
       ],
-      "softwareVersion": "1.0.1",
-      "license": "https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v1.0.1/apps/aus-accounting-mcp/LICENSE",
+      "softwareVersion": "1.0.2",
+      "license": "https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v1.0.2/apps/aus-accounting-mcp/LICENSE",
       "author": {
         "@id": "https://duguid.com.au/about/#person"
       },
@@ -416,7 +412,7 @@ tool: australian-tax-ai-agents
       "isAccessibleForFree": true,
       "inLanguage": "en-AU",
       "datePublished": "2026-08-22",
-      "dateModified": "2026-12-25",
+      "dateModified": "2026-12-27",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -432,7 +428,7 @@ tool: australian-tax-ai-agents
           "name": "What is aus-accounting-mcp?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A local Model Context Protocol server for ATO benchmark comparison, Payday Super timing, limited Division 7A review and optional search of a configured Markdown library. The reference example uses v0.2.8 and its 7 worksheets. Published v1.0.1 links calculator release 2.3.7 and GST review release 1.3.0 (GST coding and whole-activity-statement BAS reconciliation review) in one native executable. Outputs need human review."
+            "text": "A local Model Context Protocol server for ATO benchmark comparison, Payday Super timing, limited Division 7A review and optional search of a configured Markdown library. The reference example uses v0.2.8 and its 7 worksheets. Published v1.0.2 links calculator release 2.3.7 and GST review release 1.3.0 (GST coding and whole-activity-statement BAS reconciliation review) in one native executable. Outputs need human review."
           }
         },
         {
@@ -480,7 +476,7 @@ tool: australian-tax-ai-agents
           "name": "Where is aus-accounting-mcp available?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On GitHub Releases for current versions (v1.0.1 and its Claude Desktop bundle) and on PyPI for the final PyPI release (1.0.0). Install with the commands under Adopt; they name the repository and the executable."
+            "text": "On GitHub Releases for current versions (v1.0.2 and its Claude Desktop bundle) and on PyPI for the final PyPI release (1.0.0). Install with the commands under Adopt; they name the repository and the executable."
           }
         },
         {

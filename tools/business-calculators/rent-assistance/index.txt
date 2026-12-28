@@ -75,6 +75,16 @@ A family with dependent children is refused with Family Tax Benefit Part A | Sin
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What are the rent assistance thresholds and maximum rates from 20 September 2026 to 19 March 2027?
+
+Under Part 3.7 of the Social Security Act 1991 (no dependent children), thresholds and fortnightly maximums are $157.80 and $223.80 single ($149.20 sharer), $255.80 and $211.00 couple and $157.80 and $223.80 illness-separated (or $211.00 temporarily separated).
+
+### How is fortnightly rent assistance calculated above the threshold?
+
+Rent assistance equals 75 cents for each dollar of fortnightly rent above the threshold up to the maximum (2/3 of the single maximum, rounded half up to the cent, for sharers). Where both partners receive rent assistance on combined rent, each gets half (37.5 cents per dollar up to half the couple maximum).
+
 ## Related
 
 - Age pension calculator

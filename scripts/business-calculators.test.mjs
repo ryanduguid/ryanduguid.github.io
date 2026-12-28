@@ -1510,6 +1510,24 @@ test('FBT car values agree with the ATO guide’s worked examples', () => {
   assert.equal(example23.baseValue, 39000 - 13000 + 4000);
 });
 
+// Example 31's operating cost facts on a fictional $50,000 car, worked as exact fractions: the statutory
+// value is $50,000 x 20% - $2,000 = $8,000, FBT $8,000 x 0.57 / 0.27401 x 47% = $7,821.61, and the operating
+// cost value $19,580 x 25% - $2,000 = $2,895, FBT $2,830.45. At no business use the operating cost value is
+// $17,580, so s 10(5) keeps the $8,000. An exempt electric car's FBT is nil by either method (s 8A).
+test('FBT car compares both methods, names the one that applies and gives an exempt car nil FBT', () => {
+  const compare = (fields, exempt = false) => calculations.fbtCarComparison(calculations.fbtCar(fbtInputs({ method: 'operating',
+    cost: '50000', costs: '19580', contribution: '2000', ...fields }), fbtYear[1]), fbtYear[1], exempt, aud);
+  assert.deepEqual(compare({ businessUse: '75' }), { applies: 'Operating cost',
+    rows: [['Statutory formula', '$8,000.00', '$7,821.61'], ['Operating cost', '$2,895.00', '$2,830.45']] });
+  assert.deepEqual(compare({}), { applies: 'Statutory formula',
+    rows: [['Statutory formula', '$8,000.00', '$7,821.61'], ['Operating cost', '$17,580.00', '$17,187.99']] });
+  assert.equal(compare({ costs: '10000' }).applies, 'Either, at the same value');
+  assert.deepEqual(compare({ businessUse: '75' }, true).rows,
+    [['Statutory formula', '$0.00', '$0.00'], ['Operating cost', '$0.00', '$0.00']]);
+  const html = readFileSync(new URL('../_includes/calculators/fbt-car.html', import.meta.url), 'utf8');
+  assert.match(html, /statutory formula gives a taxable value of \$8,000\.00 and FBT of \$7,821\.61\. The operating cost method gives \$2,895\.00 and \$2,830\.45/);
+});
+
 // Worked by hand from FBTAA s 5B(1B): $4,983.56 × 0.57 ÷ 0.27401 = $10,366.8803..., so $10,366.88,
 // and 47% of the exact amount is $4,872.4337..., so $4,872.43 (2.0802 would give $10,366.80 and
 // $4,872.40). An operating cost of 1 cent at 50% business use is exactly half a cent, so 1 cent.
@@ -1701,7 +1719,7 @@ test('the FBT car form asks each car and method only its own questions', () => {
   const form = html.slice(html.indexOf('<form'), html.indexOf('<button type="submit"')); // eslint-disable-line xss/no-mixed-html -- a page of this repository, read as text
   assert.match(form, /^<form [^>]*data-share-shown /);
   // A set runs from its opening tag to the closing pair no question's own fieldset has.
-  const sets = [...form.matchAll(/<fieldset data-show-field="([^"]+)" data-show-values="([^"]+)" hidden disabled>(.*?)<\/div><\/fieldset>/gs)];
+  const sets = [...form.matchAll(/<fieldset data-show-field="([^"]+)" data-show-values="([^"]+)"(?: hidden disabled)?>(.*?)<\/div><\/fieldset>/gs)];
   const names = (markup) => new Set([...markup.matchAll(/ name="([^"]+)"/g)].map(([, name]) => name));
   assert.deepEqual(sets.map(([, field, values, markup]) => [field, values, [...names(markup)]]), [
     ['method', 'operating', ['costs', 'business-use']],
@@ -1711,8 +1729,11 @@ test('the FBT car form asks each car and method only its own questions', () => {
   const always = names(sets.reduce((rest, [set]) => rest.replace(set, ''), form));
   assert.deepEqual([...always], ['method', 'cost', 'accessories', 'reduced', 'days', 'contribution', 'type', 'kind']);
   const defaults = formDefaults(form);
-  for (const [kind, asked] of [['other', 8], ['battery', 13], ['other', 8], ['fuel-cell', 13], ['plug-in-hybrid', 16], ['battery', 13], ['other', 8]]) {
-    const values = { ...defaults, kind };
+  // Comparing both methods, the choice the form opens on, asks for the operating costs and business use too.
+  assert.equal(defaults.method, 'operating');
+  for (const [kind, asked, method = 'statutory'] of [['other', 8], ['battery', 13], ['other', 8], ['fuel-cell', 13], ['plug-in-hybrid', 16],
+    ['battery', 13], ['other', 10, 'operating'], ['plug-in-hybrid', 18, 'operating'], ['other', 8]]) {
+    const values = { ...defaults, kind, method };
     const shown = new Set([...always, ...sets.filter(([, field, list]) => showsFor(list, values[field])).flatMap(([, , , markup]) => [...names(markup)])]); // eslint-disable-line security/detect-object-injection -- the name is fixed in this file or read from the page the site built
     assert.equal(shown.size, asked, kind);
     const value = (name) => {
@@ -2845,6 +2866,23 @@ test('GIC on 3 monthly instalments matches the hand-worked example', () => {
     assumedDays: 0 });
 });
 
+// The page's example: $20,000 by 6 monthly instalments from 1 October 2026, at 11.51% to 31 December 2026 and
+// 11.93% from 1 January 2027. The 1 October, November, December, January, February and March payments are 31,
+// 30, 31, 31 and 28 days apart, the first 3 gaps at the earlier rate. The page states the same balances.
+test('GIC on the page’s 6 monthly instalments matches an independent roll-forward', () => {
+  const growth = [[31, 11.51], [30, 11.51], [31, 11.51], [31, 11.93], [28, 11.93]].map(([days, rate]) => (1 + rate / 36500) ** days);
+  const discounts = growth.reduce((list, g) => [...list, list.at(-1) / g], [1]);
+  const instalment = Math.floor(20000 / discounts.reduce((sum, d) => sum + d) * 100) / 100;
+  assert.equal(instalment, 3414.65);
+  const balances = growth.reduce((list, g) => [...list, list.at(-1) * g - instalment], [20000 - instalment]);
+  const final = Math.round(balances[4] * growth[4] * 100) / 100;
+  assert.equal(final, 3414.66);
+  const html = readFileSync(new URL('../_includes/calculators/gic-payment-plan.html', import.meta.url), 'utf8');
+  for (const amount of [instalment, balances[0], balances[0] * growth[0], balances[4], final, 5 * instalment + final]) assert.ok(html.includes(aud(amount)), aud(amount));
+  assert.deepEqual(calculations.gicPaymentPlan({ debt: '20000', start: '2026-10-01', count: '6', frequency: 'monthly', assumedRate: '11.93' }),
+    { instalment, final, totalPaid: 20487.91, gic: 487.91, lastDate: '2027-03-01', assumedDays: 0 });
+});
+
 // The rate table CSV is the ATO's list, read 15 November 2026 from
 // https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates (last updated 4 September 2026).
 const GIC_SOURCE = 'https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates';
@@ -2890,7 +2928,7 @@ test('the GIC engine uses the CSV rates, and the pages name the month its table 
   const html = readFileSync(new URL('../_includes/calculators/gic-payment-plan.html', import.meta.url), 'utf8');
   const script = readFileSync(new URL('../assets/accounting-pages.mjs', import.meta.url), 'utf8');
   const named = [...html.matchAll(/after (\w+ \d{4})/g), ...script.matchAll(/after (\w+ \d{4})/g)].map((m) => m[1]);
-  assert.equal(named.length, 6);
+  assert.equal(named.length, 5);
   assert.ok(named.every((month) => month === end), named.join(', '));
   assert.match(html, new RegExp(`up to ${new Date(`${gicRows[0].quarter_end}T00:00:00Z`).toLocaleDateString('en-AU',
     { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })} comes from`));
@@ -8843,7 +8881,7 @@ test('the deferred tax page opens on 3 items at 30% and dates its sources', () =
   const fields = formDefaults(deferredHtml);
   const result = calculations.deferredTaxResult((name) => fields[name] ?? '', deferredAud);
   assert.deepEqual(exampleFields(result), example.slice(1));
-  for (const cited of ['aasb-112-sep-2023', 'AASB112_08-15_COMPmar20_07-21.pdf', 'AASB18_06-24_AppendixD_0.pdf', 'ad-aasb-112-12-12-dec-2012',
+  for (const cited of ['aasb-112-sep-2023', 'aasb-112-mar-2020', 'AASB18_06-24_AppendixD_0.pdf', 'ad-aasb-112-12-12-dec-2012',
     'C2004A03348/2026-07-01', 'tax-rates-201112-to-202021', 'tax-rates-2025-26', 'read 22 November 2026']) {
     assert.ok(deferredHtml.includes(cited), cited);
   }
@@ -10178,10 +10216,10 @@ const s5Shown = {
 const s5Engines = { 'smsf-tax': calculations.smsfTax, 'trading-stock': calculations.tradingStock, prepayments: calculations.prepayments,
   'alcohol-excise': calculations.alcoholExcise };
 for (const [command, tests, total, refusals] of [['smsf-tax', 91, 391, 103], ['trading-stock', 49, 349, 193], ['prepayments', 77, 377, 168],
-  ['alcohol-excise', 102, 402, 113]]) {
+  ['alcohol-excise', 102, 402, 106]]) {
   test(`the ${command} page agrees with the australian-accounting command on every differential case`, () => {
     const { engine, cases } = JSON.parse(readFileSync(new URL(`./${command}-engine-differential.json`, import.meta.url), 'utf8'));
-    assert.match(engine, /at e1f5bee /);
+    assert.match(engine, command === 'alcohol-excise' ? /australian-tax-calculators\/v2\.3\.7 / : /at e1f5bee /);
     assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, tests);
     assert.equal(cases.length, total);
     let refused = 0;
@@ -10269,6 +10307,17 @@ test('the alcohol excise page classifies beer by strength and container and caps
   const late = calculations.alcoholExcise({ lines: [spirit], year: '2026-27', scope_confirmed: true, remission_used_this_year: '0',
     manufacturer_from: '2026-08-01' });
   assert.deepEqual([late.rates.remission_cap, late.part_year_cap], ['366027.39', { manufacturer_from: '2026-08-01', eligible_days: 334 }]);
+  for (const [strength, subitem, rate] of [['2.15', '1.2', '10.57'], ['3.5', '1.6', '33.11'], ['4.7', '1.11', '43.39']]) {
+    for (const date of ['2027-01-31', '2027-02-01', '2027-06-30']) {
+      const result = duty({ date, container_litres: '50', strength_percent: strength });
+      const [line] = result.return_lines;
+      assert.deepEqual([line.subitem, line.rate_per_litre_of_alcohol], [subitem, rate]);
+      assert.equal(result.rates.draught_beer_rates_to, '2027-07-31');
+      if (date > '2027-01-31') {
+        assert.equal(s5Code(() => duty({ date, container_litres: '1', strength_percent: strength })), 'alcohol_excise.rate_unpublished');
+      }
+    }
+  }
   assert.equal(s5Code(() => duty({ product: 'wine' })), 'alcohol_excise.not_excisable');
   assert.equal(s5Code(() => duty({ container_litres: '1', date: '2027-02-01' })), 'alcohol_excise.rate_unpublished');
   assert.equal(s5Code(() => duty({ container_litres: '1' }, { duty_paid: true })), 'input.field_unknown');

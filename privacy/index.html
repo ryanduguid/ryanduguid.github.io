@@ -22,7 +22,7 @@
         </nav>
         <h1>Privacy and site use</h1>
         <p class="short-answer">The duguid.com.au privacy notice explains how the site handles browser calculations, hosting and feedback.</p>
-        <p class="page-meta">Published 12 September 2026. Last reviewed 23 December 2026.</p>
+        <p class="page-meta">Published 12 September 2026. Last reviewed 28 December 2026.</p>
       </header>
       <div class="article-layout site-shell">
         <nav class="article-toc" aria-label="On this page">
@@ -47,11 +47,13 @@
           <section id="local-tools">
             <h2>Local tools and AI apps</h2>
             <p>The Excel workbook, file review commands and local accounting server can run on your computer without a model provider. The <a href="/tools/xero-trial-balance/">Xero exporter</a> contacts Xero to read the report you authorise and saves a CSV on your computer.</p>
-            <p>If you connect a local tool to a cloud AI app, the app may send your prompt, tool inputs, results and excerpts from files to its model provider. Check the app’s sharing and retention settings before connecting it. Use fictional data for trials. See the <a href="/evidence/#data-and-privacy-boundary">data and privacy boundary</a> for details.</p>
+            <p>If you connect a local tool to a cloud AI app, the app may send your prompt, tool inputs, results and excerpts from files to its model provider. Check the app’s sharing and retention settings before connecting it. See the <a href="/evidence/#data-and-privacy-boundary">data and privacy boundary</a> for details.</p>
+            <p id="client-figures">You may use de-identified client figures in the local tools. If you connect one to a cloud AI app, its provider receives the inputs and results, so get the client’s permission first. Use only public or fictional data with the hosted connector. Never send tax file numbers to either. The permission rule follows <a href="https://www.tpb.gov.au/tpbgs-552026-use-artificial-intelligence-and-code-professional-conduct">TPB(GS) 55/2026</a>, paragraphs 20 to 26, for registered tax practitioners.</p>
           </section>
           <section id="hosted-connector">
             <h2>Hosted accounting connector</h2>
-            <p>When you use the <a href="/works-with/claude/">hosted connector</a> at <code>https://duguid.com.au/mcp</code>, your app sends the tool name and arguments to a Cloudflare Worker. It processes them to return a result. The <a href="https://github.com/ryanduguid/australian-accounting/tree/4569d3865540332522b6376dab25af999badd968/tools/aus-accounting-connector">v0.2.0 Worker</a> does not save or log those arguments. Cloudflare processes network information including your IP address for rate limits. Your app or model provider may keep its own records. Use only public or fictional data. Never send client records or identifying numbers.</p>
+            <p>When you use the <a href="/works-with/claude/">hosted connector</a> at <code>https://duguid.com.au/mcp</code>, your app sends the tool name and arguments to a Cloudflare Worker. It processes them to return a result. The <a href="https://github.com/ryanduguid/australian-accounting/tree/main/tools/aus-accounting-connector">Worker</a> does not save or log those arguments. The <code>x-connector-release</code> header on each reply names the release and commit in use. Cloudflare processes network information including your IP address for rate limits. Your app or model provider may keep its own records. Use only public or fictional data. Never send client records or identifying numbers.</p>
+            <p id="connector-usage">Releases up to <code>aus-accounting-connector/v0.4.3</code> keep no usage counts. Later releases will count tool calls so I can see which tools people use and which ones fail. For each call they will record the tool name, whether it succeeded, the time taken and the size of the reply. For a request the rate limit refuses, they will record only the refusal and whether the address falls in the <a href="https://platform.claude.com/docs/en/api/ip-addresses#outbound-ip-addresses">ranges Anthropic publishes for Claude</a>. They will not record arguments, results, IP addresses, user agents or anything else that identifies you. Cloudflare Workers Analytics Engine will <a href="https://developers.cloudflare.com/analytics/analytics-engine/limits/#data-retention">keep each record for 3 months</a>, with the time it was made.</p>
           </section>
           <section id="cookies">
             <h2>Cookies and analytics</h2>
@@ -109,7 +111,7 @@
       "description": "How duguid.com.au handles browser calculations, cookies, hosting and feedback, with the site’s advice boundaries and software licence links.",
       "inLanguage": "en-AU",
       "datePublished": "2026-09-12",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-28",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"

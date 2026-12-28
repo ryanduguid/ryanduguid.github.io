@@ -47,6 +47,24 @@
         "stdio"
       ],
       "license": "Apache-2.0 AND MIT"
+    },
+    {
+      "name": "io.github.ryanduguid/monthly-close-control-plane",
+      "title": "Monthly Close Controls",
+      "description": "Local read-only stdio MCP server (close-control mcp DIRECTORY) for verified month-end close packs and BAS, payroll, statement and rule checks. Not advice.",
+      "repository": "https://github.com/ryanduguid/accounting-review-pipeline",
+      "docs": "https://duguid.com.au/tools/monthly-close-controls/",
+      "packages": [
+        {
+          "registry": "crates.io",
+          "identifier": "monthly-close-control-plane",
+          "transport": "stdio"
+        }
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "license": "AGPL-3.0-or-later"
     }
   ],
   "webmcp": {

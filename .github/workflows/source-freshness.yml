@@ -244,7 +244,7 @@ jobs:
         with:
           persist-credentials: false
       # build_llms_full renders the site with Jekyll before it extracts the mirrors.
-      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+      - uses: ruby/setup-ruby@c04864c8440636611d91260c6d4f607989d5d39e # v1.351.0
         with:
           ruby-version: "3.3"
           bundler-cache: true
@@ -296,7 +296,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+      - uses: ruby/setup-ruby@c04864c8440636611d91260c6d4f607989d5d39e # v1.351.0
         with:
           ruby-version: "3.3"
           bundler-cache: true
@@ -345,6 +345,7 @@ jobs:
     if: ${{ !cancelled() && needs.check-tool-releases.result == 'success' && needs.tool-releases.outputs.changed == 'true' }}
     timeout-minutes: 5
     runs-on: ubuntu-24.04
+    environment: source-freshness
     permissions:
       contents: read
     steps:
@@ -502,7 +503,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+      - uses: ruby/setup-ruby@c04864c8440636611d91260c6d4f607989d5d39e # v1.351.0
         with:
           ruby-version: "3.3"
           bundler-cache: true
@@ -565,6 +566,7 @@ jobs:
     if: needs.pending.outputs.stamps != ''
     timeout-minutes: 5
     runs-on: ubuntu-24.04
+    environment: source-freshness
     permissions: {}
     steps:
       - name: Mint the pull request token
@@ -603,7 +605,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+      - uses: ruby/setup-ruby@c04864c8440636611d91260c6d4f607989d5d39e # v1.351.0
         with:
           ruby-version: "3.3"
       - run: bundle install
@@ -651,6 +653,7 @@ jobs:
     if: needs.stamp.outputs.changed == 'true'
     timeout-minutes: 10
     runs-on: ubuntu-24.04
+    environment: source-freshness
     # The only job that writes: it pushes the stamp branch and opens the pull request
     # with the App token, so GITHUB_TOKEN stays read-only.
     permissions:

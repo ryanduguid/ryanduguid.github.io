@@ -62,6 +62,16 @@ TRIS member aged 64 on 1 July reaches 65 mid-year: refused | 2025-26; 1 account 
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### How does the SMSF member allocation calculator share net earnings and income tax?
+
+For 2024-25 to 2026-27 under SISR regulation 5.03(2), net earnings share across up to 30 member accounts by daily weighted balance. The calculator reserves 15% contributions tax on each account’s concessional contributions first, then splits remaining fund tax across taxed accounts only.
+
+### When does an account-based pension lose ECPI status in this worksheet?
+
+An account-based pension must pay at least its opening balance times the Schedule 7 age factor (rounded to the nearest $10, $5 up) or hold a stated exception; otherwise it loses exempt current pension income status and shares remaining fund tax.
+
 ## Related
 
 - SMSF tax calculator

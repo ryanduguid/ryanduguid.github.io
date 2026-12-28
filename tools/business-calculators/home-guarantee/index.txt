@@ -84,6 +84,16 @@ Exact 95% ratio before 1 July 2026: refused under the earlier ‘between’ word
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
+## Common questions
+
+### What loan-to-value ratios apply to the First Home and Family Home Guarantees?
+
+Under Part 5A of the Housing Australia Investment Mandate Direction 2018 (from 1 October 2025), unrounded LVR must exceed 80%, up to 95% for the First Home Guarantee (up to 2 borrowers) and 98% for the Family Home Guarantee (1 borrower). Before 1 July 2026, the calculator refuses exact 80%, 95% or 98% ratios because subsections 29C(2)(i) and 29C(2B)(c) required a ratio ‘between’ those bounds.
+
+### When did the Northern Territory price caps split under the Home Guarantee Scheme?
+
+From 1 July 2026 under F2026L00542 section 46, the Northern Territory split into capital city ($750,000) and other areas ($600,000). The calculator covers First Home and Family Home Guarantees only, excluding New Home Guarantee and the closed Regional stream.
+
 ## Related
 
 - First home owner grant calculator

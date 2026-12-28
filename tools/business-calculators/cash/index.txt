@@ -89,6 +89,16 @@ A receipt delayed into week 13 is not deferred | Opening -$50.00, buffer $100.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate. Use Save inputs to download a local scenario file, then Load inputs to resume it.
 
+## Common questions
+
+### How does the 13-week cash forecast calculate the funding gap?
+
+Weekly closing cash equals opening cash plus receipts less payments, rolling into the next week. The funding gap equals your target minimum buffer less the lowest opening or weekly closing cash balance, floored at zero.
+
+### What happens when a delayed receipt falls after week 13?
+
+A receipt delayed past week 13 is reported separately and excluded from weekly closing balances. Weekly totals can also conceal shortages occurring inside a week.
+
 ## Related
 
 - Profit vs cash flow worked example

@@ -5,8 +5,141 @@
   <link href="https://duguid.com.au/feed.xml" rel="self" />
   <link href="https://duguid.com.au/changelog/" />
   <id>https://duguid.com.au/changelog/</id>
-  <updated>2026-12-25T00:00:00Z</updated>
+  <updated>2026-12-28T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
+  <entry>
+    <title>Privacy and llms.txt now say when you may use de-identified client figures in…</title>
+    <link href="https://duguid.com.au/changelog/#entry-d55a8c7a3084bcf3" />
+    <id>https://duguid.com.au/changelog/#entry-d55a8c7a3084bcf3</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Privacy and llms.txt now say when you may use de-identified client figures in the local tools, and when to get the client’s permission first. Evidence links to the rule.</summary>
+  </entry>
+  <entry>
+    <title>The FBT car calculator now shows the statutory formula and operating cost…</title>
+    <link href="https://duguid.com.au/changelog/#entry-af794ef64d1852c8" />
+    <id>https://duguid.com.au/changelog/#entry-af794ef64d1852c8</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>The FBT car calculator now shows the statutory formula and operating cost methods side by side, with the FBT on each and the one that applies. The ATO payment plan calculator, called the GIC payment plan calculator until now, opens on a $20,000 debt paid in 6 monthly instalments. The ETP and redundancy tax calculator has a plainer name. No rate or formula changed.</summary>
+  </entry>
+  <entry>
+    <title>Aus Accounting is now in Claude’s directory. Works with Claude and llms.txt…</title>
+    <link href="https://duguid.com.au/changelog/#entry-1754fc1f68c9c243" />
+    <id>https://duguid.com.au/changelog/#entry-1754fc1f68c9c243</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Aus Accounting is now in Claude’s directory. Works with Claude and llms.txt link to the listing.</summary>
+  </entry>
+  <entry>
+    <title>Privacy now describes the anonymous usage counts planned for hosted connector…</title>
+    <link href="https://duguid.com.au/changelog/#entry-5bc51ed0ae15fb29" />
+    <id>https://duguid.com.au/changelog/#entry-5bc51ed0ae15fb29</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Privacy now describes the anonymous usage counts planned for hosted connector releases after aus-accounting-connector/v0.4.3: what they will record, what they will leave out and how long they are kept.</summary>
+  </entry>
+  <entry>
+    <title>Works with Claude now lists when each hosted connector tool stops answering in…</title>
+    <link href="https://duguid.com.au/changelog/#entry-c56d71bd18a0e8b9" />
+    <id>https://duguid.com.au/changelog/#entry-c56d71bd18a0e8b9</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Works with Claude now lists when each hosted connector tool stops answering in one place, including the shortfall interest rates. llms.txt and docs/agent-tooling.md link to that list.</summary>
+  </entry>
+  <entry>
+    <title>The live hosted connector is now aus-accounting-connector/v0.4.3. Hire…</title>
+    <link href="https://duguid.com.au/changelog/#entry-62ed4e0073f3c6c8" />
+    <id>https://duguid.com.au/changelog/#entry-62ed4e0073f3c6c8</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>The live hosted connector is now aus-accounting-connector/v0.4.3. Hire purchase, chattel mortgage, loan and lease schedules now give totals and yearly figures first, and page through the rows on request. get_data_freshness now returns a short summary by default and complete records on request. The calculations are unchanged from v0.4.1. Updated Privacy, Works with Claude, docs/agent-tooling.md, the MCP Server Card and llms.txt to match.</summary>
+  </entry>
+  <entry>
+    <title>Updated llms.txt from PaulGoodman v0.17.0 to PaulGoodman v0.18.0, which keeps…</title>
+    <link href="https://duguid.com.au/changelog/#entry-0678e5ef1150128c" />
+    <id>https://duguid.com.au/changelog/#entry-0678e5ef1150128c</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Updated llms.txt from PaulGoodman v0.17.0 to PaulGoodman v0.18.0, which keeps regulation numbers such as 1.01, and million or billion in amounts, when it extracts legislation. Rebuild the search index after extracting regulations, because the row IDs of those provisions change. The release also distinguishes a date before a title’s first version from an unpublished compilation.</summary>
+  </entry>
+  <entry>
+    <title>Updated Privacy, Works with Claude, docs/agent-tooling.md, the MCP Server Card…</title>
+    <link href="https://duguid.com.au/changelog/#entry-b44871aa83d542dc" />
+    <id>https://duguid.com.au/changelog/#entry-b44871aa83d542dc</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Updated Privacy, Works with Claude, docs/agent-tooling.md, the MCP Server Card and llms.txt for live aus-accounting-connector/v0.4.1, which adds a title to each tool’s annotations and a declared type for frequency in upcoming_super_deadlines. Tool answers are unchanged from v0.4.0.</summary>
+  </entry>
+  <entry>
+    <title>Updated the Aus Accounting MCP guide, Claude setup page and evidence page from…</title>
+    <link href="https://duguid.com.au/changelog/#entry-81b6264c93ba6954" />
+    <id>https://duguid.com.au/changelog/#entry-81b6264c93ba6954</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Updated the Aus Accounting MCP guide, Claude setup page and evidence page from v1.0.1 to aus-accounting-mcp/v1.0.2, which can search and read an earlier compilation held in your local corpus. The official MCP Registry now lists 1.0.2 as the latest version.</summary>
+  </entry>
+  <entry>
+    <title>PaulGoodman v0.18.0</title>
+    <link href="https://github.com/ryanduguid/PaulGoodman/releases/tag/v0.18.0" />
+    <id>https://duguid.com.au/changelog/#entry-0188bf1575c87c4e</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>PaulGoodman: release v0.18.0.</summary>
+  </entry>
+  <entry>
+    <title>Aus Accounting Hosted Connector aus-accounting-connector/v0.4.3</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.3" />
+    <id>https://duguid.com.au/changelog/#entry-4f3df8bdf631a519</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Aus Accounting Hosted Connector: release aus-accounting-connector/v0.4.3.</summary>
+  </entry>
+  <entry>
+    <title>Aus Accounting Hosted Connector aus-accounting-connector/v0.4.2</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.2" />
+    <id>https://duguid.com.au/changelog/#entry-45f35a6274ca8206</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Aus Accounting Hosted Connector: release aus-accounting-connector/v0.4.2.</summary>
+  </entry>
+  <entry>
+    <title>Aus Accounting Hosted Connector aus-accounting-connector/v0.4.1</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.1" />
+    <id>https://duguid.com.au/changelog/#entry-ca4e8549f5a88677</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Aus Accounting Hosted Connector: release aus-accounting-connector/v0.4.1.</summary>
+  </entry>
+  <entry>
+    <title>Aus Accounting MCP aus-accounting-mcp/v1.0.2</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v1.0.2" />
+    <id>https://duguid.com.au/changelog/#entry-a7942663a3eae6fb</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Aus Accounting MCP: release aus-accounting-mcp/v1.0.2.</summary>
+  </entry>
+  <entry>
+    <title>Added Common questions and matching FAQPage structured data to the remaining 58…</title>
+    <link href="https://duguid.com.au/changelog/#entry-dcbcc060b84d24f9" />
+    <id>https://duguid.com.au/changelog/#entry-dcbcc060b84d24f9</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>Added Common questions and matching FAQPage structured data to the remaining 58 business calculators, completing FAQ coverage across all 135 calculators (25 individual tax calculators and 110 business calculators).</summary>
+  </entry>
+  <entry>
+    <title>Corrected ATO return labels in the government super calculator (IT3 and IT7…</title>
+    <link href="https://duguid.com.au/changelog/#entry-29900d25e016b0d3" />
+    <id>https://duguid.com.au/changelog/#entry-29900d25e016b0d3</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>Corrected ATO return labels in the government super calculator (IT3 and IT7, replacing IT7 and IT8), clarified the 2027-28 projection note in the borrowing expenses calculator, updated Privacy, docs/agent-tooling.md, Works with Claude, the MCP Server Card and llms.txt for live aus-accounting-connector/v0.4.0 (serve-until=2027-06-30, with the 31 March 2027 00:00 UTC GIC cut-off scoped to calc_payday_super_deadline, the 3 interest-bearing worksheet kinds inside calculate_tax_worksheet failing closed and get_data_freshness reporting OUTSIDE_RECORDED_PERIOD) and added Common questions and matching FAQPage structured data to all 3 Works with guides.</summary>
+  </entry>
+  <entry>
+    <title>Aus Accounting Hosted Connector aus-accounting-connector/v0.4.0</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.0" />
+    <id>https://duguid.com.au/changelog/#entry-b4d4278782160716</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>Aus Accounting Hosted Connector: release aus-accounting-connector/v0.4.0.</summary>
+  </entry>
+  <entry>
+    <title>Added Common questions and matching FAQPage structured data to 40 more…</title>
+    <link href="https://duguid.com.au/changelog/#entry-da2c25d3e8d26697" />
+    <id>https://duguid.com.au/changelog/#entry-da2c25d3e8d26697</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Added Common questions and matching FAQPage structured data to 40 more calculators (adding the final 18 individual tax calculators to complete all 25, plus 22 more business calculators, bringing total FAQ coverage to 77 calculators), recorded published aus-accounting-connector/v0.4.0 as awaiting production deploy on Works with Claude and llms.txt (whilst live /mcp remains v0.3.0) and updated Evidence for Release Policy v0.20.0.</summary>
+  </entry>
+  <entry>
+    <title>Added Works with MYOB for local Payday Super CSV checks (--vendor myob-ar and…</title>
+    <link href="https://duguid.com.au/changelog/#entry-23ddf83770702346" />
+    <id>https://duguid.com.au/changelog/#entry-23ddf83770702346</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Added Works with MYOB for local Payday Super CSV checks (--vendor myob-ar and --vendor myob-business), listed Monthly Close Controls in /.well-known/mcp.json and updated llms.txt to name the study loan repayment and transfer duty tables amongst the source-quoted rate tables.</summary>
+  </entry>
   <entry>
     <title>Added Common questions and matching FAQPage structured data to 30 calculators…</title>
     <link href="https://duguid.com.au/changelog/#entry-e4770ab012ecac34" />

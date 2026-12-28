@@ -252,6 +252,23 @@ fn copy_tree_with(
     Ok(())
 }
 
+// Break any hard link to the rendered file before writing the overlay.
+fn copy_overlay(source: &Path, target: &Path) -> Result<(), String> {
+    if let Err(error) = std::fs::remove_file(target)
+        && error.kind() != std::io::ErrorKind::NotFound
+    {
+        return Err(crate::py::oserror_str(
+            &error,
+            &target.to_string_lossy(),
+            crate::py::OsStyle::Errno,
+        ));
+    }
+    std::fs::copy(source, target).map_err(|error| {
+        crate::py::oserror_str(&error, &source.to_string_lossy(), crate::py::OsStyle::Errno)
+    })?;
+    Ok(())
+}
+
 impl Host for System<'_> {
     fn event(&self) -> Option<String> {
         std::env::var("CI_EVENT").ok()
@@ -305,22 +322,7 @@ impl Host for System<'_> {
             if source.is_dir() {
                 copy_tree(&source, &target, &skip)?;
             } else {
-                // Unlink before copying so an overlay file can never overwrite a
-                // hard-linked file inside `rendered` if one ever appeared there.
-                match std::fs::remove_file(&target) {
-                    Ok(()) => {}
-                    Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
-                    Err(e) => {
-                        return Err(crate::py::oserror_str(
-                            &e,
-                            &target.to_string_lossy(),
-                            crate::py::OsStyle::Errno,
-                        ));
-                    }
-                }
-                std::fs::copy(&source, &target).map_err(|e| {
-                    crate::py::oserror_str(&e, &source.to_string_lossy(), crate::py::OsStyle::Errno)
-                })?;
+                copy_overlay(&source, &target)?;
             }
         }
         Ok(checked)
@@ -644,6 +646,27 @@ mod tests {
         }
     }
 
+    fn write_overlay(root: &Path) {
+        for d in [
+            "scripts",
+            "_data",
+            "_includes",
+            "_layouts",
+            ".agents",
+            "docs",
+            "assets",
+        ] {
+            std::fs::create_dir_all(root.join(d)).unwrap();
+        }
+        std::fs::write(root.join("README.md"), "readme").unwrap();
+        std::fs::write(root.join("_config.yml"), "config").unwrap();
+        std::fs::write(
+            root.join("assets/social-card-template.svg"),
+            "source-content",
+        )
+        .unwrap();
+    }
+
     #[test]
     fn system_checked_overlay_unlinks_before_copy_so_rendered_file_is_preserved() {
         let dir = tempfile::tempdir().unwrap();
@@ -655,24 +678,7 @@ mod tests {
             "rendered-content",
         )
         .unwrap();
-        for d in [
-            "scripts",
-            "_data",
-            "_includes",
-            "_layouts",
-            ".agents",
-            "docs",
-            "assets",
-        ] {
-            std::fs::create_dir_all(dir.path().join(d)).unwrap();
-        }
-        std::fs::write(dir.path().join("README.md"), "readme").unwrap();
-        std::fs::write(dir.path().join("_config.yml"), "config").unwrap();
-        std::fs::write(
-            dir.path().join("assets/social-card-template.svg"),
-            "source-content",
-        )
-        .unwrap();
+        write_overlay(dir.path());
 
         let mut sys = System::new(dir.path());
         let checked = sys.checked(&rendered).unwrap();
@@ -710,24 +716,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let rendered = dir.path().join("_site");
         std::fs::create_dir_all(rendered.join("README.md")).unwrap();
-        for d in [
-            "scripts",
-            "_data",
-            "_includes",
-            "_layouts",
-            ".agents",
-            "docs",
-            "assets",
-        ] {
-            std::fs::create_dir_all(dir.path().join(d)).unwrap();
-        }
-        std::fs::write(dir.path().join("README.md"), "readme").unwrap();
-        std::fs::write(dir.path().join("_config.yml"), "config").unwrap();
-        std::fs::write(
-            dir.path().join("assets/social-card-template.svg"),
-            "source-content",
-        )
-        .unwrap();
+        write_overlay(dir.path());
 
         let mut sys = System::new(dir.path());
         let err = sys.checked(&rendered).unwrap_err();

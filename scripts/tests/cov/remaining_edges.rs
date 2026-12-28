@@ -153,7 +153,7 @@ fn a_read_only_rates_json_is_not_rewritten() {
 }
 
 /// The smallest site `llms_full::run --write` accepts: one page in the sitemap.
-fn llms_site() -> tempfile::TempDir {
+pub(super) fn llms_site() -> tempfile::TempDir {
     let site = tempfile::tempdir().unwrap();
     let root = site.path();
     write(
