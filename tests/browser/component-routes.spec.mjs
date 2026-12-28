@@ -13,9 +13,9 @@ const componentRoutes = [
   ['/tools/trust-distributions/', 'australian-accounting', 'packages/solomons-sword'],
   ['/tools/wip-schedule/', 'australian-accounting', 'packages/the-wip-tally'],
   ['/tools/australian-tax-ai-agents/', 'australian-accounting', 'apps/aus-accounting-mcp'],
-  ['/tools/xero-trial-balance/', 'accounting-review-pipeline', 'packages/xero-trial-balance-export'],
-  ['/tools/workpaper-review-gate/', 'accounting-review-pipeline', 'packages/review-ready-gate'],
-  ['/tools/monthly-close-controls/', 'accounting-review-pipeline', 'packages/monthly-close-control-plane'],
+  ['/tools/xero-trial-balance/', 'MonthEndgame', 'packages/xero-trial-balance-export'],
+  ['/tools/workpaper-review-gate/', 'MonthEndgame', 'packages/review-ready-gate'],
+  ['/tools/monthly-close-controls/', 'MonthEndgame', 'packages/monthly-close-control-plane'],
   ['/tools/subcontractor-ledgers/', 'australian-accounting-skills', ''],
 ];
 

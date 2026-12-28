@@ -284,7 +284,7 @@ fn site_contracts_site_covers_person_evidence_examples_evaluations_hubs_cards_an
             <section id="reproduce"><code>line1</code></section>
             <p>v0.1.0 case study</p>
             </article></main></body></html>"#,
-            repo = pack.product_repository
+            repo = pack.release.repository_url()
         );
         write(root, pack.rel, &page);
     }
@@ -302,7 +302,7 @@ fn site_contracts_site_covers_person_evidence_examples_evaluations_hubs_cards_an
 
     // Also trigger wrong line content in #reproduce (same line count as configured)
     let pack0 = &contracts::EVALUATION_PACKS[0];
-    let bad_lines: Vec<&str> = vec!["wrong-line"; pack0.reproduction_recipe.len()];
+    let bad_lines: Vec<&str> = vec!["wrong-line"; pack0.reproduction_recipe().len()];
     let bad_recipe_page = format!(
         "<html><body><main id=\"main\"><article><section id=\"reproduce\"><code>{}</code></section></article></main></body></html>",
         bad_lines.join("\n")

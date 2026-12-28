@@ -196,7 +196,7 @@ the Privacy page says no analytics script is delivered.
 The ATO refuses GitHub runners, so a scheduled task on the maintainer's machine
 reads its pages every week instead of this workflow. The command
 `site-tools check_ato_sources` reads the ATO pages cited in this repository and
-in accounting-review-pipeline, au-fpa-pack, australian-accounting and
+in MonthEndgame, au-fpa-pack, australian-accounting and
 australian-accounting-skills through a local Chrome (`nodriver batch`), compares
 each page's text with the copy in its `--baseline` folder and writes a dated
 Markdown report to its `--out` folder (a live run needs both). A page that

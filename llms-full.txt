@@ -168,7 +168,7 @@ LinkedIn | linkedin.com/in/ryan-duguid
 I build accounting tools that let a second person trace the inputs, calculation and review decision. Three examples show the work in different forms:
 
 - Cash flow modelling. The Lumbridge profit and cash flow example connects a fictional business’s profit, receipt dates and available cash through an Excel forecast and management briefing.
-- Month-end review. The accounting review pipeline turns trial balance files into inspectable exceptions, including a creditors difference and a financial year comparison warning.
+- Month-end review. MonthEndgame turns trial balance files into inspectable exceptions, including a creditors difference and a financial year comparison warning.
 - Excel implementation. Ozzit provides native LAMBDA functions with editable examples and visible arithmetic.
 
 These examples use fictional data. Their evidence covers only the supplied cases and stated limits, and claims no client outcome.
@@ -240,7 +240,7 @@ I write and maintain this site in my own time and on my own equipment.
 - Xero trial balance export and review workflow: https://duguid.com.au/tools/xero-trial-balance/
 - github.com/ryanduguid: https://github.com/ryanduguid
 - Lumbridge profit and cash flow example: https://duguid.com.au/examples/profit-vs-cash-flow/
-- accounting review pipeline: https://duguid.com.au/evaluate/#month-end-preview
+- MonthEndgame: https://duguid.com.au/evaluate/#month-end-preview
 - Ozzit: https://github.com/ryanduguid/Ozzit
 - Payday Super checker: https://duguid.com.au/tools/payday-super/
 - ATO benchmark comparison: https://duguid.com.au/tools/ato-benchmarks/
@@ -888,7 +888,7 @@ The Xero trial balance CSV exporter reads an as-at trial balance to a local CSV 
 ## Links
 
 - Xero trial balance CSV export: https://duguid.com.au/tools/xero-trial-balance/
-- released native exporter, v1.0.3: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.3
+- released native exporter, v1.0.3: https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v1.0.3
 - Open the Xero installation and first run guide: https://duguid.com.au/tools/xero-trial-balance/#get-it
 - Starter plan: https://developer.xero.com/pricing
 - exempt from this pricing: https://developer.xero.com/faq/pricing-and-policy-updates
@@ -1041,7 +1041,7 @@ Layer | Role | Data boundary
 Authorised ledger MCP or CSV export | Xero MCP configured with verified read-only scopes/tool access, or an authorised CSV export. Official Xero remote MCP can write when authorised, so being official does not make it read-only; CSV remains a first-class alternative with no live API token. | Operates only within the firm’s verified scopes and export controls.
 Hosted Australian MCP (https://duguid.com.au/mcp) | Public statutory rates, dates and explicitly supported stateless calculations (8 tools). | Public and non-confidential inputs only. Never send confidential client records or identifying numbers.
 Local Australian engines (aus-accounting-mcp stdio) | Benchmark checks, Payday Super timing and full worksheet runs executed on your machine. | The calculation engine runs locally under practitioner device controls. This does not guarantee end-to-end local processing. Verify the Claude client’s model, data-handling, retention and tool-access policies before supplying confidential inputs, files, tool arguments or outputs.
-Accounting review pipeline | Deterministic workpaper preparation, exception reports and readiness checks before manager review. | Local files only; writes draft workpapers outside version control and cannot post or lodge.
+MonthEndgame | Deterministic workpaper preparation, exception reports and readiness checks before manager review. | Local files only; writes draft workpapers outside version control and cannot post or lodge.
 Accountant or registered practitioner | Independent verification, professional judgement, client advice and final approval. | Retains sole responsibility for competence, supervision and sign-off under TPB(GS) 55/2026.
 
 ## Read and write access
@@ -1302,7 +1302,7 @@ Published products expose release assets through the release pages linked above.
 
 - australian-accounting: attestations; release workflows for Aus Accounting MCP, Payday Super, ATO benchmarks, trust distributions and company tax. Earlier definitions are at each last Python release: Payday Super at payday-super-checker/v0.2.3, ATO benchmarks at ato-benchmark-compare/v0.2.2, trust distributions at solomons-sword/v0.3.2 and company tax at the-exchequer-tally/v0.2.0
 - australian-accounting-skills (Hardhat Ledger included): attestations; release workflow
-- accounting-review-pipeline (Xero export): attestations; the release workflow and its last Python definition: Xero trial balance export at xero-trial-balance-export/v0.1.15
+- MonthEndgame (Xero export): attestations; the release workflow and its last Python definition: Xero trial balance export at xero-trial-balance-export/v0.1.15
 - Shared across repositories: Release Policy (v0.20.0) workflows for releasing Python packages, Rust binaries, source archives and skill packs with checksums, provenance attestations and attribution checks
 
 Passing tests proves only the specified behaviour under the tested conditions. It does not prove a real-world accounting conclusion or a client outcome.
@@ -1397,16 +1397,16 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - lodgment-calendar repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/lodgment-calendar
 - crates.io: https://crates.io/crates/lodgment-calendar
 - AGPL v3.0 or later (v1.0.3): https://github.com/ryanduguid/australian-accounting/blob/lodgment-calendar/v1.0.3/packages/lodgment-calendar/LICENSE
-- Monthly Close Controls repository: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/monthly-close-control-plane
+- Monthly Close Controls repository: https://github.com/ryanduguid/MonthEndgame/tree/main/packages/monthly-close-control-plane
 - crates.io: https://crates.io/crates/monthly-close-control-plane
-- AGPL v3.0 or later (v2.1.0): https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v2.1.0/packages/monthly-close-control-plane/LICENSE
-- xero-trial-balance-export repository: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export
-- releases: https://github.com/ryanduguid/accounting-review-pipeline/releases
-- release and compatibility record: https://github.com/ryanduguid/accounting-review-pipeline/blob/main/packages/xero-trial-balance-export/RELEASE_NOTES.md
-- AGPL v3.0 or later (v1.0.3): https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.3/packages/xero-trial-balance-export/LICENSE
-- Workpaper Review Gate repository: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/review-ready-gate
-- release record: https://github.com/ryanduguid/accounting-review-pipeline/blob/main/packages/review-ready-gate/RELEASE_NOTES.md
-- AGPL v3.0 or later (v1.5.0): https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.5.0/packages/review-ready-gate/LICENSE
+- AGPL v3.0 or later (v2.1.0): https://github.com/ryanduguid/MonthEndgame/blob/monthly-close-control-plane/v2.1.0/packages/monthly-close-control-plane/LICENSE
+- xero-trial-balance-export repository: https://github.com/ryanduguid/MonthEndgame/tree/main/packages/xero-trial-balance-export
+- releases: https://github.com/ryanduguid/MonthEndgame/releases
+- release and compatibility record: https://github.com/ryanduguid/MonthEndgame/blob/main/packages/xero-trial-balance-export/RELEASE_NOTES.md
+- AGPL v3.0 or later (v1.0.3): https://github.com/ryanduguid/MonthEndgame/blob/xero-trial-balance-export/v1.0.3/packages/xero-trial-balance-export/LICENSE
+- Workpaper Review Gate repository: https://github.com/ryanduguid/MonthEndgame/tree/main/packages/review-ready-gate
+- release record: https://github.com/ryanduguid/MonthEndgame/blob/main/packages/review-ready-gate/RELEASE_NOTES.md
+- AGPL v3.0 or later (v1.5.0): https://github.com/ryanduguid/MonthEndgame/blob/review-ready-gate/v1.5.0/packages/review-ready-gate/LICENSE
 - site repository: https://github.com/ryanduguid/ryanduguid.github.io
 - Apache License 2.0 (be0f154): https://github.com/ryanduguid/ryanduguid.github.io/blob/be0f1542a47049ea0c833879eec1c48c2950bc5e/LICENSE
 - Income Tax Assessment Act 1997: https://www.legislation.gov.au/C2004A05138/latest/text
@@ -1419,8 +1419,8 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - Hardhat Ledger source review: https://github.com/ryanduguid/australian-accounting-skills/blob/main/docs/source-review-2026-08-15.md
 - TheWIPTally AASB 15 source notes: https://github.com/ryanduguid/australian-accounting/blob/main/packages/the-wip-tally/docs/aasb-15-source-notes-2026-08-25.md
 - Australian Accounting Skills source manifests: https://github.com/ryanduguid/australian-accounting-skills/tree/main/.claude/skills
-- Xero API scope record: https://github.com/ryanduguid/accounting-review-pipeline/blob/main/packages/xero-trial-balance-export/README.md#scope-and-disclaimer
-- Workpaper Review Gate design record: https://github.com/ryanduguid/accounting-review-pipeline/blob/main/packages/review-ready-gate/README.md#design
+- Xero API scope record: https://github.com/ryanduguid/MonthEndgame/blob/main/packages/xero-trial-balance-export/README.md#scope-and-disclaimer
+- Workpaper Review Gate design record: https://github.com/ryanduguid/MonthEndgame/blob/main/packages/review-ready-gate/README.md#design
 - Legislation Corpus: https://github.com/ryanduguid/PaulGoodman
 - Tax Radar AU: https://github.com/ryanduguid/PaulGoodman/blob/main/RADAR.md
 - Coal LSL calculator source list: https://duguid.com.au/tools/coal-lsl-levy/#sources
@@ -1430,7 +1430,7 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - ATO benchmark client data control: https://github.com/ryanduguid/australian-accounting/blob/main/packages/ato-benchmark-compare/README.md#client-data
 - Payday Super local file boundary: https://github.com/ryanduguid/australian-accounting/blob/main/packages/payday-super-checker/README.md#local-file-boundary
 - TheWIPTally local file boundary: https://github.com/ryanduguid/australian-accounting/blob/main/packages/the-wip-tally/README.md#local-file-boundary
-- Workpaper Review Gate data boundary: https://github.com/ryanduguid/accounting-review-pipeline/blob/main/packages/review-ready-gate/README.md#data-boundary
+- Workpaper Review Gate data boundary: https://github.com/ryanduguid/MonthEndgame/blob/main/packages/review-ready-gate/README.md#data-boundary
 - MCP client architecture: https://github.com/ryanduguid/australian-accounting/blob/main/apps/aus-accounting-mcp/README.md#client-integration
 - SECURITY.md: https://github.com/ryanduguid/australian-accounting/blob/main/apps/aus-accounting-mcp/SECURITY.md
 - GitHub Actions: https://github.com/ryanduguid/australian-accounting/actions
@@ -1442,9 +1442,9 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - SECURITY.md: https://github.com/ryanduguid/australian-accounting-skills/blob/main/SECURITY.md
 - GitHub Actions: https://github.com/ryanduguid/australian-accounting-skills/actions/workflows/verify.yml
 - SECURITY.md: https://github.com/ryanduguid/australian-accounting/blob/main/packages/the-wip-tally/SECURITY.md
-- SECURITY.md: https://github.com/ryanduguid/accounting-review-pipeline/blob/main/packages/xero-trial-balance-export/SECURITY.md
-- GitHub Actions: https://github.com/ryanduguid/accounting-review-pipeline/actions/workflows/ci.yml
-- SECURITY.md: https://github.com/ryanduguid/accounting-review-pipeline/blob/main/packages/review-ready-gate/SECURITY.md
+- SECURITY.md: https://github.com/ryanduguid/MonthEndgame/blob/main/packages/xero-trial-balance-export/SECURITY.md
+- GitHub Actions: https://github.com/ryanduguid/MonthEndgame/actions/workflows/ci.yml
+- SECURITY.md: https://github.com/ryanduguid/MonthEndgame/blob/main/packages/review-ready-gate/SECURITY.md
 - GitHub Actions: https://github.com/ryanduguid/australian-accounting-skills/actions
 - SECURITY.md: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/SECURITY.md
 - GitHub Actions: https://github.com/ryanduguid/ryanduguid.github.io/actions
@@ -1460,15 +1460,15 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - company tax at the-exchequer-tally/v0.2.0: https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v0.2.0/.github/workflows/release-the-exchequer-tally.yml
 - attestations: https://github.com/ryanduguid/australian-accounting-skills/attestations
 - release workflow: https://github.com/ryanduguid/australian-accounting-skills/actions/workflows/release.yml
-- attestations: https://github.com/ryanduguid/accounting-review-pipeline/attestations
-- release workflow: https://github.com/ryanduguid/accounting-review-pipeline/actions/workflows/release-xero-trial-balance-export.yml
-- Xero trial balance export at xero-trial-balance-export/v0.1.15: https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v0.1.15/.github/workflows/release-xero-trial-balance-export.yml
+- attestations: https://github.com/ryanduguid/MonthEndgame/attestations
+- release workflow: https://github.com/ryanduguid/MonthEndgame/actions/workflows/release-xero-trial-balance-export.yml
+- Xero trial balance export at xero-trial-balance-export/v0.1.15: https://github.com/ryanduguid/MonthEndgame/blob/xero-trial-balance-export/v0.1.15/.github/workflows/release-xero-trial-balance-export.yml
 - Release Policy: https://github.com/ryanduguid/release-policy
 - v0.20.0: https://github.com/ryanduguid/release-policy/releases/tag/v0.20.0
 - Guidance for AI Adoption: https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices/guidance-ai-adoption-implementation-guidance
 - AI register template: https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices/ai-systems-register
 - Aus Accounting MCP: https://github.com/ryanduguid/australian-accounting/blob/main/apps/aus-accounting-mcp/docs/firm-assessment.md
-- evatt, the Xero Ledger Review Gate and the Workpaper Review Gate: https://github.com/ryanduguid/accounting-review-pipeline/blob/main/docs/ai-register-entries.md
+- evatt, the Xero Ledger Review Gate and the Workpaper Review Gate: https://github.com/ryanduguid/MonthEndgame/blob/main/docs/ai-register-entries.md
 - Australian Accounting Skills register entry: https://github.com/ryanduguid/australian-accounting-skills/blob/main/docs/ai-register-entry.md
 - au-fpa-pack: https://github.com/ryanduguid/OzFPA/blob/main/docs/ai-register-entry.md
 - DrDebits: https://github.com/ryanduguid/DrDebits/blob/main/docs/ai-register-entry.md
@@ -1637,13 +1637,13 @@ Evaluation source · Primary source: Superannuation Guarantee (Administration) A
 - Ozzit Excel LAMBDA library: https://duguid.com.au/tools/ozzit/#download
 - browser planning calculators: https://duguid.com.au/tools/business-calculators/
 - Monthly Close Controls guide: inputs, exception report and reproducible command: https://duguid.com.au/tools/monthly-close-controls/
-- Inspect the case, files and reproduction command at the v1.9.0 tag: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.9.0/packages/monthly-close-control-plane/docs/manager-case-study.md
+- Inspect the case, files and reproduction command at the v1.9.0 tag: https://github.com/ryanduguid/MonthEndgame/blob/monthly-close-control-plane/v1.9.0/packages/monthly-close-control-plane/docs/manager-case-study.md
 - Payday Super: sent before the deadline, received when?: https://github.com/ryanduguid/australian-accounting/blob/f10086d0c99c77bb3dabd3a0fc08b9e5ab1b939a/packages/payday-super-checker/docs/manager-case-study.md
 - Division 7A: does the repayment count?: https://github.com/ryanduguid/australian-accounting/blob/f10086d0c99c77bb3dabd3a0fc08b9e5ab1b939a/packages/div7a-loan-review/docs/manager-case-study.md
 - native v1.5.0 demonstration: https://duguid.com.au/tools/workpaper-review-gate/#worked-example
-- Evaluation source: https://github.com/ryanduguid/accounting-review-pipeline/tree/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/evaluation/manager_review_gate
+- Evaluation source: https://github.com/ryanduguid/MonthEndgame/tree/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/evaluation/manager_review_gate
 - Australian Taxation Office, Business activity statements: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas
-- Evaluation source: https://github.com/ryanduguid/accounting-review-pipeline/tree/3ae854911bf36f00bd3cc3eeafd1855848896629/packages/xero-trial-balance-export/evaluation/xero_tb_integrity
+- Evaluation source: https://github.com/ryanduguid/MonthEndgame/tree/3ae854911bf36f00bd3cc3eeafd1855848896629/packages/xero-trial-balance-export/evaluation/xero_tb_integrity
 - Xero, Accounting API Reports: https://developer.xero.com/documentation/api/accounting/reports
 - Payday Super timing evidence evaluation: https://duguid.com.au/evaluate/payday-super-evidence/
 - Evaluation source: https://github.com/ryanduguid/australian-accounting/tree/8e9bd7235030b2c42bc8f2e7d2e8a60dce627182/packages/payday-super-checker/evaluation/payday_super_evidence
@@ -1695,8 +1695,8 @@ A manager still judges correctness, risk, materiality, client impact and whether
 ## Reproduce
 
 ```
-git clone --branch review-ready-gate/v0.1.3 --depth 1 https://github.com/ryanduguid/accounting-review-pipeline.git
-cd accounting-review-pipeline/packages/review-ready-gate
+git clone --branch review-ready-gate/v0.1.3 --depth 1 https://github.com/ryanduguid/MonthEndgame.git
+cd MonthEndgame/packages/review-ready-gate
 uv sync --locked --all-extras
 uv run review-ready gate --profile bas --pack examples/bas-not-ready --output outputs/evaluation-not-ready
 uv run review-ready gate --profile bas --pack examples/bas-ready --output outputs/evaluation-ready
@@ -1712,7 +1712,7 @@ uv run pytest tests/test_evaluation_pack.py -q
 
 Product release v0.1.3; fixture version 1; source reviewed 2026-08-26.
 
-review-ready-gate/v0.1.3 is the first release from the Accounting Review Pipeline monorepo. Its runtime behaviour and fictional fixtures are unchanged from v0.1.1, and the evaluation artefacts are fixed to that release’s commit.
+review-ready-gate/v0.1.3 is the first release from the MonthEndgame monorepo. Its runtime behaviour and fictional fixtures are unchanged from v0.1.1, and the evaluation artefacts are fixed to that release’s commit.
 
 - Immutable review-ready-gate/v0.1.3 GitHub Release
 - Evaluation pack
@@ -1733,10 +1733,10 @@ The evaluation tests configured gates against fictional inputs. It does not esta
 - Workpaper Review Gate page: https://duguid.com.au/tools/workpaper-review-gate/
 - Australian Taxation Office, Business activity statements: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas
 - Australian Taxation Office, Monthly GST reporting: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/when-and-how-to-report-and-pay-gst/monthly-gst-reporting
-- Immutable review-ready-gate/v0.1.3 GitHub Release: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v0.1.3
-- Evaluation pack: https://github.com/ryanduguid/accounting-review-pipeline/tree/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/evaluation/manager_review_gate
-- Expected results contract: https://github.com/ryanduguid/accounting-review-pipeline/blob/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/evaluation/manager_review_gate/expected_results.json
-- Evaluation contract test: https://github.com/ryanduguid/accounting-review-pipeline/blob/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/tests/test_evaluation_pack.py
+- Immutable review-ready-gate/v0.1.3 GitHub Release: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v0.1.3
+- Evaluation pack: https://github.com/ryanduguid/MonthEndgame/tree/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/evaluation/manager_review_gate
+- Expected results contract: https://github.com/ryanduguid/MonthEndgame/blob/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/evaluation/manager_review_gate/expected_results.json
+- Evaluation contract test: https://github.com/ryanduguid/MonthEndgame/blob/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/tests/test_evaluation_pack.py
 - Evidence and Assurance: https://duguid.com.au/evidence/
 - All evaluations: https://duguid.com.au/evaluate/
 
@@ -1790,11 +1790,11 @@ The 3 CSV files are fictional output-shape fixtures. They are not Xero API respo
 
 ## Reproduce
 
-Needs Git and Python 3.10 or newer with pip; the commands are the same on Windows, macOS and Linux. Clone the Accounting Review Pipeline at tag xero-trial-balance-export/v0.1.6 (commit 3ae854911bf36f00bd3cc3eeafd1855848896629) and run these commands from packages/xero-trial-balance-export. Dependency installation may download the hash-locked packages. Once dependencies are installed, the 3 evaluation runner commands are fully offline, make no network request and write no output file.
+Needs Git and Python 3.10 or newer with pip; the commands are the same on Windows, macOS and Linux. Clone MonthEndgame at tag xero-trial-balance-export/v0.1.6 (commit 3ae854911bf36f00bd3cc3eeafd1855848896629) and run these commands from packages/xero-trial-balance-export. Dependency installation may download the hash-locked packages. Once dependencies are installed, the 3 evaluation runner commands are fully offline, make no network request and write no output file.
 
 ```
-git clone --branch xero-trial-balance-export/v0.1.6 --depth 1 https://github.com/ryanduguid/accounting-review-pipeline.git
-cd accounting-review-pipeline/packages/xero-trial-balance-export
+git clone --branch xero-trial-balance-export/v0.1.6 --depth 1 https://github.com/ryanduguid/MonthEndgame.git
+cd MonthEndgame/packages/xero-trial-balance-export
 python -m pip install --require-hashes -r requirements.lock
 python -B -m unittest tests.test_evaluation_pack -v
 python -B -m unittest discover -s tests -v
@@ -1852,10 +1852,10 @@ The integrity control does not prove completeness, classification, accounting tr
 - Xero trial balance export page: https://duguid.com.au/tools/xero-trial-balance/
 - Xero, Accounting API Reports: https://developer.xero.com/documentation/api/accounting/reports
 - Xero, OAuth scopes: https://developer.xero.com/documentation/guides/oauth2/scopes/
-- Immutable xero-trial-balance-export/v0.1.6 GitHub Release: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v0.1.6
-- Evaluation pack: https://github.com/ryanduguid/accounting-review-pipeline/tree/3ae854911bf36f00bd3cc3eeafd1855848896629/packages/xero-trial-balance-export/evaluation/xero_tb_integrity
-- Expected results contract: https://github.com/ryanduguid/accounting-review-pipeline/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/contracts/xero-trial-balance-v1/expected_results.json
-- Evaluation contract test: https://github.com/ryanduguid/accounting-review-pipeline/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/packages/xero-trial-balance-export/tests/test_evaluation_pack.py
+- Immutable xero-trial-balance-export/v0.1.6 GitHub Release: https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v0.1.6
+- Evaluation pack: https://github.com/ryanduguid/MonthEndgame/tree/3ae854911bf36f00bd3cc3eeafd1855848896629/packages/xero-trial-balance-export/evaluation/xero_tb_integrity
+- Expected results contract: https://github.com/ryanduguid/MonthEndgame/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/contracts/xero-trial-balance-v1/expected_results.json
+- Evaluation contract test: https://github.com/ryanduguid/MonthEndgame/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/packages/xero-trial-balance-export/tests/test_evaluation_pack.py
 - Evidence and Assurance: https://duguid.com.au/evidence/
 - All evaluations: https://duguid.com.au/evaluate/
 
@@ -4627,7 +4627,7 @@ OpenAccountants tax guides for coding agents Xero Python SDK (official) Xero Nod
 - Works with Xero, MYOB and Claude: https://duguid.com.au/works-with/
 - Xero trial balance CSV export tool: https://duguid.com.au/tools/xero-trial-balance/
 - Try an example: https://duguid.com.au/evaluate/xero-trial-balance-integrity/
-- Source code: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export
+- Source code: https://github.com/ryanduguid/MonthEndgame/tree/main/packages/xero-trial-balance-export
 - Subcontractor ledger skills for construction and mining: https://duguid.com.au/tools/subcontractor-ledgers/
 - Evaluation procedure: https://duguid.com.au/tools/subcontractor-ledgers/#reproduce
 - Source code: https://github.com/ryanduguid/australian-accounting-skills
@@ -4651,9 +4651,9 @@ OpenAccountants tax guides for coding agents Xero Python SDK (official) Xero Nod
 - Try an example: https://duguid.com.au/tools/ozzit/#worked-example
 - Source code: https://github.com/ryanduguid/Ozzit
 - Try an example: https://duguid.com.au/evaluate/manager-review-gate/
-- Source code: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/review-ready-gate
+- Source code: https://github.com/ryanduguid/MonthEndgame/tree/main/packages/review-ready-gate
 - Try an example: https://duguid.com.au/tools/monthly-close-controls/#worked-example
-- Source code: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/monthly-close-control-plane
+- Source code: https://github.com/ryanduguid/MonthEndgame/tree/main/packages/monthly-close-control-plane
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
 - Try an example: https://duguid.com.au/tools/australian-tax-ai-agents/#try-example
 - Source code: https://github.com/ryanduguid/australian-accounting/tree/main/apps/aus-accounting-mcp
@@ -4666,8 +4666,8 @@ OpenAccountants tax guides for coding agents Xero Python SDK (official) Xero Nod
 - known limitations: https://duguid.com.au/tools/limitations/
 - AI governance for accounting firms: https://duguid.com.au/tools/ai-governance-accounting-firms/
 - Download Ozzit (Excel workbook): https://duguid.com.au/tools/ozzit/#download
-- Power Query and VBA ledger toolkit: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/adapters/accounting-excel-toolkit
-- Power BI accounting project: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/apps/australian-accounting-power-bi
+- Power Query and VBA ledger toolkit: https://github.com/ryanduguid/MonthEndgame/tree/main/adapters/accounting-excel-toolkit
+- Power BI accounting project: https://github.com/ryanduguid/MonthEndgame/tree/main/apps/australian-accounting-power-bi
 - Tax prompt guide and refusal examples: https://duguid.com.au/tools/refusals/#drdebits
 - OpenAccountants tax guides for coding agents: https://github.com/openaccountants/openaccountants
 - Xero Python SDK (official): https://github.com/XeroAPI/xero-python
@@ -4907,12 +4907,12 @@ A refusal shows that a configured gate tripped on the supplied input. It does no
 
 - changelog: https://duguid.com.au/changelog/
 - Workpaper Review Gate: https://duguid.com.au/tools/workpaper-review-gate/
-- examples/bas-not-ready: https://github.com/ryanduguid/accounting-review-pipeline/tree/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/examples/bas-not-ready
-- examples/bas-blocked: https://github.com/ryanduguid/accounting-review-pipeline/tree/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/examples/bas-blocked
-- fictional current_trial_balance.csv: https://github.com/ryanduguid/accounting-review-pipeline/blob/2de565b3ce3916afe718b2b895d5474930030aee/packages/monthly-close-control-plane/examples/current_trial_balance.csv
+- examples/bas-not-ready: https://github.com/ryanduguid/MonthEndgame/tree/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/examples/bas-not-ready
+- examples/bas-blocked: https://github.com/ryanduguid/MonthEndgame/tree/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/examples/bas-blocked
+- fictional current_trial_balance.csv: https://github.com/ryanduguid/MonthEndgame/blob/2de565b3ce3916afe718b2b895d5474930030aee/packages/monthly-close-control-plane/examples/current_trial_balance.csv
 - Xero trial balance CSV export: https://duguid.com.au/tools/xero-trial-balance/
-- failing_movement.csv: https://github.com/ryanduguid/accounting-review-pipeline/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/contracts/xero-trial-balance-v1/fixtures/failing_movement.csv
-- failing_ytd.csv: https://github.com/ryanduguid/accounting-review-pipeline/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/contracts/xero-trial-balance-v1/fixtures/failing_ytd.csv
+- failing_movement.csv: https://github.com/ryanduguid/MonthEndgame/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/contracts/xero-trial-balance-v1/fixtures/failing_movement.csv
+- failing_ytd.csv: https://github.com/ryanduguid/MonthEndgame/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/contracts/xero-trial-balance-v1/fixtures/failing_ytd.csv
 - Payday Super timing: https://duguid.com.au/tools/payday-super/
 - business day: https://duguid.com.au/tools/payday-super/business-days/#unresolved-days
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
@@ -6548,7 +6548,7 @@ Source: https://duguid.com.au/tools/xero-trial-balance/
 
 The Xero trial balance export pulls the trial balance from Xero’s own reporting API and refuses to write the CSV unless both the month’s movement and the year-to-date figures balance.
 
-Current release xero-trial-balance-export v1.0.3, 23 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 24 December 2026.
+Current release xero-trial-balance-export v1.0.3, 23 December 2026, from the MonthEndgame repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 24 December 2026.
 
 Delivery
 
@@ -6598,9 +6598,9 @@ The exporter comes without a warranty. Review the CSV before you use it as a wor
 The commands install v1.0.3 under the GNU Affero General Public License v3.0 or later. Setup needs Git, Rust 1.99 or later and a Xero developer app, about 5 minutes of one-off setup. Xero’s free Starter plan lets an app have up to 5 connections, at 1,000 API calls a day per organisation; Works with Xero covers the paid plans and Xero’s exemption for an integration built solely for your own practice or a single client. It works with Xero’s free Demo Company, so nothing has to touch a live ledger.
 
 ```
-git clone https://github.com/ryanduguid/accounting-review-pipeline.git
-git -C accounting-review-pipeline checkout xero-trial-balance-export/v1.0.3
-cd accounting-review-pipeline/packages/xero-trial-balance-export
+git clone https://github.com/ryanduguid/MonthEndgame.git
+git -C MonthEndgame checkout xero-trial-balance-export/v1.0.3
+cd MonthEndgame/packages/xero-trial-balance-export
 cargo install --locked --path .
 # copy .env.example to .env and add the app's client ID and secret, then:
 xero-tb-auth
@@ -6659,22 +6659,22 @@ No file is written. The balance check runs before anything reaches disk, and bot
 
 ## Links
 
-- v1.0.3: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.3
-- accounting-review-pipeline: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/xero-trial-balance-export/v1.0.3/packages/xero-trial-balance-export/LICENSE
+- v1.0.3: https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v1.0.3
+- MonthEndgame: https://github.com/ryanduguid/MonthEndgame/tree/main/packages/xero-trial-balance-export
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/MonthEndgame/blob/xero-trial-balance-export/v1.0.3/packages/xero-trial-balance-export/LICENSE
 - Install the exporter: https://duguid.com.au/tools/xero-trial-balance/#get-it
 - Read the worked example: https://duguid.com.au/tools/xero-trial-balance/#synthetic-worked-example
 - XeroAPI accepted my correction to its command-line report flags: https://github.com/XeroAPI/xero-command-line/pull/44
 - Read the accepted-work record: https://duguid.com.au/evidence/#accepted-upstream-work
 - Starter plan: https://developer.xero.com/pricing
 - Works with Xero: https://duguid.com.au/works-with/xero/
-- its source: https://github.com/ryanduguid/accounting-review-pipeline/tree/xero-trial-balance-export/v1.0.3/packages/xero-trial-balance-export
-- Open an issue: https://github.com/ryanduguid/accounting-review-pipeline/issues
+- its source: https://github.com/ryanduguid/MonthEndgame/tree/xero-trial-balance-export/v1.0.3/packages/xero-trial-balance-export
+- Open an issue: https://github.com/ryanduguid/MonthEndgame/issues
 - contact page: https://duguid.com.au/contact/
 - Report a correction: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml
 - Reproduce the Xero trial balance integrity evaluation: https://duguid.com.au/evaluate/xero-trial-balance-integrity/
-- tagged balanced-output test: https://github.com/ryanduguid/accounting-review-pipeline/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/packages/xero-trial-balance-export/tests/test_export_tb.py#L191-L210
-- tagged unbalanced-YTD test: https://github.com/ryanduguid/accounting-review-pipeline/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/packages/xero-trial-balance-export/tests/test_export_tb.py#L421-L433
+- tagged balanced-output test: https://github.com/ryanduguid/MonthEndgame/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/packages/xero-trial-balance-export/tests/test_export_tb.py#L191-L210
+- tagged unbalanced-YTD test: https://github.com/ryanduguid/MonthEndgame/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/packages/xero-trial-balance-export/tests/test_export_tb.py#L421-L433
 - Turn trial balance CSVs into a monthly close exception report: https://duguid.com.au/tools/monthly-close-controls/
 - How a business compares to the ATO benchmarks: https://duguid.com.au/tools/ato-benchmarks/
 - When is payday super due: https://duguid.com.au/tools/payday-super/
@@ -6976,7 +6976,7 @@ The Workpaper Review Gate inspects a folder of workpapers and answers READY, NOT
 
 Inspect the fictional BAS pack Get the local review tool
 
-Current release review-ready-gate v1.5.0, 25 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 25 December 2026.
+Current release review-ready-gate v1.5.0, 25 December 2026, from the MonthEndgame repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 25 December 2026.
 
 Delivery
 
@@ -7046,8 +7046,8 @@ Download review-ready-gate/v1.5.0 (25 December 2026) for Windows, Linux or macOS
 Check the v1.5.0 download for your platform against the release’s SHA256SUMS, extract it and put review-ready on PATH. The commands below then need only Git; they fetch the fictional packs at the release and gate both.
 
 ```
-git clone --branch review-ready-gate/v1.5.0 --depth 1 https://github.com/ryanduguid/accounting-review-pipeline.git
-cd accounting-review-pipeline/packages/review-ready-gate
+git clone --branch review-ready-gate/v1.5.0 --depth 1 https://github.com/ryanduguid/MonthEndgame.git
+cd MonthEndgame/packages/review-ready-gate
 review-ready gate --profile bas --pack examples/bas-not-ready --output ../../../review-ready-demo/bas-not-ready
 review-ready gate --profile bas --pack examples/bas-ready --output ../../../review-ready-demo/bas-ready
 ```
@@ -7085,18 +7085,18 @@ No. It reads local files and writes a readiness pack. It cannot post, pay, lodge
 
 - Inspect the fictional BAS pack: https://duguid.com.au/tools/workpaper-review-gate/#worked-example
 - Get the local review tool: https://duguid.com.au/tools/workpaper-review-gate/#get-it
-- v1.5.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.5.0
-- accounting-review-pipeline: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/review-ready-gate
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.5.0/packages/review-ready-gate/LICENSE
-- Fixtures: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.5.0/packages/review-ready-gate/examples/bas-not-ready
+- v1.5.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.5.0
+- MonthEndgame: https://github.com/ryanduguid/MonthEndgame/tree/main/packages/review-ready-gate
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/MonthEndgame/blob/review-ready-gate/v1.5.0/packages/review-ready-gate/LICENSE
+- Fixtures: https://github.com/ryanduguid/MonthEndgame/tree/review-ready-gate/v1.5.0/packages/review-ready-gate/examples/bas-not-ready
 - findings.csv: https://duguid.com.au/assets/examples/review-gate/findings.csv
-- Fixtures: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.5.0/packages/review-ready-gate/examples/bas-ready
+- Fixtures: https://github.com/ryanduguid/MonthEndgame/tree/review-ready-gate/v1.5.0/packages/review-ready-gate/examples/bas-ready
 - cover sheet: https://duguid.com.au/assets/examples/review-gate/readiness-summary.md
 - run record: https://duguid.com.au/assets/examples/review-gate/record.txt
-- Reproduce both at v1.5.0: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.5.0/packages/review-ready-gate/examples/README.md
+- Reproduce both at v1.5.0: https://github.com/ryanduguid/MonthEndgame/blob/review-ready-gate/v1.5.0/packages/review-ready-gate/examples/README.md
 - historical v0.1.3 evaluation: https://duguid.com.au/evaluate/manager-review-gate/
-- release guide: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.5.0/packages/review-ready-gate/RELEASING.md
-- Open an issue: https://github.com/ryanduguid/accounting-review-pipeline/issues
+- release guide: https://github.com/ryanduguid/MonthEndgame/blob/review-ready-gate/v1.5.0/packages/review-ready-gate/RELEASING.md
+- Open an issue: https://github.com/ryanduguid/MonthEndgame/issues
 - contact page: https://duguid.com.au/contact/
 - Report a correction: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml
 - How to export a Xero trial balance to CSV that balances: https://duguid.com.au/tools/xero-trial-balance/
@@ -7169,6 +7169,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+28 December 2026 | The accounting review pipeline is now MonthEndgame. Every link, clone command and worked example here uses the new repository name, and links to the old one redirect. Its components, commands and versions keep their names.
 28 December 2026 | Privacy and llms.txt now say when you may use de-identified client figures in the local tools, and when to get the client’s permission first. Evidence links to the rule.
 28 December 2026 | The FBT car calculator now shows the statutory formula and operating cost methods side by side, with the FBT on each and the one that applies. The ATO payment plan calculator, called the GIC payment plan calculator until now, opens on a $20,000 debt paid in 6 monthly instalments. The ETP and redundancy tax calculator has a plainer name. No rate or formula changed.
 28 December 2026 | Aus Accounting is now in Claude’s directory. Works with Claude and llms.txt link to the listing.
@@ -7594,6 +7595,7 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- MonthEndgame: https://github.com/ryanduguid/MonthEndgame
 - Privacy: https://duguid.com.au/privacy/#client-figures
 - llms.txt: https://duguid.com.au/llms.txt
 - Evidence: https://duguid.com.au/evidence/#data-and-privacy-boundary
@@ -7627,14 +7629,14 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - v0.25.9: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.9
 - Workpaper Review Gate: https://duguid.com.au/tools/workpaper-review-gate/
 - Evaluations: https://duguid.com.au/evaluate/
-- monthly-close-control-plane/v2.1.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v2.1.0
-- review-ready-gate/v1.5.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.5.0
+- monthly-close-control-plane/v2.1.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v2.1.0
+- review-ready-gate/v1.5.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.5.0
 - known limitations: https://duguid.com.au/tools/limitations/
 - aus-accounting-mcp/v1.0.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v1.0.1
 - australian-tax-calculators/v2.3.7: https://github.com/ryanduguid/australian-accounting/releases/tag/australian-tax-calculators/v2.3.7
 - gst-review/v1.3.0: https://github.com/ryanduguid/australian-accounting/releases/tag/gst-review/v1.3.0
 - aus-accounting-connector/v0.3.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.3.0
-- monthly-close-control-plane/v2.0.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v2.0.0
+- monthly-close-control-plane/v2.0.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v2.0.0
 - PaulGoodman v0.17.0: https://github.com/ryanduguid/PaulGoodman/releases/tag/v0.17.0
 - v0.25.8: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.8
 - JobSeeker payment calculator: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
@@ -7772,32 +7774,32 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - payday-super-checker/v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.2
 - div7a-loan-review/v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/div7a-loan-review/v1.0.2
 - the-wip-tally/v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v1.0.2
-- monthly-close-control-plane/v1.9.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.9.0
-- review-ready-gate/v1.4.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.4.2
-- xero-trial-balance-export/v1.0.3: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.3
+- monthly-close-control-plane/v1.9.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v1.9.0
+- review-ready-gate/v1.4.2: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.4.2
+- xero-trial-balance-export/v1.0.3: https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v1.0.3
 - aus-accounting-mcp/v0.17.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.17.2
-- monthly-close-control-plane/v1.7.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.7.1
-- review-ready-gate/v1.3.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.3.2
-- xero-trial-balance-export/v1.0.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.1
+- monthly-close-control-plane/v1.7.1: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v1.7.1
+- review-ready-gate/v1.3.2: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.3.2
+- xero-trial-balance-export/v1.0.1: https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v1.0.1
 - v3.16.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.16.0
-- monthly-close-control-plane/v1.7.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.7.0
+- monthly-close-control-plane/v1.7.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v1.7.0
 - aus-accounting-mcp/v0.16.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.16.0
 - v0.25.1: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.1
 - aus-accounting-mcp/v0.15.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.1
 - v0.24.0: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.24.0
 - aus-accounting-mcp/v0.15.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.0
-- monthly-close-control-plane/v1.6.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.6.1
+- monthly-close-control-plane/v1.6.1: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v1.6.1
 - v3.13.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.13.0
-- review-ready-gate/v1.3.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.3.1
+- review-ready-gate/v1.3.1: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.3.1
 - v0.12.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.12.0
 - v3.12.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.12.0
-- monthly-close-control-plane/v1.5.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.5.1
+- monthly-close-control-plane/v1.5.1: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v1.5.1
 - v0.11.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.11.0
-- monthly-close-control-plane/v1.4.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.4.0
+- monthly-close-control-plane/v1.4.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v1.4.0
 - v0.10.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.10.0
 - aus-accounting-mcp/v0.14.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.2
-- monthly-close-control-plane/v1.3.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.3.0
-- review-ready-gate/v1.2.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.2.1
+- monthly-close-control-plane/v1.3.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v1.3.0
+- review-ready-gate/v1.2.1: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.2.1
 - v0.9.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.9.0
 - v3.11.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.11.0
 - v3.10.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.10.0
@@ -7805,20 +7807,20 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - v0.8.2: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.8.2
 - aus-accounting-mcp/v0.14.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.0
 - v0.8.1: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.8.1
-- monthly-close-control-plane/v1.2.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.2.0
-- review-ready-gate/v1.1.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.1.0
+- monthly-close-control-plane/v1.2.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v1.2.0
+- review-ready-gate/v1.1.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.1.0
 - solomons-sword/v1.0.0: https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v1.0.0
 - the-exchequer-tally/v1.0.0: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.0
 - aus-accounting-mcp/v0.11.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.11.0
 - aus-accounting-mcp/v0.10.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.10.0
 - v3.7.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.7.0
-- monthly-close-control-plane/v1.1.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.1.0
-- review-ready-gate/v1.0.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.0.1
+- monthly-close-control-plane/v1.1.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v1.1.0
+- review-ready-gate/v1.0.1: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.0.1
 - aus-accounting-mcp/v0.9.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.9.0
 - v3.6.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.6.0
 - v0.7.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.7.0
-- monthly-close-control-plane/v1.0.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.0.0
-- review-ready-gate/v1.0.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.0.0
+- monthly-close-control-plane/v1.0.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v1.0.0
+- review-ready-gate/v1.0.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.0.0
 - aus-accounting-mcp/v0.8.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.8.0
 - v0.6.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.6.0
 - aus-accounting-mcp/v0.7.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.7.1
@@ -7834,40 +7836,40 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - the-wip-tally/v0.2.0: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v0.2.0
 - the-exchequer-tally/v0.2.0: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v0.2.0
 - aus-accounting-mcp/v0.5.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.5.0
-- review-ready-gate/v0.3.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v0.3.0
+- review-ready-gate/v0.3.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v0.3.0
 - v0.4.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.4.0
 - aus-accounting-mcp/v0.4.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.4.0
 - ato-benchmark-compare/v0.1.12: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v0.1.12
 - payday-super-checker/v0.1.10: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v0.1.10
 - the-wip-tally/v0.1.4: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v0.1.4
-- xero-trial-balance-export/v0.1.15: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v0.1.15
+- xero-trial-balance-export/v0.1.15: https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v0.1.15
 - the-exchequer-tally/v0.1.8: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v0.1.8
 - v0.3.2: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.3.2
 - aus-accounting-mcp/v0.3.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.3.0
 - solomons-sword/v0.2.0: https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v0.2.0
 - div7a-loan-review/v0.2.0: https://github.com/ryanduguid/australian-accounting/releases/tag/div7a-loan-review/v0.2.0
-- monthly-close-control-plane/v0.2.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v0.2.0
-- review-ready-gate/v0.2.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v0.2.0
+- monthly-close-control-plane/v0.2.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v0.2.0
+- review-ready-gate/v0.2.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v0.2.0
 - v0.3.1: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.3.1
 - aus-accounting-mcp/v0.2.12: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.2.12
 - payday-super-checker/v0.1.9: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v0.1.9
 - solomons-sword/v0.1.10: https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v0.1.10
 - the-wip-tally/v0.1.3: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v0.1.3
 - div7a-loan-review/v0.1.6: https://github.com/ryanduguid/australian-accounting/releases/tag/div7a-loan-review/v0.1.6
-- review-ready-gate/v0.1.10: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v0.1.10
-- xero-trial-balance-export/v0.1.14: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v0.1.14
+- review-ready-gate/v0.1.10: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v0.1.10
+- xero-trial-balance-export/v0.1.14: https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v0.1.14
 - v0.3.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.3.0
 - aus-accounting-mcp/v0.2.11: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.2.11
 - ato-benchmark-compare/v0.1.11: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v0.1.11
 - aus-accounting-mcp/v0.2.10: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.2.10
 - payday-super-checker/v0.1.8: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v0.1.8
 - ato-benchmark-compare/v0.1.10: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v0.1.10
-- review-ready-gate/v0.1.9: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v0.1.9
-- xero-trial-balance-export/v0.1.13: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v0.1.13
+- review-ready-gate/v0.1.9: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v0.1.9
+- xero-trial-balance-export/v0.1.13: https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v0.1.13
 - div7a-loan-review/v0.1.5: https://github.com/ryanduguid/australian-accounting/releases/tag/div7a-loan-review/v0.1.5
 - solomons-sword/v0.1.9: https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v0.1.9
-- review-ready-gate/v0.1.8: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v0.1.8
-- xero-trial-balance-export/v0.1.12: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v0.1.12
+- review-ready-gate/v0.1.8: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v0.1.8
+- xero-trial-balance-export/v0.1.12: https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v0.1.12
 - solomons-sword/v0.1.8: https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v0.1.8
 - the-exchequer-tally/v0.1.7: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v0.1.7
 - the-wip-tally/v0.1.2: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v0.1.2
@@ -7875,10 +7877,10 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - aus-accounting-mcp/v0.2.8: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.2.8
 - aus-accounting-mcp/v0.2.7: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.2.7
 - aus-accounting-mcp/v0.2.6: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.2.6
-- xero-trial-balance-export/v0.1.11: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v0.1.11
+- xero-trial-balance-export/v0.1.11: https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v0.1.11
 - ato-benchmark-compare/v0.1.9: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v0.1.9
 - payday-super-checker/v0.1.7: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v0.1.7
-- review-ready-gate/v0.1.7: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v0.1.7
+- review-ready-gate/v0.1.7: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v0.1.7
 - div7a-loan-review/v0.1.4: https://github.com/ryanduguid/australian-accounting/releases/tag/div7a-loan-review/v0.1.4
 - solomons-sword/v0.1.7: https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v0.1.7
 - the-exchequer-tally/v0.1.6: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v0.1.6
@@ -7896,7 +7898,7 @@ Source: https://duguid.com.au/tools/monthly-close-controls/
 
 Monthly Close Controls compares current and prior Xero-shaped trial balance CSVs and writes an exception report for a human reviewer.
 
-Current release monthly-close-control-plane v2.1.0, 25 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 11 September 2026. Last reviewed 25 December 2026.
+Current release monthly-close-control-plane v2.1.0, 25 December 2026, from the MonthEndgame repository. Release licence: GNU Affero General Public License v3.0 or later. Published 11 September 2026. Last reviewed 25 December 2026.
 
 Delivery
 
@@ -8051,19 +8053,19 @@ No. PASS means the configured checks passed on the supplied inputs. A human stil
 
 ## Links
 
-- v2.1.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v2.1.0
-- accounting-review-pipeline: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/monthly-close-control-plane
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v2.1.0/packages/monthly-close-control-plane/LICENSE
+- v2.1.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v2.1.0
+- MonthEndgame: https://github.com/ryanduguid/MonthEndgame/tree/main/packages/monthly-close-control-plane
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/MonthEndgame/blob/monthly-close-control-plane/v2.1.0/packages/monthly-close-control-plane/LICENSE
 - Inspect the 9 exceptions: https://duguid.com.au/tools/monthly-close-controls/#worked-example
 - Run the example: https://duguid.com.au/tools/monthly-close-controls/#get-it
 - Download the generated exceptions.csv: https://duguid.com.au/assets/examples/monthly-close/exceptions.csv
-- complete fictional input files at the v1.9.0 tag: https://github.com/ryanduguid/accounting-review-pipeline/tree/monthly-close-control-plane/v1.9.0/packages/monthly-close-control-plane/examples
+- complete fictional input files at the v1.9.0 tag: https://github.com/ryanduguid/MonthEndgame/tree/monthly-close-control-plane/v1.9.0/packages/monthly-close-control-plane/examples
 - Download the generated client-queries.csv: https://duguid.com.au/assets/examples/monthly-close/client-queries.csv
-- captured manager case study: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.9.0/packages/monthly-close-control-plane/docs/manager-case-study.md
+- captured manager case study: https://github.com/ryanduguid/MonthEndgame/blob/monthly-close-control-plane/v1.9.0/packages/monthly-close-control-plane/docs/manager-case-study.md
 - Xero trial balance exporter: https://duguid.com.au/tools/xero-trial-balance/
-- v1.9.0 documentation: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.9.0/packages/monthly-close-control-plane/README.md
-- release guide: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v2.1.0/packages/monthly-close-control-plane/RELEASING.md
-- Open an issue: https://github.com/ryanduguid/accounting-review-pipeline/issues
+- v1.9.0 documentation: https://github.com/ryanduguid/MonthEndgame/blob/monthly-close-control-plane/v1.9.0/packages/monthly-close-control-plane/README.md
+- release guide: https://github.com/ryanduguid/MonthEndgame/blob/monthly-close-control-plane/v2.1.0/packages/monthly-close-control-plane/RELEASING.md
+- Open an issue: https://github.com/ryanduguid/MonthEndgame/issues
 - Report a correction: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml
 - Check a workpaper pack before manager review: https://duguid.com.au/tools/workpaper-review-gate/
 - What Monthly Close Controls refuses: https://duguid.com.au/tools/refusals/#monthly-close-controls

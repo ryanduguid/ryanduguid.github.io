@@ -1,7 +1,7 @@
 # Review preview provenance
 
 Both captures use the unchanged fictional fixtures in
-accounting-review-pipeline. No client records or live APIs were used.
+MonthEndgame. No client records or live APIs were used.
 
 Monthly Close Controls source: 1ce98d50f1c81d9f9873d47986a33a42f40f4e96,
 packages/monthly-close-control-plane, the unreleased native 1.0.0 source.

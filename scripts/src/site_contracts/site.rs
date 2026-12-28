@@ -1159,14 +1159,19 @@ pub fn check_evaluation_packs(root: &Path) -> Result<Vec<String>, String> {
                 }
             }
         }
+        let evidence_urls = expected.release.evidence_urls().to_vec();
+        let primary_source_urls: Vec<String> = expected
+            .primary_source_urls
+            .iter()
+            .map(|s| (*s).to_owned())
+            .collect();
         for (section_id, configured) in [
-            ("versions", expected.product_evidence_urls),
-            ("primary-sources", expected.primary_source_urls),
+            ("versions", &evidence_urls),
+            ("primary-sources", &primary_source_urls),
         ] {
             let actual = core::anchor_hrefs(&core::section_html(&article, section_id));
-            let configured: Vec<String> = configured.iter().map(|s| (*s).to_owned()).collect();
-            let missing = counter_sub(&configured, &actual);
-            let unexpected = counter_sub(&actual, &configured);
+            let missing = counter_sub(configured, &actual);
+            let unexpected = counter_sub(&actual, configured);
             if !missing.is_empty() || !unexpected.is_empty() {
                 failures.push(format!(
                     "{rel}: #{section_id} evidence hrefs must match exactly once; missing {}; unexpected {}",
@@ -1175,7 +1180,7 @@ pub fn check_evaluation_packs(root: &Path) -> Result<Vec<String>, String> {
                 ));
             }
         }
-        let repository = py::casefold(expected.product_repository);
+        let repository = py::casefold(&expected.release.repository_url());
         let repository = repository
             .strip_prefix("https://")
             .unwrap_or(&repository)
@@ -1185,19 +1190,13 @@ pub fn check_evaluation_packs(root: &Path) -> Result<Vec<String>, String> {
             .filter(|h| py::casefold(h).contains(&repository))
             .cloned()
             .collect();
-        let mut global: Vec<String> = expected
-            .product_evidence_urls
-            .iter()
-            .map(|s| (*s).to_owned())
-            .collect();
+        let mut global = evidence_urls;
         global.extend(
-            expected
-                .primary_source_urls
-                .iter()
-                .filter(|h| py::casefold(h).contains(&repository))
-                .map(|s| (*s).to_owned()),
+            primary_source_urls
+                .into_iter()
+                .filter(|h| py::casefold(h).contains(&repository)),
         );
-        let commit = expected.permanent_commit;
+        let commit = expected.release.commit;
         let version_hrefs = core::anchor_hrefs(&core::section_html(&article, "versions"));
         for href in &product_hrefs {
             if !version_hrefs.contains(href) {
@@ -1248,7 +1247,7 @@ pub fn check_evaluation_packs(root: &Path) -> Result<Vec<String>, String> {
             while lines.last().is_some_and(|l| l.is_empty()) {
                 lines.pop();
             }
-            let configured = expected.reproduction_recipe;
+            let configured = expected.reproduction_recipe();
             if lines.len() != configured.len() {
                 failures.push(format!(
                     "{rel}: #reproduce must contain the configured {}-line recipe, found {} lines",
@@ -1257,7 +1256,7 @@ pub fn check_evaluation_packs(root: &Path) -> Result<Vec<String>, String> {
                 ));
             } else if let Some((number, (actual, wanted))) = lines
                 .iter()
-                .zip(configured)
+                .zip(&configured)
                 .enumerate()
                 .find(|(_, (a, w))| a != w)
             {
