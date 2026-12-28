@@ -421,9 +421,9 @@ test('Copy result gives the name, year, inputs, rows, sources and share link of 
   await page.keyboard.press('Enter');
   await expect(form.getByRole('status').filter({ hasText: 'Result copied, with this page’s address and any source links.' })).toBeVisible();
   const copied = await page.evaluate(() => window.__copied);
-  expect(copied).toMatch(/^FBT car calculator\n\nInputs: FBT year ending 31 March 2027, statutory formula, cost price \$60,000\.00, /);
-  expect(copied).toContain('\nTaxable value: $4,983.56\n');
-  expect(copied).toContain('FBT at 47%: $4,872.43');
+  expect(copied).toMatch(/^FBT car calculator\n\nInputs: FBT year ending 31 March 2027, both methods compared, cost price \$50,000\.00, /);
+  expect(copied).toContain('\nTaxable value: $2,895.00\n');
+  expect(copied).toContain('FBT at 47%: $2,830.45');
   expect(copied).toMatch(/\n\nSources:\nFringe Benefits Tax Assessment Act 1986: https:\/\/www\.legislation\.gov\.au\//);
   expect(copied.split('\n\n').at(-1)).toMatch(/\/tools\/business-calculators\/fbt-car\/#v=1&calc=fbt-car&/);
   await form.getByLabel('Days used or available for private use').fill('100');
@@ -823,21 +823,40 @@ test('ETP withholding takes the date of birth and works both caps offline', asyn
   await expect(form.locator('.field-error')).toHaveText('Enter 150 or less.');
 });
 
-test('FBT car works the operating cost method at the Type 2 gross-up offline', async ({ page, context }) => {
+test('FBT car compares both methods at the Type 2 gross-up offline', async ({ page, context }) => {
   const form = await openOffline(page, context, 'fbt-car');
-  await form.getByLabel('Operating cost, elected, with log book records').check();
-  await form.getByLabel('Cost price, including GST, dealer delivery and accessories fitted at purchase (AUD)').fill('50000');
-  await form.getByLabel('Days used or available for private use').fill('365');
-  await form.getByLabel('Operating costs for the year (AUD)').fill('19580');
-  await form.getByLabel('Business use percentage').fill('75');
-  await form.getByLabel('Employee contributions for the year (AUD)').fill('2000');
+  const compared = form.getByRole('region', { name: 'Methods compared' });
+  const row = name => compared.getByRole('row', { name }).getByRole('cell');
+  await expect(form.getByLabel('Compare both: operating cost needs an election and log book records')).toBeChecked();
+  await expect(compared).toBeHidden();
+  await form.getByLabel('Cost price, including GST, dealer delivery and accessories fitted at purchase (AUD)').fill('48000');
+  await form.getByLabel('Days used or available for private use').fill('300');
+  await form.getByLabel('Operating costs for the year (AUD)').fill('21000');
+  await form.getByLabel('Business use percentage').fill('70');
+  await form.getByLabel('Employee contributions for the year (AUD)').fill('1500');
   await form.getByLabel('No: Type 2 gross-up, 1.8868').check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   expect(await resultText(form.locator('output'))).toBe(
-    'Inputs: FBT year ending 31 March 2027, operating cost method, cost price $50,000.00, later non-business accessories $0.00, first held on or after 1 April 2022, '
-    + '365 days of 365 available for private use, operating costs $19,580.00 at 75% business use, employee contributions $2,000.00, '
-    + 'Type 2 gross-up. Base value: $50,000.00. Statutory formula taxable value: $8,000.00. Operating cost taxable value: $2,895.00. '
-    + 'Taxable value: $2,895.00. Grossed-up taxable value: $5,462.26. FBT at 47%: $2,567.26.');
+    'Inputs: FBT year ending 31 March 2027, both methods compared, cost price $48,000.00, later non-business accessories $0.00, first held on or after 1 April 2022, '
+    + '300 days of 365 available for private use, operating costs $21,000.00 at 70% business use, employee contributions $1,500.00, '
+    + 'Type 2 gross-up. Base value: $48,000.00. Statutory formula taxable value: $6,390.41. Operating cost taxable value: $4,800.00. '
+    + 'Method that applies: Operating cost. Taxable value: $4,800.00. Grossed-up taxable value: $9,056.60. FBT at 47%: $4,256.60. '
+    + 'The operating cost value applies only if the employer elects that method, and without log book and odometer records the business use percentage is nil.');
+  await expect(row('Statutory formula')).toHaveText(['$6,390.41', '$5,666.97']);
+  await expect(row('Operating cost')).toHaveText(['$4,800.00', '$4,256.60']);
+  // With no business use the statutory value is lower, so it applies whatever the election.
+  await form.getByLabel('Business use percentage').fill('0');
+  await expect(compared).toBeHidden();
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output')).toContainText('Method that applies: Statutory formula.');
+  await expect(form.locator('output')).toContainText('FBT at 47%: $5,666.97.');
+  await expect(form.locator('output')).toContainText('The statutory formula value is lower, so it applies under subsection 10(5).');
+  await expect(row('Operating cost')).toHaveText(['$19,500.00', '$17,292.45']);
+  await form.getByLabel('Statutory formula only').check();
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output')).toContainText('FBT at 47%: $5,666.97.');
+  await expect(compared).toBeHidden();
+  await form.getByLabel('Compare both').check();
   // A percentage limit reads as a figure, not as dollars.
   await form.getByLabel('Business use percentage').fill('101');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
@@ -1045,6 +1064,10 @@ test('FBT expense payment refuses the otherwise deductible rule in-house, then w
 
 test('FBT car exempts an eligible electric car and keeps its value reportable offline', async ({ page, context }) => {
   const form = await openOffline(page, context, 'fbt-car');
+  await form.getByLabel('Statutory formula only').check();
+  await form.getByLabel('Cost price, including GST, dealer delivery and accessories fitted at purchase (AUD)').fill('60000');
+  await form.getByLabel('Days used or available for private use').fill('182');
+  await form.getByLabel('Employee contributions for the year (AUD)').fill('1000');
   await form.getByLabel('Battery electric').check();
   await form.getByLabel('First day held and used').fill('2026-07-01');
   await form.getByLabel('First retail sale').fill('2026-07-01');
@@ -1077,6 +1100,11 @@ test('FBT car exempts an eligible electric car and keeps its value reportable of
   await expect(form.locator('output')).toContainText('first sold at retail 1 April 2027 after the FBT year, so after every benefit in it, ');
   await expect(form.locator('output')).toContainText('Electric cars exemption, section 8A: applies.');
   await expect(form.locator('output')).toContainText('FBT at 47%: $0.00.');
+  // An exempt car has no FBT to compare by either method.
+  await form.getByLabel('Compare both').check();
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output')).toContainText('FBT at 47%: $0.00.');
+  await expect(form.getByRole('region', { name: 'Methods compared' }).getByRole('cell')).toHaveText(['$0.00', '$0.00', '$0.00', '$0.00']);
 });
 
 test('FBT car asks a phone only the questions for its car and method, and a hidden answer changes nothing', async ({ page }) => {
@@ -1099,10 +1127,14 @@ test('FBT car asks a phone only the questions for its car and method, and a hidd
     await expect.poll(() => page.evaluate(() => window.__copied)).not.toBe('');
     return page.evaluate(() => window.__copied);
   };
-  const petrol = await calculate();
-  expect(petrol).toContain('FBT at 47%: $4,872.43.');
+  expect(await asked()).toBe(10);
+  await form.getByLabel('Statutory formula only').check();
+  const noExamples = text => text.split(' Example values still')[0];
+  const noExampleBlock = text => text.replace(/Example values still in the form: .*\n\n/, '');
+  const petrol = noExamples(await calculate());
+  expect(petrol).toContain('FBT at 47%: $7,821.61.');
   expect(await asked()).toBe(8);
-  const [petrolCopy, petrolLink] = [await copied('Copy result'), await copied('Copy share link')];
+  const [petrolCopy, petrolLink] = [noExampleBlock(await copied('Copy result')), await copied('Copy share link')];
   expect(petrolCopy).not.toContain('https://www.ato.gov.au/tax-rates-and-codes/luxury-car-tax-rate-and-thresholds');
   expect(petrolLink).not.toMatch(/f\.(?:costs|business-use|current-employee|first-|lct-value|other-supply|hybrid-)/);
 
@@ -1112,16 +1144,16 @@ test('FBT car asks a phone only the questions for its car and method, and a hidd
   await form.getByLabel('Plug-in hybrid electric').check();
   expect(await asked()).toBe(16);
   await form.getByRole('group', { name: /^A new commitment made from 1 April 2025/ }).getByLabel('Yes').check();
-  await form.getByLabel('Operating cost, elected').check();
+  await form.getByLabel('Compare both').check();
   expect(await asked()).toBe(18);
   await form.getByLabel('Operating costs for the year (AUD)').fill('5555');
 
   // Back to a petrol car by the statutory formula: the result, copy and link are the first ones again.
-  await form.getByLabel('Statutory formula').check();
+  await form.getByLabel('Statutory formula only').check();
   await form.getByLabel('Petrol, diesel or other').check();
   expect(await asked()).toBe(8);
-  expect((await calculate()).split(' Example values still')[0]).toBe(petrol);
-  expect((await copied('Copy result')).replace(/Example values still in the form: .*\n\n/, '')).toBe(petrolCopy);
+  expect(noExamples(await calculate())).toBe(petrol);
+  expect(noExampleBlock(await copied('Copy result'))).toBe(petrolCopy);
   expect(await copied('Copy share link')).toBe(petrolLink);
   // An answer given earlier is kept for a visitor who changes back.
   await form.getByLabel('Battery electric').check();
@@ -1129,18 +1161,18 @@ test('FBT car asks a phone only the questions for its car and method, and a hidd
   expect(await calculate()).toContain('Electric cars exemption, section 8A: does not apply.');
 
   // A link and a file made when every question was on show hold all 18 answers and still give their result.
-  const inputs = { method: 'statutory', cost: '60000', accessories: '0', reduced: 'no', days: '182', costs: '5555', 'business-use': '33',
-    contribution: '1000', type: '1', kind: 'other', 'current-employee': 'no', 'first-used': '2020-01-01', 'first-sale': '2020-01-01',
+  const inputs = { method: 'statutory', cost: '50000', accessories: '0', reduced: 'no', days: '365', costs: '5555', 'business-use': '33',
+    contribution: '2000', type: '1', kind: 'other', 'current-employee': 'no', 'first-used': '2020-01-01', 'first-sale': '2020-01-01',
     'lct-value': '250000', 'other-supply': 'yes', 'hybrid-committed': 'yes', 'hybrid-new': 'yes', 'hybrid-exempt-before': 'yes' };
   const link = new URLSearchParams({ v: '1', calc: 'fbt-car', ...Object.fromEntries(Object.entries(inputs).map(([name, text]) => [`f.${name}`, text])) });
   await page.goto('/tools/business-calculators/fbt-car-parking/');
   await page.goto(`${path}#${link}`);
   await expect(form.getByText('Shared scenario loaded and calculated.')).toBeVisible();
-  expect(await resultText(form.locator('output'))).toContain(petrol.slice(0, petrol.indexOf('FBT at 47%: $4,872.43.')));
+  expect(await resultText(form.locator('output'))).toContain(petrol.slice(0, petrol.indexOf('FBT at 47%: $7,821.61.')));
   await form.getByLabel('Import JSON').setInputFiles({ name: 'fbt-car-scenario.json', mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify({ schemaVersion: 1, calculator: 'fbt-car', inputs })) });
   await expect(form.getByText('Scenario loaded and calculated.', { exact: true })).toBeVisible();
-  expect(await resultText(form.locator('output'))).toContain('FBT at 47%: $4,872.43.');
+  expect(await resultText(form.locator('output'))).toContain('FBT at 47%: $7,821.61.');
   expect(await copied('Copy share link')).toBe(petrolLink);
   await page.getByRole('link', { name: 'FBT car parking calculator' }).click();
   await expect(page).toHaveURL(/\/fbt-car-parking\/$/);

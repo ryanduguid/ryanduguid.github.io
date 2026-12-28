@@ -282,7 +282,7 @@ export function gicPaymentPlanTool(kit, gicPaymentPlan) {
   const { text, choice, whole, record, tool, dollars, CALCULATORS } = kit;
   return tool({
     name: 'calculate_gic_payment_plan',
-    title: 'GIC payment plan calculator',
+    title: 'ATO payment plan calculator',
     description: 'Cost in AUD of paying an ATO tax debt by equal weekly, fortnightly or monthly instalments against paying in '
       + 'full on the first instalment day, with general interest charge compounding daily under TAA 1953 ss 8AAC and 8AAD. '
       + 'Uses published ATO GIC rates from 1 July 1999 to 31 March 2027 and requires assumedAnnualRate for later days. '

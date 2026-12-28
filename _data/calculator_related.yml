@@ -112,8 +112,6 @@ rental-property:
 div7a:
   - label: Division 7A benchmark interest rate
     url: /rates/div7a-benchmark-rate/
-  - label: Division 7A loan schedule calculator
-    url: /tools/business-calculators/div7a-schedule/
   - label: Companies and trusts questions
     url: /tools/accounting-questions/company-compliance/
   - label: Unpaid trust distributions to a company
@@ -234,7 +232,7 @@ gic-payment-plan:
 ato-penalties-interest:
   - label: General interest charge rate
     url: /rates/general-interest-charge/
-  - label: GIC payment plan calculator
+  - label: ATO payment plan calculator
     url: /tools/business-calculators/gic-payment-plan/
   - label: Objection deadline checker
     url: /tools/business-calculators/objection-deadline/
@@ -362,7 +360,7 @@ super-benefit-tax:
     url: /tools/individual-tax/super-projection/
   - label: Division 296 tax calculator
     url: /tools/business-calculators/division-296/
-  - label: Redundancy and ETP withholding
+  - label: ETP and redundancy tax calculator
     url: /tools/business-calculators/termination-payment/
   - label: Super crystallisation calculator for the tax free amount fixed at 30 June 2007
     url: /tools/individual-tax/super-crystallisation/
@@ -374,7 +372,7 @@ termination-payment:
   - label: Payroll and super questions
     url: /tools/accounting-questions/payroll-super/
 unused-leave:
-  - label: Redundancy and ETP withholding
+  - label: ETP and redundancy tax calculator
     url: /tools/business-calculators/termination-payment/
   - label: Long service leave calculator
     url: /tools/business-calculators/long-service-leave/
@@ -560,7 +558,7 @@ bonus-withholding:
     url: /tools/individual-tax/take-home-pay/
   - label: PAYG withholding coefficients
     url: /rates/payg-withholding/
-  - label: Redundancy and ETP withholding
+  - label: ETP and redundancy tax calculator
     url: /tools/business-calculators/termination-payment/
 salary-packaging:
   - label: FBT rate and gross-up rates
