@@ -75,7 +75,7 @@ The Xero trial balance CSV exporter reads an as-at trial balance to a local CSV 
 ## Links
 
 - Xero trial balance CSV export: https://duguid.com.au/tools/xero-trial-balance/
-- released native exporter, v1.0.3: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.3
+- released native exporter, v1.0.3: https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v1.0.3
 - Open the Xero installation and first run guide: https://duguid.com.au/tools/xero-trial-balance/#get-it
 - Starter plan: https://developer.xero.com/pricing
 - exempt from this pricing: https://developer.xero.com/faq/pricing-and-policy-updates

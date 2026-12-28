@@ -49,7 +49,7 @@ LinkedIn | linkedin.com/in/ryan-duguid
 I build accounting tools that let a second person trace the inputs, calculation and review decision. Three examples show the work in different forms:
 
 - Cash flow modelling. The Lumbridge profit and cash flow example connects a fictional business’s profit, receipt dates and available cash through an Excel forecast and management briefing.
-- Month-end review. The accounting review pipeline turns trial balance files into inspectable exceptions, including a creditors difference and a financial year comparison warning.
+- Month-end review. MonthEndgame turns trial balance files into inspectable exceptions, including a creditors difference and a financial year comparison warning.
 - Excel implementation. Ozzit provides native LAMBDA functions with editable examples and visible arithmetic.
 
 These examples use fictional data. Their evidence covers only the supplied cases and stated limits, and claims no client outcome.
@@ -121,7 +121,7 @@ I write and maintain this site in my own time and on my own equipment.
 - Xero trial balance export and review workflow: https://duguid.com.au/tools/xero-trial-balance/
 - github.com/ryanduguid: https://github.com/ryanduguid
 - Lumbridge profit and cash flow example: https://duguid.com.au/examples/profit-vs-cash-flow/
-- accounting review pipeline: https://duguid.com.au/evaluate/#month-end-preview
+- MonthEndgame: https://duguid.com.au/evaluate/#month-end-preview
 - Ozzit: https://github.com/ryanduguid/Ozzit
 - Payday Super checker: https://duguid.com.au/tools/payday-super/
 - ATO benchmark comparison: https://duguid.com.au/tools/ato-benchmarks/

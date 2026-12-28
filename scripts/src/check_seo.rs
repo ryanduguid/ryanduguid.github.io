@@ -20,15 +20,26 @@ fn check_in_order<T: Sync, R: Send>(
     check: impl Fn(&T) -> R + Sync,
 ) -> Vec<R> {
     let chunks = pages.chunks(pages.len().div_ceil(workers).max(1));
-    let mut reports: Vec<Vec<R>> = Vec::new();
-    reports.resize_with(chunks.len(), Vec::new);
     std::thread::scope(|scope| {
-        for (chunk, output) in chunks.zip(&mut reports) {
-            let check = &check;
-            scope.spawn(move || output.extend(chunk.iter().map(check)));
+        let check = &check;
+        let mut jobs = Vec::with_capacity(chunks.len());
+        for (i, chunk) in chunks.enumerate() {
+            let run = move || -> Vec<_> { chunk.iter().map(check).collect() };
+            // Keep one chunk on this thread. It also covers any worker the OS refuses.
+            let worker = if i == 0 {
+                None
+            } else {
+                std::thread::Builder::new().spawn_scoped(scope, run).ok()
+            };
+            jobs.push((run, worker));
         }
-    });
-    reports.into_iter().flatten().collect()
+        jobs.into_iter()
+            .flat_map(|(run, worker)| match worker {
+                Some(handle) => handle.join().expect("a worker panicked"),
+                None => run(),
+            })
+            .collect()
+    })
 }
 
 fn check_pages(
@@ -171,6 +182,13 @@ fn check_orphan_pages(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_single_worker_checks_pages_on_the_calling_thread() {
+        let caller = std::thread::current().id();
+        let ids = check_in_order(&[1, 2, 3], 1, |_| std::thread::current().id());
+        assert_eq!(ids, [caller; 3]);
+    }
 
     #[test]
     fn page_results_keep_input_order_across_uneven_chunks_and_errors() {

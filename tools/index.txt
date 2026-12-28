@@ -257,7 +257,7 @@ OpenAccountants tax guides for coding agents Xero Python SDK (official) Xero Nod
 - Works with Xero, MYOB and Claude: https://duguid.com.au/works-with/
 - Xero trial balance CSV export tool: https://duguid.com.au/tools/xero-trial-balance/
 - Try an example: https://duguid.com.au/evaluate/xero-trial-balance-integrity/
-- Source code: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export
+- Source code: https://github.com/ryanduguid/MonthEndgame/tree/main/packages/xero-trial-balance-export
 - Subcontractor ledger skills for construction and mining: https://duguid.com.au/tools/subcontractor-ledgers/
 - Evaluation procedure: https://duguid.com.au/tools/subcontractor-ledgers/#reproduce
 - Source code: https://github.com/ryanduguid/australian-accounting-skills
@@ -281,9 +281,9 @@ OpenAccountants tax guides for coding agents Xero Python SDK (official) Xero Nod
 - Try an example: https://duguid.com.au/tools/ozzit/#worked-example
 - Source code: https://github.com/ryanduguid/Ozzit
 - Try an example: https://duguid.com.au/evaluate/manager-review-gate/
-- Source code: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/review-ready-gate
+- Source code: https://github.com/ryanduguid/MonthEndgame/tree/main/packages/review-ready-gate
 - Try an example: https://duguid.com.au/tools/monthly-close-controls/#worked-example
-- Source code: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/monthly-close-control-plane
+- Source code: https://github.com/ryanduguid/MonthEndgame/tree/main/packages/monthly-close-control-plane
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
 - Try an example: https://duguid.com.au/tools/australian-tax-ai-agents/#try-example
 - Source code: https://github.com/ryanduguid/australian-accounting/tree/main/apps/aus-accounting-mcp
@@ -296,8 +296,8 @@ OpenAccountants tax guides for coding agents Xero Python SDK (official) Xero Nod
 - known limitations: https://duguid.com.au/tools/limitations/
 - AI governance for accounting firms: https://duguid.com.au/tools/ai-governance-accounting-firms/
 - Download Ozzit (Excel workbook): https://duguid.com.au/tools/ozzit/#download
-- Power Query and VBA ledger toolkit: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/adapters/accounting-excel-toolkit
-- Power BI accounting project: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/apps/australian-accounting-power-bi
+- Power Query and VBA ledger toolkit: https://github.com/ryanduguid/MonthEndgame/tree/main/adapters/accounting-excel-toolkit
+- Power BI accounting project: https://github.com/ryanduguid/MonthEndgame/tree/main/apps/australian-accounting-power-bi
 - Tax prompt guide and refusal examples: https://duguid.com.au/tools/refusals/#drdebits
 - OpenAccountants tax guides for coding agents: https://github.com/openaccountants/openaccountants
 - Xero Python SDK (official): https://github.com/XeroAPI/xero-python
