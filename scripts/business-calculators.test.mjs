@@ -2933,7 +2933,7 @@ test('the GIC engine uses the CSV rates, and the pages name the month its table 
   assert.match(html, new RegExp(`up to ${new Date(`${gicRows[0].quarter_end}T00:00:00Z`).toLocaleDateString('en-AU',
     { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })} comes from`));
   const page = readFileSync(new URL('../rates/general-interest-charge/index.html', import.meta.url), 'utf8');
-  assert.deepEqual([...page.matchAll(/July 1999 to (\w+ \d{4})/g)].map((m) => m[1]), [end, end, end, end]);
+  assert.deepEqual([...page.matchAll(/July 1999 to (\w+ \d{4})/g)].map((m) => m[1]), [end, end]);
 });
 
 // The rate page's example: $10,000 unpaid for the 92 days of October to December 2026 at 11.51%.

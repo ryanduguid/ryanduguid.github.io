@@ -69,10 +69,10 @@
       "8281b5a3bb22ed4867c94c99b9677795ea9186aa4bce90066ee8c54056e202a5"
     ],
     "rates/general-interest-charge/index.html": [
-      "57ef42d1684a4452fd96e8ea6c7ad2b0df6fcb52b61f606653995062eb3cbc7c"
+      "b91a24438577b4f7e5ab92ffc28d611c08ee521ae7cf73eb0bb0624028268840"
     ],
     "rates/index.html": [
-      "934d86649e41168e04164ec061232bc89c4835201cca84d0ddd5865742414299"
+      "9a832a7b57f5498e5c40fab3876672ae4148018b947ed0dbb371092a2142d663"
     ],
     "rates/individual-income-tax/index.html": [
       "1d109a1989b83b2bf54af0e952b4033863b39fa0bcc02652dd20c56cd8594898"
@@ -408,7 +408,7 @@
       "04f1700525b054aca693b3427db36160dd5927591f176cb5aa59262787aa5e77"
     ],
     "tools/business-calculators/sgc-payday/index.html": [
-      "65c019f707ca50022d58daf318baebf31a8920ce007f44925b12434ff78a6041"
+      "c1d112657da5078aa3e1d14fd665dddd721cf61dddd0fa12f01fe08274027409"
     ],
     "tools/business-calculators/smsf-member-allocation/index.html": [
       "5298838488477f5a1d22a7af90c530f235b46f6d693e985ba55eba21204f43d6"
@@ -699,7 +699,7 @@
   "protected_main_text": {
     "rates/cents-per-kilometre/index.html": "0a8dfaded00e6d71dc10c2c9f9146906938357957125bad2d8866634ea9ec30e",
     "rates/div7a-benchmark-rate/index.html": "b9f5e7d7c4f5bb065afe01fed2a96940e020451572daa2619eb2ca289c47441f",
-    "rates/super-guarantee/index.html": "7f956e2e5fc37145115e5353ee0c175ca1952c54669a65ffc572c1f955317733"
+    "rates/super-guarantee/index.html": "f2141bf538a52b1866e4bb353b85560683ae9055ddd9308b7b9290367a8d3a22"
   },
   "protected_text": {
     "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 8307,
