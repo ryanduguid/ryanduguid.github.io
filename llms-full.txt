@@ -1270,9 +1270,7 @@ These records link to the maintained source instead of repeating rates, threshol
 
 ## Data and privacy boundary
 
-The calculation engines and MCP server run locally. Installation downloads packages. If you use a cloud-backed AI host, supplied arguments, tool results and local library excerpts may be sent to that host’s model provider. Check the host’s configuration and data handling before supplying information.
-
-You may use de-identified client figures in the local tools. If you connect one to a cloud AI app, its provider receives the inputs and results, so get the client’s permission first. Use only public or fictional data with the hosted connector. Never send tax file numbers to either. The permission rule follows TPB(GS) 55/2026, paragraphs 20 to 26, which covers any information about a client’s affairs.
+The calculation engines and MCP server run locally. Installation downloads packages. If you use a cloud-backed AI host, supplied arguments, tool results and local library excerpts may be sent to that host’s model provider. Check the host’s configuration and data handling before supplying information. See when you may use client figures.
 
 The optional LodgeiT calculator adapter is separate, unreleased development code and off by default. It makes network calls only with explicit enablement, a configured base URL and an allowed host. The standard MCP server does not use it as a fallback. Website hosting and browser data handling have their own boundaries.
 
@@ -1426,7 +1424,7 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - Legislation Corpus: https://github.com/ryanduguid/PaulGoodman
 - Tax Radar AU: https://github.com/ryanduguid/PaulGoodman/blob/main/RADAR.md
 - Coal LSL calculator source list: https://duguid.com.au/tools/coal-lsl-levy/#sources
-- TPB(GS) 55/2026: https://www.tpb.gov.au/tpbgs-552026-use-artificial-intelligence-and-code-professional-conduct
+- when you may use client figures: https://duguid.com.au/privacy/#client-figures
 - LodgeiT calculator adapter: https://github.com/ryanduguid/australian-accounting/tree/19a5824af78cf281ccfc6b8f07f7e21b860ae1a7/apps/lodgeit-calculator-adapter
 - Website hosting and browser data handling: https://duguid.com.au/privacy/
 - ATO benchmark client data control: https://github.com/ryanduguid/australian-accounting/blob/main/packages/ato-benchmark-compare/README.md#client-data
@@ -7171,7 +7169,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
-28 December 2026 | Privacy, Evidence and llms.txt now say when you may use de-identified client figures in the local tools, and when to get the client’s permission first.
+28 December 2026 | Privacy and llms.txt now say when you may use de-identified client figures in the local tools, and when to get the client’s permission first. Evidence links to the rule.
 28 December 2026 | Aus Accounting is now in Claude’s directory. Works with Claude and llms.txt link to the listing.
 28 December 2026 | Privacy now describes the anonymous usage counts planned for hosted connector releases after aus-accounting-connector/v0.4.3: what they will record, what they will leave out and how long they are kept.
 27 December 2026 | Works with Claude now lists when each hosted connector tool stops answering in one place, including the shortfall interest rates. llms.txt and docs/agent-tooling.md link to that list.
@@ -7596,8 +7594,8 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
 - Privacy: https://duguid.com.au/privacy/#client-figures
-- Evidence: https://duguid.com.au/evidence/#data-and-privacy-boundary
 - llms.txt: https://duguid.com.au/llms.txt
+- Evidence: https://duguid.com.au/evidence/#data-and-privacy-boundary
 - Claude’s directory: https://claude.ai/directory/connectors/aus-accounting
 - Works with Claude: https://duguid.com.au/works-with/claude/#quickstart
 - Privacy: https://duguid.com.au/privacy/#connector-usage
@@ -18289,7 +18287,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Victoria: https://www.sro.vic.gov.au/first-home-owner
 - Queensland: https://qro.qld.gov.au/property-concessions-grants/first-home-grant/
 - Western Australia: https://www.wa.gov.au/government/publications/about-the-first-home-owner-grant
-- South Australia: https://www.revenuesa.sa.gov.au/grants-and-concessions/first-home-owners
+- South Australia: https://www.revenuesa.sa.gov.au/FHOG
 - Tasmania: https://www.sro.tas.gov.au/first-home-owner
 - HomeGrown Territory Grant: https://nt.gov.au/property/home-owner-assistance/buy-build-new-home
 - First Home Owner Grant: https://www.revenue.act.gov.au/home-buyer-assistance/first-home-owner-grant
@@ -28441,7 +28439,7 @@ The Excel workbook, file review commands and local accounting server can run on 
 
 If you connect a local tool to a cloud AI app, the app may send your prompt, tool inputs, results and excerpts from files to its model provider. Check the app’s sharing and retention settings before connecting it. See the data and privacy boundary for details.
 
-You may use de-identified client figures in the local tools. If you connect one to a cloud AI app, its provider receives the inputs and results, so get the client’s permission first. Use only public or fictional data with the hosted connector. Never send tax file numbers to either.
+You may use de-identified client figures in the local tools. If you connect one to a cloud AI app, its provider receives the inputs and results, so get the client’s permission first. Use only public or fictional data with the hosted connector. Never send tax file numbers to either. The permission rule follows TPB(GS) 55/2026, paragraphs 20 to 26, for registered tax practitioners.
 
 ## Hosted accounting connector
 
@@ -28503,6 +28501,7 @@ Automated checks find only some barriers. I have not tested the site with screen
 
 - Xero exporter: https://duguid.com.au/tools/xero-trial-balance/
 - data and privacy boundary: https://duguid.com.au/evidence/#data-and-privacy-boundary
+- TPB(GS) 55/2026: https://www.tpb.gov.au/tpbgs-552026-use-artificial-intelligence-and-code-professional-conduct
 - hosted connector: https://duguid.com.au/works-with/claude/
 - Worker: https://github.com/ryanduguid/australian-accounting/tree/main/tools/aus-accounting-connector
 - ranges Anthropic publishes for Claude: https://platform.claude.com/docs/en/api/ip-addresses#outbound-ip-addresses

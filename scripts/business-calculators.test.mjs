@@ -8843,7 +8843,7 @@ test('the deferred tax page opens on 3 items at 30% and dates its sources', () =
   const fields = formDefaults(deferredHtml);
   const result = calculations.deferredTaxResult((name) => fields[name] ?? '', deferredAud);
   assert.deepEqual(exampleFields(result), example.slice(1));
-  for (const cited of ['aasb-112-sep-2023', 'AASB112_08-15_COMPmar20_07-21.pdf', 'AASB18_06-24_AppendixD_0.pdf', 'ad-aasb-112-12-12-dec-2012',
+  for (const cited of ['aasb-112-sep-2023', 'aasb-112-mar-2020', 'AASB18_06-24_AppendixD_0.pdf', 'ad-aasb-112-12-12-dec-2012',
     'C2004A03348/2026-07-01', 'tax-rates-201112-to-202021', 'tax-rates-2025-26', 'read 22 November 2026']) {
     assert.ok(deferredHtml.includes(cited), cited);
   }

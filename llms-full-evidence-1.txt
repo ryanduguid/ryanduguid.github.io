@@ -179,9 +179,7 @@ These records link to the maintained source instead of repeating rates, threshol
 
 ## Data and privacy boundary
 
-The calculation engines and MCP server run locally. Installation downloads packages. If you use a cloud-backed AI host, supplied arguments, tool results and local library excerpts may be sent to that host’s model provider. Check the host’s configuration and data handling before supplying information.
-
-You may use de-identified client figures in the local tools. If you connect one to a cloud AI app, its provider receives the inputs and results, so get the client’s permission first. Use only public or fictional data with the hosted connector. Never send tax file numbers to either. The permission rule follows TPB(GS) 55/2026, paragraphs 20 to 26, which covers any information about a client’s affairs.
+The calculation engines and MCP server run locally. Installation downloads packages. If you use a cloud-backed AI host, supplied arguments, tool results and local library excerpts may be sent to that host’s model provider. Check the host’s configuration and data handling before supplying information. See when you may use client figures.
 
 The optional LodgeiT calculator adapter is separate, unreleased development code and off by default. It makes network calls only with explicit enablement, a configured base URL and an allowed host. The standard MCP server does not use it as a fallback. Website hosting and browser data handling have their own boundaries.
 
@@ -335,7 +333,7 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - Legislation Corpus: https://github.com/ryanduguid/PaulGoodman
 - Tax Radar AU: https://github.com/ryanduguid/PaulGoodman/blob/main/RADAR.md
 - Coal LSL calculator source list: https://duguid.com.au/tools/coal-lsl-levy/#sources
-- TPB(GS) 55/2026: https://www.tpb.gov.au/tpbgs-552026-use-artificial-intelligence-and-code-professional-conduct
+- when you may use client figures: https://duguid.com.au/privacy/#client-figures
 - LodgeiT calculator adapter: https://github.com/ryanduguid/australian-accounting/tree/19a5824af78cf281ccfc6b8f07f7e21b860ae1a7/apps/lodgeit-calculator-adapter
 - Website hosting and browser data handling: https://duguid.com.au/privacy/
 - ATO benchmark client data control: https://github.com/ryanduguid/australian-accounting/blob/main/packages/ato-benchmark-compare/README.md#client-data
