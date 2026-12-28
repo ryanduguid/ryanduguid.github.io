@@ -22,7 +22,9 @@ The accounting questions and depreciation searches put terms and filters in the 
 
 The Excel workbook, file review commands and local accounting server can run on your computer without a model provider. The Xero exporter contacts Xero to read the report you authorise and saves a CSV on your computer.
 
-If you connect a local tool to a cloud AI app, the app may send your prompt, tool inputs, results and excerpts from files to its model provider. Check the app’s sharing and retention settings before connecting it. Use fictional data for trials. See the data and privacy boundary for details.
+If you connect a local tool to a cloud AI app, the app may send your prompt, tool inputs, results and excerpts from files to its model provider. Check the app’s sharing and retention settings before connecting it. See the data and privacy boundary for details.
+
+You may use de-identified client figures in the local tools. If you connect one to a cloud AI app, its provider receives the inputs and results, so get the client’s permission first. Use only public or fictional data with the hosted connector. Never send tax file numbers to either.
 
 ## Hosted accounting connector
 
