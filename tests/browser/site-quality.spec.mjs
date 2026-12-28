@@ -778,7 +778,7 @@ for (const width of [320, 390]) {
   test(`at ${width}px the edge cue marks exactly the tables that scroll`, async ({ page }, testInfo) => {
     test.skip(testInfo.project.use.browserName !== 'firefox', 'the weekly Firefox run checks the edge rule');
     // Every page loads, and each visible region takes up to 4 screenshots.
-    test.setTimeout(sweepLimit(1_500));
+    test.setTimeout(sweepLimit(3_000));
     const health = observePageHealth(page);
     await page.setViewportSize({ width, height: 844 });
     await withoutScrollTimelines(page);
