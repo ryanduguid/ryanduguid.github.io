@@ -606,7 +606,7 @@ Source: https://duguid.com.au/tools/business-calculators/sgc-payday/
 
 # Payday Super due date and SGC calculator
 
-Free, no sign-up: Payday Super due dates in business days, and the super guarantee charge for one employee, each step cited.
+Free, no sign-up: Payday Super due dates and the super guarantee charge for one employee, each step cited.
 
 Published 18 November 2026. Last checked 23 December 2026.
 

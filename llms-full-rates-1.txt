@@ -14,7 +14,9 @@ Source: https://duguid.com.au/rates/
 
 # Rates
 
-Download Australian tax, super and duty rates for 2026-27: all 12 tables as one JSON file, or a CSV for each, such as the income tax rates CSV. Eleven tables hold enacted rates and one lists announced measures, each linked to its source.
+Download Australian tax, super and duty rates for 2026-27: all 12 tables as one JSON file, or a CSV for each, such as the income tax rates CSV.
+
+Eleven tables hold enacted rates and one lists announced measures, each linked to its source.
 
 Rate changes Year-pinned CSVs Depreciation BAS due dates
 
