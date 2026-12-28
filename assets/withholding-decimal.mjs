@@ -43,21 +43,36 @@ export function dec(text) {
 }
 /** @param {number | bigint} n @returns {Q} */
 export const int = (n) => q(BigInt(n));
+/** @type {Map<number, bigint>} */
+const TENS = new Map();
+/** 10 to the power `n`, kept once worked. @param {number} n */
+function ten(n) {
+  const power = TENS.get(n) ?? 10n ** BigInt(n);
+  TENS.set(n, power);
+  return power;
+}
+/** Decimal digits in `n`, above nil. A hexadecimal digit holds 1.204 decimal ones, and base 16 is far quicker to write out
+ * than base 10. @param {bigint} n */
+function digitCount(n) {
+  let count = Math.floor((n.toString(16).length - 1) * 1.2041) + 1;
+  while (n >= ten(count)) count += 1;
+  return count;
+}
 /** The crate's 40-digit working context: a result rounded to 40 significant digits, a half to even, as
  * Python's decimal module does (17 ÷ 6 × 3 is 8.4999…, not 8.5). @param {Q} a @param {boolean} [reduce]
  * @param {number} [digits] @returns {Q} */
 export function context(a, reduce = true, digits = 40) {
   if (a.p === 0n) return { p: 0n, q: 1n };
   const n = a.p < 0n ? -a.p : a.p;
-  let e = String(n).length - String(a.q).length;
-  if (e >= 0 ? n < a.q * 10n ** BigInt(e) : n * 10n ** BigInt(-e) < a.q) e -= 1;
+  let e = digitCount(n) - digitCount(a.q);
+  if (e >= 0 ? n < a.q * ten(e) : n * ten(-e) < a.q) e -= 1;
   const shift = digits - 1 - e;
-  const [num, den] = shift >= 0 ? [n * 10n ** BigInt(shift), a.q] : [n, a.q * 10n ** BigInt(-shift)];
+  const [num, den] = shift >= 0 ? [n * ten(shift), a.q] : [n, a.q * ten(-shift)];
   let r = num / den;
   const rest = 2n * (num - r * den);
   if (rest > den || (rest === den && r % 2n === 1n)) r += 1n;
-  const p = (a.p < 0n ? -r : r) * (shift < 0 ? 10n ** BigInt(-shift) : 1n);
-  const denominator = shift >= 0 ? 10n ** BigInt(shift) : 1n;
+  const p = (a.p < 0n ? -r : r) * (shift < 0 ? ten(-shift) : 1n);
+  const denominator = shift >= 0 ? ten(shift) : 1n;
   return reduce ? q(p, denominator) : { p, q: denominator };
 }
 /** The 4 operations with no 40-digit rounding, which can take a recurring share's exact half cent under it.
