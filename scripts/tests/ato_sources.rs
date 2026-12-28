@@ -561,6 +561,29 @@ fn the_legal_database_home_may_change_but_other_law_pages_may_not() {
     );
 }
 
+const ATO_NOTICES: [&str; 2] = [
+    "Our website is currently unavailable",
+    "Due to a planned shutdown this service is temporarily unavailable",
+];
+
+#[test]
+fn an_ato_notice_is_an_unread_page_even_with_http_200() {
+    for heading in ATO_NOTICES {
+        let notice = format!("\n{heading}\r\n\nPlease try again when the service returns.");
+        let result = classify(PAGE, Some(&page(&notice)), Some(TEXT));
+        assert_eq!(result.failure.as_deref(), Some("ATO service unavailable"));
+        assert!(result.text.is_none() && result.change.is_none() && !result.dead);
+
+        // An article quoting the notice, or a page from another publisher, still counts.
+        let article = format!("{TEXT}\n{heading}");
+        assert_eq!(
+            classify(PAGE, Some(&page(&article)), None).text,
+            Some(article)
+        );
+        assert!(classify(LEVY, Some(&page(&notice)), None).text.is_some());
+    }
+}
+
 #[test]
 fn errors_bad_statuses_empty_text_cut_off_text_and_missing_results_fail() {
     let failure = |page: Option<&Page>| classify(PAGE, page, None).failure.unwrap();
@@ -2022,6 +2045,20 @@ fn a_page_that_reads_again_ends_a_dead_hold_even_when_its_text_changed() {
     // So a later dead read starts a new hold instead of agreeing with the old date.
     assert_eq!(sweep.run(&[(PAGE, "404", TEXT)]).status.code(), Some(0));
     assert_eq!(std::fs::read_to_string(&marker).unwrap(), today);
+}
+
+#[cfg(unix)]
+#[test]
+fn service_notices_leave_the_last_good_baseline_intact() {
+    let sweep = Sweep::new(&[PAGE], None);
+    let baseline = sweep.root.path().join("baseline").join(baseline_file(PAGE));
+    assert_eq!(sweep.run(&[(PAGE, "200", TEXT)]).status.code(), Some(0));
+    for heading in ATO_NOTICES {
+        let notice = format!("{heading}\n\nPlease try again when the service returns.");
+        assert_eq!(sweep.run(&[(PAGE, "200", &notice)]).status.code(), Some(1));
+        assert_eq!(std::fs::read_to_string(&baseline).unwrap(), TEXT);
+    }
+    assert_eq!(sweep.run(&[(PAGE, "200", TEXT)]).status.code(), Some(0));
 }
 
 #[cfg(unix)]
