@@ -43,10 +43,14 @@ export function dec(text) {
 }
 /** @param {number | bigint} n @returns {Q} */
 export const int = (n) => q(BigInt(n));
-/** @type {bigint[]} */
-const TENS = [];
-/** 10 to the power `n`, kept once worked. @param {number} n @returns {bigint} */
-const ten = (n) => (TENS[n] ??= 10n ** BigInt(n));
+/** @type {Map<number, bigint>} */
+const TENS = new Map();
+/** 10 to the power `n`, kept once worked. @param {number} n */
+function ten(n) {
+  const power = TENS.get(n) ?? 10n ** BigInt(n);
+  TENS.set(n, power);
+  return power;
+}
 /** Decimal digits in `n`, above nil. A hexadecimal digit holds 1.204 decimal ones, and base 16 is far quicker to write out
  * than base 10. @param {bigint} n */
 function digitCount(n) {

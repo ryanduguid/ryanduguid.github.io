@@ -25,8 +25,8 @@ const MOST_BENEFITS = 361;
 const DIGITS = 120;
 /** Halvings that take the rate past the last of those digits. */
 const BISECTIONS = 400;
-/** The 4 operations, each rounded to those digits. Fractions stay unreduced: finding common factors took most of the
- * time and changes no value. A divisor here is always above nil. @type {((a: Q, b: Q) => Q)[]} */
+/** The 4 operations, each rounded to those digits. Fractions stay unreduced, as reducing them takes time and changes no
+ * value. A divisor here is always above nil. @type {((a: Q, b: Q) => Q)[]} */
 const [add, sub, mul, div] = [
   (a, b) => context({ p: a.p * b.q + b.p * a.q, q: a.q * b.q }, false, DIGITS),
   (a, b) => context({ p: a.p * b.q - b.p * a.q, q: a.q * b.q }, false, DIGITS),
