@@ -810,57 +810,30 @@ mod tests {
     fn system_checked_overlay_unlinks_before_copy_so_rendered_file_is_preserved() {
         let dir = tempfile::tempdir().expect("tempdir");
         let rendered = dir.path().join("_site");
+        let rel = "assets/social-card-template.svg";
+        let read = |p: &Path| std::fs::read_to_string(p).expect("read file");
         std::fs::create_dir_all(rendered.join("assets")).expect("create assets");
         std::fs::write(rendered.join("index.html"), "<html></html>").expect("write index.html");
-        std::fs::write(
-            rendered.join("assets/social-card-template.svg"),
-            "rendered-content",
-        )
-        .expect("write rendered svg");
+        std::fs::write(rendered.join(rel), "rendered-content").expect("write rendered svg");
         write_overlay(dir.path());
 
         let mut sys = System::new(dir.path());
         let checked = sys.checked(&rendered).expect("sys.checked succeeds");
+        assert_eq!(read(&checked.join(rel)), "source-content");
+        assert_eq!(read(&rendered.join(rel)), "rendered-content");
+        std::fs::write(checked.join(rel), "overwritten").expect("overwrite checked svg");
+        assert_eq!(read(&rendered.join(rel)), "rendered-content");
+        assert_eq!(read(&dir.path().join(rel)), "source-content");
 
-        assert_eq!(
-            std::fs::read_to_string(checked.join("assets/social-card-template.svg"))
-                .expect("read checked svg"),
-            "source-content"
-        );
-        assert_eq!(
-            std::fs::read_to_string(rendered.join("assets/social-card-template.svg"))
-                .expect("read rendered svg"),
-            "rendered-content"
-        );
-        std::fs::write(
-            checked.join("assets/social-card-template.svg"),
-            "overwritten",
-        )
-        .expect("overwrite checked svg");
-        assert_eq!(
-            std::fs::read_to_string(rendered.join("assets/social-card-template.svg"))
-                .expect("read rendered svg preserved"),
-            "rendered-content"
-        );
-        assert_eq!(
-            std::fs::read_to_string(dir.path().join("assets/social-card-template.svg"))
-                .expect("read source svg preserved"),
-            "source-content"
-        );
-        let original = rendered.join("index.html");
-        let page = checked.join("index.html");
+        let (original, page) = (rendered.join("index.html"), checked.join("index.html"));
         let supported = supports_links(&rendered, &checked);
         std::fs::write(&original, "updated").expect("update original");
-        let expected = ["<html></html>", "updated"][usize::from(supported)];
         assert_eq!(
-            std::fs::read_to_string(&page).expect("read checked page"),
-            expected
+            read(&page),
+            ["<html></html>", "updated"][usize::from(supported)]
         );
         std::fs::remove_file(page).expect("remove checked page");
-        assert_eq!(
-            std::fs::read_to_string(original).expect("read original preserved"),
-            "updated"
-        );
+        assert_eq!(read(&original), "updated");
     }
 
     #[test]
