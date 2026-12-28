@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/business-calculators/termination-payment/
 
 # ETP and redundancy tax calculator
 
-Free, no sign-up: the tax-free part of a genuine redundancy payment and the tax to withhold from an employment termination payment (ETP), for 2026-27.
+Free, no sign-up: the tax-free part of a genuine redundancy payment and tax to withhold from an ETP, for 2026-27.
 
 Published 15 November 2026. Last checked 15 November 2026.
 
