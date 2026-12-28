@@ -222,12 +222,12 @@ A refusal shows that a configured gate tripped on the supplied input. It does no
 
 - changelog: https://duguid.com.au/changelog/
 - Workpaper Review Gate: https://duguid.com.au/tools/workpaper-review-gate/
-- examples/bas-not-ready: https://github.com/ryanduguid/accounting-review-pipeline/tree/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/examples/bas-not-ready
-- examples/bas-blocked: https://github.com/ryanduguid/accounting-review-pipeline/tree/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/examples/bas-blocked
-- fictional current_trial_balance.csv: https://github.com/ryanduguid/accounting-review-pipeline/blob/2de565b3ce3916afe718b2b895d5474930030aee/packages/monthly-close-control-plane/examples/current_trial_balance.csv
+- examples/bas-not-ready: https://github.com/ryanduguid/MonthEndgame/tree/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/examples/bas-not-ready
+- examples/bas-blocked: https://github.com/ryanduguid/MonthEndgame/tree/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/examples/bas-blocked
+- fictional current_trial_balance.csv: https://github.com/ryanduguid/MonthEndgame/blob/2de565b3ce3916afe718b2b895d5474930030aee/packages/monthly-close-control-plane/examples/current_trial_balance.csv
 - Xero trial balance CSV export: https://duguid.com.au/tools/xero-trial-balance/
-- failing_movement.csv: https://github.com/ryanduguid/accounting-review-pipeline/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/contracts/xero-trial-balance-v1/fixtures/failing_movement.csv
-- failing_ytd.csv: https://github.com/ryanduguid/accounting-review-pipeline/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/contracts/xero-trial-balance-v1/fixtures/failing_ytd.csv
+- failing_movement.csv: https://github.com/ryanduguid/MonthEndgame/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/contracts/xero-trial-balance-v1/fixtures/failing_movement.csv
+- failing_ytd.csv: https://github.com/ryanduguid/MonthEndgame/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/contracts/xero-trial-balance-v1/fixtures/failing_ytd.csv
 - Payday Super timing: https://duguid.com.au/tools/payday-super/
 - business day: https://duguid.com.au/tools/payday-super/business-days/#unresolved-days
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/

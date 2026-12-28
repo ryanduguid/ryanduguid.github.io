@@ -13,6 +13,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+28 December 2026 | The accounting review pipeline is now MonthEndgame. Every link, clone command and worked example here uses the new repository name, and links to the old one redirect. Its components, commands and versions keep their names.
 28 December 2026 | Privacy and llms.txt now say when you may use de-identified client figures in the local tools, and when to get the client’s permission first. Evidence links to the rule.
 28 December 2026 | The FBT car calculator now shows the statutory formula and operating cost methods side by side, with the FBT on each and the one that applies. The ATO payment plan calculator, called the GIC payment plan calculator until now, opens on a $20,000 debt paid in 6 monthly instalments. The ETP and redundancy tax calculator has a plainer name. No rate or formula changed.
 28 December 2026 | Aus Accounting is now in Claude’s directory. Works with Claude and llms.txt link to the listing.
@@ -438,6 +439,7 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- MonthEndgame: https://github.com/ryanduguid/MonthEndgame
 - Privacy: https://duguid.com.au/privacy/#client-figures
 - llms.txt: https://duguid.com.au/llms.txt
 - Evidence: https://duguid.com.au/evidence/#data-and-privacy-boundary
@@ -471,14 +473,14 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - v0.25.9: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.9
 - Workpaper Review Gate: https://duguid.com.au/tools/workpaper-review-gate/
 - Evaluations: https://duguid.com.au/evaluate/
-- monthly-close-control-plane/v2.1.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v2.1.0
-- review-ready-gate/v1.5.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.5.0
+- monthly-close-control-plane/v2.1.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v2.1.0
+- review-ready-gate/v1.5.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.5.0
 - known limitations: https://duguid.com.au/tools/limitations/
 - aus-accounting-mcp/v1.0.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v1.0.1
 - australian-tax-calculators/v2.3.7: https://github.com/ryanduguid/australian-accounting/releases/tag/australian-tax-calculators/v2.3.7
 - gst-review/v1.3.0: https://github.com/ryanduguid/australian-accounting/releases/tag/gst-review/v1.3.0
 - aus-accounting-connector/v0.3.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.3.0
-- monthly-close-control-plane/v2.0.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v2.0.0
+- monthly-close-control-plane/v2.0.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v2.0.0
 - PaulGoodman v0.17.0: https://github.com/ryanduguid/PaulGoodman/releases/tag/v0.17.0
 - v0.25.8: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.8
 - JobSeeker payment calculator: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
@@ -616,32 +618,32 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - payday-super-checker/v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.2
 - div7a-loan-review/v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/div7a-loan-review/v1.0.2
 - the-wip-tally/v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v1.0.2
-- monthly-close-control-plane/v1.9.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.9.0
-- review-ready-gate/v1.4.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.4.2
-- xero-trial-balance-export/v1.0.3: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.3
+- monthly-close-control-plane/v1.9.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v1.9.0
+- review-ready-gate/v1.4.2: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.4.2
+- xero-trial-balance-export/v1.0.3: https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v1.0.3
 - aus-accounting-mcp/v0.17.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.17.2
-- monthly-close-control-plane/v1.7.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.7.1
-- review-ready-gate/v1.3.2: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.3.2
-- xero-trial-balance-export/v1.0.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.1
+- monthly-close-control-plane/v1.7.1: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v1.7.1
+- review-ready-gate/v1.3.2: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.3.2
+- xero-trial-balance-export/v1.0.1: https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v1.0.1
 - v3.16.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.16.0
-- monthly-close-control-plane/v1.7.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.7.0
+- monthly-close-control-plane/v1.7.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v1.7.0
 - aus-accounting-mcp/v0.16.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.16.0
 - v0.25.1: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.1
 - aus-accounting-mcp/v0.15.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.1
 - v0.24.0: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.24.0
 - aus-accounting-mcp/v0.15.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.0
-- monthly-close-control-plane/v1.6.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.6.1
+- monthly-close-control-plane/v1.6.1: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v1.6.1
 - v3.13.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.13.0
-- review-ready-gate/v1.3.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.3.1
+- review-ready-gate/v1.3.1: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.3.1
 - v0.12.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.12.0
 - v3.12.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.12.0
-- monthly-close-control-plane/v1.5.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.5.1
+- monthly-close-control-plane/v1.5.1: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v1.5.1
 - v0.11.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.11.0
-- monthly-close-control-plane/v1.4.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.4.0
+- monthly-close-control-plane/v1.4.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v1.4.0
 - v0.10.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.10.0
 - aus-accounting-mcp/v0.14.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.2
-- monthly-close-control-plane/v1.3.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.3.0
-- review-ready-gate/v1.2.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.2.1
+- monthly-close-control-plane/v1.3.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v1.3.0
+- review-ready-gate/v1.2.1: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.2.1
 - v0.9.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.9.0
 - v3.11.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.11.0
 - v3.10.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.10.0
@@ -649,20 +651,20 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - v0.8.2: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.8.2
 - aus-accounting-mcp/v0.14.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.0
 - v0.8.1: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.8.1
-- monthly-close-control-plane/v1.2.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.2.0
-- review-ready-gate/v1.1.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.1.0
+- monthly-close-control-plane/v1.2.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v1.2.0
+- review-ready-gate/v1.1.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.1.0
 - solomons-sword/v1.0.0: https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v1.0.0
 - the-exchequer-tally/v1.0.0: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.0
 - aus-accounting-mcp/v0.11.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.11.0
 - aus-accounting-mcp/v0.10.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.10.0
 - v3.7.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.7.0
-- monthly-close-control-plane/v1.1.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.1.0
-- review-ready-gate/v1.0.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.0.1
+- monthly-close-control-plane/v1.1.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v1.1.0
+- review-ready-gate/v1.0.1: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.0.1
 - aus-accounting-mcp/v0.9.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.9.0
 - v3.6.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.6.0
 - v0.7.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.7.0
-- monthly-close-control-plane/v1.0.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.0.0
-- review-ready-gate/v1.0.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.0.0
+- monthly-close-control-plane/v1.0.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v1.0.0
+- review-ready-gate/v1.0.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.0.0
 - aus-accounting-mcp/v0.8.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.8.0
 - v0.6.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.6.0
 - aus-accounting-mcp/v0.7.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.7.1
@@ -678,40 +680,40 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - the-wip-tally/v0.2.0: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v0.2.0
 - the-exchequer-tally/v0.2.0: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v0.2.0
 - aus-accounting-mcp/v0.5.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.5.0
-- review-ready-gate/v0.3.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v0.3.0
+- review-ready-gate/v0.3.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v0.3.0
 - v0.4.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.4.0
 - aus-accounting-mcp/v0.4.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.4.0
 - ato-benchmark-compare/v0.1.12: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v0.1.12
 - payday-super-checker/v0.1.10: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v0.1.10
 - the-wip-tally/v0.1.4: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v0.1.4
-- xero-trial-balance-export/v0.1.15: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v0.1.15
+- xero-trial-balance-export/v0.1.15: https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v0.1.15
 - the-exchequer-tally/v0.1.8: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v0.1.8
 - v0.3.2: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.3.2
 - aus-accounting-mcp/v0.3.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.3.0
 - solomons-sword/v0.2.0: https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v0.2.0
 - div7a-loan-review/v0.2.0: https://github.com/ryanduguid/australian-accounting/releases/tag/div7a-loan-review/v0.2.0
-- monthly-close-control-plane/v0.2.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v0.2.0
-- review-ready-gate/v0.2.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v0.2.0
+- monthly-close-control-plane/v0.2.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v0.2.0
+- review-ready-gate/v0.2.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v0.2.0
 - v0.3.1: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.3.1
 - aus-accounting-mcp/v0.2.12: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.2.12
 - payday-super-checker/v0.1.9: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v0.1.9
 - solomons-sword/v0.1.10: https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v0.1.10
 - the-wip-tally/v0.1.3: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v0.1.3
 - div7a-loan-review/v0.1.6: https://github.com/ryanduguid/australian-accounting/releases/tag/div7a-loan-review/v0.1.6
-- review-ready-gate/v0.1.10: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v0.1.10
-- xero-trial-balance-export/v0.1.14: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v0.1.14
+- review-ready-gate/v0.1.10: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v0.1.10
+- xero-trial-balance-export/v0.1.14: https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v0.1.14
 - v0.3.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.3.0
 - aus-accounting-mcp/v0.2.11: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.2.11
 - ato-benchmark-compare/v0.1.11: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v0.1.11
 - aus-accounting-mcp/v0.2.10: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.2.10
 - payday-super-checker/v0.1.8: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v0.1.8
 - ato-benchmark-compare/v0.1.10: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v0.1.10
-- review-ready-gate/v0.1.9: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v0.1.9
-- xero-trial-balance-export/v0.1.13: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v0.1.13
+- review-ready-gate/v0.1.9: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v0.1.9
+- xero-trial-balance-export/v0.1.13: https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v0.1.13
 - div7a-loan-review/v0.1.5: https://github.com/ryanduguid/australian-accounting/releases/tag/div7a-loan-review/v0.1.5
 - solomons-sword/v0.1.9: https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v0.1.9
-- review-ready-gate/v0.1.8: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v0.1.8
-- xero-trial-balance-export/v0.1.12: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v0.1.12
+- review-ready-gate/v0.1.8: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v0.1.8
+- xero-trial-balance-export/v0.1.12: https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v0.1.12
 - solomons-sword/v0.1.8: https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v0.1.8
 - the-exchequer-tally/v0.1.7: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v0.1.7
 - the-wip-tally/v0.1.2: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v0.1.2
@@ -719,10 +721,10 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - aus-accounting-mcp/v0.2.8: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.2.8
 - aus-accounting-mcp/v0.2.7: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.2.7
 - aus-accounting-mcp/v0.2.6: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.2.6
-- xero-trial-balance-export/v0.1.11: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v0.1.11
+- xero-trial-balance-export/v0.1.11: https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v0.1.11
 - ato-benchmark-compare/v0.1.9: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v0.1.9
 - payday-super-checker/v0.1.7: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v0.1.7
-- review-ready-gate/v0.1.7: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v0.1.7
+- review-ready-gate/v0.1.7: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v0.1.7
 - div7a-loan-review/v0.1.4: https://github.com/ryanduguid/australian-accounting/releases/tag/div7a-loan-review/v0.1.4
 - solomons-sword/v0.1.7: https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v0.1.7
 - the-exchequer-tally/v0.1.6: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v0.1.6
