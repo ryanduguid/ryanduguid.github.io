@@ -827,7 +827,7 @@ test('FBT car compares both methods at the Type 2 gross-up offline', async ({ pa
   const form = await openOffline(page, context, 'fbt-car');
   const compared = form.getByRole('region', { name: 'Methods compared' });
   const row = name => compared.getByRole('row', { name }).getByRole('cell');
-  await expect(form.getByLabel('Compare both: operating cost needs an election and log book records')).toBeChecked();
+  await expect(form.getByLabel('Compare both: operating cost needs an election')).toBeChecked();
   await expect(compared).toBeHidden();
   await form.getByLabel('Cost price, including GST, dealer delivery and accessories fitted at purchase (AUD)').fill('48000');
   await form.getByLabel('Days used or available for private use').fill('300');
@@ -840,6 +840,7 @@ test('FBT car compares both methods at the Type 2 gross-up offline', async ({ pa
     'Inputs: FBT year ending 31 March 2027, both methods compared, cost price $48,000.00, later non-business accessories $0.00, first held on or after 1 April 2022, '
     + '300 days of 365 available for private use, operating costs $21,000.00 at 70% business use, employee contributions $1,500.00, '
     + 'Type 2 gross-up. Base value: $48,000.00. Statutory formula taxable value: $6,390.41. Operating cost taxable value: $4,800.00. '
+    + 'Statutory formula FBT: $5,666.97. Operating cost FBT: $4,256.60. '
     + 'Method that applies: Operating cost. Taxable value: $4,800.00. Grossed-up taxable value: $9,056.60. FBT at 47%: $4,256.60. '
     + 'The operating cost value applies only if the employer elects that method, and without log book and odometer records the business use percentage is nil.');
   await expect(row('Statutory formula')).toHaveText(['$6,390.41', '$5,666.97']);
@@ -861,6 +862,14 @@ test('FBT car compares both methods at the Type 2 gross-up offline', async ({ pa
   await form.getByLabel('Business use percentage').fill('101');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('.field-error')).toHaveText('Enter 100 or less.');
+  // A nil cost price would make the statutory value nil, so the comparison refuses it.
+  await form.getByLabel('Business use percentage').fill('70');
+  const cost = form.getByLabel('Cost price, including GST, dealer delivery and accessories fitted at purchase (AUD)');
+  await cost.fill('0');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('.field-error')).toHaveText('Enter the car’s cost price to compare both methods.');
+  await expect(cost).toBeFocused();
+  await expect(compared).toBeHidden();
 });
 
 test('FBT property values goods bought for the business and takes the in-house reduction offline', async ({ page, context }) => {
@@ -1243,7 +1252,7 @@ test('GIC payment plan works a weekly plan and one past the published rates offl
   await form.getByLabel('Weekly').check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   expect(await resultText(form.locator('output'))).toBe(
-    'Inputs: debt $1,000,000.00, first instalment 30 Sept 2026, 2 weekly instalments, 11.93% a year assumed after March 2027. '
+    'Inputs: debt $1,000,000.00, first instalment 30 Sept 2026, 2 weekly instalments. '
     + 'Paid in full now: $1,000,000.00. Each instalment but the last: $500,551.21. Final instalment, 7 Oct 2026: $500,551.22. '
     + 'Total paid on the plan: $1,001,102.43. GIC on the plan, over paying now: $1,102.43.');
   await form.getByLabel('Tax debt on the plan’s first day (AUD)').fill('20000');
@@ -1253,6 +1262,7 @@ test('GIC payment plan works a weekly plan and one past the published rates offl
   await form.getByLabel('Annual GIC rate to assume after March 2027 (%)').fill('9');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('GIC on the plan, over paying now: $996.66.');
+  await expect(form.locator('output')).toContainText('12 monthly instalments, 9% a year assumed after March 2027.');
   await expect(form.locator('output .result-note')).toHaveText('197 days after March 2027 use the assumed rate.');
   await form.getByLabel('Number of equal instalments').fill('121');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();

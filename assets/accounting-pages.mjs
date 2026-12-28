@@ -901,6 +901,8 @@ function fbtCarHandler({ form, calculate, fbtForms, value, money, showTables }) 
   const operating = value('method') === 'operating';
   const reduced = value('reduced') === 'yes';
   const year = { days: form.dataset.yearDays, type: type.value, fbtRate: form.dataset.fbtRate };
+  // A nil cost price makes the statutory value nil, so it would always seem to win the comparison.
+  if (operating && Number(value('cost')) === 0) throw Object.assign(new Error('Enter the car’s cost price to compare both methods.'), { field: 'cost' });
   const r = calculate.fbtCar({ method: value('method'), cost: value('cost'), accessories: value('accessories'), reduced,
     days: value('days'), costs: value('costs'), businessUse: value('business-use'), contribution: value('contribution') }, year);
   // An exempt electric car's taxable value is nil (s 8A); its value before the exemption is still reportable.
@@ -913,7 +915,8 @@ function fbtCarHandler({ form, calculate, fbtForms, value, money, showTables }) 
     + `${operating ? `operating costs ${money('costs')} at ${value('business-use')}% business use, ` : ''}employee contributions ${money('contribution')}, Type ${type.value} gross-up`
     + `${ev ? `, ${ev.inputs}` : ''}`,
   rows: [...(ev?.rows ?? []), ['Base value', aud(r.baseValue)], ['Statutory formula taxable value', aud(r.statutory)],
-    ...(compared ? [['Operating cost taxable value', aud(r.operating)], ['Method that applies', compared.applies]] : []),
+    ...(compared ? [['Operating cost taxable value', aud(r.operating)],
+      ...compared.rows.map(([name, , fbt]) => [`${name} FBT`, fbt]), ['Method that applies', compared.applies]] : []),
     ...(exempt ? [['Taxable value before the exemption, for reporting', aud(r.taxableValue)]] : []),
     ['Taxable value', aud(exempt ? 0 : r.taxableValue)], ['Grossed-up taxable value', aud(exempt ? 0 : r.grossedUp)],
     [`FBT at ${form.dataset.fbtRate}%`, aud(exempt ? 0 : r.fbt)]],
@@ -1321,8 +1324,8 @@ const CUSTOM_HANDLERS = new Map([
     const plan = { debt: value('debt'), start: value('start'), count: value('count'), frequency: value('frequency'),
       assumedRate: value('assumedRate') };
     const r = calculate.gicPaymentPlan(plan);
-    const result = { inputs: `debt ${money('debt')}, first instalment ${calendarDate(plan.start)}, ${count(plan.count, `${plan.frequency} instalment`)}, `
-      + `${plan.assumedRate}% a year assumed after March 2027`,
+    const result = { inputs: `debt ${money('debt')}, first instalment ${calendarDate(plan.start)}, ${count(plan.count, `${plan.frequency} instalment`)}`
+      + `${r.assumedDays ? `, ${plan.assumedRate}% a year assumed after March 2027` : ''}`,
     rows: [['Paid in full now', money('debt')],
       ...(Number(plan.count) === 1 ? [] : [['Each instalment but the last', aud(r.instalment)]]),
       [`Final instalment, ${calendarDate(r.lastDate)}`, aud(r.final)], ['Total paid on the plan', aud(r.totalPaid)],

@@ -2928,7 +2928,7 @@ test('the GIC engine uses the CSV rates, and the pages name the month its table 
   const html = readFileSync(new URL('../_includes/calculators/gic-payment-plan.html', import.meta.url), 'utf8');
   const script = readFileSync(new URL('../assets/accounting-pages.mjs', import.meta.url), 'utf8');
   const named = [...html.matchAll(/after (\w+ \d{4})/g), ...script.matchAll(/after (\w+ \d{4})/g)].map((m) => m[1]);
-  assert.equal(named.length, 6);
+  assert.equal(named.length, 5);
   assert.ok(named.every((month) => month === end), named.join(', '));
   assert.match(html, new RegExp(`up to ${new Date(`${gicRows[0].quarter_end}T00:00:00Z`).toLocaleDateString('en-AU',
     { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })} comes from`));
