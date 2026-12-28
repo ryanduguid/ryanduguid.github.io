@@ -8,7 +8,7 @@ Source: https://duguid.com.au/works-with/claude/
 
 Use https://duguid.com.au/mcp for public stateless checks, local aus-accounting-mcp stdio to run the engine on your machine (subject to your Claude client’s cloud model and data-handling policies) and released accounting skills in Claude Code.
 
-Published 25 October 2026. Last reviewed 27 December 2026.
+Published 25 October 2026. Last reviewed 28 December 2026.
 
 ## Choose a route
 
@@ -28,7 +28,7 @@ Skills are instructions used by the agent. They do not disable the agent’s oth
 
 Verify the live hosted connector with a fictional, non-confidential GST check before connecting any practice workflow. Never send confidential client records to the hosted endpoint.
 
-1. Add the remote connector: in Claude’s custom connector settings, add https://duguid.com.au/mcp (Streamable HTTP, no API key required).
+1. Add the connector: open Aus Accounting in Claude’s directory, sign in to Claude and add it. Or add https://duguid.com.au/mcp (Streamable HTTP) in Claude’s custom connector settings. Neither way needs an API key.
 2. Inspect scope first: ask Claude to call describe_tax_worksheet for kind gst and confirm the supported period, required inputs and caveats.
 3. Run the pinned fictional 2025-26 GST fixture: ask Claude to call calculate_tax_worksheet with the facts argument (arguments.facts) set to {"kind":"gst","scope_confirmed":true,"year":"2025-26","amount":"1100.00","gst_inclusive":true} and check that it returns GST A$100.00, GST-exclusive A$1,000.00 and its ATO GST Fast Facts source link (sources). Sending the identical arguments.facts payload with "year":"2026-27" returns a validation refusal rather than guessing an unsupported year.
 4. Verify release metadata: direct HTTP inspection or a diagnostic client can read the x-connector-release HTTP response header, which names the release, commit and final stop date. Claude’s ordinary connector interface does not expose raw HTTP response headers to users or the model.
@@ -105,6 +105,7 @@ No. Accounting skills are workflow instructions for Claude Code and do not disab
 - v1.0.2 client integration guide: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v1.0.2/apps/aus-accounting-mcp/README.md#client-integration
 - Australian Accounting Skills v0.18.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.18.0
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
+- Aus Accounting in Claude’s directory: https://claude.ai/directory/connectors/aus-accounting
 - installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - v1.0.2 bundle: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle-v1.0.2
 - fictional MCP demonstration: https://duguid.com.au/tools/australian-tax-ai-agents/#try-example

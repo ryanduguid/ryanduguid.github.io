@@ -18,7 +18,7 @@
       "82d37a3fdd2ab6bf2be6f219bf293144e039c995a32373b630bf56e92fd32b8a"
     ],
     "changelog/index.html": [
-      "e577207d910363b0744f1cb3d146499c766f39745b5534b9f4374249c27ef6cf"
+      "72fa6d6b5212f4ab7d2ff4855fb2c4dad6c48482ff95e956cbd06044b36e1997"
     ],
     "contact/index.html": [
       "42f19d9deb91c027b0c9c2a50b4501e42ac317d3a6069c7f98d4281aa31b0112"
@@ -48,7 +48,7 @@
       "a9ed4143a3bae1350fa384ce68cb3494c112d8bf8d4675fd3a584128b3a760fb"
     ],
     "privacy/index.html": [
-      "ff14f55f16ed0d5718b1e1660ffb0b6bb4ffc8e7641d8713c73aa47fedcad34e"
+      "35f5c7544dfe46c0fed75998ab587980acac1c5a79883561363ad617bd1894fb"
     ],
     "rates/announced-not-yet-law/index.html": [
       "c5790f4f2a5b79aaec8659231bc43c943cd26b6e99410de81ae972c3fc1eff1b"
@@ -615,7 +615,7 @@
       "1f19a9e064f74c884c0040cb64c8dfe4258f5d3cc105f531e46c88d5098a008c"
     ],
     "works-with/claude/index.html": [
-      "e568dcbd484e9a99dd1272bce177f3e4012d79c4ea7adfe599ec3cf2e193760f"
+      "0c31e7b4ec8736c2111338af125f6511e80517d486e37148a71471029a432689"
     ],
     "works-with/index.html": [
       "37ac863762f0668d465439c819135219cf35d657039cf5177a8c930a4fd31943"
@@ -629,7 +629,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "3d554ba152f9a30fa23f55b4a6163d692244f8efccc197a9882ef54862aa1058"
+    "sitemap.xml": "22f9a9bdb6fff41a14451e10c18cb8504cd98847aef31051576a33ff241486b4"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

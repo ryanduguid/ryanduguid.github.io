@@ -13,6 +13,8 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+28 December 2026 | Aus Accounting is now in Claude’s directory. Works with Claude and llms.txt link to the listing.
+28 December 2026 | Privacy now describes the anonymous usage counts planned for hosted connector releases after aus-accounting-connector/v0.4.3: what they will record, what they will leave out and how long they are kept.
 27 December 2026 | Works with Claude now lists when each hosted connector tool stops answering in one place, including the shortfall interest rates. llms.txt and docs/agent-tooling.md link to that list.
 27 December 2026 | The live hosted connector is now aus-accounting-connector/v0.4.3. Hire purchase, chattel mortgage, loan and lease schedules now give totals and yearly figures first, and page through the rows on request. get_data_freshness now returns a short summary by default and complete records on request. The calculations are unchanged from v0.4.1. Updated Privacy, Works with Claude, docs/agent-tooling.md, the MCP Server Card and llms.txt to match.
 27 December 2026 | Updated llms.txt from PaulGoodman v0.17.0 to PaulGoodman v0.18.0, which keeps regulation numbers such as 1.01, and million or billion in amounts, when it extracts legislation. Rebuild the search index after extracting regulations, because the row IDs of those provisions change. The release also distinguishes a date before a title’s first version from an unpublished compilation.
@@ -429,13 +431,16 @@ Date | Tool | Release
 
 Each release links its tagged source. The evaluations record which releases were tested against fictional inputs, and the evidence register records identity, source and release assurance.
 
-Published 30 August 2026. Last reviewed 27 December 2026.
+Published 30 August 2026. Last reviewed 28 December 2026.
 
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
-- Works with Claude: https://duguid.com.au/works-with/claude/#connector-dates
+- Claude’s directory: https://claude.ai/directory/connectors/aus-accounting
+- Works with Claude: https://duguid.com.au/works-with/claude/#quickstart
 - llms.txt: https://duguid.com.au/llms.txt
+- Privacy: https://duguid.com.au/privacy/#connector-usage
+- Works with Claude: https://duguid.com.au/works-with/claude/#connector-dates
 - aus-accounting-connector/v0.4.3: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.3
 - Privacy: https://duguid.com.au/privacy/
 - Works with Claude: https://duguid.com.au/works-with/claude/

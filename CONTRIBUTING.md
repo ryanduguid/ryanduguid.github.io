@@ -520,7 +520,10 @@ so a 403 from that exact host is reported as refused
 the runner too. Xero's other hosts get no exception. On 24 December 2026
 www.workcoverqld.com.au, Queensland's statutory insurer, did the same on all 3
 links the site makes to it, whose pages each returned HTTP 200 locally that day,
-so it is treated the same way.
+so it is treated the same way. claude.ai answers every script with HTTP 403 and a
+browser check, wherever it runs, so it is treated the same way too. The check
+therefore cannot tell when a listing there is withdrawn. Open the Aus Accounting
+listing in a browser when you edit its link.
 
 ## Release claims
 
