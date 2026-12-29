@@ -321,7 +321,11 @@
 /* Paper cannot scroll, so the widest table and column give way. */
 @media print {
   #psi-determination .table-scroll td > .field:has(> select, > input:not([type="checkbox"], [type="radio"])) {
-    min-width: 6.25rem;
+    min-width: 8rem;
+  }
+
+  #psi-determination .table-scroll :is(th, td) {
+    padding-inline-start: 0.25rem;
   }
 
   .accounting-page form .table-scroll:not(.cash-scroll) td > .field:has(> select[name^="event-"][name$="-type"]) {
