@@ -100,6 +100,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 - Individual income tax rates for residents
 - PAYG withholding: Schedule 1 coefficients
+- HELP indexation calculator
 - About Ryan Duguid
 
 ## Links
@@ -112,4 +113,5 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Source and contact: https://github.com/ryanduguid
 - Individual income tax rates for residents: https://duguid.com.au/rates/individual-income-tax/
 - PAYG withholding: Schedule 1 coefficients: https://duguid.com.au/rates/payg-withholding/
+- HELP indexation calculator: https://duguid.com.au/tools/individual-tax/help-indexation/
 - About Ryan Duguid: https://duguid.com.au/about/
