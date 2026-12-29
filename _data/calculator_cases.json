@@ -901,7 +901,7 @@
   },
 
   "home-guarantee": {
-    "checked": "2026-12-02",
+    "checked": "2026-12-29",
     "function": "homeGuarantee",
     "example": "On {call.0.issue_date} in {call.0.year}, a {call.0.stream=first_home:First Home Guarantee} loan of {call.0.loan_amount} in {call.0.area=nsw_capital_regional:a New South Wales capital city or regional centre} for {call.0.borrowers|n} borrowers on a {call.0.property_value} home gives a {result.loan_to_value_ratio|n}% loan-to-value ratio and {result.deposit} deposit. It sits within the {result.price_cap} price cap, {call.0.facts.no_property_10_years=true:assuming every eligibility fact of the Housing Australia Investment Mandate Direction holds}.",
     "rows": [
@@ -1235,7 +1235,7 @@
     ]
   },
   "trust-streaming": {
-    "checked": "2026-11-26",
+    "checked": "2026-12-29",
     "function": "trustStreaming",
     "example": "For {checked|fy}, a resident discretionary trust with a {call.0.capital_gain} capital gain, {call.0.franked_distributions} of franked distributions carrying {call.0.franking_credits} of franking credits and {call.0.other_trust_income} of other income makes {call.0.beneficiaries.0.name} specifically entitled to {call.0.beneficiaries.0.capital_gain_entitled} of the gain and {call.0.beneficiaries.1.name} to {call.0.beneficiaries.1.franked_entitled} of the franked distributions. {call.0.beneficiaries.0.name}{call.0.beneficiaries.0.kind=individual:, an individual,} is presently entitled to {call.0.beneficiaries.0.present_entitlement} of trust income and {call.0.beneficiaries.1.name}{call.0.beneficiaries.1.kind=company:, a company,} to {call.0.beneficiaries.1.present_entitlement}; both are residents not under a legal disability, the trust records each specific entitlement in time under section 115-228 for the gain and section 207-58 for the franked distributions, and no beneficiary is entitled to the rest. After the streamed amounts, each shares the other net income and the unstreamed franked distributions by their adjusted Division 6 percentage under section 95(1) of ITAA 1936: what they are entitled to beyond the streamed amounts over the trust income left. With the gain{call.0.capital_gain_concessions=discount: halved by the CGT discount} to {call.0.capital_gain_remaining} of net capital gain{call.0.franked_deductions=0: and no deductions against the franked distributions}{call.0.other_net_income=80000:, and the other income all net income}, {call.0.beneficiaries.0.name}, with no other capital gains or losses, is assessed on {result.b1Assessable} and {call.0.beneficiaries.1.name} on {result.b2Assessable}, each including their share of the franking credits under Subdivision 207-B and {call.0.beneficiaries.0.name} the streamed gain under Subdivision 115-C. The trustee is assessed under section 99A of ITAA 1936 on {result.trusteeAssessable}, the share no beneficiary is presently entitled to, at the rate in subsection 12(9) of the Income Tax Rates Act, and pays {result.trusteeTaxAfterOffset} of income tax after its share of the franking credits as a tax offset, before the Medicare levy that section 251S(1)(c) of ITAA 1936 adds on that share.",
     "rows": [
@@ -1279,7 +1279,7 @@
     ]
   },
   "leave-provisions": {
-    "checked": "2026-11-26",
+    "checked": "2026-12-29",
     "function": "leaveProvisions",
     "example": "For {call.0.year}, {call.0.lines.0.hours|n} hours of annual leave at {call.0.lines.0.hourly_rate} an hour, {call.0.lines.0.settled_within_12_months=true:all expected to be taken within a year}, with vested and unvested long service leave, make a {result.total} leave provision: {result.current} current and {result.nonCurrent} non-current. The vested long service leave is {call.0.lines.1.hours|n} hours at {call.0.lines.1.hourly_rate} an hour, {call.0.lines.1.can_defer_settlement=false:which the employee can take at any time}, expected to be paid in {call.0.lines.1.years_to_settlement|n} years with {call.0.lines.1.salary_growth|%} a year salary growth and a {call.0.lines.1.discount_rate|%} discount rate; the unvested leave is {call.0.lines.2.hours|n} hours at {call.0.lines.2.hourly_rate} an hour, {call.0.lines.2.probability|%} likely to vest, {call.0.lines.2.can_defer_settlement=true:with settlement the employer can defer}, expected in {call.0.lines.2.years_to_settlement|n} years with {call.0.lines.2.salary_growth|%} growth and a {call.0.lines.2.discount_rate|%} discount rate{call.0.plan_assets=false:, with no plan assets held against either}.",
     "rows": [
@@ -2075,7 +2075,7 @@
     ]
   },
   "portable-lsl-levy": {
-    "checked": "2026-11-24",
+    "checked": "2026-12-29",
     "function": "plslFigures",
     "example": "{call.0.jurisdiction=vic:In Victoria}, an employer in the {call.0.scheme=community_services:community services} scheme paying {call.0.ordinary_wages} of ordinary wages in {call.0.year} owes a portable long service leave levy of {result.levy}.",
     "rows": [

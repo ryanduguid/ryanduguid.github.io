@@ -8,6 +8,27 @@
   <updated>2026-12-29T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
   <entry>
+    <title>4 calculators now follow recent law and standard changes in their notes: trust…</title>
+    <link href="https://duguid.com.au/changelog/#entry-273452065912e346" />
+    <id>https://duguid.com.au/changelog/#entry-273452065912e346</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>4 calculators now follow recent law and standard changes in their notes: trust streaming does not work an income year that includes 1 July 2027 or a later one, leave provisions says when AASB 18 replaces AASB 101, sole trader notes the new definition of real property and income tests cites the current family assistance law. No result changes. Calculator pages also stay still on a small phone when the fonts load slowly.</summary>
+  </entry>
+  <entry>
+    <title>Updated Monthly Close Controls, Workpaper Review Gate, Evaluations and llms.txt…</title>
+    <link href="https://duguid.com.au/changelog/#entry-ebb006de7cab260b" />
+    <id>https://duguid.com.au/changelog/#entry-ebb006de7cab260b</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Updated Monthly Close Controls, Workpaper Review Gate, Evaluations and llms.txt for the paired releases monthly-close-control-plane/v2.2.0 and review-ready-gate/v1.5.1. Both worked examples now run those releases, with the same findings as before. The month-end page lists the main changes since 1.9.0 that can alter a result, and its build command uses the signed release tag because crates.io does not have 2.2.0.</summary>
+  </entry>
+  <entry>
+    <title>Announced tax measures now shows that the 4 recipients named in the MYEFO…</title>
+    <link href="https://duguid.com.au/changelog/#entry-28ae267eb746537d" />
+    <id>https://duguid.com.au/changelog/#entry-28ae267eb746537d</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Announced tax measures now shows that the 4 recipients named in the MYEFO 2025-26 philanthropy package are in the law, that the crypto reporting schedule cannot commence before 1 April 2027 and that a registered determination sets how to split capital gains across 1 July 2027. The portable LSL levy calculator names the industries the ACT services scheme adds on 1 January 2027. Related links now reach 13 calculators that only the index pages listed.</summary>
+  </entry>
+  <entry>
     <title>Updated the Reformed Agent page and llms.txt from v0.25.9 to v0.25.10, which…</title>
     <link href="https://duguid.com.au/changelog/#entry-af92c7144a804a1d" />
     <id>https://duguid.com.au/changelog/#entry-af92c7144a804a1d</id>
@@ -15,11 +36,39 @@
     <summary>Updated the Reformed Agent page and llms.txt from v0.25.9 to v0.25.10, which asks before it runs a skill’s setup commands, copies databases safely in backups and shows Telegram formatting.</summary>
   </entry>
   <entry>
+    <title>Xero trial balance CSV export tool xero-trial-balance-export/v1.0.5</title>
+    <link href="https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v1.0.5" />
+    <id>https://duguid.com.au/changelog/#entry-616e5b8d2a1bee20</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Xero trial balance CSV export tool: release xero-trial-balance-export/v1.0.5.</summary>
+  </entry>
+  <entry>
+    <title>Workpaper Review Gate review-ready-gate/v1.5.1</title>
+    <link href="https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.5.1" />
+    <id>https://duguid.com.au/changelog/#entry-e79865cf6c8c7f70</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Workpaper Review Gate: release review-ready-gate/v1.5.1.</summary>
+  </entry>
+  <entry>
+    <title>Monthly Close Controls monthly-close-control-plane/v2.2.0</title>
+    <link href="https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v2.2.0" />
+    <id>https://duguid.com.au/changelog/#entry-43a1d65cb10e0214</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Monthly Close Controls: release monthly-close-control-plane/v2.2.0.</summary>
+  </entry>
+  <entry>
     <title>Reformed Agent v0.25.10</title>
     <link href="https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.10" />
     <id>https://duguid.com.au/changelog/#entry-51a50c5cabdf19f5</id>
     <updated>2026-12-29T00:00:00Z</updated>
     <summary>Reformed Agent: release v0.25.10.</summary>
+  </entry>
+  <entry>
+    <title>The live hosted connector is now aus-accounting-connector/v0.5.0, with 14…</title>
+    <link href="https://duguid.com.au/changelog/#entry-9baf397b77dfb483" />
+    <id>https://duguid.com.au/changelog/#entry-9baf397b77dfb483</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>The live hosted connector is now aus-accounting-connector/v0.5.0, with 14 tools. The 6 new tools look up lodgment dates, reviewed rates and ATO benchmarks, and check the digits of an ABN or ACN. The GST, depreciation, capital gains and Medicare levy (single person) worksheets now cover 2026-27, and the FBT worksheet covers the year ended 31 March 2027. The connector now counts tool calls, as Privacy describes. Updated Works with Claude, llms.txt and the server card. Works with Claude, Works with and Aus Accounting MCP now link to when you may use client figures, and Privacy cites paragraphs 20 to 24 of TPB(GS) 55/2026 for the client’s permission.</summary>
   </entry>
   <entry>
     <title>The accounting review pipeline is now MonthEndgame. Every link, clone command…</title>
@@ -55,6 +104,20 @@
     <id>https://duguid.com.au/changelog/#entry-5bc51ed0ae15fb29</id>
     <updated>2026-12-28T00:00:00Z</updated>
     <summary>Privacy now describes the anonymous usage counts planned for hosted connector releases after aus-accounting-connector/v0.4.3: what they will record, what they will leave out and how long they are kept.</summary>
+  </entry>
+  <entry>
+    <title>Subcontractor ledger skills for construction and mining v0.19.0</title>
+    <link href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.19.0" />
+    <id>https://duguid.com.au/changelog/#entry-c006349a36c4dba5</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Subcontractor ledger skills for construction and mining: release v0.19.0.</summary>
+  </entry>
+  <entry>
+    <title>Aus Accounting Hosted Connector aus-accounting-connector/v0.5.0</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.5.0" />
+    <id>https://duguid.com.au/changelog/#entry-c17fce0ad89ecc52</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Aus Accounting Hosted Connector: release aus-accounting-connector/v0.5.0.</summary>
   </entry>
   <entry>
     <title>Works with Claude now lists when each hosted connector tool stops answering in…</title>

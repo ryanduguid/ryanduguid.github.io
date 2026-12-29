@@ -670,8 +670,8 @@ trust-streaming|call.0.capital_gain_concessions="discount"|halved by the CGT dis
 trust-streaming|call.0.franked_deductions="0"|no deductions against the franked distributions
 trust-streaming|call.0.other_net_income="80000";call.0.other_trust_income="80000"|the other income all net income
 trust-streaming|result.trusteeAssessable=54285.71|the share no beneficiary is presently entitled to
-trust-streaming|checked="2026-11-26"|For 2026-27, a resident discretionary trust
-trust-streaming|checked="2026-11-26"|at the rate in subsection 12(9) of the Income Tax Rates Act
+trust-streaming|checked="2026-12-29"|For 2026-27, a resident discretionary trust
+trust-streaming|checked="2026-12-29"|at the rate in subsection 12(9) of the Income Tax Rates Act
 trust-streaming|result.trusteeTaxAfterOffset=20142.86|of income tax after its share of the franking credits as a tax offset, before the Medicare levy that section 251S(1)(c) of ITAA 1936 adds on that share
 trust-streaming|call.0.beneficiaries.0.capital_gain_entitled="100000";call.0.beneficiaries.1.franked_entitled="50000"|the trust records each specific entitlement in time under section 115-228 for the gain and section 207-58 for the franked distributions
 trust-streaming|call.0.capital_gain_remaining="50000";result.b1Assessable=71714.29|Alex, with no other capital gains or losses, is assessed on

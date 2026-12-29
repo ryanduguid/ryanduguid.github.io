@@ -420,8 +420,12 @@
   }
 }
 
+/* A chart keeps its screen width on paper and covers the text below it. The
+   page's own table or result prints the figures. */
 @media print {
-  .bklit-chart-root .z-50 {
+  .bklit-chart-root,
+  .site-shell:has(> .rate-chart),
+  h2:has(+ .calculator-chart) {
     display: none;
   }
 }

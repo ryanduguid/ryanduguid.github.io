@@ -125,6 +125,7 @@ Under sections 328-355 to 328-375 of the ITAA 1997, a sole trader with aggregate
 - Income tax calculator
 - PAYG instalments calculator
 - GST calculator
+- Partnership net income calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -139,6 +140,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - PAYG instalments calculator: https://duguid.com.au/tools/business-calculators/payg-instalments/
 - GST calculator: https://duguid.com.au/tools/business-calculators/gst/
+- Partnership net income calculator: https://duguid.com.au/tools/business-calculators/partnership-net-income/
 
 ---
 

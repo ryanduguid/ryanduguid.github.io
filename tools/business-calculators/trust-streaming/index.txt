@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/business-calculators/trust-streaming/
 
 Shares of a discretionary trust’s net income.
 
-Published 26 November 2026. Last checked 26 November 2026.
+Published 26 November 2026. Last checked 29 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -72,7 +72,7 @@ The calculator shares a resident discretionary trust’s net income for one inco
 
 ## What the trust streaming calculator does not cover
 
-The calculator does not decide whether a beneficiary is presently or specifically entitled, whether the deed allows streaming, or whether a resolution was made in time: you enter the entitlements as established. It takes one capital gain and treats the franked distributions as one class (section 207-59); a trust with several gains needs each worked separately. It assumes every beneficiary is a resident not under a legal disability and assessed under section 97, so it leaves out section 98 assessments for minors, beneficiaries under a legal disability and non-residents, Division 6AA, and the trustee’s choice to be assessed on a capital gain (section 115-230). It does not apply section 99 to deceased estates or other section 99A(2) trusts, and does not cover non-resident trusts, managed investment trusts, AMITs, public trading trusts or trust losses. It does not work out the capital gain, losses, discount, trust income or net income, the 45-day holding rule or other franking integrity rules, the Medicare levy, or any beneficiary’s own tax. It gives no advice on section 100A reimbursement agreements, family trust elections or family trust distribution tax, or distributions to a bucket company and Division 7A: those are out of scope. Results are planning estimates: check them against the trust deed, the resolutions and the ATO’s guidance.
+The calculator does not work an income year that includes 1 July 2027 or a later one: the capital gains rules change from that year, and a minimum tax on discretionary trusts applies to years starting on or after 1 July 2028. It does not decide whether a beneficiary is presently or specifically entitled, whether the deed allows streaming, or whether a resolution was made in time: you enter the entitlements as established. It takes one capital gain and treats the franked distributions as one class (section 207-59); a trust with several gains needs each worked separately. It assumes every beneficiary is a resident not under a legal disability and assessed under section 97, so it leaves out section 98 assessments for minors, beneficiaries under a legal disability and non-residents, Division 6AA, and the trustee’s choice to be assessed on a capital gain (section 115-230). It does not apply section 99 to deceased estates or other section 99A(2) trusts, and does not cover non-resident trusts, managed investment trusts, AMITs, public trading trusts or trust losses. It does not work out the capital gain, losses, discount, trust income or net income, the 45-day holding rule or other franking integrity rules, the Medicare levy, or any beneficiary’s own tax. It gives no advice on section 100A reimbursement agreements, family trust elections or family trust distribution tax, or distributions to a bucket company and Division 7A: those are out of scope. Results are planning estimates: check them against the trust deed, the resolutions and the ATO’s guidance.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
