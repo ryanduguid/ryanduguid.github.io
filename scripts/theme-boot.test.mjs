@@ -133,7 +133,7 @@ test('a page script that cannot load says so and retries past the cache', async 
   const replace = (name, value) => {
     const old = Object.getOwnPropertyDescriptor(globalThis, name);
     Object.defineProperty(globalThis, name, { configurable: true, writable: true, value });
-    return () => (old ? Object.defineProperty(globalThis, name, old) : delete globalThis[name]);
+    return () => Object.defineProperty(globalThis, name, old ?? { configurable: true, writable: true, value: undefined });
   };
   const calculator = (disabled) => ({ message: [], disabled, querySelector(selector) {
     return selector === 'fieldset' ? this : { replaceChildren: (...parts) => { this.message = parts; } };
@@ -143,14 +143,11 @@ test('a page script that cannot load says so and retries past the cache', async 
   const calls = [];
   let fail;
   const document = {
-    documentElement: { dataset: {} },
-    addEventListener() {},
     querySelectorAll: () => [dead, working],
-    createElement: () => ({ addEventListener(type, fn) { this[type] = fn; } }),
+    createElement: () => ({ addEventListener(type, fn) { if (type === 'click') this.click = fn; } }),
   };
   await bootWithDoc(stored(null), document, { addEventListener(type, fn) { if (type === 'error') fail = fn; } });
   const restore = [
-    replace('document', document),
     replace('performance', { getEntriesByType: () => [{ name: '/assets/money.mjs' }, { name: '/assets/site.css' }] }),
     replace('fetch', async (...args) => { calls.push(args); throw new Error('offline'); }),
     replace('location', { reload: () => calls.push('reload') }),

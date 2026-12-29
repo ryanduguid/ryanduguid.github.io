@@ -150,8 +150,8 @@ test('scenario state includes choices and structured lines and excludes personal
 test('a list of amounts, a life with a fraction and an amount with a comma share as they calculate', t => {
   const { Input } = formControls(t);
   const pageField = (page, name) => {
-    const tag = readFileSync(new URL(`../_includes/calculators/${page}.html`, import.meta.url), 'utf8').match(new RegExp(`<input[^>]*name="${name}"[^>]*>`))[0];
-    const read = attribute => tag.match(new RegExp(` ${attribute}="([^"]*)"`))?.[1];
+    const tag = readFileSync(new URL(`../_includes/calculators/${page}.html`, import.meta.url), 'utf8').match(new RegExp(`<input[^>]*name="${name}"[^>]*>`))[0]; // eslint-disable-line security/detect-non-literal-fs-filename, security/detect-non-literal-regexp, security-node/non-literal-reg-expr -- a page include and field named in this test
+    const read = attribute => tag.match(new RegExp(` ${attribute}="([^"]*)"`))?.[1]; // eslint-disable-line security/detect-non-literal-regexp, security-node/non-literal-reg-expr -- an attribute named in this test
     return Object.assign(new Input(name, 'text', read('value'), / data-decimal /.test(tag) ? ['data-decimal'] : []),
       { inputMode: read('inputmode') ?? '', pattern: read('pattern') ?? '', maxLength: Number(read('maxlength') ?? -1) });
   };
@@ -162,7 +162,7 @@ test('a list of amounts, a life with a fraction and an amount with a comma share
   // Each stays a number, which keeps its example value in the list of those left.
   for (const { kind } of schema.fields.values()) assert.equal(kind, 'number');
   const shared = (...entries) => {
-    entries.forEach((entry, i) => { elements[i].value = entry; });
+    elements.forEach((element, i) => { element.value = entries.at(i); });
     const values = readFormValues(form, schema);
     return [...parseShareFragment(schema, buildShareFragment(schema, values).fragment).values()];
   };
@@ -181,7 +181,7 @@ test('the page script starts without the field error module, so Retry can load t
   const walk = (file) => {
     if (loaded.has(file)) return;
     loaded.add(file);
-    const source = readFileSync(new URL(`../assets/${file}`, import.meta.url), 'utf8');
+    const source = readFileSync(new URL(`../assets/${file}`, import.meta.url), 'utf8'); // eslint-disable-line security/detect-non-literal-fs-filename -- a module of this repository, listed by this test
     for (const [, next] of source.matchAll(/^(?:import|export|\})[^;]*?from '\.\/([\w-]+\.mjs)';/gm)) walk(next);
   };
   walk('accounting-pages.mjs');
