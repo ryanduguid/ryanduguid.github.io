@@ -69,10 +69,10 @@
       "d50c5d7a55c3c95ee87088a629698b8ace6a3aac70868a031da046895e3cacac"
     ],
     "rates/general-interest-charge/index.html": [
-      "cd92314d6546fdcb7e213611750f2ee68e33ba76e56923772a85b2cd1662e5af"
+      "57ef42d1684a4452fd96e8ea6c7ad2b0df6fcb52b61f606653995062eb3cbc7c"
     ],
     "rates/index.html": [
-      "7af830cc8bafa56123ec40bcd0011dc7d768376d6de0f028e9555a9c90bb327d"
+      "934d86649e41168e04164ec061232bc89c4835201cca84d0ddd5865742414299"
     ],
     "rates/individual-income-tax/index.html": [
       "0939fc1e2441004a6f83a4e3d509b31dcc51ec15cab9bde8b5f0e71e45e3d305"
@@ -315,7 +315,7 @@
       "a61fbefc37003adb97fe8d7d0854fb4e7926d932bc2d1af727401f5282b549b8"
     ],
     "tools/business-calculators/index.html": [
-      "5e4af3946271dde1a92ef5a7d5caeb0a260a0dfe6d10edc0f31405c2b22584d7"
+      "2fd2ec4ed428add36a121aa390f495a272f00ca729b4b45709125180cca9cdda"
     ],
     "tools/business-calculators/instant-asset-write-off/index.html": [
       "7760b956a7a04ae1a9b180d02d914aca9c5c49ce76af51da4601d629a46e5630"
@@ -408,7 +408,7 @@
       "04f1700525b054aca693b3427db36160dd5927591f176cb5aa59262787aa5e77"
     ],
     "tools/business-calculators/sgc-payday/index.html": [
-      "d5e44f76201f25f74e779ad0e66bfa117d28b566c93955a9096007728c24b76f"
+      "65c019f707ca50022d58daf318baebf31a8920ce007f44925b12434ff78a6041"
     ],
     "tools/business-calculators/smsf-member-allocation/index.html": [
       "5298838488477f5a1d22a7af90c530f235b46f6d693e985ba55eba21204f43d6"
@@ -629,7 +629,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "7c00455b71b8ab2e49db956b381852848e9d52aa5b6382b464000de4eee76fc4"
+    "sitemap.xml": "ada9239bdf1bcce3e5e648c4a817f5a6eba1b8903d800e003cd9bac143ba4cb9"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

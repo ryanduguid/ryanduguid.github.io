@@ -2143,9 +2143,9 @@ Primary source Download CSV
 
 ## General interest charge rate
 
-11.51%
+11.93%
 
-11.51% a year for October to December 2026, 0.03153425% a day, compounding daily on unpaid tax. From 1 January 2027 it is 11.93%.
+11.93% a year for January to March 2027, 0.03268493% a day, compounding daily on unpaid tax. For October to December 2026 it was 11.51%.
 
 Source checked
 
@@ -3998,17 +3998,17 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ---
 
-# What is the GIC rate for October to December 2026? 11.51%
+# What is the GIC rate for January to March 2027? 11.93%
 
 Source: https://duguid.com.au/rates/general-interest-charge/
 
-> 11.51% a year, 0.03153425% a day, for October to December 2026, then 11.93% for January to March 2027. Every quarter’s GIC rate since July 1999, from the ATO.
+> 11.93% a year, 0.03268493% a day, for January to March 2027, up from 11.51% for October to December 2026. Every quarter’s GIC rate since July 1999, from the ATO.
 
-11.51%
+11.93%
 
 # General interest charge rate
 
-11.51% a year for October to December 2026 (0.03153425% a day). For January to March 2027 the rate is 11.93% a year (0.03268493% a day).
+11.93% a year for January to March 2027 (0.03268493% a day). For October to December 2026 the rate was 11.51% a year (0.03153425% a day).
 
 The rate changes each quarter. Section 8AAD of the Taxation Administration Act 1953 sets it at the Reserve Bank’s monthly average yield of 90-day Bank Accepted Bills for a month before the quarter, plus 7 percentage points, and the rate for a day is that annual rate divided by the days in the calendar year.
 
@@ -4147,19 +4147,19 @@ Download the table as CSV. Each row of the CSV gives the quarter’s first and l
 
 GIC for a day is that day’s rate times the unpaid amount and any GIC from earlier days still unpaid, so it compounds daily (section 8AAC).
 
-The GIC payment plan calculator applies these rates day by day to a debt paid by equal weekly, fortnightly or monthly instalments, against paying it all now.
+The ATO payment plan calculator applies these rates day by day to a debt paid by equal weekly, fortnightly or monthly instalments, against paying it all now.
 
 ## Worked example
 
 $294.32 of GIC and a $10,294.32 closing balance over 92 days. In a fictional example, an unpaid $10,000.00 tax debt accruing GIC across all 92 days from 1 October to 31 December 2026 at 11.51% divided by 365 (0.03153425% a day) grows to $10,294.32: $294.32 of GIC before remission.
 
-Period: October to December 2026 quarter (92 days in a 365-day calendar year). Basis: daily compounding under section 8AAC of the Taxation Administration Act 1953 with no payments and before any Commissioner remission under section 8AAG; model debts on the ATO penalties and interest calculator or GIC payment plan calculator. Primary source: ATO GIC rates, QC16145 (checked 12 December 2026).
+Period: October to December 2026 quarter (92 days in a 365-day calendar year). Basis: daily compounding under section 8AAC of the Taxation Administration Act 1953 with no payments and before any Commissioner remission under section 8AAG; model debts on the ATO penalties and interest calculator or ATO payment plan calculator. Primary source: ATO GIC rates, QC16145 (checked 12 December 2026).
 
 ## Common questions
 
-### What is the GIC rate for October to December 2026?
+### What is the GIC rate for January to March 2027?
 
-11.51% a year, or 0.03153425% a day, as the ATO lists it. For January to March 2027 the rate is 11.93% a year (0.03268493% a day).
+11.93% a year, or 0.03268493% a day, as the ATO lists it. For October to December 2026 the rate was 11.51% a year (0.03153425% a day).
 
 ### How is the general interest charge rate set?
 
@@ -4179,7 +4179,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ## Related
 
-- GIC payment plan calculator
+- ATO payment plan calculator
 - Division 7A benchmark interest rate
 - ATO: Payment plans
 - About Ryan Duguid
@@ -4191,7 +4191,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Taxation Administration Act 1953: https://www.legislation.gov.au/C1953A00001/latest/text
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/general-interest-charge/
 - Download the table as CSV: https://duguid.com.au/rates/general-interest-charge/general-interest-charge-rates.csv
-- GIC payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
+- ATO payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
 - ATO penalties and interest calculator: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
 - Source and contact: https://github.com/ryanduguid
 - Division 7A benchmark interest rate: https://duguid.com.au/rates/div7a-benchmark-rate/
