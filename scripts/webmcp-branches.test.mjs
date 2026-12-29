@@ -531,7 +531,10 @@ test('tools refuse what their pages refuse, with the page’s reason', async () 
       'stated_deduction is required in the Northern Territory, and in Western Australia with interstate wages.'],
     ['payroll-tax-monthly', { ...vic, statedDeduction: '10000' },
       'stated_deduction is an input only in the Northern Territory, Queensland and South Australia, and in Western Australia, Victoria and the ACT with interstate wages.'],
-  ]) await assert.rejects(all[slug].execute(input), typeof message === 'string' ? { message } : message, `${slug}: ${message}`);
+  ]) {
+    const { [slug]: tool } = all;
+    await assert.rejects(tool.execute(input), typeof message === 'string' ? { message } : message, `${slug}: ${message}`);
+  }
   // The entries next to those limits still work.
   assert.equal((await tools['fbt-car'].execute({ ...car, costPrice: '30000' })).method, 'operating');
   assert.equal((await tools['fbt-car'].execute({ method: 'statutory', costPrice: '0', daysAvailable: 365, gstCreditEntitled: true })).method, 'statutory');
@@ -552,5 +555,8 @@ test('tools carry their pages’ limits', () => {
     ['fbt-car-parking', 'more than 10% in car parking benefits ends it, s 39GF(3)'], ['fbt-property', 'declaration before the declaration date (s 44(1)(c))'],
     ['salary-dividend', 'leaves out the low income super tax offset'], ['sole-trader-company', 'the low income super tax offset, up to $500'],
     ['income-tests', 'leaves out exempt foreign employment income'], ['workers-compensation', 'before the work health and safety fee'],
-  ]) assert.ok(all[slug].description.includes(words), slug);
+  ]) {
+    const { [slug]: { description } } = all;
+    assert.ok(description.includes(words), slug);
+  }
 });
