@@ -226,7 +226,7 @@ const yes = (/** @type {string} */ value) => value === 'yes';
 
 /** The command's call from the page's form. @param {(name: string) => string} value */
 export function esicFormInput(value) {
-  const amount = (/** @type {string} */ name, /** @type {string} */ label) => formAmount(value(name), label);
+  const amount = (/** @type {string} */ name, /** @type {string} */ label) => formAmount(value(name), label, name);
   const items = value('items').split(',').map((s) => s.trim()).filter(Boolean).map(Number);
   /** @type {Record<string, unknown>} */
   const call = { investor: value('investor'), affiliate_of_company: yes(value('affiliate')), ess_interests: yes(value('ess')),
@@ -274,6 +274,11 @@ export function esicResult(value, aud) {
   try {
     r = esic(input);
   } catch (error) {
+    if (error instanceof Error && error.message.endsWith('_year is after the income year of the test.')) {
+      const registered = error.message.startsWith('abr');
+      throw Object.assign(new Error(`Choose a year no later than ${input.year}, the income year the shares were issued, for when the company was ${
+        registered ? 'registered in the ABR' : 'incorporated'}.`), { code: 'esic.incorporation_after_year', field: registered ? 'registered' : 'incorporated' });
+    }
     const words = PAGE_REFUSALS[/** @type {keyof typeof PAGE_REFUSALS} */ (/** @type {{ code?: string }} */ (error).code)];
     throw words ? new Error(words) : error;
   }

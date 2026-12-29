@@ -11560,12 +11560,34 @@ test('a blank or nil field, or a choice it does not fit, is refused in the page�
     ['tourist-refund', 'touristRefundResult', { 'date-2': '' }, 'date-2', 'Enter the day item 2 was bought.'],
     ['tourist-refund', 'touristRefundResult', { 'gst-2': '' }, 'gst-2', 'Enter the GST on the tax invoice for item 2, or 0.'],
     ['trading-stock', 'tradingStockResult', { 'market-2': '' }, 'market-2', 'Enter the market selling value of item 2: the value elected for it needs this.'],
+    ['asic-fees', 'asicFeesResult', { fee: 'late-lodgement', due: '' }, 'due', 'Enter the due date.'],
+    ['asic-fees', 'asicFeesResult', { fee: 'late-lodgement', received: '' }, 'received', 'Enter the day ASIC received the payment or document.'],
+    ['esic', 'esicResult', { year: '2023-24' }, 'incorporated', 'Choose a year no later than 2023-24, the income year the shares were issued, for when the company was incorporated.'],
+    ['esic', 'esicResult', { registered: '2026-27' }, 'registered', 'Choose a year no later than 2025-26, the income year the shares were issued, for when the company was registered in the ABR.'],
+    ['esic', 'esicResult', { noncash: '' }, 'noncash', 'Enter the non-cash benefit, or 0.'],
+    ['fuel-tax-credits', 'fuelTaxCreditsResult', { 'acquired-1': '' }, 'acquired-1', 'Enter the day line 1 was acquired.'],
+    ['fuel-tax-credits', 'fuelTaxCreditsResult', { 'fuel-1': '', 'quantity-1': '', 'acquired-2': '' }, 'acquired-2', 'Enter the day line 2 was acquired.'],
+    ['fuel-tax-credits', 'fuelTaxCreditsResult', { 'basic-litres': '0' }, 'basic-acquired', 'Enter the day the heavy vehicle’s diesel was acquired.'],
+    ['fuel-tax-credits', 'fuelTaxCreditsResult', { 'basic-litres': '0', 'basic-acquired': '2026-09-15' }, 'basic-public-km', 'Enter either the heavy vehicle’s kilometres on public roads or its total kilometres.'],
+    ['fuel-tax-credits', 'fuelTaxCreditsResult', { 'basic-litres': '0', 'basic-acquired': '2026-09-15', 'basic-total-km': '1' }, 'basic-weight', 'Enter either the rigid truck’s gross weight or its engine report’s litres a kilometre.'],
+    ['gst-adjustments', 'gstAdjustmentsResult', { worksheet: 'annual-apportionment', 'aa-small': 'no', 'aa-business': 'no' }, 'aa-turnover', 'Enter the GST turnover.'],
+    ['gst-adjustments', 'gstAdjustmentsResult', { worksheet: 'second-hand-goods', 'shg-resupply-gst': '' }, 'shg-resupply-gst', 'Enter the GST on your taxable supply of the goods.'],
+    ['gst-adjustments', 'gstAdjustmentsResult', { worksheet: 'bad-debt', 'bd-proportion': '0' }, 'bd-proportion', 'Enter a taxable proportion above 0%, or leave it blank if it is 100%.'],
+    ['gst-adjustments', 'gstAdjustmentsResult', { worksheet: 'bad-debt', 'bd-party': 'recipient', 'bd-purpose': '0' }, 'bd-purpose', 'Enter an extent of creditable purpose above 0%, or leave it blank if it is 100%.'],
+    ['gst-adjustments', 'gstAdjustmentsResult', { worksheet: 'bad-debt', 'bd-party': 'recipient', 'bd-extent': '0' }, 'bd-extent', 'Enter an extent of consideration above 0%, or leave it blank if it is 100%.'],
+    ['insurance-duty', 'insuranceDutyResult', { class: 'nsw/type_c', taken: '' }, 'taken', 'Enter the day the policy was taken out.'],
+    ['portable-lsl-levy', 'plslResult', { jurisdiction: 'act', year: '2023-24' }, 'year', 'Choose another financial year: this calculator holds this scheme’s levy rates for 2024-25, 2025-26 and 2026-27 only.'],
+    ['portable-lsl-levy', 'plslResult', { jurisdiction: 'wa' }, 'scheme', 'There is no portable long service leave scheme for that industry in that state or territory here: choose another industry.'],
   ];
   for (const [page, name, change, field, message] of refusals) {
     const fields = { ...formDefaults(calculatorInclude(page)), ...change };
     const result = /** @type {(value: (name: string) => string, aud: (value: number) => string) => unknown} */ (calculations[name]);
     assert.throws(() => result((key) => fields[key] ?? '', String), { message, field }, `${page} ${field}`);
   }
+  // A refusal already in plain words passes through.
+  const shown = (/** @type {string} */ page, /** @type {Record<string, string>} */ change) => (/** @type {string} */ key) => ({ ...formDefaults(calculatorInclude(page)), ...change })[key] ?? '';
+  assert.throws(() => calculations.asicFeesResult(shown('asic-fees', { fee: 'late-review-payment', due: '2027-01-29', received: '2027-03-01' }), String), /^Error: The first month after the due date ends on a Saturday or Sunday/);
+  assert.throws(() => calculations.fuelTaxCreditsResult(shown('fuel-tax-credits', { year: '2025-26' }), String), /^Error: Line 1 was acquired outside the income year 2025-26/);
 });
 
 test('consolidation eliminations reads the page’s text areas and lists each journal line', () => {

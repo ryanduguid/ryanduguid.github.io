@@ -330,8 +330,8 @@ export function plslFormInput(value) {
   const call = { jurisdiction, scheme, year: value('year'), scope_confirmed: true };
   const construction = scheme === 'construction';
   if (construction && ['nsw', 'qld', 'nt'].includes(jurisdiction)) {
-    Object.assign(call, { project_cost: formAmount(value('amount'), 'the project cost'), partial_exemption: yes(value('exemption')) });
-  } else call.ordinary_wages = formAmount(value('amount'), 'the ordinary wages');
+    Object.assign(call, { project_cost: formAmount(value('amount'), 'the project cost', 'amount'), partial_exemption: yes(value('exemption')) });
+  } else call.ordinary_wages = formAmount(value('amount'), 'the ordinary wages', 'amount');
   if (construction && jurisdiction === 'tas') call.paid_on_time = yes(value('onTime'));
   return call;
 }
@@ -365,8 +365,11 @@ export function plslResult(value, aud) {
   try {
     r = portableLslLevy(input);
   } catch (error) {
-    const words = PAGE_REFUSALS[/** @type {keyof typeof PAGE_REFUSALS} */ (/** @type {{ code?: string }} */ (error).code)];
-    throw words ? new Error(words) : error;
+    const { code, message } = /** @type {Error & { code?: string }} */ (error);
+    const [, years] = /levy rates are verified for (.*), not /.exec(message) ?? [];
+    if (years) throw Object.assign(new Error(`Choose another financial year: this calculator holds this scheme’s levy rates for ${years.replace(/, (?=[^,]*$)/, ' and ')} only.`), { code, field: 'year' });
+    const words = PAGE_REFUSALS[/** @type {keyof typeof PAGE_REFUSALS} */ (code)];
+    throw words ? Object.assign(new Error(words), code === 'portable_lsl_levy.scheme_unavailable' ? { field: 'scheme' } : {}) : error;
   }
   const percent = (/** @type {string} */ rate) => `${String(Number((Number(rate) * 100).toFixed(4)))}%`;
   const rows = [['Board', r.authority_board], ['Levied on', r.basis === 'project_cost' ? 'The cost of the building or construction work' : 'Ordinary wages']];
