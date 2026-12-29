@@ -61,7 +61,8 @@ const required = (fields, name, key) => date(fields, name, key) ?? refuse('input
 
 /** The rate's basis: a specific day's rate, which must be for the day the amount is translated on,
  * or an average over a period of at most 12 months that contains it.
- * @param {Map<string, unknown>} fields @param {string} name @param {string} kind @param {number} on */
+ * @param {Map<string, unknown>} fields @param {string} name @param {string} kind @param {number} on
+ * @returns {{basis: 'specific', date: string} | {basis: 'average', from: string, to: string}} */
 function readBasis(fields, name, kind, on) {
   const basis = fields.get('basis');
   if (basis === 'specific') {
