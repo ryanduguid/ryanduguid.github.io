@@ -332,17 +332,21 @@ test('the example notice follows year changes made by radio, in another tab and 
   await calculate();
   await expect(notice).toContainText('Tax withheld $21,000');
 
-  // So is a year chosen while the calculator is still loading.
+  // So is a year chosen while the calculator is still loading. This needs a new page: WebKit can give
+  // the page above its modules from memory, where a route cannot hold them.
+  const loading = await context.newPage();
+  form = loading.locator('#income-tax form');
   let release;
   const held = new Promise((resolve) => { release = resolve; });
-  await page.route('**/assets/field-errors.mjs*', async (route) => { await held; await route.continue(); });
-  await page.goto(INCOME_TAX, { waitUntil: 'commit' });
+  await loading.route('**/assets/field-errors.mjs*', async (route) => { await held; await route.continue(); });
+  await loading.goto(INCOME_TAX, { waitUntil: 'commit' });
   await expect(form.locator('output')).toContainText('Loading calculator');
   await form.locator('input[name=year][value="2025-26"]').check();
+  await expect(form.locator('output')).toHaveText('Loading calculator…Enter the inputs and calculate.');
   release();
   await waitForCalculator(form);
-  await calculate();
-  await expect(notice).toContainText('Tax withheld $21,000');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('.example-values')).toContainText('Tax withheld $21,000');
 });
 
 test('the SGC notice names only the figures of the chosen law, and links and files keep both sides', async ({ page }) => {
