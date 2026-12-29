@@ -1173,8 +1173,10 @@ td {
     border-bottom: 0;
   }
 
+  /* A long command name wraps, or it widens every row past the screen. */
   .changelog-section tbody td {
     padding-top: 0;
+    overflow-wrap: anywhere;
   }
 
   .depreciation-page :is(.lives, .facts--stack) tbody tr {

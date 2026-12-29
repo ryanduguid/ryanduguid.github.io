@@ -20,7 +20,7 @@ Inspect 2 sample calls Install Aus Accounting MCP
 
 The server runs on your machine, but a cloud-backed AI host may send tool inputs and results to its model provider; see the limits.
 
-Current release aus-accounting-mcp v1.0.2, 27 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 27 December 2026.
+Current release aus-accounting-mcp v1.0.2, 27 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 28 December 2026.
 
 Delivery
 
@@ -178,7 +178,7 @@ Software issue using fictional data? Open an issue or email with the tool named 
 
 ## Limits
 
-The calculation engines and MCP server run locally. Installation downloads packages. If you use a cloud-backed AI host, supplied arguments, tool results and local library excerpts may be sent to that host’s model provider. Check the host’s configuration and data handling before supplying information.
+The calculation engines and MCP server run locally. Installation downloads packages. If you use a cloud-backed AI host, supplied arguments, tool results and local library excerpts may be sent to that host’s model provider. Check the host’s configuration and data handling before supplying information. See when you may use client figures.
 
 The optional LodgeiT calculator adapter is separate, unreleased development code and off by default. It makes network calls only with explicit enablement, a configured base URL and an allowed host. The standard MCP server does not use it as a fallback. Website hosting and browser data handling have their own boundaries.
 
@@ -272,6 +272,7 @@ Yes. The listing name is io.github.ryanduguid/aus-accounting. The install comman
 - Open an issue: https://github.com/ryanduguid/australian-accounting/issues
 - contact page: https://duguid.com.au/contact/
 - Report a correction: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml
+- when you may use client figures: https://duguid.com.au/privacy/#client-figures
 - LodgeiT calculator adapter: https://github.com/ryanduguid/australian-accounting/tree/19a5824af78cf281ccfc6b8f07f7e21b860ae1a7/apps/lodgeit-calculator-adapter
 - Website hosting and browser data handling: https://duguid.com.au/privacy/
 - Review the version-specific receipt rules: https://duguid.com.au/tools/payday-super/#receipt-amount
