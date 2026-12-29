@@ -921,7 +921,7 @@ Payday Super receipt evidence (payday-super-checker v1.0.2, command payday-super
 
 Run payday-super-check import to detect a profile per file by scoring column headings, or force one with --vendor myob-ar for MYOB AccountRight or --vendor myob-business for MYOB Business. Each super profile reads only contribution types listed as super guarantee, and selecting a vendor cannot turn a grouped report into flat rows.
 
-For single-employee due dates and super guarantee charge estimates in your browser, use the SGC and Payday Super calculator.
+For single-employee due dates and super guarantee charge estimates in your browser, use the Payday Super due date and SGC calculator.
 
 Open the Payday Super installation and CSV example guide
 
@@ -968,7 +968,7 @@ MYOB Paid Date (or Payment date in MYOB Business) records remittance rather than
 ## Links
 
 - Payday Super receipt evidence: https://duguid.com.au/tools/payday-super/
-- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- Payday Super due date and SGC calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Open the Payday Super installation and CSV example guide: https://duguid.com.au/tools/payday-super/#try-example
 - released payday-super-checker v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.2
 - reproduce the Payday Super timing evaluation: https://duguid.com.au/evaluate/payday-super-evidence/
@@ -1983,15 +1983,17 @@ Experimental review aid. Not a compliance determination. This evaluation does no
 
 ---
 
-# Maintained Australian accounting rates
+# Australian tax rates 2026-27: download as CSV or JSON
 
 Source: https://duguid.com.au/rates/
 
-> Australian income tax, HELP, PAYG withholding, super guarantee, Division 7A, GIC, car, FBT and transfer duty rates with source-checked dates and CSVs.
+> Australian income tax, HELP, PAYG withholding, super, Division 7A, GIC, car, FBT and transfer duty rates, checked against source, as CSV files or one JSON file.
 
 # Rates
 
-Australian rates across 11 enacted tables and one table of announced measures. Each entry links to its source and CSV.
+Download Australian tax, super and duty rates for 2026-27: all 12 tables as one JSON file, or a CSV for each, such as the income tax rates CSV.
+
+Eleven tables hold enacted rates and one lists announced measures, each linked to its source.
 
 Rate changes Year-pinned CSVs Depreciation BAS due dates
 
@@ -2143,9 +2145,9 @@ Primary source Download CSV
 
 ## General interest charge rate
 
-11.51%
+11.93%
 
-11.51% a year for October to December 2026, 0.03153425% a day, compounding daily on unpaid tax. From 1 January 2027 it is 11.93%.
+11.93% a year for January to March 2027, 0.03268493% a day, compounding daily on unpaid tax. For October to December 2026 it was 11.51%.
 
 Source checked
 
@@ -2512,6 +2514,8 @@ Follow updates with the Atom feed. It covers this site’s recorded changes and 
 
 ## Links
 
+- all 12 tables as one JSON file: https://duguid.com.au/rates/rates.json
+- income tax rates CSV: https://duguid.com.au/rates/individual-income-tax/individual-income-tax-rates.csv
 - Rate changes: https://duguid.com.au/rates/changelog/
 - Year-pinned CSVs: https://duguid.com.au/rates/changelog/#year-pinned-csvs
 - Depreciation: https://duguid.com.au/tools/depreciation-rates/
@@ -2535,7 +2539,6 @@ Follow updates with the Atom feed. It covers this site’s recorded changes and 
 - Download CSV: https://duguid.com.au/rates/fbt-rate/fbt-rates.csv
 - Individual income tax rates for residents: https://duguid.com.au/rates/individual-income-tax/
 - Primary source: https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents
-- Download CSV: https://duguid.com.au/rates/individual-income-tax/individual-income-tax-rates.csv
 - Study and training loan repayment thresholds: https://duguid.com.au/rates/study-loan-repayment/
 - Primary source: https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates
 - Download CSV: https://duguid.com.au/rates/study-loan-repayment/study-loan-repayment-thresholds.csv
@@ -2551,7 +2554,6 @@ Follow updates with the Atom feed. It covers this site’s recorded changes and 
 - Transfer duty (stamp duty) rates by state and territory: https://duguid.com.au/rates/transfer-duty/
 - Primary source: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty
 - Download CSV: https://duguid.com.au/rates/transfer-duty/transfer-duty-rates.csv
-- All 12 CSVs (11 enacted rate tables and 1 announced-measures table) as one JSON file: https://duguid.com.au/rates/rates.json
 - rates JSON schema: https://duguid.com.au/rates/rates.schema.json
 - Ryan Duguid Public Attribution Licence 1.0: https://duguid.com.au/licence/
 - plain text: https://duguid.com.au/LICENSE-DATA-AND-ARTWORK
@@ -2680,7 +2682,7 @@ Study and training loan repayment thresholds | study-loan-repayment-2026-27.csv,
 
 ## Related
 
-- All maintained Australian accounting rates
+- All Australian tax, super and duty rates
 - Combined rate tables JSON
 - Announced tax measures and enacted law
 - Evidence behind the tools
@@ -2767,7 +2769,7 @@ Study and training loan repayment thresholds | study-loan-repayment-2026-27.csv,
 - study-loan-repayment-2022-23.csv: https://duguid.com.au/rates/study-loan-repayment/study-loan-repayment-2022-23.csv
 - study-loan-repayment-2021-22.csv: https://duguid.com.au/rates/study-loan-repayment/study-loan-repayment-2021-22.csv
 - study-loan-repayment-2020-21.csv: https://duguid.com.au/rates/study-loan-repayment/study-loan-repayment-2020-21.csv
-- All maintained Australian accounting rates: https://duguid.com.au/rates/
+- All Australian tax, super and duty rates: https://duguid.com.au/rates/
 - Evidence behind the tools: https://duguid.com.au/evidence/
 - Site and tool release changelog: https://duguid.com.au/changelog/
 
@@ -3027,7 +3029,7 @@ Download the table as CSV. Each row of the CSV gives the ATO page it was read fr
 
 $240.00 of super guarantee due Monday 17 August 2026. In a fictional Payday Super example, paying $2,000.00 of qualifying earnings on Thursday 6 August 2026 requires a 12% contribution of $240.00 to reach the employee’s fund within 7 business days.
 
-Period: 2026-27 income year (payments from 1 July 2026). Basis: general 12% super guarantee rate on qualifying earnings under standard Payday Super timing (assuming earlier year-to-date earnings stay below the $270,830 annual cap); check deadlines on the SGC and Payday Super calculator. Primary source: ATO super guarantee table and Superannuation Guarantee (Administration) Act 1992 (checked 13 November 2026).
+Period: 2026-27 income year (payments from 1 July 2026). Basis: general 12% super guarantee rate on qualifying earnings under standard Payday Super timing (assuming earlier year-to-date earnings stay below the $270,830 annual cap); check deadlines on the Payday Super due date and SGC calculator. Primary source: ATO super guarantee table and Superannuation Guarantee (Administration) Act 1992 (checked 13 November 2026).
 
 ## Common questions
 
@@ -3070,7 +3072,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Superannuation Guarantee (Administration) Act 1992: https://www.legislation.gov.au/C2004A04402/latest/text
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/super-guarantee/
 - Download the table as CSV: https://duguid.com.au/rates/super-guarantee/super-guarantee-rates.csv
-- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- Payday Super due date and SGC calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Source and contact: https://github.com/ryanduguid
 - When is payday super due: https://duguid.com.au/tools/payday-super/
 - Maximum super contribution base: https://duguid.com.au/rates/maximum-contribution-base/
@@ -3359,7 +3361,7 @@ Download the table as CSV. Each row of the CSV gives the ATO page it was read fr
 
 $99.60 super guarantee on a $1,000.00 payday, $32,499.60 annual cap. In a fictional 2026-27 example, an employee paid $270,000.00 earlier in the year and $1,000.00 on 3 September 2026 reaches the $270,830 annual cap after $830.00, attracting 12% on $830.00 ($99.60).
 
-Period: 2026-27 income year (annual base from 1 July 2026 under Payday Super). Basis: per-employer annual $270,830 qualifying earnings ceiling at 12% super guarantee; model paydays on the SGC and Payday Super calculator. Primary source: ATO super guarantee Tables 23 and 24 and Superannuation Guarantee (Administration) Act 1992 (checked 13 November 2026).
+Period: 2026-27 income year (annual base from 1 July 2026 under Payday Super). Basis: per-employer annual $270,830 qualifying earnings ceiling at 12% super guarantee; model paydays on the Payday Super due date and SGC calculator. Primary source: ATO super guarantee Tables 23 and 24 and Superannuation Guarantee (Administration) Act 1992 (checked 13 November 2026).
 
 ## Common questions
 
@@ -3398,7 +3400,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Superannuation Guarantee (Administration) Act 1992: https://www.legislation.gov.au/C2004A04402/latest/text
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/maximum-contribution-base/
 - Download the table as CSV: https://duguid.com.au/rates/maximum-contribution-base/maximum-contribution-base.csv
-- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- Payday Super due date and SGC calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Source and contact: https://github.com/ryanduguid
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 - When is payday super due: https://duguid.com.au/tools/payday-super/
@@ -3998,17 +4000,17 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ---
 
-# What is the GIC rate for October to December 2026? 11.51%
+# What is the GIC rate for January to March 2027? 11.93%
 
 Source: https://duguid.com.au/rates/general-interest-charge/
 
-> 11.51% a year, 0.03153425% a day, for October to December 2026, then 11.93% for January to March 2027. Every quarter’s GIC rate since July 1999, from the ATO.
+> 11.93% a year, 0.03268493% a day, for January to March 2027, up from 11.51% for October to December 2026. GIC rate history by quarter since July 1999, from the ATO.
 
-11.51%
+11.93%
 
 # General interest charge rate
 
-11.51% a year for October to December 2026 (0.03153425% a day). For January to March 2027 the rate is 11.93% a year (0.03268493% a day).
+11.93% a year for January to March 2027 (0.03268493% a day). For October to December 2026 the rate was 11.51% a year (0.03153425% a day).
 
 The rate changes each quarter. Section 8AAD of the Taxation Administration Act 1953 sets it at the Reserve Bank’s monthly average yield of 90-day Bank Accepted Bills for a month before the quarter, plus 7 percentage points, and the rate for a day is that annual rate divided by the days in the calendar year.
 
@@ -4024,7 +4026,7 @@ The interactive chart needs JavaScript. The published table below gives all valu
 
 Quarterly ATO general interest charge annual rate since July 1999, plotted from the table below.
 
-## The rate, by quarter
+## GIC rate history, July 1999 to March 2027
 
 Quarter | Annual rate | Daily rate
 January to March 2027 | 11.93% | 0.03268493%
@@ -4147,19 +4149,19 @@ Download the table as CSV. Each row of the CSV gives the quarter’s first and l
 
 GIC for a day is that day’s rate times the unpaid amount and any GIC from earlier days still unpaid, so it compounds daily (section 8AAC).
 
-The GIC payment plan calculator applies these rates day by day to a debt paid by equal weekly, fortnightly or monthly instalments, against paying it all now.
+The ATO payment plan calculator applies these rates day by day to a debt paid by equal weekly, fortnightly or monthly instalments, against paying it all now.
 
 ## Worked example
 
 $294.32 of GIC and a $10,294.32 closing balance over 92 days. In a fictional example, an unpaid $10,000.00 tax debt accruing GIC across all 92 days from 1 October to 31 December 2026 at 11.51% divided by 365 (0.03153425% a day) grows to $10,294.32: $294.32 of GIC before remission.
 
-Period: October to December 2026 quarter (92 days in a 365-day calendar year). Basis: daily compounding under section 8AAC of the Taxation Administration Act 1953 with no payments and before any Commissioner remission under section 8AAG; model debts on the ATO penalties and interest calculator or GIC payment plan calculator. Primary source: ATO GIC rates, QC16145 (checked 12 December 2026).
+Period: October to December 2026 quarter (92 days in a 365-day calendar year). Basis: daily compounding under section 8AAC of the Taxation Administration Act 1953 with no payments and before any Commissioner remission under section 8AAG; model debts on the ATO penalties and interest calculator or ATO payment plan calculator. Primary source: ATO GIC rates, QC16145 (checked 12 December 2026).
 
 ## Common questions
 
-### What is the GIC rate for October to December 2026?
+### What is the GIC rate for January to March 2027?
 
-11.51% a year, or 0.03153425% a day, as the ATO lists it. For January to March 2027 the rate is 11.93% a year (0.03268493% a day).
+11.93% a year, or 0.03268493% a day, as the ATO lists it. For October to December 2026 the rate was 11.51% a year (0.03153425% a day).
 
 ### How is the general interest charge rate set?
 
@@ -4179,7 +4181,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ## Related
 
-- GIC payment plan calculator
+- ATO payment plan calculator
 - Division 7A benchmark interest rate
 - ATO: Payment plans
 - About Ryan Duguid
@@ -4191,7 +4193,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Taxation Administration Act 1953: https://www.legislation.gov.au/C1953A00001/latest/text
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/general-interest-charge/
 - Download the table as CSV: https://duguid.com.au/rates/general-interest-charge/general-interest-charge-rates.csv
-- GIC payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
+- ATO payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
 - ATO penalties and interest calculator: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
 - Source and contact: https://github.com/ryanduguid
 - Division 7A benchmark interest rate: https://duguid.com.au/rates/div7a-benchmark-rate/
@@ -5393,7 +5395,7 @@ Source: https://duguid.com.au/tools/payday-super/
 
 # Payday Super receipt evidence
 
-The checker keeps each super contribution at risk until its fund receipt evidence proves it arrived on time.
+The checker keeps each super contribution at risk until its fund receipt evidence proves it arrived on time. To work out a due date, use the Payday Super due date and SGC calculator.
 
 Current release payday-super-checker v1.0.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 25 December 2026.
 
@@ -5415,7 +5417,7 @@ The fixed evaluation stays pinned to v0.1.3; the command below is pinned to v1.0
 
 ## Receipt dates and amounts
 
-Since 1 July 2026, super must generally reach the fund within 7 business days of payday; the business-day calendar lists the weekday public holidays that do not count, and the SGC and Payday Super calculator works out the due date for a payday. Proof of sending does not prove timely receipt. Check the applicable timing pathway.
+Since 1 July 2026, super must generally reach the fund within 7 business days of payday; the business-day calendar lists the weekday public holidays that do not count, and the Payday Super due date and SGC calculator works out the due date for a payday. Proof of sending does not prove timely receipt. Check the applicable timing pathway.
 
 The current checker requires amount evidence for a timely receipt. A $120 obligation with a timely receipt date but neither matched_amount nor remitted_amount returns UNKNOWN and exit 2. A late receipt without an amount remains LATE, but cannot reduce the shortfall and uses the as-at date for the maximum estimate.
 
@@ -5501,6 +5503,7 @@ Works with MYOB: Payday Super CSV profiles and access boundaries
 
 ## Links
 
+- Payday Super due date and SGC calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.2
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker
 - GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.2/packages/payday-super-checker/LICENSE
@@ -5508,7 +5511,6 @@ Works with MYOB: Payday Super CSV profiles and access boundaries
 - Read the version-specific receipt rules: https://duguid.com.au/tools/payday-super/#receipt-amount
 - super guarantee rate: https://duguid.com.au/rates/super-guarantee/
 - business-day calendar: https://duguid.com.au/tools/payday-super/business-days/
-- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - current source workbook: https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker/workbooks
 - 22 September verification record: https://github.com/ryanduguid/australian-accounting/blob/9cc29537e8675478d400b64863b01fcae2704887/packages/payday-super-checker/docs/release-parity-review-2026-09-22.md
 - uv installed: https://docs.astral.sh/uv/
@@ -5537,6 +5539,8 @@ Source: https://duguid.com.au/tools/payday-super/business-days/
 # Payday Super business days
 
 Payday Super contributions must generally reach the fund within 7 business days after payday. The weekdays below, from 1 July 2026 to 31 August 2027, are not business days for any employer: each is a public holiday for the whole of a state or territory.
+
+To work out the due date for a payday, use the Payday Super due date and SGC calculator.
 
 Published 14 November 2026. Last reviewed 23 December 2026. Calendar sources checked 14 November 2026.
 
@@ -5594,7 +5598,7 @@ Section 6(1) of the Superannuation Guarantee (Administration) Act 1992 excludes 
 - 24 December 2026 (Christmas Eve evening, NT, QLD, SA)
 - 31 December 2026 (New Year’s Eve evening, NT, SA)
 
-For ordinary qualifying earnings paid on 22 September 2026, the 7-business-day deadline would be 2 October 2026 if 28 September is a business day or 6 October if it is not. For earnings paid on 21 December 2026, it would be 4 January 2027 if both December days are business days, 5 January if exactly one is or 6 January if neither is. The SGC and Payday Super calculator tries every combination of the 4 days. When they give different dates it leads with the earliest, which is on time on every combination, lists the later ones and gives the charge only if it is the same on every date.
+For ordinary qualifying earnings paid on 22 September 2026, the 7-business-day deadline would be 2 October 2026 if 28 September is a business day or 6 October if it is not. For earnings paid on 21 December 2026, it would be 4 January 2027 if both December days are business days, 5 January if exactly one is or 6 January if neither is. The Payday Super due date and SGC calculator tries every combination of the 4 days. When they give different dates it leads with the earliest, which is on time on every combination, lists the later ones and gives the charge only if it is the same on every date.
 
 Sources for these readings:
 
@@ -5642,10 +5646,10 @@ Each source below was read on 14 November 2026.
 
 ## Links
 
+- Payday Super due date and SGC calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Download the daily calendar as CSV: https://duguid.com.au/tools/payday-super/business-days/payday-super-business-days-v2.csv
 - Superannuation Guarantee (Administration) Act 1992: https://www.legislation.gov.au/C2004A04402/latest/text
 - Statutory Holidays Act 2000: https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-2000-096
-- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - ATO, Payment deadlines for Payday Super (last updated 29 September 2026): https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/payment-deadlines-for-payday-super
 - ATO, Lodgment and payment dates on weekends or public holidays (last updated 1 July 2026): https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/lodgment-and-payment-dates-on-weekends-or-public-holidays
 - Payday Super checker: https://duguid.com.au/tools/payday-super/
@@ -8595,7 +8599,7 @@ Published 11 September 2026. Last checked 29 December 2026, the newest of the ca
 - Casual and overtime pay calculator Gross pay from the base rate, casual loading and penalty and overtime rates you enter, and the super guarantee on ordinary time earnings.
 - Contractor against employee calculator The cost to a business and the take-home pay of the same person engaged as an employee or as a contractor, and when section 12(3) still makes the super guarantee payable.
 - 13-week cash forecast Weekly closing cash from opening cash, receipts and payments, with one delayed receipt and a funding gap against a buffer. Save, load and export as CSV.
-- Check whether a Payday Super contribution was late SGC and Payday Super calculator: the due date, days late and one employee’s super guarantee charge, each step cited.
+- Payday Super due date and SGC calculator Check whether a Payday Super contribution was late: the due date, days late and one employee’s super guarantee charge, each step cited.
 - Plan the extra cash Payday Super needs Payday Super cashflow calculator: each payday’s super guarantee due date under Payday Super against the old quarterly date, and the peak extra working capital for a quarter of 2026-27.
 - Long service leave calculator One employee’s long service leave under each state and territory’s Act: the leave to take now, or the weeks payable when employment ends for a given reason and their value, each step cited.
 - Leave provisions calculator Annual and long service leave provisions under AASB 119, line by line, split current and non-current under AASB 101.
@@ -8741,7 +8745,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Casual and overtime pay calculator: https://duguid.com.au/tools/business-calculators/casual-overtime/
 - Contractor against employee calculator: https://duguid.com.au/tools/business-calculators/contractor-employee/
 - 13-week cash forecast: https://duguid.com.au/tools/business-calculators/cash/
-- Check whether a Payday Super contribution was late: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- Payday Super due date and SGC calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Plan the extra cash Payday Super needs: https://duguid.com.au/tools/business-calculators/payday-cashflow/
 - Long service leave calculator: https://duguid.com.au/tools/business-calculators/long-service-leave/
 - Leave provisions calculator: https://duguid.com.au/tools/business-calculators/leave-provisions/
@@ -10893,7 +10897,7 @@ Since 1 July 2026, the fund must receive the contribution within 7 business days
 
 The calculator works out one payday for one employee; it does not show that the fund received the money.
 
-Payday Super due date and charge calculator · Payday Super for employers · Payment deadlines for Payday Super
+Payday Super due date and SGC calculator · Payday Super for employers · Payment deadlines for Payday Super
 
 The bold answer was checked on 29 October 2026.
 
@@ -10910,7 +10914,7 @@ Since 1 July 2026, super that is unpaid, late, short or paid to the wrong fund m
 
 Sending a replacement does not automatically remove a late-payment consequence.
 
-Payday Super due date and charge calculator · Payday Super for employers · What to do if you miss a Payday Super contribution · Payment deadlines for Payday Super
+Payday Super due date and SGC calculator · Payday Super for employers · What to do if you miss a Payday Super contribution · Payment deadlines for Payday Super
 
 The bold answer was checked on 29 October 2026.
 
@@ -11143,7 +11147,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Super guarantee rate history on this site: https://duguid.com.au/rates/super-guarantee/
 - ATO maximum contribution base: https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/what-payments-are-qualifying-earnings/maximum-contributions-base
 - Link to question 41: https://duguid.com.au/tools/accounting-questions/payroll-super/#q41
-- Payday Super due date and charge calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- Payday Super due date and SGC calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Payment deadlines for Payday Super: https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/payment-deadlines-for-payday-super
 - Link to question 42: https://duguid.com.au/tools/accounting-questions/payroll-super/#q42
 - What to do if you miss a Payday Super contribution: https://www.ato.gov.au/businesses-and-organisations/super-for-employers/missed-or-late-payday-super-payments/what-to-do-if-you-miss-a-payday-super-contribution
@@ -16491,7 +16495,7 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 The calculator works one employee’s gross pay for one pay period from the rates you enter, then the super guarantee on the part that is ordinary time earnings. Ordinary hours are paid at the base hourly rate, plus the casual loading as a percentage of it for a casual. Each penalty or overtime line is its hours at the percentage of the base rate you enter, such as 150% for time and a half. Each hour is entered once, as an ordinary hour or on one line. Annual leave is paid at the base rate with any leave loading. Each amount is worked exactly and rounded to the cent once.
 
-Ordinary time earnings are the pay for ordinary hours, the casual loading, penalty rates and shift loadings on ordinary hours, paid leave and a leave loading, unless the whole loading is paid for overtime the employee would have worked; a loading paid only partly for that is counted in full. Pay for overtime hours is not ordinary time earnings. For a payday from 1 July 2026, the super guarantee is 12% of qualifying earnings, which here are the ordinary time earnings in the pay; for a payday from 1 July 2025 to 30 June 2026, it is 12% of the ordinary time earnings under the quarterly rules. The calculator does not work out when the fund must receive the contribution: the SGC and Payday Super calculator does. The calculator refuses a pay whose ordinary time earnings alone exceed the maximum contribution base.
+Ordinary time earnings are the pay for ordinary hours, the casual loading, penalty rates and shift loadings on ordinary hours, paid leave and a leave loading, unless the whole loading is paid for overtime the employee would have worked; a loading paid only partly for that is counted in full. Pay for overtime hours is not ordinary time earnings. For a payday from 1 July 2026, the super guarantee is 12% of qualifying earnings, which here are the ordinary time earnings in the pay; for a payday from 1 July 2025 to 30 June 2026, it is 12% of the ordinary time earnings under the quarterly rules. The calculator does not work out when the fund must receive the contribution: the Payday Super due date and SGC calculator does. The calculator refuses a pay whose ordinary time earnings alone exceed the maximum contribution base.
 
 ## What the casual and overtime pay calculator does not cover
 
@@ -16549,7 +16553,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - pay guides: https://www.fairwork.gov.au/pay-and-wages/minimum-wages/pay-guides
 - Pay and Conditions Tool: https://calculate.fairwork.gov.au/
-- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- Payday Super due date and SGC calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/casual-overtime/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
@@ -22398,15 +22402,15 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ---
 
-# Super guarantee charge and Payday Super due date calculator
+# Payday Super due date and SGC calculator
 
 Source: https://duguid.com.au/tools/business-calculators/sgc-payday/
 
 > Payday Super due dates with business days, days late and the super guarantee charge for one employee: notional earnings, uplift and the old quarterly charge.
 
-# SGC and Payday Super calculator
+# Payday Super due date and SGC calculator
 
-Payday Super due dates in business days, and the super guarantee charge for one employee, each step cited.
+Free, no sign-up: Payday Super due dates and the super guarantee charge for one employee, each step cited.
 
 Published 18 November 2026. Last checked 23 December 2026.
 
@@ -22430,11 +22434,11 @@ Business days are from the Payday Super calendar; GIC rates from the GIC table. 
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: payday 30 July 2026, the usual 7 business days, qualifying earnings $1,000.00, on time $0.00, late $120.00, assessment 1 December 2026, no disqualifying ATO assessment or estimate, no approved voluntary disclosure. Fund must receive it by (7 business days after payday) Tuesday 11 August 2026 SG amount, 12% $120.00 Late contributions received Tuesday 25 August 2026, 14 days late Business days from payday to receipt 17 Base shortfall $120.00 Late contributions applied $120.00 Final shortfall $0.00 Notional earnings, 14 days to 25 August 2026 $0.53 Administrative uplift, 40% $0.21 SG charge for the payday, before any choice loading $0.74
 
-## How the SGC and Payday Super calculator works
+## How the Payday Super due date and SGC calculator works
 
 From 1 July 2026, under Payday Super, an employer owes super guarantee for each payday, and the employee’s fund must receive it within 7 business days, or a longer period for a first contribution, out-of-cycle pay or an ATO determination. The calculator finds that due date from the site’s business days calendar, then works out the super guarantee charge for one employee if the fund received less than 12% of qualifying earnings by then: the final shortfall still unpaid at the assessment, notional earnings at the GIC rate on the amount that was late, and the administrative uplift, which may be reduced based on the employer’s qualifying assessment and estimate history and any approved disclosure lodged before the assessment day. A contribution counts from the day the fund received it with what it needs to allocate it to the employee. If a holiday with unresolved status (the 2026 WA King’s Birthday or Melbourne Cup Day, or the Christmas Eve or New Year’s Eve evening holiday) changes the due date, the calculator leads with the earliest possible date, because a contribution the fund receives by then is on time on every reading listed. It then lists the later possible dates and gives the charge only if it is the same on every date. If the late receipt or assessment date is too early for the due date, the result still shows the due date and shortfall and says which date to enter. For a quarter that ended by 30 June 2026 it applies the old law instead: the shortfall at that year’s charge percentage, 10% nominal interest and the $20 administration component.
 
-## What the SGC and Payday Super calculator does not cover
+## What the Payday Super due date and SGC calculator does not cover
 
 The calculator gives an estimate for one employee and one payday or quarter, and no advice. It does not cover:
 
@@ -22464,7 +22468,7 @@ The calculator tests check the results below using fictional inputs, including v
 
 27 boundary cases
 
-Boundary cases: SGC and Payday Super calculator
+Boundary cases: Payday Super due date and SGC calculator
 
 Case | Inputs | Result
 ATO’s 30 July 2026 payday, due a day later for NT Picnic Day, and paid 14 days late | Payday 30 July 2026; 7 business days; earnings $1,000.00; on time $0.00; late $120.00 received 25 August 2026; assessed 1 December 2026; no earlier ATO-initiated assessment; no disclosure | Due Tuesday 11 August 2026, 14 days of notional earnings, notional earnings $0.53, uplift 40%, uplift $0.21, SG charge $0.74
@@ -22503,9 +22507,9 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 From 1 July 2026, an employee’s super fund must receive the 12% super guarantee contribution within 7 business days after payday, or 20 business days for a first contribution to a fund under subsection 18C(2) item 1.
 
-### What does the Payday Super SGC calculator include when a payment is late?
+### What does the Payday Super due date and SGC calculator include when a payment is late?
 
-The Payday Super SGC calculator finds the due date from the Payday Super business days calendar, which excludes weekends and public holidays applying across any whole State, the ACT or the NT. It then calculates the super guarantee charge for one employee: final shortfall, daily general interest charge notional earnings and any applicable uplift.
+The Payday Super due date and SGC calculator finds the due date from the Payday Super business days calendar, which excludes weekends and public holidays applying across any whole State, the ACT or the NT. It then calculates the super guarantee charge for one employee: final shortfall, daily general interest charge notional earnings and any applicable uplift.
 
 ## Related
 
@@ -22553,7 +22557,7 @@ Ordinary time earnings each payday, one employee (AUD)
 
 Include salary sacrificed to super and other qualifying earnings (section 10A(1)). For a payroll, work out each employee, rounded to the cent, and add the results.
 
-Due dates follow the Payday Super calendar and the SGC and Payday Super calculator.
+Due dates follow the Payday Super calendar and the Payday Super due date and SGC calculator.
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: July to September 2026, paid fortnightly from 2 July 2026, one employee’s ordinary time earnings $10,000.00 each payday. Payday 2 July 2026: $1,200.00, fund must receive it by Monday 13 July 2026, 107 days before the quarterly date Payday 16 July 2026: $1,200.00, fund must receive it by Monday 27 July 2026, 93 days before the quarterly date Payday 30 July 2026: $1,200.00, fund must receive it by Tuesday 11 August 2026, 78 days before the quarterly date Payday 13 August 2026: $1,200.00, fund must receive it by Monday 24 August 2026, 65 days before the quarterly date Payday 27 August 2026: $1,200.00, fund must receive it by Monday 7 September 2026, 51 days before the quarterly date Payday 10 September 2026: $1,200.00, fund must receive it by Monday 21 September 2026, 37 days before the quarterly date Payday 24 September 2026: $1,200.00, fund must receive it by Wednesday 7 October 2026 (earliest possible), 21 days before the quarterly date Quarterly rule: $8,400.00 for the quarter, fund to receive it by Wednesday 28 October 2026 Average days earlier, weighted by amount 64.6 Peak held 7 October 2026 (earliest possible) to 27 October 2026, at most 21 days Peak extra working capital $8,400.00 Earliest possible date for the 24 September 2026 payday: 28 September 2026 has unresolved status.
 
@@ -22571,7 +22575,7 @@ Until 30 June 2026 an employer could hold a quarter’s super guarantee until 28
 
 The calculator is an estimate for planning and gives no advice. It does not cover:
 
-- the longer periods for a first contribution for a new employee or to a new fund, out-of-cycle pay, an ATO exceptional circumstances determination or bunched contributions: use the SGC and Payday Super calculator for those due dates;
+- the longer periods for a first contribution for a new employee or to a new fund, out-of-cycle pay, an ATO exceptional circumstances determination or bunched contributions: use the Payday Super due date and SGC calculator for those due dates;
 - earnings that change from one payday to the next, extra or irregular paydays, and the April to June 2026 quarter’s contributions;
 - each employee’s maximum contributions base of $270,830 for 2026-27: enter only earnings on which super guarantee is payable;
 - Norfolk Island salary or wages, which have a transitional rate of 11% for 2026-27;
@@ -22619,7 +22623,7 @@ Where a payday’s deadline turns on 28 September, 3 November, 24 December or 31
 
 ## Related
 
-- SGC and Payday Super calculator
+- Payday Super due date and SGC calculator
 - 13-week cash forecast
 - Monthly payroll tax calculator for payroll tax due in the same months
 
@@ -22628,7 +22632,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Payday Super calendar: https://duguid.com.au/tools/payday-super/business-days/
-- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- Payday Super due date and SGC calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/payday-cashflow/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
@@ -27291,7 +27295,7 @@ The calculator skips Saturdays, Sundays and the public holidays of the state or 
 
 Part-day holidays, such as the evenings of Christmas Eve and New Year’s Eve in Queensland, South Australia and the Northern Territory, count as business days here. So do regional holidays, among them the Royal Queensland Show in Brisbane, Tasmania’s Royal Hobart Regatta and Recreation Day, and show days, and days off for one group only, such as Tasmania’s Easter Tuesday for the public service. A council or region’s local substitute for Melbourne Cup Day or the WA King’s Birthday is not applied: the state date is still skipped.
 
-ATO tax lodgment and payment due dates follow a separate national rule from general business days: check the BAS due dates holiday table before relying on ‘Any state or territory’ or any state count around 28 September, 3 November, 24 December or 31 December 2026. The calculator covers dates through 31 December 2027. Check the applicable law for which days and which place count towards a deadline. The separate SGC and Payday Super calculator works out those due dates within its own coverage period.
+ATO tax lodgment and payment due dates follow a separate national rule from general business days: check the BAS due dates holiday table before relying on ‘Any state or territory’ or any state count around 28 September, 3 November, 24 December or 31 December 2026. The calculator covers dates through 31 December 2027. Check the applicable law for which days and which place count towards a deadline. The separate Payday Super due date and SGC calculator works out those due dates within its own coverage period.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
@@ -27347,7 +27351,7 @@ Planning estimate. Confirm the dates and public holidays you count separately.
 
 - Payday Super business days table: https://duguid.com.au/tools/payday-super/business-days/
 - BAS due dates page: https://duguid.com.au/tools/bas-due-dates/#holiday-table
-- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- Payday Super due date and SGC calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/business-days/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
