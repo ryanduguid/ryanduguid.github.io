@@ -1856,6 +1856,7 @@
       "id": 36,
       "topic": "gst-bas",
       "question": "How do I prepare a BAS from my accounting records?",
+      "keywords": "complete BAS",
       "answer": "Reconcile source records to each BAS label before approval.",
       "steps": [
         "Check reporting period and GST basis, reconcile tax-coded transactions and investigate exceptions.",

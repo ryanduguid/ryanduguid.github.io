@@ -409,6 +409,8 @@ test('search finds a page by an everyday, misspelt or longer phrase, and nothing
   const rows = [
     [`${calculators}ato-penalties-interest/`, 'ATO penalties and interest calculator', 'Calculator', 'GIC, SIC, penalties and credit interest.'],
     [`${calculators}break-even/`, 'Break-even sales calculator', 'Calculator', 'Whole units and sales required to cover fixed costs.'],
+    [`${calculators}cgt/`, 'Capital gains tax calculator', 'Calculator', 'The capital gain or loss on one sale.'],
+    [`${calculators}company-tax/`, 'Company tax and franking calculator', 'Calculator', 'A company’s 25% or 30% rate and the maximum franking credit.'],
     [`${calculators}debt-forgiveness/`, 'Commercial debt forgiveness calculator', 'Calculator', 'The net forgiven amount.'],
     [`${calculators}div7a/`, 'Division 7A loan calculator', 'Calculator', 'The minimum yearly repayment on one amalgamated Div 7A loan.'],
     [`${calculators}franking-account/`, 'Franking account calculator', 'Calculator', 'What a company tax return shows as franking deficit tax due at its closing date.'],
@@ -416,13 +418,17 @@ test('search finds a page by an everyday, misspelt or longer phrase, and nothing
     [`${calculators}gst/`, 'GST calculator', 'Calculator', 'GST at 10%'],
     [`${calculators}luxury-car-tax/`, 'Luxury car tax calculator', 'Calculator', 'LCT for one car, as a BAS reports it'],
     [`${calculators}payroll-tax/`, 'Payroll tax calculator', 'Calculator', 'One employer’s annual payroll tax for 2026-27.'],
+    [`${calculators}rental-property/`, 'Rental property calculator', 'Calculator', 'Income, deductions and net rent for one rental property.'],
     [`${calculators}sgc-payday/`, 'SGC and Payday Super calculator', 'Calculator', 'Payday Super due dates in business days, and the super guarantee charge.'],
+    [`${calculators}staff/`, 'Staff cost calculator', 'Calculator', 'Annual and monthly cost of a staff member.'],
+    [`${calculators}tax-invoice/`, 'Tax invoice generator', 'Calculator', 'A printable tax invoice.'],
     [`${calculators}termination-payment/`, 'ETP and redundancy tax calculator', 'Calculator', 'The tax-free part of a genuine redundancy payment.'],
     ['/tools/individual-tax/income-tax/', 'Income tax calculator', 'Calculator', 'Income tax, Medicare levy and offsets.'],
+    ['/tools/individual-tax/take-home-pay/', 'Take-home pay calculator', 'Calculator', 'Take-home pay after tax.'],
     ['/rates/individual-income-tax/', 'Individual income tax rates', 'Rate table', 'What is the tax-free threshold for 2026-27?'],
     ['/rates/super-guarantee/', 'Super guarantee rate history', 'Rate table', 'What is the super guarantee rate for 2026-27? 12%'],
     ['/tools/bas-due-dates/', 'BAS due dates', 'Calendar', 'business activity statement'],
-    ...questions.filter(({ id }) => id === 5 || id === 86)
+    ...questions.filter(({ id }) => [5, 36, 86].includes(id))
       .map(({ id, topic, question, keywords }) => [`/tools/accounting-questions/${topic}/#q${id}`, question, 'Question', keywords]),
   ];
   globalThis.document = new Document();
@@ -454,6 +460,22 @@ test('search finds a page by an everyday, misspelt or longer phrase, and nothing
       'superanuation': '/rates/super-guarantee/',
       'redundency': `${calculators}termination-payment/`,
       'breakeven': `${calculators}break-even/`,
+      'made redundant': `${calculators}termination-payment/`,
+      'lost my job': `${calculators}termination-payment/`,
+      'pay rise': '/tools/individual-tax/take-home-pay/',
+      'franked dividend': `${calculators}company-tax/`,
+      'dividend statement': `${calculators}company-tax/`,
+      'rental loss': `${calculators}rental-property/`,
+      'invoice template': `${calculators}tax-invoice/`,
+      'selling shares': `${calculators}cgt/`,
+      'shares held over 12 months': `${calculators}cgt/`,
+      'late BAS': `${calculators}ato-penalties-interest/`,
+      'SIC rate': `${calculators}ato-penalties-interest/`,
+      'shortfall interest charge': `${calculators}ato-penalties-interest/`,
+      'complete BAS': '/tools/accounting-questions/gst-bas/#q36',
+      'new employee': `${calculators}staff/`,
+      'hiring first employee': `${calculators}staff/`,
+      'hiring staff': `${calculators}staff/`,
       // These already worked.
       'bas': '/tools/bas-due-dates/',
       'gst 2026-27': `${calculators}gst/`,
@@ -470,7 +492,7 @@ test('search finds a page by an everyday, misspelt or longer phrase, and nothing
     const got = [];
     for (const query of Object.keys(expected)) got.push([query, await first(query)]);
     assert.deepEqual(Object.fromEntries(got), expected);
-    await first('late BAS penalty');
+    await first('late BAS penalty amount');
     assert.equal(status.textContent, 'No page has every word. Closest: 1 result.');
     await first('div 7a');
     assert.equal(status.textContent, '1 result.');
