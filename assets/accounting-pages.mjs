@@ -103,17 +103,27 @@ const SETS = 'fieldset fieldset, [role="group"]';
 function answersGiven(form) {
   const text = node => node?.firstChild?.textContent.replace(/\s+/g, ' ').trim() ?? '';
   const setName = set => set.getAttribute('aria-label') ?? text(set.querySelector('legend'));
-  const blank = control => /^0*(?:\.0*)?$/.test(control.value.trim());
-  // An optional set left empty still holds its lists' first choices, which nobody gave.
+  const isChoice = control => /^(?:radio|checkbox)$/.test(control.type);
+  // A figure marked data-default counts for nothing whilst the field the marker names is blank or 0.
+  const blank = control => /^0*(?:\.0*)?$/.test(control.value.trim())
+    || Boolean(control.dataset.default && !Number(form.elements.namedItem(control.dataset.default).value));
+  const untouched = control => {
+    if (isChoice(control)) return control.checked === control.defaultChecked;
+    if (control.localName !== 'select') return blank(control);
+    return control.selectedOptions[0] === ([...control.options].find(option => option.defaultSelected) ?? control.options[0]);
+  };
+  // An optional or later set left as it opened still holds its lists' first choices, which nobody gave.
   const unused = set => {
-    const typed = set && setName(set).endsWith('(optional)') ? [...set.querySelectorAll('input:not([type="radio"], [type="checkbox"], [type="file"]), textarea')] : [];
-    return typed.length > 0 && typed.every(blank);
+    if (!set) return false;
+    const controls = [...set.querySelectorAll('input:not([type="file"]), select, textarea')];
+    return (/\(optional\)$| [2-9]$/.test(setName(set)) && controls.some(control => !isChoice(control) && control.localName !== 'select') && controls.every(untouched))
+      || unused(set.parentElement.closest(SETS));
   };
   return [...form.elements].filter(control => control.name && control.matches('input:not([type="file"]), select, textarea')
     && !control.matches(':disabled') && !control.closest('[hidden]') && !unused(control.closest(SETS))
-    && (/^(?:radio|checkbox)$/.test(control.type) ? control.checked : !blank(control)))
+    && (isChoice(control) ? control.checked : !blank(control)))
     .map(control => {
-      const choice = /^(?:radio|checkbox)$/.test(control.type);
+      const choice = isChoice(control);
       const names = [text(control.closest(choice ? 'fieldset' : 'fieldset fieldset')?.querySelector('legend'))];
       for (let set = control.closest(SETS); set; set = set.parentElement.closest(SETS)) names.unshift(setName(set));
       const group = [...new Set(names)].filter(Boolean).join(': ');
@@ -476,7 +486,7 @@ function initialiseCalculators({
         const drawer = control.closest('details');
         if (drawer) drawer.open = true;
         control.focus({ preventScroll: true });
-        (control.labels?.[0] ?? control).scrollIntoView({ behavior: 'instant', block: 'nearest' });
+        ((control.type === 'radio' && control.closest('fieldset')) || (control.labels?.[0] ?? control)).scrollIntoView({ behavior: 'instant', block: 'nearest' });
       } else {
         fallback?.();
       }

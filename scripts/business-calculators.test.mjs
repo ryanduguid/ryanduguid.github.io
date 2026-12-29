@@ -10030,6 +10030,7 @@ test('a tax invoice refusal of a date or a party marks the first field at fault'
     [{ ...rcti, 'recipient-name': '' }, 'recipient-name'],
     [{ ...rcti, 'recipient-abn': '' }, 'recipient-abn'],
     [{ ...rcti, ...untaxed }, 'line-1-treatment'],
+    [{ ...rcti, ...untaxed, 'line-2-description': 'Freight', 'line-2-quantity': '1', 'line-2-price': '0', 'line-2-treatment': 'taxable' }, 'line-2-price'],
     [{ ...rcti, rcti: 'no' }, 'rcti'],
   ]) {
     assert.ok(invoiceHtmlSource.includes(` name="${field}"`), field);
@@ -12318,12 +12319,13 @@ test('the JobSeeker maximum rates table shows the module’s rates for every fam
       return [name, r.rates.maximum_basic_rate, r.rate];
     }), date);
   }
-  const allowance = (date) => {
+  const allowance = (date, situation = options[0][1]) => {
     const [without, withIt] = [false, true].map((pharmaceutical_allowance) => Number(calculations.jobseekerPayment({ ...jsBase(), date,
-      situation: options[0][1], partner: 'none', pharmaceutical_allowance, ordinary_income: '0.00', partner_income: '0.00' }).rate));
+      situation, partner: situation === 'partnered' ? 'not_receiving' : 'none', pharmaceutical_allowance, ordinary_income: '0.00', partner_income: '0.00' }).rate));
     return (withIt - without).toFixed(2);
   };
-  assert.ok(section.includes(`pharmaceutical allowance as well: $${allowance('2026-12-31')} a fortnight to 31 December 2026, then $${allowance('2027-01-01')}.`));
+  const [before, after] = ['2026-12-31', '2027-01-01'].map((date) => [allowance(date), allowance(date, 'partnered')]);
+  assert.ok(section.includes(`pharmaceutical allowance as well: $${before[0]} a fortnight if single or $${before[1]} if partnered to 31 December 2026, then $${after[0]} or $${after[1]}.`));
 });
 
 test('the JobSeeker payment agrees with the australian-accounting command on every differential case', () => {

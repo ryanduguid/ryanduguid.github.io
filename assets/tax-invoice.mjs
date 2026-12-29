@@ -103,7 +103,7 @@ function invoiceLines(x) {
     const unit = Math.round(lineNumber(line.unit_price, row, 'price', 'unit price', { max: 10000000, money: true }) * 100);
     // The amount is the quantity times the unit price, rounded half up to the cent.
     const amount = ratioCents(BigInt(Math.round(quantity * 1000)) * BigInt(unit), 1000n);
-    return { description, quantity: String(quantity), unit: BigInt(unit), amount, treatment: line.treatment };
+    return { row, description, quantity: String(quantity), unit: BigInt(unit), amount, treatment: line.treatment };
   });
 }
 
@@ -111,9 +111,9 @@ function invoiceLines(x) {
  * The ABNs checked, and whether the recipient must be shown. Every detail section 29-70(1) needs and the
  * input lacks is refused, named at once.
  * @param {TaxInvoiceInput} x @param {{name: string}} supplier @param {{name: string}} recipient
- * @param {boolean} hasTaxable @param {boolean} pricedTaxable @param {bigint} totalPrice
+ * @param {{row: number, amount: bigint}[]} taxable @param {bigint} totalPrice
  */
-function checkParties(x, supplier, recipient, hasTaxable, pricedTaxable, totalPrice) {
+function checkParties(x, supplier, recipient, taxable, totalPrice) {
   const rcti = x.issuer === 'recipient';
   /** @type {[string, string][]} what is missing, and the field that gives it */
   const problems = [];
@@ -126,16 +126,18 @@ function checkParties(x, supplier, recipient, hasTaxable, pricedTaxable, totalPr
   }
   const recipientAbnText = (x.recipient_business_number ?? '').trim();
   const recipientAbn = recipientAbnText ? abnCheck(recipientAbnText) : null;
-  if (recipientAbn?.result === 'MALFORMED') problems.push(['the recipient’s ABN as 11 digits, or leave it blank', 'recipient-abn']);
+  if (recipientAbn?.result === 'MALFORMED') problems.push([`the recipient’s ABN as 11 digits${rcti ? '' : ', or leave it blank'}`, 'recipient-abn']);
   else if (recipientAbn?.result === 'CHECK_DIGIT_INVALID') problems.push([`a recipient ABN that passes the check digit test (${recipientAbn.formatted} fails it)`, 'recipient-abn']);
   // Only a tax invoice needs the recipient: one with a taxable supply, whose supplies total $1,000 or more.
-  const recipientRequired = rcti || (hasTaxable && totalPrice >= RECIPIENT_THRESHOLD);
+  const recipientRequired = rcti || (taxable.length > 0 && totalPrice >= RECIPIENT_THRESHOLD);
   if (rcti) {
     // s 29-70(1)(c)(ii) asks for the recipient's identity or ABN; the ATO's page asks an RCTI for both parties' ABNs.
     if (!recipient.name) problems.push(['the recipient’s name, as the recipient issues an RCTI', 'recipient-name']);
     if (!recipientAbn) problems.push(['the recipient’s ABN, which the ATO requires on an RCTI', 'recipient-abn']);
     // This generator uses monetary line amounts. It cannot value unpriced supplies to associates under Division 72.
-    if (!pricedTaxable) problems.push(['at least one taxable line worth one cent or more after rounding', 'line-1-treatment']);
+    if (!taxable.some((line) => line.amount > 0n)) {
+      problems.push(['at least one taxable line worth one cent or more after rounding', taxable.length ? `line-${taxable[0].row}-price` : 'line-1-treatment']);
+    }
     if (x.rcti_conditions_met !== true) problems.push(['confirmation that the Recipient Created Tax Invoice Determination 2023 allows this RCTI', 'rcti']);
   } else if (recipientRequired && !recipient.name && !recipientAbn) {
     problems.push(['the recipient’s name or ABN, as the total price is $1,000 or more', 'recipient-name']);
@@ -214,7 +216,7 @@ export function taxInvoice(x) {
   const mixed = taxable.length > 0 && taxable.length < lines.length;
   const showLineGst = x.rounding === 'supply' || taxable.length < 2;
 
-  const { supplierAbn, recipientAbn, recipientRequired } = checkParties(x, supplier, recipient, taxable.length > 0, taxable.some((line) => line.amount > 0n), totalPrice);
+  const { supplierAbn, recipientAbn, recipientRequired } = checkParties(x, supplier, recipient, taxable, totalPrice);
   const heading = rcti ? 'Recipient created tax invoice' : taxable.length ? 'Tax invoice' : 'Invoice';
   const statements = invoiceStatements(rcti, inclusive, taxable.length > 0, mixed, gst);
 

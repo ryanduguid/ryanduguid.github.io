@@ -200,18 +200,13 @@
 /* A field beside such a group starts level with its heading, not at its foot. */
 .accounting-page .form-grid > .field--top {
   align-content: start;
+  align-self: start;
 }
 
 /* An inline error has the row under the field that failed. field-errors.mjs
    places it after the fields that share that row, so none of them moves. */
 :where(.accounting-page) .form-grid > .field-error {
   grid-column: 1 / -1;
-}
-
-/* A refused field scrolls into view by its label, so keep room below it for the box and the message. */
-.accounting-page .field,
-.accounting-page .field > label {
-  scroll-margin-bottom: 9rem;
 }
 
 :where(.accounting-page) .question {

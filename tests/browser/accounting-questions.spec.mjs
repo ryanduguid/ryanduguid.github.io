@@ -539,19 +539,76 @@ test('Print working says which set an answer belongs to and leaves out optional 
   expect(new Set(given).size).toBe(given.length);
 });
 
-test('a refused amount shows its label, clear of the header', async ({ page }) => {
-  for (const [path, field] of [['business-calculators/gst-corrections', 0], ['business-calculators/lease', 0], ['business-calculators/company-tax', 1]]) {
+test('Print working keeps an optional set answered only by its lists, and drops a later set nobody touched', async ({ page }) => {
+  await page.addInitScript(() => { window.print = () => window.dispatchEvent(new Event('beforeprint')); });
+  const printed = async (path, choose) => {
+    await page.goto(`/tools/business-calculators/${path}/`);
+    const form = page.locator('form[data-calculator]').first();
+    await waitForCalculator(form);
+    await choose?.(form);
+    await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+    await form.getByRole('button', { name: 'Print working', exact: true }).click();
+    return form.locator('.sources-applied > ul').first().locator('li').allTextContents();
+  };
+  const link = async form => { for (const [name, value] of [['link-2', 'employees'], ['from-2', 'A'], ['to-2', 'B']]) await form.locator(`[name="${name}"]`).selectOption(value); };
+  const group = await printed('payroll-tax-group', link);
+  expect(group.filter(line => /^Link 1/.test(line)).length).toBeGreaterThan(0);
+  expect(group.filter(line => /^Link 2.*Share employees/.test(line))).toHaveLength(1);
+  expect(group.filter(line => /^Link 3/.test(line))).toEqual([]);
+  const debts = await printed('debt-forgiveness');
+  expect(debts.filter(line => /^Forgiven debt 1/.test(line)).length).toBeGreaterThan(0);
+  expect(debts.filter(line => /^Forgiven debt 2/.test(line))).toEqual([]);
+});
+
+/** Checks that the focused field, what it asks and its message are all on screen, clear of the header. */
+async function expectRefusalInView(page, what) {
+  await expect(page.locator('.field-error').first()).toBeVisible();
+  const seen = await page.evaluate(() => {
+    const field = document.activeElement;
+    const asks = field.type === 'radio' ? field.closest('fieldset').querySelector('legend') : field.labels[0];
+    const header = document.querySelector('.site-header').getBoundingClientRect();
+    const [ask, box, error] = [asks, field, document.querySelector('.field-error')].map(node => node.getBoundingClientRect());
+    return { above: Math.min(ask.top, box.top) - Math.max(0, header.bottom), below: innerHeight - Math.max(box.bottom, error.bottom) };
+  });
+  expect(seen.above, `${what}: the label or question`).toBeGreaterThanOrEqual(-1);
+  expect(seen.below, `${what}: the box or message`).toBeGreaterThanOrEqual(-1);
+}
+
+test('a refused amount shows its label, box and message, clear of the header', async ({ page }) => {
+  for (const [path, name] of [['business-calculators/gst-corrections'], ['business-calculators/lease'], ['business-calculators/company-tax'],
+    // On a wide screen these 2 labels sit beside a tall group of fields.
+    ['business-calculators/fbt-lafha', 'allowance'], ['individual-tax/government-super', 'eligible']]) {
     await page.goto(`/tools/${path}/`);
     const form = page.locator('form[data-calculator]').first();
     await waitForCalculator(form);
-    const input = form.locator('input[required][type="number"]:visible').nth(field);
+    const input = name ? form.locator(`[name="${name}"]`) : form.locator('input[required][type="number"]:visible').first();
     await input.fill('');
     await form.getByRole('button', { name: 'Calculate', exact: true }).click();
     await expect(input).toBeFocused();
-    const [label, header] = await Promise.all([input.evaluate(node => node.labels[0].getBoundingClientRect().top), page.locator('.site-header').boundingBox()]);
-    expect(label, path).toBeGreaterThanOrEqual(Math.max(0, header.y + header.height));
-    expect(label, path).toBeLessThan(page.viewportSize().height);
+    await expectRefusalInView(page, path);
   }
+});
+
+test('a refused choice shows its question', async ({ page }) => {
+  await page.goto('/tools/individual-tax/income-tax/');
+  const form = page.locator('form[data-calculator]').first();
+  await waitForCalculator(form);
+  await form.locator('[name="seniors"][value="yes"]').check();
+  for (const input of await form.locator('input[required][type="number"]:visible').all()) if (!await input.inputValue()) await input.fill('1000');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('[name="seniors-past-spouse"]').first()).toBeFocused();
+  await expectRefusalInView(page, 'seniors-past-spouse');
+});
+
+test('the Coal LSL calculator shows a refused amount reached from above', async ({ page }) => {
+  await page.goto('/tools/coal-lsl-levy/');
+  await page.locator('#reportingMonth').fill('2026-09');
+  await page.locator('#baseRate').fill('1');
+  await page.locator('#overtime').fill('1');
+  await page.locator('#allowances').fill('1.234');
+  await page.locator('#overtime').press('Enter');
+  await expect(page.locator('#allowances')).toBeFocused();
+  await expectRefusalInView(page, 'allowances');
 });
 
 test('repeated sets of fields are named groups', async ({ page }) => {

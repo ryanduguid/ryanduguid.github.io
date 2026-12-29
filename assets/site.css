@@ -2948,6 +2948,17 @@ input:is([type="radio"], [type="checkbox"]):focus-visible {
   outline-width: 0.1875rem;
 }
 
+/* A refused field scrolls into view by its label, and a refused choice by its group,
+   so keep room below each for the box and the message. */
+.field,
+.field > label {
+  scroll-margin-bottom: 9rem;
+}
+
+fieldset {
+  scroll-margin-bottom: 4rem;
+}
+
 .field {
   display: grid;
   /* With a template column, WebKit makes a fieldset's legend a grid item and adds a gap below it. */
