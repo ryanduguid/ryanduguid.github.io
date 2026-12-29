@@ -18,12 +18,16 @@ import { governmentSuperResult } from '../assets/government-super-result.mjs';
 import { helpIndexationResult } from '../assets/help-indexation.mjs';
 import { individualResult } from '../assets/individual-tax-results.mjs';
 import { lodgmentRequiredResult } from '../assets/lodgment-required.mjs';
+import { leaseResult } from '../assets/lease.mjs';
 import { pensionMinimumResult } from '../assets/pension-minimum.mjs';
+import { rentalPropertyResult } from '../assets/rental-property-result.mjs';
 import { residencyDaysResult } from '../assets/residency-days.mjs';
 import { crystallisationFormInput } from '../assets/super-crystallisation.mjs';
+import { touristRefundResult } from '../assets/tourist-refund.mjs';
 import { transferBalanceResult } from '../assets/transfer-balance-result.mjs';
+import { workersCompensationResult } from '../assets/workers-compensation.mjs';
 import { workExpensesResult } from '../assets/work-expenses-result.mjs';
-import { aud, formReader, openingFields } from './form-fields.mjs';
+import { aud, formReader, openingFields, readCalculatorInclude } from './form-fields.mjs';
 
 // A minimal stand-in for an <input>: the message logic reads only type, the
 // inputmode attribute, min, max, step and the validity flags. `attribute` is the type
@@ -299,6 +303,23 @@ test('a number field reads in digits however it is typed', () => {
   assert.deepEqual(['1e5', '1.5E+3', '-2e2', '5e-3', '.5', '-.5', '1250.50', ''].map((value) => read(value)),
     ['100000', '1500', '-200', '0.005', '0.5', '-0.5', '1250.50', '']);
   assert.equal(read('1e5', 'text'), '1e5');
+});
+
+test('answers write a count of 1 and a stated fact in words', () => {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'); // eslint-disable-line security/detect-non-literal-fs-filename -- the site's own files
+  const run = (result, name, changes) => result(formReader(readCalculatorInclude(name, read), changes), aud);
+  assert.match(run(leaseResult, 'lease', { ownership: 'yes', life: '1' }).inputs, /, useful life 1 month$/);
+  assert.match(run(leaseResult, 'lease', { ownership: 'yes', life: '120' }).inputs, /, useful life 120 months$/);
+  assert.match(run(touristRefundResult, 'tourist-refund', { minutes: '1' }).inputs, /, at the TRS facility 1 minute before departure; /);
+  const oneDay = run(rentalPropertyResult, 'rental-property', { acquired: '2026-06-30', days: '1', 'asset-decline-1': '', 'asset-decline-2': '' });
+  assert.match(oneDay.tables.deductions.find(([label]) => label.startsWith('Capital works 1'))[0], / 2\.5% for 1 day, /);
+  const victoria = (changes) => run(workersCompensationResult, 'workers-compensation', { jurisdiction: 'AU-VIC', apprentice: '0', actual: '', ...changes }).inputs;
+  assert.match(victoria({ 'vic-employer': 'new', days: '1', buyout: 'yes' }), /, a new employer registered 1 day, excess bought out$/);
+  assert.match(victoria({ 'vic-employer': 'small', days: '365', buyout: 'no' }), /, a small employer registered 365 days$/);
+  const noAbn = (changes) => run((value, money) => individualResult('take-home-pay', value, money), 'take-home-pay',
+    { 'withholding-schedule': 'noabn', 'ws-payment': '100', 'ws-gst': '0', 'ws-supply': '100', ...changes }).note;
+  assert.match(noAbn({ 'ws-supply': '50' }), /No ABN quoted is not worked: The total of all payments for the supply is less than this payment without its GST$/);
+  assert.match(noAbn({ 'ws-gst': '200' }), /No ABN quoted is not worked: The GST included in the payment is more than the payment$/);
 });
 
 test('each refusal in refusal-fields.json marks its field', () => {

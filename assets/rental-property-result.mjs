@@ -1,6 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
+import { count, fieldError } from './money.mjs';
 import { RENTAL_LINES, rentalProperty } from './rental-property.mjs';
 
 // The rental property page's form and result: the form's fields as the command's input, how the page
@@ -85,7 +86,7 @@ function deductionRows(r, aud) {
   rows.push(['Borrowing expenses', aud(a.borrowing_expenses)], ['Decline in value', aud(a.decline_in_value)]);
   rows.push(...r.assets.map((x, i) => [`Asset ${i + 1}: decline in value ${aud(x.decline)}${x.why ? ', nil under s 40-27' : ''}`, aud(x.deduction)]));
   rows.push(['Capital works', aud(a.capital_works)], ...r.capitalWorks.map((w, i) => [`Capital works ${i + 1}: ${w.kind.replace('_', ' ')} begun `
-    + `${longDay(w.began)}${w.rate === null ? ', nil' : `, ${w.rate === '0.04' ? '4%' : '2.5%'} for ${w.daysUsed} days, `
+    + `${longDay(w.began)}${w.rate === null ? ', nil' : `, ${w.rate === '0.04' ? '4%' : '2.5%'} for ${count(/** @type {number} */ (w.daysUsed), 'day')}, `
     + `${aud(/** @type {number} */ (w.undeducted))} undeducted`}`, aud(w.deduction)]));
   return rows;
 }
@@ -116,6 +117,11 @@ const ROW_REFUSALS = [
 /** A refusal in the page's words, with the field to mark. @param {Error} error @param {(name: string) => string} value */
 function rentalRefusal(error, value) {
   const { message } = error;
+  if (message.startsWith('Amounts must be')) {
+    // Each amount is within its field's limit, so only the taxable income with the rental is over it.
+    const [largest] = ['income-rental-income', 'income-other-rental-income', 'other-income'].sort((a, b) => Number(value(b)) - Number(value(a)));
+    return fieldError('Enter rental income and other taxable income that give a taxable income of no more than $1,000,000,000,000.', largest);
+  }
   const whole = FIELD_REFUSALS.find(([start]) => message.startsWith(start));
   if (whole) return Object.assign(error, { field: whole[1] });
   const [, kind, at, problem] = /^(loan|capital works|asset) (\d): (.*)$/.exec(message) ?? [];

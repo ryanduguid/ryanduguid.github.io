@@ -168,10 +168,19 @@ export function salaryDividend(pay) {
     bestSalary: dollars(best.salary), bestKept: dollars(best.kept), bestCash: dollars(best.cash), bestSuper: dollars(best.superNet) };
 }
 
+/** Each amount is within its field's limit, so only the taxable income they give is over the income tax calculator's.
+ * @param {unknown} error @param {OwnerPay} pay @returns {never} */
+function pageRefusal(error, pay) {
+  if (!(/** @type {Error} */ (error).message.startsWith('Enter a whole number'))) throw error;
+  throw fieldError('Enter a profit and other taxable income that give the owner a taxable income of no more than $1,000,000,000.',
+    Number(pay.other) > Number(pay.profit) ? 'other' : 'profit');
+}
+
 /** The page's result: its inputs sentence, labelled rows and note.
  * @param {OwnerPay} pay @param {(value: number) => string} aud */
 export function salaryDividendResult(pay, aud) {
-  const r = salaryDividend(pay);
+  let r;
+  try { r = salaryDividend(pay); } catch (error) { return pageRefusal(error, pay); }
   const { rate } = SUPER_GUARANTEE[pay.year];
   const notes = ['The split that keeps the most counts super after tax, though it stays in the fund until retirement'];
   if (r.division293) notes.push('Division 293 tax is counted against the super');

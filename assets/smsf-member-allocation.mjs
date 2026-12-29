@@ -450,6 +450,18 @@ function pageRefusal(error, input, aud) {
   if (Number(age) >= 65) {
     return fieldError(`Account ${account}: a member aged ${age} on 1 July has reached 65, so the TRIS is in the retirement phase (ITAA 1997 s 307-80(3)). Enter it as account_based_pension.`, 'accounts');
   }
+  if (code === 'smsf_member_allocation.pension_not_whole_year') {
+    const label = message.slice(0, message.indexOf(': a pension account must'));
+    const opensAtNil = input.accounts.some((a) => a.label === label && Number(a.opening_balance) === 0);
+    return fieldError(`${label}: a pension account must run for the whole year, with an opening balance above 0 and a balance above 0 at the end of every day.`, opensAtNil ? 'accounts' : 'transactions');
+  }
+  if (code === 'smsf_member_allocation.transaction_not_allowed') return Object.assign(error, { field: 'transactions' });
+  if (code === 'smsf_member_allocation.no_balance') {
+    return fieldError('Every account has a weighted balance of 0, so the net earnings cannot be shared.', 'accounts');
+  }
+  if (code === 'smsf_member_allocation.tax_unallocable') {
+    return fieldError('The income tax differs from the contributions tax, but no account can take the difference: each is tax-exempt or has a weighted balance of 0.', 'income-tax');
+  }
   if (code === 'smsf_member_allocation.refund_with_retirement_phase') {
     return fieldError('The fund income tax is less than the contributions tax, which leaves a refund beside a tax-exempt pension account. Check whether the refund belongs to refundable tax offsets on exempt income rather than to the taxed accounts alone.', 'income-tax');
   }

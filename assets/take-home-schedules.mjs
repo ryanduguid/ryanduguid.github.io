@@ -100,6 +100,9 @@ function scheduleInput(key, value) {
   }
 }
 
+/** The command's inputs a refusal names, in the form's words. */
+const NAMED = [['supply_total_excluding_gst', 'The total of all payments for the supply'], ['gst_included', 'The GST included in the payment']];
+
 /** The option's rows, input summary and note, or nothing when no other schedule is chosen. A refusal
  * becomes the note, so the take-home result still shows.
  * @param {(name: string) => string} value @param {(amount: number) => string} aud
@@ -116,6 +119,7 @@ export function scheduleResult(value, aud) {
     const rates = Object.entries(r.rates).map(([k, v]) => `${k} ${v}`).join(', ');
     return { rows, inputs, note: `${chosen.name} (${chosen.command}): ${r.withholding_basis ?? rates}${loanNote(key, value)}` };
   } catch (error) {
-    return { rows: [], inputs, note: `${chosen.name} is not worked: ${/** @type {Error} */ (error).message.replace(/\.$/, '')}` };
+    const why = NAMED.reduce((text, [name, words]) => text.replace(name, words), /** @type {Error} */ (error).message);
+    return { rows: [], inputs, note: `${chosen.name} is not worked: ${why.replace(/\.$/, '')}` };
   }
 }

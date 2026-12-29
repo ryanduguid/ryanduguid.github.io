@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { number, cents, fieldError, parseField, ratioCents } from './money.mjs';
+import { number, cents, count, fieldError, parseField, ratioCents } from './money.mjs';
 import { FREQUENCIES, financeSchedule, interestByIncomeYear, longDate, periodsAfter, presentValue, shortDate, yearStarting } from './finance-schedule.mjs';
 import { parseLife, schedule as declineInValue } from './depreciation-rates.mjs';
 
@@ -527,11 +527,14 @@ const COMPARISON_REFUSALS = [['Enter a start date on or after', 'start'], ['Ente
   ['Enter an amount between 0.01 and 1000000000.', 'price', 'Enter a price to buy of no more than $1,000,000,000 with GST added.'],
   ['The balloon cannot be more', 'residual', 'The residual value guarantee or purchase option cannot be more than the price financed by hire purchase.']];
 
-/** The lease; where a day in its schedule is after 2099, the page asks for an earlier start. @type {typeof lease} */
+/** The lease, its schedule's refusals in the lease form's words. @type {typeof lease} */
 function pageLease(terms) {
   try {
     return lease(terms);
   } catch (error) {
+    if (/** @type {Error} */ (error).message.includes('stops the schedule closing on the balloon')) {
+      throw fieldError('Rounding each period’s interest to the cent at this rate and term stops the schedule closing. Use fewer payments, a lower rate or a larger payment.', 'payments');
+    }
     const late = /** @type {{ field?: string }} */ (error).field === 'start' && terms.start >= '1900-01-01' && terms.start <= '2099-12-31';
     throw late ? fieldError('Enter an earlier start date: the last payment or the residual falls after 31 December 2099.', 'start') : error;
   }
@@ -562,7 +565,7 @@ export function leaseResult(value, aud) {
     .map(([field, words]) => (field === 'prepaid' ? `${aud(Number(terms[field]))} ${words}` : `${words} ${aud(Number(terms[field]))}`));
   const inputs = [`${r.payments} ${noun} payment${r.payments === 1 ? '' : 's'} of ${aud(r.payment)} in ${terms.timing}`,
     `${r.rate}% a year discount rate`, ...extras, `commencing ${longDate(terms.start)}`,
-    terms.ownership === 'yes' ? `ownership transfers, useful life ${terms.life.trim()} months` : ''].filter(Boolean).join(', ');
+    terms.ownership === 'yes' ? `ownership transfers, useful life ${count(terms.life.trim(), 'month')}` : ''].filter(Boolean).join(', ');
   const rm = value('remeasure') === 'yes'
     ? leaseRemeasurement(terms, {
       fromPeriod: value('review-period'),
