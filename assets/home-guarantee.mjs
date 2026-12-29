@@ -4,7 +4,7 @@
 // First Home Guarantee and Family Home Guarantee, for a guarantee issued from 1 October 2025: the `home-guarantee`
 // command of ryanduguid/australian-accounting (main at 1c62498) ported line for line, with its inputs, conditions and
 // refusal codes in the order the command checks them. The command reads the Housing Australia Investment Mandate
-// Direction 2018 (F2018L00994, compilation 20 from 1 October 2025 and compilation 22 from 18 July 2026) s 4A and Part 5A ss
+// Direction 2018 (F2018L00994, compilation 20 of 7 February 2026 and compilation 22 of 18 July 2026) s 4A and Part 5A ss
 // 29C, 29D, 29F, 29I, 29IB, 44 and 46 on 26 November 2026. The command refuses a day after 26 November 2026, the day it
 // read them; compilations 23 and 24, from 27 and 28 November 2026, left section 4A and Part 5A unchanged (read 29 December
 // 2026), so the page takes any day from 1 October 2025 to 30 June 2027 within the financial year.
