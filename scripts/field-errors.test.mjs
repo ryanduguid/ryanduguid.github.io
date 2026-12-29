@@ -3,7 +3,7 @@
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readFileSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
 import { cgtParcelsResult } from '../assets/cgt-parcels-page.mjs';
 import { dbIncomeCapFormInput } from '../assets/defined-benefit-income-cap.mjs';
 import { fieldErrorMessage, pastedNumber, showKeypads } from '../assets/field-errors.mjs';
@@ -93,6 +93,20 @@ test('a year limit reads as a year, not an amount', () => {
   // A limit on payments, or one with no upper end, is still a quantity.
   assert.equal(fieldErrorMessage(control({ min: '1', max: '2600', rangeOverflow: true })), 'Enter 2,600 or less.');
   assert.equal(fieldErrorMessage(control({ min: '2000', max: '', rangeUnderflow: true })), 'Enter 2,000 or more.');
+});
+
+test('every number field whose limits read as years asks for one, on every calculator page', () => {
+  const years = [];
+  for (const file of globSync(['_includes/**/*.html', 'tools/*/index.html', 'tools/*/*/index.html'], { cwd: new URL('..', import.meta.url) })) {
+    const html = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+    for (const [tag] of html.matchAll(/<input\b[^>]*type="number"[^>]*>/g)) {
+      const read = (name) => tag.match(new RegExp(` ${name}="([^"]*)"`))?.[1] ?? '';
+      const message = fieldErrorMessage(control({ min: read('min'), max: read('max'), rangeOverflow: true }));
+      if (/earlier\.$/.test(message)) years.push(`${read('name')}: ${message}`);
+      else assert.doesNotMatch(read('name'), /^(?:first-|base-)?year(?:-ended)?$/, `${file}: ${message}`);
+    }
+  }
+  assert.deepEqual(years.sort(), ['base-year-ended: Enter 2026 or earlier.', 'first-year: Enter 2027 or earlier.', 'first-year: Enter 2027 or earlier.', 'year: Enter 2300 or earlier.']);
 });
 
 test('a number field that takes no minus sign opens a number pad, with a decimal point where cents fit', () => {

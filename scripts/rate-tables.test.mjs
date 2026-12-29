@@ -38,7 +38,16 @@ test('a stated exchange rate translates a foreign amount and each malformed item
     { message: `The last day of the averaging period is before its first day${period}`, field: 'fx-to' });
   assert.throws(page({ 'fx-basis': 'average', 'fx-from': '2023-01-01', 'fx-to': '2024-03-01' }),
     { message: `The averaging period is longer than 12 months${period}`, field: 'fx-to' });
-  assert.throws(page({ 'fx-rate-date': '2024-03-02' }), { message: /^The rate is for 2024-03-02, but /, field: 'fx-rate-date' });
+  // The amount is received, so translated, on 1 March: a period that starts after that starts too late, and one that ends before it ends too early.
+  const missed = { message: `The averaging period does not contain the day the amount is translated on${period}` };
+  assert.throws(page({ 'fx-basis': 'average', 'fx-derived': '2024-03-20', 'fx-received': '2024-03-01', 'fx-from': '2024-03-02', 'fx-to': '2024-03-31' }), { ...missed, field: 'fx-from' });
+  assert.throws(page({ 'fx-basis': 'average', 'fx-from': '2024-02-01', 'fx-to': '2024-02-29' }), { ...missed, field: 'fx-to' });
+  for (const [kind, day, words] of [['ordinary_income', 'fx-derived', 'ordinary income'], ['statutory_income', 'fx-included', 'statutory income'],
+    ['deduction', 'fx-deductible', 'a deduction'], ['depreciating_asset_cost', 'fx-held', 'a depreciating asset’s cost'], ['cgt_event', 'fx-event', 'a CGT amount'],
+    ['foreign_tax_paid', 'fx-tax-paid', 'foreign income tax paid']]) {
+    assert.throws(page({ 'fx-kind': kind, [day]: '2024-03-01', 'fx-rate-date': '2024-03-02' }), { field: 'fx-rate-date',
+      message: `The rate is for 2024-03-02, but the rule for ${words} translates at the rate applicable on 2024-03-01. State that day's rate, or an average rate.` });
+  }
 });
 
 test('row headers map to the dates they cover', () => {

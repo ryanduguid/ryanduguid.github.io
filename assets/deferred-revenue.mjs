@@ -215,6 +215,40 @@ export function deferredRevenueInputsText(x, aud) {
     + `period ends ${x.period_ends.map(day).join(', ')}; ${paid('billed', x.billed)}; ${paid('received', x.received)}`;
 }
 
+/** Throws a refusal in the page's words, with the field to mark, or as it is where they already serve.
+ * @param {unknown} error @param {(name: string) => string} value @param {Record<string, any>} input @returns {never} */
+function refusedInPage(error, value, input) {
+  const { code, message } = /** @type {Error & { code?: string }} */ (error);
+  if (code === 'deferred_revenue.dates_invalid') {
+    const first = Number(input.year.slice(0, 4));
+    throw input.start < `${first}-07-01` || input.start > `${first + 1}-06-30`
+      ? fieldError(`Enter a first day of performance in ${input.year}, or choose the financial year the performance starts in.`, 'start')
+      : fieldError(`Enter a last day of performance on or after the first day, for a performance of at most ${MOST_MONTHS} months.`, 'end');
+  }
+  if (code === 'deferred_revenue.month_boundary') {
+    throw input.start.endsWith('-01')
+      ? fieldError('Enter a last day of performance that is the last day of a month, or measure progress by day.', 'end')
+      : fieldError('Enter a first day of performance that is the first day of a month, or measure progress by day.', 'start');
+  }
+  if (code === 'deferred_revenue.period_ends_invalid') {
+    requireFields(value, [['period-end-1', 'the first period end']]);
+    const ends = FORM_ROWS.ends.filter((n) => value(`period-end-${n}`) !== '');
+    const n = ends.find((row, i) => i > 0 && value(`period-end-${row}`) <= value(`period-end-${ends[i - 1]}`));
+    throw fieldError(`Enter the period ends in date order: period end ${n} must be after the one before it.`, `period-end-${n}`);
+  }
+  const over = /^(billed|received) above/.exec(message);
+  if (over) {
+    const n = FORM_ROWS.money.filter((row) => value(`${over[1]}-date-${row}`) !== '').at(-1);
+    throw fieldError(`Enter ${over[1] === 'billed' ? 'invoices' : 'payments'} that add up to no more than the contract price: more than that needs a refund liability (AASB 15 paragraph 55), which this calculator does not measure.`, `${over[1]}-amount-${n}`);
+  }
+  if (code !== 'deferred_revenue.milestones_invalid') throw error;
+  const rows = FORM_ROWS.milestones.filter((n) => value(`milestone-date-${n}`) !== '');
+  if (!rows.length) throw Object.assign(new Error('Enter at least 1 milestone: its name, the day it is reached and its revenue.'), { field: 'milestone-date-1' });
+  requireFields(value, rows.map((n) => [`milestone-label-${n}`, `a name for milestone ${n}`]));
+  throw Object.assign(new Error('Each milestone must fall from the first to the last day of performance, and the revenue of the milestones must add up to the contract price.'),
+    { field: `milestone-amount-${rows[0]}` });
+}
+
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function deferredRevenueResult(value, aud) {
   const input = deferredRevenueFormInput(value);
@@ -222,19 +256,7 @@ export function deferredRevenueResult(value, aud) {
   try {
     r = deferredRevenue(input);
   } catch (error) {
-    const { code } = /** @type {{ code?: string }} */ (error);
-    if (code === 'deferred_revenue.dates_invalid') {
-      const first = Number(input.year.slice(0, 4));
-      throw input.start < `${first}-07-01` || input.start > `${first + 1}-06-30`
-        ? fieldError(`Enter a first day of performance in ${input.year}, or choose the financial year the performance starts in.`, 'start')
-        : fieldError(`Enter a last day of performance on or after the first day, for a performance of at most ${MOST_MONTHS} months.`, 'end');
-    }
-    if (code !== 'deferred_revenue.milestones_invalid') throw error;
-    const rows = FORM_ROWS.milestones.filter((n) => value(`milestone-date-${n}`) !== '');
-    if (!rows.length) throw Object.assign(new Error('Enter at least 1 milestone: its name, the day it is reached and its revenue.'), { field: 'milestone-date-1' });
-    requireFields(value, rows.map((n) => [`milestone-label-${n}`, `a name for milestone ${n}`]));
-    throw Object.assign(new Error('Each milestone must fall from the first to the last day of performance, and the revenue of the milestones must add up to the contract price.'),
-      { field: `milestone-amount-${rows[0]}` });
+    refusedInPage(error, value, input);
   }
   const money = (/** @type {string} */ text) => aud(Number(text));
   return { inputs: deferredRevenueInputsText(input, aud), principal: 0,

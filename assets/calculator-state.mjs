@@ -6,7 +6,6 @@
 // remain on the device: share links encode state in location.hash only, never
 // in query strings, and only after explicit user action.
 
-import { pastedNumber } from './field-errors.mjs';
 import {
   ALLOWED_PATTERN_VALIDATORS,
   FORBIDDEN_KEYS,
@@ -17,6 +16,7 @@ import {
   hasInvalidText,
   isSensitiveFieldName,
   isValidIsoDate,
+  pastedNumber,
   validateFieldValue,
 } from './calculator-state-validate.mjs';
 

@@ -4,7 +4,7 @@
 // The GST adjustments calculator page: the form's fields read as one of the 6 commands' input, and the result shown.
 import { gstAnnualApportionment, gstBadDebt, gstCreditablePurposeChange, gstFinancialAcquisitionsThreshold, gstGoingConcern,
   gstSecondHandGoods, parseDay, refuse } from './gst-adjustments.mjs';
-import { fieldError, requireFields } from './money.mjs';
+import { fieldError, pageWords, requireFields } from './money.mjs';
 /** @typedef {import('./gst-adjustments.mjs').Condition} Condition */
 
 // The page: one worksheet a calculation, its fields read as the command's input.
@@ -224,5 +224,5 @@ export function gstAdjustmentsResult(value, aud) {
   /** @type {Record<string, string[][]>} */
   const tables = {};
   if (r.conditions) tables.conditions = r.conditions.map((/** @type {Condition} */ c) => [c.authority, c.met ? 'Met' : 'Not met']);
-  return { inputs: gstInputsText(worksheet, input, aud), rows, principal, note: notes.map((n) => n.replace(/\.$/, '').replaceAll('this command', 'this calculator')).join('. '), tables };
+  return { inputs: gstInputsText(worksheet, input, aud), rows, principal, note: notes.map((n) => pageWords(n.replace(/\.$/, ''))).join('. '), tables };
 }

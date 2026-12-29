@@ -10565,6 +10565,8 @@ test('the S5 and leave engines refuse and show edges as their commands do', () =
   const page = calculations.instantAssetWriteOffResult(value({ entity: 'small_business_simplified', acquired: '2025-11-18', used: '2025-11-18',
     cost: '25000', use: '100', year: '2025-26' }), s5Aud);
   assert.deepEqual(page.rows[1], ['Instant asset write-off deduction: not written off', '$0.00']);
+  assert.match(calculations.instantAssetWriteOffResult(value({ entity: 'small_business_simplified', acquired: '2021-07-01', used: '2021-07-01',
+    cost: '25000', use: '100', year: '2021-22' }), s5Aud).note, /for other entities this calculator refuses those assets\.$/);
   assert.deepEqual(['0.8', '0.125', '0.1250', '1', 5, 'part'].map((text) => usePercent(text)), ['80%', '12.5%', '12.5%', '100%', '5', 'part']);
   assert.deepEqual(['', 'part', '.5', '80'].map((text) => useFraction(text)), ['', 'part', '0.005', '0.80']);
   assert.equal(calculations.iawoInputsText({ year: '2025-26', entity: 'trust', acquired: 'soon', first_used: '2025-11-18', cost: '1', taxable_use: '1' },
@@ -11643,8 +11645,17 @@ test('a blank or nil field, or a choice it does not fit, is refused in the pageâ
     ['gst-corrections', 'gstCorrectionsResult', { 'ec-due': '2025-12-29' }, 'ec-due', 'Enter 3 days in order: the first day of the tax period with the error, the due date of that periodâ€™s return and the day the later return is lodged.'],
     ['gst-corrections', 'gstCorrectionsResult', { worksheet: 'credit-time-limit', year: '2026-27' }, 'ctl-given', 'Enter a day in 2026-27 for the return claiming the credit, or choose the financial year it is given in.'],
     ['gst-corrections', 'gstCorrectionsResult', { worksheet: 'credit-time-limit', 'ctl-assessed': '2025-07-01' }, 'ctl-assessed', 'Enter an assessment day on or after the day the return claiming the credit is given.'],
+    ['gst-corrections', 'gstCorrectionsResult', { worksheet: 'credit-time-limit', 'ctl-special': 'yes' }, 'ctl-special', /^A Commissioner's determination under s 29-25, .*, which this calculator does not apply\.$/],
+    ['gst-corrections', 'gstCorrectionsResult', { worksheet: 'credit-time-limit', 'ctl-exception': 'yes' }, 'ctl-exception', /^An exception under GST Act s 93-10\(4\) .*, which this calculator does not apply\.$/],
+    ['gst-corrections', 'gstCorrectionsResult', { worksheet: 'credit-time-limit', 'ctl-review-ended': 'yes', 'ctl-supplier-gst': 'partial' }, 'ctl-supplier-gst', /^Where the supplier's period of review ended .* are not worked by this calculator\.$/],
     ['deferred-revenue', 'deferredRevenueResult', { year: '2026-27' }, 'start', 'Enter a first day of performance in 2026-27, or choose the financial year the performance starts in.'],
     ['deferred-revenue', 'deferredRevenueResult', { end: '2045-06-30' }, 'end', 'Enter a last day of performance on or after the first day, for a performance of at most 120 months.'],
+    ['deferred-revenue', 'deferredRevenueResult', { pattern: 'monthly', start: '2025-07-02' }, 'start', 'Enter a first day of performance that is the first day of a month, or measure progress by day.'],
+    ['deferred-revenue', 'deferredRevenueResult', { pattern: 'monthly', end: '2026-06-29' }, 'end', 'Enter a last day of performance that is the last day of a month, or measure progress by day.'],
+    ['deferred-revenue', 'deferredRevenueResult', { 'period-end-2': '', 'period-end-3': '2025-09-30' }, 'period-end-3', 'Enter the period ends in date order: period end 3 must be after the one before it.'],
+    ['deferred-revenue', 'deferredRevenueResult', { 'period-end-1': '', 'period-end-2': '', 'period-end-3': '' }, 'period-end-1', 'Enter the first period end.'],
+    ['deferred-revenue', 'deferredRevenueResult', { 'billed-date-2': '2025-08-01', 'billed-amount-2': '0.01' }, 'billed-amount-2', 'Enter invoices that add up to no more than the contract price: more than that needs a refund liability (AASB 15 paragraph 55), which this calculator does not measure.'],
+    ['deferred-revenue', 'deferredRevenueResult', { 'received-amount-1': '12000.01' }, 'received-amount-1', 'Enter payments that add up to no more than the contract price: more than that needs a refund liability (AASB 15 paragraph 55), which this calculator does not measure.'],
     ['foreign-resident-withholding', 'frcgwResult', { 'vendor-1-document': 'variation', 'vendor-1-rate': '5%' }, 'vendor-1-rate', 'Enter the varied rate for vendor 1 from 0 to 1, such as 0.05 for 5%.'],
     // Vendor 2 is left out, so the command calls the third row vendor 2.
     ['foreign-resident-withholding', 'frcgwResult', { 'vendor-2-interest': '', 'vendor-3-interest': '50', 'vendor-3-document': 'variation', 'vendor-3-rate': '5', 'vendor-3-maximum': '1' }, 'vendor-3-rate', 'Enter the varied rate for vendor 3 from 0 to 1, such as 0.05 for 5%.'],
@@ -11681,12 +11692,12 @@ test('a blank or nil field, or a choice it does not fit, is refused in the pageâ
     ['borrowing-expenses', 'borrowingResult', { accounting: 'yes', 'amount-1': '200' }, 'accounting.costs_exceed_amount'],
     ['cgt-rollover', 'cgtRolloverResult', { 'mb-acquired': '2030-01-01' }, 'cgt_parcels.fact_conflict'],
     ['consolidation-eliminations', 'consolidationResult', { investment: '0' }, 'consolidation_eliminations.account_invalid'],
-    ['deferred-revenue', 'deferredRevenueResult', { amount: '5' }, 'deferred_revenue.consideration_invalid'],
+    ['deferred-revenue', 'deferredRevenueResult', { variable: 'yes' }, 'deferred_revenue.variable_consideration'],
     ['esic', 'esicResult', { grant: '200', income: '0' }, 'esic.amount_above_income'],
     ['fbt-return', 'fbtReturnResult', { instalments: '-1' }, 'input.amount_invalid'],
     ['fbt-return', 'fbtReturnResult', { 'b1-contribution': '-1' }, 'input.amount_invalid'],
     ['gst-adjustments', 'gstAdjustmentsResult', { 'cp-value': '-1' }, 'input.amount_invalid'],
-    ['gst-corrections', 'gstCorrectionsResult', { worksheet: 'credit-time-limit', 'ctl-special': 'yes' }, 'gst_credit_time_limit.special_attribution'],
+    ['gst-corrections', 'gstCorrectionsResult', { worksheet: 'credit-time-limit', 'ctl-supply': '-1' }, 'input.amount_invalid'],
     ['gst-food-retailer', 'gstFoodResult', { purchases: '-1' }, 'input.amount_invalid'],
     ['impairment-test', 'impairmentTestResult', { rate: '0' }, 'impairment_test.rate_invalid'],
     ['insurance-duty', 'insuranceDutyResult', { effected: '2025-07-01' }, 'insurance_duty.date_outside_year'],
@@ -11702,6 +11713,10 @@ test('a blank or nil field, or a choice it does not fit, is refused in the pageâ
     const result = /** @type {(value: (name: string) => string, aud: (value: number) => string) => unknown} */ (calculations[name]);
     assert.throws(() => result((key) => fields[key] ?? '', String), (error) => error.code === code && error.field === undefined, `${page} ${code}`);
   }
+  // No one field settles this refusal, so it keeps its code and marks none.
+  const late = { ...formDefaults(calculatorInclude('tourist-refund')), 'date-1': '2026-01-01' };
+  assert.throws(() => calculations.touristRefundResult((name) => late[name] ?? '', String),
+    { code: 'tourist_refund.threshold_unsettled', message: /, so this calculator does not decide it\.$/ });
   // A refusal already in plain words passes through.
   const shown = (/** @type {string} */ page, /** @type {Record<string, string>} */ change) => (/** @type {string} */ key) => ({ ...formDefaults(calculatorInclude(page)), ...change })[key] ?? '';
   assert.throws(() => calculations.asicFeesResult(shown('asic-fees', { fee: 'late-review-payment', due: '2027-01-29', received: '2027-03-01' }), String), /^Error: The first month after the due date ends on a Saturday or Sunday/);

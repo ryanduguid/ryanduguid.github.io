@@ -9,7 +9,7 @@
 // 24 November 2026 and reread on 29 November 2026. The External Territory route (s 168-5(1A)) is not worked.
 
 import { dateArg, field, flag, longDay as day, money, parseDate, parseDecimal, readFields, refuse, scope, shownCents } from './aa-command.mjs';
-import { requireFields } from './money.mjs';
+import { pageRun, requireFields } from './money.mjs';
 
 export const TOURIST_REFUND_YEARS = ['2025-26', '2026-27'];
 /** The GST Regulations compilation read starts on this day. */
@@ -271,7 +271,7 @@ export function touristRefundInputsText(x, aud) {
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function touristRefundResult(value, aud) {
   const input = touristRefundFormInput(value);
-  const r = touristRefund(input);
+  const r = pageRun(() => touristRefund(input));
   const money = (/** @type {string} */ text) => aud(Number(text));
   return { inputs: touristRefundInputsText(input, aud), principal: 0, note: r.notes.join(' ').replace(/\.$/, ''),
     rows: [['Total refund', money(r.amounts.total_refund)], ['GST refund', money(r.amounts.gst_refund)],

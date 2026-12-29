@@ -27,6 +27,21 @@ export function number(value, { min = 0, max = 1e9, places = 2, integer = false,
 /** A refusal that names the form field to mark. @param {string} message @param {string} field */
 export const fieldError = (message, field) => Object.assign(new Error(message), { field });
 
+/** A command's text for a page, which is a calculator to its reader. @param {string} text */
+export const pageWords = (text) => text.replace(/\bth(?:is|e) command\b/g, 'this calculator');
+
+/** A command run for a page, so that a refusal reads as the page's own.
+ * @template T @param {() => T} run @returns {T} */
+export function pageRun(run) {
+  try {
+    return run();
+  } catch (error) {
+    const refused = /** @type {Error} */ (error);
+    refused.message = pageWords(refused.message);
+    throw refused;
+  }
+}
+
 /** Reads one field, so that its refusal marks it.
  * @template T @param {string} field @param {() => T} fn @returns {T} */
 export function parseField(field, fn) {

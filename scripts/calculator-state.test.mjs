@@ -176,6 +176,19 @@ test('a list of amounts, a life with a fraction and an amount with a comma share
   assert.throws(() => shared('', '8', '1,40'), { field: 'untaxed' });
 });
 
+test('the page script starts without the field error module, so Retry can load that again', () => {
+  const loaded = new Set();
+  const walk = (file) => {
+    if (loaded.has(file)) return;
+    loaded.add(file);
+    const source = readFileSync(new URL(`../assets/${file}`, import.meta.url), 'utf8');
+    for (const [, next] of source.matchAll(/^(?:import|export|\})[^;]*?from '\.\/([\w-]+\.mjs)';/gm)) walk(next);
+  };
+  walk('accounting-pages.mjs');
+  assert.ok(loaded.has('calculator-state-validate.mjs'));
+  assert.ok(!loaded.has('field-errors.mjs'));
+});
+
 test('a form marked data-share-shown keeps answers out of use from its links and files', t => {
   const { Input } = formControls(t);
   const elements = [new Input('kind', 'radio', 'other'), new Input('cost', 'number', '60000'), new Input('lct-value', 'number', '250000'),

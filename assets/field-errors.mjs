@@ -7,6 +7,10 @@
 // Served as an external module so every page can run under a script-src
 // 'self' Content Security Policy with no inline script.
 
+import { pastedNumber } from './calculator-state-validate.mjs';
+
+export { pastedNumber };
+
 let generatedFieldId = 0;
 
 export function ensureControlId(control) {
@@ -24,28 +28,6 @@ export function describedByTokens(control) {
 // A decimal keypad also appears on percentages, months and hours.
 export function isMoneyField(control) {
   return control.getAttribute('data-money') !== null || /\bAUD\b|\$/.test(control.labels?.[0]?.textContent ?? '');
-}
-
-// Accounts write a loss as '(1,250.50)', and results here print U+2212 for a minus. A browser drops
-// what a number field cannot hold, so either one would arrive as a positive amount. A unit is dropped
-// only if the field's label names it: '5 years' is not 5 monthly payments.
-export function pastedNumber(text, label = '') {
-  if (text.length > 200) return null;
-  const last = text.match(/[a-z]{2,}|%/gi)?.at(-1) ?? '';
-  const unit = text.trim().endsWith(last) ? last.toLowerCase() : '';
-  if (unit && unit !== 'aud' && !label.toLowerCase().replace('dollars and cents', 'dollars').replace(/per ?cent(age)?/g, '%').split(/[^a-z%]+/).includes(unit)) return null;
-  const value = text.trim().slice(0, -unit.length || undefined).trim()
-    .replace(/^AUD\s*|^AU?(?=\$)/i, '')
-    .replace(/\s+/g, ' ').replace(/([-+\u2212\u2013$(]) | (?=\))/g, '$1')
-    .replace(/^\$\(/, '($')
-    .replace(/^\((.+)\)$/, '-$1')
-    .replace(/^(\$?)[-\u2212\u2013]/, '-$1')
-    .replace(/^\+(?=[$\d.])/, '');
-  const parts = value.replace(/^-?\$?/, '').replace(/^\./, '0.').split('.', 3);
-  if (parts.length > 2 || (parts.length === 2 && !/^\d+$/.test(parts[1]))) return null;
-  const [first, ...groups] = parts[0].split(',');
-  if (!/^\d+$/.test(first) || (groups.length && first.length > 3) || groups.some(group => !/^\d{3}$/.test(group))) return null;
-  return value.replace(/[$,]/g, '').replace(/^-?(?=\.)/, '$&0');
 }
 
 /** Reads a pasted figure as written. A number field that cannot hold it says so; a text field takes the text. */
@@ -86,8 +68,8 @@ function calendarType(control) {
   );
 }
 
-// A year is written without a thousands comma.
-const isYear = ({ min, max }) => Number(min) >= 1900 && max !== '' && Number(max) <= 2100;
+// A year is written without a thousands comma. The depreciation schedule takes one up to 2300.
+const isYear = ({ min, max }) => Number(min) >= 1900 && max !== '' && Number(max) <= 2300;
 
 function formatBound(control, bound) {
   const calendar = calendarType(control);
