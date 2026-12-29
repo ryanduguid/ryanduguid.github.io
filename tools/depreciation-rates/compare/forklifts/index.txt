@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/compare/forklifts/
 
 Rows named or headed ‘Forklifts’ most often have an effective life of 11 years: 6 of the 8 that the Commissioner’s 2025 effective life determination lists across 6 industries and Table B.
 
-Published 20 December 2026. Page updated 24 December 2026. Sources checked 13 November 2026.
+Published 20 December 2026. Page updated 29 December 2026. Sources checked 13 November 2026.
 
 ## Which row applies
 
@@ -79,5 +79,5 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source
-- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Federal Register of Legislation: https://www.legislation.gov.au
 - Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

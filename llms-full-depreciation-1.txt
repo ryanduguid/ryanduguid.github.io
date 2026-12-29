@@ -824,7 +824,7 @@ The calculator leaves out balancing adjustments, second elements of cost, a taxa
 - LI 2025/20: https://www.ato.gov.au/law/view/document?docid=OPS/LI202520/00001
 - depreciation pools calculator: https://duguid.com.au/tools/business-calculators/depreciation-pools/
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
-- https://www.legislation.gov.au: https://www.legislation.gov.au
+- Federal Register of Legislation: https://www.legislation.gov.au
 - Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/
 - Public Attribution 1.0 terms: https://duguid.com.au/licence/
 - plain text: https://duguid.com.au/LICENSE-DATA-AND-ARTWORK
