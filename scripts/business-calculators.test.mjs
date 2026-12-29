@@ -8,6 +8,7 @@ import { allocationYears, aud, code } from './form-fields.mjs';
 import { isDeepStrictEqual } from 'node:util';
 import * as aaCommand from '../assets/aa-command.mjs';
 import * as calculations from '../assets/business-calculators.mjs';
+import { AGE_PENSION_LAST } from '../assets/age-pension.mjs';
 import { useFraction, usePercent } from '../assets/instant-asset-write-off.mjs';
 import * as aa from '../assets/aa-port.mjs';
 import { DIVISION_296_LIABILITY } from '../assets/division-296.mjs';
@@ -7257,6 +7258,24 @@ test('each fuel tax credit period takes the ATO’s rate from its first day to i
   assert.ok(calculations.FTC_PERIODS.every((p) => /^QC\d+$/.test(p.page) && /^Table \d$/.test(p.table)));
 });
 
+// The table is a second copy of the last period's rates, so an indexation that misses it fails here.
+test('the fuel tax credit rates table shows every rate of the last period', () => {
+  const last = calculations.FTC_PERIODS.at(-1);
+  const day = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const section = ftcHtml.match(/<h2>Fuel tax credit rates from [\s\S]*?<\/table>/)[0];
+  const starts = section.match(/(?:rates|acquired) from \d+ \w+ \d{4}/g);
+  const next = new Date(`${last.to}T00:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + 1);
+  assert.deepEqual(starts, ['rates', 'acquired', 'acquired', 'rates', 'rates'].map((word, i) => `${word} from ${day(i === 2 ? next.toISOString().slice(0, 10) : last.from)}`));
+  // Diesel and petrol are the first row of the ATO's table and the blends the second; the page shows them as one.
+  assert.deepEqual([last.heavy[0], last.other[0]], [last.heavy[1], last.other[1]]);
+  const shown = [...section.matchAll(/<tr><th scope="row">(.*?)<\/th><td>(.*?)<\/td><td>(.*?)<\/td><\/tr>/g)].map((row) => row.slice(1));
+  assert.deepEqual(shown, ['Diesel, petrol, B5, B20 and E10', 'E85', 'LPG', 'LNG or CNG', 'B100']
+    .map((name, i) => [name, last.heavy[i + 1], last.other[i + 1]]));
+  assert.ok(section.includes(`diesel and petrol earn ${last.other[0]} cents a litre for most business uses and ${last.heavy[0]} cents a litre in a heavy vehicle on a public road`));
+  assert.equal(ftc('2026-27', [ftcLine('diesel', 'light_vehicle_public_road', last.from, '100')]).total, 0);
+});
+
 test('gaseous fuels, blends and B100 take their own rows, LNG and CNG by the kilogram', () => {
   for (const [fuel, use, day, credit] of [['lng_cng', 'other_business', '2026-09-01', 36.8], ['lng_cng', 'heavy_vehicle_public_road', '2026-07-15', 3.2],
     ['lng_cng', 'heavy_vehicle_public_road', '2026-09-01', 0], ['lpg', 'other_business', '2026-09-01', 17.5], ['e10', 'other_business', '2023-03-01', 47.7],
@@ -11840,6 +11859,40 @@ test('the age pension raises a rate above nil to the minimum daily rate of its p
   assert.deepEqual(shown.tables.working[3], ['Minimum pension supplement a year', 'Social Security (Administration) Act 1999 s 43(5AB)', '$1,235.00']);
   for (const stated of ['C2004A00580/2026-09-19/text', 'section 43(5AA) and (5AB)', 'read 22 December 2026', '$61.60 a fortnight single and $46.40 for each member',
     '$60.70 and $45.70 from 20 March 2026', '$59.70 and $45.00 from 20 September 2025', 'counts towards that minimum']) assert.ok(apHtml.includes(stated), stated);
+});
+
+// The table is a second copy of the limits, so each cell is held to the module: the full pension limits to its yearly
+// amounts, and both columns to the rate either side of them on the first and last day the heading gives.
+test('the age pension limits table shows where the pension starts to fall and where it stops', () => {
+  const [from] = calculations.AGE_PENSION_RATES.at(-1);
+  const [year, freeAreas, limits] = calculations.AGE_PENSION_YEARLY.at(-1);
+  const last = AGE_PENSION_LAST;
+  const day = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const section = apHtml.match(/<h2>Age pension limits to [\s\S]*?<\/table>/)[0];
+  assert.ok(section.startsWith(`<h2>Age pension limits to ${day(last)}</h2>`));
+  assert.ok(section.includes(`from ${day(from)} to ${day(last)}`));
+  assert.ok(section.includes(`aria-label="Age pension limits to ${day(last)}"`));
+  const shown = [...section.matchAll(/<tr><th scope="row">(.*?)<\/th><td>\$(.*?)<\/td><td>\$(.*?)<\/td><\/tr>/g)].map(([, name, ...cells]) => [name, ...cells.map((cell) => cell.replaceAll(',', ''))]);
+  const rows = [
+    ['Assets, single homeowner', { homeowner: true }, 'assets', limits[0][0], 250],
+    ['Assets, single non-homeowner', { homeowner: false }, 'assets', limits[1][0], 250],
+    ['Assets, couple homeowners', { relationship: 'couple', homeowner: true }, 'assets', limits[0][1], 500],
+    ['Assets, couple non-homeowners', { relationship: 'couple', homeowner: false }, 'assets', limits[1][1], 500],
+    ['Income a fortnight, single', {}, 'ordinary_income', String(freeAreas[0] / 26), 0.1],
+    ['Income a fortnight, couple', { relationship: 'couple' }, 'ordinary_income', String(freeAreas[1] / 26), 0.1],
+  ];
+  assert.deepEqual(shown.map(([name, full]) => [name, full]), rows.map(([name, , , full]) => [name, full]));
+  for (const date of [from, last]) {
+    for (const [i, [name, more, field, , step]] of rows.entries()) {
+      const [, full, stops] = shown[i]; // eslint-disable-line security/detect-object-injection -- the index is this table's own row
+      const at = (amount) => calculations.agePension(apNil({ date, year, ...more, [field]: amount }));
+      const [atFull, over, under, atStop] = [full, (Number(full) + step).toFixed(2), (Number(stops) - 0.1).toFixed(2), stops].map(at);
+      assert.equal(atFull.rate, atFull.max_rate, `${name}: full at ${full} on ${date}`);
+      assert.ok(Number(over.rate) < Number(over.max_rate), `${name}: reduced over ${full} on ${date}`);
+      assert.ok(Number(under.rate) > 0, `${name}: still paid under ${stops} on ${date}`);
+      assert.equal(atStop.rate, '0.00', `${name}: nil at ${stops} on ${date}`);
+    }
+  }
 });
 
 test('the age pension refuses each case the command refuses, with its code', () => {
