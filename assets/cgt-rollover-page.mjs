@@ -149,11 +149,34 @@ function companyResult(r, inputs, moneyStr) {
   return { inputs, rows, principal: 2, note: `${r.shares_authority}. ${r.warnings.join(' ')}`.replace(/\.$/, ''), tables };
 }
 
+/** Cells of an asset's line that the page calls something else. */
+const CELL_WORDS = new Map([['acquired', 'acquisition date'], ['asset_class', 'kind'], ['precluded', 'yes or no for precluded'], ['qualifies', 'yes or no']]);
+
+/** A refusal in the page's words where the command names its own input. @param {unknown} error @param {(name: string) => string} value */
+function rolloverRefusal(error, value) {
+  const { code, message } = /** @type {Error & { code?: string }} */ (error);
+  const say = (/** @type {string} */ words, /** @type {string} */ field) => Object.assign(new Error(words), { code, field });
+  const [, day, year] = /^(event_date|last_cgt_event) must be in (.*)$/.exec(message) ?? [];
+  if (day === 'last_cgt_event') return say(`Enter a last CGT event in ${year}`, 'sb-last-event');
+  if (day) return value('rollover') === 'marriage_breakdown' ? say(`Enter a CGT event date in ${year}`, 'mb-event-date') : say(`Enter a disposal date in ${year}`, 'co-event-date');
+  if (message.startsWith('disregarded must')) return say(message.replace('disregarded must be above nil and at most capital_gain', 'Enter a gain to disregard above $0 and at most the capital gain'), 'sb-disregarded');
+  if (message.startsWith('earnout_latest_due')) return say('Enter a latest earnout due date on or after the last CGT event.', 'sb-earnout-due');
+  if (message.startsWith('facts: assets')) return value('co-assets').trim() ? say('The disposal scope is 1 asset: list only that asset.', 'co-assets') : say('Enter the assets disposed of, one per line.', 'co-assets');
+  const [, list, n, cell] = /^(replacement asset|asset) (\d+): (\w+) must be (?:a |one )/.exec(message) ?? [];
+  if (!list) return error;
+  return say(`Check the ${CELL_WORDS.get(cell) ?? cell.replaceAll('_', ' ')} of ${list} ${n}: write each line in the order the label gives, with | between.`, list === 'asset' ? 'co-assets' : 'sb-replacement-assets');
+}
+
 /** Rendered calculator result rows and optional tables for the page.
  * @param {(name: string) => string} value @param {(n: number) => string} aud */
 export function cgtRolloverResult(value, aud) {
   const input = cgtRolloverFormInput(value);
-  const r = cgtRollover(input);
+  let r;
+  try {
+    r = cgtRollover(input);
+  } catch (error) {
+    throw rolloverRefusal(error, value);
+  }
   const moneyStr = (/** @type {string} */ v) => aud(Number(v) || 0);
   const inputs = cgtRolloverInputsText(input, aud);
   if (r.rollover === 'small_business') return smallBusinessResult(r, inputs, moneyStr);
