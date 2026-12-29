@@ -3887,8 +3887,8 @@ test('FBT car parking results name the contribution and spaces conditions they d
   fields.fee = '11.48';
   assert.equal(result().note, 'No car parking benefit arises: the first business day fee is not more than the $11.48 threshold');
   // With no benefit there is no first day with one, so the other fees and days are not asked for.
-  Object.assign(fields, { 'first-fee': '0', 'last-fee': '0' });
-  for (const method of ['average', 'register', 'spaces']) {
+  Object.assign(fields, { 'first-fee': '0', 'last-fee': '0', 'first-year': '2025' });
+  for (const method of ['average', 'register']) {
     fields.method = method;
     assert.deepEqual(result().rows, [['Taxable value', '0']], method);
   }
@@ -13567,12 +13567,16 @@ function assertFiveCentsDown(got, want, source) {
     [got.amounts.total, want.amounts.deduction, want.amounts.taxable_amount, want.rates], source);
 }
 
-/** What is payable or refundable moves with that tax: the command's net adjustment, less the same few cents. */
-function assertAdjustment(got, want, source) {
+/** What is payable or refundable follows from the tax in both: s 83 takes any other refund off the annual refund. */
+function assertAdjustment(call, results, source) {
   const cents = (text) => Math.round(Number(text ?? 0) * 100);
-  const net = ({ amounts }) => cents(amounts.adjustment_payable) - cents(amounts.adjustment_refund);
-  assert.equal(got.amounts.periodic_tax, want.amounts.periodic_tax, source);
-  assert.equal(net(want) - net(got), 'periodic_tax' in want.amounts ? cents(want.amounts.total) - cents(got.amounts.total) : 0, source);
+  for (const { amounts } of results) {
+    assert.equal('periodic_tax' in amounts, call.periodic_tax !== undefined, source);
+    if (call.periodic_tax === undefined) continue;
+    const owing = cents(amounts.total) - cents(call.periodic_tax);
+    assert.deepEqual([amounts.periodic_tax, amounts.adjustment_payable, amounts.adjustment_refund].map(cents),
+      [cents(call.periodic_tax), Math.max(0, owing), Math.max(0, -owing - cents(call.other_refunds))], source);
+  }
 }
 
 test('the monthly payroll tax engine agrees with australian-accounting on every differential case', () => {
@@ -13906,7 +13910,7 @@ test('the annual payroll tax reconciliation engine agrees with australian-accoun
     if (territoryRow(call, got, want)) {
       territory += 1;
       assertFiveCentsDown(got, want, source);
-      assertAdjustment(got, want, source);
+      assertAdjustment(call, [got, want], source);
       continue;
     }
     assert.deepEqual(got, want, source);

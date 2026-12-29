@@ -180,6 +180,12 @@ test('the take-home pay WebMCP tool works another schedule beside the year', asy
   const withheld = async (/** @type {object} */ more, /** @type {boolean} */ studyLoan) => (await tool.execute({ incomeYear: '2026-27', residency: 'resident',
     salary: '2000', payPeriod: 'week', studyLoan, otherSchedule: { ...extra, ...more } })).otherSchedule.amounts.withholding;
   assert.deepEqual([await withheld({}, true), await withheld({ study_loan: false }, true), await withheld({}, false)], ['609.00', '509.00', '509.00']);
+  // Without Schedule 8 rates for the pay, the year's figures still come back, and the schedule says what it leaves out.
+  const earlier = async (/** @type {string} */ incomeYear, /** @type {object} */ more = {}) => (await tool.execute({ incomeYear, residency: 'resident',
+    salary: '2000', payPeriod: 'week', studyLoan: true, otherSchedule: { ...extra, ...more } })).otherSchedule;
+  for (const incomeYear of ['2024-25', '2025-26']) assert.equal((await earlier(incomeYear)).note, 'The amount leaves out any study loan component.', incomeYear);
+  const dated = await earlier('2025-26', { pay_date: '2025-10-01' });
+  assert.deepEqual([dated.note, Number(dated.amounts.study_loan_component) > 0], [undefined, true]);
   await assert.rejects(tool.execute({ ...input, otherSchedule: { command: 'no-abn-withholding', abn: true } }), /abn is not an input of this tool/);
   await assert.rejects(tool.execute({ ...input, otherSchedule: { command: 'no-abn-withholding', payment: '100' } }), /gst_included is required/);
 });

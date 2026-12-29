@@ -50,7 +50,9 @@ const TAKE_HOME_DESCRIPTION = 'Take-home pay in AUD from one salary for a full i
   + 'It names, but does not work, concessional contributions above the cap and Division 293 taxable '
   + 'contributions. With otherSchedule it also gives, for 2024-25 to 2026-27, the amount to withhold from one payment under '
   + 'another schedule (daily and casual, Schedule 2, 3, 4, 6, 9, 10, 14 or 15, or no ABN quoted): the amounts and rates the '
-  + 'australian-accounting command gives, with incomeYear as its year; inputs a schedule does not take are refused. '
+  + 'australian-accounting command gives, with incomeYear as its year; inputs a schedule does not take are refused. Schedule 14 also takes '
+  + 'study_loan, which the command does not. studyLoan sets study_loan under Schedules 9 and 14 for 2026-27, or for 2025-26 with a pay_date; '
+  + 'otherwise a note says the amount leaves the loan out. '
   + `Sources on ${INDIVIDUAL}take-home-pay/.`;
 
 const SCHEDULE_FLAGS = ['tfn_quoted', 'foreign_resident', 'tax_free_threshold_claimed', 'working_holiday_maker', 'labour_mobility_scheme',
@@ -234,8 +236,8 @@ export function takeHomePayTool(takeHomePay, payYears, withholdingSchedule, comm
         throw new Error('payslipWithheld applies only to a weekly, fortnightly or monthly salary for a resident or foreign resident.');
       }
       const { command, ...scheduleInput } = otherSchedule ?? {};
-      // A study loan stated for the person counts under a schedule that takes one, unless the call says otherwise.
-      if (studyLoan && LOAN_SCHEDULES.includes(command)) scheduleInput.study_loan ??= true;
+      // A study loan stated for the person counts under a schedule that takes one and has Schedule 8 rates for the pay.
+      if (studyLoan && LOAN_SCHEDULES.includes(command) && (incomeYear === '2026-27' || scheduleInput.pay_date)) scheduleInput.study_loan ??= true;
       const other = otherSchedule ? withholdingSchedule(command, { ...scheduleInput, year: incomeYear, scope_confirmed: true }) : null;
       const r = takeHomePay({ year: incomeYear, residency, salary, period: payPeriod, includesSuper,
         sacrifice: salarySacrifice, studyLoan, hospitalCover: privateHospitalCover, datedPay, payslipWithheld });
@@ -256,7 +258,8 @@ export function takeHomePayTool(takeHomePay, payYears, withholdingSchedule, comm
             payslipWithheld: dollars(r.withheld.payslipWithheld),
             payslipDifference: dollars(r.withheld.payslipDifference),
           } : {}) } : null,
-        ...(other ? { otherSchedule: { command, ...other } } : {}),
+        ...(other ? { otherSchedule: { command, ...other, ...(studyLoan && !scheduleInput.study_loan
+          ? { note: 'The amount leaves out any study loan component.' } : {}) } } : {}),
         currency: 'AUD', source: `${INDIVIDUAL}take-home-pay/`,
       };
     },

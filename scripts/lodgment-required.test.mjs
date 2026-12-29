@@ -142,8 +142,14 @@ test('the page says where the ATO asks for a return that the instrument excuses'
   assert.match(note({ 'taxable-income': '22575.99' }), /subsection 7\(2\) applies$/);
   assert.match(note({ year: '2020-21', 'taxable-income': '21885' }), asks('21,884'));
   assert.match(note({ year: '2020-21', 'taxable-income': '21884' }), / applies$/);
-  // Reason 3 leaves out a person eligible for the seniors and pensioners offset.
+  // Reason 2, not Reason 3, covers a person eligible for the seniors and pensioners offset.
   assert.match(note({ 'taxable-income': '30000', sapto: 'yes', 'sapto-rebate': '30000' }), / applies$/);
+  assert.match(note({ 'taxable-income': '40000', sapto: 'yes', 'sapto-rebate': '34919.99' }), / applies$/);
+  assert.match(note({ 'taxable-income': '40000', sapto: 'yes', 'sapto-rebate': '34920' }), /say to lodge if you were eligible for the seniors and pensioners tax offset and your rebate income was more than \$34,919, so /);
+  // The other reason for a person under 18, which the instruments from 2023-24 excuse after a listed payment.
+  const young = { 'under-18': 'yes', 'under-18-income': '1000', 'taxable-income': '19000', 'listed-other': 'yes' };
+  assert.match(note({ ...young, dividends: '417' }), /say to lodge if you were under 18 and had more than \$416 of dividends or distributions, with /);
+  assert.match(note({ ...young, dividends: '416' }), / applies$/);
 });
 
 // The ATO's 'Preparing your tax return' page (read 29 December 2026): where 31 October falls on a weekend, the due date is the next business day.

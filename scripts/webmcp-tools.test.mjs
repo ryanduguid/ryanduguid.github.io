@@ -3266,10 +3266,10 @@ test('lodgment tool applies the threshold, the exceptions and the due date, and 
   assert.doesNotThrow(() => JSON.stringify(over));
   // 2021-22 Notice: a listed payment with taxable income under $21,885 relieves Table B.
   const listed = await tool.execute({ ...base, incomeYear: '2021-22', taxableIncome: '21884.99', listedPaymentOtherAssessableIncome: true });
-  assert.deepEqual([listed.lodgmentRequired, listed.exceptionsApplied, listed.atoLodgeAbove], [false, ['Table K item (1)'], null]);
+  assert.deepEqual([listed.lodgmentRequired, listed.exceptionsApplied, listed.atoReason], [false, ['Table K item (1)'], null]);
   // The ATO's Reason 3 asks for a return above the limit, though the instrument excuses a person with no other assessable income.
   const only = await tool.execute({ ...base, taxableIncome: '30000', listedPaymentOtherAssessableIncome: false });
-  assert.deepEqual([only.lodgmentRequired, only.dueDate, only.atoLodgeAbove], [false, null, '22575.00']);
+  assert.deepEqual([only.lodgmentRequired, only.dueDate, only.atoReason], [false, null, 'you received a listed payment and your taxable income was more than $22,575']);
   // The tool answers as the page does: tax withheld is not a condition that Table K names, and 31 October 2021 was a Sunday.
   const withheld = await tool.execute({ ...base, incomeYear: '2020-21', taxableIncome: '20000', listedPaymentOtherAssessableIncome: true, conditions: ['payg_withheld'] });
   assert.deepEqual([withheld.lodgmentRequired, withheld.requiredBy, withheld.dueDate], [true, ['Table A item (1)'], '2021-11-01']);
