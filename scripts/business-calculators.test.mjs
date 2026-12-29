@@ -1381,6 +1381,18 @@ test('residential duty is the published scale’s, for every buyer and jurisdict
   }
 });
 
+test('the transfer duty rate page gives the most Queensland’s home concession saves on the general rates', () => {
+  const saving = (value) => {
+    const { duty, general } = firstHomeDuty(String(value), transferDutyScales['AU-QLD'], 'AU-QLD', 'owner');
+    return Math.round((general - duty) * 100) / 100;
+  };
+  // The Queensland Revenue Office's example: $10,600 on a $550,000 home, against $17,775.
+  assert.equal(saving(550000), 7175);
+  const most = Math.max(...[100000, 349900, 350000, 540000, 1000000, 5000000].map(saving));
+  const page = readFileSync(new URL('../rates/transfer-duty/index.html', import.meta.url), 'utf8').replace(/\s+/g, ' ');
+  assert.ok(page.includes(`is not only for first home buyers and saves up to $${most.toLocaleString('en-AU')} (`));
+});
+
 test('NSW land over the premium threshold that is not residential is refused, naming the sections', () => {
   for (const use of ['primary', 'other']) {
     assert.throws(() => landTransferDuty('3870001', transferDutyScales['AU-NSW'], 'AU-NSW', use, 'general'),
@@ -5186,14 +5198,15 @@ test('a real late receipt or assessment date too early for the due date withhold
     'The charge is not worked out, because it is not the same on every possible due date');
   // The disclosure date is checked even when another date has to change first.
   const lodged = (date) => charge({ assessment: '2026-12-01', disclosure: 'lodged', lodged: date });
-  for (const date of ['', '2026-02-30', '2026-12-13']) {
+  // A statement lodged before the due date of 23 December 2026 has passed is invalid.
+  for (const date of ['', '2026-02-30', '2026-12-14', '2026-12-23']) {
     assert.throws(() => lodged(date),
-      { message: 'Enter the day the approved voluntary disclosure statement was lodged from 14 December 2026 to 30 June 2031.' }, date);
+      { message: 'Enter the day the approved voluntary disclosure statement was lodged from 24 December 2026 to 30 June 2031. One lodged on any other day does not count: choose ‘None’.', field: 'disclosed' }, date);
   }
-  assert.match(lodged('2026-12-14').withheld, /^To work out the charge, /);
+  assert.match(lodged('2026-12-24').withheld, /^To work out the charge, /);
   // An assessment date that can stand still limits it, though the receipt date has to change.
   assert.throws(() => charge({ received: '2026-12-23', disclosure: 'lodged', lodged: '2027-02-01' }),
-    { message: 'Enter the day the approved voluntary disclosure statement was lodged from 14 December 2026 to 31 January 2027.' });
+    { message: 'Enter the day the approved voluntary disclosure statement was lodged from 24 December 2026 to 31 January 2027. One lodged on any other day does not count: choose ‘None’.', field: 'disclosed' });
   assert.throws(() => charge({ payday: '2026-12-22', assessment: '' }), { message: 'Enter the assessment date from 8 January 2027 to 30 June 2031.' });
   // A date that is missing, not real or outside the form's range is still refused.
   for (const assessment of ['', '2026-12-32', '2026-06-30', '2031-07-01']) {
@@ -5290,21 +5303,31 @@ test('the Payday Super form identifies the statutory facts needed for its inputs
   assert.match(html, /positive assessment still in force on payday/);
   assert.match(html, /positive, unrevoked SGC estimate/);
   assert.match(html, /initiated by the ATO or prompted by an invalid section 33 disclosure/);
-  assert.match(html, /Approved voluntary disclosure before the assessment day/);
+  assert.match(html, /Approved voluntary disclosure, after the due date and before the assessment day/);
 });
 
-test('the SGC form shows only the fields of the chosen law, and a disclosure date only for a disclosure', () => {
+test('the SGC form shows only the fields of the chosen law, and each date only for the choice that uses it', () => {
   const html = calculatorInclude('sgc-payday');
-  const show = (name) => html.slice(0, html.indexOf(` name="${name}"`)).split('<fieldset data-show-field=').at(-1).split('>')[0];
-  for (const name of ['payday', 'timing', 'next-payday', 'determination', 'earnings', 'earlier', 'on-time', 'late', 'received', 'assessment', 'assessed', 'disclosure']) {
+  // The nearest conditional fieldset still open where the field starts.
+  const show = (name) => {
+    const open = [];
+    for (const [tag] of html.slice(0, html.indexOf(` name="${name}"`)).matchAll(/<fieldset\b[^>]*>|<\/fieldset>/g)) {
+      if (tag === '</fieldset>') open.pop(); else open.push(tag);
+    }
+    return open.findLast((tag) => tag.includes('data-show-field=')).slice('<fieldset data-show-field='.length, -1);
+  };
+  for (const name of ['payday', 'timing', 'earnings', 'earlier', 'on-time', 'late', 'received', 'assessment', 'assessed', 'disclosure', 'assumed-rate']) {
     assert.equal(show(name), '"regime" data-show-values="payday"', name);
+  }
+  assert.equal(show('next-payday'), '"timing" data-show-values="out-of-cycle first-out-of-cycle out-of-cycle-exceptional" hidden disabled');
+  assert.equal(show('determination'), '"timing" data-show-values="exceptional out-of-cycle-exceptional" hidden disabled');
+  for (const name of ['earlier', 'on-time', 'late', 'received', 'assessment']) {
+    assert.doesNotMatch(html.split(` name="${name}"`)[1].split('>')[0], / required/, name);
   }
   assert.equal(show('disclosed'), '"disclosure" data-show-values="lodged" hidden disabled');
   for (const name of ['year', 'quarter', 'wages', 'ote', 'contributions', 'statement']) {
     assert.equal(show(name), '"regime" data-show-values="quarter" hidden disabled', name);
   }
-  // The assumed rate follows the closed disclosure fieldset, still inside the Payday Super one.
-  assert.ok(html.indexOf('name="assumed-rate"') < html.indexOf('data-show-values="quarter"'));
   assert.equal(html.match(/<fieldset\b/g).length, html.match(/<\/fieldset>/g).length);
 });
 
@@ -5313,8 +5336,8 @@ test('the SGC form shows only the fields of the chosen law, and a disclosure dat
 test('the administrative uplift falls by the regulation 13C and 13D points, to nil at most', () => {
   const base = { payday: '2026-08-06', timing: 'standard', nextPayday: '2026-08-06', determination: '2026-08-06', earnings: '6500',
     earlier: '0', onTime: '0', late: '540', received: '2026-09-02', assessment: '2027-06-30', assessed: 'yes', disclosure: 'lodged',
-    lodged: '2026-08-06', assumedRate: '11.51' };
-  for (const [lodged, percent] of [['2026-09-04', 20], ['2026-09-05', 25], ['2026-10-04', 25], ['2026-10-05', 30],
+    lodged: '2026-08-18', assumedRate: '11.51' };
+  for (const [lodged, percent] of [['2026-08-18', 20], ['2026-09-04', 20], ['2026-09-05', 25], ['2026-10-04', 25], ['2026-10-05', 30],
     ['2026-12-03', 30], ['2026-12-04', 45], ['2027-06-29', 45]]) {
     assert.equal(calculations.paydaySuperCharge({ ...base, lodged }).upliftPercent, percent, lodged);
   }
@@ -8653,7 +8676,7 @@ test('ATO penalties and interest agree with the australian-accounting command on
 test('the ATO penalties form passes each question’s fields as the command takes them', () => {
   const call = (question, more = {}) => calculations.atoPenaltiesFormInput(atoFields({ question, ...more }));
   assert.deepEqual(call('sic'), { question: 'sic', year: '2025-26', amount: '10000', due_date: '2024-11-21', notice_date: '2025-09-01' });
-  assert.deepEqual(call('failure_to_lodge'), { question: 'failure_to_lodge', year: '2026-27', due_date: '2026-06-10', given_on: '2026-08-01', size: 'medium' });
+  assert.deepEqual(call('failure_to_lodge'), { question: 'failure_to_lodge', year: '2026-27', due_date: '2026-06-10', given_on: '2026-08-01', size: 'small' });
   assert.deepEqual(call('statement_penalty'), { question: 'statement_penalty', year: '2025-26', statement_date: '2026-03-15', significant_global_entity: false,
     parts: [{ shortfall_amount: '15000', behaviour: 'intentional_disregard' }, { shortfall_amount: '2000', behaviour: 'failure_to_take_reasonable_care' }] });
   assert.deepEqual(call('statement_penalty', { 'st-behaviour-2': '', 'st-shortfall-1': '', 'st-nra-1': 'yes', 'st-tax': '900', 'st-disclosure-1': 'before_examination',
@@ -8667,10 +8690,11 @@ test('the ATO penalties form passes each question’s fields as the command take
   assert.deepEqual(call('overpayment_interest').payments, [{ paid_on: '2024-12-01', amount: '3000' }, { paid_on: '2025-03-01', amount: '3000' }]);
   assert.deepEqual(call('gic', { 'gic-paid-on-2': '2026-01-05', 'gic-paid-2': '100', 'gic-assumed': '9' }),
     { question: 'gic', year: '2025-26', amount: '10000', due_date: '2025-11-21', to: '2026-06-30', payments: [{ date: '2026-01-05', amount: '100' }], assumed_annual_rate: '9' });
-  // Each question's opening fields give its spec vector.
-  const first = (question) => calculations.atoPenaltiesInterestResult(atoFields({ question }), atoAud).rows[0][1];
-  assert.deepEqual(['sic', 'failure_to_lodge', 'statement_penalty', 'early_payment_interest', 'overpayment_interest'].map(first),
-    ['$575.45', '$1,388.00', '$11,750.00', '$3.62', '$86.51']);
+  // Each question's opening fields give its spec vector, whose late lodger is a medium entity: the form opens on a small one.
+  const first = (question, more = {}) => calculations.atoPenaltiesInterestResult(atoFields({ question, ...more }), atoAud).rows[0][1];
+  assert.deepEqual(['sic', 'failure_to_lodge', 'statement_penalty', 'early_payment_interest', 'overpayment_interest'].map((question) => first(question)),
+    ['$575.45', '$694.00', '$11,750.00', '$3.62', '$86.51']);
+  assert.equal(first('failure_to_lodge', { 'ftl-size': 'medium' }), '$1,388.00');
   assert.throws(() => calculations.atoPenaltiesInterestResult(atoFields({ question: 'scheme_penalty' }), atoAud), { code: 'ato_interest_penalties.scheme_penalty' });
 });
 
@@ -10076,6 +10100,32 @@ test('the downloaded invoice escapes every entered text and loads nothing', () =
   assert.ok(html.includes("content=\"default-src 'none'; style-src 'unsafe-inline'\""));
   assert.ok(html.includes('<h1>Tax invoice</h1>') && html.includes('Date issued: 26 November 2026'));
   assert.ok(html.includes('* Taxable supply: the price includes GST.'));
+});
+
+test('a supplier not registered for GST gets an invoice that shows no GST, whatever the GST choices say', () => {
+  const fields = { ...formDefaults(invoiceHtmlSource), issuer: 'unregistered', prices: 'exclusive', rounding: 'supply', 'recipient-name': '',
+    'line-1-description': 'Labour', 'line-1-quantity': '10', 'line-1-price': '80', 'line-3-price': '300' };
+  const run = (change = {}) => calculations.taxInvoiceResult((name) => ({ ...fields, ...change })[name] ?? '', invoiceAud);
+  const result = run();
+  // $1,000 or more needs no recipient, as the document is not a tax invoice.
+  assert.deepEqual(result.rows, [['Total price', '$2,011.00'], ['Document', 'Invoice'], ['Wording', 'No GST has been charged.']]);
+  assert.equal(result.principal, 0);
+  assert.equal(result.inputs, 'Issued by the supplier, not registered for GST, on 2026-11-26; 3 lines');
+  const single = Object.fromEntries([2, 3].flatMap((row) => ['description', 'quantity', 'price'].map((part) => [`line-${row}-${part}`, ''])));
+  assert.equal(run(single).inputs, 'Issued by the supplier, not registered for GST, on 2026-11-26; 1 line');
+  assert.deepEqual(Object.keys(result.tables), ['plain-lines']);
+  assert.deepEqual(result.tables['plain-lines'][0], ['Labour', '10', '$80.00', '$800.00']);
+  assert.match(result.html, /<h1>Invoice<\/h1>/);
+  assert.match(result.html, /<th class="n">Unit price<\/th><th class="n">Amount<\/th><\/tr>/);
+  assert.match(result.html, /<tfoot><tr><th colspan="3">Total price<\/th><td class="n">\$2,011\.00<\/td><\/tr><\/tfoot>/);
+  assert.match(result.html, /<p>No GST has been charged\.<\/p>/);
+  assert.doesNotMatch(result.html, /tax invoice|taxable|GST-free|cluding GST/i);
+  assert.throws(() => run({ 'supplier-name': '' }), { message: 'To make the invoice, enter the supplier’s name.', field: 'supplier-name' });
+  // The page leaves out each GST choice, and offers a table for these lines.
+  for (const name of ['prices', 'rounding', 'line-1-treatment', 'line-5-treatment']) {
+    assert.match(invoiceHtmlSource.slice(0, invoiceHtmlSource.indexOf(` name="${name}"`)), /<fieldset[^>]*data-show-field="issuer" data-show-values="supplier recipient">(?:(?!<\/fieldset>)[\s\S])*$/, name);
+  }
+  assert.ok(invoiceHtmlSource.includes('<table data-results="plain-lines">'));
 });
 
 test('the tax invoice form skips empty rows and reads each line row', () => {
@@ -11693,6 +11743,10 @@ test('a blank or nil field, or a choice it does not fit, is refused in the page�
     ['payroll-tax-group', 'payrollGroupResult', { 'business-a': 'yes', 'link-2': 'control', 'test-2': 'sole_owner', 'link-3': 'voting', 'percent-3': '0' }, 'percent-3', 'Enter the percent for link 3, above 0 and at most 100.'],
     ['payroll-tax-group', 'payrollGroupResult', { 'link-1': 'control', 'test-1': 'board_composition' }, 'business-a', 'Choose Yes or No for whether person A carries on a business: it holds a controlling interest alone, so that decides the group.'],
     ['payroll-tax-group', 'payrollGroupResult', { jurisdiction: 'qld', 'taxable-a': '1' }, 'order', 'The group deduction is more than the designated group employer’s wages, and no one is nominated for the excess deduction: that employer nominates the members who share it (Payroll Tax Act 1971 (Qld) s 46), or the commissioner determines them (s 47).'],
+    ...['nsw', 'qld'].map((jurisdiction) => ['payroll-tax-monthly', 'payrollMonthlyResult', { jurisdiction, month: '2027-06' }, 'month',
+      'Choose a month from July to May: New South Wales and Queensland work out June in the annual return. Use the annual payroll tax reconciliation calculator.']),
+    ['payroll-tax-monthly', 'payrollMonthlyResult', { jurisdiction: 'sa', 'stated-deduction': '60000' }, 'stated-deduction', 'The monthly deduction cannot be more than the prescribed amount, $50,000 (Payroll Tax Act 2009 (SA) Sch 2 cll 2, 6(4) and 6(5)).'],
+    ['payroll-tax-monthly', 'payrollMonthlyResult', { jurisdiction: 'wa', interstate: '10000', 'stated-deduction': '200000' }, 'stated-deduction', /^The monthly deduction is more than the month's WA taxable wages, /],
     ['payroll-tax-monthly', 'payrollMonthlyResult', { 'estimated-taxable': '0' }, 'estimated-taxable', 'Enter estimated full-year taxable wages above $0, or of at least $1 in Victoria, Queensland or South Australia.'],
     ['payroll-tax-monthly', 'payrollMonthlyResult', { jurisdiction: 'vic', 'estimated-taxable': '0.99' }, 'estimated-taxable', 'Enter estimated full-year taxable wages above $0, or of at least $1 in Victoria, Queensland or South Australia.'],
     ['payroll-tax-reconcile', 'payrollTaxReconcileResult', { 'australian-wages': '0' }, 'australian-wages', 'Australian wages are the taxable and interstate wages together, so they cannot be less than the taxable wages in the jurisdiction.'],
@@ -12084,6 +12138,9 @@ test('the age pension page opens on its example and dates its rates and sources'
     'C2004A04121/2026-09-20/text', 'sections 1076 (a single person), 1077 (a couple), 1081 and 1082', 'sections 1076(3B) and 1077(3B)']) {
     assert.ok(apHtml.includes(cited), cited);
   }
+  // The income field says what the work bonus takes off before the income test.
+  assert.match(apHtml, /name="income"[^>]* aria-describedby="age-pension-income-help"/);
+  assert.match(apHtml, /id="age-pension-income-help">[^\n]*\$300 a fortnight for each working pensioner[^\n]*\$11,800/);
 });
 
 test('the age pension agrees with the australian-accounting command on every differential case', () => {
@@ -13718,6 +13775,8 @@ test('the monthly payroll tax form and result match the page example and cover a
   const qldRes = calculations.payrollMonthlyResult((name) => ({ ...fields, jurisdiction: 'qld', taxable: '1000000',
     interstate: '500000', 'estimated-taxable': '12000000', 'estimated-interstate': '6000000' })[name] ?? '', tofaAud);
   assert.equal(qldRes.rows.at(-1)[1], '$50,611.00');
+  assert.throws(() => calculations.payrollMonthlyResult((name) => ({ ...fields, taxable: 'abc' })[name] ?? '', tofaAud),
+    { message: 'Enter taxable wages in digits, such as 1250.50.' });
   assert.equal(form({ jurisdiction: 'vic', interstate: '10000', 'stated-deduction': '5000' }).stated_deduction, '5000');
   assert.equal(form({ jurisdiction: 'act', interstate: '10000', 'stated-deduction': '5000' }).stated_deduction, '5000');
   assert.equal(calculations.payrollMonthlyAmounts(ptmCall()).total, '2620.48');
@@ -13731,7 +13790,7 @@ test('the monthly payroll tax form and result match the page example and cover a
   assert.deepEqual(options('month'), calculations.PAYROLL_MONTHLY_MONTHS);
   for (const words of ['thresholds and rates', 'Revenue NSW', 'Payroll Tax Act 2007', 'Payroll Tax Act 1971', 'Pay-roll Tax Assessment Act 2002',
     'Payroll Tax Act 2009', 'Payroll Tax Act 2008', 'Payroll Tax Act 2011', 'DI2026-151', 'Cloudflare',
-    '/tools/business-calculators/payroll-tax/', '/tools/business-calculators/payroll-tax-group/']) {
+    '/tools/business-calculators/payroll-tax-reconcile/', '/tools/business-calculators/payroll-tax-group/']) {
     assert.ok(html.includes(words), words);
   }
 });

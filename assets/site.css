@@ -1258,6 +1258,18 @@ caption {
   min-width: 44rem;
 }
 
+@media screen {
+  /* The payment date and condition columns hold sentences. A narrow column of them
+     makes each row so tall that the columns beside it look blank. */
+  .tool-table--conditions :is(th, td):nth-child(3) {
+    min-width: 12rem;
+  }
+
+  .tool-table--conditions :is(th, td):nth-child(4) {
+    min-width: 18rem;
+  }
+}
+
 /* Prose stops at the 56ch measure, but the scroll box of a wide table may
    take up to 47rem, the width it had beside the old 68ch measure, so every
    column shows wherever the content column has room. The article grid and a shell holding
@@ -4096,6 +4108,14 @@ button.site-nav-toggle:focus-visible {
   button.site-nav-toggle[aria-expanded="true"] {
     outline: 1px solid Highlight;
     outline-offset: -1px;
+  }
+  /* A contrast theme leaves SVG alone, so the chart takes the theme's text and page colours here. */
+  .cash-chart {
+    --colour-ink: CanvasText;
+    --colour-ink-soft: CanvasText;
+    --colour-ink-mid: CanvasText;
+    --colour-alert: CanvasText;
+    --colour-paper: Canvas;
   }
   .cash-chart__option:has(:checked) {
     forced-color-adjust: none;

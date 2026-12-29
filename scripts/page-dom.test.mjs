@@ -426,8 +426,14 @@ test('search finds a page by an everyday, misspelt or longer phrase, and nothing
   const { questions } = JSON.parse(readFileSync(new URL('../_data/accounting_questions.json', import.meta.url), 'utf8')); // eslint-disable-line security/detect-non-literal-fs-filename -- a fixed data file of this repository
   const calculators = '/tools/business-calculators/';
   const rows = [
+    [`${calculators}age-pension/`, 'Age pension calculator', 'Calculator', 'One fortnight’s age pension under both means tests.'],
     [`${calculators}ato-penalties-interest/`, 'ATO penalties and interest calculator', 'Calculator', 'GIC, SIC, penalties and credit interest.'],
+    [`${calculators}casual-overtime/`, 'Casual and overtime pay calculator', 'Calculator', 'Casual, overtime and penalty pay.'],
+    [`${calculators}crypto-cgt/`, 'Crypto CGT calculator', 'Calculator', 'The capital gain on one crypto disposal.'],
+    [`${calculators}unused-leave/`, 'Unused leave on termination', 'Calculator', 'Tax on unused leave.'],
     [`${calculators}break-even/`, 'Break-even sales calculator', 'Calculator', 'Whole units and sales required to cover fixed costs.'],
+    [`${calculators}cgt/`, 'Capital gains tax calculator', 'Calculator', 'The capital gain or loss on one sale.'],
+    [`${calculators}company-tax/`, 'Company tax and franking calculator', 'Calculator', 'A company’s 25% or 30% rate and the maximum franking credit.'],
     [`${calculators}debt-forgiveness/`, 'Commercial debt forgiveness calculator', 'Calculator', 'The net forgiven amount.'],
     [`${calculators}div7a/`, 'Division 7A loan calculator', 'Calculator', 'The minimum yearly repayment on one amalgamated Div 7A loan.'],
     [`${calculators}franking-account/`, 'Franking account calculator', 'Calculator', 'What a company tax return shows as franking deficit tax due at its closing date.'],
@@ -435,13 +441,19 @@ test('search finds a page by an everyday, misspelt or longer phrase, and nothing
     [`${calculators}gst/`, 'GST calculator', 'Calculator', 'GST at 10%'],
     [`${calculators}luxury-car-tax/`, 'Luxury car tax calculator', 'Calculator', 'LCT for one car, as a BAS reports it'],
     [`${calculators}payroll-tax/`, 'Payroll tax calculator', 'Calculator', 'One employer’s annual payroll tax for 2026-27.'],
+    [`${calculators}rental-property/`, 'Rental property calculator', 'Calculator', 'Income, deductions and net rent for one rental property.'],
     [`${calculators}sgc-payday/`, 'SGC and Payday Super calculator', 'Calculator', 'Payday Super due dates in business days, and the super guarantee charge.'],
+    [`${calculators}staff/`, 'Staff cost calculator', 'Calculator', 'Annual and monthly cost of a staff member.'],
+    [`${calculators}tax-invoice/`, 'Tax invoice generator', 'Calculator', 'A printable tax invoice.'],
     [`${calculators}termination-payment/`, 'ETP and redundancy tax calculator', 'Calculator', 'The tax-free part of a genuine redundancy payment.'],
+    ['/tools/individual-tax/study-loan/', 'Study and training loan repayment calculator', 'Calculator', 'The compulsory repayment on a HELP debt.'],
+    ['/tools/individual-tax/take-home-pay/', 'Take-home pay calculator', 'Calculator', 'Pay after tax for a salary.'],
     ['/tools/individual-tax/income-tax/', 'Income tax calculator', 'Calculator', 'Income tax, Medicare levy and offsets.'],
+    ['/rates/general-interest-charge/', 'General interest charge rate', 'Rate table', 'What is the GIC rate for January to March 2027? 11.93%'],
     ['/rates/individual-income-tax/', 'Individual income tax rates', 'Rate table', 'What is the tax-free threshold for 2026-27?'],
     ['/rates/super-guarantee/', 'Super guarantee rate history', 'Rate table', 'What is the super guarantee rate for 2026-27? 12%'],
     ['/tools/bas-due-dates/', 'BAS due dates', 'Calendar', 'business activity statement'],
-    ...questions.filter(({ id }) => id === 5 || id === 86)
+    ...questions.filter(({ id }) => [5, 15, 29, 36, 51, 86].includes(id))
       .map(({ id, topic, question, keywords }) => [`/tools/accounting-questions/${topic}/#q${id}`, question, 'Question', keywords]),
   ];
   globalThis.document = new Document();
@@ -464,15 +476,44 @@ test('search finds a page by an everyday, misspelt or longer phrase, and nothing
       'company tax return due date': '/tools/bas-due-dates/',
       'smsf annual return due date': '/tools/bas-due-dates/',
       'when is super due': `${calculators}sgc-payday/`,
+      'work bonus': `${calculators}age-pension/`,
+      'second job': '/tools/individual-tax/take-home-pay/',
+      'two jobs': '/tools/individual-tax/take-home-pay/',
+      '2 jobs': '/tools/individual-tax/take-home-pay/',
+      'hecs second job': '/tools/individual-tax/study-loan/',
       'super 7 business days': `${calculators}sgc-payday/`,
       'diesel rebate': `${calculators}fuel-tax-credits/`,
       'trust resolution': '/tools/accounting-questions/company-compliance/#q86',
       'late BAS penalty': `${calculators}ato-penalties-interest/`,
       'payroll tax threshold': `${calculators}payroll-tax/`,
       'luxury car tax threshold': `${calculators}luxury-car-tax/`,
+      'SIC rate': '/rates/general-interest-charge/',
+      'shortfall interest charge': '/rates/general-interest-charge/',
       'superanuation': '/rates/super-guarantee/',
       'redundency': `${calculators}termination-payment/`,
       'breakeven': `${calculators}break-even/`,
+      'made redundant': `${calculators}termination-payment/`,
+      'lost my job': `${calculators}termination-payment/`,
+      'pay rise': '/tools/individual-tax/take-home-pay/',
+      'franked dividend': `${calculators}company-tax/`,
+      'dividend statement': `${calculators}company-tax/`,
+      'rental loss': `${calculators}rental-property/`,
+      'invoice template': `${calculators}tax-invoice/`,
+      'selling shares': `${calculators}cgt/`,
+      'shares held over 12 months': `${calculators}cgt/`,
+      'late BAS': `${calculators}ato-penalties-interest/`,
+      'complete BAS': '/tools/accounting-questions/gst-bas/#q36',
+      'bitcoin tax': `${calculators}crypto-cgt/`,
+      'casual loading': `${calculators}casual-overtime/`,
+      'holiday pay': `${calculators}unused-leave/`,
+      'tax on 90000': '/tools/individual-tax/income-tax/',
+      'tax on 90k': '/tools/individual-tax/income-tax/',
+      'uber driver tax': '/tools/accounting-questions/business-setup/#q29',
+      'phone bill': '/tools/accounting-questions/deductions/#q15',
+      'bank reconciliation': '/tools/accounting-questions/bookkeeping-close/#q51',
+      'new employee': `${calculators}staff/`,
+      'hiring first employee': `${calculators}staff/`,
+      'hiring staff': `${calculators}staff/`,
       // These already worked.
       'bas': '/tools/bas-due-dates/',
       'gst 2026-27': `${calculators}gst/`,
@@ -489,7 +530,7 @@ test('search finds a page by an everyday, misspelt or longer phrase, and nothing
     const got = [];
     for (const query of Object.keys(expected)) got.push([query, await first(query)]);
     assert.deepEqual(Object.fromEntries(got), expected);
-    await first('late BAS penalty');
+    await first('late BAS penalty amount');
     assert.equal(status.textContent, 'No page has every word. Closest: 1 result.');
     await first('div 7a');
     assert.equal(status.textContent, '1 result.');

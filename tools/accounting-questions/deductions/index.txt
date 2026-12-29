@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/accounting-questions/deductions/
 
 Practical steps, records and official guidance on deductions.
 
-11 of 11 answers checked between 27 September 2026 and 24 December 2026. Other guidance reviewed 11 September 2026. Page updated 24 December 2026.
+11 of 11 answers checked 29 December 2026. Other guidance reviewed 11 September 2026. Page updated 1 January 2027.
 
 Search or build a checklist
 
@@ -28,7 +28,7 @@ All 11 answers are available below. JavaScript adds search, selection and checkl
 
 ### How do I calculate my working-from-home deduction?
 
-Under the fixed rate method, you claim 70 cents for each hour you work from home in 2024-25, 2025-26 and 2026-27. The actual cost method is the alternative. Compare the eligible working-from-home methods for the income year using the required evidence for each.
+Under the fixed rate method, you claim 70 cents for each hour you work from home in 2024-25, 2025-26 and 2026-27. For 2026-27, a claim for working from home as an employee reduces your standard deduction of up to $1,000 dollar for dollar, so it helps only if your work-related claims that reduce it total more than the maximum standard deduction you qualify for. The actual cost method is the alternative. Compare the eligible working-from-home methods for the income year using the required evidence for each.
 
 1. Record actual hours worked at home and the costs or rate that the chosen method covers.
 2. Keep separately claimed costs out of any category already included in the chosen method.
@@ -39,9 +39,9 @@ Result: $280.00 working-from-home deduction. In a fictional 2025-26 example, 400
 
 Eligibility, rates and record requirements must be checked for the year; this site does not select the method for you.
 
-Work expenses calculator · Deductions you can claim · Working from home fixed rate method
+Work expenses calculator · Deductions you can claim · Working from home fixed rate method · Standard deduction for work-related expenses
 
-The bold answer was checked on 18 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 11
 
@@ -58,7 +58,7 @@ A reconstructed estimate may not meet the ATO’s requirements for your method.
 
 Deductions you can claim · Working from home fixed rate method
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 12
 
@@ -75,7 +75,7 @@ Vehicle type, ownership and entity structure can change which methods are availa
 
 Work expenses calculator · Deductions you can claim · Cents per kilometre rates on this site · Logbook method
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 13
 
@@ -92,7 +92,7 @@ Check the ATO’s required recording period and validity conditions before relyi
 
 Work expenses calculator · Deductions you can claim · Logbook method
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 14
 
@@ -109,7 +109,7 @@ Do not separately claim costs already covered by your chosen working-from-home m
 
 Business use apportionment calculator · Deductions you can claim · Mobile phone, mobile internet and other devices
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 15
 
@@ -117,16 +117,16 @@ Link to question 15
 
 ### Can I deduct a laptop or tools immediately, or must I depreciate them?
 
-An employee can deduct the work-related share of an item costing $300 or less straight away, unless it is part of a set costing more than $300; a dearer item is depreciated over its effective life. A small business with aggregated turnover under $10 million that uses the simplified depreciation rules can write off each eligible asset costing less than $20,000 that is first used or installed ready for use on or after 1 July 2023. Separate employee deductions from business asset rules, then identify whether immediate deduction or decline in value applies.
+An employee can deduct the work-related share of an item costing $300 or less straight away if they use it mainly for work. That does not apply if the item is part of a set, or one of several identical or nearly identical items, bought in the same year and costing more than $300 in total. A dearer item is depreciated over its effective life. For 2026-27, either claim reduces an employee’s standard deduction of up to $1,000 dollar for dollar. A small business with aggregated turnover under $10 million that uses the simplified depreciation rules can write off the business share of each eligible asset with a whole cost, less any GST credit, under $20,000. The asset must be first used or installed ready for use on or after 1 July 2023. Separate employee deductions from business asset rules, then identify whether immediate deduction or decline in value applies.
 
-1. Record cost, acquisition date, first use, work use share and whether the item forms part of a set.
+1. Record cost, acquisition date, first use, work use share and whether the item forms part of a set or matches others bought that year.
 2. Check the applicable year’s asset rules and retain the calculation in an asset register.
 
 The depreciation page gives an asset’s effective life and a year’s deduction; it does not decide whether you can deduct the item immediately.
 
-Depreciation rates and deduction · Deductions you can claim · Assets costing $300 or less · Instant asset write-off
+Depreciation rates and deduction · Deductions you can claim · Assets costing $300 or less · Instant asset write-off · Standard deduction for work-related expenses
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 16
 
@@ -143,7 +143,7 @@ Check the ATO category and evidence requirements before adding an amount to the 
 
 Deductions you can claim · Clothing, laundry and dry-cleaning expenses
 
-The bold answer was checked on 2 November 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 17
 
@@ -160,7 +160,7 @@ A professional label or employer recommendation alone does not settle the tax tr
 
 Work expenses calculator · Deductions you can claim · Self-education expenses
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 18
 
@@ -177,7 +177,7 @@ A bank statement or a general receipt exception does not automatically support e
 
 ATO income, deductions and records · Records you need to keep
 
-The bold answer was checked on 2 November 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 19
 
@@ -185,7 +185,7 @@ Link to question 19
 
 ### Does my business qualify for the instant asset write-off this financial year?
 
-Yes, if your aggregated turnover is under $10 million and you use the simplified depreciation rules. You can deduct the full cost of each eligible asset costing less than $20,000 that is first used or installed ready for use in the year. The $20,000 limit applied in 2025-26 and is permanent from 1 July 2026. Test eligibility against the rules enacted for the asset’s relevant year and circumstances.
+Yes, if your aggregated turnover is under $10 million and you use the simplified depreciation rules. You can deduct the business share of each eligible asset’s cost if the whole cost, less any GST credit you can claim, is under $20,000 and you first use it, or install it ready for use, in the year. The $20,000 limit applied in 2025-26 and is permanent from 1 July 2026. Test eligibility against the rules enacted for the asset’s relevant year and circumstances.
 
 1. Record aggregated turnover, asset cost, acquisition and first use dates, and business use share.
 2. Check the current ATO small business depreciation rules, including exclusions and any applicable election.
@@ -194,7 +194,7 @@ The calculator tests one asset at a time from the dates and costs you enter. It 
 
 Instant asset write-off calculator · Starting, registering or closing a business · Instant asset write-off · $20,000 instant asset write-off, new legislation
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 20
 
@@ -211,7 +211,7 @@ The limit applies to cars designed to carry a load under one tonne and fewer tha
 
 Car limit for depreciation by year · Car thresholds from 1 July · Tradies: be certain about what you can claim
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 108
 
@@ -236,6 +236,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Work expenses calculator: https://duguid.com.au/tools/individual-tax/work-expenses/
 - Deductions you can claim: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim
 - Working from home fixed rate method: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/working-from-home-expenses/fixed-rate-method
+- Standard deduction for work-related expenses: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/standard-deduction-for-work-related-expenses
 - Link to question 11: https://duguid.com.au/tools/accounting-questions/deductions/#q11
 - Link to question 12: https://duguid.com.au/tools/accounting-questions/deductions/#q12
 - Cents per kilometre rates on this site: https://duguid.com.au/rates/cents-per-kilometre/

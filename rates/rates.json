@@ -5195,13 +5195,13 @@
         },
         {
           "jurisdiction": "AU-NT",
-          "in_force_from": "2025-07-01",
+          "in_force_from": "2017-07-01",
           "value_over": "0",
           "value_to": "525000",
           "base_amount": "0",
           "rate_percent": "0",
           "rule": "nt-formula",
-          "notes": "Schedule 1 clause 1(2)(a): D = (0.06571441 x V squared) + 15V where V is the dutiable value divided by 1000; in force at 1 July 2025",
+          "notes": "Schedule 1 clause 1(2)(a): D = (0.06571441 x V squared) + 15V where V is the dutiable value divided by 1000; Schedule 1 last amended 1 July 2017 (Act No. 13 of 2017)",
           "source_url": "https://legislation.nt.gov.au/en/Legislation/STAMP-DUTY-ACT-1978",
           "checked_at": "2026-11-15",
           "source_quote": "",
@@ -5211,7 +5211,7 @@
         },
         {
           "jurisdiction": "AU-NT",
-          "in_force_from": "2025-07-01",
+          "in_force_from": "2017-07-01",
           "value_over": "525000",
           "value_to": "2999999",
           "base_amount": "0",
@@ -5227,7 +5227,7 @@
         },
         {
           "jurisdiction": "AU-NT",
-          "in_force_from": "2025-07-01",
+          "in_force_from": "2017-07-01",
           "value_over": "2999999",
           "value_to": "4999999",
           "base_amount": "0",
@@ -5243,7 +5243,7 @@
         },
         {
           "jurisdiction": "AU-NT",
-          "in_force_from": "2025-07-01",
+          "in_force_from": "2017-07-01",
           "value_over": "4999999",
           "value_to": "",
           "base_amount": "0",

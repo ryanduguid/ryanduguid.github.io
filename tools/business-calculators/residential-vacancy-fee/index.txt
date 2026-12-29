@@ -46,6 +46,11 @@ A vacancy year runs 12 months from the day the owner could first occupy the dwel
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; vacancy year from 2025-08-01; 100 days occupied; notified, sole; consideration $1,500,000.00; new or near-new dwelling notified 2025-05-01. Vacancy year 2025-08-01 to 2026-07-31 Liability Liable: occupied fewer than 183 days Application fee basis $29,500.00 Vacancy fee multiplier 2 Vacancy fee payable $59,000.00 Return due 2026-08-30 Keep records until 2031-07-31 The fee is the application fee for the dwelling, doubled for a vacancy year from 9 April 2024; it is payable on the date in the notice of liability.
 
+## Sources applied
+
+- The fee: Part 6A (sections 115A to 115T) of the Foreign Acquisitions and Takeovers Act 1975, sections 43C and 43D of the Foreign Acquisitions and Takeovers Regulation 2015, the Foreign Acquisitions and Takeovers Fees Imposition Act 2015 and the Foreign Acquisitions and Takeovers Fees Imposition Regulations 2020, in the compilations the command cites, read 24 November 2026 for it, with the ATO’s vacancy fee pages.
+- Supplied by you: the vacancy year, the days occupied, whether you held the dwelling all year and lodged on time, any exemption, how it was acquired and owned, and the application fee or the consideration, dwelling and notice date.
+
 ## How the residential vacancy fee calculator works
 
 Under Part 6A of the Foreign Acquisitions and Takeovers Act 1975, a foreign owner of a residential dwelling lodges a vacancy fee return each vacancy year. The owner pays an annual vacancy fee if the dwelling was residentially occupied, or genuinely available to rent, for fewer than 183 days. The calculator ports the residential-vacancy-fee command of australian-accounting. The fee equals the foreign investment application fee for the dwelling, worked from the fee schedule in force on the notice date or entered as paid, and is doubled for a vacancy year starting on or after 9 April 2024. A late return makes the owner liable whatever the days, and an exemption under section 43D of the Foreign Acquisitions and Takeovers Regulation 2015 removes the fee. It also gives the return’s due date and how long to keep records.
@@ -97,6 +102,10 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Foreign Acquisitions and Takeovers Act 1975: https://www.legislation.gov.au/C2004A01402/latest/text
+- Foreign Acquisitions and Takeovers Regulation 2015: https://www.legislation.gov.au/F2015L01854/latest/text
+- Foreign Acquisitions and Takeovers Fees Imposition Act 2015: https://www.legislation.gov.au/C2015A00152/latest/text
+- Foreign Acquisitions and Takeovers Fees Imposition Regulations 2020: https://www.legislation.gov.au/F2020L01648/latest/text
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/residential-vacancy-fee/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

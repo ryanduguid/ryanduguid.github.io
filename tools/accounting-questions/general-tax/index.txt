@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/accounting-questions/general-tax/
 
 Practical steps, records and official guidance on tax returns.
 
-16 of 16 answers checked between 27 September 2026 and 29 December 2026. Other guidance reviewed 11 September 2026. Page updated 29 December 2026.
+16 of 16 answers checked 29 December 2026. Other guidance reviewed 11 September 2026. Page updated 1 January 2027.
 
 Search or build a checklist
 
@@ -35,13 +35,13 @@ For 2026-27, a resident pays no tax on the first $18,200, 15% from $18,201 to $4
 
 Fictional worked example
 
-Result: $20,920.00 total tax and Medicare levy. In a fictional 2026-27 example, a single full-year Australian resident with $95,000 of taxable income owes $19,020.00 income tax ($4,020.00 at 15% from $18,201 to $45,000 plus $15,000.00 at 30% from $45,001 to $95,000) and $1,900.00 Medicare levy (2%). Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: Stage 3 resident marginal rates and 2% Medicare levy above $35,013, assuming no tax offsets, HELP repayment or Medicare levy surcharge. Primary source: ATO resident tax rates and Medicare Levy Act 1986 s 3(1) (checked 14 November 2026; Medicare thresholds checked 17 November 2026).
+Result: $20,920.00 total tax and Medicare levy. In a fictional 2026-27 example, a single full-year Australian resident with $95,000 of taxable income owes $19,020.00 income tax ($4,020.00 at 15% from $18,201 to $45,000 plus $15,000.00 at 30% from $45,001 to $95,000) and $1,900.00 Medicare levy (2%). Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: resident marginal rates and 2% Medicare levy above $35,013, assuming no tax offsets, HELP repayment or Medicare levy surcharge. Primary source: ATO resident tax rates and Medicare Levy Act 1986 s 3(1) (checked 14 November 2026; Medicare thresholds checked 17 November 2026).
 
 The income tax calculator estimates from the figures you enter; it does not decide whether an amount is assessable or deductible.
 
 Income tax calculator · Your tax return · Tax rates for Australian residents
 
-The bold answer was checked on 14 November 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 1
 
@@ -58,7 +58,7 @@ A receipt proves spending, but does not by itself establish deductibility.
 
 Work expenses calculator · Deductions you can claim · Claiming deductions · Standard deduction for work-related expenses
 
-The bold answer was checked on 16 November 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 2
 
@@ -75,7 +75,7 @@ The checklist prepares your records; lodgement happens with the ATO or your regi
 
 Your tax return · Pre-fill availability · Preparing your tax return
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 3
 
@@ -92,7 +92,7 @@ Do not put a TFN or identity documents into this website or a public issue.
 
 Tax file number · Apply for a TFN · Lost or stolen TFN
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 4
 
@@ -126,7 +126,7 @@ This website does not collect payments or supply bank details.
 
 Paying the ATO · How to pay · Other payment options
 
-The bold answer was checked on 5 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 6
 
@@ -143,7 +143,7 @@ A bank deposit is not automatically taxable income, and taxable income is not li
 
 ATO income, deductions and records · Income you must declare
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 7
 
@@ -160,7 +160,7 @@ No refund date or processing outcome is guaranteed here.
 
 Your tax return · Check the progress of your tax return · How to lodge your tax return
 
-The bold answer was checked on 25 November 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 8
 
@@ -177,7 +177,7 @@ The site supplies preparation guidance and does not submit returns.
 
 Your tax return · How to lodge your tax return
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 9
 
@@ -194,7 +194,7 @@ An announcement is not evidence that a measure applied to your transaction. This
 
 Announced tax measures and enacted law · Your tax return · Tax rates for Australian residents · Payment deadlines for Payday Super · $20,000 instant asset write-off, new legislation · Cents per kilometre rates on this site
 
-The bold answer was checked on 29 October 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 10
 
@@ -211,7 +211,7 @@ These thresholds are for 2026-27 only; the 2025-26 threshold was $67,000. No rep
 
 HELP and study loan repayment calculator · Study and training loan repayment thresholds and rates · Study and training loan indexation rates · Compulsory repayments
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 102
 
@@ -228,7 +228,7 @@ The thresholds do not decide whether a policy is appropriate cover. A spouse who
 
 Income tax calculator · Medicare levy surcharge income, thresholds and rates · Paying the Medicare levy surcharge
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 103
 
@@ -245,7 +245,7 @@ Other tests use other definitions. Income for the Medicare levy surcharge, rebat
 
 Income tests calculator · Income tests · Government super contributions
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 104
 
@@ -262,7 +262,7 @@ This exemption does not cover part-time students, and prizes and awards have the
 
 Scholarship exemption check · Income Tax Assessment Act 1997, section 51-10 · Income Tax Assessment Act 1997, section 51-35
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 105
 
@@ -279,7 +279,7 @@ Interest incurred before 1 July 2025 stays deductible for 2024-25 and earlier ye
 
 ATO payment plan calculator · General interest charge rates · Denying deductions for ATO interest charges · Payment plans · Alternative payment plans
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 106
 
@@ -296,7 +296,7 @@ These amounts are for individuals and small withholders. The penalty is multipli
 
 ATO penalties and interest calculator · Failure to lodge on time penalty · Penalty units
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 107
 

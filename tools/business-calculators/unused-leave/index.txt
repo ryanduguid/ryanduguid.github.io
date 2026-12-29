@@ -20,6 +20,15 @@ Leave the parts blank when the leave began to accrue after their dates. A genuin
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: paid in 2026-27, annual leave $0.00, leave loading $0.00, long service leave $22,020.00, accrued from 1 January 1977, a normal termination, TFN given, tax-free threshold claimed (scale 2), normal gross earnings $1,155.00 a week. Capped at 30%: lump sum A, type T $6,420.00 Long service leave before 16 August 1978: lump sum B $780.00 5% of it, assessable at marginal rates $39.00 At marginal rates: unused leave on termination (paid leave type U) $14,820.00 Assessable income $21,279.00 Withheld at 32% from lump sum A, to the nearest dollar $2,054.00 Withheld from $14,859.00 at marginal rates $4,732.00 Total to withhold from the leave $6,786.00 Marginal rate calculation: $14,859.00 over 52 pays is $285.00 a pay with cents ignored; Schedule 1 withholds $188.00 from $1,155.00 and $279.00 with it added, so $91.00 × 52 is $4,732.00.
 
+## Sources applied
+
+- Assessable shares and the 30% cap: sections 83-10 and 83-15 (unused annual leave and leave loading) and 83-80, 83-85 and 83-90 (unused long service leave and its periods) of the Income Tax Assessment Act 1997, read on the ATO Legal Database 19 November 2026. All the leave is assessable except 95% of long service leave for the period before 16 August 1978, which is neither assessable nor exempt income. A tax offset keeps the rate at 30% on annual leave and loading paid on a genuine redundancy, early retirement scheme or invalidity, or for employment before 18 August 1993, and on long service leave from 16 August 1978 to 17 August 1993, and after it on those 3 reasons.
+- Withholding: ATO: Schedule 7, tax table for unused leave payments on termination of employment (published 17 June 2026, for payments from 1 July 2026), read 19 November 2026. It withholds 32% from the capped parts and works out the rest at marginal rates, with the 5% of pre-16 August 1978 long service leave added as its example for Norman does: the amount over the pays in a year, cents ignored, added to one pay’s normal gross earnings, and the extra the tax table then withholds, times the pays in a year, with no study and training support loan component. A post-17 August 1993 payment from normal termination under $300 has the lesser of that and 32% withheld. Each amount rounds to the nearest dollar, 50 cents up. Without a TFN it withholds 47% of the payment, or 45% for a foreign resident, cents ignored.
+- Tax table: ATO: Schedule 1, statement of formulas for calculating amounts to be withheld (published 17 June 2026), read 19 November 2026: scale 2 with the tax-free threshold claimed and scale 3 for a foreign resident, through the same engine as the take-home pay calculator.
+- Worked examples: Greg, Helen and Mark on ATO: Unused annual leave and Robyn and Sali on ATO: Unused long service leave, examples (both last updated 1 May 2020), read 19 November 2026. Their marginal rate amounts use the 2014-15 tax tables, so the boundary cases check only the parts that do not depend on them.
+- Reporting: lump sum A type R for leave capped because of a genuine redundancy, invalidity or early retirement scheme and type T otherwise, lump sum B for the whole of pre-16 August 1978 long service leave, and paid leave type U for leave at marginal rates, from ATO: Single Touch Payroll, when an employee transfers or leaves (last updated 23 October 2026), read 4 December 2026.
+- Supplied by you: the reason the employment ended and how much of each total is for each period, which sections 83-95 to 83-115 work out from days of service. Amounts are worked exactly in cents; the 5% share and the amounts shown round half up to the cent.
+
 This is the payer’s withholding under Schedule 7 and the labels for the employee’s income statement; it does not estimate the tax assessed on their return.
 
 ## How the unused leave calculator works
@@ -99,9 +108,18 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- 83-10: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/83-10
+- 83-15: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/83-15
+- 83-80: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/83-80
+- 83-85: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/83-85
+- 83-90: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/83-90
+- ATO: Schedule 7, tax table for unused leave payments on termination of employment: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-7-tax-table-for-unused-leave-payments-on-termination-of-employment
+- ATO: Schedule 1, statement of formulas for calculating amounts to be withheld: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld
 - take-home pay calculator: https://duguid.com.au/tools/individual-tax/take-home-pay/
+- ATO: Unused annual leave: https://www.ato.gov.au/forms-and-instructions/employment-termination-payments-withholding-from-unused-leave-payments/unused-annual-leave
+- ATO: Unused long service leave, examples: https://www.ato.gov.au/forms-and-instructions/employment-termination-payments-withholding-from-unused-leave-payments/unused-long-service-leave/examples
+- ATO: Single Touch Payroll, when an employee transfers or leaves: https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/single-touch-payroll/when-an-employee-transfers-or-leaves
 - ETP and redundancy tax calculator: https://duguid.com.au/tools/business-calculators/termination-payment/
-- Schedule 7: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-7-tax-table-for-unused-leave-payments-on-termination-of-employment
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/unused-leave/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

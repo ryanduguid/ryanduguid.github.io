@@ -46,6 +46,13 @@ This calculator applies no award, agreement or minimum rate. Enter each rate as 
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: payday 10 July 2026; base rate $30.00 an hour; casual loading 25%; 30 ordinary hours; 5 hours at 150%, ordinary hours; 3 hours at 175%, overtime. Ordinary hours at the base rate $900.00 Casual loading of 25% $225.00 5 hours at 150%, ordinary hours $225.00 3 hours at 175%, overtime, not ordinary time earnings $157.50 Gross pay $1,507.50 Qualifying earnings, the ordinary time earnings in this pay $1,350.00 Super guarantee at 12% of qualifying earnings $162.00 Paid from 1 July 2026: under Payday Super the super guarantee amount arises on this payday, on qualifying earnings.
 
+## Sources applied
+
+- Ordinary time earnings and the super guarantee: section 6(1) (‘ordinary time earnings’: earnings in respect of ordinary hours of work, and over-award payments, shift loading or commission), section 10A (qualifying earnings) and section 17A(2) (a charge percentage of 12) of the Superannuation Guarantee (Administration) Act 1992 (Compilation No. 78, 1 July 2026), read 26 November 2026.
+- What is ordinary time earnings: SGR 2009/2, paragraphs 22 (shift loading on ordinary hours), 25, 27 (a casual loading is OTE), 32 and 35 (paid leave, and leave loading for lost overtime), 41 and 42 (overtime is not OTE) and example 5; its withdrawal notice SGR 2009/2W (30 June 2026), from 1 July 2026; draft LCR 2026/D1 Payday Super: qualifying earnings, paragraphs 63 and 64, whose finalisation the ATO says waits on the appeal from Department of Education v Commissioner of Taxation [2026] FCA 898, and the ATO’s interim decision impact statement on it (5 August 2026, paragraphs 19 to 25); and the ATO’s What payments are qualifying earnings (last updated 2 September 2026), all read 26 November 2026.
+- Figures: the 12% rate from 1 July 2025, the $62,500 quarterly maximum contribution base for 2025-26 (Table 24) and the $270,830 annual base for 2026-27 (Table 23), from ATO: Key superannuation rates and thresholds, super guarantee (last updated 17 April 2026), read 26 November 2026.
+- Where to find the rates you enter: the Fair Work Ombudsman’s pay guides and Pay and Conditions Tool, read 26 November 2026.
+
 ## How the casual and overtime pay calculator works
 
 The calculator works one employee’s gross pay for one pay period from the rates you enter, then the super guarantee on the part that is ordinary time earnings. Ordinary hours are paid at the base hourly rate, plus the casual loading as a percentage of it for a casual. Each penalty or overtime line is its hours at the percentage of the base rate you enter, such as 150% for time and a half. Each hour is entered once, as an ordinary hour or on one line. Annual leave is paid at the base rate with any leave loading. Each amount is worked exactly and rounded to the cent once.
@@ -108,6 +115,13 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - pay guides: https://www.fairwork.gov.au/pay-and-wages/minimum-wages/pay-guides
 - Pay and Conditions Tool: https://calculate.fairwork.gov.au/
+- Superannuation Guarantee (Administration) Act 1992: https://www.legislation.gov.au/C2004A04402/latest/text
+- SGR 2009/2: https://www.ato.gov.au/law/view/document?docid=SGR/SGR20092/NAT/ATO/00001&PiT=20221019000001
+- withdrawal notice SGR 2009/2W: https://www.ato.gov.au/law/view/document?docid=SGR/SGR20092/NAT/ATO/00001
+- LCR 2026/D1 Payday Super: qualifying earnings: https://www.ato.gov.au/law/view/document?docid=COD%2FLCR2026D1%2FNAT%2FATO%2F00001
+- interim decision impact statement: https://www.ato.gov.au/law/view/document?LocID=%22LIT%2FICD%2FVID204of2025%22&PiT=99991231235958
+- What payments are qualifying earnings: https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/what-payments-are-qualifying-earnings
+- ATO: Key superannuation rates and thresholds, super guarantee: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee
 - Payday Super due date and SGC calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/casual-overtime/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates

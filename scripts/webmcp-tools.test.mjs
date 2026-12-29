@@ -3068,6 +3068,9 @@ test('tax invoice tool returns the page example, a mixed invoice and an RCTI, an
     rctiConditionsMet: true });
   assert.equal(rcti.heading, 'Recipient created tax invoice');
   assert.ok(rcti.statements.includes('The GST shown is payable by the supplier.'));
+  const unregistered = await tool.execute({ ...base, issuedBy: 'unregistered', pricesIncludeGst: false });
+  assert.deepEqual([unregistered.heading, unregistered.totalPrice, unregistered.gst, unregistered.statements, unregistered.checks, unregistered.lines[0].treatment],
+    ['Invoice', '187.00', '0.00', ['No GST has been charged.'], [], null]);
   await assert.rejects(tool.execute({ ...base, issuedBy: 'recipient', recipientAbn: '53 004 085 616' }), /Determination 2023 allows this RCTI/);
   await assert.rejects(tool.execute({ ...base, supplierAbn: '51 824 753 557' }), /passes the check digit test/);
   const { recipientName: _jim, ...noRecipient } = base;

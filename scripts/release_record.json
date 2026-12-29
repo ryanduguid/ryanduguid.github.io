@@ -136,10 +136,10 @@
       "distribution": "au-fpa-pack",
       "repository": "https://github.com/ryanduguid/OzFPA",
       "published": {
-        "version": "0.20.1",
-        "released_utc": "2026-12-23T17:12:45Z",
-        "verified": "2026-12-24",
-        "release_url": "https://github.com/ryanduguid/OzFPA/releases/tag/v0.20.1",
+        "version": "0.21.1",
+        "released_utc": "2026-12-28T23:58:33Z",
+        "verified": "2026-12-29",
+        "release_url": "https://github.com/ryanduguid/OzFPA/releases/tag/v0.21.1",
         "pypi_url": "https://pypi.org/project/au-fpa-pack/"
       },
       "documented": {
@@ -153,17 +153,21 @@
       "distribution": "payday-super-checker",
       "repository": "https://github.com/ryanduguid/australian-accounting",
       "published": {
-        "version": "1.0.2",
-        "released_utc": "2026-12-23T11:10:38Z",
-        "verified": "2026-12-23",
-        "release_url": "https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.2",
-        "pypi_url": "https://pypi.org/project/payday-super-checker/"
+        "version": "1.0.3",
+        "released_utc": "2026-12-29T01:32:07Z",
+        "verified": "2026-12-29",
+        "release_url": "https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.3",
+        "pypi_url": "https://pypi.org/project/payday-super-checker/",
+        "pypi_lag": {
+          "version": "1.0.2",
+          "sentence": "The command downloads v1.0.2, the final PyPI release"
+        }
       },
       "documented": {
         "page": "tools/payday-super/index.html",
-        "version": "1.0.2",
-        "visible_label": "Current release payday-super-checker v1.0.2",
-        "software_version": "1.0.2"
+        "version": "1.0.3",
+        "visible_label": "Current release payday-super-checker v1.0.3",
+        "software_version": "1.0.3"
       },
       "pinned_commands": [
         "uvx --from payday-super-checker==1.0.2 payday-super-check timely_remittance_no_receipt.csv --as-at 2026-08-20 --confirm-remittance-only -o payday-report.csv"

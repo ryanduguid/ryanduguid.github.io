@@ -20,6 +20,13 @@ Your super funds report the balance and the earnings attributed to each interest
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: total superannuation balance $4,000,000.00 at 30 June 2027, total superannuation earnings $100,000.00 for 2026-27, no exception applies. Share of the balance above $3,000,000.00 25.00% Share of the balance above $10,000,000.00 0.00% Taxable superannuation earnings $25,000.00 Very large superannuation balance earnings component $0.00 Tax at 15% on taxable superannuation earnings $3,750.00 Tax at 10% on the very large component $0.00 Division 296 tax $3,750.00 Liable under section 296-15: the balance at 30 June 2027 is above the large superannuation balance threshold and total superannuation earnings are above nil.
 
+## Sources applied
+
+- Liability, thresholds and shares: sections 296-15 to 296-50 of the Income Tax Assessment Act 1997 (compilation 268, 1 October 2026), read 17 November 2026. The large superannuation balance threshold is $3,000,000 and the very large one $10,000,000 for 2026-27 (sections 296-30 and 296-35). Each share is the balance less the threshold, over the balance, times 100, rounded to 2 decimal places with a third decimal place of 5 or more rounding up (subsections 296-40(2) and (3) and 296-45(2) and (3)). Taxable superannuation earnings are the earnings times the first share, when the balance is greater than $3,000,000 and the earnings greater than nil (subsection 296-40(1)); the very large component is the earnings times the second share (subsection 296-45(1)).
+- 2026-27 only: section 296-1 of the Income Tax (Transitional Provisions) Act 1997 (compilation 104, 1 October 2026), read 17 November 2026, uses only the balance at the end of the year, not the balance just before its start, and excuses a person who dies on or before 30 June 2027. Section 296-50 takes the balance to be nil after death, and section 296-260 leaves LRBA amounts out of the balance.
+- Rates: 15% of taxable superannuation earnings plus 10% of the very large component, from section 5 of the Superannuation (Building a Stronger and Fairer Super System) Imposition Act 2026, read 17 November 2026. The same thresholds, rates and exceptions are on ATO: Division 296 tax on large super balances (last updated 3 November 2026), read 17 November 2026. Each amount stays exact until it rounds half up to the cent; the Act sets no rounding for the amounts.
+- Supplied by you: the balance, the earnings and the answers on the 3 exceptions. Neither the balance nor the earnings is checked or worked out here.
+
 ## How the Division 296 tax calculator works
 
 The Division 296 tax calculator works out one person’s Division 296 tax for 2026-27, the first year it applies. Tax arises when the total superannuation balance at 30 June 2027 is greater than $3,000,000 and the year’s total superannuation earnings are greater than nil. The share of the balance above $3,000,000 times the earnings gives taxable superannuation earnings, taxed at 15%. Above $10,000,000, the share above that threshold times the earnings gives the very large superannuation balance earnings component, taxed at a further 10%.
@@ -81,6 +88,10 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Income Tax Assessment Act 1997: https://www.legislation.gov.au/C2004A05138/latest/text
+- Income Tax (Transitional Provisions) Act 1997: https://www.legislation.gov.au/C2004A05128/latest/text
+- Superannuation (Building a Stronger and Fairer Super System) Imposition Act 2026: https://www.legislation.gov.au/C2026A00009/asmade/text
+- ATO: Division 296 tax on large super balances: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/division-296-tax/division-296-tax-on-large-super-balances
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/division-296/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

@@ -18,6 +18,11 @@ Annual costs (AUD) Target annual profit (AUD) Annual billable hours
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: annual costs $20.15, target profit $0.00, 2 billable hours. Required hourly rate before GST $10.08
 
+## Sources applied
+
+- Formula: required hourly rate = (annual costs + target annual profit) / annual billable hours, before GST, rounded up to the next cent so the rate covers the total.
+- Figures: supplied by you. No statutory rate or threshold is applied. The method follows the hourly rate pricing calculator on Business Queensland: pricing products and services, read 13 November 2026.
+
 ## How the hourly pricing calculator works
 
 The hourly pricing calculator works out the hourly rate that covers your annual costs and target profit. Required hourly rate = (annual costs + target annual profit) / annual billable hours, rounded up to the next cent so the hours cover the total. Include owner remuneration in costs if it must be covered before profit. Exclude non-billable time from hours. The result is before GST.

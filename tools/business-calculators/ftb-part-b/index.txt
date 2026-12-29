@@ -46,6 +46,13 @@ Annual figures in AUD. Partner income applies when relationship is couple.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27; youngest FTB child age 4; single, adjusted taxable income $80,000.00; no income support, not grandparent. Annual FTB Part B rate $5,701.30 Maximum rate (with supplement) $5,701.30 Standard rate $5,223.15 FTB Part B supplement $478.15 Energy supplement $0.00 Services Australia reconciles family tax benefit after the year on lodged incomes; the FTB Part B supplement is paid only after reconciliation.
 
+## Sources applied
+
+- A New Tax System (Family Assistance) Act 1999, Schedule 1 Part 4 (clauses 28B to 33) and Schedule 3 (clauses 2 and 3(2)), compilation 124 (C2026C00331, 1 July 2026), with unincorporated amendments in the Social Security and Other Legislation Amendment (Technical Changes No. 2) Act 2026 (Schedule 3), which leave clauses 28B to 33 unchanged, read 2 December 2026.
+- Department of Social Services, Family Assistance Guide 3.1.1.20 (FTB Part B rates), 3.1.1.25 (energy supplement Part B), 3.1.9.10 and 3.1.9.20 (income test) and 3.6.3 (historical FTB Part B rates), read 2 December 2026.
+- Services Australia, Family Tax Benefit Part B payment rates and income test for Family Tax Benefit Part B, read 2 December 2026.
+- Supplied by you: the income year, relationship status, youngest child’s age, adjusted taxable incomes and stated conditions.
+
 ## How the Family Tax Benefit Part B calculator works
 
 The calculator works the annual Family Tax Benefit Part B rate for 2025-26 or 2026-27 under Schedule 1 Part 4 of the A New Tax System (Family Assistance) Act 1999. For 2026-27 the maximum rate combines a standard rate of $5,223.15 when the youngest FTB child is under 5 or $3,646.35 when aged 5 to 18 (clause 30), the FTB Part B supplement of $478.15 (clause 31A) and, where the individual was entitled to FTB on 19 September 2016 and has been since (clause 29AA), energy supplement Part B of $73.00 under 5 or $51.10 from 5 (clause 31B); for 2025-26 the corresponding amounts are $5,040.65, $3,518.60 and $459.90 with the same energy supplement. Where neither member receives an income support payment (the limit is lifted only while one is received, clause 28B(2), so the calculator treats receipt as every day of the year or none) and the higher adjusted taxable income exceeds $124,327 in 2026-27 or $120,007 in 2025-26, the rate is nil (clause 28B and Schedule 3 clause 3(2)(a)). For a couple whose youngest child is 13 or over and who is not the child’s grandparent or great-grandparent, the rate is also nil (clause 28D). Otherwise a single individual receives the maximum rate, and a couple’s maximum rate is reduced by 20 cents for each dollar of the lower earner’s adjusted taxable income over $7,154 in 2026-27 or $6,935 in 2025-26 (clauses 29(2), 32 and 33), rounded to the nearest cent with half cents up and floored at nil.
@@ -101,6 +108,15 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- A New Tax System (Family Assistance) Act 1999: https://www.legislation.gov.au/C2004A00490/latest/text
+- Social Security and Other Legislation Amendment (Technical Changes No. 2) Act 2026: https://www.legislation.gov.au/C2026A00107/latest/text
+- Family Assistance Guide 3.1.1.20: https://guides.dss.gov.au/family-assistance-guide/3/1/1/20
+- 3.1.1.25: https://guides.dss.gov.au/family-assistance-guide/3/1/1/25
+- 3.1.9.10: https://guides.dss.gov.au/family-assistance-guide/3/1/9/10
+- 3.1.9.20: https://guides.dss.gov.au/family-assistance-guide/3/1/9/20
+- 3.6.3: https://guides.dss.gov.au/family-assistance-guide/3/6/3
+- Family Tax Benefit Part B payment rates: https://www.servicesaustralia.gov.au/family-tax-benefit-part-b-payment-rates
+- income test for Family Tax Benefit Part B: https://www.servicesaustralia.gov.au/income-test-for-family-tax-benefit-part-b
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/ftb-part-b/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
