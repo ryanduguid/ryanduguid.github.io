@@ -305,7 +305,7 @@ function pageRefusal(error, value) {
   const [, at, naming] = /^Item (\d): (give it a name|enter each amount)/.exec(message) ?? [];
   if (at) {
     const n = itemRows(value)[Number(at) - 1];
-    const amount = AMOUNT_FIELDS.map(([field]) => field).find((field) => !/^-?\d+(\.\d{1,2})?$/.test(value(`item-${n}-${field}`).trim()));
+    const amount = AMOUNT_FIELDS.map(([field]) => field).find((field) => !/^-?\d+(\.\d{1,2})?$/.test(value(`item-${n}-${field}`).trim())); // eslint-disable-line security/detect-unsafe-regex -- anchored, with no repetition over overlapping characters: linear
     return Object.assign(error, { message: message.replace(/\d/, String(n)), field: `item-${n}-${naming === 'give it a name' ? 'label' : amount}` });
   }
   return Object.assign(error, { field: REFUSED_FIELDS.find(([start]) => message.startsWith(start))?.[1] });

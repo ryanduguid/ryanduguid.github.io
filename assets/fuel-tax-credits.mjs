@@ -393,7 +393,7 @@ export function fuelFormInput(value) {
     const [quantity, cost, price] = [`quantity-${i}`, `cost-${i}`, `price-${i}`].map(value);
     const line = { fuel, use: value(`use-${i}`), acquired: value(`acquired-${i}`) };
     if (!blank(quantity) && (!blank(cost) || !blank(price))) {
-      throw fieldError(`Line ${i}: enter the ${FTC_FUELS[/** @type {keyof typeof FTC_FUELS} */ (fuel)]?.unit ?? 'quantity'}, or the cost and the average price, not both.`, `quantity-${i}`);
+      throw fieldError(`Line ${i}: enter the ${FTC_FUELS[/** @type {keyof typeof FTC_FUELS} */ (fuel)]?.unit ?? 'quantity'}, or the cost and the average price, not both.`, `quantity-${i}`); // eslint-disable-line security/detect-object-injection -- a fuel the table lacks gives the word 'quantity'
     }
     if (!blank(quantity)) lines.push({ ...line, quantity });
     else if (!blank(cost) || !blank(price)) lines.push({ method: 'litres_from_cost', ...line, cost, average_price_cents_per_litre: price });

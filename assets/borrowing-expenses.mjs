@@ -461,7 +461,7 @@ const blank = (/** @type {string} */ text) => text.trim() === '';
  * @param {string} text @param {string} what @param {string} field */
 function percentFraction(text, what, field) {
   const t = text.trim();
-  if (!/^\d+(\.\d+)?$/.test(t) || Number(t) > 100) throw fieldError(`${what}: enter a percentage from 0 to 100.`, field);
+  if (!/^\d+(\.\d+)?$/.test(t) || Number(t) > 100) throw fieldError(`${what}: enter a percentage from 0 to 100.`, field); // eslint-disable-line security/detect-unsafe-regex -- anchored, with no repetition over overlapping characters: linear
   const [whole, part = ''] = t.split('.');
   const digits = `${'00'}${whole}${part}`;
   const at = digits.length - part.length - 2;

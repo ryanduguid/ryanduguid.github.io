@@ -77,7 +77,7 @@ function parseProjectionInputs(p) {
   const first = projectYear(balance, y, rates);
   if (first.concessional > BigInt(CONCESSIONAL_CAP[PROJECTION_YEAR]) * 100n) {
     throw fieldError('Your concessional contributions for 2026-27 are above the $32,500 cap; '
-      + 'this projection does not compute excess contributions.', first.employer > BigInt(CONCESSIONAL_CAP[PROJECTION_YEAR]) * 100n ? 'employer' : 'sacrifice');
+      + 'this projection does not compute excess contributions.', first.employer > BigInt(CONCESSIONAL_CAP[PROJECTION_YEAR]) * 100n ? 'employer' : 'sacrifice'); // eslint-disable-line security/detect-object-injection -- PROJECTION_YEAR is this module's own constant
   }
   if (y.afterTax > BigInt(NON_CONCESSIONAL_CAP) * 100n) {
     throw fieldError('Your after-tax contributions for 2026-27 are above the $130,000 cap; '

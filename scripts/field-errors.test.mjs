@@ -221,7 +221,7 @@ const finance = (kind) => ({ v }) => c.financeResult({ solve: v('solve'), amount
   payment: v('payment'), balloon: v('balloon'), balloonKind: v('balloon-kind'), frequency: v('frequency'), timing: v('timing'),
   start: v('start') }, aud, kind === 'loan' ? null : v('agreement'));
 // Jekyll writes this table into the business days form's data-holidays.
-const HOLIDAYS = JSON.parse(readFileSync(new URL('../_data/payday_super_business_days.json', import.meta.url), 'utf8')).non_business_days;
+const HOLIDAYS = JSON.parse(readFileSync(new URL('../_data/payday_super_business_days.json', import.meta.url), 'utf8')).non_business_days; // eslint-disable-line security/detect-non-literal-fs-filename -- a fixed file of this repository
 const OWN_CALLS = new Map(Object.entries({
   loan: finance('loan'),
   'hire-purchase': finance('hire-purchase'),
@@ -302,13 +302,13 @@ test('a number field reads in digits however it is typed', () => {
 });
 
 test('each refusal in refusal-fields.json marks its field', () => {
-  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'); // eslint-disable-line security/detect-non-literal-fs-filename -- the site's own files
   const page = read('assets/accounting-pages.mjs');
   const simple = new Map([...page.matchAll(/\['([\w-]+)', \(c, v, a\) => c\.(\w+)\(v, a\)\]/g)].map(([, calc, name]) => [calc, name]));
   const forms = new Map(globSync('_includes/**/*.html', { cwd: new URL('..', import.meta.url) }).map(read)
     .map((html) => html.replace(/\{% include ([\w/-]+\.html)[^%]*%\}/g, (_, path) => read(`_includes/${path}`)))
     .flatMap((html) => [...html.matchAll(/<form\b[^>]*data-calculator="([^"]+)"/g)].map(([, calc]) => [calc, html])));
-  const attribute = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
+  const attribute = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1]; // eslint-disable-line security/detect-non-literal-regexp -- the name is an attribute this file names
   const dataset = (tag) => Object.fromEntries([...tag.matchAll(/\sdata-([a-z\d-]+)="([^"]*)"/g)]
     .map(([, key, value]) => [key.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()), value]));
   for (const { calc, change, field, message } of JSON.parse(read('scripts/refusal-fields.json'))) {
@@ -322,7 +322,7 @@ test('each refusal in refusal-fields.json marks its field', () => {
       const [tag] = named(name);
       return typedValue({ type: attribute(tag, 'type'), inputMode: attribute(tag, 'inputmode'), pattern: attribute(tag, 'pattern'), value: fields.get(name) ?? '' });
     };
-    const checked = (name) => change[name] ?? /\schecked\b/.test(named(name)[0]);
+    const checked = (name) => change[name] ?? /\schecked\b/.test(named(name)[0]); // eslint-disable-line security/detect-object-injection -- the names come from refusal-fields.json and the page
     const radios = (name) => named(name).map((tag) => [attribute(tag, 'value'), dataset(tag)]);
     const form = { dataset: dataset(html.match(/<form\b[^>]*>/)[0]), elements: { namedItem: (name) => named(name)[0] ?? null } };
     const run = () => {

@@ -166,7 +166,7 @@ export function firstHomeOwnerGrant({ place, date, home, value, north, capValue,
   if (!FHOG_HOMES.includes(home)) throw new Error('Choose a home bought, built or established.');
   contractDate(date);
   const missing = FHOG_FACTS.filter((f) => facts?.[f] !== true);
-  if (missing.length) throw fieldError(`Not computed: the grant and the first home buyer duty need every eligibility fact stated; not stated: ${missing.map((f) => FACT_NAMES[f]).join('; ')}.`, `fact-${missing[0]}`);
+  if (missing.length) throw fieldError(`Not computed: the grant and the first home buyer duty need every eligibility fact stated; not stated: ${missing.map((f) => FACT_NAMES[f]).join('; ')}.`, `fact-${missing[0]}`); // eslint-disable-line security/detect-object-injection -- key comes from this module's own field lists
   const dollars = number(value, { min: 1, max: 1e9, integer: true, money: true });
   const scheme = FHOG[place];
   const capDollars = capValueOf(capValue, place, scheme);
@@ -194,7 +194,7 @@ export function firstHomeOwnerGrant({ place, date, home, value, north, capValue,
   if (price !== undefined && facts?.contract === true && price < amount) {
     throw new Error(`Not computed: the building contract price is below the ${whole(amount)} grant, so it is not at least the grant as stated.`);
   }
-  if (unstated.length) throw fieldError(`Not computed: the ${scheme.name} grant for this home needs another fact stated: ${unstated.map((f) => FACT_NAMES[f]).join('; ')}.`, `fact-${unstated[0]}`);
+  if (unstated.length) throw fieldError(`Not computed: the ${scheme.name} grant for this home needs another fact stated: ${unstated.map((f) => FACT_NAMES[f]).join('; ')}.`, `fact-${unstated[0]}`); // eslint-disable-line security/detect-object-injection -- key comes from this module's own field lists
   if (place === 'AU-WA' && typeof north !== 'boolean') throw fieldError('Not computed: choose where the Western Australian home is, south or north of the 26th parallel.', 'wa-location');
   // An established home has no cap: only the NT's pays, and its rule has none.
   const limit = place === 'AU-WA' && north ? rule.north : home === 'built' ? rule.built : home === 'bought' ? rule.bought : undefined;

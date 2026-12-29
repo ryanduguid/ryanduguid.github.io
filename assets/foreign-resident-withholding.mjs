@@ -339,7 +339,7 @@ export function frcgwResult(value, aud) {
       const n = [1, 2, 3].find((row) => value(`vendor-${row}-interest`).trim() !== '' && value(`vendor-${row}-document`) === 'variation' && Number(value(`vendor-${row}-rate`)) > Number(full));
       throw fieldError(message, `vendor-${n}-rate`);
     }
-    const words = PAGE_REFUSALS[/** @type {keyof typeof PAGE_REFUSALS} */ (code)];
+    const words = PAGE_REFUSALS[/** @type {keyof typeof PAGE_REFUSALS} */ (code)]; // eslint-disable-line security/detect-object-injection -- the code is the engine's own
     if (code === 'foreign_resident_withholding.option_exceeds_price') throw fieldError(words, 'option');
     throw words ? new Error(words) : error;
   }
