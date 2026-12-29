@@ -10053,6 +10053,30 @@ test('the downloaded invoice escapes every entered text and loads nothing', () =
   assert.ok(html.includes('* Taxable supply: the price includes GST.'));
 });
 
+test('a supplier not registered for GST gets an invoice that shows no GST, whatever the GST choices say', () => {
+  const fields = { ...formDefaults(invoiceHtmlSource), issuer: 'unregistered', prices: 'exclusive', rounding: 'supply', 'recipient-name': '',
+    'line-1-description': 'Labour', 'line-1-quantity': '10', 'line-1-price': '80', 'line-3-price': '300' };
+  const run = (change = {}) => calculations.taxInvoiceResult((name) => ({ ...fields, ...change })[name] ?? '', invoiceAud);
+  const result = run();
+  // $1,000 or more needs no recipient, as the document is not a tax invoice.
+  assert.deepEqual(result.rows, [['Total price', '$2,011.00'], ['Document', 'Invoice'], ['Wording', 'No GST has been charged.']]);
+  assert.equal(result.principal, 0);
+  assert.equal(result.inputs, 'Issued by the supplier, not registered for GST, on 2026-11-26; 3 lines');
+  assert.deepEqual(Object.keys(result.tables), ['plain-lines']);
+  assert.deepEqual(result.tables['plain-lines'][0], ['Labour', '10', '$80.00', '$800.00']);
+  assert.match(result.html, /<h1>Invoice<\/h1>/);
+  assert.match(result.html, /<th class="n">Unit price<\/th><th class="n">Amount<\/th><\/tr>/);
+  assert.match(result.html, /<tfoot><tr><th colspan="3">Total price<\/th><td class="n">\$2,011\.00<\/td><\/tr><\/tfoot>/);
+  assert.match(result.html, /<p>No GST has been charged\.<\/p>/);
+  assert.doesNotMatch(result.html, /tax invoice|taxable|GST-free|cluding GST/i);
+  assert.throws(() => run({ 'supplier-name': '' }), { message: 'To make the invoice, enter the supplier’s name.', field: 'supplier-name' });
+  // The page leaves out each GST choice, and offers a table for these lines.
+  for (const name of ['prices', 'rounding', 'line-1-treatment', 'line-5-treatment']) {
+    assert.match(invoiceHtmlSource.slice(0, invoiceHtmlSource.indexOf(` name="${name}"`)), /<fieldset[^>]*data-show-field="issuer" data-show-values="supplier recipient">(?:(?!<\/fieldset>)[\s\S])*$/, name);
+  }
+  assert.ok(invoiceHtmlSource.includes('<table data-results="plain-lines">'));
+});
+
 test('the tax invoice form skips empty rows and reads each line row', () => {
   const fields = { ...formDefaults(invoiceHtmlSource), 'line-2-description': '', 'line-2-quantity': '', 'line-2-price': '',
     'line-5-description': 'Delivery', 'line-5-quantity': '1', 'line-5-price': '9.90', 'line-5-treatment': 'gst-free' };
