@@ -12,6 +12,9 @@ use crate::effective_life::Life;
 
 /// The longest description the site's checks allow without a warning, in characters.
 pub const DESCRIPTION_MAX: usize = 160;
+/// The longest title of a row's page, in characters. It ends in the life, so it stays below
+/// the limit the site's checks allow.
+pub const ASSET_TITLE_MAX: usize = TITLE_MAX - 2;
 /// The most words in a page's lead (`passages::LEAD_WORDS`).
 const LEAD_WORDS: usize = crate::passages::LEAD_WORDS;
 
@@ -140,7 +143,7 @@ fn table_a_labels(group: &Group, entry: &Entry, room: usize) -> Vec<String> {
 
 /// Keep the life and prefer the nearest heading, especially for rows such as 'Generally'.
 pub fn title_candidates(group: &Group, entry: &Entry, life: &Life) -> Vec<String> {
-    let tail = format!(", effective life: {}", years(life));
+    let tail = format!(", depreciation: {}", years(life));
     let plain = label(group, entry);
     let place = place(group);
     let all = headings(group, entry);
@@ -149,7 +152,7 @@ pub fn title_candidates(group: &Group, entry: &Entry, life: &Life) -> Vec<String
     } else {
         format!("{}: {}", all.join(" / "), entry.text())
     };
-    let room = TITLE_MAX - tail.chars().count();
+    let room = ASSET_TITLE_MAX - tail.chars().count();
     let core = super::address::core(entry.text());
     let row = if core.trim().is_empty() {
         entry.text()
@@ -239,7 +242,7 @@ pub fn title_candidates(group: &Group, entry: &Entry, life: &Life) -> Vec<String
             out.push(format!("{row} {asset} ({process}){tail}"));
         }
     }
-    out.retain(|title| title.chars().count() <= TITLE_MAX);
+    out.retain(|title| title.chars().count() <= ASSET_TITLE_MAX);
     let mut seen = std::collections::HashSet::new();
     out.retain(|title| seen.insert(title.clone()));
     out
@@ -277,8 +280,10 @@ fn updated(entry: &Entry) -> String {
 }
 
 /// The settled title distinguishes rows whose names differ at either the start or the end.
+/// Its 'depreciation' becomes the determination's own term, 'effective life'.
 pub fn description_from_title(title: &str, entry: &Entry) -> Vec<String> {
     let life = entry.life.as_ref().expect("asset row with a life");
+    let title = title.replace(", depreciation: ", ", effective life: ");
     let suffix = format!(
         ". Prime cost {}. Updated {}.",
         rate_pair(life),

@@ -1422,8 +1422,19 @@ fn titles_and_descriptions_keep_the_row_or_mark_the_cut() {
         ),
         (
             "industry/iron-smelting-and-steel-manufacturing/accumulators-and-loopers",
-            "Iron smelting: Accumulators and loopers, effective life:",
+            "Iron smelting: Accumulators and loopers, depreciation:",
             "Accumulators and loopers (Iron smelting):",
+        ),
+        (
+            "industry/veterinary-services/ultrasound-systems",
+            "Ultrasound systems (Veterinary services), depreciation: 5 years",
+            "life 5 years, prime cost 20.00%",
+        ),
+        // A cut name stops before a joining word: 'Minibuses having a gross vehicle mass'.
+        (
+            "asset/motor-vehicles-and-trailers/minibuses-having-a-gross-vehicle-mass-of-3-5-tonnes-or-less",
+            "Motor vehicles: Minibuses, depreciation: 12 years",
+            "Motor vehicles: Minibuses, effective life: 12 years.",
         ),
         (
             "asset/accommodation-units-in-caravan-tourist/other-accommodation-units",
@@ -1514,6 +1525,11 @@ fn every_title_and_h1_is_complete_and_group_descriptions_stay_bounded() {
                 wrong.push(format!("{}: forbidden {token:?} in head", page.url));
             }
         }
+        let description = site_tools::html::unescape(between(
+            html,
+            "<meta name=\"description\" content=\"",
+            "\"",
+        ));
         let group = &data.groups[page.group];
         let name = group.heading.trim_end_matches(':').to_owned();
         match page.kind {
@@ -1522,8 +1538,30 @@ fn every_title_and_h1_is_complete_and_group_descriptions_stay_bounded() {
                     Some(at) => &group.entries[at],
                     None => group.top.as_ref().unwrap(),
                 };
-                if !title.contains(", effective life: ") || title.contains(" :") {
+                // The title says 'depreciation', as people search, and stops 2 characters
+                // below the family's limit. The description gives the effective life.
+                if !title.contains(", depreciation: ")
+                    || title.contains(" :")
+                    || title.chars().count() > site_tools::effective_life_pages::TITLE_MAX - 2
+                {
                     wrong.push(format!("{}: {title}", page.url));
+                }
+                // A joining word ends the name only where it ends the row's own wording.
+                let label = title.split(", depreciation: ").next().unwrap();
+                let label = label.rsplit_once(" (").map_or(label, |(name, _)| name);
+                let last = label.rsplit(' ').next().unwrap().to_lowercase();
+                let row_name = address::core(entry.text()).trim().to_lowercase();
+                if site_tools::effective_life_pages::DANGLING_WORDS.contains(&last.as_str())
+                    && !row_name.ends_with(&last)
+                {
+                    wrong.push(format!("{}: {title} is unfinished", page.url));
+                }
+                if description.contains(", depreciation: ")
+                    || ![": effective life ", ", effective life: ", ": life "]
+                        .iter()
+                        .any(|life| description.contains(life))
+                {
+                    wrong.push(format!("{}: {description}", page.url));
                 }
                 if !h1.contains(entry.text()) {
                     wrong.push(format!("{}: H1 missing row wording: {h1}", page.url));
@@ -1533,11 +1571,6 @@ fn every_title_and_h1_is_complete_and_group_descriptions_stay_bounded() {
                 if !title.contains("effective lives") || !h1.contains(&name) {
                     wrong.push(format!("{}: {title}", page.url));
                 }
-                let description = site_tools::html::unescape(between(
-                    html,
-                    "<meta name=\"description\" content=\"",
-                    "\"",
-                ));
                 let place = description.split(": every row").next().unwrap();
                 let ends = [
                     group

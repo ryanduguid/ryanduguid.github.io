@@ -109,7 +109,7 @@ impl<'a> Site<'a> {
             if let Kind::Asset(at) = page.kind {
                 let entry = self_entry(data, (page.group, at));
                 options.extend(asset::description_from_title(title, entry));
-                let short = title.replace(", effective life: ", ": life ");
+                let short = title.replace(", depreciation: ", ": life ");
                 options.extend(asset::description_from_title(&short, entry));
             } else if matches!(page.kind, Kind::Group) {
                 options.push(format!("{title}: every row with its prime cost and diminishing value rates and last update date."));
