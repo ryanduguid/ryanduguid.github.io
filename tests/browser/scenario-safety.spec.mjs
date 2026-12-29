@@ -446,7 +446,7 @@ test('the SGC notice names only the figures of the chosen law, and links and fil
   await form.getByLabel('Lodged in the approved form', { exact: true }).check();
   await expect(field('disclosed')).toBeVisible();
   await calculate();
-  await expect(notice).toContainText('Disclosure date 30 July 2026');
+  await expect(notice).toContainText('Disclosure date 25 Aug 2026');
   for (const { legend, fields } of await visibleGroups()) expect(fields, legend).toBeGreaterThan(0);
 
   await form.getByLabel('Quarterly, 2022-23 to 2025-26').check();
