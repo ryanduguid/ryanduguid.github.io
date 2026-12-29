@@ -120,6 +120,7 @@ On residential land, New South Wales charges 5%, Tasmania 2% and the ACT 0.75%. 
 - Transfer duty calculator
 - Land tax calculator
 - Transfer duty rates by state
+- Residential vacancy fee calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -133,3 +134,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
+- Residential vacancy fee calculator: https://duguid.com.au/tools/business-calculators/residential-vacancy-fee/

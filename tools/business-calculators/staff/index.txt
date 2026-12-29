@@ -67,6 +67,7 @@ No. The staff cost calculator sums the figures you enter only and applies no sta
 - Super guarantee rate history
 - Payroll tax calculator
 - Workers compensation premium calculator
+- Casual and overtime pay calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -80,3 +81,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - Workers compensation premium calculator: https://duguid.com.au/tools/business-calculators/workers-compensation/
+- Casual and overtime pay calculator: https://duguid.com.au/tools/business-calculators/casual-overtime/
