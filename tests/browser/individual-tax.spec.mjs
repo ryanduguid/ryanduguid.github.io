@@ -1025,7 +1025,7 @@ test('government super shows the spouse inputs on request and refuses a temporar
   // A balance answer of not known that decides the co-contribution is refused.
   await form.locator('input[name=balance][value=unknown]').check();
   await calculate.click();
-  await expect(output).toContainText('was not given');
+  await expect(output).toContainText('it decides the super co-contribution');
   await form.locator('input[name=balance][value=yes]').check();
   await form.locator('input[name=visa][value=yes]').check();
   await calculate.click();
