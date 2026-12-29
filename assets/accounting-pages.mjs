@@ -193,6 +193,8 @@ function workingText(form, { result, examples, address }) {
 const CHARTED_CALCULATORS = new Set(['cash', 'super-projection', 'div7a-schedule', 'loan', 'tofa-accruals', 'payday-cashflow', 'deferred-revenue']);
 
 const forms = [...document.querySelectorAll('form[data-calculator]')];
+// A share link opened over this page, or gone back to, only changes the fragment, and the forms read that as they start.
+window.addEventListener('hashchange', () => { if (/[#&]calc=/.test(location.hash)) location.reload(); });
 function inputMessage(error) {
   if (!(error instanceof Error) || error.constructor !== Error) {
     return 'Check the inputs and try again. If the problem continues, reload this page.';

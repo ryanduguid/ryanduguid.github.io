@@ -77,6 +77,27 @@ test('invalid preferences, fragments and files do not inject markup or replace i
   health.assertHealthy();
 });
 
+const loanAddress = (inputs) => '/tools/business-calculators/loan/#' + new URLSearchParams({ v: '1', calc: 'loan', 'f.solve': 'payment',
+  'f.amount': '111111', 'f.rate': '7.5', 'f.payments': '60', 'f.balloon': '18000', 'f.balloon-kind': 'amount', 'f.frequency': 'monthly',
+  'f.timing': 'arrears', 'f.start': '2026-07-01', ...inputs });
+
+test('a second share link opened in the same tab replaces the first, and back returns to it', async ({ page }) => {
+  await page.goto(loanAddress({}));
+  const form = page.locator('#loan form');
+  const output = form.locator('output');
+  await expect(output).toContainText('amount financed $111,111.00');
+  await page.goto(loanAddress({ 'f.amount': '222222' }));
+  await expect(output).toContainText('amount financed $222,222.00');
+  await expect(form.locator('[name=amount]')).toHaveValue('222222');
+  await page.goBack();
+  await expect(output).toContainText('amount financed $111,111.00');
+  // A link to a heading is no scenario, so it leaves the visitor's own figures alone.
+  await form.locator('[name=amount]').fill('333333');
+  await page.evaluate(() => { location.hash = '#main'; });
+  await expect(output).toContainText('Previous result. Inputs changed.');
+  await expect(form.locator('[name=amount]')).toHaveValue('333333');
+});
+
 for (const theme of ['dark', 'light']) {
   test(`collection cards preserve text contrast on hover, press and focus in ${theme} mode`, async ({ page }, testInfo) => {
     test.skip(projectKind(testInfo) !== 'desktop', 'Hover requires a pointer');
@@ -504,8 +525,7 @@ test('the example notice follows clearing, reloading, saved years, scenarios and
   const loan = page.locator('#loan form');
   await waitForCalculator(loan);
   await page.goto('/tools/business-calculators/loan/#' + new URLSearchParams({ v: '1', calc: 'loan', 'f.amount': '70000' }));
-  await page.reload();
-  await waitForCalculator(loan);
+  await expect(loan.locator('.calc-utility-status')).toContainText('Shared scenario loaded.');
   await loan.getByRole('button', { name: 'Calculate', exact: true }).click();
   const loanNotice = loan.locator('.example-values');
   await expect(loanNotice).toContainText('Number of payments 60, Balloon or residual due at the end of the term $18,000,');
