@@ -11,7 +11,8 @@
 <label class="field" for="consolidation-eliminations-nci">Non-controlling interest at acquisition (AUD)<input enterkeyhint="next" id="consolidation-eliminations-nci" name="nci" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="20000.00" required /></label>
 <label class="field" for="consolidation-eliminations-tax-rate">Tax rate on eliminated unrealised profit, as a fraction<input enterkeyhint="next" id="consolidation-eliminations-tax-rate" name="tax-rate" type="text" inputmode="decimal" maxlength="10" value="0.3" required /></label>
 </div>
-<p class="field-note" id="consolidation-eliminations-format">One entry a line, cells split by |. Classes: asset, liability, equity, income, expense. Amounts in digits, such as 46000.00, each on its natural side. A seller with no tax needs that line at 0.00.</p>
+<p class="field-note" id="consolidation-eliminations-format">One entry a line, cells split by |. Classes: asset, liability, equity, income, expense. Amounts in digits, such as 46000.00, each on its natural side.</p>
+<p class="field-note" id="consolidation-eliminations-tax-note">For unrealised profit, a seller with no tax needs its tax line at 0.00.</p>
 <div class="form-grid">
 <label class="field" for="consolidation-eliminations-parent-lines">Parent’s trial balance: account | class | amount<textarea id="consolidation-eliminations-parent-lines" name="parent-lines" rows="9" maxlength="60000" spellcheck="false" aria-describedby="consolidation-eliminations-format" required>Cash | asset | 46000.00
 Investment in S Ltd | asset | 80000.00
@@ -35,7 +36,7 @@ Income tax expense | expense | 12000.00</textarea></label>
 Retained earnings | 20000.00</textarea></label>
 <label class="field" for="consolidation-eliminations-balances">Intra-group balances: receivable entity | account | payable entity | account | amount<textarea id="consolidation-eliminations-balances" name="balances" rows="2" maxlength="60000" spellcheck="false" aria-describedby="consolidation-eliminations-format">P Ltd | Receivable from S Ltd | S Ltd | Payable to P Ltd | 10000.00</textarea></label>
 <label class="field" for="consolidation-eliminations-transactions">Intra-group income and expenses: income entity | account | expense entity | account | amount<textarea id="consolidation-eliminations-transactions" name="transactions" rows="2" maxlength="60000" spellcheck="false" aria-describedby="consolidation-eliminations-format">S Ltd | Sales | P Ltd | Cost of sales | 40000.00</textarea></label>
-<label class="field" for="consolidation-eliminations-unrealised">Unrealised profit in closing inventory: seller | buyer | inventory account | cost of sales account | profit | income tax expense or income account | deferred tax account<textarea id="consolidation-eliminations-unrealised" name="unrealised" rows="2" maxlength="60000" spellcheck="false" aria-describedby="consolidation-eliminations-format">S Ltd | P Ltd | Inventory | Cost of sales | 5000.00 | Income tax expense | Deferred tax asset</textarea></label>
+<label class="field" for="consolidation-eliminations-unrealised">Unrealised profit in closing inventory: seller | buyer | inventory account | cost of sales account | profit | income tax expense or income account | deferred tax account<textarea id="consolidation-eliminations-unrealised" name="unrealised" rows="2" maxlength="60000" spellcheck="false" aria-describedby="consolidation-eliminations-format consolidation-eliminations-tax-note">S Ltd | P Ltd | Inventory | Cost of sales | 5000.00 | Income tax expense | Deferred tax asset</textarea></label>
 </div>
 <h2>Facts outside the worksheet</h2>
 <div class="form-grid">
