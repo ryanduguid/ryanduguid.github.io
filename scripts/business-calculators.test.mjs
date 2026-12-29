@@ -13139,7 +13139,7 @@ test('the TOFA accruals page shows the exclusion, both spreads and each interval
   assert.deepEqual(line.tables.years[0], ['2021-22', '$2,000.00', '$2,682.16']);
   const compound = page({});
   assert.deepEqual([compound.tables.intervals[3], compound.tables.years[0]],
-    [['4', '2024-07-01 to 2025-06-30', '$17,280.00', '$3,456.00', '$20,736.00', '$0.00'], ['2021-22', '$2,000.00', '']]);
+    [['4', '1 July 2024 to 30 June 2025', '$17,280.00', '$3,456.00', '$20,736.00', '$0.00'], ['2021-22', '$2,000.00', '']]);
   // The command's '-0.00' for a year's share of a 1 cent loss shows as nil.
   const cent = page({ end: '2051-06-30', benefits: '2021-07-01 | -1000000000.00\n2051-06-30 | 999999999.99' });
   assert.deepEqual([cent.rows[0][1], cent.rows[2]], ['-$0.01', ['Gain or loss for 2021-22', '$0.00']]);

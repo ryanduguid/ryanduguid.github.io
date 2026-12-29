@@ -53,6 +53,16 @@ function withholdingDetails(r, pay, aud, rows, notes) {
   }
 }
 
+/** The salary is within its field's limit, so only the year's taxable income is over the income tax calculator's. @type {typeof takeHomePay} */
+function pagePay(pay) {
+  try {
+    return takeHomePay(pay);
+  } catch (error) {
+    if (!(/** @type {Error} */ (error).message.startsWith('Enter a whole number'))) throw error;
+    throw fieldError('Enter a salary that gives a taxable income of no more than $1,000,000,000 for the year.', 'salary');
+  }
+}
+
 /** @param {(name: string) => string} value @param {(amount: number) => string} aud @returns {import('./individual-format.mjs').Result} */
 export function result(value, aud) {
   const included = value('super') === 'included';
@@ -64,7 +74,7 @@ export function result(value, aud) {
   const payslipWithheld = value('payslip-withheld').trim() || undefined;
   const pay = { year, residency: value('residency'), salary: value('salary'), period,
     includesSuper: included, sacrifice: value('sacrifice'), studyLoan: loan, hospitalCover: covered, datedPay, payslipWithheld };
-  const r = takeHomePay(pay);
+  const r = pagePay(pay);
   const superLabel = datedPay ? 'Employer super guarantee from dated earnings' : 'Estimated employer super guarantee';
   const rows = [['Salary for the year', aud(r.salary)], ['Salary sacrificed to super', aud(r.sacrifice)],
     [superLabel, aud(r.superGuarantee)], ['Standard deduction for work-related expenses', aud(r.deduction)],

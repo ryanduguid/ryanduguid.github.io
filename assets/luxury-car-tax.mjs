@@ -363,7 +363,7 @@ function lineRow(l, aud) {
 }
 
 /** What a refusal of a line says, and the entry on that line it asks for. */
-const LINE_FIELDS = [['choose the financial year', 'supplied'], [WORDS.luxury_car_tax_value, 'value'], [WORDS.corrected_luxury_car_tax_value, 'value'],
+const LINE_FIELDS = [['choose the financial year', 'supplied'], ['the supply’s financial year must be', 'supplied'], [WORDS.luxury_car_tax_value, 'value'], [WORDS.corrected_luxury_car_tax_value, 'value'],
   ['say whether, before 1 July 2025', 'used-before'], [WORDS.previously_attributed_lct, 'attributed'], [WORDS.lct_payable_on_supply, 'on-supply'],
   [WORDS.lct_borne, 'borne'], ['choose who claims the refund', 'claimant'], ['say whether the car is refund-eligible', 'eligible']];
 

@@ -10,7 +10,7 @@
 // command read ITAA 1997 compilation 268 (1 October 2026) on 26 November 2026.
 
 import { dateArg, field, flag, formatDay, longDay, money, monthsEnd, parseDecimal, parseDate, readFields, refuse, scope } from './aa-command.mjs';
-import { requireFields } from './money.mjs';
+import { fieldError, requireFields } from './money.mjs';
 import { cmp, context, dec, halfUp, int, pyDecimal, q } from './withholding-decimal.mjs';
 
 /** @typedef {import('./withholding-decimal.mjs').Q} Q */
@@ -397,6 +397,19 @@ export function tofaAmounts(call) {
     ...r.amounts, rate_of_return_per_interval: /** @type {string} */ (r.rates.rate_of_return_per_interval) };
 }
 
+/** A refusal of the financial benefits in the page's words, marking their field; any other as it stands. @param {Error & { code?: string }} error */
+function benefitsRefusal(error) {
+  const { code, message } = error;
+  const [, n] = /^financial benefit (\d+):/.exec(message) ?? [];
+  if (code === 'tofa_accruals.benefits_invalid' && n) {
+    return fieldError(`Write financial benefit ${n} as date | amount, with a date such as 2025-06-30 and an amount other than 0, to the cent and no more than $1,000,000,000,000: above 0 if you receive it and below 0 if you provide it.`, 'benefits');
+  }
+  if (code === 'tofa_accruals.benefit_within_interval') {
+    return fieldError(`Date financial benefit ${n} on the day you start to have the arrangement or the last day of an interval: this calculator does not work one that falls inside an interval (section 230-135(6)).`, 'benefits');
+  }
+  return code === 'tofa_accruals.rate_not_unique' ? fieldError(message, 'benefits') : error;
+}
+
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function tofaResult(value, aud) {
   const input = tofaFormInput(value);
@@ -421,7 +434,7 @@ export function tofaResult(value, aud) {
       requireFields(value, [['turnover', 'the aggregated turnover for the tested year'], ['assets', 'the value of your assets for that year'],
         ['financial', 'the value of your financial assets for that year']]);
     }
-    if (code !== 'tofa_accruals.approximation_not_confirmed') throw error;
+    if (code !== 'tofa_accruals.approximation_not_confirmed') throw benefitsRefusal(/** @type {Error & { code?: string }} */ (error));
     throw Object.assign(new Error('A straight line is allowed only where its results approximate compounding accruals. Choose Yes once you have established that, or spread by compounding accruals.'), { field: 'approximation' });
   }
   const inputs = tofaInputsText(input, aud);
@@ -435,7 +448,7 @@ export function tofaResult(value, aud) {
     ['Rate of return per interval', `${(Number(r.rates.rate_of_return_per_interval) * 100).toFixed(10).replace(/\.?0+$/, '')}%`],
     ...years.map((y) => /** @type {[string, string]} */ ([`Gain or loss for ${y.income_year}`, money(/** @type {string} */ (y[key]))]))];
   return { inputs, rows, principal: 2,
-    tables: { intervals: /** @type {NonNullable<TofaResult['intervals']>} */ (r.intervals).map((i) => [String(i.interval), `${i.start} to ${i.end}`, money(i.opening_balance), money(i.accrual),
+    tables: { intervals: /** @type {NonNullable<TofaResult['intervals']>} */ (r.intervals).map((i) => [String(i.interval), `${longDay(i.start)} to ${longDay(i.end)}`, money(i.opening_balance), money(i.accrual),
       money(i.financial_benefits), money(i.closing_balance)]),
     years: years.map((y) => [y.income_year, money(y.compounding), y.straight_line === undefined ? '' : money(y.straight_line)]) } };
 }

@@ -201,7 +201,7 @@ function queensland(wages, rate, apprentice, x) {
  * @param {bigint} wages @param {bigint} rate @param {bigint} apprentice @param {WcInput} x @returns {WcPremium} */
 function southAustralia(wages, rate, apprentice, x) {
   const first = choice(x.firstYear, ['yes', 'no'], 'Choose whether this is the employer’s first full financial year registered.') === 'yes';
-  const claims = first ? 0n : moneyCents(x.claims, 'the claims costs');
+  const claims = first ? 0n : parseField('claims', () => moneyCents(x.claims, 'the claims costs'));
   // Hundred-millionths of a cent, so the base premium, the discount and the cap are exact.
   const unit = 100000000n;
   const base = wages * rate * 100n;
