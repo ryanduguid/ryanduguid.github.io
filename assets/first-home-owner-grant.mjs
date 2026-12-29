@@ -194,7 +194,6 @@ export function firstHomeOwnerGrant({ place, date, home, value, north, capValue,
   if (price !== undefined && facts?.contract === true && price < amount) {
     throw new Error(`Not computed: the building contract price is below the ${whole(amount)} grant, so it is not at least the grant as stated.`);
   }
-  if (unstated.length) throw new Error(`Not computed: the ${scheme.name} grant for this home needs another fact stated: ${unstated.map((f) => FACT_NAMES[f]).join('; ')}.`);
   if (place === 'AU-WA' && typeof north !== 'boolean') throw new Error('Not computed: choose where the Western Australian home is, south or north of the 26th parallel.');
   // An established home has no cap: only the NT's pays, and its rule has none.
   const limit = place === 'AU-WA' && north ? rule.north : home === 'built' ? rule.built : home === 'bought' ? rule.bought : undefined;
@@ -215,6 +214,7 @@ export function firstHomeOwnerGrant({ place, date, home, value, north, capValue,
     }
     return { ...out, grant: 0, cap, reason: place === 'AU-QLD' ? 'the value is $750,000 or more' : `the value is over the ${scheme.name} cap` };
   }
+  if (unstated.length) throw new Error(`Not computed: the ${scheme.name} grant for this home needs another fact stated: ${unstated.map((f) => FACT_NAMES[f]).join('; ')}.`);
   // The consideration: a home built's contract price, which without it is known only to be at least the amount.
   const consideration = price ?? dollars;
   if (consideration < amount) {
