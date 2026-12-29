@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import { code } from './form-fields.mjs';
-import { LODGMENT_YEARS, lodgmentFormInput, lodgmentRequired, lodgmentRequiredResult } from '../assets/lodgment-required.mjs';
+import { LODGMENT_YEARS, lodgmentAnswer, lodgmentFormInput, lodgmentRequired, lodgmentRequiredResult } from '../assets/lodgment-required.mjs';
 
 const fixture = createRequire(import.meta.url)('./lodgment-required-engine-differential.json');
 // Every runner (check_site, mutation-check and `node --test scripts/`) starts in the site's root.
@@ -150,6 +150,27 @@ test('the page says where the ATO asks for a return that the instrument excuses'
   const young = { 'under-18': 'yes', 'under-18-income': '1000', 'taxable-income': '19000', 'listed-other': 'yes' };
   assert.match(note({ ...young, dividends: '417' }), /say to lodge if you were under 18 and had more than \$416 of dividends or distributions, with /);
   assert.match(note({ ...young, dividends: '416' }), / applies$/);
+  assert.match(note({ ...young, year: '2022-23', dividends: '417' }), /^You must lodge for 2022-23 under /);
+});
+
+// Reason 2 has no listed payment or taxable income condition, and rebate income adds back losses and super deductions.
+test('the ATO reason for a senior follows the rebate income limit of the year and category', () => {
+  const base = lodgmentFormInput(...form({ ...FORM, 'taxable-income': '15000' }));
+  const early = [32279, 31279, 28974];
+  const late = [34919, 33732, 30994];
+  for (const [year, limits] of Object.entries({ '2020-21': early, '2021-22': early, '2022-23': early, '2023-24': early, '2024-25': late, '2025-26': late })) {
+    ['single', 'apart', 'together'].forEach((category, index) => {
+      const at = (/** @type {string} */ rebate_income) => lodgmentAnswer({ ...base, year, sapto: { rebate_income, category } });
+      assert.deepEqual([at(`${limits[index]}.99`).answer, at(`${limits[index]}.99`).atoReason], [false, null], `${year} ${category}`);
+      assert.match(at(`${limits[index] + 1}`).atoReason ?? '', new RegExp(`rebate income was more than \\$${limits[index].toLocaleString('en-AU')}$`), `${year} ${category}`);
+    });
+  }
+  const senior = { ...FORM, 'taxable-income': '15000', sapto: 'yes', 'sapto-rebate': '40000' };
+  assert.match(lodgmentRequiredResult(...form(senior)).note, /requires a return\. But the ATO’s instructions say to lodge if you were eligible for the seniors /);
+  assert.match(lodgmentRequiredResult(...form({ ...senior, 'sapto-rebate': '30000' })).note, /requires a return; you may still lodge/);
+  // A person who must lodge under the instrument needs no other reason.
+  const must = lodgmentAnswer(lodgmentFormInput(...form({ ...senior, 'taxable-income': '40000' })));
+  assert.deepEqual([must.answer, must.atoReason], [true, null]);
 });
 
 // The ATO's 'Preparing your tax return' page (read 29 December 2026): where 31 October falls on a weekend, the due date is the next business day.

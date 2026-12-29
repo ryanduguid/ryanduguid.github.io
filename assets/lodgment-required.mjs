@@ -377,31 +377,33 @@ function daysAfterWeekend(year) {
   return weekday === 0 ? 1 : 0;
 }
 
-/** The ATO's reason for a person whom s 7(2) excuses to lodge, from 'Do you need to lodge a tax return?' for 2021 to 2026 (read
- * 29 December 2026): Reason 2 for a person eligible for the seniors and pensioners offset, Reason 3 for anyone else, or the
- * other reason for a person under 18. The return is in whole dollars, so cents never take an amount over a limit.
- * @param {string} year @param {Record<string, unknown>} input @returns {string | null} */
-function atoReason(year, input) {
+/** The ATO's reason to lodge for a person of whom the instrument asks no return, from 'Do you need to lodge a tax return?' for 2021 to 2026 (read
+ * 29 December 2026): Reason 2 for a person eligible for the seniors and pensioners offset, Reason 3 for anyone else with a
+ * listed payment, or the other reason for a person under 18. The return is in whole dollars, so cents never take an amount
+ * over a limit. @param {string} year @param {Record<string, unknown>} input @param {boolean} listed whether s 7(2) applied
+ * @returns {string | null} */
+function atoReason(year, input, listed) {
   const [, , limit, , sapto] = /** @type {[string, number, number, boolean, number[]]} */ (INSTRUMENTS.get(year));
   const over = (/** @type {unknown} */ amount, /** @type {number} */ most) => Math.floor(Number(amount)) > most;
+  // To 2023-24 the ATO's 'more than $21,884' is the instrument's 'less than $21,885' the other way round, and so for rebate income.
+  const under = year < '2024-25' ? 1 : 0;
   if (input.under_18 && over(input.dividends_and_franking_credits, 416)) {
     return 'you were under 18 and had more than $416 of dividends or distributions, with franking credits or tax withheld from them';
   }
   const senior = /** @type {{rebate_income: string, category: string} | null} */ (input.sapto ?? null);
   if (senior) {
-    const most = /** @type {number} */ (sapto.at(['single', 'apart', 'together'].indexOf(senior.category)));
+    const most = /** @type {number} */ (sapto.at(['single', 'apart', 'together'].indexOf(senior.category))) - under;
     return over(senior.rebate_income, most) ? `you were eligible for the seniors and pensioners tax offset and your rebate income was more than ${grouped(`$${most}`)}` : null;
   }
-  // The ATO's 'more than $21,884' is the instrument's 'less than $21,885' the other way round.
-  const most = limit === 21885 ? 21884 : limit;
-  return over(input.taxable_income, most) ? `you received a listed payment and your taxable income was more than ${grouped(`$${most}`)}` : null;
+  const most = limit - under;
+  return listed && over(input.taxable_income, most) ? `you received a listed payment and your taxable income was more than ${grouped(`$${most}`)}` : null;
 }
 
 /** The site's answer, for the page and its agent tool. The command takes an exception that applies to leave no requirement at
  * all. The ATO's instructions ('Do you need to lodge a tax return? 2026', read 29 December 2026) say to lodge if any of its
  * reasons applies, such as tax withheld, so the site lifts only the conditions the exception names. The command's refusal
- * for a child support parent stands only where no condition is left. s 7(2) can excuse a person whom the ATO asks to lodge:
- * `atoReason` is then the ATO's reason, in words.
+ * for a child support parent stands only where no condition is left. The ATO can ask for a return where the instrument asks
+ * for none: `atoReason` is then the ATO's reason, in words.
  * @param {Record<string, unknown>} input @returns {LodgmentWorked & {answer: boolean, due: string | null, atoReason: string | null}} */
 export function lodgmentAnswer(input) {
   let r = lodgmentRequired({ ...input, child_support_parent: false });
@@ -409,7 +411,7 @@ export function lodgmentAnswer(input) {
   const year = Number(r.year.slice(0, 4)) + 1;
   const late = daysAfterWeekend(year);
   const answer = r.unnamed.length > 0;
-  return { ...r, answer, atoReason: answer || !r.applied.includes('listed_payment') ? null : atoReason(r.year, input), due: answer ? `${year}-${late ? `11-0${late}` : '10-31'}` : null };
+  return { ...r, answer, atoReason: answer ? null : atoReason(r.year, input, r.applied.includes('listed_payment')), due: answer ? `${year}-${late ? `11-0${late}` : '10-31'}` : null };
 }
 
 /** The command's input from the page's fields. @param {(name: string) => string} value
@@ -459,7 +461,7 @@ function lodgmentNote(r) {
     return `You must lodge for ${r.year} under ${r.unnamed.join(', ')} of the ${title}, ${dueText(r.due)}${kept}`;
   }
   if (exceptions) return `No return is required under the ${title}: the exception in ${exceptions} applies${atoNote(r.atoReason)}`;
-  return `No condition in the ${title} requires a return; you may still lodge, for example to get a refund of tax withheld`;
+  return `No condition in the ${title} requires a return${atoNote(r.atoReason) || '; you may still lodge, for example to get a refund of tax withheld'}`;
 }
 
 /** The page's result. @param {(name: string) => string} value @param {(name: string) => boolean} checked */

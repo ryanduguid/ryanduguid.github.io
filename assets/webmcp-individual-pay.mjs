@@ -51,7 +51,7 @@ const TAKE_HOME_DESCRIPTION = 'Take-home pay in AUD from one salary for a full i
   + 'contributions. With otherSchedule it also gives, for 2024-25 to 2026-27, the amount to withhold from one payment under '
   + 'another schedule (daily and casual, Schedule 2, 3, 4, 6, 9, 10, 14 or 15, or no ABN quoted): the amounts and rates the '
   + 'australian-accounting command gives, with incomeYear as its year; inputs a schedule does not take are refused. Schedule 14 also takes '
-  + 'study_loan, which the command does not. studyLoan sets study_loan under Schedules 9 and 14 for 2026-27, or for 2025-26 with a pay_date; '
+  + 'study_loan, which the command does not. studyLoan sets study_loan under Schedules 9 and 14 for 2026-27, or for 2025-26 with a pay_date from 24 September 2025; '
   + 'otherwise a note says the amount leaves the loan out. '
   + `Sources on ${INDIVIDUAL}take-home-pay/.`;
 
@@ -61,6 +61,10 @@ const SCHEDULE_AMOUNTS = ['earnings', 'payment', 'gst_included', 'supply_total_e
   'payments_before', 'tax_offsets'];
 /** The commands to which Schedule 8's study loan component is added: Schedules 9 and 14. */
 const LOAN_SCHEDULES = ['seniors-pensioners-withholding', 'upward-variation-withholding'];
+
+/** Whether Schedule 8 has rates for a pay: all of 2026-27, and 2025-26 from 24 September 2025.
+ * @param {string} incomeYear @param {unknown} payDate */
+const hasLoanRates = (incomeYear, payDate) => incomeYear === '2026-27' || (incomeYear === '2025-26' && String(payDate ?? '') >= '2025-09-24');
 /** The take-home pay tool's otherSchedule: an australian-accounting withholding command and its inputs. @param {string[]} commands */
 const otherScheduleSchema = (commands) => record({
   command: choice(commands, 'The australian-accounting command for the schedule.'),
@@ -237,7 +241,11 @@ export function takeHomePayTool(takeHomePay, payYears, withholdingSchedule, comm
       }
       const { command, ...scheduleInput } = otherSchedule ?? {};
       // A study loan stated for the person counts under a schedule that takes one and has Schedule 8 rates for the pay.
-      if (studyLoan && LOAN_SCHEDULES.includes(command) && (incomeYear === '2026-27' || scheduleInput.pay_date)) scheduleInput.study_loan ??= true;
+      // Without them the loan is left out, and so is the pay date, which a schedule takes only for the loan.
+      if (studyLoan && LOAN_SCHEDULES.includes(command) && scheduleInput.study_loan === undefined) {
+        if (hasLoanRates(incomeYear, scheduleInput.pay_date)) scheduleInput.study_loan = true;
+        else delete scheduleInput.pay_date;
+      }
       const other = otherSchedule ? withholdingSchedule(command, { ...scheduleInput, year: incomeYear, scope_confirmed: true }) : null;
       const r = takeHomePay({ year: incomeYear, residency, salary, period: payPeriod, includesSuper,
         sacrifice: salarySacrifice, studyLoan, hospitalCover: privateHospitalCover, datedPay, payslipWithheld });

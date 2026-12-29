@@ -186,6 +186,15 @@ test('the take-home pay WebMCP tool works another schedule beside the year', asy
   for (const incomeYear of ['2024-25', '2025-26']) assert.equal((await earlier(incomeYear)).note, 'The amount leaves out any study loan component.', incomeYear);
   const dated = await earlier('2025-26', { pay_date: '2025-10-01' });
   assert.deepEqual([dated.note, Number(dated.amounts.study_loan_component) > 0], [undefined, true]);
+  const nine = { command: 'seniors-pensioners-withholding', earnings: '3000', pay_period: 'fortnightly', status: 'single', medicare_levy_exemption: 'none' };
+  const senior = async (/** @type {boolean} */ studyLoan) => Number((await tool.execute({ incomeYear: '2026-27', residency: 'resident', salary: '3000',
+    payPeriod: 'fortnight', studyLoan, otherSchedule: nine })).otherSchedule.amounts.study_loan_component) > 0;
+  assert.deepEqual([await senior(true), await senior(false)], [true, false]);
+  // Schedule 8's 2025-26 rates start on 24 September 2025, and there are none for 2024-25.
+  for (const [incomeYear, pay_date, note] of [['2025-26', '2025-09-24', undefined], ['2025-26', '2025-09-23', 'The amount leaves out any study loan component.'],
+    ['2024-25', '2024-10-01', 'The amount leaves out any study loan component.']]) {
+    assert.equal((await earlier(String(incomeYear), { pay_date })).note, note, String(pay_date));
+  }
   await assert.rejects(tool.execute({ ...input, otherSchedule: { command: 'no-abn-withholding', abn: true } }), /abn is not an input of this tool/);
   await assert.rejects(tool.execute({ ...input, otherSchedule: { command: 'no-abn-withholding', payment: '100' } }), /gst_included is required/);
 });
