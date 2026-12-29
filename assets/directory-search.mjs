@@ -23,7 +23,7 @@ const aliases = new Map(Object.entries({
   'first-home-owner-grant': ['first home buyer', 'FHOG'],
   'ftb-part-b': ['FTB', 'family tax benefit', 'Centrelink'],
   'fuel-tax-credits': ['diesel rebate', 'fuel rebate'],
-  'general-interest-charge': ['GIC', 'ATO interest'],
+  'general-interest-charge': ['GIC', 'ATO interest', 'SIC rate', 'shortfall interest charge'],
   'gic-payment-plan': ['ATO payment plan'],
   'gst': ['GST rate'],
   'help-indexation': ['HECS debt indexation'],

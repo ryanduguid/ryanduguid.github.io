@@ -2938,6 +2938,28 @@ test('the GIC engine uses the CSV rates, and the pages name the month its table 
   assert.deepEqual([...page.matchAll(/July 1999 to (\w+ \d{4})/g)].map((m) => m[1]), [end, end]);
 });
 
+// SIC is the base interest rate plus 3 points and GIC the base plus 7 (Taxation Administration Act 1953, Schedule 1, s 280-105, and s 8AAD).
+test('the pages that state a SIC rate give the latest GIC rate less 4 points', () => {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8').replace(/\s+/g, ' '); // eslint-disable-line security/detect-non-literal-fs-filename -- fixed pages of this repository
+  const [now, before] = gicRows.map((row) => {
+    const annual = Math.round(Number(row.annual_rate_percent) * 100) - 400;
+    const year = Number(row.quarter_start.slice(0, 4));
+    const start = new Date(`${row.quarter_start}T00:00:00Z`);
+    const month = (date) => date.toLocaleDateString('en-AU', { month: 'long', timeZone: 'UTC' });
+    return {
+      annual: `${(annual / 100).toFixed(2)}%`,
+      daily: `${(annual / 100 / (year % 4 === 0 ? 366 : 365)).toFixed(8)}%`,
+      quarter: `${month(start)} to ${month(new Date(`${row.quarter_end}T00:00:00Z`))} ${year}`,
+    };
+  });
+  assert.deepEqual([now.annual, now.daily, before.annual, before.daily], ['7.93%', '0.02172603%', '7.51%', '0.02057534%'], 'as the ATO lists them');
+  const page = read('rates/general-interest-charge/index.html');
+  assert.ok(page.includes(`<strong>${now.annual} a year (${now.daily} a day) for ${now.quarter}.</strong>`));
+  assert.ok(page.includes(`For ${before.quarter} the rate was ${before.annual} a year (${before.daily} a day). The SIC rate`));
+  assert.ok(read('rates/index.html').includes(`shortfall interest charge (SIC) is 4 points lower, at ${now.annual}.`));
+  assert.ok(read('_includes/calculators/ato-penalties-interest.html').includes(`(${now.annual} a year for ${now.quarter})`));
+});
+
 // The rate page's example: $10,000 unpaid for the 92 days of October to December 2026 at 11.51%.
 test('the GIC rate page example compounds 92 days of the October to December 2026 rate', () => {
   const grown = (1000000n * 3651151n ** 92n * 2n + 3650000n ** 92n) / (2n * 3650000n ** 92n);
