@@ -139,6 +139,7 @@ industry/rail-freight-and-passenger-transport/monorail-operation-assets-power-tr
 industry/ready-mixed-concrete-manufacturing/bins	Ready-mixed: Bins, not concrete bins
 industry/rental-and-hiring-services-except-real/vehicles-having-a-gross-vehicle-mass-greater-than-3-tonnes	Campervans over 3 tonnes or 4WD (Rental)
 industry/rental-and-hiring-services-except-real/vehicles-having-a-gross-vehicle-mass-of-3-tonnes-or-less	Campervans of 3 tonnes or less (Rental)
+industry/residential-property-operators/outdoor-assets-furniture-freestanding	Outdoor furniture, freestanding
 industry/residential-property-operators/pressurisation-and-extraction-fans	Pressurisation and extraction fans
 industry/rigid-and-semi-rigid-polymer-product/expanded-polystyrene-and-expanded-polypropylene-moulding	Expanded polystyrene moulding machines
 industry/rigid-and-semi-rigid-polymer-product/expanded-polystyrene-and-expanded-polypropylene-moulds	Expanded polystyrene moulds (Rigid)
@@ -185,3 +186,5 @@ industry/water-transport-and-support-services/fishing-vessels-longer-than-10-met
 industry/water-transport-and-support-services/fishing-vessels-not-longer-than-10-metres	Fishing vessels: 10 metres or less
 industry/water-transport-and-support-services/passenger-vessels-longer-than-10-metres	Passenger vessels over 10 metres
 industry/water-transport-and-support-services/passenger-vessels-not-longer-than-10-metres	Passenger vessels: 10 metres or less
+industry/water-transport-and-support-services/work-vessels-longer-than-10-metres	Work vessels over 10 metres
+industry/water-transport-and-support-services/work-vessels-not-longer-than-10-metres	Work vessels: 10 metres or less

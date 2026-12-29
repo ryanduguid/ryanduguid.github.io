@@ -5,11 +5,12 @@
 use super::figures::{date, diminishing_value, prime_cost, years};
 use super::group::{ending, opening, trail_to_group, trail_to_index};
 use super::head::{TITLE_MAX, cut, esc, fit, fit_end};
-use super::industry_meta::core_name;
+use super::industry_meta::{core_name, mentions_phrase};
 use super::load::{Entry, Group, Source, Table};
 use super::site::{RowRef, Site, group_name, key};
 use super::{Trail, notes, table};
 use crate::effective_life::Life;
+use std::cmp::Reverse;
 
 /// The longest description the site's checks allow without a warning, in characters.
 pub const DESCRIPTION_MAX: usize = 160;
@@ -409,6 +410,48 @@ pub fn description_candidates(
     } else {
         [spelled_out, shorter].concat()
     }
+}
+
+/// Puts the descriptions that show the row's nearest heading first where the row's own words may
+/// not say which asset it is: the heading names an asset ('Battery chargers: Other') and not a
+/// class of assets ('Packaging assets'), the row is 1 word, or its name opens the name of another
+/// row of the group with a different life. Those that show the industry too come before the rest,
+/// then, for a row that shares its name, those that show the most of the heading and the row.
+pub fn heading_first(descriptions: &mut [String], group: &Group, entry: &Entry) {
+    let row = core_name(entry.text());
+    let place = place(group);
+    let Some(heading) = headings(group, entry).pop() else {
+        return;
+    };
+    let heading_core = core_name(&heading);
+    if mentions_phrase(&row, &heading_core) {
+        return;
+    }
+    let shares_name = group.entries.iter().any(|other| {
+        other.life.is_some() && other.life != entry.life && redundant_heading(&row, other.text())
+    });
+    if !shares_name && row.contains(' ') && mentions_phrase(&heading_core, "assets") {
+        return;
+    }
+    let industry = match group.table {
+        Table::A => place.split_whitespace().next(),
+        Table::B => None,
+    };
+    descriptions.sort_by_cached_key(|text| {
+        // A part that also opens the industry's name shows the industry.
+        let shown = text
+            .split(": ")
+            .filter(|part| heading.starts_with(part) && !place.starts_with(part))
+            .map(str::len)
+            .max()
+            .filter(|_| text.contains(&row))
+            .unwrap_or(0);
+        Reverse((
+            shown > 0,
+            industry.is_none_or(|word| mentions_phrase(text, word)),
+            shares_name.then(|| (shown, text.contains(entry.text()))),
+        ))
+    });
 }
 
 /// Compact quoted wording for `<p class="lead-note">` only, keeping leads within the

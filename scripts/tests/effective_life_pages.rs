@@ -1430,6 +1430,23 @@ fn titles_and_descriptions_keep_the_row_or_mark_the_cut() {
             "Ultrasound systems (Veterinary services), depreciation: 5 years",
             "Ultrasound systems (Veterinary services): life 5 years, prime cost 20.00%",
         ),
+        // A row whose own words do not name the asset shows its heading.
+        (
+            "industry/other-warehousing-and-storage-services/other",
+            "Other (Other warehousing and storage), depreciation: 10 years",
+            "Battery chargers: Other (Other warehousing): life 10 years",
+        ),
+        (
+            "industry/electricity-supply/above-ground",
+            "Above ground (Electricity supply), depreciation: 45 years",
+            "Distribution lines: Above ground (Electricity): life 45 years",
+        ),
+        // 2 rows of 1 industry with the same name and different lives show their headings.
+        (
+            "industry/oil-and-fat-manufacturing/edible-oil-or-fat-blended-pipes-and-pipelines",
+            "Pipes and pipelines (Oil and fat), depreciation: 25 years",
+            "Support assets: Pipes and pipelines (Oil and fat): life 25 years",
+        ),
         // A row with a name of its own shows it in both.
         (
             "industry/waste-treatment-and-disposal-services/forklifts-not-used-in-waste-handling",
@@ -1636,9 +1653,10 @@ fn every_title_and_h1_is_complete_and_no_group_description_cuts_its_place() {
         wrong.len(),
         &wrong[..wrong.len().min(12)]
     );
-    // 'life' alone is for a description that otherwise cuts its row or industry name.
+    // 'life' alone is for a description that otherwise cuts its row or industry name, loses the
+    // heading that says which asset it is or cuts the name chosen for its title.
     assert!(
-        life_alone <= 1350,
+        life_alone <= 1850,
         "{life_alone} row descriptions do not say 'effective life'"
     );
 }

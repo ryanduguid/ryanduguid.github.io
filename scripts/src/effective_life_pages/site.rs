@@ -111,11 +111,12 @@ impl<'a> Site<'a> {
         for ((page, title), options) in plan.pages.iter().zip(&titles).zip(&mut descriptions) {
             if let Kind::Asset(at) = page.kind {
                 let entry = self_entry(data, (page.group, at));
+                options.extend(asset::description_from_title(title, entry));
+                asset::heading_first(options, &data.groups[page.group], entry);
                 // A name chosen for the title names the row in the description too.
                 if title_names::find(&page.url).is_some() {
                     options.splice(0..0, asset::whole_title_descriptions(title, entry));
                 }
-                options.extend(asset::description_from_title(title, entry));
             } else if matches!(page.kind, Kind::Group) {
                 options.push(format!("{title}: every row with its prime cost and diminishing value rates and last update date."));
             }
