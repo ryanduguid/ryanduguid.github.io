@@ -56,7 +56,7 @@ const optMoneyQ = (entry) => (entry === undefined ? null : q(money(entry.dec), 1
 /** @param {boolean} needed @param {Field | undefined} entry @param {string} key @param {string} why */
 function when(needed, entry, key, why) {
   if (needed && entry === undefined) refuse('input.missing_field', `${key} is required ${why}.`);
-  if (!needed && entry !== undefined) refuse('input.field_unknown', `${key} is an input only ${why}`);
+  if (!needed && entry !== undefined) refuse('input.field_unknown', `${key} is an input only ${why}.`);
   return entry;
 }
 
@@ -121,8 +121,8 @@ function readStatedDeduction(fields, place, iw, eiw) {
   const allowed = needed || place === 'qld' || place === 'sa' || ((place === 'vic' || place === 'act') && iw.p !== 0n);
   const entry = fields.get('stated_deduction');
   if (needed || !allowed) {
-    const why = 'when required or optional for the jurisdiction and interstate facts';
-    when(needed, entry, 'stated_deduction', why);
+    when(needed, entry, 'stated_deduction', needed ? 'in the Northern Territory, and in Western Australia with interstate wages'
+      : 'in the Northern Territory, Queensland and South Australia, and in Western Australia, Victoria and the ACT with interstate wages');
   }
   return optMoneyQ(entry);
 }

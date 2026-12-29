@@ -166,7 +166,8 @@ export function salaryDividendTool(kit, salaryDividend) {
       + 'for 2021-22 to 2026-27 in AUD when all company profit is paid out: company tax (25% base rate entity or 30%), '
       + 'franking credit, owner income tax and Medicare levy (with the $1,000 standard deduction from 2026-27), 15% super '
       + 'contributions tax and Division 293 tax, cash and super kept after tax, and the split that keeps the most. Assumes '
-      + 'private hospital cover and no other concessional contributions, work deductions, study loans or retained profits.',
+      + 'private hospital cover and no other concessional contributions, work deductions, study loans or retained profits, '
+      + 'and leaves out the low income super tax offset, up to $500 back on the contributions tax.',
     inputSchema: record({
       incomeYear: choice(SALARY_DIVIDEND_YEARS, 'Income year from 2021-22 to 2026-27.'),
       companyProfit: text('cost', 'Company taxable profit before the owner\'s salary and super guarantee, in AUD.'),

@@ -22,7 +22,7 @@ import { fhss } from '../assets/fhss-result.mjs';
 import { workExpenses, workExpensesYears } from '../assets/work-expenses-result.mjs';
 import { governmentSuperAmounts, governmentSuperYears } from '../assets/government-super-result.mjs';
 import { PENSION_MINIMUM_YEARS, pensionMinimum } from '../assets/pension-minimum.mjs';
-import { MAX_PERIODS, RESIDENCY_YEARS, residencyDays } from '../assets/residency-days.mjs';
+import { MAX_PERIODS, RESIDENCY_YEARS, daysOutside, residencyDays } from '../assets/residency-days.mjs';
 import { LODGMENT_YEARS, STATED, lodgmentAnswer, lodgmentRequired } from '../assets/lodgment-required.mjs';
 import { HELP_INDEXATION_YEARS, MAX_ENTRIES, helpIndexation } from '../assets/help-indexation.mjs';
 import { CAUSES, ESS_YEARS, MAX_INTERESTS, essDiscount } from '../assets/ess-discount.mjs';
@@ -503,7 +503,7 @@ const individual = {
   ...governmentSuperTools({ governmentSuperAmounts, governmentSuperYears }),
   ...pensionMinimumTools({ pensionMinimum, PENSION_MINIMUM_YEARS }),
   ...transferBalanceTools({ ATO_TABLE_5, CHARGE_YEARS, GIC_TABLE_END, RELEASE_YEARS, TBA_KINDS, TBA_YEARS, dayOf, excessContributions, label, transferBalance, yearOf }),
-  ...residencyDaysTools({ MAX_PERIODS, RESIDENCY_YEARS, residencyDays }),
+  ...residencyDaysTools({ MAX_PERIODS, RESIDENCY_YEARS, daysOutside, residencyDays }),
   ...lodgmentRequiredTools({ LODGMENT_YEARS, STATED, lodgmentAnswer }),
   ...dbIncomeCapTools({ DB_INCOME_CAP_YEARS, definedBenefitIncomeCap }),
   ...foreignPensionTools({ FOREIGN_PENSION_YEARS, foreignPensionUpp }),
@@ -2867,6 +2867,12 @@ test('residency day count tool counts broken periods, leap years and the excepti
   const leap = await tool.execute({ incomeYear: '2023-24', usualPlaceOfAbodeOutsideAustralia: false, intendsToTakeUpResidence: false,
     periods: [{ arrival: '2023-01-01', departure: '2023-12-31' }, { arrival: '2023-12-01', departure: '2023-12-31' }] });
   assert.deepEqual([leap.daysInYear, leap.daysNeeded, leap.daysInAustralia, leap.test183Met], [366, 184, 184, true]);
+  assert.deepEqual([page.daysOutsideYearNotCounted, leap.daysOutsideYearNotCounted], [0, 181]);
+  await assert.rejects(tool.execute({ incomeYear: '2024-25', usualPlaceOfAbodeOutsideAustralia: false, intendsToTakeUpResidence: false,
+    periods: [{ arrival: '2024-07-01', departure: '2024-07-02' }, { arrival: '2025-07-01', departure: '2025-09-30' }] }),
+  { message: 'Period 2 falls outside 2024-25 (1 July 2024 to 30 June 2025): check the dates or the income year.' });
+  await assert.rejects(tool.execute({ incomeYear: '2024-25', usualPlaceOfAbodeOutsideAustralia: false, intendsToTakeUpResidence: false,
+    periods: [{ arrival: '2024-06-01', departure: '2024-06-30' }] }), /Period 1 falls outside 2024-25/);
   await assert.rejects(tool.execute({ incomeYear: '2025-26', usualPlaceOfAbodeOutsideAustralia: false, intendsToTakeUpResidence: false,
     periods: [{ arrival: '2026-01-02', departure: '2026-01-01' }] }), /ends before it starts/);
   await assert.rejects(tool.execute({ incomeYear: '2025-26', usualPlaceOfAbodeOutsideAustralia: false, intendsToTakeUpResidence: false,
@@ -3116,7 +3122,7 @@ test('SMSF tax, trading stock, prepaid expenses and alcohol excise tools return 
     incurred: '2026-03-01', serviceStart: '2026-03-01', serviceEnd: '2027-02-28' });
   assert.deepEqual([prepaid.treatment, prepaid.deductionThisYear, prepaid.deductionLaterYears, prepaid.eligibleServicePeriod.days],
     ['apportioned_82kzmd', '8021.92', '15978.08', 365]);
-  const excise = await tools['alcohol-excise'].execute({ financialYear: '2026-27', lines: [
+  const excise = await tools['alcohol-excise'].execute({ financialYear: '2026-27', remissionUsedThisYear: '0', lines: [
     { date: '2026-09-01', product: 'beer', volumeLitres: '5000', strengthPercent: '4.8', containerLitres: '50' },
     { date: '2026-10-15', product: 'spirit', volumeLitres: '400', strengthPercent: '40', remission: true }] });
   assert.deepEqual([excise.exciseDuty, excise.netDuty, excise.amounts.remission, excise.returnLines.map((line) => line.subitem)],

@@ -112,6 +112,13 @@ function periodEnd(facts, to) {
 const outsidePeriod = (n, from, to) => `Check the date of replacement asset ${n}: it must be in the replacement asset period, `
   + `${longDay(from)} to ${longDay(to)} (ITAA 1997 s 104-190(1A)).`;
 
+/** The command's refusal of a replacement asset's date with that last day, or null for any other refusal.
+ * @param {string} message @param {Record<string, any>} facts */
+export function periodRefusal(message, facts) {
+  const [, late, from, to] = /^replacement asset (\d+): date must be in the replacement asset period, (\S+) to (\S+) /.exec(message) ?? [];
+  return late ? outsidePeriod(late, from, periodEnd(facts, to)) : null;
+}
+
 /** A small business result with that last day, refusing a replacement asset dated after it.
  * @param {import('./cgt-rollover.mjs').CgtRolloverResult} r @param {Record<string, any>} facts */
 export function endPeriod(r, facts) {
@@ -196,11 +203,8 @@ function rolloverRefusal(error, value, aud) {
   if (message.startsWith('transferor_acquired must')) return say('Enter a date the transferor acquired the asset on or before the CGT event date.', 'mb-acquired');
   if (message.startsWith('The liabilities the company undertakes')) return say(message.replace(/[\d.]+(?=, (?:exceed|allows))/g, (n) => aud(Number(n))), 'co-liabilities');
   if (message.startsWith('facts: assets')) return value('co-assets').trim() ? say('The disposal scope is 1 asset: list only that asset.', 'co-assets') : say('Enter the assets disposed of, one per line.', 'co-assets');
-  const [, late, from, to] = /^replacement asset (\d+): date must be in the replacement asset period, (\S+) to (\S+) /.exec(message) ?? [];
-  if (late) {
-    const facts = { last_cgt_event: value('sb-last-event'), earnout_latest_due: value('sb-earnout-due') };
-    return say(outsidePeriod(late, from, periodEnd(facts, to)), 'sb-replacement-assets');
-  }
+  const outside = periodRefusal(message, { last_cgt_event: value('sb-last-event'), earnout_latest_due: value('sb-earnout-due') });
+  if (outside) return say(outside, 'sb-replacement-assets');
   const [, list, n, cell] = /^(replacement asset|asset) (\d+): (\w+) must be (?:a |one )/.exec(message) ?? [];
   if (!list) return error;
   return say(`Check the ${CELL_WORDS.get(cell) ?? cell.replaceAll('_', ' ')} of ${list} ${n}: write each line in the order the label gives, with | between.`, list === 'asset' ? 'co-assets' : 'sb-replacement-assets');

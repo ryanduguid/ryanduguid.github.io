@@ -7,7 +7,7 @@ import {
   calculatorTools, fhssTools, governmentSuperTools, individualTaxTools, lodgmentRequiredTools, pensionMinimumTools, residencyDaysTools, crystallisationTools, dbIncomeCapTools, foreignPensionTools, scholarshipTools, transferBalanceTools,
   workExpensesTools, helpIndexationTools, essDiscountTools,
 } from '../../assets/webmcp-tools.mjs';
-import { MAX_PERIODS, RESIDENCY_YEARS, residencyDays } from '../../assets/residency-days.mjs';
+import { MAX_PERIODS, RESIDENCY_YEARS, daysOutside, residencyDays } from '../../assets/residency-days.mjs';
 import { DB_INCOME_CAP_YEARS, definedBenefitIncomeCap } from '../../assets/defined-benefit-income-cap.mjs';
 import { FOREIGN_PENSION_YEARS, foreignPensionUpp } from '../../assets/foreign-pension-upp.mjs';
 import { COMMONWEALTH_PAYMENTS, PAYMENT_TYPES, SCHOLARSHIP_YEARS, scholarshipExemption } from '../../assets/scholarship-exemption.mjs';
@@ -645,9 +645,9 @@ void pensionMinimumTools({ pensionMinimum, PENSION_MINIMUM_YEARS })['pension-min
 void transferBalanceTools({ ATO_TABLE_5, CHARGE_YEARS, GIC_TABLE_END, RELEASE_YEARS, TBA_KINDS, TBA_YEARS, dayOf, excessContributions, label, transferBalance, yearOf })['transfer-balance'].execute({ calculation: 'concessional_charge', incomeYear: '2020-21', additionalTax: '1000', taxDueDate: '2021-12-01' });
 // @ts-expect-error pensionMinimumTools requires PENSION_MINIMUM_YEARS alongside pensionMinimum.
 pensionMinimumTools({ pensionMinimum });
-void residencyDaysTools({ MAX_PERIODS, RESIDENCY_YEARS, residencyDays })['residency-days'].execute({ incomeYear: '2025-26', periods: [{ arrival: '2025-07-01', departure: '2025-09-30' }], usualPlaceOfAbodeOutsideAustralia: false, intendsToTakeUpResidence: false });
+void residencyDaysTools({ MAX_PERIODS, RESIDENCY_YEARS, daysOutside, residencyDays })['residency-days'].execute({ incomeYear: '2025-26', periods: [{ arrival: '2025-07-01', departure: '2025-09-30' }], usualPlaceOfAbodeOutsideAustralia: false, intendsToTakeUpResidence: false });
 // @ts-expect-error residencyDaysTools requires MAX_PERIODS alongside the years and residencyDays.
-residencyDaysTools({ RESIDENCY_YEARS, residencyDays });
+residencyDaysTools({ RESIDENCY_YEARS, daysOutside, residencyDays });
 void helpIndexationTools({ HELP_INDEXATION_YEARS, MAX_ENTRIES, helpIndexation })['help-indexation'].execute({ incomeYear: '2025-26', previousAccumulatedDebt: '30000', voluntaryRepayments: [{ date: '2026-05-01', amount: '500' }] });
 // @ts-expect-error helpIndexationTools requires MAX_ENTRIES alongside the years and helpIndexation.
 helpIndexationTools({ HELP_INDEXATION_YEARS, helpIndexation });

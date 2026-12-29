@@ -177,7 +177,7 @@ export function alcoholExciseTool(kit, alcoholExcise, years) {
     inputSchema: record({
       financialYear: choice([...years], `Financial year, ${years[0]} to ${years.at(-1)}.`),
       lines: { type: 'array', maxItems: 1000, items: line, description: 'Each delivery of goods of one kind (1 to 1,000).' },
-      remissionUsedThisYear: text('trillionCost', 'With a remission line: remission, rebates and refunds already used in the year, in AUD.'),
+      remissionUsedThisYear: text('trillionCost', 'Required with a remission line: remission, rebates and refunds already used in the year, in AUD; "0" if none.'),
       manufacturerFrom: text('date', 'With a remission line: the day the business first became an alcohol manufacturer, if in the year.'),
       dutyPaid: { type: 'boolean', description: 'With a remission line: true when the duty was paid and is to be refunded on application.' },
       scopeConfirmed: { type: 'boolean', description: 'Optional scope confirmation; false refuses.' },
@@ -191,7 +191,7 @@ export function alcoholExciseTool(kit, alcoholExcise, years) {
       /** @type {Record<string, unknown>} */
       const call = { lines, year: input.financialYear, scope_confirmed: input.scopeConfirmed ?? true };
       if (lines.some((x) => x.remission === true)) {
-        call.remission_used_this_year = input.remissionUsedThisYear ?? '0';
+        if (input.remissionUsedThisYear !== undefined) call.remission_used_this_year = input.remissionUsedThisYear;
         if (input.manufacturerFrom !== undefined) call.manufacturer_from = input.manufacturerFrom;
         if (input.dutyPaid !== undefined) call.duty_paid = input.dutyPaid;
       }

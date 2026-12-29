@@ -118,7 +118,9 @@ export function fbtPropertyTool(kit, fbtProperty) {
       + 'the employee\'s remaining $1,000 in-house reduction (s 62, excluding salary packaging). Refuses fields '
       + 'belonging to another valuation rule and deductions exceeding the employee\'s contribution. Stops at '
       + 'taxable value without gross-up or FBT, and does not cover airline transport, car property benefits or '
-      + 'Division 13 exemptions.',
+      + 'Division 13 exemptions. The otherwise deductible reduction needs the employee\'s declaration before the '
+      + 'declaration date (s 44(1)(c)), unless the benefit is an exclusive employee benefit or under a recurring fringe '
+      + 'benefit declaration.',
     inputSchema: record({
       method: choice(PROPERTY_METHODS, 'Property valuation rule under s 42(1) or s 43.'),
       price: text('cost', 'Price-based rules and in-house-acquired: lowest trade/public price, arm\'s length purchase price, cost price or third-party expenditure including GST, in AUD.'),

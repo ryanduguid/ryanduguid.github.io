@@ -171,6 +171,8 @@ export function fbtCarTool(kit, calculate) {
       const operating = method === 'operating';
       requireWhen(operating, operatingCosts, 'operatingCosts', 'when method is "operating"');
       requireWhen(operating, businessUsePercent, 'businessUsePercent', 'when method is "operating"');
+      // A nil cost price makes the statutory value nil, so it would always seem to win the comparison.
+      if (operating) requireAboveNil(input, ['costPrice']);
       const isEv = vehicleKind !== 'other';
       requireWhen(isEv, electricCar, 'electricCar', 'when vehicleKind is an electric or plug-in hybrid car');
       const grossUp = gstCreditEntitled ? FBT_CAR_YEAR.type1GrossUp : FBT_CAR_YEAR.type2GrossUp;
@@ -231,7 +233,10 @@ export function fbtCarParkingTool(kit, fbtCarParking) {
       + 'Division 10A methods: commercial parking station (s 39C), market value (s 39D), average cost (s 39DA), '
       + '12-week register (s 39GB, valid up to 5 years from 2023 to 2027) or spaces (ss 39FA-39FB). Refuses fields '
       + 'belonging to another method and spaces calculations when the first business day fee does not exceed the '
-      + 'threshold. Stops at taxable value without gross-up, FBT or exemptions such as s 58GA.',
+      + 'threshold. Stops at taxable value without gross-up, FBT or exemptions such as s 58GA. Does not check that a '
+      + 'register stayed valid (a rise of more than 10% in car parking benefits ends it, s 39GF(3)) or that the numbers of '
+      + 'employees and spaces are representative (s 39FB(6)). Contributions come off in total, so value separately a '
+      + 'benefit whose contribution is more than its value.',
     inputSchema: record({
       method: choice(['station', 'market', 'average', 'register', 'spaces'], 'Car parking valuation method under Division 10A.'),
       firstBusinessDayFee: text('cost', 'Highest of the lowest all-day fees of commercial parking stations within 1 km on 1 April 2026, in AUD.'),

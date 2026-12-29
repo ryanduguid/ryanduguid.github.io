@@ -250,6 +250,7 @@ export function interestByIncomeYear(terms, schedule = financeSchedule(terms)) {
     years.set(year, (years.get(year) ?? 0n) + value);
   };
   for (const row of [...schedule.rows, ...(schedule.balloonRow ? [schedule.balloonRow] : [])]) {
+    if (row.date > '2099-12-31') throw fieldError('Enter an earlier start date: the last payment, balloon or residual falls after 31 December 2099.', 'start');
     const to = startDay(row.date);
     // The period before the payment: one payment interval back, from the start date's day.
     const from = periodsAfter(start, (terms.timing === 'advance' ? row.period - 1 : row.period) - 1, terms.frequency);

@@ -300,6 +300,9 @@ function buildWcInput(input) {
   if (input.place === 'AU-SA' && input.saFirstFullYear === true && input.saClaimsCosts !== undefined) {
     throw new Error('saClaimsCosts does not apply in the employer\'s first full financial year registered.');
   }
+  if (input.place === 'AU-SA' && !input.saFirstFullYear && input.saClaimsCosts === undefined) {
+    throw new Error('saClaimsCosts is required for "AU-SA" when saFirstFullYear is false; send "0" if there were none.');
+  }
   const {
     apprenticeWages = '0', actualWages = '', nswDustDiseasesRatePercent = '', nswSafeEmployerRewardPercent = '0',
     vicEmployerType = 'new', vicDaysRegistered = 365, qldPolicyStart = 'q1', saClaimsCosts = '0',
@@ -336,7 +339,8 @@ export function workersCompensationTool(kit, calculate) {
       + 'duty and optional actual-wages adjustment. Applies small-employer methods for NSW (icare), Victoria (WorkSafe new '
       + 'or small), Queensland (new 2026-27 policy) and South Australia (ReturnToWorkSA), and rate times wages plus GST for '
       + 'WA, Tasmania, ACT and NT. Holds no rate table and refuses grouped employers in statutory schemes, experience-rated '
-      + 'premiums, fields belonging to another scheme and other policy years.',
+      + 'premiums, fields belonging to another scheme and other policy years. A South Australian total is before the work '
+      + 'health and safety fee, which carries no GST.',
     inputSchema: record({
       place: choice(Object.keys(calculate.WC_SCHEMES), 'State or territory scheme, for example "AU-NT" or "AU-NSW".'),
       estimatedWages: text('cost', 'Estimated wages for the 2026-27 policy period in AUD.'),
@@ -351,7 +355,7 @@ export function workersCompensationTool(kit, calculate) {
       vicExcessBuyout: { type: 'boolean', description: 'Victoria only: true when the excess is bought out (+10%); false when omitted.' },
       qldPolicyStart: choice(['q1', 'q2', 'q3', 'q4', 'existing'], 'Queensland only: policy start quarter in 2026-27 ("q1" to "q4") or "existing" (refused).'),
       saFirstFullYear: { type: 'boolean', description: 'South Australia only: true for the employer\'s first full financial year registered.' },
-      saClaimsCosts: text('cost', 'South Australia (when saFirstFullYear is false): claims costs in AUD; "0" when omitted.'),
+      saClaimsCosts: text('cost', 'South Australia only, required when saFirstFullYear is false: claims costs in AUD; "0" if none.'),
     }, ['place', 'estimatedWages', 'ratePercent']),
     run(input) {
       const r = calculate.workersCompensation(buildWcInput(input));

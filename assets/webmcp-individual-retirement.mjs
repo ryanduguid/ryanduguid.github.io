@@ -158,7 +158,9 @@ export function transferBalanceTool(kit, engine) {
     description: 'Retirement transfer balance account in AUD from 1 July 2017 to 30 June 2027 (general and indexed '
       + `personal cap, excess earnings at published GIC rates to ${engine.GIC_TABLE_END} and 15% or 30% tax), excess concessional `
       + 'contributions charge (2013-14 to 2020-21) or release of excess non-concessional contributions (2013-14 to '
-      + '2025-26). Refuses reversionary, child, defined benefit and structured settlement events and Commissioner notices.',
+      + '2025-26). Refuses reversionary, child, defined benefit and structured settlement events and Commissioner notices. '
+      + 'Results are estimates: an account in excess on the last day keeps accruing earnings until the excess is removed, a '
+      + 'release assumes the whole amount is released, and an ATO determination can differ by some dollars.',
     inputSchema: tbaSchema(kit, engine),
     run(input) {
       checkModeFields(input, input.calculation, TBA_ALLOWED, TBA_REQUIRED, TBA_COMMON);

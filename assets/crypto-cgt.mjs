@@ -386,12 +386,13 @@ function readCall(call) {
     if (received) parcels.push(received);
     disposals.push(disposal);
   }
+  // Before the parcels, as a swap after the year brings in a parcel acquired after it.
+  const late = disposals.find((d) => d.date > last);
+  if (late) conflict(`disposal ${late.n}: its contract is after the ${year} income year ended (s 104-10(3)).`);
   for (const [i, parcel] of parcels.entries()) {
     if (parcels.slice(0, i).some((p) => p.id === parcel.id)) conflict(`parcel ${i + 1}: the name ${parcel.id} is used twice.`);
     if (parcel.acquired > last) conflict(`parcel ${i + 1}: it was acquired after the ${year} income year ended.`);
   }
-  const late = disposals.find((d) => d.date > last);
-  if (late) conflict(`disposal ${late.n}: its contract is after the ${year} income year ended (s 104-10(3)).`);
   return { year, first, last, fraction, company, others, parcels, disposals };
 }
 

@@ -14,16 +14,15 @@ const FIELD_REFUSALS = [['Enter a whole number between 2 and ', 'spread'], ['Ent
   ['Enter a back payment for earlier pays', 'additional'],
   ['Enter normal earnings to date that include', 'year-to-date']];
 
-/** The engine's result, its refusal marking the field.
- * @param {(name: string) => string} value @param {Parameters<typeof bonusWithholding>[0]} bonus */
-function worked(value, bonus) {
+/** The engine's result, its refusal marking the field. @type {typeof bonusWithholding} */
+function worked(bonus) {
   try {
     return bonusWithholding(bonus);
   } catch (error) {
     const refused = /** @type {Error} */ (error);
     const { [bonus.period]: pays } = PAYS;
     // The engine's limit is on a year of this pay, which its words do not say.
-    if (refused.message.startsWith('Enter an amount between 0 and ') && Number(value('earnings')) * pays > 1e9) {
+    if (refused.message.startsWith('Enter an amount between 0 and ') && Number(bonus.earnings) * pays > 1e9) {
       throw fieldError('Enter gross earnings this pay that come to no more than $1,000,000,000 over a year.', 'earnings');
     }
     if (refused.message.startsWith('Enter an amount between 0 and ') && bonus.method === 'A') {
@@ -37,7 +36,7 @@ function worked(value, bonus) {
 export function result(value, aud) {
   const period = value('period');
   const loan = value('study-loan') === 'yes';
-  const r = worked(value, { period, residency: value('residency'), studyLoan: loan, method: value('method'),
+  const r = worked({ period, residency: value('residency'), studyLoan: loan, method: value('method'),
     earnings: value('earnings'), additional: value('additional'), spread: value('spread'), backPays: value('back-pays'),
     backEarnings: value('back-earnings'), backEach: value('back-each'), backWithheld: value('back-withheld'),
     yearToDate: value('year-to-date'), paysToDate: value('pays-to-date'), earlierAdditional: value('earlier-additional'),
@@ -101,4 +100,4 @@ function methodAResult(r, { aud, loan, head, money, loanNote }) {
     note: notes.join('. ') };
 }
 
-export const engines = { bonusWithholding };
+export const engines = { bonusWithholding: worked };
