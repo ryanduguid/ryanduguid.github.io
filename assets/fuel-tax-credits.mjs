@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { ratioCents } from './money.mjs';
+import { ratioCents, requireFields } from './money.mjs';
 
 // Fuel tax credits for business fuel acquired from 1 July 2022, the `fuel-tax-credits` command of
 // ryanduguid/australian-accounting ported line for line: its inputs, rate periods, rounding and
@@ -445,7 +445,19 @@ export function fuelInputsText(input, aud) {
  * @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function fuelTaxCreditsResult(value, aud) {
   const input = fuelFormInput(value);
-  const r = fuelTaxCredits(input);
+  let r;
+  try {
+    r = fuelTaxCredits(input);
+  } catch (error) {
+    const { message } = /** @type {Error} */ (error);
+    if (message.includes('acquisition day as a date')) {
+      for (let i = 1; i <= FORM_LINES; i += 1) if (value(`fuel-${i}`) !== '') requireFields(value, [[`acquired-${i}`, `the day line ${i} was acquired`]]);
+      requireFields(value, [['basic-acquired', 'the day the heavy vehicle’s diesel was acquired']]);
+    }
+    if (message.includes('exactly one of public_road_km')) throw Object.assign(new Error('Enter either the heavy vehicle’s kilometres on public roads or its total kilometres.'), { field: 'basic-public-km' });
+    if (message.includes('exactly one of rigid_truck')) throw Object.assign(new Error('Enter either the rigid truck’s gross weight or its engine report’s litres a kilometre.'), { field: 'basic-weight' });
+    throw error;
+  }
   const rows = [];
   // workLine sets every heavy vehicle figure on a basic line and the quantity on every other line.
   for (const l of r.lines) {

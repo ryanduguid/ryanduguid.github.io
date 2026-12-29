@@ -31,11 +31,12 @@ export function isMoneyField(control) {
 // only if the field's label names it: '5 years' is not 5 monthly payments.
 export function pastedNumber(text, label = '') {
   if (text.length > 200) return null;
-  const unit = /(?:%|[a-z]{2,})$/i.exec(text.trim())?.[0].toLowerCase() ?? '';
+  const last = text.match(/[a-z]{2,}|%/gi)?.at(-1) ?? '';
+  const unit = text.trim().endsWith(last) ? last.toLowerCase() : '';
   if (unit && unit !== 'aud' && !label.toLowerCase().replace('dollars and cents', 'dollars').replace(/per ?cent(age)?/g, '%').split(/[^a-z%]+/).includes(unit)) return null;
   const value = text.trim().slice(0, -unit.length || undefined).trim()
     .replace(/^AUD\s*|^AU?(?=\$)/i, '')
-    .replace(/([-+\u2212\u2013$(])\s+|\s+(?=\))/g, '$1')
+    .replace(/\s+/g, ' ').replace(/([-+\u2212\u2013$(]) | (?=\))/g, '$1')
     .replace(/^\$\(/, '($')
     .replace(/^\((.+)\)$/, '-$1')
     .replace(/^(\$?)[-\u2212\u2013]/, '-$1')

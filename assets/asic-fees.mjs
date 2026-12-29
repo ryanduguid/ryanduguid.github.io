@@ -22,6 +22,8 @@
 // documents by the day ASIC receives them. Both dates must fall in 2026-27: which year's indexed amount
 // applies when they fall either side of 1 July is not settled by the sources read.
 
+import { requireFields } from './money.mjs';
+
 const DAY = 86400000;
 export const ASIC_FEES_READ = '2026-11-22';
 /** The payment or lodgement dates the 2026-27 amounts apply to. */
@@ -159,7 +161,13 @@ export function asicFeeInputsText({ fee, due, received }) {
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function asicFeesResult(value, aud) {
   const input = asicFeeFormInput(value);
-  const r = asicFee(input);
+  let r;
+  try {
+    r = asicFee(input);
+  } catch (error) {
+    if (isLate(input.fee)) requireFields(value, [['due', 'the due date'], ['received', 'the day ASIC received the payment or document']]);
+    throw error;
+  }
   const { item } = ASIC_FEES[r.fee];
   if (r.tier === null) {
     return { inputs: asicFeeInputsText(input), principal: 0, rows: [['ASIC fee, no GST', aud(r.amount)]],
