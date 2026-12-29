@@ -684,8 +684,8 @@ Three rate tables hold either unchanged values across every published year or a 
 Jurisdiction | Effective from | Top general rate | Primary source
 Australian Capital Territory | 1 July 2026 | 6.4% marginal ($1,000,001 to $1,455,000); 4.54% flat over $1,455,000 | ACT Legislation Register (checked 15 November 2026)
 New South Wales | 1 July 2026 | 7% | Revenue NSW (checked 15 November 2026)
-Northern Territory | 1 July 2025 | 5.95% | NT Legislation (checked 15 November 2026)
 Victoria | 1 July 2021 | 6.5% | SRO Victoria (checked 15 November 2026)
+Northern Territory | 1 July 2017 | 5.95% | NT Legislation (checked 15 November 2026)
 Western Australia | 2 July 2014 | 5.15% | RevenueWA (checked 15 November 2026)
 Tasmania | 21 October 2013 | 4.5% | SRO Tasmania (checked 15 November 2026)
 Queensland | 21 September 2012 | 5.75% | Queensland Revenue Office (checked 15 November 2026)
@@ -745,8 +745,8 @@ Study and training loan repayment thresholds | study-loan-repayment-2026-27.csv,
 - Transfer duty (stamp duty): https://duguid.com.au/rates/transfer-duty/
 - ACT Legislation Register: https://www.legislation.act.gov.au/View/di/2026-155/current/html/2026-155.html
 - Revenue NSW: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty
-- NT Legislation: https://legislation.nt.gov.au/en/Legislation/STAMP-DUTY-ACT-1978
 - SRO Victoria: https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-non-principal-place-residence-current-rates
+- NT Legislation: https://legislation.nt.gov.au/en/Legislation/STAMP-DUTY-ACT-1978
 - RevenueWA: https://www.wa.gov.au/organisation/department-of-treasury-and-finance/transfer-duty-assessment
 - SRO Tasmania: https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty
 - Queensland Revenue Office: https://qro.qld.gov.au/duties/transfer-duty/calculate/rates/
