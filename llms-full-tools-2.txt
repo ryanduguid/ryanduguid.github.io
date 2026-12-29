@@ -335,13 +335,13 @@ Each ATO page below was read on 24 December 2026.
 
 Source: https://duguid.com.au/tools/ato-benchmarks/
 
-> Current release ato-benchmark-compare v1.0.3. Compare a business’s profit and loss against ATO small business benchmark ranges and review differences locally.
+> Current release ato-benchmark-compare v1.0.4. Compare a business’s profit and loss against ATO small business benchmark ranges and review differences locally.
 
 # ATO small business benchmark comparison tool
 
 The ATO small business benchmark comparison tool maps a profit and loss to the ATO’s own categories, applies its narrow definitions and shows whether each ratio falls inside the published range.
 
-Current release ato-benchmark-compare v1.0.3, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
+Current release ato-benchmark-compare v1.0.4, 29 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
 
 Delivery
 
@@ -463,14 +463,16 @@ Because no account name on its own tells you whether wages went to an associated
 
 ## Links
 
-- v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.3
+- v1.0.4: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.4
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/ato-benchmark-compare
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v1.0.3/packages/ato-benchmark-compare/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v1.0.4/packages/ato-benchmark-compare/LICENSE
 - Install ato-benchmark-compare: https://duguid.com.au/tools/ato-benchmarks/#get-it
 - Read the worked example: https://duguid.com.au/tools/ato-benchmarks/#worked-example
 - ratio tests in ato-benchmark-compare v0.1.6: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v0.1.6/packages/ato-benchmark-compare/tests/test_ratios.py
 - MIT License: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v0.1.6/packages/ato-benchmark-compare/LICENSE
 - uv: https://docs.astral.sh/uv/
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v1.0.3/packages/ato-benchmark-compare/LICENSE
+- v1.0.3 release: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.3
 - small business benchmarks: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/small-business-benchmarks
 - Known limitations: https://duguid.com.au/tools/limitations/
 - Open an issue: https://github.com/ryanduguid/australian-accounting/issues
@@ -643,7 +645,7 @@ Source: https://duguid.com.au/tools/company-tax-franking/
 
 The company tax and franking worksheets run the base rate entity test, track the franking account and check the Division 203 benchmark rule.
 
-Current release the-exchequer-tally v1.0.3, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
+Current release the-exchequer-tally v1.0.4, 29 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
 
 Delivery
 
@@ -700,7 +702,7 @@ cargo install the-exchequer-tally --locked --version 1.0.3
 
 Published package and release instructions.
 
-To skip the build, download the executable for Windows, Linux or macOS on x86_64 or aarch64 from the current release, the-exchequer-tally/v1.0.3, published on 23 December 2026 with provenance attestations. It needs no Python or Rust. The worked example runs the same version from PyPI. That is the final PyPI release: new versions go to crates.io and GitHub only.
+To skip the build, download the executable for Windows, Linux or macOS on x86_64 or aarch64 from the current release, the-exchequer-tally/v1.0.4, published on 23 December 2026 with provenance attestations. It needs no Python or Rust. The worked example runs the same version from PyPI. That is the final PyPI release: new versions go to crates.io and GitHub only.
 
 Source on GitHub · Primary sources: ATO company tax rates and Division 203 of the Income Tax Assessment Act 1997.
 
@@ -755,11 +757,12 @@ Under Division 203, a company must frank all distributions in a franking period 
 
 ## Links
 
-- v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.3
+- v1.0.4: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.4
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-exchequer-tally
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.3/packages/the-exchequer-tally/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.4/packages/the-exchequer-tally/LICENSE
 - Install the-exchequer-tally: https://duguid.com.au/tools/company-tax-franking/#get-it
 - Read the worked example: https://duguid.com.au/tools/company-tax-franking/#worked-example
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.3/packages/the-exchequer-tally/LICENSE
 - Published package: https://crates.io/crates/the-exchequer-tally/1.0.3
 - release instructions: https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.3/packages/the-exchequer-tally/README.md
 - ATO company tax rates: https://www.ato.gov.au/tax-rates-and-codes/company-tax-rates
@@ -906,7 +909,7 @@ Source: https://duguid.com.au/tools/wip-schedule/
 
 TheWIPTally reads one row per unit of account and produces a cost-to-cost work-in-progress schedule: earned revenue after AASB 15 para B19 exclusions, constrained unapproved variations, and a contract asset or contract liability per job.
 
-Current release the-wip-tally v1.0.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 23 December 2026.
+Current release the-wip-tally v1.0.3, 29 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 23 December 2026.
 
 Delivery
 
@@ -1029,9 +1032,9 @@ No. It is a review aid. Recognition over time versus at a point in time, whether
 
 ## Links
 
-- v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v1.0.2
+- v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v1.0.3
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-wip-tally
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v1.0.2/packages/the-wip-tally/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v1.0.3/packages/the-wip-tally/LICENSE
 - Install the-wip-tally: https://duguid.com.au/tools/wip-schedule/#get-it
 - Read the worked example: https://duguid.com.au/tools/wip-schedule/#worked-example
 - subcontractor ledger skills: https://duguid.com.au/tools/subcontractor-ledgers/
@@ -1039,6 +1042,8 @@ No. It is a review aid. Recognition over time versus at a point in time, whether
 - MIT License: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v0.1.2/packages/the-wip-tally/LICENSE
 - uv: https://docs.astral.sh/uv/
 - checked against AASB 15 compilation F2026C01056: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v1.0.2/packages/the-wip-tally/docs/aasb-15-source-notes-2026-08-25.md
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v1.0.2/packages/the-wip-tally/LICENSE
+- v1.0.2 release: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v1.0.2
 - Open an issue: https://github.com/ryanduguid/australian-accounting/issues
 - contact page: https://duguid.com.au/contact/
 - Report a correction: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml

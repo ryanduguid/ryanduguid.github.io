@@ -36,6 +36,34 @@
     <summary>Updated the Reformed Agent page and llms.txt from v0.25.9 to v0.25.10, which asks before it runs a skill’s setup commands, copies databases safely in backups and shows Telegram formatting.</summary>
   </entry>
   <entry>
+    <title>TheWIPTally construction WIP schedule the-wip-tally/v1.0.3</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v1.0.3" />
+    <id>https://duguid.com.au/changelog/#entry-16453b06102f584d</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>TheWIPTally construction WIP schedule: release the-wip-tally/v1.0.3.</summary>
+  </entry>
+  <entry>
+    <title>Payday Super receipt evidence payday-super-checker/v1.0.3</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.3" />
+    <id>https://duguid.com.au/changelog/#entry-2ca72c036ff784b8</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Payday Super receipt evidence: release payday-super-checker/v1.0.3.</summary>
+  </entry>
+  <entry>
+    <title>Company tax and franking worksheets the-exchequer-tally/v1.0.4</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.4" />
+    <id>https://duguid.com.au/changelog/#entry-860a743b685008a9</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Company tax and franking worksheets: release the-exchequer-tally/v1.0.4.</summary>
+  </entry>
+  <entry>
+    <title>ATO small business benchmark comparison tool ato-benchmark-compare/v1.0.4</title>
+    <link href="https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.4" />
+    <id>https://duguid.com.au/changelog/#entry-4570974847fc0906</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>ATO small business benchmark comparison tool: release ato-benchmark-compare/v1.0.4.</summary>
+  </entry>
+  <entry>
     <title>Xero trial balance CSV export tool xero-trial-balance-export/v1.0.5</title>
     <link href="https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v1.0.5" />
     <id>https://duguid.com.au/changelog/#entry-616e5b8d2a1bee20</id>

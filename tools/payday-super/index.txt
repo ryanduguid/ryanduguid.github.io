@@ -2,13 +2,13 @@
 
 Source: https://duguid.com.au/tools/payday-super/
 
-> Current release payday-super-checker v1.0.2. Inspect a fictional $120 contribution, its AT_RISK result and fund receipt evidence. Review aid.
+> Current release payday-super-checker v1.0.3. Inspect a fictional $120 contribution, its AT_RISK result and fund receipt evidence. Review aid.
 
 # Payday Super receipt evidence
 
 The checker keeps each super contribution at risk until its fund receipt evidence proves it arrived on time.
 
-Current release payday-super-checker v1.0.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 25 December 2026.
+Current release payday-super-checker v1.0.3, 29 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 25 December 2026.
 
 ## Fictional worked example
 
@@ -114,9 +114,9 @@ Works with MYOB: Payday Super CSV profiles and access boundaries
 
 ## Links
 
-- v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.2
+- v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.3
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.2/packages/payday-super-checker/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.3/packages/payday-super-checker/LICENSE
 - Inspect the exact fixture: https://github.com/ryanduguid/australian-accounting/blob/8e9bd7235030b2c42bc8f2e7d2e8a60dce627182/packages/payday-super-checker/evaluation/payday_super_evidence/fixtures/timely_remittance_no_receipt.csv
 - Read the version-specific receipt rules: https://duguid.com.au/tools/payday-super/#receipt-amount
 - super guarantee rate: https://duguid.com.au/rates/super-guarantee/
@@ -126,6 +126,8 @@ Works with MYOB: Payday Super CSV profiles and access boundaries
 - 22 September verification record: https://github.com/ryanduguid/australian-accounting/blob/9cc29537e8675478d400b64863b01fcae2704887/packages/payday-super-checker/docs/release-parity-review-2026-09-22.md
 - uv installed: https://docs.astral.sh/uv/
 - download the fictional CSV: https://duguid.com.au/assets/examples/payday/timely_remittance_no_receipt.csv
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.2/packages/payday-super-checker/LICENSE
+- v1.0.2 release: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.2
 - Known limitations: https://duguid.com.au/tools/limitations/
 - recorded public evaluation: https://duguid.com.au/evaluate/payday-super-evidence/#reproduce
 - CLI change: https://github.com/ryanduguid/australian-accounting/pull/147

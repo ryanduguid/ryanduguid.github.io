@@ -88,7 +88,7 @@ Last reviewed 25 December 2026.
 
 - Xero trial balance CSV export tool v1.0.5 29 December 2026
 - Workpaper Review Gate v1.5.1 29 December 2026
-- Monthly Close Controls v2.2.0 29 December 2026
+- TheWIPTally construction WIP schedule v1.0.3 29 December 2026
 
 ## Contributions to other projects
 
@@ -118,6 +118,7 @@ Last reviewed 25 December 2026.
 - Source data: https://duguid.com.au/assets/examples/lumbridge/sensitivity.json
 - Set up AI tools: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - Xero trial balance CSV export tool v1.0.5: https://duguid.com.au/tools/xero-trial-balance/
+- TheWIPTally construction WIP schedule v1.0.3: https://duguid.com.au/tools/wip-schedule/
 - Lodgeit: https://lodgeit.net.au/ai-that-calculates/
 - conformance-passed: https://lodgeit.org/coal-lsl.html
 - OpenAccountants: https://www.openaccountants.com/
@@ -917,7 +918,7 @@ Published 25 December 2026. Last reviewed 25 December 2026.
 
 ## Check Payday Super CSVs
 
-Payday Super receipt evidence (payday-super-checker v1.0.2, command payday-super-check) ships compiled CSV import profiles for MYOB AccountRight and MYOB Business, covering both the payroll activity report and the super payments report.
+Payday Super receipt evidence (payday-super-checker v1.0.3, command payday-super-check) ships compiled CSV import profiles for MYOB AccountRight and MYOB Business, covering both the payroll activity report and the super payments report.
 
 Run payday-super-check import to detect a profile per file by scoring column headings, or force one with --vendor myob-ar for MYOB AccountRight or --vendor myob-business for MYOB Business. Each super profile reads only contribution types listed as super guarantee, and selecting a vendor cannot turn a grouped report into flat rows.
 
@@ -927,7 +928,7 @@ Open the Payday Super installation and CSV example guide
 
 ## What you need
 
-1. The payday-super-check executable from the released payday-super-checker v1.0.2 on GitHub Releases (verified against SHA256SUMS), or Rust 1.99 or later to install from crates.io via Cargo.
+1. The payday-super-check executable from the released payday-super-checker v1.0.3 on GitHub Releases (verified against SHA256SUMS), or Rust 1.99 or later to install from crates.io via Cargo.
 2. Flat CSV exports from MYOB AccountRight or MYOB Business for both the payroll activity report and the super payments report, kept on your own machine. MYOB Business exports to Excel, so save those sheets as flat CSV first.
 3. Separate super fund or clearing house confirmation records showing actual fund receipt dates and matched amounts before treating any contribution as ON_TIME.
 4. An as-at review date and confirmation of the statutory allocation order under ATO LCR 2026/2 whenever an employee allocation group contains more than 1 positive payday in the imported exports (--confirm-statutory-allocation).
@@ -949,7 +950,7 @@ Payroll and super CSV exports contain employee dates, amounts and identifiers. K
 
 Boundary: MYOB Paid Date (or Payment date in MYOB Business) is a remittance date, not a fund receipt date. The checker never connects to MYOB, never writes to payroll and never lodges SGC statements.
 
-The MYOB AccountRight and MYOB Business profiles in payday-super-checker v1.0.2 remain unverified against live MYOB payroll exports. Compare the column headings the importer reports with your source export before relying on any row.
+The MYOB AccountRight and MYOB Business profiles in payday-super-checker v1.0.3 remain unverified against live MYOB payroll exports. Compare the column headings the importer reports with your source export before relying on any row.
 
 Because vendor exports do not prove when a super fund received money, the importer leaves fund_received_date blank on every row and the checker marks timely remittances AT_RISK until you supply receipt dates and matched amounts from your fund or clearing house. Check Known limitations and the receipt date and amount rules before relying on a verdict.
 
@@ -970,7 +971,7 @@ MYOB Paid Date (or Payment date in MYOB Business) records remittance rather than
 - Payday Super receipt evidence: https://duguid.com.au/tools/payday-super/
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Open the Payday Super installation and CSV example guide: https://duguid.com.au/tools/payday-super/#try-example
-- released payday-super-checker v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.2
+- released payday-super-checker v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.3
 - reproduce the Payday Super timing evaluation: https://duguid.com.au/evaluate/payday-super-evidence/
 - Known limitations: https://duguid.com.au/tools/limitations/
 - receipt date and amount rules: https://duguid.com.au/tools/payday-super/#receipt-amount
@@ -1250,9 +1251,9 @@ View certificate (PDF) Xero trial balance export and review workflow
 Install commands are under Adopt. The package, release, compatibility and licence links below point to maintained records.
 
 - Aus Accounting MCP: MCP Registry, PyPI, repository, releases, engine compatibility source and GNU Affero General Public License v3.0 or later (v1.0.2).
-- payday-super-checker: crates.io, PyPI (v1.0.2 is the final version there), repository, releases, release records and GNU Affero General Public License v3.0 or later, AGPL (v1.0.2).
-- ATO benchmarks, trust distributions and company tax: ato-benchmark-compare repository, releases and AGPL v3.0 or later (v1.0.3); Solomon’s Sword repository, releases and AGPL v3.0 or later (v1.1.2); The Exchequer Tally repository, releases and AGPL v3.0 or later (v1.0.3).
-- Agent skills and construction WIP: Australian Accounting Skills, releases and Apache License 2.0 (v0.18.0); Hardhat Ledger, releases and Apache License 2.0 (v0.18.0); TheWIPTally repository and AGPL v3.0 or later (v1.0.2).
+- payday-super-checker: crates.io, PyPI (v1.0.2 is the final version there), repository, releases, release records and GNU Affero General Public License v3.0 or later, AGPL (v1.0.3).
+- ATO benchmarks, trust distributions and company tax: ato-benchmark-compare repository, releases and AGPL v3.0 or later (v1.0.4); Solomon’s Sword repository, releases and AGPL v3.0 or later (v1.1.2); The Exchequer Tally repository, releases and AGPL v3.0 or later (v1.0.4).
+- Agent skills and construction WIP: Australian Accounting Skills, releases and Apache License 2.0 (v0.18.0); Hardhat Ledger, releases and Apache License 2.0 (v0.18.0); TheWIPTally repository and AGPL v3.0 or later (v1.0.3).
 - Division 7A, GST review, lodgment dates and month-end close: div7a-loan-review repository, crates.io and AGPL v3.0 or later (v1.0.2); gst-review repository, crates.io and AGPL v3.0 or later (v1.3.0); lodgment-calendar repository, crates.io and AGPL v3.0 or later (v1.0.3); Monthly Close Controls repository, crates.io and AGPL v3.0 or later (v2.2.0).
 - Xero export and Workpaper Review Gate: xero-trial-balance-export repository, releases, release and compatibility record and AGPL v3.0 or later (v1.0.5); Workpaper Review Gate repository, release record and AGPL v3.0 or later (v1.5.1).
 - Coal LSL calculator: site repository and Apache License 2.0 (be0f154).
@@ -1378,18 +1379,18 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - PyPI: https://pypi.org/project/payday-super-checker/
 - repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker
 - release records: https://github.com/ryanduguid/australian-accounting/blob/main/packages/payday-super-checker/RELEASE_NOTES.md
-- GNU Affero General Public License v3.0 or later, AGPL (v1.0.2): https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.2/packages/payday-super-checker/LICENSE
+- GNU Affero General Public License v3.0 or later, AGPL (v1.0.3): https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.3/packages/payday-super-checker/LICENSE
 - ato-benchmark-compare repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/ato-benchmark-compare
-- AGPL v3.0 or later (v1.0.3): https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v1.0.3/packages/ato-benchmark-compare/LICENSE
+- AGPL v3.0 or later (v1.0.4): https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v1.0.4/packages/ato-benchmark-compare/LICENSE
 - Solomon’s Sword repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/solomons-sword
 - AGPL v3.0 or later (v1.1.2): https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v1.1.2/packages/solomons-sword/LICENSE
 - The Exchequer Tally repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-exchequer-tally
-- AGPL v3.0 or later (v1.0.3): https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.3/packages/the-exchequer-tally/LICENSE
+- AGPL v3.0 or later (v1.0.4): https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.4/packages/the-exchequer-tally/LICENSE
 - Australian Accounting Skills: https://github.com/ryanduguid/australian-accounting-skills
 - releases: https://github.com/ryanduguid/australian-accounting-skills/releases
 - Apache License 2.0 (v0.18.0): https://github.com/ryanduguid/australian-accounting-skills/blob/v0.18.0/LICENSE
 - TheWIPTally repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-wip-tally
-- AGPL v3.0 or later (v1.0.2): https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v1.0.2/packages/the-wip-tally/LICENSE
+- AGPL v3.0 or later (v1.0.3): https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v1.0.3/packages/the-wip-tally/LICENSE
 - div7a-loan-review repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/div7a-loan-review
 - crates.io: https://crates.io/crates/div7a-loan-review
 - AGPL v3.0 or later (v1.0.2): https://github.com/ryanduguid/australian-accounting/blob/div7a-loan-review/v1.0.2/packages/div7a-loan-review/LICENSE
@@ -5194,7 +5195,7 @@ Source: https://duguid.com.au/tools/coal-lsl-levy/
 
 The coal mining long service leave (Coal LSL) levy is 2.7% of monthly eligible wages. Section 3B has separate base rate, annual salary and casual branches. The base rate branch uses the greater of Formula A and Formula B.
 
-Source assets/levy.mjs at revision 7dde1f4 in the ryanduguid.github.io repository. Licence at this revision: Apache License 2.0. Published 24 August 2026. Last reviewed 23 November 2026.
+Source assets/levy.mjs at revision c63c5c9 in the ryanduguid.github.io repository. Licence at this revision: Apache License 2.0. Published 24 August 2026. Last reviewed 23 November 2026.
 
 The current website code uses the Apache License 2.0.
 
@@ -5361,9 +5362,9 @@ Eligible wages vary each month. Do not set a fixed or automatic levy payment fro
 
 ## Links
 
-- 7dde1f4: https://github.com/ryanduguid/ryanduguid.github.io/commit/7dde1f41cf6e86144420a6de47bfe1a6fbdd04e9
+- c63c5c9: https://github.com/ryanduguid/ryanduguid.github.io/commit/c63c5c956d9b9f8ea1d8fda2e6513c29abb21e4d
 - ryanduguid.github.io: https://github.com/ryanduguid/ryanduguid.github.io/tree/main/assets
-- Apache License 2.0: https://github.com/ryanduguid/ryanduguid.github.io/blob/7dde1f41cf6e86144420a6de47bfe1a6fbdd04e9/LICENSE
+- Apache License 2.0: https://github.com/ryanduguid/ryanduguid.github.io/blob/c63c5c956d9b9f8ea1d8fda2e6513c29abb21e4d/LICENSE
 - Apache License 2.0: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/LICENSE
 - Lodgeit’s listing: https://lodgeit.org/coal-lsl.html
 - service/coal-lsl-levy: https://github.com/ryanduguid/ryanduguid.github.io/tree/main/service/coal-lsl-levy
@@ -5389,13 +5390,13 @@ Eligible wages vary each month. Do not set a fixed or automatic levy payment fro
 
 Source: https://duguid.com.au/tools/payday-super/
 
-> Current release payday-super-checker v1.0.2. Inspect a fictional $120 contribution, its AT_RISK result and fund receipt evidence. Review aid.
+> Current release payday-super-checker v1.0.3. Inspect a fictional $120 contribution, its AT_RISK result and fund receipt evidence. Review aid.
 
 # Payday Super receipt evidence
 
 The checker keeps each super contribution at risk until its fund receipt evidence proves it arrived on time.
 
-Current release payday-super-checker v1.0.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 25 December 2026.
+Current release payday-super-checker v1.0.3, 29 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 25 December 2026.
 
 ## Fictional worked example
 
@@ -5501,9 +5502,9 @@ Works with MYOB: Payday Super CSV profiles and access boundaries
 
 ## Links
 
-- v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.2
+- v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.3
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.2/packages/payday-super-checker/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.3/packages/payday-super-checker/LICENSE
 - Inspect the exact fixture: https://github.com/ryanduguid/australian-accounting/blob/8e9bd7235030b2c42bc8f2e7d2e8a60dce627182/packages/payday-super-checker/evaluation/payday_super_evidence/fixtures/timely_remittance_no_receipt.csv
 - Read the version-specific receipt rules: https://duguid.com.au/tools/payday-super/#receipt-amount
 - super guarantee rate: https://duguid.com.au/rates/super-guarantee/
@@ -5513,6 +5514,8 @@ Works with MYOB: Payday Super CSV profiles and access boundaries
 - 22 September verification record: https://github.com/ryanduguid/australian-accounting/blob/9cc29537e8675478d400b64863b01fcae2704887/packages/payday-super-checker/docs/release-parity-review-2026-09-22.md
 - uv installed: https://docs.astral.sh/uv/
 - download the fictional CSV: https://duguid.com.au/assets/examples/payday/timely_remittance_no_receipt.csv
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.2/packages/payday-super-checker/LICENSE
+- v1.0.2 release: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.2
 - Known limitations: https://duguid.com.au/tools/limitations/
 - recorded public evaluation: https://duguid.com.au/evaluate/payday-super-evidence/#reproduce
 - CLI change: https://github.com/ryanduguid/australian-accounting/pull/147
@@ -5857,13 +5860,13 @@ Each ATO page below was read on 24 December 2026.
 
 Source: https://duguid.com.au/tools/ato-benchmarks/
 
-> Current release ato-benchmark-compare v1.0.3. Compare a business’s profit and loss against ATO small business benchmark ranges and review differences locally.
+> Current release ato-benchmark-compare v1.0.4. Compare a business’s profit and loss against ATO small business benchmark ranges and review differences locally.
 
 # ATO small business benchmark comparison tool
 
 The ATO small business benchmark comparison tool maps a profit and loss to the ATO’s own categories, applies its narrow definitions and shows whether each ratio falls inside the published range.
 
-Current release ato-benchmark-compare v1.0.3, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
+Current release ato-benchmark-compare v1.0.4, 29 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
 
 Delivery
 
@@ -5985,14 +5988,16 @@ Because no account name on its own tells you whether wages went to an associated
 
 ## Links
 
-- v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.3
+- v1.0.4: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.4
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/ato-benchmark-compare
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v1.0.3/packages/ato-benchmark-compare/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v1.0.4/packages/ato-benchmark-compare/LICENSE
 - Install ato-benchmark-compare: https://duguid.com.au/tools/ato-benchmarks/#get-it
 - Read the worked example: https://duguid.com.au/tools/ato-benchmarks/#worked-example
 - ratio tests in ato-benchmark-compare v0.1.6: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v0.1.6/packages/ato-benchmark-compare/tests/test_ratios.py
 - MIT License: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v0.1.6/packages/ato-benchmark-compare/LICENSE
 - uv: https://docs.astral.sh/uv/
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v1.0.3/packages/ato-benchmark-compare/LICENSE
+- v1.0.3 release: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.3
 - small business benchmarks: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/small-business-benchmarks
 - Known limitations: https://duguid.com.au/tools/limitations/
 - Open an issue: https://github.com/ryanduguid/australian-accounting/issues
@@ -6165,7 +6170,7 @@ Source: https://duguid.com.au/tools/company-tax-franking/
 
 The company tax and franking worksheets run the base rate entity test, track the franking account and check the Division 203 benchmark rule.
 
-Current release the-exchequer-tally v1.0.3, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
+Current release the-exchequer-tally v1.0.4, 29 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
 
 Delivery
 
@@ -6222,7 +6227,7 @@ cargo install the-exchequer-tally --locked --version 1.0.3
 
 Published package and release instructions.
 
-To skip the build, download the executable for Windows, Linux or macOS on x86_64 or aarch64 from the current release, the-exchequer-tally/v1.0.3, published on 23 December 2026 with provenance attestations. It needs no Python or Rust. The worked example runs the same version from PyPI. That is the final PyPI release: new versions go to crates.io and GitHub only.
+To skip the build, download the executable for Windows, Linux or macOS on x86_64 or aarch64 from the current release, the-exchequer-tally/v1.0.4, published on 23 December 2026 with provenance attestations. It needs no Python or Rust. The worked example runs the same version from PyPI. That is the final PyPI release: new versions go to crates.io and GitHub only.
 
 Source on GitHub · Primary sources: ATO company tax rates and Division 203 of the Income Tax Assessment Act 1997.
 
@@ -6277,11 +6282,12 @@ Under Division 203, a company must frank all distributions in a franking period 
 
 ## Links
 
-- v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.3
+- v1.0.4: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.4
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-exchequer-tally
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.3/packages/the-exchequer-tally/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.4/packages/the-exchequer-tally/LICENSE
 - Install the-exchequer-tally: https://duguid.com.au/tools/company-tax-franking/#get-it
 - Read the worked example: https://duguid.com.au/tools/company-tax-franking/#worked-example
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.3/packages/the-exchequer-tally/LICENSE
 - Published package: https://crates.io/crates/the-exchequer-tally/1.0.3
 - release instructions: https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.3/packages/the-exchequer-tally/README.md
 - ATO company tax rates: https://www.ato.gov.au/tax-rates-and-codes/company-tax-rates
@@ -6428,7 +6434,7 @@ Source: https://duguid.com.au/tools/wip-schedule/
 
 TheWIPTally reads one row per unit of account and produces a cost-to-cost work-in-progress schedule: earned revenue after AASB 15 para B19 exclusions, constrained unapproved variations, and a contract asset or contract liability per job.
 
-Current release the-wip-tally v1.0.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 23 December 2026.
+Current release the-wip-tally v1.0.3, 29 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 23 December 2026.
 
 Delivery
 
@@ -6551,9 +6557,9 @@ No. It is a review aid. Recognition over time versus at a point in time, whether
 
 ## Links
 
-- v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v1.0.2
+- v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v1.0.3
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-wip-tally
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v1.0.2/packages/the-wip-tally/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v1.0.3/packages/the-wip-tally/LICENSE
 - Install the-wip-tally: https://duguid.com.au/tools/wip-schedule/#get-it
 - Read the worked example: https://duguid.com.au/tools/wip-schedule/#worked-example
 - subcontractor ledger skills: https://duguid.com.au/tools/subcontractor-ledgers/
@@ -6561,6 +6567,8 @@ No. It is a review aid. Recognition over time versus at a point in time, whether
 - MIT License: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v0.1.2/packages/the-wip-tally/LICENSE
 - uv: https://docs.astral.sh/uv/
 - checked against AASB 15 compilation F2026C01056: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v1.0.2/packages/the-wip-tally/docs/aasb-15-source-notes-2026-08-25.md
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v1.0.2/packages/the-wip-tally/LICENSE
+- v1.0.2 release: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v1.0.2
 - Open an issue: https://github.com/ryanduguid/australian-accounting/issues
 - contact page: https://duguid.com.au/contact/
 - Report a correction: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml
@@ -7481,6 +7489,10 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+29 December 2026 | TheWIPTally construction WIP schedule | the-wip-tally/v1.0.3
+29 December 2026 | Payday Super receipt evidence | payday-super-checker/v1.0.3
+29 December 2026 | Company tax and franking worksheets | the-exchequer-tally/v1.0.4
+29 December 2026 | ATO small business benchmark comparison tool | ato-benchmark-compare/v1.0.4
 29 December 2026 | Xero trial balance CSV export tool | xero-trial-balance-export/v1.0.5
 29 December 2026 | Workpaper Review Gate | review-ready-gate/v1.5.1
 29 December 2026 | Monthly Close Controls | monthly-close-control-plane/v2.2.0
@@ -7815,6 +7827,10 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - ASIC fees: https://duguid.com.au/tools/business-calculators/asic-fees/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- the-wip-tally/v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v1.0.3
+- payday-super-checker/v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.3
+- the-exchequer-tally/v1.0.4: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.4
+- ato-benchmark-compare/v1.0.4: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.4
 - xero-trial-balance-export/v1.0.5: https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v1.0.5
 - v0.19.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.19.0
 - aus-accounting-connector/v0.4.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.2
