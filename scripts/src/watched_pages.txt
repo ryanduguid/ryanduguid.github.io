@@ -30,3 +30,7 @@ https://www.servicesaustralia.gov.au/how-much-rent-assistance-you-can-get | 223.
 https://www.servicesaustralia.gov.au/family-tax-benefit-part-b-payment-rates | 478.15
 https://www.servicesaustralia.gov.au/income-test-for-family-tax-benefit-part-b | $124,327 | 124327
 https://www.worksafe.vic.gov.au/industry-rates-and-key-dates | No. 34
+https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays | 2027-04-26
+https://www.revenue.act.gov.au/motor-vehicle-duty | $1,462.50 | 1462.50
+https://www.plsa.vic.gov.au/employer-information/about-the-portable-long-service-benefits-scheme | 1.65% | 0.0165
+https://firsthomebuyers.gov.au/HTB-thresholds | $103,000 | 103000
