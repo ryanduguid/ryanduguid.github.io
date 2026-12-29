@@ -185,6 +185,12 @@ test('the tax invoice refuses an unknown issuer, an overlong name, a missing or 
   }
   assert.throws(() => invoice({ supplier_business_number: undefined }), /enter the supplier’s ABN as 11 digits\.$/);
   assert.throws(() => invoice({ recipient_business_number: '123' }), /enter the recipient’s ABN as 11 digits, or leave it blank\.$/);
+  // A recipient that issues the invoice must give its ABN, so its refusal does not offer a blank.
+  assert.throws(() => invoice({ issuer: 'recipient', recipient_name: 'B', recipient_business_number: '123', rcti_conditions_met: true }),
+    /enter the recipient’s ABN as 11 digits\.$/);
+  const line = { description: 'Desk', treatment: 'taxable' };
+  assert.throws(() => invoice({ lines: [{ ...line, unit_price: '110.00' }] }), { message: 'Enter the quantity on line 1.' });
+  assert.throws(() => invoice({ lines: [{ ...line, quantity: '1' }] }), { message: 'Enter the unit price on line 1.' });
 });
 
 test('an RCTI whose GST rounds to nil says no GST is payable by the supplier', () => {

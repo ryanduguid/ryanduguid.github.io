@@ -212,6 +212,26 @@ test('all invalid controls get errors, only the first is announced and focused a
   delete globalThis.document;
 });
 
+test('a refused field brings its label into view, a choice its question, and a field with neither itself', () => {
+  globalThis.document = new Document();
+  const { label, control } = numberField(document);
+  control.labels = [label];
+  const fieldset = document.createElement('fieldset');
+  const [radio, loose, bare] = [0, 1, 2].map(() => numberField(document).control);
+  for (const choice of [radio, loose]) Object.assign(choice, { type: 'radio', name: 'frequency', labels: [choice.parent] });
+  document.append(fieldset);
+  fieldset.append(radio.parent);
+  for (const [field, target] of [[control, label], [radio, fieldset], [loose, loose.parent], [bare, bare]]) {
+    const seen = [];
+    for (const node of [label, fieldset, control, radio, loose, bare, loose.parent]) node.scrollIntoView = () => seen.push(node);
+    assert.equal(reportFirstInvalid({ elements: [field], querySelectorAll: () => [] }), false);
+    assert.equal(seen.length, 1);
+    assert.equal(seen[0], target);
+    assert.equal(field.focused, true);
+  }
+  delete globalThis.document;
+});
+
 /** A rate table in its scrolling region, with row headers, and the page's clipboard. */
 const ratePage = async (load, headers, { region = true, clipboard } = {}) => {
   const document = new Document();
