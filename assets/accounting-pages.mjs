@@ -857,6 +857,9 @@ function initialiseCalculators({
               statusEl.textContent = calculated ? 'Shared scenario loaded and calculated.' : `Shared scenario loaded. Check the inputs and calculate.${note}`;
             }
           } catch (error) {
+            // The example's result must not pass for the figures the link was to bring.
+            invalidate();
+            output.textContent = `This shared link could not be opened. ${inputMessage(error)}`;
             statusEl.textContent = inputMessage(error);
           }
         }

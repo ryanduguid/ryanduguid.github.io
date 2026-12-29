@@ -98,6 +98,25 @@ test('a second share link opened in the same tab replaces the first, and back re
   await expect(form.locator('[name=amount]')).toHaveValue('333333');
 });
 
+test('a share link that cannot be used says so in the result, in place of the example', async ({ page }) => {
+  // A year kept on the device changes the form after the link is refused.
+  await page.addInitScript(() => localStorage.setItem('duguid:income-year', '2025-26'));
+  for (const [address, id, reason] of [
+    [loanAddress({ 'f.amount': '99999999999' }), 'loan', 'Value for Amount financed (AUD) exceeds the allowed maximum (1000000000).'],
+    [loanAddress({ 'f.gone': '1' }), 'loan', 'Unsupported or excluded field in share link.'],
+    ['/tools/individual-tax/income-tax/#v=1&calc=income-tax&f.gone=1', 'income-tax', 'Unsupported or excluded field in share link.'],
+  ]) {
+    await page.goto(address);
+    const form = page.locator(`#${id} form`);
+    await waitForCalculator(form);
+    await expect(form.locator('output')).toHaveText(`This shared link could not be opened. ${reason}`);
+    await expect(form.locator('.calc-utility-status')).toHaveText(reason);
+    await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+    await expect(form).toHaveAttribute('data-calculated', 'true');
+    await expect(form.locator('output')).not.toContainText('could not be opened');
+  }
+});
+
 for (const theme of ['dark', 'light']) {
   test(`collection cards preserve text contrast on hover, press and focus in ${theme} mode`, async ({ page }, testInfo) => {
     test.skip(projectKind(testInfo) !== 'desktop', 'Hover requires a pointer');
