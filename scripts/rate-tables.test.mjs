@@ -32,7 +32,7 @@ test('a stated exchange rate translates a foreign amount and each malformed item
     'fx-source': 'RBA', 'fx-basis': 'specific', 'fx-rate-date': '2024-03-01' }));
   assert.equal(refusal(() => foreignIncomeConversionResult((name) => form.get(name) ?? '', String)), 'foreign_income_conversion.kind_invalid');
   // A refusal of the rate's dates drops the command's names and marks the field.
-  const page = (change) => () => foreignIncomeConversionResult((name) => ({ ...Object.fromEntries(form), 'fx-kind': 'ordinary_income', 'fx-derived': '2024-03-01', ...change })[name] ?? '', String);
+  const page = (change) => () => foreignIncomeConversionResult((name) => ({ ...Object.fromEntries(form), 'fx-kind': 'ordinary_income', 'fx-derived': '2024-03-01', ...change })[name] ?? '', String); // eslint-disable-line security/detect-object-injection -- name is one of the form's own fields
   const period = ' (an average is of the rates during a period not exceeding 12 months, used for amounts relating to that period).';
   assert.throws(page({ 'fx-basis': 'average', 'fx-from': '2024-03-02', 'fx-to': '2024-03-01' }),
     { message: `The last day of the averaging period is before its first day${period}`, field: 'fx-to' });
