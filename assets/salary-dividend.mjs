@@ -168,11 +168,12 @@ export function salaryDividend(pay) {
     bestSalary: dollars(best.salary), bestKept: dollars(best.kept), bestCash: dollars(best.cash), bestSuper: dollars(best.superNet) };
 }
 
-/** Each amount is within its field's limit, so only the taxable income they give is over the income tax calculator's.
+/** Each amount is within its field's limit, so the owner's income is over the income tax calculator's. The split with
+ * no salary is always worked, and its taxable income is the profit and the other income.
  * @param {unknown} error @param {OwnerPay} pay @returns {never} */
 function pageRefusal(error, pay) {
   if (!(/** @type {Error} */ (error).message.startsWith('Enter a whole number'))) throw error;
-  throw fieldError('Enter a profit and other taxable income that give the owner a taxable income of no more than $1,000,000,000.',
+  throw fieldError('Enter a profit and other taxable income that total less than $1,000,000,000.',
     Number(pay.other) > Number(pay.profit) ? 'other' : 'profit');
 }
 

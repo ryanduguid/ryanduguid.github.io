@@ -53,13 +53,19 @@ function withholdingDetails(r, pay, aud, rows, notes) {
   }
 }
 
-/** The salary is within its field's limit, so only the year's taxable income is over the income tax calculator's. @type {typeof takeHomePay} */
+/** The salary is within its field's limit, so the year's taxable income is over the income tax calculator's, or the
+ * year's sacrifice is over the study loan repayment's. @type {typeof takeHomePay} */
 function pagePay(pay) {
   try {
     return takeHomePay(pay);
   } catch (error) {
     if (!(/** @type {Error} */ (error).message.startsWith('Enter a whole number'))) throw error;
-    throw fieldError('Enter a salary that gives a taxable income of no more than $1,000,000,000 for the year.', 'salary');
+    try {
+      takeHomePay({ ...pay, studyLoan: false });
+    } catch {
+      throw fieldError('Enter a salary that gives a taxable income of no more than $1,000,000,000 for the year.', 'salary');
+    }
+    throw fieldError('Enter a salary sacrifice of no more than $1,000,000,000 for the year.', 'sacrifice');
   }
 }
 

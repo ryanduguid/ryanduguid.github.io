@@ -108,7 +108,10 @@ function foodRefusal(error, value) {
     const start = value(`${prefix}-start`);
     return say(inWords(message.replace(`${sampled}_sample`, `${prefix === 'ss' ? 'Sales' : 'Purchases'} sample`)), `${prefix}-${start < low || start > high ? 'start' : 'end'}`);
   }
-  if (message.includes(' determination commenced on ')) return say(inWords(message), 'start');
+  const [, commenced] = / determination commenced on (\S{10});/.exec(message) ?? [];
+  // Where the year ended before the determination commenced, no day in it will do.
+  if (commenced > `20${value('year').slice(5)}-06-30`) return say(`${inWords(message)} Choose a later financial year and a tax period within it.`, 'year');
+  if (commenced) return say(inWords(message), 'start');
   if (message.startsWith('stock_role must')) return say('Choose ‘Reseller’: the stock purchases methods are for resellers only (F2017L01274 s 6(1) and s 8).', 'stock-role');
   const [, unmet] = /^The method is not available: not met: (.*)$/.exec(message) ?? [];
   if (unmet) {
