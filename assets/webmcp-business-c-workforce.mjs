@@ -76,6 +76,16 @@ export function requireWhen(needed, value, fieldName, reason) {
   if (!needed && value !== undefined) throw new Error(`${fieldName} applies only ${reason}.`);
 }
 
+/**
+ * Refuses 0 in a figure the chosen method needs: it would leave nothing to value.
+ * @param {Record<string, any>} input
+ * @param {string[]} names
+ */
+export function requireAboveNil(input, names) {
+  const nil = names.find((name) => Number(input[name]) === 0); // eslint-disable-line security/detect-object-injection -- names come from the tool's own field lists
+  if (nil) throw new Error(`${nil} must be above 0 when method is "${input.method}".`);
+}
+
 /** @param {Record<string, any>} input @param {boolean} withPayee */
 function buildSbtEngineInput(input, withPayee) {
   const { scopeConfirmed = true, untaxedElement = '0' } = input;

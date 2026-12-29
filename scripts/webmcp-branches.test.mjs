@@ -412,10 +412,49 @@ test('the FBT car tool works the Type 2 gross-up, the operating cost method and 
   const lower = await tool.execute({ ...car, method: 'operating', operatingCosts: '1000', businessUsePercent: '0' });
   assert.deepEqual([lower.operatingTaxableValue, lower.statutoryLowerApplied], ['1000.00', false]);
   const facts = { currentEmployee: true, firstHeldAndUsed: '2027-03-01', firstRetailSale: '2027-05-01', lctValue: '60000', lctOnOtherSupply: false };
-  const after = await tool.execute({ ...car, vehicleKind: 'battery', electricCar: facts });
+  const last = { ...car, daysAvailable: 31, vehicleKind: 'battery' };
+  const after = await tool.execute({ ...last, electricCar: facts });
   assert.equal(after.evExemption.fuelEfficientThreshold, null);
-  const within = await tool.execute({ ...car, vehicleKind: 'battery', electricCar: { ...facts, firstRetailSale: '2026-04-01' } });
+  const within = await tool.execute({ ...last, electricCar: { ...facts, firstRetailSale: '2026-04-01' } });
   assert.equal(within.evExemption.fuelEfficientThreshold, '91387.00');
+  // 1 March to 31 March 2027 is 31 days.
+  await assert.rejects(tool.execute({ ...last, daysAvailable: 32, electricCar: facts }), /cannot exceed 31 between first use and 31 March 2027/);
+});
+
+test('the FBT car parking, property and expense payment tools refuse 0 in a figure the method needs', async () => {
+  const parking = tools['fbt-car-parking'];
+  const spaces = { method: 'spaces', firstBusinessDayFee: '15.00', dailyRate: '10', spaces: 4, availabilityDays: 182,
+    employeesStart: 3, employeesEnd: 3, spacesStart: 4, spacesEnd: 4 };
+  for (const [tool, input, name] of [
+    [parking, spaces, 'employeesStart'], [parking, spaces, 'employeesEnd'], [parking, spaces, 'spacesStart'], [parking, spaces, 'spacesEnd'],
+    [parking, { ...spaces, dailyRate: '10.00' }, 'dailyRate'],
+    [parking, { method: 'average', firstBusinessDayFee: '12.36', benefits: 22, firstDayFee: '12.00', lastDayFee: '13.00' }, 'firstDayFee'],
+    [parking, { method: 'average', firstBusinessDayFee: '12.36', benefits: 22, firstDayFee: '12.00', lastDayFee: '13.00' }, 'lastDayFee'],
+    [parking, { method: 'register', firstBusinessDayFee: '15.00', registerValue: '1250', availabilityDays: 84, registerFirstValidYear: 2027 }, 'availabilityDays'],
+    [tools['fbt-property'], { method: 'in-house-other', notionalValue: '900' }, 'notionalValue'],
+    [tools['fbt-property'], { method: 'external-cost-price', price: '500' }, 'price'],
+    [tools['fbt-expense-payment'], { method: 'in-house-public-price', expenditure: '500', paidOrReimbursed: '500', price: '500' }, 'price'],
+  ]) {
+    await assert.doesNotReject(tool.execute(input), name);
+    const nil = typeof input[name] === 'number' ? 0 : '0';
+    await assert.rejects(tool.execute({ ...input, [name]: nil }), new RegExp(`${name} must be above 0 when method is "${input.method}"`), name);
+  }
+  // No benefit arises at or under the threshold, so nothing is refused.
+  const under = await parking.execute({ method: 'average', firstBusinessDayFee: '11.48', benefits: 22, firstDayFee: '0', lastDayFee: '0' });
+  assert.equal(under.benefitArises, false);
+  assert.equal((await tools['fbt-expense-payment'].execute({ method: 'external', expenditure: '500', paidOrReimbursed: '500' })).taxableValue, '500.00');
+});
+
+// ITAA 1997 s 104-190(1A): 2 years after 29 February 2024 end on 28 February 2026, as on the page.
+test('the CGT roll-overs tool ends the replacement asset period on the page’s last day', async () => {
+  const asset = { label: 'Shop', date: '2026-02-28', firstElementCostBase: '15000', qualifies: true };
+  const call = (facts) => tools['cgt-rollover'].execute({ rollover: 'small_business', year: '2023-24',
+    facts: { basicConditionsMet: true, capitalGain: '100000', disregarded: '50000', lastCgtEvent: '2024-02-29', ...facts } });
+  const r = await call({ replacementAssets: [asset] });
+  assert.deepEqual([r.replacement_asset_period.from, r.replacement_asset_period.to, r.cgt_event, r.cgt_event_date],
+    ['2023-03-01', '2026-02-28', 'J6', '2026-02-28']);
+  await assert.rejects(call({ replacementAssets: [{ ...asset, date: '2026-03-01' }] }), /replacement asset 1: .* to 28 February 2026/);
+  assert.equal((await call({ earnoutLatestDue: '2026-01-31' })).replacement_asset_period.to, '2026-07-31');
 });
 
 test('the FBT car parking tool gives the average cost per benefit', async () => {

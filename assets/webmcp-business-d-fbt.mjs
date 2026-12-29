@@ -7,7 +7,8 @@
 // attributes in _includes/calculators/fbt-*.html (verified by parity tests).
 // Imported by assets/webmcp-business-d.mjs.
 
-import { checkModeFields, requireWhen } from './webmcp-business-c-workforce.mjs';
+import { checkDaysFromFirstUse } from './fbt-ev-exemption.mjs';
+import { checkModeFields, requireAboveNil, requireWhen } from './webmcp-business-c-workforce.mjs';
 
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
 /** @typedef {typeof import('./business-calculators.mjs')} BusinessCalculators */
@@ -40,6 +41,12 @@ const PARKING_REQUIRED = new Map([
   ['average', ['benefits', 'firstDayFee', 'lastDayFee']],
   ['register', ['registerValue', 'availabilityDays', 'registerFirstValidYear']],
   ['spaces', ['dailyRate', 'availabilityDays', 'spaces', 'employeesStart', 'employeesEnd', 'spacesStart', 'spacesEnd']],
+]);
+// s 39FB(5): the parking period starts and ends on days a space gave a covered employee a benefit.
+const PARKING_ABOVE_NIL = new Map([
+  ['average', ['firstDayFee', 'lastDayFee']],
+  ['register', ['availabilityDays']],
+  ['spaces', ['employeesStart', 'employeesEnd', 'spacesStart', 'spacesEnd', 'dailyRate']],
 ]);
 
 const MEAL_COMMON = new Set(['method', 'expenses']);
@@ -166,6 +173,7 @@ export function fbtCarTool(kit, calculate) {
       requireWhen(operating, businessUsePercent, 'businessUsePercent', 'when method is "operating"');
       const isEv = vehicleKind !== 'other';
       requireWhen(isEv, electricCar, 'electricCar', 'when vehicleKind is an electric or plug-in hybrid car');
+      if (isEv) checkDaysFromFirstUse(daysAvailable, electricCar.firstHeldAndUsed, Number(FBT_CAR_YEAR.ended));
       const grossUp = gstCreditEntitled ? FBT_CAR_YEAR.type1GrossUp : FBT_CAR_YEAR.type2GrossUp;
       const r = calculate.fbtCar(
         {
@@ -256,6 +264,7 @@ export function fbtCarParkingTool(kit, fbtCarParking) {
         spaces: String(spaces), employeesStart: String(employeesStart), employeesEnd: String(employeesEnd),
         spacesStart: String(spacesStart), spacesEnd: String(spacesEnd), contribution: employeeContribution,
       }, FBT_PARKING_YEAR);
+      if (r.benefit) requireAboveNil(input, PARKING_ABOVE_NIL.get(method) ?? []);
       return formatParkingResult(r, method, dollars, `${CALCULATORS}fbt-car-parking/`);
     },
   });

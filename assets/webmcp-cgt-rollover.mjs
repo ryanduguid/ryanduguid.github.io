@@ -4,6 +4,7 @@
 // WebMCP descriptor for CGT roll-overs (Subdivisions 126-A, 152-E and 122-A).
 
 import { CGT_ROLLOVER_BASES, CGT_ROLLOVER_MODES } from './cgt-rollover.mjs';
+import { endPeriod } from './cgt-rollover-page.mjs';
 
 /** A fact's camel case name in the command's snake case. @param {string} k */
 const snake = (k) => k.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
@@ -96,7 +97,7 @@ export function cgtRolloverTool(kit, { cgtRollover, CGT_ROLLOVER_YEARS }) {
         else mapped[snake(k)] = v;
       }
       const out = cgtRollover({ rollover, facts: mapped, year, scope_confirmed: scopeConfirmed });
-      return { ...out, currency: 'AUD', source: `${CALCULATORS}cgt-rollover/` };
+      return { ...(out.replacement_asset_period ? endPeriod(out, mapped) : out), currency: 'AUD', source: `${CALCULATORS}cgt-rollover/` };
     },
   });
 }

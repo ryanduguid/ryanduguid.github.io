@@ -114,7 +114,7 @@ const outsidePeriod = (n, from, to) => `Check the date of replacement asset ${n}
 
 /** A small business result with that last day, refusing a replacement asset dated after it.
  * @param {import('./cgt-rollover.mjs').CgtRolloverResult} r @param {Record<string, any>} facts */
-function endPeriod(r, facts) {
+export function endPeriod(r, facts) {
   const p = /** @type {{from: string, to: string}} */ (r.replacement_asset_period);
   const to = periodEnd(facts, p.to);
   const late = (r.replacement_assets ?? []).findIndex(({ date }) => date > to);

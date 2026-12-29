@@ -5,7 +5,7 @@
 
 import { FBT_DEBT_WAIVER_YEARS, FBT_RESIDUAL_YEAR, RESIDUAL_METHODS } from './fbt-benefits.mjs';
 import { FBT_HOUSING_METHODS, FBT_HOUSING_STATES, FBT_HOUSING_YEAR } from './fbt-housing.mjs';
-import { checkModeFields } from './webmcp-business-c-workforce.mjs';
+import { checkModeFields, requireAboveNil } from './webmcp-business-c-workforce.mjs';
 
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
 /** @typedef {typeof import('./business-calculators.mjs')} BusinessCalculators */
@@ -130,6 +130,7 @@ export function fbtPropertyTool(kit, fbtProperty) {
     }, ['method']),
     run(input) {
       checkModeFields(input, input.method, PROPERTY_MAPS.allowed, PROPERTY_MAPS.required, PROPERTY_COMMON);
+      requireAboveNil(input, /** @type {string[]} */ (PROPERTY_MAPS.required.get(input.method)));
       const {
         method, price = '0', notionalValue = '0', employeeContribution = '0',
         incomeUsePercent = '0', contributionDeduction = '0', inHouseReductionAvailable = '0',
@@ -169,6 +170,7 @@ export function fbtExpensePaymentTool(kit, fbtExpensePayment) {
     }, ['method', 'expenditure', 'paidOrReimbursed']),
     run(input) {
       checkModeFields(input, input.method, EXPENSE_MAPS.allowed, EXPENSE_MAPS.required, EXPENSE_COMMON);
+      requireAboveNil(input, /** @type {string[]} */ (EXPENSE_MAPS.required.get(input.method)));
       const {
         method, expenditure, paidOrReimbursed, employeeContribution = '0', incomeUsePercent = '0',
         portionDeduction = '0', price = '0', notionalValue = '0', inHouseReductionAvailable = '0',
