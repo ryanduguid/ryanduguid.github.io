@@ -2626,6 +2626,7 @@ test('a redundancy payment has no tax-free part from age pension age', () => {
   for (const born of ['1900-01-01', '1957-03-01', '1958-06-29', '1958-06-30']) {
     assert.throws(() => etp({ redundancy: '0.01', born }), past, born);
     // With no redundancy payment the date of birth sets only the rate.
+    assert.doesNotThrow(() => etp({ born }), born);
     assert.deepEqual([etp({ born }).rate, etp({ born }).turns67], [17, null], born);
   }
   for (const [born, turns67] of [['1958-07-01', '2025-07-01'], ['1960-02-28', '2027-02-28'], ['1960-02-29', '2027-03-01'],
