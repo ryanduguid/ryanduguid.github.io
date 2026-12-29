@@ -408,7 +408,7 @@ function benefitsRefusal(error) {
   if (code === 'tofa_accruals.benefit_within_interval') {
     return fieldError(`Date financial benefit ${n} on the day you start to have the arrangement or the last day of an interval: this calculator does not work one that falls inside an interval (section 230-135(6)).`, 'benefits');
   }
-  return /_(?:not_unique|out_of_range|gain_or_loss)$/.test(code ?? '') ? fieldError(message, 'benefits') : error;
+  return /_(?:not_unique|out_of_range|gain_or_loss)$/.test(String(code)) ? fieldError(message, 'benefits') : error;
 }
 
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
