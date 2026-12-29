@@ -137,7 +137,7 @@ test('the form opens on its worked example and refuses a blank amount in words',
 // The ATO's 'Do you need to lodge a tax return?' pages for 2021 to 2026 (read 29 December 2026), Reason 3.
 test('the page says where the ATO asks for a return that the instrument excuses', () => {
   const note = (/** @type {Record<string, string>} */ change) => lodgmentRequiredResult(...form({ ...FORM, listed: 'yes', 'listed-other': 'no', ...change })).note;
-  const asks = (/** @type {string} */ limit) => new RegExp(`applies\\. But the ATO’s instructions say to lodge if you received a listed payment and your taxable income was more than \\$${limit}, so lodge or check with the ATO$`);
+  const asks = (/** @type {string} */ limit) => new RegExp(`applies\\. But the ATO’s instructions say to lodge if you received a listed payment and your taxable income was more than \\$${limit}, so lodge or check with the ATO$`); // eslint-disable-line security/detect-non-literal-regexp -- the limits are the literals below
   assert.match(note({ 'taxable-income': '22576' }), asks('22,575'));
   assert.match(note({ 'taxable-income': '22575.99' }), /subsection 7\(2\) applies$/);
   assert.match(note({ year: '2020-21', 'taxable-income': '21885' }), asks('21,884'));
@@ -156,14 +156,14 @@ test('the page says where the ATO asks for a return that the instrument excuses'
 // Reason 2 has no listed payment or taxable income condition, and rebate income adds back losses and super deductions.
 test('the ATO reason for a senior follows the rebate income limit of the year and category', () => {
   const base = lodgmentFormInput(...form({ ...FORM, 'taxable-income': '15000' }));
-  const early = [32279, 31279, 28974];
-  const late = [34919, 33732, 30994];
+  const early = { single: 32279, apart: 31279, together: 28974 };
+  const late = { single: 34919, apart: 33732, together: 30994 };
   for (const [year, limits] of Object.entries({ '2020-21': early, '2021-22': early, '2022-23': early, '2023-24': early, '2024-25': late, '2025-26': late })) {
-    ['single', 'apart', 'together'].forEach((category, index) => {
+    for (const [category, limit] of Object.entries(limits)) {
       const at = (/** @type {string} */ rebate_income) => lodgmentAnswer({ ...base, year, sapto: { rebate_income, category } });
-      assert.deepEqual([at(`${limits[index]}.99`).answer, at(`${limits[index]}.99`).atoReason], [false, null], `${year} ${category}`);
-      assert.match(at(`${limits[index] + 1}`).atoReason ?? '', new RegExp(`rebate income was more than \\$${limits[index].toLocaleString('en-AU')}$`), `${year} ${category}`);
-    });
+      assert.deepEqual([at(`${limit}.99`).answer, at(`${limit}.99`).atoReason], [false, null], `${year} ${category}`);
+      assert.ok(at(`${limit + 1}`).atoReason?.endsWith(`rebate income was more than $${limit.toLocaleString('en-AU')}`), `${year} ${category}`);
+    }
   }
   const senior = { ...FORM, 'taxable-income': '15000', sapto: 'yes', 'sapto-rebate': '40000' };
   assert.match(lodgmentRequiredResult(...form(senior)).note, /requires a return\. But the ATO’s instructions say to lodge if you were eligible for the seniors /);

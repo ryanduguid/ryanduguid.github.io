@@ -143,12 +143,12 @@ export const RULES = {
 };
 
 /** Whether the rule reads the notional value. @param {string} method */
-const readsNotional = (method) => RULES[method][1] === null || method === 'in-house-acquired';
+const readsNotional = (method) => RULES[method][1] === null || method === 'in-house-acquired'; // eslint-disable-line security/detect-object-injection -- the method is 1 of the form's own choices
 
 /** Refuses a nil price or notional value the chosen rule reads: a box left at 0 would leave nothing taxable.
  * @param {string} method @param {Function} value */
 function requireRuleValues(method, value) {
-  const [, price] = RULES[method];
+  const [, price] = RULES[method]; // eslint-disable-line security/detect-object-injection -- the method is 1 of the form's own choices
   if (price && Number(value('price')) === 0) throw fieldError(`Enter the ${price} to use this rule.`, 'price');
   if (readsNotional(method) && Number(value('notional')) === 0) throw fieldError('Enter the notional value to use this rule.', 'notional');
 }

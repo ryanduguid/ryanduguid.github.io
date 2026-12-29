@@ -39,7 +39,7 @@ test('an individual away 6 months is an absentee in Victoria, and in Queensland 
   assert.deepEqual([away('AU-VIC', true).landTest, away('AU-VIC', true).land], ['Absentee: does not ordinarily reside in Australia and was '
     + 'away on 31 December or for 6 months or more of the year before the tax year', 40000]);
   assert.match(away('AU-QLD', true).landTest, /away on 30 June or for over 6 months of the financial year$/);
-  const html = readFileSync(new URL('../_includes/calculators/foreign-surcharge.html', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('../_includes/calculators/foreign-surcharge.html', import.meta.url), 'utf8'); // eslint-disable-line security/detect-non-literal-fs-filename -- a fixed file of this repository
   assert.match(html, /<legend>[^<]*for 6 months or more of that calendar year \(Victoria\) or for more than half of that financial year \(Queensland\)\?<\/legend>/);
   // 3% x ($400,000 - $349,999) under the Act's scale; the office's own example takes off $350,000.
   assert.equal(surcharge({ absent: true }, { place: 'AU-QLD', land: '400000' }).land, 1500.03);
