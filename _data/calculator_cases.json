@@ -834,7 +834,7 @@
     ]
   },
   "age-pension": {
-    "checked": "2026-12-22",
+    "checked": "2026-12-29",
     "function": "agePension",
     "example": "On {call.0.date}, a {call.0.relationship=single:single} {call.0.homeowner=true:homeowner} with {call.0.ordinary_income} of ordinary income a fortnight, {call.0.financial_assets} of financial assets and {call.0.assets} of assets in all can receive {result.rate} of age pension a fortnight. That is the maximum rate of {result.max_rate} less the assets test reduction of {result.assets_reduction}, which is larger than the income test reduction of {result.income_reduction}. That assumes the person {call.0.facts.in_australia=true:lives in Australia and is here}, {call.0.facts.not_blind=true:is not permanently blind}, {call.0.facts.not_transitional=true:is not paid a transitional rate} and {call.0.facts.no_rent_assistance=true:gets no rent assistance}, and that {call.0.facts.underage_de_facto=false:no under-age de facto relationship}, {call.0.facts.advance_deduction=false:advance deduction}, {call.0.facts.armed_services_payment=false:armed services pension}, {call.0.facts.remote_area=false:remote area residence}, {call.0.facts.pension_supplement_election=false:minimum pension supplement election} or {call.0.facts.quarterly_energy_supplement=false:quarterly energy supplement} applies.",
     "rows": [
@@ -1723,7 +1723,7 @@
     ]
   },
   "tax-invoice": {
-    "checked": "2026-12-23",
+    "checked": "2026-12-29",
     "function": "taxInvoice",
     "example": "A tax invoice the {call.0.issuer=supplier:supplier} issues on {call.0.issued} for pens, boxes of staples and staplers, every supply taxable, totals {result.totalPrice} {call.0.prices=inclusive:including GST}. Its GST of {result.gst}{call.0.rounding=invoice:, worked out by the total invoice rule,} is exactly one-eleventh of the total, so the invoice may say 'Total price includes GST' instead of the amount, and as the total is under the amount at which the buyer's identity or ABN must be shown, it need not show them.",
     "rows": [
