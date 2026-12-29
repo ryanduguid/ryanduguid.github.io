@@ -10903,7 +10903,7 @@ test('the thin capitalisation page words its inputs as ss 820-37, 820-52, 820-56
     'Division 40 and 43 deductions, other than deductions for the entire amount of an expense (s 820-52(1)(c)(ii), AUD)',
     'forestry establishment and preparation costs, other than for clearing native forests (s 820-52(1)(c)(i)',
     'Excess tax EBITDA amount from controlled entities, in each of which the entity holds a TC direct control interest of 50% or more (s 820-60',
-    'Fixed ratio test disallowed amount not yet applied under s 820-56 (AUD)', 'A trust or partnership uses its net income (s 820-52(4), (6A) and (7))',
+    'Fixed ratio test disallowed amount not yet applied (s 820-56, AUD)', 'A trust or partnership uses its net income (s 820-52(4), (6A) and (7))',
     'are applied against that excess, earliest first and up to the excess', 'its associates are at least 90% of their average total assets']) {
     assert.ok(html.includes(words), words);
   }

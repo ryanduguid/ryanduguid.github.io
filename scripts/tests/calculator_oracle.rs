@@ -541,13 +541,14 @@ fn band_over(band: Band) -> u64 {
     }
 }
 
-/// Stamp Duty Act 1978 (NT) Schedule 1 clause 1(2), as in force at 1 July 2025, in cents.
+/// Stamp Duty Act 1978 (NT) Schedule 1 clause 1(2), as in force at 1 July 2025, in cents. The
+/// exact duty goes down to a multiple of 5 cents: Taxation Administration Act 2007 (NT) s 27.
 fn nt_duty(dollars: u64) -> u64 {
     let d = u128::from(dollars);
-    let cents = if dollars <= 525_000 {
+    let five_cents = if dollars <= 525_000 {
         // (0.06571441 x V^2) + 15V dollars, V = d / 1,000, is
         // (6,571,441 d^2 + 15 x 10^11 d) / 10^12 cents.
-        (2 * (6_571_441 * d * d + 1_500_000_000_000 * d) + 1_000_000_000_000) / 2_000_000_000_000
+        (6_571_441 * d * d + 1_500_000_000_000 * d) / 5_000_000_000_000
     } else {
         let points = if dollars < 3_000_000 {
             495
@@ -556,9 +557,9 @@ fn nt_duty(dollars: u64) -> u64 {
         } else {
             595
         };
-        (2 * points * d + 100) / 200
+        points * d / 500
     };
-    u64::try_from(cents).unwrap()
+    u64::try_from(five_cents * 5).unwrap()
 }
 
 /// General transfer duty in cents on a whole-dollar value.
@@ -1679,6 +1680,10 @@ fn the_duty_oracle_gives_the_revenue_offices_worked_figures() {
         // By hand: 0.06571441 x 500^2 + 15 x 500 = 23,928.6025, and 4.95% of $600,000.
         ("AU-NT", 500_000, 2_392_860, "hand-worked"),
         ("AU-NT", 600_000, 2_970_000, "hand-worked"),
+        // By hand: 0.06571441 x 525^2 + 15 x 525 = 25,987.534..., and 5.75% of $3,000,001 is
+        // $172,500.0575, each down to 5 cents.
+        ("AU-NT", 525_000, 2_598_750, "hand-worked"),
+        ("AU-NT", 3_000_001, 17_250_005, "hand-worked"),
     ] {
         assert_eq!(
             duty_oracle(place, dollars),
@@ -5802,6 +5807,11 @@ impl Q {
         let rounded = (&self.0 * 2 + &self.1) / (&self.1 * 2);
         u64::try_from(rounded).expect("cents within u64")
     }
+    /// Down to a multiple of 5 cents; the amount must not be negative.
+    fn five_cents_down(&self) -> u64 {
+        assert!(!self.below(&Q::of(0)), "a negative amount");
+        u64::try_from(&self.0 / (&self.1 * 5) * 5).expect("cents within u64")
+    }
 }
 
 /// The deduction before it is limited to the wages, each payroll tax term, and the 2 surcharges
@@ -5983,7 +5993,8 @@ fn payroll_tax_wages(place: &str, [w, t]: [&Q; 2]) -> [Q; 2] {
 }
 
 /// What the engine must return, each amount half up to the cent once and each total the sum
-/// of the amounts shown.
+/// of the amounts shown. Taxation Administration Act 2007 (NT) s 27 takes the Territory's tax
+/// down to a multiple of 5 cents instead.
 fn payroll_tax_oracle(wages: u64, australian: u64, place: &str) -> Value {
     let paid = [&Q::of(wages), &Q::of(australian)];
     let [whole, all] = payroll_tax_wages(place, paid);
@@ -6000,7 +6011,14 @@ fn payroll_tax_oracle(wages: u64, australian: u64, place: &str) -> Value {
     let deduction = deduction.least(w.clone());
     let tax: u64 = taxes
         .into_iter()
-        .map(|term| term.at_least_nil().cents())
+        .map(|term| {
+            let term = term.at_least_nil();
+            if place == "AU-NT" {
+                term.five_cents_down()
+            } else {
+                term.cents()
+            }
+        })
         .sum();
     let [levy, extra] = levies.map(|term| term.at_least_nil().cents());
     json!({
@@ -6054,6 +6072,11 @@ fn the_payroll_tax_oracle_works_the_revenue_offices_examples() {
     assert_eq!(
         payroll_tax_oracle(50_000_000, 200_000_000, "AU-SA")["deduction"],
         json!("150000")
+    );
+    // By hand: 5.5% of $3,000,001 less $2,249,999.50 is $41,250.0825, down to 5 cents.
+    assert_eq!(
+        payroll_tax_oracle(300_000_100, 300_000_100, "AU-NT")["tax"],
+        json!("41250.05")
     );
 }
 
