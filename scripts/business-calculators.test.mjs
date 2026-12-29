@@ -5366,8 +5366,8 @@ test('the SGC form shows only the fields of the chosen law, and each date only f
 test('the administrative uplift falls by the regulation 13C and 13D points, to nil at most', () => {
   const base = { payday: '2026-08-06', timing: 'standard', nextPayday: '2026-08-06', determination: '2026-08-06', earnings: '6500',
     earlier: '0', onTime: '0', late: '540', received: '2026-09-02', assessment: '2027-06-30', assessed: 'yes', disclosure: 'lodged',
-    lodged: '2026-08-06', assumedRate: '11.51' };
-  for (const [lodged, percent] of [['2026-09-04', 20], ['2026-09-05', 25], ['2026-10-04', 25], ['2026-10-05', 30],
+    lodged: '2026-08-18', assumedRate: '11.51' };
+  for (const [lodged, percent] of [['2026-08-18', 20], ['2026-09-04', 20], ['2026-09-05', 25], ['2026-10-04', 25], ['2026-10-05', 30],
     ['2026-12-03', 30], ['2026-12-04', 45], ['2027-06-29', 45]]) {
     assert.equal(calculations.paydaySuperCharge({ ...base, lodged }).upliftPercent, percent, lodged);
   }
