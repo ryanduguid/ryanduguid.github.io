@@ -342,7 +342,7 @@ export function firstHomeOwnerGrantTool(kit, calculate) {
     citizen: { type: 'boolean', description: 'true when at least one applicant is an Australian citizen or permanent resident.' },
     first: { type: 'boolean', description: 'true when no applicant or spouse is excluded by the jurisdiction\'s prior grant and ownership rules.' },
     residence: { type: 'boolean', description: 'true when the applicants will meet the jurisdiction\'s residence requirement.' },
-    contract: { type: 'boolean', description: 'New home built only: true when the building contract price (without land) is at least the grant.' },
+    contract: { type: 'boolean', description: 'New home built only, needed where contractPrice is not given and otherwise left out: true when the building contract price (without land) is at least the grant.' },
     nt: { type: 'boolean', description: 'Northern Territory only: true when the contract does not replace one signed before 1 October 2024.' },
     tas: { type: 'boolean', description: 'Tasmania only: true when completion within 24 months (or Commissioner extension) and non-replacement conditions are met.' },
   }, ['person', 'citizen', 'first', 'residence']);
@@ -370,10 +370,12 @@ export function firstHomeOwnerGrantTool(kit, calculate) {
         + 'Western Australian building contract made from 22 October 2026 within 12 months after the land was acquired, on the day it was acquired '
         + '(the day the contract of sale was made, if bought; WA section 14AC(3)). Omitted, the cap tests value alone and capTested '
         + 'says so. For a bought or established home, enter the unencumbered value where it is above the price: transfer duty is then computed on it, and without it on the price alone. The grant is still no more than the consideration.'),
+      contractPrice: whole(1, 1000000000, 'New home built only: the building contract price, without land, in whole AUD (Northern Territory: '
+        + 'the amount actually paid). Victoria\'s cap tests it alone, and a price below the grant limits the grant to it. Give it where known.'),
       northOf26thParallel: { type: 'boolean', description: 'Western Australia only: true when north of the 26th parallel, false when south; omit for other jurisdictions.' },
       facts: factsSchema,
     }, ['place', 'contractDate', 'home', 'value', 'facts']),
-    run({ place, contractDate, home, value, northOf26thParallel, capValue, facts }) {
+    run({ place, contractDate, home, value, northOf26thParallel, capValue, contractPrice, facts }) {
       assertRealDate(contractDate, 'contractDate');
       if (place !== 'AU-WA' && northOf26thParallel !== undefined) {
         throw new Error('northOf26thParallel applies only to Western Australia (AU-WA).');
@@ -382,6 +384,7 @@ export function firstHomeOwnerGrantTool(kit, calculate) {
         place, date: contractDate, home, value: String(value),
         ...(northOf26thParallel === undefined ? {} : { north: northOf26thParallel }),
         ...(capValue === undefined ? {} : { capValue: String(capValue) }),
+        ...(contractPrice === undefined ? {} : { contractPrice: String(contractPrice) }),
         facts,
       });
       return {

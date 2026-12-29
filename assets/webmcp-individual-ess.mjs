@@ -7,21 +7,34 @@
 /** @typedef {{ESS_YEARS: string[], MAX_INTERESTS: number, CAUSES: string[],
  *   essDiscount: typeof import('./ess-discount.mjs').essDiscount}} EssDiscountEngine */
 
-/** The tool's names for each interest's facts and the command's, each group in the command's order. */
+/** The tool's names for each interest's facts and the command's, each group in the command's order, with the page's label
+ * where the description needs one. */
 const FACTS = [['consideration', 'consideration'], ['exercisePrice', 'exercise_price'], ['shareMarketValue', 'share_market_value'],
   ['lastExerciseDay', 'last_exercise_day'], ['valuation', 'valuation'], ['marketValue', 'market_value']];
-const CONDITIONS = [['employed', 'employed'], ['ordinarySharesOnly', 'ordinary_shares_only'],
-  ['notShareTradingCompany', 'not_share_trading_company'], ['minimumHoldingPeriod', 'minimum_holding_period'],
-  ['tenPercentLimit', 'ten_percent_limit'], ['nonDiscriminatory', 'non_discriminatory'], ['realRiskOfForfeiture', 'real_risk_of_forfeiture'],
-  ['broadAvailability', 'broad_availability'], ['salarySacrifice', 'salary_sacrifice'], ['deferralStated', 'deferral_stated']];
-const START_UP = [['unlisted', 'unlisted'], ['incorporatedUnder10Years', 'incorporated_under_10_years'],
-  ['aggregatedTurnover', 'aggregated_turnover'], ['employerAustralianResident', 'employer_australian_resident']];
+const CONDITIONS = [['employed', 'employed', 'Acquired because of the person\'s employment.'],
+  ['ordinarySharesOnly', 'ordinary_shares_only', 'The scheme offers only ordinary shares, or rights to them.'],
+  ['notShareTradingCompany', 'not_share_trading_company', 'The employer\'s main business is not share trading.'],
+  ['minimumHoldingPeriod', 'minimum_holding_period', 'Held 3 years or until the person leaves (s 83A-45(4)).'],
+  ['tenPercentLimit', 'ten_percent_limit', 'The person holds no more than 10% of the company.'],
+  ['nonDiscriminatory', 'non_discriminatory', 'Offered on a non-discriminatory basis.'],
+  ['realRiskOfForfeiture', 'real_risk_of_forfeiture', 'There is a real risk of forfeiture.'],
+  ['broadAvailability', 'broad_availability', 'Shares only: offered to at least 75% of permanent employees.'],
+  ['salarySacrifice', 'salary_sacrifice', 'Acquired by salary sacrifice (s 83A-105(4)).'],
+  ['deferralStated', 'deferral_stated', 'Rights only: the scheme states Subdivision 83A-C applies.']];
+const START_UP = [['unlisted', 'unlisted', 'The company is unlisted.'],
+  ['incorporatedUnder10Years', 'incorporated_under_10_years', 'The company was incorporated less than 10 years before.'],
+  ['aggregatedTurnover', 'aggregated_turnover', 'The company\'s aggregated turnover in AUD.'],
+  ['employerAustralianResident', 'employer_australian_resident', 'The employer is an Australian resident.']];
 const FORFEITURE = [['cause', 'cause'], ['protectsAgainstFall', 'protects_against_fall'], ['considerationReceived', 'consideration_received'],
   ['amountIncluded', 'amount_included'], ['yearIncluded', 'year_included']];
-const DATES = [['restrictionsLifted', 'restrictions_lifted'], ['exercised', 'exercised'],
-  ['shareRestrictionsLifted', 'share_restrictions_lifted'], ['employmentEnded', 'employment_ended'], ['disposed', 'disposed']];
-const INCOME = [['taxableIncome', 'taxable_income'], ['reportableFringeBenefitsTotal', 'reportable_fringe_benefits_total'],
-  ['reportableSuperContributions', 'reportable_super_contributions'], ['totalNetInvestmentLoss', 'total_net_investment_loss']];
+const DATES = [['restrictionsLifted', 'restrictions_lifted', 'Day the restrictions and forfeiture risk ended'],
+  ['exercised', 'exercised', 'Rights only: day exercised'],
+  ['shareRestrictionsLifted', 'share_restrictions_lifted', 'Rights only: day the resulting shares\' restrictions ended'],
+  ['employmentEnded', 'employment_ended', 'Acquired before 1 July 2022 only: day employment ended'], ['disposed', 'disposed', 'Day disposed of']];
+const INCOME = [['taxableIncome', 'taxable_income', 'taxable income'],
+  ['reportableFringeBenefitsTotal', 'reportable_fringe_benefits_total', 'reportable fringe benefits'],
+  ['reportableSuperContributions', 'reportable_super_contributions', 'reportable super contributions'],
+  ['totalNetInvestmentLoss', 'total_net_investment_loss', 'total net investment loss']];
 
 /** The given facts under the command's names. @param {Record<string, unknown>} given @param {string[][]} names */
 function renamed(given, names) {
@@ -54,24 +67,23 @@ function commandInterest(i) {
     start_up: i.startUp ? renamed(i.startUp, START_UP) : null, ...(i.deferral ? deferralFacts(i.deferral, i.kind, i.acquired) : {}) };
 }
 
-/** The schema of one interest, and the money schema. @param {ToolKit} kit @param {string[]} CAUSES */
+/** The schema of one interest. @param {ToolKit} kit @param {string[]} CAUSES */
 function interestSchema({ text, choice, record }, CAUSES) {
   const flag = (/** @type {string} */ description) => (/** @type {const} */ ({ type: 'boolean', description }));
   const money = (/** @type {string} */ description) => text('trillionCost', `${description} in AUD, totals for the parcel.`);
   const date = (/** @type {string} */ description) => text('date', `${description}, YYYY-MM-DD.`);
-  const conditions = record(Object.fromEntries(CONDITIONS.map(([name]) => [name, flag(`Whether ${name} is met, as Division 83A states it; `
-    + 'broadAvailability for a share only, deferralStated (the scheme states Subdivision 83A-C applies) for a right only.')])),
+  const conditions = record(Object.fromEntries(CONDITIONS.map(([name, , label]) => [name, flag(label)])),
   CONDITIONS.slice(0, 7).map(([name]) => name).concat('salarySacrifice'));
-  const interest = record({
+  return record({
     kind: choice(['share', 'right'], 'A share, or a right to acquire one.'), acquired: date('Day the interest was acquired, from 2015-07-01'),
     consideration: money('What was paid for the interest'), marketValue: money('Market value when acquired (a right valued at market)'),
     exercisePrice: money('A right: the lowest total exercise price'), shareMarketValue: money('A right: market value of the shares it may acquire'),
     lastExerciseDay: date('A right: its last exercise day'),
     valuation: choice(['market_value', 'regulations'], 'A right: market value, or the regulations\' tables (unlisted rights).'),
     conditions,
-    startUp: record(Object.fromEntries(START_UP.map(([name]) => [name, name === 'aggregatedTurnover' ? money('Aggregated turnover')
-      : flag(`Start-up concession fact: ${name}.`)])), START_UP.map(([name]) => name)),
-    deferral: record({ ...Object.fromEntries(DATES.map(([name]) => [name, date(`Deferral fact ${name}; omit if it has not happened`)])),
+    startUp: record(Object.fromEntries(START_UP.map(([name, , label]) => [name, name === 'aggregatedTurnover' ? text('trillionCost', label)
+      : flag(label)])), START_UP.map(([name]) => name)),
+    deferral: record({ ...Object.fromEntries(DATES.map(([name, , label]) => [name, date(`${label}; omit if it has not happened`)])),
       costBase: money('Cost base at the taxing point'),
       taxingPointValue: record({ date: date('The deferred taxing point'), marketValue: money('Market value then'),
         shareMarketValue: money('A right valued by the regulations: market value of its shares then') }, ['date']) }, ['costBase']),
@@ -80,13 +92,11 @@ function interestSchema({ text, choice, record }, CAUSES) {
       yearIncluded: text('incomeYear', 'Income year it was included in, such as 2023-24.') },
     ['cause', 'protectsAgainstFall', 'considerationReceived', 'amountIncluded', 'yearIncluded']),
   }, ['kind', 'acquired']);
-  return { interest, money };
 }
 
 /** @param {ToolKit} kit @param {EssDiscountEngine} engine */
 export function essDiscountTool(kit, { ESS_YEARS, MAX_INTERESTS, CAUSES, essDiscount }) {
-  const { choice, record, tool, INDIVIDUAL } = kit;
-  const { interest, money } = interestSchema(kit, CAUSES);
+  const { text, choice, record, tool, INDIVIDUAL } = kit;
   return tool({
     name: 'calculate_ess_discount',
     title: 'Employee share scheme discount calculator',
@@ -100,8 +110,8 @@ export function essDiscountTool(kit, { ESS_YEARS, MAX_INTERESTS, CAUSES, essDisc
       + 'interests acquired before 1 July 2015.',
     inputSchema: record({
       incomeYear: choice(ESS_YEARS, 'Income year, such as 2025-26.'),
-      interests: { type: 'array', maxItems: MAX_INTERESTS, items: interest, description: 'The interests, one parcel each.' },
-      incomeTest: record(Object.fromEntries(INCOME.map(([name]) => [name, money(`s 83A-35(2)(b): ${name}`)])), INCOME.map(([name]) => name)),
+      interests: { type: 'array', maxItems: MAX_INTERESTS, items: interestSchema(kit, CAUSES), description: 'The interests, one parcel each.' },
+      incomeTest: record(Object.fromEntries(INCOME.map(([name, , label]) => [name, text('trillionCost', `The person's ${label} for the income year in AUD (s 83A-35(2)(b)).`)])), INCOME.map(([name]) => name)),
       scopeConfirmed: { type: 'boolean', description: 'true to confirm the interests and answers are established for the year; false refuses.' },
     }, ['incomeYear', 'interests', 'scopeConfirmed']),
     run({ incomeYear, interests, incomeTest, scopeConfirmed }) {

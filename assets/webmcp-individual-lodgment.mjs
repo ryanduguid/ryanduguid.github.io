@@ -7,6 +7,16 @@
 /** @typedef {{LODGMENT_YEARS: string[], STATED: string[],
  *   lodgmentRequired: typeof import('./lodgment-required.mjs').lodgmentRequired}} LodgmentEngine */
 
+/** The stated conditions in the page's words. */
+const CONDITIONS = 'payg_withheld (tax withheld from a payment, other than an excluded one), tax_loss (a tax loss, or one from an earlier year '
+  + 'to deduct), net_capital_loss (a net capital loss, or one from an earlier year to apply), business (carried on a business), '
+  + 'primary_production_trust (a primary production trust beneficiary), primary_production_partnership (a partner in a primary production '
+  + 'partnership), exempt_overseas_income (exempt foreign employment income and $1 or more of other income), payg_instalment (paid a PAYG '
+  + 'instalment), special_professional (a special professional, such as an author or sportsperson), private_health_offset (private health '
+  + 'insurance offset not fully claimed), reportable_amounts (reportable fringe benefits or employer super contributions), co_contribution '
+  + '(super contributions earning a co-contribution), contributions_cap (exceeded a super contributions cap), super_lump_sum (a super lump '
+  + 'sum with an untaxed element at 60 or over, or any element under 60)';
+
 /** @param {ToolKit} kit @param {LodgmentEngine} engine */
 export function lodgmentRequiredTool(kit, { LODGMENT_YEARS, STATED, lodgmentRequired }) {
   const { text, choice, whole, record, tool, INDIVIDUAL } = kit;
@@ -29,7 +39,7 @@ export function lodgmentRequiredTool(kit, { LODGMENT_YEARS, STATED, lodgmentRequ
       taxableIncome: amount('Taxable income for the year'),
       dividendsAndFrankingCredits: amount('Assessable dividends or distributions and franking credits'),
       conditions: { type: 'array', maxItems: STATED.length, items: choice(STATED, 'A condition of s 6(2) that applied in the year.'),
-        description: `Stated conditions of s 6(2) that applied: ${STATED.join(', ')}.` },
+        description: `Every condition of s 6(2) that applied, an empty list once the person has confirmed that none did: ${CONDITIONS}.` },
       under18IncomeExcludingWork: amount('Only for a person under 18 at all times in the year: income other than for work personally performed'),
       studyLoanIncome: amount('Only with a study or training loan debt on 1 June before the year: income including foreign-sourced income'),
       workingHolidayMaker: record({
@@ -43,8 +53,8 @@ export function lodgmentRequiredTool(kit, { LODGMENT_YEARS, STATED, lodgmentRequ
       }, ['rebateIncome', 'category']),
       childSupportParent: { type: 'boolean', description: 'A parent liable for or entitled to child support; refused where this instrument requires no return.' },
       scopeConfirmed: { type: 'boolean', description: 'Optional scope confirmation; false refuses.' },
-    }, ['incomeYear', 'residency', 'taxableIncome', 'dividendsAndFrankingCredits']),
-    run({ incomeYear, residency, monthsResident, taxableAustralianIncome, taxableIncome, dividendsAndFrankingCredits, conditions = [],
+    }, ['incomeYear', 'residency', 'taxableIncome', 'dividendsAndFrankingCredits', 'conditions']),
+    run({ incomeYear, residency, monthsResident, taxableAustralianIncome, taxableIncome, dividendsAndFrankingCredits, conditions,
       under18IncomeExcludingWork, studyLoanIncome, workingHolidayMaker, listedPaymentOtherAssessableIncome, sapto,
       childSupportParent = false, scopeConfirmed = true }) {
       const r = lodgmentRequired({

@@ -138,6 +138,23 @@ const refusal = (/** @type {string} */ command, /** @type {object} */ call) => {
   return 'worked';
 };
 
+test('the take-home pay WebMCP tool names the schedules that take each amount and yes or no input', async () => {
+  const { individualTaxTools } = await import('../assets/webmcp-tools.mjs');
+  const { engines } = await import('../assets/individual-tax-results.mjs');
+  const { properties } = individualTaxTools(engines)['take-home-pay'].inputSchema.properties.otherSchedule;
+  const names = new Map([['horticulture-shearing-withholding', '2'], ['entertainer-withholding', '3'], ['return-to-work-withholding', '4'],
+    ['annuity-withholding', '6'], ['seniors-pensioners-withholding', '9'], ['voluntary-agreement-withholding', '10'], ['upward-variation-withholding', '14'],
+    ['working-holiday-maker-withholding', '15'], ['daily-casual-withholding', 'daily or casual pay'], ['no-abn-withholding', 'no ABN quoted']]);
+  assert.deepEqual([...names.keys()].sort(), [...WITHHOLDING_COMMANDS].sort());
+  for (const [name, { type, pattern, description }] of Object.entries(properties)) {
+    if (name === 'command' || (type !== 'boolean' && !(pattern && /, in AUD with/.test(description)))) continue;
+    // The engine refuses an input of another schedule with this code before it reads any other.
+    const taken = [...names].filter(([command]) => refusal(command, { [name]: true }) !== 'input.field_unknown').map(([, label]) => label);
+    const stated = [...description.matchAll(/Schedules? (\d+(?:(?:, | and )\d+)*)/g)].flatMap(([, list]) => list.split(/, | and /));
+    assert.deepEqual([...stated, ...['daily or casual pay', 'no ABN quoted'].filter((label) => description.includes(label))].sort(), taken.sort(), name);
+  }
+});
+
 test('the schedules refuse each input the australian-accounting 1.4.0 release refuses, with its code', () => {
   const hort = { earnings: '231.50', tfn_quoted: true, foreign_resident: false, tax_free_threshold_claimed: true, working_holiday_maker: false,
     labour_mobility_scheme: false, ...year('2026-27') };
