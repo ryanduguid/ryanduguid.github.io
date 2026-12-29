@@ -1788,6 +1788,21 @@ test('tax invoice page works GSTR 2013/1 example 2, a mixed invoice and its down
   await expect(form.getByRole('button', { name: 'Download the invoice to print' })).toBeDisabled();
 });
 
+test('tax invoice page hides every GST choice and column for a supplier not registered for GST offline', async ({ page, context }) => {
+  const form = await openOffline(page, context, 'tax-invoice');
+  await form.locator('[name="issuer"]').selectOption('unregistered');
+  for (const name of ['prices', 'rounding', 'line-1-treatment', 'line-5-treatment']) await expect(form.locator(`[name="${name}"]`)).toBeHidden();
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output .result-row--principal')).toHaveText('Total price: $187.00.');
+  await expect(form.locator('table[data-results="plain-lines"] tbody tr')).toHaveCount(3);
+  for (const table of ['lines', 'checks']) await expect(form.locator(`table[data-results="${table}"]`)).toBeHidden();
+  await form.locator('[name="issuer"]').selectOption('supplier');
+  await expect(form.locator('[name="line-1-treatment"]')).toBeVisible();
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output .result-row--principal')).toHaveText('GST: $17.00.');
+  await expect(form.locator('table[data-results="plain-lines"]')).toBeHidden();
+});
+
 // The SMSF example is the form's default; a wholly pension phase fund is refunded, and a part dollar is refused.
 test('SMSF tax page works its example, a refund and refuses cents in a whole dollar field offline', async ({ page, context }) => {
   const form = await openOffline(page, context, 'smsf-tax');

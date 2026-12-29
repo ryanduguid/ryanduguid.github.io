@@ -4109,6 +4109,14 @@ button.site-nav-toggle:focus-visible {
     outline: 1px solid Highlight;
     outline-offset: -1px;
   }
+  /* A contrast theme leaves SVG alone, so the chart takes the theme's text and page colours here. */
+  .cash-chart {
+    --colour-ink: CanvasText;
+    --colour-ink-soft: CanvasText;
+    --colour-ink-mid: CanvasText;
+    --colour-alert: CanvasText;
+    --colour-paper: Canvas;
+  }
   .cash-chart__option:has(:checked) {
     forced-color-adjust: none;
     color: HighlightText;

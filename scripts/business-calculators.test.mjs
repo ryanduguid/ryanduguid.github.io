@@ -8672,7 +8672,7 @@ test('ATO penalties and interest agree with the australian-accounting command on
 test('the ATO penalties form passes each question’s fields as the command takes them', () => {
   const call = (question, more = {}) => calculations.atoPenaltiesFormInput(atoFields({ question, ...more }));
   assert.deepEqual(call('sic'), { question: 'sic', year: '2025-26', amount: '10000', due_date: '2024-11-21', notice_date: '2025-09-01' });
-  assert.deepEqual(call('failure_to_lodge'), { question: 'failure_to_lodge', year: '2026-27', due_date: '2026-06-10', given_on: '2026-08-01', size: 'medium' });
+  assert.deepEqual(call('failure_to_lodge'), { question: 'failure_to_lodge', year: '2026-27', due_date: '2026-06-10', given_on: '2026-08-01', size: 'small' });
   assert.deepEqual(call('statement_penalty'), { question: 'statement_penalty', year: '2025-26', statement_date: '2026-03-15', significant_global_entity: false,
     parts: [{ shortfall_amount: '15000', behaviour: 'intentional_disregard' }, { shortfall_amount: '2000', behaviour: 'failure_to_take_reasonable_care' }] });
   assert.deepEqual(call('statement_penalty', { 'st-behaviour-2': '', 'st-shortfall-1': '', 'st-nra-1': 'yes', 'st-tax': '900', 'st-disclosure-1': 'before_examination',
@@ -8686,10 +8686,11 @@ test('the ATO penalties form passes each question’s fields as the command take
   assert.deepEqual(call('overpayment_interest').payments, [{ paid_on: '2024-12-01', amount: '3000' }, { paid_on: '2025-03-01', amount: '3000' }]);
   assert.deepEqual(call('gic', { 'gic-paid-on-2': '2026-01-05', 'gic-paid-2': '100', 'gic-assumed': '9' }),
     { question: 'gic', year: '2025-26', amount: '10000', due_date: '2025-11-21', to: '2026-06-30', payments: [{ date: '2026-01-05', amount: '100' }], assumed_annual_rate: '9' });
-  // Each question's opening fields give its spec vector.
-  const first = (question) => calculations.atoPenaltiesInterestResult(atoFields({ question }), atoAud).rows[0][1];
-  assert.deepEqual(['sic', 'failure_to_lodge', 'statement_penalty', 'early_payment_interest', 'overpayment_interest'].map(first),
-    ['$575.45', '$1,388.00', '$11,750.00', '$3.62', '$86.51']);
+  // Each question's opening fields give its spec vector, whose late lodger is a medium entity: the form opens on a small one.
+  const first = (question, more = {}) => calculations.atoPenaltiesInterestResult(atoFields({ question, ...more }), atoAud).rows[0][1];
+  assert.deepEqual(['sic', 'failure_to_lodge', 'statement_penalty', 'early_payment_interest', 'overpayment_interest'].map((question) => first(question)),
+    ['$575.45', '$694.00', '$11,750.00', '$3.62', '$86.51']);
+  assert.equal(first('failure_to_lodge', { 'ftl-size': 'medium' }), '$1,388.00');
   assert.throws(() => calculations.atoPenaltiesInterestResult(atoFields({ question: 'scheme_penalty' }), atoAud), { code: 'ato_interest_penalties.scheme_penalty' });
 });
 
@@ -10094,6 +10095,30 @@ test('the downloaded invoice escapes every entered text and loads nothing', () =
   assert.ok(html.includes("content=\"default-src 'none'; style-src 'unsafe-inline'\""));
   assert.ok(html.includes('<h1>Tax invoice</h1>') && html.includes('Date issued: 26 November 2026'));
   assert.ok(html.includes('* Taxable supply: the price includes GST.'));
+});
+
+test('a supplier not registered for GST gets an invoice that shows no GST, whatever the GST choices say', () => {
+  const fields = { ...formDefaults(invoiceHtmlSource), issuer: 'unregistered', prices: 'exclusive', rounding: 'supply', 'recipient-name': '',
+    'line-1-description': 'Labour', 'line-1-quantity': '10', 'line-1-price': '80', 'line-3-price': '300' };
+  const run = (change = {}) => calculations.taxInvoiceResult((name) => ({ ...fields, ...change })[name] ?? '', invoiceAud);
+  const result = run();
+  // $1,000 or more needs no recipient, as the document is not a tax invoice.
+  assert.deepEqual(result.rows, [['Total price', '$2,011.00'], ['Document', 'Invoice'], ['Wording', 'No GST has been charged.']]);
+  assert.equal(result.principal, 0);
+  assert.equal(result.inputs, 'Issued by the supplier, not registered for GST, on 2026-11-26; 3 lines');
+  assert.deepEqual(Object.keys(result.tables), ['plain-lines']);
+  assert.deepEqual(result.tables['plain-lines'][0], ['Labour', '10', '$80.00', '$800.00']);
+  assert.match(result.html, /<h1>Invoice<\/h1>/);
+  assert.match(result.html, /<th class="n">Unit price<\/th><th class="n">Amount<\/th><\/tr>/);
+  assert.match(result.html, /<tfoot><tr><th colspan="3">Total price<\/th><td class="n">\$2,011\.00<\/td><\/tr><\/tfoot>/);
+  assert.match(result.html, /<p>No GST has been charged\.<\/p>/);
+  assert.doesNotMatch(result.html, /tax invoice|taxable|GST-free|cluding GST/i);
+  assert.throws(() => run({ 'supplier-name': '' }), { message: 'To make the invoice, enter the supplier’s name.', field: 'supplier-name' });
+  // The page leaves out each GST choice, and offers a table for these lines.
+  for (const name of ['prices', 'rounding', 'line-1-treatment', 'line-5-treatment']) {
+    assert.match(invoiceHtmlSource.slice(0, invoiceHtmlSource.indexOf(` name="${name}"`)), /<fieldset[^>]*data-show-field="issuer" data-show-values="supplier recipient">(?:(?!<\/fieldset>)[\s\S])*$/, name);
+  }
+  assert.ok(invoiceHtmlSource.includes('<table data-results="plain-lines">'));
 });
 
 test('the tax invoice form skips empty rows and reads each line row', () => {
@@ -11711,6 +11736,10 @@ test('a blank or nil field, or a choice it does not fit, is refused in the page�
     ['payroll-tax-group', 'payrollGroupResult', { 'business-a': 'yes', 'link-2': 'control', 'test-2': 'sole_owner', 'link-3': 'voting', 'percent-3': '0' }, 'percent-3', 'Enter the percent for link 3, above 0 and at most 100.'],
     ['payroll-tax-group', 'payrollGroupResult', { 'link-1': 'control', 'test-1': 'board_composition' }, 'business-a', 'Choose Yes or No for whether person A carries on a business: it holds a controlling interest alone, so that decides the group.'],
     ['payroll-tax-group', 'payrollGroupResult', { jurisdiction: 'qld', 'taxable-a': '1' }, 'order', 'The group deduction is more than the designated group employer’s wages, and no one is nominated for the excess deduction: that employer nominates the members who share it (Payroll Tax Act 1971 (Qld) s 46), or the commissioner determines them (s 47).'],
+    ...['nsw', 'qld'].map((jurisdiction) => ['payroll-tax-monthly', 'payrollMonthlyResult', { jurisdiction, month: '2027-06' }, 'month',
+      'Choose a month from July to May: New South Wales and Queensland work out June in the annual return. Use the annual payroll tax reconciliation calculator.']),
+    ['payroll-tax-monthly', 'payrollMonthlyResult', { jurisdiction: 'sa', 'stated-deduction': '60000' }, 'stated-deduction', 'The monthly deduction cannot be more than the prescribed amount, $50,000 (Payroll Tax Act 2009 (SA) Sch 2 cll 2, 6(4) and 6(5)).'],
+    ['payroll-tax-monthly', 'payrollMonthlyResult', { jurisdiction: 'wa', interstate: '10000', 'stated-deduction': '200000' }, 'stated-deduction', /^The monthly deduction is more than the month's WA taxable wages, /],
     ['payroll-tax-monthly', 'payrollMonthlyResult', { 'estimated-taxable': '0' }, 'estimated-taxable', 'Enter estimated full-year taxable wages above $0, or of at least $1 in Victoria, Queensland or South Australia.'],
     ['payroll-tax-monthly', 'payrollMonthlyResult', { jurisdiction: 'vic', 'estimated-taxable': '0.99' }, 'estimated-taxable', 'Enter estimated full-year taxable wages above $0, or of at least $1 in Victoria, Queensland or South Australia.'],
     ['payroll-tax-reconcile', 'payrollTaxReconcileResult', { 'australian-wages': '0' }, 'australian-wages', 'Australian wages are the taxable and interstate wages together, so they cannot be less than the taxable wages in the jurisdiction.'],
@@ -13752,7 +13781,7 @@ test('the monthly payroll tax form and result match the page example and cover a
   assert.deepEqual(options('month'), calculations.PAYROLL_MONTHLY_MONTHS);
   for (const words of ['thresholds and rates', 'Revenue NSW', 'Payroll Tax Act 2007', 'Payroll Tax Act 1971', 'Pay-roll Tax Assessment Act 2002',
     'Payroll Tax Act 2009', 'Payroll Tax Act 2008', 'Payroll Tax Act 2011', 'DI2026-151', 'Cloudflare',
-    '/tools/business-calculators/payroll-tax/', '/tools/business-calculators/payroll-tax-group/']) {
+    '/tools/business-calculators/payroll-tax-reconcile/', '/tools/business-calculators/payroll-tax-group/']) {
     assert.ok(html.includes(words), words);
   }
 });
