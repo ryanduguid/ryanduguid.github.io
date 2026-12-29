@@ -189,7 +189,7 @@ export function vicPropertyFormInput(value) {
       call.new_residential_concession = yes('concession');
       if (!yes('concession')) Object.assign(call, { liable_previous_tax_year: yes('previous'), liable_tax_year_before: yes('before') });
     }
-  } else if (tax === 'commercial_industrial') call.entry_date = value('entry');
+  } else if (tax === 'commercial_industrial') call.entry_date = need(value, 'entry', 'the land’s entry date');
   else {
     call.parcels = titlesGiven(value).map((n) => ({
       civ_before: need(value, `before-${n}`, `the capital improved value of title ${n} before the rezoning`),
@@ -225,7 +225,7 @@ export function vicPropertyResult(value, aud) {
     r = vicPropertyTaxes(input);
   } catch (error) {
     const { message } = /** @type {Error} */ (error);
-    if (message.startsWith('entry_date is 31 December')) throw fieldError(message.replace('entry_date', 'The entry date'), 'entry');
+    if (message.startsWith('entry_date is')) throw fieldError(message.replace('entry_date', 'The entry date'), 'entry');
     if (!message.startsWith('new_residential_concession was claimed')) throw error;
     throw fieldError('The section 88EB concession does not apply in 2025: it needs an exemption under section 88EA in an earlier tax year, '
       + 'and section 88EA commenced on 1 January 2025.', 'concession');

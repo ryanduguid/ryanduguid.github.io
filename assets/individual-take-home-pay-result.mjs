@@ -17,16 +17,6 @@ function datedPayments(text) {
   });
 }
 
-/** The pay worked out, with the dated payments marked where they are refused. @param {import('./take-home-pay.mjs').Pay} pay */
-function worked(pay) {
-  try {
-    return takeHomePay(pay);
-  } catch (error) {
-    const refused = /** @type {Error} */ (error);
-    throw /dated|payday/i.test(refused.message) ? Object.assign(refused, { field: 'dated-pay' }) : refused;
-  }
-}
-
 /** @param {ReturnType<typeof takeHomePay>} r
  * @param {import('./take-home-pay.mjs').Pay} pay @param {(amount: number) => string} aud
  * @param {string[][]} rows @param {string[]} notes */
@@ -74,7 +64,7 @@ export function result(value, aud) {
   const payslipWithheld = value('payslip-withheld').trim() || undefined;
   const pay = { year, residency: value('residency'), salary: value('salary'), period,
     includesSuper: included, sacrifice: value('sacrifice'), studyLoan: loan, hospitalCover: covered, datedPay, payslipWithheld };
-  const r = worked(pay);
+  const r = takeHomePay(pay);
   const superLabel = datedPay ? 'Employer super guarantee from dated earnings' : 'Estimated employer super guarantee';
   const rows = [['Salary for the year', aud(r.salary)], ['Salary sacrificed to super', aud(r.sacrifice)],
     [superLabel, aud(r.superGuarantee)], ['Standard deduction for work-related expenses', aud(r.deduction)],

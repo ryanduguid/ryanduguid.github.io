@@ -6416,6 +6416,8 @@ test('the franking account page dates tax from a refund after the year’s end u
       'distribution-1-date': '', 'distribution-1-amount': '', 'distribution-1-credit': '', 'distribution-1-permitted': '', ...overrides };
     return calculations.frankingAccountResult((name) => fields[name], frankingAud).rows.map((row) => row.join('|'));
   };
+  // A field the caller leaves out reads as blank, in the refusal as in the working.
+  assert.throws(() => page({ 'event-1-date': '2020-01-01', 'event-3-rd': undefined }), { field: 'event-1-date' });
   // No return outstanding: the whole tax is the refund's, due 14 days after it.
   const late = page({ 'event-2-date': '2026-08-15', 'event-2-rd': '100' });
   assert.ok(late.includes('Franking tax payable (label E)|$14,900.00'), late.join('\n'));

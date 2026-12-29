@@ -191,6 +191,7 @@ export function pcgAllocationResult(value, year, aud, percent) {
     const { message } = /** @type {Error} */ (error);
     const [, unused] = /^Associate (\d) is marked not used/.exec(message) ?? [];
     if (unused) throw fieldError(message, `kind-${unused}`);
+    if (message.startsWith('Enter a profit entitlement')) throw fieldError('Enter firm income above $0 for the IPP or an associate.', 'firm-0');
     if (!message.startsWith('The firm income of all recipients')) throw error;
     const firms = recipients.map(({ firm }) => Number(firm));
     throw fieldError(message, `firm-${firms.indexOf(Math.max(...firms))}`);

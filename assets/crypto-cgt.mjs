@@ -467,8 +467,8 @@ const ENTITY_WORDS = new Map([['individual', 'a resident individual'], ['trust',
 
 /** The command's refusals the form's own checks leave reachable, in the page's words. */
 const PAGE_REFUSALS = new Map([
-  ['cgt_parcels.units_not_held', 'The parcels bought on or before the date of the sale or swap hold fewer units than it disposes of.'],
-  ['cgt_parcels.indexation_or_pre_cgt', 'A parcel bought on or before 21 September 1999 is outside this page: its cost base can be indexed, or it is a pre-CGT asset.'],
+  ['cgt_parcels.units_not_held', { message: 'The parcels bought on or before the date of the sale or swap hold fewer units than it disposes of.', field: 'units' }],
+  ['cgt_parcels.indexation_or_pre_cgt', { message: 'A parcel bought on or before 21 September 1999 is outside this page: its cost base can be indexed, or it is a pre-CGT asset.' }],
 ]);
 
 /** The form's inputs checked in the page's words before the command's call: the date in the chosen income year, units to at most
@@ -479,7 +479,7 @@ function checkForm(value) {
   const year = value('year');
   if (incomeYear(date) !== year) {
     throw fieldError(`The sale or swap on ${formatDay(date)} is in the ${incomeYear(date)} income year, not ${year}: choose the year it is in. `
-      + `The page works ${CRYPTO_CGT_YEARS.join(' and ')}.`, 'year');
+      + `The page works ${CRYPTO_CGT_YEARS.join(' and ')}.`, CRYPTO_CGT_YEARS.includes(incomeYear(date)) ? 'year' : 'date');
   }
   const units = (/** @type {string} */ name, /** @type {string} */ what) => {
     const dec = parseDecimal(value(name));
@@ -561,8 +561,7 @@ export function cryptoCgtResult(value, aud) {
       const { parcel } = input.parcels[Number(late) - 1];
       throw fieldError(`${parcel} was bought after the ${input.year} income year ended.`, `acquired-${parcel.slice(-1)}`);
     }
-    const words = PAGE_REFUSALS.get(code);
-    throw words ? Object.assign(new Error(words), { field: code === 'cgt_parcels.units_not_held' ? 'units' : undefined }) : error;
+    throw Object.assign(/** @type {Error} */ (error), PAGE_REFUSALS.get(code), { code: undefined });
   }
   const a = (/** @type {string} */ text) => aud(Number(text));
   /** @type {[string, string][]} */

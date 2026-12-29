@@ -326,7 +326,7 @@ function firbOwnershipFraction(ownership, interest) {
   }
   const fraction = POSITIVE_FRACTION.exec(interest ?? '');
   if (!fraction || BigInt(fraction[1]) >= BigInt(fraction[2])) {
-    throw new Error('Enter the FIRB ownership share as a fraction above 0 and below 1, such as 1/2.');
+    throw fieldError('Enter the FIRB ownership share as a fraction above 0 and below 1, such as 1/2.', 'firb-interest');
   }
   return [BigInt(fraction[1]), BigInt(fraction[2])];
 }
@@ -340,7 +340,7 @@ export function firbApplicationFee({ kind, consideration, ownership, interest },
   if (use !== 'residential') {
     throw new Error('The FIRB fee here is for residential land; agricultural and commercial land have their own fee steps.');
   }
-  if (!consideration) throw new Error('Enter the consideration for the whole acquisition for FIRB.');
+  if (!consideration) throw fieldError('Enter the consideration for the whole acquisition for FIRB.', 'firb-consideration');
   const [numerator, denominator] = firbOwnershipFraction(ownership, interest);
   const whole = firbFee(kind, consideration).fee;
   const fee = Number(ratioCents(BigInt(whole) * 100n * numerator, denominator)) / 100;
@@ -348,18 +348,6 @@ export function firbApplicationFee({ kind, consideration, ownership, interest },
   if (ownership === 'joint') notes.push(FIRB_JOINT);
   if (ownership === 'tenant-in-common') notes.push(FIRB_IN_COMMON);
   return { feeYear, fee, whole, ownership, notes };
-}
-
-/** The FIRB fee, its refusals marking the form's fields. @type {typeof firbApplicationFee} */
-function pageFirbFee(firb, use) {
-  try {
-    return firbApplicationFee(firb, use);
-  } catch (error) {
-    const refused = /** @type {Error & { field?: string }} */ (error);
-    if (refused.message.startsWith('Enter the consideration for')) refused.field = 'firb-consideration';
-    if (refused.message.startsWith('Enter the FIRB ownership share')) refused.field = 'firb-interest';
-    throw refused;
-  }
 }
 
 /** The page's result: its inputs sentence, labelled rows, note and the comparison table. `generals`
@@ -370,7 +358,7 @@ function pageFirbFee(firb, use) {
  * @param {FirbApplication} firb @param {(value: number) => string} aud */
 export function foreignSurchargeResult(buyer, purchase, generals, firb, aud) {
   const r = foreignSurcharge(buyer, purchase);
-  const { fee, feeYear, ownership, notes: firbNotes } = pageFirbFee(firb, purchase.use);
+  const { fee, feeYear, ownership, notes: firbNotes } = firbApplicationFee(firb, purchase.use);
   const law = FOREIGN_SURCHARGES[purchase.place];
   const general = generals[purchase.place];
   const money = (/** @type {string} */ text) => aud(Number(text));

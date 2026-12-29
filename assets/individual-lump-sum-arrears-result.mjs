@@ -19,7 +19,14 @@ function refuseYear(error, accrual, slots) {
       `${slots.at(accrual.findIndex(({ arrears }) => Number(arrears) === 0))}-arrears`);
   }
   const recent = /^Enter (\S+)’s taxable income: /.exec(message);
-  if (recent) throw fieldError(message, `${slots.at(accrual.findIndex(({ year }) => year === recent[1]))}-taxable`);
+  if (recent) {
+    const slot = String(slots.at(accrual.findIndex(({ year }) => year === recent[1])));
+    // Only the 2 latest accrual years' parts of the form take a taxable income.
+    if (slot.startsWith('earlier')) {
+      throw fieldError(`Enter ${recent[1]} in one of the 2 latest accrual years, with its taxable income: it is a recent accrual year.`, `${slot}-year`);
+    }
+    throw fieldError(message, `${slot}-taxable`);
+  }
   throw error;
 }
 

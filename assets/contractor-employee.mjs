@@ -130,7 +130,7 @@ function employeeSide(e, { sg, annual, payrollRate, wcRate }) {
 function contractorSide(e, { sg, hours, worked, payrollRate, wcRate }) {
   const fee = nearest(BigInt(money(e.rate)) * BigInt(hours) * BigInt(worked), 10000n);
   const nonLabour = money(e.nonLabour);
-  if (nonLabour > fee) throw new Error('Enter a non-labour part no more than the contractor’s fee.');
+  if (nonLabour > fee) throw fieldError('Enter a non-labour part no more than the contractor’s fee.', 'non-labour');
   const labour = fee - nonLabour;
   const principally = 2 * labour > fee;
   const elements = { individual: e.individual, personal: !e.delegate, notResult: !e.result, principally };
@@ -143,8 +143,8 @@ function contractorSide(e, { sg, hours, worked, payrollRate, wcRate }) {
   const [expenses, ownSuper] = [money(e.expenses), money(e.ownSuper)];
   const cap = CONCESSIONAL_CAP[e.year];
   if (ownSuper && contractorSg + ownSuper > cap * 100) {
-    throw new Error(`Enter the contractor’s own super so that it and any super guarantee total no more than the ${e.year} `
-      + `concessional contributions cap of $${cap.toLocaleString('en-AU')}: excess contributions are not worked here.`);
+    throw fieldError(`Enter the contractor’s own super so that it and any super guarantee total no more than the ${e.year} `
+      + `concessional contributions cap of $${cap.toLocaleString('en-AU')}: excess contributions are not worked here.`, 'own-super');
   }
   const business = soleTraderSetAside({ year: e.year, income: (fee / 100).toFixed(2), expenses: (expenses / 100).toFixed(2),
     wages: '0', deductions: '0', super: (ownSuper / 100).toFixed(2), offset: e.smallBusinessOffset, studyLoan: e.studyLoan,
@@ -186,10 +186,9 @@ export function section12Note(r) {
     + 'The super guarantee is still owed if the person is an employee in the ordinary meaning';
 }
 
-/** How a refusal that 1 entry answers starts, the field to mark and the page's words where the engine's name another form's entries. */
+/** How a sole trader engine's refusal starts, the field to mark and the page's words, as the engine's name another form's entries. */
 const FIELD_REFUSALS = [
-  ['Enter a non-labour part', 'non-labour'],
-  ['Enter the contractor’s own super', 'own-super'],
+  ['Enter business expenses', 'expenses', 'Enter business expenses no more than the contractor’s fee for the year: a loss is not worked here.'],
   ['Enter other deductions and super', 'own-super', 'Enter the contractor’s own super no more than the fee less the business expenses.'],
 ];
 
@@ -205,7 +204,7 @@ function pageRefusal(error, input) {
     return wages > 1e9 ? fieldError('Enter a salary that is no more than $1,000,000,000 a year with the leave loading.', 'salary')
       : fieldError('Enter a rate an hour that gives a fee of no more than $1,000,000,000 for the year.', 'rate');
   }
-  const [, field, words = message] = FIELD_REFUSALS.find(([start]) => message.startsWith(start)) ?? [];
+  const [, field, words] = FIELD_REFUSALS.find(([start]) => message.startsWith(start)) ?? [];
   return field ? fieldError(words, field) : error;
 }
 

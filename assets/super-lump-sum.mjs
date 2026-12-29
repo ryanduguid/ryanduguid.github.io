@@ -16,7 +16,7 @@ const FIELDS = [['The payment date must fall', 'paid'], ['Choose who receives th
   ['Enter whether the untaxed element', 'service'], ['Enter the member’s date of birth', 'born'], ['The date of birth must be before', 'born'],
   ['Enter whether the member has a terminal', 'terminal'], ['Enter whether the benefit is a disability', 'disability'],
   ['Enter the untaxed plan cap amount used', 'plan-used'], ['The untaxed plan cap amount used cannot', 'plan-used'],
-  ['Enter whether the payee gave the fund a TFN', 'tfn']];
+  ['Enter whether the payee gave the fund a TFN', 'tfn'], ['Enter whether the payee is a foreign resident', 'foreign']];
 
 /** The page's result for the calculation chosen. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function superBenefitTaxResult(value, aud) {
@@ -29,7 +29,6 @@ export function superBenefitTaxResult(value, aud) {
     const { message } = /** @type {Error} */ (error);
     if (message.startsWith('The lump sum and the value')) throw fieldError(message, Number(value('benefit')) === 0 ? 'benefit' : 'interest');
     const found = FIELDS.find(([start]) => message.startsWith(start));
-    if (found) throw fieldError(message, found[1]);
-    throw error;
+    throw Object.assign(/** @type {Error} */ (error), found && { field: found[1] });
   }
 }

@@ -536,7 +536,7 @@ export function borrowingFormInput(value) {
       if (!given || !spread) return;
       const all = Object.fromEntries(spread.loans[i].rows.map((row) => [row.income_year, /** @type {string} */ (loan.income_use)]));
       for (const year of Object.keys(given)) {
-        if (!Object.hasOwn(all, year)) throw new Error(`Loan ${i + 1}: ${year} is not an income year of the loan’s period.`);
+        if (!Object.hasOwn(all, year)) throw fieldError(`Loan ${i + 1}: ${year} is not an income year of the loan’s period.`, `use-by-year-${i + 1}`);
       }
       loan.income_use = { ...all, ...given };
     });

@@ -280,13 +280,13 @@ export function esicResult(value, aud) {
       throw Object.assign(new Error(`Choose a year no later than ${input.year}, the income year the shares were issued, for when the company was ${
         registered ? 'registered in the ABR' : 'incorporated'}.`), { code: 'esic.incorporation_after_year', field: registered ? 'registered' : 'incorporated' });
     }
-    const { code } = /** @type {{ code?: string }} */ (error);
+    const { code, message } = /** @type {Error & { code?: string }} */ (error);
     if (code === 'esic.amount_above_income') {
       throw fieldError('Enter an Accelerating Commercialisation Grant and an R&D clawback that together are no more than the assessable income of the previous year.',
         Number(value('grant')) > Number(value('income')) ? 'grant' : 'clawback');
     }
     const words = PAGE_REFUSALS[/** @type {keyof typeof PAGE_REFUSALS} */ (code)];
-    if (code === 'esic.innovation_items_invalid') throw fieldError(words, 'items');
+    if (code?.startsWith('esic.innovation_items')) throw fieldError(words ?? message, 'items');
     throw words ? new Error(words) : error;
   }
   const a = r.amounts;

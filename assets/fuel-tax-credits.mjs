@@ -457,15 +457,13 @@ export function fuelTaxCreditsResult(value, aud) {
     if (message.includes('exactly one of public_road_km')) throw Object.assign(new Error('Enter either the heavy vehicle’s kilometres on public roads or its total kilometres.'), { field: 'basic-public-km' });
     if (message.includes('exactly one of rigid_truck')) throw Object.assign(new Error('Enter either the rigid truck’s gross weight or its engine report’s litres a kilometre.'), { field: 'basic-weight' });
     if (message.includes('enter the litres of diesel')) requireFields(value, [['basic-litres', 'the heavy vehicle’s litres of eligible diesel']]);
-    if (message.endsWith('the return is given before the fuel was acquired.')) throw fieldError(message, 'return-date');
-    const outside = /^Line (\d+)( was acquired outside .*)$/.exec(message);
-    if (outside) {
-      // The command numbers the lines filled in, then the heavy vehicle.
-      const line = [1, 2, 3, 4].filter((i) => value(`fuel-${i}`) !== '').at(Number(outside[1]) - 1);
-      if (line) throw fieldError(`Line ${line}${outside[2]}`, `acquired-${line}`);
-      throw fieldError(`The heavy vehicle’s diesel${outside[2]}`, 'basic-acquired');
-    }
-    throw error;
+    const [, place, rest] = /^Line (\d+)(.*)$/.exec(message) ?? [];
+    if (!place) throw error;
+    // The command numbers the lines filled in, then the heavy vehicle.
+    const line = [1, 2, 3, 4].filter((i) => value(`fuel-${i}`) !== '').at(Number(place) - 1);
+    const acquired = line ? `acquired-${line}` : 'basic-acquired';
+    throw Object.assign(/** @type {Error} */ (error), { message: `${line ? `Line ${line}` : 'The heavy vehicle’s diesel'}${rest}`,
+      field: rest.includes('the return is given') ? 'return-date' : rest.startsWith(' was acquired outside') ? acquired : undefined });
   }
   const rows = [];
   // workLine sets every heavy vehicle figure on a basic line and the quantity on every other line.

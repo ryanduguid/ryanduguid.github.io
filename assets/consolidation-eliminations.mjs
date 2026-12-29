@@ -506,23 +506,32 @@ export function consolidationInputsText(x, aud) {
     + `${some(x.intra_group_transactions, 'intra-group transaction')}, ${some(x.unrealised_profits, 'unrealised profit')} at a tax rate of ${x.tax_rate}`;
 }
 
-/** The field whose entity or account a refusal names; undefined for any other.
- * @param {string} message @param {ReturnType<typeof consolidationFormInput>} x @param {(name: string) => string} value */
-function namingField(message, x, value) {
+/** The field a refusal is about, from the entries that bring it back; undefined for any other.
+ * @param {string} message @param {ReturnType<typeof consolidationFormInput>} x */
+function namingField(message, x) {
+  const refused = (/** @type {Record<string, unknown>} */ call) => {
+    try { consolidationEliminations(call); } catch (error) { return /** @type {Error} */ (error).message === message; }
+    return false;
+  };
+  // The command takes the investment first, then each list in this order.
+  /** @type {Record<string, unknown>} */
+  let call = { ...x, intra_group_balances: [], intra_group_transactions: [], unrealised_profits: [] };
+  if (!refused(call)) {
+    /** @type {[string, object][]} */
+    const lists = [['balances', { intra_group_balances: x.intra_group_balances }],
+      ['transactions', { intra_group_transactions: x.intra_group_transactions }], ['unrealised', { unrealised_profits: x.unrealised_profits }]];
+    return lists.find(([, list]) => { call = { ...call, ...list }; return refused(call); })?.[0];
+  }
   const [parentName, sub] = [x.parent.name, x.subsidiaries[0]];
   if (message === `${parentName} has no asset line ${sub.investment_account}.`) return 'investment';
   if (message.startsWith(`${parentName}'s ${sub.investment_account} holds `)) return 'consideration';
-  if (message.startsWith(`${sub.name} has no equity line `)) return 'equity';
-  const named = (/** @type {string} */ entity, /** @type {string} */ account) => message.startsWith(`${entity}'s ${account} holds `)
-    || CLASSES.some((cls) => message === `${entity} has no ${cls} line ${account}.`);
-  return ['balances', 'transactions', 'unrealised'].find((name) => cells(value(name)).some((row) => row.some((entity) => (
-    message === `${entity} is not the parent or a subsidiary given.` || row.some((account) => named(entity, account))))));
+  return message.startsWith(`${sub.name} has no equity line `) ? 'equity' : undefined;
 }
 
 /** The page's words for a refusal that names the command's fields, and the field to mark; null for any other.
- * @param {string} message @param {ReturnType<typeof consolidationFormInput>} x @param {(name: string) => string} value
+ * @param {string} message @param {ReturnType<typeof consolidationFormInput>} x
  * @returns {[string, string] | null} */
-function pageRefusal(message, x, value) {
+function pageRefusal(message, x) {
   if (message.startsWith('tax_rate must') || message.startsWith('Enter tax rate in digits')) {
     return ['Enter the tax rate on eliminated unrealised profit as a fraction of 0 or more and less than 1, with at most 6 decimal places, such as 0.3.', 'tax-rate'];
   }
@@ -551,7 +560,7 @@ function pageRefusal(message, x, value) {
     }
   }
   if (message.includes('equity_at_acquisition')) return [message.replace('equity_at_acquisition', 'equity at acquisition'), 'equity'];
-  const field = namingField(message, x, value);
+  const field = namingField(message, x);
   return field ? [message, field] : null;
 }
 
@@ -562,7 +571,7 @@ export function consolidationResult(value, aud) {
   try {
     r = consolidationEliminations(input);
   } catch (error) {
-    const words = pageRefusal(/** @type {Error} */ (error).message, input, value);
+    const words = pageRefusal(/** @type {Error} */ (error).message, input);
     throw words ? Object.assign(new Error(words[0]), { field: words[1] }) : error;
   }
   const a = r.amounts;

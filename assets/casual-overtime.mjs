@@ -20,7 +20,7 @@
 // Every amount is worked in exact integers and rounded half up to the cent once per pay line; the
 // super guarantee is 12% of the cents of ordinary time earnings, rounded half up.
 
-import { ratioCents } from './money.mjs';
+import { fieldError, ratioCents } from './money.mjs';
 
 export const CASUAL_OVERTIME_PAYDAYS = ['2025-07-01', '2027-06-30'];
 /** The last payday of the quarterly rules (SGR 2009/2 and old s 19) and its maximum contribution base in cents. */
@@ -73,7 +73,7 @@ export function casualOvertime(x) {
   const leaveLoadingRate = hundredths(x.leave_loading, 'the annual leave loading as a percentage', 0n, 10000n);
   if (typeof x.leave_loading_overtime !== 'boolean') throw new Error('Answer whether the leave loading is for overtime lost on leave yes or no.');
   if (casual > 0n && leaveHours > 0n) {
-    throw new Error('A casual employee’s loading is paid instead of paid leave: enter either a casual loading or hours of paid annual leave, not both.');
+    throw fieldError('A casual employee’s loading is paid instead of paid leave: enter either a casual loading or hours of paid annual leave, not both.', 'leave');
   }
   // rate is in cents; hours and percentages are in hundredths.
   const ordinaryPay = ratioCents(rate * ordinaryHours, 100n);
@@ -137,13 +137,7 @@ export function casualOvertimeInputsText(x, aud) {
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function casualOvertimeResult(value, aud) {
   const input = casualOvertimeFormInput(value);
-  let r;
-  try {
-    r = casualOvertime(input);
-  } catch (error) {
-    const refused = /** @type {Error} */ (error);
-    throw refused.message.startsWith('A casual employee’s loading') ? Object.assign(refused, { field: 'leave' }) : refused;
-  }
+  const r = casualOvertime(input);
   const base = r.rules === 'payday' ? 'qualifying earnings' : 'ordinary time earnings';
   /** @type {[string, string][]} */
   const rows = [[`Ordinary hours at the base rate`, aud(r.ordinaryPay)]];

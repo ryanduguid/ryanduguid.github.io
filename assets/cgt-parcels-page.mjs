@@ -84,6 +84,9 @@ export function cgtParcelsResult(value, aud) {
     r = cgtParcels(input);
   } catch (error) {
     if (error instanceof Error && 'code' in error && String(error.code).startsWith('cgt_parcels.')) {
+      if (error.message.startsWith('other_discount_capital_gains must')) {
+        refused('Enter 0 as the other discount capital gains this year: a company makes no discount capital gain (ITAA 1997 s 115-10).', 'other-discount-gains');
+      }
       const words = inPageWords(error.message).replace('a YYYY-MM-DD date from 1900 to 2100', 'a day from 1900 to 2100, such as 2026-02-02');
       refused(words, [['Parcel line', 'parcel-lines'], ['Sale line', 'sale-lines']].find(([start]) => words.startsWith(start))?.[1]);
     }

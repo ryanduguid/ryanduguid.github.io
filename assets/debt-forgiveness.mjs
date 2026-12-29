@@ -127,14 +127,15 @@ function items(given, name, tag) {
   });
 }
 
-/** One debt's gross forgiven amount, its share for this debtor and its net forgiven amount, in cents. @param {Debt} x */
-function netOf(x) {
+/** One debt's gross forgiven amount, its share for this debtor and its net forgiven amount, in cents. @param {Debt} x @param {number} i */
+function netOf(x, i) {
   const gross = x.applies && x.value.cents > x.offset.cents ? x.value.cents - x.offset.cents : 0n;
   const share = (2n * gross + BigInt(x.debtors)) / (2n * BigInt(x.debtors));
   const provisional = share > x.brought ? share - x.brought : 0n;
   if (x.forgone.cents > provisional) {
-    refuse('debt_forgiveness.forgone_exceeds_provisional', `${x.label}: forgone_by_creditor ${x.forgoneText} is more than the provisional net `
-      + `forgiven amount ${shownCents(provisional)}; s 245-90(2)(a) and (3)(a) cap the amount a creditor may agree to forgo at it.`);
+    throw Object.assign(new Error(`${x.label}: forgone_by_creditor ${x.forgoneText} is more than the provisional net forgiven amount ${
+      shownCents(provisional)}; s 245-90(2)(a) and (3)(a) cap the amount a creditor may agree to forgo at it.`),
+    { code: 'debt_forgiveness.forgone_exceeds_provisional', field: `forgone-${i + 1}` });
   }
   return { gross, share, net: provisional - x.forgone.cents };
 }
@@ -265,10 +266,9 @@ export function debtForgivenessResult(value, aud) {
   try {
     r = debtForgiveness(input);
   } catch (error) {
-    const { code, message } = /** @type {Error & { code?: string }} */ (error);
+    const { code, field = '', message } = /** @type {Error & { code?: string, field?: string }} */ (error);
     if (code === 'debt_forgiveness.forgone_exceeds_provisional') {
-      const n = input.debts.findIndex((debt) => message.startsWith(`${debt.label}: forgone_by_creditor ${debt.forgone_by_creditor} `)) + 1;
-      throw fieldError(message.replace(/forgone_by_creditor \S+/, 'the capital loss or deduction forgone'), `forgone-${n}`);
+      throw fieldError(message.replace(/forgone_by_creditor \S+/, 'the capital loss or deduction forgone'), field);
     }
     if (code !== 'debt_forgiveness.forgone_not_eligible') throw error;
     const n = message.charAt('debt '.length);

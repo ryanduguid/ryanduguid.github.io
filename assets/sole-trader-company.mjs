@@ -73,16 +73,16 @@ export function soleTraderCompany(s) {
   const sole = soleTrader(s);
   const largest = largestSalary(profit, y);
   if (salary > largest) {
-    throw new Error(`Enter a salary of no more than ${shown(largest)}: the profit also pays its super guarantee.`);
+    throw fieldError(`Enter a salary of no more than ${shown(largest)}: the profit also pays its super guarantee.`, 'salary');
   }
-  if (takenOut < salary) throw new Error('Enter an amount taken out of at least the salary: the rest is the dividend.');
+  if (takenOut < salary) throw fieldError('Enter an amount taken out of at least the salary: the rest is the dividend.', 'taken-out');
   const superGuarantee = superGuaranteeOn(salary, y);
   const taxable = profit - salary - superGuarantee;
   const { tax: companyTaxed } = company(taxable, 0, s.baseRate);
   const afterTax = taxable - companyTaxed;
   if (takenOut - salary > afterTax) {
-    throw new Error(`Enter an amount taken out of no more than ${shown(salary + afterTax)}: the salary and the profit `
-      + 'left after company tax.');
+    throw fieldError(`Enter an amount taken out of no more than ${shown(salary + afterTax)}: the salary and the profit `
+      + 'left after company tax.', 'taken-out');
   }
   const dividend = takenOut - salary;
   const { rate, credit } = company(taxable, dividend, s.baseRate);
@@ -106,15 +106,7 @@ export function soleTraderCompany(s) {
 /** The page's result: its inputs sentence, labelled rows and note.
  * @param {Structures} s @param {(value: number) => string} aud */
 export function soleTraderCompanyResult(s, aud) {
-  let r;
-  try {
-    r = soleTraderCompany(s);
-  } catch (error) {
-    const { message } = /** @type {Error} */ (error);
-    if (message.startsWith('Enter a salary of no more than')) throw fieldError(message, 'salary');
-    if (message.startsWith('Enter an amount taken out')) throw fieldError(message, 'taken-out');
-    throw error;
-  }
+  const r = soleTraderCompany(s);
   const { rate } = SUPER_GUARANTEE[s.year];
   const notes = ['Neither total is advice on a structure. Retained profit may bring more personal tax or a refund '
     + 'when paid out, and super stays in the fund until retirement'];

@@ -3,26 +3,12 @@
 
 import { superProjection, superProjectionSchedule } from './super-projection.mjs';
 
-/** The refusal with the form's field to mark. @param {unknown} error @param {(name: string) => string} value */
-function projectionRefusal(error, value) {
-  const refused = /** @type {Error & { field?: string }} */ (error);
-  if (refused.message.startsWith('Your concessional contributions')) refused.field = Number(value('sacrifice')) > 0 ? 'sacrifice' : 'employer';
-  if (refused.message.startsWith('Your after-tax contributions')) refused.field = 'after-tax';
-  return refused;
-}
-
 /** @param {(name: string) => string} value @param {(amount: number) => string} aud @returns {import('./individual-format.mjs').Result} */
 export function result(value, aud) {
-  const input = { age: value('age'), retire: value('retire'), balance: value('balance'), salary: value('salary'),
+  const r = superProjection({ age: value('age'), retire: value('retire'), balance: value('balance'), salary: value('salary'),
     employer: value('employer'), sacrifice: value('sacrifice'), afterTax: value('after-tax'), returnRate: value('return'),
     percentFee: value('percent-fee'), adminFee: value('admin-fee'), insurance: value('insurance'), growth: value('growth'),
-    discount: value('discount') };
-  let r;
-  try {
-    r = superProjection(input);
-  } catch (error) {
-    throw projectionRefusal(error, value);
-  }
+    discount: value('discount') });
   const rate = (/** @type {string} */ name) => `${Number(value(name))}%`;
   const rows = [[`Years projected, from age ${value('age')} to ${r.retire}`, String(r.years)],
     ['Employer contributions in 2026-27', aud(r.employer)],

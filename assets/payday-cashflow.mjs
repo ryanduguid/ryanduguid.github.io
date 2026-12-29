@@ -60,7 +60,7 @@ function paydaysIn(quarter, cycle, first) {
   const latest = step ? isoOf(dayOf(quarter.from) + step - 1)
     : isoOf(Date.UTC(Number(quarter.from.slice(0, 4)), Number(quarter.from.slice(5, 7)), 0) / DAY);
   if (!isDate(first) || first < quarter.from || first > latest) {
-    throw new Error(`Enter the first payday of the quarter: a date in its first ${span}.`);
+    throw fieldError(`Enter the first payday of the quarter: a date in its first ${span}.`, 'first-payday');
   }
   if (!step) return [0, 1, 2].map((months) => monthLater(first, months));
   const paydays = [];
@@ -118,14 +118,7 @@ export function cashflowInputsText(inputs, aud) {
 export function paydayCashflowResult(value, aud) {
   const inputs = { quarter: value('quarter'), cycle: /** @type {PayCycle} */ (value('cycle')), firstPayday: value('first-payday'),
     earnings: value('earnings') };
-  let r;
-  try {
-    r = paydayCashflow(inputs);
-  } catch (error) {
-    const refused = /** @type {Error & { field?: string }} */ (error);
-    if (refused.message.startsWith('Enter the first payday of the quarter')) refused.field = 'first-payday';
-    throw refused;
-  }
+  const r = paydayCashflow(inputs);
   const quarterlyDue = dayOf(r.quarterlyDue);
   const rows = r.paydays.map((p) => [`Payday ${plainDay(dayOf(p.payday))}: ${aud(p.sg)}, fund must receive it by`,
     `${longDay(dayOf(p.due))}${p.partDay ? ' (earliest possible)' : ''}, ${count(p.daysEarlier, 'day')} before the quarterly date`]);

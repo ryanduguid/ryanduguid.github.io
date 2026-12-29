@@ -440,12 +440,11 @@ function pageRefusal(error, input) {
     return fieldError(`Write each transaction as account label | date | type | amount, with a date in the ${input.year} income year (${first}-07-01 to ${first + 1}-06-30), a type this page lists and an amount above 0, to the cent.`, 'transactions');
   }
   if (code === 'smsf_member_allocation.account_invalid' && message.startsWith('account ')) {
-    return Object.assign(error, { message: 'Write each member account as label | kind | opening | age on 1 July | minimum exception, with a kind this page lists and an opening balance of 0 or more, to the cent. Give a whole age from 0 to 150 for a pension only, with yes as the minimum exception where one applies.', field: 'accounts' });
+    return Object.assign(error, { message: `Write ${message.slice(0, message.indexOf(':'))} as label | kind | opening | age on 1 July | minimum exception, with a kind this page lists and an opening balance of 0 or more, to the cent. Give a whole age from 0 to 150 for a pension only, with yes as the minimum exception where one applies.`, field: 'accounts' });
   }
   if (code === 'smsf_member_allocation.refund_with_retirement_phase') {
     return fieldError('The fund income tax is less than the contributions tax, which leaves a refund beside a tax-exempt pension account. Check whether the refund belongs to refundable tax offsets on exempt income rather than to the taxed accounts alone.', 'income-tax');
   }
-  if (message.includes(': closing balance falls below 0')) return Object.assign(error, { field: Number(input.net_earnings) < 0 ? 'net-earnings' : 'income-tax' });
   return error;
 }
 

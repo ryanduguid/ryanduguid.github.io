@@ -3,24 +3,13 @@
 
 import { DIVISION_293_YEARS, division293Tax } from './division-293.mjs';
 
-/** How each refusal that 1 entry answers starts, and the form's field to mark. */
-const FIELD_REFUSALS = [['From 2024-25 nobody under 60', 'lump-sum'], ['The zero-rate lump sum', 'lump-sum'], ['Super for the June 2026 quarter', 'june-quarter']];
-
 /** @param {(name: string) => string} value @param {(amount: number) => string} aud @returns {import('./individual-format.mjs').Result} */
 export function result(value, aud) {
   const balanceUnder = value('balance-under') === 'yes';
   const juneQuarter = value('year') === '2026-27' ? value('june-quarter').trim() : '';
-  const input = { year: value('year'), interests: value('interests'), taxable: value('taxable'),
+  const r = division293Tax({ year: value('year'), interests: value('interests'), taxable: value('taxable'),
     fringe: value('fringe'), losses: value('losses'), trust: value('trust'), fhss: value('fhss'), lumpSum: value('lump-sum'),
-    concessional: value('concessional'), juneQuarter, unused: value('unused'), balanceUnder };
-  let r;
-  try {
-    r = division293Tax(input);
-  } catch (error) {
-    const refused = /** @type {Error & { field?: string }} */ (error);
-    refused.field ??= FIELD_REFUSALS.find(([start]) => refused.message.startsWith(start))?.[1];
-    throw refused;
-  }
+    concessional: value('concessional'), juneQuarter, unused: value('unused'), balanceUnder });
   const rows = [['Division 293 income: income for surcharge purposes less reportable super contributions', aud(r.income)],
     ['Concessional contributions', aud(r.concessional)], [`Concessional contributions cap for ${r.year}`, aud(r.cap)]];
   if (r.disregarded !== undefined) rows.push(['June 2026 quarter super left out of the cap', aud(r.disregarded)]);

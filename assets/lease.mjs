@@ -522,7 +522,9 @@ const EXTRAS = /** @type {const} */ ([['residual', 'residual'], ['prepaid', 'pai
   ['direct', 'initial direct costs'], ['restoration', 'restoration']]);
 
 /** Refusals of the comparison that 1 entry answers: how each starts, the field and the page's words where it needs its own. */
-const COMPARISON_REFUSALS = [['Enter a start date on or after', 'start'], ['Enter an effective life', 'effective-life'], ['Enter an amount between 0 and 1000000000.', 'residual'],
+const COMPARISON_REFUSALS = [['Enter a start date on or after', 'start'], ['Enter an effective life', 'effective-life'], ['Enter the effective life', 'effective-life'],
+  ['Enter an amount between 0 and 1000000000.', 'residual', 'Enter a residual value guarantee or purchase option of no more than $1,000,000,000 with GST added.'],
+  ['Enter an amount between 0.01 and 1000000000.', 'price', 'Enter a price to buy of no more than $1,000,000,000 with GST added.'],
   ['The balloon cannot be more', 'residual', 'The residual value guarantee or purchase option cannot be more than the price financed by hire purchase.']];
 
 /** The comparison, its refusals marking the form's fields. @type {typeof leaseComparison} */
@@ -531,8 +533,8 @@ function pageComparison(terms, purchase, remeasurement) {
     return leaseComparison(terms, purchase, remeasurement);
   } catch (error) {
     const { message } = /** @type {Error} */ (error);
-    const [, field, words = message] = COMPARISON_REFUSALS.find(([start]) => message.startsWith(start)) ?? [];
-    throw field ? fieldError(words, field) : error;
+    const found = COMPARISON_REFUSALS.find(([start]) => message.startsWith(start));
+    throw Object.assign(/** @type {Error} */ (error), found && { field: found[1], message: found[2] ?? message });
   }
 }
 

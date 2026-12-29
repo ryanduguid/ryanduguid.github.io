@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { cents, number, ratioCents } from './money.mjs';
+import { cents, fieldError, number, ratioCents } from './money.mjs';
 // business-core.mjs re-exports this module, so GIC_QUARTERS is read inside functions only.
 import { GIC_QUARTERS } from './business-core.mjs';
 
@@ -133,7 +133,7 @@ export function paydaySuperDue({ payday, timing, nextPayday, determination }) {
       ['first', () => [after(qe, 20), '20 business days after payday, subsection 18C(2) item 1']],
       ['out-of-cycle', () => {
         const next = dateField(nextPayday, 'the next regular payday', '2026-07-01', CALENDAR_END);
-        if (next <= qe) throw new Error('The next regular payday must be after the out-of-cycle payday.');
+        if (next <= qe) throw fieldError('The next regular payday must be after the out-of-cycle payday.', 'next-payday');
         return [after(next, 7), '7 business days after the next regular payday, subsection 18C(2) item 2'];
       }],
       ['exceptional', () => {
@@ -244,7 +244,7 @@ export function paydaySuperCharge(inputs) {
       + `or enter a late receipt date from ${plainDay(latest + 1)}`
       + (assessment <= latest + 1 ? ` and an assessment date from ${plainDay(latest + 2)}` : '');
   } else if (received !== null && assessment > latest && received >= assessment) {
-    throw new Error('A contribution the fund receives on or after the assessment day does not count for it: leave it out.');
+    throw fieldError('A contribution the fund receives on or after the assessment day does not count for it: leave it out.', 'late');
   } else if (assessment < assessableFrom) advice = `enter an assessment date from ${plainDay(assessableFrom)}`;
 
   let upliftPercent = 60 - (inputs.assessed === 'no' ? 20 : 0);
@@ -366,18 +366,6 @@ function refuseNorfolkIsland(answer) {
   if (answer !== 'no') throw new Error('Say whether any of the pay is Norfolk Island salary or wages.');
 }
 
-const REFUSAL_FIELDS = [['The next regular payday must be after', 'next-payday'], ['A contribution the fund receives on or after', 'late']];
-
-/** The charge for the form's payday, with the entry a refusal is about marked. @param {PaydayCharge} inputs */
-function pageCharge(inputs) {
-  try {
-    return paydaySuperCharge(inputs);
-  } catch (error) {
-    const refused = /** @type {Error} */ (error);
-    throw Object.assign(refused, { field: REFUSAL_FIELDS.find(([words]) => refused.message.startsWith(words))?.[1] });
-  }
-}
-
 /** The page's inputs, rows and note for either regime.
  * @param {(name: string) => string} value the form's value for a field
  * @param {(amount: number) => string} aud money as the page writes it */
@@ -406,7 +394,7 @@ export function sgcPaydayResult(value, aud) {
     determination: value('determination'), earnings: value('earnings'), earlier: value('earlier'), onTime: value('on-time'),
     late: value('late'), received: value('received'), assessment: value('assessment'), assessed: value('assessed'),
     disclosure: value('disclosure'), lodged: value('disclosed'), assumedRate: value('assumed-rate') });
-  const r = pageCharge(inputs);
+  const r = paydaySuperCharge(inputs);
   const timing = TIMING[inputs.timing];
   const extra = `${inputs.timing.includes('out-of-cycle') ? `, regular qualifying earnings paid ${plainDay(dayOf(inputs.nextPayday))}` : ''}`
     + `${inputs.timing.includes('exceptional') ? `, determination made ${plainDay(dayOf(inputs.determination))}` : ''}`;

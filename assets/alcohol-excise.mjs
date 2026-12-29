@@ -319,13 +319,15 @@ function exciseRefusal(error, value) {
   const { message } = /** @type {Error} */ (error);
   const [, first] = /^manufacturer_from .* line marked remission \((\S+)\):/.exec(message) ?? [];
   if (first) return fieldError(`Enter a day the business first became an alcohol manufacturer on or before ${longDay(first)}, the first day entered with the remission claimed.`, 'manufacturer-from');
-  const [, at, why] = /^line (\d): (pressurised_system is required|pressurised_system is an input only|date is outside|\D* must contain more than)/.exec(message) ?? [];
+  const [, at, why] = /^line (\d): (.*)$/s.exec(message) ?? [];
   if (!at) return error;
   // The command counts only the lines with a volume.
   const n = [1, 2, 3].filter((line) => value(`volume-${line}`).trim() !== '')[Number(at) - 1];
-  if (why.startsWith('date')) return fieldError(message.replace(/^line \d/, () => `line ${n}`), `date-${n}`);
-  if (why.endsWith('than')) return fieldError(message.replace(/^line \d/, () => `line ${n}`), `strength-${n}`);
-  return fieldError(why.endsWith('required') ? `Choose Yes or No for whether the containers on line ${n} are designed for a pressurised gas or pump system: containers of 8 to 48 litres need it.`
+  if (!why.startsWith('pressurised_system is')) {
+    const field = why.startsWith('date is') ? `date-${n}` : why.includes('must contain more than') ? `strength-${n}` : undefined;
+    return Object.assign(/** @type {Error} */ (error), { message: `line ${n}: ${why}`, field });
+  }
+  return fieldError(why.startsWith('pressurised_system is required') ? `Choose Yes or No for whether the containers on line ${n} are designed for a pressurised gas or pump system: containers of 8 to 48 litres need it.`
     : `Choose ‘Not applicable’ for the pressurised gas or pump system on line ${n}: only containers of 8 to 48 litres take it.`, `pressurised-${n}`);
 }
 

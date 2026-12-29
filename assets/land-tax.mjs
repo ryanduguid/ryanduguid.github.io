@@ -95,11 +95,11 @@ export function landTaxYear(value, place, { trust = false, foreign = false, surc
       try {
         base = number(surchargeValue, whole);
       } catch {
-        throw new Error('Enter the surcharge value as a whole number between 0 and 1000000000.');
+        throw fieldError('Enter the surcharge value as a whole number between 0 and 1000000000.', 'surcharge-value');
       }
     }
     if (place.payable === 'ten-cents' && base > dollars) {
-      throw new Error('Surcharge value cannot exceed the taxable land value in Tasmania: the foreign investor land tax applies to residential general land, part of the owner’s taxable land.');
+      throw fieldError('Surcharge value cannot exceed the taxable land value in Tasmania: the foreign investor land tax applies to residential general land, part of the owner’s taxable land.', 'surcharge-value');
     }
     const surchargeExact = landTaxExact(base, place.surcharge);
     if (place.payable === 'ten-cents') {
