@@ -60,7 +60,7 @@
       "8b22dbb513134443d5bfe93b0e82877afe568483a68f06ce6e9acc08dcf5a99f"
     ],
     "rates/changelog/index.html": [
-      "238578a373e9ae499ff60dcf7bbe73ca3781b48ab20c5370911e227b67014a8e"
+      "9f31731ba2e5b8ddcf37067a763fd3d4fb85c5198cf67f7e80fdd835f9989262"
     ],
     "rates/div7a-benchmark-rate/index.html": [
       "9bea89806509a8f7ea6a9f5263101119d27854369799c56b39c4d5fe18c290e9"
@@ -186,7 +186,7 @@
       "dc731f0a4b92a1a6fc0863c00e53b4b4a7e4197673fb5fd4bbc801647bbad399"
     ],
     "tools/business-calculators/cgt/index.html": [
-      "8a7f30b762c0a1734a78ac1f21b39c3355f2d6f8884f74d278e7e847ee56358e"
+      "6b2389eb5d1ccc81c9190dafd5b428af61ce506148f2f153a2b6cba2cf6e67d8"
     ],
     "tools/business-calculators/company-tax/index.html": [
       "62276b4f16262f7962a4fccbbce79a8a9871799a04540477a769f6c85a9aff5b"
@@ -219,7 +219,7 @@
       "f826d6292bc25393f896163baa535bc798682d30cd8ed69f20839e931c57557d"
     ],
     "tools/business-calculators/division-296/index.html": [
-      "b72bc2ca5a0c26f9fa59f0561bb5292b3e1cd8f89598bb02fb39cbd0c9584f55"
+      "6abba5cdedf854a1b2dd2599ec99c5cb4f60a8080b4f38916850aeb3f3cb92ae"
     ],
     "tools/business-calculators/endorsement-review/index.html": [
       "b0d1c9364acbf5906ff42925d457d0d5b700f63334b856b970620921e4cf4b9c"
@@ -375,7 +375,7 @@
       "26bf675c253a56bc98a817fae517048702dbafc113e46303856a58cd5d1f062d"
     ],
     "tools/business-calculators/payroll-tax/index.html": [
-      "95ce361fca23b66968090683226ffe62f3e362be410554f169ef2638ac8be8ce"
+      "cad313fd307654140eede2b0ae80e6f44d2233a384b635a489db9383f572f854"
     ],
     "tools/business-calculators/pcg-2021-4-allocation/index.html": [
       "81d725e630a03eef1ccf7bf578d56a999170075ab50d7510e105c92f491174ba"
@@ -447,7 +447,7 @@
       "dd41bc80c00cdaf33e46227f4484baad6cca357f58432fe3adba01c1359f5e1c"
     ],
     "tools/business-calculators/transfer-duty/index.html": [
-      "5beef6a86b1dfeba5196888cb5c36b83be9423299d89b8108c8a9958e7954420"
+      "3f9f990c904a7cba9ad7980b84fd4241af0b9ac602ece22e63c8620a4beba610"
     ],
     "tools/business-calculators/trust-loss-tests/index.html": [
       "e766e23d3313a3e9ca5e3c68d57a18495fa11a0cf347eff660bd9825f99df2a8"
@@ -477,7 +477,7 @@
       "1b0eff23365ccdbac74cf09676fc5043480e884f2d2f6b6322b4847841eb47f0"
     ],
     "tools/company-tax-franking/index.html": [
-      "219201451c2bd080f8a9fdd69f8893745a96cf38decc971f09298ab23417d5ed"
+      "6bc621c1debeaf6bca27f11f8f0aa9efdf0604a90d5e8d72924a1f7d4f6cc195"
     ],
     "tools/depreciation-rates/index.html": [
       "672f8d17da4c7b7ac007c712510f1a6ba20e198be79f623c36a0bfef702bab98"
@@ -629,7 +629,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "061bbf5c71ba40d1c627b63259259d62317841de97af4afc197995d474b68b39"
+    "sitemap.xml": "73807494344eb3d3ec5d6761ddef41ca3b75f1d59a60dc3a679279f134104e9c"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
