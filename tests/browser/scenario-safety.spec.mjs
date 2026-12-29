@@ -98,6 +98,38 @@ test('a second share link opened in the same tab replaces the first, and back re
   await expect(form.locator('[name=amount]')).toHaveValue('333333');
 });
 
+test('the address of a shared scenario follows a new result, and an address without one stays as it was', async ({ page }) => {
+  const form = page.locator('#loan form');
+  const output = form.locator('output');
+  const amount = form.locator('[name=amount]');
+  const calculate = () => form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await page.goto(loanAddress({}));
+  await expect(output).toContainText('amount financed $111,111.00');
+  const opened = await page.evaluate(() => history.length);
+  await amount.fill('222222');
+  await calculate();
+  await expect(output).toContainText('amount financed $222,222.00');
+  expect(new URLSearchParams(new URL(page.url()).hash.slice(1)).get('f.amount')).toBe('222222');
+  expect(await page.evaluate(() => history.length)).toBe(opened);
+  await page.reload();
+  await expect(output).toContainText('amount financed $222,222.00');
+
+  // Inputs that no link can hold leave the page's own address, not the earlier figures.
+  await page.evaluate(() => { URLSearchParams.prototype.toString = () => 'x'.repeat(100_000); });
+  await calculate();
+  await expect.poll(() => new URL(page.url()).hash).toBe('');
+
+  await page.goto('/tools/business-calculators/loan/?from=test');
+  await waitForCalculator(form);
+  for (const hash of ['', '#main', '#v=1&calc=gst']) {
+    await page.evaluate((next) => history.replaceState(null, '', location.pathname + location.search + next), hash);
+    await amount.fill('333333');
+    await calculate();
+    await expect(output).toContainText('amount financed $333,333.00');
+    expect(page.url()).toMatch(new RegExp(`/loan/\\?from=test${hash}$`));
+  }
+});
+
 test('a share link that cannot be used says so in the result, in place of the example', async ({ page }) => {
   // A year kept on the device changes the form after the link is refused.
   await page.addInitScript(() => localStorage.setItem('duguid:income-year', '2025-26'));

@@ -605,6 +605,8 @@ function initialiseCalculators({
         return;
       }
       if (focusResult) focusOutput();
+      // An address that came with a scenario follows the result, so a copy or bookmark of it opens these figures.
+      if (addressHoldsScenario()) history.replaceState(history.state, '', location.pathname + location.search + new URL(pageAddress()).hash);
     });
 
     const schema = extractFormSchema(form);
@@ -628,6 +630,10 @@ function initialiseCalculators({
         try { return shareAddress(); } catch { /* These inputs do not fit a share link, so the page's own address stands alone. */ }
       }
       return window.location.origin + window.location.pathname;
+    };
+    const addressHoldsScenario = () => {
+      const fragment = new URLSearchParams(location.hash.slice(1));
+      return !embedded && fragment.has('v') && fragment.get('calc') === schema.calculator;
     };
     const recalculate = () => {
       if (!form.checkValidity()) return false;
@@ -657,10 +663,7 @@ function initialiseCalculators({
       button.className = 'calc-utility-btn';
       button.textContent = clear ? 'Clear all inputs' : 'Reload the example';
       button.addEventListener('click', () => {
-        const fragment = new URLSearchParams(location.hash.slice(1));
-        if (!embedded && fragment.has('v') && fragment.get('calc') === schema.calculator) {
-          history.replaceState(history.state, '', location.pathname + location.search);
-        }
+        if (addressHoldsScenario()) history.replaceState(history.state, '', location.pathname + location.search);
         delete form.dataset.scenarioYearLocked;
         form.reset();
         for (const control of form.elements) {
