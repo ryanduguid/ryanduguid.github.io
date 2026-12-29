@@ -165,7 +165,11 @@ test('all invalid controls get errors, only the first is announced and focused a
   assert.equal(group[0].focused, true);
   assert.equal(reportFirstInvalid({ ...form, elements: [valid, date] }), false, 'a date before its min is invalid even if the browser passes it');
   assert.equal(document.getElementById(`${date.id}-error`).textContent, 'Enter 1 July 2018 or later.');
-  assert.equal(reportFirstInvalid({ elements: [valid, { willValidate: false, validity: { valid: false } }] }), true);
+  // A refusal marked this field, and another field has since settled it.
+  valid.setAttribute('aria-invalid', 'true');
+  const settled = { elements: [valid, { willValidate: false, validity: { valid: false } }], querySelectorAll: () => [valid] };
+  assert.equal(reportFirstInvalid(settled), true);
+  assert.equal(valid.getAttribute('aria-invalid'), null);
   delete globalThis.document;
 });
 
