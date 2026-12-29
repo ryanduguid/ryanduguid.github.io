@@ -2037,11 +2037,7 @@ fn check_hub_checked(shown: Option<Date>, newest: Option<Date>, failures: &mut V
 }
 
 /// Checks the counts the homepage link and the `STATED_COUNTS` sentences give.
-fn check_stated_counts(
-    root: &Path,
-    count: &str,
-    failures: &mut Vec<String>,
-) -> Result<(), String> {
+fn check_stated_counts(root: &Path, count: &str, failures: &mut Vec<String>) -> Result<(), String> {
     static HOME_COUNT: LazyLock<regex::Regex> = LazyLock::new(|| {
         regex::Regex::new(
             r#"href="/tools/business-calculators/"><strong>(\d+)</strong> <span>Business calculators<"#,
