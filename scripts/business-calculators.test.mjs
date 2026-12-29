@@ -11446,6 +11446,12 @@ test('the AASB page forms leave out blank rows, take milestones only with that p
   assert.deepEqual(impairment({ 'label-3': '' }).assets.map((a) => a.label), ['Goodwill', 'Plant']);
   assert.deepEqual([impairment({ fair: '' }).fair_value_less_costs_of_disposal, impairment({ terminal: '50' }).terminal_value], [undefined, '50']);
   assert.equal(impairment({ rate: '9.25' }).discount_rate, '0.0925');
+  // AASB 136 paras 30(c) and 31(b): year 3's flow is discounted for 3 years though year 2 is blank, 100/1.1 + 100/1.1^3.
+  assert.deepEqual([impairment({}).cash_flows, impairment({ 'flow-3': '100' }).cash_flows], [['100'], ['100', '0', '100']]);
+  const gap = (terminal) => calculations.impairmentTestResult((name) => ({ ...impairmentForm, 'flow-3': '100', fair: '0', terminal })[name] ?? '', audText);
+  assert.deepEqual([gap('').rows[0], gap('').rows[2], gap('').tables.years[2]],
+    [['Impairment loss', '$1,033.96'], ['Value in use', '$166.04'], ['Year 3', '$100.00', '$75.13']]);
+  assert.deepEqual(gap('1000').rows[2], ['Value in use', '$917.36']);
   assert.throws(() => calculations.impairmentTestResult((name) => ({ ...impairmentForm, rate: '' })[name] ?? '', audText),
     { code: 'input.decimal_unreadable' });
 });

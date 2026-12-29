@@ -309,14 +309,16 @@ export function novatedLeaseTool(novatedLease, novatedYears) {
       firstHeldAndUsed: text('date', 'YYYY-MM-DD when the car was first both held and used, including availability for use by anyone.'),
       phevCommitment: { type: 'boolean', description: 'Plug-in hybrid: true when its private use or availability was exempt before 1 April 2025 under a commitment still unchanged; false when omitted.' },
       firstSaleYear: choice(['2026-27', '2025-26', '2024-25', '2023-24', '2022-23', '2021-22'], 'Financial year of the car\'s first retail sale.'),
-      costPrice: text('amount', 'Cost price with GST and dealer-fitted options, without registration and stamp duty, in AUD.'),
+      costPrice: text('amount', 'Cost price with GST and dealer-fitted options, without registration and stamp duty, in AUD; '
+        + 'after a transfer to a new, unrelated employer, the car\'s market value at the transfer.'),
       luxuryCarTaxOnOtherSupply: { type: 'boolean', description: 'true when luxury car tax became payable on a supply '
         + 'other than the first retail sale (a sale, lease or hire) or on an importation; '
         + 'false when omitted.' },
       luxuryCarTaxTiming: choice(['before-all', 'after-all', 'mixed-or-unknown'],
         'If luxury car tax became payable, when it first did so relative to the benefits counted in the FBT year. '
         + 'Required when the sale year and the other supply facts leave the timing unresolved. Mixed or unknown timing then prevents an estimate.'),
-      heldOverFourYears: { type: 'boolean', description: 'true when the lessor held the car more than 4 years before the FBT year; false when omitted.' },
+      heldOverFourYears: { type: 'boolean', description: 'true when the employer, or its associate, had owned or leased the car for more than 4 years before the FBT year; '
+        + 'a new, unrelated employer starts again; false when omitted.' },
       daysAvailable: whole(0, 366, 'Days in the FBT year ending 31 March when the car was used or available for private use by the employee or an associate, including deemed availability when it was garaged at or near either home.'),
       costsWithGst: text('amount', 'Yearly lease payments and running costs that include GST, in AUD.'),
       costsWithoutGst: text('amount', 'Yearly costs without GST, such as registration, in AUD; "0" when omitted.'),

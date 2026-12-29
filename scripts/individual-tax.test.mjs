@@ -934,6 +934,13 @@ test('the take-home and salary packaging results word a study loan, no cover and
   assert.deepEqual(packaged.rows.find(([label]) => label.startsWith('Type 1')), ['Type 1 benefits grossed up under s 5B(1F), to the dollar', '$2,080.00']);
 });
 
+// Fringe Benefits Tax Assessment Act 1986 s 9(2)(a), 'held by the provider or an associate of the provider': the lessor's years do not count.
+test('the novated lease form asks how long the employer has held the car', () => {
+  const html = readInclude('novated-lease');
+  assert.match(html, /<legend>Has your employer, or its associate, owned or leased this car for more than 4 years before this FBT year\?<\/legend>/);
+  assert.match(html, /id="novated-lease-input-help">[^<]*new, unrelated employer, the 4 years start again and the price to enter is the car’s market value at the transfer\./);
+});
+
 test('a form that is not an individual tax calculator gets no result, whatever its name', () => {
   for (const kind of ['gst', 'constructor', 'toString', '__proto__']) {
     assert.equal(individualResult(kind, () => '0', String), undefined, kind);
