@@ -241,7 +241,7 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 
 ## Land tax rates by state, 2026-27
 
-The table gives the general land tax rates for an owner who is not a trust or a foreign owner (or, in Queensland, a company), before any exemption. New South Wales and Victoria show the 2026 and 2027 land tax years and the others 2026-27; the Northern Territory has no land tax. Trust rates and foreign owner surcharges are not in the table; the calculator adds them where it holds them.
+The table gives the general land tax rates for an owner who is not a trust or a foreign owner (or, in Queensland, a company or, in New South Wales, a company that is not its group’s concessional company), before any exemption. New South Wales and Victoria show the 2026 and 2027 land tax years and the others 2026-27; the Northern Territory has no land tax. Trust rates and foreign owner surcharges are not in the table; the calculator applies them where it holds them.
 
 General land tax rates for a full year (AUD)
 
