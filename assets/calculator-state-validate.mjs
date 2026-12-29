@@ -80,7 +80,7 @@ export const ALLOWED_PATTERN_VALIDATORS = new Map([
   ['[0-9]{4}-[0-9]{2}', (str) => /^[0-9]{4}-[0-9]{2}$/.test(str)],
   ['\\d*\\.?\\d+', isUnsignedDecimal],
   ['[0-9.,;$\\s]*', (str) => /^[0-9.,;$\s]*$/.test(str)],
-  ['[0-9.\\/\\s½⅓⅔]*', (str) => /^[0-9./\s½⅓⅔]*$/.test(str)],
+  ['[0-9.\\/\\s\\u00BD\\u2153\\u2154]*', (str) => /^[0-9./\s½⅓⅔]*$/.test(str)],
 ]);
 
 /** @param {string} text */
