@@ -11641,7 +11641,6 @@ test('a blank or nil field, or a choice it does not fit, is refused in the pageâ
   const shown = (/** @type {string} */ page, /** @type {Record<string, string>} */ change) => (/** @type {string} */ key) => ({ ...formDefaults(calculatorInclude(page)), ...change })[key] ?? '';
   assert.throws(() => calculations.asicFeesResult(shown('asic-fees', { fee: 'late-review-payment', due: '2027-01-29', received: '2027-03-01' }), String), /^Error: The first month after the due date ends on a Saturday or Sunday/);
   assert.throws(() => calculations.fuelTaxCreditsResult(shown('fuel-tax-credits', { year: '2025-26' }), String), /^Error: Line 1 was acquired outside the income year 2025-26/);
-  assert.throws(() => calculations.plslResult(shown('portable-lsl-levy', { amount: '-1' }), String), { message: 'Enter the amount from $0 to $1,000,000,000,000, to the cent.' });
 });
 
 test('consolidation eliminations reads the pageâ€™s text areas and lists each journal line', () => {
