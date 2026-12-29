@@ -1970,7 +1970,7 @@ const STATED_COUNTS: [(&str, &str, bool); 13] = [
 ];
 
 /// A business calculator shows Last checked only on the date of its newest stated source
-/// read ('read <date>' in its one Sources applied list), shown as that date in its header
+/// read ('read <date>' in the one Sources applied list of each form), shown as that date in its header
 /// text and datetime, which is on or after its official comparison and on or before
 /// its dateModified; a page that states a read must show that date. A calculator citing
 /// no source shows Last reviewed. The hub lists every calculator page, shows the newest
@@ -2124,7 +2124,7 @@ fn check_source_dates(
     });
     let tree = core::parse_structure(html);
     let text = tree.text(Tree::ROOT);
-    // A source read counts only in the Sources applied list, nested lists included;
+    // A source read counts only in a Sources applied list, nested lists included;
     // the official comparison sits in Boundary cases.
     let sources = sources_applied_text(&tree, rel, failures);
     let reads = DEPENDENCY
@@ -2163,9 +2163,14 @@ fn sources_applied_text(tree: &Tree, rel: &str, failures: &mut Vec<String>) -> S
         .into_iter()
         .filter(|&list| tree.has_class(list, "sources"))
         .collect();
-    if lists.len() != 1 {
+    let forms = tree
+        .descendants(Tree::ROOT, Some("form"), true)
+        .into_iter()
+        .filter(|&form| tree.attr(form, "data-calculator").is_some())
+        .count();
+    if lists.len() != forms {
         failures.push(format!(
-            "{rel}: expected one Sources applied list, found {}",
+            "{rel}: expected one Sources applied list per form, found {} for {forms}",
             lists.len()
         ));
     }
