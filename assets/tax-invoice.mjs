@@ -13,7 +13,7 @@
 // The ABN check digit is ABN Lookup's published test ('Format of the ABN'), as `validate_abn` in
 // ryanduguid/australian-accounting (apps/aus-accounting-mcp/src/identifiers.rs) applies it.
 
-import { number, ratioCents } from './money.mjs';
+import { fieldError, number, parseField, ratioCents } from './money.mjs';
 
 const ABN_WEIGHTS = [10, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19];
 /** The total price (cents) from which the recipient's identity or ABN is required: s 29-70(1)(c)(ii). */
@@ -24,7 +24,8 @@ const TREATMENT_WORDS = { taxable: 'Taxable', 'gst-free': 'GST-free', 'input-tax
 const RULE_WORDS = { invoice: 'total invoice rule', supply: 'taxable supply rule' };
 
 /**
- * @typedef {{ description: string, quantity: string, unit_price: string, treatment: string }} TaxInvoiceLineInput
+ * @typedef {{ description: string, quantity: string, unit_price: string, treatment: string, row?: number }} TaxInvoiceLineInput
+ *   `row` is the form row a line was typed in, where empty rows above it make that differ from its place in the list.
  * @typedef {{ issuer: string, supplier_name: string, supplier_business_number: string, supplier_address?: string,
  *   recipient_name?: string, recipient_business_number?: string, recipient_address?: string, invoice_number?: string, issued: string,
  *   prices: string, rounding: string, rcti_conditions_met?: boolean, lines: TaxInvoiceLineInput[] }} TaxInvoiceInput
@@ -66,10 +67,27 @@ function checkSettings(x) {
   if (!['inclusive', 'exclusive'].includes(x.prices)) throw new Error('Choose whether prices include GST.');
   if (!['invoice', 'supply'].includes(x.rounding)) throw new Error('Choose a rounding rule.');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(x.issued ?? '') || Number.isNaN(Date.parse(`${x.issued}T00:00:00Z`))
-    || new Date(`${x.issued}T00:00:00Z`).toISOString().slice(0, 10) !== x.issued) throw new Error('Enter the date the invoice is issued.');
-  if (x.issued < '2000-07-01') throw new Error('GST started on 1 July 2000: enter an issue date from then.');
+    || new Date(`${x.issued}T00:00:00Z`).toISOString().slice(0, 10) !== x.issued) throw fieldError('Enter the date the invoice is issued.', 'issued');
+  if (x.issued < '2000-07-01') throw fieldError('GST started on 1 July 2000: enter an issue date from then.', 'issued');
   // The 2023 determination commenced the day after its registration on 14 June 2023 and replaced the earlier ones.
-  if (x.issuer === 'recipient' && x.issued < '2023-06-15') throw new Error('This calculator applies the Recipient Created Tax Invoice Determination 2023, in force from 15 June 2023: enter an issue date from then.');
+  if (x.issuer === 'recipient' && x.issued < '2023-06-15') throw fieldError('This calculator applies the Recipient Created Tax Invoice Determination 2023, in force from 15 June 2023: enter an issue date from then.', 'issued');
+}
+
+/**
+ * A number on a line. A refusal names the figure and the line, and marks its field.
+ * @param {string} given @param {number} row @param {string} name the end of the field's name @param {string} what
+ * @param {Parameters<typeof number>[1]} options
+ */
+function lineNumber(given, row, name, what, options) {
+  return parseField(`line-${row}-${name}`, () => {
+    const asked = `Enter the ${what} on line ${row}`;
+    if (!String(given ?? '').trim()) throw new Error(`${asked}.`);
+    try {
+      return number(given, options);
+    } catch (error) {
+      throw new Error(/** @type {Error} */ (error).message.replace(/^Enter/, `${asked} as`));
+    }
+  });
 }
 
 /** Each line as entered: description, quantity, unit price in cents, amount and treatment. @param {TaxInvoiceInput} x */
@@ -77,19 +95,15 @@ function invoiceLines(x) {
   if (!Array.isArray(x.lines) || !x.lines.length) throw new Error('Enter at least one line: what is supplied, its quantity and price.');
   if (x.lines.length > MAX_LINES) throw new Error(`Enter no more than ${MAX_LINES} lines.`);
   return x.lines.map((line, i) => {
-    const description = words(line.description, `line ${i + 1}’s description`, 200);
-    if (!description) throw new Error(`Describe what line ${i + 1} supplies.`);
-    if (!TREATMENTS.includes(/** @type {any} */ (line.treatment))) throw new Error(`Choose whether line ${i + 1} is taxable, GST-free or input taxed.`);
-    let quantity, unit;
-    try {
-      quantity = number(line.quantity, { min: 0.001, max: 100000, places: 3 });
-      unit = Math.round(number(line.unit_price, { max: 10000000, money: true }) * 100);
-    } catch (error) {
-      throw new Error(`Line ${i + 1}: ${/** @type {Error} */ (error).message}`);
-    }
+    const row = line.row ?? i + 1;
+    const description = parseField(`line-${row}-description`, () => words(line.description, `line ${row}’s description`, 200));
+    if (!description) throw fieldError(`Describe what line ${row} supplies.`, `line-${row}-description`);
+    if (!TREATMENTS.includes(/** @type {any} */ (line.treatment))) throw fieldError(`Choose whether line ${row} is taxable, GST-free or input taxed.`, `line-${row}-treatment`);
+    const quantity = lineNumber(line.quantity, row, 'quantity', 'quantity', { min: 0.001, max: 100000, places: 3 });
+    const unit = Math.round(lineNumber(line.unit_price, row, 'price', 'unit price', { max: 10000000, money: true }) * 100);
     // The amount is the quantity times the unit price, rounded half up to the cent.
     const amount = ratioCents(BigInt(Math.round(quantity * 1000)) * BigInt(unit), 1000n);
-    return { description, quantity: String(quantity), unit: BigInt(unit), amount, treatment: line.treatment };
+    return { row, description, quantity: String(quantity), unit: BigInt(unit), amount, treatment: line.treatment };
   });
 }
 
@@ -97,35 +111,38 @@ function invoiceLines(x) {
  * The ABNs checked, and whether the recipient must be shown. Every detail section 29-70(1) needs and the
  * input lacks is refused, named at once.
  * @param {TaxInvoiceInput} x @param {{name: string}} supplier @param {{name: string}} recipient
- * @param {boolean} hasTaxable @param {boolean} pricedTaxable @param {bigint} totalPrice
+ * @param {{row: number, amount: bigint}[]} taxable @param {bigint} totalPrice
  */
-function checkParties(x, supplier, recipient, hasTaxable, pricedTaxable, totalPrice) {
+function checkParties(x, supplier, recipient, taxable, totalPrice) {
   const rcti = x.issuer === 'recipient';
+  /** @type {[string, string][]} what is missing, and the field that gives it */
   const problems = [];
   const supplierAbn = abnCheck(x.supplier_business_number ?? '');
-  if (!supplier.name) problems.push('the supplier’s name');
-  if (supplierAbn.result === 'MALFORMED') problems.push('the supplier’s ABN as 11 digits');
-  else if (supplierAbn.result === 'CHECK_DIGIT_INVALID') problems.push(`a supplier ABN that passes the check digit test (${supplierAbn.formatted} fails it)`);
+  if (!supplier.name) problems.push(['the supplier’s name', 'supplier-name']);
+  if (supplierAbn.result === 'MALFORMED') problems.push(['the supplier’s ABN as 11 digits', 'supplier-abn']);
+  else if (supplierAbn.result === 'CHECK_DIGIT_INVALID') problems.push([`a supplier ABN that passes the check digit test (${supplierAbn.formatted} fails it)`, 'supplier-abn']);
   if (x.recipient_business_number != null && typeof x.recipient_business_number !== 'string') {
     throw new Error('Enter the recipient’s ABN as 11 digits, or leave it blank.');
   }
   const recipientAbnText = (x.recipient_business_number ?? '').trim();
   const recipientAbn = recipientAbnText ? abnCheck(recipientAbnText) : null;
-  if (recipientAbn?.result === 'MALFORMED') problems.push('the recipient’s ABN as 11 digits, or leave it blank');
-  else if (recipientAbn?.result === 'CHECK_DIGIT_INVALID') problems.push(`a recipient ABN that passes the check digit test (${recipientAbn.formatted} fails it)`);
+  if (recipientAbn?.result === 'MALFORMED') problems.push([`the recipient’s ABN as 11 digits${rcti ? '' : ', or leave it blank'}`, 'recipient-abn']);
+  else if (recipientAbn?.result === 'CHECK_DIGIT_INVALID') problems.push([`a recipient ABN that passes the check digit test (${recipientAbn.formatted} fails it)`, 'recipient-abn']);
   // Only a tax invoice needs the recipient: one with a taxable supply, whose supplies total $1,000 or more.
-  const recipientRequired = rcti || (hasTaxable && totalPrice >= RECIPIENT_THRESHOLD);
+  const recipientRequired = rcti || (taxable.length > 0 && totalPrice >= RECIPIENT_THRESHOLD);
   if (rcti) {
     // s 29-70(1)(c)(ii) asks for the recipient's identity or ABN; the ATO's page asks an RCTI for both parties' ABNs.
-    if (!recipient.name) problems.push('the recipient’s name, as the recipient issues an RCTI');
-    if (!recipientAbn) problems.push('the recipient’s ABN, which the ATO requires on an RCTI');
+    if (!recipient.name) problems.push(['the recipient’s name, as the recipient issues an RCTI', 'recipient-name']);
+    if (!recipientAbn) problems.push(['the recipient’s ABN, which the ATO requires on an RCTI', 'recipient-abn']);
     // This generator uses monetary line amounts. It cannot value unpriced supplies to associates under Division 72.
-    if (!pricedTaxable) problems.push('at least one taxable line worth one cent or more after rounding');
-    if (x.rcti_conditions_met !== true) problems.push('confirmation that the Recipient Created Tax Invoice Determination 2023 allows this RCTI');
+    if (!taxable.some((line) => line.amount > 0n)) {
+      problems.push(['at least one taxable line worth one cent or more after rounding', taxable.length ? `line-${taxable[0].row}-price` : 'line-1-treatment']);
+    }
+    if (x.rcti_conditions_met !== true) problems.push(['confirmation that the Recipient Created Tax Invoice Determination 2023 allows this RCTI', 'rcti']);
   } else if (recipientRequired && !recipient.name && !recipientAbn) {
-    problems.push('the recipient’s name or ABN, as the total price is $1,000 or more');
+    problems.push(['the recipient’s name or ABN, as the total price is $1,000 or more', 'recipient-name']);
   }
-  if (problems.length) throw new Error(`To be a ${rcti ? 'recipient created tax invoice' : 'tax invoice'}, enter ${problems.join('; ')}.`);
+  if (problems.length) throw fieldError(`To be a ${rcti ? 'recipient created tax invoice' : 'tax invoice'}, enter ${problems.map(([what]) => what).join('; ')}.`, problems[0][1]);
   return { supplierAbn, recipientAbn, recipientRequired };
 }
 
@@ -199,7 +216,7 @@ export function taxInvoice(x) {
   const mixed = taxable.length > 0 && taxable.length < lines.length;
   const showLineGst = x.rounding === 'supply' || taxable.length < 2;
 
-  const { supplierAbn, recipientAbn, recipientRequired } = checkParties(x, supplier, recipient, taxable.length > 0, taxable.some((line) => line.amount > 0n), totalPrice);
+  const { supplierAbn, recipientAbn, recipientRequired } = checkParties(x, supplier, recipient, taxable, totalPrice);
   const heading = rcti ? 'Recipient created tax invoice' : taxable.length ? 'Tax invoice' : 'Invoice';
   const statements = invoiceStatements(rcti, inclusive, taxable.length > 0, mixed, gst);
 
@@ -229,12 +246,16 @@ const dollarsText = (value) => plainDollars.format(money(value));
 
 /** The form's fields as the engine's input. @param {(name: string) => string} value @param {number} [rows] */
 export function taxInvoiceFormInput(value, rows = 5) {
+  /** @type {TaxInvoiceLineInput[]} */
   const lines = [];
   for (let i = 1; i <= rows; i += 1) {
+    /** @type {TaxInvoiceLineInput} */
     const line = { description: value(`line-${i}-description`), quantity: value(`line-${i}-quantity`), unit_price: value(`line-${i}-price`),
       treatment: value(`line-${i}-treatment`) };
     // A row with nothing typed in it is not a line.
-    if ([line.description, line.quantity, line.unit_price].some((text) => text.trim())) lines.push(line);
+    if (![line.description, line.quantity, line.unit_price].some((text) => text.trim())) continue;
+    if (i !== lines.length + 1) line.row = i;
+    lines.push(line);
   }
   return { issuer: value('issuer'), supplier_name: value('supplier-name'), supplier_business_number: value('supplier-abn'),
     supplier_address: value('supplier-address'), recipient_name: value('recipient-name'), recipient_business_number: value('recipient-abn'),

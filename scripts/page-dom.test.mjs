@@ -20,6 +20,7 @@ class Element {
       textContent: '', listeners: new Map(), offsetHeight: 44, offsetTop: NaN });
   }
   replaceChildren() { this.children = []; }
+  scrollIntoView() { this.scrolled = true; }
   get tagName() { return this.tag.toUpperCase(); }
   get parentElement() { return this.parent; }
   get previousElementSibling() { return this.parent.children[this.parent.children.indexOf(this) - 1] ?? null; }
@@ -208,6 +209,25 @@ test('all invalid controls get errors, only the first is announced and focused a
   const settled = { elements: [valid, { willValidate: false, validity: { valid: false } }], querySelectorAll: () => [valid] };
   assert.equal(reportFirstInvalid(settled), true);
   assert.equal(valid.getAttribute('aria-invalid'), null);
+  delete globalThis.document;
+});
+
+test('a refused field brings its label into view, a choice its question, and a field with neither itself', () => {
+  globalThis.document = new Document();
+  const { label, control } = numberField(document);
+  control.labels = [label];
+  const fieldset = document.createElement('fieldset');
+  const [radio, loose, bare] = [0, 1, 2].map(() => numberField(document).control);
+  for (const choice of [radio, loose]) Object.assign(choice, { type: 'radio', name: 'frequency', labels: [choice.parent] });
+  document.append(fieldset);
+  fieldset.append(radio.parent);
+  for (const [field, target] of [[control, label], [radio, fieldset], [loose, loose.parent], [bare, bare]]) {
+    const nodes = document.all;
+    for (const node of nodes) node.scrolled = false;
+    assert.equal(reportFirstInvalid({ elements: [field], querySelectorAll: () => [] }), false);
+    assert.deepEqual(nodes.flatMap((node, i) => (node.scrolled ? [i] : [])), [nodes.indexOf(target)]);
+    assert.equal(field.focused, true);
+  }
   delete globalThis.document;
 });
 

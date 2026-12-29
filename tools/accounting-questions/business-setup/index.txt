@@ -2,13 +2,13 @@
 
 Source: https://duguid.com.au/tools/accounting-questions/business-setup/
 
-> Eleven questions on starting a business for Australian businesses, each with practical steps, a record checklist, official guidance and any linked calculator.
+> Answers on ABNs, hobby or business, sole trader or company, tax to set aside, drawings, personal services income, business losses and director IDs.
 
 # Starting a business
 
 Practical steps, records and official guidance on starting a business.
 
-11 of 11 answers checked between 27 September 2026 and 24 December 2026. Other guidance reviewed 11 September 2026. Page updated 24 December 2026.
+11 of 11 answers checked between 27 September 2026 and 29 December 2026. Other guidance reviewed 11 September 2026. Page updated 1 January 2027.
 
 Search or build a checklist
 
@@ -96,7 +96,7 @@ Link to question 24
 
 ### How much should I set aside for income tax as a sole trader?
 
-The ATO automatically enters an individual, including a sole trader, into PAYG instalments when their latest return shows instalment income of $4,000 or more, tax payable of $1,000 or more and estimated tax of $500 or more. You can also enter voluntarily. Reserve cash against an estimate of your annual personal tax position and instalments already paid.
+Set aside the income tax on your profit plus the 2% Medicare levy. For 2026-27, a resident sole trader with $90,000 of profit, no other income and no study loan sets aside about $18,320, or 20% of the profit, after the $1,000 small business income tax offset. The share rises with profit. The ATO automatically enters an individual, including a sole trader, into PAYG instalments when their latest return shows instalment income of $4,000 or more, tax payable of $1,000 or more and estimated tax of $500 or more. You can also enter voluntarily. Reserve cash against an estimate of your annual personal tax position and instalments already paid.
 
 1. Forecast business profit alongside salary and other personal income, deductions and credits.
 2. Place expected instalments and the remaining tax payment into the cash forecast on their due dates.
@@ -107,9 +107,9 @@ Result: $18,320.00 annual tax and Medicare levy ($4,580.00 a quarter, or $183.20
 
 A fixed percentage of sales can miss deductions, other income and tax already paid.
 
-Sole trader tax calculator · Your tax return · Starting PAYG instalments
+Sole trader tax calculator · Your tax return · Tax rates for Australian residents · Starting PAYG instalments
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 25
 
@@ -246,6 +246,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 24: https://duguid.com.au/tools/accounting-questions/business-setup/#q24
 - Sole trader tax calculator: https://duguid.com.au/tools/individual-tax/sole-trader/
 - Your tax return: https://www.ato.gov.au/individuals-and-families/your-tax-return
+- Tax rates for Australian residents: https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents
 - Starting PAYG instalments: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/payg-instalments/starting-payg-instalments
 - Link to question 25: https://duguid.com.au/tools/accounting-questions/business-setup/#q25
 - Set up your business bank account, business.gov.au: https://business.gov.au/finance/set-up-your-finances/set-up-your-business-bank-account

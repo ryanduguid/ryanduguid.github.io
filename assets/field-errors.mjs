@@ -185,6 +185,8 @@ export function reportFirstInvalid(form) {
   }
   if (!first) return true;
   for (const drawer of form.querySelectorAll('details')) if (drawer.contains(first)) drawer.open = true;
-  first.focus();
+  // Focus alone can leave the label out of sight, so bring the label into view, or the question for a choice.
+  first.focus({ preventScroll: true });
+  ((first.type === 'radio' && first.closest('fieldset')) || (first.labels?.[0] ?? first)).scrollIntoView({ behavior: 'instant', block: 'nearest' });
   return false;
 }

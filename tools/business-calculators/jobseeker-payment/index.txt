@@ -46,6 +46,20 @@ Enter each fact as established. Selecting ‘No’ for any scope fact stops the 
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Single, no dependent children, 1 October 2026; own ordinary income $400.00 a fortnight. JobSeeker payment a fortnight $694.30 Maximum rate a fortnight $833.70 Ordinary income reduction $139.40 Rates applied indexed 20 September 2026, for 2026-27 Services Australia works the rate from its own records; the calculator works only the stated figures.
 
+## JobSeeker maximum rates to 19 March 2027
+
+The table gives the maximum JobSeeker Payment a fortnight for each family situation in the calculator, from 20 September 2026 to 19 March 2027, with and without the energy supplement but without pharmaceutical allowance or rent assistance. The partnered figures are for each person. Single principal carers, people 55 or over after 9 months on payment and people with a partial capacity to work usually get pharmaceutical allowance as well: $7.00 a fortnight if single or $3.50 if partnered to 31 December 2026, then $7.20 or $3.60. Income can lower the payment. A single principal carer exempt from mutual obligation requirements gets a higher rate, which the calculator does not cover.
+
+JobSeeker Payment maximum rates a fortnight (AUD)
+
+Family situation | Maximum basic rate | With energy supplement
+Single, no dependent children | $824.90 | $833.70
+Single, with dependent children | $883.30 | $892.80
+Single principal carer (not exempt) | $883.30 | $892.80
+Single, 55 or over after 9 months on payment | $883.30 | $892.80
+Single, partial capacity to work under 15 hours a week | $883.30 | $892.80
+Partnered | $755.10 | $763.00
+
 ## How the JobSeeker payment calculator works
 
 The JobSeeker payment calculator works one fortnight’s JobSeeker payment under Benefit Rate Calculator B. Starting from the maximum payment rate in force on the day entered, the calculator adds the maximum basic rate, the annual energy supplement divided by 26, and pharmaceutical allowance where eligible. Ordinary income up to $150 a fortnight reduces the rate by nothing. Above $150 a fortnight, a standard claimant’s rate falls by 50 cents for each dollar up to $256 and 60 cents for each dollar over $256, whilst a single principal carer’s rate falls by 40 cents for each dollar over $150. When partnered, a partner aged 22 or over and under Age Pension age, receiving no payment, has 60 cents of each dollar over the partner income free area added as a reduction, whereas a pensioner partner halves combined ordinary income instead. Where pharmaceutical allowance is in the rate, a rate still above nil is raised to at least that allowance: $7.00 a fortnight single and $3.50 partnered to 31 December 2026, then $7.20 and $3.60.

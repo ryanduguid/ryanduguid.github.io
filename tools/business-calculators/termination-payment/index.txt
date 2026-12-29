@@ -8,13 +8,15 @@ Source: https://duguid.com.au/tools/business-calculators/termination-payment/
 
 Free, no sign-up: the tax-free part of a genuine redundancy payment and tax to withhold from an ETP, for 2026-27.
 
-Published 15 November 2026. Last checked 15 November 2026.
+Published 15 November 2026. Last checked 29 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
 Inputs for one life benefit ETP paid in 2026-27
 
 Genuine redundancy or early retirement scheme payment, before its tax-free part (AUD) Completed years of service Other code R taxable component: invalidity, or compensation for personal injury, unfair dismissal, harassment or discrimination (AUD) Code O taxable component: golden handshake, gratuity, non-genuine redundancy, severance pay, payment in lieu of notice, unused sick leave or unused rostered days off (AUD) Other taxable payments you made to the employee in 2026-27, excluding the ETP (AUD) Employee’s date of birth
+
+The redundancy or scheme payment field is only for someone who leaves before age pension age (67) and before any earlier fixed retirement age. Otherwise enter a redundancy payment as other code R, or an early retirement scheme payment as code O.
 
 For an employee who has given you their TFN. Unused annual leave, leave loading and long service leave are not ETPs and are withheld under Schedule 7, but count them in other taxable payments, as Schedule 11’s example 3 counts $50,000 of leave entitlements paid as a lump sum.
 
@@ -32,7 +34,7 @@ Schedule 11’s example 4 takes Alec, 30, made redundant after 5 years of servic
 
 ## What the ETP and redundancy tax calculator does not cover
 
-The calculator does not decide whether a termination is a genuine redundancy, whether a payment is an ETP or which code applies. It takes the taxable component as you enter it and does not work out a tax-free component other than the redundancy limit, such as an invalidity segment. It covers one life benefit ETP for one termination: not death benefit ETPs, delayed termination payments, a later instalment for the same termination, an earlier ETP in the same year, an employee who has not given you their TFN, a foreign resident or a working holiday maker. It does not work out withholding on unused leave, which Schedule 7 covers. Confirm the figures with Schedule 11 or a registered tax agent.
+The calculator does not decide whether a termination is a genuine redundancy, whether a payment is an ETP or which code applies. It takes the taxable component as you enter it and does not work out a tax-free component other than the redundancy limit, such as an invalidity segment. It covers one life benefit ETP for one termination: not death benefit ETPs, delayed termination payments, a later instalment for the same termination, an earlier ETP in the same year, an employee who has not given you their TFN, a foreign resident or a working holiday maker. Nor does it cover a redundancy or early retirement scheme payment made more than 12 months after the employment ended to someone born on or before 30 June 1958. It does not work out withholding on unused leave, which Schedule 7 covers. Confirm the figures with Schedule 11 or a registered tax agent.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
