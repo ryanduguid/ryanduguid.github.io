@@ -1381,6 +1381,18 @@ test('residential duty is the published scale’s, for every buyer and jurisdict
   }
 });
 
+test('the transfer duty rate page gives the most Queensland’s home concession saves on the general rates', () => {
+  const saving = (value) => {
+    const { duty, general } = firstHomeDuty(String(value), transferDutyScales['AU-QLD'], 'AU-QLD', 'owner');
+    return Math.round((general - duty) * 100) / 100;
+  };
+  // The Queensland Revenue Office's example: $10,600 on a $550,000 home, against $17,775.
+  assert.equal(saving(550000), 7175);
+  const most = Math.max(...[100000, 349900, 350000, 540000, 1000000, 5000000].map(saving));
+  const page = readFileSync(new URL('../rates/transfer-duty/index.html', import.meta.url), 'utf8').replace(/\s+/g, ' ');
+  assert.ok(page.includes(`is not only for first home buyers and saves up to $${most.toLocaleString('en-AU')} (`));
+});
+
 test('NSW land over the premium threshold that is not residential is refused, naming the sections', () => {
   for (const use of ['primary', 'other']) {
     assert.throws(() => landTransferDuty('3870001', transferDutyScales['AU-NSW'], 'AU-NSW', use, 'general'),
