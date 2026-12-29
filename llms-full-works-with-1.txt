@@ -285,7 +285,7 @@ For quick checks in Claude’s web app, the live hosted connector v0.5.0 offers 
 
 ### Preparation through accounting skills
 
-The released Australian Accounting Skills v0.18.0 gives Claude Code workflows for preparing and checking workpapers. The subcontract ledger guide covers progress claims, retentions and WIP preparation.
+The released Australian Accounting Skills v0.19.0 gives Claude Code workflows for preparing and checking workpapers. The subcontract ledger guide covers progress claims, retentions and WIP preparation.
 
 Skills are instructions used by the agent. They do not disable the agent’s other tools or enforce its permissions. Review the agent’s file, command and external-service access separately.
 
@@ -368,7 +368,7 @@ No. Accounting skills are workflow instructions for Claude Code and do not disab
 - hosted connector v0.5.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.5.0
 - when it stops answering: https://duguid.com.au/works-with/claude/#connector-dates
 - v1.0.2 client integration guide: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v1.0.2/apps/aus-accounting-mcp/README.md#client-integration
-- Australian Accounting Skills v0.18.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.18.0
+- Australian Accounting Skills v0.19.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.19.0
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
 - Aus Accounting in Claude’s directory: https://claude.ai/directory/connectors/aus-accounting
 - installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install

@@ -8,6 +8,13 @@
   <updated>2026-12-29T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
   <entry>
+    <title>Australian Accounting Skills v0.19.0 replaces v0.18.0 in the installation guide…</title>
+    <link href="https://duguid.com.au/changelog/#entry-ee511fdb1d005991" />
+    <id>https://duguid.com.au/changelog/#entry-ee511fdb1d005991</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Australian Accounting Skills v0.19.0 replaces v0.18.0 in the installation guide and the agent skills manifest. Its Claude Code plugin needs Aus Accounting MCP 1.0.1 installed first. The share parcels and FBT instalment forms gain Copy result and Print working. Nine calculators, such as leave provisions, mark the field to change for more messages, in the page’s own words. The ASIC fees form’s special purpose company and business name choices now start with what sets them apart.</summary>
+  </entry>
+  <entry>
     <title>Updated the Reformed Agent page and llms.txt from v0.25.9 to v0.25.10, which…</title>
     <link href="https://duguid.com.au/changelog/#entry-af92c7144a804a1d" />
     <id>https://duguid.com.au/changelog/#entry-af92c7144a804a1d</id>
@@ -69,6 +76,13 @@
     <id>https://duguid.com.au/changelog/#entry-c17fce0ad89ecc52</id>
     <updated>2026-12-28T00:00:00Z</updated>
     <summary>Aus Accounting Hosted Connector: release aus-accounting-connector/v0.5.0.</summary>
+  </entry>
+  <entry>
+    <title>Subcontractor ledger skills for construction and mining v0.19.0</title>
+    <link href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.19.0" />
+    <id>https://duguid.com.au/changelog/#entry-c006349a36c4dba5</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Subcontractor ledger skills for construction and mining: release v0.19.0.</summary>
   </entry>
   <entry>
     <title>Works with Claude now lists when each hosted connector tool stops answering in…</title>

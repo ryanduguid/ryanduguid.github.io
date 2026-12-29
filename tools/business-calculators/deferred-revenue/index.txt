@@ -40,7 +40,7 @@ The measure of progress or its estimates changed No Yes
 
 Calculate
 
-Whether the obligation is satisfied over time, and which measure of progress depicts it faithfully, are your judgements under AASB 15 paragraphs 35 to 37 and B14.
+Leave a day blank to leave that row out. Whether the obligation is satisfied over time, and which measure of progress depicts it faithfully, are your judgements under AASB 15 paragraphs 35 to 37 and B14.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; $12,000.00 from 1 July 2025 to 30 June 2026, daily; period ends 30 September 2025, 31 December 2025, 31 March 2026; billed $12,000.00 on 1 July 2025; received $12,000.00 on 1 July 2025. Revenue recognised to date $9,008.22 Contract liability $2,991.78 Contract asset $0.00 Receivable $0.00 Revenue not yet recognised $2,991.78
 

@@ -18,7 +18,7 @@
       "82d37a3fdd2ab6bf2be6f219bf293144e039c995a32373b630bf56e92fd32b8a"
     ],
     "changelog/index.html": [
-      "72fa6d6b5212f4ab7d2ff4855fb2c4dad6c48482ff95e956cbd06044b36e1997"
+      "2f2c7e0e55eda8dd0eb61bbb0850a179ebbbcdb6a8cc89c0ba465f9817cc1d3b"
     ],
     "contact/index.html": [
       "42f19d9deb91c027b0c9c2a50b4501e42ac317d3a6069c7f98d4281aa31b0112"
@@ -36,7 +36,7 @@
       "6a78072d3636169935318ccde794011b712d3d21503c0ecb2725510dd905197f"
     ],
     "evidence/index.html": [
-      "19cd28845e9f85439734da9a35f2ed43d4d6ff15b588f60dfc1c62c09c153b5a"
+      "186686a523bca653c70aa7cdd2728547676c821800b37b882ced81e6f2f0b571"
     ],
     "examples/profit-vs-cash-flow/index.html": [
       "20ac1d4e68d00fd912e9ad877c7a19f887d19682cb126fed5cd7c8f7c2a277b3"
@@ -129,13 +129,13 @@
       "4f9b64bef7a30292cb6507cc281a02b77569945a6f747d7c04e8b782033e0592"
     ],
     "tools/ai-governance-accounting-firms/index.html": [
-      "6aabf839a7c27a8213ac6b761a9f17e90bbd0ea554c0c076367e07a8fa4209ac"
+      "e0e4b5e4ff13229de81a0886cd501e5ffb8f8133e2fba202818d9e2629c1ec74"
     ],
     "tools/ato-benchmarks/index.html": [
       "8953757611d42a2bce7db1cea8aefc4224909b3853da7a41f972c0fc43145eac"
     ],
     "tools/australian-tax-ai-agents/index.html": [
-      "88fded5ec8a12f730ba0dd69d7fdd153e9730ce9c753ee6603ffab7190f99f2e"
+      "981fc90f3112d746a154d00e53e3fd0cac0c5247d48246534033d77d56a84eb8"
     ],
     "tools/bas-due-dates/index.html": [
       "59762c9d905fbed518f89f1b29646fffb48071c11051f641bb7c3a7589448193"
@@ -597,10 +597,10 @@
       "e38fe7058611dc4b2b485d271d5e5463574cdb8e7eb7e989bbb88941e1f32531"
     ],
     "tools/refusals/index.html": [
-      "e89b5e47093339ea5d8a9caa342b99a6473de0e6ada1dc64ffa21e0cae70a3ea"
+      "ec62f76727d0ab31006db8342fd85c73606b03c066e188e328977903c44b32cd"
     ],
     "tools/subcontractor-ledgers/index.html": [
-      "86e47052ecb33570c9f9556790acb53a8230a5613b600a072527bf2a8741b6e8"
+      "320bb0669acad94f483de7390a9348a9c3333a425bb61c0eaadcc8d2f08d6bd1"
     ],
     "tools/trust-distributions/index.html": [
       "00419ae2aae19a41c62339b27de8f0583110986657f3918757512d2e9a354fbe"
@@ -629,7 +629,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "fb792d0cbb261a1ce865ee59ecb757658eb62ddfb4aa5b3acb32e7e08b7c7b75"
+    "sitemap.xml": "11b3d56c7c65ae923d9e82ee8ee12ec0513aeeb55488edca32b2f8cb2a108e41"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
